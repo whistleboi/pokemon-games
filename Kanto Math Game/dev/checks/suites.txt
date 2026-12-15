@@ -490,6 +490,7 @@ galar_g10              galar    story   # (12-15 canon gap G10: Poke Jobs offlin
 galar_g11              galar    story   # (12-15 canon gap G11 batch 1: Watts - dens, Wishing Pieces, Watt Traders, the Digging Duo)
 galar_g11b             galar    story   # (12-15 canon gap G11 batch 2: the Rotom Bike's turbo, upgrades, paint jobs)
 galar_g12              galar    story   # (12-15 canon gap G12 batch 1: Dynamax Level + Candy, trainers at 10, Honey's Max Soup)
+galar_g13              galar    story   # (12-15 canon gap G13 batch 1: the Cram-o-matic, Armorite Ore + its tutor / diggers / EV reset)
 
 # paldea (12-06: step 0 - the Pokemon Scarlet file readers, lean: the pilot Cabo Poco to Los Platos; paldea_live3d after Jordan's OK on the cuts)
 paldea_tools           paldea   canon,report

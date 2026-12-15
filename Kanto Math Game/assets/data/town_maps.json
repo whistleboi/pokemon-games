@@ -2786163,8 +2786163,8 @@
      "ccccc..N...c...c....N........ccccccccccccccccccc",
      "ccccc.....................N..cccccc.ccccccc.cccc",
      "ccccc..cc....................cccccc.........cccc",
-     "ccccc..c.....................c.N...c..ccc...cccc",
-     "ccccc..c........N...........cc........ccc...cccc",
+     "ccccc..c.....................c.N.N.c..ccc...cccc",
+     "ccccc..c........N...........cc......N.ccc...cccc",
      "ccccc..c...c................cc.........cc..ccccc",
      "ccccc..c...c...c.........c..cccccc.....cc...cccc",
      "ccccc..c.N.cc...............N.....c.........cccc",
@@ -2786573,6 +2786573,15 @@
        ]
       }
      ],
+     {
+      "text": "Cram-o-matic",
+      "action": "EVENT",
+      "_look": "mon:845",
+      "no_tag": true,
+      "event": {
+       "world": "galar_cram"
+      }
+     },
      [
       {
        "text": "Hop",
@@ -2786593,6 +2786602,15 @@
        ]
       }
      ],
+     {
+      "text": "Student",
+      "action": "EVENT",
+      "_look": "sheet:b2_c46.png",
+      "event": {
+       "world": "galar_armorite",
+       "who": "tutor"
+      }
+     },
      {
       "text": "Rest",
       "action": "HEAL",
@@ -2788442,7 +2788460,7 @@
    "hooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccooooccccccccccc.....................cccccccccccccccccccccccccccccc........................................N.............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "hoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccocccc..cooooooooocccccccccc.......................ccccccccccccccccccccccccccccc...N..................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "hooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccoo.......ooooooooccccccccccc.......................cccccccccccccccccccccccccccc.......cc.............................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "hoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccoooooo.....ooooooooocccccccccc....................N....cccccccccccccccccccccccccc.......ccc.............................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "hoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccoooooo.....ooooooooocccccccccc...................N.....cccccccccccccccccccccccccc.......ccc.............................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "hooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccoooooooooooooooooooooccccccccc.................cccc.....cccccccccccccccccccccccccc.....cccccccc..........................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "hoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccooooooooooooooooooooo.ccccccccc................cccccc.....ccccccccccccccccccccccccc....cccccccccccc.......................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "hooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccoooooooooooooooooooooo..cccccc..................cccccc....cccccccccccccccccccccccccc.....ccccccccccccc......N..............................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2788462,7 +2788480,7 @@
    "hoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccooooooooooooooooooooocccccc..............................................................ccccccccccccc....ccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "hoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccooooooooooooooooooooocccccccc..............................................................ccccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "hooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccooooooooooooooooooocccccccccc........................................ccccc...................ccccccccc....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "hoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccooooooooooooooooocccccccccccc..................N...................cccccccc...................ccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "hoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccooooooooooooooooocccccccccccc.................N....................cccccccc...................ccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "hooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccooooooooooooooooccccccccccccc....................................cccccccccccN.................ccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "hoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo...ooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccooooooooooooooccccccccccccccc.................cccc..............cccccccccccc..................cccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "hooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.....ooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccooooooooooooocccccccccccccccc...............ccccccc...........cccccccccccccc..................cccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2788477,7 +2788495,7 @@
    "hoooooooooo.....................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooccccccccccccccccc...............................ccccccccccc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "hoooooooooo.....................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooocccccccccccccccccc..............................ccccccccc.......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "hooooooooo.......................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoooooooocccccccccccccccccc................................cccc........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "hooooooooo............N..........oooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooocccccccccccccccccc.............................N...cc............cccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "hooooooooo............N..........oooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooocccccccccccccccccc...................N.N.......N...cc............cccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "hooooooooo.......................oooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooccccccccccccccccccc.........c....................................cccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "hooooooooo.......................ooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooccccccccccccccccccccc........c.................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "hooooooooo.........N.............oooooooooooooooooooooooooooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccoocccccccccccccccccccccc.......cc................................ccccccccccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2789365,6 +2789383,24 @@
       "TM110": 1
      },
      "flag": "gl_ioa_ball_tr98"
+    }
+   },
+   {
+    "text": "Digging Pa",
+    "action": "EVENT",
+    "_look": "sheet:b2_c24.png",
+    "event": {
+     "world": "galar_armorite",
+     "who": "pa"
+    }
+   },
+   {
+    "text": "Digging Ma",
+    "action": "EVENT",
+    "_look": "sheet:b2_c26.png",
+    "event": {
+     "world": "galar_armorite",
+     "who": "ma"
     }
    },
    {
@@ -3065343,7 +3065379,7 @@
    "jooooooooooooooooooooooooooooooooooooooooooooo....................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocc",
    "joooooooooooooooooooooooooooooooooooooooooooo.....................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccc",
    "jooooooooooooooooooooooooooooooooooooooooooo......................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccc",
-   "jooooooooooooooooooooooooooooooooooooooooooo.........N.............................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccc",
+   "jooooooooooooooooooooooooooooooooooooooooooo.........N..N..........................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccc",
    "jooooooooooooooooooooooooooooooooooooooooooo.......................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccc",
    "ccoooooooooooooooooooooooooooooooooooooooooo.......................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccc",
    "cooooooooooooooooooooooooooooooooooooooooooo.......................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccc",
@@ -3065628,6 +3065664,15 @@
      }
     },
     "condition": []
+   },
+   {
+    "text": "Woman",
+    "action": "EVENT",
+    "_look": "sheet:b2_c26.png",
+    "event": {
+     "world": "galar_armorite",
+     "who": "evs"
+    }
    },
    {
     "text": "Item ball",

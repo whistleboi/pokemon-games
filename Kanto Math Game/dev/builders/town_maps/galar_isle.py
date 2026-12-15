@@ -281,6 +281,18 @@ _add(_dj, 31, 11, [
     _say("Hyde", "Hyde: Look after that Porygon. I'll want a full report.",
          _look=STAND_INS["tr0147_00_childrenM"], condition=["gl_ioa_porygon"]),
 ])
+# G13 batch 1 (12-15): Hyde's Cram-o-matic beside him (src/world/galar_cram.py: 500 W to start it, then four items in),
+# the Dojo student who teaches the Isle's new moves for Armorite Ore, Digging Pa and Ma on the Training Lowlands, and the
+# Workout Sea woman who resets EVs (src/world/galar_armorite.py; places ours - by Hyde, by the trial student, by the
+# Lowlands' item spots, beside the twig weaver).
+_add(_dj, 33, 11, {"text": "Cram-o-matic", "action": "EVENT", "_look": "mon:845", "no_tag": True,
+                   "event": {"world": "galar_cram"}})
+_add(_dj, 36, 12, {"text": "Student", "action": "EVENT", "_look": STUDENT_M,
+                   "event": {"world": "galar_armorite", "who": "tutor"}})
+_add(IN, 226, 104, {"text": "Digging Pa", "action": "EVENT", "_look": STAND_INS["tr0151_00_middleM"],
+                    "event": {"world": "galar_armorite", "who": "pa"}})
+_add(IN, 228, 104, {"text": "Digging Ma", "action": "EVENT", "_look": STAND_INS["tr0152_00_middleF"],
+                    "event": {"world": "galar_armorite", "who": "ma"}})
 
 # Step 5 - Trial 1: three fast Galarian Slowpoke in the Soothing Wetlands (Lv 17, Bulbapedia part 2). A battle you
 # can't run from; beaten, it drops its piece of the uniform.
@@ -741,3 +753,5 @@ _add(ISSE, 53, 12, _ev("Woman", STAND_INS["tr0152_00_middleF"], {   # (workerF: 
                    "short": ["Woman: Bring me {need} Galarica Twigs and I'll make you one. (You have {have}.)"],
                    "thanks": ["Woman: Snip, twist, weave... there! A Galarica Cuff."],
                    "done": ["Woman: Put that Cuff on a Galarian Slowpoke's arm and see what happens!"]}}))
+_add(ISSE, 56, 12, {"text": "Woman", "action": "EVENT", "_look": STAND_INS["tr0152_00_middleF"],   # (G13: ten ore, EVs reset)
+                    "event": {"world": "galar_armorite", "who": "evs"}})

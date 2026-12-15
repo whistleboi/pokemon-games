@@ -467,6 +467,14 @@ Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule
       our rosters).
 - [ ] G13. Isle of Armor extras (two batches): the Cram-o-matic (Watts; its Bottle Cap recipes kept, Jordan 12-14), Restricted Sparring (the Dojo's single-type
       tower), Armorite Ore + its tutor + the Diglett gifts, the daily Dojo rematches, Lady Clear / Regina.
+      Batch 1 DONE 12-15 (src/world/galar_cram.py + galar_cram_data.py, galar_armorite.py; check galar_g13): the
+      Cram-o-matic by Hyde in the Dojo (500 W once; Bulbapedia's 295 inputs, 18 type rows x 15 total columns, the
+      special recipes incl. three Bottle Caps -> Gold, four Apricorns -> a ball by colour, 1% five; TRs as our TMs, the
+      six TM-less TRs + Cracked Pot -> a Star Piece - ours). Armorite Ore (Shield's icon, item 1588): 1-3 from an Isle
+      raid, Digging Ma 500 W a dig, Snowslide's highlight; the Dojo student tutor (5 ore a move's TM, 14 of the 19 - 5
+      have no TM), Digging Pa (7 ore -> 1,000-3,000 W), the Workout Sea woman (10 ore: EVs reset). Places, Pa's Watts,
+      Ma's haul: ours. Batch 2 left: Restricted Sparring, the daily Dojo rematches, Lady Clear / Regina (the Diglett
+      gifts were already in, 12-07).
 - [ ] G14. Battle forms (two batches): a raid-style 2-v-1 / 4-v-1 form on the Max Lair's partner engine - Motostoke's
       wild-plus-trainer battles (galar.py's Motostoke mission), the post-game stadium battles as 4-player Max Raids, the
       Eternamax raid with Zacian and Zamazenta beside you.
