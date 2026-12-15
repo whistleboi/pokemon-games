@@ -3216,12 +3216,12 @@
         "HOENN_TRACKLESS_FOREST": {"area_type": "dungeon", "route_name": "Trackless Forest", "region": "HOENN", "battle_type": "forest", "min_rounds": 0, "trainer_pool": [], "route_menu": [{"text": "SEEK RAIKOU", "condition": "mirage_here_mirage_raikou", "action": "BOSS", "flag_condition": "not mirage_raikou", "boss": {"id": 243, "level": 50, "name": "Raikou", "victory_flag": "mirage_raikou", "lines": ["A powerful presence fills the air... Raikou appears!"]}}, {"text": "SEEK ENTEI", "condition": "mirage_here_mirage_entei", "action": "BOSS", "flag_condition": "not mirage_entei", "boss": {"id": 244, "level": 50, "name": "Entei", "victory_flag": "mirage_entei", "lines": ["A powerful presence fills the air... Entei appears!"]}}, {"text": "SEEK SUICUNE", "condition": "mirage_here_mirage_suicune", "action": "BOSS", "flag_condition": "not mirage_suicune", "boss": {"id": 245, "level": 50, "name": "Suicune", "victory_flag": "mirage_suicune", "lines": ["A powerful presence fills the air... Suicune appears!"]}}, {"text": "SOAR AWAY", "action": "EVENT", "event": {"lines": ["{eon} is ready to fly!"], "travel": "HOENN_SOARING_IN_THE_SKY"}}], "next_area": "HOENN_SOARING_IN_THE_SKY"}
     },
   "JOURNAL_MISSIONS": [
-    {"id": "hoenn_m1", "type": "MAIN", "title": "Birch's Rescue", "description": "Someone is calling for help on Route 101, just north of Littleroot Town.", "condition": {"required_region": "HOENN", "flag_not": "hoenn_birch_rescued"}, "completed_flag": "hoenn_birch_rescued", "target": "HOENN_ROUTE_101", "reward": "Your first partner Pokémon"},
-    {"id": "hoenn_m1b", "type": "MAIN", "title": "Birch's Thanks", "description": "Professor Birch wants to thank you at his lab in Littleroot Town.", "condition": {"required_region": "HOENN", "flag": "hoenn_birch_rescued", "flag_not": "hoenn_birch_thanked"}, "completed_flag": "hoenn_birch_thanked", "target": "LITTLEROOT_TOWN"},
-    {"id": "hoenn_m2", "type": "MAIN", "title": "Rival Showdown", "description": "Professor Birch's kid, {rival_name}, is out on Route 103, north of Oldale Town.", "condition": {"required_region": "HOENN", "flag": "hoenn_birch_thanked", "flag_not": "hoenn_rival_103"}, "completed_flag": "hoenn_rival_103", "target": "HOENN_ROUTE_103"},
-    {"id": "hoenn_m2b", "type": "MAIN", "title": "A Pokédex", "description": "Professor Birch is back at his lab in Littleroot Town, and he has something for you after that battle.", "condition": {"required_region": "HOENN", "flag": "hoenn_rival_103", "flag_not": "received_pokedex_hoenn"}, "completed_flag": "received_pokedex_hoenn", "target": "LITTLEROOT_TOWN", "reward": "Pokédex + 10 Poké Balls"},
-    {"id": "hoenn_m2c", "type": "MAIN", "title": "Dad's Gym", "description": "Your dad, Norman, is the Gym Leader of Petalburg City, west past Route 102. He's expecting you.", "condition": {"required_region": "HOENN", "flag": "received_pokedex_hoenn", "flag_not": "helped_wally"}, "completed_flag": "helped_wally", "target": "PETALBURG_CITY"},
-    {"id": "hoenn_m2d", "type": "MAIN", "title": "Trouble in the Woods", "description": "A {team} grunt is bothering a researcher in Petalburg Woods, on the way to Rustboro City.", "condition": {"required_region": "HOENN", "flag": "helped_wally", "region_badges_less": 1, "flag_not": "woods_boss_defeated"}, "completed_flag": "woods_boss_defeated", "target": "HOENN_PETALBURG_WOODS", "reward": "Lucky Egg"},
+    {"id": "hoenn_m1", "type": "MAIN", "title": "Birch's Rescue", "description": "Someone is calling for help on Route 101, just north of Littleroot Town.", "condition": {"required_region": "HOENN", "flag_not": "hoenn_birch_rescued"}, "completed_flag": "hoenn_birch_rescued", "target": "HOENN_ROUTE_101", "reward": "Your first partner Pokémon", "steps": [{"area": "HOENN_ROUTE_101", "at": [7, 14], "label": "Professor Birch's bag", "done": "hoenn_birch_rescued"}]},
+    {"id": "hoenn_m1b", "type": "MAIN", "title": "Birch's Thanks", "description": "Professor Birch wants to thank you at his lab in Littleroot Town.", "condition": {"required_region": "HOENN", "flag": "hoenn_birch_rescued", "flag_not": "hoenn_birch_thanked"}, "completed_flag": "hoenn_birch_thanked", "target": "LITTLEROOT_TOWN", "steps": [{"area": "LITTLEROOT_TOWN", "room": "lab", "at": [6, 4], "label": "Professor Birch", "done": "hoenn_birch_thanked"}]},
+    {"id": "hoenn_m2", "type": "MAIN", "title": "Rival Showdown", "description": "Professor Birch's kid, {rival_name}, is out on Route 103, north of Oldale Town.", "condition": {"required_region": "HOENN", "flag": "hoenn_birch_thanked", "flag_not": "hoenn_rival_103"}, "completed_flag": "hoenn_rival_103", "target": "HOENN_ROUTE_103", "steps": [{"area": "HOENN_ROUTE_103", "at": [44, 7], "label": "{rival_name}", "done": "hoenn_rival_103"}]},
+    {"id": "hoenn_m2b", "type": "MAIN", "title": "A Pokédex", "description": "Professor Birch is back at his lab in Littleroot Town, and he has something for you after that battle.", "condition": {"required_region": "HOENN", "flag": "hoenn_rival_103", "flag_not": "received_pokedex_hoenn"}, "completed_flag": "received_pokedex_hoenn", "target": "LITTLEROOT_TOWN", "reward": "Pokédex + 10 Poké Balls", "steps": [{"area": "LITTLEROOT_TOWN", "room": "lab", "at": [6, 4], "label": "Professor Birch", "done": "received_pokedex_hoenn"}]},
+    {"id": "hoenn_m2c", "type": "MAIN", "title": "Dad's Gym", "description": "Your dad, Norman, is the Gym Leader of Petalburg City, west past Route 102. He's expecting you.", "condition": {"required_region": "HOENN", "flag": "received_pokedex_hoenn", "flag_not": "helped_wally"}, "completed_flag": "helped_wally", "target": "PETALBURG_CITY", "steps": [{"area": "PETALBURG_CITY", "at": [15, 15], "label": "Wally", "done": "helped_wally"}]},
+    {"id": "hoenn_m2d", "type": "MAIN", "title": "Trouble in the Woods", "description": "A {team} grunt is bothering a researcher in Petalburg Woods, on the way to Rustboro City.", "condition": {"required_region": "HOENN", "flag": "helped_wally", "region_badges_less": 1, "flag_not": "woods_boss_defeated"}, "completed_flag": "woods_boss_defeated", "target": "HOENN_PETALBURG_WOODS", "reward": "Lucky Egg", "steps": [{"area": "HOENN_PETALBURG_WOODS", "at": [26, 17], "label": "Team Aqua Grunt", "done": "woods_boss_defeated"}]},
     {"id": "hoenn_m3", "type": "MAIN", "title": "Stone Badge", "description": "Head through Petalburg Woods to Rustboro City and defeat Roxanne at the Gym.", "condition": {"required_region": "HOENN", "region_badges_less": 1, "flag": "woods_boss_defeated"}, "completed_flag": "badge_stone_earned", "target": "RUSTBORO_CITY", "reward": "Stone Badge", "steps": [{"area": "HOENN_PETALBURG_WOODS", "floor": 0, "at": [14, 5], "label": "Route 104", "when": "woods_boss_defeated", "done": "route104_grunt_report"}]},
     {
       "id": "hoenn_m4",
@@ -3233,7 +3233,7 @@
       "target": "HOENN_RUSTURF_TUNNEL",
       "steps": [{"area": "HOENN_ROUTE_116", "floor": 0, "at": [47, 8], "label": "Rusturf Tunnel", "done": {"any": ["rusturf_west_reached", "rusturf_rescued"]}}, {"area": "HOENN_RUSTURF_TUNNEL", "floor": 0, "at": [14, 5], "label": "Battle", "done": "rusturf_rescued"}, {"area": "RUSTBORO_CITY", "room": "devon_3", "at": [17, 5], "label": "Mr. Stone", "done": "met_mr_stone"}]
     },
-    {"id": "hoenn_m4b", "type": "MAIN", "title": "A Letter for Steven", "description": "Mr. Stone's son Steven is deep in Granite Cave, by Dewford Town. Take him the letter. Mr. Briney's boat can take you there.", "condition": {"required_region": "HOENN", "flag": "met_mr_stone", "flag_not": "met_steven"}, "completed_flag": "met_steven", "target": "HOENN_GRANITE_CAVE"},
+    {"id": "hoenn_m4b", "type": "MAIN", "title": "A Letter for Steven", "description": "Mr. Stone's son Steven is deep in Granite Cave, by Dewford Town. Take him the letter. Mr. Briney's boat can take you there.", "condition": {"required_region": "HOENN", "flag": "met_mr_stone", "flag_not": "met_steven"}, "completed_flag": "met_steven", "target": "HOENN_GRANITE_CAVE", "steps": [{"area": "HOENN_GRANITE_CAVE", "floor": 0, "at": [7, 8], "label": "Steven", "done": "met_steven"}]},
     {
       "id": "hoenn_m5",
       "type": "MAIN",
@@ -3241,7 +3241,7 @@
       "description": "Deliver Steven's letter in Granite Cave and defeat Brawly in Dewford Town.",
       "condition": { "required_region": "HOENN", "region_badges_min": 1, "region_badges_less": 2, "flag": "met_steven" },
       "completed_flag": "badge_knuckle_earned",
-      "reward": "Knuckle Badge"
+      "reward": "Knuckle Badge", "steps": [{"area": "DEWFORD_TOWN", "room": "gym", "at": [4, 3], "label": "Brawly", "done": "has_knuckle_badge"}]
     },
     {
       "id": "hoenn_m6",
@@ -3253,9 +3253,9 @@
       "target": "SLATEPORT_CITY",
       "steps": [{"area": "SLATEPORT_CITY", "room": "shipyard", "at": [3, 13], "label": "Shipyard", "done": {"any": ["slateport_saw_dock", "oceanic_museum_cleared"]}}]
     },
-    {"id": "hoenn_m6b", "type": "MAIN", "title": "Captain Stern's Parts", "description": "The Oceanic Museum is safe. Captain Stern in Slateport City is still waiting for the Devon Parts.", "condition": {"required_region": "HOENN", "flag": "oceanic_museum_cleared", "flag_not": "delivered_devon_parts"}, "completed_flag": "delivered_devon_parts", "target": "SLATEPORT_CITY"},
-    {"id": "hoenn_m7a", "type": "MAIN", "title": "Rival on Route 110", "description": "{rival_name} is waiting on Route 110, north of Slateport City, keen to see how much you've grown.", "condition": {"required_region": "HOENN", "flag": "delivered_devon_parts", "region_badges_min": 2, "region_badges_less": 3, "flag_not": "defeated_rival_110"}, "completed_flag": "defeated_rival_110", "target": "HOENN_ROUTE_110"},
-    {"id": "hoenn_m7w", "type": "MAIN", "title": "Wally's Challenge", "description": "Wally is at the door of the Mauville Gym. He wants a battle with you before he takes on Wattson.", "condition": {"required_region": "HOENN", "flag": "defeated_rival_110", "region_badges_min": 2, "region_badges_less": 3, "flag_not": "defeated_wally_mauville"}, "completed_flag": "defeated_wally_mauville", "target": "MAUVILLE_CITY", "reward": "HM Rock Smash"},
+    {"id": "hoenn_m6b", "type": "MAIN", "title": "Captain Stern's Parts", "description": "The Oceanic Museum is safe. Captain Stern in Slateport City is still waiting for the Devon Parts.", "condition": {"required_region": "HOENN", "flag": "oceanic_museum_cleared", "flag_not": "delivered_devon_parts"}, "completed_flag": "delivered_devon_parts", "target": "SLATEPORT_CITY", "steps": [{"area": "SLATEPORT_CITY", "room": "shipyard", "at": [12, 11], "label": "Stern", "done": "delivered_devon_parts"}]},
+    {"id": "hoenn_m7a", "type": "MAIN", "title": "Rival on Route 110", "description": "{rival_name} is waiting on Route 110, north of Slateport City, keen to see how much you've grown.", "condition": {"required_region": "HOENN", "flag": "delivered_devon_parts", "region_badges_min": 2, "region_badges_less": 3, "flag_not": "defeated_rival_110"}, "completed_flag": "defeated_rival_110", "target": "HOENN_ROUTE_110", "steps": [{"area": "HOENN_ROUTE_110", "floor": 0, "at": [34, 54], "label": "{rival_name}", "done": "defeated_rival_110"}]},
+    {"id": "hoenn_m7w", "type": "MAIN", "title": "Wally's Challenge", "description": "Wally is at the door of the Mauville Gym. He wants a battle with you before he takes on Wattson.", "condition": {"required_region": "HOENN", "flag": "defeated_rival_110", "region_badges_min": 2, "region_badges_less": 3, "flag_not": "defeated_wally_mauville"}, "completed_flag": "defeated_wally_mauville", "target": "MAUVILLE_CITY", "reward": "HM Rock Smash", "steps": [{"area": "MAUVILLE_CITY", "at": [8, 6], "label": "Wally", "done": "defeated_wally_mauville"}]},
     {
       "id": "hoenn_m7",
       "type": "MAIN",
@@ -3263,7 +3263,7 @@
       "description": "Wattson, the Mauville City Gym Leader, is waiting with his Electric types.",
       "condition": { "required_region": "HOENN", "region_badges_min": 2, "region_badges_less": 3, "flag": "defeated_wally_mauville" },
       "completed_flag": "badge_dynamo_earned",
-      "reward": "Dynamo Badge"
+      "reward": "Dynamo Badge", "steps": [{"area": "MAUVILLE_CITY", "room": "gym", "at": [5, 2], "label": "Wattson", "done": "has_dynamo_badge"}]
     },
     {
       "id": "hoenn_m7b",
@@ -3282,7 +3282,7 @@
       "description": "{team} took Professor Cozmo to Meteor Falls, west of Fallarbor Town along Route 114. Their admin is there with him, and Mt. Chimney's Cable Car won't run until he's free.",
       "condition": { "required_region": "HOENN", "region_badges_min": 3, "flag": "heard_cozmo", "flag_not": "meteor_falls_cleared" },
       "completed_flag": "meteor_falls_cleared",
-      "target": "HOENN_METEOR_FALLS"
+      "target": "HOENN_METEOR_FALLS", "steps": [{"area": "HOENN_METEOR_FALLS", "floor": 0, "at": [12, 20], "label": "Admin Tabitha", "done": "meteor_falls_cleared"}]
     },
     {
       "id": "hoenn_m8",
@@ -3301,7 +3301,7 @@
       "description": "Flannery, the Lavaridge Town Gym Leader, is waiting with her Fire types.",
       "condition": { "required_region": "HOENN", "region_badges_min": 3, "region_badges_less": 4, "flag": "mt_chimney_boss_defeated" },
       "completed_flag": "badge_heat_earned",
-      "reward": "Heat Badge"
+      "reward": "Heat Badge", "steps": [{"area": "LAVARIDGE_TOWN", "room": "gym", "at": [13, 9], "label": "Flannery", "done": "has_heat_badge"}]
     },
     {
       "id": "hoenn_m10",
@@ -3310,7 +3310,7 @@
       "description": "Go home to Petalburg City and battle your dad, Norman.",
       "condition": { "required_region": "HOENN", "region_badges_min": 4, "region_badges_less": 5 },
       "completed_flag": "badge_balance_earned",
-      "reward": "Balance Badge"
+      "reward": "Balance Badge", "steps": [{"area": "PETALBURG_CITY", "room": "gym", "at": [4, 2], "label": "Norman", "done": "has_balance_badge"}]
     },
     {
       "id": "hoenn_m11",
@@ -3365,7 +3365,7 @@
       "description": "{team} is climbing Mt. Pyre, and the {orb} is kept at the top.",
       "condition": { "required_region": "HOENN", "flag": "badge_feather_earned", "flag_not": "got_mt_pyre_orb" },
       "completed_flag": "got_mt_pyre_orb",
-      "reward": "{other_orb}"
+      "reward": "{other_orb}", "steps": [{"area": "HOENN_MT_PYRE", "floor": 1, "at": [22, 5], "label": "The elders", "done": "got_mt_pyre_orb"}]
     },
     {
       "id": "hoenn_m16",
@@ -3383,7 +3383,7 @@
       "description": "Tate & Liza, the twin Gym Leaders of Mossdeep City, are waiting with their Psychic types.",
       "condition": { "required_region": "HOENN", "region_badges_min": 6, "region_badges_less": 7, "flag": "aqua_hideout_cleared" },
       "completed_flag": "badge_mind_earned",
-      "reward": "Mind Badge"
+      "reward": "Mind Badge", "steps": [{"area": "MOSSDEEP_CITY", "room": "gym", "at": [23, 7], "label": "Tate & Liza", "done": "has_mind_badge"}]
     },
     {
       "id": "hoenn_m18",
@@ -3391,7 +3391,7 @@
       "title": "Space Center",
       "description": "{team} is attacking the Mossdeep Space Center.",
       "condition": { "required_region": "HOENN", "flag": "badge_mind_earned", "flag_not": "space_center_cleared" },
-      "completed_flag": "space_center_cleared"
+      "completed_flag": "space_center_cleared", "steps": [{"area": "HOENN_SPACE_CENTER", "floor": 1, "at": [1, 9], "label": "Magma Leader Maxie", "done": "space_center_cleared"}]
     },
     {
       "id": "hoenn_m19",
@@ -3419,7 +3419,7 @@
       "description": "Wallace is back at the Sootopolis City Gym, and the eighth badge is his to give.",
       "condition": { "required_region": "HOENN", "flag": "cave_of_origin_cleared", "region_badges_less": 8 },
       "completed_flag": "badge_rain_earned",
-      "reward": "Rain Badge"
+      "reward": "Rain Badge", "steps": [{"area": "SOOTOPOLIS_CITY", "room": "gym", "at": [8, 2], "label": "Wallace", "done": "has_rain_badge"}]
     },
     {
       "id": "hoenn_m22",
@@ -3427,7 +3427,7 @@
       "title": "Victory Road",
       "description": "Wally is waiting in Victory Road with his Mega Gallade.",
       "condition": { "required_region": "HOENN", "region_badges_min": 8, "flag_not": "defeated_wally_victory" },
-      "completed_flag": "defeated_wally_victory"
+      "completed_flag": "defeated_wally_victory", "steps": [{"area": "HOENN_VICTORY_ROAD", "floor": 0, "at": [31, 9], "label": "Wally", "done": "defeated_wally_victory"}]
     },
     {
       "id": "hoenn_m23",
@@ -3435,7 +3435,7 @@
       "title": "Hoenn Champion",
       "description": "At Ever Grande City, the Elite Four wait, and Champion Steven after them.",
       "condition": { "required_region": "HOENN", "region_badges_min": 8, "flag": "defeated_wally_victory", "flag_not": "beat_hoenn_champion" },
-      "completed_flag": "beat_hoenn_champion"
+      "completed_flag": "beat_hoenn_champion", "steps": [{"area": "EVER_GRANDE_CITY", "room": "league_champion", "at": [6, 5], "label": "Steven", "done": "beat_hoenn_champion"}]
     },
     {
       "id": "hoenn_d1",
@@ -3453,7 +3453,7 @@
       "description": "Rayquaza has come down to the Sky Pillar's top - and it wants to test you.",
       "condition": { "required_region": "HOENN", "flag": "delta_apex_scene", "flag_not": "rayquaza_awakened" },
       "completed_flag": "rayquaza_awakened",
-      "reward": "Rayquaza"
+      "reward": "Rayquaza", "steps": [{"area": "HOENN_SKY_PILLAR", "floor": 7, "at": [14, 7], "label": "Rayquaza", "done": "rayquaza_awakened"}]
     },
     {
       "id": "hoenn_d3",
@@ -3472,7 +3472,7 @@
       "description": "{other_legend} rests in a cave that has opened since the Delta Episode: Marine Cave off Route 127, or Terra Cave by Route 114.",
       "condition": { "required_region": "HOENN", "flag": "delta_episode_cleared", "flag_not": "counterpart_legend_caught" },
       "completed_flag": "counterpart_legend_caught",
-      "reward": "{other_legend}"
+      "reward": "{other_legend}", "steps": [{"area": "HOENN_MARINE_CAVE", "floor": 1, "at": [9, 25], "label": "Kyogre", "done": "counterpart_legend_caught", "when": "not:hoenn_version:ALPHA_SAPPHIRE"}, {"area": "HOENN_TERRA_CAVE", "floor": 1, "at": [17, 25], "label": "Groudon", "done": "counterpart_legend_caught", "when": "hoenn_version:ALPHA_SAPPHIRE"}]
     },
     {
       "id": "hoenn_s1",

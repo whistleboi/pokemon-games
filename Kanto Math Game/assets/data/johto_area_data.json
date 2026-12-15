@@ -4288,7 +4288,7 @@
             "id": "johto_m1", "type": "MAIN", "title": "Elm's Errand", "description": "Mr. Pokemon lives up Route 30, and Prof. Elm says he's found something remarkable.",
             "target": "MR_POKEMONS_HOUSE",
             "condition": { "required_region": "JOHTO", "item_not": "MYSTERY_EGG", "badges_less": 1, "flag_not": "elm_received_egg" },
-            "reward": "Mystery Egg"
+            "reward": "Mystery Egg", "steps": [{"area": "MR_POKEMONS_HOUSE", "at": [8, 6], "label": "Mr. Pokemon", "done": {"any": ["has_item:MYSTERY_EGG", "elm_received_egg"]}}]
         },
         {
             "id": "johto_c1", "type": "SIDE", "title": "Unown Researcher", "description": "The Ruins of Alph hold Unown in strange shapes. Five different ones would be a start.",
@@ -4301,42 +4301,42 @@
             "id": "johto_m2", "type": "MAIN", "title": "The Mystery Egg", "description": "Mr. Pokemon's discovery turned out to be an Egg. Prof. Elm is waiting for it at the Lab in New Bark Town.",
             "target": "NEW_BARK_TOWN",
             "condition": { "required_region": "JOHTO", "item": "MYSTERY_EGG", "flag_not": "elm_received_egg", "badges_less": 1 },
-            "reward": "10 Poke Balls"
+            "reward": "10 Poke Balls", "steps": [{"area": "NEW_BARK_TOWN", "room": "lab", "at": [6, 6], "label": "Professor Elm", "done": "elm_received_egg"}]
         },
         {
             "id": "johto_m3", "type": "MAIN", "title": "Sprout Tower Challenge", "description": "The Sages of Sprout Tower in Violet City hold a secret power. Defeat Elder Li to prove your worth.",
             "target": "VIOLET_CITY",
             "condition": { "flag": "elm_received_egg", "flag_not": "defeated_elder_li" },
             "completed_flag": "defeated_elder_li",
-            "reward": "Leaf Stone"
+            "reward": "Leaf Stone", "steps": [{"area": "SPROUT_TOWER", "floor": 2, "at": [4, 3], "label": "Elder Li", "done": "defeated_elder_li"}]
         },
         {
             "id": "johto_m4", "type": "MAIN", "title": "Taking Flight", "description": "Falkner leads the Violet City Gym. His Flying-type Pokemon soar high, and it takes sharp math to bring them down.",
             "condition": { "flag": "defeated_elder_li", "badges_less": 1 },
             "completed_flag": "badge_zephyr_earned",
-            "reward": "Zephyr Badge"
+            "reward": "Zephyr Badge", "steps": [{"area": "VIOLET_CITY", "room": "gym", "at": [8, 2], "label": "Falkner", "done": "has_zephyr_badge"}]
         },
         {
             "id": "johto_m5", "type": "MAIN", "title": "Slowpoke Rescue", "description": "Elm's aide is waiting in Violet City with something for you. South through Union Cave, Team Rocket is cutting off Slowpoke tails in Azalea Town, down at the Slowpoke Well.",
             "target": "SLOWPOKE_WELL", "targets": [["VIOLET_CITY", "got_togepi_egg"], ["SLOWPOKE_WELL", "slowpoke_well_cleared"]],
             "condition": { "badges_min": 1, "flag_not": "slowpoke_well_cleared" },
-            "reward": "5 Lure Balls"
+            "reward": "5 Lure Balls", "steps": [{"area": "SLOWPOKE_WELL", "floor": 0, "at": [8, 5], "label": "Kurt", "done": "slowpoke_well_cleared"}]
         },
         {
             "id": "johto_m6", "type": "MAIN", "title": "Bugging Out", "description": "With the Well cleared, Bugsy is back at the Azalea Gym. Defeat his scuttling team for the Hive Badge.",
             "condition": { "flag": "slowpoke_well_cleared", "badges_min": 1, "badges_less": 2 },
-            "reward": "Hive Badge + 3 Rare Candies"
+            "reward": "Hive Badge + 3 Rare Candies", "steps": [{"area": "AZALEA_TOWN", "room": "gym_2", "at": [9, 32], "label": "Bugsy", "done": "has_hive_badge"}]
         },
         {
             "id": "johto_m7", "type": "MAIN", "title": "The Weird Tree", "description": "A strange tree is blocking Route 36. Visit Goldenrod City to find a way to make it move.",
             "condition": { "visited_not": "GOLDENROD_CITY", "badges_min": 2 },
-            "reward": "Squirt Bottle"
+            "reward": "Squirt Bottle", "steps": [{"area": "GOLDENROD_CITY", "at": [64, 49], "label": "Goldenrod City", "done": "visited_GOLDENROD_CITY"}]
         },
         {
             "id": "johto_m7a", "type": "MAIN", "title": "Lost in Ilex Forest", "target": "ILEX_FOREST",
             "description": "The charcoal maker's Farfetch'd ran off into Ilex Forest, and a little tree blocks the way north. Find the charcoal maker in the forest: he'll teach you Cut.",
             "condition": { "badges_min": 2, "flag_not": "got_hm_cut_johto" },
-            "reward": "HM Cut"
+            "reward": "HM Cut", "steps": [{"area": "ILEX_FOREST", "at": [11, 75], "label": "Charcoal maker", "done": "got_hm_cut_johto"}]
         },
         {
             "id": "johto_m8", "type": "MAIN", "title": "The Plain Badge", "description": "Goldenrod is buzzing about a strange tree on Route 36 that nobody can get past. And Whitney at the Goldenrod Gym is tougher than she looks: her Miltank stands between you and a third badge.",
@@ -4354,50 +4354,50 @@
         {
             "id": "johto_m10", "type": "MAIN", "title": "The Fog Badge", "description": "Morty can see things others cannot. Use your logic to navigate the Ecruteak Gym and defeat his Ghost-types.",
             "condition": { "flag": "johto_beasts_fled", "badges_less": 4 },
-            "reward": "Fog Badge + Amulet Coin"
+            "reward": "Fog Badge + Amulet Coin", "steps": [{"area": "ECRUTEAK_CITY", "room": "gym", "at": [10, 11], "label": "Morty", "done": "has_fog_badge"}]
         },
         {
             "id": "johto_m12", "type": "MAIN", "title": "The Storm Badge", "description": "Chuck leads the Gym in Cianwood. His Fighting-type Pokemon will test your math stamina.",
             "condition": { "visited": "CIANWOOD_CITY", "badges_less": 5 },
-            "reward": "Storm Badge + Rock Smasher"
+            "reward": "Storm Badge + Rock Smasher", "steps": [{"area": "CIANWOOD_CITY", "room": "gym", "at": [12, 15], "label": "Chuck", "done": "has_stormbadge_badge"}]
         },
         {
             "id": "johto_m13", "type": "MAIN", "title": "The Mineral Badge", "description": "Take the Secret Potion to Amphy at the top of the Olivine Lighthouse. Then challenge Jasmine at the Gym: her Steel-type Pokemon have a rock-solid defense.",
             "targets": [["OLIVINE_LIGHTHOUSE", "ampharos_cured"], ["OLIVINE_CITY", "has_mineral_badge"]],
             "condition": { "badges_min": 5, "badges_less": 6 },
-            "reward": "Mineral Badge + 3 Rare Candies"
+            "reward": "Mineral Badge + 3 Rare Candies", "steps": [{"area": "OLIVINE_CITY", "room": "gym", "at": [4, 4], "label": "Jasmine", "done": "has_mineral_badge"}]
         },
         {
             "id": "johto_m11", "type": "MAIN", "title": "Lighthouse Rescue", "description": "Jasmine's Ampharos is ill. Surf comes first: a Rocket Grunt is bothering the Kimono Girls at Ecruteak's Dance Theater. Then up Olivine's Lighthouse to see what's wrong, and across the sea to Cianwood City, where the pharmacy keeps a Secret Potion.",
             "target": "CIANWOOD_CITY",
             "targets": [["ECRUTEAK_DANCE_THEATER", "has_item:HM_SURF"], ["OLIVINE_LIGHTHOUSE", "jasmine_explained"], ["CIANWOOD_CITY", "has_item:SECRET_POTION"]],
-            "condition": { "badges_min": 4, "item_not": "SECRET_POTION", "flag_not": "ampharos_cured" }
+            "condition": { "badges_min": 4, "item_not": "SECRET_POTION", "flag_not": "ampharos_cured" }, "steps": [{"area": "CIANWOOD_CITY", "room": "pharmacy", "at": [11, 4], "label": "Pharmacist", "done": {"any": ["has_item:SECRET_POTION", "ampharos_cured"]}}, {"area": "OLIVINE_LIGHTHOUSE", "at": [8, 6], "label": "Amphy", "done": "ampharos_cured"}]
         },
         {
             "id": "johto_m14", "type": "MAIN", "title": "Rage at the Lake", "description": "Something is wrong at the Lake of Rage north of Mahogany Town. Investigate the rumor of a Red Gyarados, then help Lance clear out the Rocket hideout under Mahogany's souvenir shop.",
             "target": "MAHOGANY_TOWN",
             "targets": [["LAKE_OF_RAGE", "defeated_red_gyarados"], ["ROCKET_HQ", "rocket_hq_cleared"]],
             "condition": { "badges_min": 6, "flag_not": "rocket_hq_cleared" },
-            "reward": "Rare Candy"
+            "reward": "Rare Candy", "steps": [{"area": "ROCKET_HQ", "floor": 1, "at": [24, 29], "label": "Executive Ariana", "done": "rocket_hq_cleared"}]
         },
         {
             "id": "johto_m15", "type": "MAIN", "title": "The Glacier Badge", "description": "Before you leave the hideout, collect HM Whirlpool: it's your thanks for clearing it out. Then face Pryce, a master of Ice-type Pokemon: keep a cool head and defeat him at the Mahogany Gym.",
             "targets": [["ROCKET_HQ", "has_item:HM_WHIRLPOOL"]],
             "condition": { "flag": "rocket_hq_cleared", "badges_less": 7 },
-            "reward": "Glacier Badge"
+            "reward": "Glacier Badge", "steps": [{"area": "MAHOGANY_TOWN", "room": "gym_3", "at": [7, 8], "label": "Pryce", "done": "has_glacier_badge"}]
         },
         {
             "id": "johto_m15b", "type": "MAIN", "title": "Radio Tower Takeover", "description": "Team Rocket has seized the Radio Tower in Goldenrod City. A fake Director holds the Basement Key, the real one is locked away in the Goldenrod Underground, and his Card Key opens the way to the top. The road east of Mahogany stays shut till it's over.",
             "target": "RADIO_TOWER",
             "targets": [["RADIO_TOWER", "has_item:BASEMENT_KEY"], ["GOLDENROD_UNDERGROUND", "has_item:CARD_KEY"], ["RADIO_TOWER", "radio_tower_cleared"]],
             "condition": { "badges_min": 7, "flag_not": "radio_tower_cleared" },
-            "reward": "The road to Blackthorn"
+            "reward": "The road to Blackthorn", "steps": [{"area": "RADIO_TOWER", "floor": 5, "at": [8, 2], "label": "Executive Archer", "done": "radio_tower_cleared"}]
         },
         {
             "id": "johto_m16", "type": "MAIN", "title": "The Rising Badge", "description": "Clair of Blackthorn City won't accept your strength easily. On your way through the Ice Path, find HM Waterfall in its icy corner. Then defeat Clair and pass the Elder's test at the Dragon Shrine, out on the water in the Dragon's Den (Surf and Whirlpool).",
             "targets": [["ICE_PATH", "has_item:HM_WATERFALL"], ["BLACKTHORN_CITY", "johto_beat_clair"], ["DRAGON_SHRINE", "has_rising_badge"]],
             "condition": { "badges_min": 7, "badges_less": 8, "flag": "radio_tower_cleared" },
-            "reward": "Rising Badge"
+            "reward": "Rising Badge", "steps": [{"area": "BLACKTHORN_CITY", "room": "gym", "at": [11, 6], "label": "Clair", "done": "has_rising_badge"}]
         },
         {
             "id": "johto_m17", "type": "MAIN", "title": "Conquer the League", "description": "The Johto journey ends at the Silver League, past Victory Road. The Elite Four wait there, and the Champion after them.",
