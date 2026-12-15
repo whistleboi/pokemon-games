@@ -2536224,7 +2536224,7 @@
    },
    "38,27": {
     "m": "face",
-    "d": "d",
+    "d": "l",
     "s": 3
    },
    "45,36": {
@@ -2543132,7 +2543132,7 @@
    },
    "25,22": {
     "m": "face",
-    "d": "d",
+    "d": "l",
     "s": 3
    }
   },
@@ -2544985,7 +2544985,7 @@
    "ccccc<sscsssssssscccsssssscccss..ssssssssssssssooooooooooooooooo",
    "ccccc<sssssssssccssssccsssccsssssssssssssssssssooooooooooooooooo",
    "ccccc<sssssssscccsssscccssssssssssssssssssssssoooooooooooooooooo",
-   "ccccc<sssssssssccssssccsssssssssccsssssssssssXoooooooooooooooooo",
+   "ccccc<sssssssssccssssccsssssssssccssssssssXsssoooooooooooooooooo",
    "ccccc<ssssssssssssssssssssssssscccsssssssssssooooooooooooooooooo",
    "ccccc<ssssssssssssssssssssssssssccssssssssssoooooooooooooooooooo",
    "ccccc<ssssssssssssssssssssscssssssssssssssoooooooooooooooooooooo",
@@ -2545146,9 +2545146,9 @@
     "d": "u",
     "s": 3
    },
-   "45,37": {
+   "42,37": {
     "m": "face",
-    "d": "l",
+    "d": "r",
     "s": 3
    }
   },
@@ -2548500,14 +2548500,14 @@
    "cccccccccccccccccccccccccccccccccc\"\"c...........c.........c..Nc....\"\"\"\"\"..........ccc\"\"\"\"\"ccccccccccccccccc...ccccccc",
    "ccccccccccccccccccccccccccccccccc\"\"\"............c......ccc.....c..c\"\"..ccccc.....ccccc\"\"\"\".cccccccccccccccc...ccccccc",
    "ccccccccccccccccccccccccccccccccc\"\"\"............c...............cc.....ccccc.....ccccc\"\"\"\"..ccccccccccccccc...ccccccc",
-   "ccccccccccccccccccccccccccccccccc\"\"\"....c....ccc.......................................\"\"\"....ccccccXccccccc..ccccccc",
+   "ccccccccccccccccccccccccccccccccc\"\"\"....c....ccc......................X................\"\"\"....ccccccXccccccc..ccccccc",
    "cccccccccccccccccccccccccccccccc\"\"\".....X........................................................AD....ccccc...cccccc",
    "ccccccccccccccccccccccccccccccc.\"\"......................................................................cccc...cccccc",
-   "ccccccccccccccccccccccccccccccccc.....................................X........................................cccccc",
+   "ccccccccccccccccccccccccccccccccc..............................................................................cccccc",
    "cccccccccccccccccccccccccccccccccc.........................................................N...................cccccc",
-   "ccccccccccccccccccccccccccccccccc...................X...........................................................ccccc",
+   "ccccccccccccccccccccccccccccccccc...............................................................................ccccc",
    "cccccccccccccccccccccccccccccccc..............................................................................c..cccc",
-   "ccccccccccccccccccccccccccccccc.........................\"....\"...................................................cccc",
+   "ccccccccccccccccccccccccccccccc.....................X...\"....\"...................................................cccc",
    "cccccccccccccccccccccccccccccc...................cccccc.\"\"\"\"\"\"..cccccccccccccccccccccccc..........................ccc",
    "cccccccccccccccccccccccccccccc...........ccccccccccccccc\"\"\"\"\"\"\"cccccccccccccccccccccccccccc.cc....................ccc",
    "ccccccccccccccccccccccccccccc..........ccccccccccccccccc\"\"\"\"\"\"\"\"ccccccccccccccccccccccccccccccccc.................ccc",
@@ -2549578,9 +2549578,9 @@
   ],
   "split": true,
   "trainer_spots": [
+   "Backpacker Kiana",
    "Scientist Tyrone",
    "Rising Star Nicki",
-   "Backpacker Kiana",
    "Rising Star Mikey",
    "Ace Trainer Eileen",
    "Preschooler Kaleb",
@@ -2549591,16 +2549591,6 @@
    "40,10": {
     "m": "face",
     "d": "r",
-    "s": 3
-   },
-   "70,12": {
-    "m": "face",
-    "d": "l",
-    "s": 3
-   },
-   "52,14": {
-    "m": "face",
-    "d": "d",
     "s": 3
    },
    "100,9": {
@@ -2549626,6 +2549616,16 @@
    "36,62": {
     "m": "face",
     "d": "l",
+    "s": 3
+   },
+   "70,9": {
+    "m": "face",
+    "d": "d",
+    "s": 3
+   },
+   "52,16": {
+    "m": "face",
+    "d": "u",
     "s": 3
    }
   },
@@ -2555491,9 +2555491,9 @@
    "ccccccccccccccccccccccccccccccccccccccccc..........\"\"\"\"\"\"\"\"\"\".ccccccccc...c.....cccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc..............\"\".\"...ccccccccccc.......cccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc...............cccccccccccccc..........cccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccc.f............^Xcccccccccccccc.........cccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccc............ooooocccccccccccccc........cccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccc.............ooooccccccccccccccc.....cccccccccccccccc"
+   "ccccccccccccccccccccccccccccccccccccccccc.f............^scccccccccccccc.........cccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc............ssssscccccccccccccc........cccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc.............ssssccccccccccccccc.....cccccccccccccccc"
   ],
   "exits": {
    "e": "ALOLA_ROUTE_11",
@@ -2555632,18 +2555632,12 @@
    "Rising Star Matthew",
    "Scientist Jayson",
    "Surfer Robert",
-   "Collector Andrew",
-   "Swimmer Sara"
+   "Collector Andrew"
   ],
   "moves": {
    "80,70": {
     "m": "face",
     "d": "l",
-    "s": 3
-   },
-   "56,103": {
-    "m": "face",
-    "d": "d",
     "s": 3
    },
    "30,18": {
@@ -2564309,9 +2564303,9 @@
    ".ccccccccccc\"\"\"\"\"\"\"cssssssssssssccscccssssssssssccccccccccccccccc",
    "cccccccccccc\"\"\"\"\"cccccssssssssssssssssssssssssscccccccccccccccccc",
    "ccccccccccc.\"\"\"\"ccccccssssssssssssssssssssssssccccccccccccccccccc",
-   "cccccccccc....\"ccccccsssssssssssssssssssssssccccccccccccccccccccc",
-   "ccccccccc....cccccccccssssssssssssssssssssscccccccccccccccccccccc",
-   "cccccccccc..ccccccccccssssssssssssssssssssccccccccccccccccccccccc",
+   "cccccccccc....\"ccccccsssssssssssssssssssssssooccccccccccccccccccc",
+   "ccccccccc....cccccccccsssssssssssssssssssssNooccccccccccccccccccc",
+   "cccccccccc..ccccccccccssssssssssssssssssssooooccccccccccccccccccc",
    "ccccccccccc.ccccccccccssssssssssssssssssccccccccccccccccccccccccc",
    "cccccccccccccccccccccssssssssssNccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccssssssssssccccccccccccccccccccccccccccccccccc",
@@ -2564405,6 +2564399,54 @@
      6
     ]
    },
+   [
+    {
+     "text": "Swimmer Sara",
+     "action": "EVENT",
+     "_look": "sheet:b2_c41.png",
+     "condition": [
+      "not:sm_tr_sara"
+     ],
+     "event": {
+      "flag": "sm_tr_sara",
+      "lines": [
+       "Sara: Hey! You're a Trainer too? Let's battle!"
+      ],
+      "battle": {
+       "name": "Swimmer Sara",
+       "class": "SWIMMER",
+       "sprite": "sm_swimmerf_gen7.png",
+       "team": [
+        121
+       ],
+       "levels": [
+        32
+       ],
+       "rewards": {
+        "balls": 1
+       },
+       "dialogue": {
+        "player_won": [
+         "Sara: You made a bigger splash than me!"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Swimmer Sara",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Sara: My Starmie swims faster than I do!"
+      ]
+     },
+     "_look": "sheet:b2_c41.png",
+     "condition": [
+      "sm_tr_sara"
+     ]
+    }
+   ],
    [
     {
      "text": "Surf Spot",
@@ -2568833,7 +2568875,7 @@
    },
    "29,16": {
     "m": "face",
-    "d": "d",
+    "d": "l",
     "s": 3
    },
    "9,20": {
@@ -2568843,17 +2568885,17 @@
    },
    "4,13": {
     "m": "face",
-    "d": "d",
+    "d": "r",
     "s": 2
    },
    "4,18": {
     "m": "face",
-    "d": "u",
+    "d": "d",
     "s": 2
    },
    "8,6": {
     "m": "face",
-    "d": "r",
+    "d": "l",
     "s": 2
    },
    "24,30": {
@@ -2571524,9 +2571566,9 @@
      "cccccccccccc.ccccccccccccc...ccccccccccccccccccccccccccccccc",
      "ccccccccccc...ccccccccccccc...cccccccccccccccccccccccccccccc",
      "ccccccccc...N..cccccccccccc...cccccccccccccccccccccccccccccc",
-     "cccccccc.......cccccccccccc...cccccccccccccccccccccccccccccc",
+     "cccccccc......Ncccccccccccc...cccccccccccccccccccccccccccccc",
      "cccccccc..cccccccccc.ccccc.......ccccccccccccccccccccccccccc",
-     "ccccccccc..N.........................ccccccccccccccccccccccc",
+     "ccccccccc............................ccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccc...........cccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccc......cccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccc.....ccccccccccccccccc",
@@ -2582269,9 +2582311,9 @@
      "cccccccccc..v.....ccccccc...........cc..X.cccccccccccccccccc",
      "ccccccccc....cccccccccccccccccc...cccc....cccccccccccccccccc",
      "cccccccccc..ccccccccccccccccccc..0ccc.c....cccc...cccccccccc",
-     "ccccccccccccccccccccccccccccccc...cX.......cccccN.cccccccccc",
+     "ccccccccccccccccccccccccccccccc...c........cccccN.cccccccccc",
      "ccccccccccccccccccccccccccccccc.0......c....cccc...ccccccccc",
-     "ccccccccccccccccccccccccccccccc......ccc....cccc.b.ccccccccc",
+     "ccccccccccccccccccccccccccccccc....X.ccc....cccc.b.ccccccccc",
      "cccccccccccccccccccccccccccccccc....cccc...........ccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccc.....0....ccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccc.........cccccccccc",
@@ -2582423,9 +2582465,9 @@
       "d": "l",
       "s": 3
      },
-     "35,28": {
+     "35,30": {
       "m": "face",
-      "d": "r",
+      "d": "l",
       "s": 3
      }
     },
@@ -2583672,8 +2583714,8 @@
    "ccccccccccccc\"\"\"\"\".......\"\"\"\"\"cccc.......\"\"\"\"ccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc\"\"\"..\"\"\"\"\"\"\"\"\"\"ccccccccccc.\"\"\"\"ccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc\"\"\".\"\".\"\"\"\"\"\"\"cccccccccccccccc\"ccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccc\"\"..\"\"\"\"\"\"\"\"ccccccccccccccccccc.\"\"\"\"..ccccccc...ccccccccccc...X.ccccc",
-   "cccccccccccccccc\"\"\"\"\"\"\"\"ccccccccccccccccccccccc.......cccccc.f.cccccccccc.....cccccc",
+   "ccccccccccccccc\"\"..\"\"\"\"\"\"\"\"ccccccccccccccccccc.\"\"\"\"..ccccccc...ccccccccccc.....ccccc",
+   "cccccccccccccccc\"\"\"\"\"\"\"\"ccccccccccccccccccccccc.....X.cccccc.f.cccccccccc.....cccccc",
    "ccccccccccccccccc\"\"\"\"\"cccccccccccccccccccccccccc........ccc.....cccccccc......cccccc",
    "ccccccccccccccccc\"\"\"\"ccccccccccccccccccccccccccccc..............cccccccc.....ccccccc",
    "ccccccccccccccccc...cccccccccccccccccccccccccccccccc...........cccccccc.....cccccccc",
@@ -2583780,7 +2583822,7 @@
     "d": "d",
     "s": 3
    },
-   "77,44": {
+   "52,45": {
     "m": "face",
     "d": "d",
     "s": 3
@@ -2584253,9 +2584295,9 @@
    "cccccccccccccccccccccccccccccccccc..ccccccccc......ccccccccccc",
    "ccccccccccccccccccccccccccccccccc.c.cccccccccc.....ccccccccccc",
    "ccccccccccccccccccccccccccccccccc..ccccccccccc.b...ccccccccccc",
-   "ccccccccccccccccccccccccccccccccc...cccccccccc..X..ccccccccccc",
+   "ccccccccccccccccccccccccccccccccc...cccccccccc.....ccccccccccc",
    "cccccccccccccccccccccccccccccccccc..ccccccccc......ccccccccccc",
-   "cccccccccccccccccccccccccccccccccc....cc........cc.ccccccccccc",
+   "cccccccccccccccccccccccccccccccccc....cc...X....cc.ccccccccccc",
    "ccccccccccccccccccccccccccccccccccc.....cc.....ccc.ccccccccccc",
    "ccccccccccccccccccccccccccccccccccc......c....cccc..cccccccccc",
    "ccccccccccccccccccccccccccccccccccc.....cc...cccccc.cccccccccc",
@@ -2584382,14 +2584424,9 @@
     "d": "d",
     "s": 3
    },
-   "48,32": {
-    "m": "face",
-    "d": "d",
-    "s": 3
-   },
    "46,40": {
     "m": "face",
-    "d": "d",
+    "d": "l",
     "s": 3
    },
    "55,46": {
@@ -2584400,6 +2584437,11 @@
    "55,53": {
     "m": "face",
     "d": "d",
+    "s": 3
+   },
+   "43,34": {
+    "m": "face",
+    "d": "r",
     "s": 3
    }
   },
@@ -2584632,7 +2584674,7 @@
    },
    "69,46": {
     "m": "face",
-    "d": "d",
+    "d": "l",
     "s": 3
    }
   },
@@ -2588811,9 +2588853,9 @@
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccc.....1......cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
+     "cccc............cccccccccccccccccccccccc",
      "cccc........N...cccccccccccccccccccccccc",
-     "cccc............cccccccccccccccccccccccc",
-     "cccc............cccccccccccccccccccccccc",
      "cccc1...........cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
      "cccc............cccccccccccccccccccccccc",
@@ -2589526,7 +2589568,7 @@
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccc.....1...ccccccccccccccccccccccccccc",
-     "cccc......N..ccccccccccccccccccccccccccc",
+     "cccc..N......ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc666666566ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
@@ -2589760,7 +2589802,7 @@
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccc.....1.N.ccccccccccccccccccccccccccc",
-     "cccc......N..ccccccccccccccccccccccccccc",
+     "cccc..N......ccccccccccccccccccccccccccc",
      "cccc656666665ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",
      "cccc.........ccccccccccccccccccccccccccc",

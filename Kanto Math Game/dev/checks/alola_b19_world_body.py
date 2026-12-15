@@ -195,8 +195,8 @@ for _k in ("ALOLA_ROUTE_7", "ALOLA_ROUTE_8", "HANO_BEACH", "KALAE_BAY"):
 _hb = TM["HANO_BEACH"]
 _xs = [(x, y) for y, r in enumerate(_hb["art"]) for x, c in enumerate(r) if c == "X"]
 check(len(_xs) == 6 and all(sum(_hb["art"][y + b][x + a] == "o" for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))
-                                if 0 <= y + b < len(_hb["art"]) and 0 <= x + a < len(_hb["art"][0])) >= 2 for x, y in _xs),
-      f"Hano Beach's six trainers out on the water ({_xs})")
+                                if 0 <= y + b < len(_hb["art"]) and 0 <= x + a < len(_hb["art"][0])) >= 2 for (x, y), n in zip(_xs, _hb["trainer_spots"]) if n.startswith("Swimmer ")),
+      f"Hano Beach's six trainers, the five Swimmers out on the water ({_xs})")
 check(all(c[0] > 4 for c in _xs) and all(r[:5].count("o") == 0 for r in _hb["art"]), "the resort's side of the seam still shut")
 _r7 = [c for c in opts(TM["ALOLA_ROUTE_7"]) if str(c.get("text", "")).startswith("Swimmer") and (c.get("event") or {}).get("battle")]
 check(len(_r7) == 4, f"Route 7's four swimmers ({[c['text'] for c in _r7]})")
