@@ -1,6 +1,6 @@
 # A story night over outdoor maps (12-10, region-paldea: the Mochi Mayhem epilogue's one night in Kitakami): src/world/
 # night_tint.py + assets/data/night_tint.json. While a rule's flag is set its outdoor maps draw at night - live 3D through
-# cam["night"] (lamps and window panes kept lit), flat through a multiply overlay; flag clear, rooms, other maps unchanged.
+# cam["night"] (lamps kept lit; 12-14 window panes darken too), flat through a multiply overlay; flag clear, rooms, other maps unchanged.
 #   bash dev/checks/run.sh night_tint
 import json
 from src.states.overworld import CityState
