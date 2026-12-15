@@ -1,7 +1,7 @@
 """The Digging Duo in Bridge Field (Sword / Shield; Jordan 12-07: "Build the Digging Duo" - the Region Checklist's "every
 species in one playthrough": Sword's fossil man gives two Birds, so its second Drake comes from here, as in the games).
 
-The two brothers dig up a handful of items for a fee: the games ask 500 Watts, and Watts aren't built, so it's money.
+The two brothers dig up a handful of items for 500 Watts a dig (G11 12-15: src/world/galar_watts.py; it was money).
     Skill brother    - one dig is a gamble: often one or two items, now and then a big haul.
     Stamina brother  - steady: two or three items every time.
 The haul is drawn from DIG (the games' own kinds: the four fossils, the evolution stones, the weather rocks and the
@@ -11,7 +11,7 @@ Map event: {"world": "galar_dig", "brother": "skill" | "stamina", "lines": [...]
 """
 import random
 
-PRICE = 1000
+PRICE = 500   # (W)
 DIG = {   # (item: weight - the fossils most often)
     "FOSSILIZED_BIRD": 10, "FOSSILIZED_FISH": 10, "FOSSILIZED_DRAKE": 10, "FOSSILIZED_DINO": 10,
     "FIRE_STONE": 3, "WATER_STONE": 3, "THUNDER_STONE": 3, "LEAF_STONE": 3, "MOON_STONE": 3, "SUN_STONE": 3,
@@ -44,12 +44,12 @@ def event(state, ev, lines, show):
         if not v:
             show([f"{who}: No dig today? Right you are."])
             return
-        if getattr(story, "money", 0) < PRICE:
-            show([f"{who}: That's ${PRICE} a dig, mate. Come back when you've got it."])
+        from src.world import galar_watts
+        if not galar_watts.spend(story, PRICE):
+            show([f"{who}: That's {PRICE} W a dig, mate. Come back when you've got the Watts."])
             return
-        story.money -= PRICE
         got = haul(brother)
-        out = [f"{getattr(game, 'player_name', 'You')} paid ${PRICE}.", f"{who}: Here goes... *dig dig dig*"]
+        out = [f"{getattr(game, 'player_name', 'You')} paid {PRICE} W.", f"{who}: Here goes... *dig dig dig*"]
         for item in sorted(set(got), key=got.index):
             story.inventory[item] = story.inventory.get(item, 0) + got.count(item)
             n = got.count(item)
@@ -58,5 +58,5 @@ def event(state, ev, lines, show):
         show(out)
 
     _say_then(state, list(lines or []), lambda: game.change_state(
-        PickListState(game, state, f"DIG FOR ${PRICE}?", [("DIG", True)], picked)))
+        PickListState(game, state, f"DIG FOR {PRICE} W?", [("DIG", True)], picked)))
     return True

@@ -414,9 +414,18 @@ Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule
       Battle Cafes in Shield's cafe rooms (Motostoke "restaurant", Hammerlocke "store" - its misplaced shop went, Wyndon
       "cafe"): Cafe Masters Dwight / Bernard / Richard, Bulbapedia's teams, once a day, a random prize from the list
       (Sweets, treats, Exp. Candies by cafe). Sachet, Whipped Dream, Pewter Crunchies given descriptions. Check: galar_g8.
-- [ ] G9. Gym uniforms on the player's sheet (Sprites lane makes them first) + a League Card editor (background, pose,
+- [x] G9. Gym uniforms on the player's sheet (Sprites lane makes them first) + a League Card editor (background, pose,
       text) beside today's rare-card collection. Also the Ballonlea man who gives TM Acrobatics to a Fire-uniform wearer (from G1).
       12-15: WAITS on Sprites - no uniform sheets exist yet (the card's pose needs them too); skipped to G10.
+      DONE 12-15 (src/world/galar_card.py, builder town_maps/galar_card.py, art dev/builders/galar_lcard.py from
+      galar_rom_tools/swlcard.py, check galar_g9): each Leader's type uniform once beaten + the Champion's (Bulbapedia:
+      Leaders' rewards), changed at the five boutiques' fitting rooms, walked on Sprites' ea0d5f7d6 sheets (male/female
+      looks; other looks keep their clothes on the map); Ballonlea's artist gives TM014 Acrobatics in Fire colours
+      (canon: the Fire Tracksuit Jacket); the Rotomi's Card Maker with Shield's own trlicence art - 82 backgrounds
+      (56 + the Isle's 22 + 4 Crown Tundra ones not on Bulbapedia), 26 effects, 28 frames, 9 coatings (foils' prices;
+      same coating free), poses = walking-sheet frames + battle portrait, size / place, uniform number; unlocks by
+      Bulbapedia (other games' saves, curry, salon, Battle Tower ranks: once Champion); "See your League Card" lists
+      the rare cards held. Left out: the Stadium shops' other 8 type uniforms ($18,000; no sheets), 3D poses/expressions.
 - [x] G10. Poke Jobs, offline (12-15, src/world/galar_jobs.py): a Rotomi at every Center's ATM spot (14 Centers; a Rotom
       as its stand-in look); Bulbapedia's 157 jobs (assets/data/galar_jobs.txt) with their badge / great-job unlocks and
       tiers I-VI leaving the board at Bulbapedia's badge counts; a daily board of up to 8 + the six seminars; send up to the
@@ -427,6 +436,15 @@ Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule
       Check: galar_g10.
 - [ ] G11. Watts (may take two): a Watts wallet, dens and Wishing Pieces pay Watts, the Watt Traders' daily stock (TRs,
       items), the Digging Duo for Watts (src/world/galar_dig.py), the Rotom Bike upgrades. Before G13's Cram-o-matic.
+      Batch 1 DONE 12-15 (src/world/galar_watts.py, builder town_maps/galar_watts.py, check galar_g11): the wallet (flag
+      gl_watts); a Galar Max Raid den pays 300 W (2,000 after Eternatus) the day's first time per map (ours: dens are the
+      map's MAX RAID, not single dens); a Wishing Piece from the Bag in a den area: its Watts again + a 4-5 star raid; nine
+      Watt Traders (7 Wild Area beside the breeders, Fields of Honor, Snowslide Slope) with Bulbapedia's daily TR / ball
+      rule (TRs = our TMs; the 6 TR moves without a TM left out), the Isle's fixed stock, the Tundra's ten TRs + daily
+      highlight (its pattern ours); the Digging Duo at 500 W. Icons copied from Everlasting X: Wishing Piece, six Sweets,
+      Pewter Crunchies. Sprites wanted: Bread, Sausages, Packaged Curry, Moomoo Cheese (no art in our sources).
+      Batch 2 left: the Rotom Bike upgrades (1,000 / 3,000 / 5,000 W - our bike has no turbo yet), Brilliant Pokemon's
+      Watts, maybe the Rotom Rally.
 - [ ] G12. Dynamax in full (may take two): Dynamax Level 0-10 + Dynamax Candy, Max Soup's G-Max Factor (Isle), the
       Dynamax Crystals' raids, Isle / Tundra trainers who Dynamax (now narrated).
 - [ ] G13. Isle of Armor extras (two batches): the Cram-o-matic (Watts; its Bottle Cap recipes kept, Jordan 12-14), Restricted Sparring (the Dojo's single-type
