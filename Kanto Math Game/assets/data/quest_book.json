@@ -208,7 +208,8 @@
       {"mission": "orange_m14b", "title": "Four Badges", "say": "All four Orange Crew badges. The Orange League waits on Pummelo Island, far to the south-west."},
       {"mission": "orange_m15a", "steps": [0], "title": "One More Rival", "say": "Pummelo Island at last. But someone has been waiting on the path, and they're not here to cheer you on."},
       {"mission": "orange_m15a", "steps": [1], "title": "The Palace of Victory", "say": "At the top of the island stands the Palace of Victory. The Champion of the Orange League is inside."},
-      {"mission": "orange_m15a", "steps": [2], "title": "Drake of Pummelo Stadium", "say": "Six Pokemon. No time limit. The Champion has never lost a full battle in his stadium."}
+      {"mission": "orange_m15a", "steps": [2], "title": "The Orange League Cup", "say": "Before anyone faces Drake, they win the Orange League. Three battles in a row at Pummelo Stadium, and one loss ends the run."},
+      {"mission": "orange_m15a", "steps": [3], "title": "Drake of Pummelo Stadium", "say": "Six Pokemon. No time limit. The Champion has never lost a full battle in his stadium."}
     ]},
     {"title": "The Legend of Shamouti", "chapters": [
       {"mission": "orange_m16a", "title": "The Legend Festival", "say": "Shamouti Island is having a festival, and everyone's talking about an old legend. Something about a Chosen One."},
