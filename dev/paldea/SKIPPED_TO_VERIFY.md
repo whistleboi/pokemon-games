@@ -1166,7 +1166,7 @@ Every line above was sorted against main 0b53e902d; the sorted list and Jordan's
   - Director Cyrano now waits for ten trades, as in Scarlet, not ten coaches.
 - Wild Tera Pokemon: the 110 spots of Scarlet's file and the 12 Stellar crystals, back every midnight (Scarlet: half the days). The jewel breaks at 20% of its HP and no Ball can be thrown before. Scarlet also shows them glowing and puts a crystal on their head: ours show the file's Tera Type icon over the head.
 - Tera Raids: one black 6-star crystal a day in each land (Paldea, Kitakami, the Terarium) after ten 4- or 5-star wins past the Ace Tournament; Jacq's phone call in our words. 7-star raids came over the internet in Scarlet: ours stay the weekly crystal.
-- The mainland by version: who is whose and the weights are the file's; the places are the file's twins' and Bulbapedia's pages. Times of day (Drifloon and Misdreavus at night only) aren't used, as for the rest of our pools. One outbreak a day is of the other version's own land Pokemon; its sea ones (Skrelp, Clauncher) come in raids.
+- The mainland by version: who is whose and the weights are the file's; the places are the file's twins' and Bulbapedia's pages. Drifloon and Misdreavus come out at night only, as in Scarlet (paldea_night_only.py); by day they're met in 2-star Tera Raids and outbreaks. No other Pokemon's time of day is used. One outbreak a day is of the other version's own land Pokemon; its sea ones (Skrelp, Clauncher) come in raids.
 
 ### Found taking the sign-off pictures (12-15)
 - Fixed: Mesagoza West's and East's streets and the Academy's east ground weren't drawn (white where you walk). svblockout.placed_in picks models by where they're placed, and the city's street, steps and terraces are whole-city models placed in its middle. kanto_handoff big_models.placed adds the models that reach into a map; paldea_import uses it for Mesagoza only.
@@ -1174,6 +1174,17 @@ Every line above was sorted against main 0b53e902d; the sorted list and Jordan's
 - Fixed: a solid model in the way ("prop:") wasn't drawn on routes, only in towns: the Loyal Three Monument and Alola Route 15's sea rocks.
 - Fixed before it went out: a Pokemon standing on water made its whole map work out its heights again (Casseroya: minutes). A map's "wet" list keeps the tile water.
 - To look at: no falling water seen at Cascarrafa from the channel (77,69); white gaps where the sea meets South Province (Area Six); the Dreaded Den's black surroundings and flat ground; Area Zero's hard white cloud edge. Jordan has the pictures (PALDEA_LOOKS_12-15.md in the hub's notes).
+### The looks tip (12-15): what is ours, to check
+- The sea: Scarlet's own water pictures, moving; how deep it looks goes by the distance to the shore, not the file's depth. The mainland's rivers still draw as before (only Cascarrafa's canals have the new water).
+- Cascarrafa's canals: you wade through them (0.45 tiles deep at most) instead of swimming: real water tiles would cut the town in five.
+- Area Zero: the hard cloud sheet is now 24 see-through haze layers filling the bowl (our number), and Scarlet's far crater walls stand behind it. Faint bands can still be seen at (183,294) in the lower field.
+- The haze under the horizon in Paldea's sky picture is ours (it was plain white).
+- Area Zero's walked tiles with no drawn ground under them are shut (297 upper, 105 lower, 97 depths); ones that are the only way through stay.
+- The Dreaded Den: only its real floor is walked now (14 tiles; the rest was the rim outside it). Scarlet closes it with a black cap: ours wears the den's own rock, and a ring of the same rock stands 16 tiles out.
+- The Navi base's second way in (a bare cliff to Glaseado Mountain) is gone: the file has one gate, onto Tagtree.
+- The edge cliffs: big_models' list is drawn (edge_models.py, parts 700-799) on every outdoor map; water sheets, plants, Pokemon Center machines and people's models on that list are still left out.
+- Plants' cut-out leaves: put back by comparing each picture with the game's; one savanna tree at (151,150) shows leaves and no trunk.
+
 ## Gap G14 (12-15, paldea-2): Perrin's photo survey, three Titan dens, Director Clavell's talks
 - Salandit: Scarlet puts three families in caves under the Timeless Woods, which our map has no floor for. One stands on the ground right above its cave; the other two (npc_kuma_fieldwork_poke_002a, 002c) are left out.
 - The shy Pokemon run at 3 tiles (6 m), a clear photo needs 8-13 tiles by the Pokemon's size, and Duskull show 5 seconds in 8: our numbers, Scarlet's are in its scripts.

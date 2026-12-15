@@ -432,6 +432,27 @@ flags["pd_bb_cyrano"] = True
 check(now_("Director Cyrano")["event"].get("who") == "cyrano", "and his trade after that one battle")
 pc.today = _day
 
+print("12) the looks: night-only Pokemon, the Dreaded Den's own floor, the Navi base's one gate, the moving sea")
+from src.world import game_clock as _gc
+for area in ("PALDEA_AREA_ONE_ROAD", "PALDEA_AREA_FOUR", "PALDEA_GLASEADO"):
+    _a = sp_[area]
+    for hour in (12, 22):
+        _n = (_gc.wild_pool_keys(_a, hour) or [None])[0] or _a["wild_pool_percentages"]
+        for side, sp in (("SCARLET", "425"), ("VIOLET", "200")):
+            got = g.loader.area_data[_a["version_pools"][side].get(_n, _n)]
+            check((sp in got) == (hour == 22) and len(got) > 15, f"{area} {side} at {hour}:00: {sp} {'out' if hour == 22 else 'away'}")
+_raid = __import__("json").load(open("assets/data/paldea_systems.json", encoding="utf-8"))["raids"]["2"]
+check({425, 200} <= {r["id"] for r in _raid}, "by day both are still met in 2-star Tera Raids")
+_tm = g.loader.area_data.get("TOWN_MAPS") or __import__("json").load(open("assets/data/town_maps.json", encoding="utf-8"))
+_dd = _tm["DREADED_DEN"]
+_wh = __import__("numpy").load("assets/3d/paldea/P_DREADED_DEN.npz")["pre_wh"]
+_fl = [(x, y) for y, r in enumerate(_dd["art"]) for x, c in enumerate(r) if c != "c"]
+check(12 <= len(_fl) <= 30 and all(166 < _wh[y, x] < 169 for x, y in _fl) and "ONI_MOUNTAIN" in _dd["exits"].values(), f"the Dreaded Den: {len(_fl)} tiles, all its own floor, the way out there")
+check(not any("PALDEA_GLASEADO" in str(v) for v in _tm["PALDEA_NAVI_BASE"]["exits"].values()) and "PALDEA_TAGTREE" in _tm["PALDEA_NAVI_BASE"]["exits"].values()
+      and "PALDEA_NAVI_BASE" not in _tm["PALDEA_GLASEADO"]["exits"].values(), "the Navi base: in by Tagtree only")
+import os as _os
+check(sum(f.endswith(".npz") for f in _os.listdir("assets/3d/paldea/water")) > 20 and all(_os.path.exists(f"assets/3d/paldea/water/P_AREA_ZERO_{k}.mist.npz") for k in ("UPPER", "LOWER")), "the moving sea's and Area Zero's haze files are there")
+
 print(f"##### {len(fails)} failures")
 for f in fails:
     print("   FAILED:", f)
