@@ -40150,6 +40150,24 @@
     },
     "FALLARBOR_TOWN:Meteorite": {
       "item": "METEORITE"
+    },
+    "TRAINER_TOWER:Mr. Hyper": {
+      "sheet": "fr_54.png"
+    },
+    "JOHTO_BATTLE_FRONTIER:Hyper Trainer": {
+      "sheet": "hg_gsfighter.png"
+    },
+    "SINNOH_BATTLE_FRONTIER:Veteran": {
+      "sheet": "pt_man3.png"
+    },
+    "PWT:Hyper Trainer": {
+      "sheet": "b2_c32.png"
+    },
+    "PUMMELO_ISLAND:Hyper Trainer": {
+      "sheet": "oi_42.png"
+    },
+    "PYRITE_TOWN:Hyper Trainer": {
+      "sheet": "orre_trainer_ace_trainer.png"
     }
   },
   "townsperson": "NPC 17.png",

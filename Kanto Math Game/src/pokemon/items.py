@@ -634,9 +634,9 @@ MORE_ITEMS = {**{k: {"price": 20000, "text": (f"Its scent gives a Pokemon a {n.t
                                                f"{_STAT_LABEL[s[0]]}, less {_STAT_LABEL[s[1]]}." if s else
                                                "Its scent makes a Pokemon's stats grow evenly: none raised or lowered.")}
                  for k, n in MINTS.items() for s in [NATURE_STATS[n]]},
-              "BOTTLE_CAP": {"price": 20000, "text": "A shiny cap. It raises a Pokemon's weakest gene (IV) all the way."},
+              "BOTTLE_CAP": {"price": 20000, "text": "A shiny cap. Trade it to a Hyper Training master to train one stat of a top-level Pokemon all the way."},
               # (12-10 Paldea final pass: the Ace Tournament's prize and a Terarium ball; also the Battle Tree's 50-win prize (Alola) - every gene to the top)
-              "GOLD_BOTTLE_CAP": {"price": 60000, "text": "A dazzling gold cap. It raises all of a Pokemon's genes (IVs) all the way."},
+              "GOLD_BOTTLE_CAP": {"price": 60000, "text": "A dazzling gold cap. Trade it to a Hyper Training master to train every stat of a top-level Pokemon all the way."},
               "SWEET_APPLE": {"price": 2200, "text": "A very sweet apple. Give it to Applin and it evolves into Appletun."},
               "TART_APPLE": {"price": 2200, "text": "A very sour apple. Give it to Applin and it evolves into Flapple."},
               # (12-10, Kitakami / Blueberry: Mossfell Confluence's stall sells the apple at $500; the School Store
@@ -653,8 +653,11 @@ def nature_mult(pokemon, stat):
     return natures.mult(pokemon, stat)
 
 
+CAPS = ("BOTTLE_CAP", "GOLD_BOTTLE_CAP")   # (kept as items; Hyper Training only - not used from the Bag)
+
+
 def use_more(game, pokemon, item):
-    """(worked, line): a Mint or a Bottle Cap on a Pokemon (the Ability Capsule: use_ability_item)."""
+    """(worked, line): a Mint on a Pokemon (a Bottle Cap: Hyper Training only) (the Ability Capsule: use_ability_item)."""
     who = getattr(pokemon, "display_name", "It")
     if item in MINTS:   # (its nature stays; its stats grow as the Mint's nature's - no effect if they already do)
         from src.pokemon import natures
@@ -664,25 +667,8 @@ def use_more(game, pokemon, item):
         pokemon.mint = nature
         return True, (f"{who} took in the scent. Its stats will grow as a {nature.title()} nature's!" if natures.stats_of(nature)
                       else f"{who} took in the scent. Its stats will grow evenly!")
-    if item == "GOLD_BOTTLE_CAP":   # (every IV at once: the Battle Tree's 50-win prize in Ultra Sun / Ultra Moon)
-        ivs = pokemon.__dict__.get("ivs") or {k: 15 for k in ("HP", "ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED")}
-        if all(v >= 31 for v in ivs.values()):
-            return False, "It won't have any effect."
-        before = pokemon.get_max_hp()
-        pokemon.ivs = {k: 31 for k in ivs}
-        pokemon.current_hp = min(pokemon.get_max_hp(), pokemon.current_hp + pokemon.get_max_hp() - before)
-        return True, f"{who}'s genes all grew as strong as they can be!"
-    if item == "BOTTLE_CAP":
-        ivs = pokemon.__dict__.get("ivs") or {k: 15 for k in ("HP", "ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED")}
-        low = min(ivs, key=lambda k: ivs[k])
-        if ivs[low] >= 31:
-            return False, "It won't have any effect."
-        before = pokemon.get_max_hp()
-        ivs[low] = 31
-        pokemon.ivs = ivs
-        if low == "HP":
-            pokemon.current_hp = min(pokemon.get_max_hp(), pokemon.current_hp + pokemon.get_max_hp() - before)
-        return True, f"{who}'s {_STAT_LABEL[low]} grew as strong as it can be!"
+    if item in CAPS:   # (12-14: a Bottle Cap works only traded to a Hyper Training master - src/world/hyper_training.py)
+        return False, "It can't be used from the Bag. Trade it to a Hyper Training master!"
     return False, "It won't have any effect."
 
 

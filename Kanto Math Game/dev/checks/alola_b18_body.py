@@ -304,8 +304,9 @@ check(story.story_flags["eggs_hatched"] == 22, "an Egg ready to hatch counts")
 
 _cap = mk(25)
 _cap.ivs = {k: 3 for k in ("HP", "ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED")}
-check(_it20.use_more(g, _cap, "GOLD_BOTTLE_CAP")[0] and set(_cap.ivs.values()) == {31}
-      and not _it20.use_more(g, _cap, "GOLD_BOTTLE_CAP")[0], "the Gold Bottle Cap: every IV to the top")
+from src.world import hyper_training as _ht20   # (12-14: caps work only at Hyper Training, never from the Bag)
+check(not _it20.use_more(g, _cap, "GOLD_BOTTLE_CAP")[0] and _ht20.train(story, _cap, "ALL") and set(_cap.ivs.values()) == {31},
+      "the Gold Bottle Cap: every IV to the top (at Hyper Training, not from the Bag)")
 
 _lab20 = _tm18c["HAUOLI_OUTSKIRTS"]["rooms"]["lab"]
 _lil = [c for o in _lab20["people"] for c in (o if isinstance(o, list) else [o]) if c.get("text") == "Lillie"]
