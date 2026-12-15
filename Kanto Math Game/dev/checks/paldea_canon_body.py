@@ -268,4 +268,39 @@ check(len(_kb) == 7 and {d for d, *_x in _ml.MENUS["kebab"]} == {"Pinchitos", "G
 story.inventory.clear()
 story.inventory.update(_inv3)
 
+print("G4 (12-14): Perrin's Terarium tip and the post-game rematches (Bulbapedia's Perrin, BB Elite Four, Carmine, Kieran and"
+      " Team Star bosses' pages)")
+_ev4 = [(k, c) for k, m in T.items() if k.startswith(("PALDEA", "TERARIUM")) for c in _opts3(m)]
+_pr = [c for k, c in _ev4 if c.get("text") == "Perrin" and k == "TERARIUM_CENTRAL_PLAZA"]
+_tip = [c for c in _pr if (c.get("event") or {}).get("flag") == "pd_bb_perrin"]
+_ball = [c for c in _pr if (c.get("event") or {}).get("flag") == "pd_bb_perrin_done"]
+check(len(_tip) == 2 and all("world:paldea_dex:blueberry:200" in c["condition"] for c in _tip)
+      and all((c["event"].get("gift_item") or {}).get("SPORT_BALL") == 1 for c in _ball) and len(_ball) == 2,
+      f"Perrin in the Terarium: her tip at 200 in the Blueberry Pokedex, a Sport Ball for the two ({len(_pr)} options)")
+_leg4 = {((c.get("event") or {}).get("legend") or {}).get("id"): c["condition"] for k, c in _ev4
+         if k == "PALDEA_AREA_ZERO_DEPTHS" and (c.get("event") or {}).get("legend")}
+check(all("pd_bb_perrin" in _leg4.get(i, []) and "bb_league_champion" not in _leg4.get(i, []) for i in (1020, 1021, 1022, 1023)),
+      "...and the four Indigo Disk Paradox Pokemon by the Zero Lab wait for her photos")
+from src.world import paldea_dex as _pdx4
+_d4 = dict(g.data.data.get("pokedex") or {})
+_bd = _pdx4.blueberry_dex(story)
+g.data.data["pokedex"] = {str(i): {"id": i} for i in _bd[:199]}
+_c199 = _pdx4.condition(story, "blueberry:200")
+g.data.data["pokedex"] = {str(i): {"id": i} for i in _bd[:200]}
+check(not _c199 and _pdx4.condition(story, "blueberry:200"), "...199 isn't enough, 200 is")
+g.data.data["pokedex"] = _d4
+_re = {c["text"]: c for k, c in _ev4 if (c.get("event") or {}).get("flag", "").startswith(("pd_bb_re_", "pd_star_re_"))}
+_want = {"Lacey": "pd_ud_done", "Drayton": "pd_ud_done", "Crispin": "pd_ud_done", "Amarys": "pd_ud_done",
+         "Carmine": "pd_mochi_done", "Kieran": "pd_mochi_done", "Giacomo": "pd_penny", "Mela": "pd_penny",
+         "Atticus": "pd_penny", "Ortega": "pd_penny", "Eri": "pd_penny"}
+check(set(_re) == set(_want) and all(_want[n] in _re[n]["condition"] and _re[n]["event"].get("daily") for n in _want),
+      f"once-a-day rematches: the BB Elite Four, Carmine and Kieran in the Club Room, Team Star's bosses at their bases ({sorted(_re)})")
+_kb4 = _re.get("Kieran", {}).get("event", {}).get("battle", {})
+_cb4 = _re.get("Carmine", {}).get("event", {}).get("battle", {})
+_gb4 = _re.get("Giacomo", {}).get("event", {}).get("battle", {})
+check(_kb4.get("levels") == [85, 85, 86, 86, 86, 87] and _kb4.get("team", [None])[-1] == 1019
+      and _cb4.get("team") == [262, 733, 877, 38, 560, 1013] and max(_cb4.get("levels") or [0]) == 83
+      and _gb4.get("team") == [332, 430, 943, 553, 983] and _gb4.get("levels") == [65, 65, 65, 65, 66],
+      "...with the pages' Club Room and base teams (Kieran's Hydrapple Lv 87, Carmine's Sinistcha 83, Giacomo's Kingambit 66)")
+
 print(f"\n##### {len(fails)} failures")
