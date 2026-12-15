@@ -2533794,6 +2533794,7 @@
       "call": [
        "Lillie: This is a Pokemon Center. The nurse at the counter will heal your Pokemon for free, any time.",
        "Lillie: The PC on the counter keeps the Pokemon you catch, and the Poke Mart sells Potions and Poke Balls.",
+       "Lillie: Oh, and the Rotom Dex can take you to Festival Plaza now - it's in your MENU. Lots of people visit!",
        "Lillie: There's even a cafe! ...The Trainers' School is just up the road. Good luck!"
       ]
      }
@@ -3098398,5 +3098399,294 @@
    "Pyramid Trainer 7-3": 6,
    "Pyramid Trainer 7-1": 6
   }
+ },
+ "FESTIVAL_PLAZA": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc........cccccccccccccccc",
+   "ccccccccccccc..............ccccccccccccc",
+   "ccccccccccc....N...N....N....ccccccccccc",
+   "cccccccccc....................cccccccccc",
+   "ccccccccc........cccc.c........ccccccccc",
+   "cccccccc.......cccccccccc.......cccccccc",
+   "ccccccc...N...ccccccccccccc..N...ccccccc",
+   "cccccc..N...cccccccccccccccc...N..cccccc",
+   "cccccc.....cccccccccccccccccc.....cccccc",
+   "ccccc......cccccccccccccccccc......ccccc",
+   "ccccc.....cccccccccccccccccccc.....ccccc",
+   "ccccc....cccccccccccccccccccccc....ccccc",
+   "cccc.....cccccccccccccccccccccc.....cccc",
+   "cccc.....ccccccccccccccccccccccc....cccc",
+   "cccc.....ccccccccccccccccccccccc....cccc",
+   "cccc.NN..cccccccccccccccccccccccN...cccc",
+   "cccc.....ccccccccccccccccccccccc..N.cccc",
+   "cccc.....ccccccccccccccccccccccc....cccc",
+   "cccc....cccccccccccccccccccccccc....cccc",
+   "cccc.....cccccccccccccccccccccc.....cccc",
+   "ccccc....cccccccccccccccccccccc....ccccc",
+   "ccccc.....cccccccccccccccccccc.....ccccc",
+   "ccccc......cccccccc.Nccccccccc.....ccccc",
+   "cccccc.....cccccccc..cccccccc.....cccccc",
+   "cccccc..N...ccccccc..ccccccc...N..cccccc",
+   "ccccccc...N...ccccc..cccccc..N...ccccccc",
+   "cccccccc........ccc..ccc........cccccccc",
+   "ccccccccc.......ccc..ccc.......ccccccccc",
+   "cccccccccc....................cccccccccc",
+   "ccccccccccc....N........N....ccccccccccc",
+   "ccccccccccccc..............ccccccccccccc",
+   "cccccccccccccccc........cccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {},
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "sm_ground/FESTIVAL_PLAZA.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   {
+    "text": "Nalu",
+    "action": "EVENT",
+    "_look": "sheet:kx_swimmer_m.png",
+    "event": {
+     "world": "festival_plaza",
+     "guest": 5,
+     "name": "Nalu"
+    },
+    "condition": [
+     "al_plaza_met"
+    ]
+   },
+   {
+    "text": "Shopkeeper",
+    "action": "EVENT",
+    "_look": "sheet:kx_youngster.png",
+    "event": {
+     "world": "festival_plaza",
+     "shop": "bouncy"
+    }
+   },
+   {
+    "text": "Kai",
+    "action": "EVENT",
+    "_look": "sheet:kx_rising_star_m.png",
+    "event": {
+     "world": "festival_plaza",
+     "guest": 4,
+     "name": "Kai"
+    },
+    "condition": [
+     "al_plaza_met"
+    ]
+   },
+   {
+    "text": "Shopkeeper",
+    "action": "EVENT",
+    "_look": "sheet:kx_rising_star_f.png",
+    "event": {
+     "world": "festival_plaza",
+     "shop": "dye"
+    }
+   },
+   {
+    "text": "Shopkeeper",
+    "action": "EVENT",
+    "_look": "sheet:hg_middlewoman1.png",
+    "event": {
+     "world": "festival_plaza",
+     "shop": "food"
+    }
+   },
+   {
+    "text": "Iolana",
+    "action": "EVENT",
+    "_look": "sheet:hg_dancer.png",
+    "event": {
+     "world": "festival_plaza",
+     "guest": 6,
+     "name": "Iolana"
+    },
+    "condition": [
+     "al_plaza_met"
+    ]
+   },
+   {
+    "text": "Malia",
+    "action": "EVENT",
+    "_look": "sheet:kx_ace_f.png",
+    "event": {
+     "world": "festival_plaza",
+     "guest": 3,
+     "name": "Malia"
+    },
+    "condition": [
+     "al_plaza_met"
+    ]
+   },
+   {
+    "text": "Makoa",
+    "action": "EVENT",
+    "_look": "sheet:kx_blackbelt.png",
+    "event": {
+     "world": "festival_plaza",
+     "guest": 7,
+     "name": "Makoa"
+    },
+    "condition": [
+     "al_plaza_met"
+    ]
+   },
+   {
+    "text": "Shopkeeper",
+    "action": "EVENT",
+    "_look": "sheet:kx_veteran_m.png",
+    "event": {
+     "world": "festival_plaza",
+     "shop": "haunted"
+    }
+   },
+   {
+    "text": "Shopkeeper",
+    "action": "EVENT",
+    "_look": "sheet:kx_veteran_f.png",
+    "event": {
+     "world": "festival_plaza",
+     "shop": "fortune"
+    }
+   },
+   {
+    "text": "Keoni",
+    "action": "EVENT",
+    "_look": "sheet:kx_backpacker.png",
+    "event": {
+     "world": "festival_plaza",
+     "guest": 2,
+     "name": "Keoni"
+    },
+    "condition": [
+     "al_plaza_met"
+    ]
+   },
+   {
+    "text": "Sophocles",
+    "action": "EVENT",
+    "_look": "sheet:al_sophocles.png",
+    "event": {
+     "world": "festival_plaza",
+     "sophocles": true
+    }
+   },
+   {
+    "text": "Pua",
+    "action": "EVENT",
+    "_look": "sheet:kx_breeder_m.png",
+    "event": {
+     "world": "festival_plaza",
+     "guest": 8,
+     "name": "Pua"
+    },
+    "condition": [
+     "al_plaza_met"
+    ]
+   },
+   {
+    "text": "Leilani",
+    "action": "EVENT",
+    "_look": "sheet:kx_lass.png",
+    "event": {
+     "world": "festival_plaza",
+     "guest": 1,
+     "name": "Leilani"
+    },
+    "condition": [
+     "al_plaza_met"
+    ]
+   },
+   {
+    "text": "Shopkeeper",
+    "action": "EVENT",
+    "_look": "sheet:kx_clerk.png",
+    "event": {
+     "world": "festival_plaza",
+     "shop": "lottery"
+    }
+   },
+   {
+    "text": "Shopkeeper",
+    "action": "EVENT",
+    "_look": "sheet:kx_lady.png",
+    "event": {
+     "world": "festival_plaza",
+     "shop": "goody"
+    }
+   },
+   {
+    "text": "Ikaika",
+    "action": "EVENT",
+    "_look": "sheet:kx_ace_m.png",
+    "event": {
+     "world": "festival_plaza",
+     "guest": 9,
+     "name": "Ikaika"
+    },
+    "condition": [
+     "al_plaza_met"
+    ]
+   },
+   {
+    "text": "Tourist Alana",
+    "action": "EVENT",
+    "_look": "sheet:kx_tourist_m.png",
+    "event": {
+     "world": "festival_plaza",
+     "guest": 0,
+     "name": "Tourist Alana"
+    },
+    "condition": [
+     "al_plaza_met"
+    ]
+   }
+  ],
+  "rooms": {},
+  "inside": {},
+  "edge_to": {},
+  "landings": [
+   [
+    20,
+    33
+   ]
+  ],
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "not:al_plaza_met"
+    ],
+    "flag": "al_plaza_met",
+    "cast": [],
+    "call": [
+     "Sophocles: Hey, welcome! This is Festival Plaza - and I'm the owner, Sophocles.",
+     "Sophocles: People come from all over to visit. Help them out, and they'll pay you in Festival Coins!",
+     "Sophocles: Spend your FC at the shops round the ring. Earn enough, and your Plaza Rank goes up.",
+     "Sophocles: Each new rank, come see me at the castle steps - I'll have something for you!"
+    ]
+   }
+  ]
  }
 }
