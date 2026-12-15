@@ -2965,10 +2965,11 @@ for _n, _key, _m in ((1, "ZERO_STATION_1", ZU), (2, "ZERO_STATION_2", ZL), (3, "
     _m.setdefault("barred", []).append({"tiles": [list(_d)], "until": {"condition": [_need]}, "look": "unseen",
                                         "lines": ["(Something's prowling round the station. Deal with it first!)" if _n < 4
                                                   else "(The station's shut. Open the other three locks first.)"]})
-    _add(_r, 14, 6, [_ev("Terminal", "unseen", "paldea_zero_lock%d%s" % (_n, _sfx), [_need, "not:pd_zero_lock%d" % _n] + _c,
+    _add(_r, 14, 6, [_ev("Terminal", "none", "paldea_zero_lock%d%s" % (_n, _sfx), [_need, "not:pd_zero_lock%d" % _n] + _c,
                          no_tag=True) for _sfx, _c in ((("", ["world:paldea_story:scarlet"]), ("_v", ["world:paldea_story:violet"]))
                                                        if _n == 2 else (("", []),))])
-    _add(_r, 19, 5, {"text": "Bed", "action": "HEAL", "_look": "unseen", "no_tag": True})
+    _add(_r, 19, 5, {"text": "Bed", "action": "HEAL", "_look": "none", "no_tag": True})   # ("none": nothing drawn on
+    #  a route map's room - "unseen" is a town's; a stand-in person stood on them, 12. Paldea's look at batch 5)
 # Each station's warp panel and journals (F12 12-14, as in Scarlet - Bulbapedia's Area Zero and Area Zero journals pages; the
 # words our own). The panel is the hex pad in the middle of the floor: to the Zero Gate, or any station whose lock you've
 # opened. The journals are the two books on the desk either side of the terminal: the Professor's diary, the third and
@@ -3004,14 +3005,21 @@ for _n, (_m, _d, _r) in ZS.items():
     _go = [{"text": "Zero Gate", "to": "PALDEA_WEST_THREE", "land_floor": ["zero_gate", 20, 16], "requires": ["pd_zero_gate"]}] + \
           [{"text": "Research Station No. %d" % _k, "to": _ZKEY[id(ZS[_k][0])], "land_floor": ["station%d" % _k, _PAD_LAND[0], _PAD_LAND[1]],
             "requires": ["pd_zero_lock%d" % _k]} for _k in sorted(ZS) if _k != _n]
-    _add(_r, *_PAD, {"text": "Warp panel", "action": "EVENT", "_look": "unseen", "no_tag": True, "event": {
+    _add(_r, *_PAD, {"text": "Warp panel", "action": "EVENT", "_look": "none", "no_tag": True, "event": {
         "lines": ["(A warp panel. Where to?)"], "ask": "WARP TO?", "travel_choices": _go,
         "cancel": ["(You step off the panel.)"]}})
     _js = _JOURNALS[_n]
     _half = len(_js) // 2
     for (_jx, _jy), _part in (((12, 5), _js[:_half]), ((16, 5), _js[_half:])):
-        _at_desk(_r, _jx, _jy, [_say("Journal", _ln, _look="unseen", no_tag=True, **({"condition": [_c]} if _c else {}))
+        _at_desk(_r, _jx, _jy, [_say("Journal", _ln, _look="none", no_tag=True, **({"condition": [_c]} if _c else {}))
                                 for _c, _ln in _part])
+# ...and the Zero Gate's own panel (as in Scarlet: the gate's warp to any station you've unlocked), just up from where the
+# stations' panels set you down - the way back down to the stations by warp.
+_add(ZGATE, 20, 14, {"text": "Warp panel", "action": "EVENT", "_look": "none", "no_tag": True, "event": {
+    "lines": ["(A warp panel. Where to?)"], "ask": "WARP TO?", "cancel": ["(You step off the panel.)"],
+    "travel_choices": [{"text": "Research Station No. %d" % _k, "to": _ZKEY[id(ZS[_k][0])],
+                        "land_floor": ["station%d" % _k, _PAD_LAND[0], _PAD_LAND[1]], "requires": ["pd_zero_lock%d" % _k]}
+                       for _k in sorted(ZS)]}})
 # Research Stations No. 2 and 3 (Lower Field): Scream Tail, Great Tusk
 _pk = sorted(((p["x"], p["y"]) for p in GEO["AREA_ZERO_LOWER"]["points"] if p["name"] == "npc_poke_base"), key=lambda t: t[0])
 _add(ZL, *_pk[0], [_ev(_nm, _lk, _key, ["pd_zero_lock1", "not:pd_zero_st2_mon", _c], no_tag=True)   # (Violet: Iron Bundle)
@@ -3068,6 +3076,8 @@ LAB["art"][_ld[1]][_ld[0]] = "^"
 LAB["exits"]["^"] = "ROOM:deep"
 LAB.setdefault("barred", []).append({"tiles": [list(_ld)], "until": {"condition": ["pd_zero_lab_talk"]}, "look": "unseen",
                                      "lines": ["(The lift won't move. Someone is waiting in the hall.)"]})
+# Booster Energy on the hall floor (as in Scarlet - IGN's Way Home: an item in the Zero Lab's hall; the hall's east side, ours)
+_ball(LAB, *_spot(LAB, 25, 8), "pd_zero_lab_booster", {"BOOSTER_ENERGY": 1}, "Booster Energy")
 DEEP = _base("ZERO_LAB_DEEP", room=True)
 _dl = _spot(DEEP, 50, 2)   # (the time machine room's lift, back up)
 DEEP["art"][_dl[1]][_dl[0]] = "v"
@@ -4014,7 +4024,8 @@ _add(AH, *K_KIERAN_4, [_ev("Kieran", KIERAN, "kitakami_kieran_4" + _sfx, ["pd_kt
 # strikes a fencepost, hands back the mask and runs home; the monument rumbles, shakes, and a pillar of purple light takes
 # it (pd_kt_monument_broken: the rubble from then on); the Loyal Three stand on its rubble, Carmine runs up, and they
 # race off towards Kitakami Hall. You stand facing it from the west, so the camera has all of them in view.
-_L3 = ((1014, "Okidogi", (0, -1)), (1015, "Munkidori", (0, 0)), (1016, "Fezandipiti", (0, 1)))
+_L3 = ((1014, "Okidogi", (-2, 0)), (1015, "Munkidori", (0, -1)), (1016, "Fezandipiti", (2, 0)))   # (spread across the
+#  rubble side to side, as the camera looks at it from the south)
 AH["scenes"].append({
     "trigger": {"zone": _zone(AH, *K_PLAZA, 9)}, "condition": ["pd_kt_kieran4", "not:pd_kt_loyal_wake"], "flag": "pd_kt_loyal_wake",
     "cast": [{"you": [list(K_VIEW)], "face": "u"},
@@ -4026,7 +4037,7 @@ AH["scenes"].append({
                  "(- and a pillar of purple light bursts from the monument, straight up into the sky!)"],
               "set_flag": "pd_kt_monument_broken"}] +
             [{"sheet": "mon:%d" % _pid, "from": [K_MONUMENT[0] + _dx, K_MONUMENT[1] + _dy], "path": [[K_MONUMENT[0] + _dx, K_MONUMENT[1] + _dy]],
-              "face": "l", "stay": True, "cry": _pid, "lines": ["(%s stands on the broken stones!)" % _nm], **({"concurrent": True} if _k else {})}
+              "face": "d", "stay": True, "cry": _pid, "lines": ["(%s stands on the broken stones!)" % _nm], **({"concurrent": True} if _k else {})}
              for _k, (_pid, _nm, (_dx, _dy)) in enumerate(_L3)] +
             [{"sheet": CARMINE, "from": [K_VIEW[0] - 10, K_VIEW[1]], "to": [K_VIEW[0] - 1, K_VIEW[1]], "face": "u", "stay": True,
               "lines": ["Carmine: What was that light?! ...No way. The Loyal Three? They're ALIVE?!",
