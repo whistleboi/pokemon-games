@@ -1240,8 +1240,10 @@ HOMEROOM["scenes"] = [
                     ["Nemona: I've got a meeting in the Staff Room. Use the Academy's map by the door to get around!"],
                     leave=[9, 14])]},
 ]
-_add(HOMEROOM, 14, 6, _say("Mr. Jacq", "Jacq: Biology, Math and Battle Studies - sign up at the front desk whenever "
-                           "you like.", _look=JACQ, condition=["pd_homeroom"]))
+_add(HOMEROOM, 14, 6, {"text": "Mr. Jacq", "action": "EVENT", "_look": JACQ, "condition": ["pd_homeroom"], "event": {   # (G2 12-14:
+    "world": "paldea_dex", "rewards": "paldea",   #  his Pokedex rewards, Bulbapedia's Jacq page)
+    "lines": ["Jacq: Biology, Math and Battle Studies - sign up at the front desk whenever you like.",
+              "Jacq: Now, let's have a look at your Pokedex!"]}})
 # the Staff Room (the office's lower half, as the file's office01): Geeta and Nemona - Victory Road
 _add(OFFICE, 6, 15, [_ev("Nemona", NEMONA, "paldea_victory_road", ["pd_homeroom", "not:pd_geeta"]), _say("Nemona", "Nemona: Eight Gyms, then the Champion Assessment. You can do it!", _look=NEMONA,
                          condition=["pd_geeta", "not:pd_professor"])])
@@ -3854,8 +3856,10 @@ _add(RR, *K_JACQ, [{"text": "Jacq", "action": "EVENT", "_look": "sheet:g5_jacq.p
               "(...)", "Jacq: Huh? What's this? An Egg, right here by the basket! ...You hang on to it - I've a feeling it's meant for you."],
     "gift_egg": [387, 390, 393], "requires": ["party_room"], "fail": ["Jacq: Your party's full! Make some room and come back for this Egg."],
     "flag": "pd_kt_egg"}},
-    _say("Jacq", "Jacq: Take good care of that Egg! I'd wager it's one of Sinnoh's first partners.", _look="sheet:g5_jacq.png",
-         condition=["pd_kt_egg"])])
+    {"text": "Jacq", "action": "EVENT", "_look": "sheet:g5_jacq.png", "condition": ["pd_kt_egg"], "event": {   # (G2 12-14: the
+        "world": "paldea_dex", "rewards": "kitakami",   #  Kitakami Pokedex's diploma and the Glimmering Charm, Bulbapedia)
+        "lines": ["Jacq: Take good care of that Egg! I'd wager it's one of Sinnoh's first partners.",
+                  "Jacq: And how's your Kitakami Pokedex coming along?"]}}])
 # the second signpost: Kitakami Hall, the file's su1_world_slsignboard at (1368.1, 804.1) m, up Reveler's Road
 K_SIGN_2 = (int((1368.1 - 1300.0) / 2), int((900.0 - 804.1) / 2))
 KH["art"][K_SIGN_2[1]][K_SIGN_2[0]] = "!"
@@ -4586,7 +4590,10 @@ _add(BB_HALL, _LANDED[0] - 2, _LANDED[1] + 1, [
         "lines": ["Cyrano: Here's your Blueberry uniform and student card. Head down the escalators to the Terarium, yeah?"],
         "gift_item": {"INDIGO_STYLE_CARD": 1}, "flag": "pd_bb_card"}},   # (F12 12-13: the card in the Bag)
     _say("Director Cyrano", "Cyrano: The Terarium's down the escalators. Off you go, yeah?",
-         _look=CYRANO, condition=["pd_bb_card", "not:pd_bb_terarium"])])
+         _look=CYRANO, condition=["pd_bb_card", "not:pd_bb_terarium"]),
+    {"text": "Director Cyrano", "action": "EVENT", "_look": CYRANO, "condition": ["pd_bb_terarium"], "event": {   # (G2 12-14:
+        "world": "paldea_dex", "rewards": "blueberry",   #  the Blueberry Pokedex's diploma, Bulbapedia's Diploma page)
+        "lines": ["Cyrano: Settling in all right? Let's see that Blueberry Pokedex of yours, yeah?"]}}])
 BB_DESK = _spot(BB_HALL, BB_HALL_LOBBY[0] - 8, BB_HALL_LOBBY[1] + 1)
 _add(BB_HALL, *BB_DESK, [
     {"text": "Front Desk", "action": "EVENT", "_look": CLERK, "condition": ["pd_bb_cafe", "not:pd_bb_registered"], "event": {
