@@ -1,7 +1,7 @@
 # Hisui canon gaps (12-14, kanto_handoff/ROADMAP_HISUI.md "Canon gaps: batch plan"): Tip A - G1 (lost satchels, Vessa's
 # prizes, Adaman's Sticky Glob materials), G3 (Grit: EVs, drops, Zisu's exchange and tutor) and the morning / late-night
 # field music. Tip B part 1 - G2 (mass outbreaks, timed distortions). Tip C - G4 (crafting: recipes, materials, drops,
-# benches, Anvin, Tuli) and G6 (Braviary's glide). Tip B part 2 - G7 (the Noble dodge and stun). Tip D - G5 (ancient balls, sneaking up). Tip E - G8 (battle styles, mastery). Tip F - G9 (Tenacity chained, Reverie wishes).
+# benches, Anvin, Tuli) and G6 (Braviary's glide). Tip B part 2 - G7 (the Noble dodge and stun). Tip D - G5 (ancient balls, sneaking up). Tip E - G8 (battle styles, mastery). Tip F - G9 (Tenacity chained, Reverie wishes). Tip G - G10a (spawners).
 # Glue after harness_head.py:  bash dev/checks/run.sh hisui_gaps
 import json
 import os
@@ -472,8 +472,9 @@ CT.window_throw = _wt
 check(_got.get("ball") == "HISUI_HEAVY_BALL" and _got.get("sneak") == "behind" and _got.get("noticed") is False,
       f"the map's throw carries the sneak to the odds ({_got.get('ball')}, {_got.get('sneak')})")
 _pid = lambda i: g.loader.create_pokemon(i, 20) if hasattr(g.loader, "create_pokemon") else None
-_bird = ds._make_wild(random.Random(1), spot)
-_bird.types = ["NORMAL", "FLYING"]; _rock = ds._make_wild(random.Random(1), spot); _rock.types = ["ROCK"]
+from src.world import hisui_outbreaks as _HO   # (one species, one level, nothing random: the same odds but the ball's)
+_bird = _HO.make_mon(g, 396, 60, random.Random(1), 0)
+_bird.types = ["NORMAL", "FLYING"]; _rock = _HO.make_mon(g, 396, 60, random.Random(1), 0); _rock.types = ["ROCK"]
 c = lambda mon, ball, **kw: CT.chance(g, mon, ball, hp=mon.get_max_hp(), max_hp=mon.get_max_hp(), **kw)
 check(c(_bird, "FEATHER_BALL", flying=HGR.flies(_bird)) > c(_rock, "FEATHER_BALL", flying=HGR.flies(_rock)) and HGR.flies(_bird),
       "a Feather Ball: better on a flying Pokemon")
@@ -616,4 +617,42 @@ HRV._resolve(g)
 check(_run["points"] == _pts + 2 * int(_pend[2]) and not _run.get("double"), "a win with the wish: double points")
 flags.pop(HRV.RUN, None)
 _CM._say_then = _say_was
+
+print("15) Wild Pokemon where the game puts them: spawners, times, weathers, alphas (G10a)")
+from src.world import hisui_spawns as HSP
+_all = HSP.data()
+_hp = HSP.of("HORSESHOE_PLAINS")
+check(len(_all) >= 70 and sum(len(v) for v in _all.values()) > 1500, f"the file's spawners on {len(_all)} maps")
+_fix = next((s for s in _hp if s["at"] == [84, 40]), None)
+check(_fix and _fix["slots"][0][0] == 78 and _fix["slots"][0][4] == 1 and _fix["slots"][0][2] == 25,
+      "Horseshoe Plains' fixed alpha: Rapidash, Lv. 25, at its own spot")
+_night = next((sl for v in _all.values() for s in v for sl in s["slots"] if sl[5] and sl[5][1] == 0 and sl[5][3] > 0), None)
+check(_night and HSP.weight(_night, 1, 0) == 0 and HSP.weight(_night, 3, 0) > 0, f"a night-only slot is never out by day (#{_night[0]})")
+_rain = next((sl for v in _all.values() for s in v for sl in s["slots"] if sl[6] and sl[6][2] == 0 and sl[6][0] > 0), None)
+check(_rain is None or (HSP.weight(_rain, 1, 2) == 0 and HSP.weight(_rain, 1, 0) > 0), "the weather's own multipliers (none in the rain)")
+_tw = HSP.time_index, HSP.weather_index
+HSP.time_index, HSP.weather_index = (lambda t=None: 1), (lambda game, key: 0)   # (a clear day: the test doesn't hang on the clock)
+ds = walked("HORSESHOE_PLAINS", (84, 46))
+HSP.tick(ds, now=1e9)
+f = ds.run.floor
+_w = [m for m in f.movers if m.kind == "wild"]
+check(ds.run.recipe.get("respawn") is False and _w and all(getattr(m, "_hi_spawn", None) is not None or getattr(m.payload, "_hisui_mo", None)
+      or getattr(m.payload, "_hisui_distortion", None) for m in _w), f"the random scatter off: every wild one from a spawner ({len(_w)})")
+_near = [i for i, s in enumerate(_hp) if max(abs(s["at"][0] - 84), abs(s["at"][1] - 46)) <= HSP.ACTIVE]
+check(all(int(_hp[i]["n"][0]) <= len(HSP._live(f, i)) or not any(HSP.weight(sl, HSP.time_index(), 0) for sl in _hp[i]["slots"])
+          for i in _near if HSP._state(ds)["want"].get(i)), f"each near spawner has its group ({len(_near)} near)")
+_ra = [m for m in HSP._live(f, _hp.index(_fix))]
+check(_ra and sum(bool(getattr(m.payload, "alpha", False)) for m in _ra) == 1 and all(int(m.payload.id) == 78 for m in _ra)
+      and all(abs(m.x - 84) <= _fix["r"] + 2 and abs(m.y - 40) <= _fix["r"] + 2 for m in _ra), "the alpha Rapidash leads its group (one alpha), by its spot")
+_far = [i for i, s in enumerate(_hp) if max(abs(s["at"][0] - 84), abs(s["at"][1] - 46)) > HSP.FAR]
+check(_far and not any(HSP._live(f, i) for i in _far), "far spawners: nobody out")
+_i = _hp.index(_fix)
+_m0 = _ra[0]
+f.movers.remove(_m0)
+HSP.gone(ds, _m0)
+HSP.tick(ds, now=__import__("time").time() + 1)
+check(len(HSP._live(f, _i)) == len(_ra) - 1, "beaten: its place stays empty a while")
+HSP.tick(ds, now=__import__("time").time() + HSP.RESPAWN + 1)
+check(len(HSP._live(f, _i)) == len(_ra), "then it's back")
+HSP.time_index, HSP.weather_index = _tw
 print(f"##### {len(fails)} failures")

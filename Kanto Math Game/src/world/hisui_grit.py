@@ -106,6 +106,8 @@ def wild_battle(state, battle):
     from src.world import hisui_styles
     hisui_styles.prepare(battle)   # (Legends: Arceus's battles: styles, the action order, Frostbite / Drowsy - G8)
     mover = (getattr(state, "pending", None) or (None, None))[1] or getattr(state, "encounter", None)
+    from src.world import hisui_spawns
+    hisui_spawns.gone(state, mover)   # (its spawner waits before filling the place: G10a)
     if mover is not None:
         got = throw_hooks(state, mover)
         if got.get("sneak"):
