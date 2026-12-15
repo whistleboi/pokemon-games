@@ -2912343,8 +2912343,8 @@
    "^.................cc........ccccc...............c.ccccccccccccccccccccccccc",
    "c^......cc.......ccc........ccccc..................cccccccccccccccccccccccc",
    "c^............ccccc............c............N..c...cccccccccccccccccccccccc",
-   "c^............ccccc.................c..........c...cccccccccccccccccccccccc",
-   "c^............ccccD.........c.......c.........c..cccccccccccccccccccccccccc",
+   "c^............ccccc.................c..N.......c...cccccccccccccccccccccccc",
+   "c^............ccccD.........c.......c..N......c..cccccccccccccccccccccccccc",
    "c^............ccccc.........c.................c...ccccccccccccccccccccccccc",
    "cc.......c....ccccc.............................c.ccccccccccccccccccccccccc",
    "c^c......N....cccc..............................c.ccccccccccccccccccccccccc",
@@ -2912479,6 +2912479,26 @@
       "EXP_CANDY_M": 2
      },
      "flag": "pd_montenevera_2"
+    }
+   },
+   {
+    "text": "Abomasnow",
+    "action": "EVENT",
+    "_look": "mon:460",
+    "no_tag": true,
+    "event": {
+     "lines": [
+      "Abomasnow: Abooo! (It looks ready for a hard workout.)"
+     ]
+    }
+   },
+   {
+    "text": "Hyper Trainer",
+    "action": "EVENT",
+    "_look": "sheet:b2_c64.png",
+    "event": {
+     "world": "hyper_training",
+     "region": "PALDEA"
     }
    },
    {
