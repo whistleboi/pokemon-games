@@ -13,7 +13,9 @@ Which ride, by what you're doing (active()):
   (src/world/hisui_rides.current: Wyrdeer till you pick, Ursaluna, Sneasler, or on foot); towns on foot.
 - Orange: on the water Lapras, once it joins you (Jordan 12-13: no HM Surf there).
 - Alola: on the water Lapras (the Lapras Paddle), or Sharpedo while you run (al_ride_sharpedo); on the routes Tauros
-  while you run (al_ride_tauros); Mudsdale on Route 12's rough ground (al_ride_mudsdale, the map's "ride_ground").
+  while you run (al_ride_tauros); Mudsdale on Route 12's rough ground (al_ride_mudsdale, the map's "ride_ground");
+  Stoutland while Stoutland Search is on (the MENU's STOUTLAND, once Mallow registers it: stoutland_on; gap G6, 12-14) -
+  it sniffs out hidden items (src/world/itemfinder.py's panel).
 - Paldea: Koraidon / Miraidon (src/world/paldea_rides.py; DarkusShadow's riding poses, 12-12): out in the wild while you run,
   in the air, and on the water.
 - Kanto: the Pokemon behind you, if it's one of Let's Go's 18 (PARTNERS; Jordan 12-12), out in the wild while you run; on
@@ -227,8 +229,31 @@ def active(state):
             _here.add(tuple(state.anim_from))
         if _here & _rg.get("mudsdale", set()) and _flag(story, "al_ride_mudsdale"):
             return "mudsdale"
+        if stoutland_on(story):
+            return "stoutland"
         return "tauros" if wild and _running() and _flag(story, "al_ride_tauros") else None
     return None
+
+
+STOUTLAND_FLAG, STOUTLAND_ON = "al_ride_stoutland", "al_stoutland_on"
+
+
+def stoutland_on(story):
+    """Stoutland Search (USUM's Ride Pager): Mallow registered it, it's switched on, and you're in Alola."""
+    try:
+        here = str(story.get_current_region()).upper() == "ALOLA"
+    except Exception:
+        return False
+    flags = story.story_flags or {}
+    return here and bool(flags.get(STOUTLAND_FLAG)) and bool(flags.get(STOUTLAND_ON))
+
+
+def toggle_stoutland(story):
+    """Switch Stoutland Search on or off; returns the line to show."""
+    on = not (story.story_flags or {}).get(STOUTLAND_ON)
+    story.story_flags[STOUTLAND_ON] = on
+    return ("Stoutland bounds over - hop on! It sniffs the ground for hidden items." if on
+            else "You hop off Stoutland. Good dog!")
 
 
 def riders(game):

@@ -116049,6 +116049,118 @@
      6,
      12
     ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      3,
+      9,
+      8,
+      11
+     ]
+    },
+    "condition": [
+     "delta_started",
+     "not:delta_zinnia_littleroot"
+    ],
+    "flag": "delta_zinnia_littleroot",
+    "cast": [
+     {
+      "sheet": "g5_zinnia.png",
+      "from": [
+       9,
+       10
+      ],
+      "to": "player",
+      "emote": true,
+      "stay": true,
+      "lines": [
+       "???: So you're the one. The new Champion... and a Key Stone on your wrist, too.",
+       "Zinnia: I'm Zinnia. And this is Aster. Don't mind us - we were only passing through."
+      ]
+     },
+     {
+      "sheet": "mon:293",
+      "from": [
+       10,
+       10
+      ],
+      "to": [
+       10,
+       10
+      ],
+      "stay": true,
+      "lines": [
+       "Aster: Murrr!"
+      ]
+     },
+     {
+      "as": 0,
+      "lines": [
+       "Zinnia: You'll be seeing me again soon, I think. Bye-bye!"
+      ],
+      "stay": true
+     },
+     {
+      "as": 0,
+      "path": [
+       [
+        9,
+        9
+       ],
+       [
+        10,
+        9
+       ],
+       [
+        10,
+        5
+       ],
+       [
+        10,
+        2
+       ],
+       [
+        10,
+        1
+       ]
+      ],
+      "stay": true
+     },
+     {
+      "as": 1,
+      "path": [
+       [
+        10,
+        9
+       ],
+       [
+        11,
+        9
+       ],
+       [
+        11,
+        5
+       ],
+       [
+        11,
+        2
+       ],
+       [
+        11,
+        1
+       ]
+      ],
+      "concurrent": true,
+      "stay": true
+     },
+     {
+      "as": 0
+     },
+     {
+      "as": 1
+     }
+    ]
    }
   ],
   "overheads": [
@@ -116382,7 +116494,58 @@
        "tv": "LITTLEROOT_TOWN:rival_2"
       }
      }
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "delta_zinnia_littleroot",
+       "not:delta_rival_keystone"
+      ],
+      "flag": "delta_rival_keystone",
+      "cast": [
+       {
+        "sheet": "@rival",
+        "from": [
+         5,
+         3
+        ],
+        "to": [
+         5,
+         3
+        ],
+        "face": "u",
+        "stay": true,
+        "lines": [
+         "{rival_name}: It's gone... My Key Stone was right here a minute ago!"
+        ]
+       },
+       {
+        "as": 0,
+        "path": [
+         [
+          4,
+          3
+         ],
+         [
+          3,
+          3
+         ],
+         [
+          2,
+          3
+         ]
+        ],
+        "emote": true,
+        "lines": [
+         "{rival_name}: {player_name}! A girl with a Whismur climbed in at the window and took it - just like that!",
+         "{rival_name}: She said something about Petalburg City on her way out. Be careful - she looked really strong."
+        ],
+        "stay": true
+       }
+      ]
+     }
+    ]
    },
    "lab": {
     "art": [
@@ -118444,6 +118607,358 @@
     ],
     "then": "event:norman_wally_walk",
     "after": "home"
+   },
+   {
+    "trigger": {
+     "zone": [
+      1,
+      9,
+      12,
+      13
+     ]
+    },
+    "condition": [
+     "delta_rival_keystone",
+     "hoenn_version:OMEGA_RUBY",
+     "not:delta_admin_petalburg_met"
+    ],
+    "flag": "delta_admin_petalburg_met",
+    "oras": [
+     13,
+     11
+    ],
+    "event": {
+     "lines": [],
+     "flag": "delta_courtney_petalburg",
+     "battle": {
+      "name": "Magma Admin Courtney",
+      "class": "TEAM_MAGMA",
+      "sprite": "courtney.png",
+      "team": [
+       323
+      ],
+      "levels": [
+       53
+      ],
+      "is_boss_battle": true,
+      "rewards": {
+       "balls": 10
+      },
+      "dialogue": {
+       "player_won": [
+        "Magma Admin Courtney: Well fought!"
+       ]
+      }
+     }
+    },
+    "cast": [
+     {
+      "sheet": "em_135.png",
+      "from": [
+       7,
+       6
+      ],
+      "to": [
+       7,
+       6
+      ],
+      "face": "d",
+      "stay": true,
+      "look": [
+       7,
+       8
+      ]
+     },
+     {
+      "sheet": "@admin_b",
+      "from": [
+       7,
+       8
+      ],
+      "to": [
+       7,
+       8
+      ],
+      "face": "u",
+      "stay": true,
+      "lines": [
+       "{admin_b}: Don't play dumb with me. Hand over your Key Stone, and nobody gets hurt.",
+       "Wally: I keep telling you - I don't have it!"
+      ]
+     },
+     {
+      "as": 0,
+      "emote": true,
+      "lines": [
+       "Wally: {player_name}!"
+      ],
+      "stay": true
+     },
+     {
+      "as": 1,
+      "path": [
+       [
+        7,
+        9
+       ],
+       [
+        7,
+        10
+       ],
+       [
+        6,
+        10
+       ],
+       [
+        6,
+        11
+       ]
+      ],
+      "emote": true,
+      "look": "you",
+      "lines": [
+       "{admin_b}: The Champion, wearing a Key Stone of their own. Even better.",
+       "{admin_b}: We need every Key Stone we can get. Yours is next!"
+      ],
+      "stay": true
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      30,
+      30
+     ]
+    },
+    "condition": [
+     "hoenn_version:OMEGA_RUBY",
+     "delta_courtney_petalburg",
+     "not:delta_steven_call_petalburg"
+    ],
+    "flag": "delta_steven_call_petalburg",
+    "oras": [
+     13,
+     11
+    ],
+    "cast": [
+     {
+      "sheet": "em_135.png",
+      "from": [
+       7,
+       6
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Wally: Thank you, {player_name}. But my Key Stone went missing before they even got here...",
+       "Wally: I'd better go and tell Mom and Dad. Be careful!"
+      ]
+     },
+     {
+      "as": 0,
+      "path": [
+       [
+        7,
+        6
+       ],
+       [
+        7,
+        5
+       ]
+      ],
+      "stay": true
+     },
+     {
+      "as": 0
+     },
+     {
+      "you_by": [],
+      "lines": [
+       "Your PokeNav Plus rings: an Entry Call!",
+       "Steven: {player_name}? It's Steven. Sorry to call out of nowhere - this app is still being tested.",
+       "Steven: Something has come up. Please come to Devon in Rustboro City. I'll tell you everything there."
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      1,
+      9,
+      12,
+      13
+     ]
+    },
+    "condition": [
+     "delta_rival_keystone",
+     "hoenn_version:ALPHA_SAPPHIRE",
+     "not:delta_admin_petalburg_met"
+    ],
+    "flag": "delta_admin_petalburg_met",
+    "oras": [
+     13,
+     11
+    ],
+    "event": {
+     "lines": [],
+     "flag": "delta_matt_petalburg",
+     "battle": {
+      "name": "Aqua Admin Matt",
+      "class": "TEAM_AQUA",
+      "sprite": "em_tp_10.png",
+      "team": [
+       319
+      ],
+      "levels": [
+       53
+      ],
+      "is_boss_battle": true,
+      "rewards": {
+       "balls": 10
+      },
+      "dialogue": {
+       "player_won": [
+        "Aqua Admin Matt: Well fought!"
+       ]
+      }
+     }
+    },
+    "cast": [
+     {
+      "sheet": "em_135.png",
+      "from": [
+       7,
+       6
+      ],
+      "to": [
+       7,
+       6
+      ],
+      "face": "d",
+      "stay": true,
+      "look": [
+       7,
+       8
+      ]
+     },
+     {
+      "sheet": "@admin_b",
+      "from": [
+       7,
+       8
+      ],
+      "to": [
+       7,
+       8
+      ],
+      "face": "u",
+      "stay": true,
+      "lines": [
+       "{admin_b}: Don't play dumb with me. Hand over your Key Stone, and nobody gets hurt.",
+       "Wally: I keep telling you - I don't have it!"
+      ]
+     },
+     {
+      "as": 0,
+      "emote": true,
+      "lines": [
+       "Wally: {player_name}!"
+      ],
+      "stay": true
+     },
+     {
+      "as": 1,
+      "path": [
+       [
+        7,
+        9
+       ],
+       [
+        7,
+        10
+       ],
+       [
+        6,
+        10
+       ],
+       [
+        6,
+        11
+       ]
+      ],
+      "emote": true,
+      "look": "you",
+      "lines": [
+       "{admin_b}: The Champion, wearing a Key Stone of their own. Even better.",
+       "{admin_b}: We need every Key Stone we can get. Yours is next!"
+      ],
+      "stay": true
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      30,
+      30
+     ]
+    },
+    "condition": [
+     "hoenn_version:ALPHA_SAPPHIRE",
+     "delta_matt_petalburg",
+     "not:delta_steven_call_petalburg"
+    ],
+    "flag": "delta_steven_call_petalburg",
+    "oras": [
+     13,
+     11
+    ],
+    "cast": [
+     {
+      "sheet": "em_135.png",
+      "from": [
+       7,
+       6
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Wally: Thank you, {player_name}. But my Key Stone went missing before they even got here...",
+       "Wally: I'd better go and tell Mom and Dad. Be careful!"
+      ]
+     },
+     {
+      "as": 0,
+      "path": [
+       [
+        7,
+        6
+       ],
+       [
+        7,
+        5
+       ]
+      ],
+      "stay": true
+     },
+     {
+      "as": 0
+     },
+     {
+      "you_by": [],
+      "lines": [
+       "Your PokeNav Plus rings: an Entry Call!",
+       "Steven: {player_name}? It's Steven. Sorry to call out of nowhere - this app is still being tested.",
+       "Steven: Something has come up. Please come to Devon in Rustboro City. I'll tell you everything there."
+      ]
+     }
+    ]
    }
   ],
   "overheads": [
@@ -121107,6 +121622,107 @@
       }
      }
     ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      7,
+      16,
+      24,
+      25
+     ]
+    },
+    "condition": [
+     "delta_draconid_story",
+     "not:delta_devon_raid_seen"
+    ],
+    "flag": "delta_devon_raid_seen",
+    "cast": [
+     {
+      "sheet": "em_46.png",
+      "from": [
+       11,
+       15
+      ],
+      "path": [
+       [
+        11,
+        16
+       ],
+       [
+        11,
+        17
+       ]
+      ],
+      "emote": true,
+      "look": "you",
+      "lines": [
+       "Scientist: Help! Somebody help! {team} burst into Devon!"
+      ]
+     },
+     {
+      "person": "Team Magma Grunt (Devon 1)",
+      "lines": [
+       "Grunt: Out of the way! Orders from the top!"
+      ]
+     },
+     {
+      "person": "Team Aqua Grunt (Devon 1)",
+      "lines": [
+       "Grunt: Out of the way! Orders from the top!"
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      40,
+      40
+     ]
+    },
+    "condition": [
+     "h4_rustboro_city_delta_grunt_1",
+     "h4_rustboro_city_delta_grunt_2",
+     "h4_rustboro_city_delta_grunt_3",
+     "not:delta_shifter_stolen"
+    ],
+    "flag": "delta_shifter_stolen",
+    "cast": [
+     {
+      "sheet": "em_46.png",
+      "from": [
+       11,
+       15
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Scientist: Thank you! But it's too late - one of them got away with the dimensional shifter.",
+       "Scientist: It controls the Link Cable! Without it the rocket plan can't work.",
+       "Scientist: I think they're heading for the Space Center in Mossdeep - and Steven's there!"
+      ]
+     },
+     {
+      "as": 0,
+      "path": [
+       [
+        11,
+        16
+       ],
+       [
+        11,
+        15
+       ]
+      ],
+      "stay": true
+     },
+     {
+      "as": 0
+     }
+    ]
    }
   ],
   "overheads": [
@@ -122061,7 +122677,84 @@
      }
     ],
     "theme": "room",
-    "title": "Devon Corporation 3F"
+    "title": "Devon Corporation 3F",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "delta_steven_call_petalburg",
+       "not:delta_devon_story"
+      ],
+      "flag": "delta_devon_story",
+      "oras": [
+       288,
+       2
+      ],
+      "cast": [
+       {
+        "sheet": "em_134.png",
+        "from": [
+         15,
+         7
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Steven: Thank you for coming. My father has something to tell you."
+        ]
+       },
+       {
+        "person": "Mr. Stone",
+        "lines": [
+         "Mr. Stone: Three thousand years ago, far from here, a man built a weapon that ran on Pokémon's own life.",
+         "Mr. Stone: My grandfather learned of it, and set out to use that same power for good. Devon calls it Infinity Energy.",
+         "Mr. Stone: Now a meteoroid more than six miles wide is on its way to us. The Space Center and Devon have a plan: a rocket.",
+         "Mr. Stone: For it to work, we need a Meteorite Shard. Will you bring one from Granite Cave, by Dewford Town?"
+        ]
+       },
+       {
+        "as": 0,
+        "lines": [
+         "Steven: I'll take the Link Cable to the Space Center in Mossdeep and start getting ready. See you there."
+        ],
+        "stay": true
+       },
+       {
+        "as": 0,
+        "path": [
+         [
+          14,
+          7
+         ],
+         [
+          10,
+          7
+         ],
+         [
+          6,
+          7
+         ],
+         [
+          3,
+          7
+         ],
+         [
+          3,
+          3
+         ],
+         [
+          2,
+          2
+         ]
+        ],
+        "stay": true
+       },
+       {
+        "as": 0
+       }
+      ]
+     }
+    ]
    },
    "ability_house": {
     "art": [
@@ -124723,6 +125416,246 @@
     "trainer_spots": [
      "Ruin Maniac Omari",
      "Hiker Davian"
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "delta_devon_story",
+       "not:delta_zinnia_granite"
+      ],
+      "flag_condition": "not delta_zinnia_granite_met",
+      "flag": "delta_zinnia_granite_met",
+      "oras": [
+       81,
+       2
+      ],
+      "event": {
+       "lines": [
+        "Zinnia: Ready? Here we go, Aster!"
+       ],
+       "flag": "delta_zinnia_granite",
+       "battle": {
+        "name": "Pokémon Trainer Zinnia",
+        "class": "PKMN_TRAINER",
+        "sprite": "zinnia.png",
+        "team": [
+         697,
+         334,
+         373
+        ],
+        "levels": [
+         55,
+         55,
+         57
+        ],
+        "is_boss_battle": true,
+        "rewards": {
+         "balls": 10
+        },
+        "dialogue": {
+         "player_won": [
+          "Pokémon Trainer Zinnia: Well fought!"
+         ]
+        },
+        "movesets": {
+         "697": [
+          "DRAGON-CLAW",
+          "CRUNCH",
+          "EARTHQUAKE",
+          "STONE-EDGE"
+         ],
+         "334": [
+          "DRAGON-PULSE",
+          "MOONBLAST",
+          "FLAMETHROWER",
+          "HYPER-VOICE"
+         ],
+         "373": [
+          "DRAGON-CLAW",
+          "CRUNCH",
+          "FIRE-FANG",
+          "THUNDER-FANG"
+         ]
+        }
+       }
+      },
+      "cast": [
+       {
+        "sheet": "g5_zinnia.png",
+        "from": [
+         8,
+         9
+        ],
+        "to": [
+         8,
+         9
+        ],
+        "face": "d",
+        "stay": true,
+        "look": [
+         8,
+         10
+        ],
+        "lines": [
+         "Zinnia: Hmm... it's just like they said. The painting shows the old ones in their Primal shapes.",
+         "Zinnia: My ancestors lived here once - the ones who passed down how to keep the world safe."
+        ]
+       },
+       {
+        "sheet": "mon:293",
+        "from": [
+         9,
+         9
+        ],
+        "to": [
+         9,
+         9
+        ],
+        "face": "u",
+        "emote": true,
+        "cry": 293,
+        "stay": true,
+        "lines": [
+         "Aster: Murrr?"
+        ]
+       },
+       {
+        "as": 0,
+        "face": "u",
+        "emote": true,
+        "lines": [
+         "Zinnia: What is it, Aster? ...Oh!"
+        ],
+        "stay": true
+       },
+       {
+        "as": 0,
+        "path": [
+         [
+          8,
+          8
+         ],
+         [
+          8,
+          7
+         ],
+         [
+          8,
+          6
+         ],
+         [
+          7,
+          5
+         ]
+        ],
+        "stay": true,
+        "look": "you",
+        "lines": [
+         "Zinnia: We keep running into each other, {player_name}. Did you come for the painting?",
+         "Zinnia: Or for a Meteorite Shard - the kind that gives a rocket its power?",
+         "Zinnia: Either way... I can't help it. I have to battle you! Show me everything you and your team have got!"
+        ]
+       }
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        15,
+        14
+       ]
+      },
+      "condition": [
+       "delta_zinnia_granite",
+       "not:got_meteorite_shard"
+      ],
+      "flag": "got_meteorite_shard",
+      "oras": [
+       81,
+       2
+      ],
+      "cast": [
+       {
+        "sheet": "g5_zinnia.png",
+        "from": [
+         7,
+         6
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Zinnia: Ahh, that was fun! Here - a Meteorite Shard. Take it. I won't stop you.",
+         "Zinnia: But tell me, {player_name}... do you really know what that rocket of theirs will do?"
+        ],
+        "event": {
+         "lines": [
+          "You received a Meteorite Shard!"
+         ],
+         "gift_item": {
+          "METEORITE_SHARD": 1
+         }
+        }
+       },
+       {
+        "sheet": "mon:293",
+        "from": [
+         8,
+         6
+        ],
+        "to": [
+         8,
+         6
+        ],
+        "stay": true,
+        "cry": 293
+       },
+       {
+        "as": 0,
+        "path": [
+         [
+          7,
+          5
+         ],
+         [
+          7,
+          4
+         ]
+        ],
+        "stay": true
+       },
+       {
+        "as": 1,
+        "path": [
+         [
+          8,
+          5
+         ],
+         [
+          8,
+          4
+         ]
+        ],
+        "concurrent": true,
+        "stay": true
+       },
+       {
+        "as": 0
+       },
+       {
+        "as": 1
+       },
+       {
+        "you_by": [],
+        "lines": [
+         "Your PokeNav Plus rings: an Entry Call!",
+         "Steven: {player_name}, did you get the Meteorite Shard? Wonderful. Please bring it to the Space Center in Mossdeep."
+        ]
+       }
+      ]
+     }
     ]
    },
    {
@@ -135516,7 +136449,128 @@
       "d": "udlr",
       "s": 3
      }
-    }
+    },
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        8,
+        4,
+        12,
+        5
+       ]
+      },
+      "condition": [
+       "delta_space_center_plan",
+       "not:delta_draconid_story"
+      ],
+      "flag": "delta_draconid_story",
+      "oras": [
+       72,
+       1
+      ],
+      "cast": [
+       {
+        "sheet": "em_134.png",
+        "from": [
+         10,
+         3
+        ],
+        "to": [
+         10,
+         3
+        ],
+        "face": "l",
+        "emote": true,
+        "stay": true,
+        "lines": [
+         "Steven: {player_name}, over here."
+        ]
+       },
+       {
+        "you": [
+         [
+          9,
+          4
+         ],
+         [
+          9,
+          3
+         ]
+        ],
+        "face": "r"
+       },
+       {
+        "as": 0,
+        "face": "r",
+        "lines": [
+         "Steven: This is an elder of the Draconids - the people who keep the story of Mega Evolution."
+        ],
+        "stay": true
+       },
+       {
+        "person": "AN OLD WOMAN",
+        "lines": [
+         "Elder: Long ago, whenever disaster came to Hoenn, Rayquaza came down and saved us.",
+         "Elder: Our Lorekeeper made a wish before a stone that shone like a rainbow, and Rayquaza was wrapped in light...",
+         "Elder: ...and it changed. Strong enough to stand against even the ancient ones. Later, people called it Mega Evolution.",
+         "Elder: Today's Lorekeeper is Zinnia. It was she who taught {team} how to wake the ancient Pokémon...",
+         "Elder: ...so that Rayquaza would come - and stop the falling star."
+        ]
+       },
+       {
+        "as": 0,
+        "lines": [
+         "Steven: Zinnia did that? Knowing how many people the ancient ones could hurt?"
+        ],
+        "stay": true
+       },
+       {
+        "person": "AN OLD WOMAN",
+        "lines": [
+         "Elder: The world keeps its balance. Even your plan asks something in return, young man.",
+         "Elder: And Zinnia will hold to hers until the very end - even if it costs her own life."
+        ]
+       },
+       {
+        "as": 0,
+        "lines": [
+         "Steven: ...I need to think about this. I'm going back to Devon, {player_name}."
+        ],
+        "stay": true
+       },
+       {
+        "as": 0,
+        "path": [
+         [
+          10,
+          4
+         ],
+         [
+          9,
+          4
+         ],
+         [
+          9,
+          5
+         ],
+         [
+          9,
+          6
+         ],
+         [
+          9,
+          7
+         ]
+        ],
+        "stay": true
+       },
+       {
+        "as": 0
+       }
+      ]
+     }
+    ]
    },
    {
     "art": [
@@ -148567,6 +149621,138 @@
        "Steven: It was sealed since ancient times by a Pokémon's power. They mean to wake the super-ancient Pokémon inside!",
        "Steven: I can't stop them alone. With the Mind Badge, your Pokémon can Dive. Go to Route 128 and dive down!"
       ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      62,
+      19,
+      66,
+      24
+     ]
+    },
+    "condition": [
+     "delta_shifter_stolen",
+     "not:delta_admin_space_glimpse"
+    ],
+    "flag": "delta_admin_space_glimpse",
+    "cast": [
+     {
+      "sheet": "@grunt",
+      "from": [
+       63,
+       17
+      ],
+      "to": [
+       63,
+       17
+      ],
+      "face": "u",
+      "stay": true,
+      "look": [
+       64,
+       17
+      ]
+     },
+     {
+      "sheet": "@grunt",
+      "from": [
+       65,
+       17
+      ],
+      "to": [
+       65,
+       17
+      ],
+      "face": "u",
+      "stay": true,
+      "concurrent": true
+     },
+     {
+      "sheet": "@admin_b",
+      "from": [
+       64,
+       17
+      ],
+      "to": [
+       64,
+       17
+      ],
+      "face": "u",
+      "stay": true,
+      "concurrent": true
+     },
+     {
+      "as": 2,
+      "lines": [
+       "{admin_b}: Inside, quickly! The rocket's upstairs - and so is that meddling Steven."
+      ],
+      "stay": true
+     },
+     {
+      "as": 2,
+      "path": [
+       [
+        64,
+        16
+       ],
+       [
+        64,
+        15
+       ]
+      ],
+      "stay": true
+     },
+     {
+      "as": 0,
+      "path": [
+       [
+        64,
+        17
+       ],
+       [
+        64,
+        16
+       ],
+       [
+        64,
+        15
+       ]
+      ],
+      "concurrent": true,
+      "stay": true
+     },
+     {
+      "as": 1,
+      "path": [
+       [
+        64,
+        17
+       ],
+       [
+        64,
+        16
+       ],
+       [
+        64,
+        15
+       ]
+      ],
+      "concurrent": true,
+      "stay": true
+     },
+     {
+      "as": 2
+     },
+     {
+      "as": 0
+     },
+     {
+      "as": 1,
+      "look": "you",
+      "stay": true
      }
     ]
    }
@@ -164348,6 +165534,310 @@
        10
       ]
      }
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "delta_shifter_stolen",
+       "hoenn_version:OMEGA_RUBY",
+       "not:delta_space_center_horde"
+      ],
+      "flag_condition": "not delta_space_center_horde_met",
+      "flag": "delta_space_center_horde_met",
+      "oras": [
+       337,
+       12
+      ],
+      "event": {
+       "flag": "delta_space_center_horde",
+       "battle": {
+        "name": "Team Magma Grunts",
+        "class": "TEAM_MAGMA",
+        "sprite": "magma_grunt.png",
+        "team": [
+         262,
+         262,
+         262,
+         262,
+         262
+        ],
+        "levels": [
+         25,
+         25,
+         25,
+         25,
+         25
+        ],
+        "rewards": {
+         "balls": 3
+        },
+        "dialogue": {
+         "player_won": [
+          "Grunt: All five of us... beaten by one kid!"
+         ]
+        }
+       }
+      },
+      "cast": [
+       {
+        "sheet": "@grunt",
+        "from": [
+         9,
+         3
+        ],
+        "to": [
+         9,
+         3
+        ],
+        "face": "d",
+        "stay": true
+       },
+       {
+        "sheet": "@grunt",
+        "from": [
+         10,
+         3
+        ],
+        "to": [
+         10,
+         3
+        ],
+        "face": "d",
+        "stay": true
+       },
+       {
+        "sheet": "@grunt",
+        "from": [
+         11,
+         3
+        ],
+        "to": [
+         11,
+         3
+        ],
+        "face": "d",
+        "stay": true
+       },
+       {
+        "sheet": "@grunt",
+        "from": [
+         12,
+         3
+        ],
+        "to": [
+         12,
+         3
+        ],
+        "face": "d",
+        "stay": true
+       },
+       {
+        "sheet": "@grunt",
+        "from": [
+         13,
+         3
+        ],
+        "to": [
+         13,
+         3
+        ],
+        "face": "d",
+        "stay": true
+       },
+       {
+        "as": 2,
+        "path": [
+         [
+          11,
+          4
+         ]
+        ],
+        "emote": true,
+        "lines": [
+         "Grunt: It's the Champion! Nobody goes up those stairs!"
+        ],
+        "stay": true
+       },
+       {
+        "as": 0,
+        "path": [
+         [
+          9,
+          4
+         ]
+        ],
+        "lines": [
+         "Grunt: Our Admin's busy up there."
+        ],
+        "stay": true
+       },
+       {
+        "as": 4,
+        "path": [
+         [
+          13,
+          4
+         ]
+        ],
+        "lines": [
+         "Grunt: All together now - get 'em!"
+        ],
+        "stay": true
+       }
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "delta_shifter_stolen",
+       "hoenn_version:ALPHA_SAPPHIRE",
+       "not:delta_space_center_horde"
+      ],
+      "flag_condition": "not delta_space_center_horde_met",
+      "flag": "delta_space_center_horde_met",
+      "oras": [
+       337,
+       12
+      ],
+      "event": {
+       "flag": "delta_space_center_horde",
+       "battle": {
+        "name": "Team Aqua Grunts",
+        "class": "TEAM_AQUA",
+        "sprite": "aqua_grunt.png",
+        "team": [
+         262,
+         262,
+         262,
+         262,
+         262
+        ],
+        "levels": [
+         25,
+         25,
+         25,
+         25,
+         25
+        ],
+        "rewards": {
+         "balls": 3
+        },
+        "dialogue": {
+         "player_won": [
+          "Grunt: All five of us... beaten by one kid!"
+         ]
+        }
+       }
+      },
+      "cast": [
+       {
+        "sheet": "@grunt",
+        "from": [
+         9,
+         3
+        ],
+        "to": [
+         9,
+         3
+        ],
+        "face": "d",
+        "stay": true
+       },
+       {
+        "sheet": "@grunt",
+        "from": [
+         10,
+         3
+        ],
+        "to": [
+         10,
+         3
+        ],
+        "face": "d",
+        "stay": true
+       },
+       {
+        "sheet": "@grunt",
+        "from": [
+         11,
+         3
+        ],
+        "to": [
+         11,
+         3
+        ],
+        "face": "d",
+        "stay": true
+       },
+       {
+        "sheet": "@grunt",
+        "from": [
+         12,
+         3
+        ],
+        "to": [
+         12,
+         3
+        ],
+        "face": "d",
+        "stay": true
+       },
+       {
+        "sheet": "@grunt",
+        "from": [
+         13,
+         3
+        ],
+        "to": [
+         13,
+         3
+        ],
+        "face": "d",
+        "stay": true
+       },
+       {
+        "as": 2,
+        "path": [
+         [
+          11,
+          4
+         ]
+        ],
+        "emote": true,
+        "lines": [
+         "Grunt: It's the Champion! Nobody goes up those stairs!"
+        ],
+        "stay": true
+       },
+       {
+        "as": 0,
+        "path": [
+         [
+          9,
+          4
+         ]
+        ],
+        "lines": [
+         "Grunt: Our Admin's busy up there."
+        ],
+        "stay": true
+       },
+       {
+        "as": 4,
+        "path": [
+         [
+          13,
+          4
+         ]
+        ],
+        "lines": [
+         "Grunt: All together now - get 'em!"
+        ],
+        "stay": true
+       }
+      ]
+     }
     ]
    },
    {
@@ -164415,7 +165905,10 @@
        "lines": [
         "Steven: {team} is after the rocket fuel! Let's stop them together!"
        ]
-      }
+      },
+      "condition": [
+       "not:delta_started"
+      ]
      },
      {
       "text": "Old dreamer",
@@ -164503,6 +165996,337 @@
       ],
       "then": "talk",
       "after": "stay"
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "got_meteorite_shard",
+       "not:delta_space_center_plan"
+      ],
+      "flag": "delta_space_center_plan",
+      "oras": [
+       338,
+       7
+      ],
+      "cast": [
+       {
+        "sheet": "em_134.png",
+        "from": [
+         10,
+         5
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Steven: {player_name}! You got a Meteorite Shard? Professor - here it is."
+        ]
+       },
+       {
+        "sheet": "em_46.png",
+        "from": [
+         9,
+         3
+        ],
+        "to": [
+         12,
+         3
+        ],
+        "stay": true,
+        "look": "you",
+        "lines": [
+         "Cozmo: Splendid! Now listen. The rocket runs on Infinity Energy - and we'll add the energy in Key Stones to it.",
+         "Cozmo: Together that's as much power as a Mega Evolution. Fired from the rocket, it will open a warp hole...",
+         "Cozmo: ...and the meteoroid will fall through it, far away from us!"
+        ]
+       },
+       {
+        "sheet": "g5_zinnia.png",
+        "from": [
+         15,
+         5
+        ],
+        "path": [
+         [
+          14,
+          5
+         ],
+         [
+          14,
+          4
+         ],
+         [
+          14,
+          3
+         ]
+        ],
+        "stay": true,
+        "look": "you",
+        "lines": [
+         "Zinnia: Infinity Energy again? Then you'll only make the same mistake as long ago.",
+         "Zinnia: No - something even worse. All that knowledge, and that's the best plan you have?"
+        ]
+       },
+       {
+        "sheet": "mon:293",
+        "from": [
+         15,
+         6
+        ],
+        "path": [
+         [
+          15,
+          5
+         ],
+         [
+          15,
+          4
+         ]
+        ],
+        "stay": true,
+        "concurrent": true
+       },
+       {
+        "as": 2,
+        "path": [
+         [
+          14,
+          4
+         ],
+         [
+          14,
+          5
+         ],
+         [
+          15,
+          5
+         ]
+        ],
+        "stay": true
+       },
+       {
+        "as": 3,
+        "path": [
+         [
+          15,
+          5
+         ],
+         [
+          15,
+          6
+         ]
+        ],
+        "concurrent": true,
+        "stay": true
+       },
+       {
+        "as": 2
+       },
+       {
+        "as": 3
+       },
+       {
+        "as": 1,
+        "lines": [
+         "Cozmo: Ahem. One shard isn't enough, though. The warp hole needs a second, purer one...",
+         "Cozmo: ...and the only place to find one is Meteor Falls."
+        ],
+        "stay": true
+       },
+       {
+        "as": 0,
+        "lines": [
+         "Steven: Then I'm going to Meteor Falls. Follow me as soon as you can, {player_name}."
+        ],
+        "stay": true
+       },
+       {
+        "as": 0,
+        "path": [
+         [
+          14,
+          2
+         ],
+         [
+          14,
+          3
+         ],
+         [
+          14,
+          4
+         ],
+         [
+          15,
+          4
+         ],
+         [
+          15,
+          5
+         ]
+        ],
+        "stay": true
+       },
+       {
+        "as": 0
+       }
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        16,
+        10
+       ]
+      },
+      "condition": [
+       "delta_space_center_multi",
+       "not:delta_shifter_crushed"
+      ],
+      "flag": "delta_shifter_crushed",
+      "cast": [
+       {
+        "sheet": "em_134.png",
+        "from": [
+         14,
+         2
+        ],
+        "to": [
+         14,
+         2
+        ],
+        "face": "l",
+        "stay": true,
+        "lines": [
+         "Steven: It's over. Now, give back the dimensional shifter - the Link Cable can't work without it."
+        ]
+       },
+       {
+        "sheet": "mon:293",
+        "from": [
+         15,
+         5
+        ],
+        "path": [
+         [
+          15,
+          4
+         ],
+         [
+          15,
+          3
+         ],
+         [
+          14,
+          3
+         ]
+        ],
+        "emote": true,
+        "cry": 293,
+        "stay": true,
+        "lines": [
+         "Aster: Murrr!",
+         "Aster snatched the dimensional shifter!"
+        ]
+       },
+       {
+        "sheet": "g5_zinnia.png",
+        "from": [
+         15,
+         5
+        ],
+        "path": [
+         [
+          15,
+          4
+         ],
+         [
+          15,
+          3
+         ]
+        ],
+        "stay": true,
+        "look": "you",
+        "lines": [
+         "Zinnia: Good boy, Aster. This little thing could save our world, all right...",
+         "Zinnia: But my people's stories say Mega Evolution bends space - and that there's another world, a lot like this one.",
+         "Zinnia: A world with no Mega Evolution, no ancient war, no weapon. If the meteoroid lands there, nobody can stop it."
+        ]
+       },
+       {
+        "as": 2,
+        "shake": true,
+        "lines": [
+         "Zinnia crushed the dimensional shifter!",
+         "Zinnia: I'll protect both worlds - my own way."
+        ],
+        "stay": true
+       },
+       {
+        "as": 0,
+        "lines": [
+         "Steven: No... that was our only hope..."
+        ],
+        "stay": true
+       },
+       {
+        "as": 2,
+        "path": [
+         [
+          14,
+          3
+         ]
+        ],
+        "lines": [
+         "Zinnia snatched the Key Stone from {admin_b}!",
+         "Zinnia: Thanks for this. Next is your leader's Key Stone - I'll go and get it at your base."
+        ],
+        "stay": true
+       },
+       {
+        "as": 2,
+        "path": [
+         [
+          15,
+          3
+         ],
+         [
+          15,
+          4
+         ],
+         [
+          15,
+          5
+         ]
+        ],
+        "stay": true
+       },
+       {
+        "as": 1,
+        "path": [
+         [
+          15,
+          3
+         ],
+         [
+          15,
+          4
+         ],
+         [
+          15,
+          5
+         ]
+        ],
+        "concurrent": true,
+        "stay": true
+       },
+       {
+        "as": 2
+       },
+       {
+        "as": 1
+       }
+      ]
      }
     ]
    }
@@ -164514,7 +166338,9 @@
   "figure_floors": {
    "Team Magma Grunt": 0,
    "Magma Admin Tabitha": 1,
-   "Magma Leader Maxie": 1
+   "Magma Leader Maxie": 1,
+   "Team Grunts (Delta)": 0,
+   "Team Grunt (Delta 2F)": 1
   }
  },
  "HOENN_SEALED_CHAMBER": {
@@ -2545546,25 +2547372,16 @@
           "al_battle_royal",
           "not:al_wela_d1"
          ],
+         "world": "alola_trials",
+         "dance": 1,
+         "flag": "al_wela_d1",
          "lines": [
-          "(Kiawe and the Marowak dance by the firelight...)",
-          "Kiawe: My trial is a test of the eyes! Watch my dance, then answer."
+          "Kiawe: My trial is a test of the eyes! Watch our dance, then we dance it again.",
+          "Kiawe: Tell me what changed the second time!",
+          "(Kiawe and the Marowak dance by the firelight...)"
          ],
-         "quiz": [
-          {
-           "q": "Four Marowak each spun their flaming bone 3 times. How many spins in all?",
-           "options": [
-            "7",
-            "12",
-            "10"
-           ],
-           "right": 1
-          }
-         ],
-         "quiz_flag": "al_wela_d1",
-         "must_be_right": true,
          "wrong": [
-          "Kiawe: Not quite! Watch the dance again and think it through."
+          "Kiawe: Not quite! Watch the dance again - talk to me when you're ready."
          ],
          "after": [
           "Kiawe: Right! ...Hm? Marowak, what are you doing?!"
@@ -2545613,25 +2547430,15 @@
           "al_wela_m1",
           "not:al_wela_d2"
          ],
+         "world": "alola_trials",
+         "dance": 2,
+         "flag": "al_wela_d2",
          "lines": [
-          "(Kiawe and the Marowak dance by the firelight...)",
-          "Kiawe: The second dance! Count carefully."
+          "Kiawe: The second dance! Keep your eyes on every dancer.",
+          "(Kiawe and the Marowak dance by the firelight...)"
          ],
-         "quiz": [
-          {
-           "q": "The first dance had 9 steps, the second had 15. How many more steps?",
-           "options": [
-            "6",
-            "24",
-            "5"
-           ],
-           "right": 0
-          }
-         ],
-         "quiz_flag": "al_wela_d2",
-         "must_be_right": true,
          "wrong": [
-          "Kiawe: Not quite! Watch the dance again and think it through."
+          "Kiawe: Not quite! Watch the dance again - talk to me when you're ready."
          ],
          "after": [
           "Kiawe: Right again! ...Who's that dancing with us?"
@@ -2545678,25 +2547485,15 @@
           "al_wela_david",
           "not:al_wela_d3"
          ],
+         "world": "alola_trials",
+         "dance": 3,
+         "flag": "al_wela_d3",
          "lines": [
-          "(Kiawe and the Marowak dance by the firelight...)",
-          "Kiawe: The last dance - the Totem's own!"
+          "Kiawe: The last dance - five of us now! Watch closely.",
+          "(Kiawe and the Marowak dance by the firelight...)"
          ],
-         "quiz": [
-          {
-           "q": "Three rows of 5 Marowak danced. How many Marowak?",
-           "options": [
-            "8",
-            "15",
-            "35"
-           ],
-           "right": 1
-          }
-         ],
-         "quiz_flag": "al_wela_d3",
-         "must_be_right": true,
          "wrong": [
-          "Kiawe: Not quite! Watch the dance again and think it through."
+          "Kiawe: Not quite! Watch the dance again - talk to me when you're ready."
          ],
          "after": [
           "Kiawe: That's it! ...The ground shakes - the Totem Pokemon is here!"
@@ -2559804,27 +2561601,18 @@
            "al_steelium",
            "not:al_hoku_l1"
           ],
+          "world": "alola_trials",
+          "lights": 1,
+          "flag": "al_hoku_l1",
           "lines": [
-           "(Sophocles turns the Roller's panels... the Charjabug shuffle about.)"
+           "Sophocles: My trial tests your memory! Watch the Pokemon on the screen - then the lights go out.",
+           "(The lights dim... the big screen flickers on.)"
           ],
-          "quiz": [
-           {
-            "q": "Sophocles: Line up three Charjabug and feed the Pinger! Each Charjabug gives 7 volts. How many volts from a line of 3?",
-            "options": [
-             "21",
-             "10",
-             "24"
-            ],
-            "right": 0
-           }
-          ],
-          "quiz_flag": "al_hoku_l1",
-          "must_be_right": true,
           "wrong": [
-           "Sophocles: Hmm, that line won't power up. Try again!"
+           "Sophocles: Nope! Memory's a muscle - talk to me and we'll run it again."
           ],
           "after": [
-           "Sophocles: The Pinger's picking something up!"
+           "Sophocles: Right! And the Pinger's picking something up!"
           ]
          },
          {
@@ -2559870,27 +2561658,18 @@
            "al_hoku_p1",
            "not:al_hoku_l2"
           ],
+          "world": "alola_trials",
+          "lights": 2,
+          "flag": "al_hoku_l2",
           "lines": [
-           "(Sophocles turns the Roller's panels... the Charjabug shuffle about.)"
+           "Sophocles: Round two - more Pokemon this time. Remember every one!",
+           "(The lights dim... the big screen flickers on.)"
           ],
-          "quiz": [
-           {
-            "q": "Sophocles: Second line! The Pinger needs 40 volts. Two Charjabug give 16. How many volts are still missing?",
-            "options": [
-             "24",
-             "56",
-             "26"
-            ],
-            "right": 0
-           }
-          ],
-          "quiz_flag": "al_hoku_l2",
-          "must_be_right": true,
           "wrong": [
-           "Sophocles: Hmm, that line won't power up. Try again!"
+           "Sophocles: Nope! Memory's a muscle - talk to me and we'll run it again."
           ],
           "after": [
-           "Sophocles: Signal's even stronger this time!"
+           "Sophocles: Right again! Signal's even stronger this time!"
           ]
          },
          {
@@ -2559936,24 +2561715,15 @@
            "al_hoku_p2",
            "not:al_hoku_l3"
           ],
+          "world": "alola_trials",
+          "lights": 3,
+          "flag": "al_hoku_l3",
           "lines": [
-           "(Sophocles turns the Roller's panels... the Charjabug shuffle about.)"
+           "Sophocles: Last round - full power! Keep track of the order they come in.",
+           "(The lights dim... the big screen flickers on.)"
           ],
-          "quiz": [
-           {
-            "q": "Sophocles: Last line - full power! 9 Charjabug, 3 in each line. How many lines?",
-            "options": [
-             "3",
-             "6",
-             "27"
-            ],
-            "right": 0
-           }
-          ],
-          "quiz_flag": "al_hoku_l3",
-          "must_be_right": true,
           "wrong": [
-           "Sophocles: Hmm, that line won't power up. Try again!"
+           "Sophocles: Nope! Memory's a muscle - talk to me and we'll run it again."
           ],
           "after": [
            "Sophocles: Too much power! The Pinger's cables are tearing loose - Togedemaru, no!",

@@ -30,7 +30,8 @@ LEVELS = {"exp": (1.2, 1.5, 2.0), "prize": (1.5, 2.0, 3.0), "capture": (1.1, 1.2
 ALIAS = {"encounter_up": "encounter", "encounter_down": "stealth", "exp_up": "exp", "exp_down": "exp",
          "hp": "hp_restore", "pp": "pp_restore"}
 # {source: (story flag, one at a time)} - the C-Gear keeps the flag it always had
-SOURCES = {"pass_power": ("pp_on", True), "boost": ("boosts", False)}
+SOURCES = {"pass_power": ("pp_on", True), "boost": ("boosts", False),
+           "roto_loto": ("boosts_roto_loto", False)}   # (Alola's Roto Loto: listed here so a loaded save counts it at once, 12-14)
 
 
 def register(source, flag=None, one_at_a_time=False):
@@ -168,3 +169,47 @@ def restore(story, kind, val, label):
             for k in list(pp):
                 pp[k] = min(int(full.get(k, pp[k] + val)) if isinstance(full, dict) else pp[k] + val, pp[k] + int(val))
     return [f"{label}! Your lead Pokemon's PP was restored."]
+
+
+# ---- battle stat boosts in waiting (12-14, Kalos's O-Powers, G5) ----------------------------------------------------
+# X / Y: an Attack / Defense / Sp. Atk / Sp. Def / Speed / Accuracy / Critical Power is used before a battle; in the next
+# battle it fires on your lead, one a turn on consecutive turns from turn 1, and any not fired when the battle ends are
+# lost. queue_stage() files one; the battle takes the whole queue as it opens (take_stages: the story's queue is empty
+# from then on, however the battle ends), fires one at once (fire_stage) and one at each turn's end.
+STAGE_KEY = "boost_stages"
+STAGE_ALIAS = {"ATK": "ATTACK", "DEF": "DEFENSE", "SPA": "SPATK", "SPD": "SPDEF", "SPE": "SPEED", "ACC": "ACCURACY",
+               "EVA": "EVASION", "CRITICAL": "CRIT"}
+
+
+def queue_stage(story, stat, n=1, label=None, source="boost"):
+    """File a stat stage (a change_stages name, "CRIT" for the critical-hit ratio, or "ACCURACY") for the next battle."""
+    stat = STAGE_ALIAS.get(str(stat).upper(), str(stat).upper())
+    q = story.story_flags.setdefault(STAGE_KEY, [])
+    q.append({"stat": stat, "n": int(n), "label": label, "source": source})
+    return q
+
+
+def pending_stages(story):
+    return list((getattr(story, "story_flags", None) or {}).get(STAGE_KEY) or [])
+
+
+def take_stages(story):
+    """The whole queue, out of the story (a battle opening takes it)."""
+    flags = getattr(story, "story_flags", None)
+    return list(flags.pop(STAGE_KEY, None) or []) if isinstance(flags, dict) else []
+
+
+def fire_stage(battle):
+    """The battle's next stat boost on its lead Pokemon out: its lines ([] when none are left or nobody can take it)."""
+    q = battle.__dict__.get("_stage_q")
+    mon = getattr(battle, "player_pokemon", None)
+    if not q or mon is None or getattr(mon, "current_hp", 0) <= 0:
+        return []
+    e = q.pop(0)
+    stat, n = e["stat"], int(e["n"])
+    lines = [e["label"] + "!"] if e.get("label") else []
+    if stat == "CRIT":
+        v = battle.vol(mon)
+        v["focus"] = min(3, v.get("focus", 0) + n)
+        return lines + [f"{battle._label(mon)} is getting pumped!"]
+    return lines + battle.change_stages(mon, [[stat, n]])
