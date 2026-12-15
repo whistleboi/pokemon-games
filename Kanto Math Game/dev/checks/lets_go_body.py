@@ -192,6 +192,24 @@ check("Pichu Fur" in said and sum(bag.values()) in (1, 2, 3), f"Pikachu's ({said
 check(lg.materials(p, wild(p, (x + 4, y), 16, 3)) == "", "Pidgey's family isn't in Scarlet: Exp. only")
 del p.run.remove
 
+print("5b) Any region's Mart buys them (Jordan 12-15)")
+from src.states.systems.mart import PokeMartState
+for area in ("VIRIDIAN_CITY", "CHERRYGROVE_CITY"):
+    story.current_area_key = area
+    bag = paldea_lp.materials(story); bag.clear(); bag.update({"Pichu Fur": 5, "Gimmighoul Coin": 3})
+    mart = PokeMartState(g, p); g.change_state(mart); mart.on_welcome_dialogue_end(); mart.set_mode("SELL")
+    mart.set_category("MATERIALS")
+    key = "MATERIAL:Pichu Fur"
+    check(mart._list() == [key], f"{area}: SELL lists them, never Gimmighoul's Coins ({mart._list()})")
+    shot("5b_mart_" + area)
+    money, each = story.money, paldea_lp.worth("Pichu Fur")
+    mart.init_purchase(key); mart.max_qty(); mart.change_qty(-1); mart.confirm_purchase()
+    check(each > 0 and story.money == money + 4 * each and bag.get("Pichu Fur") == 1, f"4 sold at ${each} each")
+    check("MATERIAL" not in " ".join(str(k) for k in story.inventory), "nothing odd left in the Bag")
+    mart.set_mode("BUY")
+    check("MATERIALS" not in mart._categories(), "not on the BUY side")
+g.change_state(p); bag.clear()
+
 print("6) Every region's routes")
 REGIONS = [("HOENN", "HOENN_ROUTE_102", {"hoenn_version": "OMEGA_RUBY"}), ("JOHTO", "JOHTO_ROUTE_29", {}), ("SINNOH", "SINNOH_ROUTE_202", {}),
            ("UNOVA", "UNOVA_ROUTE_1", {"unova_version": "BLACK_2"}), ("KALOS", "KALOS_ROUTE_2", {"kalos_version": "X"}),

@@ -1,7 +1,8 @@
 """League Points, Pokemon materials and the TM Machine (Paldea; F9, 12-12), as Scarlet has them.
 
 - A wild Pokemon you knock out or catch in Paldea drops 1-3 of its family's material (Lechonk Hair...; each family's from the
-  file). Materials aren't Bag items: the count is kept here.
+  file). Materials aren't Bag items: the count is kept here. Let's Go
+  (src/world/lets_go.py) brings them in every region, and every region's Marts buy them (Jordan 12-15), $1 for each LP.
 - League Points come from Tera Raids, Cassiopeia (each Team Star base) and materials, traded at any TM Machine at half their
   price, the file's.
 - The TM Machine (the green counter of every Pokemon Center) makes a TM for its own LP and materials, the file's recipe.
@@ -64,6 +65,11 @@ def add_material(story, name, n):
 def worth(name):
     """The LP one of a material trades for."""
     return int((data().get("materials") or {}).get(name, 0))
+
+
+def family_of(name):
+    """The first Pokemon (National number) whose family drops a material, for its picture; or None."""
+    return min((int(p) for p, m in (data().get("drops") or {}).items() if m == name), default=None)
 
 
 def trade(story, name, n=None):
