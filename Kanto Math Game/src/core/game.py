@@ -36,7 +36,7 @@ def _apply_overlays(assets_dir, area_data):
     (kanto_handoff/hoenn_rom_tools/oras_fill.py), kept apart from the hand-kept area data."""
     prog = area_data.get("STORY_PROGRESSION") or {}
     for name in OVERLAYS:
-        path = os.path.join(assets_dir, name)
+        path = os.path.join(assets_dir, "data", name)
         if not os.path.exists(path):
             continue
         with open(path, encoding="utf-8") as f:
@@ -90,7 +90,7 @@ class Game:
         Button.sounds = {k: v for k, v in self.assets.ui_sfx.items() if v}
         self.data = DataManager(self.assets.base_dir)
         self.math = MathEngine(
-            Utils.find_json_file(self.assets.assets_dir, "math_levels.json")
+            Utils.find_json_file(os.path.join(self.assets.assets_dir, "data"), "math_levels.json")
         )
         self.story_manager = StoryManager()
         self.android = AndroidInput(self)  # phone typing, the Back button, leaving the app (src/core/android.py)
@@ -134,7 +134,7 @@ class Game:
 
         print("\n=== JSON LOADING ===")
         for key, base_name in data_files.items():
-            path = Utils.find_json_file(self.assets.assets_dir, base_name)
+            path = Utils.find_json_file(os.path.join(self.assets.assets_dir, "data"), base_name)
             if path:
                 try:
                     with open(path, "r", encoding="utf-8-sig") as f:
@@ -303,6 +303,16 @@ class Game:
         from src.core import settings
         settings.apply(self)
         prog = self.loader.area_data.get("STORY_PROGRESSION", {})
+        # (12-10) A save standing in a key its region retired (Paldea's menu-era GLASEADO_MOUNTAIN...) wakes on the walked
+        # map that replaced it, at that map's arrival: each region's area data lists its own in AREA_MOVED {old: new}.
+        moved = {k: v for k, v in self.loader.area_data.get("AREA_MOVED", {}).items() if not k.startswith("_")}
+        _fl = self.story_manager.story_flags   # (the places it had been to count as the walked maps: Fly, the Town Map)
+        for _old, _new in moved.items():
+            if _fl.get("visited_" + _old):
+                _fl.setdefault("visited_" + _new, True)
+        if self.story_manager.current_area_key in moved:
+            self.story_manager.current_area_key = moved[self.story_manager.current_area_key]
+            story_data = dict(story_data, spot=None)
         if self.story_manager.current_area_key not in prog:  # unknown area: back to the region's start
             self.story_manager.current_area_key = self.story_manager.get_region_start().get("start_area", "PALLET_TOWN")
 
@@ -363,6 +373,11 @@ class Game:
         if menu_snap is not None:
             menu_screens.start(self, menu_how, menu_snap, old_state, new_state)
         self.current_state.start()
+        try:   # (12-14: arriving in another area lets go of the last one's map - src/core/area_memory.py)
+            from src.core import area_memory
+            area_memory.left(self, old_state, self.current_state)
+        except Exception:
+            pass
         if hasattr(new_state, "ui_elements"):
             self.ui_manager.elements = new_state.ui_elements
 

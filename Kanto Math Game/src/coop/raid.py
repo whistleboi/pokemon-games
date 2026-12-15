@@ -144,11 +144,15 @@ def human_attack(battle, name, mon, plan):
         dmg = min(int(dmg * WRONG_POWER), int(battle.opp_max_hp * WRONG_CAP))
     if eff:
         dmg = max(1, dmg)
+    extra = []
+    if getattr(foe, "tera_row", None):   # (a Tera Raid's shield and cheers count for friends too; F9 12-12)
+        from src.world import paldea_raids
+        dmg = paldea_raids.hit(battle, mon, move, dmg, extra)
     battle.opponent_hp = max(0, battle.opponent_hp - dmg)
     foe.current_hp = battle.opponent_hp
     if eff > 1:
         lines.append("It's super effective!")
-    return lines
+    return lines + extra
 
 
 def boss_strikes(battle):

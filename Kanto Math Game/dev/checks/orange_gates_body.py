@@ -22,7 +22,7 @@ _tools = os.environ.get("ORANGE_TOOLS") or next((os.path.join(_d, "kanto_handoff
           [os.path.abspath(os.path.join(os.getcwd(), *[".."] * _n)) for _n in range(1, 8)]
           if os.path.isdir(os.path.join(_d, "kanto_handoff", "orange_rom_tools"))), "")   # (the first kanto_handoff above the game folder: main folder or a worktree, 11-23)
 G = json.load(open(os.path.join(_tools, "orange_gates.json"), encoding="utf-8"))
-TM = json.load(open("assets/town_maps.json", encoding="utf-8"))
+TM = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 AREAS = g.loader.area_data["STORY_PROGRESSION"]
 story.enter_region("ORANGE")
 BASE = {"received_starter_orange": True}
@@ -132,10 +132,11 @@ for gate in G["gates"]:
         elif k == "event_gift":
             st = town(key)
             o = opt(key, gate["text"])
-            story.inventory.pop(gate["item"], None)
+            story.inventory.pop(gate.get("item"), None)
+            story.story_flags.pop(gate.get("gift_flag"), None)   # (a gift that's a flag, not an item: Lapras the surf ride, 12-13)
             _team = list(story.player_team)
             ow._run_story_event(st, o["event"], st._check_menu_condition, lambda l: None)
-            sides[side] = story.inventory.get(gate["item"], 0) > 0
+            sides[side] = bool(story.story_flags.get(gate["gift_flag"])) if gate.get("gift_flag") else story.inventory.get(gate["item"], 0) > 0
             story.player_team[:] = _team
         elif k == "walk":   # (someone stands in the way: from "from", one "step"; before you don't get by, after you do. Murcott's Bug Catchers)
             st = town(key, gate.get("room"), gate["from"])

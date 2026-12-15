@@ -317,7 +317,7 @@ for _ in range(50):
 check(_t.npc_active, "a box still waiting for its click stays up")
 import json as _json
 from src.pokemon import tutors as _tut
-_TL = _json.load(open("assets/tm_learners.json", encoding="utf-8"))
+_TL = _json.load(open("assets/data/tm_learners.json", encoding="utf-8"))
 _tmoves = sorted(set().union(*_tut.moves_by_region(g).values()))
 check(len(_tmoves) > 50 and not [m for m in _tmoves if not _TL.get(m)],
       f"every tutor move has Pokemon that can learn it ({len(_tmoves)} moves; none: {[m for m in _tmoves if not _TL.get(m)]}) - 12-06, build_tutor_learners")

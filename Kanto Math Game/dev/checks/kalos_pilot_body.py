@@ -72,7 +72,7 @@ for f in [k for k in flags if k.startswith("xy_") or k.endswith("_kalos")]:
 story.player_team = []
 story.starting_region = "KALOS"
 story.badges["KALOS"] = []
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _geo = json.load(open("dev/builders/town_maps/kalos_geo.json", encoding="utf-8"))
 
 print("1) the maps: X's own walk grids, drawn by X's own 3D scenes")
@@ -80,7 +80,7 @@ for key, zone in (("VANIVILLE_TOWN", 0), ("KALOS_ROUTE_1", 258), ("AQUACORDE_TOW
     m = _tm.get(key) or {}
     pic = (m.get("roofs") or {}).get("_picture", {}).get("f", "")
     check(len(m.get("art", [])) == _geo[str(zone)]["h"] and pic == "xy_ground/K%d.png" % zone
-          and _os.path.exists("assets/xy_3d/K%d.npz" % zone),
+          and _os.path.exists("assets/3d/kalos/K%d.npz" % zone),
           f"{key}: X's zone {zone}, {_geo[str(zone)]['w']} x {_geo[str(zone)]['h']}, its scene {pic}")
 v = _tm["VANIVILLE_TOWN"]
 check(set(v.get("rooms", {})) >= {"home", "bedroom", "neighbors", "neighbors_2f", "house_road", "house_road_2f"},
@@ -140,10 +140,10 @@ for _ in range(4):
 check(flags.get("xy_met_neighbors") and any("Serena" in s for s in said) and any("Shauna" in s for s in said)
       and any("Rhyhorn" in s for s in said), f"Serena and Shauna meet you at the door; Rhyhorn roars ({said[:2]})")
 shot("02_vaniville")
-# (12-07, Jordan: "sky and cloud textures" - X's own sky dome, a/0/0/9, baked to assets/xy_3d/_sky.png by
+# (12-07, Jordan: "sky and cloud textures" - X's own sky dome, a/0/0/9, baked to assets/3d/kalos/_sky.png by
 #  kalos_map_tools/xsky.py and wrapped round the camera; X's drifting cloud shadows, _cloud_shadow.png, over the ground)
 import re as _re
-_vp = _re.search(r"xy_ground/K\d+\.png", json.dumps(json.load(open("assets/town_maps.json", encoding="utf-8"))["VANIVILLE_TOWN"]["roofs"]["_picture"]))
+_vp = _re.search(r"xy_ground/K\d+\.png", json.dumps(json.load(open("assets/data/town_maps.json", encoding="utf-8"))["VANIVILLE_TOWN"]["roofs"]["_picture"]))
 _sc = _l3.scene_of(g, _vp.group(0), at=(0, 0))
 _cx = float(_sc.lo[0] + _sc.hi[0]) / 2   # (above the town's south edge, looking north and a little up: the sky over it)
 _e = (_cx, float(_sc.hi[1]) + 2.0, float(_sc.hi[2]) + 4.0)

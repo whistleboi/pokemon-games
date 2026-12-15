@@ -1,4 +1,4 @@
-"""Paldea's post-game teams (Batch 11, paldea-2 12-09): assets/paldea_postgame.json for src/world/paldea_ace.py (the Academy
+"""Paldea's post-game teams (Batch 11, paldea-2 12-09): assets/data/paldea_postgame.json for src/world/paldea_ace.py (the Academy
 Ace Tournament) and the Gym Inspections' rematch events (src/world/story_events.py "paldea_insp_*"), every team from
 Pokemon Scarlet's own trainer table (kanto_handoff/paldea_rom_tools/postgame_dump.py -> cache/postgame_teams.json).
 
@@ -12,13 +12,14 @@ teachers' into their aces' first type - SKIPPED_TO_VERIFY).
 """
 import json
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
 TOOLS = os.path.normpath(os.path.join(GAME, "..", "..", "kanto_handoff", "paldea_rom_tools"))
 if not os.path.isdir(TOOLS):   # (a worktree: the handoff folder sits beside the main checkout)
     TOOLS = os.path.normpath(os.path.join(GAME, *[".."] * 5, "kanto_handoff", "paldea_rom_tools"))
-OUT = os.path.join(GAME, "assets", "paldea_postgame.json")
+OUT = os.path.join(GAME, "assets", "data", "paldea_postgame.json")
 STARTER = {"hono": "909", "kusa": "906", "mizu": "912"}
 # key -> (name, class, sprite, trainer ids (a starter suffix: one per first partner), the ace's Tera type (a starter: by it))
 ACE = {
@@ -46,8 +47,15 @@ GYMS = {"katy": ("mushi", "BUG", "katy.png"), "brassius": ("kusa", "GRASS", "bra
         "tulip": ("esper", "PSYCHIC", "tulip.png"), "grusha": ("koori", "ICE", "grusha.png")}
 
 
+# (national, the table's form) -> our own form id: Dendra's Paldean Tauros (Combat / Blaze / Aqua), Tyme's Midnight Lycanroc (as
+# Olivia's, alola_title_data). The table's other forms (Low Key Toxtricity, female Oinkologne, Sawsbuck, Three-Segment Dudunsparce) have no id of
+# their own here - they keep the species'. (12-09: the encyclopedia found the forms lost)
+sys.path.insert(0, TOOLS)
+from form_ids import FORM_IDS  # noqa: E402  (F3b 12-10: every form our game has - Tauros, Lycanroc, regional forms...)
+
+
 def _team(t, tera):
-    return {"team": [p["national"] for p in t["team"]], "levels": [p["level"] for p in t["team"]],
+    return {"team": [FORM_IDS.get((p["national"], p.get("form", 0)), p["national"]) for p in t["team"]], "levels": [p["level"] for p in t["team"]],
             "tera": [None] * (len(t["team"]) - 1) + [tera]}
 
 

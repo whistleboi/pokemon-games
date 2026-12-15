@@ -215,7 +215,7 @@ _EEVEE = [("Vaporeon User Polly", "f", 134, 55, ["HAZE", "MUDDY-WATER", "LAST-RE
           ("Sylveon User Kira", "f", 700, 54, ["LIGHT-SCREEN", "MOONBLAST", "LAST-RESORT", "PSYCH-UP"], "kira",
            "Seafolk Village's Steelix boat")]
 _EEVEE_FLAGS = ["al_eevee_" + e[5] for e in _EEVEE]
-_KAGE = "sheet:b2_c32.png"   # (Jordan 12-09: the Eevee Users wear their own trainer classes - Kagetora a Veteran, Black 2's)
+_KAGE = "sheet:g5_alola_veteran_m.png"   # (Jordan 12-09: the Eevee Users wear their own trainer classes - Kagetora a Veteran: Alola's own Gen 5 one, 12-10)
 _EEVEE_LOOK = {"polly": "b2_c45", "rea": "b2_c45", "jane": "b2_c45",   # (Madames: Black 2's Socialite, the same class)
                "linnea": "pt_swimmerw",   # (a Swimmer: Platinum's, in the sea off the beach - alola_open.py)
                "kira": "b2_c154", "braiden": "b2_c44", "chad": "b2_c69", "ishaan": "b2_c69"}   # (Preschooler, Gentleman, Janitors)
@@ -400,7 +400,7 @@ _add_person(_m2, *_art_near(_m2, 3, 5), _say(
 # joined to the shore, so the Lapras Paddle reaches the swimmers out on it as USUM has them. Any item of the file's that
 # now lies on that water is placed (a ball out on the sea, a hidden one on the seabed).
 def _open_sea(m, key, top, prefix, islands=None):
-    b = _np19.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "sm_3d",
+    b = _np19.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "3d", "alola",
                                 "A_%s.npz" % key))["bdhc"][..., 0]
     rows = [list(r) for r in m["art"]]
     H, W = len(rows), len(rows[0])

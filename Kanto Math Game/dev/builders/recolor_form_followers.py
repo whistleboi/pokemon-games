@@ -1,16 +1,16 @@
 """Following-Pokemon sheets for the colour-only forms (Jordan, 11-17: "any form variation or regional form
 change should have an accompanying overworld sprite"): the Orange Islands' Pinkan and Valencia Pokemon.
 No walking art exists for them, and they differ from their species only in colour, so each is its species'
-own sheet (assets/dungeon/followers/<dex>.png, shiny/<dex>.png) recoloured.
+own sheet (assets/graphics/dungeon/followers/<dex>.png, shiny/<dex>.png) recoloured.
 
-How the colours are found: the form's battle sprite (assets/sprites/pokemon/9103.png, Pinkan Butterfree) is
+How the colours are found: the form's battle sprite (assets/graphics/sprites/pokemon/9103.png, Pinkan Butterfree) is
 its species' battle sprite (12.png) recoloured pixel for pixel, so laying one on the other gives the form's
 colour for every colour the species has (shiny: shiny/12.png -> shiny/9103.png). Each colour on the walking
 sheet is matched to the nearest battle-sprite colour and moved the way that colour moved (its hue taken,
 lightness and saturation shifted by the same amount), so the sheet keeps its own outlines and shading.
 
     python dev/builders/recolor_form_followers.py [--contact <folder>]
--> assets/dungeon/followers/<dex>_<form>.png and shiny/<dex>_<form>.png (the name DungeonState._follower_img
+-> assets/graphics/dungeon/followers/<dex>_<form>.png and shiny/<dex>_<form>.png (the name DungeonState._follower_img
 tries first for a Pokemon of that form); --contact: a contact sheet per form (battle sprites, then the
 species' sheet beside the new one), for Jordan to look over.
 """
@@ -24,9 +24,9 @@ os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 import pygame
 
 FORMS = ("pinkan", "valencia")
-SOURCE = os.path.join("assets", "orange_area_data.json")   # (read only: its FORM_MAP has the Orange forms)
-SPRITES = os.path.join("assets", "sprites", "pokemon")
-OUT = os.path.join("assets", "dungeon", "followers")
+SOURCE = os.path.join("assets", "data", "orange_area_data.json")   # (read only: its FORM_MAP has the Orange forms)
+SPRITES = os.path.join("assets", "graphics", "sprites", "pokemon")
+OUT = os.path.join("assets", "graphics", "dungeon", "followers")
 # form sheets with no shiny one in their pack -> (battle sprite, shiny battle sprite) under SPRITES
 SHINY_ONLY = {"94_mega": (os.path.join("mega", "94_mega.png"), os.path.join("mega", "shiny", "94_mega.png"))}
 

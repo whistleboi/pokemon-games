@@ -1,5 +1,5 @@
 # Kalos in live 3D (11-29, the pilot): every walked Kalos map and room opens in the live view from Pokemon X's own
-# scene (assets/xy_3d, kanto_handoff/kalos_map_tools/xexport3d.py) - which needs the scene's ground under every open
+# scene (assets/3d/kalos, kanto_handoff/kalos_map_tools/xexport3d.py) - which needs the scene's ground under every open
 # tile (live3d.Scene.covers) - in the walker the game really uses (towns and rooms: the town walker; routes: the route
 # walker's RouteLive), with X's shading and Jordan's camera, under 40 ms a frame. Glue after harness_head.py:
 #   bash dev/checks/run.sh kalos_live3d
@@ -22,7 +22,7 @@ BATTLES = ("TrainerIntroState", "TrainerBattleState")
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 story.starting_region = "KALOS"; story.badges["KALOS"] = []
 story.story_flags.update({"xy_labs_hello": True, "xy_labs_lysandre": True, "xy_labs_key_told": True, "xy_hq_lobby": True, "xy_hq_lysandre": True, "xy_hq_shauna": True, "xy_hq_lure": True, "kalos_version": "X", "xy_woke": True, "xy_mom_morning": True, "xy_met_neighbors": True})
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 from src.dungeon import live3d as _l3
 check(_l3.available(g), "the live view can draw here (OpenGL)")
 

@@ -2,7 +2,7 @@
 
 The layout comes from galar_geo.json, which kanto_handoff/galar_rom_tools/galar_import.py writes from Jordan's own Shield
 file (the walk grid from the game's own floor / wall collision; doors from its warps, paired both ways; people with their
-spot at every story stage; signs, triggers, items) and each map's live 3D scene (assets/sw_3d, "sw_ground/<scene>.png").
+spot at every story stage; signs, triggers, items) and each map's live 3D scene (assets/3d/galar, "sw_ground/<scene>.png").
 This file adds what the file can't say in our words: who each person is and what they say, what each door opens, the
 story. People are fan-made 2D sheets (dev/builders/galar_people.py, gl_*.png); stand-ins (kx_ townsfolk) are listed in
 STAND_INS until Jordan's sheets come (questions/GALAR.md 11). Plan: kanto_handoff/ROADMAP_GALAR.md.
@@ -1002,7 +1002,7 @@ R4["scenes"] = [
 # The farming town on the hill (Shield's a_0301): the stadium (sign up for Milo's Gym mission), the Pokemon Center, the
 # old geoglyph on the hill west of town (Sonia, after the badge). A girl's riddle about the old stones (an Expert Belt).
 # The Gym (Bulbapedia, part 6): the mission field - herd the Wooloo past Gym Trainers Samuel, Mark and Leah - then Milo
-# on the pitch. Shield's Wooloo herding itself is left out for now: the trainers stand on the field (ROADMAP_GALAR.md).
+# on the pitch. The herding is built (12-10, src/world/galar_wooloo.py, below).
 TF = _base("TURFFIELD")
 _letters = iter(LETTERS)
 _tdoors = {}
@@ -1036,8 +1036,8 @@ _gm = _tr["gym"]
 _gy = next(y for y in range(len(_gm["art"]) - 1, 0, -1) if _gm["art"][y][53] in OPEN)
 _gm["art"][_gy][53] = "v"
 _gm["exits"]["v"] = "OUT:%d,%d" % _TSTAD
-_add(_gm, 53, 286, _say("Referee", "Referee: Herd the Wooloo to the far end of the field! The Gym Trainers will try to"
-                        " stop you.", _look=STAFF))
+_add(_gm, 53, 286, _say("Referee", "Referee: Herd every Wooloo onto the blue mat and the straw bales will drop! Four mats"
+                        " to the goal - and the Gym Trainers' Yamper will try to stop you.", _look=STAFF))
 _gm["moves"], _gm["scenes"] = {}, []
 for _i, (_x, _y, _nm, _f, _cls, _spr, _team, _lv, _intro, _won, _done) in enumerate((
         (57, 200, "Gym Trainer Samuel", "l", "GYM_TRAINER", "youngster.png", [829], [16],
@@ -1058,6 +1058,86 @@ for _i, (_x, _y, _nm, _f, _cls, _spr, _team, _lv, _intro, _won, _done) in enumer
     _gm["moves"]["%d,%d" % (_x, _y)] = {"m": "face", "d": _f, "s": 4}
     _gm["scenes"].append({"who": _nm, "trigger": "sight", "approach": True, "then": "talk", "after": "home",
                           "flag": _fl + "_spotted", "flag_condition": "not " + _fl})
+# The Wooloo herding (12-10, Galar's Gym puzzles; the rules in src/world/galar_wooloo.py, Bulbapedia's Turffield Stadium
+# page): four stretches, each ending in Shield's blue Wooloo mat before a wall of straw bales (the file's Fence_00..03 -
+# brokenfence01 8.4 m across and 1.6 deep, the last one brokenfence02, 6 deep); all the flock on the mat drops the wall.
+# The Wooloo roll away as you come at them. A flock of 20, as Shield's (Jordan 12-10: "Make it 20 Wooloo like Shield"). The
+# Gym Trainers' Yamper (none in the first stretch, two in the last) run about barging the Wooloo; a beaten trainer's
+# Yamper sits by them. The walls' models are props (dev/builders/galar_fx/turffield_bales.py: the room's scene is exported
+# without them). The flock starts spread over the first stretch (the file keeps no Wooloo spots: its compiled script
+# lets them out).
+TF_FLOCK = 20
+_tf_open = lambda x, y: 0 <= y < len(_gm["art"]) and 0 <= x < len(_gm["art"][0]) and _gm["art"][y][x] in OPEN
+
+
+def _tf_put(x, y, opt):
+    """_add, and the tile it went on."""
+    if not _tf_open(x, y):
+        x, y = min(_open(_gm), key=lambda t: abs(t[0] - x) + abs(t[1] - y))
+    _add(_gm, x, y, opt)
+    return [x, y]
+
+
+_tf_fences = []
+for _g in sorted((g for g in GEO["TURFFIELD_GYM"]["file_gates"] if "_Fence_" in g["id"]), key=lambda g: -g["y"]):
+    _tall = "brokenfence02" in _g["model"]
+    _rows = range(_g["y"] - 4, _g["y"] + 2) if _tall else range(_g["y"] - 1, _g["y"] + 1)
+    _bar = [[x, y] for y in _rows for x in range(43, 64) if _tf_open(x, y)]   # (the channel's width: the raised flower beds
+                                                                          #  either side are open in the grid)
+    _mat = [[x, y] for y in range(max(_rows) + 1, max(_rows) + 5) for x in range(_g["x"] - 3, _g["x"] + 4) if _tf_open(x, y)]   # (the funnel's
+                                                                          #  4 rows in front of the wall: 28 tiles for the 20)
+    _tf_fences.append({"at": [_g["x"], _g["y"]], "model": "fence02" if _tall else "fence01", "tall": 6.0 if _tall else 2.7,
+                       "tiles": _bar, "mat": _mat})
+_gm.setdefault("barred", [])
+for _k, _f in enumerate(_tf_fences):
+    _gm["barred"].append({"tiles": _f["tiles"], "look": "unseen", "until": {"condition": ["world:galar_wooloo:open:%d" % _k]},
+                          "lines": ["(A wall of straw bales. Herd all the Wooloo onto the blue mat in front of it!)"]})
+# (Shield's grid leaves the grass outside the field's stone walls open from the entrance plaza north - a way round every
+#  wall: an unseen fence on the channel's two sides, x 42 and 64, from the top end down past the entrance)
+_gm["barred"].append({"tiles": [[x, y] for y in range(41, len(_gm["art"])) for x in (42, 64) if _tf_open(x, y)], "look": "unseen",
+                      "lines": ["(The Wooloo field is fenced in. The way on is up the field.)"]})
+_TF_GONE = ["not:gl_tf_field", "not:has_grass_badge"]
+_tf_rng = __import__("random").Random(831)
+_tf_field = [(x, y) for y in range(254, 275) for x in range(44, 63) if _tf_open(x, y)]   # (below the first funnel's V)
+_tf_flock = []
+while len(_tf_flock) < TF_FLOCK:
+    _t = _tf_rng.choice(_tf_field)
+    if all(abs(_t[0] - a) + abs(_t[1] - b) >= 3 for a, b in _tf_flock):
+        _tf_flock.append(tuple(_tf_put(*_t, {"text": "Wooloo", "action": "EVENT", "no_tag": True, "_look": "mon:831",
+                                             "condition": list(_TF_GONE),
+                                             "event": {"lines": [], "world": "galar_wooloo", "wooloo": True}})))
+_tf_yamper = []
+for _i, _home, _rest, _box in ((0, (50, 214), (56, 201), (43, 196, 63, _tf_fences[0]["tiles"][0][1] - 1)),
+                               (1, (52, 176), (57, 162), (43, 131, 63, 193)),
+                               (2, (48, 104), (52, 84), (43, 59, 63, 128)),
+                               (2, (58, 104), (54, 84), (43, 59, 63, 128))):
+    _fl = "gym_trainer_TURFFIELD_%d" % _i
+    _tf_yamper.append({"home": _tf_put(*_home, {"text": "Yamper", "action": "EVENT", "no_tag": True, "_look": "mon:835",
+                                                "condition": list(_TF_GONE),
+                                                "event": {"lines": [], "world": "galar_wooloo", "yamper": True, "trainer": _fl}}),
+                       "rest": list(_rest), "box": list(_box), "trainer": _fl})
+# Where a Wooloo may not trot (it would be lost there): outside each funnel's V of stone walls (in the grid only a post every
+# other row: the flower beds behind them are open), the dead-end lane beside the last mat, the entrance plaza.
+_tf_no = set()
+for _f in _tf_fences:
+    _fx, _fy = _f["at"]
+    if _f["model"] == "fence02":
+        _tf_no |= {(x, y) for y in range(41, _fy + 6) for x in range(58, 64)}
+        continue
+    _ye = _fy
+    while not _tf_open(_fx - 4, _ye + 1) and not _tf_open(_fx + 4, _ye + 1):
+        _ye += 1
+    for y in range(_fy + 1, _ye + 16):
+        _l, _r = _fx - 4 - max(0, y - _ye) // 2, _fx + 4 + max(0, y - _ye) // 2
+        _tf_no |= {(x, y) for x in range(43, 64) if (x <= _l or x >= _r)}   # (the posts' own line too: no wedging
+                                                                       #  into the corners by the mat's mouth)
+_tf_no |= {(x, y) for y in range(277, len(_gm["art"])) for x in range(len(_gm["art"][0]))}
+_tf_no = sorted(t for t in _tf_no if _tf_open(*t))
+_gm["wooloo"] = {"fences": _tf_fences, "flock": [list(t) for t in _tf_flock], "yamper": _tf_yamper, "fresh_y": 277,
+                 "no": [list(t) for t in _tf_no]}
+_add(_gm, 52, 284, {"text": "League staff", "action": "EVENT", "_look": STAFF, "condition": list(_TF_GONE), "event": {
+    "lines": ["League staff: Wooloo stuck in a corner? I've rounded the flock up to the start of your stretch."],
+    "world": "galar_wooloo", "restart": True}})
 _gm["scenes"].append({"trigger": {"zone": [21, 4, 46, 26]}, "condition": ["not:has_grass_badge"], "flag": "gl_tf_field",
                       "cast": [_cast(STAFF[6:], (33, 20), ["Referee: Mission cleared! Well herded, Challenger.",
                                                          "Referee: Milo's waiting for you on the pitch."],
@@ -1245,20 +1325,49 @@ _add(_hr["stadium"], 20, 16, [
                "gift_item": {"LURE_BALL": 1}, "flag": "gl_hu_ball_guy"}},
     _say("Ball Guy", "Ball Guy: Nessa's tough! Ball Guy believes in you!", _look=BALL_GUY, condition=["gl_hu_ball_guy"]),
 ])
-# The Gym's mission (Shield's g0102): in from the south, by the referee; the pipes' water shuts the middle channel (the
-# coloured switches left out, like Turffield's herding), so round by the Gym Trainers to the north end and the pitch.
+# The Gym's mission (Shield's g0102): in from the south, by the referee; the pipes and their coloured switches (12-09,
+# "Gym puzzles next"; the rules in src/world/galar_gyms.py): every water wall and switch where the file has them, a switch
+# turning every pipe of its colour the other way. Which run at the start: galar_gyms.HU_START, picked by a search over
+# the file's 20 walls (all three colours needed - seven presses at best - the Gym Trainers on the way, and no way to trap
+# yourself: every one of its 45 reachable states still reaches the goal). Then the north end and the pitch.
 _hr["gym"] = _room("HULBURY_GYM", _HSTAD)
 _hg = _hr["gym"]
 _hg["art"][85][24] = "v"
 _hg["exits"]["v"] = "OUT:%d,%d" % _HSTAD
-_add(_hg, 26, 77, _say("Referee", "Referee: The water in the pipes blocks the middle way. Find your way round to the far"
-                       " end!", _look=STAFF))
-_hg["barred"] = [{"tiles": [[x, 61] for x in (23, 24, 25)], "look": "unseen", "until": {"condition": ["has_water_badge"]},
-                  "lines": ["(Water rushes out of the pipes here. There must be another way round.)"]}]
+_add(_hg, 26, 77, _say("Referee", "Referee: Water from the pipes blocks the way. Press the coloured switches to change"
+                       " the flow, and find your way to the far end!", _look=STAFF))
+_HU_WALLS = {   # (wall: its tiles - the 3-wide way it crosses; in the halls, the crossing it stands on)
+    "water_red_0": [[34,59],[35,59],[36,59]], "water_red_1": [[42,62],[42,63],[42,64]],
+    "water_yellow_0": [[45,56],[46,56],[47,56]], "water_red_2": [[42,37],[42,38],[42,39]],
+    "water_red_3": [[38,29],[38,30],[38,31],[38,32]], "water_red_4": [[13,38],[13,39],[13,40],[13,41]],
+    "water_red_5": [[5,56],[6,56],[7,56]], "water_yellow_1": [[35,44],[35,45],[35,46]],
+    "water_yellow_2": [[45,37],[45,38],[45,39],[46,37],[46,38],[46,39],[47,37],[47,38],[47,39]], "water_yellow_3": [[31,29],[31,30],[31,31],[31,32]],
+    "water_yellow_4": [[17,29],[17,30],[17,31],[17,32]], "water_yellow_5": [[23,34],[24,34],[25,34]],
+    "water_yellow_6": [[12,56],[13,56],[14,56]], "water_green_0": [[23,60],[24,60],[25,60]],
+    "water_green_1": [[1,41],[2,41],[3,41]], "water_green_2": [[10,29],[10,30],[10,31],[10,32]],
+    "water_green_3": [[19,23],[20,23],[21,23]], "water_green_4": [[22,23],[23,23],[24,23],[25,23]],
+    "water_green_5": [[26,23],[27,23],[28,23],[29,23]], "water_green_6": [[31,65],[31,66],[31,67],[31,68]],
+}
+_HU_SWITCHES = [("red", 38, 62), ("red", 43, 44), ("red", 3, 37), ("yellow", 36, 55), ("yellow", 30, 33), ("yellow", 18, 58), ("green", 18, 38)]
+_hg["barred"] = []
+for _w, _t in _HU_WALLS.items():   # (one column of Shield's own falling water per grill, on its middle tile, six tiles tall:
+    _xs, _ys = [q[0] for q in _t], [q[1] for q in _t]   #  galar_fx/hulbury_water.py; the grill's other tiles barred unseen)
+    _mx, _my = (min(_xs) + max(_xs)) / 2.0, (min(_ys) + max(_ys)) / 2.0
+    _mid = [int(_mx), int(_my)]
+    _across = max(_xs) - min(_xs) + 1
+    _when = {"condition": ["world:galar_gyms:hu_off:" + _w]}
+    _say_w = ["(Water pours down from the pipe above. A switch somewhere must change its flow.)"]
+    _hg["barred"].append({"tiles": [q for q in _t if list(q) != _mid], "look": "unseen", "until": _when, "lines": _say_w})
+    _hg["barred"].append({"tiles": [_mid], "look": "sheet:gl_hu_water%d.png" % (min(4, _across) if _across > 1 else 2),
+                          "flow": True, "see_through": True, "tall": 6, "nudge": [_mx - _mid[0], _my - _mid[1]],
+                          "until": _when, "lines": _say_w})
+for _c, _x, _y in _HU_SWITCHES:
+    _add(_hg, _x, _y, {"text": "Switch", "action": "EVENT", "no_tag": True, "_look": "sheet:gl_switch_%s.png" % _c,
+                       "event": {"lines": [], "world": "galar_gyms", "hu_press": _c}})
 _hg["moves"], _hg["scenes"] = {}, []
 for _i, (_x, _y, _nm, _f, _team, _lv, _intro, _won, _done) in enumerate((
         (33, 64, "Gym Trainer Julia", "d", [535], [21], "Gym Trainer Julia: Ready to get soaked? Nessa's Gym makes a splash!",
-         "Gym Trainer Julia: Washed out...", "Gym Trainer Julia: Round to the right - follow the dry floor."),
+         "Gym Trainer Julia: Washed out...", "Gym Trainer Julia: Each switch turns all the pipes of its colour. Think before you press!"),
         (8, 46, "Gym Trainer Heather", "d", [98, 341], [20, 20], "Gym Trainer Heather: Pinch, pinch! My crabs won't let go!",
          "Gym Trainer Heather: Shell-shocked!", "Gym Trainer Heather: Nessa's waiting at the end. Good luck!"),
         (32, 35, "Gym Trainer Lynn", "r", [223, 833], [20, 21], "Gym Trainer Lynn: Last stop before Nessa! Dive in!",
@@ -1331,12 +1440,13 @@ HU["hidden"] = {"27,46": "X_SP_DEF", "13,10": "X_SPEED", "21,19": "FULL_HEAL", "
 # ===================================================================================================== Galar Mine No. 2
 # Shield's a_d0302, drawn as a cave: in from Hulbury's harbour, with Hop. Bede on the way; three trainers; Team Yell
 # block the way - a battle side by side with Hop; at the far end more grunts, and Kabu sends them off. The way out to the
-# Motostoke Outskirts (4,50): batch 5. The TM53 ball (46,12) is over the water (the bike's upgrade): left out.
+# Motostoke Outskirts (4,50): batch 5. The TM53 ball (46,12), beyond two ponds, by the bike's water mode (12-09).
 M2 = _base("GALAR_MINE_2")
 _trainers(M2, [(39, 11, "Worker Francis", "d"), (36, 22, "Worker Yvonne", "d"), (31, 39, "Rail Staff Vincent", "d")])
 for _x, _y, _f, _g, _nm in ((42, 11, "gl_m2_dusk", {"DUSK_BALL": 3}, "3 Dusk Balls"),
                             (35, 23, "gl_m2_grip", {"GRIP_CLAW": 1}, "a Grip Claw"),
-                            (36, 40, "gl_m2_tm49", {"TM176": 1}, "TM176 (Sand Tomb)")):
+                            (36, 40, "gl_m2_tm49", {"TM176": 1}, "TM176 (Sand Tomb)"),
+                            (46, 12, "gl_m2_tm53", {"TM035": 1}, "TM035 (Mud Shot)")):
     _ball(M2, _x, _y, _f, _g, _nm)
 M2["hidden"] = {"22,39": "SOFT_SAND", "26,32": "STAR_PIECE"}
 _add(M2, 33, 30, _say("Hop", "Hop: Kabu's Gym is next - Motostoke! Let's get out of this mine, mate.", _look=HOP,
@@ -1406,7 +1516,7 @@ M2["edge_to"]["%d,%d" % (_mx, _my)] = [_ox, _oy]
 # ========================================================================================== Motostoke again: Marnie, Kabu
 # Back in Motostoke after the mine: Marnie battles you at the Budew Drop Inn (2 Burn Heals), a night's rest; next morning
 # Kabu's Gym - its front room (Shield's g0101, the door at 31,78), the mission (g0102: three patches of grass, each with a
-# Gym Trainer - battled here, as the file's catch-or-beat scoring is left out like Turffield's herding) and the pitch
+# Gym Trainer; the catch-or-beat scoring is built, 7b8e681ca, src/world/galar_gyms.py) and the pitch
 # (g0110 again, as for the ceremony): Kabu at the centre circle.
 _mr["inn"]["scenes"].append(
     {"trigger": {"zone": [2, 15, 17, 24]}, "condition": ["has_water_badge", "not:defeated_marnie_motostoke"],
@@ -1433,34 +1543,34 @@ _add(_mg, 11, 8, _say("Girl", "Kabu trains every morning before dawn. Fire burns
                       _look=STAND_INS["tr0148_00_childrenF"], no_tag=True))
 _add(_mg, 5, 5, _say("Boy", "Fire types melt Grass and Steel and Bug and Ice! Bring Water or Rock!",
                      _look=STAND_INS["tr0147_00_childrenM"], no_tag=True))
-# The mission field: in at its south-west corner (the grid's west strip and north end are shut off from it); the three Gym Trainers in the grass, the referee by the far gate.
+# The mission field (12-09, "Gym puzzles next"): Shield's stadium, in from its south tunnel. Five points from the wild
+# Pokemon in the three patches of tall grass - caught 2, beaten 1 (src/world/galar_gyms.py; Bulbapedia, Motostoke Stadium):
+# one visible in each patch, back after every battle; the patch's Gym Trainer beside it (Shield's spots). In Shield each
+# Gym Trainer joins the wild battle as your rival and is never battled directly - left out here (no 2-on-1 battles).
 _mr["gym"] = _room("MOTOSTOKE_GYM_MISSION", _MGYM)
 _mm = _mr["gym"]
-_mm["art"][25][11] = "v"   # (the field's own part of the walk grid: its south-west corner)
+_mm["art"][45][21] = "v"   # (the south tunnel the Challengers come in by)
 _mm["exits"]["v"] = "OUT:%d,%d" % _MGYM
 _mm["moves"], _mm["scenes"] = {}, []
-_MO_TR = []
-for _i, (_x, _y, _nm, _f, _team, _lv, _look, _intro, _won, _done) in enumerate((
-        (18, 26, "Gym Trainer Darren", "u", [837, 58], [24, 24], "sheet:kx_ace_m.png",
-         "Gym Trainer Darren: The left patch is mine! Feel the heat!", "Gym Trainer Darren: Burned out...",
-         "Gym Trainer Darren: Two more patches - up top and on the right."),
-        (21, 17, "Gym Trainer Chaka", "d", [850, 757], [24, 24], "sheet:kx_ace_f.png",
-         "Gym Trainer Chaka: Up here it's my grass - and my fire!", "Gym Trainer Chaka: Snuffed out!",
-         "Gym Trainer Chaka: Kabu's watching. Don't let your flame go out."),
-        (29, 28, "Gym Trainer Elle", "l", [757], [24], "sheet:kx_ace_f.png",
-         "Gym Trainer Elle: Salandit and I will smoke you out!", "Gym Trainer Elle: Cough... cough...",
-         "Gym Trainer Elle: Tell the referee you're done!"))):
-    _fl = "gym_trainer_MOTOSTOKE_%d" % _i
-    _MO_TR.append(_fl)
-    _add(_mm, _x, _y, {"text": _nm, "action": "EVENT", "_look": _look,
-                       "event": {"lines": [_intro], "flag": _fl, "battle": {
-                           "name": _nm, "class": "GYM_TRAINER", "sprite": "firebreather.png", "team": _team,
-                           "levels": _lv, "rewards": {"balls": 2}, "dialogue": {"player_won": [_won]}}, "done": [_done]}})
-_add(_mm, 22, 22, _say("Referee", "Referee: Three patches of grass, three Gym Trainers. Beat them all, and Kabu will see"
-                      " you on the pitch!", _look=STAFF))
-_mm["scenes"].append({"trigger": {"zone": [11, 11, 25, 25]}, "condition": list(_MO_TR) + ["not:has_fire_badge"],
+for _x, _y, _nm, _f, _says in (
+        (18, 26, "Gym Trainer Darren", "r", ["Gym Trainer Darren: The left patch is mine! Feel the heat!",
+                                            "Gym Trainer Darren: Beat a wild Pokemon for a point - catch it for two!"]),
+        (21, 17, "Gym Trainer Chaka", "d", ["Gym Trainer Chaka: Up here it's my grass - and my fire!",
+                                           "Gym Trainer Chaka: Five points and Kabu will see you on the pitch."]),
+        (29, 28, "Gym Trainer Elle", "l", ["Gym Trainer Elle: Salandit and I will smoke you out!",
+                                          "Gym Trainer Elle: Run from a battle and you get nothing - keep that fire burning!"])):
+    _add(_mm, _x, _y, _say(_nm, *_says, _look="sheet:kx_ace_%s.png" % ("m" if "Darren" in _nm else "f")))
+    _mm["moves"]["%d,%d" % (_x, _y)] = {"m": "face", "d": _f}
+for _x, _y, _pid, _lv in ((17, 27, 37, 24), (23, 18, 607, 25), (30, 26, 850, 25)):   # (Vulpix, Litwick, Sizzlipede: Shield's patches)
+    _add(_mm, _x, _y, {"text": "Wild Pokemon", "action": "EVENT", "no_tag": True, "_look": "mon:%d" % _pid,
+                       "event": {"lines": [], "world": "galar_gyms", "mo_wild": [_pid, _lv]}})
+_add(_mm, 24, 21, {"text": "Scoreboard", "action": "EVENT", "no_tag": True, "draw": "none",
+                   "event": {"lines": [], "world": "galar_gyms", "mo_board": True}})
+_add(_mm, 22, 22, _say("Referee", "Referee: Five points to clear the mission! Beat a wild Pokemon in the grass for one point,"
+                      " catch it for two. Running away earns nothing!", _look=STAFF))
+_mm["scenes"].append({"trigger": {"zone": [11, 11, 36, 45]}, "condition": ["world:galar_gyms:mo_done", "not:has_fire_badge"],
                       "flag": "gl_mo_field", "cast": [_cast(STAFF[6:], (22, 22), [
-                          "Referee: That's all three! Mission cleared.", "Referee: Kabu's waiting for you on the pitch."],
+                          "Referee: Five points! Mission cleared.", "Referee: Kabu's waiting for you on the pitch."],
                           then="event:galar_mo_pitch")]})
 # The pitch (Shield's g0110, as for the ceremony): Kabu at the centre circle.
 _mr["gym_pitch"] = _room("MOTOSTOKE_PITCH", _MGYM)   # ("gym...": the Leader's walked-Gym flow, gym_lobby.leader_in_room)
@@ -1480,8 +1590,8 @@ _link("MOTOSTOKE", MO, "MOTOSTOKE_OUTSKIRTS", MOO)
 # Over the bridge across North Lake Miloch with three badges (Bulbapedia, part 9): Bridge Field (the Nursery, the Digging
 # Duo), Stony Wilderness, Dusty Bowl, Giant's Mirror, Giant's Cap, Hammerlocke Hills, the Lake of Outrage (galar-2's map:
 # Shield's a_wr0101 north half; each zone its own wild Pokemon). Breeder Chloe again; Bede at the dragon-head stairs up to
-# Hammerlocke. Cut off by water (the bike's water mode, later): the Lake of Outrage's shore - its evolution stones, the
-# Assault Vest and Focus Sash - and the TMs on Bridge Field's island and across Dusty Bowl's pond.
+# Hammerlocke. Out over the water (the bike's water mode): the Lake of Outrage's balls and the TMs on Bridge Field's and
+# Dusty Bowl's islands - placed below.
 WN = _base("WILD_AREA_NORTH")
 _WN_CUT = ("z_wr0136_WR_LEAGUESTAFFF_NPC", "z_wr0136_WR_ANGLER_NPC")
 _used = {}
@@ -1510,6 +1620,16 @@ for _x, _y, _f, _g, _nm in ((74, 247, "gl_wn_water", {"WATER_STONE": 1}, "a Wate
                             (206, 69, "gl_wn_moon", {"MOON_STONE": 1}, "a Moon Stone"),
                             (171, 100, "gl_wn_sun", {"SUN_STONE": 1}, "a Sun Stone"),
                             (76, 130, "gl_wn_dawn", {"DAWN_STONE": 1}, "a Dawn Stone")):
+    _ball(WN, _x, _y, _f, _g, _nm)
+# 12-09 (Jordan: "Lake of Outrage next"): the balls out over the water, reached by the bike's water mode (gl_bike_water),
+# from Bulbapedia's area pages: the Lake of Outrage's three (TM65 on the north shelf; the Focus Sash and Assault Vest on
+# the northwest island), Bridge Field's island between the bridges and Dusty Bowl's northwest island (its evolution
+# stones are hidden items: _canon_hidden). Shield's TMs as the TM of their move here.
+for _x, _y, _f, _g, _nm in ((99, 29, "gl_wn_tm65", {"TM061": 1}, "TM061 (Shadow Claw)"),
+                            (28, 87, "gl_wn_sash", {"FOCUS_SASH": 1}, "a Focus Sash"),
+                            (58, 44, "gl_wn_vest", {"ASSAULT_VEST": 1}, "an Assault Vest"),
+                            (177, 267, "gl_wn_tm75", {"TM039": 1}, "TM039 (Low Sweep)"),
+                            (137, 66, "gl_wn_tm73", {"TM255": 1}, "TM255 (Cross Poison)")):
     _ball(WN, _x, _y, _f, _g, _nm)
 _trainers(WN, [(230, 215, "Pokemon Breeder Chloe", "l")])
 WN["scenes"] = [
@@ -1775,8 +1895,8 @@ _add(HL, 9, 21, _say("Team Yell Grunt", "Grunt: Route 6's closed! Team Yell's or
 # ========================================================================================================= Stow-on-Side
 # The market town on the cliffs (Shield's a_0601 with Route 6's west end in its south-east corner: the camp, Cara Liss,
 # five trainers). Hop at the foot of the stadium stairs (his new team); Opal with Allister's League Card; Allister's Gym
-# (Shield: the Ghost Gym) - its front room, the mission (the long dark hall: the file's cup ride left out, as the other
-# Gyms' puzzles) and the pitch. After the badge: Bede at the mural, Rose disqualifies him, Sonia and the two statues.
+# (Shield: the Ghost Gym) - its front room, the mission (the long hall's three teacup courses: src/world/galar_teacup.py)
+# and the pitch. After the badge: Bede at the mural, Rose disqualifies him, Sonia and the two statues.
 ST = _base("STOW_ON_SIDE")
 _letters = iter(LETTERS)
 _sdoors = {}
@@ -1820,7 +1940,7 @@ _STOW_GYMS = (
         "badge": "Gym Trainer: The Ghost Badge! Glimwood Tangle's past the stadium, on the way to Ballonlea.",
         "ball": "Ball Guy: Allister's Gym is spooky! Ball Guy is not scared. ...Much.",
         "boy": "Allister never takes his mask off. Not even to eat!",
-        "ref": "Referee: All the way up the hall, Challenger! The ghosts will try to stop you.",
+        "ref": "Referee: Hop in a teacup and ride the three courses down the hall, Challenger! Steer with care - the ghostly hands will fling you about.",
         "field": ["Referee: Mission cleared! You made it through the dark.", "Referee: Allister's waiting for you on the pitch."],
         "after": "Allister: ...You won. The ghosts like you. Ballonlea's through the Tangle."}, (
         (12, 165, "Gym Trainer Clive", "r", [710, 708, 710], [31, 31, 31], "Gym Trainer Clive: Boo! ...Did I scare you?",
@@ -1834,7 +1954,7 @@ _STOW_GYMS = (
         "badge": "Gym Trainer: The Fighting Badge! Glimwood Tangle's past the stadium, on the way to Ballonlea.",
         "ball": "Ball Guy: Bea trains from dawn till dusk! Ball Guy gets tired just watching.",
         "boy": "Bea's the youngest Gym Leader ever. She hardly says a word - she just trains!",
-        "ref": "Referee: Ride the cup up the hall, Challenger! Mind the gloves - they'll punch you across.",
+        "ref": "Referee: Hop in a teacup and ride the three courses down the hall, Challenger! Steer with care - the gloves will punch you across.",
         "field": ["Referee: Mission cleared! What a ride.", "Referee: Bea's waiting for you on the pitch."],
         "after": "Bea: ...A fine battle. Train hard, and you'll go further still. Ballonlea's through the Tangle."}, (
         (12, 165, "Gym Trainer Ian", "r", [759, 760], [31, 32], "Gym Trainer Ian: Bea's training made us tough! Hi-yah!",
@@ -1872,6 +1992,27 @@ for _sfx, _who, _look, _tlook, _tspr, _mission, _w, _gtr in _STOW_GYMS:
     _sm["art"][238][17] = "v"
     _sm["exits"]["v"] = "OUT:%d,%d" % _SGYM
     _add(_sm, 14, 225, _say("Referee", _w["ref"], _look=STAFF))
+    # (12-09, "Gym puzzles next": the cup ride - src/world/galar_teacup.py. The three courses between the file's goal
+    #  arches, its cups at their tops, its 15 hands on springs (PushBack_NN at the file's spots, each flinging the way its
+    #  turn faces: 0 back uphill, 180 on down, +-90 sideways - galar_rom_tools swplace's gate records))
+    _STG = {f["id"].rsplit("_", 1)[-1]: (f["x"], f["y"]) for f in GEO["STOW_GYM_%s_MISSION" % _who]["file_gates"]
+            if "PushBack_" in f["id"]}
+    _RY = {"00": 0, "01": 0, "02": 0, "03": 0, "04": 0, "05": 0, "06": 0, "07": 0, "08": 180, "09": 90, "10": 180,
+           "11": 90, "12": 0, "13": -90, "14": 180}
+    _FACE = {0: (0, 1), 180: (0, -1), 90: (1, 0), -90: (-1, 0)}
+    for _zn in (_sm.get("cam") or {}).get("zones") or []:   # (Jordan 12-09: Shield's camera over the courses - high, nearly
+        if _zn.get("pitch") == [63.0]:                       #  straight down, the course's whole width in view, the same between
+            _zn["pitch"], _zn["dist"] = [76.0], 19.0         #  the cups; its 63 degree zone (y 38 - 214) with Shield's distance)
+            _xs = [p[0] for t in _zn["tris"] for p in t]; _zs = [p[1] for t in _zn["tris"] for p in t]   # (the file gives one
+            _a, _b, _c, _d = min(_xs), max(_xs), min(_zs), max(max(_zs), 215.5)                               #  triangle - half the
+            _zn["tris"] = [[[_a, _c, 0.0], [_b, _c, 0.0], [_a, _d, 0.0]], [[_b, _c, 0.0], [_b, _d, 0.0], [_a, _d, 0.0]]]   # hall)
+    _sm["cam_turn"] = 180   # (Jordan 12-09: Shield's camera looks back down the hall - the cup comes down the screen)
+    _sm["teacup"] = {"courses": [[1, 172, 30, 214], [1, 116, 30, 158], [1, 49, 30, 102]],
+                     "cups": [[16, 212], [16, 156], [16, 100]],
+                     "hands": [[_STG[k][0], _STG[k][1]] + list(_FACE[_RY[k]]) for k in sorted(_STG)],
+                     "prop": "gl_teacup_" + ("bea" if _sfx else "allister"),
+                     "hit": ("A boxing glove on a spring punched the cup away!" if _sfx else
+                             "A ghostly hand on a spring flung the cup away!")}
     _sm["moves"], _sm["scenes"] = {}, []
     for _i, (_x, _y, _nm, _f, _team, _lv, _intro, _won, _done) in enumerate(_gtr):
         _fl = "gym_trainer_STOW_ON_SIDE_%d" % _i
@@ -1902,7 +2043,8 @@ _add(ST, 49, 82, _say("Doctor Evelyn", "Evelyn: We're on call for Challengers wh
 _add(ST, 42, 71, {"text": "Cara Liss", "action": "NPC", "target": "fossil_lab", "_look": "sheet:g5_cara_liss.png"})   # (Jordan's Gemini sheet, 12-09)
 _add(ST, 46, 71, _say("Backpacker", "Camping's the best! Cook a curry, and your Pokemon will love you for it.",
                       _look=STAND_INS["tr0050_00_backpacker"], no_tag=True))
-_add(ST, 34, 56, _both([   # (Sword: two Fossilized Birds; Shield: two Drakes - Bulbapedia, part 10)
+_add(ST, 34, 56, _both([   # (Sword: two Fossilized Birds; Shield: two Drakes - Bulbapedia, part 10. The flag is
+    #  gl_st_drake in both versions on purpose: one flag for 'he's given his fossils'; kept so saves and galar_s7 hold)
     {"text": "Fossil man", "action": "EVENT", "_look": STAND_INS["tr0151_00_middleM"], "condition": ["not:gl_st_drake"],
      "event": {"lines": ["Man: I dug these up in the Wild Area. No use to me - take them to Cara Liss on Route 6!",
                          "{player_name} received 2 Fossilized Birds!"],
@@ -1938,7 +2080,7 @@ for _x, _y, _f, _g, _nm in ((49, 70, "gl_st_tm15", {"TM055": 1}, "TM055 (Dig)"),
                             (15, 52, "gl_st_tm74", {"TM045": 1}, "TM045 (Venoshock)")):
     _ball(ST, _x, _y, _f, _g, _nm)
 # (The Rocky Helmet and TM30 sit by their spots - the lower tier and the clifftop are cut off in the walk grid.)
-# (Left out: the Cracked Pot at 32,52 - no Sinistea pots in the game yet.)
+# (The Cracked Pot at 32,52: the item exists now (the Tundra has one) - placed in ROADMAP_GALAR.md "Canon gaps" G1.)
 ST["hidden"] = {"44,74": "FOSSILIZED_FISH", "57,79": "RARE_CANDY", "51,75": "RARE_BONE", "25,64": "RARE_BONE",
                 "20,56": "X_SP_ATK", "3,32": "MAX_REVIVE", "22,52": "METAL_COAT"}
 ST["scenes"] = [
@@ -2039,7 +2181,7 @@ _add(_bs, 15, 21, [
     {"text": "Ball Guy", "action": "EVENT", "_look": BALL_GUY, "condition": ["not:gl_bl_ball_guy"],
      "event": {"lines": ["Ball Guy: Ball Guy in the glowing woods! A Love Ball - for Pokemon in love!"],
                "gift_item": {"LOVE_BALL": 1}, "flag": "gl_bl_ball_guy"}},
-    _say("Ball Guy", "Ball Guy: Opal's quiz! Ball Guy knows the answer is always pink!", _look=BALL_GUY,
+    _say("Ball Guy", "Ball Guy: Opal quizzes you mid-battle! Ball Guy guessed pink. Ball Guy was wrong!", _look=BALL_GUY,
          condition=["gl_bl_ball_guy"]),
 ])
 _add(_bs, 4, 12, [
@@ -2052,13 +2194,17 @@ _add(_bs, 4, 12, [
          condition=["gl_bl_trade"]),
 ])
 # Opal's Gym: three rooms the same shape (Shield's g0102-g0104), a Gym Trainer in each; the first room's door leads on.
-# Opal's quiz (Jordan 12-07: build it): each Gym Trainer's battle opens with Opal's question; a right answer raises your
-# first Pokemon's Speed, a wrong one lowers it (Shield: a boost or a drop). Opal asks three on the pitch (Sp. Atk + Sp. Def).
-_BQ_RIGHT, _BQ_WRONG = [["SPEED", 1]], [["SPEED", -1]]
+# Opal's quiz as Shield asks it (Bulbapedia, Ballonlea Stadium; Jordan 12-10, "do Ballonlea gym next"): at the end of
+# each Gym Trainer battle's first turn Opal's voice puts a question with two answers (src/states/battle.py, battle option
+# "turn_quiz"); right raises your Pokemon's stats, wrong lowers the same ones. Both answers to the first are right.
+def _bq(q, options, right, stats, n=1):
+    return {"turn": 1, "q": q, "options": options, "right": right,
+            "right_stages": [[st, n] for st in stats], "wrong_stages": [[st, -n] for st in stats],
+            "right_line": "Opal: Correct, dearie!", "wrong_line": "Opal: Wrong! Tsk."}
 _BQUIZ = [
-    {"q": "Opal: Which type hits a Fairy type hard?", "options": ["Poison", "Fighting", "Dragon"], "right": 0},
-    {"q": "Opal: Which of these is a Fairy-type move?", "options": ["Crunch", "Dazzling Gleam", "Thunderbolt"], "right": 1},
-    {"q": "Opal: Which type's moves can't touch a Fairy type at all?", "options": ["Steel", "Ghost", "Dragon"], "right": 2}]
+    _bq("Opal: Fairy types are weak to...?", ["Poison", "Steel"], [0, 1], ["ATTACK", "SPATK"]),
+    _bq("Opal: The last Trainer's name?", ["Annetta", "Annette"], [1], ["SPEED"]),
+    _bq("Opal: My breakfast every morning?", ["Curry", "Omelets"], [1], ["DEFENSE", "SPDEF"])]
 _br["gym"] = _room("BALLONLEA_GYM_1", _BSTAD, links=[("BALLONLEA_GYM_2", "gym_2")])
 _br["gym_2"] = _room("BALLONLEA_GYM_2", _BSTAD, links=[("BALLONLEA_GYM_1", "gym")])
 _br["gym_3"] = _room("BALLONLEA_GYM_3", _BSTAD)
@@ -2074,18 +2220,14 @@ for _i, (_rn, _nm, _team, _lv, _intro, _won, _done) in enumerate((
     _g["exits"]["v"] = "OUT:%d,%d" % _BSTAD
     _fl = "gym_trainer_BALLONLEA_%d" % _i
     _add(_g, 26, 22, {"text": _nm, "action": "EVENT", "_look": "sheet:kx_fairy_tale_girl.png",
-                      "event": {"lines": [_intro, "(Opal's voice rings out over the speakers...)"], "flag": _fl,
-                                "quiz": [_BQUIZ[_i]], "quiz_flag": "gl_bl_quiz_%d" % _i,
-                                "after_right": ["Opal: Correct, dearie! Your Pokemon's Speed rises."],
-                                "after_wrong": ["Opal: Wrong! Your Pokemon's Speed drops."], "battle": {
+                      "event": {"lines": [_intro], "flag": _fl, "battle": {
                           "name": _nm, "class": "GYM_TRAINER", "sprite": "exdy_fairytalegirl.png", "team": _team,
                           "levels": _lv, "rewards": {"balls": 2}, "dialogue": {"player_won": [_won]},
-                          "battle_options": {"quiz_stages": {"flag": "gl_bl_quiz_%d" % _i, "right": _BQ_RIGHT,
-                                                             "wrong": _BQ_WRONG}}}, "done": [_done]}})
+                          "battle_options": {"turn_quiz": [_BQUIZ[_i]]}}, "done": [_done]}})
     _g["moves"] = {"26,22": {"m": "face", "d": "l", "s": 4}}
     _g["scenes"] = [{"who": _nm, "trigger": "sight", "approach": True, "then": "talk", "after": "home",
                      "flag": _fl + "_spotted", "flag_condition": "not " + _fl}]
-_add(_br["gym"], 8, 21, _say("Opal", "Opal: Welcome, dearie. Battle my Trainers - and do answer my little questions.",
+_add(_br["gym"], 8, 21, _say("Opal", "Opal: Welcome, dearie. Battle my Trainers - I'll be asking questions as you go.",
                              _look=OPAL))
 _add(_br["gym"], 6, 21, _say("Referee", "Referee: Beat the Gym Trainer in each room to move on!", _look=STAFF))
 _br["gym"]["barred"] = [{"tiles": [[11, 21]], "look": "unseen", "until": {"condition": ["gym_trainer_BALLONLEA_0"]},
@@ -2105,18 +2247,8 @@ _bpp = _br["gym_pitch"]
 _py = next(y for y in range(len(_bpp["art"]) - 1, 0, -1) if _bpp["art"][y][103] in OPEN)
 _bpp["art"][_py][103] = "v"
 _bpp["exits"]["v"] = "OUT:%d,%d" % _BSTAD
-_add(_bpp, 104, 74, [
-    {"text": "Opal", "action": "EVENT", "_look": OPAL, "condition": ["not:has_fairy_badge", "not:gl_bl_quiz_opal"],
-     "event": {"lines": ["Opal: Before we battle, dearie - a little quiz. Answer well, and your Pokemon will thank you."],
-               "quiz": [{"q": "Opal: What's my favourite colour?", "options": ["Purple", "Pink", "White"], "right": 1},
-                        {"q": "Opal: How old do you think I am?", "options": ["Eighty-eight", "Sixteen", "Sixty"],
-                         "right": 1},
-                        {"q": "Opal: And what do people call me?", "options": ["The Witch", "The Fairy Queen", "The Wizard"],
-                         "right": 2}],
-               "quiz_flag": "gl_bl_quiz_opal",
-               "after_right": ["Opal: Every one right! Your Pokemon will shine in our battle. Talk to me when you're ready."],
-               "after_wrong": ["Opal: Tsk. Not quite. Your Pokemon will be a step slow. Talk to me when you're ready."]}},
-    {"text": "Gym", "action": "GYM", "_look": OPAL, "condition": ["not:has_fairy_badge", "gl_bl_quiz_opal"]},
+_add(_bpp, 104, 74, [   # (Opal's three questions come in the battle itself: galar_area_data.json, "turn_quiz")
+    {"text": "Gym", "action": "GYM", "_look": OPAL, "condition": ["not:has_fairy_badge"]},
     _say("Opal", "Opal: Pink! You've a little pink in you after all, dearie.", _look=OPAL, condition=["has_fairy_badge"]),
 ])
 # Ballonlea itself.
@@ -2921,7 +3053,9 @@ _add(_wsl, 15, 4, [
     _ev("Receptionist", STAFF, "galar_wy_semis", ["has_dragon_badge", "not:defeated_hop_semis"]),
     _ev("Receptionist", STAFF, "galar_wy_to_final", ["gl_wy_champ_day", "not:beat_galar_champion"]),
     _ev("Receptionist", STAFF, {"lines": [], "world": "galar_cup", "desk": True}, ["beat_galar_champion"]),   # (the Champion
-    #  tournaments, after the post-game story: src/world/galar_cup.py - the checklist's Gym / League rematches, 12-07)
+    #  tournaments, after the post-game story: src/world/galar_cup.py - the checklist's Gym / League rematches, 12-07.
+    #  The desk stands from beat_galar_champion but galar_cup only opens at its OPEN flag, gl_pg_hop_final, and says
+    #  "come back soon" until then - so the desk and the galar_pg mission's gl_pg_hop_final agree in play)
     _say("Receptionist", "Receptionist: The Champion Cup! Eight badges to enter.", _look=STAFF,
          condition=["not:has_dragon_badge"]),
     _say("Receptionist", "Receptionist: The finals are tomorrow. Rest up!", _look=STAFF,
@@ -3084,8 +3218,9 @@ _warp(R10, "ROUTE_10", "k", WY, "WYNDON", "j")
 # Sword (galar_sword_research.md): you fight Sordward at the altar and the Energy Plant (Shielbert takes Hop), Bea's Dynamax
 # Conkeldurr at Stow-on-Side, Gordie's Gigalith at Circhester, Zamazenta maddened on the roof and Zacian crowned (the catch),
 # Hop's Zamazenta. Flags by role, the same on both: gl_pg_brother1 / 2, gl_pg_mad, gl_pg_crowned.
-# Left out for now (with why): League Cards (no card collection yet), the stadium battles' three partners (a Max Raid:
-# one-on-one here) (the Champion Cup rematches: built 12-07, src/world/galar_cup.py), the tower's rental teams and ranks, Marnie's daily rematch, the Maximizers' credits, Ball Guy's card.
+# Built since: League Cards and the Champion Cup rematches (12-07, src/world/galar_cup.py), Ball Guy's prizes.
+# Still to do (ROADMAP_GALAR.md "Canon gaps"): the stadium battles' three partners (G14: one-on-one here), the tower's
+# rental teams and ranks, Marnie's daily rematch, the Maximizers' credits (G4).
 SHIELBERT, SORDWARD = "sheet:gl_shielbert.png", "sheet:gl_sordward.png"   # (Jordan's Gemini sheets 12-08)
 ASSISTANT = STAND_INS["tr0150_00_youngF"]
 PG = "beat_galar_champion"
@@ -3302,6 +3437,8 @@ MAPS = {"POSTWICK": PW, "GALAR_ROUTE_1": R1, "WEDGEHURST": WH, "GALAR_ROUTE_2": 
         "GALAR_ROUTE_7": R7, "GALAR_ROUTE_8": R8, "STEAMDRIFT_WAY": SW, "CIRCHESTER": CI, "GALAR_ROUTE_9": BY,
         "OUTER_SPIKEMUTH": OS, "SPIKEMUTH": SP, "GALAR_ROUTE_9_TUNNEL": TU,
         "GALAR_ROUTE_10": R10, "WYNDON": WY, "ISLE_OF_ARMOR": IS, "ISLE_OF_ARMOR_NORTH": IN,
+        "ISLE_SEA_WEST": ISW, "ISLE_SEA_NORTH": ISN, "ISLE_SEA_SOUTHWEST": ISSW, "ISLE_SEA_SOUTH": ISS,
+        "ISLE_SEA_SOUTHEAST": ISSE,
         "CROWN_TUNDRA": CTN, "CROWN_TUNDRA_SOUTH": CTS, "CROWN_TUNDRA_EAST": CTE}
 # Into each Gym, a flag (12-07, the playthrough): gl_signed_<TOWN> set as you first walk in, however you came (the desk's
 # Receptionist, the Gym Trainer at the front) - the Journal's "Sign up" step done, so inside the marker leads on, not out.
@@ -3496,6 +3633,28 @@ def _b2_pass(o):
         for v in o:
             _b2_pass(v)
 
+
+# ---- World Cap Pikachu (Alola's note 12-09, Jordan: its art was in our sources, PIKACHU_15): Sword / Shield gave Ash's
+# Pikachu in its caps by Mystery Gift (serial codes, Oct. - Nov. 2020: Lv. 25, Hardy, Static, a Poke Ball, Thunderbolt /
+# Quick Attack / Iron Tail / Electroweb - Serebii's Pikachu event page); the World Cap came with the same patch as the
+# Isle of Armor (Bulbapedia). Here: the deliveryman in every Galar Center, once (form 8008; no Pikashunium Z - USUM's).
+_GL_WCAP = "gl_gift_world_cap"
+_wcap = [{"text": "Deliveryman", "action": "EVENT", "_look": "sheet:hg_delivery.png", "condition": ["not:" + _GL_WCAP],
+          "event": {"lines": ["Deliveryman: A Mystery Gift for you! It's Pikachu - wearing a World Cap!",
+                              "Deliveryman: Its cap is from Ash's journey around the world. Take good care of it!"],
+                    "gift_pokemon": 8008, "gift_level": 25,
+                    "gift_moves": {"moves": ["THUNDERBOLT", "QUICK-ATTACK", "IRON-TAIL", "ELECTROWEB"],
+                                   "else": ["THUNDERBOLT", "QUICK-ATTACK", "IRON-TAIL", "ELECTROWEB"]}, "flag": _GL_WCAP}},
+         _say("Deliveryman", "Deliveryman: No more gifts for you today. Check back with us sometime!",
+              _look="sheet:hg_delivery.png", condition=[_GL_WCAP])]
+_wcap_n = 0
+for _m in MAPS.values():
+    for _r in [_m] + list((_m.get("rooms") or {}).values()):
+        if any(isinstance(c, dict) and c.get("action") == "HEAL" and c.get("text") == "Nurse"
+               for o in _r.get("people") or [] for c in (o if isinstance(o, list) else [o])):
+            _add(_r, 12, 7, json.loads(json.dumps(_wcap)))
+            _wcap_n += 1
+assert _wcap_n >= 10, "World Cap Pikachu: Galar's Centers not found (%d)" % _wcap_n
 
 for _m in MAPS.values():
     _b2_pass(_m)

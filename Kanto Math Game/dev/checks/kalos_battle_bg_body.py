@@ -1,5 +1,5 @@
 # Kalos's battle backgrounds (11-30, Region Checklist; Jordan 11-30: "render X's own"): X's own battle scenes (a/1/4/6),
-# rendered by kanto_handoff/kalos_map_tools/xbattlebg.py into assets/battle_bg/KALOS, and picked the way X uses them
+# rendered by kanto_handoff/kalos_map_tools/xbattlebg.py into assets/graphics/battle_bg/KALOS, and picked the way X uses them
 # (src/world/battle_bg.py): each Gym its own, the Elite Four by room, Diantha's stained glass, caves by kind, forests,
 # snow, beach, autumn, the sea and rivers.
 # Screenshots: dev/checks/out/kalos_battle_bg_*.png

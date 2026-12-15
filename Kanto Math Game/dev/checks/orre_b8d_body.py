@@ -46,7 +46,7 @@ def play(n=3000):
         st.update(); st.draw()
 
 
-_MV = _json.load(open("assets/moves.json", encoding="utf-8"))
+_MV = _json.load(open("assets/data/moves.json", encoding="utf-8"))
 
 import random as _random
 from src.world import poke_snacks as PS
@@ -57,7 +57,7 @@ story.story_flags = {k: True for k in ("orre_opening_seen", "orre_beat_willie", 
                                         "orre_power_on", "has_pyrite_badge", "move_offer_orre", "xd_nett_rom", "xd_spot_oasis",
                                         "orre_kids_grid", "xd_beluh_mail")}
 F = story.story_flags
-_TM = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_TM = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 for _a in ("ORRE_DESERT", "ORRE_POKE_SPOTS", "OASIS_POKE_SPOT", "CAVE_POKE_SPOT", "GATEON_PORT"):
     _m = _TM.get(_a) or {}
     for _f in [_m] + list(_m.get("floors") or []) + list((_m.get("rooms") or {}).values()):
@@ -186,7 +186,7 @@ n0 = story.inventory.get("POKE_SNACK", 0)
 PS.trainer_reward(g, _R([0.1]))
 check(story.inventory.get("POKE_SNACK", 0) == n0 + 1, "an Orre trainer beaten can leave a Poke Snack")
 # Bonsly after the Libra
-F["xd_bonsly_home"] = True
+F["xd_bonsly_fled"] = True   # (G5b: once it's run off the Libra, until you bring it in)
 v = PS._choose(g, "ORRE_POKE_SPOTS", _R([0.5, 0.1]))
 check(v and v["kind"] == "bonsly", "after the S.S. Libra, Bonsly can come")
 

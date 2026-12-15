@@ -3,7 +3,7 @@ the trainers' walking sheets (trchar###, numbered by its PBS trainertypes.txt: 3
 grunt...), the townsfolk (NPC ##), the overworld Pokemon (Pokemon ##: a column a Pokemon, a row a way it
 faces) and objects (a Poke Ball, a boulder).
 
-Copied to assets/dungeon/characters/; which sheet is whose is in assets/dungeon_sprites.json (kept by hand:
+Copied to assets/graphics/dungeon/characters/; which sheet is whose is in assets/data/dungeon_sprites.json (kept by hand:
 trainers by their battle sprite's name, the story figures by area and button, Pokemon by species).
     python dev/builders/import_dungeon_sprites.py ["<Pokemon Journeys V18 folder>"]
 """
@@ -14,7 +14,7 @@ sys.path.append(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__
 from src.core.sprite_paths import char_at   # noqa: E402  (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
 
 JOURNEYS = os.path.join("..", "..", "Pokemon Journeys V18")
-OUT = os.path.join("assets", "dungeon", "characters")
+OUT = os.path.join("assets", "graphics", "dungeon", "characters")
 WANT = ("trchar", "NPC ", "Pokemon ", "Object ")  # (the players: trchar000_1 Red, 001 Leaf)
 
 

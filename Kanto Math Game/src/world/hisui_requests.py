@@ -37,7 +37,7 @@ def condition(story, arg):
         moves = story.game.assets.moves if hasattr(story.game.assets, "moves") else {}
         if not moves:
             import json, os
-            moves = json.load(open(os.path.join("assets", "moves.json"), encoding="utf-8"))
+            moves = json.load(open(os.path.join("assets", "data", "moves.json"), encoding="utf-8"))
         return any(p and any(str((moves.get(str(m).upper()) or {}).get("type", "")).upper() == want
                              for m in (getattr(p, "moves", None) or [])) for p in story.player_team)
     if arg.startswith("form:"):

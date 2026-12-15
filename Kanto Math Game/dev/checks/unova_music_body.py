@@ -1,4 +1,4 @@
-# Unova's soundtrack (11-23): Black 2's own tracks (kanto_handoff/unova_map_tools/music.py -> assets/music/unova),
+# Unova's soundtrack (11-23): Black 2's own tracks (kanto_handoff/unova_map_tools/music.py -> assets/audio/music/unova),
 # picked by src/core/music.py's region_track as a player meets them: a town, its Center and Gym, a route by season,
 # the grotto off Floccesy Ranch, the battles.
 #   bash dev/checks/run.sh unova_music
@@ -38,11 +38,11 @@ def settle(n=10):
 
 
 print("1) the files")
-table = json.load(open("assets/music/unova/music.json", encoding="utf-8"))
+table = json.load(open("assets/audio/music/unova/music.json", encoding="utf-8"))
 names = set()
 for v in list(table["areas"].values()) + list(table["rooms"].values()) + list(table["kinds"].values()):
     names.update(v.values() if isinstance(v, dict) else [v])
-missing = sorted(n for n in names if not os.path.isfile(f"assets/music/unova/{n}.ogg"))
+missing = sorted(n for n in names if not os.path.isfile(f"assets/audio/music/unova/{n}.ogg"))
 check(not missing, f"every track music.json names is there ({len(names)} tracks; missing {missing})")
 
 print("2) a town, then its Center and Gym")
@@ -101,7 +101,7 @@ check(_ey == ["eye_01", "eye_02", "eye_03", "eye_04", "eye_08", "eye_11", "eye_1
 check(_own(_B("SCHOOL_KID", "School Kid Alan"), "eyes") == "eye_01" and _own(_B("SCHOOL_KID", "School Kid Serena"), "eyes") == "eye_02",
       "...a boy School Kid gets the boys' theme, a girl the girls' (by name, where the class line differs)")
 _eyes = set(table["eyes"].values()) | set(table.get("eyes_names", {}).values())
-check(all(os.path.isfile(f"assets/music/unova/{n}.ogg") for n in _eyes), f"every eyes-meet track is there ({len(_eyes)})")
+check(all(os.path.isfile(f"assets/audio/music/unova/{n}.ogg") for n in _eyes), f"every eyes-meet track is there ({len(_eyes)})")
 _used = set()
 for _a in g.loader.area_data["STORY_PROGRESSION"].values():
     if isinstance(_a, dict) and _a.get("region") == "UNOVA":

@@ -141,7 +141,7 @@ _team = _cm._story_team(g, "MIKAN_ISLAND", dict(_cissy))
 check(_team and getattr(_team[0], "preset_moves", None) and "WATER-GUN" in [str(m).upper() for m in _team[0].preset_moves] + [str(m).upper() for m in getattr(_team[0], "moves", [])]
       or bool(_cissy.get("team_moves")),
       f"Cissy fights with 5.7's own moves ({_cissy.get('team_moves')})")
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _gul = json.dumps(_tm["BUTWAL_ISLAND"])
 check('"oi_trainer": 37' in _gul and "team_moves" in _gul, "Gulzar (a map scene's battle) fights with 5.7's moves too")
 check(sum(1 for _ in json.dumps({k: prog[k] for k in ORANGE}).split('"team_moves"')[1:]) >= 58,
@@ -159,7 +159,7 @@ check(prog["TANGELO_ISLAND"]["explore_options"][1].get("stock", [])[:2] == ["POK
 #  section 1 opens each the way a player meets it: size, 5.7's picture, ways out, rooms)
 print("9) Trainer portraits from 5.7's file (11-24, Region Checklist): every Orange trainer's own picture, and its walking sheet")
 import json as _json
-_ds = _json.load(open("assets/dungeon_sprites.json", encoding="utf-8-sig"))
+_ds = _json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8-sig"))
 _own = _ds.get("trainers_ORANGE") or {}
 _seen = {}
 def _tr(o):
@@ -176,11 +176,11 @@ for _k, _a in g.loader.area_data["STORY_PROGRESSION"].items():
         _tr(_a)
 _old = {"swimmer_f.png", "swimmer_m.png", "fisherman.png", "firebreather.png", "jessie_james.png", "butch.png", "cassidy.png",
         "misty.png", "ruinmaniac.png", "acetrainer_m.png", "acetrainer_f.png", "battle_girl.png", "ranger_m.png", "ranger_f.png"}
-check(not _old & set(_seen) and all(os.path.isfile("assets/sprites/trainers/" + s) for s in _seen),
+check(not _old & set(_seen) and all(os.path.isfile("assets/graphics/sprites/trainers/" + s) for s in _seen),
       f"...{sum(_seen.values())} trainers, {len(_seen)} pictures, all 5.7's (FireRed's fr_ ones or 5.7's own), none of the old stand-ins ({sorted(_old & set(_seen))})")
 _pool = {t.get("sprite") for _a in g.loader.area_data["STORY_PROGRESSION"].values() if _a.get("region") == "ORANGE"
          for t in (_a.get("trainer_pool") or []) if isinstance(t, dict) and not str(t.get("sprite", "{")).startswith("{")}
-_tmo = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tmo = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _inmaps = set()
 def _bt(o):
     if isinstance(o, dict):

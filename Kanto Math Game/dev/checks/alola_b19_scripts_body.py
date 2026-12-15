@@ -21,7 +21,7 @@ story.starting_region = "ALOLA"
 
 _tf = json.load(open("dev/builders/town_maps/alola_townsfolk.json", encoding="utf-8"))
 _geo = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
 def _all_maps(m, key):
@@ -51,8 +51,9 @@ check(_given >= 300 and _given >= 0.9 * _listed, f"lines given on the maps: {_gi
 _spot_ok = all(_geo[k]["people"] and any(p["n"] == n and _a["art"][p["y"]][p["x"]] == "N" for p in _geo[k]["people"])
                for k, v in _placed.items() for n, (_mk, _c, _a) in v.items())
 check(_spot_ok, "each stands on the file's own spot for that person")
-check(all(any(f"{_c['text']}: " in l for l in _c["event"]["lines"]) and _c["_look"].startswith("sheet:kx_")
-          for v in _placed.values() for _mk, _c, _a in v.values()), "each has a look (a fan sheet) and says their line")
+check(all(any(f"{_c['text']}: " in l for l in _c["event"]["lines"]) and _c["_look"].startswith("sheet:")
+          for v in _placed.values() for _mk, _c, _a in v.values()), "each has a look (a walking sheet) and says their line")
+# (12-10: any sheet - since 12-08 the townsfolk walk in Black 2's class sheets or Alola's own Gen 5 ones, not Kalos's kx_)
 
 print("2) route trainers")
 _moved = len(_tf["trainers"])

@@ -1,6 +1,6 @@
 # ---- Paldea's walked world (12-09, Batch 11; rewritten as walk_galar.py was on 566ac9b9c): the old menu areas are gone
 # (the squad bases, the Paldean seas, the Great Crater...), so this walks the PALDEA_* maps from Cabo Poco through the
-# walked story's own gates - each map's "gated_exits" flags (assets/town_maps.json), then the post-game - and checks every
+# walked story's own gates - each map's "gated_exits" flags (assets/data/town_maps.json), then the post-game - and checks every
 # walked Paldea map is reached, the seas among them, with no dangling ways out. Kitakami's walked maps (all 16 from D1-B) are
 # in too, reached by the school-trip bus (Briar in the Academy, the driver back): the people's rides count as ways out. The
 # Terarium is left out till its batch is built (dev/paldea/SKIPPED_TO_VERIFY.md).
@@ -15,8 +15,8 @@ R, S = "PALDEA", "CABO_POCO"
 KITAKAMI = ("KITAKAMI", "MOSSUI_TOWN", "APPLE_HILLS", "KITAKAMI_HALL", "KITAKAMI_REVELERS_ROAD",   # (D1-A, 12-09)
             "INFERNAL_PASS", "ONI_MOUNTAIN", "WISTFUL_FIELDS", "MOSSFELL_CONFLUENCE", "FELLHORN_GORGE",   # (D1-B: all of it,
             "KITAKAMI_PARADISE_BARRENS", "KITAKAMI_TIMELESS_WOODS",                                       #  and its four caves)
-            "ONI_MOUNTAIN_CAVE", "CHILLING_WATERHEAD", "ONIS_MAW", "DREADED_DEN")
-_TM = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+            "ONI_MOUNTAIN_CAVE", "ONI_MOUNTAIN_CAVE_MIDDLE", "ONI_MOUNTAIN_CAVE_TOP", "CHILLING_WATERHEAD", "ONIS_MAW", "DREADED_DEN")
+_TM = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _TM = _TM.get("maps", _TM)
 WALKED = sorted(k for k in _TM if k in PROG and str(PROG[k].get("region", "")).upper() == R
                 and (k.startswith("PALDEA_") or k == S or k in KITAKAMI))
@@ -63,7 +63,8 @@ def map_reach(start):
     return seen
 
 
-ONE_WAY = {("PALDEA_ZERO_LAB", "PALDEA_ACADEMY"), ("KITAKAMI_HALL", "MOSSUI_TOWN")}   # (the ending's way home: the lab's lift up to the Academy;
+ONE_WAY = {("PALDEA_ZERO_LAB", "PALDEA_ACADEMY"), ("KITAKAMI_HALL", "MOSSUI_TOWN"),
+           ("PALDEA_MESAGOZA", "KITAKAMI")}   # (D5-A: Arven's bus from the south gate; the way back is the usual Kitakami bus)   # (the ending's way home: the lab's lift up to the Academy;
 #  D1-C: home to bed after the Mask Festival, with Kieran)
 _got = map_reach(S)
 _kt = [k for k in KITAKAMI if k in WALKED]

@@ -30,7 +30,7 @@ def _is_map(st):
 
 
 g.dungeon_routes = True; g.walk_towns = True
-_ukeys = set(json.load(open("assets/unova_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"])
+_ukeys = set(json.load(open("assets/data/unova_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"])
 print("1) older Unova saves (frozen copies, 11-25 and 11-29) load and play on")
 _new_game, _story0 = copy.deepcopy(g.data.data), g.story_manager
 _old = sorted(glob.glob(os.path.join("dev", "checks", "old_saves", "unova", "unova_*.json")))

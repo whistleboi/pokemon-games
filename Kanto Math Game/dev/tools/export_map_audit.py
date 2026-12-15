@@ -6,7 +6,7 @@ Writes dev/map_audit/ (not kept in git; run this again any time):
     index.html                 open this: each map beside its original, a tick and notes for each
     <REGION>/<AREA>/built.png  (or built_1.png, built_2.png... for each floor)
     <REGION>/<AREA>/original_*.png  copies of its source pictures
-The originals stay where they are: assets/backgrounds/<region>/ and dev/reference/maps/. To build a new map, see
+The originals stay where they are: assets/graphics/backgrounds/<region>/ and dev/reference/maps/. To build a new map, see
 dev/builders/town_maps/MAPPING_GUIDE.md."""
 import glob
 import html
@@ -21,11 +21,11 @@ sys.path.insert(0, GAME)
 import pygame  # noqa: E402
 
 OUT = os.path.join(GAME, "dev", "map_audit")
-BG = os.path.join(GAME, "assets", "backgrounds")
+BG = os.path.join(GAME, "assets", "graphics", "backgrounds")
 REF = os.path.join(GAME, "dev", "reference", "maps")
 TILE = 56  # (the game's own drawing size; saved at half that, and the page shows them at 16 px a tile, the originals' scale)
 K, R = "kanto/", "kanto/routes/"
-# area -> its source pictures (under assets/backgrounds, or "ref:" for dev/reference/maps). Routes are found by name.
+# area -> its source pictures (under assets/graphics/backgrounds, or "ref:" for dev/reference/maps). Routes are found by name.
 SOURCES = {
     "PALLET_TOWN": [K + "pallet_city.png"], "VIRIDIAN_CITY": [K + "viridian_city.png"], "PEWTER_CITY": [K + "pewter_city.png"],
     "CERULEAN_CITY": [K + "cerulean_city.png"], "BILLS_HOUSE": [K + "bills_city.png"], "VERMILLION_CITY": [K + "vermillion_city.png"],
@@ -116,7 +116,7 @@ def main():
     pygame.display.set_mode((8, 8))
     keep_downloads()
     render_journeys()
-    maps = json.load(open(os.path.join(GAME, "assets", "town_maps.json"), encoding="utf-8-sig"))
+    maps = json.load(open(os.path.join(GAME, "assets", "data", "town_maps.json"), encoding="utf-8-sig"))
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     groups, missing = {}, []

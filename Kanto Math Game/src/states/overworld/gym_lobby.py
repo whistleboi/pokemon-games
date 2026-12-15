@@ -130,6 +130,8 @@ class GymLobbyState(GameState):
 
             self.gauntlet = self.trainers + [self.leader]
             self.rematch = game.story_manager.is_region_champion(self.region)
+            if self.rematch and self.region == "KANTO" and not game.story_manager.story_flags.get("unlocked_national_dex"):
+                self.rematch = False   # (FireRed: the League's round-2 teams wait for the National Dex - Jordan 12-13)
             mode_text = "Rematch" if self.rematch else "League Challenge"
             if league_redo.league_open(game.story_manager, self.region):  # all 8 badges won again
                 self.redo, self.rematch, mode_text = True, False, "League Redo"
@@ -336,7 +338,8 @@ class GymLobbyState(GameState):
             rival_char = kr.get("character") or getattr(self.game, "rival_character", "blue")
             trainer_sprite = rival_image(self.game, rival_char) or self.game.assets.get_trainer_image("rival.png")
             starter_id = self.game.story_manager.rival_starter_id("KANTO", 1)
-            rematch = bool(self.game.story_manager.story_flags.get("beat_champion"))
+            rematch = bool(self.game.story_manager.story_flags.get("beat_champion")
+                           and self.game.story_manager.story_flags.get("unlocked_national_dex"))
             table = self.FRLG_CHAMPION_REMATCH if rematch else self.FRLG_CHAMPION
             team, team_levels = table.get(self.FRLG_RIVAL_LINE.get(starter_id, 4))
             t_data.update({"name": rival_name, "class": "CHAMPION", "team": list(team),
@@ -365,6 +368,8 @@ class GymLobbyState(GameState):
         if self.redo:  # League Redo: six Pokemon at level 100, a starred badge instead of the badge
             name = t_data.get("name") or "Leader"
             t_data["team"] = league_redo.redo_team(self.game, self.region, t_data.get("team", []))
+            for _k in ("team_moves", "team_items"):   # (by slot: they fit the old team only, G3 12-13)
+                t_data.pop(_k, None)
             t_data["levels"] = [league_redo.redo_level(self.game.story_manager)] * len(t_data["team"])
             badge = None if self.is_league else t_data.get("badge_reward")
             t_data["badge_reward"] = None
@@ -386,10 +391,23 @@ class GymLobbyState(GameState):
         cap_rematch = False
         if getattr(self, "leader_rematch", False) and is_leader and not self.redo:   # (HGSS's Leader rematch team)
             rm = self.leader.get("rematch") or {}
+            if rm.get("tiers"):   # (Emerald's four rematch teams, one after another, G3 12-13; src/world/phone.py calls you)
+                from src.world import phone as _phone
+                _n = _phone.leader_stage(self.game.story_manager, self.area_key, rm["tiers"])
+                rm = dict(rm["tiers"][_n], victory=f"leader_rematch_won_{self.area_key}_{_n}")
             t_data["team"] = list(rm.get("team") or t_data.get("team", []))
             t_data["levels"] = list(rm.get("levels") or t_data.get("levels") or [])
-            if rm.get("movesets"):
-                t_data["movesets"] = rm["movesets"]
+            if rm.get("victory"):   # (a staged rematch brings its own moves and items: the first team's go)
+                for _k in ("movesets", "team_moves", "team_items", "held_items"):
+                    t_data.pop(_k, None)
+            elif rm.get("team"):   # (HGSS's: by slot, the first team's don't fit; by species they still may)
+                for _k in ("team_moves", "team_items"):
+                    t_data.pop(_k, None)
+            for _k in ("movesets", "team_moves", "team_items", "held_items"):
+                if rm.get(_k):
+                    t_data[_k] = rm[_k]
+            if rm.get("double"):
+                t_data["battle_options"] = dict(t_data.get("battle_options") or {}, double=True)
             t_data["badge_reward"] = None
             t_data["rewards"] = {"balls": 10}
             _nm = _fill_names(self.game, t_data.get("name") or "Leader")
@@ -398,6 +416,8 @@ class GymLobbyState(GameState):
                                   "player_lost": [f"{_nm}: Not today! Train up and try again."]}
             for k in ("victory_flag", "badge_later"):
                 t_data.pop(k, None)
+            if rm.get("victory"):
+                t_data["victory_flag"] = rm["victory"]
         elif (getattr(self, "rematch", False) and not cap_rematch
                 and not (self.area_key == "INDIGO_PLATEAU" and is_leader)):
             rm = self.next_opponent.get("rematch")
@@ -405,10 +425,18 @@ class GymLobbyState(GameState):
                 frlg = self.FRLG_E4_REMATCH.get(str(t_data.get("name", "")).upper())
                 rm = {"team": frlg[0], "levels": frlg[1]} if frlg else None
             if rm:  # a rematch without its own "team" keeps the (starter-dependent) team, canon levels
+                if rm.get("team"):   # (another team: the first one's moves and items by slot don't fit it, G3 12-13)
+                    for _k in ("team_moves", "team_items"):
+                        t_data.pop(_k, None)
                 t_data["team"] = list(rm.get("team") or t_data.get("team", []))
                 t_data["levels"] = list(rm["levels"])
                 if rm.get("movesets"):  # the rematch team's own canon moves
                     t_data["movesets"] = rm["movesets"]
+                for _k in ("team_moves", "team_items", "held_items"):   # (and held items: ORAS's second round, G3 12-13)
+                    if rm.get(_k):
+                        t_data[_k] = rm[_k]
+                if rm.get("mega"):  # the rematch's own Mega (ORAS's Elite Four Mega Evolve only in round 2, 12-13)
+                    t_data["mega"] = rm["mega"]
             elif not self.next_opponent.get("rematch_ace"):   # (a set rematch ace, Orre's Realgam, is fitted below instead)
                 rematch_boost = levels.canon_league_boost(self.game)
 

@@ -5,7 +5,7 @@ the old mauville better... use old mauville and work the oras story into that ge
 The layout is Omega Ruby's own: where you can walk, its generators and machines, its way in and where its people stand,
 read from Jordan's game file by kanto_handoff/oras_map_tools (orasmap.export -> dev/builders/data/mauville_oras.json,
 "new_mauville"). One tile there is one tile here. It is drawn with Emerald's own New Mauville tiles (24_53.png), stamped
-into one picture (assets/tiles/em_ground/oras_new_mauville.png). Its way in and out is the door in Mauville, as before.
+into one picture (assets/graphics/tiles/em_ground/oras_new_mauville.png). Its way in and out is the door in Mauville, as before.
 """
 import json
 import os
@@ -13,7 +13,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))   # (dev/builders/town_maps -> the game folder)
 DATA = json.load(open(os.path.join(GAME, "dev", "builders", "data", "mauville_oras.json"), encoding="utf-8"))["new_mauville"]
-PICS = os.path.join(GAME, "assets", "tiles", "em_ground")
+PICS = os.path.join(GAME, "assets", "graphics", "tiles", "em_ground")
 TILES = {"floor": (16, 10), "wall_lo": (18, 4), "wall_hi": (18, 3), "counter": (5, 6), "plant": (12, 1), "mat": (16, 10)}
 VOID = (16, 14, 20)
 

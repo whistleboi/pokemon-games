@@ -1,7 +1,7 @@
 """Latest learnsets: every species (#1-1025) gets its level-up moves from the newest main-series game
 it appears in: Scarlet/Violet (+ DLC), else Sword/Shield (+ DLC), else BDSP, USUM, SM, ORAS, XY,
 B2W2, BW, HGSS, Pt, DP, FRLG, E, RS, Crystal, GS, Yellow, RB. Legends: Arceus/Z-A, Let's Go and
-Champions are skipped (different battle systems). Moves missing from assets/moves.json are added in
+Champions are skipped (different battle systems). Moves missing from assets/data/moves.json are added in
 its format. Custom learnsets (ids above 1025, e.g. Crystal Onix 9201) are kept.
 
 Data: PokeAPI's CSV tables (github.com/PokeAPI/pokeapi, data/v2/csv): pokemon_moves, moves,
@@ -56,7 +56,7 @@ for pid, groups in by_species.items():
             source[pid] = fam[0]
             break
 
-P = "assets/pokemon_levels.json"
+P = "assets/data/pokemon_levels.json"
 data = json.load(open(P, encoding="utf-8"))
 old = data.get("learnsets", {})
 for k, v in old.items():  # keep custom forms' learnsets and anything PokeAPI lacks
@@ -75,7 +75,7 @@ data["learnsets"] = {k: learnsets[k] for k in sorted(learnsets, key=int)}
 json.dump(data, open(P, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 # Moves the new learnsets use that moves.json lacks.
-M = "assets/moves.json"
+M = "assets/data/moves.json"
 moves = json.load(open(M, encoding="utf-8"))
 meta = {int(r["move_id"]): r for r in rows("move_meta.csv")}
 ail = {int(r["id"]): r["identifier"] for r in rows("move_meta_ailments.csv")}

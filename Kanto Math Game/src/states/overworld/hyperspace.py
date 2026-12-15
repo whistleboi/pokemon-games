@@ -127,7 +127,7 @@ class HyperspaceState(DungeonState):
             if pr is not None:
                 import os
                 import numpy as np
-                d = np.load(os.path.join(self.game.assets.assets_dir or "assets", "b2_3d", "prop_%s.npz" % name))
+                d = np.load(os.path.join(self.game.assets.assets_dir or "assets", "3d", "unova", "prop_%s.npz" % name))
                 v = np.concatenate([d[k][:, :3] for k in d.files if k.startswith("v")])
                 size = (float(np.ptp(v[:, 0])) or 1.0, float(np.ptp(v[:, 2])) or 1.0)
             cache[name] = (pr, size) if pr is not None else None

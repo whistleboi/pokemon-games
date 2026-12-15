@@ -34,7 +34,7 @@ _head = next((ln for ln in _lines if ln.startswith("===== UNOVA")), "")
 check(_head.endswith("MISSING 0") and "obtainable 157" in _head, f"all of Unova's dex obtainable ({_head[6:]})")
 
 print("2) the fossils: Lenora's choice, the museum's desk, the Antique Shop")
-_tm = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _tm = _tm.get("maps", _tm)
 _blob = _json.dumps(_tm["NACRENE_CITY"])
 check('"fossil_choice"' in _blob and '"COVER_FOSSIL"' in _blob and '"PLUME_FOSSIL"' in _blob and '"nacrene_museum"' in _blob,

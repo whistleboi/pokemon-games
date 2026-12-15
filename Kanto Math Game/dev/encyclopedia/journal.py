@@ -1,8 +1,8 @@
 """The encyclopedia's Journal pages (region/encyclopedia, 11-24; asked by the Journal branch for Jordan): built from the
 game's own data every time, since the Journal's wording and rewards keep changing (region/journal):
-  assets/quest_book.json   STORY: arcs of chapters, each over a mission (its page text is the game's own Journal text)
+  assets/data/quest_book.json   STORY: arcs of chapters, each over a mission (its page text is the game's own Journal text)
   JOURNAL_MISSIONS         the missions: start conditions, targets, steps, done flag / badge, rewards (SIDE ones too)
-  assets/quest_feats.json  FEATS: tiered goals and their rewards
+  assets/data/quest_feats.json  FEATS: tiered goals and their rewards
 "How to complete" sits under a fold (the book itself hides future chapters), with the walkthrough part that plays it."""
 import json
 import os
@@ -42,7 +42,8 @@ def place_link(k, slug):
     if not isinstance(k, str):
         return ""
     nm = (F.PLACES.get(k) or {}).get("route_name") or k.replace("_", " ").title()
-    return f'<a href="#place-{slug(k)}">{B.esc(F.fix(nm))}</a>' if k in F.MAPS else B.esc(F.fix(nm))
+    has_page = k in B.PLACE_ID if B.PLACE_ID else k in F.MAPS   # (a map with no place page yet, e.g. one still being built, stays plain text)
+    return f'<a href="#place-{slug(k)}">{B.esc(F.fix(nm))}</a>' if has_page else B.esc(F.fix(nm))
 
 
 def cond_words(c, slug):

@@ -68,7 +68,7 @@ def _img(state, name, size, folder=("characters", "orre_garden")):
     if k not in _IMG:
         try:
             _IMG[k] = pygame.transform.scale(pygame.image.load(os.path.join(
-                state.game.assets.assets_dir, "dungeon", *folder, name)).convert_alpha(), (size, size))
+                state.game.assets.assets_dir, "graphics", "dungeon", *folder, name)).convert_alpha(), (size, size))
         except (pygame.error, FileNotFoundError):
             _IMG[k] = None
     return _IMG[k]

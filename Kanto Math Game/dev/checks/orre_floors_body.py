@@ -40,7 +40,7 @@ def play(n=300):
 
 
 SP = g.loader.area_data["STORY_PROGRESSION"]
-TM = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+TM = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 ORRE = sorted(k for k, v in SP.items() if isinstance(v, dict) and str(v.get("region", "")).upper() == "ORRE")
 PLACES = [a for a in ORRE if (TM.get(a) or {}).get("floors")]
 
@@ -57,6 +57,9 @@ def _harvest(o):
                 FLAGS.update(x for x in o[k] if isinstance(x, str))
         if isinstance(o.get("flag_values"), dict):
             FLAGS.update(o["flag_values"])
+        _u = o.get("until")   # (a barred door's own lock, opened by a story module's code - the Shadow Lab's DNA lock,
+        if isinstance(_u, dict) and isinstance(_u.get("condition"), list):   #  orre_dna.py: random loot can lie behind it)
+            FLAGS.update(c for c in _u["condition"] if isinstance(c, str) and not c.startswith(("not ", "!")) and ":" not in c)
         for v in o.values():
             _harvest(v)
     elif isinstance(o, list):

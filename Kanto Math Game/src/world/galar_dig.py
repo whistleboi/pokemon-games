@@ -7,7 +7,7 @@ The two brothers dig up a handful of items for a fee: the games ask 500 Watts, a
 The haul is drawn from DIG (the games' own kinds: the four fossils, the evolution stones, the weather rocks and the
 like). Both versions dig the same things, so either side can join every fossil pair at Cara Liss on Route 6.
 
-Map event: {"world": "galar_dig", "brother": "skill" | "stamina", "lines": [...]} (assets/town_maps.json WILD_AREA_NORTH).
+Map event: {"world": "galar_dig", "brother": "skill" | "stamina", "lines": [...]} (assets/data/town_maps.json WILD_AREA_NORTH).
 """
 import random
 

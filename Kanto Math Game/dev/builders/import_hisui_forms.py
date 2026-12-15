@@ -61,14 +61,14 @@ def main():
     P = os.path.join(SRC, "Pokemon")
     C = os.path.join(SRC, "Characters")
     for name, sid, form in sorted(FORMS):
-        _frame(_find(os.path.join(P, "Front"), name), os.path.join(A, "sprites", "pokemon", "altform", "%d_%s.png" % (sid, form)))
-        _frame(_find(os.path.join(P, "Back"), name), os.path.join(A, "sprites", "pokemon", "back", "%d-%s.png" % (sid, form)))
-        _frame(_find(os.path.join(P, "Front shiny"), name), os.path.join(A, "sprites", "pokemon", "shiny", "%d-%s.png" % (sid, form)))
+        _frame(_find(os.path.join(P, "Front"), name), os.path.join(A, "graphics", "sprites", "pokemon", "altform", "%d_%s.png" % (sid, form)))
+        _frame(_find(os.path.join(P, "Back"), name), os.path.join(A, "graphics", "sprites", "pokemon", "back", "%d-%s.png" % (sid, form)))
+        _frame(_find(os.path.join(P, "Front shiny"), name), os.path.join(A, "graphics", "sprites", "pokemon", "shiny", "%d-%s.png" % (sid, form)))
         for sub in ("shiny/back", "back/shiny"):
             _frame(_find(os.path.join(P, "Back shiny"), name),
-                   os.path.join(A, "sprites", "pokemon", *sub.split("/"), "%d-%s.png" % (sid, form)))
+                   os.path.join(A, "graphics", "sprites", "pokemon", *sub.split("/"), "%d-%s.png" % (sid, form)))
         for sub, dst in (("Followers", ""), ("Followers shiny", "shiny")):
-            out = os.path.join(A, "dungeon", "followers", dst, "%d_%s.png" % (sid, form))
+            out = os.path.join(A, "graphics", "dungeon", "followers", dst, "%d_%s.png" % (sid, form))
             os.makedirs(os.path.dirname(out), exist_ok=True)
             shutil.copyfile(_find(os.path.join(C, sub), name), out)
         print(sid, form)

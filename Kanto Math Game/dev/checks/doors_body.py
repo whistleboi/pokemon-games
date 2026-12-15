@@ -27,7 +27,7 @@ def settle(n=6):
         st.update()
 
 
-M = json.load(open("assets/town_maps.json", encoding="utf-8"))
+M = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 t0 = time.time()
 walked, shut, far, skipped = 0, [], [], []
 for area, m in M.items():

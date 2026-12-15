@@ -17,7 +17,7 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 story.starting_region = "ALOLA"
-TM = json.load(open("assets/town_maps.json", encoding="utf-8"))
+TM = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 GEO = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))
 from src.world import alola_side as _as
 from src.states.systems.pick_list import PickListState
@@ -248,7 +248,8 @@ _k = _ne["event"]["berry_pile"]["key"]
 story.story_flags.pop(_k, None); story.story_flags.pop(_k + "_ever", None)
 story.inventory["LIECHI_BERRY"] = story.inventory["COBA_BERRY"] = 0
 cur = side(town("PONI_WILDS", _near), _ne["event"])
-check(story.inventory.get("LIECHI_BERRY") == 1 and isinstance(cur, WildBattleState) and cur.opponent_pokemon.id == 739
+from src.states.battle_many import SosBattleState as _Sos   # (gap G9: a wild one in Alola may call for help)
+check(story.inventory.get("LIECHI_BERRY") == 1 and isinstance(cur, (WildBattleState, _Sos)) and cur.opponent_pokemon.id == 739
       and 41 <= cur.opponent_pokemon.level <= 44, f"the first pick: the big pile's Liechi Berry, and a Crabrawler leaps out ({said[-2:]})")
 import random as _rnd
 _choice = _rnd.choice
@@ -297,8 +298,8 @@ check(not any(t in ("SECLUDED_SHORE", "ULTRA_SPACE") for a in _sp.values() if is
 def _fold_a5_finder():
     import json
     import pygame
-    T = json.load(open("assets/town_maps.json", encoding="utf-8"))
-    FIG = json.load(open("assets/dungeon_sprites.json", encoding="utf-8"))["figures"]
+    T = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+    FIG = json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8"))["figures"]
 
 
     def opts(m):

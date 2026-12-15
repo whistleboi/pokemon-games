@@ -155,7 +155,7 @@ check({"raids", "dynamax", "gmax", "lair", "wilds"} <= set(_gf), f"Galar's own F
 check(all(p in GK for p in _gf["wilds"]["places"]), "Into the Wilds: every place is a walked Galar map")
 _given = [t for f in ft["GALAR"] for tier in f["tiers"] for t in ([tier[1]["tm"]] if isinstance(tier[1].get("tm"), str) else (tier[1].get("tm") or []))]
 check(all(t in tms for t in _given) and len(_given) == len(set(_given)), "Galar's Feat TMs: real TMs, none twice")
-_used = set(re.findall(r"TM\d{3}", json.dumps([tmaps[k] for k in GK]) + open("assets/galar_area_data.json", encoding="utf-8").read()))
+_used = set(re.findall(r"TM\d{3}", json.dumps([tmaps[k] for k in GK]) + open("assets/data/galar_area_data.json", encoding="utf-8").read()))
 _new = [t for i in ("raids", "dynamax", "gmax", "lair", "wilds") for tier in _gf[i]["tiers"] for t in ([tier[1]["tm"]] if tier[1].get("tm") else [])]
 check(not (set(_new) & _used), f"the new Feats' TMs aren't handed out on Galar's maps ({sorted(set(_new) & _used)})")
 story.starting_region = "GALAR"

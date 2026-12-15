@@ -2,7 +2,7 @@
 streams your hide-and-seek and her chat gives hints. A town map's key
 
     "stream": {"while": [flags], "until": flag,        on while every "while" flag is set and "until" isn't
-               "title": "...", "host": "Iono", "host_sprite": "iono.png" (assets/sprites/trainers),
+               "title": "...", "host": "Iono", "host_sprite": "iono.png" (assets/graphics/sprites/trainers),
                "flags": [flag per hidden one], "need": n,  found = how many of "flags" are set (need: default all)
                "hints": [line per stage],                   hints[found] shows while you look (the last one past the end)
                "chat": [[name, line], ...],                 the chat, a line every CHAT_EVERY frames, round and round
@@ -121,7 +121,7 @@ def _host_img(name, size):
     k = (name, size)
     if k not in _HOST:
         try:
-            img = pygame.image.load(f"assets/sprites/trainers/{name}").convert_alpha()
+            img = pygame.image.load(f"assets/graphics/sprites/trainers/{name}").convert_alpha()
             box = img.get_bounding_rect()
             img = img.subsurface(box) if box.w and box.h else img
             sc = size / max(img.get_width(), img.get_height())

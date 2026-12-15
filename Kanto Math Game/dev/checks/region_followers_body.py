@@ -1,4 +1,4 @@
-# A following Pokemon's walking sheet: a game-built region's own overworld sheet first, assets/dungeon/followers as the
+# A following Pokemon's walking sheet: a game-built region's own overworld sheet first, assets/graphics/dungeon/followers as the
 # fallback, and a form only one region drew keeps that region's look wherever it follows you (Jordan 11-23).
 #   bash dev/checks/run.sh region_followers
 import os
@@ -65,7 +65,7 @@ check(first(["249_onlyorange", "249"]) == "249.png", "with no region's sheet for
 
 print("4) shiny: the shiny follower sheet before a region's (theirs have no shiny colours)")
 go("ORANGE")
-sh = os.path.isfile(os.path.join("assets", "dungeon", "followers", "shiny", "249.png"))
+sh = os.path.isfile(os.path.join("assets", "graphics", "dungeon", "followers", "shiny", "249.png"))
 check(first(["249"], shiny=True) == ("249.png" if sh else "oi_138.png"), f"shiny Lugia in Orange ({first(['249'], shiny=True)})")
 
 print("5) the walking map draws it")

@@ -1,10 +1,10 @@
 """Soaring in the Sky, 3D (Jordan, 11-14: the "baked 2.5D, phone-safe" try): what the flight needs to know.
 
 The ground is the 2D version's map of Hoenn, or Omega Ruby's own sky map baked from Jordan's game file
-(kanto_handoff/oras_rom_tools/bake_soaring3d.py -> assets/soaring3d): GROUND below. Places are in world units,
+(kanto_handoff/oras_rom_tools/bake_soaring3d.py -> assets/graphics/soaring3d): GROUND below. Places are in world units,
 x east, z south (Omega Ruby's: Hoenn is about 48 000 x 36 000). The screen: src/states/overworld/soaring3d.py.
 
-What's out there comes from the HOENN_SOARING_IN_THE_SKY area's own menu (assets/hoenn_area_data.json):
+What's out there comes from the HOENN_SOARING_IN_THE_SKY area's own menu (assets/data/hoenn_area_data.json):
 - each EXIT to a Mirage place is a spot below to land on;
 - the six SEEK legends (the Journal's "Soaring in the Sky", hoenn_s30) wait in the sky, as in ORAS: a Dimensional
   Rift south of Dewford Town (Dialga, Palkia, then Giratina) and a storm cloud north of Fortree City (Tornadus,
@@ -38,7 +38,7 @@ def give_flute(story):
 def flute_block(story):
     """Why the Eon Flute can't be played here (a line to show), or None. It plays in any region (Jordan, 11-18: whoever
     has their Mega Latias / Latios in another region is a Champion of two, so may soar there and land there too);
-    the flight's area is a border area (assets/hoenn_area_data.json "border"), so going up keeps the region you're in."""
+    the flight's area is a border area (assets/data/hoenn_area_data.json "border"), so going up keeps the region you're in."""
     area = story.get_current_area_data() or {}
     if area.get("indoors") or area.get("battle_type") in ("indoor", "cave"):
         return "There's no open sky here. Try it outside!"
@@ -48,22 +48,22 @@ def flute_block(story):
 
 # Which ground you fly over (Jordan, 11-14: "use that map instead of the blurry one"; 11-18: one big world):
 #   "world" - Hoenn, Johto, Kanto, the Sevii and Orange Islands as one ground, placed as Jordan's world map has them
-#             (assets/soaring3d/world, dev/builders/make_soaring_world.py); only where you've been is clear, the rest
+#             (assets/graphics/soaring3d/world, dev/builders/make_soaring_world.py); only where you've been is clear, the rest
 #             is under clouds (cover_open below). Hoenn is the same size and in the same place as on the "map" ground;
 #   "map"   - the 2D version's ground: the game's own Hoenn map picture redrawn in our pixel style
-#             (assets/soaring3d/map_ground.png, from hoenn-soaring-2d's dev/builders/make_soaring_ground.py);
+#             (assets/graphics/soaring3d/map_ground.png, from hoenn-soaring-2d's dev/builders/make_soaring_ground.py);
 #   "oras"  - Omega Ruby's own sky map, baked (ground.jpg, ground_far.jpg).
 # A missing world falls back to "map".
 GROUND = "world"
-# Which world: "world", placed as the game's own world map (Pokemon Journeys', assets/world_map 2.png): Jordan's pick
+# Which world: "world", placed as the game's own world map (Pokemon Journeys', assets/graphics/region_maps/world_map.png): Jordan's pick
 # (11-18) over duskl1ghtness's map ("world_dusk": make_soaring_world.py --layout=dusk builds it, not kept in assets).
 WORLD = "world"
 # Who carries you (Jordan, 11-14: "the 2D sprite but still your 3D coordinating"):
-#   "sprite" - Jordan's Mega Latias / Latios from behind, the 2D version's (assets/soaring3d/mega_lati*_back.png);
+#   "sprite" - Jordan's Mega Latias / Latios from behind, the 2D version's (assets/graphics/soaring3d/mega_lati*_back.png);
 #   "model"  - Omega Ruby's own models, baked at 5 banks x 3 pitches (eon_<id>_<bank>_<pitch>.png).
 EON_LOOK = "sprite"
 
-# The map picture (assets/region_maps/hoenn.png, 480 x 320, map_points.json's frame) in world units: one scale and
+# The map picture (assets/graphics/region_maps/hoenn.png, 480 x 320, map_points.json's frame) in world units: one scale and
 # offset, fitted to the towns on both grounds so heights and speeds feel the same over either. The ground picture
 # is that map four times the size with 40 map rows of sea added above (make_soaring_ground.py).
 MAP_SCALE, MAP_X0, MAP_Z0 = 88.4, -13391.0, -12234.0
@@ -152,11 +152,11 @@ TOWNS, LAND_SPOTS, SKY_SPOTS, LAND_TOWNS = {}, {}, [], set()
 
 # ---------------------------------------------------------------- the world ground (GROUND = "world")
 def world_meta(assets_dir):
-    """assets/soaring3d/world/world.json (make_soaring_world.py), or None if the world isn't built."""
+    """assets/graphics/soaring3d/world/world.json (make_soaring_world.py), or None if the world isn't built."""
     import json
     import os
     try:
-        with open(os.path.join(assets_dir, "soaring3d", WORLD, "world.json"), encoding="utf-8") as f:
+        with open(os.path.join(assets_dir, "graphics", "soaring3d", WORLD, "world.json"), encoding="utf-8") as f:
             return json.load(f)
     except (OSError, ValueError):
         return None

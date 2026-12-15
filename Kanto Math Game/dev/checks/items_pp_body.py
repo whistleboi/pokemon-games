@@ -297,7 +297,7 @@ def walk(o):
     elif isinstance(o, list):
         for v in o:
             walk(v)
-for f in glob.glob("assets/*_area_data.json") + ["assets/town_maps.json", "assets/hoenn_oras.json", "assets/dungeon_routes.json"]:
+for f in glob.glob("assets/data/*_area_data.json") + ["assets/data/town_maps.json", "assets/data/hoenn_oras.json", "assets/data/dungeon_routes.json"]:
     walk(json.load(open(f, encoding="utf-8")))
 species = {str(n).upper() for n in g.name_to_id}
 flags = {k for k in keys if k.endswith("_HALL_OF_FAME") or k.startswith("POKEMON_") or k in ("balls", "EVENT")}
@@ -306,7 +306,7 @@ check(not missing, f"no item without a description: {missing[:12]}")
 
 print("12) exchanges, balls, Day Care, Contests")
 from src.states.overworld.common import _run_story_event
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 def _find_event(o, key):
     if isinstance(o, dict):
         if isinstance(o.get("event"), dict) and key in o["event"]:
@@ -371,24 +371,42 @@ b._xp_participants = [p]
 check([x for x, _ in b._xp_shares()] == [p], "EXP SHARE off in Options: only the battler shares")
 story.exp_share = True
 
-
-print("14) moves powered by weight; the Float Stone")
-check(movelib.usable(movelib.info(g, "LOW-KICK")) and movelib.usable(movelib.info(g, "HEAVY-SLAM")), "Low Kick and Heavy Slam can be learned")
-snorlax, pika, onix = mk(143), mk(25), mk(95)
-check(movelib.weight_power(g, "LOW-KICK", pika, snorlax) == 120 and movelib.weight_power(g, "GRASS-KNOT", snorlax, pika) == 20,
-      "Low Kick on a Snorlax (460 kg): 120; Grass Knot on a Pikachu (6 kg): 20")
-check(movelib.weight_power(g, "HEAVY-SLAM", snorlax, pika) == 120 and movelib.weight_power(g, "HEAT-CRASH", pika, snorlax) == 40,
-      "Heavy Slam: Snorlax on Pikachu 120, Pikachu on Snorlax 40")
-snorlax.held_item = "FLOAT_STONE"
-check(movelib.weight_power(g, "LOW-KICK", pika, snorlax) == 120 and catching.weight(g, snorlax) == 230, "a Float Stone halves its weight")
-onix.held_item = "FLOAT_STONE"
-check(movelib.weight_power(g, "LOW-KICK", pika, onix) == 100, "Onix (210 kg) with a Float Stone: Low Kick 100, not 120")
-b = fresh(moves=["LOW-KICK"])
-b.opponent_pokemon = foe = mk(143)
-foe.level = 3
-b.opponent_hp = b.opp_max_hp = foe.current_hp = 5000
-lines = turn(b, "LOW-KICK")
-check(b.opponent_hp < 5000 and any("LOW KICK" in l.upper() for l in lines), f"Low Kick hits in battle ({5000 - b.opponent_hp} damage)")
+
+
+print("14) moves powered by weight; the Float Stone")
+
+check(movelib.usable(movelib.info(g, "LOW-KICK")) and movelib.usable(movelib.info(g, "HEAVY-SLAM")), "Low Kick and Heavy Slam can be learned")
+
+snorlax, pika, onix = mk(143), mk(25), mk(95)
+
+check(movelib.weight_power(g, "LOW-KICK", pika, snorlax) == 120 and movelib.weight_power(g, "GRASS-KNOT", snorlax, pika) == 20,
+
+      "Low Kick on a Snorlax (460 kg): 120; Grass Knot on a Pikachu (6 kg): 20")
+
+check(movelib.weight_power(g, "HEAVY-SLAM", snorlax, pika) == 120 and movelib.weight_power(g, "HEAT-CRASH", pika, snorlax) == 40,
+
+      "Heavy Slam: Snorlax on Pikachu 120, Pikachu on Snorlax 40")
+
+snorlax.held_item = "FLOAT_STONE"
+
+check(movelib.weight_power(g, "LOW-KICK", pika, snorlax) == 120 and catching.weight(g, snorlax) == 230, "a Float Stone halves its weight")
+
+onix.held_item = "FLOAT_STONE"
+
+check(movelib.weight_power(g, "LOW-KICK", pika, onix) == 100, "Onix (210 kg) with a Float Stone: Low Kick 100, not 120")
+
+b = fresh(moves=["LOW-KICK"])
+
+b.opponent_pokemon = foe = mk(143)
+
+foe.level = 3
+
+b.opponent_hp = b.opp_max_hp = foe.current_hp = 5000
+
+lines = turn(b, "LOW-KICK")
+
+check(b.opponent_hp < 5000 and any("LOW KICK" in l.upper() for l in lines), f"Low Kick hits in battle ({5000 - b.opponent_hp} damage)")
+
 
 print("13) every item table is named in items.py, so a region can ask items.known (Unova's Anville, 11-23)")
 from src.pokemon import items as _itm

@@ -9,7 +9,7 @@ screen above the text box (1280 x 540):
 - a route or cave shows the stretch of the map with the most tall grass (where the wild Pokemon
   stand on the route screen), at full size.
 
-Saved to assets/backgrounds/<region>/towns/<area key>.png and .../routes/<area key>.png (map_path), which
+Saved to assets/graphics/backgrounds/<region>/towns/<area key>.png and .../routes/<area key>.png (map_path), which
 the town and route screens use before any other background. Unova and Orre are left out: Journeys
 built only a handful of their maps, and a region should look the same throughout.
 Run from the game folder:
@@ -28,15 +28,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rxdata  # noqa: E402
 
 JOURNEYS = os.path.join("..", "..", "Pokemon Journeys V18")
-OUT = os.path.join("assets", "backgrounds")
+OUT = os.path.join("assets", "graphics", "backgrounds")
 
 
 def map_path(kind, key):
     """Where a rendered town ('towns') or route ('routes') background goes: its region's background
     folder (its sub-region's, like Sevii, where that has one), e.g. backgrounds/orre/towns/phenac_city.png."""
-    for fname in os.listdir("assets"):
+    for fname in os.listdir("assets/data"):
         if fname.endswith("_area_data.json"):
-            with open(os.path.join("assets", fname), encoding="utf-8") as f:
+            with open(os.path.join("assets", "data", fname), encoding="utf-8") as f:
                 area = json.load(f).get("STORY_PROGRESSION", {}).get(key)
             if area:
                 sub = str(area.get("subregion") or "").lower()
@@ -344,7 +344,7 @@ def mostly_void(img, limit=0.15):
 def areas():
     """(area key, area data, Journeys region folders) for every area of the covered regions."""
     for fname, regions in REGIONS.items():
-        with open(os.path.join("assets", fname), encoding="utf-8") as f:
+        with open(os.path.join("assets", "data", fname), encoding="utf-8") as f:
             for key, data in json.load(f).get("STORY_PROGRESSION", {}).items():
                 if data.get("area_type") in ("town", "wild_route", "dungeon"):
                     yield key, data, regions

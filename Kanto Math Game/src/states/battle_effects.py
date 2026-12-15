@@ -1,6 +1,6 @@
 # [REF-0083: Move effects]
 """Moves' secondary effects in battle (Jordan: every move with its effects, as pokemondb.net/move/all
-lists them; the data is in assets/moves.json, see dev/builders/build_move_effects.py).
+lists them; the data is in assets/data/moves.json, see dev/builders/build_move_effects.py).
 
 A mixin for TrainerBattleState:
 - stat stages (-6..+6) for Attack, Defense, Sp. Atk, Sp. Def, Speed, accuracy and evasion, with the
@@ -27,7 +27,7 @@ FALL = {1: "fell!", 2: "harshly fell!", 3: "severely fell!"}
 PROTECT = {"PROTECT", "DETECT", "KINGS-SHIELD", "SPIKY-SHIELD", "BANEFUL-BUNKER", "OBSTRUCT", "SILK-TRAP",
            "BURNING-BULWARK", "MAX-GUARD"}
 RAMPAGE = {"THRASH", "OUTRAGE", "PETAL-DANCE", "RAGING-FURY"}
-CANT_ESCAPE = {"MEAN-LOOK", "BLOCK", "SPIDER-WEB"}
+CANT_ESCAPE = {"MEAN-LOOK", "BLOCK", "SPIDER-WEB", "SHADOW-HOLD"}   # (Shadow Hold: XD, G3 12-13)
 HAZARDS = {"SPIKES": "spikes", "TOXIC-SPIKES": "toxic_spikes", "STEALTH-ROCK": "stealth_rock", "STICKY-WEB": "sticky_web"}
 HAZARD_CAP = {"spikes": 3, "toxic_spikes": 2, "stealth_rock": 1, "sticky_web": 1, "steelsurge": 1}
 # (G-Max Steelsurge's sharp steel: Stealth Rock's hurt, Steel against the Pokemon coming in - battle_gimmicks.py, 12-07)
@@ -56,7 +56,7 @@ UNIQUE = {"SPLASH", "CELEBRATE", "HOLD-HANDS", "TELEPORT", "FOCUS-ENERGY", "BELL
           "MUD-SPORT", "WATER-SPORT", "ROAR", "WHIRLWIND", "LASER-FOCUS", "JUNGLE-HEALING", "LUNAR-BLESSING",
           "TAKE-HEART", "TIDY-UP", "SHELL-SMASH", "FILLET-AWAY", "CLANGOROUS-SOUL", "NO-RETREAT",
           "VICTORY-DANCE", "POWER-SWAP", "GUARD-SWAP", "SPEED-SWAP", "WONDER-ROOM", "MAGIC-ROOM", "IMPRISON",
-          "DEFOG", "COURT-CHANGE"} | PROTECT | CANT_ESCAPE | set(HAZARDS) | set(SCREENS) | WEATHER_HEAL | set(TERRAINS)
+          "DEFOG", "COURT-CHANGE", "SHADOW-SHED"} | PROTECT | CANT_ESCAPE | set(HAZARDS) | set(SCREENS) | WEATHER_HEAL | set(TERRAINS)
 # (11-17: every other status move has its own mechanic in battle_moves.py, so every move can be learned now.)
 SUPPORTED_AILMENTS = {"paralysis", "sleep", "freeze", "burn", "poison", "confusion", "infatuation", "trap",
                       "leech-seed", "yawn", "perish-song", "ingrain", "disable"}
@@ -193,6 +193,9 @@ class MoveEffects:
             mult *= 2
         if a == "QUICKFEET" and getattr(mon, "status", None):
             mult *= 1.5
+        if a in ("PROTOSYNTHESIS", "QUARKDRIVE"):   # (its Speed the boosted stat: x1.5 - battle_paradox.py)
+            from src.states import battle_paradox
+            mult *= battle_paradox.mult(self, mon, "SPEED")
         if self.side(mon).get("swamp"):  # (Grass + Water Pledge, a doubles combination)
             mult *= 0.25
         return mult * self.held_speed_mult(mon)  # (Choice Scarf, Iron Ball, Macho Brace, Quick Powder)
@@ -236,6 +239,11 @@ class MoveEffects:
     def before_move(self, mon):
         """Confusion and infatuation can stop a move. Returns (stopped, lines)."""
         v, label, lines = self.vol(mon), self._label(mon), []
+        if hasattr(self, "_shadow_before_move"):   # (Orre G6: Hyper Mode - going in, and ignoring orders)
+            stop, said = self._shadow_before_move(mon)
+            if stop:
+                return True, said
+            lines += said
         lines += self.held_mental_herb(mon)  # (a Mental Herb: used up, it frees the mind of all of them)
         loafing = self.ability_loafs(mon)  # Truant
         if loafing:
@@ -332,6 +340,12 @@ class MoveEffects:
             return [f"{def_label} can no longer escape!"]
         if name in HAZARDS:
             return self.lay_hazard(HAZARDS[name], defender)
+        if name == "SHADOW-SHED":   # (XD: Reflect, Light Screen and Safeguard gone from both sides)
+            gone = False
+            for mon in (attacker, defender):
+                for key in ("reflect", "light_screen", "safeguard"):
+                    gone = bool(self.side(mon).pop(key, None)) or gone
+            return ["The walls of light and Safeguard vanished!"] if gone else fail
         if name in ("DEFOG", "TIDY-UP", "COURT-CHANGE"):
             return self.clear_hazards(name, attacker, defender, att_label, def_label)
         if name in SCREENS:

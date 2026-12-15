@@ -30,7 +30,7 @@ story.enter_region("KALOS")
 flags.update({"received_starter_kalos": True, "kalos_version": "X", "move_offer_kalos": True})
 A = g.loader.area_data
 P = A["STORY_PROGRESSION"]
-T = json.load(open("assets/town_maps.json", encoding="utf-8"))
+T = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
 def opts(o):
@@ -87,7 +87,7 @@ check({1, 7} <= {p.id for p in story.player_team} and 4 not in {p.id for p in st
 
 print("2) the whole Kalos dex")
 DEX = A["REGION_START"]["KALOS"]["dex_list"]
-EV = json.load(open("assets/pokemon_evolutions.json", encoding="utf-8"))
+EV = json.load(open("assets/data/pokemon_evolutions.json", encoding="utf-8"))
 N2I = dict(g.name_to_id)
 I2N = {v: k for k, v in N2I.items()}
 have = set()

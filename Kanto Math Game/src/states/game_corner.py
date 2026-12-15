@@ -37,8 +37,24 @@ def coins(story):
     return int(story.story_flags.get(COINS_FLAG, 0) or 0)
 
 
+# (Platinum's Coin Case holds 50,000: Veilstone's best prizes cost 10,000-20,000; Sinnoh G5)
+REGION_MAX_COINS = {"SINNOH": 50000}
+
+
+def max_coins(story):
+    """How many coins the Coin Case holds here."""
+    try:
+        region = str(story.get_current_region() or "").upper()
+    except Exception:
+        region = ""
+    return REGION_MAX_COINS.get(region, MAX_COINS)
+
+
 def add_coins(story, n):
-    story.story_flags[COINS_FLAG] = max(0, min(MAX_COINS, coins(story) + int(n)))
+    have, n = coins(story), int(n)
+    if n > 0:   # (never past what the case holds here; a fuller case from Sinnoh keeps its coins elsewhere)
+        n = max(0, min(n, max_coins(story) - have))
+    story.story_flags[COINS_FLAG] = max(0, have + n)
 
 
 def coin_cost(n):
@@ -50,8 +66,8 @@ def buy_coins(story, n=50):
     price = coin_cost(n)
     if story.money < price:
         return f"You need ${price:,} for {n:,} coins."
-    if coins(story) + n > MAX_COINS:
-        return f"Your Coin Case can't hold {n:,} more coins! (It holds {MAX_COINS:,}.)"
+    if coins(story) + n > max_coins(story):
+        return f"Your Coin Case can't hold {n:,} more coins! (It holds {max_coins(story):,}.)"
     story.money -= price
     add_coins(story, n)
     return f"You bought {n:,} coins for ${price:,}! You have {coins(story):,} coins."
@@ -77,10 +93,10 @@ _pics = {}
 
 
 def pic(game, kind, name):
-    """A Game Corner picture (assets/sprites/game_corner/<kind>/<name>), or None."""
+    """A Game Corner picture (assets/graphics/sprites/game_corner/<kind>/<name>), or None."""
     key = (kind, name)
     if key not in _pics:
-        path = os.path.join(game.assets.assets_dir or "", "sprites", "game_corner", kind, name)
+        path = os.path.join(game.assets.assets_dir or "", "graphics", "sprites", "game_corner", kind, name)
         try:
             _pics[key] = pygame.image.load(path).convert_alpha()
         except (pygame.error, FileNotFoundError):
@@ -579,23 +595,486 @@ class VoltorbFlipState(_Machine):
         screen.blit(self.small[bombs], self.at(x + 46, y + 38))
 
 
+# ------------------------------------------------------------------------- Veilstone's slots (Platinum)
+# Platinum's Veilstone Game Corner (Sinnoh G5, 12-14): its Clefairy slot machines. The reel marks are the game's own
+# (from Bulbapedia's Veilstone Game Corner page, saved in sources/sinnoh: assets/graphics/sprites/game_corner/pt_slots);
+# the machine itself is drawn here. The rules as Platinum has them (that page; the Game Corner's people, C07R0101):
+# - 3 coins a spin (1 in the bonus round), five lines; stop the reels from the left.
+# - three in a line pay: 7 100, the Galactic mark 100, Moon Stone 15, Pikachu 10, Berries 2; three Replays: a free spin.
+# - no win comes up unless a Ball rolls out on the lower screen; then the reels stick to its mark - Poke Ball: the
+#   Galactic mark, Premier Ball: any mark, Great Ball: Replays, Ultra Ball: Pikachu, Safari Ball: Moon Stones (Replays
+#   and Pikachu line up by themselves; the better marks need aiming).
+# - now and then Clefairy pops out of the Ball (a Ditto in disguise, a Clefairy or a shiny one): line up the 7s and the
+#   bonus round starts - 15 spins at 1 coin; Clefairy points at the order to stop the reels: follow it and three Replays
+#   pay 15. After the 15, Clefairy stays for another round or goes back in (a Ditto seldom stays, a shiny one mostly does).
+# - a red moon: a Replay then tires Clefairy (less likely to stay); a white moon: follow Clefairy and it stays.
+# - ten bonus rounds in a row: the attendant gives TM64 (Explosion), once, after the streak ends.
+# The odds are ours (Platinum's reel tables aren't in our sources).
+PT_MARKS = ("SEVEN", "GALACTIC", "MOON_STONE", "PIKACHU", "BERRY", "REPLAY")
+PT_STRIP = {"SEVEN": 2, "GALACTIC": 2, "MOON_STONE": 3, "PIKACHU": 4, "BERRY": 5, "REPLAY": 5}   # (21 stops a reel)
+PT_PAY = {"SEVEN": 100, "GALACTIC": 100, "MOON_STONE": 15, "PIKACHU": 10, "BERRY": 2}
+PT_BET, PT_BONUS_BET, PT_BONUS_SPINS, PT_BONUS_PAY = 3, 1, 15, 15
+PT_LINES = LINES[3]
+PT_BALLS = {"POKE_BALL": "GALACTIC", "PREMIER_BALL": None, "GREAT_BALL": "REPLAY", "ULTRA_BALL": "PIKACHU",
+            "SAFARI_BALL": "MOON_STONE"}
+PT_BALL_ODDS = (("GREAT_BALL", 40), ("ULTRA_BALL", 30), ("SAFARI_BALL", 14), ("PREMIER_BALL", 10), ("POKE_BALL", 6))
+PT_BALL_CHANCE = 0.22      # (a Ball rolls out, a spin)
+PT_CLEFAIRY_CHANCE = 0.15  # (Clefairy pops out of it)
+PT_CLEFAIRY = (("DITTO", 30), ("CLEFAIRY", 50), ("SHINY", 20))
+PT_STAY = {"DITTO": 0.25, "CLEFAIRY": 0.5, "SHINY": 0.8}
+PT_RED_MOON, PT_WHITE_MOON = 0.10, 0.05
+PT_EASY = {"REPLAY", "PIKACHU"}   # (they always stick, as does the bonus round's Replay; the rest from up to 3 stops away,
+PT_AVOID = 4                      #  4 with Clefairy out: aim. A reel slides up to 4 stops off a win nobody earned)
+PT_STREAK_FLAG, PT_TM_FLAG, PT_TM = "veilstone_bonus_streak10", "got_veilstone_tm64", "TM281"   # (TM281: Explosion)
+
+
+def _pick(rng, table):
+    r = rng.uniform(0, sum(w for _, w in table))
+    for k, w in table:
+        r -= w
+        if r <= 0:
+            return k
+    return table[-1][0]
+
+
+class PtReels:
+    """Platinum's slot machine, its rules only (no drawing): spin(), stop(reel, at) each reel, then settle()."""
+
+    def __init__(self, rng=None):
+        self.rng = rng or random.Random()
+        self.strips = []
+        for _ in range(3):   # (each mark spread round its reel, not bunched)
+            s = sorted(((k + self.rng.uniform(0.1, 0.6)) / n, m) for m, n in PT_STRIP.items() for k in range(n))
+            self.strips.append([m for _k, m in s])
+        self.pos = [self.rng.randrange(21) for _ in range(3)]
+        self.stopped = [True, True, True]
+        self.mode = "normal"   # normal / chance (Clefairy's out: line up the 7s) / bonus
+        self.ball = self.target = self.clefairy = self.order = self.moon = None
+        self.stops = []        # the order the reels were stopped this spin
+        self.tired = self.sure = False
+        self.bonus_left = 0
+        self.rounds = 0        # bonus rounds in a row
+        self.free = False      # (three Replays: the next spin costs nothing)
+
+    def mark(self, reel, row, at=None):
+        return self.strips[reel][((self.pos[reel] if at is None else at) + row) % 21]
+
+    def cost(self):
+        return 0 if self.free else (PT_BONUS_BET if self.mode == "bonus" else PT_BET)
+
+    def spin(self):
+        """Start a spin: the lower screen's Ball, Clefairy, pointing order and moon, and the mark the reels stick to."""
+        rng = self.rng
+        self.free = False
+        self.stopped = [False, False, False]
+        self.stops, self.ball, self.target, self.moon, self.order = [], None, None, None, None
+        if self.mode == "bonus":
+            self.order = rng.sample(range(3), 3)
+            self.target = "REPLAY"
+            r = rng.random()
+            self.moon = "RED" if r < PT_RED_MOON else "WHITE" if r < PT_RED_MOON + PT_WHITE_MOON else None
+        elif self.mode == "chance":
+            self.target = "SEVEN"
+        elif rng.random() < PT_BALL_CHANCE:
+            self.ball = _pick(rng, PT_BALL_ODDS)
+            self.target = PT_BALLS[self.ball] or rng.choice([m for m in PT_MARKS if m != "REPLAY"])
+            if rng.random() < PT_CLEFAIRY_CHANCE:
+                self.mode, self.clefairy, self.target = "chance", _pick(rng, PT_CLEFAIRY), "SEVEN"
+                return ["clefairy"]
+        return []
+
+    def _slip(self):
+        if self.mode == "bonus" or self.target in PT_EASY:
+            return 20
+        return 4 if self.mode == "chance" else 3
+
+    def _alive(self, at):
+        """The lines still open for the target with the stopped reels at `at` {reel: stop}."""
+        return [ln for ln in PT_LINES if all(self.mark(j, ln[j], p) == self.target for j, p in at.items())]
+
+    def _pays(self, at):
+        return [ln for ln in PT_LINES if self.mark(0, ln[0], at[0]) == self.mark(1, ln[1], at[1]) == self.mark(2, ln[2], at[2])]
+
+    def following(self):
+        return self.order is None or self.stops == self.order[:len(self.stops)]
+
+    def stop(self, reel, at):
+        """Stop a reel pressed at stop `at`: it slides on a few stops to put the target on an open line, else (the last
+        reel) away from any win nobody earned. Returns where it stopped."""
+        if self.stopped[reel]:
+            return self.pos[reel]
+        self.stops.append(reel)
+        done = {j: self.pos[j] for j in range(3) if self.stopped[j]}
+        cands = [(int(at) + k) % 21 for k in range(self._slip() + 1)]
+        pick = None
+        if self.target and self.following():   # (the nearest stop that keeps the most lines open)
+            best = max(len(self._alive({**done, reel: c})) for c in cands)
+            pick = next((c for c in cands if len(self._alive({**done, reel: c})) == best), None) if best else None
+        if pick is None:
+            pick = cands[0]
+            if len(done) == 2:
+                pick = next((c for c in ((int(at) + k) % 21 for k in range(PT_AVOID + 1)) if not self._pays({**done, reel: c})), cands[0])
+        self.pos[reel] = pick
+        self.stopped[reel] = True
+        return pick
+
+    def settle(self):
+        """All three stopped: {"pay": coins, "replay": bool, "lines": [line index], "events": [...]}."""
+        at = {j: self.pos[j] for j in range(3)}
+        lines = self._pays(at)
+        marks = [self.mark(0, ln[0]) for ln in lines]
+        out = {"pay": 0, "replay": False, "lines": [PT_LINES.index(ln) for ln in lines], "events": []}
+        if self.mode == "bonus":
+            if "REPLAY" in marks and self.stops == self.order:
+                out["pay"] = PT_BONUS_PAY
+                self.tired = self.tired or self.moon == "RED"
+                self.sure = self.sure or self.moon == "WHITE"
+            else:
+                out["lines"] = []
+            self.bonus_left -= 1
+            if self.bonus_left <= 0:
+                self.rounds += 1
+                stay = 1.0 if self.sure else PT_STAY.get(self.clefairy, 0.5) * (0.5 if self.tired else 1.0)
+                self.tired = self.sure = False
+                if self.rng.random() < stay:
+                    self.bonus_left = PT_BONUS_SPINS
+                    out["events"].append("again")
+                else:
+                    out["events"].append("over")
+                    if self.rounds >= 10:
+                        out["events"].append("streak")
+                    self.mode, self.clefairy, self.rounds = "normal", None, 0
+            return out
+        for m in marks:
+            if m == "REPLAY":
+                out["replay"] = True
+            else:
+                out["pay"] += PT_PAY[m]
+        self.free = out["replay"]
+        if self.mode == "chance" and {"SEVEN", "GALACTIC"} & set(marks):
+            self.mode, self.bonus_left = "bonus", PT_BONUS_SPINS
+            out["events"].append("bonus")
+        return out
+
+
+PT_BALL_COLORS = {"POKE_BALL": ((222, 52, 52), (250, 250, 250)), "GREAT_BALL": ((48, 104, 216), (222, 52, 52)),
+                  "ULTRA_BALL": ((40, 40, 48), (248, 208, 48)), "SAFARI_BALL": ((96, 150, 72), (214, 190, 120)),
+                  "PREMIER_BALL": ((250, 250, 250), (222, 52, 52))}
+
+
+class PlatinumSlotsState(_Machine):
+    """Veilstone's Clefairy slots (Platinum): the reels on top, the lower screen (moon, Ball, Clefairy) under the STOP
+    buttons. START (Space / Enter) puts in the coins and spins; 1 2 3 (or the round buttons) stop a reel, Space the next."""
+    CELL_W, CELL_H = 150, 92
+
+    def __init__(self, game, previous_state, background=None, rng=None):
+        super().__init__(game, previous_state, background)
+        self.reels = PtReels(rng)
+        self.anim = [float(p) for p in self.reels.pos]
+        self.spinning = [False, False, False]
+        self.spin_time = 0
+        self.led_time = 0
+        self.paying = 0
+        self.last = None        # the last spin's result
+        self.message = "Put in 3 coins and START!"
+        mw = int(self.W0 * self.k)
+        self.cx = self.ox + mw // 2
+        self.reel_rects = [pygame.Rect(self.cx - 3 * self.CELL_W // 2 - 12 + i * (self.CELL_W + 12), 36, self.CELL_W,
+                                       3 * self.CELL_H) for i in range(3)]
+        self.stop_at = [(r.centerx, self.reel_rects[0].bottom + 44) for r in self.reel_rects]
+        top = self.stop_at[0][1] + 44
+        self.lower = pygame.Rect(self.cx - mw // 2 + 40, top, mw - 80, game.height - top - 20)
+        self.marks = {}
+        for m in PT_MARKS:
+            img = pic(game, "pt_slots", m.lower() + ".png")
+            if img is not None:
+                s = min((self.CELL_W - 24) / img.get_width(), (self.CELL_H - 14) / img.get_height())
+                img = pygame.transform.scale(img, (int(img.get_width() * s), int(img.get_height() * s)))
+            self.marks[m] = img
+        self.clefs = {}
+        f = game.assets.fonts
+        x, w = game.width - self.ox + 16, self.ox - 32
+        self.btn_start = CommandButton((x, 96, w, 90), "START", f["button"], self.spin, bg_color=theme.POKEMON,
+                                       autosize=False)
+        self.buttons += [self.btn_start]
+
+    # ---- play
+    def spin(self):
+        if any(self.spinning) or self.paying:
+            return
+        cost = self.reels.cost()
+        if coins(self.story) < cost:
+            self.message = f"You need {cost} coins to play."
+            return
+        add_coins(self.story, -cost)
+        self.reels.spin()
+        self.spinning = [True, True, True]
+        self.spin_time = 0
+        self.last = None
+        r = self.reels
+        if r.mode == "bonus":
+            self.message = f"Bonus round: {PT_BONUS_SPINS - r.bonus_left + 1} of {PT_BONUS_SPINS}. Stop the reels the way Clefairy points!"
+        elif r.mode == "chance" and r.ball is not None:
+            self.message = "Clefairy popped out! Line up the 7s for the bonus round!"
+        elif r.mode == "chance":
+            self.message = "Clefairy's waiting... line up the 7s!"
+        elif r.ball:
+            self.message = "A Ball rolled out! The reels will stick to its mark."
+        else:
+            self.message = "Stop the reels from the left!"
+
+    def stop_reel(self, i):
+        if not (0 <= i < 3 and self.spinning[i]):
+            return
+        self.spinning[i] = False
+        self.anim[i] = float(self.reels.stop(i, int(self.anim[i]) % 21))
+        if not any(self.spinning):
+            self._settle()
+
+    def next_reel(self):
+        r = self.reels
+        if r.order is not None:   # (the bonus round: the next one Clefairy points at, if it's still spinning)
+            nxt = next((j for j in r.order if self.spinning[j]), None)
+            if nxt is not None:
+                return self.stop_reel(nxt)
+        self.stop_reel(self.spinning.index(True))
+
+    def _settle(self):
+        out = self.reels.settle()
+        self.last = out
+        self.paying = out["pay"]
+        self.led_time = 0
+        ev = out["events"]
+        if "bonus" in ev:
+            self.message = f"The 7s! {out['pay']} coins - and the BONUS ROUND starts: {PT_BONUS_SPINS} spins at 1 coin!"
+        elif "again" in ev:
+            self.message = "Clefairy is staying! Another bonus round!"
+        elif "over" in ev:
+            self.message = "Clefairy went back into its Ball. The bonus is over."
+            if "streak" in ev:
+                self.story.story_flags[PT_STREAK_FLAG] = True
+                self.message += " Ten bonus rounds in a row - see the attendant!"
+        elif out["pay"]:
+            self.message = f"You won {out['pay']} coins!"
+        elif out["replay"]:
+            self.message = "Replay! The next spin is free."
+        elif self.reels.mode == "bonus":
+            self.message = "Clefairy pointed another way... no coins that spin."
+        else:
+            self.message = "No luck. Try again!"
+
+    def leave(self):
+        """Off the machine; ten bonus rounds in a row since: the attendant's TM64 (Explosion), once (Platinum)."""
+        story = self.story
+        lines = None
+        if story.story_flags.get(PT_STREAK_FLAG) and not story.story_flags.get(PT_TM_FLAG):
+            story.story_flags[PT_TM_FLAG] = True
+            story.add_item(PT_TM, 1)
+            from src.pokemon import tms
+            lines = ["Attendant: Ten bonus rounds in a row! What a burst of luck!",
+                     "Attendant: Please take this as a souvenir!", f"You received {tms.label(self.game, PT_TM)}!"]
+        super().leave()
+        if lines and hasattr(self.previous_state, "show_message"):
+            self.previous_state.show_message(lines)
+
+    # ---- frame
+    def handle_events(self, events):
+        for e in events:
+            if e.type == pygame.KEYDOWN:
+                if e.key in (pygame.K_1, pygame.K_2, pygame.K_3):
+                    self.stop_reel(e.key - pygame.K_1)
+                elif e.key in (pygame.K_SPACE, pygame.K_RETURN):
+                    if any(self.spinning):
+                        self.next_reel()
+                    else:
+                        self.spin()
+                elif e.key == pygame.K_ESCAPE and not any(self.spinning):
+                    self.leave()
+            elif e.type == pygame.MOUSEBUTTONDOWN and e.button == 1:
+                for i, (x, y) in enumerate(self.stop_at):
+                    if (e.pos[0] - x) ** 2 + (e.pos[1] - y) ** 2 < 36 ** 2:
+                        self.stop_reel(i)
+
+    def update(self):
+        self.led_time += 1
+        if any(self.spinning):
+            self.spin_time += 1
+            for i in range(3):
+                if self.spinning[i]:
+                    self.anim[i] = (self.anim[i] + 0.5) % 21
+            if self.spin_time > FPS * 6:   # (nobody pressing: they stop by themselves)
+                self.next_reel()
+        elif self.paying:
+            n = min(max(1, self.paying // 20), self.paying)
+            add_coins(self.story, n)
+            self.paying -= n
+
+    def _clefairy(self, kind, size):
+        key = (kind, size)
+        if key not in self.clefs:
+            base = os.path.join(self.game.assets.assets_dir or "", "graphics", "sprites", "pokemon")
+            path = os.path.join(base, "shiny", "35.png") if kind == "SHINY" else os.path.join(base, "35.png")
+            try:
+                img = pygame.image.load(path).convert_alpha()
+                img = img.subsurface(img.get_bounding_rect()) if img.get_bounding_rect().w else img
+                s = size / max(img.get_size())
+                img = pygame.transform.scale(img, (int(img.get_width() * s), int(img.get_height() * s)))
+                if kind == "DITTO":   # (a Ditto in Clefairy's shape: Ditto's purple)
+                    img = img.copy()
+                    img.fill((200, 150, 240, 255), special_flags=pygame.BLEND_RGBA_MULT)
+            except (pygame.error, FileNotFoundError):
+                img = None
+            self.clefs[key] = img
+        return self.clefs[key]
+
+    def _ball(self, screen, kind, center, r):
+        top, bottom = PT_BALL_COLORS.get(kind, PT_BALL_COLORS["POKE_BALL"])
+        pygame.draw.circle(screen, bottom, center, r)
+        pygame.draw.circle(screen, top, center, r, draw_top_right=True, draw_top_left=True)
+        pygame.draw.line(screen, (24, 24, 30), (center[0] - r, center[1]), (center[0] + r, center[1]), 4)
+        pygame.draw.circle(screen, (24, 24, 30), center, r, 4)
+        pygame.draw.circle(screen, (250, 250, 250), center, r // 3)
+        pygame.draw.circle(screen, (24, 24, 30), center, r // 3, 3)
+
+    def draw(self):
+        screen = self.game.screen
+        f = self.game.assets.fonts
+        self.draw_frame(screen)
+        r = self.reels
+        body = pygame.Rect(self.ox + 8, 8, int(self.W0 * self.k) - 16, self.game.height - 16)
+        pygame.draw.rect(screen, (92, 58, 150), body, border_radius=26)
+        pygame.draw.rect(screen, (236, 196, 72), body, 6, border_radius=26)
+        frame = self.reel_rects[0].union(self.reel_rects[2]).inflate(28, 28)
+        pygame.draw.rect(screen, (40, 28, 72), frame, border_radius=16)
+        for i, rect in enumerate(self.reel_rects):   # (the reels: three marks showing, rolling down while they spin)
+            screen.set_clip(rect)
+            pygame.draw.rect(screen, (250, 248, 240), rect)
+            frac = self.anim[i] - int(self.anim[i])
+            for row in range(-1, 4):
+                m = r.strips[i][(int(self.anim[i]) + row) % 21]
+                y = rect.y + int((row - frac) * self.CELL_H)
+                img = self.marks.get(m)
+                if img is not None:
+                    screen.blit(img, img.get_rect(center=(rect.centerx, y + self.CELL_H // 2)))
+                else:
+                    theme.shadow_text(screen, m.title(), f["label"], rect.centerx, y + self.CELL_H // 2 - 10, align="center")
+            screen.set_clip(None)
+            pygame.draw.rect(screen, (24, 16, 40), rect, 4, border_radius=6)
+        if self.last and self.last["lines"] and (self.led_time // 8) % 2 == 0:   # (the winning lines, blinking)
+            for idx in self.last["lines"]:
+                ln = PT_LINES[idx]
+                pts = [(self.reel_rects[j].centerx, self.reel_rects[j].y + ln[j] * self.CELL_H + self.CELL_H // 2) for j in range(3)]
+                pts = [(self.reel_rects[0].x - 10, pts[0][1])] + pts + [(self.reel_rects[2].right + 10, pts[2][1])]
+                pygame.draw.lines(screen, (248, 80, 60), False, pts, 5)
+        for i, (x, y) in enumerate(self.stop_at):   # (the round STOP buttons; Clefairy's order over them in the bonus round)
+            lit = self.spinning[i]
+            pygame.draw.circle(screen, (24, 16, 40), (x, y + 4), 34)
+            pygame.draw.circle(screen, (230, 60, 60) if lit else (130, 70, 80), (x, y), 32)
+            pygame.draw.circle(screen, (255, 255, 255), (x, y), 32, 3)
+            theme.shadow_text(screen, "STOP", f["caption"], x, y - 9, align="center")
+            if r.order is not None and self.spinning[i]:
+                theme.shadow_text(screen, str(r.order.index(i) + 1), f["button"], x + 48, y - 18, color=(255, 230, 90),
+                                  align="center")
+        lo = self.lower   # (the lower screen: a night sky, the moon, the Ball and Clefairy)
+        pygame.draw.rect(screen, (16, 22, 56), lo, border_radius=18)
+        pygame.draw.rect(screen, (236, 196, 72), lo, 4, border_radius=18)
+        moon = {"RED": (236, 72, 64), "WHITE": (255, 255, 255)}.get(r.moon, (250, 226, 120))
+        mc = (lo.right - 70, lo.y + 62)
+        if r.moon:
+            pygame.draw.circle(screen, theme.shade(moon, 0.6), mc, 50)
+        pygame.draw.circle(screen, moon, mc, 40)
+        if r.clefairy:
+            img = self._clefairy(r.clefairy, min(150, lo.h - 40))
+            if img is not None:
+                bob = int(4 * ((self.led_time // 10) % 2))
+                screen.blit(img, img.get_rect(midbottom=(lo.centerx, lo.bottom - 14 - bob)))
+            if r.order is not None and any(self.spinning):   # (Clefairy points at the reel to stop next)
+                nxt = next((j for j in r.order if self.spinning[j]), None)
+                if nxt is not None:
+                    tx = self.stop_at[nxt][0]
+                    pygame.draw.polygon(screen, (255, 230, 90), [(tx, lo.y + 8), (tx - 16, lo.y + 34), (tx + 16, lo.y + 34)])
+        elif r.ball:
+            self._ball(screen, r.ball, (lo.centerx, lo.bottom - 50), 32)
+        if r.mode == "bonus":
+            theme.shadow_text(screen, f"BONUS  {PT_BONUS_SPINS - r.bonus_left + (1 if any(self.spinning) else 0)}/{PT_BONUS_SPINS}",
+                              f["label"], lo.x + 24, lo.y + 18)
+        elif r.mode == "chance":
+            theme.shadow_text(screen, "LINE UP THE 7s!", f["label"], lo.x + 24, lo.y + 18, color=(255, 230, 90))
+        self.btn_start.text = "START" if not r.free else "FREE SPIN"
+        cost = r.cost()
+        self.side_text(screen, f"{cost} coin{'s' if cost != 1 else ''} a spin" if cost else "Free spin!",
+                       self.game.width - self.ox // 2, 204)
+        self.side_text(screen, self.message, self.game.width - self.ox // 2, 270)
+        self.draw_coins(screen, "Keys: Space start / stop, 1 2 3 stop a reel")
+        if self.last and self.last["pay"]:
+            theme.shadow_text(screen, f"+{self.last['pay']}", f["button"], self.ox // 2, 360, color=(255, 230, 90),
+                              align="center")
+        self.game.ui_manager.draw(screen)
+
+
+# A Game Corner's walked-up machines and its SLOTS by town: Veilstone's are Platinum's Clefairy slots; elsewhere the
+# HeartGold/SoulSilver look (Voltorb Flip at a machine, Essentials' slots on the counter menu).
+# "module:function" - the town's own machines by the tile walked up to (Mauville: Emerald's slots and roulette, 12-14).
+MACHINES = {"VEILSTONE_CITY": "PlatinumSlotsState", "MAUVILLE_CITY": "src.states.game_corner_emerald:machine"}
+
+
+def _town_machine(game, previous_state, background, tile):
+    spec = MACHINES.get(game.story_manager.current_area_key, "")
+    if ":" not in spec:
+        return None
+    import importlib
+    mod, fn = spec.split(":")
+    return getattr(importlib.import_module(mod), fn)(game, previous_state, background, tile)
+
+
+def machine_state(game, previous_state, background=None, tile=None):
+    """The screen for a Game Corner machine walked up to in this town."""
+    own = _town_machine(game, previous_state, background, tile)
+    if own is not None:
+        return own
+    cls = globals().get(MACHINES.get(game.story_manager.current_area_key, ""), VoltorbFlipState)
+    return cls(game, previous_state, background=background)
+
+
+def slots_state(game, previous_state, background=None):
+    """The counter menu's SLOTS in this town."""
+    own = _town_machine(game, previous_state, background, None)
+    if own is not None:
+        return own
+    cls = globals().get(MACHINES.get(game.story_manager.current_area_key, ""), SlotsState)
+    return cls(game, previous_state, background=background)
+
+
 # ------------------------------------------------------------------------------- the Prize Counter
 # Each Game Corner's prizes (FireRed/LeafGreen's Celadon; HeartGold/SoulSilver's Goldenrod...):
 # ("POKEMON", species id, coins) or ("ITEM", item key, coins).
 PRIZES = {
-    "CELADON_CITY": [("POKEMON", 63, 180), ("POKEMON", 35, 500), ("POKEMON", 147, 2800), ("POKEMON", 123, 5500),
-                     ("POKEMON", 137, 6500),  # Porygon, as in FireRed / LeafGreen
-                     ("ITEM", "RARE_CANDY", 500), ("ITEM", "NUGGET", 1000)],
+    # FireRed's three windows (Jordan 12-13): its Pokemon plus LeafGreen's Pinsir, its five TMs, its held items
+    "CELADON_CITY": [("POKEMON", 63, 180), ("POKEMON", 35, 500), ("POKEMON", 127, 2500), ("POKEMON", 147, 2800),
+                     ("POKEMON", 123, 5500), ("POKEMON", 137, 9999),
+                     ("ITEM", "TM135", 4000), ("ITEM", "TM265", 3500), ("ITEM", "TM126", 4000),   # Ice Beam, Iron Tail, Thunderbolt,
+                     ("ITEM", "TM114", 4500), ("ITEM", "TM125", 4000),                           #  Shadow Ball, Flamethrower
+                     ("ITEM", "SMOKE_BALL", 800), ("ITEM", "MIRACLE_SEED", 1000), ("ITEM", "CHARCOAL", 1000),
+                     ("ITEM", "MYSTIC_WATER", 1000), ("ITEM", "YELLOW_FLUTE", 1600)],
     "GOLDENROD_CITY": [("POKEMON", 63, 200), ("POKEMON", 23, 700), ("POKEMON", 147, 2100),
                        ("POKEMON", 137, 6500), ("ITEM", "UPGRADE", 4000),   # (Jordan 11-16: Porygon and its Up-Grade, so Porygon2 is in Johto's first run)
                        ("ITEM", "EVERSTONE", 300), ("ITEM", "RARE_CANDY", 500), ("ITEM", "AMULET_COIN", 2000)],
-    "MAUVILLE_CITY": [("ITEM", "RARE_CANDY", 500), ("ITEM", "NUGGET", 1000), ("ITEM", "METAL_COAT", 1500),
-                      ("ITEM", "KINGS_ROCK", 1500)],
+    # Emerald's two prize windows (Bulbapedia): Double Team, Psychic, Flamethrower, Thunderbolt, Ice Beam (its three
+    # starter dolls are decorations, left out with the Secret Bases)
+    "MAUVILLE_CITY": [("ITEM", "TM275", 1500), ("ITEM", "TM120", 3500), ("ITEM", "TM125", 4000),
+                      ("ITEM", "TM126", 4000), ("ITEM", "TM135", 4000)],
     "HOENN_BATTLE_FRONTIER": [("ITEM", "RARE_CANDY", 500), ("ITEM", "PP_UP", 800), ("ITEM", "NUGGET", 1000),   # (the Battle Tower's
                               ("ITEM", "KINGS_ROCK", 1500), ("ITEM", "LEFTOVERS", 4000)],  #  secret floor, 11-15)
     "TWO_ISLAND": [],   # FireRed's Joyful Game Corner has no prize counter: its games give Berries (src/world/joyful_games.py)
-    "VEILSTONE_CITY": [("POKEMON", 133, 1000), ("ITEM", "RARE_CANDY", 500), ("ITEM", "HARD_STONE", 800),
-                       ("ITEM", "AMULET_COIN", 2000)],
+    # Platinum's Prize Exchange, the house right of the Game Corner (Bulbapedia's Veilstone Game Corner page): four
+    # held items and fifteen TMs (Substitute, Endure, Swords Dance, Double Team, Rest, U-turn, Hidden Power, Return,
+    # Frustration, Flamethrower, Thunderbolt, Ice Beam, Psychic, Gyro Ball, Giga Impact - by our TM numbers)
+    "VEILSTONE_CITY": [("ITEM", "SILK_SCARF", 1000), ("ITEM", "WIDE_LENS", 1000), ("ITEM", "ZOOM_LENS", 1000),
+                       ("ITEM", "METRONOME", 1000), ("ITEM", "TM103", 2000), ("ITEM", "TM047", 2000),
+                       ("ITEM", "TM088", 4000), ("ITEM", "TM275", 4000), ("ITEM", "TM085", 6000), ("ITEM", "TM060", 6000),
+                       ("ITEM", "TM272", 6000), ("ITEM", "TM274", 8000), ("ITEM", "TM273", 8000),
+                       ("ITEM", "TM125", 10000), ("ITEM", "TM126", 10000), ("ITEM", "TM135", 10000),
+                       ("ITEM", "TM120", 10000), ("ITEM", "TM180", 15000), ("ITEM", "TM152", 20000)],
 }
 DEFAULT_PRIZES = PRIZES["CELADON_CITY"]
 
@@ -616,12 +1095,14 @@ class PrizeCounterState(GameState):
         self.btn_back = CommandButton((16, 14, 140, 56), "BACK", f["button"], self.leave, bg_color=theme.BACK,
                                       autosize=False)
         self.cards = []
-        cols = 4
-        w, h = 280, 200
-        x0 = (game.width - (cols * w + (cols - 1) * 20)) // 2
+        self.compact = len(self.list) > 8   # (Celadon's three FireRed windows: 16 prizes on one screen, 12-13)
+        cols, (w, h), gap = (6, (196, 156), 10) if self.compact else (4, (280, 200), 20)
+        if len(self.list) > 18:   # (Veilstone's nineteen, Platinum: seven across)
+            cols, (w, h), gap = 7, (166, 156), 8
+        x0 = (game.width - (cols * w + (cols - 1) * gap)) // 2
         for i, prize in enumerate(self.list):
             r, c = divmod(i, cols)
-            self.cards.append((pygame.Rect(x0 + c * (w + 20), 110 + r * (h + 20), w, h), prize))
+            self.cards.append((pygame.Rect(x0 + c * (w + gap), 104 + r * (h + gap), w, h), prize))
 
     def leave(self):
         self.game.change_state(self.previous_state)
@@ -631,6 +1112,9 @@ class PrizeCounterState(GameState):
         if kind == "POKEMON":
             from src.minigames.base import species_name
             return species_name(self.game, what)
+        from src.pokemon import tms
+        if tms.is_tm(what):   # (Celadon's TMs, FireRed 12-13)
+            return tms.label(self.game, what)
         return str(what).replace("_", " ").title()
 
     def _image(self, prize):
@@ -638,6 +1122,11 @@ class PrizeCounterState(GameState):
         if kind == "POKEMON":
             from src.minigames.base import icon
             return icon(self.game, what, 110)
+        from src.pokemon import tms
+        if tms.is_tm(what):
+            img = self.game.assets.get_item_image(what)
+            if img is not None:
+                return pygame.transform.smoothscale(img, (80, 80))
         from src.minigames.base import item
         return item(self.game, str(what).lower().replace("_", "-"), 80)
 
@@ -679,9 +1168,13 @@ class PrizeCounterState(GameState):
         for rect, prize in self.cards:
             theme.card(screen, rect, hover=rect.collidepoint(mouse), accent=(196, 70, 140))
             img = self._image(prize)
-            screen.blit(img, img.get_rect(center=(rect.centerx, rect.y + 70)))
-            theme.shadow_text(screen, self._name(prize), f["label"], rect.centerx, rect.y + 140, align="center")
-            theme.shadow_text(screen, f"{prize[2]:,} coins", f["caption"], rect.centerx, rect.y + 176,
+            ys = (56, 106, 132) if self.compact else (70, 140, 176)
+            if self.compact and img.get_height() > 84:
+                img = pygame.transform.smoothscale(img, (img.get_width() * 84 // img.get_height(), 84))
+            screen.blit(img, img.get_rect(center=(rect.centerx, rect.y + ys[0])))
+            theme.shadow_text(screen, self._name(prize), f["caption" if self.compact else "label"], rect.centerx,
+                              rect.y + ys[1], align="center")
+            theme.shadow_text(screen, f"{prize[2]:,} coins", f["caption"], rect.centerx, rect.y + ys[2],
                               color=(176, 60, 120), align="center")
         bar = pygame.Rect(16, self.game.height - 86, self.game.width - 32, 78)
         theme.draw_textbox(screen, bar)
@@ -741,6 +1234,13 @@ class BPShopState(PrizeCounterState):
         from src.world import battle_points as bpl
         self.message = bpl.buy(self.game, prize[1], prize[2])
 
+    def _wallet(self):
+        from src.world import battle_points as bpl
+        return f"{bpl.bp(self.story):,} BP"
+
+    def _price(self, cost):
+        return f"{cost} BP"
+
     def start(self):
         self.game.ui_manager.elements.clear()
         for b in (self.btn_back, self.btn_prev, self.btn_next):
@@ -752,7 +1252,7 @@ class BPShopState(PrizeCounterState):
         accent = (70, 130, 196)
         theme.menu_background(screen, accent, self.title, self.game.assets.fonts["button"], title_x=176)
         f = self.game.assets.fonts
-        Utils.draw_text_outline(screen, f"{bpl.bp(self.story):,} BP", f["button"], (255, 255, 255),
+        Utils.draw_text_outline(screen, self._wallet(), f["button"], (255, 255, 255),
                                 self.game.width - 24, theme.HEADER_H // 2 - 4, align="right")
         mouse = pygame.mouse.get_pos()
         for rect, prize in self.cards:
@@ -760,7 +1260,7 @@ class BPShopState(PrizeCounterState):
             img = self._image(prize)
             screen.blit(img, img.get_rect(center=(rect.centerx, rect.y + 44)))
             theme.shadow_text(screen, self._name(prize), f["caption"], rect.centerx, rect.y + 86, align="center")
-            theme.shadow_text(screen, f"{prize[2]} BP", f["caption"], rect.centerx, rect.y + 112, color=(50, 100, 170), align="center")
+            theme.shadow_text(screen, self._price(prize[2]), f["caption"], rect.centerx, rect.y + 112, color=(50, 100, 170), align="center")
         pages = max(1, (len(self.list) + self.PER_PAGE - 1) // self.PER_PAGE)
         if pages > 1:
             theme.shadow_text(screen, f"Page {self.page + 1} of {pages}", f["caption"], self.game.width // 2,
@@ -769,6 +1269,26 @@ class BPShopState(PrizeCounterState):
         theme.draw_textbox(screen, bar)
         theme.shadow_text(screen, self.message, f["s_med"], bar.x + 32, bar.centery - f["s_med"].get_height() // 2)
         self.game.ui_manager.draw(screen)
+
+
+class CouponShopState(BPShopState):
+    """Mt. Battle's prize corner: items and TMs for Poke Coupons (src/world/orre_coupons.py; Orre G5b, 12-13)."""
+
+    def __init__(self, game, previous_state):
+        from src.world import orre_coupons as oc
+        super().__init__(game, previous_state, items=oc.stock(game), title="Mt. Battle Prize Corner")
+        self.message = "What would you like? Prizes are paid for in Poke Coupons."
+
+    def buy(self, prize):
+        from src.world import orre_coupons as oc
+        self.message = oc.buy(self.game, prize[1], prize[2])
+
+    def _wallet(self):
+        from src.world import orre_coupons as oc
+        return f"{oc.coupons(self.story):,} COUPONS"
+
+    def _price(self, cost):
+        return f"{cost:,} coupons"
 
 
 # ------------------------------------------------------------------------------------------ Scratch-Off

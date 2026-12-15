@@ -1,7 +1,7 @@
 """Overworld Pokemon for the walked maps (Jordan, 11-06): the "Following Pokemon" sheets of the fan game
 Pokemon Everlasting X and Devastating Y (Beta v1.5, Graphics/Characters/Followers and Followers shiny),
-4 x 4 walking frames each (rows down, left, right, up), Gen 1-8 -> assets/dungeon/followers/<dex>.png
-and assets/dungeon/followers/shiny/<dex>.png. Paldea's (Gen 9) aren't in it: those keep their party icon.
+4 x 4 walking frames each (rows down, left, right, up), Gen 1-8 -> assets/graphics/dungeon/followers/<dex>.png
+and assets/graphics/dungeon/followers/shiny/<dex>.png. Paldea's (Gen 9) aren't in it: those keep their party icon.
 
     python dev/builders/import_followers.py [<Everlasting X folder>]
 """
@@ -13,7 +13,7 @@ import sys
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser(
     "~/Downloads/(Beta v1.5) Pokemon Everlasting X Devastating Y/(Beta v1.5) Pokemon Everlasting X Devastating Y")
-OUT = os.path.join("assets", "dungeon", "followers")
+OUT = os.path.join("assets", "graphics", "dungeon", "followers")
 SPECIAL = {29: "NIDORANfE", 32: "NIDORANmA"}
 
 
@@ -22,7 +22,7 @@ def norm(name):
 
 
 def main():
-    names = json.load(open(os.path.join("assets", "pokemon_names.json"), encoding="utf-8"))
+    names = json.load(open(os.path.join("assets", "data", "pokemon_names.json"), encoding="utf-8"))
     done = 0
     for sub, out in (("Followers", OUT), ("Followers shiny", os.path.join(OUT, "shiny"))):
         folder = os.path.join(SRC, "Graphics", "Characters", sub)

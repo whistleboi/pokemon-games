@@ -110,12 +110,8 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
 
         self.yes_btn = Button((0, 0, 0, 0), "YES", game.assets.fonts["small"], None, bg_color=GREEN, visible=False, autosize=False)
         self.no_btn = Button((0, 0, 0, 0), "NO", game.assets.fonts["small"], None, bg_color=RED, visible=False, autosize=False)
-
-        for btn in self.hud_buttons:
-            self.game.ui_manager.add_element(btn)
-
-        self.game.ui_manager.add_element(self.yes_btn)
-        self.game.ui_manager.add_element(self.no_btn)
+        # (12-14: the buttons go on screen in start(), not here - a town built but not shown yet (a return_state)
+        #  left them in the live list, and the MENU button's closure kept the whole town alive: Checks' leak report)
 
     def _open_options(self):
         from src.states.menus import open_difficulty_options
@@ -283,6 +279,10 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
         )
 
     def visit_contest_hall(self):
+        if self.game.story_manager.get_current_region() == "SINNOH":   # (Platinum's Super Contest: Sinnoh gap G8, 12-14)
+            from src.states.super_contest import SuperContestHallState
+            self.game.change_state(SuperContestHallState(self.game, self))
+            return
         from src.states.contest import ContestHallState
         self.game.change_state(ContestHallState(self.game, self))
 
@@ -291,12 +291,14 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
         self.game.change_state(PoffinHouseState(self.game, self))
 
     def visit_berry_shop(self):
-        """Floaroma's flower shop: a Berry Pouch on the first visit, then berries for sale."""
+        """Floaroma's flower shop: a Berry Pouch on the first visit, then berries and Mulch for sale."""
         from src.pokemon.poffin import BASIC_BERRIES, BERRIES
         from src.states.systems import PokeMartState
         story = self.game.story_manager
         stock = BASIC_BERRIES + ([b for b in BERRIES if len(BERRIES[b]) == 2 and max(BERRIES[b].values()) == 10]
                                  if len(story.badges.get("SINNOH", [])) >= 3 else [])
+        from src.world import berries as _berries   # (Platinum's Pick a Peck of Colors sells the four Mulches, 200 each: G3 12-13)
+        stock = stock + [m for m in _berries.MULCHES if m not in stock]
 
         def open_stand():
             self.end_npc_interaction()
@@ -325,6 +327,12 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
 
     def _open_shop(self):
         from src.states.systems import PokeMartState
+        from src.world import mom_savings   # (HGSS: the deliveryman with Mom's parcels waits at any Poke Mart)
+        parcel = mom_savings.deliver(self.game.story_manager)
+        if parcel:
+            self.game.data.save()
+            self.show_message(parcel, callback=lambda: self.game.change_state(PokeMartState(self.game, self)))
+            return
         self.game.change_state(PokeMartState(self.game, self))
 
     def visit_euskine(self):
@@ -339,8 +347,8 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
         if not self.npc_sprite:
             self.npc_sprite = self.game.assets.get_trainer_image("supernerd.png")
 
-        # Check if Suicune was defeated (default boss victory flag for Burned Tower)
-        if self.game.story_manager.story_flags.get("BURNED_TOWER_boss_defeated"):
+        # Check if Suicune was beaten (the Bell Tower's, Crystal: 12-13)
+        if self.game.story_manager.story_flags.get("bell_tower_suicune_defeated"):
             msg = self.game.assets.get_text("eusine_suicune_defeated")
         else:
             msg = self.game.assets.get_text("euskine_intro")
@@ -356,6 +364,12 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
         if hoenn.needs_choice(self.game.story_manager):
             from src.states.hoenn import HoennVersionState
             self.game.change_state(HoennVersionState(self.game, lambda: CityState(self.game)))
+            return
+        from src.world import sinnoh_version as _sv
+        if _sv.needs_choice(self.game.story_manager) and _sv.came_from_elsewhere(self.game):   # (Platinum's story shown, the first
+            #  time you come to Sinnoh from another region: Jordan 12-13; a new Sinnoh game shows it in its opening)
+            from src.states.sinnoh import SinnohVersionState
+            self.game.change_state(SinnohVersionState(self.game, lambda: CityState(self.game)))
             return
         from src.world import unova_version as _uv
         if _uv.needs_choice(self.game.story_manager):   # (Black 2 or White 2, the first time you're in Unova: Jordan 11-20)
@@ -423,7 +437,7 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
                 self.game.story_manager.story_flags["beat_champion"] = True
 
         pygame.event.clear()
-        for btn in self.hud_buttons:
+        for btn in self.hud_buttons + [self.yes_btn, self.no_btn]:
             if btn not in self.game.ui_manager.elements:
                 self.game.ui_manager.add_element(btn)
 

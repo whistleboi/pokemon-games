@@ -3,7 +3,7 @@ everything its species does - breeding too, a Shadow mother's Egg hatching a Sha
 forms a Shadow evolves into; this adds the stages before them as well - the line's first stage and its baby (Chikorita for
 Shadow Bayleef, Pichu for Shadow Pikachu) - so an Egg always has a Shadow form to hatch into, and fills any stage still
 missing in between. Same purple sprites (shadow_evolutions.shade), "origins" as there, and the "<X>_SHADOW" evolution
-entries for the whole line. Only FORM_MAP in assets/orre_area_data.json is rewritten (the rest of the file byte for byte).
+entries for the whole line. Only FORM_MAP in assets/data/orre_area_data.json is rewritten (the rest of the file byte for byte).
 
 Run from the game folder:  python dev/builders/shadow_lines.py"""
 import json
@@ -48,7 +48,7 @@ def main():
     v1 = _span(s, v0)
     fm = json.loads(s[v0:v1])
     evos = json.load(open(EVOS, encoding="utf-8"))
-    names = {int(i): n for i, n in json.load(open("assets/pokemon_names.json", encoding="utf-8")).items()}
+    names = {int(i): n for i, n in json.load(open("assets/data/pokemon_names.json", encoding="utf-8")).items()}
     by_name = {n.upper(): i for i, n in names.items()}
     pre = {}   # species -> the species it evolves from
     for a, targets in evos.items():
@@ -89,7 +89,7 @@ def main():
     for t in added:
         fid = shadow_of[t]
         fm[str(fid)]["origins"] = sorted(origins[t])
-        for folder in ("assets/sprites/pokemon", "assets/sprites/pokemon/shiny", "assets/sprites/pokemon/back"):
+        for folder in ("assets/graphics/sprites/pokemon", "assets/graphics/sprites/pokemon/shiny", "assets/graphics/sprites/pokemon/back"):
             src, dst = f"{folder}/{t}.png", f"{folder}/{fid}.png"
             if os.path.exists(src) and not os.path.exists(dst):
                 SE.shade(src, dst)

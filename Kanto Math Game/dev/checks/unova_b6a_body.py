@@ -27,8 +27,8 @@ story.badges["UNOVA"] = ["BASIC", "TOXIC", "INSECT", "BOLT", "QUAKE"]
 flags["b2_quake_badge"] = True; flags["b2_frigate_done"] = True; flags["b2_mom_talk"] = True
 story.inventory["HM_STRENGTH"] = 1
 said = []
-tmaps = json.load(open("assets/town_maps.json", encoding="utf-8"))
-prog = json.load(open("assets/unova_area_data.json", encoding="utf-8"))
+tmaps = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+prog = json.load(open("assets/data/unova_area_data.json", encoding="utf-8"))
 SP = prog["STORY_PROGRESSION"]
 
 
@@ -72,7 +72,8 @@ for a in NEW:
 for a in ("CHARGESTONE_CAVE", "CHARGESTONE_CAVE_B1F", "CHARGESTONE_CAVE_B2F", "MISTRALTON_CAVE", "MISTRALTON_CAVE_2F", "GUIDANCE_CHAMBER"):
     check(SP[a].get("phenomena") == "dust", f"{a}: dust clouds")
 corky = next(t for t in SP["CHARGESTONE_CAVE"]["trainer_pool"] if t["name"] == "Ace Trainer Corky")
-check((corky.get("battle_options") or {}).get("double"), "Ace Trainer Corky's Triple Battle is a double battle (Jordan 11-19)")
+check((corky.get("battle_options") or {}).get("triple") and len(corky.get("team") or []) >= 3,
+      "Ace Trainer Corky's Triple Battle is a Triple Battle, three of his Pokemon (Jordan 12-13 gap cards, Unova U1 b5c8e5713: was a double, 11-19)")
 check(set(SP["UNOVA_ROUTE_6"]["wild_tables"]) == {"SPRING", "SUMMER", "AUTUMN", "WINTER"}, "Route 6's Pokemon by season")
 check(not SP["UNOVA_ROUTE_6"].get("route_menu") and "area_boss" not in SP["MISTRALTON_CAVE"],
       "no menu-era buttons; Cobalion isn't the cave's menu boss any more")

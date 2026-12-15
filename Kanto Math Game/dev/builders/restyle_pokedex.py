@@ -1,7 +1,7 @@
 """The Pokedex's pictures in the 11-21 dark look (the UI restyle after Solar Eclipse).
 
 The Pokedex (src/states/systems/pokedex.py) is laid out on Pokemon Journeys' 512 x 384 Essentials
-pictures in assets/pokedex. This recolours them into assets/pokedex/dark (same names, same layout):
+pictures in assets/graphics/pokedex. This recolours them into assets/graphics/pokedex/dark (same names, same layout):
 the white pages and grid turn charcoal, the light bevels dark, the black frames stay; the colours
 (the red / teal / green / purple bands) stay as they are. The game loads a dark copy when there is one.
 
@@ -14,7 +14,7 @@ os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 import pygame
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "..", "..", "assets", "pokedex")
+SRC = os.path.join(HERE, "..", "..", "assets", "graphics", "pokedex")
 OUT = os.path.join(SRC, "dark")
 NAMES = [f for f in os.listdir(SRC) if f.endswith(".png") and f.startswith(("bg_", "overlay_", "icon_slider",
                                                                               "icon_searchslider", "icon_hw"))]

@@ -2,12 +2,12 @@
 
     python dev/builders/unova_trains.py
 
-Black 2 draws its trains as 3D models; the one picture of them laid flat is Anville Town's ground (assets/tiles/b2_ground/
+Black 2 draws its trains as 3D models; the one picture of them laid flat is Anville Town's ground (assets/graphics/tiles/b2_ground/
 418.png: two cars at the station). From it:
-- assets/tiles/unova_rides/: the ride scenes' pictures, half size (the ride screen shows ten 16-pixel tiles): Anville with its
+- assets/graphics/tiles/unova_rides/: the ride scenes' pictures, half size (the ride screen shows ten 16-pixel tiles): Anville with its
   track bare (anville.png), Gear Station's Brown Line platform (platform.png), the train standing up (train_v.png) and
   lying down (train_h.png). The ride scenes themselves are RIDE_SCENES in unova_area_data.json (b2_brown_out / b2_brown_back).
-- assets/dungeon/characters/b2_train/: the train lying on a platform's track, cut into 32-pixel tiles (r<row>_c<col>.png),
+- assets/graphics/dungeon/characters/b2_train/: the train lying on a platform's track, cut into 32-pixel tiles (r<row>_c<col>.png),
   stood on each platform's track as "img:" pieces (unova.py PLATFORM_TRAIN)."""
 import os
 from PIL import Image
@@ -20,11 +20,11 @@ ROWS, COL0, COLS = (8, 12), 13, 18    # (a platform's track: rows 8-11, from col
 
 
 def main():
-    out = os.path.join(A, "tiles", "unova_rides")
-    pieces = os.path.join(A, "dungeon", "characters", "b2_train")
+    out = os.path.join(A, "graphics", "tiles", "unova_rides")
+    pieces = os.path.join(A, "graphics", "dungeon", "characters", "b2_train")
     os.makedirs(out, exist_ok=True)
     os.makedirs(pieces, exist_ok=True)
-    anv = Image.open(os.path.join(A, "tiles", "b2_ground", "418.png")).convert("RGBA")
+    anv = Image.open(os.path.join(A, "graphics", "tiles", "b2_ground", "418.png")).convert("RGBA")
     train = anv.crop(TRAIN)
     bare = anv.copy()
     strip = anv.crop(TRACK)
@@ -43,7 +43,7 @@ def main():
     half(t).save(os.path.join(out, "train_v.png"))
     th = t.rotate(90, expand=True)
     half(th).save(os.path.join(out, "train_h.png"))
-    plat = Image.open(os.path.join(A, "tiles", "b2_ground", "74.png")).convert("RGBA")
+    plat = Image.open(os.path.join(A, "graphics", "tiles", "b2_ground", "74.png")).convert("RGBA")
     half(plat).save(os.path.join(out, "platform.png"))
     # the waiting train, in tiles, on a platform's track (lying down, its front at the track's west end)
     band = Image.new("RGBA", (COLS * 32, (ROWS[1] - ROWS[0]) * 32))

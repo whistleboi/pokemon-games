@@ -42,7 +42,7 @@ def play(n=3000):
         st.update(); st.draw()
 
 
-_MV = _json.load(open("assets/moves.json", encoding="utf-8"))
+_MV = _json.load(open("assets/data/moves.json", encoding="utf-8"))
 story.story_flags = {k: True for k in ("orre_opening_seen", "orre_beat_willie", "orre_rui_joined", "got_snag_machine", "received_starter_orre",
                                         "orre_power_on", "has_pyrite_badge", "orre_miror_cave", "met_agate_elder", "orre_beat_skrub",
                                         "orre_dakim_mt_battle", "orre_f_disk", "orre_time_flute")}
@@ -55,7 +55,7 @@ for p in story.player_team:
     p.heal_full()
 TR = _json.load(open("dev/builders/data/orre_trainers.json", encoding="utf-8"))
 SP = g.loader.area_data["STORY_PROGRESSION"]
-TM = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+TM = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
 def under(floor):
@@ -191,7 +191,18 @@ for it in ("CARD KEY", "DOWN ST. KEY", "DNA SAMPLE (1)", "DNA SAMPLE (2)", "DNA 
 check(story.inventory.get("LAB_CARD_KEY") == 1 and story.inventory.get("DOWN_ST_KEY") == 1 and story.inventory.get("PP_UP", 0) >= 3
       and all(F.get(f"orre_dna_{i}") for i in (1, 2, 3)), "the keys, the three DNA samples and the items")
 p = route("SHADOW_PKMN_LAB", "THE_UNDER", floor=3)
-check(p._until_met(TM["SHADOW_PKMN_LAB"]["floors"][3]["barred"][0]["until"]), "the analyzer's door opens for the three samples")
+_bar = TM["SHADOW_PKMN_LAB"]["floors"][3]["barred"][0]["until"]
+_shut = not p._until_met(_bar)
+from src.world import orre_dna   # (G5, 12-13: the DNA Analyzer names the samples, then the lock wants the three)
+_ans = orre_dna.answer(story)
+_said = meet(p, "DNA Analyzer") or []
+for _i in range(3):
+    _st = g.current_state
+    if type(_st).__name__ == "PickListState":
+        _st.pick(_ans[_i])
+        play()
+check(_shut and F.get("orre_dna_lock") and p._until_met(_bar) and any(_ans[0].title() in x for x in _said),
+      f"the DNA Analyzer reads the samples ({_ans}); the lock opens for those three, entered")
 meet(g.current_state, "CIPHER PEON SKRUB")
 check(F.get("orre_lab_skrub"), "Skrub's rematch")
 F["orre_under_colosseum_won"] = True   # (Ein waits for the Under Colosseum: story rework 11-24)

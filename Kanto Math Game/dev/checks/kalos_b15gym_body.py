@@ -28,7 +28,7 @@ flags.update({"received_starter_kalos": True, "xy_lab_done": True, "kalos_versio
               "pokeball_factory_cleared": True, "frost_cavern_cleared": True, "lysandre_labs_cleared": True,
               "geosenge_flare_cleared": True, "xy_wulfric_met": True, "xy_coumarine_rival_battled": True})
 story.inventory["HM_SURF"] = 1
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 from src.states.overworld import gym_lobby as _gl   # noqa: E402
 
 

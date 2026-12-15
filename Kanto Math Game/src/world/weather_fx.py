@@ -7,6 +7,12 @@ Damp, Heat, Smooth, Icy - states/weather.py, seasons.set_weather), Hoenn's Prima
 outdoors it is drawn over the map, in towns (walk_town) and on routes (dungeon): RAIN streaks under a grey sky, SUN a warm
 glare with light shafts, SAND a tan haze with grains blowing across, SNOW drifting flakes. Rooms, towers and caves stay
 clear. A story's own storm with "show" keeps its heavier look (walk_town._draw_story_weather).
+
+A place's own look, whatever the day (Hoenn G5, 12-13: Emerald's own map weather, read from its map headers): an area's
+"map_fx" [{"fx": "ASH" | "FOG", "floors": [route map floors], "rooms": [town rooms, None = outdoors], "zone": [[x0, y0,
+x1, y1], ...]}] - ash falling on Route 113 (the stretch its script covers) and Mt. Chimney, fog in Lavaridge Gym's steam,
+Rusturf Tunnel, Mt. Pyre's summit, Seafloor Cavern's last chamber, Marine and Terra Caves. Drawn indoors too: the place
+says so. No battle weather comes of it (Emerald's fog and ash have none).
 """
 import math
 
@@ -39,13 +45,21 @@ def outdoor_area(game, area_key):
     return STYLE_OF.get(str(area.get("battle_type") or "").lower(), "field") in OUTDOOR_STYLES
 
 
+def seasons_area(game, area_key):
+    """area_key's story entry ({} when it has none)."""
+    from src.world import seasons
+    return seasons._areas(game).get(area_key) or {}
+
+
 def shown(game, area_key):
     """The weather to draw over area_key's map now, or None (clear, or not under the sky; or game.weather_fx False - the
     checks' switch, so a pixel-exact map check doesn't hang on the day's weather)."""
     if getattr(game, "weather_fx", True) is False:
         return None
     w = today(game, area_key)
-    return w if w in DRAWN and outdoor_area(game, area_key) else None
+    open_floor = bool(seasons_area(game, area_key).get("weather_floors"))   # (a cave's open floors with their own weather - Mt.
+    #  Coronet's snowy mountainsides: seasons.area_weather's "weather_floors", 12-14)
+    return w if w in DRAWN and (outdoor_area(game, area_key) or open_floor) else None
 
 
 def draw(screen, view, weather, t=None):
@@ -123,4 +137,63 @@ def draw_sand(screen, view, t=None):
         x = (i * 131 + int(t * sp)) % (view.w + 20) - 10
         y = (i * 53 + int(t * 0.05) + int(4 * math.sin(t / 300.0 + i))) % view.h
         pygame.draw.line(veil, (238, 214, 164, 190), (x, y), (x + 4, y + 1), 2)
+    screen.blit(veil, view.topleft)
+
+
+MAP_FX = ("ASH", "FOG")
+
+
+def map_fx(game, area_key, floor=None, room=None, pos=None):
+    """The place's own look here ("ASH" / "FOG") or None: its "map_fx" entry for this floor (route maps), room (towns:
+    None outdoors) and spot. Off in the checks like the day's weather (game.weather_fx False)."""
+    if getattr(game, "weather_fx", True) is False:
+        return None
+    from src.world import seasons
+    for e in (seasons._areas(game).get(area_key) or {}).get("map_fx") or []:
+        if "floors" in e and floor not in e["floors"]:
+            continue
+        if "rooms" in e and room not in e["rooms"]:
+            continue
+        if "floors" not in e and "rooms" not in e and (floor or room):
+            continue
+        if e.get("zone") and not (pos and any(x0 <= pos[0] <= x1 and y0 <= pos[1] <= y1 for x0, y0, x1, y1 in e["zone"])):
+            continue
+        if e.get("fx") in MAP_FX:
+            return e["fx"]
+    return None
+
+
+def draw_fx(screen, view, fx, t=None):
+    {"ASH": draw_ash, "FOG": draw_fog}.get(fx, lambda *a, **k: None)(screen, view, t)
+
+
+def draw_ash(screen, view, t=None):
+    """Volcanic ash: a dull grey cast and soft grey flakes drifting down and a little sideways (Emerald's Route 113)."""
+    t = _t(t)
+    veil = pygame.Surface(view.size, pygame.SRCALPHA)
+    veil.fill((120, 118, 116, 34))
+    for i in range(130):
+        sp = 0.022 + (i % 4) * 0.007
+        sway = int(6 * math.sin(t / 700.0 + i))
+        x = (i * 149 + int(t * sp * 0.6) + sway) % view.w
+        y = (i * 83 + int(t * sp)) % view.h
+        r = 3 if i % 3 == 0 else 2
+        pygame.draw.circle(veil, (96, 94, 92, 200) if i % 2 else (150, 148, 146, 190), (x, y), r)
+    screen.blit(veil, view.topleft)
+
+
+def draw_fog(screen, view, t=None):
+    """Fog: a pale veil and soft bands of mist drifting slowly across (Emerald's horizontal fog)."""
+    t = _t(t)
+    veil = pygame.Surface(view.size, pygame.SRCALPHA)
+    veil.fill((236, 238, 244, 120))
+    bands = pygame.Surface(view.size, pygame.SRCALPHA)
+    bw, bh = view.w * 3 // 4, max(24, view.h // 6)
+    for i in range(7):
+        y = (i * view.h) // 7 + int(10 * math.sin(t / 2400.0 + i)) - bh // 4
+        x = int(t * (0.012 + 0.004 * (i % 3)) + i * 137) % (view.w + bw) - bw
+        for k in (0, 1):
+            pygame.draw.ellipse(bands, (250, 251, 254, 60), (x + k * (view.w + bw) // 2 - (view.w + bw) // 2 * k * 0, y, bw, bh))
+            x += (view.w + bw) // 2
+    veil.blit(bands, (0, 0))
     screen.blit(veil, view.topleft)

@@ -29,7 +29,7 @@ flags = story.story_flags
 story.starting_region = "KALOS"; story.badges["KALOS"] = ["BUG", "CLIFF", "RUMBLE", "PLANT"]
 flags.update({"received_starter_kalos": True, "xy_lab_done": True, "xy_cafe_soleil": True, "route7_boss_defeated": True,
               "kalos_version": "X", "xy_korrina_mega_battled": True, "xy_mega_ring_got": True, "xy_surf": True, "xy_fly": True})
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 AREAS = g.loader.area_data["STORY_PROGRESSION"]
 PEOPLE = json.load(open("dev/builders/town_maps/kalos_lumiose_people.json", encoding="utf-8"))["rooms"]
 B7 = ["LUMIOSE_NORTH", "LUMIOSE_NORTH_EAST", "LUMIOSE_PLAZAS", "LUMIOSE_PLAZAS_SOUTH", "LUMIOSE_CENTRICO",
@@ -184,17 +184,22 @@ st = town("LUMIOSE_NORTH_EAST", (18, 20), room="hotel")
 talk(st, "Hotel staff")
 check(type(g.current_state).__name__ == "PickListState" and len(g.current_state.choices) == 3, "Hotel Richissime: three part-time jobs a day")
 rest = [c for o in _tm["LUMIOSE_PLAZAS"]["rooms"]["le_yeah"]["people"] for c in _opts(o) if isinstance(c, dict) and c.get("text") == "Host"]
-check(any(c.get("event", {}).get("pay") == 15000 for c in rest) and sum(1 for c in rest if c.get("event", {}).get("battle", {}).get("double")) == 3
-      and any(c.get("event", {}).get("gift_item", {}).get("BIG_MUSHROOM") for c in rest), "Restaurant Le Yeah: $15,000, three Double Battle courses, Big Mushrooms")
+_seat = next((c["event"]["restaurant"] for c in rest if c.get("event", {}).get("restaurant")), {})
+check(_seat.get("fee") == 15000 and _seat.get("styles") == ["triple", "rotation"]
+      and sum(1 for c in rest if c.get("event", {}).get("battle", {}).get("triple")) == 3
+      and sum(1 for c in rest if c.get("event", {}).get("battle", {}).get("rotation")) == 3
+      and any(c.get("event", {}).get("gift_item", {}).get("BIG_MUSHROOM") for c in rest),
+      "Restaurant Le Yeah: $15,000, three Triple or Rotation Battle courses (12-11, as X), Big Mushrooms")
 wow = [c for o in _tm["LUMIOSE_PLAZAS"]["rooms"]["le_wow"]["people"] for c in _opts(o) if isinstance(c, dict)]
-check(all("beat_kalos_champion" in c.get("condition", []) for c in wow if c.get("event", {}).get("pay")), "Le Wow seats only Champions")
+check(all("beat_kalos_champion" in c.get("condition", []) for c in wow if c.get("event", {}).get("pay") or c.get("event", {}).get("restaurant"))
+      and any(c.get("event", {}).get("restaurant") for c in wow), "Le Wow seats only Champions")
 flags["xy_style"] = 0
 check(not ks.condition(story, "style:100"), "style starts at nothing...")
 ks.add_style(story, 150)
 check(ks.condition(story, "style:140"), "...and rises as you do things in Lumiose (cabs half price from 140)")
 
 print("6) X's music")
-mj = json.load(open("assets/music/kalos/music.json", encoding="utf-8"))
+mj = json.load(open("assets/audio/music/kalos/music.json", encoding="utf-8"))
 check(all(mj["areas"].get(k) == "c_02" for k in B7[:5]) and mj["rooms"].get("LUMIOSE_CENTRICO:2f") == "gym"
       and mj["rooms"].get("LUMIOSE_NORTH_EAST:hotel") == "hotel" and mj["rooms"].get("LUMIOSE_PLAZAS:sushi") == "sushi",
       "Lumiose's own theme everywhere outdoors; the Gym, Hotel Richissime and Sushi High Roller play X's own tracks")

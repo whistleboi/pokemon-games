@@ -16,7 +16,7 @@ Bulbapedia's Black Tower page (read 11-25) gives the rest, kept here:
 - The lobby's receptionist sends you to any Area you've opened; the lift panel in each floor's lift room takes you to the
   Area's other floors or back down (you give up the Area; its trainers stand again next time).
 Our layout is the same for every visit of an Area (Black 2 shuffles it): seeded by tower and Area, so maps, checks and the
-Journal agree. Data: assets/unova_towers.json (dev/builders/unova_towers.py, from the game file).
+Journal agree. Data: assets/data/unova_towers.json (dev/builders/unova_towers.py, from the game file).
 Rooms (made by dev/builders/town_maps/unova.py from layout()): the city's rooms "tower_<t><n>_<floor>_<row>_<col>", where t
 is "b" or "w". Flags: "bt_<t><n>_..." for that Area's battles (cleared each time you start the Area), b2_bt_benga."""
 import json
@@ -47,7 +47,7 @@ _DATA = {}
 
 def data():
     if "d" not in _DATA:
-        p = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "unova_towers.json")
+        p = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "data", "unova_towers.json")
         try:
             _DATA["d"] = json.load(open(p, encoding="utf-8"))
         except (OSError, ValueError):
@@ -308,6 +308,9 @@ def after_battle(game, info, won):
     """battle.py's facility hook: None (back to the map), or a function that goes on itself."""
     t, n = str(info.get("t")).upper(), int(info.get("n", 1))
     story = game.story_manager
+    if won:
+        from src.world import feats as _feats
+        _feats.note(story, "tower_wins")   # (Black 2's tower Medals: Trainers beaten, 12-13)
     if not won:
         _clear_area(story, t, n)
         return lambda: _to_lobby(game, ["You lost in Area %d of %s." % (n, NAMES.get(t, "the tower")),
@@ -328,6 +331,14 @@ def _done(story, t, n):
     from src.world import unova_city
     if "Benga" in str(data()[t][str(n)]["boss"].get("name")) and n == 10:
         story.story_flags["b2_bt_benga"] = True
+    if n >= 2:   # (Black 2's Undefeated and Pinpoint Medals: every Trainer in the Area beaten; cleared in few battles)
+        trainers = [p_ for p_ in layout(t, n)["people"] if p_[4] == "trainer"]
+        beaten = sum(1 for p_ in trainers if story.story_flags.get(_flag(t, n, *p_[:4])))
+        hard = "hard" if n >= 6 else "easy"
+        if trainers and beaten >= len(trainers):
+            story.story_flags["b2_bt_undefeated_" + hard] = True
+        if beaten + 1 <= (6 if n >= 6 else 4):
+            story.story_flags["b2_bt_pinpoint_" + hard] = True
     tw = unova_city.tower(story, t)
     first = n > tw.get("cleared", 0)
     tw["cleared"] = max(tw.get("cleared", 0), n)

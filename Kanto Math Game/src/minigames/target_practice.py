@@ -141,7 +141,7 @@ class TargetPractice(Minigame):
         if (pid, size) not in cache:
             img = None
             try:
-                img = pygame.image.load(os.path.join(self.game.assets.assets_dir, "sprites", "pokemon", "%d.png" % pid)).convert_alpha()
+                img = pygame.image.load(os.path.join(self.game.assets.assets_dir, "graphics", "sprites", "pokemon", "%d.png" % pid)).convert_alpha()
                 img = pygame.transform.scale(img, (size, size))
             except (pygame.error, FileNotFoundError):
                 img = pygame.Surface((size, size), pygame.SRCALPHA)

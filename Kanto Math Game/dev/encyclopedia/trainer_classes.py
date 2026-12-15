@@ -23,7 +23,7 @@ def collect(region_title, key, f):
 def _pic(sprite):
     if not sprite:
         return None
-    path = os.path.join(F.A, "sprites", "trainers", sprite)
+    path = os.path.join(F.A, "graphics", "sprites", "trainers", sprite)
     if not os.path.exists(path):
         return None
     name = f"tc/{sprite}"

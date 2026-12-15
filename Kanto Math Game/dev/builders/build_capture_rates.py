@@ -1,4 +1,4 @@
-"""Real catch rates (Jordan: Poke Balls work like the games). assets/pokemon_movesets.json had 45 for
+"""Real catch rates (Jordan: Poke Balls work like the games). assets/data/pokemon_movesets.json had 45 for
 every species; this fills in each species' catch rate from PokeAPI's pokemon_species.csv
 (github.com/PokeAPI/pokeapi, data/v2/csv). Forms above #1025 keep their species' rate in game
 (src/pokemon/catching.py). Run from the game folder:
@@ -11,7 +11,7 @@ import sys
 
 with open(os.path.join(sys.argv[1], "pokemon_species.csv"), encoding="utf-8") as f:
     rates = {r["id"]: int(r["capture_rate"]) for r in csv.DictReader(f)}
-P = "assets/pokemon_movesets.json"
+P = "assets/data/pokemon_movesets.json"
 data = json.load(open(P, encoding="utf-8"))
 changed = 0
 for pid, entry in data.items():

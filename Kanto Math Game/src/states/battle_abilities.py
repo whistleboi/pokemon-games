@@ -29,6 +29,8 @@ on the Summary and do nothing here yet (IMPLEMENTED lists the ones that work). W
 import random
 
 from src.pokemon import abilities as ablib
+from src.pokemon import forms
+from src.states import battle_paradox as paradox
 
 MOLD_BREAKERS = {"MOLDBREAKER", "TERAVOLT", "TURBOBLAZE"}
 WEATHER_SETTERS = {"DRIZZLE": "RAIN", "DROUGHT": "SUN", "SANDSTREAM": "SAND", "SNOWWARNING": "SNOW"}
@@ -51,9 +53,9 @@ STATUS_IMMUNE = {"LIMBER": {"paralysis"}, "INSOMNIA": {"sleep"}, "VITALSPIRIT": 
 VOLATILE_IMMUNE = {"OWNTEMPO": "confusion", "OBLIVIOUS": "infatuation"}
 CONTACT_STATUS = {"STATIC": "paralysis", "FLAMEBODY": "burn", "POISONPOINT": "poison"}
 STAT_GUARD = {"CLEARBODY": None, "WHITESMOKE": None, "FULLMETALBODY": None, "HYPERCUTTER": "ATTACK",
-              "KEENEYE": "ACCURACY", "BIGPECKS": "DEFENSE"}
+              "KEENEYE": "ACCURACY", "BIGPECKS": "DEFENSE", "MINDSEYE": "ACCURACY"}   # (Mind's Eye: Bloodmoon Ursaluna, F6 12-12)
 SAND_PROOF = {"SANDVEIL", "SANDRUSH", "SANDFORCE", "OVERCOAT", "MAGICGUARD"}
-INTIMIDATE_PROOF = {"INNERFOCUS", "OBLIVIOUS", "OWNTEMPO", "SCRAPPY"} | set(STAT_GUARD) - {"KEENEYE", "BIGPECKS"}
+INTIMIDATE_PROOF = {"INNERFOCUS", "OBLIVIOUS", "OWNTEMPO", "SCRAPPY"} | set(STAT_GUARD) - {"KEENEYE", "BIGPECKS", "MINDSEYE"}
 ANNOUNCE = {"PRESSURE": "{n} is exerting its pressure!", "MOLDBREAKER": "{n} breaks the mold!",
             "UNNERVE": "{n} is too nervous to eat Berries!", "TERAVOLT": "{n} is radiating a bursting aura!",
             "TURBOBLAZE": "{n} is radiating a blazing aura!", "AIRLOCK": "The effects of the weather disappeared.",
@@ -78,13 +80,13 @@ IMPLEMENTED = (set(SURGE) | set(WEATHER_SETTERS) | set(PINCH) | set(ATE) | set(T
     "TINTEDLENS", "SNIPER", "SCRAPPY", "NORMALIZE", "BATTLEARMOR", "SHELLARMOR", "SUPERLUCK", "MERCILESS",
     "COMPOUNDEYES", "NOGUARD", "VICTORYSTAR", "SNOWCLOAK", "TANGLEDFEET", "SWIFTSWIM", "CHLOROPHYLL",
     "SLUSHRUSH", "QUICKFEET", "PRANKSTER", "GALEWINGS", "TRIAGE", "LEAFGUARD", "INNERFOCUS", "STEADFAST",
-    "SIMPLE", "CONTRARY", "DEFIANT", "COMPETITIVE", "UNAWARE", "EFFECTSPORE", "CUTECHARM", "ROUGHSKIN",
+    "SHARPNESS", "AURAGUARD", "SIMPLE", "CONTRARY", "DEFIANT", "COMPETITIVE", "UNAWARE", "EFFECTSPORE", "CUTECHARM", "ROUGHSKIN",
     "IRONBARBS", "GOOEY", "TANGLINGHAIR", "WEAKARMOR", "STAMINA", "JUSTIFIED", "RATTLED", "WATERCOMPACTION",
     "STEAMENGINE", "ANGERPOINT", "BERSERK", "POISONTOUCH", "MOXIE", "CHILLINGNEIGH", "GRIMNEIGH",
     "BEASTBOOST", "AFTERMATH", "STENCH", "SERENEGRACE", "SHIELDDUST", "ROCKHEAD", "SKILLLINK", "SPEEDBOOST",
     "MOODY", "RAINDISH", "ICEBODY", "POISONHEAL", "SHEDSKIN", "HYDRATION", "BADDREAMS", "TRUANT",
     "NATURALCURE", "REGENERATOR", "RUNAWAY", "SHADOWTAG", "ARENATRAP", "MOLDBREAKER", "SYNCHRONIZE",
-    "MAGICBOUNCE", "INNARDSOUT", "MEGASOL", "STALWART", "PIERCINGDRILL", "EELEVATE", "INFILTRATOR", "PROTEAN"})
+    "MAGICBOUNCE", "INNARDSOUT", "PROTOSYNTHESIS", "QUARKDRIVE", "MEGASOL", "STALWART", "PIERCINGDRILL", "UNSEENFIST", "SPICYSPRAY", "SPECIALORDER", "EELEVATE", "INFILTRATOR", "PROTEAN"})
 
 
 class AbilityEffects:
@@ -165,11 +167,13 @@ class AbilityEffects:
             lines += [f"{label}'s Download!"] + self.change_stages(mon, [["SPATK" if sdf > dfn else "ATTACK", 1]])
         elif a == "INTREPIDSWORD":
             lines += [f"{label}'s Intrepid Sword!"] + self.change_stages(mon, [["ATTACK", 1]])
+        elif a == "SPECIALORDER":   # (Mega Tatsugiri's, Pokemon Champions, 12-12)
+            lines += [f"{label}'s Special Order!"] + self.change_stages(mon, [["SPATK", 1]])
         elif a == "DAUNTLESSSHIELD":
             lines += [f"{label}'s Dauntless Shield!"] + self.change_stages(mon, [["DEFENSE", 1]])
         elif a == "TRACE" and foe:
             copy = self.ab(foe)
-            if copy and copy not in ("TRACE", "MULTITYPE", "STANCECHANGE", "DISGUISE", "ZENMODE", "IMPOSTER"):
+            if copy and copy not in ("TRACE", "MULTITYPE", "STANCECHANGE", "DISGUISE", "ZENMODE", "IMPOSTER", "BATTLEBOND"):
                 self.vol(mon)["ability"] = copy
                 lines.append(f"{label} traced {self._label(foe)}'s {ablib.name(self.game, copy)}!")
                 lines += self.ability_on_entry(mon)
@@ -177,6 +181,9 @@ class AbilityEffects:
             lines += [f"{label}'s {self.ab_name(mon)}!"] + self.set_terrain(SURGE[a], mon)
         elif a in ANNOUNCE:
             lines.append(ANNOUNCE[a].format(n=label))
+        elif a in paradox.ABILITIES:   # (Protosynthesis / Quark Drive: the sun, the terrain or Booster Energy - battle_paradox.py)
+            paradox.left_field(self, mon)
+            lines += paradox.update(self, mon)
         return lines
 
     def ability_on_switch_out(self, mon):
@@ -285,8 +292,8 @@ class AbilityEffects:
         return lines + [f"It doesn't affect {label}..."]
 
     def ability_effectiveness(self, attacker, defender, d, eff):
-        """Scrappy: Normal and Fighting moves hit Ghosts."""
-        if eff == 0 and self.ab(attacker) == "SCRAPPY" and d.get("type") in ("NORMAL", "FIGHTING") \
+        """Scrappy and Mind's Eye: Normal and Fighting moves hit Ghosts."""
+        if eff == 0 and self.ab(attacker) in ("SCRAPPY", "MINDSEYE") and d.get("type") in ("NORMAL", "FIGHTING") \
                 and "GHOST" in (defender.types or []):
             from src.pokemon.mechanics import TypeAdvantage
             chart = TypeAdvantage(self.game.loader.area_data.get("TYPE_CHART", {}))
@@ -310,6 +317,8 @@ class AbilityEffects:
         if a == "IRONFIST" and "punch" in flags:
             mult *= 1.2
         if a == "STRONGJAW" and "bite" in flags:
+            mult *= 1.5
+        if a == "SHARPNESS" and "slicing" in flags:
             mult *= 1.5
         if a == "TOUGHCLAWS" and "contact" in flags:
             mult *= 1.3
@@ -351,6 +360,8 @@ class AbilityEffects:
             mult *= 1.5
         if a == "DEFEATIST" and self._hp(attacker) * 2 <= self._max_hp(attacker):
             mult *= 0.5
+        if a in paradox.ABILITIES:
+            mult *= paradox.mult(self, attacker, "SPATK" if special else "ATTACK")
         return mult * self.held_attack_mult(attacker, special)  # (Choice Band / Specs, Light Ball...)
 
     def ability_defense_mult(self, attacker, defender, special):
@@ -359,6 +370,8 @@ class AbilityEffects:
             mult *= 2
         if not special and fa == "MARVELSCALE" and getattr(defender, "status", None):
             mult *= 1.5
+        if self.ab(defender) in paradox.ABILITIES:   # (not Mold Breaker-able: Bulbapedia)
+            mult *= paradox.mult(self, defender, "SPDEF" if special else "DEFENSE")
         return mult * self.held_defense_mult(defender, special)  # (Eviolite, Deep Sea Scale, Metal Powder)
 
     def ability_final_mult(self, attacker, defender, name, d, eff, crit, stab):
@@ -380,6 +393,8 @@ class AbilityEffects:
             mult *= 0.5
         if fa == "FLUFFY":
             mult *= (0.5 if "contact" in flags else 1) * (2 if t == "FIRE" else 1)
+        if fa == "AURAGUARD" and "contact" in flags:   # (Mega Lucario Z's, Legends: Z-A Mega Dimension)
+            mult *= 0.5
         if fa == "ICESCALES" and special:
             mult *= 0.5
         if fa == "PUNKROCK" and "sound" in flags:
@@ -503,6 +518,8 @@ class AbilityEffects:
         contact = self.held_makes_contact(attacker, name)   # (not with Protective Pads / a Punching Glove)
         t = d.get("type")
         # the defender's abilities
+        if fa == "SPICYSPRAY" and self._hp(attacker) > 0 and self._can_inflict("burn", attacker):   # (Mega Scovillain's: any damaging move)
+            lines += [f"{dl}'s Spicy Spray!", self._inflict("burn", attacker, al)]
         if contact and self._hp(attacker) > 0:
             if fa in CONTACT_STATUS and random.random() < 0.3 and self._can_inflict(CONTACT_STATUS[fa], attacker):
                 lines += [f"{dl}'s {self.ab_name(defender)}!", self._inflict(CONTACT_STATUS[fa], attacker, al)]
@@ -550,6 +567,11 @@ class AbilityEffects:
             elif a in ("BEASTBOOST", "EELEVATE"):
                 best = max(("ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED"), key=attacker.stat_value)
                 lines += [f"{al}'s {self.ab_name(attacker)}!"] + self.change_stages(attacker, [[best, 1]])
+            elif a == "BATTLEBOND" and self.side_of(attacker) != self.side_of(defender) \
+                    and ablib.ability(self.game, attacker) == "BATTLEBOND":   # (its own, not a copy: Ash-Greninja until the battle ends)
+                bond = forms.battle_bond(self.game.assets, attacker)
+                self._bond_new = attacker if bond else None   # (seen once the attack has landed: battle.py _show_move_text)
+                lines += bond
         return lines
 
     # ------------------------------------------------------------------ before moving

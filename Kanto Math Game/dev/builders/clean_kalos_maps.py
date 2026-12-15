@@ -1,13 +1,13 @@
 """Kalos town backgrounds from the X/Y town maps with their labels taken out (Jordan, 10-30: these look
-nicer than tile-built towns). The maps (assets/backgrounds/kalos/<town>.png) carry a guide's labels:
+nicer than tile-built towns). The maps (assets/graphics/backgrounds/kalos/<town>.png) carry a guide's labels:
 name boxes, number tags, exit arrows and route boxes. Each one is marked by hand (LABELS), and the hole
 is filled in from the picture around it, ring by ring. The guide's blank white corners are left
 see-through.
 
 Each cleaned map is fitted whole into the town screen (1280 x 540): the full height, centred, with a
 blurred, darkened copy of itself filling the sides. Saved where the game looks first for a town's
-background (assets/backgrounds/kalos/towns/<key>.png); a check sheet goes to dev/builders/out/kalos_clean/.
-Vaniville uses Jordan's own cleaned copy (assets/backgrounds/kalos/town_map_clean.png).
+background (assets/graphics/backgrounds/kalos/towns/<key>.png); a check sheet goes to dev/builders/out/kalos_clean/.
+Vaniville uses Jordan's own cleaned copy (assets/graphics/backgrounds/kalos/town_map_clean.png).
 
     python dev/builders/clean_kalos_maps.py [town ...]
 """
@@ -17,8 +17,8 @@ import sys
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 import pygame  # noqa: E402
 
-SRC = os.path.join("assets", "backgrounds", "kalos")
-OUT = os.path.join("assets", "backgrounds", "kalos", "towns")
+SRC = os.path.join("assets", "graphics", "backgrounds", "kalos")
+OUT = os.path.join("assets", "graphics", "backgrounds", "kalos", "towns")
 CHECK = os.path.join("dev", "builders", "out", "kalos_clean")
 TOWNS = ["ambrette_town", "aquacorde_town", "camphrier_town", "coumarine_city", "couriway_town",
          "cyllage_city", "dendemille_town", "geosenge_town", "kiloude_city", "laverre_city", "lumiose_city",

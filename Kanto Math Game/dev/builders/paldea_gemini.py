@@ -5,7 +5,7 @@ several panels each. This cuts the walking panel of each boss into a 4x4 sheet (
 lifts the light grey backdrop of every cell by a flood from the cell's edge (the figures have dark outlines, so the
 flood stops at them - the bosses' own white and grey, Eri's hair, Giacomo's cap, stay), and writes it with its own
 alpha (sources/paldea/gemini/gemini_<who>.png). gemini_gen5.gen5 then stands it in Black 2's 32x48 frames
-(assets/dungeon/characters/g5_<who>.png).
+(assets/graphics/dungeon/characters/g5_<who>.png).
 
 Giacomo's panel has a full walk (4 frames a side). The other four have one frame a side, so each row repeats it.
 
@@ -87,7 +87,7 @@ def cut_sources():
 
 def main():
     cut_sources()
-    out = os.path.join(GAME, "assets", "dungeon", "characters")
+    out = os.path.join(GAME, "assets", "graphics", "dungeon", "characters")
     for who in WHO:
         k = g5.gen5(os.path.join(SRC, "gemini_%s.png" % who), char_at(out, "g5_%s.png" % who))
         print("g5_%s.png (shrunk x%.3f)" % (who, k))

@@ -65,6 +65,8 @@ def make(game, area_key, area_data, rng=None):
             p.current_hp = p.get_max_hp()
         else:
             levels.set_wild(game, p, area_key)
+        from src.pokemon import wild_items   # (maybe its species' held item, as any wild Pokemon: 12-13)
+        wild_items.give(game, p)
         out.append(p)
     return out if len(out) == HORDE_SIZE else []
 

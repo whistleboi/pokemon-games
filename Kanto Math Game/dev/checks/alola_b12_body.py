@@ -20,8 +20,8 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 story.starting_region = "ALOLA"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
-_ad = json.load(open("assets/alola_area_data.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_ad = json.load(open("assets/data/alola_area_data.json", encoding="utf-8"))
 _sp = _ad["STORY_PROGRESSION"]
 
 
@@ -37,7 +37,7 @@ print("1) the altar and Megalo Tower")
 A, M = _tm["ALTAR_SUNNE_MOONE"], _tm["MEGALO_TOWER"]
 for key, gk in (("ALTAR_SUNNE_MOONE", "ALTAR_STAIRS"), ("MEGALO_TOWER", "MEGALO_TOP")):
     pic = (_tm[key].get("roofs") or {}).get("_picture", {}).get("f", "")
-    check(pic == "sm_ground/A_%s.png" % gk and _os.path.exists("assets/sm_3d/A_%s.npz" % gk), f"{key}: walkable, its scene")
+    check(pic == "sm_ground/A_%s.png" % gk and _os.path.exists("assets/3d/alola/A_%s.npz" % gk), f"{key}: walkable, its scene")
 check("top" in A.get("rooms", {}) and "lift" in M.get("rooms", {}), "the altar's top, the tower's lift hall")
 _tr = _tm["VAST_PONI_CANYON"]["rooms"]["trial"]
 check(_tr["exits"].get("k") == "ALTAR_SUNNE_MOONE" and any(b["until"]["condition"] == ["al_dragonium"] for b in _tr.get("barred", [])),
@@ -86,7 +86,7 @@ check(len(_hg) == 1 and _hg[0]["event"]["battle"]["team"] == [623, 423, 330, 750
 _gz = _ev(_E, "al_groundium")
 check(len(_gz) == 1 and _gz[0]["event"]["give_badge"] == "PONI_STAMP" and _gz[0]["event"]["also_flags"] == ["al_necrozma_done"],
       "the Groundium Z, the Poni stamp, the League open (al_necrozma_done)")
-_mu = json.load(open("assets/music/alola/music.json", encoding="utf-8"))
+_mu = json.load(open("assets/audio/music/alola/music.json", encoding="utf-8"))
 check(_mu["areas"].get("ALTAR_SUNNE_MOONE") == "nj_lake01" and _mu["areas"].get("MEGALO_TOWER") == "mj_m01", "the altar's and the tower's tracks")
 
 print("3) walking the altar")

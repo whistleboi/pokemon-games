@@ -1,7 +1,7 @@
-"""Hisui's own music (12-02, hisui-2; the close-out's "the region's own music"): assets/music/hisui/music.json for
+"""Hisui's own music (12-02, hisui-2; the close-out's "the region's own music"): assets/audio/music/hisui/music.json for
 src/core/music.py region_track - each walked map plays its Legends: Arceus area's theme.
 
-The tracks (assets/music/hisui/*.ogg) come from kanto_handoff/hisui_rom_tools/plamusic.py ("ogg"), Legends: Arceus's own
+The tracks (assets/audio/music/hisui/*.ogg) come from kanto_handoff/hisui_rom_tools/plamusic.py ("ogg"), Legends: Arceus's own
 Wwise banks: each area's field event (AreaSettings' BGM table) -> its own music switch, never its parent (the areas'
 switches share one parent: climbing it reached every area's music). Which map is which area: the builder's
 hisui_geo.json "area" (ha_area01, ha_area02_s01 ...). Time of day (12-02, the hub's clock fix 328fbfb23: region_track picks
@@ -62,7 +62,7 @@ def main():
     from town_maps import hisui
     geo = hisui.GEO
     rev = {v: k for k, v in hisui.KEYS.items()}
-    sp = json.load(open(os.path.join(GAME, "assets", "hisui_area_data.json"), encoding="utf-8"))["STORY_PROGRESSION"]
+    sp = json.load(open(os.path.join(GAME, "assets", "data", "hisui_area_data.json"), encoding="utf-8"))["STORY_PROGRESSION"]
     areas, rooms = {}, {}
     for key, a in sp.items():
         if str(a.get("region", "")).upper() != "HISUI":
@@ -75,7 +75,7 @@ def main():
         t = track_of((geo.get(gk) or {}).get("area"))
         if t:
             rooms[room] = t
-    out_dir = os.path.join(GAME, "assets", "music", "hisui")
+    out_dir = os.path.join(GAME, "assets", "audio", "music", "hisui")
     names = [n for t in list(areas.values()) + list(rooms.values()) for n in (t.values() if isinstance(t, dict) else [t])]
     missing = sorted({t for t in names
                       if not os.path.exists(os.path.join(out_dir, t + ".ogg"))})

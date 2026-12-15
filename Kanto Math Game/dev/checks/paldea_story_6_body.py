@@ -32,12 +32,13 @@ def exit_tiles(area):
 
 def walk_from(st, start):
     """Every tile you can walk to from start (rides not taken)."""
+    ppl = st._people()   # (once, not per tile: Checks 12-09)
     seen, q = {start}, deque([start])
     while q:
         t = q.popleft()
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             n = (t[0] + dx, t[1] + dy)
-            if n not in seen and st._open(n):
+            if n not in seen and st._open(n, ppl):
                 seen.add(n)
                 q.append(n)
     return seen
@@ -142,7 +143,7 @@ def run_barrage(n=40000):
 lap("maps")
 print("33) Kofu's Gym Test: his wallet to Porto Marinada, Hugo, the auction")
 heal()
-t = town(CA, (15, 10), room="gym"); settle(60)
+t = town(CA, (8, 10), room="gym"); settle(60)
 check(talk(t, "Receptionist") and flags.get("pd_kofu_wallet") and "wallet" in heard().lower(), f"the lobby: Kofu's wallet {said[:2]}")
 t = town(PM, w5("PORTO_MARINADA", 473, 3062)); settle(60)
 k = spot_of(t, "Kofu")
@@ -155,13 +156,23 @@ a = spot_of(t, "Auctioneer")
 t = town(PM, beside(t, a)); settle(60)
 money0 = story.money
 check(talk(t, "Auctioneer"), f"the auctioneer ({a}) {said[:1]}")
-check(bid(11000) and "higher" in heard() and not flags.get("pd_kofu_auction"), f"a bid under theirs: go higher {said[-1:]}")
-check(bid(52000) and "50,000" in heard(), f"a bid over the $50,000: can't {said[-1:]}")
-check(bid(13000), "round 1: $13,000")
-check(bid(20000) and "higher" in heard(), f"round 2: $20,000 is under $21,000 {said[-1:]}")
-check(bid(22000), "round 2: $22,000")
-check(bid(35000) and flags.get("pd_kofu_auction"), f"round 3: $35,000 - sold {said[-3:]}")
-check(story.money - money0 == 15000, f"you keep the change: $15,000 ({story.money - money0})")
+_bids, _rival = [], []   # (Scarlet's auction table, F10: from $10,000 by $5,000 or $10,000; two bidders, budgets $25,000 and $40,000)
+for _ in range(12):
+    if flags.get("pd_kofu_auction"):
+        break
+    _pl = until(("PickListState",), 300)
+    _row = [v for _l, v in getattr(_pl, "choices", [])]
+    if not _row or not bid(_row[0]):
+        break
+    _bids.append(_row)
+    _rival += [int(s.rsplit("$", 1)[1].strip("!").replace(",", "")) for s in said if s.startswith(("Woman: $", "Gentleman: $"))]
+check(flags.get("pd_kofu_auction") and _bids[:1] == [[10000]] and len(_bids) >= 3, f"the wakame sold to you, bid by bid {_bids} {said[-3:]}")
+_rival = list(dict.fromkeys(_rival))   # (a line stays up for several frames)
+check(_rival and max(_rival) <= 40000 and all(b - a[0] in (5000, 10000) for a, b in zip(_bids, _rival)), f"the bidders raise by the steps, to their budgets {_rival}")
+check(all(v <= 50000 for r in _bids for v in r) and story.money - money0 == 50000 - _bids[-1][0] > 0, f"you keep the change ({story.money - money0})")
+from src.world import paldea_story as _ps6
+_au = next(c["event"]["auction"] for o in _tm[PM]["people"] for c in _opts(o) if isinstance(c, dict) and (c.get("event") or {}).get("auction"))
+check(_ps6.rival_bid(_au, 40000) is None and all(_ps6.rival_bid(_au, 25000)[0] == "Gentleman" for _ in range(20)), "nobody tops $40,000; past $20,000 only the richer one bids")
 t = g.current_state
 t = town(PM, beside(t, k)); settle(60)
 check(talk(t, "Kofu") and flags.get("pd_kofu_test"), f"Kofu: back to Cascarrafa {said[:1]}")

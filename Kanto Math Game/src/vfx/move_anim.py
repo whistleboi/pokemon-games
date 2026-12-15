@@ -1,6 +1,6 @@
 # [REF-0016: Battle Animations]
 """Move animations (Jordan, 11-04): Pokemon Essentials' animations from the fan game Pokemon Orre 2.1.1
-(dev/builders/import_move_animations.py; assets/move_animations), played the way Essentials plays them
+(dev/builders/import_move_animations.py; assets/graphics/move_animations), played the way Essentials plays them
 (its PBAnimationPlayerX), on our battle screen.
 
 An animation is frames shown 20 a second, each a list of cels. Cel 0 is the user's sprite and cel 1 the
@@ -36,7 +36,7 @@ _data = None
 def _anims(assets_dir):
     global _data
     if _data is None:
-        path = os.path.join(assets_dir or "", "move_animations", "animations.json.gz")
+        path = os.path.join(assets_dir or "", "graphics", "move_animations", "animations.json.gz")
         try:
             with gzip.open(path, "rt", encoding="utf-8") as f:
                 _data = json.load(f)
@@ -95,7 +95,7 @@ class MoveAnimation:
     # ------------------------------------------------------------------ files
     def _file(self, kind, name):
         f = (self.anim.get("files") or {}).get(name)
-        return os.path.join(self.game.assets.assets_dir, "move_animations", kind, f) if f else None
+        return os.path.join(self.game.assets.assets_dir, "graphics", "move_animations", kind, f) if f else None
 
     def _image(self, name):
         path = self._file("graphics", name)

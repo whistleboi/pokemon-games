@@ -150,13 +150,19 @@ class OverworldBattles:
             return (r, "MEGA", (200, 70, 160), self._map_mega, False, f"ready in {(m['cool'] + FPS - 1) // FPS}s")
         return (r, "MEGA", (220, 80, 180), self._map_mega, True, "Mega Evolve")
 
-    def _map_mega(self):
+    def _map_mega(self, form=None):
         lead = self.lead()
         if not lead or mega_clock.active(self.game) or mega_clock.cooling(self.game):
             return
-        form = forms.player_form(self.game.assets, lead, self.game.story_manager.inventory, False)
-        if not form:
+        two = forms.player_forms(self.game.assets, lead, self.game.story_manager.inventory, False)
+        if not two:
             return
+        if form is None and len(two) > 1:   # (both its stones: which one? 12-12)
+            from src.states.systems.pick_list import PickListState
+            self.game.change_state(PickListState(self.game, self, "Which Mega Evolution?",
+                                                 [(f["name"], f) for f in two], lambda f: self._map_mega(f) if f else None))
+            return
+        form = form or two[0]
         lines = mega_clock.start(self.game, lead, form)
         self.flash(lines[-1], 120)
         if lead.cry:

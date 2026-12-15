@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import facts as F  # noqa: E402
 
-SPR = os.path.join(F.A, "sprites")
+SPR = os.path.join(F.A, "graphics", "sprites")
 ICONS = {}
 
 
@@ -35,7 +35,7 @@ def icon(kind, fname):
     """A CSS class for one sprite (embedded once)."""
     if not fname:
         return ""
-    path = (os.path.join(F.A, "badges", fname) if kind == "b"
+    path = (os.path.join(F.A, "graphics", "badges", fname) if kind == "b"
             else os.path.join(SPR, "icons" if kind == "p" else "items", fname))
     if not os.path.exists(path):
         return ""
@@ -318,6 +318,8 @@ def item_rows(f, room=None):
                    else "Hidden: step on the spot (the Itemfinder beeps near it)")
         elif i.get("found"):
             how = "On the ground"
+        elif str(i.get("who") or "").lower() == "item ball":
+            how = "In a Poké Ball on the ground"
         else:
             who = re.sub(r"^(Talk to |Show )", "", i.get("who") or "")
             if who.split(" ")[0] in ("A", "An", "The", "Return", "Give", "Visit", "Trade", "Bring", "Take", "Use", "Look"):
@@ -354,7 +356,8 @@ def team_html(team):
 CLASS_WORDS = {"GYM_LEADER": "Gym Leader", "ROCKET": "Team Rocket", "TEAM_ROCKET": "Team Rocket", "TEAM_VILLAIN": "Team Magma/Aqua", "MIROR_BPEON": "Miror B. Peon", "ROCKET_GRUNT": "Team Rocket Grunt", "ACE_TRAINER": "Ace Trainer",
                "COOLTRAINER": "Cooltrainer", "BLACKBELT": "Black Belt", "BUG_CATCHER": "Bug Catcher", "POKEMANIAC": "PokéManiac",
                "SUPER_NERD": "Super Nerd", "BIRD_KEEPER": "Bird Keeper", "CUE_BALL": "Cue Ball", "PSYCHIC_M": "Psychic",
-               "PSYCHIC_F": "Psychic", "ELITE_FOUR": "Elite Four", "RIVAL": "Rival", "CHAMPION": "Champion"}
+               "PSYCHIC_F": "Psychic", "ELITE_FOUR": "Elite Four", "RIVAL": "Rival", "CHAMPION": "Champion",
+               "BB_ELITE_FOUR": "BB Elite Four", "BB_CHAMPION": "BB League Champion"}
 
 
 def class_word(c):
@@ -407,6 +410,8 @@ def trainers_html(f, room=None):
             continue
         if id(t) in BOXED:
             continue   # (it has its own battle box somewhere in the walkthrough)
+        if t.get("name") == "Nemona" and str(f["key"]).startswith("PALDEA_"):
+            continue   # (she waits in every Gym's lobby, by your Badges: three battles, each boxed once in the walkthrough)
         if t["where"].startswith("story") or (t.get("boss") and "Gym" not in t["where"]):
             continue   # (bosses get a battle box: Jessie & James, a Rocket admin)
         if room and t["where"] != room:
@@ -453,6 +458,13 @@ def reward_words(t):
         mm = re.match(r"^(?:POKEMON_?)?(\d+)$", str(k))
         nm = F.mon_name(mm.group(1)) if mm else F.item_name(k)
         out.append(f"{nm} ×{v}" if isinstance(v, int) and v > 1 else nm)
+    cls = str(t.get("class") or "").upper()
+    keys = [str(k) for k in (t.get("reward_keys") or {})]
+    if cls in ("ELITE_FOUR", "CHAMPION"):   # (battle.py, every region: _calc_candy_reward 4 / 10 on a win; _tm_reward a TM unless their rewards hold one)
+        if "RARE_CANDY" not in keys:
+            out.append(f"Rare Candy ×{10 if cls == 'CHAMPION' else 4}")
+        if not any(re.match(r"^TM\d{3}$", k) for k in keys):
+            out.append("a TM")
     if t.get("badge"):
         b = t["badge"].replace("_", " ").title()
         out.insert(0, f"the {b}" if b.lower().endswith(("badge", "trophy")) else f"the {b} Badge")
@@ -593,7 +605,7 @@ def prizes_html():
 
 
 def cd_prize_name(prize):
-    """A Battle CD's first-clear prize (assets/orre_battle_cds.json "prize"): an item key, or "tm:<MOVE>" for the TM that
+    """A Battle CD's first-clear prize (assets/data/orre_battle_cds.json "prize"): an item key, or "tm:<MOVE>" for the TM that
     teaches it (src/world/battle_cd.py _give_prize, tms.key_for_move)."""
     p = str(prize or "")
     if p.startswith("tm:"):

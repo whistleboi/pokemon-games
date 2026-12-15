@@ -73,10 +73,10 @@ j = figure_shops("JOHTO_BATTLE_FRONTIER")
 check(j == {"hgss_items": True, "hgss_tms": True}, f"Johto's Frontier: the two stalls in the plaza open their prizes {j}")
 story.starting_region = "HOENN"
 h = figure_shops("HOENN_BATTLE_FRONTIER")
-check(h == {"emerald": True}, f"Hoenn's Frontier: the Exchange Service Corner's clerk {h}")
+check(h == {"emerald": True, "oras_stats": True, "oras_battle": True}, f"Hoenn's Frontier: the Exchange Service Corner's clerk and the Maison's two (ORAS, G2 12-13) {h}")
 # (11-23, Unova: the Battle Subway's counters stand in Gear Station, a room of Nimbasa's walked map, once Unova's batch 4b is
 #  in; till then, the old menu area BATTLE_SUBWAY's buttons. Whichever this build has.)
-_tmj = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tmj = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _gear = (((_tmj.get("maps", _tmj).get("NIMBASA_CITY") or {}).get("rooms") or {}).get("gear") or {}).get("people") or []
 _gear = _gear.values() if isinstance(_gear, dict) else _gear
 sub = [o for o in _gear if isinstance(o, dict) and o.get("action") == "BP_SHOP"]
@@ -105,13 +105,16 @@ print("5) the Battle Resort's tutors at Hoenn's Frontier: Battle Points, at its 
 from src.states.overworld.common import _tutor_teach
 area = g.loader.area_data["STORY_PROGRESSION"]["HOENN_BATTLE_FRONTIER"]
 _all_tutors = {o["text"]: o["event"] for o in (area.get("explore_options") or []) + (area.get("route_menu") or []) if (o.get("event") or {}).get("tutor")}
-tutors_ = {k: v for k, v in _all_tutors.items() if not v["tutor"].get("choices")}   # (the Resort's four, one move each; Emerald's
-_menu = {k: v["tutor"].get("bp_costs") for k, v in _all_tutors.items() if v["tutor"].get("choices")}   # menu tutors: a price a move, 11-25)
-check(sorted(_menu) == ["Cute-moves tutor", "Pretty-moves tutor"] and all(sorted(set(c.values())) == [16, 24, 48] and len(c) == 10 for c in _menu.values()),
-      f"Emerald's two Frontier tutors: ten moves each at 16, 24 or 48 BP {_menu}")
-check({k: v["tutor"].get("bp") for k, v in tutors_.items()} == {"Tutor Thunder Punch": 8, "Tutor Fire Punch": 8, "Tutor Ice Punch": 8, "Tutor Superpower": 16},
-      f"Thunder, Fire and Ice Punch 8 BP, Superpower 16 BP {[(k, v['tutor'].get('bp')) for k, v in tutors_.items()]}")
-ev = tutors_["Tutor Thunder Punch"]
+_menu = {k: v["tutor"].get("bp_costs") for k, v in _all_tutors.items() if v["tutor"].get("choices")}   # (a price a move: Emerald's
+_em = {k: c for k, c in _menu.items() if k in ("Cute-moves tutor", "Pretty-moves tutor")}   #  two, 11-25; the Resort's four stands, G2 12-13)
+check(len(_em) == 2 and all(sorted(set(c.values())) == [16, 24, 48] and len(c) == 10 for c in _em.values()),
+      f"Emerald's two Frontier tutors: ten moves each at 16, 24 or 48 BP {_em}")
+_rs = {k: c for k, c in _menu.items() if k.startswith("Resort tutor")}
+check(sorted(len(c) for c in _rs.values()) == [8, 16, 17, 19] and _rs.get("Resort tutor: quick moves", {}).get("THUNDER-PUNCH") == 8
+      and _rs.get("Resort tutor: power moves", {}).get("SUPERPOWER") == 16 and _rs.get("Resort tutor: field moves", {}).get("ICY-WIND") == 12,
+      f"ORAS's four Battle Resort stands (17, 19, 16, 8 moves): Thunder Punch 8 BP, Superpower 16, Icy Wind 12 {[(k, len(c)) for k, c in _rs.items()]}")
+_q = _all_tutors["Resort tutor: quick moves"]
+ev = dict(_q, tutor={"move": "THUNDER-PUNCH", "bp": _q["tutor"]["bp_costs"]["THUNDER-PUNCH"]})   # (the menu's pick, as common.py passes it on)
 pika = Pokemon(g.loader.fetch_specific(25), g.assets)
 story.player_team = [pika]
 from src.pokemon import tms as _tms
@@ -140,7 +143,7 @@ import os as _os
 g4 = frontier.data4(g)["trainers"]
 g3 = {(t["class"].rstrip("♂♀"), t["name"]) for t in frontier.data(g)["trainers"]}
 check(len(g4) == 300 and not [t for t in g4 if (t["class"], t["name"]) in g3], f"300 of them, none repeating Emerald's ({len(g4)})")
-check(all(_os.path.exists(_os.path.join(g.assets.assets_dir, "sprites", "trainers", t["sprite"])) for t in g4), "each with its own Platinum portrait")
+check(all(_os.path.exists(_os.path.join(g.assets.assets_dir, "graphics", "sprites", "trainers", t["sprite"])) for t in g4), "each with its own Platinum portrait")
 names4 = {f"{t['class']} {t['name']}" for t in g4}
 seen = set()
 for w in (0, 10, 30, 60):
@@ -177,7 +180,7 @@ for i in range(t.run.n_floors):
         if p.get("action") == "BP_SHOP":
             shops.add(p.get("shop"))
 check(facs == set(frontier.SINNOH_FIVE) and shops == {"plat_items", "plat_tms"}, f"the five attendants and Platinum's two stalls {sorted(facs)} {sorted(shops)}")
-_tmf = __import__("json").dumps(__import__("json").load(open("assets/town_maps.json", encoding="utf-8"))["SINNOH_BATTLE_FRONTIER"])
+_tmf = __import__("json").dumps(__import__("json").load(open("assets/data/town_maps.json", encoding="utf-8"))["SINNOH_BATTLE_FRONTIER"])
 check(all(live) and "ss_ground/" not in _tmf and "pt_ground/" in _tmf,
       f"every part drawn in 3D with the region's own game's art - Sinnoh's Frontier Platinum's (Jordan 11-25: \"Switch to Platinum's\"), Johto's SoulSilver's {live}")
 check(not [t_ for t_, _c in bpl.SHOPS["plat_tms"][1] if t_ == "TM:U-TURN"] and len(bpl.SHOPS["plat_tms"][1]) == 15, "Platinum's TMs: HGSS's without U-turn")

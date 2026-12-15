@@ -1,5 +1,5 @@
 """Drayden's Gym, Opelucid City (Black 2; Jordan 11-30: "Rebuild levels stacked"): the four levels stand up the wall in
-front of Black 2's white dragon (assets/b2_3d/121.npz, kanto_handoff/unova_map_tools/drayden_gym.py), and a black dragon
+front of Black 2's white dragon (assets/3d/unova/121.npz, kanto_handoff/unova_map_tools/drayden_gym.py), and a black dragon
 head waits under each lift pad (the room's "links"). Step on its arrow pad and the head carries you up or down to the
 far pad's level, the camera riding with you, instead of the warp panel's fade.
 

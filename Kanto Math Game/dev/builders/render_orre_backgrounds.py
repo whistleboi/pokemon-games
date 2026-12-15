@@ -8,7 +8,7 @@ Phenac stadium lobby), and
 the places it doesn't have (Cave Poke Spot, Shadow Pokemon Lab, Cipher Lab, S.S. Libra, Prestige
 Precept Center, Deep Colosseum); those keep their pictures.
 
-Saved to assets/backgrounds/orre/towns|routes/<area key>.png, which the town and route screens use first.
+Saved to assets/graphics/backgrounds/orre/towns|routes/<area key>.png, which the town and route screens use first.
 Also Orre's one Pokemon Center and one Mart (BUILDINGS: Phenac's), for every Orre town: the room cropped
 from its black surroundings, scaled up (crisp) to fill the height above the text box, on black.
     python dev/builders/render_orre_backgrounds.py ["<Pokemon Orre folder>"] [AREA_KEY ...]
@@ -79,7 +79,7 @@ PICTURES = {"PYRITE_CAVE": os.path.join("dev", "builders", "sources", "orre", "p
 def render_pictures(only=()):
     """The PICTURES places, each as a whole picture with the blurred sides (no fan game needed)."""
     from import_swsh_maps import whole_picture as whole_image
-    with open(os.path.join("assets", "orre_area_data.json"), encoding="utf-8") as f:
+    with open(os.path.join("assets", "data", "orre_area_data.json"), encoding="utf-8") as f:
         areas = json.load(f)["STORY_PROGRESSION"]
     for key, src in PICTURES.items():
         if only and key not in only:
@@ -113,7 +113,7 @@ def main(argv):
     if not os.path.isdir(os.path.join(root, "Data")):
         sys.exit(f"Pokemon Orre not found at {root}")
     game = Journeys(root)
-    with open(os.path.join("assets", "orre_area_data.json"), encoding="utf-8") as f:
+    with open(os.path.join("assets", "data", "orre_area_data.json"), encoding="utf-8") as f:
         areas = json.load(f)["STORY_PROGRESSION"]
     done = skipped = 0
     for key, mid in MAPS.items():
@@ -135,7 +135,7 @@ def main(argv):
         print(f"  {out}  <- Map{mid:03d} {rxdata.text(game.info[mid].attrs['name']).strip()}")
     if not only:
         for name, mid in BUILDINGS.items():
-            out = os.path.join("assets", "backgrounds", "orre", name)
+            out = os.path.join("assets", "graphics", "backgrounds", "orre", name)
             pygame.image.save(room_picture(game, mid), out)
             print(f"  {out}  <- Map{mid:03d} {rxdata.text(game.info[mid].attrs['name']).strip()}")
     print(f"{done} backgrounds, {skipped} skipped")

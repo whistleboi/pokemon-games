@@ -4,7 +4,7 @@ Vernal Avenue shops, the Battle Club's prizes; Jaune District, Centrico Plaza an
 aren't places here, are Lumiose City itself). The Kanto starters' stones are the Stone Emporium's, as in X / Y
 (its other way, Sycamore's gift, would make two). On a walked map a stone lies on the floor; in a town it's a
 button (got_<stone>, once); a shop sells it. Hyperspace no longer gives stones (its prizes: Rare Candy and star
-berries). Adds to assets/kalos_area_data.json and assets/dungeon_sprites.json as text. Run once.
+berries). Adds to assets/data/kalos_area_data.json and assets/data/dungeon_sprites.json as text. Run once.
 
     python dev/builders/place_kalos_mega_stones.py
 """
@@ -56,7 +56,7 @@ def insert(text, area, key, opts):
 
 
 def main():
-    p = "assets/kalos_area_data.json"
+    p = "assets/data/kalos_area_data.json"
     text = open(p, encoding="utf-8", newline="").read()
     if "got_abomasite" in text:
         print("already there")
@@ -84,7 +84,7 @@ def main():
     data = json.loads(text)
     open(p, "w", encoding="utf-8", newline="").write(text)
 
-    p = "assets/dungeon_sprites.json"
+    p = "assets/data/dungeon_sprites.json"
     t = open(p, encoding="utf-8", newline="").read()
     nl = "\r\n" if "\r\n" in t else "\n"
     i = t.index('"figures": {') + len('"figures": {')

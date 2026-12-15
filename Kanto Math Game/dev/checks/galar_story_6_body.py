@@ -9,7 +9,7 @@ exec(open("dev/checks/galar_story_lib.py", encoding="utf-8").read())   # (check,
 from src.states.overworld.dungeon import with_rooms as _wr
 _gs_from = gs_load_save(1)
 print("== " + _gs_from, flush=True)
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _ar = g.loader.area_data["STORY_PROGRESSION"]
 _fl = _wr(_tm["ISLE_OF_ARMOR"])["room_floors"]
 SLOW = 2022

@@ -39,7 +39,7 @@ for _f in glob.glob(os.path.join("assets", "*_area_data.json")):
             _types[_k] = _v.get("area_type")
 story.story_flags["hoenn_version"] = "OMEGA_RUBY"
 story.story_flags["helped_wally"] = True   # (past Norman and Wally's catch: its scene plays on entering Petalburg (11-25 its event no longer drops))
-_tm = json.load(open(os.path.join("assets", "town_maps.json"), encoding="utf-8"))
+_tm = json.load(open(os.path.join("assets", "data", "town_maps.json"), encoding="utf-8"))
 
 print("1) the map data: every town's own sea is Surf water")
 _bad = []
@@ -163,7 +163,7 @@ story.repel_routes = 0
 story.inventory.pop("HM_SURF", None)
 
 print("6) Sinnoh's water: its routes' and towns' own Surf tables (BDSP, from Bulbapedia); towns surfed in the games have Surf water")
-_sd = json.load(open(os.path.join("assets", "sinnoh_area_data.json"), encoding="utf-8"))
+_sd = json.load(open(os.path.join("assets", "data", "sinnoh_area_data.json"), encoding="utf-8"))
 _ssp = _sd["STORY_PROGRESSION"]
 _have = [k for k in ("SINNOH_ROUTE_213", "SINNOH_ROUTE_222", "LAKE_VERITY", "GREAT_MARSH", "TWINLEAF_TOWN", "CANALAVE_CITY", "SUNYSHORE_CITY")
          if _ssp[k].get("surf_pool_percentages") in _sd]

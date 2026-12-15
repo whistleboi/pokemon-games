@@ -34,14 +34,19 @@ def exit_tiles(area):
 
 def walk_from(st, start):
     """Every tile you can walk to from start (rides not taken)."""
+    ppl = st._people()   # (once, not per tile: Checks 12-09)
     seen, q = {start}, deque([start])
     while q:
         t = q.popleft()
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             n = (t[0] + dx, t[1] + dy)
-            if n not in seen and st._open(n):
+            if n not in seen and st._open(n, ppl):
                 seen.add(n)
                 q.append(n)
+        far = getattr(st, "links", {}).get(t)   # (12-11: a link pad walks you to its far pad - Alfornada Cavern's low passage)
+        if far and tuple(far) not in seen and t not in getattr(st, "room_links", {}):
+            seen.add(tuple(far))
+            q.append(tuple(far))
     return seen
 
 

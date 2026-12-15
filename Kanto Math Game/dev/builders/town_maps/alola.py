@@ -2,7 +2,7 @@
 
 The layout comes from alola_geo.json, which kanto_handoff/alola_rom_tools/alola_import.py writes from Jordan's Ultra Moon
 file: the walk grid (the game's floor and walls at 105 units a tile, smgrid.py), doors (its warps), people by its own
-numbers, and the live 3D scene each map stands in (assets/sm_3d, smexport3d.py: "sm_ground/<scene>.png" is its key).
+numbers, and the live 3D scene each map stands in (assets/3d/alola, smexport3d.py: "sm_ground/<scene>.png" is its key).
 This file adds what the file can't say in our words: who each person is and what they say, what each door opens, and the
 story's scenes. People are fan-made 2D sprites (dev/builders/alola_people.py, al_*.png). A person left out of the tables
 below is not placed. Decisions: kanto_handoff/questions/ALOLA.md; plan: ROADMAP_ALOLA.md."""
@@ -47,7 +47,7 @@ def _place(g, people, extra_people=()):
 
 
 def _picture(g):
-    """The map's live 3D scene: Ultra Moon's own models (assets/sm_3d/<scene>.npz)."""
+    """The map's live 3D scene: Ultra Moon's own models (assets/3d/alola/<scene>.npz)."""
     return {"_picture": {"f": "sm_ground/%s.png" % g["scene"], "at": list(g["scene_at"]), "px": 32},
             "_buildings_in_picture": True, "_signs_in_picture": True, "_shadows": True}
 
@@ -637,7 +637,7 @@ _people(_2f, "ALOLA_SCHOOL_56", {
          "condition": ["al_school_tm", "not:al_school_done"],
          "event": {"lines": ["Emily: You beat all four of my students! Now a test from the teacher herself!"],
                    "flag": "al_school_done",
-                   "battle": _fight("Teacher Emily", "TEACHER", "ss_teacher.png", [728], [10],
+                   "battle": _fight("Teacher Emily", "TEACHER", "sm_teacher_gen7.png", [728], [10],
                                     {722: ["TACKLE", "LEAFAGE"], 725: ["SCRATCH", "EMBER"], 728: ["POUND", "WATER-GUN"]},
                                     "Emily: Top marks! You're ready for the island challenge.", balls=3,
                                     team_choice=_EMILY)}},
@@ -1645,7 +1645,8 @@ MAPS.update({"ALOLA_ROUTE_6": ALOLA_ROUTE_6, "ALOLA_ROUTE_7": ALOLA_ROUTE_7})
 # dungeon.py "warps") and by slopes the walk grid has no floor on: the path down the west side from the gate, the
 # ledges down the east side back to the switchbacks (one-way drops, as USUM's ledges). The "cutest" Seismic Sister by
 # the first tunnel heals your team. Trainers: Sightseer Mariah, Ace Trainer Jim, Hiker Calhoun (Ultra Moon's teams).
-# Kiawe's trial (USUM part 9) on the summit: three dances - our questions are about each dance's numbers (a math game) -
+# Kiawe's trial (USUM part 9) on the summit: three dances - watch, then spot what changed (12-14, gap G5: as USUM, no
+# maths; src/world/alola_trials.py) -
 # then Kiawe's Marowak, Hiker David (trainer 186), and Totem Alolan Marowak (Lv. 22, Thick Club, +2 Speed aura; ally
 # Salazzle Lv. 20). After: the Firium Z, ten Quick Balls, Charizard on the Ride Pager (a flag, al_ride_charizard: the
 # RIDE_PAGER item itself waits for Olivia's grand trial - main 11-30).
@@ -1695,10 +1696,10 @@ _items(WELA_VOLCANO_PARK, "WELA_VOLCANO_PARK", "wela")
 _KIAWE = "sheet:al_kiawe.png"
 
 
-def _dance(n, flag, ask, options, right, after, need):
-    return {"requires": list(need) + ["not:" + flag], "lines": ["(Kiawe and the Marowak dance by the firelight...)"] + ask[:-1],
-            "quiz": [{"q": ask[-1], "options": options, "right": right}], "quiz_flag": flag, "must_be_right": True,
-            "wrong": ["Kiawe: Not quite! Watch the dance again and think it through."], "after": after}
+def _dance(n, flag, ask, after, need):
+    return {"requires": list(need) + ["not:" + flag], "world": "alola_trials", "dance": n, "flag": flag,
+            "lines": list(ask) + ["(Kiawe and the Marowak dance by the firelight...)"],
+            "wrong": ["Kiawe: Not quite! Watch the dance again - talk to me when you're ready."], "after": after}
 
 
 _TOTEM_MAROWAK = {"name": "Totem Marowak", "class": "POKEMON", "sprite": "sm_kiawe.png", "team": [2018], "levels": [22],
@@ -1708,23 +1709,21 @@ _TOTEM_MAROWAK = {"name": "Totem Marowak", "class": "POKEMON", "sprite": "sm_kia
                                                           "moves": ["POISON-GAS", "VENOSHOCK", "EMBER", "SMOG"]}},
                   "dialogue": {"player_won": ["(Totem Marowak drops its flaming bone and backs away into the smoke.)"]}}
 _KIAWE_TRIAL = {"text": "Captain Kiawe", "action": "EVENT", "_look": _KIAWE, "event": {"stages": [
-    _dance(1, "al_wela_d1", ["Kiawe: My trial is a test of the eyes! Watch my dance, then answer.",
-                             "Four Marowak each spun their flaming bone 3 times. How many spins in all?"],
-           ["7", "12", "10"], 1, ["Kiawe: Right! ...Hm? Marowak, what are you doing?!"], [B5_ROYAL]),
+    _dance(1, "al_wela_d1", ["Kiawe: My trial is a test of the eyes! Watch our dance, then we dance it again.",
+                             "Kiawe: Tell me what changed the second time!"],
+           ["Kiawe: Right! ...Hm? Marowak, what are you doing?!"], [B5_ROYAL]),
     {"requires": ["al_wela_d1"], "flag": "al_wela_m1", "lines": ["(Kiawe's Marowak leaps at you!)"],
      "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "sm_kiawe.png", "team": [2018], "levels": [18],
                 "movesets": {"2018": ["FLAME-WHEEL", "BONE-CLUB", "TAIL-WHIP", "GROWL"]}, "rewards": {"balls": 0},
                 "is_boss_battle": True, "no_catch": True, "dialogue": {"player_won": ["(Marowak hops back into line.)"]}}},
-    _dance(2, "al_wela_d2", ["Kiawe: The second dance! Count carefully.",
-                             "The first dance had 9 steps, the second had 15. How many more steps?"],
-           ["6", "24", "5"], 0, ["Kiawe: Right again! ...Who's that dancing with us?"], ["al_wela_m1"]),
+    _dance(2, "al_wela_d2", ["Kiawe: The second dance! Keep your eyes on every dancer."],
+           ["Kiawe: Right again! ...Who's that dancing with us?"], ["al_wela_m1"]),
     {"requires": ["al_wela_d2"], "flag": "al_wela_david", "lines": ["Hiker David: Heh, you caught me! Battle me instead!"],
      "battle": {"name": "Hiker David", "class": "HIKER", "sprite": "sm_hiker_gen7.png", "team": [126], "levels": [19],
                 "movesets": {"126": ["SMOKESCREEN", "FEINT-ATTACK", "FIRE-SPIN", "CLEAR-SMOG"]}, "rewards": {"balls": 2},
                 "dialogue": {"player_won": ["Hiker David: My dancing's better than my battling!"]}}},
-    _dance(3, "al_wela_d3", ["Kiawe: The last dance - the Totem's own!",
-                             "Three rows of 5 Marowak danced. How many Marowak?"],
-           ["8", "15", "35"], 1, ["Kiawe: That's it! ...The ground shakes - the Totem Pokemon is here!"], ["al_wela_david"]),
+    _dance(3, "al_wela_d3", ["Kiawe: The last dance - five of us now! Watch closely."],
+           ["Kiawe: That's it! ...The ground shakes - the Totem Pokemon is here!"], ["al_wela_david"]),
     {"requires": ["al_wela_d3"], "flag": KIAWE_DONE, "also_flags": ["WELA_VOLCANO_PARK_boss_defeated"],
      "lines": ["Totem Marowak appears! Its aura flares up!"], "battle": _TOTEM_MAROWAK},
     {"requires": [KIAWE_DONE], "flag": "al_firium",
@@ -2210,7 +2209,8 @@ MAPS["LUSH_JUNGLE"] = LUSH_JUNGLE
 # Ula'ula's west (USUM parts 15-16, Bulbapedia; 11-30 main): Malie City (the ferry from Aether; Hau's battle; the library,
 # Lillie and the legend book; the Outer Cape), Malie Garden (Kukui at the tea shop - Guzma's battle there is 8b's),
 # Route 10 (the bus stop's Skull grunts, the bus up the mountain), Mount Hokulani (Molayne's Steelium Z) and Hokulani
-# Observatory: Sophocles' trial - USUM's Roller puzzle as three math questions (as Kiawe's dances: line up the Charjabug),
+# Observatory: Sophocles' trial - USUM's: Pokemon on the big screen, the lights go out, what did you see? (12-14, gap G5:
+# no maths; src/world/alola_trials.py),
 # each drawing a Pokemon to the Pinger: Elekid, Electabuzz, then Totem Togedemaru (aura +2 Defense, allies Skarmory /
 # Dedenne), the Electrium Z. Malie City and Route 10 share world 117's ground on the diagonal between their seam warps
 # (Malie's 301, Route 10's 301): each map shuts the other's part. The Charjabug hunt and the Stufful roundup are left out.
@@ -2310,10 +2310,10 @@ _items(ALOLA_ROUTE_10, "ALOLA_ROUTE_10", "route10")
 # ------------------------------------------------------------------------------------------------- Mount Hokulani + the trial
 # Zone 187: the bus stop (way back down), 301 -> 242 the observatory (243 its hall; 245 the trial room, 244 a lab),
 # 302 -> 263 the Pokemon Center. Molayne (person 2) gives the Steelium Z; Sophocles waits in the trial room.
-_sl = (lambda n, flag, q, opts, right, after, need: {
-    "requires": list(need) + ["not:" + flag], "lines": ["(Sophocles turns the Roller's panels... the Charjabug shuffle about.)"],
-    "quiz": [{"q": q, "options": opts, "right": right}], "quiz_flag": flag, "must_be_right": True,
-    "wrong": ["Sophocles: Hmm, that line won't power up. Try again!"], "after": after})
+_sl = (lambda n, flag, q, after, need: {
+    "requires": list(need) + ["not:" + flag], "world": "alola_trials", "lights": n, "flag": flag,
+    "lines": [q, "(The lights dim... the big screen flickers on.)"],
+    "wrong": ["Sophocles: Nope! Memory's a muscle - talk to me and we'll run it again."], "after": after})
 
 
 def _pinger(flag, need, sid, level, moves, line):
@@ -2331,15 +2331,15 @@ _TOTEM_TOGEDEMARU = {"name": "Totem Togedemaru", "class": "POKEMON", "sprite": "
                                "ally2": {"id": 702, "level": 31, "moves": ["SUPER-FANG", "EERIE-IMPULSE", "CHARM", "DISCHARGE"]}},
                      "dialogue": {"player_won": ["(Totem Togedemaru rolls up in a huff - its aura fades.)"]}}
 _SOPHOCLES_TRIAL = {"text": "Captain Sophocles", "action": "EVENT", "_look": _SOPHOCLES, "event": {"stages": [
-    _sl(1, "al_hoku_l1", "Sophocles: Line up three Charjabug and feed the Pinger! Each Charjabug gives 7 volts. How many "
-        "volts from a line of 3?", ["21", "10", "24"], 0, ["Sophocles: The Pinger's picking something up!"], ["al_steelium"]),
+    _sl(1, "al_hoku_l1", "Sophocles: My trial tests your memory! Watch the Pokemon on the screen - then the lights go out.",
+        ["Sophocles: Right! And the Pinger's picking something up!"], ["al_steelium"]),
     _pinger("al_hoku_p1", ["al_hoku_l1"], 239, 29, ["QUICK-ATTACK", "THUNDER-PUNCH", "LOW-KICK", "LEER"],
             "(An Elekid comes zapping in after the signal!)"),
-    _sl(2, "al_hoku_l2", "Sophocles: Second line! The Pinger needs 40 volts. Two Charjabug give 16. How many volts are still "
-        "missing?", ["24", "56", "26"], 0, ["Sophocles: Signal's even stronger this time!"], ["al_hoku_p1"]),
+    _sl(2, "al_hoku_l2", "Sophocles: Round two - more Pokemon this time. Remember every one!",
+        ["Sophocles: Right again! Signal's even stronger this time!"], ["al_hoku_p1"]),
     _pinger("al_hoku_p2", ["al_hoku_l2"], 125, 30, ["ELECTRO-BALL", "LIGHT-SCREEN", "SWIFT", "THUNDER-WAVE"],
             "(An Electabuzz answers the Pinger's call!)"),
-    _sl(3, "al_hoku_l3", "Sophocles: Last line - full power! 9 Charjabug, 3 in each line. How many lines?", ["3", "6", "27"], 0,
+    _sl(3, "al_hoku_l3", "Sophocles: Last round - full power! Keep track of the order they come in.",
         ["Sophocles: Too much power! The Pinger's cables are tearing loose - Togedemaru, no!",
          "(A huge Togedemaru bursts in and soaks up the blast with its Lightning Rod... then turns on you!)"], ["al_hoku_p2"]),
     {"requires": ["al_hoku_l3"], "flag": SOPHOCLES_DONE, "lines": ["Totem Togedemaru's aura flares up!"],
@@ -2937,7 +2937,7 @@ for _n, _f, _t, _l, _at in _DOCK_FOES:
     _x, _y = _open_near("AETHER_DOCKS", *_at)
     _add_person(AETHER_PARADISE, _x, _y, _aether_trainer(
         _f, _EMPLOYEE_M if _n % 2 else _EMPLOYEE_F, ["Employee: Intruders! The president's orders - nobody gets through!"],
-        _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png", _t, _l),
+        _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_aetheremployee.png" if _n % 2 else "sm_aetheremployeef.png", _t, _l),
         "Employee: ...Go on, then. You won't get past the Branch Chief."))
 _DOCKS_CLEAR = [f for _n, f, _t, _l, _at in _DOCK_FOES]
 _bar(AETHER_PARADISE, _tiles(AETHER_PARADISE, "D"), _DOCKS_CLEAR, ["Employee: The lift's locked down! Not one step further!"])
@@ -2983,11 +2983,11 @@ for _n, _f, _t, _l in ((2, "al_a2_hall1", [2016], [41]), (3, "al_a2_hall2", [82]
     _gp = next(p for p in GEO["AETHER_B2F_HALL"]["people"] if p["n"] == _n)
     _add_person(_hall, *_open_near("AETHER_B2F_HALL", _gp["x"], _gp["y"]), _aether_trainer(
         _f, _EMPLOYEE_F if _n % 2 else _EMPLOYEE_M, ["Employee: The labs are classified! Halt!"],
-        _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png", _t, _l), "Employee: The files... they're in Lab B."))
+        _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_aetheremployeef.png" if _n % 2 else "sm_aetheremployee.png", _t, _l), "Employee: The files... they're in Lab B."))
 _add_person(AETHER_PARADISE["rooms"]["lab_b"], *_open_near("AETHER_LAB_B", 7, 12), _aether_trainer(
     "al_a2_labb", _EMPLOYEE_M, ["Employees: The Cosmog files are ours! Both of us - get them!"],
-    _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png", [367], [41],
-        battle_options={"double": True, "second_trainer": _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png",
+    _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_aetheremployee.png", [367], [41],
+        battle_options={"double": True, "second_trainer": _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_aetheremployeef.png",
                                                                [368], [41])}),
     "Employee: The files say it all: Cosmog, the Ultra Beasts... the president wants them all."))
 _add_person(AETHER_PARADISE["rooms"]["lab_b"], *_open_near("AETHER_LAB_B", 4, 14), [
@@ -3012,9 +3012,9 @@ for _xy, _f, (_t1, _l1), (_t2, _l2) in (((58, 44), "al_a2_multi1", ([345], [41])
                                         ((68, 44), "al_a2_multi2", ([126, 229], [42, 42]), ([125, 310], [42, 42]))):
     _add_person(_ent, *_open_near("AETHER_PARADISE", *_xy), _aether_trainer(
         _f, _EMPLOYEE_M, ["Employees: Two of us, two of you? Fine - Hau, is it? You're going down too!"],
-        _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png", _t1, _l1,
+        _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_aetheremployee.png", _t1, _l1,
             battle_options={"double": True, "partner": _HAU_PARTNER,
-                            "second_trainer": _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png", _t2, _l2)}),
+                            "second_trainer": _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_aetheremployeef.png", _t2, _l2)}),
         "Employee: ...The Branch Chief still holds the north doors.", cond=(AETHER2, "al_a2_wicke")))
 _add_person(_ent, *_open_near("AETHER_PARADISE", 63, 40), _aether_trainer(
     "al_faba2", "sheet:al_aether_m.png",
@@ -3025,7 +3025,7 @@ _add_person(_ent, *_open_near("AETHER_PARADISE", 63, 40), _aether_trainer(
          779: ["AQUA-JET", "CRUNCH", "PSYCHIC-FANGS", "WATERFALL"], 97: ["PSYCHIC", "HYPNOSIS", "FOCUS-BLAST", "NIGHTMARE"]},
         is_boss_battle=True, rewards={"balls": 4},
         battle_options={"double": True, "partner": _GLADION_PARTNER,
-                        "second_trainer": _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png", [166, 247], [42, 42],
+                        "second_trainer": _ab("Aether Employee", "AETHER_EMPLOYEE", "sm_aetheremployee.png", [166, 247], [42, 42],
                                               {166: ["LIGHT-SCREEN", "REFLECT", "BUG-BUZZ", "AIR-SLASH"], 247: ["SNARL"]})}),
     "Faba: Fine! Take the key - the president's mansion is yours to fall in. Hmph!",
     cond=(AETHER2, "al_a2_multi1", "al_a2_multi2")))
@@ -3709,7 +3709,7 @@ _rooms_out(RESOLUTION_CAVE, {r: tuple(int(v) for v in xy.split(",")) for xy, r i
 #  file's own floor data, but the walk grid walls it all - the collision of the rocks the game's Tauros Charge breaks. Opened
 #  wherever the scene has floor.)
 import numpy as _np
-_bd = _np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "sm_3d",
+_bd = _np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "3d", "alola",
                             "A_RESOLUTION_CAVE.npz"))["bdhc"][..., 0]
 _rc = [list(r) for r in RESOLUTION_CAVE["art"]]
 for _y in range(13, 25):
@@ -3896,7 +3896,7 @@ _WR_WORLDS = {"ULTRA_SPACE_CLIFF": ("ULTRA_WILDS_1", (14, 35)), "ULTRA_SPACE_ROC
 for _wk, (_gk, (_sx, _sy)) in _WR_WORLDS.items():
     _wm = route(_gk, {})
     if _gk in ("ULTRA_DESERT", "ULTRA_FOREST"):
-        _fb = _np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "sm_3d",
+        _fb = _np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "3d", "alola",
                                     "A_%s.npz" % _gk))["bdhc"][..., 0]
         _wr = [list(r) for r in _wm["art"]]
         for _y, _r in enumerate(_wr):
@@ -4097,7 +4097,7 @@ def _stand(m, key, names, sight=3):
 
 
 _POOL14 = lambda k: [t["name"] for t in (json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",  # noqa: E731
-                                                                   "assets", "alola_area_data.json"), encoding="utf-8"))
+                                                                   "assets", "data", "alola_area_data.json"), encoding="utf-8"))
                                           ["STORY_PROGRESSION"][k].get("trainer_pool") or []) if t["name"] != "Pokemon Trainer Dexio"]
 _PATHS = _wcells(PONI_BREAKER_COAST, "PONI_BREAKER_COAST") | _wcells(ANCIENT_PONI_PATH, "ANCIENT_PONI_PATH")
 _in_grove = lambda wx, wz: wz < 168 and (wz >= 159 or (wx < 283 and wz >= 141))   # noqa: E731
@@ -4563,7 +4563,7 @@ _add_person(ROCKET_CASTLE, *_open_near("CASTLE_COURT", 63, 30), _rr_fight(
     "al_rr_faba1", _FABA, ["Faba: The Foundation abandoned me - Team Rainbow Rocket did not! You and the girl? Then my partner and I!"],
     dict(_rr(561, "Aether Branch Chief Faba", "AETHER_BRANCH_CHIEF", "faba.png", is_boss_battle=True),
          battle_options={"double": True, "partner": _LILLIE_PARTNER,
-                         "second_trainer": _rr(544, "Aether Foundation Employee", "AETHER_EMPLOYEE", "sm_scientist_gen7.png")}),
+                         "second_trainer": _rr(544, "Aether Foundation Employee", "AETHER_EMPLOYEE", "sm_aetheremployee.png")}),
     "Faba: Not over! Not over yet!", cond=_COURT4))
 _add_person(ROCKET_CASTLE, *_open_near("CASTLE_COURT", 66, 28), _rr_fight(
     "al_rr_faba2", _FABA, ["Faba: Again! Just you and me - the great Faba!"],
@@ -4611,9 +4611,15 @@ _add_person(PIKACHU_VALLEY, *_art_near(PIKACHU_VALLEY, 24, 33), [
                          "right": 0}],   # (answers by their place in the list, as _run_quiz reads them: the words never matched - card 19)
                "must_be_right": True, "quiz_flag": "al_pikachu_quiz", "after": ["Guide: All right! Talk to me again for your prize."]}},
     {"text": "Trial Guide", "action": "EVENT", "_look": "sheet:kx_ace_f.png", "condition": ["al_pikachu_quiz", "not:al_pikachu_cap"],
-     "event": {"lines": ["Guide: The Pikachu Cap - and this capped Pikachu wants to travel with you!",
-                         "{player_name} received a Pikachu in a cap, holding a Pretty Wing!"],
-               "gift_pokemon": 25, "gift_level": 21, "gift_held": "PRETTY_WING", "gift_item": {"PIKACHU_CAP": 1}, "flag": "al_pikachu_cap"}},
+     "event": {"lines": ["Guide: The Pikachu Cap - and a capped Pikachu wants to travel with you!",
+                         "Guide: Seven of them came, each in a different cap. Which one will you take?"],
+               "choose": {"flag": "al_pikachu_cap_form", "ask": "WHICH CAP?", "pokemon": True, "level": 21, "held": "PRETTY_WING",
+                          "no_shiny": True, "items": {"PIKACHU_CAP": 1},
+                          "choices": [{"text": n + " Cap", "value": 7045 + i} for i, n in enumerate(
+                              ("Original", "Hoenn", "Sinnoh", "Unova", "Kalos", "Alola", "Partner"))],
+                          "cancel": ["Guide: Take your time - they're not going anywhere."],
+                          "done": ["{player_name} received the Pikachu Cap too!"]},
+               "flag": "al_pikachu_cap"}},   # (12-09: USUM's seven cap Pikachu, forms 7045-7051; one to pick, never shiny)
     _say("Trial Guide", "Guide: Show the Pikachu over there your capped Pikachu - she has something for you.",
          _look="sheet:kx_ace_f.png", condition=["al_pikachu_cap"])])
 _add_person(PIKACHU_VALLEY, *_art_near(PIKACHU_VALLEY, 22, 34), [
@@ -4829,7 +4835,7 @@ HEAHEA_BEACH["people"][_hb] = _so   # (the file's own Samson Oak trades them - n
 
 # ---- Zygarde Cells and Cores (Sun and Moon's places, from the saved Bulbapedia pages) and the Cube
 _ZC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_zygarde_cells.json"), encoding="utf-8"))["cells"]
-_AREAS16 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "alola_area_data.json"),
+_AREAS16 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "data", "alola_area_data.json"),
                           encoding="utf-8"))["STORY_PROGRESSION"]
 _BY_NAME = {}
 for _ak, _av in _AREAS16.items():
@@ -4921,9 +4927,12 @@ _add_person(_hc, *_art_near(_hc, _hw2 // 2, _hh2 // 2), [
     {"text": "Traveller", "action": "EVENT", "_look": "sheet:kx_backpacker.png", "condition": ["al_gren_calm", "not:al_gren_done"],
      "event": {"lines": ["Traveller: You calmed it! It trusts you now - more than me, I think. Take it with you; it'll grow even stronger.",
                          "{player_name} received Greninja! Its bond with you is something special: Battle Bond."],
-               "gift_pokemon": 658, "gift_level": 36, "gift_ability": "BATTLEBOND", "flag": "al_gren_done"}},
+               "gift_pokemon": 658, "gift_level": 36, "gift_ability": "BATTLEBOND", "flag": "al_gren_done",
+               "also_flags": ["al_gren_bond"]}},
     _say("Traveller", "Traveller: The shore's that way. Be careful - it's strong!", _look="sheet:kx_backpacker.png",
          condition=["al_gren_start", "not:al_gren_calm"]),
+    {"text": "Traveller", "action": "EVENT", "_look": "sheet:kx_backpacker.png", "condition": ["al_gren_done", "not:al_gren_bond"],
+     "event": {"world": "alola_side", "bond": {"flag": "al_gren_bond"}}},   # (a Greninja from before 12-12: its Battle Bond)
     _say("Traveller", "Traveller: Look after Greninja for me!", _look="sheet:kx_backpacker.png", condition=["al_gren_done"])])
 _add_person(_hc, *_art_near(_hc, _hw2 // 2, _hh2 - 4), [
     {"text": "Greninja", "action": "EVENT", "_look": "mon:658", "condition": ["al_gren_start", "not:al_gren_calm"],
@@ -5166,6 +5175,7 @@ for _hk in ("RUINS_OF_LIFE", "RUINS_OF_ABUNDANCE"):
     _rows_set(MAPS[_hk]["rooms"]["hall"], [(12, 28), (13, 28), (14, 28)], "b")   # (across the entrance corridor: the only way in)
 _r12 = [(x, y) for x, y in _RIDE["rough"]["ALOLA_ROUTE_12"] if ALOLA_ROUTE_12["art"][y][x] in '."']
 _bar(ALOLA_ROUTE_12, _r12, ["al_ride_mudsdale"], ["(Rough, rocky ground. Mudsdale Gallop could cross it.)"])
+ALOLA_ROUTE_12["ride_ground"] = {"mudsdale": [list(t) for t in _r12]}   # (12-09: on it you ride Mudsdale - rides.active)
 
 
 # ==================================================================================================== batch 18b (main)
@@ -5270,7 +5280,7 @@ _add_person(KONIKONI_CITY, *_open_near("KONIKONI_CITY", 28, 51), {
 # ==================================================================================================== batch 19 (12-01)
 # Jordan via the hub: build batch 19 before closing. Each part lives in its own file beside this one (so the sessions
 # building them don't edit the same lines), run here in this file's namespace once every map is in MAPS.
-for _b19 in ("alola_b19_world.py", "alola_b19_scripts.py", "alola_b19_battle.py", "alola_open.py"):
+for _b19 in ("alola_b19_world.py", "alola_b19_scripts.py", "alola_b19_battle.py", "alola_open.py", "alola_b20_tree.py", "alola_gaps.py"):
     _b19p = os.path.join(os.path.dirname(os.path.abspath(__file__)), _b19)
     if os.path.exists(_b19p):
         exec(compile(open(_b19p, encoding="utf-8").read(), _b19p, "exec"))

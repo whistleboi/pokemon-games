@@ -14,6 +14,7 @@ from src.ui.mon_tags import _draw_gmax_tag, _draw_shiny_tag, fit_sprite
 
 # [REF-0022: Pokemon Detail View]
 PURPLE_BTN = (120, 70, 170)
+NATURE_UP, NATURE_DOWN = (255, 120, 110), (120, 170, 255)   # (a nature's raised / lowered stat)
 
 
 class PokemonDetailState(GameState):
@@ -355,12 +356,18 @@ class PokemonDetailState(GameState):
                     ("XP", f"{p.xp}/{p.xp_to_next}" if p.xp_to_next else "MAX"),
                     ("HP", f"{int(p.current_hp)}/{p.get_max_hp()}"), ("Types", "/".join(t.title() for t in p.types)),
                     ("Status", self.STATUS_TEXT.get(getattr(p, "status", None) or "", "Healthy").title())]
+            from src.pokemon import natures   # (12-13: its nature, and the Mint it took)
+            rows.insert(5, ("Nature", natures.label(p)))
+            from src.pokemon import pokerus   # (12-13)
+            if pokerus.label(p):
+                rows.append(("Pokerus", pokerus.label(p)))
             region = getattr(p, "caught_region", None)
             if region:
                 rows.append(("Met in", str(region).title()))
             if getattr(p, "size", None) is not None:   # (Scarlet / Violet's size classes - Jordan 12-02)
                 from src.pokemon.data import size_class
-                rows.append(("Size", size_class(p.size) + (" - an alpha" if getattr(p, "alpha", False) else "")))
+                rows.append(("Size", ("Totem-sized" if getattr(p, "totem", False) else size_class(p.size))
+                             + (" - an alpha" if getattr(p, "alpha", False) else "")))
             if self.game.story_manager.inventory.get("TERA_ORB"):
                 from src.pokemon import zpower
                 rows.append(("Tera Type", zpower.tera_type(p).title()))
@@ -428,9 +435,13 @@ class PokemonDetailState(GameState):
         theme.command_button(screen, self.view_rect, "SHOW STATS" if ivs else "SHOW IVs", f["caption"],
                              theme.MEGA, hover=self.view_rect.collidepoint(pygame.mouse.get_pos()))
         y += 56
+        from src.pokemon import natures   # (12-13: the stat its nature raises in red, the one it lowers in blue, as in the games)
+        lean = natures.effect(p) or (None, None)
         for key, label in self.STAT_ROWS:
             value = p.get_max_hp() if key == "HP" else p.stat_value(key)
-            theme.shadow_text(screen, label, f["label"], x, y)
+            tint = NATURE_UP if key == lean[0] else NATURE_DOWN if key == lean[1] else None
+            theme.shadow_text(screen, label + (" +" if tint == NATURE_UP else " -" if tint else ""), f["label"], x, y,
+                              **({"color": tint} if tint else {}))
             theme.shadow_text(screen, str(value), f["label"], x + 200, y, align="right")
             bar = pygame.Rect(x + 214, y + 4, left.right - 20 - (40 if ivs else 0) - x - 214, 14)
             pygame.draw.rect(screen, (22, 22, 28), bar.inflate(4, 4))

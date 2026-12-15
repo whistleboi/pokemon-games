@@ -7,7 +7,7 @@ Its map names follow X and Y's, but the game also keeps Essentials' sample maps 
 towns keep the pictures they have. Left out: Route 1 (Vaniville Pathway; it has no map for it) and the
 Parfum Palace rooms (scattered rooms on black; its grounds are used instead).
 
-Saved to assets/backgrounds/kalos/routes/<area key>.png, which the route screen uses first.
+Saved to assets/graphics/backgrounds/kalos/routes/<area key>.png, which the route screen uses first.
     python dev/builders/render_exy_backgrounds.py ["<Everlasting X folder>"] [AREA_KEY ...]
 """
 import json
@@ -53,7 +53,7 @@ def main(argv):
     pygame.init()
     pygame.display.set_mode((1, 1))
     game = Journeys(root)
-    with open(os.path.join("assets", "kalos_area_data.json"), encoding="utf-8") as f:
+    with open(os.path.join("assets", "data", "kalos_area_data.json"), encoding="utf-8") as f:
         areas = json.load(f)["STORY_PROGRESSION"]
     done = skipped = 0
     for key, mid in MAPS.items():

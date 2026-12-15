@@ -16,12 +16,15 @@ battle_points          main     battle
 catch                  main     items,quick
 doors                  main     world
 doubles                main     battle,quick
+triples                main     battle
+rotations              main     battle
 dungeon                main     world,quick
 events                 main     story
 exp_mode               main     battle
 faces                  main     world
 flyrule                main     world,quick
 followers              main     world
+cosplay_pics           main     world
 gym_tms                main     items
 hordes                 main     battle
 items                  main     items
@@ -59,7 +62,10 @@ ambush                 systems  world,wild
 area_changes           systems  world
 battle_bg              systems  battle,look
 kitakami_games         systems  battle,world,quick   # (12-09: Ogerpon's one fight in four masks - battle.phases; Ogre Oustin' played, its fields and prizes)
+night_tint             systems  world,live3d,quick   # (12-10: a story night over outdoor maps - src/world/night_tint.py; Paldea's Mochi night in Kitakami)
+cam_drag               systems  world,live3d,quick   # (12-10: middle mouse turns / tips the live 3D camera where it turns - third_cam.mouse; Hisui, Paldea, Galar)
 ds3d                   systems  world,live3d
+ds3d_b                 systems  world,live3d    # (12-14: ds3d's second half - every Unova place live in 3D, Unova's seasons)
 drayden_gym            systems  world,live3d,unova
 celestial_tower        systems  world,live3d,unova
 weather_snow           systems  world,walk
@@ -74,6 +80,25 @@ medal_rally            systems  items,quick
 map_attacks            systems  world
 menu_screens           systems  ui
 music_layers           systems  sound,quick
+music_pause            systems  sound,quick   # (12-12: the music paused for a fanfare / leaving the app without the freeze - music.pause_music; music_pause_load.py is its worker)
+natures                systems  battle,quick    # (12-13: the games' 25 natures - stat effects, Mints, saves, Eggs, Toxtricity, the summary; src/pokemon/natures.py)
+field_moves            systems  world,quick     # (12-13: Dig, Teleport, Sweet Scent from the party screen in every region - src/world/field_moves.py)
+wild_items             systems  battle,quick    # (12-13: wild held items 50/5/1% and egg moves, from the games' lists - src/pokemon/wild_items.py)
+pokerus                systems  battle,quick    # (12-13: Pokerus caught / spread / cured, double effort points; Pokemon-Amie from the MENU in every region - src/pokemon/pokerus.py)
+super_training         systems  battle,quick    # (12-13: Super Training - regimens as timed math, training bags, base points 252 / 510; from the MENU everywhere)
+field_abilities        systems  battle,quick    # (12-13: field abilities batch 1 - encounter rate, type pullers, Synchronize, Cute Charm, Hustle, Intimidate, Compound Eyes, Pickup, Honey Gather)
+scenery                systems  world,quick     # (12-14: animated scenery - tall grass hides your legs, leaves fly up; a wake as you surf, puddles splash, glints on the sea)
+area_memory            systems  world           # (12-14: memory over a 64-area walk - each area's map let go of as you leave it, src/core/area_memory.py)
+day_parts              systems  world,quick     # (12-14: one game-wide day / night - src/world/game_clock.py's parts of the day, every reader folded in unchanged)
+day_light              systems  world,live3d,quick   # (12-14: the light through the day on walked outdoor maps - src/world/day_light.py; Johto's from SoulSilver's arealight)
+battle_forms           systems  battle,quick    # (12-14: a foe's form change at set HP points - Zygarde 10% / 50% / Complete - and loss_ok battles)
+boosts                 systems  world,quick     # (12-14: timed boosts game-wide - Pass Powers, O-Powers, Roto Loto - src/world/boosts.py)
+hyper_training         systems  world,items     # (12-14: Bottle Caps only at Hyper Training - src/world/hyper_training.py; the closed regions' six lobby trainers)
+battle_many            systems  battle,quick    # (12-14 S10: N against one - a trainer's team at once, trainer + wild, a Totem beside its allies, S.O.S. helpers that join, raids with partners; src/states/battle_many.py)
+battle_styles          systems  battle,quick    # (12-14 S12: Agile / Strong on mastered moves, Legends: Arceus's action order, Frostbite / Drowsy - battle option "styles", src/states/battle_styles.py)
+battle_paradox         systems  battle,quick    # (12-14: Protosynthesis / Quark Drive and Booster Energy - src/states/battle_paradox.py; Paldea places the item)
+catch_hooks            systems  items,quick     # (12-14, S11: Hisui's flying / heavy balls, BALL_HOOKS, the sneak bonus, a region's catch-level cap - src/pokemon/catching.py)
+coop_map               main     maps,quick   # (12-12: the co-op guest's map and mini-map, an ordinary map and Paldea's West Province, 815 tiles wide; no second device)
 partners               systems  world
 walkup                 systems  world,wild
 
@@ -82,6 +107,7 @@ guide_exits            journal  journal
 journal_regions        journal  journal
 journal_rules          journal  journal
 journal_hisui          journal  journal
+journal_paldea         journal  journal   # (12-12: Paldea on the marker, every story and DLC step from the one before by the maps' own ways; the book's three paths and three DLC arcs)
 journal_parts          journal  journal
 
 # checks
@@ -140,9 +166,15 @@ orange_forms           orange   forms
 canon_species_hoenn    hoenn    dex
 hoenn_canon            hoenn    report
 hoenn_gates            hoenn    story,gates
+hoenn_hill             hoenn    world
+hoenn_pyramid          hoenn    world
+hoenn_side             hoenn    world
+hoenn_contest          hoenn    world
+hoenn_scenes           hoenn    world
 hoenn_looks            hoenn    look
 hoenn_maps             hoenn    maps
 hoenn_played           hoenn    story
+hoenn_rules            hoenn    battle
 hoenn_playthrough      hoenn    long,playthrough
 hoenn_start            hoenn    story,start
 hoenn_soaring          hoenn    world
@@ -152,11 +184,16 @@ hoenn_soaring3d        hoenn    world
 sinnoh_barry           sinnoh   story
 sinnoh_canon           sinnoh   canon,report
 sinnoh_maps            sinnoh   maps
+sinnoh_maps_b          sinnoh   maps
+sinnoh_gaps            sinnoh   maps,world
+sinnoh_gaps_b          sinnoh   maps,world
+sinnoh_gaps_c          sinnoh   maps,world
 sinnoh_gates           sinnoh   story,gates
 sinnoh_live3d          sinnoh   live3d
 sinnoh_played          sinnoh   story
 sinnoh_playthrough     sinnoh   long,playthrough
 sinnoh_folk            sinnoh   maps
+sinnoh_g5              sinnoh   maps,world
 sinnoh_start           sinnoh   story,start
 
 # unova
@@ -194,6 +231,9 @@ unova_b11c              unova    story,batch
 unova_b12a              unova    story,batch
 unova_b12b              unova    story,batch
 unova_b12c              unova    story,batch
+unova_b12d              unova    story,batch
+unova_b12e              unova    story,batch
+unova_b12f              unova    story,batch
 unova_b13               unova    story,batch
 unova_canon            unova    canon,report
 canon_species_unova    unova    dex
@@ -261,12 +301,22 @@ kalos_b14f             kalos    story
 lumiose_start          kalos    story
 kalos_b15              kalos    story
 kalos_maison           kalos    story
+kalos_maison_b         kalos    story   # (12-11: Multi, Triple, Rotation streaks and the restaurants - split from kalos_maison for time)
 kalos_league_rematch   kalos    story
 kalos_battle_bg        kalos    ui
 kalos_played           kalos    story,battle
 kalos_canon            kalos    canon,report
 kalos_portraits        kalos    look
 canon_species_kalos    kalos    dex
+kalos_g1               kalos    story   # (12-14 canon gaps Tip A: the Poke Radar, the charms)
+kalos_g2               kalos    story   # (12-14 canon gaps Tip A: Reflection Cave's pocket, the E4 entrances, the Holo Caster)
+kalos_g3               kalos    story   # (12-14 canon gaps Tip A: the roaming Kanto bird, Z-A's leftovers, Zygarde's forms, MM36 loss-ok)
+kalos_g4               kalos    story   # (12-14 canon gaps Tip B: the Battle Chateau as X - points, titles, X's nobles, writs, prizes)
+kalos_g5               kalos    story   # (12-14 canon gaps Tip B: X's O-Powers - the gauge, the menu, levels, Mr. Bonding)
+kalos_g6               kalos    story   # (12-14 canon gaps Tip C: X's items walked as X - ledges, rails, pillars, rocks, falls, Route 22's boulders)
+kalos_g7               kalos    story   # (12-14 canon gaps Tip C: Gym moving parts in live 3D - Shalour's rails rise, Snowbelle's turntables turn)
+kalos_g9               kalos    story   # (12-14 canon gaps Tip D: Z-A's gift-Pokemon side missions + the named Trainers)
+kalos_g13              kalos    story   # (12-14 canon gap G13: Hyper Training - X's Maison lobby, Z-A's Justice Dojo)
 
 
 
@@ -324,7 +374,7 @@ alias rowdy_pikachu kanto_rowdy_pikachu
 alias giant_volcano kanto_giant_volcano
 alias ferry_landing kanto_ferry_landing
 alias sevii sevii_story
-alias sinnoh sinnoh_maps
+alias sinnoh sinnoh_maps sinnoh_maps_b
 alias sinnohfolk sinnoh_folk
 alias sinnohstart sinnoh_start
 alias eterna sinnoh_barry
@@ -360,6 +410,14 @@ alola_b13              alola    story
 alola_b14              alola    story
 alola_b15              alola    story
 alola_b16              alola    story
+alola_g1               alola    story
+alola_g2               alola    story
+alola_g3               alola    world
+alola_g4               alola    story
+alola_g6               alola    world
+alola_g9               alola    story
+alola_g10              alola    world
+alola_g11              alola    world
 alola_b17              alola    story
 alola_b18              alola    story
 gone alola_open folded into alola_b10/b14/b15/b16/b19_world/pilot (12-06, Checks' review)
@@ -393,9 +451,11 @@ hisui_playthrough      hisui    story,playthrough   # (12-02: a new Hisui game, 
 
 # galar (12-06: step 0 - the Pokemon Shield file readers and live 3D, lean: the pilot area a_0101 only)
 galar_tools            galar    canon,report
-galar_live3d           galar    live3d
+galar_live3d           galar    long,live3d   # (12-09 Jordan: the Unova route - 117-123 s with the Isle of Armor; runs when named, galar_live3d_quick in the region set)
+galar_live3d_quick     galar    live3d   # (12-09: one map per camera kind - Route 1, Wild Area south, a sea, Isle of Armor North's balls, a room - and the Isle's data; ~26 s with the game start)
 galar_story            galar    story,start   # (12-06: Galar walked from a new game, part 1: pilot to batch 3 (Postwick to Milo); writes the save part 2 (galar_story_2) starts from; keep it under ~90 s)
 galar_story_2          galar    story,after=galar_story   # (12-06: part 2, batches 4-6 (Route 5 to Ballonlea), from part 1's save; writes the save part 3 starts from; under ~90 s)
+galar_story_2b         galar    story,after=galar_story_2   # (12-09: part 2b, the Gym missions' puzzles walked - Hulbury's pipes, Motostoke's scoring, Stow's cup ride; from part 2's save, writing no save; split from part 2 for time)
 galar_story_3          galar    story,after=galar_story_2   # (12-06: part 3, batch 7 on (Route 7 to Spikemuth), from part 2's save - stale or missing: it plays the parts before it first, quietly; writes part 4's save)
 galar_story_4          galar    story,after=galar_story_3   # (12-06: part 4, batch 8 on (Route 7's east to Leon), from part 3's save; writes part 5's save)
 galar_story_5          galar    story,after=galar_story_4   # (12-06: part 5, batch 9 on (the post-game: the brothers, the stadiums, the heroes, the Battle Tower; Shield then Sword), from part 4's save; new batches here, under ~90 s, then a part 6)
@@ -435,14 +495,47 @@ paldea_story_16        paldea   story,after=paldea_story_15   # (12-08: part 16,
 paldea_story_17        paldea   story,after=paldea_story_16   # (12-08: part 17, all of batch 9: the League's maps (the hill from Area Two, its door, the interview room, the Elite Test hall, the roof), Rika's interview quiz wrong then right, the Elite Four, Geeta on the roof, Nemona in Mesagoza's plaza; Arven at the lighthouse; Clavell, Penny, the office, TM169; from part 16's save)
 paldea_story_18        paldea   story,after=paldea_story_17   # (12-08: part 18, all of batch 10, The Way Home: the Zero Gate's lobby and lift, Area Zero's three levels walked as one from the landing (drop and climb spots), the four Research Stations (Glimmora, Scream Tail, Great Tusk, the locks), the Paradox Pokemon at the lab's door, the AI Professor, the other Koraidon, home to the Director's office and the Master Ball; from part 17's save)
 paldea_story_19        paldea   story,after=paldea_story_18   # (12-09: part 19, batch 11, the post-game: the seas - twelve sea maps round Paldea (Jordan's coastal ring), each joined by water to its neighbours and the coast with partner tiles, the ring swum as one from off Cabo Poco, the game's surf ways out; Geeta's Gym Inspections (the eight Leaders again, Scarlet's rematch teams); the Academy Ace Tournament (Nemona's first one - Arven, Jacq, Dendra, Geeta - then the front desk's draws); the Ruin stakes and shrines (Grasswither played through: stakes, cry, door, Wo-Chien Lv60, back next day, all four caught); from part 18's save)
+paldea_story_19b       paldea   story,after=paldea_story_18   # (12-09: part 19b, a side part from part 18's save writing none: Geeta's Gym Inspections, Katy, Brassius, Iono and Kofu's rematch battles on their courts - split from part 19 for time; part 19 marks the eight done)
+paldea_story_19c       paldea   story,after=paldea_story_18   # (12-09: part 19c, as 19b: Larry, Ryme, Tulip and Grusha's inspections)
 paldea_story_20        paldea   story,after=paldea_story_19   # (12-09: part 20, batch 11's post-game, Area Zero folded into the walk: the menu-only Area Zero gone; each level's own wild Pokemon by version, the Paradox ones after the ending; your Koraidon / Miraidon in the lab, the Paradox legends by its door; Tera Raids - crystals on the wild areas, Scarlet's tables, stars by progress; from part 19's save)
 paldea_story_21        paldea   story,after=paldea_story_20   # (12-09: part 21, D1-A The Teal Mask's arrival: Kitakami's five arrival maps walked and joined (the rest over their edges into the menu areas), Briar's bus, Carmine, the Community Center night, Kieran and Carmine, the Loyalty Plaza signpost, the route trainers, the bus back; from part 20's save)
 paldea_story_22        paldea   story,after=paldea_story_21   # (12-09: part 22, D1-B Kitakami walked in full: Infernal Pass (Crystal Pool in it), Oni Mountain, Wistful Fields, Mossfell Confluence, Fellhorn Gorge, Paradise Barrens, Kitakami Wilds (Timeless Woods in it), the four caves joined at their mouths; each area's wild Pokemon by version, the small caves' on their area; Kitakami's item balls and hidden items; from part 21's save)
+paldea_story_22b       paldea   story,after=paldea_story_22   # (12-09: part 22's caves, each area's wild Pokemon by version and Kitakami's items, split from part 22 for time; a side part from part 22's save, writes none)
 paldea_story_23        paldea   story,after=paldea_story_22   # (12-09: part 23, D1-C The Teal Mask to Grandpa's story: Jacq's Sinnoh Egg, the Kitakami Hall signpost, Kieran at the Dreaded Den, the festival clothes and Carmine's mask battle at the shack, the Mask Festival, the masked child's Teal Mask, Grandpa's true tale; from part 22's save)
 paldea_story_24        paldea   story,after=paldea_story_23   # (12-09: part 24, D1-D first half: the Paradise Barrens signpost and Kieran, the Crystal Pool's Milotic, Kieran at Loyalty Plaza and the Loyal Three's waking, the caretaker, Munkidori at the Dreaded Den; from part 23's save)
 paldea_story_25        paldea   story,after=paldea_story_24   # (12-09: part 25, D1-D second half: the villagers' hints, the Loyal Three as Titans and their masks, the village hails Ogerpon, Kieran's last battle, Ogerpon's four masks and its catch, Carmine at Loyalty Plaza, the end of The Teal Mask; from part 24's save)
 paldea_story_26        paldea   story,after=paldea_story_25   # (12-09: part 26, D2 first half: the Loyal Three back to catch at Lv 70, the seven Kitakami Ogre Clan battles and Muramasa at Kitakami Hall; from part 25's save)
-paldea_story_27        paldea   story,after=paldea_story_26   # (12-09: part 27, D2 second half: Perrin and the Bloodmoon Beast in the Timeless Woods, her Choice Scarf and Hisuian Growlithe, O'Nare of the Glitterati; from part 26's save)
+paldea_story_26b       paldea   story,after=paldea_story_26   # (12-10: part 26b, split from part 26 for time: the Kitakami Ogre Clan (seven, then Muramasa) - a side part from part 26's save)
+paldea_story_27        paldea   story,after=paldea_story_26   # (12-09: part 27, D2 second half: Perrin and the Bloodmoon Beast in the Timeless Woods, her Choice Scarf and Hisuian Growlithe, the Glitterati's seven meetings; from part 26's save)
+paldea_story_27b       paldea   story,after=paldea_story_27   # (12-10: part 27b, split from part 27 for time: the Glitterati's seven meetings - a side part from part 27's save)
+paldea_story_28        paldea   story,after=paldea_story_27   # (12-10: part 28, D3-B The Indigo Disk's Terarium walked: Central Plaza, the four biomes, Chargestone Cavern, Torchlit Labyrinth, Blueberry Academy's nine rooms; League Club members, items, wild Pokemon by version, the Club Room's biome upgrades, the School Store - a side part from part 27's save)
+paldea_story_29        paldea   story,after=paldea_story_27   # (12-10: part 29, D3-C The Indigo Disk's arrival: Cyrano and the flight, Lacey's welcome double, the Terarium, Lacey's class, Carmine's plaza double, the League Club Room, the Cafeteria's vote, the front desk; the exchange desks both ways - a side part from part 27's save)
+paldea_story_30        paldea   story,after=paldea_story_27   # (12-10: part 30, D3-D/E: Blueberry Quests and their BP, the Club Room computer's 3,000 BP biome upgrades and 200 BP special coaches, the coaches' doubles, Cyrano after ten, the Indigo Disk TM seller - a side part from part 27's save)
+paldea_story_31        paldea   story,after=paldea_story_27   # (12-10: part 31, D3-F the BB League, first half: the menu-era League gone, the Elite Trial desks (50 BP), Crispin's spicy-sandwich trial and Amarys's flying course, their doubles and TMs, Kieran the Champion's double and the Master Ball - a side part from part 27's save)
+paldea_story_32        paldea   story,after=paldea_story_27   # (12-10: part 32, D3-F second half: Lacey's quiz trial (a wrong answer, a student's battle) and Drayton's (free, three students, Terarium Pokemon only), their doubles and TMs - a side part from part 27's save)
+paldea_story_33        paldea   story,after=paldea_story_27   # (12-10: part 33, D4-B the Area Zero Underdepths walked: two levels and the crystal chamber from Scarlet's rooms, the Zero Lab's second lift, drop/climb spots and the ten pits, the five crystal clusters barring the way, 20 item balls, the file's wild Pokemon - a side part from part 27's save)
+paldea_story_34        paldea   story,after=paldea_story_27   # (12-10: part 34, D4-C the expedition: Briar's briefing and the Indigo Disk, the flight to the Zero Lab, the console and the lift down, the Professor's notes, the five Stellar Pokemon clearing their crystal clusters - a side part from part 27's save)
+paldea_story_35        paldea   story,after=paldea_story_27   # (12-10: part 35, D4-D the crystal chamber: Kieran's Terapagos, its Stellar Form with Carmine, the catch, home to Blueberry and Briar's book; the menu-era Terapagos gone; the Journal's Indigo Disk missions - a side part from part 27's save)
+paldea_story_36        paldea   story,after=paldea_story_27   # (12-10: part 36, D5-A Mochi Mayhem's start: the Mythical Pecha Berry parcel, Peachy's and Arven's call, the get-together at home, Mesagoza's south gate and the ride, Kieran's house, Carmine possessed, the Community Center night (pd_mochi_night) and the remote - a side part from part 27's save)
+paldea_story_37        paldea   story,after=paldea_story_27   # (12-10: part 37, D5-B the mochi spreads: the orchard workers, the grandparents and Arven and Penny - three doubles with Kieran beside you; Pecharunt at Peachy's; the optional possessed villagers - a side part from part 27's save)
+paldea_story_38        paldea   story,after=paldea_story_27   # (12-10: part 38, D5-C Loyalty Plaza: the possessed crowd, Nemona by your starter, Pecharunt's catch battle, the morning that clears pd_mochi_night, the Paldea friends in the League Club only now, Mochi Mayhem complete - a side part from part 27's save)
+paldea_final_1         paldea   story,after=paldea_story_27   # (12-10: Paldea's final pass, batch 1: Tera Shard and evolution-item balls, the Gold Bottle Cap, the Ace Tournament's shards, Larry's / Kitakami's forms and Paldean Tauros ids, Jacq's look, Cascarrafa / Levincia / Artazon music, the 19 League Reps - a side part from part 27's save)
+paldea_old_saves       paldea   story   # (12-10: Jordan's frozen menu-era Paldea save (dev/checks/old_saves/paldea) wakes on the walked map that replaced its key (AREA_MOVED); other retired keys too; Checklist row 17)
+paldea_final_3         paldea   story   # (12-10: the final pass's facts batch, F3 - Titan moves, Clavell's teams, Cassiopeia's LP, raid stars, Inlet Grotto / Dalizapa / Gulpin / Golduck pools, Perrin counts catches; data only)
+paldea_final_4         paldea   story   # (12-10: the final pass's engine batch, F4 - the Journal marker on Paldea's whole-area maps keeps its last path: steps along it need no new search)
 paldea_meals           paldea   quick   # (12-07: Meal Powers - src/world/meals.py: the menus, eating, steps, the save, Encounter / Catching / Exp. powers, Artazon's sandwich counter)
 paldea_shop_items      paldea   battle   # (12-07: Paldea's shop items - Mints (a nature), Bottle Cap, Ability Capsule, Applin's apples, and the battle items' effects: Assault Vest, the Policies, Eject Pack, Boots...)
 paldea_flat_draw       paldea   maps    # (12-09: every Paldea map past BIG_MAP drawn flat a window at a time, never its whole 3 GB picture - dungeon_kanto's crash on PALDEA_AREA_TWO)
+paldea_music           paldea   sound,quick   # (12-12, F14: Scarlet's tracks by place, the silent places, wild themes by province, each Trainer's theme, a Leader's three stages, the battle backgrounds' index)
+paldea_gates           paldea   story,gates   # (12-12, F14: every Paldea story gate read from the data, as galar_gates)
+paldea_canon           paldea   canon,report   # (12-12, F14: Scarlet's Trainers, item balls and hidden items on the walked maps; the Leaders', Elite Four's and Geeta's teams from the trainer table where the file's cache is)
+paldea_leaders         paldea   battle   # (12-12, F14: the eight Gym Leaders fought turn by turn on the real battle screen: team, levels, the Tera, Badge and TM)
+paldea_live3d          paldea   live3d   # (12-12, F14: every walked map has its scene; one map per camera kind drawn four ways)
+paldea_centers         paldea   look   # (12-12, F14: every Center stand Scarlet's file places has its nurse and shop; the shops' own shelves)
+paldea_lp              paldea   quick   # (12-12, F9: League Points, materials, the TM Machine; hidden items new each day; mass outbreaks)
+paldea_raids           paldea   quick   # (12-12, F9: Tera Raid rules - a crystal's raid of the day, own moves, shield, cheers, time, rewards)
+paldea_bosses          paldea   quick   # (12-12, F8: the boss bar, Terapagos's phases, the Guardian of Paradise, Area Zero's tag battles, the Titans' chases, Stellar once a type)
+paldea_rides           paldea   quick   # (12-12, F11: Koraidon / Miraidon's Dash, High Jump, Glide, Climb and Fly from their Titans, Kitakami's water, Scarlet's prize money, daily coaches, the Champion Ribbon and Sporty Cap)
+paldea_snacks          paldea   quick   # (12-12, F11b: Snacksworth's treats for Blueberry Quests and the 25 legends they call, each at Scarlet's own spot; the menu-era Terarium gone)
+paldea_ways            paldea   maps    # (12-12: every way between Paldea's, Kitakami's and the Terarium's maps leads back - on foot, swimming, climbing; no one-way doors)
+canon_species_paldea   paldea   dex   # (12-12, F14: every Paldea dex species (906-1025) in one playthrough, Scarlet and Violet each)

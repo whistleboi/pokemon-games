@@ -33,7 +33,7 @@ if F.ALOLA_READY:   # (Alola joins once its file is on the branch: region/alola,
     REGIONS.append(("alola", "Alola", "Ultra Sun and Ultra Moon's story on Ultra Moon's own maps, with Sun and Moon's Aether story"))
 REGIONS.append(("hisui", "Hisui", "Legends: Arceus, on maps walked from its own world"))
 REGIONS.append(("galar", "Galar", "Sword and Shield, on maps walked from Shield's own world (the story, the post-game, the Isle of Armor and the Crown Tundra)"))
-REGIONS.append(("paldea", "Paldea", "Scarlet and Violet, on maps walked from Scarlet's own world (the main story, the post-game and The Teal Mask in Kitakami)"))
+REGIONS.append(("paldea", "Paldea", "Scarlet and Violet, on maps walked from Scarlet's own world (the main story, the post-game, The Teal Mask, The Indigo Disk and Mochi Mayhem)"))
 LATER = []
 IMPORTANT = ("GYM_LEADER", "ELITE_FOUR", "CHAMPION", "RIVAL", "ROCKET_LEADER")
 
@@ -54,8 +54,8 @@ B.item_link = lambda key, name: f'<a class="x" href="#item-{slug(key)}">{B.esc(n
 
 def species_json():
     """Every species the game knows (1-1025): name, types, kind, size, stats, evolutions (pokemon_levels.json pairs)."""
-    ms = json.load(open(os.path.join(F.A, "pokemon_movesets.json"), encoding="utf-8"))
-    dex = json.load(open(os.path.join(F.A, "dex_info.json"), encoding="utf-8"))
+    ms = json.load(open(os.path.join(F.A, "data", "pokemon_movesets.json"), encoding="utf-8"))
+    dex = json.load(open(os.path.join(F.A, "data", "dex_info.json"), encoding="utf-8"))
     out = {}
     for pid in range(1, 1026):
         m = ms.get(str(pid)) or {}
@@ -325,17 +325,19 @@ def _handoff():
     return os.path.join(d, "kanto_handoff")
 
 
-TILE_CACHE = os.path.join(_handoff(), "encyclopedia_tiles", "Kanto Math Game", "assets", "tiles")
+TILE_CACHE = os.path.join(_handoff(), "encyclopedia_tiles", "Kanto Math Game", "assets", "tiles")   # (the copy keeps the old layout: the 12-09 assets tidy moved only the repo's own folders)
+if not os.path.isdir(TILE_CACHE):
+    TILE_CACHE = os.path.join(_handoff(), "encyclopedia_tiles", "Kanto Math Game", "assets", "graphics", "tiles")
 
 
 def tile_path(f):
-    p = os.path.join(F.A, "tiles", f)
+    p = os.path.join(F.A, "graphics", "tiles", f)
     return p if os.path.exists(p) else os.path.join(TILE_CACHE, f)
 
 
 def pictures_of(m, prefix, store):
     from PIL import Image
-    tiles = os.path.join(F.A, "tiles")
+    tiles = os.path.join(F.A, "graphics", "tiles")
     names = m.get("floor_names") or []
     layers = [(m, "")] + [(fl, F.fix(names[i]) if i < len(names) and names[i] else f"Floor {i + 1}")
                           for i, fl in enumerate(m.get("floors") or []) if isinstance(fl, dict)]
@@ -363,7 +365,7 @@ def pictures_of(m, prefix, store):
     return pics
 
 
-MOVES = json.load(open(os.path.join(F.A, "moves.json"), encoding="utf-8"))
+MOVES = json.load(open(os.path.join(F.A, "data", "moves.json"), encoding="utf-8"))
 
 
 def mechanics(folder="mechanics"):

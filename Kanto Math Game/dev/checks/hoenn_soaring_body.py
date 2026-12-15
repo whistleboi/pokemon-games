@@ -76,7 +76,7 @@ def play_out(st, n=60):
 g.dungeon_routes = True
 story.story_flags["hoenn_version"] = "ALPHA_SAPPHIRE"
 flags = story.story_flags
-_tm = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _sp = g.loader.area_data["STORY_PROGRESSION"]
 
 print("== the 3D flight's landings run the landing rules")

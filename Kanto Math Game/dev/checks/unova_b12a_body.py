@@ -22,11 +22,11 @@ story.badges["UNOVA"] = ["BASIC", "TOXIC", "INSECT", "BOLT", "QUAKE", "JET", "LE
 for k in ("beat_unova_champion", "b2_hall_of_fame", "move_offer_unova", "visited_ASPERTIA_CITY", "visited_CASTELIA_CITY"):
     flags[k] = True
 said = []
-tmaps = json.load(open("assets/town_maps.json", encoding="utf-8"))
-prog = json.load(open("assets/unova_area_data.json", encoding="utf-8"))
+tmaps = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+prog = json.load(open("assets/data/unova_area_data.json", encoding="utf-8"))
 SP = prog["STORY_PROGRESSION"]
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
-BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "GymBattleState", "BattleState")
+BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "TripleBattleState", "RotationBattleState", "GymBattleState", "BattleState")
 
 print("1) the places and how they join")
 sky, pw, pwo = tmaps["SKYARROW_BRIDGE"], tmaps["PINWHEEL_FOREST"], tmaps["PINWHEEL_FOREST_OUTSIDE"]

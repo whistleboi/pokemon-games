@@ -190,7 +190,7 @@ class UltraWarpRide(Minigame):
         sid = 791 if _side(self.game.story_manager) == "SUN" else 792
         if (sid, size) not in cache:
             try:
-                sheet = pygame.image.load(os.path.join(self.game.assets.assets_dir, "dungeon", "followers", f"{sid}.png")).convert_alpha()
+                sheet = pygame.image.load(os.path.join(self.game.assets.assets_dir, "graphics", "dungeon", "followers", f"{sid}.png")).convert_alpha()
                 fw, fh = sheet.get_width() // 4, sheet.get_height() // 4
                 cache[(sid, size)] = pygame.transform.scale(sheet.subsurface((0, 3 * fh, fw, fh)).copy(), (size, size))   # (from behind)
             except (pygame.error, FileNotFoundError, ValueError):

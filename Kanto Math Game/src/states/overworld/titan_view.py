@@ -63,8 +63,9 @@ def titan(info):
     """The Titan round a story battle is (1 or 2), or 0 when it is no Titan."""
     if not isinstance(info, dict):
         return 0
-    if info.get("titan"):
-        return 2 if int(info["titan"]) >= 2 else 1
+    if "titan" in info:   # (0: said not to be one - Area Zero's Great Tusk; F8 12-12)
+        n = int(info["titan"] or 0)
+        return 0 if n <= 0 else 2 if n >= 2 else 1
     team = list(info.get("team") or [])
     if str(info.get("class", "")).upper() != "POKEMON" or not info.get("no_catch") or len(team) != 1:
         return 0
@@ -116,7 +117,15 @@ def partner_for(info):
 
 
 def prepare_team(team, info):
-    """Round two: the Titan with twice its HP (Pokemon.get_max_hp's "_hp_mult"), full."""
+    """Round two: the Titan with twice its HP (Pokemon.get_max_hp's "_hp_mult"), full. Any story battle's own "hp_mult"
+    (the Indigo Disk's Terapagos: twice, then four times its HP - Paldea 12-10) does the same."""
+    mult = info.get("hp_mult") if isinstance(info, dict) else None
+    if mult:
+        for mon in team:
+            if mon is not None:
+                mon.__dict__["_hp_mult"] = mult
+                mon.current_hp = mon.get_max_hp()
+        return
     if titan(info) < 2:
         return
     for mon in team:
@@ -221,8 +230,15 @@ class TitanView(RaidView):
             return stage if stage is not None else self._arena()
         # (closer: the middle of the view, the ground in front of you, filling the screen)
         k = 1.22
-        cw, ch = int(w / k), int(h / k)
-        box = pygame.Rect((w - cw) // 2, int((h - ch) * 0.35), cw, ch)
+        try:   # (a walked town draws its map in a frame beside its buttons: only the map's own part - 12-09, Ogerpon's den)
+            src = pygame.Rect(self.play._view()).clip(snap.get_rect()) if hasattr(self.play, "_view") else snap.get_rect()
+        except Exception:
+            src = snap.get_rect()
+        if src.w < w // 3 or src.h < h // 3:
+            src = snap.get_rect()
+        cw, ch = min(src.w, int(src.h * w / h)), min(src.h, int(src.w * h / w))   # (the screen's shape)
+        cw, ch = int(cw / k), int(ch / k)
+        box = pygame.Rect(src.x + (src.w - cw) // 2, src.y + int((src.h - ch) * 0.35), cw, ch)
         pic = pygame.transform.smoothscale(snap.subsurface(box), (w, h))
         vig = pygame.Surface((w, h), pygame.SRCALPHA)   # (the edges a little darker: the fight in the middle)
         step = max(1, int(w * 0.004))

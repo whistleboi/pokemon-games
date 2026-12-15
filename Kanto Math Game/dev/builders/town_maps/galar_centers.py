@@ -2,7 +2,7 @@
 # galar.py (exec, sharing its helpers) after the rooms are built. Every Center room is Shield's own (galar_geo.json); this
 # adds the people the file has there that the rooms lacked:
 #   the second clerk in the big cities' Centers (the file's SHOP02), with that Center's own shelf - Bulbapedia's town
-#     pages (sources/galar): Motostoke's two, Hammerlocke's three, Wyndon's two; the TMs by move (assets/tms.json);
+#     pages (sources/galar): Motostoke's two, Hammerlocke's three, Wyndon's two; the TMs by move (assets/data/tms.json);
 #   Hammerlocke's middle Center's League Staff and its BP exchange (src/world/battle_points.py "swsh_hammerlocke");
 #   the townsfolk at their own spots, each a line about their town.
 # Every townsperson the file has in a Center now stands there (12-07): the last eight on Jordan's sheets or an older
@@ -14,7 +14,7 @@ _CENTER_ROOM = {"MOTOSTOKE_CENTER": (MO, "center"), "MOTOSTOKE_CENTER_2": (MO, "
                 "WYNDON_CENTER_2": (WY, "center_2"), "BALLONLEA_CENTER": (BL, "center"),
                 "SPIKEMUTH_CENTER": (SP, "center")}
 _TMS = {d.get("move"): k for k, d in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
-                                                                 "assets", "tms.json"), encoding="utf-8")).items()}
+                                                                 "assets", "data", "tms.json"), encoding="utf-8")).items()}
 
 
 def _tm(move, price):

@@ -1,5 +1,5 @@
 """Alola's people (ROADMAP_ALOLA step 0g, 11-30): fan-made 2D walking sheets standing in the games' 3D Alola, as Kalos.
-Writes assets/dungeon/characters/al_<name>.png: Essentials 4 x 4 sheets of 64 px cells (rows down, left, right, up;
+Writes assets/graphics/dungeon/characters/al_<name>.png: Essentials 4 x 4 sheets of 64 px cells (rows down, left, right, up;
 columns stand, step, stand, step), a figure about 44 px tall.
 
 Source (credited in CREDITS.md): Zender1752's DeviantArt Sun / Moon overworld sheets, saved by Jordan in
@@ -157,7 +157,7 @@ def zender(path, out):
 
 def main():
     src = _sources()
-    out = os.path.join(GAME, "assets", "dungeon", "characters")
+    out = os.path.join(GAME, "assets", "graphics", "dungeon", "characters")
     bad = []
     for name, f in ZENDER.items():
         try:

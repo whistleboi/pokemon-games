@@ -1,12 +1,12 @@
 # [REF-0082: Moves]
 """
 Each Pokemon knows up to four moves, chosen from its level-up learnset
-(assets/pokemon_levels.json) using real move data (assets/moves.json, from PokeAPI).
+(assets/data/pokemon_levels.json) using real move data (assets/data/moves.json, from PokeAPI).
 
 Every move works in battle (Jordan, 11-17: "Make all moves work"): damaging moves, weather, the status moves
 (src/states/battle_effects.py) and every move with a mechanic of its own (src/states/battle_moves.py: Gyro Ball,
 Counter, Baton Pass, Trick, Sleep Talk, Self-Destruct...). The doubles-only ones work as they would with no partner
-(src/states/battle_doubles.py). So every move in assets/moves.json can be learned.
+(src/states/battle_doubles.py). So every move in assets/data/moves.json can be learned.
 
 A new Pokemon knows the last four of those it learned by its level, like the games.
 
@@ -21,7 +21,8 @@ learnset.
 import json
 import os
 
-WEATHER_MOVES = {"RAIN-DANCE": "RAIN", "SUNNY-DAY": "SUN", "SANDSTORM": "SAND", "HAIL": "SNOW", "SNOWSCAPE": "SNOW"}
+WEATHER_MOVES = {"RAIN-DANCE": "RAIN", "SUNNY-DAY": "SUN", "SANDSTORM": "SAND", "HAIL": "SNOW", "SNOWSCAPE": "SNOW",
+                 "SHADOW-SKY": "SHADOW_SKY"}   # (XD's Shadow Sky: Orre canon gaps G3, 12-13)
 STATUSES = ("burn", "paralysis", "poison", "sleep", "freeze", "toxic")  # toxic = badly poisoned (Toxic)
 STATUS_LABEL = {"burn": "BRN", "paralysis": "PAR", "poison": "PSN", "sleep": "SLP", "freeze": "FRZ", "toxic": "TOX"}
 POWDER_MOVES = {"SLEEP-POWDER", "STUN-SPORE", "POISON-POWDER", "SPORE", "COTTON-SPORE", "RAGE-POWDER",
@@ -35,7 +36,7 @@ STRUGGLE_DATA = {"type": None, "power": 50, "accuracy": None, "category": "PHYSI
                  "category_meta": "damage"}
 MAX_MOVES = 4
 # Power from weight (as in the games): Low Kick / Grass Knot by the target's weight, Heavy Slam / Heat Crash by
-# how many times heavier the user is (weights: assets/dex_info.json; a held Float Stone halves it).
+# how many times heavier the user is (weights: assets/data/dex_info.json; a held Float Stone halves it).
 WEIGHT_MOVES = {"LOW-KICK": "target", "GRASS-KNOT": "target", "HEAVY-SLAM": "ratio", "HEAT-CRASH": "ratio"}
 
 
@@ -49,7 +50,7 @@ def weight_power(game, name, user, target):
     return 120 if ratio >= 5 else 100 if ratio >= 4 else 80 if ratio >= 3 else 60 if ratio >= 2 else 40
 # Fixed damage: "level" = user's level, "half" = half the target's HP, a number = that much HP.
 FIXED_DAMAGE = {"SEISMIC-TOSS": "level", "NIGHT-SHADE": "level", "DRAGON-RAGE": 40, "SONIC-BOOM": 20,
-                "SUPER-FANG": "half", "RUINATION": "half", "NATURES-MADNESS": "half"}
+                "SUPER-FANG": "half", "RUINATION": "half", "NATURES-MADNESS": "half", "SHADOW-HALF": "half"}
 # Charge on the first turn, hit on the second (Solar Beam skips the charge in sun).
 TWO_TURN = {"SOLAR-BEAM": "{n} took in sunlight!", "SOLAR-BLADE": "{n} took in sunlight!",
             "RAZOR-WIND": "{n} whipped up a whirlwind!", "SKULL-BASH": "{n} tucked in its head!",
@@ -66,7 +67,7 @@ SEMI_INVULNERABLE = {"FLY": _SKY, "BOUNCE": _SKY, "SKY-DROP": _SKY, "DIG": {"EAR
                      "DIVE": {"SURF": 2, "WHIRLPOOL": 2}, "PHANTOM-FORCE": {}, "SHADOW-FORCE": {}}
 # Must rest a turn after hitting.
 RECHARGE = {"HYPER-BEAM", "GIGA-IMPACT", "BLAST-BURN", "HYDRO-CANNON", "FRENZY-PLANT", "ROCK-WRECKER",
-            "ROAR-OF-TIME", "PRISMATIC-LASER", "METEOR-ASSAULT", "ETERNABEAM"}
+            "ROAR-OF-TIME", "PRISMATIC-LASER", "METEOR-ASSAULT", "ETERNABEAM", "SHADOW-HALF"}
 # What our PokeAPI copy leaves out for some moves (most of them Scarlet/Violet's, which it has no effect data for),
 # filled in as the games have them (11-17). Applied when the table loads.
 _DROP_SELF = {"category_meta": "damage-raise", "stat_chance": 100}
@@ -134,7 +135,7 @@ OLD_NAMES = {"BUBBLEBEAM": "BUBBLE-BEAM", "DRAGONBREATH": "DRAGON-BREATH", "FEAT
 def table(game):
     cache = getattr(game, "_move_table", None)
     if cache is None:
-        path = os.path.join(game.assets.assets_dir, "moves.json")
+        path = os.path.join(game.assets.assets_dir, "data", "moves.json")
         try:
             with open(path, encoding="utf-8") as f:
                 cache = json.load(f)
@@ -159,7 +160,7 @@ def info(game, name):
 
 
 def usable(d):
-    """Can this game use the move? Every move in assets/moves.json works now (11-17: Self-Destruct and Explosion
+    """Can this game use the move? Every move in assets/data/moves.json works now (11-17: Self-Destruct and Explosion
     too: they were left out only while the battle couldn't make the user faint). Unknown names can't."""
     return bool(d) and not d.get("_unknown") and d.get("name") not in ("STRUGGLE",)
 
@@ -207,6 +208,11 @@ def ensure_moves(game, poke):
     if not getattr(poke, "moves", None):
         preset = getattr(poke, "preset_moves", None)
         poke.moves = preset_moves(game, poke, preset) if preset else default_moves(game, poke)
+        if not getattr(poke, "shadow", None):   # (a trainer's Shadow Pokemon: its disc's Shadow moves first, then its own -
+            from src.world import shadow         #  Orre canon gaps G3, 12-13; a snagged one keeps its record's)
+            sm = shadow.shadow_moves(game, poke)
+            if sm:
+                poke.moves = sm + [m for m in poke.moves if m not in shadow.SHADOW_MOVES][:MAX_MOVES - len(sm)]
     return poke.moves
 
 

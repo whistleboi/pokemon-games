@@ -58338,5 +58338,100 @@
 "triggers": [],
 "edges": {},
 "patches": {}
+},
+"FESTIVAL_PLAZA": {
+"name": "FESTIVAL_PLAZA",
+"world": null,
+"origin": [
+20,
+20
+],
+"w": 40,
+"h": 40,
+"outdoor": true,
+"rows": [
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccc........cccccccccccccccc",
+"ccccccccccccc..............ccccccccccccc",
+"ccccccccccc..................ccccccccccc",
+"cccccccccc....................cccccccccc",
+"ccccccccc........cccc.c........ccccccccc",
+"cccccccc.......cccccccccc.......cccccccc",
+"ccccccc........cccccccccccc......ccccccc",
+"cccccc..........cccccccccccc......cccccc",
+"cccccc..........ccccccccccccc.....cccccc",
+"ccccc...........ccccccccccccc......ccccc",
+"ccccc.........cccccccccccccccc.....ccccc",
+"ccccc....cc...ccccccccccccccccc....ccccc",
+"cccc.....cccccccccccccccccccccc.....cccc",
+"cccc.....ccccccccccccccccccccccc....cccc",
+"cccc.....ccccccccccccccccccccccc....cccc",
+"cccc.....ccccccccccccccccccccccc....cccc",
+"cccc.....ccccccccccccccccccccccc....cccc",
+"cccc.....ccccccccccccccccccccccc....cccc",
+"cccc....cccccccccccccccccccccccc....cccc",
+"cccc.....cccccccccccccccccccccc.....cccc",
+"ccccc....cccccccccccccccccccccc....ccccc",
+"ccccc.....cccccccccccccccccccc.....ccccc",
+"ccccc......cccccccc..ccccccccc.....ccccc",
+"cccccc.....cccccccc..cccccccc.....cccccc",
+"cccccc......ccccccc..ccccccc......cccccc",
+"ccccccc.......ccccc..cccccc......ccccccc",
+"cccccccc........ccc..ccc........cccccccc",
+"ccccccccc.......ccc..ccc.......ccccccccc",
+"cccccccccc....................cccccccccc",
+"ccccccccccc..................ccccccccccc",
+"ccccccccccccc..............ccccccccccccc",
+"cccccccccccccccc........cccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc",
+"cccccccccccccccccccccccccccccccccccccccc"
+],
+"scene": "FESTIVAL_PLAZA",
+"scene_at": [
+0,
+0
+],
+"doors": [],
+"people": [],
+"items": [],
+"signs": [],
+"triggers": [],
+"edges": {},
+"patches": {},
+"start": [
+20,
+33
+],
+"keepers": {
+"lottery": [
+10,
+29
+],
+"haunted": [
+6,
+19
+],
+"goody": [
+29,
+29
+],
+"fortune": [
+32,
+19
+],
+"food": [
+29,
+10
+],
+"bouncy": [
+19,
+6
+]
+}
 }
 }

@@ -1,5 +1,6 @@
 """The Itemfinder (FireRed's, from Oak's aide on Route 11): with it in the Bag, a hidden item left on screen makes it
 beep once, and it says which way the item lies. Hidden items are still found by stepping on (or walking into) them."""
+from src.world import daily_hidden
 
 # (FireRed's Itemfinder reads the screen: 7 tiles either side, 5 up and down)
 REACH_X, REACH_Y = 7, 5
@@ -29,7 +30,7 @@ def beep(story, hidden, here, flag_of, heard):
         except ValueError:
             continue
         dx, dy = x - here[0], y - here[1]
-        if abs(dx) > REACH_X or abs(dy) > REACH_Y or (dx, dy) == (0, 0) or key in heard or story.story_flags.get(flag_of(x, y)):
+        if abs(dx) > REACH_X or abs(dy) > REACH_Y or (dx, dy) == (0, 0) or key in heard or daily_hidden.found(story, flag_of(x, y)):
             continue
         if best is None or abs(dx) + abs(dy) < abs(best[1]) + abs(best[2]):
             best = (key, dx, dy)
@@ -50,6 +51,9 @@ def dowsing_on(story):
     from src.world import hisui_rides   # (Hisui: riding Ursaluna, its nose is the panel - 12-02)
     if hisui_rides.digs(story):
         return True
+    from src.world import rides   # (Alola: riding Stoutland, its nose is the panel - Stoutland Search, gap G6 12-14)
+    if rides.stoutland_on(story):
+        return True
     return bool((story.story_flags or {}).get("dowsing_on")) and (story.inventory or {}).get("DOWSING_MACHINE", 0) > 0
 
 
@@ -62,7 +66,7 @@ def dowse(story, hidden, here, flag_of):
         except ValueError:
             continue
         dx, dy = x - here[0], y - here[1]
-        if abs(dx) + abs(dy) > DOWSE_REACH or story.story_flags.get(flag_of(x, y)):
+        if abs(dx) + abs(dy) > DOWSE_REACH or daily_hidden.found(story, flag_of(x, y)):
             continue
         if best is None or abs(dx) + abs(dy) < abs(best[0]) + abs(best[1]):
             best = (dx, dy)

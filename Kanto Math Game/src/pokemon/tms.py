@@ -1,7 +1,7 @@
 # [REF-0092: TMs]
 """TMs: one list in every region, on Scarlet/Violet's numbers (Jordan, 11-17): TM001-TM229 as Scarlet/Violet has them
 (its DLC's too), then every other move that has been a TM in a main-series game from TM230 on, then the TMs only
-Legends: Z-A has, in Z-A's order (TM330-TM348) (assets/tms.json, dev/builders/build_tms.py). Reusable (Gen 5 on), and one of each: a Bag never holds two of a TM (src/world/story.py Bag).
+Legends: Z-A has, in Z-A's order (TM330-TM348) (assets/data/tms.json, dev/builders/build_tms.py). Reusable (Gen 5 on), and one of each: a Bag never holds two of a TM (src/world/story.py Bag).
 
 How you get them, so every one can be had by a region's League (each region's Bag is its own until they link):
 - the Poke Mart sells a TM once the region has its tier's badges (tiers 0-8, weak to strong), cheaply;
@@ -12,7 +12,7 @@ Unlocking (Jordan, 11-04 / 11-17): a TM in the Bag puts its move in the move poo
 it (src/pokemon/moves.py move_pool), party and PC alike, to pick in the Summary's MOVES; no teaching needed. Using it
 from the Bag also sets the move while the Pokemon knows fewer than four.
 Older saves' keys (Sword/Shield's TM00-TM99, the story's TM100-TM141, Hoenn's HTM01...; "v1:TM230".. for the first
-Scarlet/Violet list, which had Z-A's TMs first) are in assets/tm_legacy.json; StoryManager._migrate_tm_numbers turns
+Scarlet/Violet list, which had Z-A's TMs first) are in assets/data/tm_legacy.json; StoryManager._migrate_tm_numbers turns
 them into these, by move, once.
 """
 import json
@@ -33,7 +33,7 @@ def _load(game, name):
     cache = game.__dict__.setdefault("_tm_data", {})
     if name not in cache:
         try:
-            with open(os.path.join(game.assets.assets_dir, name), encoding="utf-8") as f:
+            with open(os.path.join(game.assets.assets_dir, "data", name), encoding="utf-8") as f:
                 cache[name] = json.load(f)
         except (OSError, ValueError, TypeError):
             cache[name] = {}

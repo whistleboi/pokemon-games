@@ -20,7 +20,7 @@ story.enter_region("GALAR")
 F = story.story_flags
 F["starter_galar"] = 810
 F["galar_version"] = "SHIELD"
-ad = json.load(open(os.path.join(g.assets.assets_dir, "galar_area_data.json"), encoding="utf-8"))["STORY_PROGRESSION"]
+ad = json.load(open(os.path.join(g.assets.assets_dir, "data", "galar_area_data.json"), encoding="utf-8"))["STORY_PROGRESSION"]
 BATTLES = ("TrainerBattleState", "DoubleBattleState")
 ace = mk(150); ace.level = 100; ace.moves = ["PSYSTRIKE", "THUNDERBOLT", "ICE-BEAM", "FLAMETHROWER"]
 ace2 = mk(150); ace2.level = 100; ace2.moves = list(ace.moves)

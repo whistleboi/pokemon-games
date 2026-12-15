@@ -14,7 +14,7 @@ _data = None
 def _load():
     global _data
     if _data is None:
-        path = os.path.join(os.path.dirname(__file__), "..", "..", "assets", "growth_rates.json")
+        path = os.path.join(os.path.dirname(__file__), "..", "..", "assets", "data", "growth_rates.json")
         try:
             with open(path, encoding="utf-8") as f:
                 _data = json.load(f)

@@ -11,8 +11,8 @@ import os
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 import pygame  # noqa: E402
 
-ORRE = "assets/orre_area_data.json"
-EVOS = "assets/pokemon_evolutions.json"
+ORRE = "assets/data/orre_area_data.json"
+EVOS = "assets/data/pokemon_evolutions.json"
 FIRST_NEW_ID = 9601
 MAX_DEX = 386  # Gen 3 or earlier
 # The ramp measured from the first Shadow sprites (Bayleef 153 -> 9348): brightness 0..255 onto purple.
@@ -39,7 +39,7 @@ def main():
     d = json.load(open(ORRE, encoding="utf-8"))
     fm = d["FORM_MAP"]
     evos = json.load(open(EVOS, encoding="utf-8"))
-    names = {int(k): v for k, v in json.load(open("assets/pokemon_names.json", encoding="utf-8")).items()}
+    names = {int(k): v for k, v in json.load(open("assets/data/pokemon_names.json", encoding="utf-8")).items()}
     by_name = {v.upper(): k for k, v in names.items()}
     shadow_of = {v["id"]: int(k) for k, v in fm.items() if v.get("form") == "shadow"}
     origins = {b: {b} for b in shadow_of}  # base species -> the original Shadow lines that reach it
@@ -62,7 +62,7 @@ def main():
     for t, fid in shadow_of.items():
         if fid >= FIRST_NEW_ID:
             fm[str(fid)]["origins"] = sorted(origins[t])
-            for folder in ("assets/sprites/pokemon", "assets/sprites/pokemon/shiny", "assets/sprites/pokemon/back"):
+            for folder in ("assets/graphics/sprites/pokemon", "assets/graphics/sprites/pokemon/shiny", "assets/graphics/sprites/pokemon/back"):
                 src, dst = f"{folder}/{t}.png", f"{folder}/{fid}.png"
                 if os.path.exists(src) and not os.path.exists(dst):
                     shade(src, dst)

@@ -74,8 +74,8 @@ check(os.path.isfile(_md), f"the report: {_md}")
 # dev/checks/land_sea_lib.py). X's Swimmers are two kinds: model 163 out in the sea (exdy_swimmer_*), model 82 a beach
 # walker in a swimsuit (kx_swimmer_*: Route 8's Marissa and Genevieve, Route 19's Coral) - the beach walkers belong on land.
 exec(open("dev/checks/land_sea_lib.py", encoding="utf-8").read())
-town_maps = json.load(open("assets/town_maps.json", encoding="utf-8"))
-_own = json.load(open("assets/dungeon_sprites.json", encoding="utf-8")).get("trainers_KALOS", {})   # (the route walker's "name:" sheets)
+town_maps = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_own = json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8")).get("trainers_KALOS", {})   # (the route walker's "name:" sheets)
 _pc = ls_pool_classes()
 KEYS = sorted(k for k, a in g.loader.area_data.get("STORY_PROGRESSION", {}).items()
               if isinstance(a, dict) and a.get("region") == "KALOS" and k in town_maps)

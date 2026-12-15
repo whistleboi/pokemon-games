@@ -1,5 +1,5 @@
 # Galar's Champion tournaments (12-07, the region checklist's Gym Leader / League rematches: src/world/galar_cup.py,
-# Shield's own teams in assets/galar_cup.json from dev/builders/galar_cup.py): the roster by version, the teams by starter
+# Shield's own teams in assets/data/galar_cup.json from dev/builders/galar_cup.py): the roster by version, the teams by starter
 # and by the Star Tournament, the desk, the bracket, a round fought turn by turn, the next rounds, the prize, a lost run.
 # Lean: a fresh Galar game with the post-game flags, no save.
 #   bash dev/checks/run.sh galar_cup
@@ -33,7 +33,7 @@ hop = cup.entry(g, "Hop")
 check(hop["team"][-1]["id"] == 888 and 818 in [p["id"] for p in hop["team"]], "Hop on Shield: Zacian and Inteleon")
 mel = cup.entry(g, "Melony")
 check(2035 in [p["id"] for p in mel["team"]], "Melony's Darmanitan is the Galarian one")
-moves = json.load(open(os.path.join(g.assets.assets_dir, "moves.json"), encoding="utf-8"))
+moves = json.load(open(os.path.join(g.assets.assets_dir, "data", "moves.json"), encoding="utf-8"))
 allm = {m for t in cup.data(g)["trainers"] for p in t["team"] for m in p["moves"]}
 check(allm and all(m in moves for m in allm), f"every move is one of ours ({len(allm)})")
 F["gl_gst_won"] = True
@@ -46,7 +46,7 @@ check("Bea" in sw and "Allister" not in sw and cup.entry(g, "Hop")["team"][-1]["
       "Sword: Bea instead of Allister, Hop's Zamazenta")
 F.pop("galar_version")
 pics = [cup.entry(g, n)["sprite"] for n, s in cup.roster(g) if not s]
-check(len(pics) == 15 and all(os.path.exists(os.path.join(g.assets.assets_dir, "sprites", "trainers", p)) for p in pics)
+check(len(pics) == 15 and all(os.path.exists(os.path.join(g.assets.assets_dir, "graphics", "sprites", "trainers", p)) for p in pics)
       and cup.entry(g, "Polaire")["sprite"] == "acetrainer_m.png" and cup.entry(g, "Izar")["sprite"] == "acetrainer_f.png",
       "the 15 Challengers: 2D Ace Trainers, each as Shield's model is (Polaire a man, Izar a woman)")
 
@@ -55,7 +55,7 @@ said = []
 _St = type("S", (), {"game": g})
 cup.event(_St(), {"desk": True}, [], lambda lines: said.extend(lines))
 check(said and "come back" in said[0].lower(), "before the post-game story's end: not yet")
-tm = json.load(open(os.path.join(g.assets.assets_dir, "town_maps.json"), encoding="utf-8"))
+tm = json.load(open(os.path.join(g.assets.assets_dir, "data", "town_maps.json"), encoding="utf-8"))
 desk = [c for p in tm["WYNDON"]["rooms"]["stadium"]["people"] if isinstance(p, list) for c in p
         if isinstance(c, dict) and (c.get("event") or {}).get("world") == "galar_cup"]
 check(len(desk) == 1 and desk[0]["condition"] == ["beat_galar_champion"], "Wyndon Stadium's receptionist runs it")

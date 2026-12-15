@@ -89,8 +89,8 @@ story.story_flags["received_starter_sinnoh"] = True
 story.story_flags["starter_sinnoh"] = 390
 story.enter_region("SINNOH")
 story.player_team = [mk(392)]
-_tm = _json.load(open("assets/town_maps.json", encoding="utf-8"))
-_sp = _json.load(open("assets/dungeon_sprites.json", encoding="utf-8"))["figures"]
+_tm = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_sp = _json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8"))["figures"]
 _AD = g.loader.area_data["STORY_PROGRESSION"]
 
 
@@ -112,7 +112,7 @@ def use(p, m):
 
 print("1) every townsperson stands on the map, drawn as Platinum draws them")
 folk = {}
-_SIN = set(_json.load(open("assets/sinnoh_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"])
+_SIN = set(_json.load(open("assets/data/sinnoh_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"])
 for area, e in _tm.items():
     if area not in _SIN:
         continue

@@ -28,7 +28,7 @@ exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 flags = story.story_flags
 story.starting_region = "LUMIOSE"   # (Z-A is its own region from the start screen, 12-01: no Kalos game before it)
 flags.update({"lumiose_active": True, "za_started": True})
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
 def near(area, room, text):

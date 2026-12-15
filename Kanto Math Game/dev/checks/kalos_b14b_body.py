@@ -35,7 +35,7 @@ story.starting_region = "LUMIOSE"   # (Z-A is its own region from the start scre
 flags.update({"lumiose_active": True, "za_started": True, "received_starter_lumiose": True,
               "za_started": True, "za_starter": 152, "za_mm10": True})
 story.player_team[0].level = max(story.player_team[0].level, 50)
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
 def _shown_any(c):

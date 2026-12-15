@@ -7,7 +7,7 @@ green taken out (the JPEG's background and grid colours, with its blur around th
 person is as tall as the game's own walking people (44 px of a 48 px cell); then laid out as Essentials' 4 x 4 sheet (rows:
 down, left, right, up; columns: standing, step, standing, other step).
 
-    assets/dungeon/characters/orre_z_<name>.png
+    assets/graphics/dungeon/characters/orre_z_<name>.png
 
 Run from the game folder:  python dev/builders/orre_zender_sheets.py [<sources/orre folder>]"""
 import glob
@@ -22,7 +22,7 @@ SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path
     os.path.abspath(__file__).split(os.sep + ".claude")[0])))), "sources", "orre")
 if not os.path.isdir(SRC):
     SRC = r"C:\Users\Dad\Games\Python Games\pokemon-games\sources\orre"
-OUT = os.path.join("assets", "dungeon", "characters")
+OUT = os.path.join("assets", "graphics", "dungeon", "characters")
 SHEETS = {   # our name: the download's file name part (the newer "overworld_sprite" versions where there are two)
     "ein": "ein_overworld_sprite", "dakim": "dakim_overworld_sprite", "gonzap": "gonzap_overworld_sprite",
     "miror_b": "mirror_b_overworld_sprite", "nascour": "nascour_overworld_sprite", "venus": "venus_overworld_sprite",

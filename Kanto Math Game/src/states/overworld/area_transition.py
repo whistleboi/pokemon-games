@@ -43,9 +43,9 @@ RIDE_FRAMES = 150  # Orre's motorbike ride: about two and a half seconds
 
 
 def _ride_pictures():
-    """The ride's pictures, from the Orre fan game (assets/tiles/orre): the strip of desert and the motorbike with Rui
+    """The ride's pictures, from the Orre fan game (assets/graphics/tiles/orre): the strip of desert and the motorbike with Rui
     in its sidecar (the sheet's top row: four helmet colours side by side; the first is used). None if they are missing."""
-    base = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), "assets", "tiles", "orre")
+    base = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), "assets", "graphics", "tiles", "orre")
     try:
         return (pygame.image.load(os.path.join(base, "ride_desert.png")).convert(),
                 pygame.image.load(os.path.join(base, "ride_bike.png")).convert_alpha())
@@ -88,6 +88,8 @@ class AreaTransitionState(GameState):
         super().__init__(game)
         self.next_area_key = next_area_key
         self.timer = 75
+        from src.world import roamers as _roamers   # (Raikou and Entei move on as you arrive: Fly scatters them - HGSS, 12-13)
+        _roamers.on_arrive(game.story_manager, next_area_key, flew=getattr(game, "fly_landing", None) == next_area_key)
         self.scene = ride_scene(game, ride) if ride and ride is not True else None   # (a ride scene: the blimp, the cable car...)
         self.ride = _ride_pictures() if ride is True else None  # (Orre's motorbike: across the desert on the way, as the fan game does)
         self.ride_t = 0
@@ -241,8 +243,11 @@ class AreaTransitionState(GameState):
             if self.game.story_manager.autosave:
                 autosave(self.game)
             # A trip: the Day Care counts towards an Egg, Eggs in the party towards hatching (11-03).
-            from src.pokemon import breeding
+            from src.pokemon import breeding, pokerus
+            pokerus.tick(self.game)   # (the party's Pokerus: cured once its days are up - 12-13)
             ready, news = breeding.on_travel(self.game)
+            from src.world import pokeathlon_dome   # (the Apriblender mixes as you go: Johto 12-14)
+            news = (news or []) + pokeathlon_dome.on_travel(self.game)
             if ready is not None:
                 from src.states.systems import EvolutionState
                 egg = self.game.story_manager.player_team[ready]

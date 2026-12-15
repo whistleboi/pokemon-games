@@ -68,6 +68,7 @@ class Motion:
         self.emote = 0          # frames a "!" shows over their head
         self.gone = False       # walked off the map (a scene's "leave")
         self.free_path = False  # (on a scene's own path: over anything)
+        self.end_face = None    # (the way they turn once their path is done: Ilex's Farfetch'd, run off, look back)
 
     # ------------------------------------------------------------ what is drawn
     def moving(self):
@@ -120,6 +121,8 @@ class Motion:
                 if self.wait > 90:   # (someone's in the way for good: give up)
                     self.path, self.wait = [], 0
             return False
+        if self.end_face:
+            self.facing, self.end_face = self.end_face, None
         if self.hold > 0:
             self.hold -= 1
             return False
@@ -321,9 +324,14 @@ class Scenes:
     straight over anything (a bird flying off the map), then gone; "native": drawn at its own game's size (5.7's Lugia); "as": the number of an earlier cast member still on
     (one who stayed): them again, for another line or move, instead of someone new. A cast member {"you": [[x, y], ...]}
     is you: you walk that way a step at a time ("face": the way you look after; "lines": said when you get there).
+    "you_by": [[dx, dy], ...] instead of "you": steps from where you stand (ORAS's scenes, which move you a step at a time).
+    A cast member's "emote": true: a "!" over them (over you, in a "you" step) as they set off, and a moment's pause.
     A cast member {"person": an option's text}: someone already standing on the map ("path" moves them, straight over
     anything; "gone": true, gone afterwards for this visit); the scene goes on without them if they aren't there.
-    A scene's own "shake": the screen shakes as it starts.
+    A cast member's "set_flag": that story flag is set as soon as their lines are said, or for a "you" step as it starts (the
+    map's bars and picture follow at once).
+    A scene's own "shake": the screen shakes as it starts. A cast member's "cry": a species number, its cry as they set off.
+    A cast scene's "run": an option's text - that person's own option runs when the cast is done (a battle).
     Any cast member's "picture": the map is drawn with that picture (a name in oi_ground / oi_top) from then till the scene
     ends (None: its own again): 5.7's metatile flashes, the shrine's pillars lighting up (host.npc_picture).
     Any cast member's "look": [x, y] moves the view to that tile as they set off (5.7's camera pans: host.npc_look),
@@ -347,6 +355,8 @@ class Scenes:
         self.entered = False
         self.actors = []        # the cast on the map now: {"m": Motion, "sheet": file}
         self.departing = []     # (someone walking off after their scene: you can move again; gone at the edge or out of view)
+        self.you_emote = 0      # (frames a "!" shows over you: a cast "you" step's "emote")
+        self.fade_left = self.fade_n = 0   # (a cast step's "fade": n frames to black, then n back; the host darkens the view)
 
     def busy(self):
         return self.playing is not None
@@ -494,12 +504,24 @@ class Scenes:
                 free = lambda t, a=a: h.npc_passable(t, a["m"]) or t == a["goal"]
             a["m"].tick(free)
         if st["ci"] >= len(cast):
+            self.fade_left = 0
             for k in st.pop("kept", []):   # (the ones who stayed on go now)
                 if k in self.actors:
                     self.actors.remove(k)
             return True
         spec = cast[st["ci"]]
         ph = st["phase"]
+        if self.fade_left > 0:
+            self.fade_left -= 1
+        if ph == "spawn" and spec.get("fade") and st.get("faded") != st["ci"]:   # (ORAS's fades, G10: dark first, the step at the darkest)
+            if not st.get("fading"):
+                st["fading"], self.fade_n = True, 2 * max(1, int(spec["fade"]))
+                self.fade_left = self.fade_n
+            if self.fade_left > self.fade_n // 2:
+                return False
+            st["faded"], st["fading"] = st["ci"], False
+        if ph == "spawn" and "you_by" in spec and "look" in spec and hasattr(h, "npc_look"):
+            h.npc_look(spec["look"] if isinstance(spec["look"], (list, tuple)) else None)
         if ph == "spawn" and "you" in spec and "look" in spec and hasattr(h, "npc_look"):
             h.npc_look(spec["look"] if isinstance(spec["look"], (list, tuple)) else None)
         if ph == "spawn" and "you" in spec and "zoom" in spec and hasattr(h, "npc_zoom"):
@@ -508,10 +530,24 @@ class Scenes:
             h.npc_picture(spec["picture"])
         if ph == "spawn" and "you" in spec and spec.get("shake") and hasattr(h, "shake"):
             h.shake(spec["shake"] if isinstance(spec["shake"], int) and spec["shake"] > 1 else 700)
-        if ph == "spawn" and "you" in spec:   # (you walk: to your seat, to a door; a step at a time)
-            st["you"], st["you_t"], st["phase"] = self.straight(me, spec["you"]), 0, "you"
+        if ph == "spawn" and ("you" in spec or "you_by" in spec) and spec.get("set_flag") and hasattr(h, "npc_flag"):   # (and a flag as it starts: the
+            h.npc_flag(spec["set_flag"])   #  ground shakes and the monument is rubble at once - Loyalty Plaza, F12 12-14)
+        if ph == "spawn" and ("you" in spec or "you_by" in spec):   # (you walk: to your seat, to a door; a step at a time)
+            if "you_by" in spec:   # (steps from where you stand: ORAS's own, G10)
+                stops, (x, y) = [], me
+                for dx, dy in spec["you_by"]:
+                    x, y = x + dx, y + dy
+                    stops.append((x, y))
+            else:
+                stops = spec["you"]
+            st["you"], st["you_t"], st["phase"] = self.straight(me, stops), 0, "you"
+            if spec.get("emote"):
+                self.you_emote = 40
             return False
         if ph == "you":
+            if self.you_emote > 0:
+                self.you_emote -= 1
+                return False
             st["you_t"] += 1
             if st["you"] and st["you_t"] >= STEP + 2:
                 st["you_t"] = 0
@@ -538,6 +574,8 @@ class Scenes:
                 if j in st["spawned"]:
                     continue
                 st["spawned"].add(j)
+                if cast[j].get("cry") and hasattr(h, "npc_cry"):   # (a Pokemon's cry as they set off: FireRed's playmoncry)
+                    h.npc_cry(cast[j]["cry"])
                 if "picture" in cast[j] and hasattr(h, "npc_picture"):   # (the map drawn another way a moment: 5.7's setmetatile flashes)
                     h.npc_picture(cast[j]["picture"])
                 if "look" in cast[j] and hasattr(h, "npc_look"):   # (the view moves there: the camera pans, 5.7's special 0x113)
@@ -578,6 +616,9 @@ class Scenes:
                 a["m"].walk(a["goal"], lambda t, a=a: h.npc_passable(t, a["m"]) or t == a["goal"], beside=(to == "player"))
                 if to == "player":
                     a["goal"] = None
+            for j in group:   # (a "!" over them as they set off: ORAS's surprised people, G10)
+                if cast[j].get("emote") and st["by"].get(j) is not None:
+                    st["by"][j]["m"].emote = 40
             st["phase"] = "in"
             return False
         if ph == "you_talk":
@@ -585,7 +626,7 @@ class Scenes:
         a = st["by"][st["ci"]]
         m = a["m"]
         if ph == "in":
-            if not m.idle():
+            if not m.idle() or m.emote > 0:
                 return False
             if spec.get("wait") and st.get("waited", -1) != st["ci"]:   # (they stand a moment first)
                 st["wait_n"] = st.get("wait_n", 0) + 1
@@ -604,6 +645,8 @@ class Scenes:
             def said():
                 if spec.get("heal"):
                     h.npc_heal()
+                if spec.get("set_flag"):   # (a story flag the moment their part is said, mid-scene: what stands on the map changes
+                    h.npc_flag(spec["set_flag"])   #  at once - Loyalty Plaza's monument to rubble in its pillar of light, F12 12-14)
                 ev = spec.get("event") if isinstance(spec.get("event"), dict) else str(spec.get("then") or "")
                 if isinstance(ev, dict) or ev.startswith("event:"):   # (a story event: a key, or one written out: a gift)
                     st["phase"], st["ev"] = "event", ev   # (on the next frame: not from inside the closing of the lines just said)
@@ -714,6 +757,8 @@ class Scenes:
                     h.npc_event(ev if isinstance(ev, dict) else ev[6:], lambda: self._resume("after"))
                 else:
                     self.playing[1] = "after"
+                    if s.get("run"):   # (12-14: then that person's own option runs - Navel Rock's Ho-Oh, down from its perch: the battle)
+                        h.npc_run(s["run"])
             return
         if stage == "notice":
             if m.emote > 0:

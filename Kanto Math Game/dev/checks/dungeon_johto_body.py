@@ -5,7 +5,7 @@ exec(open("dev/checks/dungeon_lib.py", encoding="utf-8").read())
 g.dungeon_routes = True
 
 # every region (Jordan, 11-05: each region's maps checked against its games)
-_want = {"HAINA_DESERT": "desert", "ASADO_DESERT": "desert", "GLASEADO_MOUNTAIN": "snow",
+_want = {"HAINA_DESERT": "desert",   # (Paldea's menu-era Asado / Glaseado routes retired 12-10: walked maps)
          "HOENN_TRACKLESS_FOREST": "forest", "SPROUT_TOWER": "field", "MOUNT_LANAKILA": "snow"}  # (Sprout Tower: our own exact floors now;
 # Pledge Grove: Black 2's own map and picture since 11-20, the Desert Resort since 11-21: unova suites)
 _got = {k: _dg.recipe_for(g, k).get("style") for k in _want}
@@ -293,7 +293,7 @@ check(_r_un.run.n_floors == 3 and _r_un.run.index == 0 and {"JOHTO_ROUTE_32", "J
       f"Union Cave: SoulSilver's three floors; in from Route 32 on 1F; five of its six trainers there (the sixth on B1F) {_r_un.run.n_floors, _r_un.run.index, sorted(set(map(str, _r_un.run.floor.exits.values()))), [(m.kind, str(m.payload)[:50]) for m in _r_un.run.floor.movers if m.kind != 'wild'][:8]}")
 # Johto's caves from SoulSilver's own floors: every stair is a passage to its real far end; walk each one
 import json as _json_j
-_tm_j = _json_j.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm_j = _json_j.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _walked_j = []
 for _kj, _camej in (("UNION_CAVE", "JOHTO_ROUTE_32"), ("SLOWPOKE_WELL", "AZALEA_TOWN"), ("WHIRL_ISLANDS", "JOHTO_ROUTE_41"),
                      ("BURNED_TOWER", "ECRUTEAK_CITY"), ("SPROUT_TOWER", "VIOLET_CITY"),
@@ -583,8 +583,8 @@ for _i, _name in enumerate(("east", "west")):  # (Route 27's two mouths in readi
     _tf[_name] = tuple(_tj.run.player)
 _c.ENTRANCE_INDEX = _c.ENTRANCE_COUNT = 0
 check(_tj.run.n_floors == 2 and _near_mm(_tf["east"], (28, 19)) and _near_mm(_tf["west"], (13, 21)) and {v for v in _tj.run.floor.exits.values() if not str(v).startswith("WARP")} == {"KANTO_ROUTE_27"}
-      and ((_tj.recipe.get("art") or {}).get("figure_floors") or {}).get("Waterfall Cave") == 1,
-      f"Tohjo Falls: SoulSilver's falls and the hidden room; each of Route 27's mouths leads to its own {_tf}; Giovanni waits in the hidden room")
+      and ((_tj.recipe.get("art") or {}).get("figure_floors") or {}).get("Giovanni") == 1,
+      f"Tohjo Falls: SoulSilver's falls and the hidden room; each of Route 27's mouths leads to its own {_tf}; Giovanni's place in the hidden room (three years ago, Celebi's trip)")
 _et = kanto("JOHTO_EMBEDDED_TOWER", came="JOHTO_ROUTE_47")
 check((_et.run.floor.w, _et.run.floor.h) == (17, 28) and _et.run.player[1] >= 23 and set(_et.run.floor.exits.values()) == {"JOHTO_ROUTE_47"}
       and len(((_et.recipe.get("art") or {}).get("floors") or [{}])[0].get("people") or []) == 3,
@@ -703,7 +703,7 @@ check(all(not v[2] for v in _jr.values()) and all(_jr[k][1] for k in _jr if k no
       f"Johto's building insides: {sum(v[0] for v in _jr.values())} rooms walked in twelve places (in by the door, up every stair, out below the door); each of the eight Gyms has its Leader inside {[(k, v[2]) for k, v in _jr.items() if v[2]]}")
 # the Silver League plateau (11-22, Jordan: "make it like SoulSilver's own"): SoulSilver's Indigo Plateau (zone T10), its League walked
 import json as _json_s
-_tm_s = _json_s.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm_s = _json_s.load(open("assets/data/town_maps.json", encoding="utf-8"))
 g.walk_town_pos = None; g.walk_town_room = None
 story.current_area_key, story.last_area_key = "SILVER_LEAGUE_PLATEAU", "JOHTO_VICTORY_ROAD"
 _sl = _CS(g); g.change_state(_sl); _tap_through(_sl)
@@ -849,8 +849,8 @@ check(abs(_lg2.player[0] - _lg_door[0]) <= 1 and _lg2.player[1] <= _lg_door[1] +
 g.walk_town_pos = None
 story.current_area_key, story.last_area_key = "POKEATHLON_DOME", "NATIONAL_PARK"
 _pd = _CS(g); g.change_state(_pd); _tap_through(_pd)
-check(isinstance(_pd, _WTS) and set(_pd.exits.values()) == {"NATIONAL_PARK"} and "dome" in _pd.doors.values() and len(_pd._door_options("dome")) == 1 and "CONSTRUCTION" in str(_pd._door_options("dome")[0]) and _pd.player[1] >= 40,
-      f"the Pokeathlon Dome: its plaza, in from the National Park's north gatehouse {_pd.player}; the Dome's door says it's under construction")
+check(isinstance(_pd, _WTS) and set(_pd.exits.values()) == {"NATIONAL_PARK"} and "dome" in _pd.doors.values() and len(_pd._door_options("dome")) == 1 and "pokeathlon" in str(_pd._door_options("dome")[0]) and _pd.player[1] >= 40,
+      f"the Pokeathlon Dome: its plaza, in from the National Park's north gatehouse {_pd.player}; the Dome's door is the Pokeathlon's reception (12-14)")
 g.walk_town_pos = None  # (Hoenn's places: dev/checks/hoenn_maps_body.py; the old checks: kanto_handoff/hoenn_rom_tools/old_hoenn_checks.py)
 
 
@@ -985,7 +985,7 @@ _pl_opt = _pl._travel_option("JOHTO_VICTORY_ROAD") if hasattr(_pl, "_travel_opti
 check("JOHTO_VICTORY_ROAD" in set(getattr(_pl, "exits", {}).values()) and _pl_opt is not None and _pl._shown(_pl_opt),
       "the Silver League Plateau: its exit down to Victory Road lets you leave")
 g.walk_town_pos = g.walk_town_room = None
-_tm_all = g.loader.town_maps if hasattr(g.loader, "town_maps") else __import__("json").load(open("assets/town_maps.json", encoding="utf-8"))
+_tm_all = g.loader.town_maps if hasattr(g.loader, "town_maps") else __import__("json").load(open("assets/data/town_maps.json", encoding="utf-8"))
 check(_tm_all["CIANWOOD_CITY"].get("smash_wild") is True,
       "Cianwood's rocks hide Pokemon too (its map's smash_wild: walk_town breaks them one at a time; check town_smash)")
 check(all(n and got and got <= want and gone for n, got, want, gone in _sm.values()),

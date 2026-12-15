@@ -17,8 +17,8 @@ vg = next(o for o in _area["VIRIDIAN_CITY"]["explore_options"] if o.get("text") 
 check(vg.get("levels") == [6, 6] and "pre_battle_event" not in _area["VIRIDIAN_CITY"]["gym"],
       f"Viridian: their battle by the Gym (a side mission, 11-24), Lv 6; no battle forced at the Gym's door ({vg.get('team')}, {vg.get('levels')})")
 import pygame as _pg
-_jj = _pg.image.load("assets/sprites/trainers/jessie_james.png")
-check(_jj.get_size() == (128, 128), "their battle sprite: the whole pair (Orre 2.1.1's, not cut off)")
+_jj = _pg.image.load("assets/graphics/sprites/trainers/jessie_james.png")
+check(_jj.get_size() == (80, 80), "their battle sprite: the whole pair with Meowth (Showdown's, Jordan 12-12)")
 
 print("2) Viridian Forest: Yellow's two extra trainers")
 vf = {x.get("spot_name"): x for x in _area["VIRIDIAN_FOREST"]["trainer_pool"] if x.get("spot_name")}

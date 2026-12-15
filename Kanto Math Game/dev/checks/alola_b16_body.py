@@ -21,8 +21,8 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 story.starting_region = "ALOLA"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
-_sp = json.load(open("assets/alola_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_sp = json.load(open("assets/data/alola_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
 
 
 def _opts_of(people):
@@ -50,10 +50,42 @@ PV = _tm["PIKACHU_VALLEY"]
 check(PV["exits"].get("e") == "ALOLA_ROUTE_4" and _tm["ALOLA_ROUTE_4"]["exits"].get("g") == "PIKACHU_VALLEY",
       "Pikachu Valley, in from Route 4's north edge (Ultra Moon's zone 157)")
 _q = _find(PV["people"], lambda c: (c.get("event") or {}).get("quiz"))
-_g = _find(PV["people"], lambda c: (c.get("event") or {}).get("gift_pokemon") == 25)
+_g = _find(PV["people"], lambda c: ((c.get("event") or {}).get("choose") or {}).get("pokemon"))
 _z = _find(PV["people"], lambda c: (c.get("event") or {}).get("gift_item") == {"PIKASHUNIUM_Z": 1})
 check(_q and len(_q[0]["event"]["quiz"]) == 3 and _g and _g[0]["condition"][0] == "al_pikachu_quiz" and _z,
       "the Trial Guide's Pikachu quiz, the capped Pikachu, the Pikashunium Z")
+# (12-09) USUM's seven cap Pikachu: pick one from the Guide, never shiny, holding a Pretty Wing, with the Pikachu Cap;
+# its own battle sprite and walking sheet; only a cap Pikachu takes the Pikashunium Z, and it never evolves
+from src.states.systems.pick_list import PickListState as _PL16
+from src.pokemon import zpower as _zp16, evolution as _ev16
+_caps = [c["value"] for c in _g[0]["event"]["choose"]["choices"]] if _g else []
+check(_caps == list(range(7045, 7052)) and all(os.path.exists(f"assets/graphics/sprites/pokemon/altform/{n}") and os.path.exists(f"assets/graphics/sprites/pokemon/altform/back/{n}")
+      and os.path.exists(f"assets/graphics/dungeon/followers/{n}") for n in (g.loader.FORM_ART.get(i) for i in _caps)),
+      "seven caps to pick (7045-7051), each with its battle sprites and walking sheet")
+_saved16 = dict(story.story_flags)
+story.story_flags["al_pikachu_quiz"] = True; story.story_flags.pop("al_pikachu_cap", None)
+_n16 = len(story.player_team); _inv16 = story.inventory.get("PIKACHU_CAP", 0)
+st = town("PIKACHU_VALLEY", (24, 35))
+_sp16 = next((k for k, o in st.people.items() for c in _opts(o) if isinstance(c, dict)
+              and ((c.get("event") or {}).get("choose") or {}).get("pokemon") and st._shown(c)), None)   # (the quiz Guide, not the trailer one)
+said.clear(); st._talk(_sp16) if _sp16 is not None else None; settle(80)
+_pk = until(("PickListState",), 300)
+check(isinstance(_pk, _PL16) and "CAP" in _pk.title and len(_pk.rows) == 7, f"the Guide asks which cap ({getattr(_pk, 'title', type(_pk).__name__)})")
+if isinstance(_pk, _PL16):
+    _pk.pick(7050); settle(80)
+_mon = story.player_team[-1] if len(story.player_team) > _n16 else None
+check(_mon is not None and int(_mon.id) == 7050 and str(_mon.form) == "alola_cap" and _mon.level == 21
+      and _mon.held_item == "PRETTY_WING" and not getattr(_mon, "shiny", False) and story.inventory.get("PIKACHU_CAP", 0) == _inv16 + 1
+      and story.story_flags.get("al_pikachu_cap"), f"an Alola Cap Pikachu, Lv. 21 with a Pretty Wing, and the Pikachu Cap "
+      f"({getattr(_mon, 'id', None)}, {getattr(_mon, 'form', None)}, {getattr(_mon, 'held_item', None)})")
+if _mon is not None:
+    _mon.held_item = "PIKASHUNIUM_Z"
+    _plain = type("P", (), {"id": 25, "form": "normal", "held_item": "PIKASHUNIUM_Z"})()
+    check(_zp16.species_z(_mon, "THUNDERBOLT") and not _zp16.species_z(_plain, "THUNDERBOLT") and not _ev16.evolution_options(g, _mon),
+          "the Pikashunium Z works for the cap Pikachu only; a cap Pikachu doesn't evolve")
+    story.player_team.remove(_mon)
+story.inventory["PIKACHU_CAP"] = _inv16
+story.story_flags.clear(); story.story_flags.update(_saved16)
 KG = _tm["MALIE_CITY"]["rooms"].get("kantonian_gym") or {}
 check("kantonian_gym" in _tm["MALIE_CITY"]["inside"].values(), "Malie City's door 306: the Kantonian Gym")
 _kg = {(c["event"]["flag"]): c["event"]["battle"] for c in _opts_of(KG.get("people") or []) if (c.get("event") or {}).get("battle")}
@@ -86,10 +118,9 @@ check(any((c.get("event") or {}).get("gift_pokemon") == 142 for c in _sv) and an
 _sb = _find(_tm["ALOLA_ROUTE_15"]["people"], lambda c: (c.get("event") or {}).get("flag") == "al_r15_sandygast")
 _sg = _find(_tm["ALOLA_ROUTE_14"]["people"], lambda c: (c.get("event") or {}).get("flag") == "al_r14_sand")
 check(_sb and "not:world:alola_story:version_sun" in _sb[0]["condition"] and _sg, "Route 15's Sandygast boy (Moon side), Route 14's sand girl")
-from src.world import frontier as _fr
-_ag = _find(_tm["ROYAL_AVENUE"]["people"], lambda c: c.get("facility") == "agency")
-_t = _fr.next_trainer(g, "agency")
-check(_ag and len(_t["team"]) == 3 and _t.get("levels") == [50, 50, 50], f"the Battle Agency: three a side at Lv. 50 ({_t.get('levels')})")
+_ag = _find(_tm["FESTIVAL_PLAZA"]["people"], lambda c: (c.get("event") or {}).get("agency"))   # (12-14, Tip G2: moved to
+check(_ag and not _find(_tm["ROYAL_AVENUE"]["people"], lambda c: c.get("facility") == "agency"),   #  Festival Plaza - alola_g11)
+      "the Battle Agency: at Festival Plaza's castle gate, no longer Royal Avenue's counter")
 
 print("3) 16b: the SM Totems' rematches, Totem Stickers, Zygarde Cells")
 _parts = [(k, None, m) for k, m in _tm.items()] + [(k, r, v) for k, m in _tm.items() for r, v in (m.get("rooms") or {}).items()]
@@ -102,7 +133,7 @@ check(_hid.count("TOTEM_STICKER") >= 90, f"Totem Stickers where Ultra Moon puts 
 check(_hid.count("ZYGARDE_CELL") == 0 and _hid.count("ZYGARDE_CORE") == 0,   # (12-02, Jordan: Ultra Sun / Ultra Moon only)
       f"no Zygarde Cells or Cores on the maps, as in Ultra Sun / Ultra Moon ({_hid.count('ZYGARDE_CELL')} + {_hid.count('ZYGARDE_CORE')})")
 _so = [c for c in _opts_of(_tm["HEAHEA_BEACH"]["people"]) if c.get("text") == "Samson Oak" and c.get("event")]
-check(len(_so) >= 10 and any("al_samson100" in str(c["condition"]) for c in _so) and len([c for c in _opts_of(_tm["HEAHEA_BEACH"]["people"]) if c.get("text") == "Samson Oak" and not c.get("event", {}).get("gift_pokemon")]) == 1, f"Samson Oak's Totem-sized Pokemon ({len(_so)})")
+check(len(_so) >= 10 and any("al_samson100" in str(c["condition"]) for c in _so) and len([c for c in _opts_of(_tm["HEAHEA_BEACH"]["people"]) if c.get("text") == "Samson Oak" and not (c.get("event", {}).get("gift_pokemon") or c.get("event", {}).get("totem_gift"))]) == 1, f"Samson Oak's Totem-sized Pokemon ({len(_so)})")
 story.inventory["TOTEM_STICKER"] = 40
 check(story.special_condition("world:alola_side:stickers_40") and not story.special_condition("world:alola_side:stickers_50"),
       "the sticker count: 40, not yet 50")
@@ -140,14 +171,136 @@ check(_gt and _gt[0]["event"]["battle"].get("totem") and _gg and _gg[0]["event"]
       "Hau'oli's traveller: calm his Totem-sized Greninja, and it's yours - with Battle Bond")
 
 
+print("16d) Battle Bond: Greninja becomes Ash-Greninja for the rest of a battle (12-12)")
+
+
+def _fold_battle_bond():
+    import random
+    from src.pokemon import abilities as ablib, forms, items as itemlib, moves as movelib
+    from src.pokemon.data import Pokemon
+    from src.world import story_events
+    team0, pc0 = list(story.player_team), list(story.pc_pokemon)
+
+    def gren(slot=ablib.SPECIAL_SLOT, shiny=False, foe=19):
+        b = battle("HAUOLI_CITY", 658, foe)
+        p = Pokemon(g.loader.fetch_specific(658, is_shiny=shiny), g.assets, size_mult=2.5)
+        p.level, p.ability_slot = 50, slot
+        p.is_shiny = shiny
+        p.current_hp = p.get_max_hp()
+        story.player_team[:] = [p]
+        b.player_pokemon = p
+        b.player_hp = b.player_max_hp = p.get_max_hp()
+        b.opponent_hp = b.opp_max_hp = b.opponent_pokemon.get_max_hp()
+        return b, p
+
+    def hit(b, p, name="TACKLE", ko=True):
+        b.opponent_hp = 1 if ko else 9999
+        b.opp_max_hp = 9999
+        for _ in range(20):   # (a miss: again)
+            dmg, lines, _c = b._use_move(p, b.opponent_pokemon, name, "GRENINJA", "FOE", b.opp_max_hp, b.opponent_hp)
+            if dmg:
+                break
+        return lines
+
+    def pix(s):
+        return pygame.image.tobytes(s, "RGBA")
+
+    story.player_team[:] = []
+    story_events.gift_pokemon(g, 658, level=36, ability="BATTLEBOND")
+    p = story.player_team[-1]
+    check(ablib.ability(g, p) == "BATTLEBOND" and p.ability_slot == ablib.SPECIAL_SLOT,
+          f"the traveller's Greninja really has Battle Bond ({ablib.ability(g, p)})")
+    check(all(ablib.key_for(g, 658, s) != "BATTLEBOND" for s in (0, 1, 2)), "a caught or hatched one never does")
+    check(not itemlib.use_ability_item(g, p, "ABILITY_PATCH")[0] and ablib.ability(g, p) == "BATTLEBOND", "an Ability Patch leaves the bond alone")
+
+    looks = {}
+    for shiny in (False, True):
+        word = "shiny" if shiny else "normal"
+        b, p = gren(shiny=shiny)
+        before = (p.display_name, p.form, list(p.types), dict(p.base_stats), pix(p.image), pix(p.back_image), p.get_max_hp())
+        hit(b, p, ko=False)
+        check(p.form == "normal", f"{word}: no knock-out, no change")
+        lines = hit(b, p)
+        check(p.form == "ash" and p.display_name == "ASH-GRENINJA" and any("became Ash-Greninja" in l for l in lines), f"{word}: a knock-out, and it's Ash-Greninja ({lines[-2:]})")
+        check((p.base_stats["ATTACK"], p.base_stats["SPECIAL-ATTACK"], p.base_stats["SPEED"]) == (145, 153, 132) and p.get_max_hp() == before[6]
+              and ablib.ability(g, p) == "BATTLEBOND", f"{word}: its stats, the same HP, still Battle Bond")
+        looks[shiny] = (pix(p.image), pix(p.back_image))
+        check(looks[shiny][0] != before[4] and looks[shiny][1] != before[5], f"{word}: its own pictures, front and back")
+        again = hit(b, p)
+        check(p.form == "ash" and not any("bond with its Trainer" in l for l in again), f"{word}: another knock-out changes nothing more")
+        b.player_won = True
+        b.exit_battle()
+        check((p.display_name, p.form, list(p.types), dict(p.base_stats), pix(p.image), pix(p.back_image), p.get_max_hp()) == before
+              and not forms.is_changed(p) and ablib.ability(g, p) == "BATTLEBOND", f"{word}: the battle ends, and it's Greninja again")
+    check(looks[False] != looks[True], "the shiny one has its own colours")
+
+    for slot, who in ((0, "Torrent"), (ablib.HIDDEN_SLOT, "Protean")):
+        b, p = gren(slot)
+        hit(b, p)
+        check(p.form == "normal" and not forms.is_changed(p), f"a Greninja with {who} never changes")
+    b, p = gren()
+    b.vol(p)["ability"] = "NONE"
+    hit(b, p)
+    check(p.form == "normal", "nor with its Ability suppressed (Gastro Acid)")
+
+    b, p = gren()
+    d0 = b.mv_prepare(p, b.opponent_pokemon, "WATER-SHURIKEN", movelib.info(g, "WATER-SHURIKEN"))
+    hit(b, p)
+    d = b.mv_prepare(p, b.opponent_pokemon, "WATER-SHURIKEN", movelib.info(g, "WATER-SHURIKEN"))
+    p.held_item = "LOADED_DICE"
+    check((d0["power"], d0["min_hits"], d0["max_hits"]) == (15, 2, 5) and d["power"] == 20
+          and {b.held_hit_count(p, d, b._hit_count(d)) for _ in range(30)} == {3}, "Water Shuriken: power 20, always three hits as Ash-Greninja")
+    p.held_item = None
+    check(not b.player_form_option(), "no Mega Evolution once it's Ash-Greninja")
+    forms.revert_form(p)
+
+    b, p = gren()
+    old_back = pix(p.back_image)
+    b.opponent_hp, b.chosen_move = 1, "SWIFT"   # (never misses)
+    b.catch_offer_ready = lambda: False
+    b.player_attack()
+    held = p.form == "ash" and p.display_name == "GRENINJA" and pix(p.back_image) == old_back
+    for _ in range(600):
+        if not getattr(b, "_move_seq", None):
+            break
+        b.update()
+    check(held and p.display_name == "ASH-GRENINJA" and pix(p.back_image) != old_back and b.action_menu.pokemon_name == "ASH-GRENINJA",
+          "on screen it changes once its attack has landed, not before")
+    forms.revert_form(p)
+
+    # the foe's too
+    b, p = gren()
+    foe = Pokemon(g.loader.fetch_specific(658), g.assets, size_mult=2.5)
+    foe.level, foe.ability_slot = 50, ablib.SPECIAL_SLOT
+    b.opponent_pokemon = foe
+    b.opponent_hp = b.opp_max_hp = foe.current_hp = foe.get_max_hp()
+    for _ in range(20):
+        if b._use_move(foe, p, "TACKLE", "FOE", "GRENINJA", b.player_max_hp, 1)[0]:
+            break
+    check(foe.form == "ash", "a foe's Battle Bond works the same way")
+
+    # a Greninja given before 12-12
+    from src.world import alola_side
+    old = Pokemon(g.loader.fetch_specific(658), g.assets); old.ability_slot = 0
+    story.player_team[:] = [old]
+    shown = []
+    st = type("_S", (), {})(); st.game = g
+    alola_side.event(st, {"bond": {"flag": "al_gren_bond"}}, [], shown.extend)
+    check(ablib.ability(g, old) == "BATTLEBOND" and story.story_flags.pop("al_gren_bond", None), "an older save: the traveller wakes its Battle Bond")
+    story.player_team[:], story.pc_pokemon[:] = team0, pc0
+
+
+_fold_battle_bond()
+
+
 
 # (12-06, Checks' review: folded in from alola_open, the after-close cards' suite, now gone - each place's checks
 #  in the suite that owns it)
 def _fold_a6_zygarde():
     import json
     import pygame
-    T = json.load(open("assets/town_maps.json", encoding="utf-8"))
-    FIG = json.load(open("assets/dungeon_sprites.json", encoding="utf-8"))["figures"]
+    T = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+    FIG = json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8"))["figures"]
 
 
     def opts(m):

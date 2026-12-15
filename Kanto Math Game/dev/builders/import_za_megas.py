@@ -1,9 +1,9 @@
 """Legends: Z-A's new Mega Evolutions (Jordan, 11-06: their Mega Stones are found in Hyperspace Lumiose):
 stats and types from PokeAPI's tables (dev/builders/out/pokeapi_csv: pokemon, pokemon_stats, pokemon_types,
-items) -> assets/mega_forms.json (added to), and the stones in GAME_CONFIG's KEY_ITEMS (pokemon_area_data.json).
+items) -> assets/data/mega_forms.json (added to), and the stones in GAME_CONFIG's KEY_ITEMS (pokemon_area_data.json).
 No sprites (Jordan, 11-06: PokeAPI's are 3D renders, not pixel art): these Megas show their species' own sprite
 until pixel art is found. Each stone's picture is the game's own Venusaurite (30 x 30 pixel art) recoloured to
-its Mega's first type -> assets/sprites/items/<stone>.png.
+its Mega's first type -> assets/graphics/sprites/items/<stone>.png.
 
     python dev/builders/import_za_megas.py
 """
@@ -52,7 +52,7 @@ def stone_picture(stone, kind):
     """The stone's picture: the Venusaurite's pixels, its colourful ones moved to the type's colour."""
     import colorsys
     import pygame
-    pal = pygame.image.load(os.path.join("assets", "sprites", "items", "venusaurite.png"))
+    pal = pygame.image.load(os.path.join("assets", "graphics", "sprites", "items", "venusaurite.png"))
     src = pygame.Surface(pal.get_size(), pygame.SRCALPHA, 32)  # (out of its palette: full colour, see-through)
     src.blit(pal, (0, 0))
     out = src.copy()
@@ -67,7 +67,7 @@ def stone_picture(stone, kind):
             if sat > 0.25:  # (the stone's colour; the white symbol and dark outline stay)
                 nr, ng, nb = colorsys.hsv_to_rgb(th, max(sat, ts * 0.8), v)
                 out.set_at((x, y), (int(nr * 255), int(ng * 255), int(nb * 255), a))
-    pygame.image.save(out, os.path.join("assets", "sprites", "items", f"{stone}.png"))
+    pygame.image.save(out, os.path.join("assets", "graphics", "sprites", "items", f"{stone}.png"))
 
 
 def main():
@@ -80,10 +80,10 @@ def main():
         if int(r["pokemon_id"]) in mons:
             types.setdefault(int(r["pokemon_id"]), []).append(TYPES[r["type_id"]])
     items = {r["identifier"] for r in rows("items")}
-    path = os.path.join("assets", "mega_forms.json")
+    path = os.path.join("assets", "data", "mega_forms.json")
     forms = json.load(open(path, encoding="utf-8"))
     stones, missing = [], []
-    out_dir = os.path.join("assets", "sprites", "pokemon", "mega")
+    out_dir = os.path.join("assets", "graphics", "sprites", "pokemon", "mega")
     for pid, r in sorted(mons.items()):
         species = int(r["species_id"])
         base = r["identifier"].replace("-mega", "")
@@ -103,7 +103,7 @@ def main():
     with open(path, "w", encoding="utf-8") as f:
         json.dump(forms, f, indent=1, ensure_ascii=False)
     # the stones are key items
-    p = os.path.join("assets", "pokemon_area_data.json")
+    p = os.path.join("assets", "data", "pokemon_area_data.json")
     text = open(p, encoding="utf-8", newline="").read()
     data = json.loads(text)
     keys = data["GAME_CONFIG"]["KEY_ITEMS"]

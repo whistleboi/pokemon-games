@@ -1,11 +1,11 @@
 """The giant Soaring world (Jordan, 11-18): Hoenn, Johto, Kanto, the Sevii Islands and the Orange Islands as one ground to
-fly over, placed as Jordan's world map has them (assets/world_map 2.png; "the islands can be made larger ... but the
+fly over, placed as Jordan's world map has them (assets/graphics/region_maps/world_map.png; "the islands can be made larger ... but the
 relative position should be the same as the world map"; "the sizing can remain or change if needed").
 
 How it's made:
 1. The world map is cut to the five regions (CROP) and blown up to the regions' own town-map size (K = 1 / 0.46875:
    Hoenn's picture sits in the world map at 0.469 of its size), so Hoenn keeps today's size and places.
-2. Each region's own town map (assets/region_maps/<region>.png, much finer than the world map) is pasted where it was
+2. Each region's own town map (assets/graphics/region_maps/<region>.png, much finer than the world map) is pasted where it was
    found in the world map (PLACES: matched picture against picture, 11-18). Island regions first wipe the world map's
    own drawing of them, so nothing shows twice. The land between and around them is the world map's.
 3. Then the same drawing as Hoenn's old ground (make_soaring_ground.py: sea / shallows / grass / forest / mountain / sand,
@@ -19,7 +19,7 @@ How it's made:
     python dev/builders/make_soaring_world.py                  (from the game folder; needs numpy; ~20 seconds)
     python dev/builders/make_soaring_world.py --layout=dusk    (the second world, from duskl1ghtness's map)
     (add --compose to write just the pasted-together picture, _compose.png, to check the places)
-Writes assets/soaring3d/world/ (or world_dusk/): t0_<col>_<row>.png, t1_<col>_<row>.png, w2.png, w3.png, cells.png,
+Writes assets/graphics/soaring3d/world/ (or world_dusk/): t0_<col>_<row>.png, t1_<col>_<row>.png, w2.png, w3.png, cells.png,
 world.json. Which one the flight uses: src/world/soaring3d.py WORLD.
 """
 import json
@@ -42,9 +42,9 @@ import make_soaring_ground as G   # noqa: E402  (its colour sorting and clean-up
 #   cut   - region: keep only this many pixels of its picture's width (Johto's shows Kanto's west edge too);
 #   base  - "dusk": the world map is drawn in other colours (sorted into ours first, dusk_colours).
 LAYOUTS = {
-    # Pokemon Journeys' world map (the game's own, assets/world_map 2.png): places matched picture against picture
+    # Pokemon Journeys' world map (the game's own, assets/graphics/region_maps/world_map.png): places matched picture against picture
     "journeys": dict(
-        src=os.path.join("assets", "world_map 2.png"), out="world", crop=(540, 790, 1300, 1280), k=480 / 225,
+        src=os.path.join("assets", "graphics", "region_maps", "world_map.png"), out="world", crop=(540, 790, 1300, 1280), k=480 / 225,
         places=[("HOENN", 595, 876, 225 / 480, 225 / 480), ("JOHTO", 811, 885, 220 / 480, 220 / 480),
                 ("KANTO", 1011, 870, 216 / 480, 216 / 480), ("ORANGE", 795, 1059, 273 / 480, 273 / 480),
                 ("SEVII", 1014, 1037, 240 / 480, 240 / 480)],
@@ -128,7 +128,7 @@ def compose():
         canvas.fill(sea, (int((a - cx0) * K), int((b - cy0) * K), int((c - a) * K), int((d - b) * K)))
     places = {}
     for region, x, y, sx, sy in L["places"]:
-        pic = pygame.image.load(os.path.join("assets", "region_maps", region.lower() + ".png"))
+        pic = pygame.image.load(os.path.join("assets", "graphics", "region_maps", region.lower() + ".png"))
         pw = min(pic.get_width() - FRAME, L["cut"].get(region, 10 ** 6))
         pic = pic.subsurface((0, 0, pw, pic.get_height())).copy()
         if region in L.get("sea_over", {}):
@@ -316,7 +316,7 @@ def surface(a):
 
 
 def seeds(places):
-    with open(os.path.join("assets", "map_points.json"), encoding="utf-8") as f:
+    with open(os.path.join("assets", "data", "map_points.json"), encoding="utf-8") as f:
         pts = json.load(f)["region_maps"]
     out = []
     for region, (left, top, fx, fy) in places.items():
@@ -360,7 +360,7 @@ def main():
     global LAYOUT
     name = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--layout=")), "journeys")
     LAYOUT = LAYOUTS[name]
-    OUT = os.path.join("assets", "soaring3d", LAYOUT["out"])
+    OUT = os.path.join("assets", "graphics", "soaring3d", LAYOUT["out"])
     pygame.init()
     pygame.display.set_mode((1, 1), pygame.HIDDEN)
     os.makedirs(OUT, exist_ok=True)

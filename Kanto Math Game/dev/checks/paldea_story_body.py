@@ -129,13 +129,13 @@ lap("grotto")
 print("8) Los Platos")
 m0 = story.money
 t = town("LOS_PLATOS", (78, 47))
-check(talk(t, "Nemona") and flags.get("pd_lp") and story.money >= m0 + 5000, f"Nemona's 5000 {said[:2]}")
+check(talk(t, "Nemona") and flags.get("pd_lp") and story.money == m0 and flags.get("league_points", 0) >= 5000, f"Nemona's 5,000 LP {said[:2]}")
 check(talk(t, "Pokemon Center"), "the Center counter"); shot("p6_los_platos")
 lap("los platos")
 print("9) Scarlet's sky behind the 3D view")
 # (12-07, Jordan via the hub: "tell all regions to add their sky and clouds" - Scarlet's noon sky from its master light
 #  file (SkyGradationColor0-3, the cloud layer, the cumulus cards) baked by kanto_handoff/paldea_rom_tools/svsky.py into
-#  assets/sv_3d/_sky.png; live3d draws it round the camera outdoors, never in a room)
+#  assets/3d/paldea/_sky.png; live3d draws it round the camera outdoors, never in a room)
 from src.dungeon import live3d as _l3
 _p = _tm["LOS_PLATOS"]["roofs"]["_picture"]
 _sc = _l3.scene_of(g, _p["f"], _p.get("at"))

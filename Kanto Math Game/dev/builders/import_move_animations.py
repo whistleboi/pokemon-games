@@ -13,7 +13,7 @@ Also our own: Found Power, Nown's move (FOUND_POWER): Hidden Power's orbs gather
 they fade, a bigger Hyper Beam washed violet fires, with a white flash. A cel's 17th field, where there is
 one, picks its sheet from the animation's "graphics" list (else its "graphic").
 
-Written to assets/move_animations/: animations.json.gz ({name: animation}, name as Essentials has it,
+Written to assets/graphics/move_animations/: animations.json.gz ({name: animation}, name as Essentials has it,
 "Move:TACKLE", "OppMove:TACKLE", "Common:Burn"), and the graphics and sounds they use (graphics/, sounds/).
     python dev/builders/import_move_animations.py ["<Pokemon Orre folder>"]
 """
@@ -28,7 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rxdata  # noqa: E402
 
 ORRE_GAME = os.path.join(r"C:\Users\Dad\Games\Python Games\pokemon-games\sources\orre", "Pokemon_Orre_2.1.1", "Pokemon_Orre_2.1.1_reupload")
-OUT = os.path.join("assets", "move_animations")
+OUT = os.path.join("assets", "graphics", "move_animations")
 KINDS = ("Move:", "OppMove:", "Common:")
 # Essentials' cel fields (AnimFrame): kept as [pattern, x, y, zoom x, zoom y, angle, mirror, opacity, blend,
 # focus, visible, priority, colour r, g, b, a]

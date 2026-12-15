@@ -17,7 +17,7 @@ import pygame
 from src.ui import theme
 from src.world import third_cam as _third
 
-SS_THINGS = {"crack": "breakrock", "cut": "tree", "boulder": "rock"}   # (a map's obstacle -> SoulSilver's own picture, assets/tiles/ss/ow_<name>.png)
+SS_THINGS = {"crack": "breakrock", "cut": "tree", "boulder": "rock"}   # (a map's obstacle -> SoulSilver's own picture, assets/graphics/tiles/ss/ow_<name>.png)
 THING_FOLDER = {"SINNOH": "pt"}   # (a region whose own game's things to draw: Platinum's boulder and cracked rock, 11-24)
 SS_THING_K = 1.3     # (their height in tiles per 16 of the game's pixels: as tall beside a person as on the DS)
 LIVE_SPRITE = 1.5    # (as walk_town: a figure's height in tiles, per its picture's tiles)
@@ -41,8 +41,8 @@ class RouteLive:
         self._dl_key, self._dl_got = key, None
         if getattr(self.game, "live3d", True) is False:   # (a checks-only switch; Jordan 11-24: the DS regions are 3D only, no Options choice)
             return None
-        if not pic.startswith(("b2_ground/", "w1_ground/", "ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "sv_ground/", "em_ground/", "fr_ground/")):   # (fr: the event islands in Omega Ruby's look where assets/or_3d/fr_<picture>.npz exists, 12-07)
-              # (pt: Platinum, 11-23; w1: Pokemon White, 11-25; xy: Pokemon X, 11-29; sm: Ultra Moon, 11-30; la: Legends: Arceus, 12-01; sw: Pokemon Shield, 12-06; sv: Pokemon Scarlet, 12-06; em: an Emerald cave with an Omega Ruby scene beside it, assets/or_3d - the Hoenn pilot 12-07, the rest stay flat)
+        if not pic.startswith(("b2_ground/", "w1_ground/", "ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "sv_ground/", "em_ground/", "fr_ground/")):   # (fr: the event islands in Omega Ruby's look where assets/3d/hoenn/fr_<picture>.npz exists, 12-07)
+              # (pt: Platinum, 11-23; w1: Pokemon White, 11-25; xy: Pokemon X, 11-29; sm: Ultra Moon, 11-30; la: Legends: Arceus, 12-01; sw: Pokemon Shield, 12-06; sv: Pokemon Scarlet, 12-06; em: an Emerald cave with an Omega Ruby scene beside it, assets/3d/hoenn - the Hoenn pilot 12-07, the rest stay flat)
             return None
         try:   # (any trouble with the card or its libraries: the flat picture, never a crash)
             from src.dungeon import live3d
@@ -72,6 +72,12 @@ class RouteLive:
             _f = _lc.feet(_c)
             if abs(_f[0] - fx) < 1e-6 and abs(_f[1] - fy) < 1e-6:
                 return _lc.height(_c)
+        if getattr(self, "_air", None):   # (you, in the air on Paldea's ride: src/world/paldea_rides.py)
+            from src.world import paldea_rides as _prd
+            _a = _prd.air(self)
+            _f = _prd.feet(self, _a) if _a else (None, None)
+            if _a and abs(_f[0] - fx) < 1e-6 and abs(_f[1] - fy) < 1e-6:
+                return _prd.height(self, _a)
         sc, cam = self._dl_live()
         lift, k = cam.get("lift") or [], float(cam.get("lift_k") or 1.0) or 1.0
         base = float(cam.get("base") or 0.0)
@@ -104,6 +110,10 @@ class RouteLive:
             from src.world import ladder_climb as _lc
             return _lc.feet(self._climb)
         from src.states.overworld.dungeon import STEP_FRAMES
+        from src.world import paldea_rides as _prd   # (in the air over a steep face, on Paldea's ride: 12-12)
+        _air = _prd.air(self)
+        if _air:
+            return _prd.feet(self, _air)
         k = 1 - self.anim / STEP_FRAMES if self.anim > 0 else 1
         (fx, fy), (tx, ty) = (self.anim_from if self.anim > 0 else self.run.player), self.run.player
         from src.world import free_move as _fm   # (off the grid: src/world/free_move.py)
@@ -134,7 +144,8 @@ class RouteLive:
         if rc:
             yaw += float(rc.get("yaw", 0.0))
         self._dl_yaw = yaw
-        return live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=(fl or {}).get("fog3d") or m.get("fog3d"), state=self, room=rc, zone=live3d.zone_cam((fl or {}).get("cam") or m.get("cam"), px, pz))   # (a map's fog; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        from src.world import night_tint   # (12-14: the light of the hour, or a story night - cam["night"], live3d keeps lamps and windows lit)
+        return night_tint.dress(self, live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=(fl or {}).get("fog3d") or m.get("fog3d"), state=self, room=rc, zone=live3d.zone_cam((fl or {}).get("cam") or m.get("cam"), px, pz)))   # (a map's fog; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
         # the scene's own game camera below, its rails, strips and zoom, kept for reference)
         zone = None if focus else self._cam_zone(fx, fy)
         if zone:   # (a moving strip from the game file: Route 4's, the view slides as you cross it)
@@ -155,7 +166,7 @@ class RouteLive:
 
     def _ss_thing(self, name):
         """The region's own game's picture of a thing on the map (a cracked rock, a boulder, a small tree), four times its
-        size, crisp: SoulSilver's, or Platinum's in Sinnoh (assets/tiles/pt/ow_<name>.png) when it has one."""
+        size, crisp: SoulSilver's, or Platinum's in Sinnoh (assets/graphics/tiles/pt/ow_<name>.png) when it has one."""
         import os
         region = str((getattr(self, "area_data", None) or {}).get("region") or "").upper()
         folder = THING_FOLDER.get(region, "ss")
@@ -165,7 +176,7 @@ class RouteLive:
             img = None
             for fo in dict.fromkeys((folder, "ss")):
                 try:
-                    img = pygame.image.load(os.path.join(self.game.assets.assets_dir, "tiles", fo, f"ow_{name}.png")).convert_alpha()
+                    img = pygame.image.load(os.path.join(self.game.assets.assets_dir, "graphics", "tiles", fo, f"ow_{name}.png")).convert_alpha()
                     break
                 except Exception:
                     img = None
@@ -250,7 +261,7 @@ class RouteLive:
                     put(self._box_img(48), x, y)
         _boss = self._boss_spot() if hasattr(self, "_boss_spot") else None   # (the route's Pokemon asleep across the way: Route 7's
         _boss_prop = None                                                    #  Snorlax - Kalos 11-29: the game's own field model when
-        if _boss:                                                            #  there is one, b2_3d/prop_xy_<id>.npz, else as the flat map)
+        if _boss:                                                            #  there is one, 3d/unova/prop_xy_<id>.npz, else as the flat map)
             _pid = (self.area_data.get("area_boss") or {}).get("id")
             from src.dungeon import live3d as _l3b
             _boss_prop = _l3b.prop(self.game, "xy_%s" % _pid) if _pid and str((getattr(self, "_dl_key", None) or (None, None, ""))[2]).startswith("xy_ground/") else None
@@ -304,20 +315,32 @@ class RouteLive:
         for a in self._scenes().actors:   # (a scene's cast)
             ax, ay = a["m"].at()
             put(self._actor_img(a["sheet"], _third.facing(a["m"].facing, getattr(self, "_dl_yaw", None)), a["m"].frame(), native=bool(a.get("native"))), ax, ay)
+        if self._slope_on():   # (Grusha's slope run: the gates' poles, the Glalie: src/world/slope_run.py)
+            from src.world import slope_run as _slope
+            for _img, _px, _py, _tall in _slope.sprites(self):
+                put(_img, _px, _py, tall=_tall)
+            for _gx, _gy, _gf in _slope.movers(self):
+                put(self._actor_img("mon:362", _third.facing(_gf, getattr(self, "_dl_yaw", None)), pygame.time.get_ticks() // 160), _gx, _gy, tall=1.5)
         # you, with your lead Pokemon a step behind (a hop over a ledge: up and down again)
         k = 1 - self.anim / STEP_FRAMES if self.anim > 0 else 1
+        if getattr(self, "_air", None):   # (in the air on Paldea's ride)
+            from src.world import paldea_rides as _prd
+            k = _prd.part(self) if _prd.air(self) else k
         mfx, mfy = self._dl_feet()
         hop = math.sin(math.pi * k) * 0.55 if self.hop and self.anim > 0 else 0.0
         _keep = self.facing
         self.facing = _third.facing(_third.face8(self), getattr(self, "_dl_yaw", None)) or self.facing   # (you, as the camera behind you sees you)
         try:
             me = self._snow(self._player_img())   # (deep snow: you sink in it, src/dungeon/snow.py)
+            from src.world import scenery as _scenery
+            me = _scenery.grass_hide(self, me)   # (in tall grass: your legs hidden, 12-14)
         finally:
             self.facing = _keep
         lead = self.follower()
         surfing = self._on_surf() or (self.anim > 0 and self._on_surf(self.anim_from))
+        _water = surfing
         from src.world import rides as _rides
-        if surfing and _rides.active(self) in _rides.WATER:   # (12-02: your own ride Pokemon: you on it is your picture)
+        if surfing and _rides.swimming(_rides.active(self)):   # (12-02: your own ride Pokemon: you on it is your picture)
             surfing = False
             lead = None
         if surfing and me is not None:   # (on the water you ride your Pokemon, as the flat map draws it: 11-22, the Johto
@@ -340,7 +363,19 @@ class RouteLive:
             _li = self._icon(lead, TILE, flip=(self.run.player[0] > bx), facing=way)
             from src.states.overworld.dungeon import follower_height
             put(_li, _fx, _fy, tall=follower_height(lead, _li, LIVE_SPRITE))   # (by its real height beside you, 12-06)
+        # whoever walks with you (Lance and Dragonite, Platinum's five, Hugh...): behind your Pokemon, as on the flat map (12-12)
+        for _who, (ax, ay), (bx, by), _ahead in (self._companion_spots() if me is not None and not self._backdrop and not _water else ()):
+            way = (_ahead[0] - bx, _ahead[1] - by)
+            way = (max(-1, min(1, way[0])), 0) if way[0] else (0, max(-1, min(1, way[1])) or 1)
+            _ci = self._companion_img(_who, _third.facing(way, getattr(self, "_dl_yaw", None)) or way)
+            _tall = None
+            if _who == "Dragonite":   # (by its real height, as your lead)
+                import types
+                from src.states.overworld.dungeon import follower_height
+                _tall = follower_height(types.SimpleNamespace(id=149), _ci, LIVE_SPRITE)
+            put(_ci, ax + (bx - ax) * k, ay + (by - ay) * k, tall=_tall)
         put(me, mfx, mfy, hop)
+        __import__("src.world.scenery", fromlist=["live_sprites"]).live_sprites(self, sprites, h, sc, cam)   # (leaves flying up from the grass, 12-14)
         screen.fill((0, 0, 0), view)
         sc.props = [(_boss_prop, (_boss[0] + 0.5, h(*_boss), sc.wz(*_boss) + 0.5), False)] if _boss_prop is not None else []
         sc.props += self._dl_props(sc, h)   # (a state's own models: Hyperspace's rift pieces)
@@ -360,15 +395,28 @@ class RouteLive:
             if str(target).startswith("WARP:") or target == "BOSS":
                 continue
             ways.setdefault(target, []).append((x, y))
+        _px, _py = self.run.player
+        _placed = []
         for target, tiles in ways.items():
             tiles.sort()
-            r = at(*tiles[len(tiles) // 2])
+            spot = tiles[len(tiles) // 2]
+            if max(t[0] for t in tiles) - min(t[0] for t in tiles) > 12 or max(t[1] for t in tiles) - min(t[1] for t in tiles) > 12:
+                # (G5 12-11: a way out scattered over the map - Area Zero's drop and climb spots - is signed at its
+                #  spot nearest you, and not at all from far off: a far sign projects onto the horizon, over the others)
+                spot = min(tiles, key=lambda t: abs(t[0] - _px) + abs(t[1] - _py))
+                if abs(spot[0] - _px) + abs(spot[1] - _py) > 30:
+                    continue
+            r = at(*spot)
             name = (self._floor_name(self.run.index + (1 if target == core.STAIRS else -1))
                     if target in (core.STAIRS, core.STAIRS_UP) else self._area_name(target))
             tag = fonts["caption"].render(theme.pokemon_word(str(name).upper()), True, (255, 255, 255))
             pill = tag.get_rect(center=r.center).inflate(12, 6)
             if view.inflate(120, 120).colliderect(pill):
                 pill.clamp_ip(view.inflate(-8, -8))
+                for _o in sorted(_placed, key=lambda q: -q.y):   # (never over another sign: the next one up)
+                    if pill.colliderect(_o):
+                        pill.bottom = _o.top - 2
+                _placed.append(pill)
                 pygame.draw.rect(screen, (30, 36, 58), pill, border_radius=8)
                 screen.blit(tag, tag.get_rect(center=pill.center))
         from src.world import poke_radar as _radar, dexnav as _dexnav, phenomena as _phen

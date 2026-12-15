@@ -78,7 +78,7 @@ print("2) Route 101: Birch calls for help, the starter comes from his bag")
 r = route("HOENN_ROUTE_101")
 sel = g.current_state
 check(isinstance(sel, StarterSelectionState) and sel.on_route, f"the starter screen opens on the route ({type(sel).__name__})")
-check(any("POOCHYENA" in l for l in said), "Birch is chased by a Poochyena")
+check(any("POOCHYENA" in l.upper() for l in said), "Birch is chased by a Poochyena")
 sel.load_starters()
 sel.selected_idx = 0
 sel.complete_selection()
@@ -111,16 +111,31 @@ check(story.story_flags.get("received_pokedex_hoenn") and story.balls_left == 10
 oldale = city("OLDALE_TOWN")
 check(oldale._check_menu_condition("received_pokedex_hoenn"), "Oldale: the way to Route 102 is open")
 
-print("4) Petalburg: Norman, and Wally catches his Ralts")
+print("4) Petalburg: Norman, and Wally catches his Ralts (walked, as ORAS plays it - G11)")
 p = city("PETALBURG_CITY")
-scene = g.current_state
-check(isinstance(scene, WallyCatchState), f"arriving starts the scene ({type(scene).__name__})")
-for _ in range(3000):
-    if g.current_state is not scene:
+go = g.current_state
+check(isinstance(go, AreaTransitionState) and go.next_area_key == "HOENN_ROUTE_102",
+      f"Dad's welcome sends you off with Wally to Route 102 ({type(go).__name__})")
+_seen = set()
+for _ in range(9000):
+    st = g.current_state
+    _seen.add(type(st).__name__)
+    if isinstance(st, WallyCatchState):
+        st.wait = 999
+    box = getattr(st, "npc_dialogue", None) if getattr(st, "npc_active", False) else getattr(st, "dialogue_box", None)
+    if box is not None and getattr(box, "visible", False):
+        for l in getattr(box, "text_lines", []) or []:
+            if not said or said[-1] != l:
+                said.append(l)
+        if getattr(st, "npc_active", False):
+            st.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
+        else:
+            box.advance()
+    st.update(); st.draw()
+    if story.story_flags.get("helped_wally") and story.current_area_key == "PETALBURG_CITY" and any("Rustboro" in l for l in said):
         break
-    scene.update()
-    scene.draw()
-check(g.current_state is p and story.story_flags.get("helped_wally"), "the scene plays itself and returns to town")
+check("WallyCatchState" in _seen and story.story_flags.get("helped_wally") and story.current_area_key == "PETALBURG_CITY",
+      "on Route 102 Wally catches his Ralts, and you're both back in Petalburg")
 check(any("Rustboro" in l for l in said), "Norman sends you to Rustboro")
 p2 = city("PETALBURG_CITY")
 check(g.current_state is p2, "it doesn't play twice")

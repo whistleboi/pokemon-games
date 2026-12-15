@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
 ASSETS = os.path.join(GAME, "assets")
 PACK = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.expanduser("~"), "Downloads", "Generation 9 Pack v3.3.8", "Graphics")
-FLOETTE_DIR = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ASSETS, "dungeon", "followers")
+FLOETTE_DIR = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ASSETS, "graphics", "dungeon", "followers")
 
 COLOURS = {1: "yellow", 2: "orange", 3: "blue", 4: "white"}   # (the pack's and X's form numbers; 0 is red, the plain form)
 SPECIES = {669: "FLABEBE", 670: "FLOETTE", 671: "FLORGES"}
@@ -42,9 +42,9 @@ def _fit(src, out, size=96):
 
 
 def main():
-    sp_dir = os.path.join(ASSETS, "sprites", "pokemon")
-    fol = os.path.join(ASSETS, "dungeon", "followers")
-    names = json.load(open(os.path.join(ASSETS, "pokemon_names.json"), encoding="utf-8"))
+    sp_dir = os.path.join(ASSETS, "graphics", "sprites", "pokemon")
+    fol = os.path.join(ASSETS, "graphics", "dungeon", "followers")
+    names = json.load(open(os.path.join(ASSETS, "data", "pokemon_names.json"), encoding="utf-8"))
     form_map = {}
     for sp, pack_name in SPECIES.items():
         for n, colour in COLOURS.items():
@@ -54,7 +54,7 @@ def main():
             _fit(os.path.join(PACK, "Pokemon", "Back", f), os.path.join(sp_dir, "back", "%d.png" % fid))
             _fit(os.path.join(PACK, "Pokemon", "Front shiny", f), os.path.join(sp_dir, "shiny", "%d.png" % fid))
             _fit(os.path.join(PACK, "Pokemon", "Back shiny", f), os.path.join(sp_dir, "back", "shiny", "%d.png" % fid))
-            shutil.copyfile(os.path.join(PACK, "Pokemon", "Icons", f), os.path.join(ASSETS, "sprites", "icons", "%d.png" % fid))
+            shutil.copyfile(os.path.join(PACK, "Pokemon", "Icons", f), os.path.join(ASSETS, "graphics", "sprites", "icons", "%d.png" % fid))
             walk = os.path.join(PACK, "Characters", "Followers", f)
             if sp == 670:
                 walk = os.path.join(FLOETTE_DIR, "670_%d.png" % n)

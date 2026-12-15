@@ -28,8 +28,8 @@ def lv(pid, level, moves=None):
 
 
 print("1) one TM list for every region")
-T = json.load(open("assets/tms.json", encoding="utf-8"))
-legacy = json.load(open("assets/tm_legacy.json", encoding="utf-8"))
+T = json.load(open("assets/data/tms.json", encoding="utf-8"))
+legacy = json.load(open("assets/data/tm_legacy.json", encoding="utf-8"))
 check(list(sorted(T)) == [f"TM{i:03d}" for i in range(1, len(T) + 1)] and len(T) >= 229,
       f"TM001-TM{len(T):03d}, nothing else ({len(T)} TMs)")
 check(T["TM116"]["move"] == "STEALTH-ROCK" and T["TM001"]["move"] == "TAKE-DOWN" and T["TM229"]["move"] == "UPPER-HAND",
@@ -43,12 +43,12 @@ check(_za and _za == sorted(T)[-len(_za):] and _zan == sorted(_zan) and T["TM230
       f"Legends: Z-A's own TMs last, in Z-A's order: {_za[0]}-{_za[-1]} ({len(_za)}); TM230 = {T['TM230']['from']}")
 check(T[_za[0]]["move"] == "NIGHT-SLASH" and T[_za[-1]]["move"] == "SHEER-COLD", "...Night Slash (Z-A TM34) to Sheer Cold (TM155)")
 check(set(legacy.values()) <= {d["move"] for d in T.values()}, "every old TM's move is in the list (Sword/Shield's, the story's, Hoenn's)")
-check(not os.path.exists("assets/tms_hoenn.json") and not hasattr(tms, "is_hoenn"), "no region list of its own (Hoenn's is gone)")
+check(not os.path.exists("assets/data/tms_hoenn.json") and not os.path.exists("assets/tms_hoenn.json") and not hasattr(tms, "is_hoenn"), "no region list of its own (Hoenn's is gone)")
 check(tms.is_tm("TM116") and not tms.is_tm("HTM24") and not tms.is_tm("TM24") and tms.label(g, "TM116") == "TM116 Stealth Rock",
       f"keys TM001...: {tms.label(g, 'TM116')}")
 check(all(0 <= d["tier"] <= 8 and not d.get("gift") and not d.get("shop_only") for d in T.values()),
       "every TM on a tier the Marts sell by (none held back)")
-_l = json.load(open("assets/tm_learners.json", encoding="utf-8"))
+_l = json.load(open("assets/data/tm_learners.json", encoding="utf-8"))
 _none = sorted(d["move"] for d in T.values() if not _l.get(d["move"]))
 check(len(_l.get("STEALTH-ROCK", [])) > 100 and 74 in _l["STEALTH-ROCK"], f"Stealth Rock has learners ({len(_l['STEALTH-ROCK'])}, Geodude among them)")
 check(not _none, f"every TM has learners, Z-A's too (Serebii's lists): {_none}")
@@ -56,7 +56,7 @@ check(52 in _l["FAKE-OUT"] and 39 in _l["SING"],
       "...Meowth learns Fake Out, Jigglypuff Sing, by TM")
 _gifts = []
 for f in ("pokemon_area_data", "johto_area_data", "sevii_area_data", "hoenn_area_data"):
-    raw = open(f"assets/{f}.json", encoding="utf-8").read()
+    raw = open(f"assets/data/{f}.json", encoding="utf-8").read()
     _gifts += [k for k in __import__("re").findall(r'"(H?TM\d+)"', raw)]
 check(_gifts and all(k in T for k in _gifts), f"every TM the regions' places name is in the list ({len(_gifts)})")
 check(T["TM179"]["move"] == "SMACK-DOWN" and "TM179" in open("src/world/story_events.py", encoding="utf-8").read(),
@@ -64,15 +64,20 @@ check(T["TM179"]["move"] == "SMACK-DOWN" and "TM179" in open("src/world/story_ev
 
 print("2) the builder makes these files again")
 tmp = tempfile.mkdtemp(dir=S)
-for rel in ("assets/moves.json", "assets/tm_learners.json", "assets/tm_legacy.json", "assets/sprites/items/hm-cut.png"):
+for rel in ("assets/data/moves.json", "assets/data/tm_learners.json", "assets/data/tm_legacy.json", "assets/graphics/sprites/items/hm-cut.png"):
     os.makedirs(os.path.join(tmp, os.path.dirname(rel)), exist_ok=True)
     shutil.copyfile(rel, os.path.join(tmp, rel))
+_csv = os.path.abspath("dev/builders/out/pokeapi_csv")   # (12-09: the PokeAPI tables are a download, kept in the main
+if not os.path.isdir(_csv):                              #  checkout only - a worktree uses that one; Sprites' run failed on it)
+    _common = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], capture_output=True, text=True).stdout.strip()
+    _csv = os.path.join(os.path.dirname(_common), "Kanto Math Game", "dev", "builders", "out", "pokeapi_csv") if _common else _csv
+check(os.path.isdir(_csv), f"the PokeAPI tables are there ({_csv})")
 out = subprocess.run([sys.executable, os.path.abspath("dev/builders/build_tms.py"),
-                      os.path.abspath("dev/builders/out/pokeapi_csv"), os.path.join(tmp, "no_icons")],
+                      _csv, os.path.join(tmp, "no_icons")],
                      cwd=tmp, capture_output=True, text=True)
 check(out.returncode == 0, f"build_tms.py runs ({out.stdout.splitlines()[0] if out.stdout else out.stderr[-300:]})")
-check(json.load(open(os.path.join(tmp, "assets/tms.json"), encoding="utf-8")) == T, "...tms.json rebuilt = the installed one")
-check(json.load(open(os.path.join(tmp, "assets/tm_learners.json"), encoding="utf-8")) == _l, "...tm_learners.json too")
+check(json.load(open(os.path.join(tmp, "assets/data/tms.json"), encoding="utf-8")) == T, "...tms.json rebuilt = the installed one")
+check(json.load(open(os.path.join(tmp, "assets/data/tm_learners.json"), encoding="utf-8")) == _l, "...tm_learners.json too")
 
 print("3) one of each in a Bag; an owned TM unlocks its move")
 story.current_area_key = "PALLET_TOWN"

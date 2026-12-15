@@ -1,5 +1,5 @@
 """The Tile Puzzle (Jordan, 11-01): HeartGold/SoulSilver's Ruins of Alph panels, drawn with Pokemon
-Essentials' pictures (assets/sprites/game_corner/tiles, dev/builders/import_game_corner.py).
+Essentials' pictures (assets/graphics/sprites/game_corner/tiles, dev/builders/import_game_corner.py).
 
 The pieces start in the slots either side of the stone frame; move them onto the board in the middle
 until the picture is whole. Tap a piece, then a free spot (or another piece, to swap them). Keys: the
@@ -26,7 +26,7 @@ _pics = {}
 
 def _pic(game, name):
     if name not in _pics:
-        path = os.path.join(game.assets.assets_dir or "", "sprites", "game_corner", "tiles", name)
+        path = os.path.join(game.assets.assets_dir or "", "graphics", "sprites", "game_corner", "tiles", name)
         try:
             _pics[name] = pygame.image.load(path).convert_alpha()
         except (pygame.error, FileNotFoundError):

@@ -54,7 +54,7 @@ def route(area, came, floor=0):
     return p
 
 
-_MV = _json.load(open("assets/moves.json", encoding="utf-8"))
+_MV = _json.load(open("assets/data/moves.json", encoding="utf-8"))
 story.story_flags = {k: True for k in ("orre_opening_seen", "orre_beat_willie", "orre_rui_joined", "got_snag_machine", "received_starter_orre",
                                         "orre_power_on", "has_pyrite_badge", "orre_beat_nore", "orre_plusle_taken", "orre_beat_doken")}
 F = story.story_flags
@@ -70,7 +70,7 @@ _known = _MV
 print("1) The disc's trainers in our data")
 bad = sorted({mv for b in TR.values() for ms in b.get("team_moves", []) for mv in ms if mv not in _known})
 check(not bad, f"every move one the game knows ({bad})")
-pc = [t["name"] for t in g.loader.area_data["STORY_PROGRESSION"]["PYRITE_CAVE"]["trainer_pool"]]
+pc = [t["name"] for t in g.loader.area_data["STORY_PROGRESSION"]["PYRITE_CAVE"]["trainer_pool"] if not t.get("when_flags")]   # (P1: the after-Dakim twins stand on the same spots)
 check(len(pc) == 13 and "Rider Sosh" in pc and "Hunter Zalo" in pc and "Cipher Peon Sema" in pc, f"Pyrite Cave's 13 ({pc})")
 rc = [t["name"] for t in g.loader.area_data["STORY_PROGRESSION"]["RELIC_CAVE"]["trainer_pool"]]
 check(rc[:3] == ["Cipher Peon Doven", "Cipher Peon Silton", "Cipher Peon Kass"], f"the Relic Cave's three peons ({rc})")   # (then XD's four on the climb, R3b 11-29)
@@ -157,7 +157,11 @@ for it, inv, n in (("Silk Scarf", "SILK_SCARF", 1), ("Ultra Balls", "ULTRA_BALL"
 t = town("AGATE_VILLAGE", "RELIC_CAVE")
 check(t._check_menu_condition(pur), "the Relic Stone purifies now")
 meet(t, "Beluh")
-check(F.get("orre_beluh_tablet"), "Beluh: the Relic Stone, and the e-mail about Mt. Battle")
+_srch = F.get("orre_beluh_search") and not F.get("orre_beluh_tablet")
+meet(town("AGATE_VILLAGE", "RELIC_CAVE"), "Senilor")   # (G5, 12-13: Colosseum's Small Tablet - Senilor's Celebi tale first)
+meet(town("AGATE_VILLAGE", "RELIC_CAVE"), "Beluh")
+check(_srch and F.get("orre_senilor_celebi") and F.get("orre_beluh_tablet") and story.inventory.get("SMALL_TABLET") == 1,
+      "Beluh looks for the Small Tablet, Senilor tells of Celebi, then she gives it: the Relic Stone, the Mt. Battle e-mail")
 mtb = next(o for o in ac["travel_options"] if o["target_area"] == "MT_BATTLE")["condition"]
 check(t._check_menu_condition(mtb), "Mt. Battle opens")
 for who, flag in (("Fun Old Man Skof", "orre_agate_skof"), ("Cooltrainer Dury", "orre_agate_dury")):

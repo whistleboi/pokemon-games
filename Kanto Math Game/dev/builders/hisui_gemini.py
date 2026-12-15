@@ -23,7 +23,7 @@ from src.core.sprite_paths import char_at   # noqa: E402  (a sheet wherever it i
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
-CH = os.path.join(GAME, "assets", "dungeon", "characters")
+CH = os.path.join(GAME, "assets", "graphics", "dungeon", "characters")
 SIZE = (128, 192)
 
 SHEETS = {"arezu": "gemini_batch1_1.png", "choy": "gemini_batch1_2.png", "mai": "gemini_batch1_3.png",

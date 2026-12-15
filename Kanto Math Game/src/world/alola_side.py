@@ -117,12 +117,16 @@ def _wild_flag(state, ev, lines, show):
     w = ev["wild_flag"]
     mon = Pokemon(game.loader.fetch_specific(int(w["id"])), game.assets, size_mult=3.125)
     mon.level = int(w.get("level", 29))
-    if w.get("nature") and hasattr(mon, "nature"):
-        mon.nature = w["nature"]
+    if w.get("nature"):
+        from src.pokemon import natures
+        natures.set_nature(mon, w["nature"])
     mon.current_hp = mon.get_max_hp()
 
+    class OneOnOne(WildBattleState):   # (a story Pokemon, one on one: never the S.O.S. field - S10's hook is for
+        pass                           #  WildBattleState itself; its flag is the plain battle's win / catch, gap G9)
+
     def go():
-        battle = WildBattleState(game, mon, game.story_manager.current_area_key)
+        battle = OneOnOne(game, mon, game.story_manager.current_area_key)
         battle.victory_flag = w["flag"]   # (set once it's beaten or caught: battle.py's boss win / catch)
         if hasattr(state, "_play_data"):
             battle.play_state_data = state._play_data()
@@ -326,3 +330,22 @@ def _zygarde_split(state, ev, lines, show):
 
 
 B19["zygarde_split"] = _zygarde_split
+
+
+# Hau'oli's traveller, for a Greninja he gave before 12-12 (its set Ability wasn't in the game's data, so it came with
+# Torrent or Protean). bond {"flag"}: the first Greninja in your party without it gets Battle Bond, once.
+def _bond(state, ev, lines, show):
+    from src.pokemon import abilities as ablib
+    story = state.game.story_manager
+    mon = next((p for p in story.player_team if p is not None and not getattr(p, "is_egg", False)
+                and int(getattr(p, "id", 0) or 0) == 658 and ablib.ability(state.game, p) != "BATTLEBOND"), None)
+    if mon is None:
+        return show(["Traveller: Look after Greninja for me! Bring it by some time - I never showed you what your bond can do."])
+    mon.ability_slot = ablib.SPECIAL_SLOT
+    story.story_flags[ev["bond"]["flag"]] = True
+    return show(["Traveller: There's my old partner! Look how it watches you... Its bond with you has woken up.",
+                 f"{mon.display_name}'s Ability became Battle Bond!",
+                 "Traveller: Knock out a foe with it, and you'll see!"])
+
+
+B19["bond"] = _bond

@@ -17,7 +17,7 @@ def check(c, m):
 
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 flags = story.story_flags
 from src.world import hisui_rides, itemfinder
 from src.states.overworld import dungeon as _dg

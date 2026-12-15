@@ -104,18 +104,18 @@ def base(area, boss, team, star_lv, tera, flag1, flag, tm, label, lp_flag, lp):
         win(cur)
     no_evolve()
     check(flags.get(flag) and story.inventory.get(tm), f"{label} beaten: {tm} {said[-2:]}")
-    _m = story.money
+    _m = flags.get("league_points", 0)
     t = town(area, beside(g.current_state, at)); settle(60)
-    check(talk(t, boss) and flags.get(lp_flag) and story.money == _m + lp, f"{label}: Cassiopeia's {lp} LP ({story.money - _m}) {said[-1:]}")
+    check(talk(t, boss) and flags.get(lp_flag) and flags.get("league_points", 0) == _m + lp, f"{label}: Cassiopeia's {lp} LP ({flags.get('league_points', 0) - _m}) {said[-1:]}")
 
 
 print("45) the Ruchbah base: the Fairy crew's Star Barrage, Ortega and the Starmobile")
-base("PALDEA_RUCHBAH_BASE", "Ortega", [(184, 50), (40, 50), (927, 51)], 50, "FAIRY", "pd_ortega_1", "pd_ortega", "TM079", "Ruchbah", "pd_ruchbah_lp", 8000)
+base("PALDEA_RUCHBAH_BASE", "Ortega", [(184, 50), (40, 50), (927, 51)], 50, "FAIRY", "pd_ortega_1", "pd_ortega", "TM079", "Ruchbah", "pd_ruchbah_lp", 10000)
 check(flags.get("pd_ruchbah_barrage"), "the Ruchbah barrage's flag")
 shot("p36_ortega")
 lap("the Ruchbah base")
 print("46) the Caph base: the Fighting crew's Star Barrage, Eri and the Starmobile")
-base("PALDEA_CAPH_BASE", "Eri", [(454, 55), (766, 55), (448, 55), (979, 56)], 56, "FIGHTING", "pd_eri_1", "pd_eri", "TM167", "Caph", "pd_caph_lp", 9000)
+base("PALDEA_CAPH_BASE", "Eri", [(454, 55), (766, 55), (448, 55), (979, 56)], 56, "FIGHTING", "pd_eri_1", "pd_eri", "TM167", "Caph", "pd_caph_lp", 20000)
 check(flags.get("pd_caph_barrage"), "the Caph barrage's flag")
 shot("p37_eri")
 lap("the Caph base")

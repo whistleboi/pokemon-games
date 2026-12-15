@@ -50,7 +50,7 @@ TABLE_REACH = 1.9          # (how near you drop your Berries on the tables)
 BALLOON_COUNT = 30          # (balloons out at once at most)
 BALLOON_GAP = 3.0           # (seconds: a new row floats in)
 ROW = (3, 6)                # (a row of balloons, one colour, a Berry in each: as the game strings them across the field)
-BALLOON_ART = (1, 0, 2, 3)   # (BALLOONS' red, green, blue, gray -> Scarlet's own balloon pictures, assets/ogre_oustin/
+BALLOON_ART = (1, 0, 2, 3)   # (BALLOONS' red, green, blue, gray -> Scarlet's own balloon pictures, assets/graphics/ogre_oustin/
 #   balloon_<n>.png: its ogre balloon model ob1010 drawn with each mask's texture by dev/builders/build_ogre_balloons.py -
 #   0 Teal (green), 1 Hearthflame (red), 2 Wellspring (blue), 3 Cornerstone (gray). Jordan 12-09: "use the actual
 #   ogerpon balloon assets")
@@ -58,7 +58,7 @@ TURN = 150.0                # (degrees a second: turning, behind-you view)
 SEA = set("o[]{}:")
 
 
-FIELDS_DIR = "ogre_oustin"   # (assets/ogre_oustin: the six fields baked from Scarlet's scenes - fields.json, <slug>.jpg)
+FIELDS_DIR = "graphics/ogre_oustin"   # (assets/graphics/ogre_oustin: the six fields baked from Scarlet's scenes - fields.json, <slug>.jpg)
 _BAKED = {}
 
 
@@ -67,7 +67,7 @@ def slug(name):
 
 
 def baked_fields(game):
-    """{field name: {"origin": [x0, y0]}} from assets/ogre_oustin/fields.json ({} if none)."""
+    """{field name: {"origin": [x0, y0]}} from assets/graphics/ogre_oustin/fields.json ({} if none)."""
     import json
     import os
     root = getattr(getattr(game, "assets", None), "assets_dir", None) or "assets"

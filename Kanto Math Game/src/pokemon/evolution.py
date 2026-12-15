@@ -1,6 +1,6 @@
 # [REF-0080: Evolution rules]
 """
-When a Pokemon evolves, from assets/pokemon_levels.json ("pairs", keyed "fromId>toId").
+When a Pokemon evolves, from assets/data/pokemon_levels.json ("pairs", keyed "fromId>toId").
 Rules come from the real games, with stand-ins where the real trigger can't happen here:
 
     level          reaches this level (Charmander -> Charmeleon at 16)
@@ -13,7 +13,7 @@ Rules come from the real games, with stand-ins where the real trigger can't happ
     beauty         Feebas: Beauty from Pokeblocks (contests)
     counter        battle feats: crits (they add up over battles), damage taken in a battle or in total,
                    attacks used, battles won, Bisharp defeated, catches made together
-    money          you have at least this much money (Gimmighoul's coins)
+    material       you have this many of a Paldea material, spent as it evolves (999 Gimmighoul Coins: src/world/paldea_lp.py)
     shed           Nincada: Shedinja also appears if there's room in the party
 
 Rules with an item only happen from the Bag; everything else is checked after battles,
@@ -31,8 +31,9 @@ def _data(game):
 
 
 def is_night(now=None):
-    hour = (now or __import__("src.world.game_clock", fromlist=["now"]).now()).hour   # (the game's clock)
-    return hour < 6 or hour >= 20
+    """The games' night, 8 PM-6 AM, by the game's clock (src/world/game_clock.py)."""
+    from src.world import game_clock
+    return game_clock.is_night(now)
 
 
 def base_id(poke):
@@ -203,11 +204,16 @@ def evolution_options(game, poke):
     """[(entry_name, target_id, rule)] for everything this Pokemon can evolve into."""
     if getattr(poke, "special", None) == "rowdy_pikachu":
         return []   # (Yellow's partner Pikachu refuses to evolve, stones included: src/pokemon/rowdy.py)
+    if int(getattr(poke, "id", 0) or 0) == 2060:
+        return []   # (the Spiky-eared Pichu never evolves, as HGSS: src/world/spiky_pichu.py)
+    if base_id(poke) == 25 and str(getattr(poke, "form", "")) in ("rock_star", "belle", "pop_star", "phd", "libre", "cosplay"):
+        return []   # (Cosplay Pikachu never evolves, as Omega Ruby / Alpha Sapphire: src/world/spectacular.py - Hoenn G9, 12-14)
     if base_id(poke) == ROCKRUFF or int(getattr(poke, "id", 0) or 0) == 7006:
         return _rockruff_options(game, poke)
     evo_map = game.loader.evolution_map
     key = poke.name.upper()
-    if poke.form and poke.form != "normal":
+    from src.pokemon import variants
+    if poke.form and poke.form != "normal" and int(poke.id) not in variants.ALL:   # (a born form evolves as its species: East Shellos, F6)
         key += f"_{poke.form.upper()}"
     entries = list(evo_map.get(key) or evo_map.get(key.title()) or [])
     src = base_id(poke)
@@ -276,8 +282,10 @@ def regional_step_allowed(game, poke, entry):
     own = str(getattr(poke, "form", "normal") or "normal").lower()
     into = entry.rsplit("_", 1)[1].lower() if "_" in entry else "normal"
     home = regional_forms.FORM_HOME.get(own)
-    if home:
-        return here == home or story.is_region_champion(here) or story.is_region_champion(home)
+    if home:   # (12-10: and in a region whose own game has other regions' forms in the wild - Paldea's Kitakami and
+        #  Terarium, regional_forms.FORMS_IN_THE_WILD - where they evolve as in Scarlet: White-Striped Basculin -> Basculegion)
+        return (here == home or here in regional_forms.FORMS_IN_THE_WILD or story.is_region_champion(here)
+                or story.is_region_champion(home))
     target_home = regional_forms.FORM_HOME.get(into)
     return not target_home or here == target_home
 
@@ -327,9 +335,11 @@ def rule_met(game, poke, rule, party=None, area_key=None):
     for counter, need in (rule.get("counter") or {}).items():
         if poke.counters.get(counter, 0) < need:
             return False
-    if rule.get("money") and story.money < rule["money"]:
-        return False
-    if not any(k in rule for k in ("level", "friendship", "move", "move_type", "counter", "money", "beauty",
+    if rule.get("material"):
+        from src.world.paldea_lp import materials
+        if materials(story).get(rule["material"][0], 0) < rule["material"][1]:
+            return False
+    if not any(k in rule for k in ("level", "friendship", "move", "move_type", "counter", "material", "beauty",
                                    "party_species", "party_type", "weather")):
         return False
     return True
@@ -374,8 +384,8 @@ def condition_hint(rule):
                 "damage_total": f"take {need} damage in total",
                 "attacks": f"attack {need} times", "wins": f"win {need} battles",
                 "bisharp": f"defeat {need} Bisharp", "catches": f"catch {need} Pokemon with it in your party"}[name]
-    elif rule.get("money"):
-        text = f"have ${rule['money']:,}"
+    elif rule.get("material"):
+        text = f"level up with {rule['material'][1]} {rule['material'][0]}s"
     elif rule.get("beauty"):
         text = "raise its Beauty with Pokeblocks"
     elif rule.get("level"):

@@ -75,6 +75,12 @@ class HallOfFameState(GameState):
                 _then = then
                 self.then = lambda said, t=_then: t(["Every Pokemon on your team received the Alola Champion Ribbon!"]
                                                     + list(said or []))
+        if self.region == "PALDEA":   # (12-12, Scarlet / Violet: each Pokemon that beat Geeta with you; an entry in the crater has them already)
+            from src.world import alola_ribbons
+            if alola_ribbons.give(self.team, "PALDEA_CHAMPION"):
+                _then = then
+                self.then = lambda said, t=_then: t(["Every Pokemon on your team received the Paldea Champion Ribbon!"]
+                                                    + list(said or []))
         record(game, self.region, self.team)
         self.t0 = pygame.time.get_ticks()
         self.skip = 0          # (time skipped ahead by taps)
@@ -181,7 +187,7 @@ class HallOfFameState(GameState):
     def _mom_img(self, h):
         if self._mom is None:
             img = None
-            p = os.path.join(self.game.assets.assets_dir, "sprites", "png", "mom.png")
+            p = os.path.join(self.game.assets.assets_dir, "graphics", "sprites", "png", "mom.png")
             try:
                 img = pygame.image.load(p).convert_alpha() if os.path.isfile(p) else None
             except Exception:
@@ -255,7 +261,7 @@ class HallOfFameState(GameState):
                 self._big[key] = pygame.transform.scale(part, (max(1, int(part.get_width() * k)), int(h)))
         return self._big[key]
 
-    HALL_PICTURES = {"ORRE": os.path.join("assets", "tiles", "orre_ground", "161.png")}   # (the region's own hall, where it has one)
+    HALL_PICTURES = {"ORRE": os.path.join("assets", "graphics", "tiles", "orre_ground", "161.png")}   # (the region's own hall, where it has one)
 
     def _hall_picture(self, w, h):
         if getattr(self, "_hall", None) is None:

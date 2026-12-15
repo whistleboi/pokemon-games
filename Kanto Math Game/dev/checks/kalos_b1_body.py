@@ -30,7 +30,7 @@ flags = story.story_flags
 story.starting_region = "KALOS"; story.badges["KALOS"] = []
 flags.update({"xy_woke": True, "xy_mom_morning": True, "xy_met_neighbors": True, "received_starter_kalos": True,
               "xy_pokedex_given": True, "xy_aquacorde_done": True, "xy_route2_lesson": True, "kalos_version": "X"})
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 AREAS = g.loader.area_data["STORY_PROGRESSION"]
 B1 = ["SANTALUNE_FOREST", "KALOS_ROUTE_3", "SANTALUNE_CITY", "KALOS_ROUTE_4", "KALOS_ROUTE_22"]
 

@@ -23,24 +23,30 @@ CANON = {
               "BLACKTHORN_CITY": "DRAGON-PULSE"},
     "sinnoh": {"OREBURGH_CITY": "STEALTH-ROCK", "ETERNA_CITY": "GRASS-KNOT", "HEARTHOME_CITY": "SHADOW-CLAW", "VEILSTONE_CITY": "DRAIN-PUNCH",
                "PASTORIA_CITY": "BRINE", "CANALAVE_CITY": "FLASH-CANNON", "SNOWPOINT_CITY": "AVALANCHE", "SUNYSHORE_CITY": "CHARGE-BEAM"},
-    "unova": {"ASPERTIA_CITY": "WORK-UP", "VIRBANK_CITY": "VENOSHOCK", "STRIATON_CITY": "WORK-UP", "NACRENE_CITY": "RETALIATE",
+    "unova": {"ASPERTIA_CITY": "WORK-UP", "VIRBANK_CITY": "VENOSHOCK",
               "CASTELIA_CITY": "STRUGGLE-BUG", "NIMBASA_CITY": "VOLT-SWITCH", "DRIFTVEIL_CITY": "BULLDOZE", "MISTRALTON_CITY": "ACROBATICS",
-              "ICIRRUS_CITY": "FROST-BREATH", "OPELUCID_CITY": "DRAGON-TAIL"},
+              "OPELUCID_CITY": "DRAGON-TAIL",
+              "HUMILAU_CITY": "SCALD"},   # (12-09: Black 2's eight - BW's keepsake Striaton / Nacrene / Icirrus Gyms retired, 530d17869)
     "kalos": {"SANTALUNE_CITY": "INFESTATION", "CYLLAGE_CITY": "ROCK-TOMB", "SHALOUR_CITY": "POWER-UP-PUNCH", "COUMARINE_CITY": "GRASS-KNOT",
               "LUMIOSE_CENTRICO": "THUNDERBOLT", "LAVERRE_CITY": "DAZZLING-GLEAM", "ANISTAR_CITY": "CALM-MIND", "SNOWBELLE_CITY": "ICE-BEAM"},
-    "galar": {"TURFFIELD": "MAGICAL-LEAF", "HULBURY": "WHIRLPOOL", "MOTOSTOKE": "WILL-O-WISP", "STOW_ON_SIDE": "REVENGE",
-              "BALLONLEA": "DRAINING-KISS", "CIRCHESTER": "ROCK-TOMB", "SPIKEMUTH": "SNARL", "HAMMERLOCKE": "BREAKING-SWIPE"},
-    "paldea": {"CORTONDO": "POUNCE", "ARTAZON": "TRAILBLAZE", "LEVINCIA": "VOLT-SWITCH", "CASCARRAFA": "CHILLING-WATER",
-               "MEDALI": "FACADE", "MONTENEVERA": "SHADOW-BALL", "ALFORNADA": "PSYCHIC", "GLASEADO": "ICE-SPINNER"},
+    "galar": {"TURFFIELD": "MAGICAL-LEAF", "HULBURY": "WHIRLPOOL", "MOTOSTOKE": "WILL-O-WISP", "STOW_ON_SIDE": "HEX",
+              "BALLONLEA": "DRAINING-KISS", "CIRCHESTER": "ICY-WIND", "SPIKEMUTH": "SNARL", "HAMMERLOCKE": "BREAKING-SWIPE"},   # (Shield's Leaders: Allister Hex, Melony Icy Wind - 12-09)
+    # (Paldea is walked: its Leaders are story events, paldea_<leader>; the menu-era town keys went 12-10)
+    "paldea": {"paldea_katy": "POUNCE", "paldea_brassius": "TRAILBLAZE", "paldea_iono": "VOLT-SWITCH", "paldea_kofu": "CHILLING-WATER",
+               "paldea_larry": "FACADE", "paldea_ryme": "SHADOW-BALL", "paldea_tulip": "PSYCHIC", "paldea_grusha": "ICE-SPINNER"},
 }
 
 print("1) every Leader's own TM is in their rewards")
 for reg, d in CANON.items():
-    A = json.load(open(f"assets/{reg}_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+    A = json.load(open(f"assets/data/{reg}_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
     wrong = []
     for area, move in d.items():
-        gy = A[area]["gym"]
-        L = gy.get("leader") if isinstance(gy.get("leader"), dict) else gy
+        if area.startswith("paldea_"):
+            from src.world.story_events import EVENTS as _EV
+            L = _EV[area]["battle"]
+        else:
+            gy = A[area]["gym"]
+            L = gy.get("leader") if isinstance(gy.get("leader"), dict) else gy
         if not any(tms.move_of(g, k) == move for k in L.get("rewards", {}) if tms.is_tm(k)):
             wrong.append((area, move))
     check(not wrong, f"{reg}: {len(d)} Leaders, each with their TM {wrong[:4]}")

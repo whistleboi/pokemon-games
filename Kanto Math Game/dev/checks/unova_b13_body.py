@@ -23,8 +23,8 @@ story.badges["UNOVA"] = ["BASIC", "TOXIC", "INSECT", "BOLT", "QUAKE", "JET", "LE
 for k in ("beat_unova_champion", "b2_hall_of_fame", "move_offer_unova", "visited_ASPERTIA_CITY", "visited_CASTELIA_CITY"):
     flags[k] = True
 said = []
-tmaps = json.load(open("assets/town_maps.json", encoding="utf-8"))
-prog = json.load(open("assets/unova_area_data.json", encoding="utf-8"))
+tmaps = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+prog = json.load(open("assets/data/unova_area_data.json", encoding="utf-8"))
 SP = prog["STORY_PROGRESSION"]
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 
@@ -203,12 +203,12 @@ from src.world import wild_tables as _wt
 from src.pokemon import breeding as _br
 check(prog["FORM_MAP"].get("5010", {}).get("id") == 550 and prog["FORM_MAP"]["5010"]["form"] == "blue_striped",
       "Unova's FORM_MAP 5010: Basculin's Blue-Striped Form")
-_sd = json.load(open("assets/species_data.json", encoding="utf-8"))["5010"]
+_sd = json.load(open("assets/data/species_data.json", encoding="utf-8"))["5010"]
 check(_sd["abilities"][0] == "ROCKHEAD" and _sd["form_of"] == 550, "its ability: Rock Head where the Red-Striped has Reckless")
 import os as _os
-_files = ["assets/sprites/pokemon/5010.png", "assets/sprites/pokemon/back/5010.png", "assets/sprites/pokemon/shiny/5010.png",
-          "assets/sprites/pokemon/back/shiny/5010.png", "assets/dungeon/followers/5010.png", "assets/dungeon/followers/shiny/5010.png",
-          "assets/sprites/icons/5010.png"]
+_files = ["assets/graphics/sprites/pokemon/5010.png", "assets/graphics/sprites/pokemon/back/5010.png", "assets/graphics/sprites/pokemon/shiny/5010.png",
+          "assets/graphics/sprites/pokemon/back/shiny/5010.png", "assets/graphics/dungeon/followers/5010.png", "assets/graphics/dungeon/followers/shiny/5010.png",
+          "assets/graphics/sprites/icons/5010.png"]
 check(all(_os.path.isfile(f) for f in _files), "its battle, follower and icon pictures (dev/builders/basculin_blue.py)")
 _area = {"wild_tables": {"ALL": {"surf": [[550, 1, 100, 20, 20]], "fish": [[550, 0, 100, 20, 20]]}}}
 check(_wt.pick(_area, "surf", _rnd.Random(1))[0] == 5010 and _wt.pick(_area, "fish", _rnd.Random(1))[0] == 550,
@@ -222,13 +222,13 @@ check(_br.egg_species(g, _bb) == 5010, "its Egg hatches a Blue-Striped Basculin"
 from src.pokemon import abilities as _ab
 check(_bb.types == ["WATER"] and _bb.base_stats.get("ATTACK") == 92, f"a Water type with Basculin's stats ({_bb.types}, {_bb.base_stats.get('ATTACK')})")
 check(_ab.key_for(g, _bb.id, 0) == "ROCKHEAD", f"its first ability is Rock Head ({_ab.key_for(g, _bb.id, 0)})")
-_red = open("assets/sprites/pokemon/550.png", "rb").read()
-check(_raw["img"] and _raw["img"] != _red and _raw["back_img"] == open("assets/sprites/pokemon/back/5010.png", "rb").read(),
+_red = open("assets/graphics/sprites/pokemon/550.png", "rb").read()
+check(_raw["img"] and _raw["img"] != _red and _raw["back_img"] == open("assets/graphics/sprites/pokemon/back/5010.png", "rb").read(),
       "drawn in its blue stripes (its own front and back)")
 
 print("12) roadmap: a battle played turn by turn (the suites end battles as won): Route 4's Policeman Neagle, Black 2's own moves")
 from src.states.battle import TrainerBattleState as _TBS
-BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "GymBattleState", "BattleState")
+BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "TripleBattleState", "RotationBattleState", "GymBattleState", "BattleState")
 
 
 def _click(pos):
@@ -267,6 +267,7 @@ _ace.current_hp = _ace.get_max_hp()
 story.player_team = [_ace]
 _money = story.money
 st = walked("UNOVA_ROUTE_4", (43, 21))
+_rnd.seed(__import__("os").environ.get("B13_SEED", "neagle"))   # (12-13: a fixed draw - a crit used to end Neagle in one turn now and then)
 st.trigger_trainer_battle(specific_index=5)
 cur = until(("TrainerIntroState",) + BATTLES, 300)
 b = getattr(cur, "next_state", None) or cur
@@ -308,7 +309,7 @@ check(_am is not None and _am.level == 40 and getattr(_am, "held_item", None) ==
       and str(getattr(_am, "nickname", "")) == "Ambidexter" and _am.ivs.get("SPEED") == 31,
       f"Accumula: an Excadrill (Lv 33) for Ambidexter the Ambipom - Lv 40, a Sitrus Berry, perfect Speed, as Black 2 "
       f"({_am and (_am.level, getattr(_am, 'held_item', None), getattr(_am, 'nickname', None), _am.ivs.get('SPEED'))})")
-_tmb = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tmb = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _nac = json.dumps(_tmb["PAST_NACRENE_CITY"]["rooms"]["house_se"])
 check('"Lillil"' in _nac and '"Fluffee"' in _nac and '"w1_nacrene_trade"' in _nac,
       "two years ago: Nacrene's Cottonee / Petilil trade (White's zone 23 person 1) by your version")
@@ -392,8 +393,9 @@ _uts("cc_1f.png")
 _el = tmaps["ENTRALINK"]
 _aide = [c for c in opts(tmaps["NUVEMA_TOWN"]["rooms"]["lab"]) if (c.get("event") or {}).get("travel") == "ENTRALINK"]
 check(_aide and any((c.get("event") or {}).get("travel") == "NUVEMA_TOWN" for c in opts(_el)), "Nuvema's lab aide links the C-Gear to the Entralink; its guide sends you back")
-check(SP["ENTRALINK"]["area_type"] == "dungeon" and not SP["ENTRALINK"].get("explore_options") and len(opts(_el)) == 6,
-      "the Entralink walked, its six people with Black 2's lines, no menu")
+check(SP["ENTRALINK"]["area_type"] == "dungeon" and not SP["ENTRALINK"].get("explore_options") and len(opts(_el)) == 7,
+      "the Entralink walked, its six people with Black 2's lines and the visiting adventurer (12-13), no menu")
+flags["b2_cgear_given"] = True   # (the aide's C-Gear first: the Funfest batch, 12-13)
 _st = town("NUVEMA_TOWN", (2, 9), "lab", face=(0, -1))
 talk(_st, _aide[0]["text"]); _st = until(("DungeonState",), 300)
 check(story.current_area_key == "ENTRALINK" and tuple(_st.run.player) == (32, 42), f"the C-Gear takes you there ({story.current_area_key}, {tuple(getattr(getattr(_st, 'run', None), 'player', ()) or ())})")
@@ -485,7 +487,7 @@ finally:
     flags["unova_version"] = "BLACK_2"
 
 print("19) the cleanup card (clean-unova-encyclopedia-parts-12-21, 12-01): flags, legends, menu leftovers, the past")
-_raw = open("assets/unova_area_data.json", encoding="utf-8").read()
+_raw = open("assets/data/unova_area_data.json", encoding="utf-8").read()
 _MS = {m["id"]: m for m in prog["JOURNAL_MISSIONS"]}
 check('"beat_alder"' not in _raw and "bw_keepsake" not in _raw, "no beat_alder (BW's menu Alder) and no BW keepsake Gyms left")
 check(not ({"unova_s1", "unova_s12", "unova_s13", "unova_s14", "unova_s16"} & set(_MS)),
@@ -524,7 +526,7 @@ check(all(SP[k].get("phenomena") == "dust" for k in _caves), f"every cave's rust
 check(sum(r.count('"') for r in tmaps["UNOVA_ROUTE_7"]["art"]) > 400 and sum(r.count('"') for r in tmaps["PAST_UNOVA_ROUTE_7"]["art"]) > 400,
       "Route 7's tall grass is on its map, today and two years ago (Black 2's behaviours 0x08 / 0x09)")
 check(SP["TWIST_MOUNTAIN_MIDDLE"].get("wild_tables") and SP["PAST_TWIST_MOUNTAIN_MIDDLE"].get("wild_tables"), "Twist Mountain's middle floor has wild Pokemon")
-_lv = json.load(open("assets/area_levels.json", encoding="utf-8"))
+_lv = json.load(open("assets/data/area_levels.json", encoding="utf-8"))
 check(_lv["SEASIDE_CAVE_B1F"] >= 35 and _lv["MARINE_TUBE"] >= 35 and _lv["TWIST_MOUNTAIN_MIDDLE"] >= 50, "area levels fit their places")
 _ju = next(c for c in opts(tmaps["NUVEMA_TOWN"]["rooms"]["lab"]) if c.get("text") == "Professor Juniper")
 check("flag" not in _ju["event"]["then"] and "unova_past" in _ju["event"]["then"].get("also_flags", []),
@@ -556,6 +558,378 @@ for _ in range(4):   # (south along the planks, over the river, to the island)
     _st._step_tile(0, 1); _path.append(tuple(_st.player))
 _uts("past_r13_bridge.png")
 check(_path[-1] == (46, 68), f"...walked across it: south over the river to the island ({_path})")
+
+print("N's Pokemon (12-13, Jordan): in the wild where N let them go, once he's said good-bye two years ago")
+import random as _rnd
+from src.world import ns_pokemon as _ns
+check(len(_ns.data()) == 14 and {e["area"] for e in _ns.data()} == set(_ns.GROUPS.values()),
+      f"fourteen of N's Pokemon in five places (Zorua is Rood's gift) ({len(_ns.data())})")
+check(all(SP[a].get("wild_world") == "ns_pokemon" for a in _ns.GROUPS), "each of their places asks for them")
+for e in _ns.data():
+    story.story_flags.pop(_ns.caught_flag(e), None)
+story.story_flags.pop(_ns.UNLOCK, None)
+check(_ns.waiting(story, "PINWHEEL_FOREST") == [], "none before N's good-bye")
+story.story_flags[_ns.UNLOCK] = True
+check(sorted(e["id"] for e in _ns.waiting(story, "PINWHEEL_FOREST_OUTSIDE")) == [519, 532, 535], "after it: Pidove, Timburr, Tympole in Pinwheel Forest")
+_old = _ns.CHANCE; _ns.CHANCE = 1.0
+_seen = {}
+for _i in range(40):
+    _p = _ns.wild(g, "DESERT_RESORT", _rnd.Random(_i))
+    if _p is not None:
+        _seen[_p.id] = _p
+_ns.CHANCE = _old
+check(sorted(_seen) == [551, 554, 555, 559, 561], f"Desert Resort's five turn up in the wild ({sorted(_seen)})")
+_d = _seen.get(555)
+check(_d is not None and _d.level == 35 and _d.moves == ["THRASH", "BELLY-DRUM", "FLARE-BLITZ", "HAMMER-ARM"] and not _d.is_shiny
+      and set(_d.ivs.values()) == {30} and _d.mint == "CALM" and _d.traded and _d.friendship == 255 and _d.gender == "M",
+      "N's Darmanitan as he left it: Lv 35, its moves, Calm, IVs 30, never shiny, N's (traded), full friendship")
+from src.pokemon import abilities as _ab
+check(_d is not None and _ab.key_for(g, 555, _d.ability_slot) == "ZENMODE", "...with Zen Mode")
+_rec = story._pokemon_record(_d)
+_back = story._load_pokemon(_rec, g.loader)
+check(_back.special == "ns_pokemon" and _back.traded and _back.mint == "CALM" and _back.moves == _d.moves, "kept as N's through a save")
+# caught: gone for good; the battle sets its flag only on the catch
+story.story_flags[_d.catch_flag] = True
+check(555 not in [e["id"] for e in _ns.waiting(story, "DESERT_RESORT")] and len(_ns.waiting(story, "DESERT_RESORT")) == 4,
+      "caught, it's gone; the other four still wander")
+story.current_area_key = "DESERT_RESORT"; g.walk_town_pos = g.walk_town_room = None
+g.arrive_floor = ("DESERT_RESORT", 0, [0, 0]); g.change_state(PlayState(g)); settle(30)
+_ds = g.current_state
+_ns.CHANCE = 1.0
+_m = _ds._make_wild(_rnd.Random(3))
+_ns.CHANCE = _old
+check(getattr(_m, "special", None) == "ns_pokemon", f"walking Desert Resort, the map makes them ({getattr(_m, 'name', _m)})")
+class _Mv:
+    x, y, payload = 0, 0, _m
+_ds._battle_wild(_Mv())
+_b = g.current_state
+check(getattr(_b, "catch_flag", None) == _m.catch_flag, "its battle sets its flag only if it's caught")
+
+print("Challenge Mode and Easy Mode (Black 2 / White 2's Key System, 12-13): Options > Unova trainers")
+from src.world import key_mode as _km
+from src.core import settings as _set
+from src.states.battle import TrainerBattleState as _TBS
+from src.states.systems.options import OptionsState as _Opt
+from src.pokemon.data import Pokemon as _Pk
+_o = _Opt(g, g.current_state, lambda *a: None); _o.tab = _o.tabs.index("GAMEPLAY")
+check(any(r[0] == "Unova trainers" and [k for k, _l in r[1]] == ["NORMAL", "CHALLENGE", "EASY"] for r in _o.rows()), "the option: Normal / Challenge / Easy")
+def _roxie(area="VIRBANK_CITY", cls="GYM_LEADER", name="Roxie"):
+    story.current_area_key = area
+    team = [_pk(i, l) for i, l in ((109, 16), (544, 18))]
+    b = _TBS(g, team, trainer_class=cls, trainer_name=name, area_name=area)
+    b.start()
+    return b
+def _pk(i, l):
+    p = _Pk(g.loader.fetch_specific(i), g.assets, size_mult=3.125); p.level = l; p.current_hp = p.get_max_hp(); return p
+_hadb = list(story.badges.get("UNOVA", [])); _hof = flags.pop("beat_unova_champion", None)
+story.badges["UNOVA"] = ["BASIC"]
+_set.put(g, "unova_key", "CHALLENGE")
+_b = _roxie()
+_t = [(p.id, p.level) for p in _b.opponent_team]
+check(_t == [(109, 17), (88, 17), (544, 19)], f"Challenge: Roxie brings her Challenge team (Koffing, Grimer, Whirlipede), a level up ({_t})")
+_w = _b.opponent_team[2]
+check(_w.get_max_hp() == _w.get_max_hp(level=18) and _w.stat_value("SPEED") == _w.stat_value("SPEED", level=18) and set(_w.ivs.values()) == {30},
+      "...its stats are the Normal level's, its IVs 30")
+_b2x = _roxie(cls="TRAINER", name="Youngster Tom")
+check([(p.id, p.level) for p in _b2x.opponent_team] == [(109, 17), (544, 19)], "an ordinary trainer: the same team, a level up")
+story.badges["UNOVA"] = ["BASIC", "TOXIC", "INSECT", "BOLT", "QUAKE", "JET"]
+check(_km.steps(story) == 4, "with more badges, more levels (up to 4 before the Hall of Fame)")
+flags["beat_unova_champion"] = True
+check(_km.steps(story) == 5, "...5 after it")
+flags.pop("beat_unova_champion", None); story.badges["UNOVA"] = ["BASIC"]
+_set.put(g, "unova_key", "EASY")
+_b = _roxie()
+_t = [(p.id, p.level) for p in _b.opponent_team]
+check(_t == [(109, 15), (544, 17)] and _b.opponent_team[1].__dict__.get("_exp_level") == 18,
+      f"Easy: her usual team a level down; Exp. as at its Normal level ({_t})")
+_b = _roxie(area="PAST_NACRENE_CITY")
+check([p.level for p in _b.opponent_team] == [16, 18], "not in the past (Black and White had no keys)")
+_b = _roxie(area="PWT")
+check([p.level for p in _b.opponent_team] == [16, 18], "not at the PWT (its own levels)")
+_set.put(g, "unova_key", "NORMAL")
+_b = _roxie()
+check([(p.id, p.level) for p in _b.opponent_team] == [(109, 16), (544, 18)], "Normal: as the game has it")
+story.badges["UNOVA"] = _hadb
+if _hof: flags["beat_unova_champion"] = _hof
+
+print("Medals: Black 2's Medal Rally, wherever our game keeps count (12-13)")
+from src.world import medals as _md, feats as _ft
+story.current_area_key = "VIRBANK_CITY"
+_keys = [m[0] for m in _md.MEDALS]
+check(len(_keys) == len(set(_keys)) and len(_keys) >= 200 and len({m[1] for m in _md.MEDALS}) == len(_keys),
+      f"{len(_keys)} Medals, every key and name its own")
+_saved = {k: v for k, v in flags.items()}; _fc = dict((story.__dict__.get("feat_counts") or {}).get("UNOVA") or {})
+story.inventory["MEDAL_BOX"] = 1
+_b = _roxie()
+_n0 = _ft.__dict__ and int((story.feat_counts.get("UNOVA") or {}).get("battles", 0))
+_b.start()
+check(int(story.feat_counts["UNOVA"].get("battles", 0)) == _n0, "a battle counts once, however often start() runs")
+_me = story.player_team[0]
+_b._medal_move(_me, "SPLASH", ["But nothing happened!"])
+_b._medal_move(_me, "TACKLE", ["It's super effective!"])
+_b._medal_move(_me, "TACKLE", ["It doesn't affect the foe's Gastly..."])
+_b._medal_move(_b.opponent_team[0], "SPLASH", [])
+_c = story.feat_counts["UNOVA"]
+check((_c.get("splash"), _c.get("supereff"), _c.get("noeffect")) == (1, 1, 1), "Splash, a super-effective hit, a move with no effect: yours only")
+_md.note_exp(story, 600000); _md.note_exp(story, 500000)
+check(flags.get("b2_exp_million"), "Exp. Millionaire: 1,000,000 Exp. in a day")
+for kind, n in (("saves", 10), ("bike", 30), ("fly", 20), ("eggs", 10), ("battles", 100), ("subway_runs", 10), ("bp", 100),
+                ("cruises", 10), ("tower_wins", 20), ("ja_guided", 10), ("ja_shops", 5), ("daycare", 100), ("fossils", 1)):
+    _ft.note(story, kind, n)
+for k in ("b2_sub_single_boss", "b2_pwt_won_driftveil", "b2_tube_wailord", "b2_ar_4f", "pokestar_shot_brycen_man", "unova_past"):
+    flags[k] = True if not k.startswith("b2_pwt") else 1
+for i in range(5):
+    flags["tips_read_X_%d" % i] = True
+from src.world import anville as _av
+for c in _av.CARS:
+    flags["b2_car_" + _av.car_key(c[1])] = True
+_got = {m[0] for m in _md.waiting(story)}
+_want = {"save_10", "bike_30", "fly_20", "egg_10", "battle_100", "subway_10", "bp_100", "cruise_10", "tower_win_20", "guide_10",
+         "ja_shop_5", "daycare_100", "fossil", "sub_single", "pwt_driftveil", "wailord", "ruins", "tips_5", "rail",
+         "exp_million", "splash", "supereff_100", "memory_1"}
+check(_want - {"supereff_100"} <= _got and "supereff_100" not in _got and "save_20" not in _got,
+      f"counted as you play: each earns its Medal, not the next tier ({sorted(_want - _got)})")
+from src.world import black_tower as _bt
+_L = _bt.layout("BLACK", 3)
+for p_ in _L["people"]:
+    if p_[4] == "trainer":
+        flags[_bt._flag("BLACK", 3, *p_[:4])] = True
+_bt._done(story, "BLACK", 3)
+check(flags.get("b2_bt_undefeated_easy") and not flags.get("b2_bt_pinpoint_easy"), "the Black Tower: every Trainer in Area 3 beaten: Undefeated: Easy")
+_bt._clear_area(story, "BLACK", 4)
+_bt._done(story, "BLACK", 4)
+check(flags.get("b2_bt_pinpoint_easy"), "Area 4 cleared on the boss alone: Pinpoint: Easy")
+_ml = _md.hand_out(story)
+check(flags.get("medal_rail") and flags.get("medal_tips_5") and any("Rail Enthusiast" in x for x in _ml), "Mr. Medal hands them over")
+flags.clear(); flags.update(_saved); story.feat_counts["UNOVA"] = _fc
+
+
+print("Funfest Missions and Pass Powers: Black 2's, solo at the Entralink (12-13)")
+from src.world import funfest as ff
+_saved = {k: v for k, v in flags.items()}; _inv = dict(story.inventory); _money = story.money
+for k in [k for k in flags if k.startswith(("ff", "pp_"))]:
+    flags.pop(k)
+own = ff.own_list(story)
+check(len(ff.MISSIONS) == 40 and len(own) == 39 and not any(m.get("ver") == "W2" for m in own) and len(ff.power_list()) == 45,
+      f"40 missions (39 in Black 2's list: no White 2 exclusive), 45 Pass Powers ({len(own)})")
+check(ff.complete(story) == (False, 37), f"Funfest Complete: Black 2's 37 missions besides the first and the event one ({ff.complete(story)})")
+check([m["key"] for m in ff.unlocked(story)] == ["first_berry"] and not ff.unlocked(story, visitor=True),
+      "a first-timer has only The First Berry Search!, and the visitor has nothing yet")
+el = tmaps["ENTRALINK"]; lab = tmaps["NUVEMA_TOWN"]["rooms"]["lab"]
+_eo = {o["text"]: o for o in opts(el)}
+check(_eo.get("Guide by the Entree", {}).get("event", {}).get("funfest") == "entree"
+      and _eo.get("Visiting adventurer", {}).get("event", {}).get("funfest") == "visitor",
+      "the Entralink: the guide by the Entree opens the Entree, a visiting adventurer hosts missions")
+check(any(o.get("event", {}).get("gift_item") == {"C_GEAR": 1} for o in opts(lab)), "Nuvema's lab aide gives the C-Gear")
+from src.pokemon import items as _it
+check(_it.known("C_GEAR") and _it.known("PASS_ORB") and "cgear" in _it.FIELD["C_GEAR"], "the C-Gear (a Bag key item) and Pass Orbs")
+ds = walked("UNOVA_ROUTE_6", (14, 11))
+ff.start(story, "first_berry", 1)
+ff.sync(ds)
+spots = ff._spots(ds, flags["ff"], ff.BY_KEY["first_berry"])
+check(type(ds).__name__ == "DungeonState" and ff._where_ok(ds) and 2 <= len(spots) <= 8, f"Route 6: sparkling spots ({len(spots)})")
+_b0 = sum(story.inventory.get(b, 0) for b, _w in ff.BERRIES_1)
+for sp in spots[:5]:
+    ds.run.player = list(sp); ff.on_step(ds)
+_b1 = sum(story.inventory.get(b, 0) for b, _w in ff.BERRIES_1)
+check(flags["ff"]["score"] == min(5, len(spots)) and _b1 - _b0 == min(5, len(spots)) and ff._spots(ds, flags["ff"], ff.BY_KEY["first_berry"]) == spots[5:],
+      f"stepping on a sparkle: a Berry, a point, the sparkle gone ({flags['ff']['score']})")
+flags["ff"]["score"] = 5; flags["ff"]["ends"] = 0
+_o0 = story.inventory.get("PASS_ORB", 0)
+ds.run.player = [14, 11]; ff.on_step(ds); settle(60)
+check(not ff.active(story) and story.inventory.get("PASS_ORB", 0) - _o0 == 5 and flags["ff_stars"]["first_berry"] == 1
+      and ff.levels(story)[0] == 1 and "Mission cleared" in heard(),
+      f"time up: cleared, 5 Pass Orbs, a star, the Entree Black Lv. 1 ({ff.levels(story)})")
+_un = {m["key"] for m in ff.unlocked(story)}
+check({"collect_berries", "lost_boys", "find_audino", "martial", "shards", "get_rich"} - _un == set() and "first_berry" not in _un
+      and "search_pokemon" not in _un, f"then the missions the game opens after it, and the places you've been ({len(_un)})")
+check(ff.max_level(story, ff.BY_KEY["collect_berries"]) == 1, "Lv. 1 only till it's cleared")
+# bonus and the double-score item: Lv. 3, twice the target
+ff.start(story, "collect_berries", 3); flags["ff"]["score"] = 24; flags["ff"]["ends"] = 0
+_p0, _o0 = story.inventory.get("PREMIER_BALL", 0), story.inventory.get("PASS_ORB", 0)
+_l = ff.finish(story)
+check(story.inventory.get("PASS_ORB", 0) - _o0 == 8 + 24 and story.inventory.get("PREMIER_BALL", 0) - _p0 == 1
+      and flags["ff_stars"]["collect_berries"] == 3 and ff.max_level(story, ff.BY_KEY["collect_berries"]) == 4,
+      f"Lv. 3 at 24/12: 8 Orbs + 24 bonus, the Premier Ball for double score, Lv. 4 opens ({_l})")
+ff.start(story, "collect_berries", 2); flags["ff"]["score"] = 3; flags["ff"]["ends"] = 0
+check("wasn't cleared" in " ".join(ff.finish(story)) and flags["ff_stars"]["collect_berries"] == 3, "short of the target: nothing")
+# people: a lost boy, a Black Belt's battle
+ds = walked("UNOVA_ROUTE_6", (14, 11))
+ff.start(story, "lost_boys", 1); ff.sync(ds)
+_boys = [m for m in ds.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("_ff")]
+check(_boys and all(m.payload["text"] == "Lost boy" and m.payload["action"] == "FUNFEST" for m in _boys), f"lost boys on the route ({len(_boys)})")
+ds._use_figure(_boys[0]); settle(40)
+check(flags["ff"]["score"] == 1 and _boys[0] not in ds.run.floor.movers, "a lost boy helped: a point, and he goes home")
+ff.give_up(story); ff.sync(ds)
+check(not any(isinstance(m.payload, dict) and m.payload.get("_ff") for m in ds.run.floor.movers), "given up: the mission's people leave")
+ff.start(story, "martial", 1); ff.sync(ds)
+_bb = next(m for m in ds.run.floor.movers if isinstance(m.payload, dict) and m.payload.get("_ff"))
+ds._use_figure(_bb)
+cur = until(("TrainerIntroState", "TrainerBattleState"), 600)
+_t = team_of(cur)
+check(cur is not None and len(_t) == 1 and _t[0][0] in (532, 559, 447) and _t[0][1] == 15, f"a Black Belt: Timburr, Scraggy or Riolu at Lv. 15 ({_t})")
+if cur is not None:
+    win(cur)
+ds = g.current_state
+if type(ds).__name__ == "DungeonState":
+    ff.sync(ds)
+check(flags.get("ff", {}).get("score") == 1 and flags["ff"].get("beaten") == 1, f"beaten: a point ({flags.get('ff', {}).get('score')})")
+# Pokemon: rustling grass, fishing, the bell
+ff.start(story, "find_audino", 1)
+class _B: pass
+_bt_ = _B(); _bt_.game = g
+from src.pokemon.data import Pokemon as _Pk
+_bt_.opponent_pokemon = _Pk(g.loader.fetch_specific(531), g.assets)
+ff.meet(g, "rustle"); ff.battle_over(_bt_, "won")
+check(flags["ff"]["score"] == 1, "Find Audino!: an Audino from rustling grass beaten")
+_bt_ = _B(); _bt_.game = g; _bt_.opponent_pokemon = _Pk(g.loader.fetch_specific(531), g.assets)
+ff.battle_over(_bt_, "won")
+check(flags["ff"]["score"] == 1, "...not one met in the grass itself")
+flags.setdefault("ff_done", {})["find_audino"] = 1; flags["visited_CELESTIAL_TOWER"] = True
+ff.start(story, "bell_times", 1)
+ff.note(g, "bell"); ff.note(g, "bell")
+check(flags["ff"]["score"] == 1, "the bell counts once a visit to the tower")
+flags["ff"]["bell_in"] = False; ff.note(g, "bell")
+_e = flags["ff"]["ends"]
+check(flags["ff"]["score"] == 2, "...and again after leaving it")
+ff.note(g, "bell")
+flags["ff"]["bell_in"] = False; ff.note(g, "bell")
+check(ff.over(story) and flags["ff"]["score"] == 3, "The Bell That Rings 3 Times: over on its target")
+_l = ff.finish(story)
+check(any("bonus" in x for x in _l), f"time left: a bonus ({_l[2] if len(_l) > 2 else _l})")
+# Pass Powers
+flags["ff_exp_black"] = 0; flags["ff_exp_white"] = 0
+_avail = {p[0] for p in ff.power_list() if ff.can_buy(story, p[0])}
+check(_avail == {"hp:+", "exp_up:+", "exploring:+"}, f"at Lv. 0 / 0: the three open to all ({sorted(_avail)})")
+flags["ff_exp_black"] = 5 + 10 + 15 + 20 + 25 + 30 + 35 + 40 + 45 + 50   # (Lv. 10)
+_avail = {p[0] for p in ff.power_list() if ff.can_buy(story, p[0])}
+check(ff.levels(story) == (10, 0) and {"prize:++", "capture:+", "grotto:+", "lucky:+", "pp:+", "exp_down:--"} <= _avail
+      and "hatching:+" not in _avail and "prize:+++" not in _avail, f"Black Lv. 10: Black's own and the shared ({len(_avail)})")
+story.inventory["PASS_ORB"] = 6
+check(ff.buy(story, "prize:++")[0] and story.inventory["PASS_ORB"] == 3 and flags["pp_held"] == ["prize:++"], "bought with Pass Orbs, into the C-Gear")
+check(not ff.buy(story, "capture:+")[0], "not without the Orbs")
+story.inventory["PASS_ORB"] = 99
+ff.buy(story, "encounter_up:+"); ff.buy(story, "hp:+")
+check(not ff.buy(story, "exp_up:+")[0] and len(flags["pp_held"]) == 3, "three at most")
+_lines = ff.use(story, "prize:++")
+check(ff.mult(story, "prize") == 2.0 and flags["pp_used"] == 1 and "3 minutes" in _lines[0], "Prize Money Power Lv. 2: double, three minutes")
+ff.use(story, "encounter_up:+")
+check(ff.mult(story, "prize") == 1.0 and ff.encounter_mult(story) == 1.5, "one at a time: the newer takes over")
+flags["pp_on"]["until"] = 0
+check(ff.encounter_mult(story) == 1.0 and "pp_on" not in flags, "worn off after its time")
+_lead = next(p for p in story.player_team if p)
+_lead.current_hp = 1; ff.use(story, "hp:+")
+check(_lead.current_hp == min(21, _lead.get_max_hp()), "HP Restoring Power: the lead gets 20 HP at once")
+flags["pp_on"] = {"kind": "bargain", "val": 0.5, "until": ff._now() + 60, "label": "x"}
+from src.states.systems.mart import PokeMartState as _PM
+_m = _PM(g, g.current_state, stock=["POTION"]); _m.mode = "BUY"
+check(_m._unit_price("POTION") == _m._price("POTION") // 2, f"Bargain Power Lv. 3: half price at a Mart ({_m._unit_price('POTION')})")
+flags["pp_on"] = {"kind": "befriending", "val": 3, "until": ff._now() + 60, "label": "x"}
+_lead.friendship = 100; _lead.held_item = None
+_it.friend_gain(_lead, 1)
+check(_lead.friendship == 104, f"Befriending Power Lv. 3: +3 more each time ({_lead.friendship})")
+flags.pop("pp_on", None)
+# the C-Gear: from a route, to the Entralink and back
+ds = walked("UNOVA_ROUTE_6", (14, 11))
+_rp = ff._return_point(g, ds)
+check(_rp == {"to": "UNOVA_ROUTE_6", "land_floor": [ds.run.index, 14, 11]}, f"the C-Gear knows where you were ({_rp})")
+check(ff._return_point(g, walked("PAST_UNOVA_ROUTE_6", (14, 11))) is None, "...not in the past")
+# Medals
+story.inventory["MEDAL_BOX"] = 1
+flags["pp_used"] = 10; flags["ff_hosted"] = 10; flags["ff_cleared"] = 30; flags["ff_total"] = 100; flags["ff_joined"] = 1
+from src.world import medals as _md
+_got = {m[0] for m in _md.waiting(story)}
+check({"pp_1", "pp_10", "ff_host_10", "ff_join_1", "ff_clear_30", "ff_score_100"} <= _got
+      and not {"pp_50", "ff_host_50", "ff_clear_100", "ff_score_1000", "ff_complete"} & _got, "the Funfest and Pass Power Medals")
+flags.clear(); flags.update(_saved); story.inventory.clear(); story.inventory.update(_inv); story.money = _money
+
+print("D) 12-13: Pokemon Dream Radar from the C-Gear (the app's own art, music and text; src/world/dream_radar.py)")
+import os, pygame
+from src.world import dream_radar as DRw
+from src.states.dream_radar import DreamRadarState
+_saved = {k: v for k, v in flags.items()}; _inv = dict(story.inventory)
+_team = list(story.player_team); _pc = list(story.pc_pokemon)
+flags.pop("dr", None)
+dr = DRw.state(story)
+check(DRw.extensions(dr) == ["basic"] and DRw.colors(dr) == ["pink"], "a new Radar: the Basic Extension, pink orbs only")
+dr["total"] = 400
+check(DRw.extensions(dr) == ["basic", "retrieval", "eureka_a"], "200 orbs: Retrieval; 400: Eureka Extension alpha (Tornadus)")
+check(DRw.code_match(["UP", "RIGHT", "DOWN", "LEFT", "X", "R", "L"]) == "special_a" and DRw.code_match(["UP", "X"]) is None,
+      "the Special Extension codes (Beldum's: up right down left X R L)")
+dr["clouds"], dr["cloud_t"] = 3, 0.0
+DRw.regen(dr, now=3 * DRw.REGEN_S + 10)
+check(dr["clouds"] == 6, f"Dream Clouds come back one per five minutes ({dr['clouds']})")
+check(all(os.path.exists("assets/graphics/dream_radar/mon_%d.png" % m) for m in DRw.NAMES)
+      and os.path.exists("assets/audio/music/dream_radar/field_a.ogg") and DRw.say("EVENT_01_010")[0].startswith("So you're the new"),
+      "the app's own pictures (26 Pokemon), music and Burnet's words")
+st = town("CASTELIA_CITY", (12, 11))
+pygame.mouse.get_pos = lambda: (g.width // 2, g.height // 2)
+g.change_state(DreamRadarState(g, st)); drs = g.current_state
+check(drs.mode == "talk" and "Burnet" in drs.pages[0], "first time: Burnet introduces herself")
+_DRS = os.environ.get("DR_SHOTS")
+
+
+def _drshot(name):
+    if _DRS:
+        drs.draw(); pygame.image.save(pygame.display.get_surface(), os.path.join(_DRS, name))
+
+
+_drshot("dr_title_talk.png")
+while drs.pages:
+    drs.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN)])
+_drshot("dr_title.png")
+dr["clouds"] = 10
+drs._start("basic")
+drs.pages = []; drs.mode = "zone"
+for _ in range(20):
+    drs.update(); drs.draw()
+_drshot("dr_zone.png")
+check(len(drs.clouds) == 10 and drs.mode == "zone", "Start Search: ten Dream Clouds round you")
+_c = next(c for c in drs.clouds if not c.inside)
+drs._burst(_c)
+_n = len(drs.orbs)
+for o in list(drs.orbs):
+    if o in drs.orbs:
+        drs._collect(o)
+check(_n >= 3 and drs.got["pink"] >= _n, f"the Beam bursts a cloud into Dream Orbs and collects them ({drs.got['pink']})")
+_sc = DRw.Cloud if hasattr(DRw, "Cloud") else None
+from src.states.dream_radar import Cloud as _Cl
+_mc = _Cl(drs.cam, 200, "storm", ("mon", 425)); drs.clouds.append(_mc)
+drs._burst(_mc); drs.pages = []; drs.mode = "battle"
+for _ in range(10):
+    drs.update(); drs.draw()
+_drshot("dr_battle.png")
+check(drs.mode == "battle" and drs.energy > 0, "a stormy cloud holding a Pokemon: the sphere battle")
+drs.target.gauge = 1.0; drs.update()
+check(drs.mode == "reveal" and dr["data"]["mons"] == [425], "the meter fills: Drifloon caught into the research data")
+_drshot("dr_reveal.png")
+drs.clouds, drs.orbs = [], []
+drs.reveal = (None, -99, ""); drs.update()
+check(drs.mode in ("result", "drop") and dr["total"] >= 400 + _n, f"every cloud done: the exploration's results ({dr['total']})")
+_ts = len(story.player_team) + len([p for p in story.pc_pokemon if p is not None])
+_got = DRw.send(g)
+_new = [p for p in list(story.player_team) + list(story.pc_pokemon) if p is not None and p not in _team and p not in _pc]
+from src.pokemon import abilities as _ab
+check(len(_new) == 1 and _new[0].id == 425 and _new[0].level == 40 and _new[0].ability_slot == _ab.HIDDEN_SLOT,
+      f"Send Research Data: Drifloon, Lv 40 (eight Badges), its Hidden Ability ({_got})")
+drs._start("eureka_a"); drs.pages = []; drs.mode = "zone"
+_lc = next(c for c in drs.clouds if c.inside and c.inside[0] == "legend")
+check(all(c.kind == "storm" for c in drs.clouds) and _lc.inside == ("legend", 641), "Eureka Extension alpha: stormy clouds, Tornadus inside one")
+drs._burst(_lc); drs.pages = []; drs.mode = "battle"
+for _ in range(10):
+    drs.update(); drs.draw()
+_drshot("dr_tornadus.png")
+check(drs.target.fly, "Tornadus flies free in its Therian Forme")
+drs.target.gauge = 1.0; drs.update()
+check(641 in dr["legends"] and DRw.colors(dr) == ["pink", "green"], "Tornadus caught: green Dream Orbs from now on")
+_team2 = list(story.player_team); _pc2 = list(story.pc_pokemon)
+DRw.send(g)
+_new = [p for p in list(story.player_team) + list(story.pc_pokemon) if p is not None and p not in _team2 and p not in _pc2]
+check(len(_new) == 1 and _new[0].id == 641 and str(getattr(_new[0], "form", "")) == "therian", "sent: Tornadus, Therian Forme")
+check(DRw.send(g) == ["There is no research data to send."] and 641 in dr["sent"], "each legend once")
+drs._leave()
+story.player_team[:] = _team; story.pc_pokemon[:] = _pc
+flags.clear(); flags.update(_saved); story.inventory.clear(); story.inventory.update(_inv)
 
 for f_ in fails:
     print("  -", f_)

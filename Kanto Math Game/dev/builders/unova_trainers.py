@@ -2,9 +2,9 @@
 
 Reads kanto_handoff/unova_map_tools/utrainers.py (a/0/9/1 + a/0/9/2: class, name, battle kind, team with levels, moves and
 held items, Normal mode) for the trainers that stand on each place's zones (people with script 3000 + id; a pair's
-second person 5000 + id is the same battle) and writes the area's "trainer_pool" into assets/unova_area_data.json (text
-edit, the file's layout kept). Double, triple and rotation battles become double battles (Jordan 11-19). The battle
-picture is assets/sprites/trainers/b2_<class>.png when there is one. Add a place to PLACES as its batch is built;
+second person 5000 + id is the same battle) and writes the area's "trainer_pool" into assets/data/unova_area_data.json (text
+edit, the file's layout kept). Double, triple and rotation battles are played as the file has them (Jordan 12-13; doubles till then). The battle
+picture is assets/graphics/sprites/trainers/b2_<class>.png when there is one. Add a place to PLACES as its batch is built;
 EXTRA adds trainers who aren't standing people (story battles, a crowd's roadblock), by trainer id.
 The order in the pool is the zone's people order, so unova.py's trainers={n: name} can name them."""
 import json
@@ -30,8 +30,8 @@ sys.path.insert(0, _tools())
 import g5map      # noqa: E402
 import utrainers  # noqa: E402
 
-P = os.path.join(GAME, "assets", "unova_area_data.json")
-SPRITES = os.path.join(GAME, "assets", "sprites", "trainers")
+P = os.path.join(GAME, "assets", "data", "unova_area_data.json")
+SPRITES = os.path.join(GAME, "assets", "graphics", "sprites", "trainers")
 # area -> zones whose standing trainers it holds (batch 4a, 11-23)
 PLACES = {"NIMBASA_CITY": [62, 64, 63, 585], "UNOVA_ROUTE_16": [383], "LOSTLORN_FOREST": [385], "UNOVA_ROUTE_5": [329],
           "RELIC_PASSAGE": [503], "RELIC_PASSAGE_MIDDLE": [504], "RELIC_PASSAGE_NORTH": [505],   # (batch 5b, 11-24)
@@ -145,8 +145,8 @@ def entry(r, tid, when=None):
     held = {str(m["id"]): items[m["item"]].upper().replace(" ", "_") for m in t["mons"] if m["item"]}
     if held:
         e["held_items"] = held
-    if t["kind"] != "single":
-        e["battle_options"] = {"double": True}
+    if t["kind"] != "single":   # (12-13, Jordan: triple and rotation battles as the game has them - Kalos's engines)
+        e["battle_options"] = {t["kind"]: True}
     if when:
         e["when_flags"] = [when]
     return e
@@ -233,8 +233,10 @@ PLACES_W1 = {"PAST_UNOVA_ROUTE_1": [317], "PAST_UNOVA_ROUTE_2": [319], "PAST_DRE
              "PAST_CHARGESTONE_CAVE_B2F": [197],
              "PAST_UNOVA_ROUTE_7": [337], "PAST_CELESTIAL_TOWER": [338], "PAST_CELESTIAL_TOWER_2F": [339], "PAST_CELESTIAL_TOWER_3F": [340], "PAST_CELESTIAL_TOWER_4F": [341], "PAST_CELESTIAL_TOWER_ROOF": [342], "PAST_TWIST_MOUNTAIN_ENTRANCE": [198], "PAST_TWIST_MOUNTAIN": [200], "PAST_TWIST_MOUNTAIN_MIDDLE": [199], "PAST_TWIST_MOUNTAIN_UPPER": [201], "PAST_TWIST_MOUNTAIN_NORTH": [202], "PAST_UNOVA_ROUTE_8": [345], "PAST_MOOR_OF_ICIRRUS": [346], "PAST_UNOVA_ROUTE_9": [348], "PAST_UNOVA_ROUTE_10": [355], "PAST_UNOVA_ROUTE_11": [365], "PAST_VILLAGE_BRIDGE": [255], "PAST_UNOVA_ROUTE_12": [368], "PAST_UNOVA_ROUTE_13": [370], "PAST_UNDELLA_BAY": [240], "PAST_UNOVA_ROUTE_14": [374], "PAST_ABUNDANT_SHRINE": [376], "PAST_UNOVA_ROUTE_15": [378], "PAST_UNOVA_ROUTE_16": [383], "PAST_UNOVA_ROUTE_17": [423], "PAST_UNOVA_ROUTE_18": [387], "PAST_P2_LABORATORY": [238],
              "CHALLENGERS_CAVE": [352], "CHALLENGERS_CAVE_B1F": [353], "CHALLENGERS_CAVE_B2F": [354]}   # (Black and White's Challenger's Cave, reached today from the Zoroark's cave: White's own floors, 12-01)
-TEAMS_W1 = [553, 554, 555, 556, 255, 256, 222, 223, 224, 225, 226, 227, 520, 547, 524, 525, 523, 548, 567, 295, 296, 297, 309, 552, 62, 63, 294, 53, 54, 55, 56, 57, 58, 59, 60, 61, 64, 65, 89, 90, 91, 92, 218, 287, 288, 289, 403, 404, 405, 491, 492, 493, 494, 495, 496, 498, 499, 500, 507, 508, 509, 539, 540, 541, 588, 589, 590, 591, 592, 593, 594, 595, 596,
-            9, 10, 11, 12, 13, 21, 22, 23, 24, 25, 132, 196, 198, 66, 68, 72, 73, 74, 75, 76, 70, 71, 125, 127, 128, 131, 212, 213, 214, 215, 216, 217, 102, 106, 272, 271, 265, 270, 266, 275, 267, 107, 97, 98, 108, 244, 245, 246, 247, 248, 249, 250, 251, 228, 229, 230, 231, 407, 586, 587, 232, 86, 95, 168, 201, 202, 203, 513, 514, 604, 605, 221, 302, 303, 304, 312, 612]   # (53-61, 64, 65, 89-92, 218, 287-289, 403-405, 491-500, 507-509, 539-541, 588-596: Cheren, Bianca and N in BW's story, 11-29; 11-13, 22-25, 132: the Leaders, Jordan 11-29: BW's own teams; the Striaton Gym's Waiter Maxwell and Waitress Tia)
+TEAMS_W1 = [81, 276, 278, 610, 298, 299, 300, 301, 310, 311, 611,   # (12-13: Cold Storage's and Chargestone's Grunts)
+            133,   # (12-13: Drayden, Black's Opelucid Leader - a White 2 player's past)
+            553, 554, 555, 556, 255, 256, 222, 223, 224, 225, 226, 227, 520, 547, 524, 525, 523, 548, 567, 295, 296, 297, 309, 552, 62, 63, 294, 53, 54, 55, 56, 57, 58, 59, 60, 61, 64, 65, 89, 90, 91, 92, 218, 287, 288, 289, 403, 404, 405, 491, 492, 493, 494, 495, 496, 498, 499, 500, 507, 508, 509, 539, 540, 541, 588, 589, 590, 591, 592, 593, 594, 595, 596,
+            9, 10, 11, 12, 13, 21, 22, 23, 24, 25, 132, 196, 198, 66, 68, 72, 73, 74, 75, 76, 70, 71, 125, 127, 128, 131, 212, 213, 214, 215, 216, 217, 102, 106, 272, 271, 265, 270, 266, 275, 267, 107, 97, 98, 108, 244, 245, 246, 247, 248, 249, 250, 251, 228, 229, 230, 231, 407, 586, 587, 232, 86, 95, 168, 201, 202, 203, 513, 514, 604, 605, 221, 302, 303, 304, 312, 612, 506, 529, 530]   # (53-61, 64, 65, 89-92, 218, 287-289, 403-405, 491-500, 507-509, 539-541, 588-596: Cheren, Bianca and N in BW's story, 11-29; 11-13, 22-25, 132: the Leaders, Jordan 11-29: BW's own teams; the Striaton Gym's Waiter Maxwell and Waitress Tia)
 
 if __name__ == "__main__":
     import nds5
@@ -244,11 +246,15 @@ if __name__ == "__main__":
         TEAMS_OUT = os.path.join(HERE, "town_maps", "unova_teams_w1.json")
     out = pair_up(Z.r, pools(Z))
     for area, pool in out.items():
-        print(area, [(t["name"], t["levels"], "double" if t.get("battle_options") else "") for t in pool])
+        print(area, [(t["name"], t["levels"], next(iter(t.get("battle_options") or {"": 1}))) for t in pool])
     if "--write" in sys.argv:
         write(out)
         old = json.load(open(TEAMS_OUT, encoding="utf-8")) if os.path.isfile(TEAMS_OUT) else {}
-        old.update({str(t): entry(Z.r, t) for t in TEAMS})
+        new = {str(t): entry(Z.r, t) for t in TEAMS}
+        for k, e in new.items():   # (12-13: a sprite already set in the file - the Sprites lane's fixes - is kept)
+            if (old.get(k) or {}).get("sprite"):
+                e["sprite"] = old[k]["sprite"]
+        old.update(new)
         with open(TEAMS_OUT, "w", encoding="utf-8") as f:
             json.dump(old, f, indent=1, ensure_ascii=False, sort_keys=True)
         print("wrote", len(out), "areas")

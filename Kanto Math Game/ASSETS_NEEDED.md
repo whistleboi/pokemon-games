@@ -2,7 +2,7 @@
 
 Art the game still uses a stand-in for. Drop a file in with the name shown, and point the data at it if needed.
 
-## Trainer sprites (`assets/sprites/trainers/`, 80×80 PNG, transparent background)
+## Trainer sprites (`assets/graphics/sprites/trainers/`, 80×80 PNG, transparent background)
 
 | File | Character | Used in | Stand-in now | Notes |
 |---|---|---|---|---|
@@ -13,7 +13,7 @@ Art the game still uses a stand-in for. Drop a file in with the name shown, and 
 
 ### Orre (Colosseum / XD)
 
-Orre's named trainers all borrow a generic class sprite. Set the new file as the trainer's `sprite` in `assets/orre_area_data.json`.
+Orre's named trainers all borrow a generic class sprite. Set the new file as the trainer's `sprite` in `assets/data/orre_area_data.json`.
 
 | File | Character | Used in | Stand-in now |
 |---|---|---|---|

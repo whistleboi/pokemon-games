@@ -8,9 +8,9 @@ Hidden abilities: about 5% of new Pokemon have theirs (HIDDEN_CHANCE); a parent 
 ability to an egg 60% of the time (the Daycare).
 
 Data:
-  assets/abilities.json     {KEY: {"name", "desc"}}
-  assets/species_data.json  {id: {"abilities", "hidden", "gender", "egg_groups"}}
-  assets/move_flags.json    {MOVE: ["contact", "punch", "bite", "sound", "pulse", "bomb", "powder", "dance"]}
+  assets/data/abilities.json     {KEY: {"name", "desc"}}
+  assets/data/species_data.json  {id: {"abilities", "hidden", "gender", "egg_groups"}}
+  assets/data/move_flags.json    {MOVE: ["contact", "punch", "bite", "sound", "pulse", "bomb", "powder", "dance", "slicing"]}
 The battle effects are in src/states/battle_abilities.py.
 """
 import json
@@ -18,6 +18,7 @@ import os
 import random
 
 HIDDEN_SLOT = 2
+SPECIAL_SLOT = 3   # (species_data.json "special": an ability only a gift has - the Battle Bond Greninja, 12-12; never rolled)
 HIDDEN_CHANCE = 0.05
 
 
@@ -25,7 +26,7 @@ def _load(game, name):
     cache = game.__dict__.setdefault("_ability_data", {})
     if name not in cache:
         try:
-            with open(os.path.join(game.assets.assets_dir, name), encoding="utf-8") as f:
+            with open(os.path.join(game.assets.assets_dir, "data", name), encoding="utf-8") as f:
                 cache[name] = json.load(f)
         except (OSError, ValueError, TypeError):
             cache[name] = {}
@@ -59,6 +60,8 @@ def key_for(game, pid, slot):
     """The ability a Pokemon of this species/form has in this slot (the hidden slot falls back to
     a normal one when the species has no hidden ability)."""
     entry = species(game, pid)
+    if slot == SPECIAL_SLOT and entry.get("special"):
+        return entry["special"]
     normal = entry.get("abilities") or []
     if slot == HIDDEN_SLOT and entry.get("hidden"):
         return entry["hidden"]

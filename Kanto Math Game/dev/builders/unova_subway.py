@@ -29,8 +29,8 @@ import nds5                   # noqa: E402
 import overlays               # noqa: E402
 import uitems                 # noqa: E402
 
-OUT = os.path.join(ut.GAME, "assets", "b2_subway.json")
-CHARS = os.path.join(ut.GAME, "assets", "dungeon", "characters")
+OUT = os.path.join(ut.GAME, "assets", "data", "b2_subway.json")
+CHARS = os.path.join(ut.GAME, "assets", "graphics", "dungeon", "characters")
 OBJ_TABLE = 0x216d9a8, 56   # (overlay 12: class -> overworld sprite)
 # battle number in the streak (1-based) -> the Trainer ids who may appear; the 7th of a train is the "boss" of the train
 # (normal: 1-110; Super: 111-300). Past the last row the last row holds.

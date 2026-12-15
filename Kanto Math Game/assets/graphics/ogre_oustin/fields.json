@@ -1,0 +1,44 @@
+{
+ "Apple Hills": {
+  "origin": [
+   131,
+   65
+  ],
+  "map": "APPLE_HILLS"
+ },
+ "Kitakami Wilds": {
+  "origin": [
+   473,
+   155
+  ],
+  "map": "KITAKAMI_TIMELESS_WOODS"
+ },
+ "Paradise Barrens": {
+  "origin": [
+   320,
+   230
+  ],
+  "map": "KITAKAMI_PARADISE_BARRENS"
+ },
+ "Reveler's Road": {
+  "origin": [
+   137,
+   158
+  ],
+  "map": "KITAKAMI_REVELERS_ROAD"
+ },
+ "Wistful Fields (North)": {
+  "origin": [
+   170,
+   152
+  ],
+  "map": "WISTFUL_FIELDS"
+ },
+ "Wistful Fields (South)": {
+  "origin": [
+   281,
+   399
+  ],
+  "map": "WISTFUL_FIELDS"
+ }
+}

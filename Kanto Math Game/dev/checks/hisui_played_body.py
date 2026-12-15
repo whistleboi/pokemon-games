@@ -31,7 +31,7 @@ flags = story.story_flags
 story.starting_region = "HISUI"
 story.enter_region("HISUI")
 flags.update({"received_starter_hisui": True, "hi_joined": True})
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _sp = g.loader.area_data["STORY_PROGRESSION"]
 OPEN_T = set('.",s')
 

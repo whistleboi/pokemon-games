@@ -1,11 +1,11 @@
 # The Orange reach walk (rewritten 11-17 for the walkable Orange, Jordan's batch 14 answers): which areas a player can get to,
-# step by step, from a new Orange game on Valencia. Built places (assets/town_maps.json) are joined by their maps' own ways
+# step by step, from a new Orange game on Valencia. Built places (assets/data/town_maps.json) are joined by their maps' own ways
 # out (edges, doors, cave mouths), once Lapras's Surf is had (every Orange island is across the sea); places not rebuilt yet
 # by their menu links (reach_lib.links). The gates ON the walked maps (Tangelo's roads, the storm, Mandarin's hold, the
 # whirlpools, the Gyms' stories...) are tried both sides by orange_gates and walked by orange_playthrough, not here.
 import json as _json
 
-_TM = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+_TM = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _menu_links = links
 
 
@@ -35,7 +35,7 @@ print("   FAIL" if "ORANGE_ROUTE_49" in seen else "   OK", "Route 49 (open sea, 
 story.inventory["HM_SURF"] = 1
 seen = report("Lapras's Surf", S, seen)
 WALKED = sorted(k for k in _TM if (PROG.get(k) or {}).get("region") == "ORANGE")
-gone = [k for k in WALKED if k not in seen and k not in ("LAWRENCE_SHIP", "NEW_ISLAND")]   # (batch 23: New Island only by the Hamlin ferry, with the ticket)   # (batch 22: Lawrence III's palace is reached only by the story's beam)
+gone = [k for k in WALKED if k not in seen and k not in ("LAWRENCE_SHIP", "NEW_ISLAND", "ORANGE_PALLET")]   # (12-13: the prologue's Pallet, only at a new game; never walked back to)   # (batch 23: New Island only by the Hamlin ferry, with the ticket)   # (batch 22: Lawrence III's palace is reached only by the story's beam)
 print("   OK" if not gone else "   FAIL", f"every walked Orange place is joined to Valencia by the maps ({len(WALKED)} places) {gone}")
 for b in ["CORAL_EYE", "SEA_RUBY", "SPIKE_SHELL", "JADE_STAR"]:   # (the walked Gyms: their badges are given on the maps; no menu gate left)
     badge(R, b)
@@ -48,7 +48,7 @@ POST = []
 story.story_flags["beat_orange_champion"] = True
 seen = report("champion", S, seen)
 ALL = [k for k, a in PROG.items() if isinstance(a, dict) and a.get("region") == "ORANGE"]
-NOT_WALKED_TO = {"FIRE_ISLAND", "ICE_ISLAND", "LIGHTNING_ISLAND", "LAWRENCE_SHIP", "NEW_ISLAND"}   # (the Movie 2000 story's places: after the League, by Melody's play;
+NOT_WALKED_TO = {"FIRE_ISLAND", "ICE_ISLAND", "LIGHTNING_ISLAND", "LAWRENCE_SHIP", "NEW_ISLAND", "ORANGE_PALLET"}   # (the Movie 2000 story's places: after the League, by Melody's play;
                                                                                   #  batch 22: Lawrence III's palace has no way in but the story's beam)
 missing = [k for k in ALL if k not in seen and k not in NOT_WALKED_TO]
 print("   OK" if not missing else "   FAIL", f"every Orange area reachable: {missing}")

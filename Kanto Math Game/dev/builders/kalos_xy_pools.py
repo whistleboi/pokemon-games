@@ -9,7 +9,7 @@ import re
 import sys
 
 ENC = json.load(open(sys.argv[1]))
-P = "assets/kalos_area_data.json"
+P = "assets/data/kalos_area_data.json"
 raw = open(P, encoding="utf-8", newline="").read()
 d = json.loads(raw)
 sp = d["STORY_PROGRESSION"]

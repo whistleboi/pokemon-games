@@ -195,7 +195,7 @@ if _lead is None or _lead.id != 495:
     from src.pokemon.data import Pokemon
     story.player_team = [Pokemon(raw, g.assets, size_mult=3.125)]
 story.player_team[0].level = max(story.player_team[0].level, 18)
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _sp = g.loader.area_data["STORY_PROGRESSION"]
 
 print("1) the maps: batch 2 from Black 2's own layouts")
@@ -300,13 +300,39 @@ t = town("POKESTAR_STUDIOS", "studio", (14, 21))
 put(14, 21, (0, -1)); step(0, -1)
 play(lambda: flags.get("b2_first_film") and idle(), 6000)
 check(films and films[0][0] == "brycen_man" and films[0][1] == "good", f"your first film, Brycen-Man Strikes Back: a happy ending ({films})")
-check(_ps.rank(story) == 2 and flags.get("pokestar_happy_brycen_man"), "your Star Rank rises; the next script opens")
-check([s["key"] for s in _ps.unlocked(story)] == ["brycen_man", "full_metal_cop"], "the script list: two now")
+check(flags.get("pokestar_points") == 3 and _ps.rank(story) == 1 and flags.get("pokestar_happy_brycen_man"),
+      "a happy ending: 3 star points, Star Level 1")
+check([s["key"] for s in _ps.unlocked(story)] == ["brycen_man", "invaders", "timegate", "mystery_door", "red_fog"],
+      "Brycen-Man's happy ending opens Invaders, Timegate Traveler, Mystery Doors and Red Fog of Terror")
+check(int(flags.get("pokestar_box", 0)) > 0, "the box office takings are kept")
 films.clear()
-FILM_PICK.update(want="odd", script="full_metal_cop")
+FILM_PICK.update(want="odd", script="invaders")
 talk("Assistant director")
-check(films and films[0] == ("full_metal_cop", "odd", 3), f"the assistant director's list: Full Metal Cop, a strange ending ({films})")
-check(not flags.get("pokestar_happy_full_metal_cop") and len(_ps.unlocked(story)) == 2, "a strange ending doesn't open the next script")
+check(films and films[0] == ("invaders", "odd", 1), f"the assistant director's list: Invaders, a strange ending ({films})")
+check(flags.get("pokestar_points") == 18 and not flags.get("pokestar_happy_invaders") and len(_ps.unlocked(story)) == 5,
+      "a strange ending: 15 star points, and it doesn't open the sequel")
+from src.world import pokestar_films as _pf
+check(len(_pf.FILMS) == 40 and len(_pf.SERIES) == 11 and all(len(f["beats"]) == 3 for f in _pf.FILMS),
+      "Pokestar's 11 series, 40 films, each three beats")
+_save = dict(flags)
+flags["pokestar_points"] = 40
+check(_pf.series_open(story, "giant") and not _pf.series_open(story, "memories"), "The Giant Woman! at Star Level 3")
+flags["beat_unova_champion"] = True
+check(all(_pf.film_open(story, _pf.BY_KEY[k]) for k in ("brycen_man_2", "big_monster", "love", "ghost")),
+      "after the Hall of Fame: Brycen-Man's sequels, Big Monster, Love and Battles, Ghost Eraser")
+check(not _pf.film_open(story, _pf.BY_KEY["brycen_man_4"]) and not _pf.series_open(story, "cop"),
+      "Strikes Back Harder and Full Metal Cop still shut")
+for f in _pf.FILMS:
+    flags["pokestar_happy_" + f["key"]] = f["key"] != "brycen_man_4"
+flags["pokestar_best_box"] = 500
+check(_pf.film_open(story, _pf.BY_KEY["brycen_man_4"]) and _pf.series_open(story, "cop"),
+      "every other film happy: Strikes Back Harder; $500 billion: Full Metal Cop")
+flags["pokestar_points"] = 95
+_mv = _ps.MovieState(g, None, None); _mv.draw()
+check(len(_mv.buttons) == 41 and all(r.bottom <= g.screen.get_height() for r in _mv.buttons),
+      f"the assistant director's list fits all 40 films on screen ({len(_mv.buttons)} buttons)")
+pygame.image.save(g.screen, f"{S}/unovab2_04b_pokestar_list.png")
+flags.clear(); flags.update(_save)
 from src.world import medals as _medals
 story.inventory["MEDAL_BOX"] = 1
 _ml = _medals.hand_out(story)

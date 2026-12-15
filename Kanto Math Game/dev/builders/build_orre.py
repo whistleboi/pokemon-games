@@ -8,6 +8,13 @@ import os
 import re
 import sys
 
+# (Retired, 12-14: Orre's first build. Since then the batches, the story rework and the canon gaps have changed its data in
+#  place - SHADOW_DATA / FORM_MAP in assets/data/orre_area_data.json are the live Shadow list (132 forms with XD's own
+#  Makuhita, 9441). Run again, this would write the old data back over all of that, and src/core/game.py too.)
+if "--from-scratch" not in sys.argv:
+    sys.exit("build_orre.py is retired (12-14): Orre's data is edited in place now. Pass --from-scratch only to rebuild Orre "
+             "from nothing, knowing it undoes every later batch.")
+
 sys.path.insert(0, sys.argv[1])
 from sublib import Sub, event, trainer, battle, boss  # noqa: E402
 from textjson import TextJSON  # noqa: E402
@@ -15,7 +22,7 @@ from orre_shadows import SHADOW_LIST  # noqa: E402
 
 S = Sub("ORRE", None, "ORRE", {})
 SNAG = "has_item:SNAG_MACHINE"
-names = json.load(open("assets/pokemon_names.json", encoding="utf-8"))
+names = json.load(open("assets/data/pokemon_names.json", encoding="utf-8"))
 
 # Shadow forms: smart IDs 9301-9431 in dex order (dark sprites made below), one per species, from orre_shadows.py.
 def _slug(name):
@@ -281,7 +288,7 @@ S.mission("orre_m5", "SIDE", "Gale of Darkness",
 
 form_map = {str(sid): {"id": base, "form": "shadow", "name": f"Shadow {name}"}
             for sid, base, name, *_ in SHADOW_LIST}
-S.save("assets/orre_area_data.json", extra={
+S.save("assets/data/orre_area_data.json", extra={
     "REGION_START": {"ORRE": {"order": 3.5, "travel_only": True, "storage_region": "HOENN", "no_badges": True, "subtitle": "COLOSSEUM / ORRE",
                               "start_area": "PHENAC_CITY", "dex_range": [0, -1], "dex_extra": []}},
     "FORM_MAP": form_map})
@@ -300,7 +307,7 @@ def shadow(r, g, b, a):
     return (int(40 + 90 * k), int(20 + 50 * k), int(70 + 120 * k), a)
 
 
-SP = "assets/sprites/pokemon"
+SP = "assets/graphics/sprites/pokemon"
 # Hand-made art that the tint must never overwrite: Jordan's Shadow Lugia (front) and its back sprite.
 CUSTOM_ART = {f"{SP}/9400.png", f"{SP}/back/9400.png"}
 made = 0
@@ -321,19 +328,19 @@ for sid, base, *_ in SHADOW_LIST:
 print("shadow sprites:", made)
 
 # ---- Hoenn: air transit from Lilycove after the Hoenn title. Jirachi moves to Orre.
-H = TextJSON("assets/hoenn_area_data.json")
+H = TextJSON("assets/data/hoenn_area_data.json")
 if not any("Orre" in o.get("text", "") for o in H.data()["STORY_PROGRESSION"]["LILYCOVE_CITY"]["travel_options"]):
     H.append("LILYCOVE_CITY", "travel_options", {
         "text": "Air Transit to Orre", "target_area": "PHENAC_CITY", "condition": "beat_hoenn_champion",
         "message": "The plane flies far over the sea to the desert region of Orre. Next stop: Phenac City!"})
     H.save()
-p = "assets/hoenn_area_data.json"
+p = "assets/data/hoenn_area_data.json"
 s = open(p, encoding="utf-8").read()
 s2 = re.sub(r'(\"HOENN_SKY_PILLAR_PERCENTAGES\": \{[^}]*?), \"385\": 2', r"\1", s)
 if s2 != s:
     open(p, "w", encoding="utf-8", newline="").write(s2)
 
-K = TextJSON("assets/pokemon_area_data.json")
+K = TextJSON("assets/data/pokemon_area_data.json")
 missing = [k for k in ["SNAG_MACHINE"] if k not in K.data()["GAME_CONFIG"]["KEY_ITEMS"]]
 if missing:
     K.s = K.s.replace('    "KEY_ITEMS": [\n', '    "KEY_ITEMS": [\n      "SNAG_MACHINE",\n', 1)

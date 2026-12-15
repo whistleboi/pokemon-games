@@ -139,7 +139,7 @@
 ## Unreleased: every route is a dungeon map
 
 - **Every route, cave and building is walked on a map**, Mystery Dungeon style, in every region: the map replaces the route menu. You walk as your trainer, with your lead Pokemon following a step behind. Tap a tile to walk there, or use the arrow keys. Each visit makes a new layout.
-- **How each place looks:** Kanto's areas have their own recipes in `assets/dungeon_routes.json` (fields, forests, caves going down floor by floor, buildings, the open sea). Everywhere else the look comes from the area's battle type, with snow and desert looks too.
+- **How each place looks:** Kanto's areas have their own recipes in `assets/data/dungeon_routes.json` (fields, forests, caves going down floor by floor, buildings, the open sea). Everywhere else the look comes from the area's battle type, with snow and desert looks too.
 - **Wild Pokemon wander the map** and chase you once they see you. Bump into one (or let it reach you) and pick:
   - **MATH:** one question. A right answer throws a ball at the route catch's odds, and a quick answer weakens it more, as on the catch screen. A wrong answer and it runs away.
   - **BATTLE:** the full battle screen. You come back to the same spot on the map.
@@ -153,7 +153,7 @@
 - **The Bug-Catching Contest** (National Park, Johto; any day, once a day): talk to the officer for the contest's own map. Bugs roam it; you get 20 Sport Balls and 150 turns, catch with MATH only, and keep only your best catch. When time's up (or you leave by the gate) the judges score it: 1st place wins a Sun Stone, 2nd an Everstone, 3rd a Rare Candy, and you keep your bug.
 - **Buttons:** POKeMON (your party), POKeDEX, and WAIT (a turn standing still: the wild Pokemon come to you). HONEY is used from the Bag; SWEET SCENT is the H key (once a floor).
 - **Items lie about** each floor, from the area's loot table (weights you can tune), and **TM spots** hold a TM picked once per save among the TMs you don't have.
-- Characters, legendaries and objects are Pokemon Journeys' overworld sprites (`assets/dungeon/characters`; which is whose: `assets/dungeon_sprites.json`).
+- Characters, legendaries and objects are Pokemon Journeys' overworld sprites (`assets/graphics/dungeon/characters`; which is whose: `assets/data/dungeon_sprites.json`).
 - Not yet: saving keeps the area but not your place on the map (loading starts a fresh layout).
 
 ## Unreleased: opponents follow your team, Hoenn's story as in Omega Ruby / Alpha Sapphire
@@ -470,7 +470,7 @@
 - **The new-game steps redesigned.**
   - **Trainer and rival:** you pick on a stage with < >, type the name in a proper name box (the default shows until you type), and NEXT is in the text box. A "Step 1 of 4" marker shows in the header.
   - **Region:** each region is a picture card of its first town, labelled with its games and the sub-regions it opens up (Kanto: Sevii and Orange Islands; Hoenn: Orre; Sinnoh: Hisui and Sinjoh Ruins; Unova: Decolore Islands; Galar: Isle of Armor and Crown Tundra; Paldea: Kitakami and Blueberry Academy).
-- **Kanto's own soundtrack, from Pokémon Journeys.** Its 48 Kanto tracks are in `assets/music/kanto` (`dev/builders/import_journeys_music.py` copies them).
+- **Kanto's own soundtrack, from Pokémon Journeys.** Its 48 Kanto tracks are in `assets/audio/music/kanto` (`dev/builders/import_journeys_music.py` copies them).
   - **Areas:** in Kanto, every town, route and dungeon plays its own theme, shared out the way the original games did (Viridian, Pewter and Saffron share one; Routes 3-10 share Route 3's; the caves share Mt. Moon's).
   - **Battles:** wild, trainer, Gym, Elite Four and Champion battles use the Kanto battle themes, followed by the trainer or Gym victory tunes. Gyms play the Gym theme inside.
   - **Title screen:** plays the Hall of Fame theme. Other regions keep their music.
@@ -1043,7 +1043,7 @@ The DLC areas existed but had some things wrong. Fixed:
 - **Bag pages.** A full pocket splits into pages with UP/DOWN buttons and a page count, so every item can be reached.
 - **Shiny Pokémon make their sound again.** The game now finds `Shiny.mp3`.
 - **Shiny back sprites:** 1,084 downloaded, including regional forms and the three Paldean Tauros breeds. "Galarian Psyduck" isn't a real form, so it keeps the normal back.
-- **Stand-in art** for anything without its own picture yet, in `assets/backgrounds/generic/`:
+- **Stand-in art** for anything without its own picture yet, in `assets/graphics/backgrounds/generic/`:
   - The cute Pokémon Center and Mart pictures for every Center and Mart.
   - New pixel-art gym, lab, Mom's house, town, and generic building (museums, lighthouses and so on).
   - Battle backdrops for gyms, Elite Four rooms, indoor areas and deserts.
@@ -1128,7 +1128,7 @@ This covers everything since "any-region starts, playable Gen 3–9 regions". Th
 ### Battles
 - **Moves.** You now press FIGHT, choose one of up to four moves, then answer the math question.
   - Moves come from real level-up learnsets, and only damaging, weather and status moves are used.
-  - Move data covers 765 moves in `assets/moves.json`.
+  - Move data covers 765 moves in `assets/data/moves.json`.
   - New moves are learned on level-up. When a Pokémon already knows four, the weakest one is replaced.
 - **Fixed: wrong type effectiveness.** Moves had been taking the attacker's best type, which is why Tackle showed as super effective. Each move now has its real type.
 - **Fixed: foe never attacking.** A message callback was firing again on later text. That ended turns early, so the foe never attacked and the same math question repeated, most visibly in rain.

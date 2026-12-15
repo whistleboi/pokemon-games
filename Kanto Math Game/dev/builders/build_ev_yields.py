@@ -1,4 +1,4 @@
-"""Build assets/ev_yields.json: each species' effort-point yield (the games' "EV yield"), from Pokemon Essentials'
+"""Build assets/data/ev_yields.json: each species' effort-point yield (the games' "EV yield"), from Pokemon Essentials'
 PBS files (pokemon.txt for Gen 1-8, the Gen 9 Pack's pokemon_base for Gen 9). Both list the species in National Dex
 order, so the Nth entry is species N; the name is checked against ours.
   python dev/builders/build_ev_yields.py <Essentials folder>"""
@@ -35,7 +35,7 @@ def main(root):
     gen9 = entries(os.path.join(pbs, "Gen 9 Content (Standalone)", "pokemon_base_Gen_9_Pack.txt"))
     here = os.path.dirname(os.path.abspath(__file__))
     assets = os.path.join(here, "..", "..", "assets")
-    names = json.load(open(os.path.join(assets, "pokemon_names.json"), encoding="utf-8"))
+    names = json.load(open(os.path.join(assets, "data", "pokemon_names.json"), encoding="utf-8"))
     by_id = {}
     if isinstance(names, dict):
         for k, v in names.items():
@@ -49,7 +49,7 @@ def main(root):
         if ours and norm(ours)[:6] != norm(e["key"]).replace("FE", "F").replace("MA", "M")[:6] and norm(ours)[:4] != norm(e["key"])[:4]:
             odd.append((i, ours, e["key"]))
         out[str(i)] = e["evs"]
-    with open(os.path.join(assets, "ev_yields.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(assets, "data", "ev_yields.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, separators=(",", ":"))
     print(len(out), "species; names that look different:", odd[:20])
 

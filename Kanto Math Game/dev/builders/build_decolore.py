@@ -1,6 +1,12 @@
 """The Decolore Islands (Unova, after the Unova title): five islands, a ferry with trainers, and
-Team Plasma's Genesect. Run from the game folder: python build_decolore.py <scratchpad>"""
+Team Plasma's Genesect. Run from the game folder: python build_decolore.py <scratchpad>
+
+STALE (12-10): this is the pre-anime Decolore (Plasma lab, Drives). "Decolore as in the anime" (b964151e6) replaced it and
+assets/data/decolore_area_data.json is now edited directly - rerunning this would wipe the current Decolore. Kept for
+reference only; it refuses to run."""
 import sys
+
+raise SystemExit("build_decolore.py is stale (pre-anime Decolore): edit assets/data/decolore_area_data.json instead.")
 
 sys.path.insert(0, sys.argv[1])
 from sublib import Sub, event, trainer, battle  # noqa: E402
@@ -178,10 +184,10 @@ S.mission("decolore_m3", "SIDE", "Genesect",
 S.mission("decolore_m4", "SIDE", "The Paladin Tournament",
           "Gym Leaders from all over Unova battle in the Paladin Tournament. Can you beat Alder in the final?",
           {"flag": "decolore_lab_cleared", "flag_not": "paladin_tournament_won"}, "Rare Candy")
-S.save("assets/decolore_area_data.json")
+S.save("assets/data/decolore_area_data.json")
 
 # ---- Hook into Unova: a ferry from Castelia; P2 Laboratory's Genesect moves to Torom Island.
-U = TextJSON("assets/unova_area_data.json")
+U = TextJSON("assets/data/unova_area_data.json")
 sp = U.data()["STORY_PROGRESSION"]
 if not any("Decolore" in o.get("text", "") for o in sp["CASTELIA_CITY"]["travel_options"]):
     U.append("CASTELIA_CITY", "travel_options",
@@ -196,7 +202,7 @@ if sp["P2_LABORATORY"].get("area_boss"):
                             "\"Genesect capsules moved to Torom Island, Decolore. Drives to follow.\"",
                             "The Decolore ferry leaves from Castelia City."]}})
 U.save()
-K = TextJSON("assets/pokemon_area_data.json")
+K = TextJSON("assets/data/pokemon_area_data.json")
 new = ["BURN_DRIVE", "DOUSE_DRIVE", "CHILL_DRIVE", "SHOCK_DRIVE"]
 missing = [k for k in new if k not in K.data()["GAME_CONFIG"]["KEY_ITEMS"]]
 if missing:

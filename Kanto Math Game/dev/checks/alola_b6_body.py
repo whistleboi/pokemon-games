@@ -22,9 +22,9 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 story.starting_region = "ALOLA"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _geo = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))
-_ad = json.load(open("assets/alola_area_data.json", encoding="utf-8"))
+_ad = json.load(open("assets/data/alola_area_data.json", encoding="utf-8"))
 _sp = _ad["STORY_PROGRESSION"]
 PLACES = ("DIGLETTS_TUNNEL", "ALOLA_ROUTE_9", "KONIKONI_CITY", "MEMORIAL_HILL", "AKALA_OUTSKIRTS", "RUINS_OF_LIFE",
           "HANO_GRAND_RESORT")
@@ -43,7 +43,7 @@ for key in PLACES:
     m = _tm.get(key) or {}
     pic = (m.get("roofs") or {}).get("_picture", {}).get("f", "")
     check(len(m.get("art", [])) == _geo[key]["h"] and pic == "sm_ground/A_%s.png" % key
-          and _os.path.exists("assets/sm_3d/A_%s.npz" % key),
+          and _os.path.exists("assets/3d/alola/A_%s.npz" % key),
           f"{key}: field set {_geo[key]['world']}, {_geo[key]['w']} x {_geo[key]['h']}, its scene")
 K = _tm["KONIKONI_CITY"]
 check({"center", "boutique", "salon", "olivia", "olivia_2f", "restaurant", "restaurant_2", "restaurant_3", "house_120",
@@ -166,7 +166,7 @@ except Exception as e:
 print("5b) the beaches (floor kind 6 is their sand)")
 for key in ("HEAHEA_BEACH", "HANO_BEACH"):
     sand = sum(r.count("s") for r in _tm[key]["art"])
-    check(sand > 500 and _os.path.exists("assets/sm_3d/A_%s.npz" % key), f"{key}: {sand} tiles of sand to walk, its scene")
+    check(sand > 500 and _os.path.exists("assets/3d/alola/A_%s.npz" % key), f"{key}: {sand} tiles of sand to walk, its scene")
 HB = _tm["HEAHEA_BEACH"]
 check(set(HB["exits"].values()) == {"HEAHEA_CITY"} and sum(1 for c in _opts_of(HB["people"]) if c.get("text") == "Pyukumuku") == 4,
       "Heahea Beach: in from the city's road; four Pyukumuku block the stairs to the hotel loop")
@@ -180,9 +180,9 @@ for key, sid in (("DIGLETTS_TUNNEL", "2008"), ("MEMORIAL_HILL", "708"), ("AKALA_
     a = _sp[key]
     check(a.get("day_pool_percentages") == key + "_DAY_PERCENTAGES" and sid in _ad.get(key + "_PERCENTAGES", {}),
           f"{key}: Ultra Sun + Ultra Moon's own table ({sid} in it)")
-_mu = json.load(open("assets/music/alola/music.json", encoding="utf-8"))
+_mu = json.load(open("assets/audio/music/alola/music.json", encoding="utf-8"))
 check(_mu["areas"].get("KONIKONI_CITY") == "nj_c03" and _mu["areas"].get("RUINS_OF_LIFE") == "nj_ruin"
-      and all(_os.path.exists("assets/music/alola/%s.ogg" % n) for n in ("nj_c03", "nj_ruin", "mj_s01")),
+      and all(_os.path.exists("assets/audio/music/alola/%s.ogg" % n) for n in ("nj_c03", "nj_ruin", "mj_s01")),
       "Konikoni's, the ruins' and the USUM-only building's own tracks")
 
 print(f"\n##### {len(fails)} failures")

@@ -33,12 +33,13 @@ def exit_tiles(area):
 
 def walk_from(st, start):
     """Every tile you can walk to from start (rides not taken)."""
+    ppl = st._people()   # (once, not per tile: Checks 12-09)
     seen, q = {start}, deque([start])
     while q:
         t = q.popleft()
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             n = (t[0] + dx, t[1] + dy)
-            if n not in seen and st._open(n):
+            if n not in seen and st._open(n, ppl):
                 seen.add(n)
                 q.append(n)
     return seen
@@ -92,12 +93,13 @@ def _paldea_looks():   # (as dev/builders/unova_figures.py looks("paldea"), read
                         out[f"{key}:{o['text']}"] = {"draw": "none"}
     return out
 _want = _paldea_looks()
-_have = json.load(open("assets/dungeon_sprites.json", encoding="utf-8"))["figures"]
-_miss = sorted(k for k, v in _want.items() if _have.get(k) != v)
+_have = json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8"))["figures"]
+_own = {k for k, v in _have.items() if v.get("own")}   # (a crowd's one name: each drawn by their own "_look", F10 12-13)
+_miss = sorted(k for k, v in _want.items() if k not in _own and _have.get(k) != v)
 check(not _miss, f"every Paldea person has their own look ({len(_want)}; missing {_miss[:5]})")
 # Every Paldea area's wild pools are where the game looks them up: the area file's top level (12-08: 19 sat inside
 #  STORY_PROGRESSION, so from Area Two on nothing was wild)
-_ad = json.load(open("assets/paldea_area_data.json", encoding="utf-8"))
+_ad = json.load(open("assets/data/paldea_area_data.json", encoding="utf-8"))
 _bad = sorted({v for k, a in _ad["STORY_PROGRESSION"].items() if k.startswith(("PALDEA_", "INLET", "CABO")) and isinstance(a, dict)
                for f, v in a.items() if f.endswith("pool_percentages") and isinstance(v, str) and not _ad.get(v)})
 _inside = sorted(k for k in _ad["STORY_PROGRESSION"] if k.endswith("_PERCENTAGES"))

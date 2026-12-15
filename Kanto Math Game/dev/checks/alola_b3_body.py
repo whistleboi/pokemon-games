@@ -20,9 +20,9 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 story.starting_region = "ALOLA"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _geo = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))
-_ad = json.load(open("assets/alola_area_data.json", encoding="utf-8"))
+_ad = json.load(open("assets/data/alola_area_data.json", encoding="utf-8"))
 
 
 def _opts_of(people):
@@ -33,7 +33,7 @@ print("1) the maps, their scenes and ways")
 for key in ("BIG_WAVE_BEACH", "SANDY_CAVE", "TEN_CARAT_HILL", "FARTHEST_HOLLOW"):
     m = _tm.get(key) or {}
     pic = (m.get("roofs") or {}).get("_picture", {}).get("f", "")
-    check(len(m.get("art", [])) == _geo[key]["h"] and pic == "sm_ground/A_%s.png" % key and _os.path.exists("assets/sm_3d/A_%s.npz" % key),
+    check(len(m.get("art", [])) == _geo[key]["h"] and pic == "sm_ground/A_%s.png" % key and _os.path.exists("assets/3d/alola/A_%s.npz" % key),
           f"{key}: field set {_geo[key]['world']}, {_geo[key]['w']} x {_geo[key]['h']}, its scene")
 check({"ALOLA_ROUTE_2", "SANDY_CAVE"} <= set(_tm["BIG_WAVE_BEACH"]["exits"].values()), "Big Wave Beach: Route 2 and Sandy Cave")
 check(_tm["ALOLA_ROUTE_2"]["exits"].get("<") == "BIG_WAVE_BEACH", "Route 2's west edge leads to the beach")

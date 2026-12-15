@@ -3,11 +3,11 @@ Mechanics list, next to the written Battle Facilities page (mechanics/battle-fac
 
     pages(B, F, items=None) -> {slug: {"title", "group", "blurb", "html", "toc"}}   (the shape build_site.mechanics() makes)
 
-  battle-cds            assets/orre_battle_cds.json    (src/world/battle_cd.py)
-  trainer-tower-floors  assets/trainer_tower.json      (src/world/trainer_tower.py)
-  pwt-tournaments       assets/b2_pwt.json             (src/world/pwt.py)
-  battle-subway-lines   assets/b2_subway.json          (src/world/battle_subway.py)
-  frontier-trainers     assets/frontier_gen3.json, frontier_gen4.json and the Brains in src/world/frontier.py
+  battle-cds            assets/data/orre_battle_cds.json    (src/world/battle_cd.py)
+  trainer-tower-floors  assets/data/trainer_tower.json      (src/world/trainer_tower.py)
+  pwt-tournaments       assets/data/b2_pwt.json             (src/world/pwt.py)
+  battle-subway-lines   assets/data/b2_subway.json          (src/world/battle_subway.py)
+  frontier-trainers     assets/data/frontier_gen3.json, frontier_gen4.json and the Brains in src/world/frontier.py
 
 items: the item slugs that have an item page (an item is linked only when it has one)."""
 import ast
@@ -29,7 +29,7 @@ class _Out:
     def __init__(self, B, F, items):
         self.B, self.F = B, F
         self.items = set(items or ())
-        self.moves = json.load(open(os.path.join(F.A, "moves.json"), encoding="utf-8"))
+        self.moves = json.load(open(os.path.join(F.A, "data", "moves.json"), encoding="utf-8"))
         self.old = {}   # (older spellings some trainer sets use: src/pokemon/moves.py OLD_NAMES, as the game reads them)
         try:
             src = open(os.path.join(F.ROOT, "src", "pokemon", "moves.py"), encoding="utf-8").read()
@@ -108,7 +108,7 @@ class _Out:
 
 
 def _load(F, name):
-    return json.load(open(os.path.join(F.A, name), encoding="utf-8"))
+    return json.load(open(os.path.join(F.A, "data", name), encoding="utf-8"))
 
 
 def _class_words(c):

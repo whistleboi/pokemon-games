@@ -2,14 +2,14 @@
 following-Pokemon sheets recoloured as bare steel - each pixel's brightness laid on a cold grey-blue metal ramp, a little
 brighter at the top so the plates catch the light (the way shadow_overworld.py makes the Shadow forms' looks).
 
-    assets/dungeon/followers/<dex>_robo.png      a map figure {"pokemon": dex, "form": "robo"} (assets/dungeon_sprites.json)
+    assets/graphics/dungeon/followers/<dex>_robo.png      a map figure {"pokemon": dex, "form": "robo"} (assets/data/dungeon_sprites.json)
 
 Run from the game folder:  python dev/builders/robo_overworld.py"""
 import os
 
 import pygame
 
-FOLLOW = os.path.join("assets", "dungeon", "followers")
+FOLLOW = os.path.join("assets", "graphics", "dungeon", "followers")
 ROBOTS = (383, 382)   # Groudon, Kyogre
 RAMP = [(28, 32, 42), (62, 70, 86), (104, 114, 132), (150, 160, 176), (196, 204, 216), (236, 240, 246)]
 

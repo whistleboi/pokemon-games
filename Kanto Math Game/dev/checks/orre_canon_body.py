@@ -53,7 +53,7 @@ check("## Summary" in _text and os.getcwd().replace("\\", "/").split("/")[-1] in
 _dec = _json.load(open(os.path.join(_H, "orre_check", "ocanon_decisions.json"), encoding="utf-8"))
 
 # ---- species: the evolution lines, to tell an earlier stage from another Pokemon
-_evo = _json.load(open("assets/pokemon_evolutions.json", encoding="utf-8-sig"))
+_evo = _json.load(open("assets/data/pokemon_evolutions.json", encoding="utf-8-sig"))
 _key = lambda s: _re.sub(r"[^A-Z0-9]", "", s.upper())
 _up = {}   # a species -> the ones it evolves into, all the way up
 for _a, _bs in _evo.items():

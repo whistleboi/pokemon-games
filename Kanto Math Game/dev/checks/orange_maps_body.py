@@ -21,7 +21,7 @@ def check(c, m):
 
 
 g.dungeon_routes = True; g.walk_towns = True
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _area = g.loader.area_data["STORY_PROGRESSION"]
 import importlib.util as _u
 _spec = _u.spec_from_file_location("oi57", "dev/builders/town_maps/oi57.py")
@@ -92,7 +92,7 @@ for key in BUILT:
           f"{key}: opens on its 5.7 map ({w} x {h}, {'town' if is_town else 'route'}), in from {came}")
     check(all("oi_ground/" in json.dumps(f.get("roofs", {})) for f in _parts), f"{key}: drawn from 5.7's own picture (every floor)")
     for rname, room in (m.get("rooms") or {}).items():
-        outs = [v for v in room.get("exits", {}).values() if str(v).startswith(("OUT:", "ROOM:"))]
+        outs = [v for v in room.get("exits", {}).values() if str(v).startswith(("OUT:", "ROOM:"))] + [v[0] for v in (room.get("links") or {}).values() if v[0] in m["rooms"]]   # (12-13: a link room's door back to the Center 2F)
         _own = "oi_ground/" in json.dumps(room.get("roofs", {})) or (key, rname) in (("VALENCIA_ISLAND", "home"), ("VALENCIA_ISLAND", "home_2"))
         check(outs and _own, f"{key}@{rname}: 5.7's own room (Mom's home: Kanto's, 11-18), with its way out {outs}")
         st = open_map(key, came)
@@ -120,6 +120,8 @@ if "VALENCIA_ISLAND" in BUILT:
     story.starting_region = "ORANGE"
     st = region_opening_state(g, "ORANGE")
     check(st is not None, "a new Orange game opens on the walked map (starter_in_town)")
+    from src.states.orange_start import OrangeStartState as _OSS
+    _asked = isinstance(st, _OSS)   # (12-13: a new Orange game asks Pallet Town or Valencia first; here, Valencia)
     g.change_state(st)
     for _ in range(600):
         if isinstance(g.current_state, _WTS):
@@ -127,8 +129,11 @@ if "VALENCIA_ISLAND" in BUILT:
         c = g.current_state
         if getattr(c, "dialogue_box", None) is not None and getattr(c.dialogue_box, "visible", False):
             c.dialogue_box.advance()
+        elif isinstance(c, _OSS):
+            c.choose("VALENCIA ISLAND"); continue
         c.update(); _draw_some(c)
     t = g.current_state
+    check(_asked, "a new Orange game first asks where to start: Pallet Town (the prologue) or Valencia Island")
     check(isinstance(t, _WTS) and t.area_key == "VALENCIA_ISLAND" and t.room is None and tuple(t.player) == (24, 60),
           f"you start at Valencia's airport, where 5.7's blimp lands you ({getattr(t, 'area_key', None)}, {getattr(t, 'player', None)})")
     _ppl = t._people()
@@ -218,7 +223,7 @@ _v = _area["VERMILLION_CITY"]
 check(any(o.get("move_region") == "ORANGE" and "Blimp" in o["text"] for o in _v["travel_options"])
       and not any("S.S. Anne to the Orange" in o.get("text", "") for o in _v["travel_options"]), "Kanto's way to Orange is a blimp, not the S.S. Anne")
 import pygame as _pg
-_top = _pg.image.load("assets/tiles/oi_top/o_val.png")
+_top = _pg.image.load("assets/graphics/tiles/oi_top/o_val.png")
 check(_top.get_at((296 + 64, 960 + 32)).a > 0 and _top.get_at((296 + 64, 1056 + 32)).a > 0, "the two moored blimps are drawn on Valencia's layer over you")
 print("4) batch 3: Mikan Gym, Cissy's tests then her battle")
 if "MIKAN_ISLAND" in BUILT:
@@ -380,7 +385,7 @@ if "MT_NAVEL" in BUILT:
     from src.world import seasons as _sea
     check(_sea.area_weather(g, "MT_NAVEL") == "SNOW", "...and battles there start in the snow (Hail / Blizzard)")
     _dn = _ev1(next(o for o in _area["MT_NAVEL"]["route_menu"] if o["text"] == "Danny")["event"])["battle"]
-    check(_dn["sprite"] == "danny_oi.png" and _os.path.isfile("assets/sprites/trainers/danny_oi.png"), "Danny: 5.7's own battle picture (trainer pic 119)")
+    check(_dn["sprite"] == "danny_oi.png" and _os.path.isfile("assets/graphics/sprites/trainers/danny_oi.png"), "Danny: 5.7's own battle picture (trainer pic 119)")
     check(not {"37", "27", "41", "42"} & set(g.loader.area_data["ORANGE_MT_NAVEL_PERCENTAGES"]), "Navel Mountain: the old menu extras (Vulpix, Sandshrew, Zubat, Golbat) dropped")
 if "SEVEN_GRAPEFRUITS" in BUILT:
     # (11-19, Jordan: the old pokeorange hack's Gen 2 species back where it had them - Mareep, Flaaffy, Skiploom here; Hoppip on Pinkan)
@@ -591,7 +596,7 @@ _rm = _RMS(g, g.current_state, fly=True)
 _want = [k for k in _fl2 if _area.get(k, {}).get("region") == "ORANGE"]
 check(all(k in _rm.visited for k in _want),
       f"...and every one of them is on the Orange Town Map to fly from ({sorted(set(_want) - _rm.visited)})")
-_pts = (json.load(open("assets/map_points.json", encoding="utf-8")).get("region_maps") or {}).get("ORANGE", {}).get("points", {})
+_pts = (json.load(open("assets/data/map_points.json", encoding="utf-8")).get("region_maps") or {}).get("ORANGE", {}).get("points", {})
 check(all(k in _pts for k in _want), f"...each with its own point on the Town Map ({sorted(set(_want) - set(_pts))})")
 _fl(g, "ORANGE_ROUTE_64")
 for _ in range(400):
@@ -648,12 +653,12 @@ if "ORANGE_ROUTE_64" in BUILT:
 print("10) batch 13 answers and batch 14 (11-17): the dex, Desert Town's herd, Trovitopolis, the Sewers, Route 65, Trovita")
 _dl = g.loader.area_data["REGION_START"]["ORANGE"]["dex_list"]
 _drop = [171, 176, 177, 178, 179, 180, 183, 191, 192, 211, 218, 219, 223, 226, 231, 232]
-_ofile = json.load(open("assets/orange_area_data.json", encoding="utf-8"))
+_ofile = json.load(open("assets/data/orange_area_data.json", encoding="utf-8"))
 _left = sorted({k for k, v in _ofile.items() if k.endswith("_PERCENTAGES") and isinstance(v, dict) and any(x.isdigit() and int(x) in _drop for x in v)})
 _ext = g.loader.area_data["REGION_START"]["ORANGE"]["dex_extra"]   # (11-19, Jordan: the hack's species back, the dex only what Orange gives)
 _back = [171, 176, 179, 180, 183, 191, 192, 211, 218, 219, 223, 226, 231, 232]
-check(len(_dl) == 192 and set(_back) <= set(_ext) <= set(_dl) and not {177, 178} & set(_dl) and len(_left) >= 8,
-      f"Orange dex (Jordan 11-23: everything Orange gives, odex.py): 192; the old hack's species back as extras and in their tables, Natu and Xatu not ({len(_dl)}; {_left[:4]})")
+check(len(_dl) == 193 and 151 in _dl and set(_back) <= set(_ext) <= set(_dl) and not {177, 178} & set(_dl) and len(_left) >= 8,
+      f"Orange dex (Jordan 11-23: everything Orange gives, odex.py): 193 with Mew (12-13); the old hack's species back as extras and in their tables, Natu and Xatu not ({len(_dl)}; {_left[:4]})")
 check(not {"MANDARIN_DESERT", "SUNRAY_CAVE"} & set(_ofile["STORY_PROGRESSION"]), "the menu-era Mandarin Desert and Sunray Cave are deleted")
 if "ORANGE_ROUTE_64" in BUILT:
     story.story_flags["orange_magnemite_saved"] = True
@@ -717,20 +722,27 @@ if "TROVITOPOLIS_SEWERS" in BUILT:
     _sm = next(o for o in _area["TROVITOPOLIS_SEWERS"]["route_menu"] if o["text"] == "Sewer man")["event"]
     check((_sm.get("tutor") or {}).get("move") == "THUNDER-WAVE", "The sewers' back room: the man teaches Thunder Wave once (5.7's tutor)")
 if "TROVITA_ISLAND" in BUILT:
-    for _f in ("orange_rudy_outside", "orange_rudy_flew", "orange_rudy_flew_scene", "orange_rudy_badge", "orange_rudy_down", "got_whirlpuller_trovita"):
+    for _f in ("orange_rudy_outside", "orange_rudy_flew", "orange_rudy_flew_scene", "orange_rudy_badge", "orange_rudy_down", "got_whirlpuller_trovita",
+               "orange_rudy_test", "orange_rudy_round", "orange_rudy_wins", "orange_rudy_losses", "orange_rudy_sent"):
         story.story_flags.pop(_f, None)
     story.inventory.pop("WHIRLPULLER", None)
     _bd = story.badges.setdefault("ORANGE", [])
     if "SPIKE_SHELL" in _bd:
         _bd.remove("SPIKE_SHELL")
     _play_event("TROVITA_ISLAND", "Rudy")
+    check(type(g.current_state).__name__ == "RudyBoatTest" and not story.story_flags.get("orange_rudy_outside"),
+          f"Trovita Gym: Rudy's speedboat target test comes first (12-13; played in section 36) ({type(g.current_state).__name__})")
+    story.story_flags["orange_rudy_test"] = True
+    _play_event("TROVITA_ISLAND", "Rudy")
     check(story.story_flags.get("orange_rudy_outside"), "Trovita Gym: Rudy asks you outside (5.7's var 34 -> 35)")
     _w = _play_scene("TROVITA_ISLAND", (29, 23), (0, 1), "orange_rudy_flew", "ORANGE_ROUTE_65")
     _c = g.current_state
     check(story.story_flags.get("orange_rudy_flew") and isinstance(_c, _WTS) and tuple(_c.player) == (37, 9),
           f"...outside he leads you to his balloon, and it sets you down on the cliff top (the ride scene) ({getattr(_c, 'player', None)})")
-    _play_event("TROVITA_ISLAND", "Rudy ")
-    _w = _drive("orange_rudy_badge")
+    _w = []
+    for _ in range(2):   # (12-13: his rounds, one talk each; two won is the badge - section 36)
+        _play_event("TROVITA_ISLAND", "Rudy ")
+        _w += _drive("orange_rudy_round" if not _w else "orange_rudy_badge") or ["?"]
     check("SPIKE_SHELL" in story.badges.get("ORANGE", []) and story.inventory.get("TM120", 0) >= 1,
           f"...Rudy battles you on the cliff: the Spike Shell Badge and TM Psychic (5.7's TM29 = our TM120) ({_w})")
     _play_event("TROVITA_ISLAND", "Rudy ")
@@ -831,7 +843,7 @@ if "VALENCIA_ISLAND" in BUILT:
     _v = _tm["VALENCIA_ISLAND"]
     check(_v["inside"].get("29,7") == "home" and _v["rooms"]["home"]["exits"].get("v") == "OUT:29,7" and "home_2" in _v["rooms"],
           "Valencia: Mom's home behind 5.7's door at 29,7, with its room upstairs")
-    _k = json.load(open("assets/town_maps.json", encoding="utf-8"))["PALLET_TOWN"]["rooms"]
+    _k = json.load(open("assets/data/town_maps.json", encoding="utf-8"))["PALLET_TOWN"]["rooms"]
     check(_v["rooms"]["home"]["art"] == _k["home"]["art"] and _v["rooms"]["home_2"]["art"] == _k["home_2"]["art"]
           and _v["rooms"]["home"]["roofs"]["_picture"]["f"] == _k["home"]["roofs"]["_picture"]["f"],
           "...built exactly as Kanto's player house (layout and picture, upstairs too)")
@@ -1045,7 +1057,7 @@ if "HAMLIN_ISLAND" in BUILT:
     check(story.inventory.get("SCOPE_LENS") == 1, "...back in town Poncho gives you a Scope Lens (3 -> 4)")
     from src.states.systems import fly_map as _fm
     check(_fm.fly_name(g, "HAMLIN_ISLAND") == "Hamlin Island" and _area["HAMLIN_ISLAND"].get("fly_point", {}).get("room") == "center"
-          and "TARROCO_ISLAND" in json.load(open("assets/map_points.json", encoding="utf-8"))["region_maps"]["ORANGE"]["points"],
+          and "TARROCO_ISLAND" in json.load(open("assets/data/map_points.json", encoding="utf-8"))["region_maps"]["ORANGE"]["points"],
           "Fly: Tarroco and Hamlin (each has a Center) are on the Town Map and land at the Center")
 
 print("17) batch 22 (11-18): the spheres story after the League (Fire Island, Lawrence III's palace, Lightning Island, the shrine, Ice Island)")
@@ -1122,10 +1134,19 @@ if "NEW_ISLAND" in BUILT:
     check(story.current_area_key == "NEW_ISLAND", f"...and Hamlin's ferry takes you to New Island, the ride scene on the way ({story.current_area_key})")
     st = open_map("NEW_ISLAND", "HAMLIN_ISLAND")
     _figs = [i.get("text") for i in st._figure_items()]
-    check("MEWTWO" in _figs and "MEW" not in _figs, f"New Island: Mewtwo in the lab's back room (5.7's Lv 60) ({[f for f in _figs if f and f.isupper()]})")
-    _ni = json.dumps(_area["NEW_ISLAND"]) + json.dumps(_tm["NEW_ISLAND"])
-    check('"id": 151' not in _ni and "MEW\"" not in _ni.replace("MEWTWO", ""),
-          "...and no Mew anywhere on New Island (Jordan 11-18, Q41: Mew = Kanto #150 only); the garden is still 5.7's")
+    check("MEWTWO" in _figs and "MEW" not in _figs, f"New Island: Mewtwo in the lab's back room (5.7's Lv 60); no Mew before the garden's chase ({[f for f in _figs if f and f.isupper()]})")
+    # (12-13, Jordan's card: Mew is back as 5.7 - its three dashes in the garden, then Mew at 20,17, Lv 60, catchable;
+    #  the 11-18 Q41 "Mew = Kanto #150 only" is dropped for Orange)
+    _mw = next(o for o in _area["NEW_ISLAND"]["route_menu"] if o.get("text") == "MEW")
+    _gd = _tm["NEW_ISLAND"]["floors"][4]
+    _gs = [s.get("flag") for s in _gd.get("scenes") or []]
+    story.story_flags["orange_mew_found"] = True
+    _figs2 = [i.get("text") for i in st._figure_items()]
+    story.story_flags.pop("orange_mew_found", None)
+    check(_mw["boss"]["id"] == 151 and _mw["boss"]["level"] == 60 and _mw["boss"].get("catchable") and _mw.get("flag_condition") == "orange_mew_found"
+          and _gs == ["orange_mew_1", "orange_mew_2", "orange_mew_3", "orange_mew_found"] and "MEW" in _figs2
+          and 151 in g.loader.area_data["REGION_START"]["ORANGE"]["dex_list"],
+          f"...Mew, as 5.7: it dashes past you three times in the garden, then waits at 20,17 to battle (Lv 60, catchable), on Orange's dex ({_gs})")
     story.story_flags.pop("shamouti_lugia_song", None)
 
 print("19) batch 24 (11-18): the Pokemon Showboat (the Pass, the play, Kay and her Raichu, the cabins)")
@@ -1410,7 +1431,7 @@ check(_ls and all(c["sheet"] == "oi_138.png" and c.get("native") for c in _ls) a
       f"Q63: Lugia flies as 5.7's own sprite (sheet 138, its own size) in its scenes; Moltres, Zapdos, Articuno stay our followers ({len(_ls)})")
 # Q64: the shrine's pillars light up in the song
 _pp = [c.get("picture") for c in _tm["SHAMOUTI_ISLAND"]["scenes"][-1]["cast"] if c.get("picture")]
-check(len(_pp) >= 7 and all(os.path.exists(f"assets/tiles/oi_ground/{p}.png") for p in set(_pp)), f"Q64: 5.7's pillar flashes are drawn during Lugia's song ({len(_pp)} flashes)")
+check(len(_pp) >= 7 and all(os.path.exists(f"assets/graphics/tiles/oi_ground/{p}.png") for p in set(_pp)), f"Q64: 5.7's pillar flashes are drawn during Lugia's song ({len(_pp)} flashes)")
 for _f in ("shamouti_lugia_rose", "shamouti_ice_sphere", "shamouti_sphere_set", "shamouti_lugia_song", "shamouti_lightning_done", "heard_shamouti_legend"):
     story.story_flags.pop(_f, None)
 # the hotel lift (Q8)
@@ -1602,7 +1623,7 @@ if _had_cut:
 # open onto more than a small nook, or onto another way out that goes somewhere else.
 from src.states.overworld import dungeon as _dg
 import json as _js
-_tm = _js.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = _js.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _D4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
 _boxed = []
 for _k, _m in _tm.items():
@@ -1700,13 +1721,461 @@ check(not _mon_wrong, f"Orange: no sea Pokemon on land and no land Pokemon out o
 # Rule in kanto_handoff/standin_sprites/README.md: a basic class with no sheet of the region's own uses Black 2's
 # class sheet; then Gen 4 (12-08 later): the woman grunt walks as HGSS's hg_rocketw, the PokeManiac as FireRed's own fr_52
 # (5.7 is a FireRed hack, so FireRed's sheet comes first); Gamer Louis as FireRed's own fr_32 (Jordan 12-08: the old man, as his battle picture).
-_dsp = json.load(open("assets/dungeon_sprites.json", encoding="utf-8-sig"))["trainers_ORANGE"]
+_dsp = json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8-sig"))["trainers_ORANGE"]
 _b2 = {"fr_cooltrainer_m.png": "b2_c30.png", "fr_cooltrainer_f.png": "b2_c31.png", "fr_scientist.png": "b2_c73.png",
        "fr_beauty.png": "b2_c303.png", "fr_team_rocket_f.png": "hg_rocketw.png", "fr_pokemaniac.png": "fr_52.png",
        "fr_gamer.png": "fr_32.png", "oi_marina.png": "g5_marina.png"}
 check(all(_dsp.get(_k) == _v and os.path.exists(char_sheet("assets", _v)) for _k, _v in _b2.items()),
       f"Orange: Cool Trainers, the Scientist and the Beauty walk with Black 2's own class sheets, the woman grunt with HGSS's, the PokeManiac with FireRed's, Gamer Louis with FireRed's old-man Gamer, Marina with Jordan's Gemini sheet ({ {_k: _dsp.get(_k) for _k in _b2} })")
-check(json.load(open("assets/dungeon_sprites.json", encoding="utf-8-sig"))["figures"].get("ORANGE_ROUTE_57:Marina", {}).get("sheet") == "g5_marina.png",
+check(json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8-sig"))["figures"].get("ORANGE_ROUTE_57:Marina", {}).get("sheet") == "g5_marina.png",
       "...and Marina standing on Route 57 is drawn with it too")
+
+# ---------------------------------------------------------------- 35. the small gaps closed (Jordan's cards, 12-13)
+# Gary's Mandarin South gift is a Lucky Egg (5.7: the Exp. Share, an Option here); pokeorange's Wrecked Ship finds in 5.7's
+# wreck (Route 60's undersea cave); the story items in the Bag as key items (src/world/orange_items.py, flags kept);
+# every 5.7 trainer with set moves who is in Orange fights with them (Sunburst's Emma and Ayami came in by a hand-edit patch).
+_gb = _tm["MANDARIN_SOUTH"]["scenes"][0]["cast"][0]["event"]["battle"]
+check(_gb["rewards"].get("LUCKY_EGG") == 1 and any("Lucky Egg" in _l for _l in _gb["dialogue"]["player_won"]),
+      "Orange: Gary's Mandarin South battle gives a Lucky Egg and says so")
+_cave = _tm["ORANGE_ROUTE_60"]["floors"][2]
+_r60 = {o.get("text"): o for o in _area["ORANGE_ROUTE_60"]["route_menu"]}
+check({"DIVE BALL", "TM114", "LINKING CORD"} <= set(_cave["people"]) and _cave["hidden"].get("9,4") == "HYPER_POTION"
+      and _cave["hidden"].get("14,2") == "RARE_CANDY"
+      and all((_r60.get(_n) or {}).get("event", {}).get("gift_item", {}).get(_i) for _n, _i in
+              (("DIVE BALL", "DIVE_BALL"), ("TM114", "TM114"), ("LINKING CORD", "LINKING_CORD"))),
+      f"Orange: the wreck under Route 60 holds pokeorange's Dive Balls, TM Shadow Ball, Linking Cord, hidden Hyper Potion and Rare Candy ({_cave['people']}, {_cave['hidden']})")
+from src.world import orange_items as _oit, hms as _hms_n
+from src.states.systems.bag import BagState as _Bag
+
+
+class _OStory:
+    def __init__(self, flags):
+        self.story_flags, self.inventory = dict(flags), {}
+
+    def store_regions(self):
+        return {"ORANGE"}
+
+
+_s1 = _OStory({"got_salveyo_weed": True, "shamouti_fire_sphere": True, "shamouti_lightning_sphere": True,
+               "orange_mystic_ticket": True, "beat_orange_champion": True})
+_oit.sync(_s1)
+_s2 = _OStory(dict(_s1.story_flags, orange_tracey_healed=True, shamouti_ice_sphere=True, shamouti_sphere_set=True))
+_s2.inventory = dict(_s1.inventory); _oit.sync(_s2)
+_keys = set(g.loader.area_data["GAME_CONFIG"]["KEY_ITEMS"])
+check({"SALVEYO_WEED", "FIRE_SPHERE", "LIGHTNING_SPHERE", "MYSTICTICKET", "WINNERS_TROPHY"} <= set(_s1.inventory)
+      and "ICE_SPHERE" not in _s1.inventory, f"Orange: the story items follow their flags into the Bag ({sorted(_s1.inventory)})")
+check(set(_s2.inventory) == {"MYSTICTICKET", "WINNERS_TROPHY"},
+      f"...and leave it when used: the weed brewed, the spheres set on the altar ({sorted(_s2.inventory)})")
+check(set(_oit.FLAG_ITEMS) | {"CLIMB_KIT", "PICKAXE", "SHOWBOAT_PASS", "SCUBA_GEAR", "WHIRLPULLER"} <= _keys
+      and _hms_n.item_name("MYSTICTICKET") == "MysticTicket" and _hms_n.item_name("WINNERS_TROPHY") == "Winner's Trophy",
+      "...all of Orange's key items sit in the Key Items pocket, with 5.7's names")
+_tr = {}
+for _k in ("SUNBURST_ISLAND",):
+    for _p in _tm[_k]["people"]:
+        _b = isinstance(_p, dict) and (_p.get("event") or {}).get("battle")
+        if _b and _b.get("oi_trainer") in (334, 435):
+            _tr[_b["name"]] = _b
+check(len(_tr) == 2 and all(len(_b.get("team_moves") or []) == len(_b["team"]) for _b in _tr.values()),
+      f"Orange: Sunburst's Emma and Ayami fight with 5.7's own moves ({ {_n: _b.get('team_moves') for _n, _b in _tr.items()} })")
+
+# ---------------------------------------------------------------- 36. the Orange Crew's trials and rules (Jordan's cards, 12-13)
+# Rudy: the speedboat target test in his Gym, then three type-matched one-on-one rounds on the cliff (win two: the badge);
+# Danny: the best-of-3 sled race before his battle; Luana: the first knockout loses; Drake: the stadium's field turns over
+# as his Pokemon go down. (src/world/orange_gyms.py, src/minigames/orange.py, battle.py field_change / _sky_soft_loss,
+# battle_double.py's first_ko; the data from kanto_handoff/orange_rom_tools/ogyms.py.)
+from src.world import orange_gyms as _og
+from src.minigames.orange import RudyBoatTest as _RBT, DannySledRace as _DSR
+from src import minigames as _mg
+
+
+def _o(area, text):
+    a = _area[area]
+    return next((o for o in list(a.get("explore_options") or []) + list(a.get("route_menu") or []) if o.get("text") == text), None)
+
+
+_rg = _o("TROVITA_ISLAND", "Rudy")["event"]
+_rc = _o("TROVITA_ISLAND", "Rudy ")["event"]
+_rs = (_rc.get("first") or _rc)["stages"][0] if _rc.get("world") == "orange_rematch" else _rc["stages"][0]
+check(_rg.get("world") == "orange_gyms" and _rg.get("trial") == "RudyBoatTest" and _rg["first"].get("flag") == "orange_rudy_outside"
+      and _rs.get("world") == "orange_gyms" and _rs.get("rounds") == ["ELECTRIC", "GRASS", "WATER"]
+      and _rs["battle"]["team"] == [125, 103, 121] and _rs["flag"] == "orange_rudy_badge",
+      "Orange: Rudy sets his speedboat target test in the Gym, then three rounds on the cliff: Electabuzz, Exeggutor, Starmie by type")
+_dn = _o("MT_NAVEL", "Danny")["event"]
+_dw = _dn.get("first") if _dn.get("world") == "orange_rematch" else _dn
+check(_dw.get("world") == "orange_gyms" and _dw.get("trial") == "DannySledRace" and _dw["first"]["battle"]["name"] == "Danny"
+      and "rematch" in _dn, "Orange: Danny's sled race comes before his battle at the summit (his rematch kept)")
+_lb = _o("KUMQUAT_ISLAND", "Luana ")["event"]
+check(bool(_lb["battle"]["battle_options"].get("first_ko")) and _lb["battle"]["battle_options"].get("double")
+      and any("first one of us to lose" in _l for _l in _lb["lines"]),
+      "Orange: Luana's double battle ends at the first knockout, and she says so")
+_dk = json.dumps(_area["PUMMELO_ISLAND"])
+check('"field_changes"' in _dk and '"after_kos": 4' in _dk, "Orange: Drake's battle turns the stadium's field over")
+
+check(_mg.GAMES.get("rudy") is _RBT and _mg.GAMES.get("danny") is _DSR and not _RBT.in_pool and not _DSR.in_pool,
+      "Orange: the two trials are games of their own, not in any Gym's random pool")
+
+
+class _M:
+    def __init__(self, types, hp=10, egg=False):
+        self.types, self.current_hp, self.is_egg = types, hp, egg
+
+
+_team = [_M(["FIRE"]), _M(["ELECTRIC"]), _M(["WATER", "ICE"]), _M(["GRASS"], hp=0)]
+check(_og.pick(_team, "ELECTRIC", []) == (1, None) and _og.pick(_team, "WATER", [1]) == (2, None)
+      and _og.pick(_team, "GRASS", [1, 2]) == (0, "none") and _og.pick(_team, "ELECTRIC", [1]) == (1, None)
+      and _og.pick([_M(["FIRE"], hp=0)], "WATER", []) == (None, None),
+      "Orange: each round sends your healthy Pokemon of its type (one you haven't sent first), else another healthy one")
+
+_won = []
+_t = _RBT(g, _won.append, level=2, partner=25)
+_t._play()
+for _ in range(60 * 60):
+    _up = [x for x in _t.targets if not x[2] and x[0] < _t.W - 60]
+    if _up:
+        _t.on_tap((int(_up[0][0]), _up[0][1]))
+    _t.step(); _t.frames += 1
+    if _t.phase != "PLAY":
+        break
+_t2 = _RBT(g, _won.append, level=2, partner=25)
+_t2._play()
+for _ in range(60 * 60):
+    _t2.step()
+    if _t2.phase != "PLAY":
+        break
+check(_t.phase == "WON" and _t2.phase == "LOST", f"Orange: Rudy's test is won by knocking the targets down, lost by letting them pass ({_t.phase}, {_t2.phase})")
+
+_s = _DSR(g, _won.append, level=2, partner=25)
+_s._play()
+for _ in range(60 * 120):
+    _s.drifts = []
+    _s._push()
+    _s.step()
+    if _s.phase != "PLAY":
+        break
+_s2 = _DSR(g, _won.append, level=2, partner=25)
+_s2._play()
+for _ in range(60 * 120):
+    _s2.step()
+    if _s2.phase != "PLAY":
+        break
+check(_s.phase == "WON" and _s.won == 2 and _s2.phase == "LOST" and _s2.lost == 2,
+      f"Orange: Danny's sled race is best of three heats ({_s.phase} {_s.won}-{_s.lost}, {_s2.phase} {_s2.won}-{_s2.lost})")
+
+# Luana's rule in a real double battle: a foe down first wins it; one of yours down first loses it, with no white-out
+story.level_cap_mode = "NONE"
+story.current_area_key = "KUMQUAT_ISLAND"
+_lo = {"double": True, "first_ko": "Luana's rule!"}
+for _who in ("opponent", "player"):
+    _me = [mk(25), mk(7), mk(1)]
+    for _p in _me:
+        _p.level = 50; _p.current_hp = _p.get_max_hp()
+    story.player_team = _me
+    _foes = [mk(105), mk(65)]
+    _db = _TBS(g, _foes, trainer_class="GYM_LEADER", trainer_name="Luana", is_boss_battle=True, options=_lo)
+    g.change_state(_db)
+    drive(_db, 300)
+    (_foes[0] if _who == "opponent" else _me[0]).current_hp = 0
+    _db._collect_faints()
+    _ended = _db._end_check()
+    if _who == "opponent":
+        _lw = (_ended, getattr(_db, "player_won", None))
+    else:
+        _ll = (_ended, _db._sky_soft_loss())
+check(_lw[0] and _lw[0] is True and _ll == (True, True),
+      f"Orange: in Luana's match one knockout ends it - hers first, you win; yours first, you lose but don't white out ({_lw}, {_ll})")
+
+story.current_area_key = "PUMMELO_ISLAND"
+_me = mk(25); _me.level = 50; _me.current_hp = _me.get_max_hp(); story.player_team = [_me]
+_fc = json.loads(_dk)
+_fcs = []
+def _find(o):
+    if isinstance(o, dict):
+        if o.get("field_changes"):
+            _fcs.append(o["field_changes"])
+        for v in o.values(): _find(v)
+    elif isinstance(o, list):
+        for v in o: _find(v)
+_find(_fc)
+_kb = _TBS(g, [mk(132), mk(95)], trainer_class="GYM_LEADER", trainer_name="Drake", is_boss_battle=True,
+           options={"no_switch": True, "field_changes": _fcs[0]})
+_f1 = (_kb.field_change(1), _kb.weather)
+_f3 = (_kb.field_change(3), _kb.weather, _kb.terrain())
+_f5 = (_kb.field_change(5), _kb.weather, _kb.terrain())
+check(_f1[1] == "SAND" and _f3[1] is None and _f3[2] == "grassy" and _f5[1] is None and _f5[2] is None
+      and all(_x[0] for _x in (_f1, _f3, _f5)) and _kb.field_change(9) == [],
+      f"Orange: Drake's field turns rock (a sandstorm), water, grass, ice, then plain as his Pokemon go down ({_f1}, {_f3}, {_f5})")
+
+# Rudy's rounds played through the world hook: one Pokemon each, the badge only with the second round won
+story.current_area_key = "TROVITA_ISLAND"
+_ps = [mk(25), mk(1), mk(7), mk(4)]
+for _p in _ps:
+    _p.level = 45; _p.current_hp = _p.get_max_hp()
+story.player_team = list(_ps)
+for _k in ("orange_rudy_round", "orange_rudy_wins", "orange_rudy_losses", "orange_rudy_sent", "orange_rudy_badge"):
+    story.story_flags.pop(_k, None)
+
+
+class _St:
+    def __init__(self):
+        self.game, self.said = g, []
+
+    def show_message(self, lines, callback=None):
+        self.said += list(lines)
+        if callback:
+            callback()
+
+
+def _round(won):
+    _st = _St()
+    _og.event(_st, _rs, [], _st.show_message)
+    _b = g.current_state.next_state
+    _sent = list(story.player_team)
+    _b.player_won = won
+    _b.exit_battle(lost=not won)
+    return _b, _sent, _st.said
+
+
+_b1, _s1, _w1 = _round(True)
+_b2, _s2, _w2 = _round(False)
+_lost2 = story.story_flags.get("orange_rudy_badge")
+_b3, _s3, _w3 = _round(True)
+check([_p.id for _p in _s1] == [25] and [_p.id for _p in _s2] == [1] and [_p.id for _p in _s3] == [7]
+      and _b1.battle_options.get("type_round") == "ELECTRIC" and [_p.id for _p in _b1.opponent_team] == [125]
+      and [_p.id for _p in _b3.opponent_team] == [121] and len(story.player_team) == 4,
+      f"Orange: Rudy's rounds send Pikachu against Electabuzz, Bulbasaur against Exeggutor, Squirtle against Starmie, one each, the team back after ({[_p.id for _p in _s1 + _s2 + _s3]})")
+check(_b1.victory_flag is None and _b2.victory_flag == _b3.victory_flag == "orange_rudy_badge" and not _lost2
+      and story.story_flags.get("orange_rudy_badge") and _b3.badge_reward == "SPIKE_SHELL"
+      and not story.story_flags.get("orange_rudy_round"),
+      f"...won two of three: the Spike Shell Badge with the deciding round (a lost deciding round gives nothing) ({_b3.victory_flag}, {getattr(_b3, 'badge_reward', None)})")
+story.story_flags.pop("orange_rudy_badge", None)
+_round(False); _round(False)
+_st = _St(); _og.event(_st, _rs, [], _st.show_message)
+check(story.story_flags.get("orange_rudy_round") is None and any("start all three rounds again" in _l for _l in _st.said),
+      "...two rounds lost: Rudy starts the three rounds over")
+
+# ---------------------------------------------------------------- 37. 5.7's water (Jordan's cards, 12-13)
+# A ring whirlpool is never cleared: with the Whirlpuller you're pulled through it to the far side every time; without, it
+# spins you round and throws you back. The storm over Shamouti freezes the sea: the storm map's sea tiles drawn as ice.
+_st = open_map("ORANGE_ROUTE_56", "FAIRCHILD_ISLAND")
+_ok = isinstance(_st, DungeonState) and str(_st.run.floor.decor.get((7, 30), "")).startswith("whirl:")
+_flags0 = dict(story.story_flags)
+story.inventory["WHIRLPULLER"] = 1
+_st.run.player, _st.facing = (6, 30), (1, 0)
+_st._whirlpool((7, 30))
+_p1 = tuple(_st.run.player)
+_st.run.player = (10, 30); _st.facing = (-1, 0)
+_st._whirlpool((8, 30))
+_p2 = tuple(_st.run.player)
+_cleared = {k for k in story.story_flags if k not in _flags0}
+check(_ok and _p1 == (9, 30) and _p2 == (6, 30) and not _cleared and str(_st.run.floor.decor.get((7, 30), "")).startswith("whirl:"),
+      f"Orange: the Whirlpuller pulls you through a ring whirlpool each way, and it stays a whirlpool ({_p1}, {_p2}, {_cleared})")
+story.inventory.pop("WHIRLPULLER", None)
+_st.run.player, _st.facing = (6, 30), (1, 0)
+_st._whirlpool((7, 30))
+_turned = set()
+for _ in range(80):
+    if getattr(_st, "_spin", 0):
+        _turned.add(tuple(_st.facing))
+    _st.update()
+    if not getattr(_st, "_spin", 0) and _turned:
+        break
+check(len(_turned) == 4 and tuple(_st.run.player) == (5, 30) and tuple(_st.facing) == (1, 0),
+      f"...without it the whirlpool spins you round and throws you back a tile ({sorted(_turned)}, {_st.run.player})")
+import pygame as _pgz
+_sm = _tm["SHAMOUTI_ISLAND"]["story_maps"][0]["map"]
+_ip = _pgz.image.load(os.path.join("assets", "graphics", "tiles", _sm["roofs"]["_picture"]["f"]))
+_c = _ip.get_at((25 * 16 + 8, 47 * 16 + 8))
+check(_sm["art"][47][25] == "." and _c.b > _c.r + 25 and _c.b > 200,
+      f"Orange: the storm freezes the sea round Shamouti: its sea tiles are pale blue ice you walk on ({tuple(_c)[:3]})")
+
+# ---------------------------------------------------------------- 38. Lapras the surf ride, the Center's link rooms (Jordan's cards, 12-13)
+# Lapras carries you over the sea once it joins you on Tangelo, with no HM Surf (hms.RIDE_FLAGS, rides.py); the Center 2F's
+# Union Room and Trade Center are walkable, scenery only: the attendant shows you in, the door brings you back.
+from src.world import hms as _hm38, rides as _rd38
+_lp = next(o for o in _area["TANGELO_ISLAND"]["explore_options"] if o.get("text") == "Lapras")["event"]
+_inv_surf = story.inventory.pop("HM_SURF", None)
+story.story_flags.pop("orange_got_lapras", None)
+_no = _hm38.field(story, "HM_SURF")
+story.story_flags["orange_got_lapras"] = True
+_yes = _hm38.field(story, "HM_SURF")
+_st = open_map("ORANGE_ROUTE_56", "FAIRCHILD_ISLAND")
+_st.run.player = (9, 30); _st.anim = 0
+_ride = _rd38.active(_st)
+check(not (_lp.get("gift_item") or {}).get("HM_SURF") and _lp.get("gift_pokemon") == 131 and not _no and _yes and _ride == "lapras",
+      f"Orange: Lapras is the surf ride - no HM Surf from Tangelo; with Lapras you surf, riding it ({_no}, {_yes}, {_ride})")
+if _inv_surf:
+    story.inventory["HM_SURF"] = _inv_surf
+_lk = {k: [r for r in (v.get("rooms") or {}) if r.endswith(("_union", "_trade"))] for k, v in _tm.items()
+       if isinstance(v, dict) and str((_area.get(k) or {}).get("region")) == "ORANGE" and "center_2" in (v.get("rooms") or {})}
+_c2 = _tm["VALENCIA_ISLAND"]["rooms"]["center_2"]
+_att = [p for p in _c2.get("people", []) if isinstance(p, dict) and (p.get("event") or {}).get("into_room")]
+_un = _tm["VALENCIA_ISLAND"]["rooms"]["center_2_union"]
+check(_lk and all(len(v) == 2 for v in _lk.values()) and len(_att) == 2 and not [p for p in _un.get("people", []) if p]
+      and _un.get("links") == {"7,11": ["center_2", 5, 4]},
+      f"Orange: every Center 2F has its Union Room and Trade Center, empty, shown in by the attendants ({len(_lk)} Centers)")
+story.current_area_key, story.last_area_key = "VALENCIA_ISLAND", "VALENCIA_ISLAND"
+g.walk_town_room = ("VALENCIA_ISLAND", "center_2"); g.walk_town_pos = ("VALENCIA_ISLAND", (5, 4), (0, -1))
+_cs = _WTS(g); g.change_state(_cs); frames(3)
+_cs = g.current_state
+ow._run_story_event(_cs, _att[0]["event"], lambda c: True, lambda l: None)
+for _ in range(300):
+    _c = g.current_state
+    _db = getattr(_c, "dialogue_box", None)
+    if _db is not None and getattr(_db, "visible", False):
+        _db.advance()
+    elif getattr(_c, "npc_active", False):
+        tap(_c, 5)
+    frames(1)
+    if getattr(g.current_state, "room", None) == "center_2_union" and isinstance(g.current_state, _WTS):
+        break
+_in = (getattr(g.current_state, "room", None), tuple(getattr(g.current_state, "player", ())))
+_c = g.current_state
+for _ in range(120):
+    if getattr(_c, "room", None) != "center_2_union":
+        break
+    _c.step(0, 1); frames(4); _c = g.current_state
+_out = (getattr(g.current_state, "room", None), tuple(getattr(g.current_state, "player", ())))
+check(_in == ("center_2_union", (7, 10)) and _out == ("center_2", (5, 4)),
+      f"...the Link attendant shows you into the Union Room, and its door brings you back in front of the counter ({_in}, {_out})")
+
+# ---------------------------------------------------------------- 39. the Pallet prologue (Jordan's card, 12-13)
+# A new Orange game can start at home in Orange's own Pallet Town (5.7's 3.0 / 4.0-4.5): Mom, Oak's GS Ball errand and
+# Pikachu, Mom's goodbye, then the blimp to Valencia's airport - Ivy gives no second partner. Never Kanto's PALLET_TOWN.
+if "ORANGE_PALLET" in _tm:
+    from src.states import orange_start as _os39
+    from src.states.systems import fly_map as _fm39
+    _keep_f = dict(story.story_flags); _keep_t = list(story.player_team); _keep_a = story.current_area_key
+    for _f in [k for k in story.story_flags if k.startswith(("orange_", "received_starter_orange", "oak_gs_errand"))]:
+        story.story_flags.pop(_f, None)
+    _offer = _os39.needs_choice(g, "ORANGE")
+    _pm = _tm["ORANGE_PALLET"]
+    check(_offer and not _os39.needs_choice(g, "KANTO") and not (_pm.get("exits") or {})
+          and {"home", "home_2", "house", "house_2", "lab", "study"} <= set(_pm.get("rooms") or {})
+          and _area["ORANGE_PALLET"]["region"] == "ORANGE" and not _fm39.fly_ok(g, "ORANGE_PALLET"),
+          f"Orange: a new game offers Pallet Town or Valencia; Pallet is Orange's own (5.7's 3.0, six rooms), shut in, no Fly ({sorted(_pm.get('rooms') or {})})")
+    _ps = _os39.pallet_state(g)
+    check(story.story_flags.get("orange_pallet_prologue") and g.walk_town_room == ("ORANGE_PALLET", "home_2"),
+          "...picking Pallet wakes you in your room upstairs")
+    story.player_team[:] = []
+    _t0 = len(story.player_team)
+    _play_event("ORANGE_PALLET", "BULBASAUR")
+    _early = len(story.player_team) == _t0 and not story.story_flags.get("orange_ash_bulbasaur")
+    _said = _play_event("ORANGE_PALLET", "Mom")
+    _n = len(story.player_team)
+    _play_event("ORANGE_PALLET", "Professor Oak")
+    _pk = story.player_team[-1] if story.player_team else None
+    check(len(story.player_team) == _n + 1 and _pk is not None and _pk.id == 25 and _pk.level == 10
+          and story.story_flags.get("received_starter_orange") and story.story_flags.get("oak_gs_errand"),
+          f"...Mom sends you to Oak; Oak gives the GS Ball errand and Pikachu Lv 10 ({getattr(_pk, 'id', None)}, {getattr(_pk, 'level', None)})")
+    # (Jordan 12-13: your old team in Oak's corral and lab, as 5.7 - each comes along once Pikachu is yours, Lv 10)
+    _ash = {"BULBASAUR": 1, "CHARIZARD": 6, "SQUIRTLE": 7, "KINGLER": 99, "TAUROS": 128, "MUK": 89}
+    _got = []
+    for _t, _id in _ash.items():
+        _n0 = len(story.player_team) + len(getattr(story, "pc_storage", None) or [])
+        _play_event("ORANGE_PALLET", _t)
+        _new = (story.player_team[-1] if story.player_team else None)
+        _got.append((_t, getattr(_new, "id", None), getattr(_new, "level", None), bool(story.story_flags.get(f"orange_ash_{_t.lower()}"))))
+    _figs = [p if isinstance(p, str) else p.get("text") for p in (_tm["ORANGE_PALLET"].get("people") or [])
+             + (_tm["ORANGE_PALLET"]["rooms"]["lab"].get("people") or [])]
+    _opts = {o["text"]: o for o in _area["ORANGE_PALLET"]["explore_options"]}
+    check(_early and all(t in _figs for t in _ash) and all(f for *_x, f in _got)
+          and all(_opts[t]["event"]["gift_pokemon"] == i and _opts[t]["event"]["gift_level"] == 10
+                  and _opts[t]["condition"] == f"not:orange_ash_{t.lower()}" for t, i in _ash.items())
+          and [(_i, _l) for _t, _i, _l, _f in _got][:5] == [(_ash[_t], 10) for _t in list(_ash)[:5]],
+          f"...your old team waits in Oak's corral and lab (5.7): before Pikachu each only calls out, then each comes along, Lv 10, once ({_got})")
+    _play_event("ORANGE_PALLET", "Professor Oak")
+    _stay = story.current_area_key
+    _play_event("ORANGE_PALLET", "Mom")
+    _play_event("ORANGE_PALLET", "Professor Oak", n=40)
+    for _ in range(1500):
+        if story.current_area_key == "VALENCIA_ISLAND" and isinstance(g.current_state, _WTS):
+            break
+        _c = g.current_state
+        _db = getattr(_c, "dialogue_box", None)
+        if _db is not None and getattr(_db, "visible", False):
+            _db.advance()
+        elif getattr(_c, "npc_active", False):
+            tap(_c, 5)
+        frames(1)
+    check(_stay == "ORANGE_PALLET" and story.current_area_key == "VALENCIA_ISLAND" and story.story_flags.get("orange_pallet_left")
+          and getattr(g.current_state, "room", "?") is None and tuple(getattr(g.current_state, "player", ())) == (24, 60),
+          f"...not before Mom's goodbye; then Oak's blimp sets you down in Valencia's airport ({_stay}, {story.current_area_key}, {getattr(g.current_state, 'player', None)})")
+    _lab = _tm["VALENCIA_ISLAND"]["rooms"]["lab"]["scenes"]
+    _ivy = next((s for s in _lab if "orange_pallet_prologue" in (s.get("condition") or [])), None)
+    _m0a = next(m for m in g.loader.area_data["JOURNAL_MISSIONS"] if m["id"] == "orange_m0a")
+    check(_ivy and _ivy.get("flag") == "orange_lab_done" and _lab.index(_ivy) < next(i for i, s in enumerate(_lab) if s.get("condition") == "received_starter_orange")
+          and _m0a["condition"].get("visited") == "VALENCIA_ISLAND",
+          "...Ivy welcomes you and Pikachu, no second partner (her prologue scene first), and the Journal's Valencia step waits till you land")
+    story.story_flags.clear(); story.story_flags.update(_keep_f); story.player_team[:] = _keep_t; story.current_area_key = _keep_a
+
+# ---------------------------------------------------------------- 40. the Orange League bracket (Jordan's cards, 12-13)
+# Galar's Champion tournaments' shape (src/world/orange_cup.py): the stadium desk signs you up once Drake has met you; you
+# and seven drawn from Orange's own people (at least three Leaders / rival / Prima), three six-on-six rounds, a loss ends
+# the run; the first win opens Drake's arena; Pummelo Pete gives the day's Star Piece + Rare Candy, then draws from his list.
+from src.world import orange_cup as _oc
+_cup = _oc.data(g)["trainers"]
+_names = {t["name"] for t in _cup}
+check(len(_cup) == 15 and all(len(t["team"]) == 6 for t in _cup)
+      and all(46 <= p["level"] < 50 for t in _cup for p in t["team"])
+      and {t["name"] for t in _cup if t["special"]} == {"Cissy", "Danny", "Rudy", "Luana", "{rival_name}", "Prima"}
+      and {"Misty", "Tracey", "Ash", "Professor Ivy", "Brock", "Tad", "Marina", "Kay", "Jessie & James"} <= _names
+      and all(t["sprite"].lower() in g.assets.trainer_map for t in _cup if "{" not in t["sprite"]),   # (12-14: the battle
+      #  looks a portrait up by its file name in trainers/ only - "player/ash.png" fell back to the rival's picture)
+      "Orange League: fifteen of Orange's own people, six Pokemon each, Lv 46-49 (below Drake's 50), each with a picture")
+_draws = [_oc.draw(g) for _ in range(300)]
+check(all(len(d) == 3 and len(set(d)) == 3 and set(d) <= _names for d in _draws) and len({d[0] for d in _draws}) >= 10,
+      "...each draw gives three different opponents from the group, and the draws vary")
+_keep_f = dict(story.story_flags); _keep_t = list(story.player_team); _keep_m = story.money; _keep_i = dict(story.inventory)
+_said = []
+story.story_flags.pop("orange_drake_met", None)
+_oc.event(type("S", (), {"game": g})(), {"desk": True}, [], _said.append)
+_shut = bool(_said) and "Orange Crew badges" in _said[-1][0]
+story.story_flags["orange_drake_met"] = True
+story.player_team[:] = _keep_t[:1]
+_said = []
+_oc.event(type("S", (), {"game": g})(), {"desk": True}, [], _said.append)
+check(_shut and _said and "six" in _said[-1][0], f"...the desk: shut before Drake has met you, and six-on-six only ({_said})")
+while len(story.player_team) < 6:
+    story.player_team.append(_keep_t[0])
+_oc.begin(g)
+_run = story.story_flags.get("orange_cup_run")
+_st = g.current_state
+_b = getattr(_st, "next_state", None) or _st
+check(_run and _run["round"] == 1 and getattr(_b, "facility", None) == {"world": "orange_cup"} and type(_st).__name__ == "TrainerIntroState",
+      f"...signing up starts round one's battle ({type(_st).__name__}, {_run and _run['opponents']})")
+_mvs = set(json.load(open(os.path.join(g.assets.assets_dir, "data", "moves.json"), encoding="utf-8")))
+_t1 = _oc.entry(g, _run["opponents"][0])
+check(all(len(p.get("moves") or []) == 4 and len(set(p["moves"])) == 4 and set(p["moves"]) <= _mvs for t in _cup for p in t["team"])
+      and _oc.battle_info(g, _run)["team_moves"] == [p["moves"] for p in _t1["team"]]
+      and all(p.get("nature") and 0 < sum((p.get("evs") or {}).values()) <= 510 for t in _cup for p in t["team"])
+      and _oc.battle_info(g, _run)["team_natures"] == [p["nature"] for p in _t1["team"]]
+      and _oc.battle_info(g, _run)["team_evs"] == [p["evs"] for p in _t1["team"]],
+      "...every entrant's Pokemon has its own four moves, nature and EVs (Smogon's sets, Jordan 12-14), and the battle uses them")
+_go = _oc.after_battle(g, {}, True)
+check(callable(_go) and story.story_flags["orange_cup_run"]["round"] == 2, "...a win goes on to the semifinal")
+story.story_flags["orange_cup_run"] = dict(story.story_flags["orange_cup_run"], round=3)
+story.story_flags.pop("orange_cup_won", None); story.story_flags.pop("orange_cup_day", None)
+_m0, _sp0, _rc0 = story.money, story.inventory.get("STAR_PIECE", 0), story.inventory.get("RARE_CANDY", 0)
+_end = _oc.after_battle(g, {}, True)
+_first = (story.story_flags.get("orange_cup_won") and "orange_cup_run" not in story.story_flags and story.money > _m0
+          and story.inventory.get("STAR_PIECE", 0) == _sp0 + 1 and story.inventory.get("RARE_CANDY", 0) == _rc0 + 1 and callable(_end))
+story.story_flags["orange_cup_run"] = {"round": 3, "opponents": _run["opponents"]}
+_inv0 = dict(story.inventory)
+_oc.after_battle(g, {}, True)
+_again = sum(story.inventory.values()) > sum(_inv0.values()) and story.inventory.get("STAR_PIECE", 0) == _inv0.get("STAR_PIECE", 0)
+story.story_flags["orange_cup_run"] = {"round": 2, "opponents": _run["opponents"]}
+_lost = _oc.after_battle(g, {}, False)
+check(_first and _again and callable(_lost) and "orange_cup_run" not in story.story_flags and story.story_flags.get("orange_cup_wins") == 2,
+      "...the final won: the bracket's won, prize money, Pete's Star Piece + Rare Candy; a second win that day draws from his list; a loss ends the run")
+_room = _tm["PUMMELO_ISLAND"]["rooms"]["stadium"]
+_pp = {p.get("text"): p for p in _room.get("people") or [] if isinstance(p, dict)}
+_gate = [s for s in _room.get("scenes") or [] if "not:orange_cup_won" in (s.get("condition") or [])]
+_ms = next(m for m in g.loader.area_data["JOURNAL_MISSIONS"] if m["id"] == "orange_m15a")
+check(_pp.get("Receptionist", {}).get("event", {}).get("world") == "orange_cup" and _pp.get("Pummelo Pete", {}).get("_look") == "oi_pete.png"
+      and _gate and "not:beat_orange_champion" in _gate[0]["condition"] and _gate[0].get("push") == [0, 1]
+      and [s.get("done") for s in _ms["steps"]][2:] == ["orange_cup_won", "beat_orange_champion"],
+      "...the stadium: the desk and Pummelo Pete, the guard stops you till you've won it (a Champion from before passes), and the Journal says so")
+story.story_flags.clear(); story.story_flags.update(_keep_f); story.player_team[:] = _keep_t
+story.money = _keep_m; story.inventory.clear(); story.inventory.update(_keep_i)
 
 print(f"##### {len(fails)} failures")

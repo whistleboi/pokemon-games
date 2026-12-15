@@ -31,7 +31,7 @@ story.story_flags["hoenn_version"] = "OMEGA_RUBY"; story.story_flags["unova_vers
 for _k in ("kanto", "johto", "hoenn", "sinnoh", "unova", "orre"):
     story.story_flags[f"received_starter_{_k}"] = story.story_flags[f"move_offer_{_k}"] = True
 SP = g.loader.area_data["STORY_PROGRESSION"]
-MAPS = json.load(open("assets/town_maps.json", encoding="utf-8"))
+MAPS = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 GIF = []
 
 
@@ -144,9 +144,10 @@ PLACES = {
     "HOENN": ("emerald", "OLDALE_TOWN", "HOENN_ROUTE_111", "HOENN_DESERT_RUINS", "HOENN_GRANITE_CAVE"),
     "JOHTO": ("hgss", "VIOLET_CITY", "JOHTO_ROUTE_47", "JOHTO_CLIFF_CAVE", "SPROUT_TOWER"),
     "SINNOH": ("platinum", "JUBILIFE_CITY", "SINNOH_ROUTE_203", "OREBURGH_GATE", "OREBURGH_GATE"),
-    "UNOVA": ("platinum", "FLOCCESY_TOWN", "UNOVA_ROUTE_9", "CHALLENGERS_CAVE", "TWIST_MOUNTAIN"),   # (Unova's walked caves give each floor
-                                                                                                    #  a place of its own, Seaside Cave B1F 9a: stairs on one map
-                                                                                                    #  only where it isn't walked yet)
+    "UNOVA": ("platinum", "FLOCCESY_TOWN", "UNOVA_ROUTE_9", "CHALLENGERS_CAVE", ""),   # (Unova's walked caves give each floor a place of
+                                                                                     #  its own, as Black 2's maps do; since batch 13b (11-29) Twist
+                                                                                     #  Mountain too, so no Unova map has stairs between two floors
+                                                                                     #  of one place - only doors into rooms. "": none, by design)
     "ORRE": ("orre", "PHENAC_CITY", "PYRITE_TOWN", "PYRITE_CAVE", "SNAGEM_HIDEOUT"),
 }
 
@@ -169,8 +170,8 @@ def last_out(seen):
 
 
 def stairs_place(region, given):
-    if given:
-        return given
+    if given is not None:   # ("": the region has no stairs inside one place, by design - Unova)
+        return given or None
     for k, v in SP.items():
         if isinstance(v, dict) and str(v.get("region") or "KANTO").upper() == region and v.get("area_type") == "dungeon":
             try:

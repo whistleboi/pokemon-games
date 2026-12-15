@@ -6,7 +6,10 @@
 #   2. every Gym: walked into, its Leader's game won, then the Leader fought turn by turn: the badge and the Leader's own TM
 #   3. the Elite Four and Steven, room by room
 #   4. after the title: the League rematch (ORAS's rematch teams; ORAS has no Gym Leader rematches)
-#   5. Emerald's own music (assets/music/hoenn, kanto_handoff/hoenn_rom_tools/hmusic.py; Dev Map clean-hoenn-music):
+#   4b. G3 (12-13): trainers' own moves / held items / levels, ORAS's rematch teams, Match Call, Emerald's Leader rematches
+#   4c. G5 (12-13): Emerald's ash and fog, the Soot Sack and the Glass Workshop's flutes for ash
+#   4d. G5b (12-14): Rydel's Mach and Acro Bikes, his swap, what each rides over
+#   5. Emerald's own music (assets/audio/music/hoenn, kanto_handoff/hoenn_rom_tools/hmusic.py; Dev Map clean-hoenn-music):
 #      each place's theme, its rooms', the battles
 #        bash dev/checks/run.sh hoenn_played
 import json, os, copy, glob
@@ -253,10 +256,187 @@ check(len(_rm) == 5 and all(_match) and not any(str(r[0]).endswith("(UNFINISHED)
       f"the League rematch: all five fought again with ORAS's rematch teams, every Pokemon at least Lv 70 (Jordan's League rematch rule) "
       f"({[(r[0], r[1]) for r in _rm]}; as the data: {_match})")
 
-print("\n5) Emerald's own music (assets/music/hoenn, hoenn_rom_tools/hmusic.py): each place's theme, its rooms', the battles")
-_mt = json.load(open("assets/music/hoenn/music.json", encoding="utf-8"))
+# ================================================================================ 4b. G3: trainers as Omega Ruby has them
+# (12-13, Jordan's cards; kanto_handoff/hoenn_rom_tools/h_g3_trainers.py from the Omega Ruby file: set moves and held items,
+#  levels for every trainer, ORAS's rematch teams, Emerald's Leader rematches; Match Call on the PokeNav, src/world/phone.py)
+print("\n4b) G3: trainers' own moves and held items, levels, ORAS's rematch teams, Emerald's Leader rematches, Match Call")
+from src.pokemon import forms as _forms
+from src.world import phone as _phone, vs_seeker as _vsk
+_rox = _area["RUSTBORO_CITY"]["gym"]["leader"]
+_rt = [Pokemon(g.loader.fetch_specific(i), g.assets) for i in _rox["team"]]
+_forms.mark_trainer_team(_rt, _rox)
+check([getattr(p, "preset_moves", None) for p in _rt] == [["TACKLE", "DEFENSE-CURL", "ROCK-TOMB"], ["TACKLE", "HARDEN", "ROCK-TOMB"]],
+      f"Roxanne's Geodude and Nosepass have Omega Ruby's own moves ({[getattr(p, 'preset_moves', None) for p in _rt]})")
+_mig = next(t for t in _area["HOENN_ROUTE_103"]["trainer_pool"] if "Miguel" in str(t.get("name")))
+_mt = [Pokemon(g.loader.fetch_specific(i), g.assets) for i in _mig["team"]]
+_forms.mark_trainer_team(_mt, _mig)
+check([getattr(p, "held_item", None) for p in _mt] == ["ORAN_BERRY"], f"Poke Fan Miguel's Skitty holds its Oran Berry ({[getattr(p, 'held_item', None) for p in _mt]})")
+_nolv = [(k, t.get("name")) for k, a in _area.items() if isinstance(a, dict) and str(a.get("region", "")).upper() == "HOENN"
+         for t in a.get("trainer_pool") or [] if isinstance(t, dict) and t.get("team") and not t.get("levels")
+         and not t.get("levels_by_version") and not t.get("team_by_version") and not t.get("party_level")]   # (party_level: the Trainer Hill's, at your team's level as Emerald)
+check(len(_nolv) <= 1, f"every Hoenn trainer has set levels (was 41 on the area's level; left: {_nolv})")
+_sid = _area["EVER_GRANDE_CITY"]["gym"]["trainers"][0]["rematch"]
+check(_sid["team"][0] == 560 and _sid.get("movesets", {}).get("560"), f"Sidney's second round: ORAS's Scrafty, with its moves ({_sid['team']})")
+_amy = next(t for t in _area["HOENN_ROUTE_103"]["trainer_pool"] if "Amy & Liv" in str(t.get("name")))
+_ar = _amy.get("rematch") or {}
+check(_ar.get("source") == "ORAS" and [max(x["levels"]) for x in _ar.get("tiers", [])] == [26, 33, 40, 50]
+      and [x.get("unlock") for x in _ar["tiers"]] == ["badge:HEAT", "badge:FEATHER", "badge:MIND", "beat_hoenn_champion"],
+      f"Twins Amy & Liv: ORAS's four rematch teams (Lv 26/33/40/50), each from a badge on ({[x.get('unlock') for x in _ar.get('tiers', [])]})")
+_nrm = sum(1 for a in _area.values() if isinstance(a, dict) for t in a.get("trainer_pool") or []
+           if isinstance(t, dict) and (t.get("rematch") or {}).get("source") == "ORAS")
+check(_nrm >= 39, f"ORAS's rematch teams in place of Emerald's ({_nrm} trainers)")
+# Match Call: a rematch trainer beaten with the PokeNav asks for your number; once a team is ready it calls; met again, it
+# battles with that team and its own moves
+_ai = _area["HOENN_ROUTE_103"]["trainer_pool"].index(_amy)
+story.inventory["POKE_NAV"] = 1
+story.story_flags.pop("phone_contacts", None)
+story.mark_trainer_defeated("HOENN_ROUTE_103", _ai)
+_reg = _phone.register_after_win(g, "HOENN_ROUTE_103", _amy)
+check(_reg and "Match Call" in _reg[-1], f"beaten with the PokeNav, Amy & Liv register in Match Call ({_reg})")
+_calls = [c for c in _phone.STORY_CALLS if c[0] == "HOENN"]
+for _c in _calls:   # (rung already as the maps were walked above, with the PokeNav: again, in order)
+    story.story_flags.pop(_c[2], None)
+_first = _phone.ring(g, "HOENN_ROUTE_103")
+check(_first and "Match Call" in _first[0] and _first[1].startswith("Mom:") and len(_calls) >= 4,
+      f"Hoenn's story calls ring on the PokeNav, Mom's first ({_first[1:2]}; {len(_calls)} calls)")
+for _c in _calls:
+    story.story_flags[_c[2]] = True
+_ring = _phone.ring(g, "HOENN_ROUTE_103")
+check(_ring and "Match Call" in _ring[0] and "Amy" in " ".join(_ring), f"...and call when a team is ready (after the title: {_ring[:2]})")
+_ri = _phone.rematch_info(g, "HOENN_ROUTE_103", _ai, _amy)
+check(_ri.get("levels") == _ar["tiers"][-1]["levels"] and _ri.get("team") == _ar["tiers"][-1]["team"],
+      f"...met again, they battle with their best ready team ({_ri.get('team')} Lv {_ri.get('levels')})")
+_lc = _phone.ring(g, "HOENN_ROUTE_103")
+check(_lc and "Gym" in " ".join(_lc), f"...and the Gym Leaders call for their rematches ({_lc[1:2]})")
+# Emerald's Leader rematch: Roxanne in her room, a double battle with her first rematch team, then her second next time
+_rr = _rox["rematch"]
+check(_rr.get("source") == "Emerald" and len(_rr["tiers"]) == 4 and all(t.get("double") for t in _rr["tiers"]),
+      f"Roxanne has Emerald's four rematch teams, double battles ({[max(t['levels']) for t in _rr['tiers']]})")
+for _n in range(2):
+    story.player_team = [ace() for _ in range(6)]
+    FOUGHT.clear()
+    try:
+        st = open_map("RUSTBORO_CITY", "HOENN_ROUTE_104")
+        _rooms = [r for r in (st.town_map.get("rooms") or {}) if r.startswith("gym")]
+        st._go(_rooms[-1] if _rooms else "gym", "")
+        frames(2)
+        g.transitioning = False
+        st.start_gym_battle()
+        drive()
+    except Exception as ex:
+        import traceback
+        check(False, f"Roxanne's rematch {_n + 1}: crashed: {type(ex).__name__}: {ex} @ {traceback.extract_tb(ex.__traceback__)[-1].lineno}")
+        break
+    _f = next((f for f in FOUGHT if str(f[0]).startswith("Roxanne")), None)
+    check(_f and _f[2] == _rr["tiers"][_n]["team"] and story.story_flags.get(f"leader_rematch_won_RUSTBORO_CITY_{_n}"),
+          f"Roxanne's rematch {_n + 1}: Emerald's team {_rr['tiers'][_n]['team']} fought and beaten ({_f})")
+    g.gym_room_return = None
+
+print("\n4c) G5: Emerald's ash and fog (its map headers); the Soot Sack and the Glass Workshop's flutes for ash")
+from src.world import weather_fx as _wfx, ash as _ash
+from src.dungeon import core as _core5
+from src.states.overworld.common import _run_story_event as _rse5
+g.weather_fx = True
+check(_wfx.map_fx(g, "HOENN_ROUTE_113", floor=0, pos=(40, 6)) == "ASH" and _wfx.map_fx(g, "HOENN_ROUTE_113", floor=0, pos=(5, 6)) is None
+      and _wfx.map_fx(g, "HOENN_MT_CHIMNEY", floor=0, pos=(3, 3)) == "ASH",
+      "ash falls on Route 113 between x 19 and 84 (its script's stretch) and on Mt. Chimney")
+check(_wfx.map_fx(g, "LAVARIDGE_TOWN", room="gym") == "FOG" and _wfx.map_fx(g, "LAVARIDGE_TOWN") is None
+      and _wfx.map_fx(g, "HOENN_MT_PYRE", floor=1) == "FOG" and _wfx.map_fx(g, "HOENN_MT_PYRE", floor=0) is None
+      and _wfx.map_fx(g, "HOENN_SEAFLOOR_CAVERN", floor=9) == "FOG" and _wfx.map_fx(g, "HOENN_RUSTURF_TUNNEL", floor=0) == "FOG",
+      "fog in Lavaridge Gym's steam, on Mt. Pyre's summit, in Seafloor Cavern's last chamber and Rusturf Tunnel (not outside them)")
+_drawn5 = {}
+for _fx5 in ("ASH", "FOG"):
+    _s5 = pygame.Surface((240, 160), pygame.SRCALPHA)
+    _wfx.draw_fx(_s5, _s5.get_rect(), _fx5, 1000)
+    _drawn5[_fx5] = len({tuple(_s5.get_at((x, y))) for x in range(0, 240, 6) for y in range(0, 160, 6)})
+check(all(n >= 2 for n in _drawn5.values()) and _s5.get_at((0, 0))[3] > 0,
+      f"both drawn over the map: a grey cast with falling flakes, a pale drifting mist (colours seen {_drawn5})")
+g.weather_fx = False
+story.inventory.pop("SOOT_SACK", None)
+story.story_flags.pop("soot_ash", None)
+r5 = route("HOENN_ROUTE_113", "FALLARBOR_TOWN")
+_ev5 = next(o for o in _area["HOENN_ROUTE_113"]["route_menu"] if isinstance(o, dict) and o.get("text") == "GLASS WORKSHOP")["event"]
+_said5 = []
+_rse5(r5, _ev5, lambda c: True, lambda ls: _said5.extend(ls))
+check(story.inventory.get("SOOT_SACK") and any("SOOT SACK" in l for l in _said5), f"the Glass Workshop's owner gives the Soot Sack ({_said5[2:3]})")
+_g5 = [(x, y) for y in range(r5.run.floor.h) for x in range(19, min(85, r5.run.floor.w))
+       if r5.run.floor.tile(x, y) == _core5.GRASS and r5.run.floor.walkable(x, y)]
+_out5 = [(x, y) for y in range(r5.run.floor.h) for x in range(0, 19) if r5.run.floor.tile(x, y) == _core5.GRASS]
+for _t in _g5[:3] + _g5[:1] + _out5[:2]:
+    r5.run.player = _t
+    _ash.on_step(r5)
+check(len(_g5) >= 3 and _ash.ash(story) == 3, f"walking the ash-covered grass fills it: 1 ash a patch, each once a visit, none outside the ash ({_ash.ash(story)})")
+story.story_flags["soot_ash"] = 260
+_rse5(r5, _ev5, lambda c: True, lambda ls: None)
+_cs5 = g.current_state
+_ok5 = type(_cs5).__name__ == "AshShopState"
+if _ok5:
+    _cs5.buy(_cs5.list[0]); _m1 = _cs5.message
+    _cs5.buy(_cs5.list[1]); _m2 = _cs5.message
+check(_ok5 and story.inventory.get("BLUE_FLUTE") and _ash.ash(story) == 10 and "need" in _m2.lower(),
+      f"...then his flutes for ash: a Blue Flute for 250; a Yellow (500) waits for more ({_m1} / {_m2})")
+g.change_state(r5)
+story.inventory.pop("BLUE_FLUTE", None)
+
+print("\n4d) G5b: Rydel's Mach and Acro Bikes (Emerald): pick one, swap any time; slopes and cracked floors for the Mach, stones and rails for the Acro")
+from src.world import bikes as _bk
+from src.states.systems.pick_list import PickListState as _PLS5
+_inv5 = {k: story.inventory.pop(k) for k in ("BICYCLE", "MACH_BIKE", "ACRO_BIKE") if k in story.inventory}
+_fl5 = story.story_flags.pop("got_bike_hoenn", None)
+
+
+def _rydel(value):
+    """Talk to Rydel (his story event, as his map figure runs it), wait out his words, pick value (None: back out)."""
+    v = route("HOENN_ROUTE_110", "MAUVILLE_CITY")   # (any walked map: his words go on its dialogue box)
+    said = []
+    _rse5(v, {"world": "bikes"}, lambda c: True, lambda ls: said.extend(ls))
+    for _ in range(40):
+        s = g.current_state
+        if isinstance(s, _PLS5):
+            rows = [val for _l, val in s.choices] if hasattr(s, "choices") else []
+            s.pick(value)
+            return rows, said
+        box = getattr(s, "dialogue_box", None)
+        if box is not None and getattr(box, "visible", False) and getattr(box, "callback", None):
+            cb, box.callback = box.callback, None
+            cb()
+            continue
+        frames(1)
+    return None, said
+
+
+_rows5, _s5 = _rydel("ACRO_BIKE")
+check(_rows5 == ["MACH_BIKE", "ACRO_BIKE"] and story.inventory.get("ACRO_BIKE") and not story.inventory.get("BICYCLE")
+      and story.story_flags.get("got_bike_hoenn"), f"Rydel lets you pick the Mach Bike or the Acro Bike ({_rows5}; {_s5[-2:-1]})")
+check(not _bk.can(story, "slope") and _bk.can(story, "stones") and not _bk.can(story, "crack"),
+      "the Acro Bike hops the stones and rails, but not up muddy slopes or over cracked floors")
+_r5 = route("HOENN_JAGGED_PASS", "LAVARIDGE_TOWN")
+_up5 = not any(str(v).startswith("stones:") for v in _r5.run.floor.decor.values())
+_rows5b, _s5b = _rydel("MACH_BIKE")
+check(_rows5b == ["MACH_BIKE"] and story.inventory.get("MACH_BIKE") and not story.inventory.get("ACRO_BIKE"),
+      f"back at Rydel's, he swaps it for the other ({_rows5b}; {_s5b[-1:]})")
+_r5 = route("HOENN_JAGGED_PASS", "LAVARIDGE_TOWN")
+_up5m = not any(str(v).startswith("stones:") for v in _r5.run.floor.decor.values())
+check(_up5 and not _up5m, f"Jagged Pass's bumpy slope up from Lavaridge: the Acro Bike hops it, the Mach Bike can't ({_up5}, {_up5m})")
+_r5 = route("HOENN_ROUTE_111", "MAUVILLE_CITY")
+check(_bk.can(story, "slope") and _bk.can(story, "crack") and not _bk.can(story, "stones")
+      and not any(str(v).startswith("slope:") for v in _r5.run.floor.decor.values()),
+      "the Mach Bike climbs the muddy slopes (Route 111's) and races over Sky Pillar's cracked floors")
+_r5 = route("HOENN_SAFARI_ZONE", "HOENN_ROUTE_121")
+_w5 = _bk.blocked_words(story, "stones")
+check(any(str(v).startswith("stones:") for v in _r5.run.floor.decor.values()) and _w5 and "ACRO BIKE" in _w5[0] and "Rydel" in _w5[1],
+      f"the Safari Zone's rails wait for the Acro Bike; the wrong bike says which one would do, and that Rydel swaps ({_w5[:1]})")
+for k in ("BICYCLE", "MACH_BIKE", "ACRO_BIKE"):
+    story.inventory.pop(k, None)
+story.inventory.update(_inv5)
+if _fl5 is not None:
+    story.story_flags["got_bike_hoenn"] = _fl5
+g.change_state(_r5)
+
+print("\n5) Emerald's own music (assets/audio/music/hoenn, hoenn_rom_tools/hmusic.py): each place's theme, its rooms', the battles")
+_mt = json.load(open("assets/audio/music/hoenn/music.json", encoding="utf-8"))
 _names = {v for v in list(_mt["areas"].values()) + list(_mt["rooms"].values()) + list(_mt["kinds"].values()) if isinstance(v, str)}
-_missing = sorted(n for n in _names if not os.path.isfile(os.path.join("assets", "music", "hoenn", n + ".ogg")))
+_missing = sorted(n for n in _names if not os.path.isfile(os.path.join("assets", "audio", "music", "hoenn", n + ".ogg")))
 check(not _missing and len(_mt["areas"]) >= 80, f"every track named is there ({len(_names)} tracks, {len(_mt['areas'])} places; missing {_missing})")
 _m = g.music
 story.current_area_key = "LITTLEROOT_TOWN"

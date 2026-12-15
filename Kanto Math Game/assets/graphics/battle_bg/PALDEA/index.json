@@ -1,0 +1,239 @@
+{
+ "_about": "Scarlet battles where you stand: each walked Paldea map's own live 3D scene, rendered once from a battle camera (dev/builders/paldea_battle_bg.py; as Hisui's, Jordan 12-02: a shot of the place).",
+ "areas": {
+  "DREADED_DEN": "ONIS_MAW.jpg",
+  "WISTFUL_FIELDS": {
+   "wild": "WISTFUL_FIELDS.jpg",
+   "water": "WISTFUL_FIELDS_water.jpg"
+  },
+  "CHILLING_WATERHEAD": "CHILLING_WATERHEAD.jpg",
+  "ONIS_MAW": "ONIS_MAW.jpg",
+  "FELLHORN_GORGE": {
+   "wild": "FELLHORN_GORGE.jpg",
+   "water": "FELLHORN_GORGE_water.jpg"
+  },
+  "INFERNAL_PASS": {
+   "wild": "INFERNAL_PASS.jpg",
+   "water": "INFERNAL_PASS_water.jpg"
+  },
+  "ONI_MOUNTAIN": {
+   "wild": "ONI_MOUNTAIN.jpg",
+   "water": "ONI_MOUNTAIN_water.jpg"
+  },
+  "MOSSFELL_CONFLUENCE": {
+   "wild": "MOSSFELL_CONFLUENCE.jpg",
+   "water": "MOSSFELL_CONFLUENCE_water.jpg"
+  },
+  "APPLE_HILLS": "APPLE_HILLS.jpg",
+  "KITAKAMI_HALL": "KITAKAMI_HALL.jpg",
+  "MOSSUI_TOWN": {
+   "wild": "MOSSUI_TOWN.jpg",
+   "water": "MOSSUI_TOWN_water.jpg"
+  },
+  "MOSSUI_TOWN/center": "MOSSUI_TOWN__center.jpg",
+  "INLET_GROTTO": "INLET_GROTTO.jpg",
+  "CABO_POCO": "CABO_POCO.jpg",
+  "PALDEA_AREA_ONE_ROAD": "PALDEA_AREA_ONE_ROAD.jpg",
+  "PALDEA_AREA_TWO": {
+   "wild": "PALDEA_AREA_TWO.jpg",
+   "leader": "PALDEA_AREA_TWO_leader.jpg"
+  },
+  "PALDEA_AREA_THREE": "PALDEA_AREA_THREE.jpg",
+  "PALDEA_AREA_ONE_EAST": {
+   "wild": "PALDEA_AREA_ONE_EAST.jpg",
+   "water": "PALDEA_AREA_ONE_EAST_water.jpg"
+  },
+  "PALDEA_AREA_FOUR": {
+   "wild": "PALDEA_AREA_FOUR.jpg",
+   "water": "PALDEA_AREA_FOUR_water.jpg"
+  },
+  "PALDEA_AREA_FIVE": {
+   "wild": "PALDEA_AREA_FIVE.jpg",
+   "water": "PALDEA_AREA_FIVE_water.jpg"
+  },
+  "PALDEA_WEST_ONE_SOUTH": {
+   "wild": "PALDEA_WEST_ONE_SOUTH.jpg",
+   "water": "PALDEA_WEST_ONE_SOUTH_water.jpg"
+  },
+  "PALDEA_WEST_ONE_NORTH": {
+   "wild": "PALDEA_WEST_ONE_NORTH.jpg",
+   "water": "PALDEA_WEST_ONE_NORTH_water.jpg"
+  },
+  "PALDEA_ARTAZON": {
+   "wild": "PALDEA_ARTAZON.jpg",
+   "leader": "PALDEA_ARTAZON_leader.jpg"
+  },
+  "PALDEA_SEGIN_BASE": "PALDEA_SEGIN_BASE.jpg",
+  "PALDEA_EAST_ONE": {
+   "wild": "PALDEA_EAST_ONE.jpg",
+   "water": "PALDEA_EAST_ONE_water.jpg"
+  },
+  "PALDEA_EAST_TWO": {
+   "wild": "PALDEA_EAST_TWO.jpg",
+   "water": "PALDEA_EAST_TWO_water.jpg"
+  },
+  "PALDEA_EAST_THREE": {
+   "wild": "PALDEA_EAST_THREE.jpg",
+   "water": "PALDEA_EAST_THREE_water.jpg"
+  },
+  "PALDEA_LEVINCIA": {
+   "wild": "PALDEA_LEVINCIA.jpg",
+   "leader": "PALDEA_LEVINCIA_leader.jpg"
+  },
+  "PALDEA_LEVINCIA/gym": "PALDEA_LEVINCIA__gym.jpg",
+  "PALDEA_ZAPAPICO": "PALDEA_ZAPAPICO.jpg",
+  "PALDEA_SCHEDAR_BASE": "PALDEA_SCHEDAR_BASE.jpg",
+  "PALDEA_ASADO_DESERT": "PALDEA_ASADO_DESERT.jpg",
+  "PALDEA_WEST_TWO": {
+   "wild": "PALDEA_WEST_TWO.jpg",
+   "water": "PALDEA_WEST_TWO_water.jpg"
+  },
+  "PALDEA_TAGTREE": "PALDEA_TAGTREE.jpg",
+  "PALDEA_CASCARRAFA": {
+   "wild": "PALDEA_CASCARRAFA.jpg",
+   "leader": "PALDEA_CASCARRAFA_leader.jpg"
+  },
+  "PALDEA_PORTO_MARINADA": {
+   "wild": "PALDEA_PORTO_MARINADA.jpg",
+   "water": "PALDEA_PORTO_MARINADA_water.jpg"
+  },
+  "PALDEA_NAVI_BASE": "PALDEA_NAVI_BASE.jpg",
+  "PALDEA_MEDALI": "PALDEA_MEDALI.jpg",
+  "PALDEA_MEDALI/shop_16": "PALDEA_MEDALI__shop_16.jpg",
+  "PALDEA_MONTENEVERA": {
+   "wild": "PALDEA_MONTENEVERA.jpg",
+   "leader": "PALDEA_MONTENEVERA_leader.jpg"
+  },
+  "PALDEA_DALIZAPA": "PALDEA_DALIZAPA.jpg",
+  "PALDEA_WEST_THREE": {
+   "wild": "PALDEA_WEST_THREE.jpg",
+   "water": "PALDEA_WEST_THREE_water.jpg"
+  },
+  "PALDEA_GLASEADO": {
+   "wild": "PALDEA_GLASEADO.jpg",
+   "leader": "PALDEA_GLASEADO_leader.jpg"
+  },
+  "PALDEA_ALFORNADA": {
+   "wild": "PALDEA_ALFORNADA.jpg",
+   "leader": "PALDEA_ALFORNADA_leader.jpg"
+  },
+  "PALDEA_RUCHBAH_BASE": "PALDEA_RUCHBAH_BASE.jpg",
+  "PALDEA_CAPH_BASE": "PALDEA_CAPH_BASE.jpg",
+  "PALDEA_SOUTH_SIX": {
+   "wild": "PALDEA_SOUTH_SIX.jpg",
+   "water": "PALDEA_SOUTH_SIX_water.jpg"
+  },
+  "PALDEA_ALFORNADA_CAVERN": "PALDEA_ALFORNADA_CAVERN.jpg",
+  "PALDEA_NORTH_THREE": {
+   "wild": "PALDEA_NORTH_THREE.jpg",
+   "water": "PALDEA_NORTH_THREE_water.jpg"
+  },
+  "PALDEA_NORTH_TWO": {
+   "wild": "PALDEA_NORTH_TWO.jpg",
+   "water": "PALDEA_NORTH_TWO_water.jpg"
+  },
+  "PALDEA_GLASEADO_NORTH": {
+   "wild": "PALDEA_GLASEADO_NORTH.jpg",
+   "water": "PALDEA_GLASEADO_NORTH_water.jpg"
+  },
+  "PALDEA_CASSEROYA": {
+   "wild": "PALDEA_CASSEROYA.jpg",
+   "water": "PALDEA_CASSEROYA_water.jpg"
+  },
+  "PALDEA_SOCARRAT_TRAIL": "PALDEA_SOCARRAT_TRAIL.jpg",
+  "PALDEA_NORTH_ONE": {
+   "wild": "PALDEA_NORTH_ONE.jpg",
+   "water": "PALDEA_NORTH_ONE_water.jpg"
+  },
+  "PALDEA_LEAGUE": {
+   "wild": "PALDEA_LEAGUE.jpg",
+   "water": "PALDEA_LEAGUE_water.jpg"
+  },
+  "PALDEA_LEAGUE/elite": "PALDEA_LEAGUE__elite.jpg",
+  "PALDEA_LEAGUE_ROOF": {
+   "wild": "PALDEA_LEAGUE_ROOF.jpg",
+   "leader": "PALDEA_LEAGUE_ROOF_leader.jpg"
+  },
+  "PALDEA_AREA_ZERO_UPPER": "PALDEA_AREA_ZERO_UPPER.jpg",
+  "PALDEA_AREA_ZERO_LOWER": "PALDEA_AREA_ZERO_LOWER.jpg",
+  "PALDEA_AREA_ZERO_DEPTHS": "PALDEA_AREA_ZERO_DEPTHS.jpg",
+  "PALDEA_ZERO_LAB": "PALDEA_ZERO_LAB.jpg",
+  "PALDEA_ZERO_LAB/deep": "PALDEA_ZERO_LAB__deep.jpg",
+  "PALDEA_EAST_SEA_1": "PALDEA_EAST_SEA_1.jpg",
+  "PALDEA_EAST_SEA_2": "PALDEA_EAST_SEA_2.jpg",
+  "PALDEA_NORTH_SEA_1": "PALDEA_NORTH_SEA_1.jpg",
+  "PALDEA_NORTH_SEA_2": "PALDEA_NORTH_SEA_2.jpg",
+  "PALDEA_NORTH_SEA_3": "PALDEA_NORTH_SEA_3.jpg",
+  "PALDEA_NORTH_SEA_4": "PALDEA_NORTH_SEA_4.jpg",
+  "PALDEA_WEST_SEA_1": "PALDEA_WEST_SEA_1.jpg",
+  "PALDEA_WEST_SEA_2": "PALDEA_WEST_SEA_2.jpg",
+  "PALDEA_SOUTH_SEA_1": "PALDEA_SOUTH_SEA_1.jpg",
+  "PALDEA_SOUTH_SEA_2": "PALDEA_SOUTH_SEA_2.jpg",
+  "PALDEA_SOUTH_SEA_3": "PALDEA_SOUTH_SEA_3.jpg",
+  "PALDEA_SOUTH_SEA_4": "PALDEA_SOUTH_SEA_4.jpg",
+  "PALDEA_AREA_ONE_NORTH": "PALDEA_AREA_ONE_NORTH.jpg",
+  "PALDEA_MESAGOZA": {
+   "wild": "PALDEA_MESAGOZA.jpg",
+   "leader": "PALDEA_MESAGOZA_leader.jpg"
+  },
+  "PALDEA_MESAGOZA_WEST": "PALDEA_MESAGOZA_WEST.jpg",
+  "PALDEA_MESAGOZA_EAST": "PALDEA_MESAGOZA_EAST.jpg",
+  "PALDEA_ACADEMY": "PALDEA_ACADEMY.jpg",
+  "PALDEA_ACADEMY/schoolyard": "PALDEA_ACADEMY__schoolyard.jpg",
+  "LOS_PLATOS": "LOS_PLATOS.jpg",
+  "PALDEA_ROUTE_1": "PALDEA_ROUTE_1.jpg",
+  "PALDEA_ROUTE_1/lighthouse": "PALDEA_ROUTE_1__lighthouse.jpg",
+  "ONI_MOUNTAIN_CAVE": "ONI_MOUNTAIN_CAVE.jpg",
+  "KITAKAMI": {
+   "wild": "KITAKAMI.jpg",
+   "water": "KITAKAMI_water.jpg"
+  },
+  "KITAKAMI_REVELERS_ROAD": {
+   "wild": "KITAKAMI_REVELERS_ROAD.jpg",
+   "water": "KITAKAMI_REVELERS_ROAD_water.jpg"
+  },
+  "KITAKAMI_PARADISE_BARRENS": "KITAKAMI_PARADISE_BARRENS.jpg",
+  "KITAKAMI_TIMELESS_WOODS": {
+   "wild": "KITAKAMI_TIMELESS_WOODS.jpg",
+   "water": "KITAKAMI_TIMELESS_WOODS_water.jpg"
+  },
+  "UNDERDEPTHS_UPPER": "UNDERDEPTHS_UPPER.jpg",
+  "UNDERDEPTHS_LOWER": "UNDERDEPTHS_LOWER.jpg",
+  "UNDERDEPTHS_CHAMBER": "UNDERDEPTHS_CHAMBER.jpg",
+  "CHARGESTONE_CAVERN": "CHARGESTONE_CAVERN.jpg",
+  "TORCHLIT_LABYRINTH": "TORCHLIT_LABYRINTH.jpg",
+  "POLAR_BIOME": {
+   "wild": "POLAR_BIOME.jpg",
+   "water": "POLAR_BIOME_water.jpg"
+  },
+  "CANYON_BIOME": {
+   "wild": "CANYON_BIOME.jpg",
+   "water": "CANYON_BIOME_water.jpg"
+  },
+  "COASTAL_BIOME": {
+   "wild": "COASTAL_BIOME.jpg",
+   "water": "COASTAL_BIOME_water.jpg"
+  },
+  "SAVANNA_BIOME": {
+   "wild": "SAVANNA_BIOME.jpg",
+   "water": "SAVANNA_BIOME_water.jpg"
+  },
+  "TERARIUM_CENTRAL_PLAZA": {
+   "wild": "TERARIUM_CENTRAL_PLAZA.jpg",
+   "water": "TERARIUM_CENTRAL_PLAZA_water.jpg"
+  },
+  "TERARIUM_CENTRAL_PLAZA/entrance": "TERARIUM_CENTRAL_PLAZA__entrance.jpg",
+  "TERARIUM_CENTRAL_PLAZA/club": "TERARIUM_CENTRAL_PLAZA__club.jpg",
+  "ONI_MOUNTAIN_CAVE_MIDDLE": "ONI_MOUNTAIN_CAVE_MIDDLE.jpg",
+  "ONI_MOUNTAIN_CAVE_TOP": "ONI_MOUNTAIN_CAVE_TOP.jpg"
+ },
+ "platforms": true,
+ "terrain": {
+  "grass": "PALDEA_AREA_TWO.jpg",
+  "cave": "PALDEA_ALFORNADA_CAVERN.jpg",
+  "water": "PALDEA_SOUTH_SEA_1.jpg",
+  "sand": "PALDEA_ASADO_DESERT.jpg",
+  "snow": "PALDEA_GLASEADO.jpg",
+  "inside": "PALDEA_LEAGUE__elite.jpg"
+ }
+}

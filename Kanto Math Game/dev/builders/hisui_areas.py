@@ -1,4 +1,4 @@
-"""Hisui's area entries (12-01): assets/hisui_area_data.json STORY_PROGRESSION, one per walked map in
+"""Hisui's area entries (12-01): assets/data/hisui_area_data.json STORY_PROGRESSION, one per walked map in
 dev/builders/town_maps/hisui.py - its name (the game's own place name), town or route, its ways out (travel options
 and the route menu's exits, as the walker needs them: an exit only works if the area lists its target), its wild pool
 (dev/builders/hisui_wild.py), and story bosses (the Nobles: "area_boss"). Then the wild pools.
@@ -174,7 +174,7 @@ def training():
     """Batch 8 (hisui-2): the Training Grounds' teams for src/world/hisui_training.py - town_maps/hisui_training.json
     (pltraining.py, the file's trainer files); moves our game lacks dropped (none today)."""
     src = json.load(open(os.path.join(HERE, "town_maps", "hisui_training.json"), encoding="utf-8"))
-    moves = set(json.load(open(os.path.join(GAME, "assets", "moves.json"), encoding="utf-8")))
+    moves = set(json.load(open(os.path.join(GAME, "assets", "data", "moves.json"), encoding="utf-8")))
 
     def keep(e):
         e = dict(e)
@@ -235,8 +235,8 @@ def distortions(hisui_wild):
 
 def reverie(data):
     """Batch 8 (hisui-2): the Reverie's themes for src/world/hisui_reverie.py, in the file's order."""
-    ms = json.load(open(os.path.join(GAME, "assets", "pokemon_movesets.json"), encoding="utf-8"))
-    forms = json.load(open(os.path.join(GAME, "assets", "pokemon_area_data.json"), encoding="utf-8")).get("FORM_MAP", {})
+    ms = json.load(open(os.path.join(GAME, "assets", "data", "pokemon_movesets.json"), encoding="utf-8"))
+    forms = json.load(open(os.path.join(GAME, "assets", "data", "pokemon_area_data.json"), encoding="utf-8")).get("FORM_MAP", {})
     dex = [s for s in data["REGION_START"]["HISUI"]["dex_list"] if s not in (480, 481, 482, 483, 484, 485, 486, 487, 488,
                                                                               489, 490, 491, 492, 493, 641, 642, 645, 905)]
 
@@ -280,7 +280,7 @@ def main():
     import hisui_wild
     geo = hisui.GEO
     rev = {v: k for k, v in hisui.KEYS.items()}
-    p = os.path.join(GAME, "assets", "hisui_area_data.json")
+    p = os.path.join(GAME, "assets", "data", "hisui_area_data.json")
     data = json.load(open(p, encoding="utf-8"))
     sp = data.setdefault("STORY_PROGRESSION", {})
     routes = []

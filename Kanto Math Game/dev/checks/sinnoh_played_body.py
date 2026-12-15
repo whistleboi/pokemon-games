@@ -7,6 +7,7 @@
 #   2. every Gym: walked into, then its Leader fought turn by turn: the badge and the Leader's own TM
 #   3. the Elite Four and Cynthia room by room, and 4. the League rematch with Platinum's rematch teams (S6c's walked League)
 #        bash dev/checks/run.sh sinnoh_played
+from src.world import sinnoh_version as _svn_skip; _svn_skip.needs_choice = lambda story: False   # (12-13: past the version screen - sinnoh_start and sinnoh_gaps click through it)
 import json, os, copy
 _src = open("dev/checks/sinnoh_playthrough_body.py", encoding="utf-8").read()
 _src = _src.replace('OUT = os.path.join(S, "sinnoh_playthrough")', 'OUT = os.path.join(S, "sinnoh_played")')   # (its own folder)
@@ -95,7 +96,7 @@ def talk_to(st, spot):
     return None
 
 
-_TMS = json.load(open("assets/tms.json", encoding="utf-8"))
+_TMS = json.load(open("assets/data/tms.json", encoding="utf-8"))
 
 
 def tm_moves():
@@ -104,8 +105,8 @@ def tm_moves():
 
 # (Platinum's order of the eight)
 GYMS = [("OREBURGH_CITY", "OREBURGH_GATE", "COAL"), ("ETERNA_CITY", "ETERNA_FOREST", "FOREST"),
-        ("VEILSTONE_CITY", "SINNOH_ROUTE_215", "COBBLE"), ("PASTORIA_CITY", "SINNOH_ROUTE_212", "FEN"),
-        ("HEARTHOME_CITY", "SINNOH_ROUTE_209", "RELIC"), ("CANALAVE_CITY", "SINNOH_ROUTE_218", "MINE"),
+        ("HEARTHOME_CITY", "SINNOH_ROUTE_209", "RELIC"), ("VEILSTONE_CITY", "SINNOH_ROUTE_215", "COBBLE"),   # (Platinum's order, 12-13)
+        ("PASTORIA_CITY", "SINNOH_ROUTE_212", "FEN"), ("CANALAVE_CITY", "SINNOH_ROUTE_218", "MINE"),
         ("SNOWPOINT_CITY", "SINNOH_ROUTE_217", "ICICLE"), ("SUNYSHORE_CITY", "SINNOH_ROUTE_222", "BEACON")]
 
 
@@ -145,14 +146,13 @@ def lobby_run(limit=4000):
 
 
 # ================================================================================ 1. Jordan's old save
-print("1) Jordan's old save, slot 1 (a copy of the main folder's: Ecruteak, every badge of the menu days), set down in Twinleaf")
-_main = (os.path.normpath(os.path.join(os.getcwd(), "..", "..", "..", "..", "Kanto Math Game")) if ".claude" in os.getcwd() else os.getcwd())
+print("1) Jordan's old save (frozen 12-10: every badge of the menu days), set down in Twinleaf")
 _new_game, _story0 = copy.deepcopy(g.data.data), g.story_manager
-for _p in [os.path.join(_main, "game_data_1.json.bak"), os.path.join(_main, "game_data_1.json")]:
+for _p in [os.path.join("dev", "checks", "old_saves", "paldea", "paldea_menu_glaseado_1210.json")]:   # (Checks 12-12: the frozen copy of Jordan's all-regions save, in git - the live slot 1 file went away 12-10 and the two checks below were skipped without a word)
     if not os.path.exists(_p):
-        print(f"   --   not found: {_p}")
+        check(False, f"not found: {_p}")
         continue
-    _d = json.load(open(_p, encoding="utf-8"))
+    _d = json.load(open(_p, encoding="utf-8"))["data"]
     g.data.data = copy.deepcopy(_d)
     try:
         ok = g.load_game_data()
@@ -167,7 +167,7 @@ for _p in [os.path.join(_main, "game_data_1.json.bak"), os.path.join(_main, "gam
         check(ok and is_map(st) and story.current_area_key == "TWINLEAF_TOWN" and story.player_team,
               f"{os.path.basename(_p)}: loads (saved in {_was}) and, home in Twinleaf, stands on the walked map ({story.current_area_key}, {type(st).__name__}, {len(story.player_team)} in Sinnoh's party, Sinnoh badges {story.badges.get('SINNOH')})")
         exec(open("dev/checks/reach_lib.py", encoding="utf-8").read())
-        _tmj = json.load(open("assets/town_maps.json", encoding="utf-8"))
+        _tmj = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
         _keys = {k for k, v in AREAS.items() if str(v.get("region", "")).upper() == "SINNOH" and k in _tmj}
         _had = {k[8:] for k, v in story.story_flags.items() if k.startswith("visited_") and v and k[8:] in _keys}
         _seen, _gyms = reach("TWINLEAF_TOWN")

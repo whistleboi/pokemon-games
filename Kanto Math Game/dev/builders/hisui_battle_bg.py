@@ -1,7 +1,7 @@
 """Hisui's battle backgrounds (12-02, Jordan's pick: "a shot of the place"). Legends: Arceus battles where you stand, so
-each walked Hisui map's own live 3D scene (assets/la_3d, kanto_handoff/hisui_rom_tools/plaexport3d.py) is rendered once
+each walked Hisui map's own live 3D scene (assets/3d/hisui, kanto_handoff/hisui_rom_tools/plaexport3d.py) is rendered once
 from a battle camera - low, behind where the battle is (the map's boss spot, else its middle), looking north - into
-assets/battle_bg/HISUI/<MAP>.jpg (12-07, Jordan: "do the same HD backgrounds for Alola, Hisui, Kalos and Unova",
+assets/graphics/battle_bg/HISUI/<MAP>.jpg (12-07, Jordan: "do the same HD backgrounds for Alola, Hisui, Kalos and Unova",
 after Galar's: 1280 x 540, the game's own battle area - it was 960 x 448 in 256 colours, stretched - drawn at twice the
 size and shrunk, JPG). (Dusk / night tints beside them - <MAP>_eve / _night, which the battle
 picks by the clock - tripled the set to 40 MB: left out. TINTS / _tint stay for a later try.) index.json names each map's picture, and the terrain fallbacks.
@@ -24,7 +24,7 @@ pygame.init()
 pygame.display.set_mode((1, 1))
 from src.dungeon import live3d  # noqa: E402
 
-OUT = os.path.join(GAME, "assets", "battle_bg", "HISUI")
+OUT = os.path.join(GAME, "assets", "graphics", "battle_bg", "HISUI")
 SIZE = (1280, 540)
 SS = 2   # (drawn at twice the size, then shrunk: smooth edges)
 EXT, QUALITY = ".jpg", 90
@@ -139,8 +139,8 @@ def render(key, m):
 
 
 def main(only=()):
-    tm = json.load(open(os.path.join("assets", "town_maps.json"), encoding="utf-8"))
-    sp = json.load(open(os.path.join("assets", "hisui_area_data.json"), encoding="utf-8"))["STORY_PROGRESSION"]
+    tm = json.load(open(os.path.join("assets", "data", "town_maps.json"), encoding="utf-8"))
+    sp = json.load(open(os.path.join("assets", "data", "hisui_area_data.json"), encoding="utf-8"))["STORY_PROGRESSION"]
     keys = [k for k, a in sp.items() if str(a.get("region", "")).upper() == "HISUI" and k in tm]
     areas = {}
     for key in keys:

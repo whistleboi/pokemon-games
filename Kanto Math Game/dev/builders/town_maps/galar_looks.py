@@ -1,6 +1,6 @@
 """Galar's trainer classes and their 2D battle pictures (12-07, the region checklist's trainer battle portraits; Jordan picked
 2D fan-made Gen 8 sprites over renders of Shield's models): Pokemon Showdown's credited trainer sprites, saved as
-assets/sprites/trainers/sd_<name>.png by dev/builders/galar_portraits.py. galar.py's _class_portraits gives every trainer of
+assets/graphics/sprites/trainers/sd_<name>.png by dev/builders/galar_portraits.py. galar.py's _class_portraits gives every trainer of
 a class its class's picture.
 
 CLASSES: class -> (man's sprite, woman's sprite), Showdown's names; one serves both where there's one. Classes Showdown has no
@@ -42,6 +42,7 @@ CLASSES = {
     "REPORTER": ("reporter-gen8", "reporter-gen8"),
     "INTERVIEWERS": ("reporter-gen8", "reporter-gen8"),
     "DOJO_STUDENT": ("blackbelt-gen8", "b2_battle_girl.png"),   # (12-08: Black 2's, not X / Y's)
+    "DARING_COUPLE": ("g5_daring_couple.png", "g5_daring_couple.png"),   # (12-13 SP2: dev/builders/sp2_portraits.py)
 }
 NAMED = {"Avery": "avery", "Klara": "klara", "Allister": "allister", "Melony": "melony", "Rose": "rose.png",
          "Oleana": "oleana.png"}   # (Allister and Melony wore
@@ -58,7 +59,7 @@ MEN_NAMES = {"Francis", "Keith", "Russel", "Elijah", "Mateo", "Kevin", "Shane", 
              "Peter", "Graham", "Ronald", "Jacob", "Logan", "Mathis"}
 
 
-# Each battle sprite's walking sheet on the maps (assets/dungeon_sprites.json "trainers_GALAR", written by
+# Each battle sprite's walking sheet on the maps (assets/data/dungeon_sprites.json "trainers_GALAR", written by
 # dev/builders/galar_portraits.py): Jordan's Sword / Shield sheets (gl_, dev/builders/galar_people.py) where he has one, else
 # Black 2's own class (Jordan 12-08: Gen 5 for every basic class Galar has no art for; before, the closest older-game
 # trainer class, Jordan 12-07: "suitable stand-in overworld trainer classes from older gens"; the
@@ -81,7 +82,7 @@ OLDER = {"acetrainer_m.png": "b2_c30", "acetrainer_f.png": "b2_c31",
          # (12-08: Black 2's own class pictures, galar.py _b2_pass / galar_area_data, walk in Black 2's own sheets)
          "b2_ace_trainer_m.png": "b2_c30", "b2_ace_trainer_f.png": "b2_c31", "b2_veteran_m.png": "b2_c32",
          "b2_dancer.png": "b2_c55", "b2_psychic_m.png": "b2_c183", "b2_psychic_f.png": "b2_c184",
-         "b2_parasol_lady.png": "b2_c84", "b2_battle_girl.png": "b2_c47", "b2_roughneck.png": "b2_c372"}   # (the Cup's Challengers, older-game sprites)
+         "b2_parasol_lady.png": "b2_c84", "g5_daring_couple.png": "b2_c52", "b2_battle_girl.png": "b2_c47", "b2_roughneck.png": "b2_c372"}   # (the Cup's Challengers, older-game sprites)
 
 
 def pick(cls, name, old):

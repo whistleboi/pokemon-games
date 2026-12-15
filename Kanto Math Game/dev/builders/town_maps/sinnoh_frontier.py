@@ -4,7 +4,7 @@ the next place to build, using all of the DS camera knowledge learned").
 HeartGold / SoulSilver reused Platinum's Frontier: zone D32 and its rooms are the same in both game files, walls tile for
 tile (6 of 9,216 plaza tiles differ; the Tower lobby D31R0201, the gate D32R0101 and the four facility rooms D32R0301-0601
 not at all: kanto_handoff/sinnoh_map_tools/cache vs johto_map_tools/cache). So Sinnoh's Frontier is built from Johto's
-(dev/builders/town_maps/johto.py), with SoulSilver's own pictures and live 3D scenes (the DS camera: ss_ground / ss_3d),
+(dev/builders/town_maps/johto.py), with SoulSilver's own pictures and live 3D scenes (the DS camera: ss_ground / 3d/johto),
 and Platinum's own doors:
   - the north building (48,17) is the Battle Tower: its lobby (D31R0201), the Tower attendant at the counter;
   - the south building (48,52) is the gate (D32R0101): the plaza at its top, the Fight Area down its stairs (C11), as in
@@ -54,7 +54,7 @@ def build(johto_maps):
                 art[y][x] = "c"
     e["art"] = ["".join(r) for r in art]
     for o in [e] + list(rooms.values()):   # (11-25, Jordan: "Switch to Platinum's" - drawn with Platinum's own models, the same
-        _platinum(o)                     #  zones as SoulSilver's; kanto_handoff/sinnoh_map_tools/pexport3d.py -> assets/pt_3d)
+        _platinum(o)                     #  zones as SoulSilver's; kanto_handoff/sinnoh_map_tools/pexport3d.py -> assets/3d/sinnoh)
     from .sinnoh_frontier_rooms import ROOMS as _PT   # (the gate and the four facilities: Platinum's own rooms - walk grid,
     for name, pr in _PT.items():                    #  doors, attendant, townsfolk; s_s8_frontier_rooms.py. Johto's were
         r = rooms[name]                             #  drawn to SoulSilver's tilted room pictures)

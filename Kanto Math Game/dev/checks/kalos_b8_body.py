@@ -31,7 +31,7 @@ flags.update({"received_starter_kalos": True, "xy_lab_done": True, "xy_cafe_sole
               "xy_fossil_got": True, "kalos_version": "X", "xy_tower_rival_battled": True, "xy_korrina_mega_battled": True,
               "xy_mega_ring_got": True, "xy_mega_ring": True, "kalos_power_plant_cleared": True})
 story.inventory["MEGA_RING"] = 1; story.inventory["HM_SURF"] = 1
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 AREAS = g.loader.area_data["STORY_PROGRESSION"]
 B8 = ["KALOS_ROUTE_14", "LAVERRE_CITY", "POKEBALL_FACTORY", "KALOS_ROUTE_15", "LOST_HOTEL", "KALOS_ROUTE_16",
       "DENDEMILLE_GATE_WEST", "DENDEMILLE_TOWN", "DENDEMILLE_GATE_EAST", "FROST_CAVERN"]
@@ -187,7 +187,7 @@ check(any(e.get("gift_item", {}).get("ABOMASITE") for e in ev), "the calmed Abom
 check("frost_cavern_cleared" in json.dumps(AREAS["DENDEMILLE_TOWN"]), "Route 17 waits on Frost Cavern (the menu's way on, till batch 9)")
 
 print("8) X's music")
-mj = json.load(open("assets/music/kalos/music.json", encoding="utf-8"))
+mj = json.load(open("assets/audio/music/kalos/music.json", encoding="utf-8"))
 for k in ("LAVERRE_CITY", "DENDEMILLE_TOWN", "KALOS_ROUTE_14", "KALOS_ROUTE_15", "KALOS_ROUTE_16", "LOST_HOTEL", "FROST_CAVERN",
           "POKEBALL_FACTORY"):
     check(bool(mj["areas"].get(k)), f"{k} plays X's own {mj['areas'].get(k)}")

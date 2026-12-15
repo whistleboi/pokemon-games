@@ -1,6 +1,6 @@
 """Following-Pokemon packs Jordan added (11-06), from ~/Downloads (Essentials naming: NAME.png, NAME_<form>.png,
 NAME_gmax.png; shiny ones in their own folders): Mega and Primal forms, Legends: Z-A's Megas, Gigantamax,
-and the Teal Mask / Indigo Disk Pokemon. Each goes to assets/dungeon/followers/<dex>[_<form>].png (and shiny/),
+and the Teal Mask / Indigo Disk Pokemon. Each goes to assets/graphics/dungeon/followers/<dex>[_<form>].png (and shiny/),
 replacing what was there (run after import_followers.py, import_paldea_followers.py, import_extra_followers.py).
 Forms by the game's own names: mega, mega_x / mega_y (Charizard, Mewtwo), primal (Groudon, Kyogre), gmax,
 and Ogerpon's water_mask / fire_mask / rock_mask.
@@ -15,7 +15,7 @@ import shutil
 import sys
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else r"C:\Users\Dad\Games\Python Games\pokemon-games\sources"
-OUT = os.path.join("assets", "dungeon", "followers")
+OUT = os.path.join("assets", "graphics", "dungeon", "followers")
 TYPOS = {"BANNETTE": "BANETTE", "CORVINIGHT": "CORVIKNIGHT", "HOUDOOM": "HOUNDOOM",
          "PIDGEOTTO": "PIDGEOT"}  # (the pack's own misspellings: Pidgeotto has no Mega, Mega Pidgeot is filed so)
 SKIP = {"LUCARIO_2", "RAICHU_3", "RAICHU_4", "PECHARUNT_1", "URSHIFU_2_gmax"}
@@ -67,7 +67,7 @@ def target(names, stem):
 
 
 def main():
-    names = json.load(open(os.path.join("assets", "pokemon_names.json"), encoding="utf-8"))
+    names = json.load(open(os.path.join("assets", "data", "pokemon_names.json"), encoding="utf-8"))
     files = sorted(glob.glob(os.path.join(SRC, "*", "**", "*.png"), recursive=True))
     files = [f for f in files if any(k in f for k in ("MEGA sprites", "ZA Megas", "GMAX Sprites", "Indigo Disk"))]
     # the 512x sheets of a Pokemon win over its 256x one: copied last

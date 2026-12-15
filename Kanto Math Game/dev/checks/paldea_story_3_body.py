@@ -101,7 +101,7 @@ def push(st, b, d):
 print("16) Cortondo: the olive course on the map")
 m = _tm.get(AT) or {}
 check(m.get("boxes") == [[110, 270]] and m.get("box_look") == "img:tiles/paldea/olive.png"
-      and _os.path.exists("assets/tiles/paldea/olive.png"), "the giant olive at the start, drawn as Scarlet's olive")
+      and _os.path.exists("assets/graphics/tiles/paldea/olive.png"), "the giant olive at the start, drawn as Scarlet's olive")
 check(len(m.get("box_switches") or []) == 24 and all(s["flag"] == "pd_olive_goal" and s.get("gone") for s in m["box_switches"]),
       "the goal basket: 24 tiles, the olive drops in")
 check(len([w for w in m.get("warps") or [] if w.get("kind") == "lift"]) == 2, "the staff's pads: onto the course and off it")
@@ -186,7 +186,7 @@ if type(cur).__name__ in BATTLES:
     win(cur)
 settle(300)
 check(flags.get("pd_klawf_1") and not flags.get("pd_klawf"), f"Klawf runs for its hideout {said[-2:]}")
-t = walked("PALDEA_AREA_THREE", (455, 52)); settle(400)
+t = walked("PALDEA_AREA_THREE", (455, 50)); settle(400)   # (F5: the hideout's rock shut by the cliff-shell re-cut; same trigger zone)
 cur = until(BATTLES, 900)
 _b = getattr(cur, "next_state", None) or cur
 check(team_of(cur) == [(950, 16)] and getattr(_b, "totem", None), f"the Herba Mystica: Klawf again, with a Titan's aura ({team_of(cur)})")

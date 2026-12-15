@@ -99,8 +99,8 @@ print("1) Luana's battle is a double battle, from her data (5.7: Marowak + Alaka
 story.current_area_key = "KUMQUAT_ISLAND"
 story.badges = {"ORANGE": ["CORAL_EYE", "SEA_RUBY", "SPIKE_SHELL"]}
 _lu = next(o for o in prog["KUMQUAT_ISLAND"]["explore_options"] if o["text"] == "Luana ")["event"]["battle"]
-check(battle_options(_lu) == {"double": True}, f"her event battle says double ({battle_options(_lu)})")
-check(battle_options(prog["KUMQUAT_ISLAND"]["gym"]["leader"]) == {"double": True}, "...and so does the Gym's leader record")
+check(battle_options(_lu).get("double") is True, f"her event battle says double ({battle_options(_lu)})")   # (with Orange's first_ko rule: 12-13)
+check(battle_options(prog["KUMQUAT_ISLAND"]["gym"]["leader"]).get("double") is True, "...and so does the Gym's leader record")
 blast = mon(9, 60, ["SURF", "ICE-BEAM", "HELPING-HAND", "PROTECT"])
 pika = mon(26, 58, ["THUNDERBOLT", "EARTHQUAKE", "FOLLOW-ME", "QUICK-ATTACK"])
 story.player_team = [blast, pika, mon(3, 55, ["GIGA-DRAIN"])]
@@ -461,7 +461,7 @@ _pairs = {"pokemon_area_data.json": ["Eli & Anne", "Ray & Tyra", "Gia & Jes", "K
           "sevii_area_data.json": ["Mik & Kia", "Joy & Meg", "Ava & Geb", "Miu & Mia", "Eve & Jon", "Lex & Nya"]}
 _found = {}
 for _f, _names in _pairs.items():
-    _d = _json.load(open(os.path.join("assets", _f), encoding="utf-8"))
+    _d = _json.load(open(os.path.join("assets", "data", _f), encoding="utf-8"))
     for _a in _d["STORY_PROGRESSION"].values():
         for _t in (_a.get("trainer_pool") or []) if isinstance(_a, dict) else []:
             if isinstance(_t, dict) and _t.get("name") in _names:
@@ -485,7 +485,7 @@ for _f in _glob.glob(os.path.join("assets", "*_area_data.json")):
                 _walk(v)
     _walk(_json.load(open(_f, encoding="utf-8")))
 check(not _single, f"every region's pairs are double battles (not yet: {_single})")
-_tl = _json.load(open(os.path.join("assets", "hoenn_area_data.json"), encoding="utf-8"))["STORY_PROGRESSION"]["MOSSDEEP_CITY"]["gym"]["leader"]
+_tl = _json.load(open(os.path.join("assets", "data", "hoenn_area_data.json"), encoding="utf-8"))["STORY_PROGRESSION"]["MOSSDEEP_CITY"]["gym"]["leader"]
 story.player_team = [mon(9, 50, ["SURF"]), mon(26, 50, ["THUNDERBOLT"])]
 _b = TrainerBattleState(g, [mon(p_, l_, ["TACKLE"]) for p_, l_ in zip(_tl["team"], _tl["levels"])], trainer_class=_tl["class"],
                         trainer_name=_tl["name"], options=battle_options(_tl))

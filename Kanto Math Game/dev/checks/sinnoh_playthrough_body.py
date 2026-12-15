@@ -41,6 +41,7 @@
 # - If the game never comes back to the player (9000 frames) that is a HANG: recorded, then the screen is closed by the
 #   script so the run can go on. One known cause, game.transitioning left True by a League battle, is cleared from then on.
 # Env: KPT_TIME (seconds before it stops and reports, default 1230), KPT_WANDER (tries before stuck, default 36).
+from src.world import sinnoh_version as _svn_skip; _svn_skip.needs_choice = lambda story: False   # (12-13: past the version screen - sinnoh_start and sinnoh_gaps click through it)
 import glob, json, time, traceback, collections
 from collections import deque
 from src.states.overworld import PlayState, CityState, AreaTransitionState
@@ -853,6 +854,8 @@ def marker(st):
             st._npc_tick()
     st._guide_key = None
     st._step_key = None
+    st.__dict__.pop("_guide_hits", None)   # (and its last answers by key: on the same tile in the same second it gave back the
+    #                                        marker from before a lily pad's ride began - Humilau Gym's pad 7, 12-13)
     try:
         return st._guide_spot()
     except Exception:
@@ -1558,7 +1561,7 @@ def wander(st, m, stay=True):
 
 
 # ---------------------------------------------------------------- going by the Journal's words: the way to a named place
-_TM = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_TM = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
 def _map_graph():

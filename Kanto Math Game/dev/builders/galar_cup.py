@@ -1,4 +1,4 @@
-"""Galar's Champion tournaments (12-07; the region checklist's Gym Leader and League rematches): assets/galar_cup.json for
+"""Galar's Champion tournaments (12-07; the region checklist's Gym Leader and League rematches): assets/data/galar_cup.json for
 src/world/galar_cup.py, every entrant's team from Pokemon Shield's own trainer file (kanto_handoff/galar_rom_tools/swcontent.py).
 
 Shield's tournament trainers are its *_TN ids (Lv 56-65), and *_TN_2 the same people after the Galarian Star Tournament
@@ -18,14 +18,15 @@ GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
 TOOLS = os.path.normpath(os.path.join(GAME, "..", "..", "kanto_handoff", "galar_rom_tools"))
 if not os.path.isdir(TOOLS):   # (a worktree: the handoff folder sits beside the main checkout)
     TOOLS = os.path.normpath(os.path.join(GAME, *[".."] * 5, "kanto_handoff", "galar_rom_tools"))
-OUT = os.path.join(GAME, "assets", "galar_cup.json")
+OUT = os.path.join(GAME, "assets", "data", "galar_cup.json")
 STARTERS = {"1": 810, "2": 813, "3": 816, "A": 810, "B": 813, "C": 816}
 
 # name -> (class, sprite, [(trainer id, version or None, starter key or None)])
 SPECIAL = {
     "Leon": ("PKMN_TRAINER", "leon.png", [("TRID_CHAMPION_TN0%s" % k, None, k) for k in "123"]),
     "Hop": ("PKMN_TRAINER", "hop.png", [("TRID_RIVAL_TN%s%s" % (k, v), "SWORD" if v == "K" else "SHIELD", k)
-                                        for k in "ABC" for v in "KT"]),
+                                        for k in "ABC" for v in "KT"]),   # (Shield's TRID_RIVAL_TN*_2 are the same
+    #  teams as his first, Lv 68-70 - checked in the file 12-10, so his after-Star-Tournament teams match on purpose)
     "Bede": ("GYM_LEADER", "bede.png", [("TRID_SENIOR_TN", None, None)]),
     "Milo": ("GYM_LEADER", "milo.png", [("TRID_GYM01L_TN", "SWORD", None), ("TRID_GYM01L_TNT", "SHIELD", None)]),
     "Nessa": ("GYM_LEADER", "nessa.png", [("TRID_GYM02L_TN", None, None)]),
@@ -58,8 +59,8 @@ def main():
     sys.path.insert(0, TOOLS)
     sys.path.insert(0, os.path.join(os.path.dirname(TOOLS), "hisui_rom_tools"))
     import swcontent
-    moves = json.load(open(os.path.join(GAME, "assets", "moves.json"), encoding="utf-8"))
-    forms = json.load(open(os.path.join(GAME, "assets", "pokemon_area_data.json"), encoding="utf-8")).get("FORM_MAP", {})
+    moves = json.load(open(os.path.join(GAME, "assets", "data", "moves.json"), encoding="utf-8"))
+    forms = json.load(open(os.path.join(GAME, "assets", "data", "pokemon_area_data.json"), encoding="utf-8")).get("FORM_MAP", {})
     galarian = {}
     for sid, m in sorted(forms.items(), key=lambda kv: int(kv[0])):
         if m.get("form") == "galarian":

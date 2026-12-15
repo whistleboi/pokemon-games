@@ -29,6 +29,7 @@ user switching after a KO (`_pivot_after_ko`, picked up where battle.py ends a f
 import math
 import random
 
+from src.pokemon import forms
 from src.pokemon import items as itemlib
 from src.pokemon import moves as movelib
 from src.states.battle_doubles import NO_ALLY
@@ -372,6 +373,9 @@ class MoveMechanics:
                 team = [attacker] + team
             d["_powers"] = [5 + int(p.base_stats.get("ATTACK", 50)) // 10 for p in team]
             power = d["_powers"][0]
+        elif name == "WATER-SHURIKEN" and forms.is_ash_greninja(attacker):   # (Ash-Greninja's: stronger, always three hits)
+            power, d["min_hits"] = forms.ASH_SHURIKEN
+            d["max_hits"] = d["min_hits"]
         elif name in ("TRIPLE-AXEL", "TRIPLE-KICK"):
             step = 20 if name == "TRIPLE-AXEL" else 10
             d["_powers"], d["_each_acc"] = [step, step * 2, step * 3], True
@@ -681,8 +685,9 @@ class MoveMechanics:
         fv, fs = self.vol(defender), self.side(defender)
         target = d.get("target")
         lines = []
-        # Piercing Drill (Mega Excadrill): its contact moves go through any protection for a quarter of the damage
-        drill = self.ab(attacker) == "PIERCINGDRILL" and d.get("category") != "STATUS" and "contact" in self._flags(name)
+        # Piercing Drill (Mega Excadrill) and Unseen Fist (Mega Golurk, Urshifu): its contact moves go through any protection,
+        # for a quarter of the damage as a Mega (Champions), in full for Urshifu (Sword / Shield) - mv_hit_mult
+        drill = self.ab(attacker) in ("PIERCINGDRILL", "UNSEENFIST") and d.get("category") != "STATUS" and "contact" in self._flags(name)
 
         def pierce():
             self._pierced = (id(attacker), id(defender))
@@ -776,6 +781,9 @@ class MoveMechanics:
                 eff *= m if m else 1.0
         if t == "FIRE" and self.vol(defender).get("tar_shot"):
             eff *= 2
+        if eff >= 1 and attacker is not defender and self.def_ab(attacker, defender) == "TERASHELL" \
+                and self._hp(defender) >= self._max_hp(defender):   # (Terapagos, unhurt: every hit not very effective; F8 12-12)
+            eff = 0.5
         return eff
 
     def mv_hit_mult(self, attacker, defender, name, d, eff):
@@ -785,7 +793,8 @@ class MoveMechanics:
         if self.vol(defender).get("minimized") and name in MINIMIZE_PUNISH:
             mult *= 2
         if getattr(self, "_pierced", None) == (id(attacker), id(defender)):
-            mult *= 0.25   # (Piercing Drill through a protection: a quarter of the damage)
+            full = self.ab(attacker) == "UNSEENFIST" and not str(getattr(attacker, "form", "") or "").startswith("mega")
+            mult *= 1.0 if full else 0.25   # (through a protection: a Mega's a quarter of the damage, Urshifu's all of it)
         g = self.vol(defender).get("glaive_rush")
         if g is not None and g >= self.turn_count - 1:
             mult *= 2
@@ -1864,6 +1873,18 @@ class MoveMechanics:
     def mv_mask_form(self, mon):
         """Ogerpon holding a mask (Wellspring, Hearthflame, Cornerstone) is in that mask's form in battle: Grass and
         the mask's type, the mask's Ability, its picture. No mask: the Teal Mask form (Grass, Defiant)."""
+        if int(getattr(mon, "id", 0) or 0) == itemlib.TERAPAGOS:   # (Tera Shift: Terastal Form as it comes out - F6 12-12)
+            from src.pokemon import forms
+            if forms.is_changed(mon):
+                return []
+            itemlib.terapagos_form(self.game.assets, mon, "terastal")
+            return [f"{self._label(mon)} transformed into its Terastal Form!"]
+        memory = itemlib.memory_form(mon)
+        if memory:   # (Silvally holding a Memory: RKS System makes it that type - Alola gap G1, 12-14; no line, as in USUM)
+            from src.pokemon import forms
+            if not forms.is_changed(mon):
+                forms.apply_form(self.game.assets, mon, memory)
+            return []
         crown = itemlib.CROWNED.get((int(getattr(mon, "id", 0) or 0), getattr(mon, "held_item", None)))
         if crown:   # (Zacian / Zamazenta with its Rusted Sword / Shield: its Crowned form - Galar 12-07)
             return self.mv_crown_form(mon, crown)
@@ -1929,6 +1950,8 @@ class MoveMechanics:
         """What the battle remembers once a move is done."""
         m, v = self._mv(), self.vol(attacker)
         m["moved"].add(id(attacker))
+        if damage and getattr(attacker, "_stellar", False) and d.get("type"):   # (Stellar: that type's one boost, used this turn)
+            attacker.__dict__.setdefault("_stellar_used", {}).setdefault(d["type"], self.turn_count)
         failed = not damage and any(f in str(ln) for ln in lines for f in (
             "But it failed", "missed", "avoided the attack", "doesn't affect", "protected itself", "protected",
             "can't use", "lost its focus", "didn't work", "has nothing", "no Berry", "has to use"))

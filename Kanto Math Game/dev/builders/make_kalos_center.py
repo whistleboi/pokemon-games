@@ -1,4 +1,4 @@
-"""Top-down pixel-art Kalos Pokémon Center -> assets/backgrounds/kalos/kalos_center.png
+"""Top-down pixel-art Kalos Pokémon Center -> assets/graphics/backgrounds/kalos/kalos_center.png
 
 The one Pokemon Center (with its shop) every Kalos town uses (Jordan, 10-30), laid out from X/Y's
 Center and aveontrainer's pixel take on it: the blue cylinder healing machine with Nurse Joy inside a
@@ -24,7 +24,7 @@ import pygame
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-OUT = os.path.join(ROOT, "assets", "backgrounds", "kalos", "kalos_center.png")
+OUT = os.path.join(ROOT, "assets", "graphics", "backgrounds", "kalos", "kalos_center.png")
 NURSE_SHEET = os.path.join(HERE, "art", "nurse_joy_overworld.png")
 TILESET = os.path.join(HERE, "art", "mart_center_tileset_hgss.png")
 # Pieces of the tileset (drawn at 2x there): name -> rect on the sheet.

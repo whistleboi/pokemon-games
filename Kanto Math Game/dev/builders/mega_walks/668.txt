@@ -1,0 +1,110 @@
+// Mega Pyroar: the great flame mane, its crest sweeping back, the tufted hind legs, the long curled tail
+# 101010 202020
+y ffc809
+Y c79b18
+r e43923 fcfcfc
+R aa2f1f c0b9b6
+D 762116 716562
+t f2bc85 fbeaa0
+T ba8a5b d5b373
+b 47322d 6b5c3b
+B 644b3f 978355
+w f8f8f8
+g 19b081 dc2629
+soft yYrR 762116 716562
+lift front 6,27,11,31 | 22,27,27,31
+lift side 6,26,11,31 22,25,27,31 | 11,26,16,31 16,25,21,31
+lift back 7,27,12,31 | 20,27,25,31
+[front]
+...........###|
+.........##yyy|
+........#ryyyy|
+........#ryyyy|
+..##...#rryyyy|
+..#r#..#rryyry|
+..#rr##rryyrry|
+..#ryr#ryyrrry|
+..#ryyrryyrryy|
+...#ryyryyrryy|
+...#ryyyryryyr|
+....#ryyryyyyr|
+...###ryyyyyrr|
+..#yr#ryyyyrrt|
+.#ryyyyyyrrttr|
+.#rryyyyrTttTt|
+..#rryyrrTwgtt|
+..##rrrryTwgtt|
+.#yyrrryyTttTt|
+.#ryyyyyyrTt##|
+..#rryyyyrTtT#|
+...##rryyyrTTT|
+...#ryyyyrrrTy|
+..#ryyyyyrrryy|
+..#ryYYyyrrRyY|
+...###YYYrRRrY|
+.....####RRRRR|
+....#TT##ttb##|
+....#TT#tttt#.|
+....###.#####.|
+[side]
+..............###..............
+.........#####yrr#.............
+.......##yyyyyrrr#.............
+......#yyyyyrrrr#.......###....
+....##yyyyrrrrr#.......#BBB##..
+...#ryyyyrrrr##.#.....#B###tt#.
+..#rryyyrrryr##r#.....#B#.#ttT#
+..#ryyyyrryyyrrr#.....#B#.#tT#T
+...#yyyyryyyyrr#......#B#..#T##
+...#yyyrryyyrr#........#B#..#..
+..#yryyyrrrrrr##.......#B#.....
+..#rryyyyyrrryyr#......#B#.....
+..#trryyyyyyyyrr#.....#B#......
+.#ttTtrryyyyyrrR##.##.#B#......
+.#tgwTTrrrrrrRRRyr#t##BB#......
+#ttg#tTyrrryyyyyyr#tt#BB#......
+##ttttTyyrryyyyyrRRbttbB#......
+.#tttTryyyrrryyrRRbbttBb#......
+..##TTryyyrrrRRRRbbTtttb#......
+...###ryyyyrrrRRbbbTttTb#......
+.....#ryyyyyrrRbbbbTtTTb#......
+.....#rryyyyyrRRbbbTTTT#.......
+....#rryyyYYrrRRbb#TTTT#.......
+....#ryyYYYrRRR####bTTT#.......
+.....##YYRRRR##..#bb#tT#.......
+......#####bb#...#T#.#tT#......
+.......#TT#tT#...#T#..#tt#.....
+.......#T##tt#..#TT#..#tt#.....
+......#TT#ttt#..#T##.#ttt#.....
+......###.####...##..####......
+[back]
+...........###|
+.........##rrr|
+........#rryyy|
+........#rRyyy|
+..##...#rRRYyy|
+..#r#..#rRRYyy|
+..#rr##rRRRYYY|
+..#rRR#rRRRYYY|
+..#rRRRRRRRYYY|
+...#RRRRRRRYYY|
+...#rRRRDRRYYY|
+....#RRRRDRYYY|
+...###RRRDRRYY|
+..#rR#RRRRDRYY|
+.#rRRRRRRRDRRY|
+.#rRRRRRRRRRRR|
+..#DRRRRDRRRRD|
+..##DRRDRRRRRD|
+.#rRRDDRRRDDDD|
+.#rRRRRRRDbbbB|
+..#DRRRRD#tbbB|
+...##DD##ttTbb|
+.....###ttTbbB|
+......#tttTbbB|
+......#ttTTbbB|
+......#TTTTbBt|
+......#TTT#Btt|
+.....#TTT#.#tt|
+.....#tt##..#T|
+.....####....#|

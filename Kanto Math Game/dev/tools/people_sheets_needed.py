@@ -1,6 +1,6 @@
 """Who still walks the maps in another game's sheet, every region (12-07, Jordan: a multiregional list for the walking
-sheets he is having made). Reads assets/town_maps.json (each walked map's people, "_look": "sheet:<file>") and
-assets/dungeon_sprites.json (each region's route trainers, "trainers_<REGION>": battle sprite -> walking sheet), and
+sheets he is having made). Reads assets/data/town_maps.json (each walked map's people, "_look": "sheet:<file>") and
+assets/data/dungeon_sprites.json (each region's route trainers, "trainers_<REGION>": battle sprite -> walking sheet), and
 writes kanto_handoff/PEOPLE_SHEETS_NEEDED.md: per region, each borrowed sheet, who wears it, how many.
 
 A sheet is the region's own by its prefix (OWN); objects (item balls, boulders) are left out.
@@ -41,8 +41,8 @@ def _game(sheet):
 
 def main():
     reg = _regions()
-    tm = json.load(open(os.path.join(GAME, "assets", "town_maps.json"), encoding="utf-8"))
-    sm = json.load(open(os.path.join(GAME, "assets", "dungeon_sprites.json"), encoding="utf-8-sig"))
+    tm = json.load(open(os.path.join(GAME, "assets", "data", "town_maps.json"), encoding="utf-8"))
+    sm = json.load(open(os.path.join(GAME, "assets", "data", "dungeon_sprites.json"), encoding="utf-8-sig"))
     people = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
 
     def walk(o, region):

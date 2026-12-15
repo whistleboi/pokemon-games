@@ -30,7 +30,7 @@ flags.update({"received_starter_kalos": True, "xy_lab_done": True, "kalos_versio
               "kalos_power_plant_cleared": True, "pokeball_factory_cleared": True, "frost_cavern_cleared": True,
               "lysandre_labs_cleared": True, "geosenge_flare_cleared": True})
 story.inventory["HM_SURF"] = 1
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 AREAS = g.loader.area_data["STORY_PROGRESSION"]
 B11 = ["KALOS_ROUTE_18", "TERMINUS_CAVE", "COURIWAY_TOWN", "KALOS_ROUTE_19", "SNOWBELLE_CITY", "KALOS_ROUTE_20", "POKEMON_VILLAGE"]
 R18, TC, CW, R19, SB, R20, PV = (_tm[k] for k in B11)
@@ -127,7 +127,7 @@ check({"Ace Trainer Imelda", "Ace Trainer Viktor", "Ace Trainer Shannon", "Ace T
 shot("05_gym")
 
 print("5) X's music")
-mj = json.load(open("assets/music/kalos/music.json", encoding="utf-8"))
+mj = json.load(open("assets/audio/music/kalos/music.json", encoding="utf-8"))
 check(mj["areas"].get("SNOWBELLE_CITY") == "c_08" and mj["areas"].get("KALOS_ROUTE_18") == "r_f" and mj["areas"].get("POKEMON_VILLAGE") == "d_06",
       "Snowbelle's own c_08, Routes 18-19 r_f, the Village d_06 (X's map-track table)")
 

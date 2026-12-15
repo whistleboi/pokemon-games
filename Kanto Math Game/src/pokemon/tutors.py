@@ -3,7 +3,7 @@ available as TMs, have the tutors sell the TMs. If the tutor TMs are/were in the
 they are only available from the tutor."
 
 A tutor is any event with a "tutor" ({"move"} or {"choices": [moves]}) in a region's area data or on its maps
-(assets/town_maps.json: map people, rooms, floors). tutor_tms(game, region): the TMs whose moves a tutor in that
+(assets/data/town_maps.json: map people, rooms, floors). tutor_tms(game, region): the TMs whose moves a tutor in that
 region teaches - that region's shops don't sell them (src/states/systems/mart.py), the tutor does (common.py's tutor
 event offers "Buy the TM"). Other regions' shops are not affected (a region without that tutor still sells the TM)."""
 

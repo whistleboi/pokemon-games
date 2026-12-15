@@ -28,7 +28,7 @@ def condition(story, arg):
         return any(p and not getattr(p, "is_egg", False) and int(getattr(p, "level", 0) or 0) >= want for p in story.player_team)
     if arg.startswith("hour:"):   # (the real clock's hour, 0-23: the Marine Tube's Wailord swims by from 3 to 4 pm; 8b)
         import datetime
-        return datetime.datetime.now().hour == int(arg.split(":", 1)[1])
+        return __import__("src.world.game_clock", fromlist=["now"]).now().hour == int(arg.split(":", 1)[1])   # (the game's clock)
     if arg.startswith("holding:"):   # (a Pokemon with you holds this item: the Marine Tube's Roxie fan, a Poison Barb; 8b)
         want = arg.split(":", 1)[1]
         return any(p and getattr(p, "held_item", None) == want for p in story.player_team)
@@ -60,7 +60,7 @@ def _today_move(story, game):
     import random
     base = getattr(getattr(game, "assets", None), "assets_dir", None) or "assets"
     try:
-        tms = json.load(open(os.path.join(base, "tms.json"), encoding="utf-8"))
+        tms = json.load(open(os.path.join(base, "data", "tms.json"), encoding="utf-8"))
     except Exception:
         return None
     owned = sorted(tms[k]["move"] for k, n in (story.inventory or {}).items() if k in tms and n)
@@ -230,12 +230,12 @@ def _potion_errand(story, show):
 
 
 def _dex_info(game):
-    """assets/dex_info.json (height m, weight kg...), loaded once (the same cache as catching.weight)."""
+    """assets/data/dex_info.json (height m, weight kg...), loaded once (the same cache as catching.weight)."""
     info = getattr(game, "_dex_info", None)
     if info is None:
         import json, os
         try:
-            with open(os.path.join(game.assets.assets_dir, "dex_info.json"), encoding="utf-8") as f:
+            with open(os.path.join(game.assets.assets_dir, "data", "dex_info.json"), encoding="utf-8") as f:
                 info = json.load(f)
         except OSError:
             info = {}

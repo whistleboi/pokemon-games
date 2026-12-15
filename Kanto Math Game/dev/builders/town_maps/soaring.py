@@ -266,7 +266,7 @@ MIRAGE_MOUNTAIN = _check([
 MIRAGE_ISLAND = _check([
     "~~~~~~~~~~~~~~~~~~~~~~",
     "~~~~~~~ssssssss~~~~~~~",
-    "~~~~~ss..........ss~~~",
+    "~~~~~ss.....N....ss~~~",
     "~~~~s...N.N.N.N.N..s~~",
     "~~~s...............s~~",
     "~~s...r..\"\"\"\"..r...s~~",
@@ -283,7 +283,8 @@ MIRAGE_ISLAND = _check([
     "~~~~~~~sssssss~~~~~~~~",
     "~~~~~~~~~~~~~~~~~~~~~~",
 ])
-ISLAND_LEGENDS = ["SEEK ARTICUNO", "SEEK ZAPDOS", "SEEK MOLTRES", "SEEK MEWTWO", "SEEK CELEBI"]
+# (Hoopa, Hoenn G13 12-14: behind its ring at the back, out once every other Mirage legend is caught - src/world/soaring.py)
+ISLAND_LEGENDS = ["SEEK HOOPA", "SEEK ARTICUNO", "SEEK ZAPDOS", "SEEK MOLTRES", "SEEK MEWTWO", "SEEK CELEBI"]
 
 EON = "SOAR AWAY"   # (your Eon, waiting: its figure is drawn as the one that carries you, dungeon._figure_img "eon")
 

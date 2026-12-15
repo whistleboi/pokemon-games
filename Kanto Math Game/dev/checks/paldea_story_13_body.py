@@ -34,12 +34,13 @@ def walk_from(st, start):
     """Every tile you can walk to from start; an item ball is picked up, so its tile opens (12-08: North One has two in
     one-tile passes)."""
     balls = {t for t, o in st._people().items() if o.get("text") == "Item ball"}
+    ppl = st._people()   # (once, not per tile: Checks 12-09)
     seen, q = {start}, deque([start])
     while q:
         t = q.popleft()
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             n = (t[0] + dx, t[1] + dy)
-            if n not in seen and (st._open(n) or n in balls):
+            if n not in seen and (st._open(n, ppl) or n in balls):
                 seen.add(n)
                 q.append(n)
     return seen
@@ -79,8 +80,8 @@ print("48) Glaseado's Gym door: Grusha's lobby, and back out")
 GL = "PALDEA_GLASEADO"
 door = next(((x, y) for y, r in enumerate(_tm[GL]["art"]) for x, c in enumerate(r) if c == "D"), None)
 check(door is not None and "gym" in (_tm[GL].get("rooms") or {}), f"the Gym's door on Glaseado ({door})")
-st = town(GL, (15, 10), room="gym"); settle(60)
-check(type(g.current_state).__name__ in ("CityState", "WalkTownState") and len(_tm[GL]["rooms"]["gym"]["art"]) == 23,
+st = town(GL, (8, 10), room="gym"); settle(60)
+check(type(g.current_state).__name__ in ("CityState", "WalkTownState") and len(_tm[GL]["rooms"]["gym"]["art"]) == 18,
       f"the lobby loads ({type(g.current_state).__name__})")
 lap("the Gym lobby")
 gs_write_save(13)

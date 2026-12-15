@@ -6,8 +6,8 @@ lives there as your partner. Ten floors of Explorers of Sky's Giant Volcano (its
 made fresh), every battle fought on the map; a shiny Moltres waits at the top until it has joined you. Then you
 wake up in the Lab as yourself (also when both of you faint), and the Moltres comes along (party, else the PC).
 
-The dungeon is the area GIANT_VOLCANO (assets/pokemon_area_data.json, its "mystery_dungeon"; its floors in
-assets/dungeon_routes.json), walked by src/states/overworld/mystery_dungeon.py. While you're in it your real party
+The dungeon is the area GIANT_VOLCANO (assets/data/pokemon_area_data.json, its "mystery_dungeon"; its floors in
+assets/data/dungeon_routes.json), walked by src/states/overworld/mystery_dungeon.py. While you're in it your real party
 and battle style are kept aside here (story.gv_real); a save made meanwhile saves them, with you back on Cinnabar,
 so nothing is lost if the game closes inside."""
 import random
@@ -178,7 +178,7 @@ CAST = {   # (the scientist out of the Lab door, then up to the volcano's mouth;
 
 
 def overlay(maps):
-    """Our additions to the town maps (assets/town_maps.json is written by the FireRed builders): the offer in the
+    """Our additions to the town maps (assets/data/town_maps.json is written by the FireRed builders): the offer in the
     Testing Room and the walk to the volcano outside."""
     town = maps.get(HOME)
     if not isinstance(town, dict) or town.get("_gv"):

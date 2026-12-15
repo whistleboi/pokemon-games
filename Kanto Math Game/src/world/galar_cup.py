@@ -6,7 +6,7 @@ three rounds of single elimination; Leon, Hop, Bede, Marnie, Piers and the Leade
 Trainers, with fifteen Gym Challengers. Our bracket: you and seven drawn from them (at least three special); the other
 matches go to the stronger side (its strongest Pokemon), so you meet the bracket's own winners, as the game shows them.
 Healed before each round; a loss ends the run (no whiting out). The special Trainers Gigantamax their last Pokemon (Piers
-doesn't); Wyndon is a Power Spot, so you may Dynamax. The teams are Shield's own (assets/galar_cup.json; dev/builders/
+doesn't); Wyndon is a Power Spot, so you may Dynamax. The teams are Shield's own (assets/data/galar_cup.json; dev/builders/
 galar_cup.py): the *_TN ones, and the stronger *_TN_2 once you've won the Galarian Star Tournament (gl_gst_won).
 Winning: $50,000-100,000 from the receptionist (Bulbapedia's), and the Ball Guy's prize - a Wishing Piece for the day's first
 win, else one from his list. Flags: gl_cup_run (the run now), gl_cup_wins, gl_cup_day (the day of the last first-win prize).
@@ -39,7 +39,7 @@ def data(game=None):
     global _DATA
     if _DATA is None:
         base = getattr(getattr(game, "assets", None), "assets_dir", None) or os.path.join(os.path.dirname(__file__), "..", "..", "assets")
-        with open(os.path.join(base, "galar_cup.json"), encoding="utf-8") as f:
+        with open(os.path.join(base, "data", "galar_cup.json"), encoding="utf-8") as f:
             _DATA = json.load(f)
     return _DATA
 

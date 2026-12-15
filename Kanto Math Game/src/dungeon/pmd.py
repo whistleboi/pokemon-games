@@ -1,13 +1,13 @@
 """Pokemon Mystery Dungeon art for the Giant Volcano easter egg (Jordan, 11-16): the dungeon's own tiles and the
-Pokemon's own sprites, in assets/dungeon/pmd.
+Pokemon's own sprites, in assets/graphics/dungeon/pmd.
 
-Tiles: assets/dungeon/pmd/<tileset>/chunks_<k>.png (every 24 x 24 chunk of the tileset in one column, one picture for
+Tiles: assets/graphics/dungeon/pmd/<tileset>/chunks_<k>.png (every 24 x 24 chunk of the tileset in one column, one picture for
 each step of its palette animation: the lava's glow) and dma.json (which chunk goes where), read out of Explorers of
 Sky by kanto_handoff/pmd_rom_tools/export_tileset.py. A tile's chunk depends on its eight neighbours, as in the game:
 for a wall or lava tile a neighbour's bit is set when it is the same kind, for a floor tile when it is not a wall
 (off the map counts as wall). Bits: S 1, SE 2, E 4, NE 8, N 16, NW 32, W 64, SW 128.
 
-Sprites: assets/dungeon/pmd/<species>/<Anim>-Anim.png + AnimData.xml (and shiny/), from the PMD Sprite Repository
+Sprites: assets/graphics/dungeon/pmd/<species>/<Anim>-Anim.png + AnimData.xml (and shiny/), from the PMD Sprite Repository
 (PMDCollab/SpriteCollab; CREDITS.md). Each sheet is a row of frames for each of eight directions (down, down-right,
 right, up-right, up, up-left, left, down-left)."""
 import json
@@ -28,7 +28,7 @@ _cache = {}
 
 
 def root(game):
-    return os.path.join(game.assets.assets_dir or "assets", "dungeon", "pmd")
+    return os.path.join(game.assets.assets_dir or "assets", "graphics", "dungeon", "pmd")
 
 
 # ---------------------------------------------------------------- the tiles

@@ -15,7 +15,7 @@ def check(c, m):
 
 
 GEO = json.load(open("dev/builders/town_maps/galar_geo.json", encoding="utf-8"))
-T = json.load(open("assets/town_maps.json", encoding="utf-8"))
+T = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 TOWN = {"WEDGEHURST": "WEDGEHURST", "MOTOSTOKE": "MOTOSTOKE", "TURFFIELD": "TURFFIELD", "HULBURY": "HULBURY",
         "HAMMERLOCKE": "HAMMERLOCKE", "STOW": "STOW_ON_SIDE", "BALLONLEA": "BALLONLEA", "CIRCHESTER": "CIRCHESTER",
         "SPIKEMUTH": "SPIKEMUTH", "WYNDON": "WYNDON"}

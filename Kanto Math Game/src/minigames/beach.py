@@ -204,7 +204,7 @@ class PikachuBeach(Minigame):
         key = ("beach_pika",)
         img = self.__class__.__dict__.get("_img_cache", {}).get(key)
         if img is None:
-            sheet = pygame.image.load(os.path.join(self.game.assets.assets_dir, "dungeon", "followers", "25.png")).convert_alpha()
+            sheet = pygame.image.load(os.path.join(self.game.assets.assets_dir, "graphics", "dungeon", "followers", "25.png")).convert_alpha()
             fw, fh = sheet.get_width() // 4, sheet.get_height() // 4
             frame = sheet.subsurface((0, 2 * fh, fw, fh)).copy()   # (facing right)
             frame = pygame.transform.scale(frame, (fw * 3, fh * 3))

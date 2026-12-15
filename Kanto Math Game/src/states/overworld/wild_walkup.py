@@ -318,6 +318,10 @@ class WildWalkUps:
         from src.world import swarms
         story = self.game.story_manager
         region = story.area_region(self.area_key) if hasattr(story, "area_region") else story.get_current_region()
+        if str(region or "").upper() == "PALDEA":   # (a mass outbreak: src/world/paldea_outbreaks.py, F9 12-12)
+            from src.world import paldea_outbreaks
+            sp = paldea_outbreaks.here(self.game, self.area_key)
+            return (int(sp), "grass") if sp else None
         sw = swarms.today(story, region)
         if not sw or sw[0] != self.area_key:
             return None
@@ -399,22 +403,27 @@ class WildWalkUps:
             return self._ow_found(super().action_fish, spot, fixed=True, line=["Oh! A bite!"])
         return super().action_fish()
 
-    def action_headbutt(self):
+    def action_headbutt(self, pool=None, levels=None, line=None):
         """OVERWORLD battle style: the Pokemon Headbutt shakes out falls beside you, and the battle is on the map
-        (as the others: side by side, walked to open ground if need be)."""
-        tree = self._beside("tree") if hasattr(self, "_beside") else None
+        (as the others: side by side, walked to open ground if need be). pool/levels/line: a honey tree's (Sinnoh, 12-13)."""
+        _hon = None
+        if pool:
+            from src.world import honey_trees as _ht
+            _hon = _ht.ahead(self)
+        tree = (tuple(_hon[:2]) if _hon else None) or (self._beside("tree") if hasattr(self, "_beside") else None)
+        sup = lambda: super(WildWalkUps, self).action_headbutt(pool, levels, line)
         if tree is None or not getattr(self, "_ow_on", lambda: False)():
-            return super().action_headbutt()
+            return sup()
         px, py = self._wu_run().player
         f = self._wu_run().floor
         near = [(px + dx, py + dy) for dx, dy in core.DIRS]
         near = [t for t in near if t != tree and f.walkable(*t) and not f.occupied(*t) and f.tile(*t) != core.SURF]
         if not near:
-            return super().action_headbutt()
+            return sup()
         spot = min(near, key=lambda t: abs(t[0] - tree[0]) + abs(t[1] - tree[1]))
-        return self._ow_found(super().action_headbutt, spot, fixed=False, line=None, tree=tree)
+        return self._ow_found(sup, spot, fixed=False, line=line, tree=tree, honey=bool(pool))
 
-    def _ow_found(self, make, spot, fixed, line=None, tree=None):
+    def _ow_found(self, make, spot, fixed, line=None, tree=None, honey=False):
         """A wild Pokemon met off the map's own wild ones (on your line, out of a tree): the route's own battle (made by
         make, caught before it opens), its Pokemon put on spot, then the battle on the map (OverworldView). fixed: it
         stays where it is (in the water)."""
@@ -437,7 +446,7 @@ class WildWalkUps:
             pygame.event.clear()
             self.game.change_state(battle)
         name = mon.display_name.upper()
-        lines = list(line or []) + ([f"A wild {name} fell out of the tree!"] if tree is not None else [f"A wild {name} is on the line!"])
+        lines = list(line or []) + ([f"A wild {name} came for the Honey!"] if honey else [f"A wild {name} fell out of the tree!"] if tree is not None else [f"A wild {name} is on the line!"])
         if getattr(mon, "cry", None):
             mon.cry.play()
         self.mode = "MAP"
@@ -701,10 +710,17 @@ class WildWalkUps:
     # spec: {"count", "seconds", "pool": [[species, level], ...], "flag": set when won, "win": [lines], "lose": [lines]}
     def barrage_start(self, spec, intro=()):
         self._barrage = {"spec": dict(spec), "beaten": 0, "frames": FPS * int(spec.get("seconds", 600)), "wave": 0}
+        self._barrage_music(True)
         if intro:
             self._wu_say(list(intro), then=self._barrage_wave)
         else:
             self._barrage_wave()
+
+    def _barrage_music(self, on):
+        """The region's own barrage theme (music.json kinds "barrage"), then the place's again."""
+        mu = getattr(self.game, "music", None)
+        if mu is not None and hasattr(mu, "_has_kind") and mu._has_kind("barrage"):
+            mu.play("barrage", force=True) if on else mu.for_state(self)
 
     def _barrage_wave(self):
         from src.pokemon.data import Pokemon
@@ -741,6 +757,7 @@ class WildWalkUps:
     def _barrage_done(self, won):
         b = self._barrage
         self._barrage = None
+        self._barrage_music(False)
         sw, wu = getattr(self, "_sw", None), getattr(self, "_wu", None)
         left = (sw["order"][sw["k"]:] if sw else []) or ((wu or {}).get("movers") or [])
         self._sw = None

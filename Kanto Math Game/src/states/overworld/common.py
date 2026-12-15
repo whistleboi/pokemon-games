@@ -108,6 +108,49 @@ def _primo_quiz(state, lines, show):
     say(_resolve_lines(game, lines + [f"Primo: Quiz time! {q}"]), callback=lambda: state._create_hover_menu(opts, None))
 
 
+LOTO_PRIZES = {1: "MOOMOO_MILK", 2: "PP_UP", 3: "PP_MAX", 4: "RARE_CANDY", 5: "MASTER_BALL"}   # (ORAS's, by matching digits)
+
+
+def loto_ids(story):
+    """Every ID number among your Pokemon, party and boxes: a traded one's own ("ot_id"), else yours."""
+    mons = [p for p in list(story.player_team or []) + list(getattr(story, "pc_pokemon", None) or []) if p is not None]
+    return {int(getattr(p, "ot_id", None) or story.trainer_id) % 100000 for p in mons}
+
+
+def loto_match(ticket, ids):
+    """How many last digits of the ticket the best of these ID numbers matches (0-5)."""
+    best = 0
+    for i in ids:
+        n = 0
+        while n < 5 and (ticket // 10 ** n) % 10 == (i // 10 ** n) % 10:
+            n += 1
+        best = max(best, n)
+    return best
+
+
+def _loto_draw(game, spec):
+    """The Lottery Corner's draw (ORAS, Lilycove 1F): a ticket a day, its number against your Pokemon's ID numbers -
+    1 digit Moomoo Milk, 2 PP Up, 3 PP Max, 4 Rare Candy, all 5 the Master Ball. spec: {"key": the day's record}."""
+    import datetime as _dt
+    import random as _rnd
+    story = game.story_manager
+    key = (spec if isinstance(spec, dict) else {}).get("key", "loto_day")
+    today = _dt.date.today().isoformat()
+    if story.story_flags.get(key) == today:
+        return ["Loto clerk: You've drawn today's ticket already. Come back tomorrow!"]
+    story.story_flags[key] = today
+    ticket = _rnd.randint(0, 99999)
+    n = loto_match(ticket, loto_ids(story))
+    lines = [f"Loto clerk: Today's ticket is number {ticket:05d}! Let's see if it matches your Pokémon's ID numbers..."]
+    if not n:
+        return lines + ["Loto clerk: Oh, no digits match today. Please try again tomorrow!"]
+    item = LOTO_PRIZES[n]
+    story.inventory[item] = story.inventory.get(item, 0) + 1
+    from src.pokemon import forms as _forms
+    return lines + [f"Loto clerk: The last {n} digit{'s' if n > 1 else ''} match! Here's your prize!",
+                    f"{game.player_name} received the {_forms.item_label(item).upper()}!"]
+
+
 def _memories(game):
     """The lines the Memory Girl reads from your first Pokemon: where you met, the battles it won with you, the catches
     it was there for, its Contest ribbons (what our game keeps of a Pokemon's journey)."""
@@ -260,7 +303,8 @@ def _trainer_sprite(game, sprite_name):
         if img:                                                                          #  not a person; Alola 12-01)
             return img
     elif sprite_name != "{rival_character}":
-        img = game.assets.get_trainer_image(sprite_name or "rival.png")
+        from src.world import paldea_version as _pv   # (Arven, Nemona and Team Star dress by Scarlet or Violet: F7 12-12)
+        img = game.assets.get_trainer_image(_pv.portrait(game.story_manager, sprite_name) or "rival.png")
         if img:
             return img
     return (rival_image(game, getattr(game, "rival_character", None))
@@ -320,6 +364,9 @@ def _story_team(game, area_key, t_info):
     for p, al in zip(team, t_info.get("alpha") or []):   # (opt-in: a team's alphas - Ingo's, Hisui 12-02)
         if al:
             p.make_alpha()
+    for p, big in zip(team, t_info.get("totem_size") or []):   # (opt-in: drawn Totem-sized, bigger - Alola's trial Totems,
+        if big:                                                #  12-14; Pokemon.make_totem)
+            p.make_totem()
     tera = (t_info.get("tera_choice") or {}).get(str(_region_starter_id(game))) or t_info.get("tera") or []   # (by your
     for p, tt in zip(team, tera):   # starter, like team_choice: Nemona's own starter Terastallizes; Paldea 12-08)   # (a story trainer's own Terastal: Nemona's Pawmi at Mesagoza's
         if tt:                                           #  south gate, Electric; Paldea 12-07 - battle_gimmicks.foe_tera_on_entry)
@@ -357,6 +404,8 @@ def _start_event_battle(game, area_key, t_info, flag):
         options=battle_options(t_info))   # (a double battle, no switching...: src/states/battle_double.py)
     battle.totem = t_info.get("totem")   # (a Totem's aura and allies: TrainerBattleState._totem_open / _totem_call)
     titan_view.start(game, battle, t_info)
+    from src.world import paldea_bosses   # (Paldea's Titans, Starmobiles, Terapagos...: the wide named HP bar, its own rules; F8 12-12)
+    paldea_bosses.attach(battle, t_info)
     return TrainerIntroState(game, sprite, t_info.get("_intro_lines") or ["..."], battle)
 
 
@@ -370,6 +419,11 @@ def _give_items(game, story, ev, lines):
         if item == "money":   # (money from someone: Mom's $30,000 as you leave for Kukui's lab, USUM; 11-30)
             story.money = getattr(story, "money", 0) + qty
             lines.append(f"{getattr(game, 'player_name', 'You')} received ${qty:,}!")
+            continue
+        if item == "lp":   # (Paldea's League Points: src/world/paldea_lp.py, F9 12-12)
+            from src.world import paldea_lp
+            paldea_lp.add_lp(story, qty)
+            lines.append(f"{getattr(game, 'player_name', 'You')} received {qty:,} League Points!")
             continue
         story.inventory[item] = story.inventory.get(item, 0) + qty
         lines.append(f"{getattr(game, 'player_name', 'You')} received the {forms.item_label(item).upper()}!")
@@ -401,6 +455,30 @@ def _run_story_event(state, key, check, show):
                       and all(check(c) for c in st.get("ready", st.get("requires", [])))), None)   #  its "requires" then say "not yet")
         ev = stage or ev.get("then") or {"lines": ev.get("done") or ["..."]}   # ("then": an event of its own once every stage
                                                                                #  is done - Greevil's rematch, XD; 11-21)
+    if ev.get("scene") in ("flashback", "credits"):   # (Paldea F12, 12-13: a memory in sepia, or the Way Home's credits -
+        from src.states import story_scene as _ss      #  src/states/story_scene.py; its lines first, then the scene, then the
+        _ss_kind = ev["scene"]                          #  rest of the event: "after" lines, flag, gift, travel, battle)
+
+        def _ss_after():
+            if hasattr(state, "is_resuming"):
+                state.is_resuming = True
+            game.change_state(state)
+            _run_story_event(state, dict(ev, scene=None, lines=ev.get("after") or []), check, show)
+
+        def _ss_go():
+            if _ss_kind == "credits":
+                game.change_state(_ss.CreditsState(game, ev.get("region") or story.get_current_region(), _ss_after))
+            else:
+                game.change_state(_ss.FlashbackState(game, state, _fill_names(game, ev.get("title") or "Memories..."),
+                                                     ev.get("cast"), [[b[0], _fill_names(game, b[1])] for b in ev.get("beats") or []],
+                                                     _ss_after))
+        _ss_show = getattr(state, "show_message", None) or getattr(state, "show_dialogue", None)
+        _ss_lines = _resolve_lines(game, ev.get("lines") or [])   # (here, before a battle's or a gift's own handling)
+        if _ss_lines and _ss_show:
+            _ss_show(_ss_lines, callback=_ss_go)
+        else:
+            _ss_go()
+        return
     if ev.get("walk_partner"):   # (Platinum's walking partners: they walk with you from here; src/world/walk_partners.py)
         from src.world import walk_partners as _wp
         said = _wp.join(story, ev["walk_partner"])
@@ -411,7 +489,7 @@ def _run_story_event(state, key, check, show):
         return
     if ev.get("name_rater"):   # (rename a Pokemon you caught: src/states/systems/name_rater.py, 11-18)
         from src.states.systems.name_rater import start as _rate
-        _rate(state, _resolve_lines(game, ev.get("lines") or []), show)
+        _rate(state, _resolve_lines(game, ev.get("lines") or []), show, own=ev.get("rater"))
         return
     if ev.get("quips"):   # (the out-of-work Move Reminder / Move Deleter: a different grumble each time; src/world/quips.py)
         from src.world import quips
@@ -421,7 +499,8 @@ def _run_story_event(state, key, check, show):
             return
     if ev.get("daily") and ev.get("flag"):  # (once a day, by the real clock: an Apricorn tree; HGSS, Jordan 11-15)
         import datetime
-        today = f"{ev['flag']}@{datetime.date.today().isoformat()}"
+        _n = ev["daily"] if type(ev["daily"]) is int else 1   # ("daily": 7 - once a week: X's Berry trees regrow after 7 days)
+        today = f"{ev['flag']}@{datetime.date.today().isoformat() if _n == 1 else 'w%d' % (datetime.date.today().toordinal() // _n)}"
         for k in [k for k in story.story_flags if k.startswith(ev["flag"] + "@") and k != today]:
             story.story_flags.pop(k)   # (yesterday's picking forgotten: one flag a tree)
         ev = dict(ev, flag=today)
@@ -471,6 +550,8 @@ def _run_story_event(state, key, check, show):
         from src.world import join_avenue
         join_avenue.event(state, ev, lines, show)
         return
+    if ev.get("ff_note"):   # (something a Funfest Mission counts: Celestial Tower's bell rung, 12-13)
+        __import__("src.world.funfest", fromlist=["note"]).note(game, ev["ff_note"])
     if ev.get("world"):   # (a region's own mechanic: src/world/<world>.py event(state, ev, lines, show); Unova's Hidden Grottoes, 11-23)
         import importlib
         mod = importlib.import_module("src.world." + str(ev["world"]))
@@ -515,6 +596,8 @@ def _run_story_event(state, key, check, show):
         story.money -= cost
         lines.append(f"{getattr(game, 'player_name', 'You')} paid ${cost}.")
     if ev.get("battle"):
+        for item, qty in (ev.get("take_item") or {}).items():   # (handed over before the fight: Paldea's book on the Zero Lab's
+            story.inventory[item] = max(0, story.inventory.get(item, 0) - qty)   #  pedestal, F12 12-14; it stays there if you lose)
         from src.world import col_post   # ("if_snagged": the team without the Shadow once it's snagged - Colosseum's second chance)
         t_info = dict(col_post.second_chance(game, ev["battle"]), _intro_lines=lines or None)
         if ev.get("quiz") and not story.story_flags.get(ev.get("quiz_flag") or "quiz_done"):   # (questions first, then the battle:
@@ -760,6 +843,14 @@ def _run_story_event(state, key, check, show):
         game.data.mark_seen(new.id)
         game.data.add_pokemon(new)
         lines.append(f"{old.display_name} was traded for {new.display_name}!")
+    if ev.get("into_room"):   # (someone shows you into a room of this town: [room, x, y] - a Center 2F's link attendant, Orange 12-13)
+        from src.states.overworld import AreaTransitionState
+        _r, _x, _y = ev["into_room"]
+        _say_then(state, _resolve_lines(game, list(lines)), lambda: (
+            setattr(game, "walk_town_room", (story.current_area_key, _r)),
+            setattr(game, "walk_town_pos", (story.current_area_key, (int(_x), int(_y)), (0, -1))),
+            game.change_state(AreaTransitionState(game, story.current_area_key))))
+        return
     if isinstance(ev.get("elevator"), dict):  # (any store's lift: {"area", "floors": [[label, room], ...], "lift_at": [x, y]}:
         from src.states.systems.pick_list import PickListState   # Trovito Dept. Store's panel, Orange 5.7, 11-17)
         from src.states.overworld import AreaTransitionState
@@ -1034,31 +1125,35 @@ def _run_story_event(state, key, check, show):
         from src.pokemon import forms as _forms
         lines.append(f"{game.player_name} traded a POKE BALL for the {_forms.item_label(give).upper()}!")
     if ev.get("swap"):  # a trade of items (Route 124's Treasure Hunter: a Shard for its evolution stone), as often as you like
-        have = next((k for k in ev["swap"] if story.inventory.get(k, 0) > 0), None)
-        if have is None:
+        owned = [k for k in ev["swap"] if story.inventory.get(k, 0) > 0]   # (a list: several items for one - Violet's Shard
+        if not owned:                                                       #  trader, three Berries a Shard, HGSS; 12-13)
             show(_resolve_lines(game, ev.get("fail") or ["You don't have anything they want."]))
             return
-        give = ev["swap"][have]
-        story.inventory[have] -= 1
-        if story.inventory[have] <= 0:
-            story.inventory.pop(have, None)
-        story.inventory[give] = story.inventory.get(give, 0) + 1
         from src.pokemon import forms as _forms
-        lines.append(f"{game.player_name} traded the {_forms.item_label(have).upper()} for the {_forms.item_label(give).upper()}!")
+
+        def trade(have, head):
+            if have is None:
+                show(_resolve_lines(game, ev.get("cancel") or ["Come back any time!"]))
+                return
+            give = ev["swap"][have]
+            gives = list(give) if isinstance(give, (list, tuple)) else [give]
+            story.inventory[have] -= 1
+            if story.inventory[have] <= 0:
+                story.inventory.pop(have, None)
+            for it in gives:
+                story.inventory[it] = story.inventory.get(it, 0) + 1
+            got = ", ".join(_forms.item_label(it).upper() for it in gives)
+            show(head + [f"{game.player_name} traded the {_forms.item_label(have).upper()} for the {got}!"])
+        if len(owned) > 1 and ev.get("swap_pick"):   # (more than one kind to trade: which one? - the game's own menu)
+            from src.states.systems.pick_list import PickListState
+            head = list(lines)
+            game.change_state(PickListState(game, state, str(ev.get("swap_pick")), [(_forms.item_label(k).upper(), k) for k in owned],
+                                            lambda k: trade(k, head)))
+            return
+        trade(owned[0], lines)
+        return
     if ev.get("judge"):  # the Judge (ORAS's Battle Resort, now at the Frontier): your first Pokemon's potential, from its IVs
-        lead = next((p for p in story.player_team if p and not getattr(p, "is_egg", False)), None)
-        if lead is not None:
-            ivs = getattr(lead, "ivs", None) or {}
-            total = sum(ivs.values())
-            overall = ("decent" if total <= 90 else "above average" if total <= 120 else "relatively superior" if total <= 150
-                       else "outstanding")
-            lines.append(f"Hmm... Your {lead.display_name}'s overall potential is {overall}.")
-            names = {"HP": "HP", "ATTACK": "Attack", "DEFENSE": "Defense", "SPATK": "Sp. Atk", "SPDEF": "Sp. Def", "SPEED": "Speed"}
-            best = max(ivs.values()) if ivs else 0
-            tops = [names[k] for k in names if ivs.get(k) == best]
-            word = ("It can't be beat!" if best == 31 else "It's fantastic!" if best >= 30 else "It's very good." if best >= 26
-                    else "It's pretty good." if best >= 16 else "It's decent." if best >= 1 else "It's no good.")
-            lines.append(f"Its best stat{'s are' if len(tops) > 1 else ' is'} {' and '.join(tops)}. {word}")
+        lines += judge_lines(game)
     if ev.get("medal_rally"):  # Mr. Medal at a Pokemon Center: the Medals you've earned (B2W2; src/world/medals.py)
         from src.world import medals
         lines += medals.hand_out(story)
@@ -1092,6 +1187,8 @@ def _run_story_event(state, key, check, show):
         story.story_flags[dg["key"]] = {"day": today, "n": rec["n"] + 1}
         from src.pokemon import forms as _forms
         lines.append(f"{game.player_name} received the {_forms.item_label(item).upper()}!")
+    if ev.get("loto"):   # (the Lottery Corner, ORAS 12-13: one ticket a day; its last digits against your Pokemon's ID numbers)
+        lines += _loto_draw(game, ev["loto"])
     if ev.get("place") and hasattr(state, "player") and not hasattr(state, "run"):  # (in town: you stand there after: Lavaridge's hot springs)
         state.player = tuple(ev["place"])
         state.anim = 0
@@ -1175,6 +1272,15 @@ def _run_story_event(state, key, check, show):
             game.change_state(state)
         _say_then(state, list(lines), lambda: game.change_state(PokeFinder(game, snapped, spot=ev.get("spot"), mons=ev.get("mons"))))
         return
+    if ev.get("minigame") == "delta_ending":   # (Hoenn G12 D: the Delta Episode's ending on Omega Ruby's own 3D stages with 2D
+        from src.states.delta_ending import DeltaEnding   #  people - src/states/delta_ending.py; Jordan via the hub 12-14)
+
+        def ended():
+            if hasattr(state, "is_resuming"):
+                state.is_resuming = True
+            game.change_state(state)
+        _say_then(state, list(lines), lambda: game.change_state(DeltaEnding(game, ended)))
+        return
     if ev.get("minigame") == "ultra_warp_ride":   # (USUM's Ultra Warp Ride, from the Ultra Wormhole: src/minigames/ultra_warp_ride.py;
         from src.minigames.ultra_warp_ride import UltraWarpRide, FLAG as _WR   #  Alola batch 14c)
 
@@ -1214,7 +1320,9 @@ def _run_story_event(state, key, check, show):
                 story.inventory[v] = story.inventory.get(v, 0) + 1
                 got = [f"{getattr(game, 'player_name', 'You')} found the {forms.item_label(v).upper()}!"]
             elif ch.get("pokemon"):   # (the pick is a Pokemon: Professor Birch's bag on Route 101, ORAS's other starters; 11-19)
-                got = [story_events.gift_pokemon(game, int(v), ch.get("level", 5), None)]
+                got = [story_events.gift_pokemon(game, int(v), ch.get("level", 5), ch.get("held"), no_shiny=bool(ch.get("no_shiny")))]
+                for _it, _q in (ch.get("items") or {}).items():   # (and items with it: Pikachu Valley's cap Pikachu + the Pikachu Cap)
+                    story.inventory[_it] = story.inventory.get(_it, 0) + int(_q)
             elif ch.get("egg"):   # (the pick is an Egg to hatch: the rooftop seller's babies)
                 from src.pokemon import breeding
                 from src.pokemon.data import Pokemon
@@ -1315,6 +1423,8 @@ def _run_story_event(state, key, check, show):
         _ok = [o for o in ev["travel_choices"] if all(check(c) for c in o.get("requires", []))]
         can = [(o["text"], "@" + o["text"] if o.get("land_floor") else o["to"]) for o in _ok]   # ("land_floor": [floor, x, y] - Mt. Battle's
         lands = {"@" + o["text"]: (o["to"], o["land_floor"]) for o in _ok if o.get("land_floor")}   #  reception, back up to an area you reached)
+        _rides = {o["to"]: o["ride"] for o in _ok if o.get("ride")}   # ("ride": a ride scene on the way; "land": [room or None, x, y]
+        _lands_at = {o["to"]: o["land"] for o in _ok if o.get("land")}   #  in a walked town - Mr. Briney's boat, Hoenn G11)
         if not can:
             show(lines or ["..."])
             return
@@ -1325,8 +1435,13 @@ def _run_story_event(state, key, check, show):
                 return
             if to in lands:
                 to, _land = lands[to]
-                game.arrive_floor = (to, int(_land[0]), [int(_land[1]), int(_land[2])])
-            game.change_state(AreaTransitionState(game, to))
+                game.arrive_floor = (to, _land[0] if isinstance(_land[0], str) else int(_land[0]), [int(_land[1]), int(_land[2])])   # (or a
+                #  room by its name: Area Zero's warp panels, station to station, F12 12-14)
+            if to in _lands_at:
+                _room, _lx, _ly = _lands_at[to]
+                game.walk_town_pos = (to, (int(_lx), int(_ly)), (0, -1))
+                game.walk_town_room = (to, _room) if _room else None
+            game.change_state(AreaTransitionState(game, to, ride=_rides.get(to) or False))
         _say_then(state, lines, lambda: game.change_state(PickListState(game, state, ev.get("ask") or "WHERE TO?", can, go)))
         return
     if ev.get("travel"):  # (and off you go: Fallarbor's rival takes you back to Mauville)
@@ -1553,7 +1668,7 @@ def _show_request(game, sr):
     if not want:
         return list(sr.get("none") or ["Show me a Pokémon you've caught some time!"])
     try:
-        names = _json.load(open(_os.path.join("assets", "pokemon_names.json"), encoding="utf-8"))
+        names = _json.load(open(_os.path.join("assets", "data", "pokemon_names.json"), encoding="utf-8"))
     except (OSError, ValueError):
         names = {}
     mon = str(names.get(str(want), want)).title()
@@ -1572,7 +1687,7 @@ def _tutor_price(game, move):
     moves $1500, up to 70 power $2000, fixed-damage moves (Seismic Toss) $2500, up to 90 $3000, up to 120 $4000, stronger $6000."""
     try:
         import json as _json, os as _os
-        d = _json.load(open(_os.path.join("assets", "moves.json"), encoding="utf-8")).get(move) or {}
+        d = _json.load(open(_os.path.join("assets", "data", "moves.json"), encoding="utf-8")).get(move) or {}
     except (OSError, ValueError):
         d = {}
     power = int(d.get("power") or 0)
@@ -1719,7 +1834,7 @@ def _tutor_candidates(game, tu, ev):
     from src.pokemon import moves as _mv
     story = game.story_manager
     try:
-        _all = _json.load(open(_os.path.join("assets", "tm_learners.json"), encoding="utf-8"))   # (its "like" move's list and its
+        _all = _json.load(open(_os.path.join("assets", "data", "tm_learners.json"), encoding="utf-8"))   # (its "like" move's list and its
         learners = set(_all.get(tu.get("like") or tu["move"], [])) | set(_all.get(tu["move"], []))   #  own: 12-06, build_tutor_learners)
     except (OSError, ValueError):
         learners = set()
@@ -1794,10 +1909,27 @@ def _bp_tutor_unlock(game, move):
 
 
 def _teach_move(game, teach):
-    """A move tutor: {species id: move} for the first party Pokemon that can learn one."""
+    """A move tutor: {species id: move} for the first party Pokemon that can learn one. A move given as {"move", "replace"}
+    goes straight into its moves, in place of "replace" if it knows that (Zinnia's Dragon Ascent for Rayquaza, in place of
+    Fly - Hoenn G12 D, 12-14), even when it could learn it already."""
     from src.pokemon import moves as movelib
     for p in game.story_manager.player_team if teach else []:
         move = teach.get(str(p.id))
+        if isinstance(move, dict):
+            new, old = move.get("move"), move.get("replace")
+            if not new or new in p.moves:
+                continue
+            pool = movelib.move_pool(game, p)
+            if new not in pool:
+                pool.append(new)
+            label = new.replace("-", " ")
+            if old in p.moves:
+                p.moves[p.moves.index(old)] = new
+                return [f"{p.display_name.upper()} forgot {old.replace('-', ' ')} and learned {label}!"]
+            if len(p.moves) < movelib.MAX_MOVES:
+                p.moves.append(new)
+                return [f"{p.display_name.upper()} learned {label}!"]
+            return [f"{p.display_name.upper()} learned {label}! Set its moves in the Summary."]
         pool = movelib.move_pool(game, p) if move else []
         if not move or move in pool:
             continue
@@ -1839,3 +1971,23 @@ def _draw_season_hud(game, screen, area_key, x, y=HUD_INFO_Y):
     for text, color in lines:
         Utils.draw_text_outline(screen, text, font, color, x, y, align="left", outline_color=BLACK)
         y += lh
+
+
+def judge_lines(game):
+    """The Judge's words on your first Pokemon's potential, from its IVs (ORAS's; the Battle Tree's IV judge too)."""
+    lines = []
+    story = game.story_manager
+    lead = next((p for p in story.player_team if p and not getattr(p, "is_egg", False)), None)
+    if lead is not None:
+        ivs = getattr(lead, "ivs", None) or {}
+        total = sum(ivs.values())
+        overall = ("decent" if total <= 90 else "above average" if total <= 120 else "relatively superior" if total <= 150
+                   else "outstanding")
+        lines.append(f"Hmm... Your {lead.display_name}'s overall potential is {overall}.")
+        names = {"HP": "HP", "ATTACK": "Attack", "DEFENSE": "Defense", "SPATK": "Sp. Atk", "SPDEF": "Sp. Def", "SPEED": "Speed"}
+        best = max(ivs.values()) if ivs else 0
+        tops = [names[k] for k in names if ivs.get(k) == best]
+        word = ("It can't be beat!" if best == 31 else "It's fantastic!" if best >= 30 else "It's very good." if best >= 26
+                else "It's pretty good." if best >= 16 else "It's decent." if best >= 1 else "It's no good.")
+        lines.append(f"Its best stat{'s are' if len(tops) > 1 else ' is'} {' and '.join(tops)}. {word}")
+    return lines

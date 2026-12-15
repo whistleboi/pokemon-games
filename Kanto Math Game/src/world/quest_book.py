@@ -2,7 +2,7 @@
 """The Quest Book (Jordan, 11-22; kanto_handoff/QUEST_BOOK_DESIGN.md): the Journal's story told as arcs and chapters.
 
 The missions stay as they are (same ids, start conditions, done flags: saves and the scripted playthroughs don't
-change). assets/quest_book.json, per region, groups them into arcs and gives each chapter its title and page:
+change). assets/data/quest_book.json, per region, groups them into arcs and gives each chapter its title and page:
 
     {"KANTO": [{"title": "The Cascade Badge", "chapters": [
         {"mission": "m3", "title": "Into the Mountain", "say": "..."},
@@ -26,7 +26,7 @@ def table(game):
     key = id(game)
     if key not in _DATA:
         try:
-            with open(os.path.join(game.assets.assets_dir, "quest_book.json"), encoding="utf-8") as f:
+            with open(os.path.join(game.assets.assets_dir, "data", "quest_book.json"), encoding="utf-8") as f:
                 _DATA[key] = json.load(f)
         except (OSError, ValueError, TypeError, AttributeError):
             _DATA[key] = {}
@@ -133,6 +133,8 @@ def arcs(game, region=None):
             part = c.get("steps")
             if c.get("after_steps"):
                 part = []
+            if arc.get("side") and st == "open":   # (a side story's page, open: the one you're on - 12-12, Paldea's Teal Mask)
+                st, entry = "now", dict(entry, status="ACTIVE")
             if st == "now" and (part is not None):
                 from src.world import guide
                 cur = guide.current_step(game, entry)
@@ -161,13 +163,24 @@ def arcs(game, region=None):
             say = _mw(story, _mid, _words(story, c["say"])) if c.get("say") else (entry or {}).get("desc", "")
             ch = {"title": title,
                   "say": say,
-                  "state": st, "mission": entry, "arc": len(out)}
+                  "state": st, "mission": entry, "arc": len(out), "own": bool(arc.get("own") or arc.get("side")),
+                  "side": bool(arc.get("side"))}
             chs.append(ch)
             flat.append(ch)
-        out.append({"title": _words(story, arc.get("title")), "chapters": chs})
+        out.append({"title": _words(story, arc.get("title")), "chapters": chs, "side": bool(arc.get("side"))})
     # Passed and still-to-come: a chapter not known yet before the last one done or now was passed.
-    last = max((i for i, c in enumerate(flat) if c["state"] in ("done", "now")), default=-1)
+    # (An arc played beside others - "own": Paldea's three paths from the Treasure Hunt on - or a "side" story goes by its own
+    #  chapters: a Titan beaten passes no Gym. 12-12: till then the later Gyms showed as done. The story after them passes them.)
+    went = [i for i, c in enumerate(flat) if c["state"] in ("done", "now")]
+    last_main = max((i for i in went if not flat[i]["own"]), default=-1)
+    last_any = max((i for i in went if not flat[i]["side"]), default=-1)
+    last_of = {}
+    for i in went:
+        last_of[flat[i]["arc"]] = i
     for i, c in enumerate(flat):
+        last = last_any if not c["own"] else max(last_of.get(c["arc"], -1), -1 if c["side"] else last_main)
+        if c["own"] and c["state"] == "open" and i > last_main:
+            continue   # (open and not done yet, in any order: Team Star's bases)
         if c["state"] == "unknown":
             c["state"] = "done" if i < last else "later"
         elif c["state"] == "open" and i < last and not any(x["state"] == "now" for x in flat[i:last + 1]):
@@ -175,7 +188,7 @@ def arcs(game, region=None):
     for a in out:
         s = [c["state"] for c in a["chapters"]]
         a["state"] = ("done" if s and all(x == "done" for x in s) else "now" if "now" in s or (
-            "done" in s and any(x != "done" for x in s)) else "later")
+            "done" in s and any(x != "done" for x in s)) or ("open" in s and a["chapters"][0]["own"]) else "later")
     return out
 
 

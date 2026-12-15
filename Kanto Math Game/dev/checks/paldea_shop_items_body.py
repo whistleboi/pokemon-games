@@ -52,23 +52,24 @@ check(all(itemlib.holdable(k) for k in NEW[25:]), "the battle items can be held"
 
 print("2) Mints, Bottle Cap, Ability Capsule")
 p = _mon(25)
+p.nature = "HARDY"   # (12-13: every Pokemon has a nature - an even one here, so the Mint's effect shows alone)
 atk, spa, spe = p.stat_value("ATTACK"), p.stat_value("SPATK"), p.stat_value("SPEED")
 ok, line = itemlib.use_more(g, p, "ADAMANT_MINT")
 check(ok and p.stat_value("ATTACK") == int(atk * 1.1) and p.stat_value("SPATK") == int(spa * 0.9) and p.stat_value("SPEED") == spe,
       f"Adamant Mint: Attack x1.1, Sp. Atk x0.9 ({atk}->{p.stat_value('ATTACK')}, {spa}->{p.stat_value('SPATK')}) {line!r}")
 check(not itemlib.use_more(g, p, "ADAMANT_MINT")[0], "the same Mint again: no effect")
 ok, _ = itemlib.use_more(g, p, "SERIOUS_MINT")
-check(ok and p.stat_value("ATTACK") == atk and not p.mint, "Serious Mint: back to normal")
-check(not itemlib.use_more(g, p, "SERIOUS_MINT")[0], "Serious Mint with no nature: no effect")
+check(ok and p.stat_value("ATTACK") == atk and p.mint == "SERIOUS", "Serious Mint: back to even stats")
+check(not itemlib.use_more(g, p, "SERIOUS_MINT")[0], "Serious Mint on even stats: no effect")
 p.mint = "TIMID"
 from src.pokemon import data as _pdata
 check("mint" in str(open("src/world/story.py", encoding="utf-8").read()), "the nature is saved with the Pokemon")
 p = _mon(25)
 p.ivs = {"HP": 31, "ATTACK": 3, "DEFENSE": 20, "SPATK": 31, "SPDEF": 31, "SPEED": 31}
-ok, line = itemlib.use_more(g, p, "BOTTLE_CAP")
-check(ok and p.ivs["ATTACK"] == 31, f"Bottle Cap: the weakest IV to 31 ({p.ivs}) {line!r}")
-p.ivs = {k: 31 for k in p.ivs}
-check(not itemlib.use_more(g, p, "BOTTLE_CAP")[0], "all IVs at 31: no effect")
+from src.world import hyper_training as _ht   # (12-14: caps work only at Hyper Training, never from the Bag)
+line = _ht.train(story, p, "ATTACK")
+check(p.ivs["ATTACK"] == 31, f"Bottle Cap at Hyper Training: Attack to 31 ({p.ivs}) {line!r}")
+check(not itemlib.use_more(g, p, "BOTTLE_CAP")[0], "a Bottle Cap does nothing from the Bag")
 two = next(int(k) for k, e in ablib.species_table(g).items() if str(k).isdigit() and len(set(e.get("abilities") or [])) == 2)
 p = _mon(two)
 p.ability_slot = 0
@@ -85,7 +86,10 @@ app = _mon(840)
 _vr = story.visited_regions
 story.visited_regions = lambda: set(_vr()) | {"GALAR", "PALDEA"}   # (Applin's line: open once Paldea is reached)
 hit_s, hit_t = evolution.item_evolution(g, app, "SWEET_APPLE"), evolution.item_evolution(g, app, "TART_APPLE")
+hit_y, hit_m = evolution.item_evolution(g, app, "SYRUPY_APPLE"), evolution.item_evolution(g, _mon(884), "METAL_ALLOY")
 story.visited_regions = _vr
+check(hit_y and hit_y[1] == 1011 and hit_m and hit_m[1] == 1018 and itemlib.MORE_ITEMS["SYRUPY_APPLE"]["price"] == 500,
+      f"12-10: Syrupy Apple -> Dipplin ($500), Metal Alloy: Duraludon -> Archaludon ({hit_y}, {hit_m})")
 check(hit_s and hit_s[1] == 842 and hit_t and hit_t[1] == 841, f"Applin: Sweet Apple -> Appletun, Tart Apple -> Flapple ({hit_s}, {hit_t})")
 from src.states.systems.bag import BagState
 bag = BagState(g, g.current_state if hasattr(g, "current_state") else None)

@@ -15,7 +15,7 @@ from src.pokemon.data import Pokemon
 
 # [REF-0019: Main Menu System]
 class MainMenuState(GameState):
-    """The title screen (redesign): Pokemon Journeys' title scenes (assets/titles) drifting behind and
+    """The title screen (redesign): Pokemon Journeys' title scenes (assets/graphics/titles) drifting behind and
     fading one into the next, the logo, a Pokemon showcase that changes every few seconds, and
     NEW GAME / LOAD GAME / QUIT."""
 
@@ -64,8 +64,8 @@ class MainMenuState(GameState):
         return pygame.transform.smoothscale(img, (int(img.get_width() * k), int(img.get_height() * k)))
 
     def _load_scenes(self):
-        """Pokemon Journeys' title scenes (assets/titles/credits*.png), starting from a random one."""
-        folder = os.path.join(self.game.assets.assets_dir or "", "titles")
+        """Pokemon Journeys' title scenes (assets/graphics/titles/credits*.png), starting from a random one."""
+        folder = os.path.join(self.game.assets.assets_dir or "", "graphics", "titles")
         if not os.path.isdir(folder):
             return []
         out = []
@@ -461,6 +461,8 @@ class RegionSelectionState(GameState):
         story.region_stores, story.linked_regions = {}, set()  # a new run: one fresh party, PC and Bag
         story.story_flags.update(cfg.get("start_flags") or {})   # (a region's own mode from the start: Lumiose's Z-A, 12-01)
         story.use_region_store(region)
+        for _it, _n in (cfg.get("start_items") or {}).items():   # (what a region's hero starts with: X's Holo Caster, 12-14)
+            story.inventory[_it] = max(story.inventory.get(_it, 0), int(_n))
 
         self.game.change_state(RivalSelectionState(self.game))
 
@@ -715,11 +717,21 @@ def region_opening_state(game, region):
     if room and _wt.available(game, cfg.get("start_area")):
         game.walk_town_pos = (cfg.get("start_area"), (room[1], room[2]), (0, 1))
         game.walk_town_room = (cfg.get("start_area"), room[0])
+    elif cfg.get("start_pos") and _wt.available(game, cfg.get("start_area")):   # ([x, y]: outside, at that spot - the back
+        game.walk_town_pos = (cfg.get("start_area"), tuple(cfg["start_pos"]), (1, 0))   #  of Hoenn's moving truck, G11)
+        game.walk_town_room = None
     arrive = lambda: AreaTransitionState(game, cfg.get("start_area"),
                                          initial_message=text if isinstance(text, list) else [text])
+    from src.states import orange_start as _os
+    if _os.needs_choice(game, region):  # (Orange 12-13, Jordan: start at home in Pallet - Oak, Pikachu, the blimp - or on Valencia)
+        return _os.OrangeStartState(game, arrive)
     if hoenn.needs_choice(story):  # Omega Ruby or Alpha Sapphire comes first
         from src.states.hoenn import HoennVersionState
         return HoennVersionState(game, arrive)
+    from src.world import sinnoh_version as _sv
+    if _sv.needs_choice(story):  # Platinum's story, shown (Jordan 12-13: the three covers, Platinum lit, OK)
+        from src.states.sinnoh import SinnohVersionState
+        return SinnohVersionState(game, arrive)
     from src.world import unova_version as _uv
     if _uv.needs_choice(story):  # Black 2 or White 2 comes first (Jordan 11-20: "like in Hoenn")
         from src.states.unova import UnovaVersionState
@@ -813,10 +825,10 @@ class StarterSelectionState(GameState):
         threading.Thread(target=self.load_starters, daemon=True).start()
 
     def _build_room(self, room):
-        """The professor's room as the backdrop: its ground and top pictures (assets/tiles), the professor standing behind
+        """The professor's room as the backdrop: its ground and top pictures (assets/graphics/tiles), the professor standing behind
         the table (a walking sheet's first frame), cropped round the table ("crop": x, y, w, h in the picture's pixels)
         and blown up to the screen in whole pixels; the Poke Balls' places ("balls": centres, picture pixels)."""
-        tiles = os.path.join(self.game.assets.assets_dir, "tiles")
+        tiles = os.path.join(self.game.assets.assets_dir, "graphics", "tiles")
         pic = pygame.image.load(os.path.join(tiles, *room["ground"].split("/"))).convert_alpha()
         host = room.get("host")
         if host:
@@ -1681,6 +1693,8 @@ class SaveState(GameState):
             btn.set_visibility(False)
 
     def save_to_slot(self, slot_index, save_name, back=True):
+        from src.world import feats as _feats
+        _feats.note(self.game.story_manager, "saves")   # (Black 2's saving Medals, 12-13)
         self.game.update_save_data()
         self.game.data.data["save_name"] = save_name
         self.game.data.data["save_area"] = (

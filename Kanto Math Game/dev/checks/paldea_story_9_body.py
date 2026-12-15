@@ -105,7 +105,7 @@ def go_to(area, label, room=None, at=None):
 
 print("38) Larry's Gym Test: sign up, the students, the clues, the secret order")
 heal()
-t = town(MD, (15, 10), room="gym"); settle(60)
+t = town(MD, (8, 10), room="gym"); settle(60)
 check(talk(t, "Receptionist") and flags.get("pd_larry_signup") and "secret" in heard().lower(), f"the lobby signs you up {said[:2]}")
 t, k = go_to(MD, "Santiago", at=(46, 70))
 check(k is not None and talk(t, "Santiago"), f"Santiago ({k}) {said[:1]}")
@@ -151,15 +151,15 @@ shot("p30_nemona_geeta")
 lap("Larry, Nemona")
 print("40) Montenevera: Jacq's Lucky Egg, the stage's three Double Battles, Ryme")
 heal()
-t = town(MV, (15, 10), room="gym"); settle(60)
+t = town(MV, (8, 10), room="gym"); settle(60)
 check(talk(t, "Mr. Jacq") and story.inventory.get("LUCKY_EGG"), f"Jacq's Lucky Egg {said[:2]}")
 check(talk(t, "Receptionist") and flags.get("pd_ryme_signup"), f"the lobby signs you up {said[:1]}")
 t, k = go_to(MV, "MC Sledge", at=(46, 82))
 for want, fl in (([(353, 40), (971, 40)], "pd_ryme_1"), ([(93, 40), (200, 40)], "pd_ryme_2"), ([(302, 40), (426, 40)], "pd_ryme_3")):
-    heal()
-    t, k = go_to(MV, "MC Sledge", at=(46, 82))
-    check(k is not None and talk(t, "MC Sledge"), f"MC Sledge ({k}) {said[:1]}")
+    if fl == "pd_ryme_1":   # (one talk: the other two step up by themselves, back to back, F10 12-13)
+        check(k is not None and talk(t, "MC Sledge"), f"MC Sledge ({k}) {said[:1]}")
     cur = until(BATTLES, 900)
+    check(all(p.current_hp == p.get_max_hp() for p in story.player_team if p), f"healed before {fl}")
     check(dbl(cur) and team_of(cur) == want, f"a Double Battle {want} ({type(cur).__name__} {team_of(cur)})")
     if type(cur).__name__ in BATTLES:
         win(cur)
@@ -187,6 +187,49 @@ check(flags.get("pd_ryme") and "GHOST" in [str(b).upper() for b in (story.badges
       f"the Ghost Badge ({story.badges.get('PALDEA')})")
 check(story.inventory.get("TM114"), "TM114 Shadow Ball")
 shot("p31_ryme")
+
+# ---- Hyper Training (12-14, Jordan via the hub): Montenevera's man with an Abomasnow, by the Pokemon Center - a Bottle Cap
+#      works only traded to him (Lv. 50 in Scarlet / Violet), never from the Bag
+from src.pokemon.data import Pokemon as _Pk
+from src.pokemon import items as _il
+_LOW = {"HP": 3, "ATTACK": 5, "DEFENSE": 31, "SPATK": 7, "SPDEF": 9, "SPEED": 11}
+
+
+def _ht_mon(pid, lv):
+    m = _Pk(g.loader.fetch_specific(pid), g.assets)
+    m.level = lv
+    m.ivs = dict(_LOW)
+    m.current_hp = m.get_max_hp()
+    return m
+
+
+def _ht_pick(v, n=300):
+    for _ in range(n):
+        if type(g.current_state).__name__ == "PickListState":
+            g.current_state.pick(v)
+            settle(60)
+            return True
+        settle(1)
+    return False
+
+
+_team9, _inv9 = list(story.player_team), dict(story.inventory)
+_top, _low = _ht_mon(460, 50), _ht_mon(460, 49)
+story.player_team = [_top, _low]
+story.inventory["BOTTLE_CAP"] = 1
+_ok, _ln = _il.use_more(g, _top, "BOTTLE_CAP")
+check(not _ok and _top.ivs == _LOW and story.inventory.get("BOTTLE_CAP") == 1, f"a Bottle Cap from the Bag does nothing ({_ln})")
+_hts = town(MV, (39, 25)); settle(10)
+_htk = spot_of(_hts, "Hyper Trainer")
+_hts = town(MV, beside(_hts, _htk)); settle(10)
+said.clear()
+check(_htk == (39, 23) and talk(_hts, "Hyper Trainer") and _ht_pick(1) and "lv. 50" in heard().lower() and _low.ivs == _LOW,
+      f"Montenevera's Hyper Trainer, by the Pokemon Center: a Lv. 49 isn't trained {said[-1:]}")
+said.clear()
+talk(_hts, "Hyper Trainer")
+check(_ht_pick(0) and _ht_pick("SPEED") and _top.ivs["SPEED"] == 31 and _top.ivs["HP"] == 3 and "BOTTLE_CAP" not in story.inventory,
+      f"...a Lv. 50 trades the Bottle Cap for Speed at 31 {_top.ivs} {said[-2:]}")
+story.player_team, story.inventory = _team9, _inv9
 
 lap("Montenevera")
 gs_write_save(9)

@@ -23,8 +23,8 @@ flags["unova_version"] = "BLACK_2"; story.starting_region = "UNOVA"
 for a in ("NIMBASA_CITY", "UNOVA_ROUTE_16", "LOSTLORN_FOREST", "UNOVA_ROUTE_5", "JOIN_AVENUE"):
     flags["visited_" + a] = True
 said = []
-prog = json.load(open("assets/unova_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
-tmaps = json.load(open("assets/town_maps.json", encoding="utf-8"))
+prog = json.load(open("assets/data/unova_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+tmaps = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())   # (settle, heard, town: shared, Checks C5)
@@ -68,8 +68,9 @@ check(r16 == ["Backers Stu & Art", "Cyclist Krissa", "Cyclist Hector", "Backpack
 ll = {t["name"]: t for t in prog["LOSTLORN_FOREST"]["trainer_pool"]}
 check(ll["Veteran Murphy"]["levels"] == [51] * 5 and "Pokemon Breeder Galen" in ll, "Lostlorn Forest: Galen, the Rangers, Veteran Murphy at Lv 51")
 r5 = {t["name"]: t for t in prog["UNOVA_ROUTE_5"]["trainer_pool"]}
-check(r5["Backers Ava & Aya"].get("battle_options", {}).get("double") and r5["Motorcyclist Charles"].get("battle_options", {}).get("double"),
-      "Route 5's pair and Charles (Rotation / Triple in the games) are double battles")
+_ch = [t.get("battle_options") for t in prog["UNOVA_ROUTE_5"]["trainer_pool"] if t["name"] == "Motorcyclist Charles"]
+check(r5["Backers Ava & Aya"].get("battle_options", {}).get("double") and _ch == [{"rotation": True}, {"triple": True}],
+      f"Route 5's pair a double battle; Charles a Rotation (Black 2) / Triple (White 2) Battle, as the games (12-13; {_ch})")
 el = prog["NIMBASA_CITY"]["gym"]["leader"]
 check(el["team"] == [587, 180, 523] and el["levels"] == [28, 28, 30] and el["held_items"] == {"523": "SITRUS_BERRY"},
       "Elesa: Emolga 28, Flaaffy 28, Zebstrika 30 with a Sitrus Berry (Normal mode, from the file)")
@@ -214,7 +215,7 @@ check("grotto" in tmaps["LOSTLORN_FOREST"].get("rooms", {}) and "grotto" in tmap
       "Lostlorn's and Route 5's Hidden Grottoes")
 
 print("9) the Journal and the Quest Book")
-book = json.load(open("assets/quest_book.json", encoding="utf-8"))["UNOVA"]
+book = json.load(open("assets/data/quest_book.json", encoding="utf-8"))["UNOVA"]
 ids = [c["mission"] for a in book for c in a["chapters"]]
 check(all(f"b2_m{n}" in ids for n in range(20, 25)), "chapters for The City of Lights to West to Route 5")
 print("5c) Elesa's catwalk: dark, a new stretch lit as you reach each trigger (overlay 92)")
@@ -232,7 +233,7 @@ check(tmaps["NIMBASA_CITY"]["rooms"]["gym"]["dark"].get("lit"), "the lit stretch
 check(tmaps["LOSTLORN_FOREST"].get("hidden", {}).get("19,33") == "GRASS_GEM", "Lostlorn's hidden Grass Gem, where Black 2 hides it")
 import os as _os
 _ingo = [o for o in json.dumps(tmaps).split('"sprite": ') if o.startswith('"b2_ingo.png"')]
-check(_ingo and _os.path.exists("assets/sprites/trainers/b2_ingo.png"),
+check(_ingo and _os.path.exists("assets/graphics/sprites/trainers/b2_ingo.png"),
       "Ingo's own battle picture, from Black 2's animated set (a/0/7/1 slot 87)")
 story.region_rivals["UNOVA"].pop("friend_character", None)
 print(f"##### {len(fails)} failures")

@@ -7,7 +7,7 @@ type's own sprites riding it; the target flinches. A status move is a short ring
 The move's power sets how big all of it is (TIERS: up to 40, 75, 100, more): the wind-up, the recoil, the beam's width,
 how many sprites; the strongest also shake the screen and flash it white.
 
-The type sprites are cells of the game's own move-animation sheets (assets/move_animations/graphics: Pokemon
+The type sprites are cells of the game's own move-animation sheets (assets/graphics/move_animations/graphics: Pokemon
 Essentials' animations, the ones the classic battle screen plays), from each type's signature moves - Rock Tomb's
 boulder for a Rock lunge, Thunderbolt's bolts along an Electric beam (SPRITES; preview approved by Jordan 11-24)."""
 import math
@@ -67,7 +67,7 @@ def _cell(assets_dir, sheet, i):
     if key not in _cells:
         img = None
         try:
-            s = pygame.image.load(os.path.join(assets_dir, "move_animations", "graphics", sheet))
+            s = pygame.image.load(os.path.join(assets_dir, "graphics", "move_animations", "graphics", sheet))
             s = s.convert_alpha() if pygame.display.get_surface() else s
             cols = max(1, s.get_width() // 192)
             c = s.subsurface(((i % cols) * 192, (i // cols) * 192, 192, 192))

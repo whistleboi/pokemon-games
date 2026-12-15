@@ -20,7 +20,7 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 story.starting_region = "ALOLA"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _geo = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))
 PLACES = ("ALOLA_ROUTE_2", "ALOLA_ROUTE_3", "KALAE_BAY", "HAUOLI_CEMETERY", "MELEMELE_MEADOW", "SEAWARD_CAVE", "VERDANT_CAVERN")
 
@@ -29,7 +29,7 @@ for key in PLACES:
     m = _tm.get(key) or {}
     pic = (m.get("roofs") or {}).get("_picture", {}).get("f", "")
     check(len(m.get("art", [])) == _geo[key]["h"] and pic == "sm_ground/A_%s.png" % key
-          and _os.path.exists("assets/sm_3d/A_%s.npz" % key),
+          and _os.path.exists("assets/3d/alola/A_%s.npz" % key),
           f"{key}: field set {_geo[key]['world']}, {_geo[key]['w']} x {_geo[key]['h']}, its scene")
 R2 = _tm["ALOLA_ROUTE_2"]
 check({"berry_fields", "berry_house", "motel", "motel_2f", "house_72", "house_73", "center"} <= set(R2.get("rooms", {})),
@@ -75,8 +75,8 @@ for key in ("VERDANT_CAVERN", "MELEMELE_MEADOW", "SEAWARD_CAVE"):
     check(open_ > 200, f"{key}: {open_} open tiles from the game's floor and walls")
 
 print("5) trainers: Ultra Moon's teams, stood on the maps")
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
-_ad = json.load(open("assets/alola_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_ad = json.load(open("assets/data/alola_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
 _want = {"ALOLA_ROUTE_2": {"Beauty Krystal": ([742], [9]), "Lass Isabella": ([669], [9])},
          "HAUOLI_CEMETERY": {"Office Worker Jeremy": ([731], [9]), "Preschooler Malia": ([440], [8])},
          "ALOLA_ROUTE_3": {"Rising Star Ian": ([54], [12]), "Ace Trainer Makana": ([79, 12], [14, 14])}}
@@ -137,7 +137,7 @@ except Exception as e:
     check(False, f"the Totem battle starts ({e!r})")
 _gift = [c for c in _opts_of(_V["rooms"]["den"]["people"]) if (c.get("event") or {}).get("flag") == "al_normalium"]
 check(len(_gift) == 1 and _gift[0]["event"]["gift_item"] == {"NORMALIUM_Z": 1, "GREAT_BALL": 10}, "Ilima's Normalium Z and ten Great Balls")
-_ad2 = json.load(open("assets/alola_area_data.json", encoding="utf-8"))
+_ad2 = json.load(open("assets/data/alola_area_data.json", encoding="utf-8"))
 check(_ad2["STORY_PROGRESSION"]["VERDANT_CAVERN"]["wild_pool_percentages"] == "VERDANT_CAVERN_PERCENTAGES"
       and "2008" in _ad2["VERDANT_CAVERN_PERCENTAGES"] and "92" in _ad2["HAUOLI_CEMETERY_PERCENTAGES"],
       "wild Pokemon from Ultra Sun + Ultra Moon's own tables (Verdant Cavern's Alolan Diglett, the cemetery's Gastly)")
@@ -168,9 +168,9 @@ print("7) items and music from the file")
 _vb = [p["event"]["gift_item"] for p in _tm["VERDANT_CAVERN"]["people"] if isinstance(p, dict) and p.get("text") == "Poke Ball"]
 check({"TM058": 1} in _vb, f"Verdant Cavern's TM31 Brick Break (our TM058) and its balls ({_vb})")
 check(_tm["HAUOLI_CEMETERY"].get("hidden", {}).get("10,28") == "GREAT_BALL", "the cemetery's hidden Great Ball")
-_mu = json.load(open("assets/music/alola/music.json", encoding="utf-8"))
+_mu = json.load(open("assets/audio/music/alola/music.json", encoding="utf-8"))
 check(_mu["areas"].get("SEAWARD_CAVE") == "nj_cave" and _mu["areas"].get("ALOLA_ROUTE_2") == "nj_r_02"
-      and all(_os.path.exists("assets/music/alola/%s.ogg" % n) for n in ("nj_r_02", "nj_cave", "nj_islandfes")),
+      and all(_os.path.exists("assets/audio/music/alola/%s.ogg" % n) for n in ("nj_r_02", "nj_cave", "nj_islandfes")),
       "Route 2's, Seaward Cave's and the trial's own tracks")
 
 print(f"\n##### {len(fails)} failures")

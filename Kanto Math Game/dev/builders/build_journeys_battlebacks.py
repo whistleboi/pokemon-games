@@ -2,7 +2,7 @@
 sky (<name>_bg.png, 512x288) and two ground discs (<name>_base0.png yours, <name>_base1.png the foe's),
 some with evening and night versions. Each is put together here, its discs where our own battle
 backgrounds have theirs (the foe's right of centre, yours along the bottom left), and saved to
-assets/backgrounds/battle/journeys/battle_<our type>_j<...>.png, so the game picks them with its own
+assets/graphics/backgrounds/battle/journeys/battle_<our type>_j<...>.png, so the game picks them with its own
 backgrounds of that type. Names ending _eve / _night are used at those times of day (src/core/assets.py).
 
     python dev/builders/build_journeys_battlebacks.py ["<Pokemon Journeys V18 folder>"]
@@ -15,7 +15,7 @@ import pygame  # noqa: E402
 
 JOURNEYS = sys.argv[1] if len(sys.argv) > 1 else os.path.join("..", "..", "Pokemon Journeys V18")
 SRC = os.path.join(JOURNEYS, "Graphics", "Battlebacks")
-OUT = os.path.join("assets", "backgrounds", "battle", "journeys")
+OUT = os.path.join("assets", "graphics", "backgrounds", "battle", "journeys")
 K = 2                     # drawn at twice the size (1024x576), crisp
 FOE = (0.75, 0.626)       # the foe's disc: its centre, as a share of the picture (as in battle_field1.png)
 MINE = (0.22, 0.86)       # yours: its centre across, its top down

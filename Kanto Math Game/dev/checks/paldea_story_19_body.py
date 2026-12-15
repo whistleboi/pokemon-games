@@ -11,6 +11,7 @@ if not GS_MAKING:
     print("== " + _gs_from, flush=True)
 exec(open("dev/checks/paldea_b8_lib.py", encoding="utf-8").read())
 exec(open("dev/checks/paldea_b9_lib.py", encoding="utf-8").read())
+import re
 import time as _clock_b11
 
 
@@ -66,7 +67,8 @@ for k in SEAS:
     menu = {o.get("target_area") for o in a.get("route_menu") or [] if o.get("action") == "EXIT"}
     back = [_tm[k]["exits"][c] for c in sea if k not in {v for v in _tm[_tm[k]["exits"][c]]["exits"].values()}]
     check(a.get("area_type") == "wild_route" and a.get("battle_type") == "water" and a.get("level")
-          and "PALDEAN_SEA" in str(a.get("surf_pool_percentages")) and sea and not bad and not back
+          and re.fullmatch(r"PALDEA_(NORTH|EAST|WEST|SOUTH)_SEA_PERCENTAGES", str(a.get("surf_pool_percentages")))   # (renamed 12-10, F2)
+          and sea and not bad and not back
           and {_tm[k]["exits"][c] for c in sea} <= menu,
           f"{k[7:]}: {a.get('route_name')} Lv{a.get('level')}, sea ways out {sea} to "
           f"{sorted({_tm[k]['exits'][c][7:] for c in sea})}, each with its partner and its way back {bad or ''}{back or ''}")
@@ -93,9 +95,9 @@ check(left_to(st, "PALDEA_SOUTH_SEA_2")[0] == "PALDEA_SOUTH_SEA_2", f"and swims 
 shot("p46_south_sea")
 lap("the seas")
 
-print("66) Geeta's Gym Inspections: each Leader again on their court, Scarlet's rematch teams (Lv65-66, the ace Terastallized)")
+print("66) Geeta's Gym Inspections: played in parts 19b and 19c (from part 18's save); here the eight marked done, for the tournament")
 import json as _json
-PG = _json.load(open("assets/paldea_postgame.json", encoding="utf-8"))
+PG = _json.load(open("assets/data/paldea_postgame.json", encoding="utf-8"))
 COURTS = {"katy": "PALDEA_AREA_TWO", "brassius": "PALDEA_ARTAZON", "iono": "PALDEA_LEVINCIA", "kofu": "PALDEA_CASCARRAFA",
           "larry": "PALDEA_MEDALI", "ryme": "PALDEA_MONTENEVERA", "tulip": "PALDEA_ALFORNADA", "grusha": "PALDEA_GLASEADO"}
 check(flags.get("beat_paldea_champion") and not any(flags.get("pd_insp_" + k) for k in COURTS), "Paldea done, no Gym inspected yet")
@@ -112,22 +114,9 @@ def fight_ids(want, label, n=900):
     settle(200)
 
 
-for _k, _area in COURTS.items():
-    heal()
-    _ev = "paldea_insp_" + _k
-    _room = "lunch" if _k == "larry" else None
-    _at = None
-    if _k == "larry":
-        _room = next(r for r, v in (_tm[_area].get("rooms") or {}).items()
-                     if any(isinstance(o, list) and any(isinstance(c, dict) and c.get("_from_event") == _ev for c in o) for o in v["people"]))
-        _at = open_tile_room = next((x, y) for y, r in enumerate(_tm[_area]["rooms"][_room]["art"]) for x, c in enumerate(r) if c == ".")
-    k = talk_event(_area, _ev, room=_room, at=_at)
-    check(k is not None, f"{PG['gyms'][_k]['name']} on their court has the inspection ({_area[7:]}{' ' + _room if _room else ''})")
-    if k is None:
-        continue
-    fight_ids(PG["gyms"][_k]["team"], f"{PG['gyms'][_k]['name']}'s inspection")
-    check(flags.get("pd_insp_" + _k), f"inspected: pd_insp_{_k}")
-lap("the inspections")
+for _k in COURTS:
+    flags["pd_insp_" + _k] = True
+check(all(flags.get("pd_insp_" + _k) for _k in COURTS), "the eight Gyms inspected (parts 19b and 19c play them)")
 
 print("67) the Academy Ace Tournament: Nemona on the front steps; Arven, Jacq, Dendra, Geeta in a row; then the front desk")
 AC = "PALDEA_ACADEMY"
@@ -192,7 +181,7 @@ RUIN = tuple((sk, SHRINE_AT[sk] or a, nm, pid, col) for sk, a, nm, pid, col in R
 for sk, area, nm, pid, col in RUIN:
     STK = stakes_of(sk)
     check(len(STK) == 8 and all(lk == "img:tiles/paldea/stake_%s.png" % col for _a, lk in STK.values())
-          and _os.path.exists("assets/tiles/paldea/stake_%s.png" % col),
+          and _os.path.exists("assets/graphics/tiles/paldea/stake_%s.png" % col),
           f"{nm}: eight {col} stakes on {sorted({a[7:] for a, _l in STK.values()})}")
     rk = "shrine_" + sk
     rm = (_tm[area].get("rooms") or {}).get(rk)

@@ -26,7 +26,7 @@ def _fp_parts(areas, mid):
     mine = {reg, "SEVII"} if reg == "KANTO" else {reg}
     keys = sorted(set(areas or ()))
     try:
-        _tmf = _j_sv.load(open(_os_sv.path.join("assets", "town_maps.json"), encoding="utf-8"))
+        _tmf = _j_sv.load(open(_os_sv.path.join("assets", "data", "town_maps.json"), encoding="utf-8"))
         _tmf = _tmf.get("maps", _tmf)
     except (OSError, ValueError):
         _tmf = {}

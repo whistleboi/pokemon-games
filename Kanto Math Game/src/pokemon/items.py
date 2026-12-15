@@ -57,6 +57,12 @@ MEDICINE = {
     "ASPEAR_BERRY": {"cure": ["freeze"], "berry": True, "text": "A Berry. Thaws out a frozen Pokemon."},
     "LUM_BERRY": {"cure": "all", "berry": True, "text": "A Berry. Cures any status condition."},
     "PERSIM_BERRY": {"cure_vol": "confused", "berry": True, "text": "A Berry. Held, it snaps its holder out of confusion."},
+    # (the five Gen IV "confusion" Berries: held, an eighth of HP back at half HP; Violet's Shard trader, HGSS - 12-13)
+    "FIGY_BERRY": {"berry": True, "text": "A Berry. Held, it restores a little HP when its holder is at half HP."},
+    "WIKI_BERRY": {"berry": True, "text": "A Berry. Held, it restores a little HP when its holder is at half HP."},
+    "MAGO_BERRY": {"berry": True, "text": "A Berry. Held, it restores a little HP when its holder is at half HP."},
+    "AGUAV_BERRY": {"berry": True, "text": "A Berry. Held, it restores a little HP when its holder is at half HP."},
+    "IAPAPA_BERRY": {"berry": True, "text": "A Berry. Held, it restores a little HP when its holder is at half HP."},
     # Route 113's Glass Workshop flutes (blown from volcanic ash; sold there): played again and again ("keep")
     "BLUE_FLUTE": {"cure": ["sleep"], "keep": True, "price": 100, "text": "A blue glass flute. Its tune wakes a sleeping Pokemon."},
 }
@@ -78,6 +84,11 @@ BATTLE = {
     "RED_FLUTE": {"cure_vol": "infatuated", "keep": True, "price": 200, "text": "A red glass flute. In battle, its tune snaps a Pokemon out of infatuation."},
 }
 FIELD = {
+    # (Orre's colognes, Colosseum + XD: a scent a Shadow Pokemon enjoys opens its heart a little - src/world/shadow.py
+    #  COLOGNES; sold in Agate, Jordan's canon-gap cards 12-13)
+    "JOY_SCENT": {"price": 600, "text": "A cologne. A Shadow Pokemon that smells it opens its heart a little."},
+    "EXCITE_SCENT": {"price": 800, "text": "A cologne. A Shadow Pokemon that smells it opens its heart some more."},
+    "VIVID_SCENT": {"price": 1000, "text": "A cologne. A Shadow Pokemon that smells it opens its heart a lot."},
     # (Hisui, 12-02: what Legends: Arceus crafts, sold in Jubilife and the camps instead - Jordan, crafting is out; requests
     #  ask for them. No effect of their own here.)
     "MUSHROOM_CAKE": {"price": 300, "text": "A cake of mushrooms. Hisui's Pokemon love its smell."},
@@ -97,8 +108,12 @@ FIELD = {
     "BLACK_FLUTE": {"repel": 1, "keep": True, "price": 400, "text": "A black glass flute. Its tune keeps wild Pokemon away for the next route."},
     "WHITE_FLUTE": {"attract": True, "keep": True, "price": 500, "text": "A white glass flute. Play it out on a route to draw in three wild Pokemon."},
     # (11-18: src/world/vs_seeker.py) not sold: given at Vermilion / Route 207, else after a region's 2nd badge
+    "EXPLORER_KIT": {"explorer": True, "keep": True, "price": 0, "text": "Use it outside in Sinnoh to go down into the Underground right below you. Use it again down there to come back up."},
     "POKE_RADAR": {"radar": True, "keep": True, "price": 0, "text": "Use it in tall grass: patches nearby shake, and rare Pokemon may jump out. Keep meeting the same kind to build a chain. It charges as you walk."},
     "VS_SEEKER": {"seeker": True, "keep": True, "price": 0, "text": "Use it out on a route: trainers you've beaten today may want a rematch. It recharges as you walk."},
+    "C_GEAR": {"cgear": True, "keep": True, "price": 0, "text": "Black 2's C-Gear: off to the Entralink from routes and towns, your Pass Powers, a Funfest Mission's progress."},   # (12-13: src/world/funfest.py)
+    "O_POWERS": {"world_item": "kalos_opowers", "keep": True, "price": 0, "text": "X's O-Powers: use one from the energy gauge - Capture, Exp. Point, Encounter and more, from Mr. Bonding."},   # (12-14: src/world/kalos_opowers.py)
+    "HOLO_CASTER": {"holo": True, "keep": True, "price": 0, "text": "X's Holo Caster: the Holo Clips you've been sent, kept to watch again."},   # (12-14: kalos_story.holo_caster)
     "MEDAL_BOX": {"medals": True, "keep": True, "price": 0, "text": "A box for the Medals Mr. Medal gives you. Open it to see them."},   # (B2W2's Medal Rally, starter set: src/world/medals.py; 11-20)
 }
 BALL_PRICES = {"POKE_BALLS": 1000, "GREAT_BALL": 600, "ULTRA_BALL": 800, "PREMIER_BALL": 20, "NET_BALL": 1000,
@@ -129,7 +144,8 @@ HELD_BOOSTS = {"SILK_SCARF": "NORMAL", "METAL_COAT": "STEEL", "SPELL_TAG": "GHOS
 FEWER_WILD = {"CLEANSE_TAG", "PURE_INCENSE"}
 DEFENCE_HELD = {"EVIOLITE"}  # (held by a Pokemon that can still evolve: its defences up by half. Route 123, 11-12)  # (held by your lead: fewer wild Pokemon on a map. Mt. Pyre's old woman, 11-12)
 HELD_BOOST = 1.2
-HELD = {"RUSTED_SWORD": {"text": "A worn old sword from the forest. Held by Zacian, it takes its Crowned Sword form in battle."},   # (Galar 12-07: CROWNED)
+HELD = {"BOOSTER_ENERGY": {"text": "Held by a Paradox Pokemon: turns on its Protosynthesis or Quark Drive once, without sun or Electric Terrain. Used up."},   # (12-14: battle_paradox.py; Paldea places them)
+        "RUSTED_SWORD": {"text": "A worn old sword from the forest. Held by Zacian, it takes its Crowned Sword form in battle."},   # (Galar 12-07: CROWNED)
         "RUSTED_SHIELD": {"text": "A worn old shield from the forest. Held by Zamazenta, it takes its Crowned Shield form in battle."},
         "MYSTIC_WATER": {"price": 1000, "text": "Give it to a Pokemon to hold: its Water-type moves hit harder."},
         "CHARCOAL": {"price": 1000, "text": "Give it to a Pokemon to hold: its Fire-type moves hit harder."},
@@ -182,6 +198,11 @@ HELD = {"RUSTED_SWORD": {"text": "A worn old sword from the forest. Held by Zaci
         "SOOTHE_BELL": {"price": 100, "text": "Held: its holder grows friendly with you faster."},   # (HGSS: the National Park, 11-15)
         "LEFTOVERS": {"price": 4000, "text": "Held: its holder gets back a little HP at the end of every turn."},   # (the S.S. Tidal's hidden one, Emerald)
         # (11-16: the rest of the held items the regions hand out, each with its games' effect: src/states/battle_items.py)
+        # (Gen IV Mulch, HGSS's Goldenrod Flower Shop: spread on a Berry Pot before planting - src/world/berries.py)
+        "GROWTH_MULCH": {"price": 200, "text": "Spread it before planting: the Berry grows faster, but the soil dries out sooner."},
+        "DAMP_MULCH": {"price": 200, "text": "Spread it before planting: the soil stays damp longer, but the Berry grows slower."},
+        "STABLE_MULCH": {"price": 200, "text": "Spread it before planting: ripe Berries stay on the plant longer."},
+        "GOOEY_MULCH": {"price": 200, "text": "Spread it before planting: the plant grows back more times after its Berries drop."},
         "SILK_SCARF": {"price": 1000, "text": "Give it to a Pokemon to hold: its Normal-type moves hit harder."},
         "SPELL_TAG": {"price": 1000, "text": "Give it to a Pokemon to hold: its Ghost-type moves hit harder."},
         "SILVER_POWDER": {"price": 1000, "text": "Give it to a Pokemon to hold: its Bug-type moves hit harder."},
@@ -292,7 +313,7 @@ HELD = {"RUSTED_SWORD": {"text": "A worn old sword from the forest. Held by Zaci
         "UTILITY_UMBRELLA": {"price": 15000, "text": "Held: rain and sun don't change its holder's moves, or the moves that hit it."},
         "MIRROR_HERB": {"price": 30000, "text": "Held: when a foe's stats rise, its holder copies them once. Used up."}}
 # Items that are used up when their effect happens (berries too): the holder's copy leaves the Bag.
-CONSUMED = {"POWER_HERB", "WHITE_HERB", "MENTAL_HERB", "WEAKNESS_POLICY", "BLUNDER_POLICY", "EJECT_PACK", "ROOM_SERVICE", "THROAT_SPRAY", "CELL_BATTERY", "ABSORB_BULB", "LUMINOUS_MOSS", "SNOWBALL", "MIRROR_HERB"}
+CONSUMED = {"BOOSTER_ENERGY", "POWER_HERB", "WHITE_HERB", "MENTAL_HERB", "WEAKNESS_POLICY", "BLUNDER_POLICY", "EJECT_PACK", "ROOM_SERVICE", "THROAT_SPRAY", "CELL_BATTERY", "ABSORB_BULB", "LUMINOUS_MOSS", "SNOWBALL", "MIRROR_HERB"}
 # Held berries (Gen 4 on): eaten in battle when their moment comes.
 PINCH_BERRIES = {"LIECHI_BERRY": "ATTACK", "GANLON_BERRY": "DEFENSE", "SALAC_BERRY": "SPEED", "PETAYA_BERRY": "SPATK",
                  "APICOT_BERRY": "SPDEF", "LANSAT_BERRY": "focus", "STARF_BERRY": "random"}
@@ -364,6 +385,11 @@ def xp_held_mult(pokemon):
 
 def friend_gain(pokemon, n):
     """Raise a Pokemon's friendship by n (half again with a Soothe Bell, as in the games), up to 255."""
+    if n > 0:   # (a Befriending Pass Power working: Black 2's C-Gear, src/world/funfest.py, 12-13)
+        from src.ui import theme as _th
+        if getattr(_th, "GAME", None) is not None:
+            from src.world import boosts as _bst   # (any source's: src/world/boosts.py)
+            n += int(_bst.add(_th.GAME.story_manager, "befriending"))
     if getattr(pokemon, "held_item", None) == "SOOTHE_BELL":
         n = max(n + 1, n * 3 // 2)
     pokemon.friendship = min(255, int(getattr(pokemon, "friendship", 70) or 70) + n)
@@ -397,6 +423,8 @@ APRICORN_BALL = {"RED_APRICORN": "LEVEL_BALL", "BLU_APRICORN": "LURE_BALL", "YLW
                  "PNK_APRICORN": "LOVE_BALL", "WHT_APRICORN": "FAST_BALL", "BLK_APRICORN": "HEAVY_BALL"}
 APRICORNS = {k: {"price": 40, "text": f"A {k.split('_')[0].title().replace('Blu', 'Blue').replace('Ylw', 'Yellow').replace('Grn', 'Green').replace('Pnk', 'Pink').replace('Wht', 'White').replace('Blk', 'Black')} Apricorn. Kurt in Azalea Town makes it into a {APRICORN_BALL[k].replace('_', ' ').title()}."}
              for k in APRICORN_BALL}
+APRICORNS["POWDER_JAR"] = {"text": "A jar for Berry Powder, made with the Berry crusher upstairs in Pokemon Centers. Cerulean's Berry Powder man trades it for medicine."}
+APRICORNS["EXPN_CARD"] = {"text": "A card for the Pokegear radio: it picks up Kanto's stations, the Poke Flute channel too. From Lavender's Radio Tower."}
 APRICORNS["RADIO_CARD"] = {"text": "A card for the Pokegear: it lets you listen to the radio. Won in Goldenrod's Radio Tower quiz."}
 APRICORNS["POKEGEAR"] = {"text": "Mom's gift: a phone (and, with its cards, a Town Map and a radio). Open it from the MENU."}
 APRICORNS["MAP_CARD"] = {"text": "A card for the Pokegear: it loads the Town Map. A gift from Cherrygrove's Guide Gent."}
@@ -444,7 +472,7 @@ VALUABLES = {"NUGGET": {"price": 10000, "text": "A nugget of pure gold. Sell it 
 
 
 # Effort points from battle (Gen 6 on): each Pokemon that earns XP from a knockout gets the foe's yield
-# (assets/ev_yields.json, from Pokemon Essentials' PBS), doubled by a held Macho Brace; up to 252 a stat, 510 in all.
+# (assets/data/ev_yields.json, from Pokemon Essentials' PBS), doubled by a held Macho Brace; up to 252 a stat, 510 in all.
 EV_STAT_CAP = 252
 POWER_ITEMS = {"POWER_WEIGHT": "HP", "POWER_BRACER": "ATTACK", "POWER_BELT": "DEFENSE", "POWER_LENS": "SPATK",
                "POWER_BAND": "SPDEF", "POWER_ANKLET": "SPEED"}
@@ -455,7 +483,7 @@ def ev_yield(game, species_id):
     if table is None:
         import json, os
         try:
-            with open(os.path.join(game.assets.assets_dir, "ev_yields.json"), encoding="utf-8") as f:
+            with open(os.path.join(game.assets.assets_dir, "data", "ev_yields.json"), encoding="utf-8") as f:
                 table = json.load(f)
         except OSError:
             table = {}
@@ -467,6 +495,9 @@ def gain_battle_evs(game, pokemon, species_id):
     """Add a knocked-out foe's effort points to a Pokemon. Returns {stat: gained}."""
     got = {}
     mult = 2 if getattr(pokemon, "held_item", None) == "MACHO_BRACE" else 1
+    from src.pokemon import pokerus   # (Pokerus, infected or cured: double again - 12-13)
+    if pokerus.doubles(pokemon):
+        mult *= 2
     evs = pokemon.__dict__.setdefault("evs", {})
     yields = ev_yield(game, species_id)
     power = POWER_ITEMS.get(getattr(pokemon, "held_item", None))
@@ -512,6 +543,26 @@ CROWNED = {(888, "RUSTED_SWORD"): {"form": "crowned", "name": "CROWNED ZACIAN", 
                                     "stats": {"HP": 92, "ATTACK": 130, "DEFENSE": 145, "SPECIAL-ATTACK": 80, "SPECIAL-DEFENSE": 145, "SPEED": 128},
                                     "sprite": "889_crowned.png"}}
 
+# Terapagos's battle forms (Paldea F6, 12-12; stats PokeAPI, pictures Showdown's - sprites/pokemon/mega/1024_*): Tera Shift
+# turns it Terastal as it comes out; terastallizing turns it Stellar. Both are put back by forms.revert_form after the battle.
+TERAPAGOS = 1024
+TERAPAGOS_FORMS = {
+    "terastal": {"form": "terastal", "name": "TERAPAGOS", "types": ["NORMAL"], "ability": "TERASHELL", "sprite": "1024_terastal.png",
+                 "stats": {"HP": 95, "ATTACK": 95, "DEFENSE": 110, "SPECIAL-ATTACK": 105, "SPECIAL-DEFENSE": 110, "SPEED": 85}},
+    "stellar": {"form": "stellar", "name": "TERAPAGOS", "types": ["NORMAL"], "ability": "TERAFORMZERO", "sprite": "1024_stellar.png",
+                "stats": {"HP": 160, "ATTACK": 105, "DEFENSE": 110, "SPECIAL-ATTACK": 130, "SPECIAL-DEFENSE": 110, "SPEED": 85}}}
+
+
+def terapagos_form(assets, mon, which):
+    """Terapagos into one of its battle forms, keeping the same share of its HP (and back again with forms.revert_form)."""
+    from src.pokemon import forms
+    was, cur = mon.get_max_hp(), mon.current_hp
+    forms.apply_form(assets, mon, TERAPAGOS_FORMS[which])
+    now = mon.get_max_hp()
+    if cur > 0 and was:
+        mon.current_hp = max(1, min(now, round(cur * now / was)))
+    mon._form_hp = (was, now)
+
 
 # Max Soup (Galar, 12-07, Jordan "make ... Max Mushrooms ... work"): three Max Mushrooms cooked into Max Soup give a
 # Pokemon the Gigantamax Factor (its G-MAX tag; as Sword / Shield's soup, only for the species that can Gigantamax -
@@ -552,6 +603,8 @@ def use_ability_item(game, pokemon, item):
     slot = getattr(pokemon, "ability_slot", None)
     slot = ablib.roll_slot() if slot is None else slot
     who = pokemon.display_name.upper()
+    if slot == ablib.SPECIAL_SLOT and entry.get("special"):   # (a Battle Bond Greninja keeps its bond)
+        return False, "It won't have any effect."
     if item == "ABILITY_PATCH":
         if not hidden or slot == ablib.HIDDEN_SLOT or hidden in usual:
             return False, "It won't have any effect."
@@ -567,8 +620,9 @@ from src.pokemon.pp import PP_ITEMS   # (the PP items - PP Up, PP Max, Ether, Ma
 #  pp.py; named here too, so every item table is in this module: a region's check for an item finds them, Unova 11-23)
 
 
-# (12-07: Paldea's shops - items used on a Pokemon, and Applin's apples. Our game has no natures, so a Mint gives its
-#  holder the nature it names: that stat x1.1, the other x0.9 (src/pokemon/data.py stat_value); the Serious Mint takes it off.)
+# (12-07: Paldea's shops - items used on a Pokemon, and Applin's apples. 12-13: every Pokemon has a nature now
+#  (src/pokemon/natures.py); a Mint leaves it but makes its stats grow as the Mint's nature's would - that stat x1.1,
+#  the other x0.9 (data.py stat_value) - and the Serious Mint makes them even.)
 NATURE_STATS = {"LONELY": ("ATTACK", "DEFENSE"), "ADAMANT": ("ATTACK", "SPATK"), "NAUGHTY": ("ATTACK", "SPDEF"),
                 "BRAVE": ("ATTACK", "SPEED"), "BOLD": ("DEFENSE", "ATTACK"), "IMPISH": ("DEFENSE", "SPATK"),
                 "LAX": ("DEFENSE", "SPDEF"), "RELAXED": ("DEFENSE", "SPEED"), "MODEST": ("SPATK", "ATTACK"),
@@ -580,43 +634,43 @@ MINTS = {f"{n}_MINT": n for n in NATURE_STATS}
 _STAT_LABEL = {"HP": "HP", "ATTACK": "Attack", "DEFENSE": "Defense", "SPATK": "Sp. Atk", "SPDEF": "Sp. Def", "SPEED": "Speed"}
 MORE_ITEMS = {**{k: {"price": 20000, "text": (f"Its scent gives a Pokemon a {n.title()} nature: more "
                                                f"{_STAT_LABEL[s[0]]}, less {_STAT_LABEL[s[1]]}." if s else
-                                               "Its scent clears a Pokemon's Mint nature, so no stat is raised or lowered.")}
+                                               "Its scent makes a Pokemon's stats grow evenly: none raised or lowered.")}
                  for k, n in MINTS.items() for s in [NATURE_STATS[n]]},
-              "BOTTLE_CAP": {"price": 20000, "text": "A shiny cap. It raises a Pokemon's weakest gene (IV) all the way."},
+              "BOTTLE_CAP": {"price": 20000, "text": "A shiny cap. Trade it to a Hyper Training master to train one stat of a top-level Pokemon all the way."},
+              # (12-10 Paldea final pass: the Ace Tournament's prize and a Terarium ball; also the Battle Tree's 50-win prize (Alola) - every gene to the top)
+              "GOLD_BOTTLE_CAP": {"price": 60000, "text": "A dazzling gold cap. Trade it to a Hyper Training master to train every stat of a top-level Pokemon all the way."},
               "SWEET_APPLE": {"price": 2200, "text": "A very sweet apple. Give it to Applin and it evolves into Appletun."},
-              "TART_APPLE": {"price": 2200, "text": "A very sour apple. Give it to Applin and it evolves into Flapple."}}
-APPLES = {"SWEET_APPLE", "TART_APPLE"}   # (evolution items: pokemon_levels.json "840>841"/"840>842", used from the Bag)
+              "TART_APPLE": {"price": 2200, "text": "A very sour apple. Give it to Applin and it evolves into Flapple."},
+              # (12-10, Kitakami / Blueberry: Mossfell Confluence's stall sells the apple at $500; the School Store
+              #  the alloy for 300 BP - its money price is for any Mart that stocks it)
+              "SYRUPY_APPLE": {"price": 500, "text": "A very syrupy apple. Give it to Applin and it evolves into Dipplin."},
+              "METAL_ALLOY": {"price": 6000, "text": "A strange metal. Give it to Duraludon and it evolves into Archaludon."}}
+APPLES = {"SWEET_APPLE", "TART_APPLE", "SYRUPY_APPLE", "METAL_ALLOY"}   # (evolution items used from the Bag:
+#  pokemon_levels.json "840>841"/"840>842"/"840>1011"/"884>1018")
 
 
 def nature_mult(pokemon, stat):
-    """1.1, 0.9 or 1.0: a Mint's nature on this stat."""
-    pair = NATURE_STATS.get(getattr(pokemon, "mint", None) or "")
-    if not pair:
-        return 1.0
-    return 1.1 if stat == pair[0] else 0.9 if stat == pair[1] else 1.0
+    """1.1, 0.9 or 1.0 on this stat: its nature's, or the Mint's it took (src/pokemon/natures.py)."""
+    from src.pokemon import natures
+    return natures.mult(pokemon, stat)
+
+
+CAPS = ("BOTTLE_CAP", "GOLD_BOTTLE_CAP")   # (kept as items; Hyper Training only - not used from the Bag)
 
 
 def use_more(game, pokemon, item):
-    """(worked, line): a Mint or a Bottle Cap on a Pokemon (the Ability Capsule: use_ability_item)."""
+    """(worked, line): a Mint on a Pokemon (a Bottle Cap: Hyper Training only) (the Ability Capsule: use_ability_item)."""
     who = getattr(pokemon, "display_name", "It")
-    if item in MINTS:
-        nature = None if MINTS[item] == "SERIOUS" else MINTS[item]
-        if (getattr(pokemon, "mint", None) or None) == nature:
+    if item in MINTS:   # (its nature stays; its stats grow as the Mint's nature's - no effect if they already do)
+        from src.pokemon import natures
+        nature = MINTS[item]
+        if natures.effect(pokemon) == natures.stats_of(nature):
             return False, "It won't have any effect."
         pokemon.mint = nature
-        return True, (f"{who} took in the scent. It now has a {nature.title()} nature!" if nature
-                      else f"{who} took in the scent. Its stats are back to normal!")
-    if item == "BOTTLE_CAP":
-        ivs = pokemon.__dict__.get("ivs") or {k: 15 for k in ("HP", "ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED")}
-        low = min(ivs, key=lambda k: ivs[k])
-        if ivs[low] >= 31:
-            return False, "It won't have any effect."
-        before = pokemon.get_max_hp()
-        ivs[low] = 31
-        pokemon.ivs = ivs
-        if low == "HP":
-            pokemon.current_hp = min(pokemon.get_max_hp(), pokemon.current_hp + pokemon.get_max_hp() - before)
-        return True, f"{who}'s {_STAT_LABEL[low]} grew as strong as it can be!"
+        return True, (f"{who} took in the scent. Its stats will grow as a {nature.title()} nature's!" if natures.stats_of(nature)
+                      else f"{who} took in the scent. Its stats will grow evenly!")
+    if item in CAPS:   # (12-14: a Bottle Cap works only traded to a Hyper Training master - src/world/hyper_training.py)
+        return False, "It can't be used from the Bag. Trade it to a Hyper Training master!"
     return False, "It won't have any effect."
 
 
@@ -669,6 +723,7 @@ def describe(item):
 
 # (11-22: items the games give that no table above covered; the items_pp suite's "no item without a description")
 OTHER_TEXT = {
+    "RIBBON_LEGEND": "The Legend Ribbon: beat Red on Mt. Silver and every Pokemon on the team wears it (a reward, not a Bag item).",
     "MAX_MUSHROOMS": "Rare mushrooms from the Max Raid dens. Cook three into Max Soup and a Pokemon that can Gigantamax gains the Gigantamax Factor.",
     "DYNITE_ORE": "A glowing ore from the Max Lair. The scientist there trades items for it.",
     "WOODEN_CROWN": "An old wooden crown, worn and weathered. It belongs on the statue in Freezington.",
@@ -697,6 +752,12 @@ OTHER_TEXT = {
     "LAPRAS_PADDLE": "Calls Lapras to carry you across the water. Registered to the Ride Pager.",
     "ROLLER_SKATES": "Wear them to glide around at speed. Kalos's paths are made for skating.",
     "PIKACHU_CAP": "A cap that belongs to a Pikachu in Pikachu Valley. It's looking for its owner.",
+    "SPORTY_CAP": "The cap given to the first winner of the Academy Ace Tournament. Wear it with pride!",
+    "TEAL_STYLE_CARD": "Kitakami's festival clothes, from Kieran and Carmine's grandma. Proof you're the village's guest.",
+    "INDIGO_STYLE_CARD": "Blueberry Academy's uniform and student card, from Director Cyrano.",
+    "SCARLET_BOOK": "A record of an expedition into the Great Crater of Paldea. A name is scrawled on it in a child's hand.",
+    "VIOLET_BOOK": "A record of an expedition into the Great Crater of Paldea. A name is scrawled on it in a child's hand.",
+    "BRIARS_BOOK": "Briar's own account of the expedition into the Area Zero Underdepths: The Hidden Treasure of Area Zero.",
     "ZYGARDE_CELL": "A Cell of Zygarde. Collect them in the Zygarde Cube to put Zygarde together.",
     "ZYGARDE_CUBE": "A case that stores Zygarde Cells and Cores, and teaches Zygarde new moves.",
     "UP_GRADE": "A clear little device. Give it to Porygon and it evolves into Porygon2.",
@@ -791,6 +852,22 @@ for _k, (_id, _t, _who) in ORB_BOOSTS.items():
 for _k, _t in DRIVES.items():
     HELD[_k] = {"price": 1000, "text": f"Held by Genesect: its Techno Blast becomes {_t.title()} type."}
 PLATE_TYPES = {k: t for k, t in HELD_BOOSTS.items() if k.endswith("_PLATE")}  # (and Judgment takes the Plate's type)
+# Silvally's Memories (Alola gap G1, 12-14): held by Silvally, RKS System makes it that type in battle (its picture:
+# sprites/pokemon/mega/773_<type>.png, dev/builders/import_silvally_memories.py) and Multi-Attack takes the type too.
+SILVALLY = 773
+MEMORY_TYPES = {f"{t}_MEMORY": t for t in ("FIGHTING", "FLYING", "POISON", "GROUND", "ROCK", "BUG", "GHOST", "STEEL", "FIRE",
+                                           "WATER", "GRASS", "ELECTRIC", "PSYCHIC", "ICE", "DRAGON", "DARK", "FAIRY")}
+for _k, _t in MEMORY_TYPES.items():
+    HELD.setdefault(_k, {"price": 0, "text": f"A disc of {_t.title()}-type data. Held by Silvally, it becomes {_t.title()} type."})
+
+
+def memory_form(mon):
+    """Silvally's battle form for the Memory it holds (forms.apply_form's dict), or None."""
+    t = MEMORY_TYPES.get(getattr(mon, "held_item", None))
+    if int(getattr(mon, "id", 0) or 0) != SILVALLY or not t:
+        return None
+    return {"form": "memory_" + t.lower(), "name": getattr(mon, "display_name", "SILVALLY"), "types": [t],
+            "stats": dict(getattr(mon, "base_stats", None) or {}), "sprite": f"773_{t.lower()}.png"}
 # Ogerpon's masks (Scarlet / Violet's Teal Mask DLC; 11-17): held by Ogerpon, it takes that mask's form (Grass and the
 # mask's type, the mask's Ability), its moves hit 1.2x harder and Ivy Cudgel takes the mask's type. No mask: the
 # Teal Mask form (Grass, Defiant). Ogerpon's mask can't be knocked off or stolen (battle_moves._removable).
@@ -808,6 +885,7 @@ ORIGIN_ITEMS = {"ADAMANT_CRYSTAL": 483, "LUSTROUS_GLOBE": 484, "GRISEOUS_CORE": 
 
 # Story and key items: what each is for (the Bag shows it). Kept short, in our own words.
 STORY_TEXT = {
+    "PASS_ORB": "A mysterious orb the Entree gives for a Funfest Mission cleared. Spend Pass Orbs at the Entree on Pass Powers.",   # (12-13)
     # (Hisui, hisui-2 12-02: Legends: Arceus's story items, in our words)
     "AZELF_FANG": "A fang Azelf left behind at Lake Valor's cavern. Proof you passed its trial.",
     "MESPRIT_PLUME": "A plume Mesprit left behind at Lake Verity's cavern. Proof you passed its trial.",
@@ -863,10 +941,14 @@ STORY_TEXT = {
     "METEORITE": "A strange rock that fell from space.",
     "NATIONAL_DEX": "The National Pokedex: it now lists Pokemon from every region.",
     "BICYCLE": "A folding bike: get around faster.",
+    "MACH_BIKE": "Rydel's fast bike: it climbs muddy slopes and races over cracked floors.",
+    "ACRO_BIKE": "Rydel's trick bike: wheelies and bunny hops across stones and along narrow rails.",
     "BIKE_VOUCHER": "Trade it in at the bike shop for a free Bicycle.",
     "COIN_CASE": "A case for Game Corner coins.",
     "CONTEST_PASS": "Lets you enter Pokemon Contests.",
     "DEVON_SCOPE": "A scope that shows Pokemon you can't see.",
+    "METEORITE_SHARD": "A glowing shard of an old meteorite. Rayquaza is drawn to its power.",
+    "PAIR_OF_TICKETS": "Two tickets to watch the meteor shower at the Mossdeep Space Center.",
     "SILPH_SCOPE": "A scope that shows ghosts for what they really are.",
     "DIPLOMA": "Proof that you completed the Pokedex.",
     "DIVE_GEAR": "Gear for diving under deep water.",
@@ -891,6 +973,7 @@ STORY_TEXT = {
     "SPRINKLOTAD": "A watering can shaped like a Lotad. Water the Berry plants on Route 7's Berry fields with it.",
     "SQUIRT_BOTTLE": "A watering can that wakes a strange tree.",
     "POKE_NAV": "Hoenn's handy gadget: a map and a phone in one.",
+    "SOOT_SACK": "A sack that gathers volcanic ash as you walk through ash-covered grass.",
     "TOWN_MAP": "A map of the region. Use it to see where you are.",
     "JOHTO_MAP": "A map of Johto. Use it to see where you are.",
     "CERULEAN_CAVE_MAP": "A map of the cave near Cerulean City.",
@@ -902,6 +985,7 @@ STORY_TEXT = {
     "WAILMER_DOLL": "A big, cuddly Wailmer doll.",
     "GLASS_ORNAMENT": "A pretty glass ornament.",
     "GS_BALL": "A mysterious Poke Ball. Kurt in Azalea Town wants to see it.",
+    "CLEAR_BELL": "A bell that rings with a clear tone. Suicune comes to its sound in the Bell Tower.",
     "RED_SCALE": "A red scale from the Lake of Rage's Gyarados.",
     "SECRET_POTION": "A medicine that cures a sick Pokemon. The lighthouse's Ampharos needs it.",
     "TEA": "A cup of tea for the thirsty guards.",
@@ -911,11 +995,21 @@ STORY_TEXT = {
     "SHOWBOAT_PASS": "A pass for the Pokemon Showboat, docked at Kinnow. Board as often as you like.",   # (Orange 5.7, 11-17)
     "SCUBA_GEAR": "Diving gear from Nurse Joy. Where the sea is deep, you can go underwater.",   # (Orange 5.7: Route 58, 11-17)
     "WHIRLPULLER": "A gadget that pulls a whirlpool apart, so you can cross it. A gift on Trovita Island.",   # (Orange 5.7, 11-17)
+    # (Orange 5.7's story items, Jordan 12-13: in the Bag as key items; the story still runs on their flags - src/world/orange_items.py)
+    "SALVEYO_WEED": "A rare herb a Poliwag brought up from Salveyo Island's river. Brewed as tea, it cures a fever.",
+    "FIRE_SPHERE": "The Treasure of Fire Island. It belongs on the shrine's altar on Shamouti Island.",
+    "LIGHTNING_SPHERE": "The Treasure of Lightning Island. It belongs on the shrine's altar on Shamouti Island.",
+    "ICE_SPHERE": "The Treasure of Ice Island. It belongs on the shrine's altar on Shamouti Island.",
+    "MYSTICTICKET": "A ticket from Tracey for the ferry from Hamlin Island to a newly found island.",
+    "WINNERS_TROPHY": "The Orange League's Winner's Trophy, for beating Drake at the Pummelo Stadium.",
     "SECRET_KEY": "A key for the locked Gym door.",
     "STORAGE_KEY": "A key to the ship's storage room.",
     "SUITE_KEY": "The key to a lakeside suite at Valor Lakefront. Its owner must be looking for it.",   # (Sinnoh S4, 11-24)
     "OLD_CHARM": "A charm from Cynthia's grandmother, carved from a Pokemon's fang. It must be taken to the Elder in Celestic Town.",   # (Sinnoh, 11-24)
     "WORKS_KEY": "A key that opens the Valley Windworks. Team Galactic's grunts were carrying it.",   # (Sinnoh, 11-24)
+    "POKEWALKER": "Send a Pokemon on a Stroll: your steps earn watts for its Poke Radar and Dowsing, and it comes home stronger.",   # (HGSS; 12-14)
+    "SEAL_CASE": "A case for Seals. Stick them on a Pokemon's Ball Capsule, and they burst out as it's sent into battle.",   # (HGSS, Moomoo Farm's twin; 12-14)
+    "BERRY_POTS": "Four little pots for growing Berries wherever you go. Water them with the Squirt Bottle.",   # (HGSS, Floria; 12-13)
     "SPRAYDUCK": "A watering can shaped like a Psyduck. It waters the soil where Berries are planted.",   # (Sinnoh, Platinum's Floaroma flower shop; 11-24)
     "RM_1_KEY": "A key to cabin 1.", "RM_2_KEY": "A key to cabin 2.", "RM_4_KEY": "A key to cabin 4.", "RM_6_KEY": "A key to cabin 6.",
     "MACHINE_PART": "A part stolen from the Power Plant.",
@@ -949,6 +1043,7 @@ STORY_TEXT = {
     "SUBWAY_KEY": "The key that starts The Under's old subway train.",
     "MAINGATE_KEY": "The key to the Shadow Pokemon Lab's main gate.",
     "LAB_CARD_KEY": "A card key that works the Shadow Pokemon Lab's lift.",
+    "MYTHICAL_PECHA_BERRY": "A peach-pink berry that glows faintly, sent from Kitakami. It smells like Peachy's mochi.",   # (Scarlet's epilogue, Mochi Mayhem: Paldea D5-A)
     "DOWN_ST_KEY": "The key to the Shadow Pokemon Lab's lift down to its lowest floor.",
     "DATA_ROM": "Ein's Data ROM. Someone like Nett could read what's on it.",
     "MACHINE_PART": "The last part Professor Krane's Purify Chamber needs. From Gateon's Parts Shop.",
@@ -964,6 +1059,9 @@ STORY_TEXT = {
     "SYSTEM_LEVER": "A heavy lever marked 'SYSTEM'. It fits the power panel in the Cipher Key Lair's Control Room.",
     "D_DISK": "A disk Gonzap kept hidden. Slot it into the floating platform in The Under and it goes down - deep down.",
     "POKE_SNACK": "A crunchy treat wild Pokemon love. Leave some on a Poke Spot's tray and see who comes to eat.",
+    "SMALL_TABLET": "A small stone tablet with old writing on it, found by Beluh. With it, Agate's Relic Stone can open a Shadow Pokemon's heart.",
+    "BONSLY_CARD": "The Bonsly Card from the girl at ONBS. Show it at Realgam Tower's Battle Bingo to play the Special card.",
+    "CRY_ANALYZER": "Dr. Kaminko's Cry Analyzer: pointed at a Pokemon stuck in a translator, it asks a quiz about it. Answer right to free it.",
     "VOICE_CASE": "Dr. Kaminko's Voice Case: a recorded cry that frees a Pokemon stuck in one of his Pokemon Translators.",
     "BATTLE_CD_01": "A Battle CD: a puzzle battle with a lent team. Play it on the Pokemon HQ Lab's Battle CD player.",
     "BATTLE_CD_02": "A Battle CD: a puzzle battle with a lent team. Play it on the Pokemon HQ Lab's Battle CD player.",
@@ -1042,6 +1140,9 @@ def describe_extra(game, item):
     from src.pokemon import poffin, contest
     if item in contest.POKEBLOCKS:
         return f"A Pokeblock: feed it to a Pokemon to raise its {str(contest.POKEBLOCKS[item]).title()} condition for Contests."
+    if item in contest.ALL_POKEBLOCKS:   # (ORAS's "+" and Rainbow blocks - Hoenn G9 part 4)
+        which = "all five conditions" if contest.ALL_POKEBLOCKS[item] == "ALL" else f"its {contest.ALL_POKEBLOCKS[item].title()} condition"
+        return f"A {'fine ' if item.endswith('_PLUS') else ''}Pokeblock: feed it to a Pokemon to raise {which} for Contests."
     if item in poffin.BERRIES:
         return f"A Berry ({poffin.berry_label(item)}). Plant it, or make it into Pokeblocks and Poffins."
     return ""
@@ -1052,9 +1153,19 @@ def _mega_forms(game):
     if cache is None:
         import json, os
         try:
-            with open(os.path.join(game.assets.assets_dir, "mega_forms.json"), encoding="utf-8") as f:
+            with open(os.path.join(game.assets.assets_dir, "data", "mega_forms.json"), encoding="utf-8") as f:
                 cache = json.load(f)
         except OSError:
             cache = {}
         game._mega_forms_cache = cache
     return cache
+
+# (Sinnoh G11, 12-14: Ramanas Park's shards and slates, Brilliant Diamond / Shining Pearl's; src/world/ramanas.py)
+STORY_TEXT.update({
+    "MYSTERIOUS_SHARD_S": "A small, strange shard. The clerk at Ramanas Park trades a slate for three of them.",
+    "MYSTERIOUS_SHARD_L": "A large, strange shard. The clerk at Ramanas Park trades a slate for one.",
+    **{b: "A rare Berry, seldom seen in Sinnoh." for b in ("CUSTAP_BERRY", "ENIGMA_BERRY", "MICLE_BERRY", "JABOCA_BERRY", "ROWAP_BERRY")
+       if b not in BERRY_TEXT},
+    **{f"{k}_SLATE": f"An old stone slate. Set on the pedestal in Ramanas Park's {k.title()} Room, it calls a legendary Pokemon."
+       for k in ("DISCOVERY", "KANTO", "JOHTO", "SOUL", "RAINBOW", "SQUALL", "OCEANIC", "TECTONIC", "STRATOSPHERIC", "GENOME", "DISTORTION")},
+})

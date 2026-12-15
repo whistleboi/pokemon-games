@@ -148,7 +148,7 @@ st = g.current_state
 check(st.run.floor is outside and tuple(st.run.player) in ((52, 21), (52, 22)), f"out: back on the Ranch below the gap ({tuple(st.run.player)})")   # (the walker sets you beside the landing spot, as at every route room)
 
 print("6) the Quest Book's Feat")
-ft = json.load(open("assets/quest_feats.json", encoding="utf-8"))["UNOVA"]
+ft = json.load(open("assets/data/quest_feats.json", encoding="utf-8"))["UNOVA"]
 check(any(f["id"] == "grottoes" for f in ft), "a Grotto Explorer Feat")
 before = feats.value(story, next(f for f in ft if f["id"] == "grottoes"), "UNOVA")
 flags["grottoes"]["0"] = {"kind": "item", "id": "POTION"}

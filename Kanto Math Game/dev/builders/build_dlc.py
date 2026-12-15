@@ -9,7 +9,7 @@ sys.path.insert(0, sys.argv[1])
 from sublib import Sub, event, trainer, battle, boss  # noqa: E402
 from textjson import TextJSON  # noqa: E402
 
-G = TextJSON("assets/galar_area_data.json")
+G = TextJSON("assets/data/galar_area_data.json")
 gsp = G.data()["STORY_PROGRESSION"]
 
 # ---- Isle of Armor: no Zarude (a movie Pokemon) and no wild Kubfu. Mustard's dojo gives Kubfu;
@@ -76,8 +76,14 @@ if not gsp["GLIMWOOD_TANGLE"].get("area_boss"):
 # (Enamorus: the walked Hisui's Forces of Nature now - hisui-2's batch 7; the menu-era SPACE_TIME_DISTORTION is gone, 12-02)
 G.save()
 
+# (12-10, Paldea's final pass) Paldea is walked: its menu-era areas (MESAGOZA, AREA_ZERO_UNDERDEPTHS, the BB League
+# menu...) are gone from paldea_area_data, and the walked story lives in town_maps/paldea.py. Stop before writing
+# them back; Galar's part above still runs.
+print("build_dlc: Galar done; Paldea's menu-era part is retired (walked maps, 12-10)")
+sys.exit(0)
+
 # ---- Paldea: the Teal Mask's Carmine and Kieran; Ogerpon after the Loyal Three.
-P = TextJSON("assets/paldea_area_data.json")
+P = TextJSON("assets/data/paldea_area_data.json")
 psp = P.data()["STORY_PROGRESSION"]
 LOYAL = ["KITAKAMI_REVELERS_ROAD_boss_defeated", "KITAKAMI_PARADISE_BARRENS_boss_defeated",
          "KITAKAMI_TIMELESS_WOODS_boss_defeated"]
@@ -170,7 +176,7 @@ S.wild("TERARIUM", "The Terarium", 70, "grass",
 S.mission("dlc_id", "SIDE", "The Indigo Disk",
           "Go on exchange to Blueberry Academy, beat the BB League, and join Briar's expedition for Terapagos.",
           {"flag": "KITAKAMI_boss_defeated", "flag_not": "briar_expedition"}, "Terapagos")
-S.save("assets/dlc_area_data.json")
+S.save("assets/data/dlc_area_data.json")
 
 g = open("src/core/game.py", encoding="utf-8").read()
 if "dlc_area_data.json" not in g:

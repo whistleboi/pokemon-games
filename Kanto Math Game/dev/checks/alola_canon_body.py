@@ -1,7 +1,7 @@
 # Alola's content against Ultra Moon's file (12-01, Region Checklist "Canon content checker (items, trainers, teams)"):
 #   1. trainers - every pool smpools.py takes from Ultra Moon (kanto_handoff/alola_rom_tools/smpools.py POOLS, its trainer
 #      ids by area and batch; the last batch to set an area wins): each is rebuilt from the file's own trainer record
-#      (content/um.json) and must match the area's pool in assets/alola_area_data.json - name, team, levels
+#      (content/um.json) and must match the area's pool in assets/data/alola_area_data.json - name, team, levels
 #   2. items - every walked place's item balls and hidden items, zone by zone, against the file's EI records in
 #      dev/builders/town_maps/alola_geo.json: each is on the map (a ball, or a hidden item at its tile), or its tile is off
 #      the walk grid (a ledge, a cliff top, rocks - counted, listed in CANON's note), never quietly lost
@@ -33,8 +33,8 @@ T = os.path.join(_handoff(), "alola_rom_tools")
 _spec = _u.spec_from_file_location("smpools_canon", os.path.join(T, "smpools.py"))
 sp = _u.module_from_spec(_spec); _spec.loader.exec_module(sp)
 UM = json.load(open(os.path.join(T, "content", "um.json"), encoding="utf-8"))["trainers"]
-AD = json.load(open("assets/alola_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
-TM = json.load(open("assets/town_maps.json", encoding="utf-8"))
+AD = json.load(open("assets/data/alola_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]
+TM = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 GEO = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))
 
 print("1) trainers: Ultra Moon's own records against the area pools")

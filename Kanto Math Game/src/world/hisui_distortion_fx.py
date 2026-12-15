@@ -1,6 +1,6 @@
 """Hisui's space-time distortion, drawn from Legends: Arceus's own effect art (12-09, Jordan: "we should use it"; first
 drawn 12-03 from his reference shots). The game's warp_area particle packs' textures are baked to
-assets/hisui_fx/warp_<part>.png by dev/builders/hisui_warp_fx.py (which says which emitter each part is):
+assets/graphics/hisui_fx/warp_<part>.png by dev/builders/hisui_warp_fx.py (which says which emitter each part is):
 
   outside - the dome: its surface two flowing noises (shell_a x shell_b) faded clear toward the crown (fade), its sheen
             two more (sheen_a, sheen_b) read through the game's rainbow ramp, all slowly drifting; the line round its
@@ -70,7 +70,7 @@ def _tex(ds, part):
     """A baked part as numpy: greys (h, w) 0..1, colours (h, w, 3) 0..255. None if it isn't there."""
     if part not in _TEX:
         try:
-            img = pygame.image.load(os.path.join(ds.game.assets.assets_dir, "hisui_fx", "warp_%s.png" % part))
+            img = pygame.image.load(os.path.join(ds.game.assets.assets_dir, "graphics", "hisui_fx", "warp_%s.png" % part))
             a = pygame.surfarray.array3d(img.convert_alpha() if pygame.display.get_surface() else img).swapaxes(0, 1).astype(np.float32)
             a = a if part.startswith(("ramp", "inside")) else a[..., 0] / 255.0
             if part.startswith(("shell", "sheen")) and a.shape[0] % 32 == 0 and a.shape[1] % 32 == 0:   # (on the dome's few

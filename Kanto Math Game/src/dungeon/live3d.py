@@ -3,7 +3,7 @@ moving camera on the graphics card, as the DS does: the view tilts and swings as
 the streets' camera strips). PC only: it needs moderngl (an OpenGL 3.3 card); without it, or headless, the baked
 picture stays (available() says which).
 
-Scenes: assets/b2_3d/<zone>.npz (kanto_handoff/unova_map_tools/export3d.py): per texture its picture, its triangles'
+Scenes: assets/3d/unova/<zone>.npz (kanto_handoff/unova_map_tools/export3d.py): per texture its picture, its triangles'
 corners (x, y up, z, in tiles from the zone's top-left, the walk grid's units) and its kind (0 ground, 1 building,
 2 shadow sheet, 4 backdrop past a side street's edges: seen from inside only, never walked on, 5 scenery: the
 world-map blocks round an outdoor place, drawn but never walked on). People are drawn into the same scene as upright sprites (billboards), so buildings hide them.
@@ -25,6 +25,27 @@ except ImportError:
 
 _CTX = {}
 _SCENES = {}
+_GROUPS = {}   # (G6 12-11: area key -> the scene keys used there, most recently used area last: _keep)
+KEEP_AREAS = 3   # (the scenes of this many areas stay loaded - the one you're in, rooms and all, and the two before it)
+
+
+def _keep(game, key):
+    """Note scene `key` as used in the current area, then let go of every scene only used by areas past the last
+    KEEP_AREAS (G6 12-11: _SCENES kept every scene for the whole session, 0.25-1 GB each of Paldea's big maps: 5 GB after
+    eight). A room's scene shares its map's area key, so going in and out of a door keeps both."""
+    st = getattr(game, "story_manager", None)
+    area = getattr(st, "current_area_key", None) if st is not None else None
+    keys = _GROUPS.pop(area, None) or set()
+    keys.add(key)
+    _GROUPS[area] = keys   # (now the newest)
+    while len(_GROUPS) > KEEP_AREAS:
+        old = next(iter(_GROUPS))
+        gone = _GROUPS.pop(old)
+        still = set().union(*_GROUPS.values())
+        for k in gone - still:
+            sc = _SCENES.pop(k, None)
+            if sc is not None:
+                sc.release()
 KEY = (230, 57, 255)   # (an atlas's unused space)
 LIGHT_ALPHA = 0.42     # (a light sheet: the lamps' glow, the clouds)
 PLAY_CAM = (58.0, 28.0, 30.0)   # (12-01: Hisui's camera B, facing north from high up - replaced 12-06, see THIRD)
@@ -42,6 +63,16 @@ FEET_LEAD = 0.5        # (a figure's feet drawn this many tiles nearer than they
 GLASS = (118, 146, 176, 190)   # (a tower's window pane: Black 2 leaves it open, an inner model behind; 11-21)
 ALLOW_HOLES = False    # (the checks: draw a scene with holes anyway, to try its camera)
 
+
+SEE_THROUGH = set()   # (sprite pictures (cached ones) drawn see-through, after the solid ones: Hulbury Gym's water, Galar 12-09)
+
+
+def see_through(surf):
+    """Mark a sprite picture as see-through (its own alpha blended, not cut at half); returns it."""
+    if surf is not None:
+        SEE_THROUGH.add(surf)
+    return surf
+
 def _uset(prog, name, value):
     """A shader uniform, if the compiled program kept it."""
     try:
@@ -55,6 +86,21 @@ SKY_LOW = -15.0   # (degrees: the sky picture's bottom row - alola_rom_tools/sms
 _SKY_IDX = {}
 
 
+def _skip_index(path):
+    """A folder's _skip.json, {scene file stem: {"part": [its triangles, [first, last], ...], "hide": [part or [part, row], ...]}}: triangles a
+    scene holds that its game never shows, left out, and parts not drawn, or not from a row south (Paldea's tunnel-mouth fades, 12-13;
+    kanto_handoff/paldea_rom_tools/fade_sheets.py). None there: nothing skipped."""
+    key = ("skip", path)
+    if key not in _SKY_IDX:
+        import json
+        try:
+            with open(path, encoding="utf-8") as f:
+                _SKY_IDX[key] = json.load(f)
+        except (OSError, ValueError):
+            _SKY_IDX[key] = {}
+    return _SKY_IDX[key]
+
+
 def _sky_index(path):
     """A scene folder's _sky.json (scene file stem -> sky picture), read once."""
     if path not in _SKY_IDX:
@@ -66,15 +112,20 @@ def _sky_index(path):
 VERT = """
 #version 330
 uniform mat4 mvp;
+uniform vec2 uvflow;   // (12-11, Paldea: a part's picture sliding along - Cascarrafa's falls; 0 for every other part)
+uniform vec3 uvr0 = vec3(1.0, 0.0, 0.0);   // (12-14, Johto: a picture slid, turned or stretched by its own frame of the game's
+uniform vec3 uvr1 = vec3(0.0, 1.0, 0.0);   //  animation - waterfalls, whirlpools, flags; the plain picture for every other part)
+uniform mat3 jr = mat3(1.0);   // (12-14, Johto: a part its joints move - windmills, the yacht, the S.S. Aqua's engine - turned
+uniform vec3 jt = vec3(0.0);   //  and moved by its own frame of the game's animation; still for every other part)
 in vec3 pos;
 in vec2 uv;
-in vec3 dark;   // (a corner's own shading, as darkening: 0 where a scene has none - Kalos's xy_3d has it, 11-29)
+in vec3 dark;   // (a corner's own shading, as darkening: 0 where a scene has none - Kalos's 3d/kalos has it, 11-29)
 out vec2 v_uv;
 out vec3 v_dark;
 out float v_y;
 out vec2 v_wp;   // (where on the ground, tiles: a terrain part's layers repeat by it)
 out float v_dist;   // (how far from the camera, tiles: the fog, 12-06)
-void main() { gl_Position = mvp * vec4(pos, 1.0); v_uv = uv; v_y = pos.y; v_dark = dark; v_wp = pos.xz; v_dist = gl_Position.w; }
+void main() { vec3 p = jr * pos + jt; gl_Position = mvp * vec4(p, 1.0); v_uv = vec2(dot(uvr0, vec3(uv, 1.0)), dot(uvr1, vec3(uv, 1.0))) + uvflow; v_y = p.y; v_dark = dark; v_wp = p.xz; v_dist = gl_Position.w; }
 """
 FRAG = """
 #version 330
@@ -209,9 +260,20 @@ def _context():
     return _CTX["ctx"]
 
 
+# Where each game's scenes are (12-09, Jordan: one assets/3d/ folder, a folder per region): the scene "kind" (the
+# picture prefix, "b2_ground/...") -> assets/3d/<region>/. Unova two years ago (Pokemon White) is unova_past.
+REGION_3D = {"b2": "unova", "w1": "unova_past", "ss": "johto", "pt": "sinnoh", "xy": "kalos", "sm": "alola",
+             "la": "hisui", "sw": "galar", "sv": "paldea", "or": "hoenn"}
+
+
+def scene_dir(root, kind):
+    """The folder of one game's 3D scenes: <assets>/3d/<region> (REGION_3D)."""
+    return os.path.join(root or "assets", "3d", REGION_3D[kind])
+
+
 def has_scene(game, zone, kind="b2"):
-    """kind: "b2" Black 2's scenes (assets/b2_3d), "w1" Pokemon White's - Unova two years ago, the Memory Link (assets/w1_3d, 11-25)."""
-    return os.path.exists(os.path.join(game.assets.assets_dir or "assets", kind + "_3d", "%d.npz" % int(zone)))
+    """kind: "b2" Black 2's scenes (assets/3d/unova), "w1" Pokemon White's - Unova two years ago, the Memory Link (assets/3d/unova_past, 11-25)."""
+    return os.path.exists(os.path.join(scene_dir(game.assets.assets_dir, kind), "%d.npz" % int(zone)))
 
 
 def _water(rgba, verts):
@@ -245,12 +307,12 @@ class Scene:
             ox, oz = ox + float(data["at_fix"][0]), oz + float(data["at_fix"][1])   # Olivine Lighthouse 2F and 5F, 11-22)
         self.origin = (ox, oz)
         self.bdhc = data["bdhc"] if "bdhc" in data.files else None   # (SoulSilver's own floor heights per zone tile: surfaces())
-        self.gap = self.bdhc is not None and os.path.basename(os.path.dirname(os.path.abspath(path))) in ("ss_3d", "pt_3d")   # (the dark
+        self.gap = self.bdhc is not None and os.path.basename(os.path.dirname(os.path.abspath(path))) in ("johto", "sinnoh")   # (the dark
         #  behind the DS's world-map blocks, not sky blue - SoulSilver's and Platinum's only: X, Moon, Legends and Galar carry
         #  heights too, but their outdoors shows the sky; 12-06, Galar's dark horizon)
         _sp = os.path.join(os.path.dirname(os.path.abspath(path)), "_sky.png")
         _sj = os.path.join(os.path.dirname(os.path.abspath(path)), "_sky.json")   # (a folder whose scenes have different skies:
-        if os.path.exists(_sj):   # {scene file stem: picture} - Hisui's la_3d, a sky per Legends: Arceus area, 12-07)
+        if os.path.exists(_sj):   # {scene file stem: picture} - Hisui's 3d/hisui, a sky per Legends: Arceus area, 12-07)
             _pick = _sky_index(_sj).get(os.path.splitext(os.path.basename(path))[0])
             _sp = os.path.join(os.path.dirname(_sj), _pick) if _pick else _sp
         self.sky_pic = _sp if os.path.exists(_sp) else None
@@ -261,13 +323,24 @@ class Scene:
         #  None: as before. render(backdrop=False) and fog keep the plain clear)
         _cs = os.path.join(os.path.dirname(os.path.abspath(path)), "_cloud_shadow.png")
         self.shade_pic = _cs if os.path.exists(_cs) else None   # (12-07, Jordan: the cloud shadows the game drifts over the ground
-        #  outdoors - Kalos's xy_3d: X's own "cloud" picture, kalos_map_tools/xsky.py; CLOUD_SHADOW says how)   # (12-07, Jordan: the game's own sky and clouds behind an outdoor
-        #  scene - a panorama baked from the game's sky dome, wrapped round the camera: Alola's sm_3d (alola_rom_tools/smsky.py))
+        #  outdoors - Kalos's 3d/kalos: X's own "cloud" picture, kalos_map_tools/xsky.py; CLOUD_SHADOW says how)   # (12-07, Jordan: the game's own sky and clouds behind an outdoor
+        #  scene - a panorama baked from the game's sky dome, wrapped round the camera: Alola's 3d/alola (alola_rom_tools/smsky.py))
         self.parts = []
+        _skips = _skip_index(os.path.join(os.path.dirname(os.path.abspath(path)), "_skip.json")).get(os.path.splitext(os.path.basename(path))[0]) or {}
         solid, cam_solid = [], []
         lo, hi = np.full(3, 1e9, np.float32), np.full(3, -1e9, np.float32)
         for i in sorted({k[1:] for k in data.files if k[:1] in ("v", "q") and k[1:].isdigit()}):
             verts, corner, rgba0 = _part(data, i)
+            _cut = _skips.get(i)
+            if _cut and _cut[0] * 3 == len(verts):   # (a count that doesn't fit: the scene was exported again since)
+                _keep_ = np.ones(_cut[0], bool)
+                for _a, _b in _cut[1:]:
+                    _keep_[_a:_b + 1] = False
+                if not _keep_.any():
+                    continue
+                _keep_ = np.repeat(_keep_, 3)
+                corner = corner[_keep_] if corner is not None and len(corner) == len(verts) else corner
+                verts = verts[_keep_]
             terr = self._terrain_part(data, i, ox, oz) if "tsa" + i in data.files else None
             if ox or oz:
                 verts[:, 0] -= ox
@@ -286,17 +359,29 @@ class Scene:
                 self.__dict__.setdefault("_kind0", []).append(verts[:, :3].reshape(-1, 3, 3))
             elif kind == 1:   # (stairs, pier ramps: walked on where there's no ground of the block's own)
                 self.__dict__.setdefault("_kind1", []).append(verts[:, :3].reshape(-1, 3, 3))
+            _hide = next((h for h in _skips.get("hide") or () if i == (h[0] if isinstance(h, list) else h)), None)
+            if _hide is not None:
+                _keep_ = np.repeat(verts[:, 2].reshape(-1, 3).max(1) < (_hide[1] if isinstance(_hide, list) else -1e9), 3)
+                if not _keep_.any():
+                    continue
+                corner = corner[_keep_] if corner is not None and len(corner) == len(verts) else corner
+                verts = np.ascontiguousarray(verts[_keep_])
             tex = ctx.texture((rgba.shape[1], rgba.shape[0]), 4, np.ascontiguousarray(rgba).tobytes())
             tex.filter = (mgl.NEAREST, mgl.NEAREST)
             tex.repeat_x = tex.repeat_y = True
             vbo = ctx.buffer(verts.tobytes())
             bufs = [(vbo, "3f 2f", "pos", "uv")]
-            if corner is not None and len(corner) == len(verts):   # (a corner's colour: Kalos's xy_3d, X's vertex colours, 11-29)
+            if corner is not None and len(corner) == len(verts):   # (a corner's colour: Kalos's 3d/kalos, X's vertex colours, 11-29)
                 bufs.append((ctx.buffer((1.0 - np.clip(corner, 0, 1)).astype("f4").tobytes()), "3f", "dark"))
             vao = ctx.vertex_array(prog, bufs)
+            self.__dict__.setdefault("_gl", []).extend([vao, tex] + [b_[0] for b_ in bufs])   # (release(): the card's copies freed)
             if terr is not None:
                 self.__dict__.setdefault("_terr", {})[id(vao)] = terr
             self.parts.append((kind, tex, vao))
+            if "f" + i in data.files:   # (12-11: a part whose picture slides, pictures a second - a waterfall's sheet)
+                self.__dict__.setdefault("_flow", {})[id(vao)] = tuple(float(v) for v in data["f" + i])
+            if "ta" + i in data.files or "tp" + i in data.files or "tm" + i in data.files:   # (12-14, Johto: a prop moving by itself, frame by frame at the
+                self._anim_part(ctx, mgl, data, i, vao)          #  game's 30 a second - jexport3d / j_anims)
             if kind in (0, 1, 5) and (rgba[..., 3] == GLASS[3]).any():
                 self.__dict__.setdefault("_glass", []).append((tex, vao))
         self.parts.sort(key=lambda p: (p[0] == 2) + 2 * (p[0] == 3))   # (shadow sheets after the solid, light sheets last)
@@ -311,7 +396,7 @@ class Scene:
         self.raised = data["raise"] if "raise" in data.files else None   # (jexport3d.raise_grid)
         self.clip = [float(v) for v in data["clip"]] if "clip" in data.files else None   # (the game's own near and far cut, tiles)
         self.indoor = bool(int(data["indoor"])) if "indoor" in data.files else False   # (a room: black round it, 11-21)
-        self.third = THIRD_SS if self.gap and not self.indoor and os.path.basename(os.path.dirname(os.path.abspath(path))) == "ss_3d" else None
+        self.third = THIRD_SS if self.gap and not self.indoor and os.path.basename(os.path.dirname(os.path.abspath(path))) == "johto" else None
         #  (outdoors in Johto: the camera's (pitch, distance) instead of THIRD's, and it drops lower when something's behind
         #  you, as in Kalos and Alola - 12-07)
         self.glow_col = int(data["glow_col"]) if "glow_col" in data.files else 0   # (12-06: its glows tinted by their corners - Kalos)
@@ -693,6 +778,34 @@ class Scene:
             self._covers[key] = not self.holes(tiles)
         return self._covers[key]
 
+    def release(self):
+        """Free this scene's textures and buffers on the card (G6 12-11: let go of by _keep)."""
+        objs = list(self.__dict__.get("_gl") or [])
+        for t in (self.__dict__.get("_terr") or {}).values():
+            objs += [v for v in (t.values() if isinstance(t, dict) else [])]
+        objs += [v[1] for v in (self.__dict__.get("_sprites") or {}).values() if isinstance(v, tuple) and len(v) > 1]
+        for o in objs:
+            try:
+                if hasattr(o, "release"):
+                    o.release()
+            except Exception:
+                pass
+        self.parts = []
+        self.__dict__["_gl"] = []
+        self.__dict__["_terr"] = {}
+        self.__dict__["_sprites"] = {}
+
+    def __del__(self):
+        """A scene let go of without release() frees its card memory here (12-14, Checks: 0.6-1 GB a Paldea scene kept on the
+        card after a check dropped it). Twice is fine (release() empties its lists), and so is no context or the interpreter
+        shutting down (errors swallowed)."""
+        try:
+            d = self.__dict__
+            if d.get("_gl") or d.get("_terr") or d.get("_sprites"):
+                self.release()
+        except Exception:
+            pass
+
     def holes(self, tiles):
         """The tiles given with nothing of the scene under their middles. (12-06: every triangle's tiles tested at once -
         the tile-by-tile test over every triangle took seconds on Alola's big towns, enough for a frame to freeze past
@@ -873,6 +986,41 @@ class Scene:
         _uset(prog, "cshade_m", ((-wx * t / tiles) % 1.0, (-wz * t / tiles) % 1.0, float(tiles)))
         _uset(prog, "cshade_k", float(k))
 
+    def _anim_part(self, ctx, mgl, data, i, vao):
+        """A moving prop's frames, kept by its part: its slide each frame, and the pictures it swaps between."""
+        a = {"ta": np.asarray(data["ta" + i], "f4") if "ta" + i in data.files else None, "tex": None, "tp": None,
+             "tm": np.asarray(data["tm" + i], "f4") if "tm" + i in data.files else None}
+        if "tp" + i in data.files:
+            a["tp"] = np.asarray(data["tp" + i]).astype(int)
+            a["tex"] = []
+            for pic in data["tq" + i]:
+                t = ctx.texture((pic.shape[1], pic.shape[0]), 4, np.ascontiguousarray(pic).tobytes())
+                t.filter = (mgl.NEAREST, mgl.NEAREST)
+                t.repeat_x = t.repeat_y = True
+                a["tex"].append(t)
+                self.__dict__.setdefault("_gl", []).append(t)
+        self.__dict__.setdefault("_anim", {})[id(vao)] = a
+
+    @staticmethod
+    def _anim_use(prog, a, f):
+        """Set a moving prop's frame f (a None: back to the plain picture's way)."""
+        if a is None:
+            _uset(prog, "uvr0", (1.0, 0.0, 0.0))
+            _uset(prog, "uvr1", (0.0, 1.0, 0.0))
+            _uset(prog, "jr", (1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0))
+            _uset(prog, "jt", (0.0, 0.0, 0.0))
+            return
+        if a.get("tm") is not None:   # (its joints' frame: rows-times-matrix, so written as is it is the matrix turned over)
+            m = a["tm"][f % len(a["tm"])]
+            _uset(prog, "jr", tuple(float(v) for v in m[:9]))
+            _uset(prog, "jt", (float(m[9]), float(m[10]), float(m[11])))
+        if a["ta"] is not None:
+            r = a["ta"][f % len(a["ta"])]
+            _uset(prog, "uvr0", (float(r[0]), float(r[1]), float(r[2])))
+            _uset(prog, "uvr1", (float(r[3]), float(r[4]), float(r[5])))
+        if a["tex"]:
+            a["tex"][int(a["tp"][f % len(a["tp"])])].use(0)
+
     def _sprite(self, surf):
         """A pygame Surface as a texture (cached by the surface itself: the same frame, the same texture)."""
         key = id(surf)
@@ -906,17 +1054,21 @@ class Scene:
             sky = (0, 0, 0)
         elif cam.get("sky"):   # (12-06: the camera behind you sees the horizon - the sky past the scene, every region)
             sky = (150, 190, 235)
-        fog = cam.get("fog")
+        night = cam.get("night")   # (12-10, src/world/night_tint.py: a story night - everything but lamps and lit windows
+        fog = cam.get("fog")       #  multiplied by its blue, the sky and any fog too)
+        if night and fog:
+            fog = (tuple(c * k for c, k in zip(fog[0], night)),) + tuple(fog[1:])
         if fog:   # (a map's fog: everything past its far fades into it, the sky too)
             sky = tuple(int(c) for c in fog[0])
         elif self.gap and not (self.indoor or cam.get("indoor")):   # (SoulSilver's places, 11-22: where two world-map blocks meet at different heights
             sky = GAP                 # the game has no cliff face between them; a dark gap reads as shadow, sky-blue as a hole)
-        fbo.clear(sky[0] / 255, sky[1] / 255, sky[2] / 255, 1.0, depth=1.0)
+        nk = tuple(float(k) for k in night) if night and not fog else (1.0, 1.0, 1.0)   # (fog already took the night)
+        fbo.clear(sky[0] * nk[0] / 255, sky[1] * nk[1] / 255, sky[2] * nk[2] / 255, 1.0, depth=1.0)
         if self.clip and self.cam is not None and "clip" not in cam:   # (the game's own near and far cut, kept in step with a
             k = float(np.linalg.norm(np.array(cam["eye"], "f8") - np.array(cam["target"], "f8"))) / max(1e-6, float(self.cam[1]))   # zoom)
             cam = dict(cam, clip=(max(0.3, self.clip[0] * k), max(self.clip[1] * k, self.clip[1])))
         mvp = _mvp(size, cam)
-        prog["tint"].value = (1.0, 1.0, 1.0)
+        prog["tint"].value = tuple(float(k) for k in night) if night else (1.0, 1.0, 1.0)
         prog["alpha"].value = 1.0
         prog["glass"].value = 0
         prog["glowcol"].value = 0
@@ -942,6 +1094,9 @@ class Scene:
             _uset(prog, "cut_cn", (float(cut["c"][0]), float(cut["c"][1]), float(cut["n"][0]), float(cut["n"][1])))
             _uset(prog, "cut_rl", (float(cut["r"]), float(cut["lo"])))
         light = []
+        self._anim_use(prog, None, 0)   # (every part's picture as it is, unless a moving prop's frame says otherwise)
+        _an = self.__dict__.get("_anim")
+        _af = int((float(cam["t"]) if "t" in cam else pygame.time.get_ticks() / 1000.0) * 30) if _an else 0
         for kind, tex, vao in self.parts:
             if kind == 3:
                 light.append((tex, vao))
@@ -949,6 +1104,8 @@ class Scene:
             if kind == 2:
                 ctx.depth_mask = False
             tex.use(0)
+            if _an and id(vao) in _an:
+                self._anim_use(prog, _an[id(vao)], _af)
             prog["kind"].value = 1 if kind in (4, 5) else kind   # (backdrop and scenery: drawn as a building's pieces)
             if kind == 4:   # (the backdrop past a street's edges: one-sided, seen only from inside, 11-21)
                 ctx.enable(_CTX["mgl"].CULL_FACE)
@@ -960,12 +1117,16 @@ class Scene:
                 prog["reps"].write(terr["reps"])
                 prog["wofs"].value = terr["wofs"]
             vao.render()
+            if _an and id(vao) in _an:
+                self._anim_use(prog, None, 0)
             if terr is not None:
                 prog["terrain"].value = 0
             if kind == 4:
                 ctx.disable(_CTX["mgl"].CULL_FACE)
             ctx.depth_mask = True
         _uset(prog, "cut_on", 0)   # (the cut is the scene's own: not props, sprites or glows)
+        prop_light = []   # (a prop's own glow parts, with where it stands: drawn with the scene's glows when the scene says
+        _pglow = bool(getattr(self, "prop_glows", False))   #  prop_glows - Hoenn's Delta ride, ORAS's aura and fire, 12-14)
         for item in getattr(self, "props", ()) or ():   # (models stood at run time: Join Avenue's storefronts on their lots,
             prop, (px_, py_, pz_), flip = item[:3]      #  11-21; a 4th (yaw, tilt, scale) in degrees turns, tips and sizes
             T = np.eye(4, dtype="f4")                   #  one - Hyperspace's out-of-place pieces, 12-01)
@@ -981,6 +1142,8 @@ class Scene:
                 ctx.front_face = "cw"
             for kind, tex, vao in prop.parts:
                 if kind in (2, 3):
+                    if kind == 3 and _pglow:
+                        prop_light.append((tex, vao, (mvp @ T).T.astype("f4").tobytes(), getattr(prop, "glow_col", 0)))
                     continue
                 tex.use(0)
                 prog["kind"].value = 1
@@ -989,15 +1152,19 @@ class Scene:
             prog["mvp"].write(mvp.T.astype("f4").tobytes())
         if shadows:
             self._draw_shadows(ctx, prog, shadows)
+        see = [t for t in sprites if t[0] is not None and t[0] in SEE_THROUGH]   # (see-through pictures: drawn last)
         if sprites:
-            self._draw_sprites(ctx, prog, cam, sprites)
+            self._draw_sprites(ctx, prog, cam, [t for t in sprites if not (t[0] is not None and t[0] in SEE_THROUGH)])
         if getattr(self, "_glass", None):   # (window panes after the solid and the people: they tint what's behind)
             ctx.depth_mask = False
             prog["glass"].value = 1
+            prog["tint"].value = (1.0, 1.0, 1.0)   # (at night the panes stay lit)
             for tex, vao in self._glass:
                 tex.use(0)
                 vao.render()
             prog["glass"].value = 0
+            if night:
+                prog["tint"].value = tuple(float(k) for k in night)
             ctx.depth_mask = True
         mine = [s for s in sprites if you is not None and s[0] is you]
         if mine:   # (you, behind something: only where hidden, drawn faint over it)
@@ -1008,13 +1175,36 @@ class Scene:
             ctx.depth_func = "<"
             prog["alpha"].value = 1.0
             ctx.depth_mask = True
-        if light:   # (after people too: a lamp's glow over whoever stands by it)
+        if see:   # (12-09, Galar: water pouring from Hulbury Gym's pipes - its picture's own see-through level, blended over
+            ctx.depth_mask = False   #  everything solid and everyone, as the window panes are; mark one with see_through(surface))
+            prog["alpha"].value = 1.0
+            self._draw_sprites(ctx, prog, cam, see, kind=3)
+            ctx.depth_mask = True
+        if light or prop_light:   # (after people too: a lamp's glow over whoever stands by it)
             ctx.depth_mask = False
             prog["kind"].value, prog["alpha"].value = 3, LIGHT_ALPHA
+            prog["tint"].value = (1.0, 1.0, 1.0)   # (a lamp's glow is never darkened by the night)
             prog["glowcol"].value = self.glow_col
+            _fl = self.__dict__.get("_flow") or {}
+            _t = float(cam["t"]) if "t" in cam else pygame.time.get_ticks() / 1000.0
             for tex, vao in light:
                 tex.use(0)
+                if _an and id(vao) in _an:
+                    self._anim_use(prog, _an[id(vao)], _af)
+                if id(vao) in _fl:
+                    _uset(prog, "uvflow", ((_fl[id(vao)][0] * _t) % 1.0, (_fl[id(vao)][1] * _t) % 1.0))
                 vao.render()
+                if id(vao) in _fl:
+                    _uset(prog, "uvflow", (0.0, 0.0))
+                if _an and id(vao) in _an:
+                    self._anim_use(prog, None, 0)
+            for tex, vao, m_, gc_ in prop_light:
+                prog["mvp"].write(m_)
+                prog["glowcol"].value = gc_
+                tex.use(0)
+                vao.render()
+            if prop_light:
+                prog["mvp"].write(mvp.T.astype("f4").tobytes())
             ctx.depth_mask = True
             prog["alpha"].value = 1.0
         raw = fbo.read(components=3)
@@ -1022,12 +1212,18 @@ class Scene:
             raw = _close_seams(raw, size, sky)                #  higher camera - Solaceon's: filled from the pixels beside it)
         return pygame.transform.flip(pygame.image.frombuffer(raw, size, "RGB"), False, True)
 
-    def _draw_sprites(self, ctx, prog, cam, sprites):
+    def _draw_sprites(self, ctx, prog, cam, sprites, kind=1):
         eye, target = np.array(cam["eye"], "f4"), np.array(cam["target"], "f4")
         fwd = target - eye
         right = np.cross(fwd, np.array([0, 1, 0], "f4"))
         right /= max(1e-6, np.linalg.norm(right))
-        prog["kind"].value = 1
+        prog["kind"].value = kind
+        tilt = np.cross(right, fwd)
+        tilt /= max(1e-6, np.linalg.norm(tilt))
+        # (12-12, Johto's find: Black 2's and White's scenes carry no heights, so their figures stood upright and the rooms'
+        #  camera, 50 degrees down since 12-06, squashed them to 0.64. Where the camera looks down so far that an upright
+        #  figure would show less than the others' 0.77, it faces the camera as theirs do; a lower view, as outdoors: upright.)
+        faces = self.bdhc is not None or abs(float(tilt[1])) < 0.77
         rows = []
         for surf, (x, y, z), h in sprites:
             if surf is None:
@@ -1036,15 +1232,13 @@ class Scene:
             base = np.array([x, y, z], "f4")
             r = right * (w / 2)
             up = np.array([0, h, 0], "f4")
-            if self.bdhc is not None:   # (SoulSilver's scenes, 11-22: a figure FACES the camera, as on the DS, so it looks the
+            if faces:   # (SoulSilver's scenes, 11-22: a figure FACES the camera, as on the DS, so it looks the
                 # same height from any of the game's cameras. Upright, it shrank as the camera looked down: a little
                 # everywhere outdoors, to half height in the Battle Frontier's lobbies (59 degrees down). 0.77: what an
                 # upright figure shows from Black 2's usual 40 degrees, so both regions' people look alike.)
-                tilt = np.cross(right, fwd)
-                tilt /= max(1e-6, np.linalg.norm(tilt))
                 up = tilt * (h * 0.77) * (1 if tilt[1] >= 0 else -1)
             a, b, c, d = base - r, base + r, base + r + up, base - r + up
-            if self.bdhc is not None:   # (11-23, Johto J4: leaning back to face the camera, a figure's top half reached into
+            if faces:   # (11-23, Johto J4: leaning back to face the camera, a figure's top half reached into
                 # the tile behind it, so a counter, shelf or bed there was drawn over it and you showed only faint. Its top
                 # corners slide along their own lines from the eye to the depth they'd have standing upright: on screen
                 # exactly where they were, but as near as an upright figure's - furniture behind you stays behind,
@@ -1192,11 +1386,12 @@ def _fix(kind, rgba, verts):
 
 
 def prop(game, name):
-    """A single model's little scene (kanto_handoff/unova_map_tools/props3d.py: assets/b2_3d/prop_<zone>_<model>.npz), or None."""
+    """A single model's little scene (kanto_handoff/unova_map_tools/props3d.py: assets/3d/unova/prop_<zone>_<model>.npz), or None."""
     key = "prop:" + name
     if key not in _SCENES:
-        path = os.path.join(game.assets.assets_dir or "assets", "b2_3d", "prop_%s.npz" % name)
+        path = os.path.join(scene_dir(game.assets.assets_dir, "b2"), "prop_%s.npz" % name)
         _SCENES[key] = Scene(path) if os.path.exists(path) else None
+    _keep(game, key)
     return _SCENES[key]
 
 
@@ -1208,7 +1403,7 @@ def season_file(game, zone, season=None, kind="b2"):
     s = str(season or seasons.current_season()).lower()
     if s == "spring":
         return None
-    path = os.path.join(game.assets.assets_dir or "assets", kind + "_3d", "%d_%s.npz" % (int(zone), s))
+    path = os.path.join(scene_dir(game.assets.assets_dir, kind), "%d_%s.npz" % (int(zone), s))
     return path if os.path.exists(path) else None
 
 
@@ -1219,20 +1414,21 @@ def scene(game, zone, season=None, kind="b2"):
     if kind != "b2":   # (White's zone numbers are Black 2's own: kept apart)
         ck = (kind, ck)
     if ck not in _SCENES:
-        _SCENES[ck] = Scene(own) if own else (Scene(os.path.join(game.assets.assets_dir or "assets", kind + "_3d", "%d.npz" % key))
+        _SCENES[ck] = Scene(own) if own else (Scene(os.path.join(scene_dir(game.assets.assets_dir, kind), "%d.npz" % key))
                                               if has_scene(game, key, kind) else None)
+    _keep(game, ck)
     return _SCENES[ck]
 
 
 def scene_of(game, pic, at=None, screen=False):
     """The live scene behind a map's baked picture (its roofs "_picture": "f", "at"; "_screen": its grid was moved), or None: Black 2's
-    "b2_ground/<zone number>.png" -> assets/b2_3d, SoulSilver's "ss_ground/<ZONE>.png" -> assets/ss_3d (11-21:
-    kanto_handoff/johto_map_tools/jexport3d.py), Platinum's "pt_ground/<ZONE>.png" -> assets/pt_3d (11-23:
-    kanto_handoff/sinnoh_map_tools/pexport3d.py, the same format), Pokemon X's "xy_ground/<ZONE>.png" -> assets/xy_3d (11-29:
-    kanto_handoff/kalos_map_tools/xexport3d.py, the same format plus each corner's colour), Ultra Moon's "sm_ground/<NAME>.png" -> assets/sm_3d
-    (11-30: kanto_handoff/alola_rom_tools/smexport3d.py, xexport3d's format), Legends: Arceus's "la_ground/<NAME>.png" -> assets/la_3d
-    (12-01: kanto_handoff/hisui_rom_tools/plaexport3d.py, the same format), Pokemon Shield's "sw_ground/<NAME>.png" -> assets/sw_3d (12-06:
-    kanto_handoff/galar_rom_tools/swexport3d.py, the same format), Pokemon Scarlet's "sv_ground/<NAME>.png" -> assets/sv_3d (12-06:
+    "b2_ground/<zone number>.png" -> assets/3d/unova, SoulSilver's "ss_ground/<ZONE>.png" -> assets/3d/johto (11-21:
+    kanto_handoff/johto_map_tools/jexport3d.py), Platinum's "pt_ground/<ZONE>.png" -> assets/3d/sinnoh (11-23:
+    kanto_handoff/sinnoh_map_tools/pexport3d.py, the same format), Pokemon X's "xy_ground/<ZONE>.png" -> assets/3d/kalos (11-29:
+    kanto_handoff/kalos_map_tools/xexport3d.py, the same format plus each corner's colour), Ultra Moon's "sm_ground/<NAME>.png" -> assets/3d/alola
+    (11-30: kanto_handoff/alola_rom_tools/smexport3d.py, xexport3d's format), Legends: Arceus's "la_ground/<NAME>.png" -> assets/3d/hisui
+    (12-01: kanto_handoff/hisui_rom_tools/plaexport3d.py, the same format), Pokemon Shield's "sw_ground/<NAME>.png" -> assets/3d/galar (12-06:
+    kanto_handoff/galar_rom_tools/swexport3d.py, the same format), Pokemon Scarlet's "sv_ground/<NAME>.png" -> assets/3d/paldea (12-06:
     kanto_handoff/paldea_rom_tools/svexport3d.py, the same format), moved by the map's crop of its zone ("at")."""
     pic = str(pic or "")
     name = os.path.splitext(os.path.basename(pic))[0]
@@ -1242,17 +1438,18 @@ def scene_of(game, pic, at=None, screen=False):
     if pic.startswith(("ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "sv_ground/", "em_ground/", "fr_ground/")) and name:
         at = "grid" if screen else (int(at[0]), int(at[1])) if at else (0, 0)   # (screen: a room whose grid was moved, Scene.wz)
         kind = pic[:2]   # ("ss" SoulSilver, "pt" Platinum: the same DS format; "xy" Pokemon X's, Kalos 11-29; "sm" Ultra Moon's, Alola 11-30; "la" Legends: Arceus's, Hisui 12-01)
-        if kind == "em":   # (12-06 Hoenn pilot: an Emerald place with an Omega Ruby scene beside it, assets/or_3d - kanto_handoff/oras_map_tools; the rest keep the picture)
+        if kind == "em":   # (12-06 Hoenn pilot: an Emerald place with an Omega Ruby scene beside it, assets/3d/hoenn - kanto_handoff/oras_map_tools; the rest keep the picture)
             kind = "or"
         elif kind == "fr":   # (12-07 Hoenn pilot step 6: Faraway / Birth Island and Navel Rock, FireRed's pictures, in Omega Ruby's look:
-            kind, name = "or", "fr_" + name   #  assets/or_3d/fr_<picture>.npz; every other FireRed place has none and stays flat)
+            kind, name = "or", "fr_" + name   #  assets/3d/hoenn/fr_<picture>.npz; every other FireRed place has none and stays flat)
         key = (kind, name, at)
         if key not in _SCENES:
-            path = os.path.join(game.assets.assets_dir or "assets", kind + "_3d", name + ".npz")
+            path = os.path.join(scene_dir(game.assets.assets_dir, kind), name + ".npz")
             try:
                 _SCENES[key] = Scene(path, at) if os.path.exists(path) else None
             except KeyError:   # (exported before its room's grid was known)
                 _SCENES[key] = None
+        _keep(game, key)
         return _SCENES[key]
     return None
 
@@ -1320,7 +1517,8 @@ THIRD_SS = (18.0, 6.5)   # (12-07, Jordan: Johto's camera "more like Kalos and A
 def zone_cam(cam, x, z):
     """A map's own camera where you stand (12-06, Jordan: Galar takes Shield's angles - kanto_handoff/galar_rom_tools/
     swcams.py): cam = the map's "cam" {"zones": [{"pri", "pitch": [one, or two to blend], "tris": [[[x, z, w] x3]]}],
-    "pitch": the map's own fallback, "dist": tiles back (none: as now)}. (x, z) in map tiles. Of the zones you stand in,
+    "pitch": the map's own fallback, "dist": tiles back (none: as now); a zone's own "dist" wins where you stand in it -
+    Stow-on-Side Gym's cup courses, 12-09}. (x, z) in map tiles. Of the zones you stand in,
     the highest priority; a blend zone's pitch goes from its first to its second by w across the triangle. Returns
     (pitch, dist) - either may be None - or None without a cam."""
     if not cam:
@@ -1340,9 +1538,9 @@ def zone_cam(cam, x, z):
             ps = zn.get("pitch") or []
             w = u * aw + v * bw + (1 - u - v) * cw
             p = ps[0] + (ps[-1] - ps[0]) * max(0.0, min(1.0, w)) if ps else None
-            best = (zn.get("pri", 0), p)
+            best = (zn.get("pri", 0), p, zn.get("dist"))
             break
-    return ((best[1] if best else None) or cam.get("pitch"), cam.get("dist"))
+    return ((best[1] if best else None) or cam.get("pitch"), (best[2] if best else None) or cam.get("dist"))
 
 
 def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, zone=None, room=None):
@@ -1366,6 +1564,11 @@ def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, z
         base, dist = sc.third
     if zone and not rc:
         base, dist = zone[0] or base, zone[1] or dist
+    if state is not None:   # (tipped by the middle-mouse drag: third_cam.mouse, 12-10)
+        from src.world import third_cam as _tc
+        tip = _tc.tilt(state)
+        if tip:
+            base = max(4.0, min(80.0, base + tip))
     top = 70.0 if indoor else CAM_RISE
     a = math.radians(yaw)
     me = (px, py + lift, pz)

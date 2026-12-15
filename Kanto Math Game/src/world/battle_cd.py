@@ -1,10 +1,10 @@
 """XD's Battle CDs (Jordan 11-20, Orre Q12 + batch 5: all 50 as puzzle battles, played at the Pokemon HQ Lab, each CD found
 where XD hides it - kanto_handoff/orre_check/BATTLE_CDS.md).
 
-A CD is a key item BATTLE_CD_NN. Its battle (assets/orre_battle_cds.json, from the XD disc): you are lent the CD's own team
+A CD is a key item BATTLE_CD_NN. Its battle (assets/data/orre_battle_cds.json, from the XD disc): you are lent the CD's own team
 (species, level, moves, held items: never your own Pokemon), the opponent has its own, single or double, and some CDs
 have a turn limit. Your team is put back the moment the battle ends, won or lost; nothing is caught, earned or lost.
-A CD is cleared by winning within its turn limit (flag battle_cd_NN_cleared).
+A CD is cleared by winning within its turn limit (flag battle_cd_NN_cleared); the battle stops as the limit passes.
 
     choices(game)              -> [(label, key)] for the CDs you own, for a pick list
     start(game, key)           -> the battle's intro state (your team is swapped for the CD's)
@@ -17,7 +17,7 @@ _CACHE = {}
 
 def data(game):
     if "cds" not in _CACHE:
-        path = os.path.join(game.assets.assets_dir, "orre_battle_cds.json")
+        path = os.path.join(game.assets.assets_dir, "data", "orre_battle_cds.json")
         _CACHE["cds"] = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     return _CACHE["cds"]
 
@@ -85,6 +85,13 @@ def start(game, key):
     return intro
 
 
+def times_up(game, battle):
+    """XD: a CD's battle stops as its turn limit passes (G5, 12-13; judged at the end before)."""
+    cd = data(game).get(getattr(battle, "battle_cd", None)) or {}
+    limit = int(cd.get("turn_limit") or 0)
+    return bool(limit) and int(getattr(battle, "turn_count", 0) or 0) >= limit
+
+
 def restore(game):
     """Your own team back (also safe to call when no CD is running)."""
     story = game.story_manager
@@ -130,5 +137,11 @@ def after_battle(game, battle, won):
         prize = cd.get("prize") if first else None   # (XD's prize for each CD, the first clear only: Serebii's CD pages, 11-24)
         if prize:
             lines += _give_prize(game, prize)
+        story = game.story_manager
+        if first and all(cleared(game, k) for k in data(game)) and not story.story_flags.get("battle_cd_all_paid"):
+            from src.world import orre_coupons   # (XD: every CD cleared pays 15,000 Poke Coupons; G5b)
+            story.story_flags["battle_cd_all_paid"] = True
+            orre_coupons.add(story, orre_coupons.ALL_CDS)
+            lines.append(f"All {len(data(game))} Battle CDs cleared! You received {orre_coupons.ALL_CDS:,} Poke Coupons!")
         return lines
     return [f"Battle CD {key} not cleared. Your own team is back. Try again any time!"]

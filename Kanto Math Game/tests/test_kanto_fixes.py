@@ -10,7 +10,7 @@ def test(f): TESTS.append(f); return f
 
 @test
 def ned_awards_super_rod():
-    raw = open("assets/pokemon_area_data.json").read()
+    raw = open("assets/data/pokemon_area_data.json").read()
     assert '"{rewards"' not in raw
     def walk(o):
         if isinstance(o, dict):
@@ -69,7 +69,7 @@ def koffing_weezing_wild():
     # (11-24: wild tables are FireRed's now - the Power Plant and Route 17 have no Koffing; Weezing is wild only in
     #  the Pokemon Mansion, as in FireRed)
     import json as _j
-    raw = _j.load(open("assets/pokemon_area_data.json"))
+    raw = _j.load(open("assets/data/pokemon_area_data.json"))
     assert [k for k, v in raw.items() if k.endswith("PERCENTAGES") and isinstance(v, dict) and "110" in v] == ["POKEMON_MANSION_PERCENTAGES"]
     from src.pokemon import evolution as E
     assert 110 in [t for _, t, _ in E.evolution_options(G, mk(G, 109, 40))]  # Weezing only by evolving

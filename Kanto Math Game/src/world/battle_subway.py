@@ -1,7 +1,7 @@
 """Black 2 / White 2's Battle Subway (Unova batch 4b, 11-23; Jordan: "all lines", streaks earning BP, no special rules;
 "Lv 50, as Black 2"; "walk into the car").
 
-Data: assets/b2_subway.json (dev/builders/unova_subway.py, from the game file): the 314 Subway Trainers, their Pokemon
+Data: assets/data/b2_subway.json (dev/builders/unova_subway.py, from the game file): the 314 Subway Trainers, their Pokemon
 sets, who may appear at which battle of a streak ("ranges"), the Subway Bosses and the Multi partners.
 
 How a ride goes (maps: dev/builders/town_maps/unova.py, Gear Station's rooms):
@@ -44,7 +44,7 @@ def data(game=None):
     global _DATA
     if _DATA is None:
         base = getattr(getattr(game, "assets", None), "assets_dir", None) or os.path.join(os.path.dirname(__file__), "..", "..", "assets")
-        with open(os.path.join(base, "b2_subway.json"), encoding="utf-8") as f:
+        with open(os.path.join(base, "data", "b2_subway.json"), encoding="utf-8") as f:
             _DATA = json.load(f)
     return _DATA
 
@@ -279,6 +279,8 @@ def event(state, ev, lines, show):
                                     f"Your streak on this line: {streak(game, line)}. All aboard!"]
 
         def board():
+            from src.world import feats as _feats
+            _feats.note(game.story_manager, "subway_runs")   # (Black 2's Subway Medals: challenges begun, 12-13)
             f["b2_sub_riding"] = line
             f["b2_sub_seen"] = []
             next_foe(game, line)

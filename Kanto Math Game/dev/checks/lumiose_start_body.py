@@ -67,7 +67,7 @@ heard_open = " ".join(said)
 check("Gare de Lumiose" in heard_open or "redevelopment" in heard_open, "Z-A's opening at the station")
 
 print("2) Your first partner and the first mission")
-tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 ne = tm["LUMIOSE_NORTH_EAST"]
 partners = [c for o in ne["people"] for c in (o if isinstance(o, list) else [o])
             if isinstance(c, dict) and (c.get("event") or {}).get("za_starter")]

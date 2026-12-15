@@ -47,14 +47,15 @@ check("ORRE" in pick.regions, f"a new-game region: {pick.regions}")
 cfg = story.get_region_start("ORRE")
 check(cfg.get("starters") == [196, 197] and cfg.get("start_area") == "OUTSKIRT_STAND" and not cfg.get("travel_only"),
       "start at the Outskirt Stand with Espeon or Umbreon")
-check(all(p <= 386 for p in cfg["dex_list"]), "Gen 3 or earlier")
+check(all(p <= 386 or p in (438, 446) for p in cfg["dex_list"]), "Gen 3 or earlier (and XD's Bonsly and Munchlax)")
 check(25 <= len(ORRE) <= 45, f"{len(ORRE)} Orre areas")   # (story rework S6, 11-24: Marine Cave, Fuji's legend spots, the Frontier)
 bad = [(k, o.get("target_area")) for k in ORRE for o in prog[k].get("travel_options", []) + prog[k].get("route_menu", [])
        if o.get("target_area") and o["target_area"] not in prog]
 check(not bad, f"every link leads somewhere {bad}")
-check(sorted(k for k in ORRE if prog[k].get("wild_pool_percentages")) == ["CAVE_POKE_SPOT", "OASIS_POKE_SPOT", "ORRE_POKE_SPOTS"],
-      "wild Pokemon only at the three Poke Spots (XD)")
-check(sum(len(prog[k].get("shadow_pool") or []) for k in ORRE) == 134, "all 131 Shadow Pokemon, plus Ein's Kanto starters (Jordan, 10-30)")
+check(sorted(k for k in ORRE if prog[k].get("wild_pool_percentages")) == ["CAVE_POKE_SPOT", "OASIS_POKE_SPOT", "ORRE_POKE_SPOTS",
+                                                                           "ORRE_SAFARI_ZONE"],
+      "wild Pokemon only at the three Poke Spots (XD) and the fan game's Safari Zone (Safari S1, 12-14)")
+check(sum(len(prog[k].get("shadow_pool") or []) for k in ORRE) == 135, "all 131 Shadow Pokemon, plus Ein's Kanto starters (Jordan, 10-30) and XD's own Makuhita (G5)")
 no_traps(ORRE)
 check("Air Transit to Orre" not in travel("LILYCOVE_CITY"), "no plane from Hoenn: Orre is reached like any region")
 story.enter_region("ORRE")

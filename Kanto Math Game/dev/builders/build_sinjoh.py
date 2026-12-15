@@ -107,10 +107,10 @@ S.mission("sinjoh_m2", "SIDE", "The Frozen Spring",
 S.mission("sinjoh_m3", "SIDE", "The Rite of Creation",
           "Bring Arceus and Phione to the Mystri Stage and call one of the three gods of creation.",
           {"flag": "phione_freed", "flag_not": "sinjoh_phione_caught"}, "Dialga, Palkia or Giratina, and Phione")
-S.save("assets/sinjoh_area_data.json")
+S.save("assets/data/sinjoh_area_data.json")
 
 # ---- Ruins of Alph: the way in. Once you've been, you can always go back.
-J = TextJSON("assets/johto_area_data.json")
+J = TextJSON("assets/data/johto_area_data.json")
 if not any("Sinjoh" in o.get("text", "") for o in J.data()["STORY_PROGRESSION"]["RUINS_OF_ALPH"]["travel_options"]):
     J.append("RUINS_OF_ALPH", "travel_options", {
         "text": "Follow the Unown (Sinjoh Ruins)", "target_area": "SINJOH_CABIN",
@@ -119,13 +119,13 @@ if not any("Sinjoh" in o.get("text", "") for o in J.data()["STORY_PROGRESSION"][
     J.save()
 
 # ---- Phione now lives only at the Sinjoh Ruins (it was a 5% wild Pokemon on Sinnoh's Route 223).
-p = "assets/sinnoh_area_data.json"
+p = "assets/data/sinnoh_area_data.json"
 s = open(p, encoding="utf-8").read()
 s2 = re.sub(r'(\"SINNOH_ROUTE_223_PERCENTAGES\": \{[^}]*?), \"489\": 5', r"\1", s)
 if s2 != s:
     open(p, "w", encoding="utf-8", newline="").write(s2)
 
-K = TextJSON("assets/pokemon_area_data.json")
+K = TextJSON("assets/data/pokemon_area_data.json")
 new = ["ADAMANT_ORB", "LUSTROUS_ORB", "GRISEOUS_ORB"]
 missing = [k for k in new if k not in K.data()["GAME_CONFIG"]["KEY_ITEMS"]]
 if missing:

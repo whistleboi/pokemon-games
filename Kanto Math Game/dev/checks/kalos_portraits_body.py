@@ -1,6 +1,6 @@
 # Kalos's trainer portraits (11-30, Region Checklist; Jordan 11-30: "All 2d fan made sprites. Find a comparable 5th Gen
 # sprite for basic trainer classes missing"): every Kalos trainer wears a 2D sprite - X's classes from the fan remake
-# Everlasting X Devastating Y (assets/sprites/trainers/exdy_<class>.png, picked by the class X stands each trainer as),
+# Everlasting X Devastating Y (assets/graphics/sprites/trainers/exdy_<class>.png, picked by the class X stands each trainer as),
 # the named people their own, any other class its Gen 5 sprite (kanto_handoff/kalos_map_tools/xportraits2d.py: the area
 # data's sprites and kalos_portraits.json, which kalos.py's last block dresses the maps' own battles from).
 # Screenshots: dev/checks/out/kalos_portrait_*.png
@@ -21,10 +21,10 @@ def check(c, m):
 
 
 story.enter_region("KALOS")
-D = os.path.join("assets", "sprites", "trainers")
+D = os.path.join("assets", "graphics", "sprites", "trainers")
 TAB = json.load(open(os.path.join("dev", "builders", "town_maps", "kalos_portraits.json"), encoding="utf-8"))
 A = g.loader.area_data["STORY_PROGRESSION"]
-T = json.load(open(os.path.join("assets", "town_maps.json"), encoding="utf-8"))
+T = json.load(open(os.path.join("assets", "data", "town_maps.json"), encoding="utf-8"))
 
 
 def battles(o):
@@ -75,7 +75,7 @@ from src.world import frontier as _fr
 #  and Evelyn (doubles) through frontier.py, Dana and Morgan only talk - their sprites stay for when triples / rotations come)
 cha = [_fr.BRAINS["kmaison"][1], _fr.BRAINS["kmaison2"][1]]
 check(cha == ["sd_nita.png", "sd_evelyn.png"]
-      and all(os.path.isfile(os.path.join("assets", "sprites", "trainers", "sd_%s.png" % n)) for n in ("dana", "morgan")),
+      and all(os.path.isfile(os.path.join("assets", "graphics", "sprites", "trainers", "sd_%s.png" % n)) for n in ("dana", "morgan")),
       f"the Chatelaines: the Maison's two brains, and Dana's and Morgan's sprites ready ({cha})")
 chef = {b["sprite"] for b in mb if str(b.get("name")).startswith("Chef ")}
 check(chef == {"exdy_chef.png"}, f"Lumiose's restaurant Chefs ({chef})")
@@ -114,7 +114,7 @@ for _k, _a in A.items():
         if not _sh and _b["sprite"] not in NO_SHEET_YET:
             _bare.append((_k, _b.get("name"), _b["sprite"]))
 check(_n > 200 and not _bare, f"Kalos: every area trainer has its Kalos walking sheet ({_n}; bare: {len(_bare)} {_bare[:5]})")
-check(not _miss, f"Kalos: every walking sheet named is in assets/dungeon/characters {sorted(set(_miss))[:5]}")
+check(not _miss, f"Kalos: every walking sheet named is in assets/graphics/dungeon/characters {sorted(set(_miss))[:5]}")
 _sw = [b.get("name") for a in A.values() if isinstance(a, dict) and a.get("region") == "KALOS" for b in battles(a)
        if b["sprite"].startswith("exdy_swimmer") and not str(_own.get("name:%s" % b.get("name"), "")).startswith("kx_swimmer")]
 check(_sw and [_own.get(s) for s in ("exdy_swimmer_m.png", "exdy_swimmer_f.png")] == ["b2_c38.png", "b2_c39.png"],
@@ -123,6 +123,11 @@ _ppl = [(p.get("text"), p.get("_look"), (p.get("event") or {}).get("battle") or 
         if isinstance(A.get(_k), dict) and A[_k].get("region") == "KALOS"
         for _mm in [_m] + list((_m.get("rooms") or {}).values()) for _o in (_mm.get("people") or [])
         for p in (_o if isinstance(_o, list) else [_o]) if isinstance(p, dict) and isinstance(p.get("event"), dict)]
+_ppl += [(p.get("text"), p.get("_look"), st) for _k, _m in T.items()   # (12-14 G1: Rintaro's Full Course, its Gourmets in the
+         if isinstance(A.get(_k), dict) and A[_k].get("region") == "KALOS"     #  course's stages one after another)
+         for _mm in [_m] + list((_m.get("rooms") or {}).values()) for _o in (_mm.get("people") or [])
+         for p in (_o if isinstance(_o, list) else [_o]) if isinstance(p, dict) and isinstance(p.get("event"), dict)
+         for st in ((p["event"].get("course") or {}).get("stages") or [])]
 _gm = [(lk, b.get("sprite")) for tx, lk, b in _ppl if b.get("class") == "GOURMET"]
 check(len(_gm) == 18 and all(lk == "sheet:b2_c44.png" and s in ("b2_gentleman.png", "b2_socialite.png") for lk, s in _gm),
       f"Le Nah's Gourmets: Black 2's Gentleman / Socialite, walking and in battle ({len(_gm)})")

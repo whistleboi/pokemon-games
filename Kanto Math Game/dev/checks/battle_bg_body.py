@@ -1,5 +1,5 @@
 # Battle backgrounds from each region's own game (main 11-23, src/world/battle_bg.py): a walked region's
-# assets/battle_bg/<REGION>/index.json picks by area, kind of battle, terrain and time of day; a Gym it doesn't name
+# assets/graphics/battle_bg/<REGION>/index.json picks by area, kind of battle, terrain and time of day; a Gym it doesn't name
 # keeps its own (Kanto's custom Gyms); a region with no index is untouched (the menu regions).
 #   bash dev/checks/run.sh battle_bg
 import json, os, tempfile, datetime

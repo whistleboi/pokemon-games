@@ -7,7 +7,7 @@
 #   - a person in a town or a room: its own sheet ("AREA:name" figures), else the stock townsperson;
 #   - a Pokemon (a boss, a legend, someone who is a Pokemon, a "mon:" look): its following-Pokemon sheet, else its PARTY
 #     ICON;
-#   - every sheet named must exist in assets/dungeon/characters.
+#   - every sheet named must exist in assets/graphics/dungeon/characters.
 #        bash dev/checks/run.sh kanto_looks
 import json, os, collections
 from src.core.sprite_paths import char_sheet, char_at   # (a sheet wherever it is under characters/: ROADMAP_SPRITES 3a)
@@ -27,10 +27,10 @@ story.starting_region = "KANTO"
 _fr = {}
 exec(open("dev/builders/town_maps/firered.py", encoding="utf-8").read(), _fr)
 KEYS = sorted(_fr["KANTO"])
-TM = json.load(open("assets/town_maps.json", encoding="utf-8"))
+TM = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 AREAS = g.loader.area_data["STORY_PROGRESSION"]
 SM = dn.sprite_map(g)
-CH = os.path.join(g.assets.assets_dir, "dungeon", "characters")
+CH = os.path.join(g.assets.assets_dir, "graphics", "dungeon", "characters")
 OWN = dict(SM.get("trainers") or {}); OWN.update(SM.get("trainers_KANTO") or {})
 FIG = SM.get("figures") or {}
 story.current_area_key = "PALLET_TOWN"   # (Kanto's own sheets first, as in the game)
@@ -129,7 +129,7 @@ print("\n2) Pokemon on the maps drawn with their PARTY ICON (no following-Pokemo
 for k, v in sorted(icons.items()):
     print(f"   {k}: {', '.join(v)}")
 check(not icons, f"every Pokemon on a Kanto/Sevii map has its following-Pokemon sheet ({sum(len(v) for v in icons.values())} don't)")
-print("\n3) sheets named but missing from assets/dungeon/characters:")
+print("\n3) sheets named but missing from assets/graphics/dungeon/characters:")
 for k, v in sorted(missing.items()):
     print(f"   {k}: {', '.join(v)}")
 check(not missing, f"every sheet named for a Kanto/Sevii person exists ({sum(len(v) for v in missing.values())} missing)")
@@ -138,7 +138,7 @@ for k, v in sorted(stock.items()):
     print(f"   {k}: {len(v)}: {', '.join(map(str, v[:8]))}{' ...' if len(v) > 8 else ''}")
 print(f"   ({sum(len(v) for v in stock.values())} in all: listed, not failed - some are things, not people)")
 
-print("\n5) battle backgrounds: FireRed's own (assets/battle_bg/KANTO, kanto_rom_tools/fr_battle_bg.py), the way FireRed picks them")
+print("\n5) battle backgrounds: FireRed's own (assets/graphics/battle_bg/KANTO, kanto_rom_tools/fr_battle_bg.py), the way FireRed picks them")
 from src.world import battle_bg as bbg
 bbg._INDEX.clear()
 _bn = lambda p_: os.path.basename(p_) if p_ else None

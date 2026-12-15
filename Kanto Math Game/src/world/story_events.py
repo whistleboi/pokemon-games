@@ -200,9 +200,10 @@ EVENTS = {
         "dialogue": {"player_won": ["Marnie: Hm. You're good. Take these - Kabu's flames burn.",
                                     "Marnie: Get some sleep. Big day tomorrow, for both of us."],
                      "player_lost": ["Marnie: Not bad. Get some rest and try again."]}}},
-    "galar_mo_mission": {"lines": ["Gym Trainer: Kabu's Gym mission! Three patches of grass, three of us Gym Trainers.",
+    "galar_mo_mission": {"lines": ["Gym Trainer: Kabu's Gym mission! Earn five points from the wild Pokemon in the grass -"
+                                   " beat one for a point, catch one for two.",
                                    "Gym Trainer: Into your uniform - and mind the heat!"],
-                         "travel": "MOTOSTOKE", "land": ["gym", 11, 23]},
+                         "travel": "MOTOSTOKE", "land": ["gym", 21, 44]},   # (in from the field's south tunnel, 12-09)
     "galar_mo_pitch": {"lines": ["(Out of the tunnel and onto the pitch - the crowd roars!)"],
                        "travel": "MOTOSTOKE", "land": ["gym_pitch", 103, 76]},
     "galar_hl_sonia": {"lines": ["Sonia: Oh, hello! I'm reading up on Galar's history. This tapestry shows two heroes"
@@ -974,11 +975,18 @@ EVENTS = {
         "gift_item": {"POTION": 5}, "flag": "got_oak_potions",
         "done": ["Professor Oak: Keep a Potion handy, and don't be afraid to rest at a Pokémon Center!"]},
     # ---------------- Sinnoh (Brilliant Diamond / Shining Pearl) ----------------
-    "professor_rowan": {
-        "lines": ["Professor Rowan: Hm. So you're the one who met me at Lake Verity.",
-                  "Your Pokemon looks happy with you. Then take this Pokedex.",
-                  "Record every Pokemon you meet. Sinnoh is wider than you think."],
-        "flag": "received_pokedex_sinnoh",
+    "professor_rowan": {"stages": [   # (12-13, Jordan: the Azure Flute from Rowan once the National Dex is unlocked and
+        #  Dialga, Palkia and Giratina are caught - it opens the stair to the Hall of Origin, Spear Pillar's summit)
+        {"lines": ["Professor Rowan: Hm. So you're the one who met me at Lake Verity.",
+                   "Your Pokemon looks happy with you. Then take this Pokedex.",
+                   "Record every Pokemon you meet. Sinnoh is wider than you think."],
+         "flag": "received_pokedex_sinnoh"},
+        {"ready": ["unlocked_national_dex", "caught_range:483-484", "caught_range:487-487"],
+         "lines": ["Professor Rowan: Dialga, Palkia and Giratina... all three, with you. Remarkable.",
+                   "There is one more legend. The myths say it shaped the universe, and that a flute calls it.",
+                   "This came to me from a colleague's dig - an ancient flute, blue as the sky. Take it.",
+                   "Play it at the top of Spear Pillar. Whatever answers... I would hear of it."],
+         "gift_item": {"AZURE_FLUTE": 1}, "flag": "sinnoh_azure_flute"}],
         "done": ["Professor Rowan: Fill that Pokedex! Every page is a lesson."]},
     "rowan_assistant": {
         "lines": ["Dawn: The Professor asked me to show you how to catch Pokemon.",
@@ -987,20 +995,12 @@ EVENTS = {
         "gift_item": {"balls": 5}, "flag": "rowan_assistant_balls",
         "done": ["Dawn: Catch lots of Pokemon, okay? The Professor will be thrilled!"]},
     "looker": {"lines": ["sinnoh_looker_intro"], "flag": "met_looker"},
-    "looker_veilstone": {"lines": ["sinnoh_looker_galactic_tip"]},
     "gts_building": {"lines": ["The Global Trade Station is buzzing with trainers from far away.",
                                "Trades will open up once the link is finished. Come back later!"]},
     "galactic_jubilife": {
         "lines": ["sinnoh_galactic_jubilife"], "flag": "galactic_jubilife_cleared",
         "battle": _t(GRUNT_G, team=[41, 431], levels=[11, 11],   # (Platinum's grunts at this stage are Lv 11; with no levels they fell to the area's 5-6)
                      dialogue={"player_won": ["Galactic Grunt: Ugh! Retreat! Back to Eterna!"]})},
-    "galactic_windworks_grunt": {
-        "lines": ["Galactic Grunt: The Valley Windworks belongs to Team Galactic now!",
-                  "You want in? You'll need this key... if you can take it!"],
-        "flag": "got_works_key",
-        "done": ["The grunts ran off to the Valley Windworks on Route 205. Stop them there!"],
-        "battle": _t(GRUNT_G, team=[434, 41], levels=[11, 11], rewards={"WORKS_KEY": 1},
-                     dialogue={"player_won": ["Galactic Grunt: Fine! Take the Works Key and see if we care!"]})},
     "rad_rickshaw": {
         "lines": ["Rad Rickshaw: Thanks for chasing off Team Galactic!",
                   "Take this Bicycle. Ride it with pride!"],
@@ -1008,11 +1008,7 @@ EVENTS = {
         "done": ["Rad Rickshaw: How's that Bicycle treating you?"]},
     "amity_square": {"lines": ["Amity Square: small Pokemon can walk alongside their trainers here.",
                                "Your partner sniffs around happily. It found nothing... this time."]},
-    "day_care": {"lines": ["Day Care Lady: We raise Pokemon for trainers on the go.",
-                           "Come back when you have a Pokemon you'd like us to look after!"]},
-    "celestic_ruins": {"lines": ["sinnoh_cynthia_celestic"]},
     "celestic_elder": {"lines": ["sinnoh_celestic_elder"]},
-    "old_charm_delivery": {"lines": ["sinnoh_old_charm_deliver"], "flag": "delivered_old_charm"},
     # BDSP: after the Mine Badge, Rowan meets you and your rival here; then Lake Valor explodes.
     "canalave_library": {
         "stages": [{"requires": ["has_mine_badge"], "flag": "canalave_library_meeting",
@@ -1025,8 +1021,6 @@ EVENTS = {
         "done": ["Canalave Library. One book is called 'Sinnoh's Myth'.",
                  "'Three Pokemon were born from the Original One: two of time and space, one of antimatter.'",
                  "'Then three more were born to give the world spirit: knowledge, emotion and willpower.'"]},
-    "sunyshore_lighthouse": {"lines": ["Vista Lighthouse. From the top you can see the Pokemon League across the sea.",
-                                       "Volkner sometimes comes up here when the Gym gets boring."]},
     "roark_mine": {
         "lines": ["A man in a hard hat is breaking boulders deep in the mine.",
                   "Roark: Hm? A new face! I'm Roark, the Oreburgh Gym Leader.",
@@ -1163,17 +1157,13 @@ EVENTS = {
                                 "player_lost": ["unova_cheren_rival_lost"]}}},
 
     # ---------------- Johto (HeartGold / SoulSilver) ----------------
-    "giovanni": {
-        "lines": ["A man in a dark suit stands behind the waterfall...",
-                  "Giovanni: So, the one who keeps getting in Team Rocket's way.",
-                  "I have returned to rebuild. Let me see if you are worth my time."],
-        "requires": ["has_8_johto_badges"], "flag": "defeated_giovanni_johto",
-        "done": ["The cave behind the waterfall is quiet now."],
-        "battle": {"name": "Giovanni", "class": "BOSS", "sprite": "leader_giovanni.png", "is_boss_battle": True,
-                   "team": [51, 31, 34, 112], "level": 45,
-                   "dialogue": {"player_won": ["Giovanni: ...Team Rocket is finished. For now.",
-                                               "Giovanni vanished into the mist of the falls."]}}},
+    # ("giovanni", the old Tohjo Falls menu battle, left 12-13: Celebi's time trip (celebi_trip_*) took over, as in HGSS)
     # ("dragon_elder", the old menu button's Elder, left 11-19: the Dragon Shrine's walked Elder took over in Johto N13)
+    # Celebi's time trip (HGSS; Jordan 12-13): the shrine, Route 22 three years ago, Tohjo Falls' hidden room - src/world/celebi_trip.py
+    "celebi_trip_go": {"world": "celebi_trip", "step": "go"},
+    "spiky_pichu_join": {"world": "spiky_pichu"},   # (12-14: the Spiky-eared Pichu at Ilex's shrine - src/world/spiky_pichu.py)
+    "celebi_trip_falls": {"world": "celebi_trip", "step": "falls"},
+    "celebi_trip_giovanni": {"world": "celebi_trip", "step": "giovanni"},
 
     # ---------------- Hoenn (Omega Ruby / Alpha Sapphire) ----------------
     # The opening (dev/builders/build_hoenn_story.py): Birch isn't at his lab until he's been saved
@@ -1222,6 +1212,11 @@ EVENTS = {
         "after": ["Wally: Thank you, {player_name}! Ralts and I are going to be best friends.",
                   "Norman: Well done, both of you. {player_name}, I'm a Gym Leader. Earn four badges, then challenge me!",
                   "Norman: Start with Roxanne in Rustboro City. Go through Route 104 and Petalburg Woods."]},
+    # (the walked town's way, as ORAS plays it: the same talk, then off to Route 102's west grass, where the lesson's
+    #  scene plays - G11; town_maps HOENN_ROUTE_102 scene "oras" [24, 6] - and its end brings you both back to the Gym.
+    #  norman_wally above, the catching screen straight away, is the menu town's)
+    #  The talk is the town scene's own lines (said before you go: a trip's words wait till the map is free).
+    "norman_wally_walk": {"travel": "HOENN_ROUTE_102", "land_floor": [0, 1, 8], "flag": "hoenn_wally_lesson"},
     "norman_petalburg": {"lines": ["Norman: Earn four badges, then come back and challenge me!",
                                    "Norman: Wally moved to Verdanturf with his Ralts. He's training hard, I hear."]},
     "wally_mauville": {
@@ -1266,17 +1261,14 @@ EVENTS = {
         "Somewhere far off, the rift core glows. Reach it before your time runs out - about ten minutes. The clock waits while you battle.",
         "A Rainbow donut of the rift's own taste buys you more time. Mind the tears in the streets!",
         "Reach the core for Rare Candy, and keep the star berries you find: they open the deeper rifts."]},
-    "slateport_market": {"lines": ["The Slateport Market is busy. Merchants call out their best deals.",
-                                   "Use the Shop to buy what you need."]},
+    # ("slateport_market", the old menu text, left 12-13: Hoenn G2's walkable ORAS market stalls took over)
     "captain_stern": {"lines": ["Captain Stern: Those are the Devon Parts? Wonderful!",
                                 "With these we can finish the submarine and explore the sea floor."],
                       "requires": ["oceanic_museum_cleared"], "fail": ["hoenn_museum_stern"],
                       "fail_flag": "slateport_saw_dock",  # (ORAS: once you've heard Stern is at the Museum, the Grunts' queue outside it goes in)
                       "take_item": {"DEVON_PARTS": 1}, "flag": "delivered_devon_parts"},
-    "bike_shop": {"lines": ["Rydel: Welcome to Rydel's Cycles! You came all the way from Littleroot?",
-                            "Then take a bike. Ride it everywhere and tell people about my shop!"],
-                  "gift_item": {"BICYCLE": 1}, "flag": "got_bike_hoenn",
-                  "done": ["Rydel: How's the bike? Treat it well!"]},
+    "bike_shop": {"world": "bikes", "flag": None},   # (Rydel: the Mach or Acro Bike, swapped any time - src/world/bikes.py, G5b; no
+                                                     #  flag here, so he still talks once you have one: bikes.give sets got_bike_hoenn)
     "wally_house": {"lines": ["Wally: I've been training with Ralts every day!",
                               "Someday I'll be strong enough to challenge you. Just watch!"]},
     "professor_cozmo": {"stages": [
@@ -1300,19 +1292,9 @@ EVENTS = {
 
     # ---------------- Kalos / Alola / Galar ----------------
     # (alola_looker retired 12-06: the menu era's Looker intro - the walked maps have USUM's Looker, batch 14c)
-    "galar_sonia_murals": {"lines": ["Sonia: The mural in Stow-on-Side... it shows two heroes, and two Pokemon!",
-                                     "The history books only talk about the heroes. That isn't the whole story."],
-                           "flag": "saw_stow_murals"},
-    "galar_sonia_bath": {"lines": ["Sonia: The Hero's Bath! Look at the statues. Two Pokemon with a sword and a shield.",
-                                   "The Darkest Day wasn't stopped by people alone. I'm sure of it now."],
-                         "flag": "saw_circhester_monument"},
-    "galar_marnie_spikemuth": {
-        "lines": ["Marnie: Spikemuth's my home. Team Yell was only tryin' to help me.",
-                  "Marnie: But this is my battle now. Let's go."],
-        "flag": "defeated_marnie_spikemuth",
-        "battle": {"name": "Marnie", "class": "PKMN_TRAINER", "sprite": "marnie.png", "is_boss_battle": True,
-                   "team": [510, 454, 560, 877, 861],
-                   "dialogue": {"player_won": ["Marnie: You're strong. Go on, the Finals are waitin'."]}}},
+    # (12-09: galar_sonia_murals / galar_sonia_bath / galar_marnie_spikemuth retired - the menu era's scenes. The walked
+    #  maps play the mural (galar_st_mural) and the Hero's Bath (galar_ci_bath) with the same flags; Shield has no Marnie
+    #  battle in Spikemuth.)
 }
 
 # Kalos batch 8 (11-30, its own block: built a batch ahead of Lumiose's batch 7): Route 14 to Frost Cavern; the scenes are in
@@ -1332,7 +1314,7 @@ EVENTS.update({
                                     "Bryony: Let's take this one on two versus one. We must improve our chances of winning.",
                                     "{rival_name}: Sorry I'm late! Can you help me fight them, neighbour?"],
                           "done": ["Celosia: Enough already!"], "battle": {
-        "name": "Team Flare Celosia", "class": "FLARE_ADMIN", "sprite": "flare_admin.png", "team": [310], "levels": [41],
+        "name": "Team Flare Celosia", "class": "FLARE_ADMIN", "sprite": "da_celosia.png", "team": [310], "levels": [41],
         "movesets": {"310": ["SPARK", "THUNDER-FANG", "BITE", "ODOR-SLEUTH"]}, "rewards": {"balls": 6}, "is_boss_battle": True,
         "battle_options": {"double": True,
                            "partner": {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "team": [678, 359, 655],
@@ -1455,7 +1437,7 @@ EVENTS.update({   # (Alola batch 5, alola-ahead 11-30: Bulbapedia's USUM part 9 
     #  Gladion (185) and Hau (82-84: his starter weak against yours, as USUM). It ends when anyone is out of Pokemon; the round
     #  counts as done whoever wins, as in USUM)
     "al_battle_royal": {"flag": "al_battle_royal", "battle": {
-        "name": "The Royal", "class": "PRO_WRESTLER", "sprite": "sm_kukui.png", "team": [744], "levels": [20],
+        "name": "The Royal", "class": "PRO_WRESTLER", "sprite": "sm_theroyal.png", "team": [744], "levels": [20],
         "movesets": {"744": ["ROCK-THROW", "BITE", "PROTECT"]}, "rewards": {"balls": 3},
         "battle_options": {"royal": [
             {"name": "Gladion", "class": "SKULL", "sprite": "sm_gladion.png", "team": [772], "levels": [20],
@@ -1561,7 +1543,7 @@ def gift_ability_slot(game, pid, ability):
     if a.isdigit():
         return int(a)
     norm = lambda k: str(k or "").upper().replace(" ", "").replace("-", "").replace("_", "")
-    for slot in (0, 1, _ab.HIDDEN_SLOT):
+    for slot in (0, 1, _ab.HIDDEN_SLOT, _ab.SPECIAL_SLOT):
         if norm(_ab.key_for(game, pid, slot)) == a:
             return slot
     return _ab.roll_slot()
@@ -1624,8 +1606,8 @@ EVENTS.update({
     "paldea_swift": {"lines": ["Nemona: You're okay! Let's swap numbers - and take this, a little thank-you present."],
                      "gift_item": {"TM032": 1}, "flag": "pd_swift"},
     "paldea_legend": {"world": "paldea_story", "legend": True, "flag": "pd_legend"},
-    "paldea_lp": {"lines": ["Nemona: Here's some spending money for the Academy - you'll need it in Mesagoza!"],
-                  "gift_item": {"money": 5000}, "flag": "pd_lp"},   # (League Points, as money until LP exist)
+    "paldea_lp": {"lines": ["Nemona: Here, some League Points! Every Pokemon Center has a TM Machine, and it runs on them."],
+                  "gift_item": {"lp": 5000}, "flag": "pd_lp"},   # (League Points: src/world/paldea_lp.py)
 })
 EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt - Bulbapedia's walkthrough parts 2-3, our
     # words; the scenes dev/builders/town_maps/paldea.py. Teams and levels as the walkthrough's: Nemona's second, the two
@@ -1642,17 +1624,20 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
         "tera": [None, None, "BUG"], "badge_reward": "BUG", "is_boss_battle": True, "rewards": {"balls": 5, "TM021": 1},
         "dialogue": {"player_won": ["Katy: Oh my, you're a natural! Here's the Bug Badge - and my TM, Pounce. Enjoy!"],
                      "player_lost": ["Katy: Not quite baked yet! Rest up and try again, sweetie."]}}},
-    "paldea_klawf_1": {"flag": "pd_klawf_1", "battle": {   # (the Stony Cliff Titan, first round: 12-07)
+    "paldea_klawf_1": {"flag": "pd_klawf_1", "battle": {"movesets": {"950": ["VICE-GRIP", "ROCK-SMASH", "BLOCK", "ROCK-TOMB"]},   # (Serebii's Titan page, F3 12-10)
+           # (the Stony Cliff Titan, first round: 12-07)
         "name": "Klawf", "class": "POKEMON", "sprite": "mon:950", "team": [950], "levels": [16], "rewards": {"balls": 0},
         "is_boss_battle": True, "no_catch": True,
         "dialogue": {"player_won": ["Klawf scuttled away up the cliff!", "Arven: It's heading for its hideout - up the slope, quick!"],
                      "player_lost": ["Arven: Whoa, are you okay? Let's patch up your team and try again."]}}},
-    "paldea_klawf_2": {"flag": "pd_klawf", "heal": True, "battle": {   # (round two: Klawf ate the Herba Mystica - a Titan's aura)
+    "paldea_klawf_2": {"flag": "pd_klawf", "heal": True, "battle": {"movesets": {"950": ["VICE-GRIP", "ROCK-SMASH", "BLOCK", "ROCK-TOMB"]},   # (Serebii's Titan page, F3 12-10)
+           # (round two: Klawf ate the Herba Mystica - a Titan's aura)
         "name": "Klawf", "class": "POKEMON", "sprite": "mon:950", "team": [950], "levels": [16], "rewards": {"balls": 3},
         "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"DEF": 1, "ATK": 1}},
         "dialogue": {"player_won": ["Klawf shrank back to its normal size and scurried off.",
                                     "Arven: You did it! The Herba Mystica's ours! Mabosstiff, hang on - I'll make you a sandwich.",
                                     "Arven: Here, your partner gets one too. It looks so happy!",
+                                    "Your ride learned to Dash! Hold Shift out in the wild to race along on its back.",
                                     "Arven: That's one Titan down. I'll mark the next one on your map."],
                      "player_lost": ["Arven: That herb made it way tougher. Rest up and we'll try again."]}}},
     "paldea_brassius": {"flag": "pd_brassius", "heal": True,   # (Artazon's Gym Leader on the windmill court, once the ten Sunflora are back: 12-07)
@@ -1672,16 +1657,19 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
         "dialogue": {"player_won": ["The Starmobile sputtered to a stop!", "Giacomo: ...That's it. Segin Squad's done. The band breaks up.",
                                     "Giacomo: Take this TM, Foul Play. You earned it.", "(Your phone buzzes.) Cassiopeia: The Dark crew's base is down. One down, four to go."],
                      "player_lost": ["Giacomo: The Starmobile hits the high notes. Try again when you're ready."]}}},
-    "paldea_bombirdier_1": {"flag": "pd_bombirdier_1", "battle": {   # (the Open Sky Titan, first round: 12-07)
+    "paldea_bombirdier_1": {"flag": "pd_bombirdier_1", "battle": {"movesets": {"962": ["ROCK-THROW", "WING-ATTACK", "PLUCK", "TORMENT"]},   # (Serebii's Titan page, F3 12-10)
+           # (the Open Sky Titan, first round: 12-07)
         "name": "Bombirdier", "class": "POKEMON", "sprite": "mon:962", "team": [962], "levels": [20], "rewards": {"balls": 0},
         "is_boss_battle": True, "no_catch": True,
         "dialogue": {"player_won": ["Bombirdier flapped off toward the cliff above!", "Arven: It's going back to its nest - come on!"],
                      "player_lost": ["Arven: You okay? Let's rest up and give it another go."]}}},
-    "paldea_bombirdier_2": {"flag": "pd_bombirdier", "heal": True, "battle": {   # (round two at its nest: the Herba Mystica - a Titan's aura)
+    "paldea_bombirdier_2": {"flag": "pd_bombirdier", "heal": True, "battle": {"movesets": {"962": ["ROCK-THROW", "WING-ATTACK", "PLUCK", "TORMENT"]},   # (Serebii's Titan page, F3 12-10)
+           # (round two at its nest: the Herba Mystica - a Titan's aura)
         "name": "Bombirdier", "class": "POKEMON", "sprite": "mon:962", "team": [962], "levels": [20], "rewards": {"balls": 3},
         "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"SPA": 1, "SPE": 1}},
         "dialogue": {"player_won": ["Bombirdier shrank back down and flew away.",
                                     "Arven: Another Herba Mystica! Mabosstiff, sandwich time - and one for your partner, too.",
+                                    "Your ride learned to Swim! It can carry you across the water now.",
                                     "Arven: That's two Titans down. I'll mark the next one on your map."],
                      "player_lost": ["Arven: The herb made it way tougher. Rest up and we'll try again."]}}},
     "paldea_mela": {"flag": "pd_mela_1", "heal": True, "battle": {   # (the Schedar Squad's boss, after the Star Barrage: 12-07)
@@ -1696,16 +1684,19 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
                                     "Mela: Here - Flame Charge. Don't make me regret it.",
                                     "(Your phone buzzes.) Cassiopeia: The Fire crew's base is down. Two down, three to go."],
                      "player_lost": ["Mela: Ha! The Starmobile runs hot. Try again when you've cooled off."]}}},
-    "paldea_orthworm_1": {"flag": "pd_orthworm_1", "battle": {   # (the Lurking Steel Titan, first round: 12-07)
+    "paldea_orthworm_1": {"flag": "pd_orthworm_1", "battle": {"movesets": {"968": ["IRON-TAIL", "HEADBUTT", "WRAP", "SANDSTORM"]},   # (Serebii's Titan page, F3 12-10)
+           # (the Lurking Steel Titan, first round: 12-07)
         "name": "Orthworm", "class": "POKEMON", "sprite": "mon:968", "team": [968], "levels": [29], "rewards": {"balls": 0},
         "is_boss_battle": True, "no_catch": True,
         "dialogue": {"player_won": ["Orthworm burrowed into the ground and tunneled off!", "Arven: It's heading for its den up the valley - after it!"],
                      "player_lost": ["Arven: That thing's tough. Let's heal up and go again."]}}},
-    "paldea_orthworm_2": {"flag": "pd_orthworm", "heal": True, "battle": {   # (round two at its den: the Herba Mystica - a Titan's aura)
+    "paldea_orthworm_2": {"flag": "pd_orthworm", "heal": True, "battle": {"movesets": {"968": ["IRON-TAIL", "HEADBUTT", "WRAP", "SANDSTORM"]},   # (Serebii's Titan page, F3 12-10)
+           # (round two at its den: the Herba Mystica - a Titan's aura)
         "name": "Orthworm", "class": "POKEMON", "sprite": "mon:968", "team": [968], "levels": [29], "rewards": {"balls": 3},
         "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"DEF": 1, "SPD": 1}},
         "dialogue": {"player_won": ["Orthworm shrank back down and slithered away.",
                                     "Arven: Herba Mystica number three! Mabosstiff's going to love this one.",
+                                    "Your ride learned the High Jump! It can leap up the lower rock faces now.",
                                     "Arven: I'll mark the next Titan on your map. See you there!"],
                      "player_lost": ["Arven: The herb made it super tough. Rest up and we'll try again."]}}},
     "paldea_iono_fan_1": {"flag": "pd_walksabout_1", "heal": True,   # (Iono's Gym Test, round 1 found: a fan battles you on stream, 12-07)
@@ -1765,55 +1756,61 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
                                     "Atticus: Take Gunk Shot. Let it remind you of this day.",
                                     "(Your phone buzzes.) Cassiopeia: The Poison crew's base is down. Three down, two to go."],
                      "player_lost": ["Atticus: The poison lingers. Come again when you've recovered."]}}},
-    "paldea_great_tusk_1": {"flag": "pd_tusk_1", "battle": {   # (the Quaking Earth Titan, first round: 12-07; Great Tusk, its side's own)
+    "paldea_great_tusk_1": {"flag": "pd_tusk_1", "battle": {"movesets": {"984": ["RAPID-SPIN", "BRICK-BREAK", "KNOCK-OFF", "STOMPING-TANTRUM"]},   # (Serebii's Titan page, F3 12-10)
+           # (the Quaking Earth Titan, first round: 12-07; Great Tusk, its side's own)
         "name": "Great Tusk", "class": "POKEMON", "sprite": "mon:984", "team": [984], "levels": [45], "rewards": {"balls": 0},
         "is_boss_battle": True, "no_catch": True,
         "dialogue": {"player_won": ["Great Tusk smashed through the rock wall and charged off!", "Arven: It's heading for its den behind the rocks - come on!"],
                      "player_lost": ["Arven: That Titan hits like a landslide. Heal up and we'll go again."]}}},
-    "paldea_great_tusk_2": {"flag": "pd_tusk", "heal": True, "battle": {   # (round two at its den: the Herba Mystica - a Titan's aura)
+    "paldea_great_tusk_2": {"flag": "pd_tusk", "heal": True, "battle": {"movesets": {"984": ["RAPID-SPIN", "BRICK-BREAK", "KNOCK-OFF", "STOMPING-TANTRUM"]},   # (Serebii's Titan page, F3 12-10)
+           # (round two at its den: the Herba Mystica - a Titan's aura)
         "name": "Great Tusk", "class": "POKEMON", "sprite": "mon:984", "team": [984], "levels": [45], "rewards": {"balls": 3},
         "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"ATK": 1, "DEF": 1}},
         "dialogue": {"player_won": ["Great Tusk shrank back down and wandered off into the desert.",
                                     "Arven: Herba Mystica number four! One more and Mabosstiff's back to its old self.",
+                                    "Your ride learned to Glide! It can sail down off steep rock faces now.",
                                     "Arven: I'll mark the last Titan on your map. Thanks, really."],
                      "player_lost": ["Arven: The herb made it even stronger. Rest up and we'll try again."]}}},
-    "paldea_iron_treads_1": {"flag": "pd_tusk_1", "battle": {   # (the Quaking Earth Titan, first round: 12-07; Iron Treads, its side's own)
+    "paldea_iron_treads_1": {"flag": "pd_tusk_1", "battle": {"movesets": {"990": ["RAPID-SPIN", "IRON-HEAD", "KNOCK-OFF", "STOMPING-TANTRUM"]},   # (Serebii's Titan page, F3 12-10)
+           # (the Quaking Earth Titan, first round: 12-07; Iron Treads, its side's own)
         "name": "Iron Treads", "class": "POKEMON", "sprite": "mon:990", "team": [990], "levels": [45], "rewards": {"balls": 0},
         "is_boss_battle": True, "no_catch": True,
         "dialogue": {"player_won": ["Iron Treads smashed through the rock wall and charged off!", "Arven: It's heading for its den behind the rocks - come on!"],
                      "player_lost": ["Arven: That Titan hits like a landslide. Heal up and we'll go again."]}}},
-    "paldea_iron_treads_2": {"flag": "pd_tusk", "heal": True, "battle": {   # (round two at its den: the Herba Mystica - a Titan's aura)
+    "paldea_iron_treads_2": {"flag": "pd_tusk", "heal": True, "battle": {"movesets": {"990": ["RAPID-SPIN", "IRON-HEAD", "KNOCK-OFF", "STOMPING-TANTRUM"]},   # (Serebii's Titan page, F3 12-10)
+           # (round two at its den: the Herba Mystica - a Titan's aura)
         "name": "Iron Treads", "class": "POKEMON", "sprite": "mon:990", "team": [990], "levels": [45], "rewards": {"balls": 3},
         "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"ATK": 1, "DEF": 1}},
         "dialogue": {"player_won": ["Iron Treads shrank back down and wandered off into the desert.",
                                     "Arven: Herba Mystica number four! One more and Mabosstiff's back to its old self.",
+                                    "Your ride learned to Glide! It can sail down off steep rock faces now.",
                                     "Arven: I'll mark the last Titan on your map. Thanks, really."],
                      "player_lost": ["Arven: The herb made it even stronger. Rest up and we'll try again."]}}},
     "paldea_nemona_3": {"flag": "pd_nemona_3", "heal": True,   # (Levincia's Gym lobby, before Iono's test: the third Gym; 12-08)
-                        "lines": ["Nemona: There you are! You're in Levincia, so I came running.",
-                                  "Nemona: Before Iono's test - let's battle! I want to see how strong your team's gotten!"], "battle": {
+                        "lines": ["Nemona: There you are! Your third Gym - I came running!",
+                                  "Nemona: Before the test - let's battle! I want to see how strong your team's gotten!"], "battle": {
         "name": "Nemona", "class": "PKMN_TRAINER", "sprite": "nemona.png", "team": [744, 921, 913], "levels": [21, 21, 22],
         "team_choice": {"906": [744, 921, 913], "909": [744, 921, 907], "912": [744, 921, 910]},
         "tera_choice": {"906": [None, None, "WATER"], "909": [None, None, "GRASS"], "912": [None, None, "FIRE"]},
         "rewards": {"FULL_HEAL": 3},
-        "dialogue": {"player_won": ["Nemona: Wow! You keep getting better! Here - some Full Heals for Iono's test."],
-                     "player_lost": ["Nemona: Ha, I won! Take these Full Heals anyway - good luck with Iono!"]}}},
+        "dialogue": {"player_won": ["Nemona: Wow! You keep getting better! Here - some Full Heals for the Gym Test."],
+                     "player_lost": ["Nemona: Ha, I won! Take these Full Heals anyway - good luck with the Gym!"]}}},
     "paldea_medali_santiago": {"flag": "pd_larry_hint_1", "heal": True,   # (Medali's Gym Test: students who are after Larry too, 12-08)
                                "lines": ["Santiago: You're hunting Larry's secret menu too? Battle me for a hint!"], "battle": {
-        "name": "Santiago", "class": "PKMN_TRAINER", "sprite": "b2_school_kid_m.png", "team": [206], "levels": [34],
+        "name": "Santiago", "class": "PKMN_TRAINER", "sprite": "sd_florian-s.png", "team": [206], "levels": [34],
         "rewards": {"balls": 1},
         "dialogue": {"player_won": ["Santiago: Fine, here's my hint: I could really go for some ice cream right now...",
                                     "Santiago: Maybe check the Sugar-N-Ice cart by the Treasure Eatery?"],
                      "player_lost": ["Santiago: No hint for you! Come back stronger."]}}},
     "paldea_medali_gisela": {"flag": "pd_larry_hint_2", "heal": True,
                              "lines": ["Gisela: A hint? You'll have to earn it!"], "battle": {
-        "name": "Gisela", "class": "PKMN_TRAINER", "sprite": "b2_school_kid_f.png", "team": [217], "levels": [34],
+        "name": "Gisela", "class": "PKMN_TRAINER", "sprite": "sd_juliana-s.png", "team": [217], "levels": [34],
         "rewards": {"balls": 1},
         "dialogue": {"player_won": ["Gisela: Okay, okay. Listen to the blue bird Pokemon. It knows something!"],
                      "player_lost": ["Gisela: Nope! My hint stays secret."]}}},
     "paldea_medali_adara": {"flag": "pd_larry_hint_3", "heal": True,
                             "lines": ["Adara: Let's battle! Winner gets a clue!"], "battle": {
-        "name": "Adara", "class": "PKMN_TRAINER", "sprite": "b2_school_kid_f.png", "team": [735, 820], "levels": [34, 34],
+        "name": "Adara", "class": "PKMN_TRAINER", "sprite": "sd_juliana-s.png", "team": [735, 820], "levels": [34, 34],
         "rewards": {"balls": 1},
         "dialogue": {"player_won": ["Adara: You win. Look for a dark spot with stairs all around it - by the amphitheater."],
                      "player_lost": ["Adara: Ha! The clue's mine!"]}}},
@@ -1869,7 +1866,7 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
                                     "Ryme: And my TM, Shadow Ball. Keep that rhythm going!"],
                      "player_lost": ["Ryme: The show's over for now. Come back with a better beat!"]}}},
     "paldea_star_grunt_1": {"flag": "pd_star_1", "battle": {
-        "name": "Team Star Grunt", "class": "GRUNT", "sprite": "star_grunt_f.png", "team": [944], "levels": [8],
+        "name": "Team Star Grunt", "class": "GRUNT", "sprite": "sd_stargruntf-s.png", "team": [944], "levels": [8],
         "rewards": {"balls": 2},
         "dialogue": {"player_won": ["Grunt: Whaaat?! Some new kid just beat me?!"],
                      "player_lost": ["Grunt: Heh. Stay outta Team Star's business, new kid."]}}},
@@ -1877,7 +1874,7 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
                                   "Nemona: Let me see your partner... yep, its Tera Type is the same as its usual type."],
                         "gift_item": {"TERA_ORB": 1}, "flag": "pd_tera_orb"},
     "paldea_star_grunt_2": {"flag": "pd_star_2", "battle": {
-        "name": "Team Star Grunt", "class": "GRUNT", "sprite": "star_grunt_m.png", "team": [734], "levels": [9],
+        "name": "Team Star Grunt", "class": "GRUNT", "sprite": "sd_stargrunt-s.png", "team": [734], "levels": [9],
         "rewards": {"balls": 2},
         "dialogue": {"player_won": ["Grunt: Terastal?! No fair! We're outta here!"],
                      "player_lost": ["Grunt: Ha! Team Star doesn't lose to new kids!"]}}},
@@ -1918,7 +1915,7 @@ EVENTS.update({   # (Paldea Batch 7, 12-08: Nemona before Tulip's test, the Emot
         "dialogue": {"player_won": ["Nemona: Wow... you just keep getting stronger! I love it!",
                                     "Nemona: Here, take these Max Potions. One more Gym after this one - go get it!"],
                      "player_lost": ["Nemona: Got you this time! Here, take these Max Potions anyway.",
-                                     "Nemona: Rest up and go show Tulip what you've got!"]}}},
+                                     "Nemona: Rest up and go show this Gym what you've got!"]}}},
     "paldea_tulip_emily": {"flag": "pd_tulip_2", "heal": True,   # (after the practice's first half)
                            "lines": ["Dendra: First half done! Now show those feelings in battle - Gym Trainer Emily!"], "battle": {
         "name": "Gym Trainer Emily", "class": "PKMN_TRAINER", "sprite": "b2_psychic_f.png", "team": [575, 281], "levels": [43, 43],
@@ -1985,7 +1982,8 @@ EVENTS.update({   # (Paldea Batch 8, 12-08: Grusha after the Snow Slope Run; the
         "is_boss_battle": True, "no_catch": True, "totem": {"aura": {"ATK": 1, "DEF": 1}},
         "dialogue": {"player_won": ["Dondozo flopped over and lay still.", "Arven: We did it! That's the last Titan - wait, what's that little guy doing?"],
                      "player_lost": ["Arven: The herb made it even tougher. Rest up and we'll go again."]}}},
-    "paldea_tatsugiri": {"flag": "pd_dondozo", "heal": True, "battle": {   # (round three: the Tatsugiri was the real Titan all along)
+    "paldea_tatsugiri": {"flag": "pd_dondozo", "heal": True, "battle": {"movesets": {"978": ["MUDDY-WATER", "ICY-WIND", "TAUNT", "DRAGON-PULSE"]},   # (Serebii's Titan page, F3 12-10)
+           # (round three: the Tatsugiri was the real Titan all along)
         "name": "Tatsugiri", "class": "POKEMON", "sprite": "mon:978", "team": [978], "levels": [57], "rewards": {"balls": 3},
         "is_boss_battle": True, "no_catch": True, "titan": 2,
         "dialogue": {"player_won": ["Tatsugiri shrank back down and darted into the water.",
@@ -2025,7 +2023,7 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
     "paldea_larry_e4": {"flag": "pd_larry_e4", "heal": True,
                         "lines": ["Larry: ...Us again. Yes, I'm Elite Four too. Flying types, this time.",
                                   "Larry: Overtime's still time. Let's get it done."], "battle": {
-        "name": "Elite Four Larry", "class": "ELITE_FOUR", "sprite": "larry.png", "team": [357, 741, 334, 398, 973],
+        "name": "Elite Four Larry", "class": "ELITE_FOUR", "sprite": "larry.png", "team": [357, 7041, 334, 398, 973],
         "levels": [59, 59, 59, 59, 60], "tera": [None, None, None, None, "FLYING"], "is_boss_battle": True, "rewards": {"balls": 5},
         "dialogue": {"player_won": ["Larry: Clocking out. Hassel's the last of us."],
                      "player_lost": ["Larry: Back to work. Come try again."]}}},
@@ -2048,7 +2046,8 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
                      "player_lost": ["Geeta: Not today. Train well, and come back to the roof."]}}},
     "paldea_champion": {"lines": ["Geeta: Your name goes on the League's register as a Champion-ranked trainer.",
                                   "Geeta: Now - someone has been pacing outside the whole time. Let's go down."],
-                        "flag": "pd_champion", "travel": "PALDEA_LEAGUE"},
+                        "flag": "pd_champion", "scene": "hall_of_fame", "call": False, "travel": "PALDEA_LEAGUE"},   # (your
+    #  team on the register: the Hall of Fame's record, no call from Mum yet - The Way Home is still to come; 12-12)
     "paldea_nemona_8": {"flag": "pd_nemona_champ", "heal": True,   # (Mesagoza's central plaza by the Center: champion to champion)
                         "lines": ["Nemona: You came! Champion versus Champion - I've waited for this since the day we met!",
                                   "Nemona: No holding back. Let's go!"], "battle": {
@@ -2058,50 +2057,80 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
         "tera_choice": {"906": [None, None, None, None, None, "WATER"], "909": [None, None, None, None, None, "GRASS"], "912": [None, None, None, None, None, "FIRE"]},
         "is_boss_battle": True, "rewards": {"balls": 10},
         "dialogue": {"player_won": ["Nemona: That was... the best battle of my whole life. You're amazing!",
-                                    "Nemona: We're real rivals now. Let's head back to the dorms - I'm wiped out!"],
+                                    "Nemona: We're real rivals now. Let's head back to the Academy - I'm wiped out!"],
                      "player_lost": ["Nemona: Ha! But that was close. Rematch - right now? Heal up first!"]}}},
+    # (F12 12-14, as in Scarlet - IGN's Victory Road and Starfall Street ends: back to your dorm room after Nemona's battle,
+    #  and after Team Star's bosses are reunited, where the Director's call comes)
+    "paldea_nemona_dorm": {"flag": "pd_nemona_dorm", "heal": True,
+                           "lines": ["(You and Nemona walk back up to the Academy together, talking about every turn of the battle...)"],
+                           # (then she says her piece at your dorm room's door: the dorm's own scene, F12 12-14)
+                           "travel": "PALDEA_ACADEMY", "land": ["dorm", 5, 6]},
+    "paldea_star_dorm": {"flag": "pd_star_dorm", "also_flags": ["pd_star_gather"], "unset_flags": ["pd_star_night"], "heal": True,   # (the gather scene's own flag: the
+                         #  travel leaves the schoolyard before that scene can set it)
+                         "lines": ["(Back in your dorm room. Team Star are together again - you can still hear them laughing outside.)",
+                                   "(Ding-dong! \"Would {player_name} please come to the Director's Office? Thank you.\")"],
+                         "travel": "PALDEA_ACADEMY", "land": ["dorm", 5, 6]},
     "paldea_arven_lab": {"flag": "path_of_legends_complete", "heal": True,   # (the lighthouse lab: his parent's message, then the battle)
-                         "lines": ["Arven: Thanks for coming. This lighthouse was my hideout when I was little.",
-                                   "Arven: Mabosstiff's all better now, because of you. So... battle me. Him and me, full strength."], "battle": {
+                         "lines": ["Arven: Thanks for coming. This lighthouse was my hideout when I was little."],
+                         "scene": "flashback", "title": "Memories... Arven",   # (F12 12-13: his memory, then the battle)
+                         "cast": ["sheet:pd_arven.png", "mon:942"],   # (Maschiff: its following sheet, facing you)
+                         "beats": [[-1, "The lab under the lighthouse, years ago. A boy and a puppy, and a screen that never switched off."],
+                                   [0, "Arven: Mum's busy again. ...It's fine. You're here, right, Maschiff?"],
+                                   [1, "(Maschiff barked and pressed against his leg.)"],
+                                   [-1, "A message blinked on the screen: the Professor, too busy for supper. Again."],
+                                   [0, "Arven: Then I'll make the sandwiches. Good ones. ...Someone has to."]],
+                         "after": ["Arven: Mabosstiff's all better now, because of you. So... battle me. Him and me, full strength."], "battle": {
         "name": "Arven", "class": "PKMN_TRAINER", "sprite": "arven.png", "team": [820, 949, 934, 952, 91, 943],
         "levels": [58, 61, 62, 60, 59, 63], "tera": [None, None, None, None, None, "DARK"], "is_boss_battle": True,
         "rewards": {"balls": 5},
         "dialogue": {"player_won": ["Arven: Ha... we lost, buddy. But we fought like ourselves again.",
                                     "Arven: Here - one of my special sandwiches. You've earned it. Thanks, for real."],
                      "player_lost": ["Arven: We did it, Mabosstiff! ...Come back anytime for another round."]}}},
-    "paldea_clavell": {"flag": "pd_clive", "heal": True,   # (Clive at the Academy's doors: Clavell, saying he's Cassiopeia)
-                       "lines": ["Clive: Hold it right there! ...Ahem. The game is up.",
-                                 "(He pulls off the wig and glasses - it's Director Clavell!)",
-                                 "Clavell: Yes, I've been watching you as Clive. And I'm the one behind Team Star. Cassiopeia - that's me!",
-                                 "Clavell: If you want the truth, you'll have to beat it out of me."], "battle": {
-        "name": "Director Clavell", "class": "BOSS", "sprite": "clavell.png", "team": [765, 460, 130, 855, 591, 911],
-        "levels": [60, 60, 60, 60, 60, 61],
-        "team_choice": {"906": [765, 460, 130, 855, 591, 911], "909": [765, 460, 130, 855, 591, 914], "912": [765, 460, 130, 855, 591, 908]},
-        "is_boss_battle": True, "rewards": {"balls": 5},
-        "dialogue": {"player_won": ["Clavell: Wonderful! ...And I must confess. I am not Cassiopeia.",
-                                    "Clavell: The real one wants to meet you - in the schoolyard, tonight."],
-                     "player_lost": ["Clavell: Not quite! Come back when you're ready."]}}},
+    "paldea_clavell": {"flag": "pd_clive", "also_flags": ["pd_star_night"],   # (night falls - assets/data/night_tint.json; Clive at the Academy's doors, all five squads beaten: Cassiopeia's message - F12 12-14,
+                       "lines": ["Clive: You did it - all five squad bosses! Operation Starfall's nearly done.",   #  Bulbapedia's Penny page)
+                                 "Clive: Cassiopeia just messaged me. The big boss wants to meet you - here, in the schoolyard, after dark.",
+                                 "Clive: I'll be there too. I want to see how this ends."]},
     "paldea_penny": {"flag": "pd_penny", "heal": True,   # (the schoolyard at night: Cassiopeia is Penny)
                      "lines": ["Penny: ...It's me. I'm Cassiopeia. I made Team Star, and I started Operation Starfall.",
                                "Penny: I wanted the bullies gone and my friends safe. Then I asked you to tear it all down.",
-                               "Penny: So let's finish it. My Eevee family and me - full power."], "battle": {
+                               "Penny: Clive, record this for the bosses, okay? ...So let's finish it. My Eevee family and me - full power."], "battle": {
         "name": "Penny", "class": "BOSS", "sprite": "penny.png", "team": [197, 136, 134, 135, 470, 700],
         "levels": [62, 62, 62, 62, 62, 63], "tera": [None, None, None, None, None, "FAIRY"], "is_boss_battle": True,
         "rewards": {"balls": 10},
         "dialogue": {"player_won": ["Penny: ...Yeah. You win. Operation Starfall's over.",
-                                    "Clavell: Then let's talk it all through in my office - all of Team Star together."],
+                                    "Penny: Team Star's reign is over. ...Good. That's what I wanted."],
                      "player_lost": ["Penny: Not good enough. Come back and finish it."]}}},
-    "paldea_star_office": {"flag": "pd_star_office",   # (the Director's office: the squad bosses back together, Penny forgiven)
-                           "lines": ["Clavell: Team Star won't be expelled. The bullies are gone, and so is the old staff who ignored them.",
-                                     "Penny: Thanks... all of you. I'll start coming to class again. Maybe.",
-                                     "Clavell: And you - thank you. Operation Starfall is complete."]},
-    "paldea_penny_tm": {"flag": "starfall_street_complete",   # (the school stairs: Penny pays you back)
-                        "lines": ["Penny: Hey. I... wanted to say thanks properly. Here. It's a strong one.",
-                                  "Penny: If you ever need a hand - with anything - just ask. I owe you."],
+    "paldea_star_office": {"flag": "pd_star_office", "heal": True,   # (the Director's office: his thanks, a battle, then Penny owns up)
+                           "lines": ["Clavell: Thank you. Without you, I'd never have learned what Team Star went through.",
+                                     "Clavell: Allow me to thank you properly - as a Trainer!"],
+                           "battle": {
+        "name": "Director Clavell", "class": "BOSS", "sprite": "clavell.png", "team": [765, 460, 855, 591, 130, 911],
+        "levels": [60, 60, 60, 60, 60, 61],
+        "team_choice": {"906": [765, 460, 855, 591, 130, 911], "909": [765, 460, 855, 229, 591, 914], "912": [765, 460, 855, 130, 229, 908]},   # (Serebii's three teams, F3 12-10: Houndoom / Gyarados by starter)
+        "is_boss_battle": True, "rewards": {"balls": 5},
+        "dialogue": {"player_won": ["Clavell: Splendid! Thank you - for Team Star, and for letting an old man help.",
+                                    "(Penny comes in.)",
+                                    "Penny: Um... about the LP you got for each base. I took it from the League's system. I hacked it.",
+                                    "Penny: So punish me more than the others. That's only fair.",
+                                    "Clavell: ...I'll talk it over with Chairwoman Geeta. For now, thank you both. Operation Starfall is complete."],
+                     "player_lost": ["Clavell: Not quite! Come back when you're ready."]}}},
+    "paldea_star_memory": {"flag": "pd_star_memory",   # (F12 12-14: after Penny's battle, as in Scarlet - her last call with the bosses)
+                           "scene": "flashback", "title": "A year and a half ago...",
+                           "cast": ["sheet:pd_penny.png", "sheet:g5_giacomo.png", "sheet:g5_mela.png", "sheet:g5_atticus.png",
+                                    "sheet:g5_ortega.png", "sheet:g5_eri.png"],
+                           "beats": [[-1, "Late at night, after the bullies had gone. The squad bosses on a call with their big boss."],
+                                     [1, "Giacomo: Boss, you can't take all the blame yourself!"],
+                                     [2, "Mela: We stood up to them together. We'll answer for it together."],
+                                     [0, "Penny: It's fine. If it's only me, you all get to stay at school."],
+                                     [4, "Ortega: But... we'll see you again, right?"],
+                                     [0, "Penny: Thanks for being my friends. You're my greatest treasure. ...Hasta la vistar."],
+                                     [-1, "She'd been standing just outside their door. The next day, she left for Galar."]]},
+    "paldea_penny_tm": {"flag": "starfall_street_complete",   # (the school stairs, after she runs up them: her thank-you)
+                        "lines": ["(Penny left something on the step: a TM, with a little star drawn on it.)"],
                         "gift_item": {"TM169": 1}},
     # ---- Batch 10 (paldea-2 12-08): The Way Home - the Zero Gate, Area Zero's four Research Stations, the Zero Lab, the
     # AI Professor and the other Koraidon; the ending (Bulbapedia's Area Zero and Zero Lab pages, IGN's The Way Home). The
-    # Paradox Pokemon fights are single battles (Scarlet: multi battles beside Nemona / Penny / Arven - skip list). Each
+    # Paradox Pokemon fights are tag battles beside Nemona / Penny / Arven (the block after this one; F8 12-12). Each
     # side its own (12-09, the encyclopedia: Jordan 12-06, both versions' stories): Scarlet's ancient Paradox Pokemon, Sada
     # and Koraidon; Violet's (the "_v" events, same flags) future ones, Turo and Miraidon.
     "paldea_zero_gate": {"flag": "pd_zero_gate",   # (the Zero Gate's lobby: Arven, once all three paths are done)
@@ -2138,12 +2167,14 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
                           "lines": ["You pressed the button. The second lock opened.",
                                     "Arven: ...This is the Scarlet Book. The one from my childhood. Professor Sada's notes are in it.",
                                     "Arven: Ancient Pokemon, brought here from the past. Here - you should carry it.",
-                                    "Professor: Station No. 3 is to the east, near the cloud layer."]},
+                                    "Professor: Station No. 3 is to the east, near the cloud layer."],
+                          "gift_item": {"SCARLET_BOOK": 1}},   # (F12 12-14: the book in the Bag, as in Scarlet - Bulbapedia's Scarlet Book)
     "paldea_zero_lock2_v": {"flag": "pd_zero_lock2",   # (Violet: the Violet Book)
                             "lines": ["You pressed the button. The second lock opened.",
                                       "Arven: ...This is the Violet Book. The one from my childhood. Professor Turo's notes are in it.",
                                       "Arven: Future Pokemon, brought here from what's to come. Here - you should carry it.",
-                                      "Professor: Station No. 3 is to the east, near the cloud layer."]},
+                                      "Professor: Station No. 3 is to the east, near the cloud layer."],
+                            "gift_item": {"VIOLET_BOOK": 1}},
     "paldea_zero_greattusk": {"flag": "pd_zero_st3_mon", "heal": True, "battle": {   # (outside Research Station No. 3)
         "name": "Great Tusk", "class": "POKEMON", "sprite": "mon:984", "team": [984], "levels": [62], "rewards": {"balls": 2},
         "is_boss_battle": True, "no_catch": True,
@@ -2180,45 +2211,45 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
                                       "Professor: The time machine below must be shut down, or Paldea will be overrun by Paradox Pokemon.",
                                       "Professor: Bring the book Arven gave you. Take the lift down - I'll meet you there."]},
     "paldea_ai_sada": {"flag": "pd_ai_sada", "heal": True,   # (the time machine room: the book on the pedestal, then the battle)
+                       "take_item": {"SCARLET_BOOK": 1},   # (F12 12-14: the book goes into the machine)
                        "lines": ["You placed the Scarlet Book on the pedestal. The machine began to shut down -",
                                  "Professor: ...Warning. Protection protocol engaged. I must defend the machine. I'm sorry.",
                                  "Professor: Please - defeat me."], "battle": {
-        "name": "AI Professor Sada", "class": "BOSS", "sprite": "sada.png", "team": [988, 985, 986, 987, 989, 1005],
+        "name": "AI Professor Sada", "class": "BOSS", "sprite": "sd_sada-ai.png", "team": [988, 985, 986, 987, 989, 1005],
         "levels": [66, 66, 66, 66, 66, 67], "is_boss_battle": True, "rewards": {"balls": 10},
         "dialogue": {"player_won": ["Professor: ...Thank you. Now - wait. Something's wrong.",
                                     "PARADISE PROTECTION PROTOCOL ACTIVATED. All Poke Balls not registered to the Professor are locked."],
                      "player_lost": ["Professor: Please... try again. You have to stop me."]}}},
     "paldea_ai_turo": {"flag": "pd_ai_sada", "heal": True,   # (Violet: AI Turo, the future Paradox team - Bulbapedia's Zero Lab)
+                       "take_item": {"VIOLET_BOOK": 1},
                        "lines": ["You placed the Violet Book on the pedestal. The machine began to shut down -",
                                  "Professor: ...Warning. Protection protocol engaged. I must defend the machine. I'm sorry.",
                                  "Professor: Please - defeat me."], "battle": {
-        "name": "AI Professor Turo", "class": "BOSS", "sprite": "b2_scientist_m.png", "team": [994, 991, 992, 993, 995, 1006],
+        "name": "AI Professor Turo", "class": "BOSS", "sprite": "sd_turo-ai.png", "team": [994, 991, 992, 993, 995, 1006],
         "levels": [66, 66, 66, 66, 66, 67], "is_boss_battle": True, "rewards": {"balls": 10},
         "dialogue": {"player_won": ["Professor: ...Thank you. Now - wait. Something's wrong.",
                                     "PARADISE PROTECTION PROTOCOL ACTIVATED. All Poke Balls not registered to the Professor are locked."],
                      "player_lost": ["Professor: Please... try again. You have to stop me."]}}},
-    "paldea_zero_koraidon": {"flag": "pd_zero_koraidon", "heal": True,   # (the other {legend} - your own fights it; Lv 72,
-                             "lines": ["A second {legend} roared down from the machine - the one from long ago.",   # Bulbapedia's
-                                       "Your {legend} stepped forward. Its Tera Orb began to glow..."], "battle": {   # Zero Lab)
-        "name": "Koraidon", "class": "POKEMON", "sprite": "mon:1007", "team": [1007], "levels": [72],
-        "rewards": {"balls": 10}, "is_boss_battle": True, "no_catch": True,
+    "paldea_zero_koraidon": {"world": "paldea_bosses", "guardian": True, "flag": "pd_zero_koraidon",   # (the other {legend} against your own:
+        "lines": ["A second {legend} roared down from the machine - the one from long ago.",   # src/world/paldea_bosses.py; F8 12-12)
+                  "You reached for a Poke Ball... It won't open! None of them will!",
+                  "One Poke Ball shook in your Bag - the one Arven gave you. Your {legend} leapt out to face its rival!"],
         "dialogue": {"player_won": ["The other {legend} fell. The Paradise Protection Protocol shut off.",
                                     "Professor: The machine can't stop while I'm part of it. So I'll go - through it, with it.",
                                     "Professor: Take care of each other. And of {legend}. ...Goodbye.",
                                     "The time machine went dark. Arven, Nemona and Penny ran in. It was over.",
                                     "...You all took the long way home, to Mesagoza."],
-                     "player_lost": ["Arven: Not yet! Get back up - we can still do this!"]}}},
-    "paldea_zero_miraidon": {"flag": "pd_zero_koraidon", "heal": True,   # (Violet: the other Miraidon)
-                             "lines": ["A second {legend} roared down from the machine - the one from the far future.",
-                                       "Your {legend} stepped forward. Its Tera Orb began to glow..."], "battle": {
-        "name": "Miraidon", "class": "POKEMON", "sprite": "mon:1008", "team": [1008], "levels": [72],
-        "rewards": {"balls": 10}, "is_boss_battle": True, "no_catch": True,
+                     "player_lost": ["Arven: Not yet! Get back up - we can still do this!"]}},
+    "paldea_zero_miraidon": {"world": "paldea_bosses", "guardian": True, "flag": "pd_zero_koraidon",   # (the other {legend} against your own:
+        "lines": ["A second {legend} roared down from the machine - the one from the far future.",   # src/world/paldea_bosses.py; F8 12-12)
+                  "You reached for a Poke Ball... It won't open! None of them will!",
+                  "One Poke Ball shook in your Bag - the one Arven gave you. Your {legend} leapt out to face its rival!"],
         "dialogue": {"player_won": ["The other {legend} fell. The Paradise Protection Protocol shut off.",
                                     "Professor: The machine can't stop while I'm part of it. So I'll go - through it, with it.",
                                     "Professor: Take care of each other. And of {legend}. ...Goodbye.",
                                     "The time machine went dark. Arven, Nemona and Penny ran in. It was over.",
                                     "...You all took the long way home, to Mesagoza."],
-                     "player_lost": ["Arven: Not yet! Get back up - we can still do this!"]}}},
+                     "player_lost": ["Arven: Not yet! Get back up - we can still do this!"]}},
     "paldea_way_home_end": {"flag": "beat_paldea_champion",   # (the Director's office after the credits: the region's end)
                             "lines": ["Clavell: Welcome back - all of you. I've heard everything. You did something remarkable.",
                                       "Clavell: Please take this. A Master Ball - for the one who saved Paldea.",
@@ -2226,7 +2257,7 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
                                       "Clavell: An excellent idea. And Geeta would like you to inspect the Gyms again, Champion."],
                             "gift_item": {"MASTER_BALL": 1}},
     # ---- Batch 11 (paldea-2 12-09): Geeta's Gym Inspections - each Leader again, Scarlet's gym_<type>_leader_02 teams
-    # (Lv65, the ace Lv66 and Terastallized; assets/paldea_postgame.json, dev/builders/paldea_postgame.py). After the ending.
+    # (Lv65, the ace Lv66 and Terastallized; assets/data/paldea_postgame.json, dev/builders/paldea_postgame.py). After the ending.
     "paldea_insp_katy": {"flag": "pd_insp_katy", "heal": True, "lines": ["Katy: An inspection? Oh my, Geeta's sent you! Well then, let's see how sweet you've grown, sweetie!"], "battle": {"name": "Katy", "class": "GYM_LEADER", "sprite": "katy.png", "team": [920, 205, 918, 214, 217], "levels": [65, 65, 65, 65, 66], "tera": [None, None, None, None, "BUG"], "is_boss_battle": True, "rewards": {"balls": 3}, "dialogue": {"player_won": ["Katy: Fresh from the oven - you passed with flying colors! I'll tell Geeta myself."], "player_lost": ["Katy: Not this time, Champion. Rest up and come back!"]}}},
     "paldea_insp_brassius": {"flag": "pd_insp_brassius", "heal": True, "lines": ["Brassius: The Champion, here to judge my Gym! Then let us paint the grandest canvas yet!"], "battle": {"name": "Brassius", "class": "GYM_LEADER", "sprite": "brassius.png", "team": [549, 286, 763, 930, 185], "levels": [65, 65, 65, 65, 66], "tera": [None, None, None, None, "GRASS"], "is_boss_battle": True, "rewards": {"balls": 3}, "dialogue": {"player_won": ["Brassius: Magnificent... A masterpiece to report to the Top Champion."], "player_lost": ["Brassius: Not this time, Champion. Rest up and come back!"]}}},
     "paldea_insp_iono": {"flag": "pd_insp_iono", "heal": True, "lines": ["Iono: An inspection stream?! Chat's going wild! Let's give 'em a show, Champ!"], "battle": {"name": "Iono", "class": "GYM_LEADER", "sprite": "iono.png", "team": [941, 939, 101, 405, 429], "levels": [65, 65, 65, 65, 66], "tera": [None, None, None, None, "ELECTRIC"], "is_boss_battle": True, "rewards": {"balls": 3}, "dialogue": {"player_won": ["Iono: Ahh, total wipeout! Still, best ratings ever. Tell Geeta I said hi!"], "player_lost": ["Iono: Not this time, Champion. Rest up and come back!"]}}},
@@ -2237,6 +2268,61 @@ EVENTS.update({   # (Paldea Batch 9, 12-08: the three finales. Victory Road - Ri
     "paldea_insp_grusha": {"flag": "pd_insp_grusha", "heal": True, "lines": ["Grusha: ...An inspection. I'll make it cold enough to count."], "battle": {"name": "Grusha", "class": "GYM_LEADER", "sprite": "grusha.png", "team": [873, 614, 975, 461, 334], "levels": [65, 65, 65, 65, 66], "tera": [None, None, None, None, "ICE"], "is_boss_battle": True, "rewards": {"balls": 3}, "dialogue": {"player_won": ["Grusha: ...You're the real thing. I'll tell Geeta my Gym passed - barely."], "player_lost": ["Grusha: Not this time, Champion. Rest up and come back!"]}}},
     "paldea_ace_done": {"flag": "pd_ace_told", "lines": ["Nemona: Every Gym inspected? Then it's time! The Academy Ace Tournament - students AND teachers!", "Nemona: Come to the Academy's front steps when you're ready. I'll be waiting!"]},
 })
+# ---- F8 (paldea-2 12-12): Area Zero's battles as tag battles, as in Scarlet - Nemona at Station No. 1, Penny at No. 2, Arven at
+# No. 3, then the lab door's three in a row with each of them (Bulbapedia's Area Zero page: both sides' Pokemon and moves).
+_QBP = ["QUICK-ATTACK", "BABY-DOLL-EYES"]
+AREA_ZERO_FRIENDS = {
+    "Nemona": {"name": "Nemona", "class": "PKMN_TRAINER", "sprite": "nemona.png", "team": [745, 706, 982, 968, 923, 914],
+               "team_choice": {"906": [745, 706, 982, 968, 923, 914], "909": [745, 706, 982, 968, 923, 908],   # (her starter: the
+                               "912": [745, 706, 982, 968, 923, 911]},                                       # one yours is weak to)
+               "levels": [65, 65, 65, 65, 65, 66],
+               "movesets": {"745": ["ACCELEROCK", "DRILL-RUN", "STONE-EDGE", "STEALTH-ROCK"],
+                            "706": ["DRAGON-PULSE", "MUDDY-WATER", "ICE-BEAM", "SLUDGE-BOMB"],
+                            "982": ["HYPER-DRILL", "DRILL-RUN", "DRAGON-RUSH", "COIL"],
+                            "968": ["IRON-TAIL", "BODY-PRESS", "EARTHQUAKE", "ROCK-BLAST"],
+                            "923": ["DOUBLE-SHOCK", "CLOSE-COMBAT", "ICE-PUNCH", "QUICK-ATTACK"],
+                            "914": ["AQUA-STEP", "BRICK-BREAK", "AERIAL-ACE", "ICE-SPINNER"],
+                            "908": ["FLOWER-TRICK", "THUNDER-PUNCH", "SHADOW-CLAW", "PLAY-ROUGH"],
+                            "911": ["TORCH-SONG", "EARTH-POWER", "SHADOW-BALL", "SNARL"]}},
+    "Penny": {"name": "Penny", "class": "PKMN_TRAINER", "sprite": "penny.png", "team": [197, 134, 135, 136, 470, 700],
+              "levels": [62, 62, 62, 62, 62, 63],
+              "movesets": {"197": ["DARK-PULSE", *_QBP, "PSYCHIC"], "134": ["HYDRO-PUMP", *_QBP, "AURORA-BEAM"],
+                           "135": ["THUNDER", *_QBP, "PIN-MISSILE"], "136": ["FLARE-BLITZ", *_QBP, "FIRE-SPIN"],
+                           "470": ["LEAF-BLADE", *_QBP, "X-SCISSOR"], "700": ["MOONBLAST", *_QBP, "SHADOW-BALL"]}},
+    "Arven": {"name": "Arven", "class": "PKMN_TRAINER", "sprite": "arven.png", "team": [943, 91, 952, 949, 934, 820],
+              "levels": [63, 62, 62, 62, 62, 62],
+              "movesets": {"943": ["CRUNCH", "PLAY-ROUGH", "PSYCHIC-FANGS", "FIRE-FANG"],
+                           "91": ["ROCK-BLAST", "ICICLE-SPEAR", "LIQUIDATION", "LIGHT-SCREEN"],
+                           "952": ["FIRE-BLAST", "ENERGY-BALL", "ZEN-HEADBUTT", "CRUNCH"],
+                           "949": ["POWER-WHIP", "EARTH-POWER", "SPORE", "SLUDGE-BOMB"],
+                           "934": ["STONE-EDGE", "EARTHQUAKE", "BODY-PRESS", "STEALTH-ROCK"],
+                           "820": ["BULLET-SEED", "PSYCHIC-FANGS", "BODY-SLAM", "EARTHQUAKE"]}}}
+_LAB_DOOR = (("Great Tusk", 984, ["GIGA-IMPACT", "EARTHQUAKE", "KNOCK-OFF", "CLOSE-COMBAT"]),
+             ("Brute Bonnet", 986, ["SPORE", "SUCKER-PUNCH", "GIGA-DRAIN", "THRASH"]),
+             ("Flutter Mane", 987, ["PSYSHOCK", "POWER-GEM", "MYSTICAL-FIRE", "SHADOW-BALL"]))
+_LAB_DOOR_V = (("Iron Treads", 990, ["HEAVY-SLAM", "EARTHQUAKE", "KNOCK-OFF", "WILD-CHARGE"]),
+               ("Iron Hands", 992, ["CLOSE-COMBAT", "WILD-CHARGE", "CHARGE", "SEISMIC-TOSS"]),
+               ("Iron Jugulis", 993, ["KNOCK-OFF", "AIR-SLASH", "HYPER-VOICE", "CRUNCH"]))
+for _k, _who, _mv in (("glimmora", "Nemona", ["SLUDGE-WAVE", "ACID-ARMOR", "POWER-GEM", "ROCK-SLIDE"]),
+                      ("screamtail", "Penny", ["PSYCHIC-FANGS", "HYPER-VOICE", "PLAY-ROUGH", "REST"]),
+                      ("ironbundle", "Penny", ["ICE-BEAM", "FLIP-TURN", "FREEZE-DRY", "HELPING-HAND"]),
+                      ("greattusk", "Arven", ["GIGA-IMPACT", "EARTHQUAKE", "KNOCK-OFF", "STOMPING-TANTRUM"]),
+                      ("irontreads", "Arven", ["HEAVY-SLAM", "EARTHQUAKE", "KNOCK-OFF", "STOMPING-TANTRUM"])):
+    _b = EVENTS["paldea_zero_" + _k]["battle"]
+    _b.update(movesets={str(_b["team"][0]): _mv}, titan=0, titan_partner=None,   # (Great Tusk / Iron Treads here is no Titan)
+              battle_options={"double": True, "partner": AREA_ZERO_FRIENDS[_who]})
+for _sfx, _rows in (("", _LAB_DOOR), ("_v", _LAB_DOOR_V)):
+    for _n, ((_nm, _pid, _mv), _who) in enumerate(zip(_rows, ("Nemona", "Penny", "Arven")), 1):
+        _won = [["Nemona: One down! They just keep coming!", "Penny: My turn, I guess. ...Stay close, okay?"],
+                ["Penny: Did... did we do it?", "Arven: There's one more! Mabosstiff, with me!"],
+                ["The Paradox Pokemon fell back - but more are coming!",
+                 "Nemona: Go on, get inside! We'll hold them off out here!", "Arven: Go! The Professor's waiting!"]][_n - 1]
+        EVENTS["paldea_zero_lab_door" + ("" if _n == 1 else "_%d" % _n) + _sfx] = {
+            "flag": ("pd_zero_door_1", "pd_zero_door_2", "pd_zero_lab_open")[_n - 1], "heal": True, "battle": {
+                "name": _nm, "class": "POKEMON", "sprite": "mon:%d" % _pid, "team": [_pid], "levels": [64], "movesets": {str(_pid): _mv},
+                "rewards": {"balls": (1, 2, 2)[_n - 1]}, "is_boss_battle": True, "no_catch": True, "titan": 0, "titan_partner": None,
+                "battle_options": {"double": True, "partner": AREA_ZERO_FRIENDS[_who]},
+                "dialogue": {"player_won": _won, "player_lost": ["Penny: There's too many! Heal up - we'll go again together."]}}}
 EVENTS.update({   # (D1, paldea-2 12-09: The Teal Mask's arrival - the school trip to Kitakami. Carmine's and Kieran's teams
     # from Bulbapedia's Mossui Town page: before / after The Way Home (beat_paldea_champion), as Scarlet's two copies.)
     "kitakami_carmine_1": {"flag": "pd_kt_carmine1", "heal": True, "battle": {
@@ -2287,18 +2373,18 @@ EVENTS.update({   # (D1-D, paldea-2 12-09: The Teal Mask to its end. Teams from 
     # (Fellhorn Gorge's page has no table for it); the Loyal Three as Titans, with the aura IGN gives each)
     "kitakami_kieran_3": {"flag": "pd_kt_kieran3", "heal": True, "battle": {"name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [193, 61, 162, 1011], "levels": [22, 22, 23, 25], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kieran: ...I lost again. Fine. Keep your secrets."], "player_lost": ["Kieran: See? I can win too."]}}},
     "kitakami_kieran_3_strong": {"flag": "pd_kt_kieran3", "heal": True, "battle": {"name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [193, 162, 62, 1011], "levels": [64, 64, 66, 67], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kieran: ...I lost again. Fine. Keep your secrets."], "player_lost": ["Kieran: See? I can win too."]}}},
-    "kitakami_milotic": {"flag": "pd_kt_milotic", "heal": True, "battle": {"name": "Milotic", "class": "POKEMON", "sprite": "mon:350", "team": [350], "levels": [30], "rewards": {"balls": 3}, "is_boss_battle": True, "no_catch": True, "dialogue": {"player_won": ["Milotic sank back into the Crystal Pool.", "Carmine: Whew! ...Look - a Crystal Cluster, right there in the shallows!"], "player_lost": ["Carmine: That Milotic's no joke. Heal up and let's try again."]}}},
-    "kitakami_milotic_strong": {"flag": "pd_kt_milotic", "heal": True, "battle": {"name": "Milotic", "class": "POKEMON", "sprite": "mon:350", "team": [350], "levels": [73], "rewards": {"balls": 3}, "is_boss_battle": True, "no_catch": True, "dialogue": {"player_won": ["Milotic sank back into the Crystal Pool.", "Carmine: Whew! ...Look - a Crystal Cluster, right there in the shallows!"], "player_lost": ["Carmine: That Milotic's no joke. Heal up and let's try again."]}}},
-    "kitakami_kieran_4": {"flag": "pd_kt_kieran4", "heal": True, "battle": {"name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [193, 207, 845, 1011, 61], "levels": [26, 25, 25, 26, 28], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kieran: ...Why? Why is it always you?", "(Kieran drops the mask and runs. Behind the plaza, the statues of the Loyal Three crack open...)", "(Okidogi, Munkidori and Fezandipiti - alive! They smash their own shrine and race off towards Kitakami Hall.)"], "player_lost": ["Kieran: The mask stays with me."]}}},
-    "kitakami_kieran_4_strong": {"flag": "pd_kt_kieran4", "heal": True, "battle": {"name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [469, 207, 845, 1011, 62], "levels": [68, 66, 65, 69, 71], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kieran: ...Why? Why is it always you?", "(Kieran drops the mask and runs. Behind the plaza, the statues of the Loyal Three crack open...)", "(Okidogi, Munkidori and Fezandipiti - alive! They smash their own shrine and race off towards Kitakami Hall.)"], "player_lost": ["Kieran: The mask stays with me."]}}},
+    "kitakami_milotic": {'flag': 'pd_kt_milotic', 'heal': True, 'battle': {'name': 'Milotic', 'class': 'POKEMON', 'sprite': 'mon:350', 'team': [350], 'levels': [30], 'rewards': {'balls': 3}, 'is_boss_battle': True, 'no_catch': True, 'dialogue': {'player_won': ['Milotic sank back into the Crystal Pool.', 'Carmine: Whew! ...Look - a Crystal Cluster, right there in the shallows!'], 'player_lost': ["Carmine: That Milotic's no joke. Heal up and let's try again."]}, 'battle_options': {'double': True, 'partner': {'name': 'Carmine', 'class': 'PKMN_TRAINER', 'sprite': 'carmine.png', 'team': [262, 877, 542, 38, 1013], 'levels': [33, 33, 34, 34, 35]}}}},
+    "kitakami_milotic_strong": {'flag': 'pd_kt_milotic', 'heal': True, 'battle': {'name': 'Milotic', 'class': 'POKEMON', 'sprite': 'mon:350', 'team': [350], 'levels': [73], 'rewards': {'balls': 3}, 'is_boss_battle': True, 'no_catch': True, 'dialogue': {'player_won': ['Milotic sank back into the Crystal Pool.', 'Carmine: Whew! ...Look - a Crystal Cluster, right there in the shallows!'], 'player_lost': ["Carmine: That Milotic's no joke. Heal up and let's try again."]}, 'battle_options': {'double': True, 'partner': {'name': 'Carmine', 'class': 'PKMN_TRAINER', 'sprite': 'carmine.png', 'team': [262, 877, 542, 38, 1013], 'levels': [70, 71, 72, 72, 74]}}}},
+    "kitakami_kieran_4": {"flag": "pd_kt_kieran4", "heal": True, "battle": {"name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [193, 207, 845, 1011, 61], "levels": [26, 25, 25, 26, 28], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kieran: ...Why? Why is it always you?", "(Kieran slams his fist into the monument's stone fencepost. A faint purple mist seeps out of it...)"], "player_lost": ["Kieran: The mask stays with me."]}}},
+    "kitakami_kieran_4_strong": {"flag": "pd_kt_kieran4", "heal": True, "battle": {"name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [469, 207, 845, 1011, 62], "levels": [68, 66, 65, 69, 71], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kieran: ...Why? Why is it always you?", "(Kieran slams his fist into the monument's stone fencepost. A faint purple mist seeps out of it...)"], "player_lost": ["Kieran: The mask stays with me."]}}},
     "kitakami_munkidori_1": {"flag": "pd_kt_munki1", "heal": True, "battle": {"name": "Munkidori", "class": "POKEMON", "sprite": "mon:1015", "team": [1015], "levels": [30], "rewards": {"balls": 3}, "is_boss_battle": True, "no_catch": True, "dialogue": {"player_won": ["Munkidori fell back. Carmine and Kieran run up - and the Loyal Three scatter!", "(Ogerpon peeks out of the den... and follows you, nervously, all the way down to Mossui Town.)"], "player_lost": ["Munkidori's still standing. Heal up and get back to the den!"]}}},
     "kitakami_munkidori_1_strong": {"flag": "pd_kt_munki1", "heal": True, "battle": {"name": "Munkidori", "class": "POKEMON", "sprite": "mon:1015", "team": [1015], "levels": [70], "rewards": {"balls": 3}, "is_boss_battle": True, "no_catch": True, "dialogue": {"player_won": ["Munkidori fell back. Carmine and Kieran run up - and the Loyal Three scatter!", "(Ogerpon peeks out of the den... and follows you, nervously, all the way down to Mossui Town.)"], "player_lost": ["Munkidori's still standing. Heal up and get back to the den!"]}}},
-    "kitakami_okidogi": {"flag": "pd_kt_okidogi", "heal": True, "battle": {"name": "Okidogi", "class": "POKEMON", "sprite": "mon:1014", "team": [1014], "levels": [35], "rewards": {"balls": 3}, "is_boss_battle": True, "no_catch": True, "dialogue": {"player_won": ["Okidogi shrank back down and fled! It dropped the Cornerstone Mask - Grandpa will want to see this."], "player_lost": ["The huge Okidogi is too strong... Heal up and try again."]}, "titan": 2, "totem": {"aura": {"DEF": 1}}}},
-    "kitakami_okidogi_strong": {"flag": "pd_kt_okidogi", "heal": True, "battle": {"name": "Okidogi", "class": "POKEMON", "sprite": "mon:1014", "team": [1014], "levels": [85], "rewards": {"balls": 3}, "is_boss_battle": True, "no_catch": True, "dialogue": {"player_won": ["Okidogi shrank back down and fled! It dropped the Cornerstone Mask - Grandpa will want to see this."], "player_lost": ["The huge Okidogi is too strong... Heal up and try again."]}, "titan": 2, "totem": {"aura": {"DEF": 1}}}},
-    "kitakami_munkidori_2": {"flag": "pd_kt_munki2", "heal": True, "battle": {"name": "Munkidori", "class": "POKEMON", "sprite": "mon:1015", "team": [1015], "levels": [35], "rewards": {"balls": 3}, "is_boss_battle": True, "no_catch": True, "dialogue": {"player_won": ["Munkidori shrank back down and fled! It dropped the Wellspring Mask - Grandpa will want to see this."], "player_lost": ["The huge Munkidori is too strong... Heal up and try again."]}, "titan": 2, "totem": {"aura": {"SPA": 1}}}},
-    "kitakami_munkidori_2_strong": {"flag": "pd_kt_munki2", "heal": True, "battle": {"name": "Munkidori", "class": "POKEMON", "sprite": "mon:1015", "team": [1015], "levels": [85], "rewards": {"balls": 3}, "is_boss_battle": True, "no_catch": True, "dialogue": {"player_won": ["Munkidori shrank back down and fled! It dropped the Wellspring Mask - Grandpa will want to see this."], "player_lost": ["The huge Munkidori is too strong... Heal up and try again."]}, "titan": 2, "totem": {"aura": {"SPA": 1}}}},
-    "kitakami_fezandipiti": {"flag": "pd_kt_fezan", "heal": True, "battle": {"name": "Fezandipiti", "class": "POKEMON", "sprite": "mon:1016", "team": [1016], "levels": [35], "rewards": {"balls": 3}, "is_boss_battle": True, "no_catch": True, "dialogue": {"player_won": ["Fezandipiti shrank back down and fled! It dropped the Hearthflame Mask - Grandpa will want to see this."], "player_lost": ["The huge Fezandipiti is too strong... Heal up and try again."]}, "titan": 2, "totem": {"aura": {"SPE": 1}}}},
-    "kitakami_fezandipiti_strong": {"flag": "pd_kt_fezan", "heal": True, "battle": {"name": "Fezandipiti", "class": "POKEMON", "sprite": "mon:1016", "team": [1016], "levels": [85], "rewards": {"balls": 3}, "is_boss_battle": True, "no_catch": True, "dialogue": {"player_won": ["Fezandipiti shrank back down and fled! It dropped the Hearthflame Mask - Grandpa will want to see this."], "player_lost": ["The huge Fezandipiti is too strong... Heal up and try again."]}, "titan": 2, "totem": {"aura": {"SPE": 1}}}},
+    "kitakami_okidogi": {'flag': 'pd_kt_okidogi', 'heal': True, 'battle': {'name': 'Okidogi', 'class': 'POKEMON', 'sprite': 'mon:1014', 'team': [1014], 'levels': [35], 'rewards': {'balls': 3}, 'is_boss_battle': True, 'no_catch': True, 'dialogue': {'player_won': ['Okidogi shrank back down and fled! It dropped the Cornerstone Mask. Carmine picks it up, to keep it safe at the house for now.'], 'player_lost': ['The huge Okidogi is too strong... Heal up and try again.']}, 'titan': 2, 'totem': {'aura': {'DEF': 2}}, 'battle_options': {'double': True, 'partner': {'name': 'Carmine', 'class': 'PKMN_TRAINER', 'sprite': 'carmine.png', 'team': [262, 877, 542, 38, 1013], 'levels': [33, 33, 34, 34, 35]}}}},
+    "kitakami_okidogi_strong": {'flag': 'pd_kt_okidogi', 'heal': True, 'battle': {'name': 'Okidogi', 'class': 'POKEMON', 'sprite': 'mon:1014', 'team': [1014], 'levels': [85], 'rewards': {'balls': 3}, 'is_boss_battle': True, 'no_catch': True, 'dialogue': {'player_won': ['Okidogi shrank back down and fled! It dropped the Cornerstone Mask. Carmine picks it up, to keep it safe at the house for now.'], 'player_lost': ['The huge Okidogi is too strong... Heal up and try again.']}, 'titan': 2, 'totem': {'aura': {'DEF': 2}}, 'battle_options': {'double': True, 'partner': {'name': 'Carmine', 'class': 'PKMN_TRAINER', 'sprite': 'carmine.png', 'team': [262, 877, 542, 38, 1013], 'levels': [70, 71, 72, 72, 74]}}}},
+    "kitakami_munkidori_2": {'flag': 'pd_kt_munki2', 'heal': True, 'battle': {'name': 'Munkidori', 'class': 'POKEMON', 'sprite': 'mon:1015', 'team': [1015], 'levels': [35], 'rewards': {'balls': 3}, 'is_boss_battle': True, 'no_catch': True, 'dialogue': {'player_won': ['Munkidori shrank back down and fled! It dropped the Wellspring Mask. Carmine picks it up, to keep it safe at the house for now.'], 'player_lost': ['The huge Munkidori is too strong... Heal up and try again.']}, 'titan': 2, 'totem': {'aura': {'SPD': 2}}, 'battle_options': {'double': True, 'partner': {'name': 'Carmine', 'class': 'PKMN_TRAINER', 'sprite': 'carmine.png', 'team': [262, 877, 542, 38, 1013], 'levels': [33, 33, 34, 34, 35]}}}},
+    "kitakami_munkidori_2_strong": {'flag': 'pd_kt_munki2', 'heal': True, 'battle': {'name': 'Munkidori', 'class': 'POKEMON', 'sprite': 'mon:1015', 'team': [1015], 'levels': [85], 'rewards': {'balls': 3}, 'is_boss_battle': True, 'no_catch': True, 'dialogue': {'player_won': ['Munkidori shrank back down and fled! It dropped the Wellspring Mask. Carmine picks it up, to keep it safe at the house for now.'], 'player_lost': ['The huge Munkidori is too strong... Heal up and try again.']}, 'titan': 2, 'totem': {'aura': {'SPD': 2}}, 'battle_options': {'double': True, 'partner': {'name': 'Carmine', 'class': 'PKMN_TRAINER', 'sprite': 'carmine.png', 'team': [262, 877, 542, 38, 1013], 'levels': [70, 71, 72, 72, 74]}}}},
+    "kitakami_fezandipiti": {'flag': 'pd_kt_fezan', 'heal': True, 'battle': {'name': 'Fezandipiti', 'class': 'POKEMON', 'sprite': 'mon:1016', 'team': [1016], 'levels': [35], 'rewards': {'balls': 3}, 'is_boss_battle': True, 'no_catch': True, 'dialogue': {'player_won': ['Fezandipiti shrank back down and fled! It dropped the Hearthflame Mask. Carmine picks it up, to keep it safe at the house for now.'], 'player_lost': ['The huge Fezandipiti is too strong... Heal up and try again.']}, 'titan': 2, 'totem': {'aura': {'SPE': 1}}, 'battle_options': {'double': True, 'partner': {'name': 'Carmine', 'class': 'PKMN_TRAINER', 'sprite': 'carmine.png', 'team': [262, 877, 542, 38, 1013], 'levels': [33, 33, 34, 34, 35]}}}},
+    "kitakami_fezandipiti_strong": {'flag': 'pd_kt_fezan', 'heal': True, 'battle': {'name': 'Fezandipiti', 'class': 'POKEMON', 'sprite': 'mon:1016', 'team': [1016], 'levels': [85], 'rewards': {'balls': 3}, 'is_boss_battle': True, 'no_catch': True, 'dialogue': {'player_won': ['Fezandipiti shrank back down and fled! It dropped the Hearthflame Mask. Carmine picks it up, to keep it safe at the house for now.'], 'player_lost': ['The huge Fezandipiti is too strong... Heal up and try again.']}, 'titan': 2, 'totem': {'aura': {'SPE': 1}}, 'battle_options': {'double': True, 'partner': {'name': 'Carmine', 'class': 'PKMN_TRAINER', 'sprite': 'carmine.png', 'team': [262, 877, 542, 38, 1013], 'levels': [70, 71, 72, 72, 74]}}}},
     "kitakami_kieran_5": {"flag": "pd_kt_kieran5", "heal": True, "battle": {"name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [275, 469, 1011, 476, 62, 472], "levels": [33, 37, 36, 33, 38, 37], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kieran: ...I get it. Ogerpon chose you. ...Go on, then."], "player_lost": ["Kieran: Ogerpon's coming with me."]}}},
     "kitakami_kieran_5_strong": {"flag": "pd_kt_kieran5", "heal": True, "battle": {"name": "Kieran", "class": "PKMN_TRAINER", "sprite": "kieran.png", "team": [275, 469, 1011, 476, 62, 472], "levels": [71, 72, 72, 71, 72, 76], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kieran: ...I get it. Ogerpon chose you. ...Go on, then."], "player_lost": ["Kieran: Ogerpon's coming with me."]}}},
     "kitakami_ogerpon_hearthflame": {"world": "ogerpon_fight", "level": 20, "lines": ["(Ogerpon steps out in the Hearthflame Mask. It wants to see how strong you are - with every mask it has!)"]},   # (one continuous fight, all four masks: src/world/ogerpon_fight.py, Jordan 12-09)
@@ -2313,15 +2399,36 @@ EVENTS.update({   # (D1-D, paldea-2 12-09: The Teal Mask to its end. Teams from 
 EVENTS.update({   # (D2, paldea-2 12-09: after The Teal Mask - Bulbapedia's Kitakami pages: the Ogre Clan (Kanemitsu, Raikiri,
     # Hasebe, Masamune, Kunitsuna, Munechika, Kotetsu, then Muramasa at Kitakami Hall), Perrin (Mossui Town) and the Timeless
     # Woods' Ariados, O'Nare of the Glitterati (Apple Hills). One team each: they only come after the story)
-    "kitakami_ogre_kanemitsu": {"flag": "pd_kt_ogre_kanemitsu", "heal": True, "battle": {"name": "Kanemitsu", "class": "OGRE CLAN", "sprite": "b2_roughneck.png", "team": [38, 275, 609, 549], "levels": [75, 75, 76, 77], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kanemitsu: Grr... The real ogre's stronger than us, isn't it."], "player_lost": ["Kanemitsu: The Ogre Clan rules Kitakami!"]}}, "lines": ["Kanemitsu: Ogerpon's no ogre. WE are the ogres of Kitakami - the Kitakami Ogre Clan!"]},
-    "kitakami_ogre_raikiri": {"flag": "pd_kt_ogre_raikiri", "heal": True, "battle": {"name": "Raikiri", "class": "OGRE CLAN", "sprite": "b2_roughneck.png", "team": [26, 476, 405, 738], "levels": [75, 75, 76, 77], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Raikiri: Grr... The real ogre's stronger than us, isn't it."], "player_lost": ["Raikiri: The Ogre Clan rules Kitakami!"]}}, "lines": ["Raikiri: Ogerpon's no ogre. WE are the ogres of Kitakami - the Kitakami Ogre Clan!"]},
-    "kitakami_ogre_hasebe": {"flag": "pd_kt_ogre_hasebe", "heal": True, "battle": {"name": "Hasebe", "class": "OGRE CLAN", "sprite": "b2_roughneck.png", "team": [186, 272, 834, 902], "levels": [75, 75, 76, 77], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Hasebe: Grr... The real ogre's stronger than us, isn't it."], "player_lost": ["Hasebe: The Ogre Clan rules Kitakami!"]}}, "lines": ["Hasebe: Ogerpon's no ogre. WE are the ogres of Kitakami - the Kitakami Ogre Clan!"]},
-    "kitakami_ogre_masamune": {"flag": "pd_kt_ogre_masamune", "heal": True, "battle": {"name": "Masamune", "class": "OGRE CLAN", "sprite": "b2_roughneck.png", "team": [861, 282, 743, 36], "levels": [75, 75, 76, 77], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Masamune: Grr... The real ogre's stronger than us, isn't it."], "player_lost": ["Masamune: The Ogre Clan rules Kitakami!"]}}, "lines": ["Masamune: Ogerpon's no ogre. WE are the ogres of Kitakami - the Kitakami Ogre Clan!"]},
-    "kitakami_ogre_kunitsuna": {"flag": "pd_kt_ogre_kunitsuna", "heal": True, "battle": {"name": "Kunitsuna", "class": "OGRE CLAN", "sprite": "b2_roughneck.png", "team": [703, 76, 478, 473], "levels": [75, 75, 76, 77], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kunitsuna: Grr... The real ogre's stronger than us, isn't it."], "player_lost": ["Kunitsuna: The Ogre Clan rules Kitakami!"]}}, "lines": ["Kunitsuna: Ogerpon's no ogre. WE are the ogres of Kitakami - the Kitakami Ogre Clan!"]},
-    "kitakami_ogre_munechika": {"flag": "pd_kt_ogre_munechika", "heal": True, "battle": {"name": "Munechika", "class": "OGRE CLAN", "sprite": "b2_roughneck.png", "team": [424, 925, 820, 143], "levels": [75, 75, 76, 77], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Munechika: Grr... The real ogre's stronger than us, isn't it."], "player_lost": ["Munechika: The Ogre Clan rules Kitakami!"]}}, "lines": ["Munechika: Ogerpon's no ogre. WE are the ogres of Kitakami - the Kitakami Ogre Clan!"]},
-    "kitakami_ogre_kotetsu": {"flag": "pd_kt_ogre_kotetsu", "heal": True, "battle": {"name": "Kotetsu", "class": "OGRE CLAN", "sprite": "b2_roughneck.png", "team": [214, 475, 534, 784], "levels": [75, 75, 76, 77], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kotetsu: Grr... The real ogre's stronger than us, isn't it."], "player_lost": ["Kotetsu: The Ogre Clan rules Kitakami!"]}}, "lines": ["Kotetsu: Ogerpon's no ogre. WE are the ogres of Kitakami - the Kitakami Ogre Clan!"]},
-    "kitakami_ogre_muramasa": {"flag": "pd_kt_ogre_muramasa", "heal": True, "battle": {"name": "Muramasa", "class": "OGRE CLAN", "sprite": "b2_black_belt.png", "team": [94, 342, 709, 356, 983], "levels": [75, 75, 76, 77, 80], "is_boss_battle": True, "rewards": {"balls": 8}, "dialogue": {"player_won": ["Muramasa: ...So that's it. The clan disbands. Kitakami has had its ogre all along."], "player_lost": ["Muramasa: The Ogre Clan endures!"]}}, "lines": ["Muramasa: You beat all seven of my clan. I am Muramasa - the Ogre Clan's boss. Face me!"]},
-    "kitakami_perrin": {"flag": "pd_kt_perrin", "heal": True, "battle": {"name": "Perrin", "class": "PHOTOGRAPHER", "sprite": "b2_lass.png", "team": [164, 470], "levels": [68, 70], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Perrin: You're strong. Strong enough to face the Bloodmoon Beast with me.", "Perrin: It lives in the Timeless Woods, deep in Kitakami Wilds. Meet me there!"], "player_lost": ["Perrin: Not yet, then. Come back stronger."]}}, "lines": ["Perrin: I'm Perrin - a photographer, all the way from Sinnoh. I'm hunting the Bloodmoon Beast...", "Perrin: But I need a partner who can handle it. Show me what you've got!"]},
-    "kitakami_ariados": {"flag": "pd_kt_ariados", "heal": True, "lines": ["Perrin: Here we are, the Timeless Woods... Wait - something's in the trees!"], "battle": {"name": "Ariados", "class": "POKEMON", "sprite": "mon:168", "team": [168], "levels": [65], "is_boss_battle": True, "no_catch": True, "rewards": {"balls": 3}, "dialogue": {"player_won": ["Ariados scuttled back into the fog."], "player_lost": ["The Ariados has you tangled... Heal up and try again."]}}},
-    "kitakami_onare": {"flag": "pd_kt_onare", "heal": True, "battle": {"name": "O'Nare", "class": "GLITTERATI", "sprite": "b2_lass.png", "team": [53], "levels": [65], "is_boss_battle": True, "rewards": {"balls": 8}, "dialogue": {"player_won": ["O'Nare: Oh my! Billy will never believe it. Here - a little something for your trouble."], "player_lost": ["O'Nare: Ho ho! Money buys a great many things - including training!"]}}, "lines": ["O'Nare: Oh, a student! Billy and I are on holiday. Shall we have a little battle, darling?"]}
+    "kitakami_ogre_kanemitsu": {"flag": "pd_kt_ogre_kanemitsu", "heal": True, "battle": {"name": "Kanemitsu", "class": "OGRE CLAN", "sprite": "sd_ogreclan.png", "team": [38, 275, 609, 549], "levels": [75, 75, 76, 77], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kanemitsu: Grr... The real ogre's stronger than us, isn't it."], "player_lost": ["Kanemitsu: The Ogre Clan rules Kitakami!"]}}, "lines": ["Kanemitsu: Ogerpon's no ogre. WE are the ogres of Kitakami - the Kitakami Ogre Clan!"]},
+    "kitakami_ogre_raikiri": {"flag": "pd_kt_ogre_raikiri", "heal": True, "battle": {"name": "Raikiri", "class": "OGRE CLAN", "sprite": "sd_ogreclan.png", "team": [26, 476, 405, 738], "levels": [75, 75, 76, 77], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Raikiri: Grr... The real ogre's stronger than us, isn't it."], "player_lost": ["Raikiri: The Ogre Clan rules Kitakami!"]}}, "lines": ["Raikiri: Ogerpon's no ogre. WE are the ogres of Kitakami - the Kitakami Ogre Clan!"]},
+    "kitakami_ogre_hasebe": {"flag": "pd_kt_ogre_hasebe", "heal": True, "battle": {"name": "Hasebe", "class": "OGRE CLAN", "sprite": "sd_ogreclan.png", "team": [186, 272, 834, 902], "levels": [75, 75, 76, 77], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Hasebe: Grr... The real ogre's stronger than us, isn't it."], "player_lost": ["Hasebe: The Ogre Clan rules Kitakami!"]}}, "lines": ["Hasebe: Ogerpon's no ogre. WE are the ogres of Kitakami - the Kitakami Ogre Clan!"]},
+    "kitakami_ogre_masamune": {"flag": "pd_kt_ogre_masamune", "heal": True, "battle": {"name": "Masamune", "class": "OGRE CLAN", "sprite": "sd_ogreclan.png", "team": [861, 282, 743, 36], "levels": [75, 75, 76, 77], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Masamune: Grr... The real ogre's stronger than us, isn't it."], "player_lost": ["Masamune: The Ogre Clan rules Kitakami!"]}}, "lines": ["Masamune: Ogerpon's no ogre. WE are the ogres of Kitakami - the Kitakami Ogre Clan!"]},
+    "kitakami_ogre_kunitsuna": {"flag": "pd_kt_ogre_kunitsuna", "heal": True, "battle": {"name": "Kunitsuna", "class": "OGRE CLAN", "sprite": "sd_ogreclan.png", "team": [703, 76, 478, 473], "levels": [75, 75, 76, 77], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kunitsuna: Grr... The real ogre's stronger than us, isn't it."], "player_lost": ["Kunitsuna: The Ogre Clan rules Kitakami!"]}}, "lines": ["Kunitsuna: Ogerpon's no ogre. WE are the ogres of Kitakami - the Kitakami Ogre Clan!"]},
+    "kitakami_ogre_munechika": {"flag": "pd_kt_ogre_munechika", "heal": True, "battle": {"name": "Munechika", "class": "OGRE CLAN", "sprite": "sd_ogreclan.png", "team": [424, 925, 820, 143], "levels": [75, 75, 76, 77], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Munechika: Grr... The real ogre's stronger than us, isn't it."], "player_lost": ["Munechika: The Ogre Clan rules Kitakami!"]}}, "lines": ["Munechika: Ogerpon's no ogre. WE are the ogres of Kitakami - the Kitakami Ogre Clan!"]},
+    "kitakami_ogre_kotetsu": {"flag": "pd_kt_ogre_kotetsu", "heal": True, "battle": {"name": "Kotetsu", "class": "OGRE CLAN", "sprite": "sd_ogreclan.png", "team": [214, 475, 534, 784], "levels": [75, 75, 76, 77], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Kotetsu: Grr... The real ogre's stronger than us, isn't it."], "player_lost": ["Kotetsu: The Ogre Clan rules Kitakami!"]}}, "lines": ["Kotetsu: Ogerpon's no ogre. WE are the ogres of Kitakami - the Kitakami Ogre Clan!"]},
+    "kitakami_ogre_muramasa": {"flag": "pd_kt_ogre_muramasa", "heal": True, "battle": {"name": "Muramasa", "class": "OGRE CLAN", "sprite": "sd_ogreclan.png", "team": [94, 342, 709, 356, 983], "levels": [75, 75, 76, 77, 80], "is_boss_battle": True, "rewards": {"balls": 8}, "dialogue": {"player_won": ["Muramasa: ...So that's it. The clan disbands. Kitakami has had its ogre all along."], "player_lost": ["Muramasa: The Ogre Clan endures!"]}}, "lines": ["Muramasa: You beat all seven of my clan. I am Muramasa - the Ogre Clan's boss. Face me!"]},
+    "kitakami_perrin": {"flag": "pd_kt_perrin", "heal": True, "battle": {"name": "Perrin", "class": "PHOTOGRAPHER", "sprite": "perrin.png", "team": [164, 470], "levels": [68, 70], "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": ["Perrin: You're strong. Strong enough to face the Bloodmoon Beast with me.", "Perrin: It lives in the Timeless Woods, deep in Kitakami Wilds. Meet me there!"], "player_lost": ["Perrin: Not yet, then. Come back stronger."]}}, "lines": ["Perrin: I'm Perrin - a photographer, all the way from Sinnoh. I'm hunting the Bloodmoon Beast...", "Perrin: But I need a partner who can handle it. Show me what you've got!"]},
+    "kitakami_ariados": {"flag": "pd_kt_ariados", "heal": True, "lines": ["(An Ariados drops out of the fog, right in front of you!)"], "battle": {"name": "Ariados", "class": "POKEMON", "sprite": "mon:168", "team": [168], "levels": [65], "is_boss_battle": True, "no_catch": True, "rewards": {"balls": 3}, "dialogue": {"player_won": ["Ariados scuttled back into the fog."], "player_lost": ["The Ariados has you tangled... Heal up and try again."]}}},
+    "glitterati_1": {"flag": "pd_gl_1", "heal": True, "lines": ["O'Nare: Oh, a student! Billy and I are on holiday. Shall we have a little battle, darling?"], "battle": {"name": "O'Nare", "class": "GLITTERATI", "sprite": "sd_beauty-gen9.png", "team": [53], "levels": [65], "is_boss_battle": True, "rewards": {"balls": 8}, "dialogue": {"player_won": ["O'Nare: Oh my! Billy will never believe it. ...We'll be seeing you, darling!"], "player_lost": ["O'Nare: Ho ho! Money buys a great many things - including training!"]}}},
+    "glitterati_4": {"flag": "pd_gl_4", "heal": True, "lines": ["O'Nare: You again! This time my Persian is ready for you!"], "battle": {"name": "O'Nare", "class": "GLITTERATI", "sprite": "sd_beauty-gen9.png", "team": [53], "levels": [65], "is_boss_battle": True, "rewards": {"balls": 8}, "dialogue": {"player_won": ["O'Nare: Beaten twice! Billy, we must find a better hobby."], "player_lost": ["O'Nare: Ho ho! Money buys a great many things - including training!"]}}},
+    "glitterati_7": {"flag": "pd_gl_7", "heal": True, "lines": ["O'Nare: The edge of the Great Crater - what a view for our last battle, darling!"], "battle": {"name": "O'Nare", "class": "GLITTERATI", "sprite": "sd_beauty-gen9.png", "team": [930, 53], "levels": [65, 69], "is_boss_battle": True, "rewards": {"balls": 8}, "dialogue": {"player_won": ["O'Nare: Marvellous! A battle worth every penny."], "player_lost": ["O'Nare: Ho ho! Money buys a great many things - including training!"]}}}
 })
+# ---- F8: the Titans' moves by round (Scarlet's own battle table: round one has the first three, the herb brings the fourth),
+# and the Titanic Loyal Three's and the Crystal Pool Milotic's by level.
+for _k in ("klawf", "bombirdier", "orthworm", "great_tusk", "iron_treads"):
+    _b = EVENTS["paldea_%s_1" % _k]["battle"]
+    _b["movesets"] = {_s: _m[:3] for _s, _m in _b["movesets"].items()}
+for _k, _mv in {
+        "paldea_dondozo_1": ["AQUA-TAIL", "BODY-SLAM", "WATER-PULSE"],
+        "paldea_dondozo_2": ["AQUA-TAIL", "BODY-SLAM", "WATER-PULSE", "ORDER-UP"],
+        "kitakami_okidogi": ["BITE", "POISON-FANG", "LOW-KICK", "BRUTAL-SWING"],
+        "kitakami_okidogi_strong": ["CRUNCH", "CLOSE-COMBAT", "BRUTAL-SWING", "POISON-JAB"],
+        "kitakami_munkidori_1": ["CONFUSION", "PSYBEAM", "SPITE", "CLEAR-SMOG"],
+        "kitakami_munkidori_1_strong": ["PSYCHIC", "POISON-JAB", "NASTY-PLOT", "SPITE"],
+        "kitakami_munkidori_2": ["CONFUSION", "CLEAR-SMOG", "PSYBEAM", "SPITE"],
+        "kitakami_munkidori_2_strong": ["PSYCHIC", "SLUDGE-WAVE", "SHADOW-BALL", "NASTY-PLOT"],
+        "kitakami_fezandipiti": ["QUICK-ATTACK", "WING-ATTACK", "POISON-JAB", "DAZZLING-GLEAM"],
+        "kitakami_fezandipiti_strong": ["CROSS-POISON", "PLAY-ROUGH", "DUAL-WINGBEAT", "DAZZLING-GLEAM"],
+        "kitakami_milotic": ["TWISTER", "WATER-PULSE", "DISARMING-VOICE", "RAIN-DANCE"],
+        "kitakami_milotic_strong": ["DRAGON-PULSE", "SURF", "ICE-BEAM", "RAIN-DANCE"]}.items():
+    EVENTS[_k]["battle"]["movesets"] = {str(EVENTS[_k]["battle"]["team"][0]): _mv}

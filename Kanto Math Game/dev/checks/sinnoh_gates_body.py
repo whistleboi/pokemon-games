@@ -8,6 +8,7 @@
 #           "reach" = reach_lib's walk of every map exit, as the game gates them, from Twinleaf (no way round).
 #   A FAIL is a finding about the game, not something to patch here.
 #       bash dev/checks/run.sh sinnoh_gates
+from src.world import sinnoh_version as _svn_skip; _svn_skip.needs_choice = lambda story: False   # (12-13: past the version screen - sinnoh_start and sinnoh_gaps click through it)
 import json, os, copy
 from collections import deque
 from src.states.overworld import PlayState, CityState
@@ -43,7 +44,7 @@ for _i in range(6):
 guide.WALKED_REGIONS.add("SINNOH")
 story.starting_region = "SINNOH"
 g.data.save = lambda *a, **k: None
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _area = g.loader.area_data["STORY_PROGRESSION"]
 
 # (Hoenn's walking helpers, as they are: settle, open_map, town, route, bump, _win, side ...)
@@ -73,7 +74,7 @@ def ace():
 
 _BASE = (copy.deepcopy(dict(story.story_flags)), copy.deepcopy(dict(story.inventory)),
          {k: set(v) for k, v in story.defeated_trainers.items()}, copy.deepcopy({r: list(b) for r, b in story.badges.items()}))
-BADGES = ["COAL", "FOREST", "COBBLE", "FEN", "RELIC", "MINE", "ICICLE", "BEACON"]
+BADGES = ["COAL", "FOREST", "RELIC", "COBBLE", "FEN", "MINE", "ICICLE", "BEACON"]   # (Platinum's order, 12-13)
 # (the story to the end of what's walked, S5's Galactic HQ: every flag our Sinnoh gates read, in story order)
 STORY = ["sinnoh_visited_rival_home", "received_starter_sinnoh", "received_pokedex_sinnoh", "sinnoh_route202_lesson",
          "rowan_assistant_balls", "got_poketch", "sinnoh_r205_girl", "windworks_cleared", "galactic_eterna_cleared",
@@ -189,12 +190,12 @@ SORTED = {
     "D26R0106": ("H1", "Galactic HQ doors: the Galactic Key"),
     "D26R0107": ("H2", "the lake trio's machine until the HQ is cleared"),
     # Canalave / lakes
-    "C02|on-load": ("kept", "the sailor Eldritch's own house after Darkrai (the Member Card, an event item): Newmoon stays shut, as Platinum without the card"),
+    "C02|on-load": ("kept", "the sailor Eldritch's own house after Darkrai (Platinum's Member Card was an event item; ours comes with the Icicle Badge, story.py's badge gifts): Newmoon opens with it once you're Champion"),
     "C02|person": ("PG4", "the sailor sails to Fullmoon Island once you've seen his son's nightmare (S8, s_s8_canalave_dream.py)"),
     "C02GYM0101": ("not a gate", "the Gym guide's advice"),
     "C02R0501": ("PG4", "the sailor's house: the boy's nightmare, the Lunar Wing wakes him (S8)"),
     "D15": ("not a gate", "Fullmoon Island's sailor asks if you're ready to sail back (Platinum's Cresselia then roams; ours stays a battle there - no roaming legends yet)"),
-    "D30": ("kept", "Newmoon Island's sailor: reached only with the Member Card, an event item, as Platinum"),
+    "D30": ("kept", "Newmoon Island's sailor: reached with the Member Card (the Icicle Badge's gift in ours; an event item in Platinum) after the Champion"),
     "L02|trigger": ("L2", "Valor Lakefront to Route 222 waits on Spear Pillar"),
     "L02|person": ("L1", "the way to Lake Valor until the Canalave Library meeting"),
     "D27R0101": ("kept", "Rowan at low-water Lake Verity; ours: Rowan and Dawn at Lake Verity's Galactic scene (L3)"),

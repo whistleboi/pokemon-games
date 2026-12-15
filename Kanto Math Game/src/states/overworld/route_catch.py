@@ -329,6 +329,12 @@ class RouteCatch:
             msgs.append("Party is full.")
             msgs.append(f"{pokemon_caught.display_name.upper()} was sent to BILL'S PC!")
 
+        if pokemon_caught.caught_region == "PALDEA":   # (a caught one drops its material too: src/world/paldea_lp.py; F9 12-12)
+            from src.world import paldea_lp
+            _got = paldea_lp.won_over(self.game, [pokemon_caught])
+            if _got and hasattr(self, "flash"):
+                self.flash(_got, 150)
+
         self.total_caught += 1
         self.game.loader.total_caught = self.total_caught
         self.current_streak += 1

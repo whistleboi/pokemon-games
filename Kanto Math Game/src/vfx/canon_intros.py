@@ -12,7 +12,7 @@ pokeemerald), GEN4_HGSS_PLATINUM.md (pret's pokeplatinum and pokeheartgold) and 
 (Orre: the game's own Transitions.rb). Frame counts there are the games' 60 fps frames; they play at the
 same real speed here (src.config.FPS). Every effect is drawn in code; the only art reused is the battle's own
 trainer sprite, the player's sprite, the wild Pokemon's sprite and, for Orre, the Essentials water and VS
-pictures already in assets/transitions. Team logos (Galactic G, Rocket R, Aqua, Magma) are drawn simply.
+pictures already in assets/graphics/transitions. Team logos (Galactic G, Rocket R, Aqua, Magma) are drawn simply.
 
 To add a game (Unova: Black 2, if it is ever measured): a select_<game>(c) returning (effect, params, flash), its
 effect classes in EFFECTS, and its line in REGION_GAME."""
@@ -1732,7 +1732,7 @@ class OrDiagonal(Orre):
 
 class OrSplash(Orre):
     """RisingSplash (1.25 s): the field sways in 2 px rows, bubbles rise, a splash rises from halfway, and black comes
-    up from 90% (the bubble and splash pictures are Essentials' own, in assets/transitions)."""
+    up from 90% (the bubble and splash pictures are Essentials' own, in assets/graphics/transitions)."""
     DURATION = 1.25
 
     def setup_o(self):

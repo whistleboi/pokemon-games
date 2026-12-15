@@ -1,0 +1,115 @@
+// Mega Froslass: ice horns, long white sleeves with blue ends, the red jewel held at her chest, violet hems over a bank of snow
+# 101010
+w ffffff
+v c5cdde b4c5cd
+u 8b8bac 8ba4ac
+U 41416a 395a6a
+b 527bb4 6283a4
+q 41528b 4a5a83
+c 73b4d5 83b4cd
+p 7331a4 6a4a8b
+P 4a3173 524162
+r c52920 bd418b
+R 6a3131 7b4173
+y ffd55a
+soft wvu 41416a 395a6a
+soft cbq 263a66 2f4560
+lift front 3,16,10,26 | 21,16,29,26
+lift side 1,16,8,23 | 14,20,23,26
+lift back 3,16,9,26 | 22,16,29,26
+[front]
+.........#.....|
+........#c#....|
+........#cb#...|
+.........#b.###|
+.........#qb#ww|
+.........##wwww|
+........#wwwwwp|
+........#wwwwpp|
+........#wPPwwp|
+........#wpyPPw|
+........#vpc#ww|
+........#vwwwww|
+.........#PvvPP|
+........#v#PPPP|
+.......#wv##PPP|
+.......#wvqb##q|
+......#wwvqbwwr|
+......#wwv#ww#r|
+.....#wwv##bvRr|
+.....#wwv#.#bqR|
+....#wwcv#.#wqb|
+....#cwcb#..#ww|
+...#cccb#..#wwp|
+...#cbcb#..#wcp|
+...#bcbq#.#wwpP|
+...#bqb#.#wwppv|
+..##qb###ppppPv|
+.#ww##ppppPPPww|
+#wwvwwvPPPwwwvw|
+#vwwwwvwwwwvwww|
+..#####vv#####v|
+[side]
+.......#....#..........
+......#c#..#c#.........
+......#cb#.#cb#........
+.......#b###b#.........
+.......##www##.........
+......#wwwwwww#........
+.....#pwwwwwwwv#.......
+.....#ppwwwwwwvv#......
+.....#wpPPwwwwvv#......
+.....#wcyPwwwwvv#......
+.....#wwpwwwwvvvu#.....
+......#vwwwv#wvvu#.....
+......#PPPP#wwvvu#.....
+.......#PPU#wwvvvu#....
+........#bq#wwwvvu#....
+......##wwb#wwwvvu#....
+....##wwwww##wwvvvu#...
+...#wwwwv#rr#wwvvvu#...
+..#cwwwv#rrR#vwwvvu#...
+..#ccwv##RR##vwwvvvu#..
+.#cbcb##www#bvwwwvvu#..
+.#qbq#..#wwv#bvwwccv#..
+..#q#...#wcw#bvcwccb#..
+...#....#wwcw#bccbcb#..
+.......#wwcwv##cbcbq#..
+......#pwwwcwv##bqb#...
+....###PppwwwwpP##q##..
+..##wwvPPpppppppPPww##.
+.#wwwwwwvPPPPPPvwwwwww#
+.#vwwvwwwwwvwwwwvwwwv#.
+..#####vv#####vv####...
+[back]
+.........#.....|
+........#c#....|
+........#cb#...|
+.........#b.###|
+.........#qb#ww|
+.........##wwww|
+........#wwwwww|
+........#wwwwvv|
+........#wwvvvv|
+........#wvvvvv|
+........#wvvvvv|
+.......#wwvvvvv|
+.......#wvvvvvv|
+......#wwvvvvvv|
+......#wwvvvvvv|
+.....#ww#vvvvvv|
+.....#wv#vvvvvv|
+.....#wv#vvvvvv|
+....#wwv#uvvvvv|
+....#wcv#uvvvvv|
+....#ccb#uvvvvv|
+...#cccb##uvvvv|
+...#cbcb#.#uuvv|
+...#bcbq#.#####|
+...#bqb#.#vvbvv|
+..##qb##vvbvvvc|
+.#ww##ppvbvvbvv|
+#wwwwpPPppppppp|
+#wvwwwwPPPPPPPP|
+#vwwwwvwwwwvwww|
+..#####vv#####v|

@@ -95,7 +95,7 @@ rival5 = rival_fields(brendan["Fifth battle"])
 wally_mauville = wally["First battle"][None]
 wally_vr = wally["Second battle"][None]
 
-P = "assets/hoenn_area_data.json"
+P = "assets/data/hoenn_area_data.json"
 tj = TextJSON(P)
 sp = tj.data()["STORY_PROGRESSION"]
 

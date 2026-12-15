@@ -4,7 +4,7 @@ item. Once taken (a Pokemon met: caught, beaten or run from, as every wild Pokem
 steps walked in Unova it has a 5% chance to fill again. A refill is a Pokemon 20% of the time (the grotto's rare 1%,
 uncommon 4% and common 15% groups), an item 40%, a hidden item 40% (Bulbapedia's rates for both lists).
 
-Data: assets/unova_area_data.json "HIDDEN_GROTTOES", read from the game file by kanto_handoff/unova_map_tools/grottoes.py
+Data: assets/data/unova_area_data.json "HIDDEN_GROTTOES", read from the game file by kanto_handoff/unova_map_tools/grottoes.py
 (a/2/7/3: species, levels, female chance per version). The grotto map is Black 2's zone 518 (dev/builders/town_maps/unova.py
 grotto_room), its contents a person on (15, 12) with one option per thing it can hold, each shown by the condition
 "world:grottoes:<grotto>:<kind>[:<species>]". State: story flag "grottoes" {grotto: {"kind", "id", "level", "female",
@@ -79,7 +79,8 @@ def refresh(story, gid):
         periods = max(0, (now - last) // PERIOD)
         if periods:
             rng = random.Random()
-            if any(rng.random() < CHANCE for _ in range(min(periods, 200))):
+            _gp = __import__("src.world.boosts", fromlist=["add"]).add(story, "grotto")   # (a Grotto boost: src/world/boosts.py)
+            if any(rng.random() < CHANCE + _gp for _ in range(min(periods, 200))):
                 cur = st[key] = _fill(story, g, rng)
             else:
                 cur["steps"] = last + periods * PERIOD
@@ -142,6 +143,7 @@ def event(state, ev, lines, show):
         x, y = ev.get("at") or (15, 12)
         m = Mover("wild", int(x), int(y) + 1, p)
         state.run.floor.movers.append(m)
+        __import__("src.world.funfest", fromlist=["meet"]).meet(game, "grotto")   # (Search Hidden Grottoes!, 12-13)
         if hasattr(state, "_sync_figures"):
             state._sync_figures()
         state._meet_wild(m)

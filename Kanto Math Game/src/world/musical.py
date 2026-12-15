@@ -1,5 +1,5 @@
 """Nimbasa's Pokemon Musical (Black 2 / White 2; Unova batch 4c, 11-24), through main's region hook ({"world": "musical"},
-conditions "world:musical:<arg>"). The show itself is src/states/musical.py; the props and shows assets/b2_musical.json
+conditions "world:musical:<arg>"). The show itself is src/states/musical.py; the props and shows assets/data/b2_musical.json
 (kanto_handoff/unova_map_tools/musical.py, from Black 2's own file).
 
 Kept in the story flags: b2_props (the Prop Case: prop numbers), b2_musical_shows / _wins / _score (the Dress Up and
@@ -25,7 +25,7 @@ def data(game=None):
     global _DATA
     if _DATA is None:
         base = getattr(getattr(game, "assets", None), "assets_dir", None) or os.path.join(os.path.dirname(__file__), "..", "..", "assets")
-        with open(os.path.join(base, "b2_musical.json"), encoding="utf-8") as f:
+        with open(os.path.join(base, "data", "b2_musical.json"), encoding="utf-8") as f:
             _DATA = json.load(f)
     return _DATA
 
@@ -57,6 +57,28 @@ def can_dress(mon):
     return mon is not None and not getattr(mon, "is_egg", False)
 
 
+LETTERS = {   # (fan letters, our own words: {mon} your Pokemon, {show} the show, {accent} its best Prop, {look} its look)
+    1: ["I've never cheered so loud! {mon} was the star of {show}, no question.",
+        "{mon} owned the stage tonight. I'm telling all my friends about it!",
+        "When the spotlight hit {mon}, I forgot to breathe. Please perform again soon!"],
+    2: ["{mon} was so close to the top! That {accent} was just perfect.",
+        "I loved how {mon} moved. Next time, it'll be the lead, I'm sure!"],
+    3: ["{mon} looked so {look} up there! I'll be cheering again next time.",
+        "I came for the show, and left a fan of {mon}. Keep it up!"],
+    4: ["{mon} might not have had the spotlight, but I was watching. Good luck next time!",
+        "Even in the back row, {mon} was my favourite. Don't give up!"],
+}
+
+
+def fan_letter(game, result, rng=None):
+    """A fan's letter about your last show (12-13, Jordan's gap card: fan letters)."""
+    rng = rng or random.Random()
+    mon = str(result.get("mon") or "your Pokemon")
+    text = rng.choice(LETTERS.get(int(result.get("place") or 4), LETTERS[4]))
+    return text.format(mon=mon, show=result.get("show") or "the Musical", accent=result.get("accent") or "Prop",
+                       look=(result.get("look") or "lovely").replace("natural", "lovely"))
+
+
 def condition(story, arg):
     if arg.startswith("fan:"):
         k = int(arg[4:])
@@ -85,6 +107,7 @@ def after_show(game, result):
             pool.remove(pick)
         fans.append(pick)
     f["b2_musical_fans"] = fans
+    f["b2_musical_fan_letters"] = [fan_letter(game, result, rng) for _ in fans]
     f["b2_musical_last"] = {"show": result.get("show"), "place": result.get("place"), "look": result.get("look"),
                             "accent": result.get("accent"), "weak": result.get("weak")}
     said = ["%d fan%s waiting for you in the lobby!" % (n, "" if n == 1 else "s")] if n else []
@@ -179,7 +202,10 @@ def event(state, ev, lines, show):
         give_prop(game, pid)
         fans[k] = -1
         f["b2_musical_fans"] = fans
-        show(["Fan: Your Pokemon was wonderful on stage! I'm a fan now!",
-              "Here, I want you to have this!", "{player_name} received the %s!" % prop_name(pid)])
+        letters = f.get("b2_musical_fan_letters") or []
+        letter = letters[k] if k < len(letters) and letters[k] else "Your Pokemon was wonderful on stage! I'm a fan now!"
+        f["b2_fan_letters"] = list(f.get("b2_fan_letters") or [])[-29:] + [letter]   # (the last 30 kept)
+        show(["Fan: I wrote you a fan letter! Here, read it!", "\"%s\"" % letter,
+              "And I want you to have this, too!", "{player_name} received the %s!" % prop_name(pid)])
         return
     show(lines or ["..."])

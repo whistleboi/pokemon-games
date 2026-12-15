@@ -247,13 +247,13 @@ _WALK = {}
 
 def _walk_exits(area, gated=False):
     """The areas a walkable map's exits name (its own and its rooms'; "ROOM:" and "OUT:" stay inside): a place rebuilt
-    walkable has no menu buttons left, so its ways out live only in assets/town_maps.json (Unova's cleanup, 11-23).
+    walkable has no menu buttons left, so its ways out live only in assets/data/town_maps.json (Unova's cleanup, 11-23).
     gated: leave out a way out the map marks shut till its flags are set - "gated_exits": {target: [flag, "not:flag"...]}
     (a scene turns you back there till then: Unova's Route 16 Bridge Gate lift, till the Hall of Fame; 11-23)."""
     if "maps" not in _WALK:
         try:
             import json as _json
-            _d = _json.load(open("assets/town_maps.json", encoding="utf-8"))
+            _d = _json.load(open("assets/data/town_maps.json", encoding="utf-8"))
             _WALK["maps"] = _d.get("maps", _d)
         except (OSError, ValueError):
             _WALK["maps"] = {}

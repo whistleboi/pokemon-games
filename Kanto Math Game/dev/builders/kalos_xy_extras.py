@@ -11,10 +11,10 @@ import sys
 sys.path.insert(0, sys.argv[1])
 from textjson import TextJSON  # noqa: E402
 
-P = "assets/kalos_area_data.json"
+P = "assets/data/kalos_area_data.json"
 RELATIVE_PLACED = [172, 283, 446, 296, 360, 50, 194, 92, 509, 261, 504, 270, 418, 81, 100, 220, 532, 27, 167, 21,
                    163, 174, 353, 570, 574, 438, 216, 633]
-lv = json.load(open("assets/pokemon_levels.json", encoding="utf-8"))
+lv = json.load(open("assets/data/pokemon_levels.json", encoding="utf-8"))
 pairs = [tuple(int(x) for x in k.split(">")) for k in lv["pairs"]]
 
 

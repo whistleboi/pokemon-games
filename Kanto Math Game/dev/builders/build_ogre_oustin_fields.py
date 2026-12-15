@@ -3,7 +3,7 @@ well inside it, mostly open with some trees and rocks, wholly on Scarlet's own g
 every part of it) - and its picture, the scene seen from straight above. Rendering a field takes 5-30 s (the scene loads,
 the camera draws it), too long to wait for at the festival stall, so it's done once here.
 
-Writes assets/ogre_oustin/fields.json ({field name: {"origin": [x0, y0], "map": key}}) and assets/ogre_oustin/<slug>.jpg.
+Writes assets/graphics/ogre_oustin/fields.json ({field name: {"origin": [x0, y0], "map": key}}) and assets/graphics/ogre_oustin/<slug>.jpg.
 Run from the game folder (needs the live 3D libraries: moderngl / Mesa):
     python dev/builders/build_ogre_oustin_fields.py"""
 import json

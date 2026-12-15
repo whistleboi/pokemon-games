@@ -1,4 +1,4 @@
-"""Copy the ride Pokemon's walking sheets into assets/dungeon/rides/ (12-02, the hub for Jordan: "Make riding sprite bases
+"""Copy the ride Pokemon's walking sheets into assets/graphics/dungeon/rides/ (12-02, the hub for Jordan: "Make riding sprite bases
 for regions with riding pokemon"; src/world/rides.py draws you seated on them).
 
 Sources (both already credited in CREDITS.md, both in Jordan's sources folder):
@@ -22,7 +22,7 @@ APOTHEOSIS = os.path.join(SOURCES, "hisui", "Pokemon Legends Apotheosis Resource
 SHEETS = {name: (EXDY, name) for name in ("TAUROS", "LAPRAS", "SHARPEDO", "MACHAMP", "MUDSDALE", "STOUTLAND", "CHARIZARD",
                                            "RHYHORN", "MAMOSWINE", "GOGOAT")}
 SHEETS.update({name: (APOTHEOSIS, name) for name in ("WYRDEER", "BASCULEGION", "SNEASLER", "BRAVIARY", "URSALUNA", "SKIDDO")})
-OUT = os.path.join(REPO, "assets", "dungeon", "rides")
+OUT = os.path.join(REPO, "assets", "graphics", "dungeon", "rides")
 
 
 def main():

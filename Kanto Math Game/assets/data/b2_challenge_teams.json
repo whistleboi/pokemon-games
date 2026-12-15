@@ -1,0 +1,1111 @@
+{
+ "_note": "Black 2's Challenge Mode teams (trainers 764-781), the file's Normal-mode levels; dev/builders/unova_key_modes.py writes this, src/world/key_mode.py uses it",
+ "teams": {
+  "Burgh": [
+   {
+    "b2_id": 766,
+    "class": "LEADER",
+    "held_items": {
+     "542": "SITRUS_BERRY",
+     "557": "SITRUS_BERRY"
+    },
+    "ivs": 30,
+    "levels": [
+     22,
+     22,
+     22,
+     24
+    ],
+    "movesets": {
+     "542": [
+      "STRUGGLE-BUG",
+      "RAZOR-LEAF",
+      "AERIAL-ACE",
+      "GRASSWHISTLE"
+     ],
+     "557": [
+      "STRUGGLE-BUG",
+      "ROCK-BLAST",
+      "FAINT-ATTACK",
+      "ROCK-POLISH"
+     ],
+     "588": [
+      "STRUGGLE-BUG",
+      "HEADBUTT",
+      "AERIAL-ACE",
+      "ENDURE"
+     ],
+     "616": [
+      "STRUGGLE-BUG",
+      "MEGA-DRAIN",
+      "ACID",
+      "CURSE"
+     ]
+    },
+    "name": "Leader Burgh",
+    "rewards": {
+     "balls": 5
+    },
+    "sprite": "leader.png",
+    "team": [
+     557,
+     616,
+     588,
+     542
+    ]
+   }
+  ],
+  "Caitlin": [
+   {
+    "b2_id": 775,
+    "class": "ELITE_FOUR",
+    "held_items": {
+     "376": "LIFE_ORB",
+     "518": "ZOOM_LENS",
+     "561": "EXPERT_BELT",
+     "576": "WISE_GLASSES",
+     "579": "LEFTOVERS"
+    },
+    "ivs": 30,
+    "levels": [
+     56,
+     56,
+     56,
+     56,
+     58
+    ],
+    "movesets": {
+     "376": [
+      "ZEN-HEADBUTT",
+      "BULLET-PUNCH",
+      "HAMMER-ARM",
+      "SHADOW-BALL"
+     ],
+     "518": [
+      "CHARGE-BEAM",
+      "DREAM-EATER",
+      "HYPNOSIS",
+      "REFLECT"
+     ],
+     "561": [
+      "PSYCHIC",
+      "SHADOW-BALL",
+      "ICE-BEAM",
+      "AIR-SLASH"
+     ],
+     "576": [
+      "PSYCHIC",
+      "SHADOW-BALL",
+      "THUNDERBOLT",
+      "CALM-MIND"
+     ],
+     "579": [
+      "PSYCHIC",
+      "ENERGY-BALL",
+      "FOCUS-BLAST",
+      "RECOVER"
+     ]
+    },
+    "name": "Elite Four Caitlin",
+    "rewards": {
+     "balls": 5
+    },
+    "sprite": "caitlin.png",
+    "team": [
+     518,
+     579,
+     561,
+     576,
+     376
+    ]
+   },
+   {
+    "b2_id": 780,
+    "class": "ELITE_FOUR",
+    "held_items": {
+     "376": "LIFE_ORB",
+     "475": "MUSCLE_BAND",
+     "518": "ZOOM_LENS",
+     "576": "WISE_GLASSES",
+     "579": "LEFTOVERS",
+     "65": "EXPERT_BELT"
+    },
+    "ivs": 30,
+    "levels": [
+     73,
+     73,
+     73,
+     73,
+     73,
+     75
+    ],
+    "movesets": {
+     "376": [
+      "ZEN-HEADBUTT",
+      "BULLET-PUNCH",
+      "EARTHQUAKE",
+      "HAMMER-ARM"
+     ],
+     "475": [
+      "CLOSE-COMBAT",
+      "LEAF-BLADE",
+      "PSYCHO-CUT",
+      "NIGHT-SLASH"
+     ],
+     "518": [
+      "CHARGE-BEAM",
+      "DREAM-EATER",
+      "HYPNOSIS",
+      "REFLECT"
+     ],
+     "576": [
+      "PSYCHIC",
+      "SHADOW-BALL",
+      "FLATTER",
+      "THUNDERBOLT"
+     ],
+     "579": [
+      "PSYCHIC",
+      "THUNDER",
+      "RECOVER",
+      "FOCUS-BLAST"
+     ],
+     "65": [
+      "PSYCHIC",
+      "FOCUS-BLAST",
+      "SHADOW-BALL",
+      "CHARGE-BEAM"
+     ]
+    },
+    "name": "Elite Four Caitlin",
+    "rewards": {
+     "balls": 5
+    },
+    "sprite": "caitlin.png",
+    "team": [
+     518,
+     65,
+     475,
+     579,
+     576,
+     376
+    ]
+   }
+  ],
+  "Cheren": [
+   {
+    "b2_id": 764,
+    "class": "LEADER",
+    "held_items": {
+     "506": "ORAN_BERRY"
+    },
+    "ivs": 30,
+    "levels": [
+     11,
+     11,
+     13
+    ],
+    "movesets": {
+     "504": [
+      "WORK-UP",
+      "BITE",
+      "TACKLE"
+     ],
+     "506": [
+      "WORK-UP",
+      "BITE",
+      "TACKLE"
+     ],
+     "519": [
+      "WORK-UP",
+      "QUICK-ATTACK",
+      "LEER"
+     ]
+    },
+    "name": "Leader Cheren",
+    "rewards": {
+     "balls": 4
+    },
+    "sprite": "leader.png",
+    "team": [
+     504,
+     519,
+     506
+    ]
+   }
+  ],
+  "Clay": [
+   {
+    "b2_id": 768,
+    "class": "LEADER",
+    "held_items": {
+     "530": "SITRUS_BERRY",
+     "552": "SITRUS_BERRY"
+    },
+    "ivs": 30,
+    "levels": [
+     31,
+     31,
+     31,
+     33
+    ],
+    "movesets": {
+     "28": [
+      "BULLDOZE",
+      "CRUSH-CLAW",
+      "ROCK-SLIDE",
+      "HONE-CLAWS"
+     ],
+     "530": [
+      "BULLDOZE",
+      "METAL-CLAW",
+      "SLASH",
+      "ROCK-SLIDE"
+     ],
+     "552": [
+      "BULLDOZE",
+      "CRUNCH",
+      "SANDSTORM",
+      "TORMENT"
+     ],
+     "95": [
+      "BULLDOZE",
+      "ROCK-SLIDE",
+      "EXPLOSION",
+      "ROCK-POLISH"
+     ]
+    },
+    "name": "Leader Clay",
+    "rewards": {
+     "balls": 5
+    },
+    "sprite": "b2_clay.png",
+    "team": [
+     552,
+     28,
+     95,
+     530
+    ]
+   }
+  ],
+  "Drayden": [
+   {
+    "b2_id": 770,
+    "class": "LEADER",
+    "held_items": {
+     "612": "SITRUS_BERRY",
+     "621": "SITRUS_BERRY"
+    },
+    "ivs": 30,
+    "levels": [
+     46,
+     46,
+     46,
+     48
+    ],
+    "movesets": {
+     "330": [
+      "DRAGON-TAIL",
+      "CRUNCH",
+      "EARTH-POWER",
+      "ROCK-SLIDE"
+     ],
+     "334": [
+      "DRAGON-PULSE",
+      "COTTON-GUARD",
+      "SING",
+      "FIRE-BLAST"
+     ],
+     "612": [
+      "DRAGON-TAIL",
+      "SHADOW-CLAW",
+      "X-SCISSOR",
+      "DRAGON-DANCE"
+     ],
+     "621": [
+      "DRAGON-TAIL",
+      "REVENGE",
+      "ROCK-SLIDE",
+      "CRUNCH"
+     ]
+    },
+    "name": "Leader Drayden",
+    "rewards": {
+     "balls": 5
+    },
+    "sprite": "leader.png",
+    "team": [
+     621,
+     330,
+     334,
+     612
+    ]
+   }
+  ],
+  "Elesa": [
+   {
+    "b2_id": 767,
+    "class": "LEADER",
+    "held_items": {
+     "523": "SITRUS_BERRY",
+     "587": "SITRUS_BERRY"
+    },
+    "ivs": 30,
+    "levels": [
+     28,
+     28,
+     28,
+     30
+    ],
+    "movesets": {
+     "180": [
+      "VOLT-SWITCH",
+      "TAKE-DOWN",
+      "THUNDER-WAVE",
+      "CONFUSE-RAY"
+     ],
+     "523": [
+      "VOLT-SWITCH",
+      "FLAME-CHARGE",
+      "STOMP",
+      "PURSUIT"
+     ],
+     "587": [
+      "VOLT-SWITCH",
+      "QUICK-ATTACK",
+      "PURSUIT",
+      "AERIAL-ACE"
+     ],
+     "595": [
+      "VOLT-SWITCH",
+      "X-SCISSOR",
+      "THUNDER-WAVE",
+      "ENERGY-BALL"
+     ]
+    },
+    "name": "Leader Elesa",
+    "rewards": {
+     "balls": 5
+    },
+    "sprite": "b2_elesa.png",
+    "team": [
+     587,
+     180,
+     595,
+     523
+    ]
+   }
+  ],
+  "Grimsley": [
+   {
+    "b2_id": 773,
+    "class": "ELITE_FOUR",
+    "held_items": {
+     "359": "MUSCLE_BAND",
+     "510": "NORMAL_GEM",
+     "553": "EXPERT_BELT",
+     "560": "LEFTOVERS",
+     "625": "QUICK_CLAW"
+    },
+    "ivs": 30,
+    "levels": [
+     56,
+     56,
+     56,
+     56,
+     58
+    ],
+    "movesets": {
+     "359": [
+      "NIGHT-SLASH",
+      "PSYCHO-CUT",
+      "X-SCISSOR",
+      "SWORDS-DANCE"
+     ],
+     "510": [
+      "NIGHT-SLASH",
+      "FAKE-OUT",
+      "AERIAL-ACE",
+      "ATTRACT"
+     ],
+     "553": [
+      "CRUNCH",
+      "DRAGON-CLAW",
+      "EARTHQUAKE",
+      "ROCK-TOMB"
+     ],
+     "560": [
+      "CRUNCH",
+      "BRICK-BREAK",
+      "POISON-JAB",
+      "ROCK-TOMB"
+     ],
+     "625": [
+      "NIGHT-SLASH",
+      "X-SCISSOR",
+      "METAL-CLAW",
+      "AERIAL-ACE"
+     ]
+    },
+    "name": "Elite Four Grimsley",
+    "rewards": {
+     "balls": 5
+    },
+    "sprite": "grimsley.png",
+    "team": [
+     510,
+     560,
+     553,
+     359,
+     625
+    ]
+   },
+   {
+    "b2_id": 778,
+    "class": "ELITE_FOUR",
+    "held_items": {
+     "229": "WISE_GLASSES",
+     "248": "FOCUS_BAND",
+     "430": "SCOPE_LENS",
+     "553": "MUSCLE_BAND",
+     "560": "LEFTOVERS",
+     "625": "QUICK_CLAW"
+    },
+    "ivs": 30,
+    "levels": [
+     73,
+     73,
+     73,
+     73,
+     73,
+     75
+    ],
+    "movesets": {
+     "229": [
+      "THUNDER-FANG",
+      "FIRE-BLAST",
+      "SLUDGE-BOMB",
+      "CRUNCH"
+     ],
+     "248": [
+      "DARK-PULSE",
+      "STONE-EDGE",
+      "FIRE-BLAST",
+      "EARTHQUAKE"
+     ],
+     "430": [
+      "NIGHT-SLASH",
+      "PSYCHIC",
+      "AERIAL-ACE",
+      "HAZE"
+     ],
+     "553": [
+      "ROCK-SLIDE",
+      "EARTHQUAKE",
+      "CRUNCH",
+      "OUTRAGE"
+     ],
+     "560": [
+      "HEAD-SMASH",
+      "CRUNCH",
+      "HI-JUMP-KICK",
+      "POISON-JAB"
+     ],
+     "625": [
+      "GUILLOTINE",
+      "X-SCISSOR",
+      "NIGHT-SLASH",
+      "AERIAL-ACE"
+     ]
+    },
+    "name": "Elite Four Grimsley",
+    "rewards": {
+     "balls": 5
+    },
+    "sprite": "grimsley.png",
+    "team": [
+     430,
+     560,
+     553,
+     229,
+     248,
+     625
+    ]
+   }
+  ],
+  "Iris": [
+   {
+    "b2_id": 776,
+    "class": "CHAMPION",
+    "held_items": {
+     "131": "WIDE_LENS",
+     "306": "MUSCLE_BAND",
+     "567": "FLYING_GEM",
+     "612": "FOCUS_SASH",
+     "621": "LIFE_ORB",
+     "635": "WISE_GLASSES"
+    },
+    "ivs": 30,
+    "levels": [
+     57,
+     57,
+     57,
+     57,
+     57,
+     59
+    ],
+    "movesets": {
+     "131": [
+      "HYDRO-PUMP",
+      "BLIZZARD",
+      "THUNDER",
+      "SING"
+     ],
+     "306": [
+      "EARTHQUAKE",
+      "DOUBLE-EDGE",
+      "HEAD-SMASH",
+      "AUTOTOMIZE"
+     ],
+     "567": [
+      "ACROBATICS",
+      "STONE-EDGE",
+      "DRAGON-CLAW",
+      "ENDEAVOR"
+     ],
+     "612": [
+      "EARTHQUAKE",
+      "X-SCISSOR",
+      "OUTRAGE",
+      "DRAGON-DANCE"
+     ],
+     "621": [
+      "FIRE-PUNCH",
+      "THUNDERPUNCH",
+      "OUTRAGE",
+      "FOCUS-BLAST"
+     ],
+     "635": [
+      "FIRE-BLAST",
+      "FOCUS-BLAST",
+      "DRAGON-PULSE",
+      "SURF"
+     ]
+    },
+    "name": "Champion Iris",
+    "rewards": {
+     "balls": 5
+    },
+    "sprite": "iris.png",
+    "team": [
+     635,
+     621,
+     567,
+     306,
+     131,
+     612
+    ]
+   },
+   {
+    "b2_id": 781,
+    "class": "CHAMPION",
+    "held_items": {
+     "131": "ZOOM_LENS",
+     "306": "MUSCLE_BAND",
+     "373": "LIFE_ORB",
+     "567": "FLYING_GEM",
+     "612": "FOCUS_SASH",
+     "635": "WISE_GLASSES"
+    },
+    "ivs": 30,
+    "levels": [
+     77,
+     77,
+     77,
+     77,
+     77,
+     79
+    ],
+    "movesets": {
+     "131": [
+      "HYDRO-PUMP",
+      "BLIZZARD",
+      "THUNDER",
+      "SING"
+     ],
+     "306": [
+      "EARTHQUAKE",
+      "DOUBLE-EDGE",
+      "HEAD-SMASH",
+      "AUTOTOMIZE"
+     ],
+     "373": [
+      "FIRE-BLAST",
+      "EARTHQUAKE",
+      "DRACO-METEOR",
+      "CRUNCH"
+     ],
+     "567": [
+      "ACROBATICS",
+      "STONE-EDGE",
+      "DRAGON-CLAW",
+      "ENDEAVOR"
+     ],
+     "612": [
+      "EARTHQUAKE",
+      "GUILLOTINE",
+      "OUTRAGE",
+      "DRAGON-DANCE"
+     ],
+     "635": [
+      "FIRE-BLAST",
+      "FOCUS-BLAST",
+      "DRAGON-PULSE",
+      "SURF"
+     ]
+    },
+    "name": "Champion Iris",
+    "rewards": {
+     "balls": 5
+    },
+    "sprite": "iris.png",
+    "team": [
+     635,
+     373,
+     567,
+     306,
+     131,
+     612
+    ]
+   }
+  ],
+  "Marlon": [
+   {
+    "b2_id": 771,
+    "class": "LEADER",
+    "held_items": {
+     "565": "SITRUS_BERRY",
+     "593": "SITRUS_BERRY"
+    },
+    "ivs": 30,
+    "levels": [
+     49,
+     49,
+     49,
+     51
+    ],
+    "movesets": {
+     "226": [
+      "SCALD",
+      "AIR-SLASH",
+      "ICE-BEAM",
+      "CONFUSE-RAY"
+     ],
+     "321": [
+      "SCALD",
+      "RAIN-DANCE",
+      "ICE-BEAM",
+      "EARTHQUAKE"
+     ],
+     "565": [
+      "SCALD",
+      "ROCK-SLIDE",
+      "CRUNCH",
+      "SHELL-SMASH"
+     ],
+     "593": [
+      "SCALD",
+      "SHADOW-BALL",
+      "ENERGY-BALL",
+      "RECOVER"
+     ]
+    },
+    "name": "Leader Marlon",
+    "rewards": {
+     "balls": 5
+    },
+    "sprite": "leader.png",
+    "team": [
+     321,
+     565,
+     226,
+     593
+    ]
+   }
+  ],
+  "Marshal": [
+   {
+    "b2_id": 774,
+    "class": "ELITE_FOUR",
+    "held_items": {
+     "448": "WISE_GLASSES",
+     "534": "FLAME_ORB",
+     "538": "LEFTOVERS",
+     "539": "MUSCLE_BAND",
+     "620": "EXPERT_BELT"
+    },
+    "ivs": 30,
+    "levels": [
+     56,
+     56,
+     56,
+     56,
+     58
+    ],
+    "movesets": {
+     "448": [
+      "AURA-SPHERE",
+      "SHADOW-BALL",
+      "PSYCHIC",
+      "CALM-MIND"
+     ],
+     "534": [
+      "HAMMER-ARM",
+      "BULK-UP",
+      "STONE-EDGE",
+      "EARTHQUAKE"
+     ],
+     "538": [
+      "STORM-THROW",
+      "BULLDOZE",
+      "ROCK-TOMB",
+      "PAYBACK"
+     ],
+     "539": [
+      "BRICK-BREAK",
+      "RETALIATE",
+      "ROCK-SLIDE",
+      "PAYBACK"
+     ],
+     "620": [
+      "HI-JUMP-KICK",
+      "U-TURN",
+      "BOUNCE",
+      "RETALIATE"
+     ]
+    },
+    "name": "Elite Four Marshal",
+    "rewards": {
+     "balls": 5
+    },
+    "sprite": "marshal.png",
+    "team": [
+     538,
+     539,
+     620,
+     448,
+     534
+    ]
+   },
+   {
+    "b2_id": 779,
+    "class": "ELITE_FOUR",
+    "held_items": {
+     "448": "WISE_GLASSES",
+     "534": "FLAME_ORB",
+     "538": "FOCUS_BAND",
+     "539": "MUSCLE_BAND",
+     "620": "EJECT_BUTTON",
+     "68": "EXPERT_BELT"
+    },
+    "ivs": 30,
+    "levels": [
+     73,
+     73,
+     73,
+     73,
+     73,
+     75
+    ],
+    "movesets": {
+     "448": [
+      "AURA-SPHERE",
+      "DRAGON-PULSE",
+      "EXTREMESPEED",
+      "SHADOW-BALL"
+     ],
+     "534": [
+      "HAMMER-ARM",
+      "BULK-UP",
+      "STONE-EDGE",
+      "EARTHQUAKE"
+     ],
+     "538": [
+      "SUPERPOWER",
+      "EARTHQUAKE",
+      "STONE-EDGE",
+      "PAYBACK"
+     ],
+     "539": [
+      "CLOSE-COMBAT",
+      "RETALIATE",
+      "STONE-EDGE",
+      "POISON-JAB"
+     ],
+     "620": [
+      "HI-JUMP-KICK",
+      "U-TURN",
+      "ACROBATICS",
+      "FAKE-OUT"
+     ],
+     "68": [
+      "DYNAMICPUNCH",
+      "STONE-EDGE",
+      "DUAL-CHOP",
+      "THUNDERPUNCH"
+     ]
+    },
+    "name": "Elite Four Marshal",
+    "rewards": {
+     "balls": 5
+    },
+    "sprite": "marshal.png",
+    "team": [
+     538,
+     539,
+     68,
+     448,
+     620,
+     534
+    ]
+   }
+  ],
+  "Roxie": [
+   {
+    "b2_id": 765,
+    "class": "LEADER",
+    "held_items": {
+     "109": "ORAN_BERRY",
+     "544": "SITRUS_BERRY"
+    },
+    "ivs": 30,
+    "levels": [
+     16,
+     16,
+     18
+    ],
+    "movesets": {
+     "109": [
+      "VENOSHOCK",
+      "ASSURANCE",
+      "TACKLE",
+      "SMOG"
+     ],
+     "544": [
+      "VENOSHOCK",
+      "POISON-STING",
+      "PROTECT",
+      "ROLLOUT"
+     ],
+     "88": [
+      "VENOSHOCK",
+      "MUD-SLAP",
+      "DISABLE",
+      "POISON-GAS"
+     ]
+    },
+    "name": "Leader Roxie",
+    "rewards": {
+     "balls": 4
+    },
+    "sprite": "leader.png",
+    "team": [
+     109,
+     88,
+     544
+    ]
+   }
+  ],
+  "Shauntal": [
+   {
+    "b2_id": 772,
+    "class": "ELITE_FOUR",
+    "held_items": {
+     "354": "MUSCLE_BAND",
+     "426": "FLYING_GEM",
+     "563": "LEFTOVERS",
+     "609": "CHOICE_SCARF",
+     "623": "EXPERT_BELT"
+    },
+    "ivs": 30,
+    "levels": [
+     56,
+     56,
+     56,
+     56,
+     58
+    ],
+    "movesets": {
+     "354": [
+      "SHADOW-CLAW",
+      "WILL-O-WISP",
+      "PSYCHIC",
+      "SUCKER-PUNCH"
+     ],
+     "426": [
+      "PSYCHIC",
+      "THUNDERBOLT",
+      "ACROBATICS",
+      "SHADOW-BALL"
+     ],
+     "563": [
+      "WILL-O-WISP",
+      "GRASS-KNOT",
+      "PSYCHIC",
+      "SHADOW-BALL"
+     ],
+     "609": [
+      "ENERGY-BALL",
+      "FIRE-BLAST",
+      "PSYCHIC",
+      "SHADOW-BALL"
+     ],
+     "623": [
+      "HEAVY-SLAM",
+      "EARTHQUAKE",
+      "BRICK-BREAK",
+      "SHADOW-PUNCH"
+     ]
+    },
+    "name": "Elite Four Shauntal",
+    "rewards": {
+     "balls": 5
+    },
+    "sprite": "shauntal.png",
+    "team": [
+     563,
+     426,
+     623,
+     354,
+     609
+    ]
+   },
+   {
+    "b2_id": 777,
+    "class": "ELITE_FOUR",
+    "held_items": {
+     "426": "FLYING_GEM",
+     "478": "WISE_GLASSES",
+     "563": "LEFTOVERS",
+     "609": "CHOICE_SCARF",
+     "623": "MUSCLE_BAND",
+     "94": "EXPERT_BELT"
+    },
+    "ivs": 30,
+    "levels": [
+     73,
+     73,
+     73,
+     73,
+     73,
+     75
+    ],
+    "movesets": {
+     "426": [
+      "SHADOW-BALL",
+      "PSYCHIC",
+      "ACROBATICS",
+      "THUNDER"
+     ],
+     "478": [
+      "SHADOW-BALL",
+      "PSYCHIC",
+      "BLIZZARD",
+      "ICE-SHARD"
+     ],
+     "563": [
+      "SHADOW-BALL",
+      "PSYCHIC",
+      "WILL-O-WISP",
+      "ENERGY-BALL"
+     ],
+     "609": [
+      "SHADOW-BALL",
+      "PSYCHIC",
+      "FIRE-BLAST",
+      "ENERGY-BALL"
+     ],
+     "623": [
+      "SHADOW-PUNCH",
+      "EARTHQUAKE",
+      "HAMMER-ARM",
+      "STONE-EDGE"
+     ],
+     "94": [
+      "SHADOW-BALL",
+      "FOCUS-BLAST",
+      "SLUDGE-BOMB",
+      "DARK-PULSE"
+     ]
+    },
+    "name": "Elite Four Shauntal",
+    "rewards": {
+     "balls": 5
+    },
+    "sprite": "shauntal.png",
+    "team": [
+     563,
+     94,
+     478,
+     426,
+     623,
+     609
+    ]
+   }
+  ],
+  "Skyla": [
+   {
+    "b2_id": 769,
+    "class": "LEADER",
+    "held_items": {
+     "227": "SITRUS_BERRY",
+     "581": "SITRUS_BERRY"
+    },
+    "ivs": 30,
+    "levels": [
+     37,
+     37,
+     37,
+     39
+    ],
+    "movesets": {
+     "227": [
+      "AERIAL-ACE",
+      "STEEL-WING",
+      "X-SCISSOR",
+      "AGILITY"
+     ],
+     "528": [
+      "ACROBATICS",
+      "PSYCHIC",
+      "ENERGY-BALL",
+      "ATTRACT"
+     ],
+     "561": [
+      "AIR-CUTTER",
+      "PSYCHIC",
+      "FLASH-CANNON",
+      "HYPNOSIS"
+     ],
+     "581": [
+      "AIR-SLASH",
+      "SURF",
+      "ROOST",
+      "FEATHERDANCE"
+     ]
+    },
+    "name": "Leader Skyla",
+    "rewards": {
+     "balls": 5
+    },
+    "sprite": "b2_skyla.png",
+    "team": [
+     528,
+     227,
+     561,
+     581
+    ]
+   }
+  ]
+ }
+}

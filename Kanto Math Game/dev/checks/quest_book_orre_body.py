@@ -12,7 +12,7 @@ omain = [m for m in jmissions if m.startswith("orre_") and jmissions[m]["type"] 
 check(sorted(set(omain) - set(oids)) == [], f"every Orre story mission is in the book (missing: {sorted(set(omain) - set(oids))})")
 ok_ = [k for k, a in prog.items() if str(a.get("region", "")).upper() == "ORRE"]
 oused = set(re.findall(r"TM\d{3}", json.dumps([prog[k] for k in ok_]) + json.dumps([tmaps[k] for k in ok_ if k in tmaps])
-                       + open("assets/orre_battle_cds.json", encoding="utf-8").read()))
+                       + open("assets/data/orre_battle_cds.json", encoding="utf-8").read()))
 ogiven = [t[1]["tm"] for f in ft["ORRE"] for t in f["tiers"] if t[1].get("tm")]
 check(all(k in tms for k in ogiven) and len(ogiven) == len(set(ogiven)), "Orre Feat TMs: real, none twice")
 check(not (set(ogiven) & oused), f"no Orre Feat TM is also on Orre's maps / people / Battle CDs ({sorted(set(ogiven) & oused)})")

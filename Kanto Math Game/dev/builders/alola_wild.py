@@ -2,7 +2,7 @@
 
 Reads the four files' exported tables (kanto_handoff/alola_rom_tools/content/<um|us|moon|sun>.json, smcontent.py
 "json": every field set's EA pack, day and night tables of 10 slots with their rates) and writes each walked place's
-pools into assets/alola_area_data.json, one line per pool (the file's own layout is kept):
+pools into assets/data/alola_area_data.json, one line per pool (the file's own layout is kept):
     <KEY>_DAY_PERCENTAGES / <KEY>_NIGHT_PERCENTAGES   (routes: the area's day_ / night_pool_percentages)
     <KEY>_PERCENTAGES                                 (day + night together: a route's wild_pool_percentages, or a
                                                        town's grass_pool_percentages - towns have no day / night)
@@ -105,7 +105,7 @@ def _form_pid(alolan, slot):
 
 
 def _ids():
-    sd = json.load(open(os.path.join(GAME, "assets", "species_data.json"), encoding="utf-8"))
+    sd = json.load(open(os.path.join(GAME, "assets", "data", "species_data.json"), encoding="utf-8"))
     out = {}
     for k, v in sorted(sd.items(), key=lambda kv: int(kv[0]) if kv[0].isdigit() else 0, reverse=True):
         if k.isdigit() and int(k) >= 2000 and isinstance(v, dict) and v.get("form_of"):
@@ -169,7 +169,7 @@ def version_map(key):
 
 def write_versions():
     """Each area of STORY_PROGRESSION whose pools are a place's here: its "version_pools" line (after its "region" line)."""
-    path = os.path.join(GAME, "assets", "alola_area_data.json")
+    path = os.path.join(GAME, "assets", "data", "alola_area_data.json")
     s = open(path, encoding="utf-8", newline="").read()
     nl = "\r\n" if "\r\n" in s else "\n"
     data = json.loads(s)["STORY_PROGRESSION"]
@@ -199,7 +199,7 @@ def write_versions():
 
 
 def write(p):
-    path = os.path.join(GAME, "assets", "alola_area_data.json")
+    path = os.path.join(GAME, "assets", "data", "alola_area_data.json")
     s = open(path, encoding="utf-8", newline="").read()
     nl = "\r\n" if "\r\n" in s else "\n"
     for key, res in p.items():
@@ -224,9 +224,9 @@ def fish_tables():
     walked map's (its picture's geo, alola_geo.json "world"); its fishing parts are the EA parts of kind 6, the plain spots
     (the bubbling spots - the parts with the higher top level - left out). Both versions summed, as the grass tables."""
     alolan = _ids()
-    tm = json.load(open(os.path.join(GAME, "assets", "town_maps.json"), encoding="utf-8"))
+    tm = json.load(open(os.path.join(GAME, "assets", "data", "town_maps.json"), encoding="utf-8"))
     geo = json.load(open(os.path.join(GAME, "dev", "builders", "town_maps", "alola_geo.json"), encoding="utf-8"))
-    areas = json.load(open(os.path.join(GAME, "assets", "alola_area_data.json"), encoding="utf-8"))["STORY_PROGRESSION"]
+    areas = json.load(open(os.path.join(GAME, "assets", "data", "alola_area_data.json"), encoding="utf-8"))["STORY_PROGRESSION"]
     out = {}
     for area in areas:
         m = tm.get(area)
@@ -254,7 +254,7 @@ def fish_tables():
 
 
 def write_fish(ft):
-    path = os.path.join(GAME, "assets", "alola_area_data.json")
+    path = os.path.join(GAME, "assets", "data", "alola_area_data.json")
     s = open(path, encoding="utf-8", newline="").read()
     nl = "\r\n" if "\r\n" in s else "\n"
     # (Alola has one rod - Lana's Super Rod - so only its table; Old / Good rows and places with no rod parts go)
@@ -319,11 +319,30 @@ def room_tables():
     return out
 
 
+
+def write_sos():
+    """Alola gap G9 a (12-14): each area with an S.O.S. table ("sos_pool") gets "sos": the helper joins the field at once
+    (two out: the caller and its helper, as Sun / Moon), with Ultra Sun / Ultra Moon's chain rewards (perfect IVs, a
+    Hidden Ability chance, more Shiny rolls) - S10's src/states/battle_many.py SosBattleState. One line after "sos_pool"."""
+    path = os.path.join(GAME, "assets", "data", "alola_area_data.json")
+    s = open(path, encoding="utf-8", newline="").read()
+    s = re.sub(r'\n[ \t]*"sos": \{[^\n]*\},\r?(?=\n)', "", s)   # (rerun: replaced, never twice)
+    s = re.sub(r'\n([ \t]*)("sos_pool": "[A-Z0-9_]+")', lambda m: "\n%s\"sos\": %s,%s\n%s%s" % (
+        m.group(1), json.dumps(SOS), "\r" if "\r\n" in s else "", m.group(1), m.group(2)), s)
+    s = re.sub(r'(?<=[{,] )"sos": \{[^}]*\}, (?="sos_pool")', "", s)   # (an area on one line: inline, before "sos_pool")
+    s = re.sub(r'(?<=[{,] )("sos_pool": "[A-Z0-9_]+")', lambda m: '"sos": %s, %s' % (json.dumps(SOS), m.group(1)), s)
+    json.loads(s)
+    open(path, "w", encoding="utf-8", newline="").write(s)
+
+
+SOS = {"join": True, "max": 2, "bonus": True}
+
 if __name__ == "__main__":
     room_tables()
     p = pools()
     write(p)
     write_versions()
+    write_sos()
     ft = fish_tables()
     write_fish(ft)
     print(len(ft), "places with their own fishing:", sorted(ft))

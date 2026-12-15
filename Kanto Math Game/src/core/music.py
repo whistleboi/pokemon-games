@@ -1,10 +1,10 @@
 """Background music by situation: towns, routes, wild/trainer/gym battles, and a victory jingle.
 
-Tracks are found in assets/sounds by name: every file whose name has the kind's word in it
+Tracks are found in assets/audio/sounds by name: every file whose name has the kind's word in it
 (kanto_wild2.ogg, music_town.wav, kanto_battle1.mp3 for gyms). If the current region has its
 own files (johto_town1.ogg) only those are used. New files dropped in are picked up automatically.
 
-Kanto has its own soundtrack (assets/music/kanto, from Pokemon Journeys V18 - Jordan): every town,
+Kanto has its own soundtrack (assets/audio/music/kanto, from Pokemon Journeys V18 - Jordan): every town,
 route and dungeon plays its own theme, as in the games, and battles use the Kanto battle themes.
 The title screen plays the Hall of Fame theme.
 
@@ -23,6 +23,34 @@ import pygame
 
 from src.config import VOLUME, music_volume
 
+
+# ---- pausing the music without freezing the game (12-12; seen once in 25 runs of kalos_played)
+# pygame's music.pause() and music.unpause() wait for the sound lock while still holding Python's own (every other call
+# the game makes lets Python go first: pygame-ce 2.5.8, pygame 2.6.1 and 2.1.3 alike). A sound effect ending at that moment
+# has the sound lock and waits for Python: both wait for ever. So the effects are held still first (mixer.pause() takes no
+# lock), then a call that waits for the sound lock with Python let go (music.get_busy()) sees out any mix under way; from
+# there no effect can end, and the music is safe to pause. The effects go on at once, a few thousandths of a second later.
+# Nothing else in the game may call pygame.mixer.music.pause / unpause (dev/checks/music_pause_body.py looks).
+def _held_still(call, keep):
+    pygame.mixer.pause()
+    try:
+        pygame.mixer.music.get_busy()
+        call()
+    finally:
+        for i in range(pygame.mixer.get_num_channels()):
+            if i not in keep:
+                pygame.mixer.Channel(i).unpause()
+
+
+def pause_music(keep=()):
+    """Pause the music where it is; the channels in keep (numbers) are left paused with it."""
+    _held_still(pygame.mixer.music.pause, keep)
+
+
+def unpause_music(keep=()):
+    """The music on from where it paused, every channel with it but those in keep."""
+    _held_still(pygame.mixer.music.unpause, keep)
+
 # kind -> file-name keywords, best first
 KINDS = {
     "town": ("town",),
@@ -36,7 +64,7 @@ KINDS = {
     "title": ("town",),
 }
 
-# Kanto (assets/music/kanto): the area's own theme, as the games share them out.
+# Kanto (assets/audio/music/kanto): the area's own theme, as the games share them out.
 KANTO_AREAS = {
     "PALLET_TOWN": "pallet_town", "VIRIDIAN_CITY": "pewter_city", "PEWTER_CITY": "pewter_city",
     "SAFFRON_CITY": "pewter_city", "CERULEAN_CITY": "cerulean_city", "FUCHSIA_CITY": "cerulean_city",
@@ -65,7 +93,7 @@ for _n in (24, 25):
     KANTO_AREAS[f"KANTO_ROUTE_{_n}"] = "route_24"
 KANTO_KINDS = {"wild": "wild_pokemon_battle", "trainer": "trainer_battle", "gym": "gym_battle",
                "final": "final_battle", "gym_lobby": "pokemon_gym", "victory": "victory_trainer"}
-# Orre (assets/music/orre, XD's tracks from the Orre 2.1.1 fan game; Jordan 11-20, Q16): each place's theme and Orre's
+# Orre (assets/audio/music/orre, XD's tracks from the Orre 2.1.1 fan game; Jordan 11-20, Q16): each place's theme and Orre's
 # battle themes; places XD has no theme for take the nearest one. A trainer battle with a villain plays Cipher's theme.
 ORRE_AREAS = {
     "OUTSKIRT_STAND": "outskirt_stand", "PHENAC_CITY": "phenac_city", "PRESTIGE_PRECEPT_CENTER": "pre_gym",
@@ -105,11 +133,19 @@ VILLAIN_WORDS = ("ROCKET", "MAGMA", "AQUA", "GALACTIC", "PLASMA", "FLARE", "SKUL
                  "CIPHER", "GRUNT", "ADMIN", "BOSS", "SNAGEM")
 
 _current = None  # the game's MusicManager (for line_cue)
-# A region's own soundtrack (11-23, Unova's first): assets/music/<region>/music.json, read once:
+# A region's own soundtrack (11-23, Unova's first): assets/audio/music/<region>/music.json, read once:
 #   {"areas": {AREA: track | {SEASON: track}}, "rooms": {"AREA:room": track}, "kinds": {kind: track}}
 # tracks are <name>.ogg in that folder; a kind there ("wild", "trainer", "gym", "final", "victory", "center", "villain"...)
 # wins over the shared themes. Rooms: a town's room or a route map's room floor (the Center, a Gym, a grotto).
+# 12-12 (Paldea, as Scarlet's own tables have it): a place whose track is SILENCE plays nothing (its Elite Four's rooms, the
+# lighthouse, Area Zero's lab); "wild_areas" {AREA or "AREA:room": track} - the wild theme by where you are (a province's);
+# "flags" {a battle's story flag, or its start ending in "*": track} - one exact story battle's; "trainers" also takes
+# "CLASS/Name" and "AREA/Name" before the bare name; "trainer_classes" {CLASS: track}; "trainer_areas" {AREA: track} - the
+# trainer theme there; "eyes" {"*": track} - everyone's; "phases" {track: {"next": track, "last": track}} - a Leader's theme as
+# their next, then their last Pokemon comes out.
 REGION_MUSIC = {}
+SILENCE = "(silence)"
+WILD_KINDS = ("wild",)
 
 
 def class_key(cls):
@@ -137,6 +173,7 @@ class MusicManager:
         self.pending = None   # what to play once the victory jingle ends
         self.hof_until = 0    # (after a Champion win the Hall of Fame theme holds off the area music till then)
         self.layers = []      # [(channel, sound, flag)]: a track's extra parts playing in step with it (layered())
+        self.layer_ids = []   # (their channels' numbers)
 
     def tracks(self, kind, region=None):
         files = getattr(self.game.assets, "sound_map", {})
@@ -151,7 +188,7 @@ class MusicManager:
 
     def region_table(self, region):
         if region not in REGION_MUSIC:
-            path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "music", str(region or "").lower(), "music.json")
+            path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "audio", "music", str(region or "").lower(), "music.json")
             try:
                 with open(path, encoding="utf-8") as f:
                     REGION_MUSIC[region] = json.load(f)
@@ -181,13 +218,21 @@ class MusicManager:
             name = name or (table.get("areas") or {}).get(area)
             if isinstance(name, dict):
                 name = self._pick_variant(name)
+            if name == SILENCE:
+                return SILENCE
         else:
             name = (table.get("kinds") or {}).get(kind)
-            if kind == "victory" and self.kind == "wild":   # (after a wild battle its own fanfare, where the region has one: B2W2's WIN2)
+            before = getattr(self, "battle_kind", None) or self.kind   # (a battle with its own theme plays as a "scene")
+            if kind in WILD_KINDS and table.get("wild_areas"):
+                area, room = self.place_key()
+                name = table["wild_areas"].get(f"{area}:{room}") or table["wild_areas"].get(area) or name
+            elif kind == "trainer" and table.get("trainer_areas"):
+                name = table["trainer_areas"].get(self.place_key()[0]) or name
+            if kind == "victory" and before == "wild":   # (after a wild battle its own fanfare, where the region has one: B2W2's WIN2)
                 name = (table.get("kinds") or {}).get("victory_wild") or name
-            elif kind == "victory" and self.kind in ("gym", "final"):   # (after a Gym Leader or the League: its own, Shield's win03)
+            elif kind == "victory" and before in ("gym", "final"):   # (after a Gym Leader or the League: its own, Shield's win03)
                 name = (table.get("kinds") or {}).get("victory_gym") or name
-        path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "music", str(region).lower(), f"{name}.ogg") if name else None
+        path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "audio", "music", str(region).lower(), f"{name}.ogg") if name else None
         return path if path and os.path.isfile(path) else None
 
     def _pick_variant(self, name):
@@ -199,17 +244,17 @@ class MusicManager:
         except Exception:
             pick = None
         if not pick:
-            try:
-                tod = {"night": "NIGHT", "eve": "EVE"}.get(self.game.assets.time_of_day(), "DAY")
+            try:   # (the game's clock, src/world/game_clock.py: a region's MORNING / LATE_NIGHT / EVENING keys first)
+                from src.world import game_clock
+                pick = game_clock.music_pick(name, self.game.assets.time_of_day())
             except Exception:
-                tod = "DAY"
-            pick = name.get(tod) or (name.get("DAY") if tod == "EVE" else None)
+                pick = name.get("DAY")
         return pick or next(iter(name.values()), None)
 
     def kanto_track(self, kind, region):
         """Kanto's own track for this kind of music here (the area's theme, the battle themes),
         or None. The title screen's Hall of Fame theme plays anywhere."""
-        folder = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "music", "kanto")
+        folder = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "audio", "music", "kanto")
         if not os.path.isdir(folder):
             return None
         if region == "ORRE" and kind not in ("title", "hall_of_fame"):
@@ -231,7 +276,7 @@ class MusicManager:
 
     def orre_track(self, kind):
         """Orre's own track for this kind of music here, or None (the shared screen themes then)."""
-        folder = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "music", "orre")
+        folder = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "audio", "music", "orre")
         if kind in ("town", "route"):
             name = ORRE_AREAS.get(getattr(self.game.story_manager, "current_area_key", ""))
         else:
@@ -254,6 +299,30 @@ class MusicManager:
         pygame.mixer.music.set_volume(music_volume())
         pygame.mixer.music.play(loops)
 
+    def foe_out(self, battle):
+        """A foe's Pokemon comes out: a theme with "phases" in music.json turns to its "next" piece once a Pokemon of theirs
+        is down, and to its "last" for their last one (Scarlet's Gym Leaders: the crowd joins in). Called by battle.py."""
+        table = self._table()
+        base = getattr(self, "phase_of", None)
+        here = os.path.splitext(os.path.basename(self.path or ""))[0]
+        if here in (table.get("phases") or {}):
+            base = self.phase_of = here
+        ph = (table.get("phases") or {}).get(base) or {}
+        if not ph or here not in {base, *ph.values()}:
+            return
+        team = [p for p in (getattr(battle, "opponent_team", None) or []) if p is not None]
+        up = sum(1 for p in team if int(getattr(p, "current_hp", 0) or 0) > 0)
+        if len(team) < 2 or up >= len(team):
+            return
+        want = ph.get("last") if up <= 1 else ph.get("next")
+        path = os.path.join(os.path.dirname(self.path), f"{want}.ogg") if want else None
+        if path and path != self.path and os.path.isfile(path) and pygame.mixer.get_init():
+            try:
+                self._load_play(path, -1)
+                self.path = path
+            except Exception as e:
+                print(f"Music: couldn't play {path}: {e}")
+
     def foe_dynamax(self, battle):
         """The foe Dynamaxes: a battle theme with a "<name>_dynamax.ogg" beside it turns to that (Shield: the Gym Leader's
         and the Tournament's themes, the crowd joining in as the last Pokemon grows). Called by battle_gimmicks.dynamax."""
@@ -267,6 +336,13 @@ class MusicManager:
                 self.path = path
             except Exception as e:
                 print(f"Music: couldn't play {path}: {e}")
+
+    def _table(self):
+        """The current region's music.json, or {}."""
+        try:
+            return self.region_table(self.game.story_manager.get_current_region()) or {}
+        except Exception:
+            return {}
 
     def _has_kind(self, kind):
         """The current region's music.json names a track for this kind."""
@@ -289,12 +365,12 @@ class MusicManager:
         if not table:
             return None
         name = table.get(f"{area}:{room}") or table.get(f"{area}:{str(room).rstrip('0123456789').rstrip('_')}")
-        path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "music", str(region).lower(), f"{name}.ogg") if name else None
+        path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "audio", "music", str(region).lower(), f"{name}.ogg") if name else None
         return f"{str(region).lower()}/{name}" if path and os.path.isfile(path) else None
 
     def play_file(self, name, loop=True):
-        """A scene's own track by name (assets/music/<region>/<name>.ogg, e.g. "orre/miror_b")."""
-        path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "music", *f"{name}.ogg".split("/"))
+        """A scene's own track by name (assets/audio/music/<region>/<name>.ogg, e.g. "orre/miror_b")."""
+        path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "audio", "music", *f"{name}.ogg".split("/"))
         if not pygame.mixer.get_init() or not os.path.isfile(path) or (path == self.path and pygame.mixer.music.get_busy()):
             return
         try:
@@ -320,6 +396,12 @@ class MusicManager:
         except Exception:
             pass
         path = self.region_track(kind, region) or self.kanto_track(kind, region)
+        if path == SILENCE:
+            if self.path != SILENCE or pygame.mixer.music.get_busy():
+                self._layers_stop()
+                pygame.mixer.music.fadeout(600)
+            self.kind, self.path = kind, SILENCE
+            return
         if path and path == self.path and pygame.mixer.music.get_busy() and not force:
             return
         if not path:
@@ -362,6 +444,7 @@ class MusicManager:
                 ch = pygame.mixer.Channel(ch_id)
                 ch.play(snd, loops=-1)
                 self.layers.append((ch, snd, part.get("flag")))
+                self.layer_ids.append(ch_id)
             except Exception as e:
                 print(f"Music: couldn't play the part {f}: {e}")
         self._layers_volume()
@@ -374,7 +457,7 @@ class MusicManager:
     def _layers_stop(self):
         for ch, _snd, _flag in self.layers:
             ch.stop()
-        self.layers = []
+        self.layers, self.layer_ids = [], []
 
     # ---- jingles
     def cue(self, text):
@@ -387,7 +470,7 @@ class MusicManager:
         """Pause the music, play the fanfare once; update() lets the music carry on after it."""
         if not pygame.mixer.get_init():
             return
-        path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "music", "kanto", f"{name}.mp3")
+        path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "audio", "music", "kanto", f"{name}.mp3")
         if not os.path.isfile(path):
             return
         try:
@@ -397,11 +480,27 @@ class MusicManager:
             return
         if self.jingle_channel and self.jingle_channel.get_busy():
             self.jingle_channel.stop()
-        pygame.mixer.music.pause()
-        for ch, _snd, _flag in self.layers:
-            ch.pause()
+        pause_music(keep=self.layer_ids)
         sound.set_volume(music_volume())
         self.jingle_channel = sound.play()
+        if self.jingle_channel is None:   # (every channel busy: no fanfare, so nothing to wait for)
+            unpause_music()
+
+    def go_away(self):
+        """The game left for another app (Android): every sound held where it is."""
+        if pygame.mixer.get_init():
+            pause_music(keep=range(pygame.mixer.get_num_channels()))
+
+    def come_back(self):
+        """Back in the game: all of it on again - but in the middle of a fanfare the music still waits for its end."""
+        if not pygame.mixer.get_init():
+            return
+        if self.jingle_channel is not None and self.jingle_channel.get_busy():
+            for i in range(pygame.mixer.get_num_channels()):
+                if i not in self.layer_ids:
+                    pygame.mixer.Channel(i).unpause()
+        else:
+            unpause_music()
 
     HOF_HOLD_MS = 45000
 
@@ -418,9 +517,7 @@ class MusicManager:
             self.play(kind)
         if self.jingle_channel is not None and not self.jingle_channel.get_busy():
             self.jingle_channel = None
-            pygame.mixer.music.unpause()
-            for ch, _snd, _flag in self.layers:
-                ch.unpause()
+            unpause_music()   # (its layers with it)
         self._place_tick = getattr(self, "_place_tick", 0) + 1
         if self.layers and self._place_tick % 10 == 0:
             self._layers_volume()   # (a musician met: their part comes in)
@@ -464,6 +561,7 @@ class MusicManager:
         if not table or not table.get(what) and what != "trainers":
             return None
         name = None
+        cls, who = class_key(getattr(battle, "trainer_class", "")), str(getattr(battle, "trainer_name", "") or "")
         if what == "classes":
             name = (table.get("classes") or {}).get(type(battle).__name__)
         elif what == "legends":
@@ -472,17 +570,24 @@ class MusicManager:
             name = (table.get("legends") or {}).get(str(pid)) if pid is not None else None
         elif what == "eyes":   # (11-30: Black 2's class table; "eyes_names" for a trainer whose own line differs - a girl School Kid)
             name = ((table.get("eyes_names") or {}).get(str(getattr(battle, "trainer_name", "") or ""))
-                    or (table.get("eyes") or {}).get(class_key(getattr(battle, "trainer_class", ""))))
+                    or (table.get("eyes") or {}).get(cls)
+                    or (self.encounter_kind(battle) and (table.get("eyes") or {}).get("*")))
         else:
             kinds = table.get("kinds") or {}
-            name = (table.get("trainers") or {}).get(str(getattr(battle, "trainer_name", "") or ""))
+            flag = str(getattr(battle, "victory_flag", "") or "")
+            if flag:
+                name = next((t for f, t in (table.get("flags") or {}).items()
+                             if f == flag or f.endswith("*") and flag.startswith(f[:-1])), None)
+            own = table.get("trainers") or {}
+            name = name or own.get(f"{cls}/{who}") or own.get(f"{self.place_key()[0]}/{who}") or own.get(who)
+            name = name or (table.get("trainer_classes") or {}).get(cls)
             if not name and self.encounter_kind(battle) == "enc_rival":
                 name = kinds.get("rival")
             if not name and getattr(battle, "trainer_class", "") == "CHAMPION":
                 name = kinds.get("champion")
         if not name:
             return None
-        path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "music", str(region).lower(), f"{name}.ogg")
+        path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "audio", "music", str(region).lower(), f"{name}.ogg")
         return f"{str(region).lower()}/{name}" if os.path.isfile(path) else None
 
     def _was_kanto(self):
@@ -506,11 +611,17 @@ class MusicManager:
         from src.states.battle import TrainerBattleState, WildBattleState
         from src.states.overworld import CityState, PlayState, GymLobbyState
         from src.states.menus import MainMenuState
+        if isinstance(state, WildBattleState) or isinstance(state, TrainerBattleState):   # (which fanfare its win plays)
+            big = getattr(state, "battle_type", "") == "gym" or getattr(state, "trainer_class", "") in ("GYM_LEADER", "ELITE_FOUR", "CHAMPION")
+            self.battle_kind = "wild" if isinstance(state, WildBattleState) else "gym" if big else "trainer"
+            self.phase_of = None
         if isinstance(state, WildBattleState):
             own = self._region_own(state, "classes") or self._region_own(state, "legends")   # (a battle of its own kind by its
             if own:   #  class first - Galar's fog battle, "classes" {class name: track}, 12-08; then a legend's, "legends" {dex number: track})
                 return self.play_file(own)
             kind = "gym" if getattr(state, "is_boss_battle", False) else "wild"
+            if kind == "gym" and self._table().get("boss_is_wild"):   # (Scarlet: a standing Pokemon plays the place's own wild theme)
+                kind = "wild"
             if getattr(getattr(state, "opponent_pokemon", None), "raid_stage", None) and self._has_kind("raid"):
                 kind = "raid"   # (a Max Raid: the region's own raid theme, Galar 12-08)
         elif type(state).__name__ == "TrainerIntroState" and self._orre() and isinstance(getattr(state, "next_state", None), TrainerBattleState):

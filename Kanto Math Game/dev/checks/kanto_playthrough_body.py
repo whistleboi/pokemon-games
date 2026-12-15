@@ -787,6 +787,8 @@ def marker(st):
             st._npc_tick()
     st._guide_key = None
     st._step_key = None
+    st.__dict__.pop("_guide_hits", None)   # (and its last answers by key: on the same tile in the same second it gave back the
+    #                                        marker from before a lily pad's ride began - Humilau Gym's pad 7, 12-13)
     try:
         return st._guide_spot()
     except Exception:
@@ -1056,7 +1058,7 @@ def wander(st, m, stay=True):
 
 
 # ---------------------------------------------------------------- going by the Journal's words: the way to a named place
-_TM = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_TM = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 
 def _map_graph():

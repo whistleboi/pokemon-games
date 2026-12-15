@@ -73,6 +73,11 @@ class EvolutionState(GameState):
         self.evolve_yes()
 
     def evolve_yes(self):
+        from src.pokemon.evolution import evolution_options
+        for _name, pid, rule in evolution_options(self.game, self.pokemon):   # (Gimmighoul's 999 coins are spent; F9 12-12)
+            if rule.get("material") and pid == self.evolution_id:
+                from src.world.paldea_lp import add_material
+                add_material(self.game.story_manager, rule["material"][0], -rule["material"][1])
         self.phase = "START"
         self.btn_yes.set_visibility(False)
         self.btn_no.set_visibility(False)
@@ -125,6 +130,8 @@ class EvolutionState(GameState):
                         or next((k for k, v in fm.items() if v.get("form") == "shadow" and int(v.get("id", 0)) == int(evo_id)), None)
                     if fid:
                         evo_id, evo_form = int(fid), "normal"
+                from src.pokemon import variants
+                evo_id = variants.EVOLVES.get(int(getattr(self.pokemon, "id", 0) or 0), evo_id) if evo_form == "normal" else evo_id
                 raw_data = self.game.loader.fetch_specific(
                     evo_id, form=evo_form,
                     is_shiny=self.pokemon.is_shiny
@@ -133,12 +140,18 @@ class EvolutionState(GameState):
                     raw_data, self.game.assets, size_mult=1.5
                 )
                 # What the Pokémon has earned stays with it through evolution.
-                for attr in ("level", "xp", "friendship", "affection", "everstone", "counters", "condition", "sheen", "ribbons",
+                for attr in ("level", "xp", "friendship", "affection", "everstone", "counters", "condition", "sheen", "ribbons", "capsule",
                              "gmax_factor", "caught_region", "ivs", "moves", "move_pool", "status", "ability_slot",
                              "gender", "tera_type", "held_item", "pp", "pp_ups", "nickname", "traded",
-                             "shadow", "met_level", "caught_level", "caught_date", "caught_area", "size", "alpha", "mint", "evs"):   # (Orre: a Shadow Pokemon evolves still Shadow, its Heart Gauge kept - Jordan's rule, 11-20)
+                             "shadow", "met_level", "caught_level", "caught_date", "caught_area", "size", "alpha", "totem", "mint", "nature", "pokerus", "evs"):   # (Orre: a Shadow Pokemon evolves still Shadow, its Heart Gauge kept - Jordan's rule, 11-20)
                     if hasattr(self.pokemon, attr):
                         setattr(self.evolved_pokemon_obj, attr, getattr(self.pokemon, attr))
+                if getattr(self.evolved_pokemon_obj, "totem", False):   # (Totem-sized: drawn bigger again - Alola gap G1)
+                    self.evolved_pokemon_obj.totem = False
+                    self.evolved_pokemon_obj.make_totem()
+                if evo_form == "normal":   # (its born form: a female Lechonk's Oinkologne, a 1-in-100 Dudunsparce, a hatched Tatsugiri - F6)
+                    self.evolved_pokemon_obj = variants.for_new(self.game, self.evolved_pokemon_obj,
+                                                                self.game.story_manager.current_area_key, wild=False)
 
         elif self.phase == "FLASH":
             if self.timer <= 0:
@@ -216,7 +229,7 @@ class EvolutionState(GameState):
         shed = Pokemon(self.game.loader.fetch_specific(292, is_shiny=shiny), self.game.assets, size_mult=2.5)
         shed.is_shiny = shiny
         shed.level = nincada.level
-        for attr in ("ivs", "caught_region"):
+        for attr in ("ivs", "caught_region", "nature"):   # (Shedinja keeps Nincada's nature, as in the games)
             if hasattr(nincada, attr):
                 setattr(shed, attr, getattr(nincada, attr))
         shed.current_hp = shed.get_max_hp()

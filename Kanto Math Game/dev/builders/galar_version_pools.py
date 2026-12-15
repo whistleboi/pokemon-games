@@ -2,7 +2,7 @@
 regions" - src/world/galar_version.py).
 
 Galar's pools were built from Pokemon Shield's file, with some of Sword's exclusives mixed in (the 12-03 plan: Shield with
-Sword extras). This writes each side its own: every pool in assets/galar_area_data.json that holds a version exclusive
+Sword extras). This writes each side its own: every pool in assets/data/galar_area_data.json that holds a version exclusive
 gets a _SWORD_ and a _SHIELD_ copy (GALAR_ROUTE_2_PERCENTAGES -> GALAR_ROUTE_2_SWORD_PERCENTAGES / _SHIELD_), in which each
 of the other side's exclusives becomes its counterpart here - the pairs the two games swap slot for slot (Bulbapedia,
 "Version-exclusive Pokemon": Deino for Larvitar, Seedot for Lotad, Galarian Farfetch'd for Galarian Ponyta...) - and every
@@ -17,7 +17,7 @@ import os
 import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-AREA = os.path.join(HERE, "..", "..", "assets", "galar_area_data.json")
+AREA = os.path.join(HERE, "..", "..", "assets", "data", "galar_area_data.json")
 
 # Shield's exclusive -> Sword's (our ids; Galarian forms by FORM_MAP id, Blue-Striped Basculin 5010).
 SHIELD_TO_SWORD = {2020: 2024, 2021: 865, 2031: 2034, 864: 2035, 246: 633, 247: 634, 248: 635, 270: 273, 271: 274,

@@ -2,7 +2,7 @@
 backgrounds from our source games in each region ... only use the ones in the game in the way that the game uses them";
 Kanto keeps its custom Gym backgrounds; the menu regions keep theirs).
 
-A walked region lists its game's backgrounds in assets/battle_bg/<REGION>/index.json (the pictures beside it, taken from
+A walked region lists its game's backgrounds in assets/graphics/battle_bg/<REGION>/index.json (the pictures beside it, taken from
 that region's game file on its own branch):
 
     {"terrain": {"grass": "grass.png", "cave": "cave.png", "water": "water.png", "inside": "inside.png", ...},
@@ -38,7 +38,7 @@ TERRAIN = {"grass": "grass", "field": "grass", "forest": "grass", "route": "gras
 
 
 def folder(game, region):
-    return os.path.join(getattr(game.assets, "assets_dir", None) or "assets", "battle_bg", str(region).upper())
+    return os.path.join(getattr(game.assets, "assets_dir", None) or "assets", "graphics", "battle_bg", str(region).upper())
 
 
 def index(game, region):
@@ -176,7 +176,7 @@ def wants_platforms(game, path):
     if not path:
         return False
     try:
-        root = os.path.normcase(os.path.abspath(os.path.join(getattr(game.assets, "assets_dir", None) or "assets", "battle_bg")))
+        root = os.path.normcase(os.path.abspath(os.path.join(getattr(game.assets, "assets_dir", None) or "assets", "graphics", "battle_bg")))
         here = os.path.normcase(os.path.abspath(str(path)))
     except (TypeError, ValueError):
         return False

@@ -16,9 +16,9 @@ def check(c, m):
 
 A = g.loader.area_data
 P = A["STORY_PROGRESSION"]
-T = json.load(open("assets/town_maps.json", encoding="utf-8"))
+T = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 DEX = A["REGION_START"]["HISUI"]["dex_list"]
-EV = json.load(open("assets/pokemon_evolutions.json", encoding="utf-8"))
+EV = json.load(open("assets/data/pokemon_evolutions.json", encoding="utf-8"))
 N2I = dict(g.name_to_id)
 I2N = {v: k for k, v in N2I.items()}
 FORMS = A.get("FORM_MAP", {})   # ("2039": {"id": 58, "form": "hisuian", "name": "Hisuian Growlithe"})

@@ -32,8 +32,8 @@ flags = story.story_flags
 story.starting_region = "LUMIOSE"   # (Z-A is its own region from the start screen, 12-01: no Kalos game before it)
 flags.update({"lumiose_active": True, "za_started": True, "received_starter_lumiose": True,
               "za_started": True, "za_starter": 152})
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
-TMS = json.load(open("assets/tms.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+TMS = json.load(open("assets/data/tms.json", encoding="utf-8"))
 
 
 def near(area, room, text):
@@ -70,10 +70,10 @@ def enter(area, room, at):
 
 
 print("1) the Journal and the list")
-ms = {m["id"]: m for m in json.load(open("assets/kalos_area_data.json", encoding="utf-8"))["JOURNAL_MISSIONS"]}
+ms = {m["id"]: m for m in json.load(open("assets/data/kalos_area_data.json", encoding="utf-8"))["JOURNAL_MISSIONS"]}
 za = ["kalos_za%d" % i for i in range(200, 211)]
 check(all(ms.get(k, {}).get("type") == "SIDE" for k in za), f"side missions kalos_za200-210 ({sum(k in ms for k in za)} of 11)")
-qb = json.load(open("assets/quest_book.json", encoding="utf-8"))["LUMIOSE"]   # (Z-A's own book since Lumiose City became a region, 12-01)
+qb = json.load(open("assets/data/quest_book.json", encoding="utf-8"))["LUMIOSE"]   # (Z-A's own book since Lumiose City became a region, 12-01)
 check(any(a["title"] == "Lumiose Side Missions" and len(a["chapters"]) == 11 for a in qb), "their own Quest Book arc")
 check(not any("!" in c["title"] + c["say"] for a in qb for c in a["chapters"] if c["mission"] in za), "no '!' in any title or line")
 
@@ -110,15 +110,30 @@ for no, label, n, gate, move, last in ((29, "Full Course *", 3, "za_mm10", "SUBS
                                        (94, "Full Course ***", 10, "za_mm26", "KNOCK-OFF", (248, ZL(55)))):
     flags[gate] = True
     t = []
+    meet("LUMIOSE_CITY", "le_nah", label)   # (12-14 gap G1, as Z-A: one talk, the courses back to back, no healing between)
+    chained, kept = True, True
     for i in range(n):
-        meet("LUMIOSE_CITY", "le_nah", label)
+        cur = until(BATTLES, 1500)
+        if i and type(cur).__name__ not in BATTLES:
+            chained = False
+        if i:
+            kept = kept and story.player_team[0].current_hp == 1
+        story.player_team[0].current_hp = 1
         t = fight()
+    story.player_team[0].current_hp = story.player_team[0].max_hp
+    check(chained, f"SM{no:03d}: each win goes straight on to the next course (no walking off between)")
+    check(kept, f"SM{no:03d}: no healing between the courses")
     at = near("LUMIOSE_CITY", "le_nah", label)
     enter("LUMIOSE_CITY", "le_nah", at)
     tm = by_move[move]
     check(flags.get("za_sm%03d" % no) and last in t and story.inventory.get(tm, 0) >= 1,
           f"SM{no:03d}: {n} Gourmets back to back, the last {t}; {tm} {move.title()}")
 shot("02_le_nah")
+from src.world import kalos_story as _ks
+_c = {"flag": "za_sm_test", "stages": [{}, {}], "lines": [["a"], ["b"]]}
+_l = _ks.after_battle(g, {"course": _c, "i": 1}, False)
+check(isinstance(_l, list) and not flags.get("za_sm_test") and "starts again" in " ".join(_l),
+      f"a course lost: the meal ends, nothing cleared, the next try starts from the first plate ({_l})")
 
 print("5) the encyclopedia card (12-01): promises kept, real classes and looks")
 _ev = {}
@@ -152,7 +167,7 @@ _looks = json.dumps([_tm["LOST_HOTEL"], _tm["KALOS_ROUTE_6"], _tm["GLITTERING_CA
 check("obj_trash_can.png" in _looks and "obj_bush.png" in _looks and "obj_cracked_rock.png" in _looks,
       "the Lost Hotel's trash cans, Route 6's bush and the cracked rock look like what they are, not item balls")
 _lg = json.dumps(_tm["KALOS_POKEMON_LEAGUE"])
-check("xy_e4r_" in _lg and "Hennessy" in json.dumps(_tm["BATTLE_CHATEAU"]) and "battle_chateau_cleared" in json.dumps(_tm["BATTLE_CHATEAU"]),
+check("xy_e4r_" in _lg and "Hennessy" in json.dumps(_tm["BATTLE_CHATEAU"]) and "kalos_chateau" in json.dumps(_tm["BATTLE_CHATEAU"]),
       "town_maps.json carries the League rematch and the Chateau's ladder (a merge once dropped them)")
 
 print(f"##### {len(fails)} failures")

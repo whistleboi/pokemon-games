@@ -11,7 +11,7 @@ Each area's map is matched by hand (ROMS[..]["maps"], group.map numbers, checked
 (32 px a metatile, like the Pokemon Journeys backgrounds) and framed to the screen above the text box:
 - a town shows the whole town, fitted, with a blurred, darkened copy filling the sides (as Orre's);
 - a route or cave shows its grassiest stretch at full size (the whole map, fitted, if it's smaller).
-Saved to assets/backgrounds/<region>/towns|routes/<area key>.png (its sub-region's folder, like Sevii's,
+Saved to assets/graphics/backgrounds/<region>/towns|routes/<area key>.png (its sub-region's folder, like Sevii's,
 where there is one), which the town and route screens use before any other background.
     python dev/builders/import_gba_maps.py [AREA_KEY ...]
 """
@@ -160,9 +160,9 @@ def area_kinds():
     """{area key: "towns" or "routes"} from every region's area data."""
     import json
     out = {}
-    for fname in os.listdir("assets"):
+    for fname in os.listdir("assets/data"):
         if fname.endswith("_area_data.json"):
-            with open(os.path.join("assets", fname), encoding="utf-8") as f:
+            with open(os.path.join("assets", "data", fname), encoding="utf-8") as f:
                 for key, area in (json.load(f).get("STORY_PROGRESSION") or {}).items():
                     if isinstance(area, dict):
                         out[key] = "towns" if area.get("area_type") == "town" else "routes"

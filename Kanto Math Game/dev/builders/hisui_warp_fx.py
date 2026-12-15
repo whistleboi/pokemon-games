@@ -1,7 +1,7 @@
 """Legends: Arceus's own space-time distortion art (12-09, Jordan: "does the game have its own art for that distortion?
 we should use it"). The game draws a distortion with particle effects (bin/effect/field/particle/warp_area/*.ptcl,
 Nintendo VFXB); their textures, decoded by kanto_handoff/hisui_rom_tools/plwarp.py into its cache/warp_area/, are
-copied here at game size to assets/hisui_fx/warp_<part>.png for src/world/hisui_distortion_fx.py:
+copied here at game size to assets/graphics/hisui_fx/warp_<part>.png for src/world/hisui_distortion_fx.py:
 
   outside (ef_warp_area_dome01_lo):  the dome's surface - flow0024 x flow0702, faded by mask0005; its rainbow sheen -
       flow0025 x flow0017sml read through the colour ramp color0202 (dome_omote_mult_04_re); the line round its foot -
@@ -22,7 +22,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAME = os.path.normpath(os.path.join(HERE, "..", ".."))
-OUT = os.path.join(GAME, "assets", "hisui_fx")
+OUT = os.path.join(GAME, "assets", "graphics", "hisui_fx")
 
 # part: (texture, size on disk, grey: one channel)
 PARTS = {

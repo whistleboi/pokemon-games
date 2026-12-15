@@ -18,8 +18,8 @@ def check(c, m):
 
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 story.starting_region = "ALOLA"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
-_ad = json.load(open("assets/alola_area_data.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_ad = json.load(open("assets/data/alola_area_data.json", encoding="utf-8"))
 
 print("1) Island Scan: every island, every day")
 from src.world import alola_scan as _as, alola_scan_data as _asd
@@ -34,17 +34,17 @@ for _isl, _day, _want in (("MELEMELE", 0, (7, "SEAWARD_CAVE")), ("ULAULA", 0, (2
 
 print("2) Oricorio's styles")
 _fm = {}
-for _f in os.listdir("assets"):
+for _f in os.listdir("assets/data"):
     if _f.endswith("_area_data.json"):
-        _fm.update(json.load(open(os.path.join("assets", _f), encoding="utf-8")).get("FORM_MAP") or {})
-_sd = json.load(open("assets/species_data.json", encoding="utf-8"))
+        _fm.update(json.load(open(os.path.join("assets", "data", _f), encoding="utf-8")).get("FORM_MAP") or {})
+_sd = json.load(open("assets/data/species_data.json", encoding="utf-8"))
 for _id, _form, _type in ((7041, "pompom", "ELECTRIC"), (7042, "pau", "PSYCHIC"), (7043, "sensu", "GHOST")):
     _m = _fm.get(str(_id)) or {}
     check(_m.get("id") == 741 and _m.get("form") == _form and _m.get("types") == [_type, "FLYING"]
           and (_sd.get(str(_id)) or {}).get("form_of") == 741, f"{_id}: Oricorio's {_form} Style, {_type} / Flying")
-    _art = all(os.path.exists(p) for p in ("assets/sprites/pokemon/altform/741_%s.png" % _form,
-                                           "assets/sprites/pokemon/altform/back/741_%s.png" % _form,
-                                           "assets/dungeon/followers/741_%s.png" % _form))
+    _art = all(os.path.exists(p) for p in ("assets/graphics/sprites/pokemon/altform/741_%s.png" % _form,
+                                           "assets/graphics/sprites/pokemon/altform/back/741_%s.png" % _form,
+                                           "assets/graphics/dungeon/followers/741_%s.png" % _form))
     check(_art, f"{_form}: battle sprites (front, back) and its walking sheet")
     _p = mk(_id)
     check([str(t).upper() for t in (_p.types or [])] == [_type, "FLYING"], f"{_id} made in the game: {_p.types}")

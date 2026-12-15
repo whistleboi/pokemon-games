@@ -1,4 +1,4 @@
-# Unova batch 5b (11-24): the Pokemon World Tournament (the gate, the grounds and their tutors, the hall, the stadium; the
+# Unova batch 5b (11-24; 12-10 Rental, Mix, Bianca, the Download Tournaments): the Pokemon World Tournament (the gate, the grounds and their tutors, the hall, the stadium; the
 # story's first Driftveil Tournament: Hugh, Cheren, Colress; every other tournament at its desk), the Plasma Frigate's
 # first visit (two Grunts, then tag battles with Cheren and Hugh, Zinzolin, the Shadow Triad), the Relic Passage's three
 # chambers (their trainers, dust clouds), Relic Castle's lowest floor (Volcarona).
@@ -26,8 +26,8 @@ for a in ("DRIFTVEIL_CITY", "PWT", "PLASMA_FRIGATE", "RELIC_PASSAGE", "RELIC_PAS
 story.badges["UNOVA"] = ["BASIC", "TOXIC", "INSECT", "BOLT", "QUAKE"]
 flags["b2_quake_badge"] = True
 said = []
-tmaps = json.load(open("assets/town_maps.json", encoding="utf-8"))
-prog = json.load(open("assets/unova_area_data.json", encoding="utf-8"))
+tmaps = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+prog = json.load(open("assets/data/unova_area_data.json", encoding="utf-8"))
 SP = prog["STORY_PROGRESSION"]
 
 
@@ -60,7 +60,7 @@ def talk(st, label):
     return True
 
 
-BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState")
+BATTLES = ("TrainerIntroState", "TrainerBattleState", "DoubleBattleState", "TripleBattleState", "RotationBattleState")
 
 
 def win(b, won=True):
@@ -123,7 +123,8 @@ flags.pop("b2_pwt_lobby", None)
 st = town("PWT", (15, 24), "lobby", (0, -1)); settle(1500)
 check(flags.get("b2_pwt_lobby"), "the hall's scene plays")
 from src.world import pwt
-check(len(pwt.data(g)["tournaments"]) == 13 and len(pwt.data(g)["trainers"]) == 54, "every tournament (13) and every Leader and Champion (54)")
+check(len(pwt.data(g)["tournaments"]) == 22 and len(pwt.data(g)["trainers"]) == 54 and len(pwt.data(g)["download"]) == 33,
+      "every tournament (13, and the 9 Download ones), every Leader and Champion (54), the Download Trainers (33)")
 for k in [k for k in flags if k.startswith("b2_pwt_won")]:
     flags.pop(k)
 flags.pop("b2_pwt_driftveil_won", None); flags.pop("b2_pwt_run", None)
@@ -172,6 +173,82 @@ check(not flags.get("b2_pwt_run") and sum(story.inventory.get(s, 0) for s in pwt
       "lose a round: out, with a Shard for taking part")
 for f in [k for k in flags if k.startswith("b2_pwt_won_") and k != "b2_pwt_won_driftveil"]:
     flags.pop(f)
+
+from src.states.systems.pick_list import PickListState
+flags["b2_pwt_won_driftveil"] = max(1, pwt.wins(g, "driftveil")); flags["move_offer_unova"] = True
+real_ids = [id(p) for p in story.player_team]
+real_lv = [p.level for p in story.player_team if p]
+
+def play3(key):
+    won = 0
+    cur = until(BATTLES + ("PickListState",), 400)
+    for rnd in range(3):
+        if isinstance(cur, PickListState):
+            cur.pick(cur.choices[0][1]); cur = until(BATTLES, 400)
+        if type(cur).__name__ not in BATTLES:
+            print("   not a battle:", type(cur).__name__, heard()[-200:]); break
+        b = cur.next_state if getattr(cur, "next_state", None) else cur
+        yield rnd, cur, b
+        win(cur); won += 1
+        if rnd < 2:
+            cur = until(BATTLES + ("PickListState",), 400)
+    check(won == 3 and pwt.wins(g, key) >= 1, f"{key}: three wins ({won})")
+    check([id(p) for p in story.player_team] == real_ids and [p.level for p in story.player_team if p] == real_lv,
+          f"{key}: your own team back, as it was")
+
+print("5b) the PWT from the file (12-10): Bianca, Rental, Mix, the Download Tournaments")
+check("Bianca" in pwt.data(g)["drift"] and "Bianca" not in pwt._roster(g, pwt.tournament("driftveil")), "Bianca: in Rental/Mix, not Driftveil")
+seen = set()
+for _ in range(60):
+    seen |= set(pwt.opponents(g, pwt.tournament("rental")))
+check("Bianca" in seen, "Bianca turns up in a Rental bracket")
+
+st = town("PWT", (5, 8), "lobby", (0, -1))
+talk(st, "Left desk"); cur = g.current_state
+check(isinstance(cur, PickListState) and [v for _, v in cur.choices] == ["driftveil", "rental", "mix"], f"left desk: {getattr(cur, 'choices', None)}")
+cur.pick("rental"); cur = g.current_state; cur.pick("single"); cur = g.current_state
+check(isinstance(cur, PickListState) and cur.title == "WHICH TICKET?", "a ticket")
+cur.pick("middle"); cur = g.current_state
+offer = [v for _, v in cur.choices]
+check(len(offer) == 6 and all(v in pwt.data(g)["rental"]["strong"] for v in offer), f"six strong rentals ({cur.choices[:2]}...)")
+for i in range(3):
+    cur = g.current_state; cur.pick(cur.choices[0][1])
+for rnd, cur, b in play3("rental"):
+    if rnd == 0:
+        sp = [pwt.data(g)["sets"]["rental"][s]["species"] for s in offer[:3]]
+        check([p.id for p in story.player_team] == sp and all(p.level == 50 for p in story.player_team), "your three rentals, Lv 50")
+        check(len(b.opponent_team) == 3 and {p.id for p in b.opponent_team} <= {pwt.data(g)["sets"]["rental"][s]["species"] for s in pwt.data(g)["rental"]["strong"]},
+              "the opponent's three strong rentals")
+
+st = town("PWT", (5, 8), "lobby", (0, -1))
+talk(st, "Left desk"); cur = g.current_state; cur.pick("mix"); cur = g.current_state; cur.pick("double")
+for rnd, cur, b in play3("mix"):
+    if rnd == 0:
+        realp = [p for p in (g._pwt_real or []) if p]
+        check(not any(p is q for p in story.player_team for q in realp), "Mix: copies battle, your own wait")
+        check(sum(p.id not in [q.id for q in realp] for p in story.player_team) >= 1 or len({p.id for p in realp}) < len(realp),
+              "Mix: one of the opponent's is on your side")
+        intro = " ".join(getattr(getattr(cur, "dialogue_box", None), "lines", None) or getattr(getattr(cur, "dialogue_box", None), "text", []) or [])
+        check("took" in intro or "took" in str(getattr(cur.dialogue_box, "__dict__", "")), "the swap is said in the intro")
+
+st = town("PWT", (13, 7), "lobby", (0, -1))
+story.story_flags.pop(story.champion_flag("UNOVA"), None)
+said.clear(); st._read((13, 6)); settle(30)
+check("beaten the Pokemon League" in heard(), "the terminal: shut before the League")
+story.story_flags[story.champion_flag("UNOVA")] = True
+st = town("PWT", (13, 7), "lobby", (0, -1))
+st._read((13, 6)); settle(5); cur = g.current_state
+keys = [v for _, v in getattr(cur, "choices", [])]
+check(len(keys) == 9 and keys[2] == "dl_lance", f"the nine Download Tournaments ({keys})")
+cur.pick("dl_lance")
+for rnd, cur, b in play3("dl_lance"):
+    if rnd == 2:
+        check(b.trainer_name == "Lance" if hasattr(b, "trainer_name") else True, "Lance in the final")
+        dn = [p for p in b.opponent_team if p.id == 149]
+        check(dn and dn[0].ability_override == "MULTISCALE", "his Dragonite's Multiscale")
+story.story_flags.pop(story.champion_flag("UNOVA"), None)
+for k in [k for k in flags if k.startswith("b2_pwt_won_") and k != "b2_pwt_won_driftveil"]:
+    flags.pop(k)
 
 print("6) outside: Team Plasma runs for the pier; Hugh goes after them")
 flags.pop("b2_pwt_plasma_seen", None)
@@ -256,12 +333,66 @@ for room, want in (("volcarona", {343}), ("middle", {343}), ("hall_w", {562, 551
     got = _room_wild(room)
     check(got and got <= want, f"Relic Castle's {room} room: its own wild Pokemon, as Black 2 ({sorted(got)})")
 
+print("9b) Triple and Rotation Battles as the games have them (12-13, Jordan): the PWT, today's trainers, the past's")
+def fought(st, label):
+    """Talk to someone and return the battle's own class name (past its intro); back to the map after."""
+    if not talk(st, label):
+        return "not there"
+    cur = until(BATTLES, 400)
+    b = getattr(cur, "next_state", None) or cur
+    name = type(b).__name__
+    if name in BATTLES:
+        win(cur)
+    return name
+for style, n in (("triple", 6), ("rotation", 4), ("double", 4), ("single", 3)):
+    run = {"key": "champions", "style": style, "round": 3, "opponents": ["Blue", "Lance", "Cynthia"], "kind": None}
+    info = pwt.battle_info(g, run)
+    check(len(info["team"]) == n and (style == "single" or info["battle_options"].get(style)),
+          f"PWT {style.title()}: {n} Pokemon a side, the {style} engine ({len(info['team'])})")
+check(pwt.tournament("dl_rotation")["style"] == "rotation", "The Legendary Rotation Battle! is a Rotation tournament")
+st = town("PWT", (5, 8), "lobby", (0, -1))
+talk(st, "Left desk"); cur = g.current_state; cur.pick("rental"); cur = g.current_state
+check([v for _, v in cur.choices] == ["single", "double", "triple", "rotation"], f"the desks offer all four styles ({cur.choices})")
+cur.pick("triple"); cur = g.current_state; cur.pick("middle")
+for i in range(6):
+    cur = g.current_state
+    if isinstance(cur, PickListState):
+        cur.pick(cur.choices[0][1])
+for rnd, cur, b in play3("rental"):
+    if rnd == 0:
+        check(type(b).__name__ == "TripleBattleState" and len(story.player_team) == 6 and len(b.opponent_team) == 6,
+              f"a Rental Triple: six a side, three out at once ({type(b).__name__}, {len(b.opponent_team)})")
+pools = [t for a in SP.values() for t in (a.get("trainer_pool") or [])]
+kinds = {k: sum(1 for t in pools if (t.get("battle_options") or {}).get(k)) for k in ("triple", "rotation")}
+check(kinds == {"triple": 14, "rotation": 12}, f"the routes' Triple and Rotation trainers, from the files ({kinds})")
+flags["visited_OPELUCID_CITY"] = True
+st = town("OPELUCID_CITY", (8, 20), "gym")
+check(fought(st, "Veteran Ron") == "TripleBattleState", "Drayden's Gym: Veteran Ron's Triple Battle")
+st = town("OPELUCID_CITY", (8, 20), "gym")
+check(fought(st, "Veteran Denae") == "RotationBattleState", "Drayden's Gym: Veteran Denae's Rotation Battle")
+for area, room, at, who, want in (
+        ("PAST_OPELUCID_CITY", "house_ne", (6, 9), "Ace Trainer Eileen", "RotationBattleState"),
+        ("PAST_OPELUCID_CITY", "house_ne", (6, 9), "Ace Trainer Lou", "TripleBattleState"),
+        ("PAST_OPELUCID_CITY", "house_ne_2f", (7, 8), "Ace Trainer Eileen", "TripleBattleState"),
+        ("PAST_OPELUCID_CITY", "house_ne_2f", (7, 8), "Ace Trainer Lou", "RotationBattleState"),
+        ("PAST_DRIFTVEIL_CITY", "market", (2, 13), "Motorcyclist Charles", "TripleBattleState"),
+        ("PAST_WHITE_FOREST", "house", (6, 8), "School Kid Shaye", "TripleBattleState"),
+        ("PAST_WHITE_FOREST", "house", (6, 8), "Nursery Aide Briana", "TripleBattleState"),
+        ("PAST_BLACK_CITY", "market", None, "Roughneck Johnny", "RotationBattleState")):
+    flags["visited_" + area] = True
+    if at is None:
+        rm = tmaps[area]["rooms"][room]
+        at = next((x, y) for y, r in enumerate(rm["art"]) for x, c in enumerate(r) if c == "." and 0 < y < len(rm["art"]) - 2)
+    st = town(area, at, room)
+    got = fought(st, who)
+    check(got == want, f"two years ago, {who} ({area.replace('PAST_', '').title()}): {want[:-11]} ({got})")
+
 print("10) the Journal, the music")
 missions = {m["id"]: m for m in prog["JOURNAL_MISSIONS"]}
 check("b2_m29" in missions and missions["b2_m29"]["completed_flag"] == "b2_frigate_done", "the Journal follows Hugh onto the Frigate")
 for t in ("vs_wcs", "vs_rg_leader", "vs_gs_leader", "vs_rs_leader", "vs_dp_leader", "vs_rg_champ", "vs_dp_champ", "vs_bw_champ"):
-    check(os.path.isfile(f"assets/music/unova/{t}.ogg"), f"Black 2's {t} rendered")
-blob = json.dumps(json.load(open("assets/music/unova/music.json", encoding="utf-8")))
+    check(os.path.isfile(f"assets/audio/music/unova/{t}.ogg"), f"Black 2's {t} rendered")
+blob = json.dumps(json.load(open("assets/audio/music/unova/music.json", encoding="utf-8")))
 check('"PWT' in blob and "RELIC_PASSAGE" in blob, "the PWT's and the Relic Passage's own music")
 
 for f in fails:

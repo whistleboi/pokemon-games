@@ -42,7 +42,7 @@ def play(n=3000):
         st.update(); st.draw()
 
 
-_MV = _json.load(open("assets/moves.json", encoding="utf-8"))
+_MV = _json.load(open("assets/data/moves.json", encoding="utf-8"))
 story.story_flags = {k: True for k in ("orre_opening_seen", "orre_beat_willie", "orre_rui_joined", "got_snag_machine", "received_starter_orre",
                                         "orre_power_on", "has_pyrite_badge", "orre_miror_cave", "met_agate_elder", "orre_beat_skrub",
                                         "orre_dakim_mt_battle", "orre_time_flute", "cleared_the_under", "orre_maingate_key", "orre_ein_lab",
@@ -114,7 +114,9 @@ spot = miror_radar.where(g)
 check(spot in miror_radar.SPOTS and any("beeping" in ln for ln in miror_radar.radar_lines(g)), f"the radar says where he is today ({spot})")
 p = route("XD_ONBS", "PYRITE_TOWN")
 check(p._next_shadow() is None or p._next_shadow()["flag"] != vul["flag"], "it's no longer in ONBS's Snag list")
-route(spot, "PYRITE_TOWN")
+_tmb = __import__("json").load(open("assets/data/town_maps.json", encoding="utf-8"))
+(town(spot, "PHENAC_CITY") if spot in _tmb and not _tmb[spot].get("floors") else route(spot, "PYRITE_TOWN"))   # (a walked town - Pyrite,
+#   Realgam Tower - opens as a town, not a route: 12-13/12-14; which place is by the day's date)
 meet(g.current_state, "WANDERER MIROR B.")
 check(F.get(vul["flag"]) and not miror_radar.missed(g), "battled at the Poke Spot: snagged back, the radar goes quiet")
 
@@ -124,7 +126,7 @@ names = [t["name"] for t in SP["XD_ONBS"]["trainer_pool"]]
 for who in names:
     route("XD_ONBS", "PYRITE_TOWN")
     meet(g.current_state, who)
-check(all(F.get(f"snagged_shadow_{n}") for n in ("duskull", "ralts", "makuhita")), "the raid's Shadows snagged (Duskull, Ralts, Makuhita)")
+check(all(F.get(f"snagged_shadow_{n}") for n in ("duskull", "ralts", "makuhita_xd")), "the raid's Shadows snagged (Duskull, Ralts, XD's own Makuhita)")
 route("XD_ONBS", "PYRITE_TOWN")
 meet(g.current_state, "BATTLE CIPHER CMDR EXOL")
 check(F.get("xd_exol_beaten") and F.get("snagged_shadow_mawile"), "Exol beaten, his Shadow Mawile snagged")
@@ -159,7 +161,15 @@ check(story.is_trainer_defeated("SS_LIBRA", 0), "Smarton beaten")
 for it in ("BATTLE CD 18", "IRON", "PP UPS", "MAX ETHER", "BONSLY"):
     route("SS_LIBRA", "GATEON_PORT")
     meet(g.current_state, it)
-check(F.get("xd_bonsly_found") and story.inventory.get("BATTLE_CD_18") and story.inventory.get("MAX_ETHER"), "Bonsly found; the Libra's items, Battle CD 18")
+for _ in range(12):   # (G5b: creep up on Bonsly - tiptoe, always safe - till Acri's e-mail scares it off)
+    _st = g.current_state
+    if type(_st).__name__ != "PickListState":
+        break
+    _st.pick("tiptoe")
+    play()
+check(F.get("xd_bonsly_fled") and not F.get("xd_bonsly_found") and story.inventory.get("LEFTOVERS")
+      and story.inventory.get("BATTLE_CD_18") and story.inventory.get("MAX_ETHER"),
+      "Bonsly crept up on, scared off by the P*DA (Leftovers left behind); the Libra's items, Battle CD 18")
 
 print("8) Pyrite's duel square in XD's time")
 for text in ("Rogue Cail", "Worker Dobit", "Chaser Finol", "Rider Dert", "Hunter Raling", "Chaser Labet", "Bodybuilder Doby"):

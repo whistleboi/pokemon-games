@@ -20,19 +20,19 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 story.starting_region = "ALOLA"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _geo = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))
 
 print("1) the maps and their scenes")
 H = _tm.get("HAUOLI_CITY") or {}
 pic = (H.get("roofs") or {}).get("_picture", {}).get("f", "")
 check(len(H.get("art", [])) == _geo["HAUOLI_CITY"]["h"] and pic == "sm_ground/A_HAUOLI_CITY.png"
-      and _os.path.exists("assets/sm_3d/A_HAUOLI_CITY.npz"), f"Hau'oli City: {_geo['HAUOLI_CITY']['w']} x {_geo['HAUOLI_CITY']['h']}, scene {pic}")
+      and _os.path.exists("assets/3d/alola/A_HAUOLI_CITY.npz"), f"Hau'oli City: {_geo['HAUOLI_CITY']['w']} x {_geo['HAUOLI_CITY']['h']}, scene {pic}")
 _want = {"tourist_bureau", "boutique", "salon", "center", "city_hall", "malasada", "police", "ilima", "ilima_2f",
          "ilima_room", "marina"}
 check(_want <= set(H.get("rooms", {})), f"Hau'oli's rooms: {sorted(H.get('rooms', {}))}")
 _scenes = [r["roofs"]["_picture"]["f"] for r in H.get("rooms", {}).values()]
-check(all(_os.path.exists("assets/sm_3d/" + _os.path.basename(f)[:-4] + ".npz") for f in _scenes),
+check(all(_os.path.exists("assets/3d/alola/" + _os.path.basename(f)[:-4] + ".npz") for f in _scenes),
       f"every Hau'oli room has its own Ultra Moon scene ({len(_scenes)})")
 R1 = _tm["HAUOLI_OUTSKIRTS"]   # (11-30 main: the school and Center doors are on the Hau'oli Outskirts, Route 1 split as USUM names it)
 _school = {"school", "school_hall", "school_58", "school_2f", "school_59", "school_60", "school_2f_east", "school_61", "center"}
@@ -85,7 +85,7 @@ t = town("HAUOLI_OUTSKIRTS", (1, 1), room="center")
 check(getattr(t, "room", None) == "center", f"the outskirts' Pokemon Center is walked in the town walker ({getattr(t, 'room', None)})")
 
 print("6) the Trainers' School's challenge (Ultra Moon's trainers 21, 22, 24, 436, 485-487)")
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _R = _tm["HAUOLI_OUTSKIRTS"]["rooms"]
 
 
@@ -131,7 +131,7 @@ if isinstance(t, _WTS):
     check(len(_il) == 1 and _mv == [["WATER-GUN", "TACKLE"]], f"with Litten, Ilima's Smeargle knows Water Gun ({_mv})")
 
 print("8) items, wild grass and music from the file")
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _H, _S = _tm["HAUOLI_CITY"], _tm["HAUOLI_OUTSKIRTS"]["rooms"]["school"]
 _hb = [p["event"]["gift_item"] for p in _H["people"] if isinstance(p, dict) and p.get("text") == "Poke Ball"]
 check({"ETHER": 1} in _hb and {"SUPER_POTION": 1} in _hb, f"Hau'oli's item balls: Ultra Moon's EI records ({_hb})")
@@ -140,12 +140,12 @@ check(_H.get("hidden", {}).get("45,50") == "STARDUST" and _H.get("hidden_when", 
 _sb = [p["event"]["gift_item"] for p in _S["people"] if isinstance(p, dict) and p.get("text") == "Poke Ball"]
 check(sorted(map(str, _sb)) == sorted(map(str, [{"ANTIDOTE": 1}, {"POTION": 1}, {"POTION": 1}, {"PARALYZE_HEAL": 1}]))
       and _S.get("hidden", {}).get("13,21") == "GREAT_BALL", f"the school's balls and hidden Great Ball ({_sb})")
-_ad = json.load(open("assets/alola_area_data.json", encoding="utf-8"))
+_ad = json.load(open("assets/data/alola_area_data.json", encoding="utf-8"))
 _gp = _ad["STORY_PROGRESSION"]["HAUOLI_CITY"].get("grass_pool_percentages")
 check(_gp and sum(_ad[_gp].values()) == 100 and "676" in _ad[_gp], f"Hau'oli's grass: Ultra Moon's table ({_ad.get(_gp)})")
-_mu = json.load(open("assets/music/alola/music.json", encoding="utf-8"))
+_mu = json.load(open("assets/audio/music/alola/music.json", encoding="utf-8"))
 check(_mu["areas"].get("HAUOLI_CITY") == "nj_c01" and _mu["rooms"].get("HAUOLI_OUTSKIRTS:school") == "nj_school"
-      and all(_os.path.exists("assets/music/alola/%s.ogg" % n) for n in ("nj_c01", "nj_school", "nj_harbor", "nj_malasada")),
+      and all(_os.path.exists("assets/audio/music/alola/%s.ogg" % n) for n in ("nj_c01", "nj_school", "nj_harbor", "nj_malasada")),
       "Hau'oli's and the school's own tracks")
 
 print(f"\n##### {len(fails)} failures")

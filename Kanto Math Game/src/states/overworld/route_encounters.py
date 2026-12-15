@@ -31,47 +31,24 @@ class RouteEncounters:
     """Part of PlayState (route.py): its battles."""
 
     def check_roaming_encounter(self):
-        """Checks for Entei/Raikou if Burned Tower has been visited."""
+        """A menu-style route (the walked routes have theirs among the wild Pokemon: dungeon._make_wild): the roamer on
+        this route, now and then (src/world/roamers.py: Raikou and Entei, HGSS)."""
         if self.area_data.get("area_type") != "wild_route":
             return False
-
-        if not self.game.story_manager.story_flags.get("visited_BURNED_TOWER"):
+        from src.world import roamers as _roamers
+        pokemon = _roamers.roll(self.game, self.game.story_manager.current_area_key, random)
+        if pokemon is None:
             return False
-        # Raikou and Entei roam Johto's own routes only: not a sub-region (the Sinjoh Ruins) or
-        # any other region, even though the Burned Tower flag stays set for the whole save.
-        if (self.game.story_manager.get_current_region() != "JOHTO"
-                or self.area_data.get("subregion")):
-            return False
-
-        if random.random() < self.ROAMER_CHANCE:
-            roamers = [243, 244]
-            roamer_id = random.choice(roamers)
-
-            caught = self.game.data.data.get("pokedex", {})
-            for v in caught.values():
-                if v['id'] == roamer_id:
-                    return False
-
-            raw = self.game.loader.fetch_specific(roamer_id)
-            pokemon = Pokemon(raw, self.game.assets, size_mult=2.0)
-            pokemon.level = self.ROAMER_MAX_LEVEL  # Raikou and Entei roam at Lv 40, as in HeartGold/SoulSilver
-            pokemon.current_hp = pokemon.get_max_hp()
-
-            from src.states.battle import WildBattleState
-            # The battle catches into this route (not an older one left in game.states).
-            self.game.states["play"] = self
-            battle_state = WildBattleState(self.game, pokemon, self.game.story_manager.current_area_key)
-            battle_state.play_state_data = {
-                "balls_left": self.balls_left, "current_streak": self.current_streak,
-                "rounds_completed": self.rounds_completed, "pending_wild_encounters": 0,
-                "initial_round_active": False}
-            self.game.change_state(battle_state)
-            return True
-        return False
-
-    ROAMER_CHANCE = 0.10
-
-    ROAMER_MAX_LEVEL = 40
+        from src.states.battle import WildBattleState
+        # The battle catches into this route (not an older one left in game.states).
+        self.game.states["play"] = self
+        battle_state = WildBattleState(self.game, pokemon, self.game.story_manager.current_area_key)
+        battle_state.play_state_data = {
+            "balls_left": self.balls_left, "current_streak": self.current_streak,
+            "rounds_completed": self.rounds_completed, "pending_wild_encounters": 0,
+            "initial_round_active": False}
+        self.game.change_state(battle_state)
+        return True
 
     def _starter_return(self):
         """After the starter battle (Hoenn's Poochyena), straight back to the professor's town,
@@ -95,6 +72,8 @@ class RouteEncounters:
         region = story.get_current_region()
         if not ev or story.starter_on_route(region) != story.current_area_key:
             return False
+        if ev.get("scene_flag") and not story.story_flags.get(ev["scene_flag"]) and hasattr(self, "run"):
+            return False   # (the map's own scene plays first - ORAS's Birch chased round the grass, G11 - then this)
         if not story.story_flags.get(f"received_starter_{region.lower()}"):
             from src.states.menus import StarterSelectionState
             cfg = story.get_region_start(region)
@@ -263,6 +242,11 @@ class RouteEncounters:
             trainer_idx = available[0]
 
         trainer_info = _cast_trainer(self.game, trainer_pool[trainer_idx])
+        _fw = (trainer_info.get("facility") or {}).get("world") if isinstance(trainer_info.get("facility"), dict) else None
+        if _fw:   # (a facility Trainer whose team its module makes when you meet them: trainer_info - the Battle Pyramid's)
+            _fm = __import__("importlib").import_module("src.world." + str(_fw))
+            if hasattr(_fm, "trainer_info"):
+                trainer_info = _fm.trainer_info(self.game, trainer_info)
         if not info:   # (a registered phone trainer met again: its stronger team from the games; src/world/phone.py)
             from src.world import phone as _phone
             trainer_info = _phone.rematch_info(self.game, self.game.story_manager.current_area_key, trainer_idx, trainer_info)
@@ -329,7 +313,10 @@ class RouteEncounters:
         forms.mark_trainer_team(opponent_team, trainer_info)
         is_boss = bool(trainer_info.get("is_boss_battle") or trainer_info.get("villain") == "leader"
                        or trainer_class in ("ROCKET_LEADER", "RIVAL"))
-        if trainer_info.get("levels") and not levels.postgame_trainers(self.game, area_key):
+        if trainer_info.get("party_level"):   # (every Pokemon at your party's highest level: Emerald's Trainer Hill, Hoenn G6c 12-14)
+            _top = max([int(p.level) for p in self.game.story_manager.player_team if p and not getattr(p, "is_egg", False)] or [5])
+            levels.set_team(opponent_team, [_top] * len(opponent_team), exact=True)
+        elif trainer_info.get("levels") and not levels.postgame_trainers(self.game, area_key):
             # a story trainer's levels from the games (a rival), lifted if the team has outgrown them
             levels.set_team(opponent_team, levels.follow_team(self.game, trainer_info["levels"]), exact=True)
         else:
@@ -355,9 +342,13 @@ class RouteEncounters:
             area_name=area_key,
             victory_flag=victory_flag,
             background_image=bg_file,
-            options=battle_options(trainer_info),   # (Twins' double battle, no switching...: battle_double.py)
+            options=dict(battle_options(trainer_info), double=True, second_trainer=self._pair_info) if getattr(self, "_pair_info", None)
+            else battle_options(trainer_info),   # (Twins' double battle, no switching...: battle_double.py; two route trainers who
+            #  both see you at once battle you together, Platinum's way: dungeon._pair_for, Sinnoh G3 12-13)
         )
         battle_state.frontier = frontier
+        if trainer_info.get("facility"):   # (a region's facility Trainer met on its map: its module's after_battle - the Trainer Hill)
+            battle_state.facility = dict(trainer_info["facility"])
 
         battle_state.play_state_data = {
             "balls_left": self.balls_left,
@@ -395,6 +386,11 @@ class RouteEncounters:
             if key == "TROPHY_GARDEN":   # (Mr. Backlot's two Pokemon of the day: src/world/pokemon_mansion.py, 11-29)
                 from src.world import pokemon_mansion as _pm
                 pool = _pm.adjust(self.game, pool, key)
+            if key == "GREAT_MARSH" and area_data is self.area_data:   # (the area's Pokemon of the day: src/world/great_marsh.py, Sinnoh G3 12-13)
+                from src.world import great_marsh as _gm
+                pool = _gm.adjust(self.game, pool, key, (self._zone() or {}).get("key"))
+            if key == "JOHTO_SAFARI_ZONE" and area_data is self.area_data:   # (the area's objects and days: src/world/johto_safari.py, 12-14)
+                pool = __import__("src.world.johto_safari", fromlist=["pool"]).pool(self.game, "grass") or pool
         return seasons.adjust_pool(self.game, pool, key)
 
     def _base_wild_pool(self, area_data):
@@ -407,21 +403,9 @@ class RouteEncounters:
         zone_key = zone and (area_data.get("zone_pools") or {}).get(zone.get("key"))
         if zone_key and pools.get(named(zone_key)):
             return pools[named(zone_key)]
-        hour = __import__("src.world.game_clock", fromlist=["now"]).now().hour   # (the game's clock: Ultra Moon's side 12 hours off)
-        is_night = hour < 6 or hour >= 20
-        morning_key = area_data.get("morning_pool_percentages")   # (HGSS's morning, 4:00 to 9:59: Johto, 11-15)
-        if morning_key and 4 <= hour < 10:
-            pool = pools.get(named(morning_key), {})
-            if pool:
-                return pool
-        night_key = area_data.get("night_pool_percentages")
-        day_key = area_data.get("day_pool_percentages")
-        if is_night and night_key:
-            pool = pools.get(named(night_key), {})
-            if pool:
-                return pool
-        if not is_night and day_key:
-            pool = pools.get(named(day_key), {})
+        from src.world import game_clock   # (the game's clock: Ultra Moon's side 12 hours off; HGSS's morning 4:00-9:59, Johto 11-15)
+        for key in game_clock.wild_pool_keys(area_data):
+            pool = pools.get(named(key), {})
             if pool:
                 return pool
         base_key = area_data.get("wild_pool_percentages")
@@ -435,7 +419,7 @@ class RouteEncounters:
             return None
         p_list = []
         for _ in range(3):
-            p_id = int(Utils.weighted_random_choice(wild_pool_pct))
+            p_id = int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, wild_pool_pct))
             p_list.append(self.game.loader._fetch_raw(id_pool=[p_id], area_data=self.area_data))
         mons = [Pokemon(p, self.game.assets, size_mult=3.125) if p["id"] != 0 else None for p in p_list]
         for p in mons:
@@ -584,6 +568,18 @@ class RouteEncounters:
             self.show_dialogue(_resolve_lines(self.game, boss_data["lines"]),
                                callback=lambda b=dict(boss_data, lines=None): self.action_challenge_boss(b))
             return
+        if boss_data and boss_data.get("cutscene") == "delta_ride":   # (a 3D cutscene first, then the battle: the Delta Episode's
+            from src.states.delta_ride import DeltaRide                #  ride into space before Deoxys - Hoenn G12 D, 12-14)
+            self.is_progression_paused = True
+            self.hide_menu_buttons()
+
+            def rode(b=dict(boss_data, cutscene=None)):
+                if hasattr(self, "is_resuming"):
+                    self.is_resuming = True
+                self.game.change_state(self)
+                self.action_challenge_boss(b)
+            self.game.change_state(DeltaRide(self.game, rode))
+            return
 
         self.is_progression_paused = False
         self.hide_menu_buttons()
@@ -651,7 +647,7 @@ class RouteEncounters:
     # Raid star rank -> battle stage (1★ easy, 4-5★ fully powered).
     RAID_STAR_STAGE = {1: 1, 2: 2, 3: 2, 4: 3, 5: 3, 6: 3}   # (6: Paldea's black crystals)
 
-    def _roll_raid_star(self):
+    def _roll_raid_star(self, rng=random):
         """Star rank from the region's MAX_RAID star table, keyed by badges earned (champion counts as 9)."""
         story = self.game.story_manager
         region = story.get_current_region()
@@ -664,7 +660,7 @@ class RouteEncounters:
                 progress = max(progress, at)
         rows = [r for r in cfg.get("star_odds_by_badges", [[0, [100, 0, 0, 0, 0]]]) if r[0] <= progress]
         odds = rows[-1][1]
-        return random.choices(range(1, len(odds) + 1), weights=odds)[0]
+        return rng.choices(range(1, len(odds) + 1), weights=odds)[0]
 
     # Raid teammates (Jordan, 11-06): three trainers of random classes, each with one fully evolved,
     # non-legendary Pokemon from the region's own Pokedex, at the raid's level.
@@ -711,6 +707,8 @@ class RouteEncounters:
         rolls = self.__dict__.setdefault("_raid_rolls", {}) if item is not None else None
         if rolls is not None and rolls.get(id(item)):
             return rolls[id(item)]
+        if item is not None and item.get("raid"):   # (a crystal with its own boss: Area Zero's, [star, "id"] - paldea_others.py)
+            return tuple(item["raid"])
         if rolls is None and getattr(self, "_raid_next", None):
             return self._raid_next
         cfg = self.game.loader.area_data.get("MAX_RAID", {}) or {}
@@ -719,13 +717,17 @@ class RouteEncounters:
         if _vd:
             from src.world import version_pools as _vp
             den = dict(den, **(_vd.get(_vp.side(self.game.story_manager) or "") or {}))
-        star = self._roll_raid_star()
+        rng = random
+        if "tera" in cfg:   # (Paldea's crystals: one raid a day each, Kitakami's and the Terarium's from their own tables - F9 12-12)
+            from src.world import paldea_raids
+            den, rng = paldea_raids.den(self.game, self.game.story_manager.current_area_key, den), paldea_raids.rng_for(item)
+        star = self._roll_raid_star() if rng is random else self._roll_raid_star(rng)
         while star > 1 and not den.get(str(star)):
             star -= 1
         table = den.get(str(star))
         if not table:
             return None
-        got = (star, random.choices(list(table), weights=list(table.values()))[0])
+        got = (star, rng.choices(list(table), weights=list(table.values()))[0])
         if rolls is not None:
             rolls[id(item)] = got
         else:
@@ -778,6 +780,12 @@ class RouteEncounters:
             tt = str(((tera.get(str(star)) or {}).get(str(pid))) or random.choice(list(pokemon.types or ["NORMAL"]))).upper()
             pokemon.tera_type, pokemon._story_tera, pokemon.raid_kind = tt, True, "tera"
             intro = [f"A {star}★ Tera Raid Battle!", f"A Tera {tt.title()} {base_name} burst out of the crystal!"]
+            from src.world import paldea_lp, paldea_raids   # (its row of Scarlet's table: moves, shield, rewards; F9 12-12)
+            paldea_raids.dress(pokemon, star, self.game.story_manager.current_area_key, paldea_raids.rng_for(item), self.game)
+            pokemon.tera_crystal = (item or {}).get("crystal")
+            if paldea_raids.visit(self.game.story_manager, item):
+                got = paldea_lp.add_lp(self.game.story_manager, paldea_raids.VISIT_LP.get(star, 500))
+                intro.insert(0, f"The crystal's energy gave you {got:,} League Points!")
 
         def start_battle():
             from src.states.battle import WildBattleState
@@ -786,6 +794,8 @@ class RouteEncounters:
                 background_image=self._get_battle_background_for_area(),
                 is_boss_battle=True
             )
+            if getattr(pokemon, "tera_row", None):
+                battle_state.no_switch = "One Pokemon each in a Tera Raid! Yours comes back if it faints."
             battle_state.play_state_data = {
                 "balls_left": self.balls_left,
                 "current_streak": self.current_streak,
@@ -836,16 +846,42 @@ class RouteEncounters:
         """A Battle Frontier facility's attendant: the streak's next battle (src/world/frontier.py)."""
         from src.world import frontier
         fac = item.get("facility")
+        if fac == "pyramid":   # (Emerald's Battle Pyramid: walked, its own module - Hoenn G8c)
+            from src.world import battle_pyramid
+            return battle_pyramid.start(self)
         problem = frontier.rule_problem(self.game, fac)   # (a facility's entry rule: Orre's 2-on-2, Little Cup)
         if problem:
             (self.say if hasattr(self, "say") else self.show_dialogue)(problem, lambda: None)
             return
-        frontier.heal(self.game)
+        if frontier.RULE_OF.get(fac, fac) in ("factory", "hall", "castle", "arcade", "stower") and not getattr(self, "_factory_asked", False):   # (the Factory's rentals:
+            from src.world import frontier_rules                                                          #  chosen, or one swapped)
+            def _on():
+                self._factory_asked = True
+                try:
+                    self.action_frontier(item)
+                finally:
+                    self._factory_asked = False
+            if frontier_rules.counter(self, self.game, fac, _on):
+                return
+        if frontier._is_pike(fac):   # (the Battle Pike: three paths, a room's event; no healing in between - frontier_rules.py)
+            from src.world import frontier_rules
+            say = self.say if hasattr(self, "say") else self.show_dialogue
+            fight = lambda info: (self.hide_menu_buttons(), self.trigger_trainer_battle(info=info, frontier=fac))
+            room = lambda: frontier_rules.pike_counter(self, self.game, fac, fight, lambda mon: frontier_rules.pike_wild_battle(self, fac, mon))
+            intro = frontier.intro_lines(self.game, fac)
+            return say(intro, room) if intro else room()
+        if frontier.RULE_OF.get(fac, fac) != "castle":   # (the Battle Castle heals only for Castle Points)
+            frontier.heal(self.game)
         info = frontier.next_trainer(self.game, fac)
 
         def go():
             self.hide_menu_buttons()
             self.trigger_trainer_battle(info=info, frontier=fac)
+        if frontier._is_dome(fac):   # (the Battle Dome: the opponent's card, then your two of three - frontier_rules.py)
+            from src.world import frontier_rules
+            _card = lambda: frontier_rules.dome_counter(self, self.game, fac, info, go)
+            (self.say if hasattr(self, "say") else self.show_dialogue)(frontier.intro_lines(self.game, fac), _card)
+            return
         (self.say if hasattr(self, "say") else self.show_dialogue)(frontier.intro_lines(self.game, fac), go)
 
     def action_battle_wild(self):
@@ -860,7 +896,7 @@ class RouteEncounters:
 
         # By the pool's own odds (it used to pick evenly among the four rarest, so a 1% Galarian
         # Zigzagoon came up more often than Hoenn's 43% Zigzagoon).
-        chosen_id = int(Utils.weighted_random_choice(wild_pool_pct))
+        chosen_id = int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, wild_pool_pct))
 
         self.rounds_completed += 1
 

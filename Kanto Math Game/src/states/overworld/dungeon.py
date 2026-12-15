@@ -2,7 +2,7 @@
 (the route menu underneath only supplies its actions: battles, catches, events).
 
 Which areas: every one that isn't a town, in every region (Jordan, 11-05: the map replaces the route
-menu). Each gets a recipe: its own in assets/dungeon_routes.json (Kanto's), else one made from the area
+menu). Each gets a recipe: its own in assets/data/dungeon_routes.json (Kanto's), else one made from the area
 (recipe_for: its battle type picks the look, a fishing spot gets ponds). The rules (floors, turns, wild
 Pokemon that chase you, loot, TM spots) are src/dungeon/core.py; this is the screen.
 
@@ -25,8 +25,8 @@ How the route's actions map onto the walk:
 - FISH: beside water (a pond, or anywhere at sea); HEADBUTT: beside a tree. A button turns up there.
 - An area in zones (the Pokemon Tower's floors, the Seafoam Islands, the Safari Zone's areas) has a floor
   for each zone, with stairs (or gates) between; its trainers, ways out and figures are on their zone's.
-- Trainers and figures are drawn with Pokemon Journeys' overworld sprites (assets/dungeon/characters,
-  which is whose in assets/dungeon_sprites.json); a Pokemon without one, with its party icon.
+- Trainers and figures are drawn with Pokemon Journeys' overworld sprites (assets/graphics/dungeon/characters,
+  which is whose in assets/data/dungeon_sprites.json); a Pokemon without one, with its party icon.
 - You walk as your trainer (Jordan, 11-05), your lead Pokemon following a step behind.
 - An area of many zones can put several side by side on one wide floor (recipe "zones_per_floor", up to 4:
   the Safari Zones; Johto's and the Great Marsh three areas a floor, Kanto's and Hoenn's all four on one): a gate line marks each border, and crossing it puts you in
@@ -36,7 +36,7 @@ How the route's actions map onto the walk:
   Bugs roam it; you have 20 Sport Balls and CONTEST_TURNS turns, catch with MATH only, and keep only your
   best catch. When time's up (or you leave by the gate) the judges score it against the others'.
 - Buildings are fixed (the same floors every visit, made from the area's own seed) and have no fog: the
-  whole floor shows. The Celadon Game Corner is drawn (assets/dungeon_routes.json "layout"): talk to the
+  whole floor shows. The Celadon Game Corner is drawn (assets/data/dungeon_routes.json "layout"): talk to the
   clerk across the counter to pick a game, buy coins or trade for prizes; play the slots at a machine.
 
 DungeonState is a PlayState, so battles, the catch screen, evolutions and the side menus all work as
@@ -112,8 +112,30 @@ def camera_rect(game):
 
 
 def mini_scale(w, h, room_w, room_h):
-    """The mini-map's pixels a tile: 4, smaller for a big map so it fits the left band."""
-    return max(1, min(4, (room_w - 8) // max(1, w), (room_h - 8) // max(1, h)))
+    """The mini-map's pixels a tile: 4, smaller for a big map so it fits the left band; under one pixel (a share of one)
+    for a map too wide even at 1 (12-13: Paldea's West Province is 815 tiles across, and the panel covered half the screen)."""
+    s = min(4, (room_w - 8) // max(1, w), (room_h - 8) // max(1, h))
+    return s if s >= 1 else max(0.05, min((room_w - 8) / max(1, w), (room_h - 8) / max(1, h)))
+
+
+def mini_size(w, h, s):
+    """The mini-map's picture size in pixels, w x h tiles at s pixels a tile."""
+    return max(1, int(w * s)), max(1, int(h * s))
+
+
+def mini_mark(x, y, s, grow=0):
+    """A mark on tile (x, y) of the mini-map's picture, `grow` pixels past the tile each way: its rect. Under one pixel a
+    tile it's a dot of 2 pixels, so it can still be seen."""
+    if s >= 1:
+        return x * s - grow, y * s - grow, s + 2 * grow, s + 2 * grow
+    return int(x * s) - grow, int(y * s) - grow, 2 + grow, 2 + grow
+
+
+def mini_shrunk(pic, s):
+    """The ground's picture drawn at one pixel a tile, scaled down to s a tile (its thin walls dim there, not gone)."""
+    return pygame.transform.smoothscale(pic, mini_size(*pic.get_size(), s))
+
+
 STEP_FRAMES = 6          # frames a step takes (the walk animation)
 MATH_SECONDS = 30
 TAP_FRAMES = 12     # how long a tapped tile stays lit, when it isn't where you're walking to
@@ -144,17 +166,20 @@ TREE_STYLES = ("field", "forest", "snow")  # where HEADBUTT works (a wall is a t
 # The route's buttons that are figures on the map (walk into one: its button's action).
 FIGURE_ACTIONS = ("BOSS", "EVENT", "NPC", "HOENN_EVENT", "DAYCARE", "BERRY", "CAMP", "REST", "WEATHER_DIRECTOR", "CENTER",
                   "SNAG", "MAX_RAID", "DIVE", "GAME_CORNER", "BUG_CONTEST",
-                  "FRONTIER")   # (FRONTIER: a Battle Frontier attendant, src/world/frontier.py)
+                  "FRONTIER", "BP_SHOP")   # (FRONTIER: a Battle Frontier attendant, src/world/frontier.py; BP_SHOP: a prize counter's
+#                                               clerk standing in a route map's room - the Maison's two in Hoenn's Frontier, G2 12-13)
 DECOR_C = {"slot": ((200, 60, 70), (250, 230, 120)), "counter": ((150, 100, 60), (204, 156, 100)),
            "poster": ((60, 60, 80), (236, 226, 200))}
 FACING_ROW = {(0, 1): 0, (-1, 0): 1, (1, 0): 2, (0, -1): 3}  # a sheet's rows: down, left, right, up
 # Forms whose sheet isn't named <species>_<FORM_MAP form>: the two-Mega Pokemon (their form is just "mega")
 FORM_SHEETS = {3002: "6_mega_x", 3003: "6_mega_y", 3007: "26_mega_x", 3008: "26_mega_y", 3020: "150_mega_x",
-               3021: "150_mega_y"}
+               3021: "150_mega_y", 8003: "890_gmax"}   # (Eternamax Eternatus: the packs file it as its Gigantamax)
+
+MEGA_LOOKS = {9007: "978_droopy_mega", 9008: "978_stretchy_mega"}   # (Tatsugiri's three looks, each its own Mega)
 
 
 def follower_names(game, pokemon):
-    """The assets/dungeon/followers sheet names (no .png) to try for a Pokemon, best first (Jordan, 11-17: every
+    """The assets/graphics/dungeon/followers sheet names (no .png) to try for a Pokemon, best first (Jordan, 11-17: every
     form its own sheet). A form: <species>_<form> (12_pinkan, 479_heat, 201_b, 6_mega_x), then its own id's
     (2008: Alolan Diglett), then the species'. Works from a bare id too (a map's boss or "mon:9103"): an id of
     2000 and up is looked up in FORM_MAP, a species with a form gets its id from there."""
@@ -179,6 +204,8 @@ def follower_names(game, pokemon):
     variant = str(((getattr(pokemon, "_form_state", None) or {}).get("form")) or "").lower()
     if form in ("mega", "gmax") and variant in ("pinkan", "valencia"):   # (a Mega Pinkan: 15_pinkan_mega, Jordan 11-23)
         names.append(f"{species}_{variant}_{form}")
+    if form == "mega" and raw in MEGA_LOOKS:
+        names.append(MEGA_LOOKS[raw])
     if form != "normal":
         names.append(f"{species}_{form}")
     if own:
@@ -190,13 +217,13 @@ def follower_names(game, pokemon):
 
 def region_sheet_paths(game, names, shiny=False):
     """Where to look for a following Pokemon's walking sheet, best first (Jordan 11-23: a game-built region's own
-    overworld sheets first, assets/dungeon/followers as the fallback). For each of its names (follower_names: its exact
+    overworld sheets first, assets/graphics/dungeon/followers as the fallback). For each of its names (follower_names: its exact
     form first): the shiny follower sheet (a region's own sheets have no shiny colours), this region's own sheet
     (dungeon_sprites.json "region_followers"), the follower sheet, then any other region's own sheet for that name - so a
     form only one region drew (a Shadow form, an island variant) keeps that look wherever it follows you - and only then
     the next, plainer name."""
     assets = getattr(game.assets, "assets_dir", None) or "assets"
-    base = os.path.join(assets, "dungeon", "followers")
+    base = os.path.join(assets, "graphics", "dungeon", "followers")
     own = {r: d for r, d in (sprite_map(game).get("region_followers") or {}).items() if isinstance(d, dict)}
     try:
         here = str(game.story_manager.get_current_region() or "").upper()
@@ -277,6 +304,21 @@ def skating(game):
         return False
 
 
+def _run_pace(state, fast):
+    """How many of a step's frames go by each frame: 2 running, 3 on Koraidon / Miraidon once it can Dash, 1 walking - and in
+    the air (src/world/paldea_rides.py, 12-12)."""
+    if getattr(state, "_air", None):
+        from src.world import paldea_rides
+        if paldea_rides.air(state):
+            return 1
+    if not fast:
+        return 1
+    from src.world import paldea_rides, rides
+    if paldea_rides.has(state.game.story_manager, "dash") and rides.active(state):
+        return 3
+    return 2
+
+
 def running():
     """Shift held down (Jordan, 11-14: hold Shift while moving to run; no shoes needed): each step takes half the time."""
     try:
@@ -312,8 +354,7 @@ def held_pointer():
 
 def high_tide(now=None):
     """Shoal Cave's tide (the games: in from 3:00 to 9:00 and from 15:00 to 21:00, real time)."""
-    import datetime as _dt
-    h = (now or _dt.datetime.now()).hour
+    h = (now or __import__("src.world.game_clock", fromlist=["now"]).now()).hour   # (the game's clock)
     return 3 <= h < 9 or 15 <= h < 21
 
 
@@ -327,6 +368,13 @@ def shake_dx(state):
         state._shake_until = 0
         return 0
     return 4 if (now // 45) % 2 else -4
+
+
+def mon_look(token):
+    """A "mon:<species>" look, or "mon:<species>:<form>" for a form's own following sheet ("mon:901:bloodmoon",
+    "mon:1017:water_mask": assets/graphics/dungeon/followers/<species>_<form>.png; Paldea 12-09): (species, form)."""
+    pid, _sep, form = str(token)[4:].partition(":")
+    return int(pid), (form or "normal")
 
 
 def scene_sheet(game, token):
@@ -355,6 +403,27 @@ def scene_sheet(game, token):
         except Exception:
             aqua = False
         return ("em_205.png" if aqua else "em_206.png") if token.endswith("asleep") else ("em_197.png" if aqua else "em_198.png")
+    if token in ("@eon", "@other_eon"):  # (this story's Eon Pokemon, or the other: Latios in Omega Ruby, Latias in Alpha Sapphire - G11)
+        try:
+            from src.world import hoenn as _h
+            v = _h.info(story) or _h.VERSIONS["OMEGA_RUBY"]
+        except Exception:
+            return "mon:381"
+        return "mon:%d" % v["eon_id" if token == "@eon" else "other_eon_id"]
+    if token == "@admin_a":  # (this version's first admin: Tabitha in Omega Ruby, Shelly in Alpha Sapphire - G12's hideout)
+        try:
+            from src.world import hoenn as _h
+            aqua = _h.version(story) == "ALPHA_SAPPHIRE"
+        except Exception:
+            aqua = False
+        return "g5_hoenn_shelly.png" if aqua else "g5_hoenn_tabitha.png"
+    if token == "@admin_b":  # (this version's second admin, the Delta Episode's: Courtney in Omega Ruby, Matt in Alpha Sapphire - G12)
+        try:
+            from src.world import hoenn as _h
+            aqua = _h.version(story) == "ALPHA_SAPPHIRE"
+        except Exception:
+            aqua = False
+        return "g5_hoenn_matt.png" if aqua else "g5_courtney.png"
     if token in ("@leader", "@other_leader"):  # (this version's villain leader, or the other team's: Emerald's Maxie and Archie)
         try:
             from src.world import hoenn as _h
@@ -383,16 +452,16 @@ def scene_sheet(game, token):
 
 
 def sprite_map(game):
-    """Which overworld sheet is whose (assets/dungeon_sprites.json)."""
+    """Which overworld sheet is whose (assets/data/dungeon_sprites.json)."""
     if "all" not in _sprite_map:
-        path = os.path.join(game.assets.assets_dir or "", "dungeon_sprites.json")
+        path = os.path.join(game.assets.assets_dir or "", "data", "dungeon_sprites.json")
         try:
             with open(path, encoding="utf-8-sig") as f:
                 _sprite_map["all"] = json.load(f)
         except (OSError, ValueError):
             _sprite_map["all"] = {}
-        try:   # (an overlay's own looks: Hoenn's ORAS items and the people who give them, assets/hoenn_oras.json "FIGURES")
-            with open(os.path.join(game.assets.assets_dir or "", "hoenn_oras.json"), encoding="utf-8") as f:
+        try:   # (an overlay's own looks: Hoenn's ORAS items and the people who give them, assets/data/hoenn_oras.json "FIGURES")
+            with open(os.path.join(game.assets.assets_dir or "", "data", "hoenn_oras.json"), encoding="utf-8") as f:
                 _sprite_map["all"].setdefault("figures", {}).update(json.load(f).get("FIGURES") or {})
         except (OSError, ValueError):
             pass
@@ -402,7 +471,7 @@ def sprite_map(game):
 # ---------------------------------------------------------------- which areas, and their recipes
 def recipes(game):
     if "all" not in _recipes:
-        path = os.path.join(game.assets.assets_dir or "", "dungeon_routes.json")
+        path = os.path.join(game.assets.assets_dir or "", "data", "dungeon_routes.json")
         try:
             with open(path, encoding="utf-8-sig") as f:
                 _recipes["all"] = json.load(f)
@@ -487,7 +556,7 @@ def with_rooms(m):
     floors = [dict(f) for f in m["floors"]] if m.get("floors") else [
         {k: m[k] for k in ("art", "exits", "signs", "people", "trainer_spots", "links", "overheads", "parts", "boss_spot", "inside", "stops",
                            "barred", "moves", "scenes", "berry_soil", "sign_scenes", "edge_to", "dive", "dive_links", "surface", "pool", "hidden", "cycling", "downhill", "heights", "snow_depth", "tram", "gravity", "warps", "hooks", "platforms", "exit_order", "belts", "ride_ledges",
-                           "boxes", "box_look", "box_switches", "box_when", "box_unless", "box_strength") if k in m}]   # (and its crates: Katy's olive course, Paldea 12-07)   # (the map's own floor keeps everything of its own: who's in the way, how people move)
+                           "boxes", "box_look", "box_switches", "box_when", "box_unless", "box_strength", "honey_trees") if k in m}]   # (and its crates: Katy's olive course, Paldea 12-07)   # (the map's own floor keeps everything of its own: who's in the way, how people move)
     n0 = len(floors)
     names = list(m.get("floor_names") or [""] * n0)
     where, doors = {}, {}
@@ -813,6 +882,12 @@ def recipe_for(game, area_key):
             if isinstance(mine.get("dark"), dict):   # (a map's "dark" {"radius": [r]}: black but a small light round you, as
                 recipe["dark_radius"] = int((mine["dark"].get("radius") or [2])[0])   #  the towns' dark rooms; Mistralton Cave, Unova 11-24)
                 recipe["fog"] = False
+                _rf = mine["dark"].get("radius_flag")   # (light that grows: a story flag adds to the radius, "lit" lights it all -
+                _lit = game.story_manager.story_flags.get(_rf) if _rf else None   #  the Battle Pyramid, each Trainer beaten; Hoenn G8c)
+                if _lit == "lit":
+                    recipe["dark"], recipe["dark_radius"] = False, None
+                elif _lit:
+                    recipe["dark_radius"] += int(_lit)
         return recipe
     real = real_maps(game).get(area_key)
     if real and os.path.isfile(os.path.join(game.assets.assets_dir or "", "walk_routes", f"{area_key}.png")):
@@ -939,7 +1014,11 @@ CELL_SIZED = {"b2_item_ball.png"}
 # people. A person-shaped frame from a known set is scaled so its set's adult comes out PERSON_H pixels tall (children stay
 # shorter, a big man taller); anything else - Pokemon, items, a set not listed - keeps the whole-number scale.
 PERSON_H = 72   # (Jordan's pick: about 1.3 tiles; SoulSilver's and Platinum's people at exactly 3x)
-SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("g5_", 28), ("w1_", 28), ("fr_", 20), ("em_", 20), ("oi_", 20), ("trchar", 40), ("NPC ", 40), ("orre_", 40), ("kx_", 48), ("hi_", 54), ("gl_", 54), ("kxz_", 58), ("al_", 44), ("pd_", 50))   # (g5_: Jordan's Gemini walking sheets cut to Black 2's size, dev/builders/gemini_gen5.py, 12-08; pd_: Paldea's fan sheets, 64 px cells, an adult 50 px, 12-06; gl_: Galar's, 12-06 - Zender1752's cut as Hisui's; kx_: Kalos's fan-made sheets, 64 px cells: Taiga's and wergan's, 11-29; hi_: Hisui's, 12-01 - Zender1752's cut to Wergan's 54 px adults; kxz_: Legends Z-A's cast, drawn bigger - an adult 58 px, 12-01)
+SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("g5_hoenn_", 25), ("g5_kantohd_", 46), ("g5_kanto_", 25), ("g5_alola_", 25), ("g5_kalos_", 25), ("g5_", 28), ("w1_", 28), ("fr_", 20), ("em_", 20), ("oi_", 20), ("trchar", 40), ("NPC ", 40), ("orre_", 40), ("kx_", 48), ("hi_", 54), ("gl_", 54), ("kxz_", 58), ("al_", 44), ("pd_", 50))   # (g5_: Jordan's Gemini walking sheets cut to Black 2's size, dev/builders/gemini_gen5.py, 12-08; pd_: Paldea's fan sheets, 64 px cells, an adult 50 px, 12-06; gl_: Galar's, 12-06 - Zender1752's cut as Hisui's; kx_: Kalos's fan-made sheets, 64 px cells: Taiga's and wergan's, 11-29; hi_: Hisui's, 12-01 - Zender1752's cut to Wergan's 54 px adults; kxz_: Legends Z-A's cast, drawn bigger - an adult 58 px, 12-01)
+# (g5_kanto_ / g5_kantohd_: RegentOfRaios's Kanto people, Jordan 12-10 - the halved ones at Hoenn's face size; the Gym Leaders
+#  drawn in more detail in 64 px cells, set at 46 so they stand as tall as the rest, ~80 px)
+# (g5_hoenn_: WesleyFG's Hoenn people, Jordan 12-10 "the faces look too small": drawn at Emerald's face size, a head 18.8 px
+#  wide against Emerald's 14.9 - an adult about 80 px, a little taller than the rest)
 
 
 # Live 3D (11-23, Johto: people stood 1.5x too tall in 3D once they were 72 px on the map): the 3D view sizes a figure by its
@@ -967,7 +1046,7 @@ def follower_height(mon, img, live_sprite):
     near twice your height - the picture's own size was used). Unknown species: by the picture, as before."""
     if not _DEX_H:
         try:
-            with open(os.path.join("assets", "dex_info.json"), encoding="utf-8") as f:
+            with open(os.path.join("assets", "data", "dex_info.json"), encoding="utf-8") as f:
                 _DEX_H.update({int(k): float(v.get("height") or 0) for k, v in json.load(f).items() if isinstance(v, dict)})
         except Exception:
             _DEX_H[0] = 0.0
@@ -1004,11 +1083,12 @@ def same_kind(new, old):
     return new
 
 
-SQUARE_CELL_SETS = ("kx_", "hi_", "kxz_", "al_", "gl_", "pd_")   # (fan sheets of people in square 64 px cells: Kalos's, Hisui's, Legends Z-A's cast, Alola's - 12-06: Lillie stood twice your height; Galar's - 12-06: Leon walking up on the pitch, the same)
+SQUARE_CELL_SETS = ("kx_", "hi_", "kxz_", "al_", "gl_", "pd_", "g5_kantohd_")   # (fan sheets of people in square 64 px cells: Kalos's, Hisui's, Legends Z-A's cast, Alola's - 12-06: Lillie stood twice your height; Galar's - 12-06: Leon walking up on the pitch, the same)
 
 
 def person_scale(sheet, cw, ch):
     """The scale for a person-shaped frame (taller than wide) of a known sprite set, else None."""
+    sheet = __import__("src.core.sprite_paths", fromlist=["swapped"]).swapped(sheet)   # (an old name served a newer sheet)
     if ch < cw * 1.4 and not str(sheet).startswith(SQUARE_CELL_SETS):   # (12-01: Kalos's fan sheets are people in square 64 px cells -
         return None                                          #  held back by this test, they drew twice the player's height)
     ref = next((r for p, r in SET_ADULT if str(sheet).startswith(p)), None)
@@ -1131,7 +1211,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             recipe = dict(recipe, wild=[max(1, w * 2 // 3) for w in (recipe.get("wild") or [4, 6])])
         _drop = getattr(game, "arrive_floor", None)   # (an elevator ride: (area, floor, [x, y]) - Goldenrod Dept. Store's lift down to B1F)
         if _drop and _drop[0] == self.area_key:
-            start = int(_drop[1])
+            start = int(((recipe.get("art") or {}).get("room_floors") or {}).get(_drop[1], 0)) if isinstance(_drop[1], str) else int(_drop[1])
+            #  (or a room by its name, become a floor: Area Zero's warp panels, F12 12-14)
         _sf = (recipe.get("art") or {}).get("start_floor_flag")   # (a map of alternatives, the floor a story flag picks: the Johto Safari
         if _sf:                                                     #  Zone's ten layouts, chosen at its Area Setup desk; 11-16)
             start = max(0, min(n - 1, int(story.story_flags.get(_sf) or 0)))
@@ -1162,9 +1243,46 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 if f.walkable(*inn) and inn not in f.exits:
                     self.run.player = inn
                 else:   # (a door inside the map, rock straight in from it: beside it, any open side - Unova 11-24)
+                    _hm = __import__("src.world.hms", fromlist=["field"])
+                    _up = _hm.field(story, "HM_ROCK_CLIMB") or story.inventory.get("CLIMB_KIT", 0) > 0
+
+                    def open_(n):   # (a slope you can climb is ground too: they open just after this, in _sync_gate; 12-12)
+                        return n not in f.exits and (f.walkable(*n) or (_up and str(f.decor.get(n, "")).startswith("climb:")))
+
+                    def nook(n):
+                        """Under 8 tiles of ground there: a gap in the rock you could only step back out of (Paldea's long
+                        edges, 12-12: West Province's road in put you in a 3-tile one, and the marker sent you back)."""
+                        got, q = {n}, [n]
+                        while q and len(got) < 8:
+                            a = q.pop()
+                            for dx, dy in core.DIRS:
+                                b = (a[0] + dx, a[1] + dy)
+                                if b not in got and open_(b):
+                                    got.add(b)
+                                    q.append(b)
+                        return len(got) < 8
                     near = min(((t[0] + dx, t[1] + dy) for dx, dy in core.DIRS if f.walkable(t[0] + dx, t[1] + dy)
                                  and (t[0] + dx, t[1] + dy) not in f.exits),   # (the open side nearest the map's own pairing: past
-                               key=lambda n: abs(n[0] - p2[0]) + abs(n[1] - p2[1]), default=None)   #  Twist Mountain's (49, 16), 11-29)
+                               key=lambda n: (nook(n), abs(n[0] - p2[0]) + abs(n[1] - p2[1])), default=None)   #  Twist Mountain's (49, 16), 11-29)
+                    if not near:   # (no open side at all: the nearest of these ways in that has one, as a town's map does - not
+                        # the one of the same count along, which can be far down a long seam; Kitakami 12-12)
+                        _swim = self._can_surf()   # (never out on the water if you can't cross it)
+                        _dry = lambda x, y: f.walkable(x, y) and (x, y) not in f.exits and (_swim or f.tile(x, y) != core.SURF)
+                        near = min(((e[0] + dx, e[1] + dy) for e in own for dx, dy in core.DIRS if _dry(e[0] + dx, e[1] + dy)),
+                                   key=lambda n: (nook(n), abs(n[0] - p2[0]) + abs(n[1] - p2[1])), default=None)
+                    if not near:   # (they all open onto a slope you can't climb yet: the ground nearest it, not the map's middle)
+                        near = min(((x, y) for y in range(max(0, p2[1] - 12), min(f.h, p2[1] + 13))
+                                    for x in range(max(0, p2[0] - 12), min(f.w, p2[0] + 13)) if _dry(x, y)),
+                                   key=lambda n: (nook(n), abs(n[0] - p2[0]) + abs(n[1] - p2[1])), default=None)
+                    if near and nook(near):   # (the edge's next tiles over: one with open ground beside it - Socarrat Trail's
+                        for e in sorted(own, key=lambda e: abs(e[0] - t[0]) + abs(e[1] - t[1])):   # west side, a 4-tile gap
+                            if abs(e[0] - t[0]) + abs(e[1] - t[1]) > 3:                            # under its slope; 12-12)
+                                break
+                            good = [n for n in ((e[0] + dx, e[1] + dy) for dx, dy in core.DIRS)
+                                    if open_(n) and not nook(n)]
+                            if good:
+                                near = min(good, key=lambda n: abs(n[0] - p2[0]) + abs(n[1] - p2[1]))
+                                break
                     if near:
                         self.run.player = near
         _arr = ((self.recipe.get("art") or {}).get("arrive") or {}).get(came) if not at_edge else None
@@ -1199,7 +1317,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         self.throw_result = None
         self.spot_timer = 0
         self.pending = None        # ("wild" | "trainer", mover): a battle we're away at
+        self._pair = None          # (a second trainer who saw you at the same moment: a double battle, _pair_for)
         self.toast, self.toast_timer = "", 0
+        if game.story_manager.get_current_region() == "PALDEA":   # (a mass outbreak here today: F9 12-12)
+            from src.world import paldea_outbreaks
+            self.toast = paldea_outbreaks.banner(game, self.area_key)
+            self.toast_timer = 240 if self.toast else 0
         self.scent_floor = -1      # the floor Sweet Scent was used on (once a floor)
         self.banner = 150          # the area's name, when you arrive
         self.sign, self._sign_due = None, True   # (a region with its game's profile: that game's sign instead, src/vfx/area_changes.py)
@@ -1400,12 +1523,30 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             f.movers = [m for m in f.movers if not (m.kind == "figure" and isinstance(m.payload, dict)
                                                     and str(m.payload.get("text", "")).strip() in names)]
 
+    def _companion_spots(self):
+        """Who is walking with you and where: [(name, tile they step from, tile they stand on, the tile ahead of them)].
+        On the flat map a step behind your Pokemon; in the live 3D view one step more, since your Pokemon is drawn a tile
+        further back there (12-12). Nobody whose tile someone ahead of them still has: they come out from behind you."""
+        if not hasattr(self, "_ctrail"):
+            return []
+        out, back = [], 2 if self._dl_live() else 1
+        for i, who in enumerate(self._companions()):
+            j = i + back
+            if j < len(self._ctrail) and self._ctrail[j] not in (self.run.player, self.partner, *self._ctrail[:j]):
+                out.append((who, self._ctrail_from[j], self._ctrail[j], self._ctrail[j - 1]))
+        return out
+
+    def _companion_img(self, who, way):
+        """Someone walking with you, facing `way`, stepping while you step."""
+        frame = (1 + 2 * (self.steps % 2)) if self.anim > STEP_FRAMES // 2 else 0
+        if who == "Dragonite":
+            return self._mon_img(149, way)
+        if who == "Rui":
+            return self._sheet_frame("orre_partner_rui.png", way, frame=frame)
+        return self._figure_img({"text": who}, way, frame)
+
     def _companion_at(self, tile):
-        names = self._companions()
-        for i, who in enumerate(names):
-            if i + 1 < len(self._ctrail) and self._ctrail[i + 1] == tile and tile != self.run.player and tile != self.partner:
-                return who
-        return None
+        return next((who for who, _from, to, _ahead in self._companion_spots() if to == tile), None)
 
     def _talk_companion(self, who):
         """Talking to someone walking with you: this floor's line of theirs (their figure's), else a word in passing."""
@@ -1471,17 +1612,28 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             text = info.get("text") if m.kind == "figure" else info.get("name")
             if any(getattr(o, "motion", None) is not None and getattr(o.motion, "leader", None) == text for o in f.movers):
                 continue   # (the map gives it one already)
-            got = partners.partner_for(self.game, self.area_data, info)
-            if not got:
+            _twin = self._twin_sheet(info) if m.kind == "trainer" else None   # (a Twins pair: the other twin on the next tile,
+            got = None if _twin else partners.partner_for(self.game, self.area_data, info)   #  dungeon_sprites "twin_pairs", 12-10)
+            if not got and not _twin:
                 continue
-            _free = lambda t: (0 <= t[0] < f.w and 0 <= t[1] < f.h and f.walkable(*t) and not f.occupied(*t)
-                               and f.tile(*t) != core.SURF and t != tuple(self.run.player))
-            _ground = lambda t: (0 <= t[0] < f.w and 0 <= t[1] < f.h and f.tile(*t) != core.SURF
-                                 and (f.walkable(*t) or str(f.decor.get(tuple(t), "")).startswith("barrier")
-                                      or any((o.x, o.y) == tuple(t) for o in f.movers)))   # (a barrier, a person: the way)
-            spot = partners.pick_spot((m.x, m.y), _free, self.run.player, _ground)   # (never the owner's last side you can reach,
-                                                                                     #  nor the one way into a room: Ein's Golbat)
+            spot = None
+            for _wet in ((False, True) if _twin else (False,)):   # (a pair in the sea: the other one swims beside them, Sis & Bro)
+                _free = lambda t, w=_wet: (0 <= t[0] < f.w and 0 <= t[1] < f.h and f.walkable(*t) and not f.occupied(*t)
+                                           and (f.tile(*t) == core.SURF) == w and t != tuple(self.run.player))
+                _ground = lambda t, w=_wet: (0 <= t[0] < f.w and 0 <= t[1] < f.h and (f.tile(*t) == core.SURF) == w
+                                             and (f.walkable(*t) or str(f.decor.get(tuple(t), "")).startswith("barrier")
+                                                  or any((o.x, o.y) == tuple(t) for o in f.movers)))   # (a barrier, a person: the way)
+                spot = partners.pick_spot((m.x, m.y), _free, self.run.player, _ground)   # (never the owner's last side you can reach,
+                if spot is not None:                                                     #  nor the one way into a room: Ein's Golbat)
+                    break
             if spot is None:
+                continue
+            if _twin:
+                p = core.Mover("figure", spot[0], spot[1], {"text": f"{text} (twin)", "action": "EVENT", "_look": "sheet:" + _twin,
+                                                             "event": {"lines": [f"{text}: We battle together!"]}})
+                p._partner_of = m
+                p.motion = npc.Motion(spot, {"m": "trail", "who": text}, seed=self.area_key)
+                f.movers.append(p)
                 continue
             species, owner = got
             p = core.Mover("figure", spot[0], spot[1], {"text": species, "action": "EVENT",
@@ -1491,6 +1643,21 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             f.movers.append(p)
         self._partners_key = (id(f), len(f.movers))
 
+    def _twin_sheet(self, info):
+        """The other twin's sheet for a trainer drawn with a twin_pairs sheet (dungeon_sprites.json), else None."""
+        sm = sprite_map(self.game)
+        pairs = sm.get("twin_pairs") or {}
+        if not pairs:
+            return None
+        _reg = self.area_data.get("region") or self.game.story_manager.get_current_region() or ""
+        own = sm.get("trainers_" + str(_reg)) or {}
+        name = info.get("sprite") or ""
+        for k in ("name:%s" % info.get("name"), "sprite:" + name):   # (a pair class by its trainer or its battle picture:
+            if k in pairs:                                            #  Hoenn's Young Couple, Sis and Bro... Jordan 12-13)
+                return pairs[k]
+        sheet = (own.get(f"name:{info.get('name')}") if info.get("name") else None) or own.get(name) or (sm.get("trainers") or {}).get(name)
+        return pairs.get(str(sheet)) if sheet else None
+
     def _boss_spot(self):
         """The tile the area's boss sleeps on (the map's "boss_spot"), while it is still there."""
         art = self.recipe.get("art") or {}
@@ -1498,6 +1665,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if not spot and art.get("floors") and hasattr(self, "run") and self.run.index < len(art["floors"]):
             spot = art["floors"][self.run.index].get("boss_spot")   # (a boss on one floor of a place of floors: the Pokemon Tower's ghost on 6F)
         boss = self.area_data.get("area_boss") or {}
+        story = self.game.story_manager
+        if boss.get("until_caught") and story.story_flags.get(boss.get("victory_flag")) and not story.caught_in_range(boss["id"], boss["id"]) \
+                and boss.get("condition") and not self._check_route_condition(boss["condition"], False):
+            story.story_flags.pop(boss["victory_flag"], None)   # (beaten, not caught: back next time it's due - Platinum's Friday Drifloon, 12-13)
         if not spot or not boss or self.game.story_manager.story_flags.get(boss.get("victory_flag")):
             return None
         if boss.get("condition") and not self._check_route_condition(boss["condition"], False):
@@ -1626,9 +1797,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return icon(self.game, int(p.id), TILE + 6)
         fc = {"u": (0, -1), "d": (0, 1), "l": (-1, 0), "r": (1, 0)}.get(bar.get("face", "d"), (0, 1))
         fr = (1, 0, 3, 0)[(pygame.time.get_ticks() // 120) % 4] if bar.get("march") else 0
+        if bar.get("flow"):   # (its four frames in turn, never back: water pouring - Hulbury Gym's pipes, Galar 12-09)
+            fr = (pygame.time.get_ticks() // 110) % 4
         if look.startswith("mon:"):
             from src.minigames.base import icon
-            return self._mon_img(int(look[4:]), fc) or icon(self.game, int(look[4:]), TILE + 6)
+            _pid, _form = mon_look(look)
+            return self._mon_img(_pid, fc, form=_form) or icon(self.game, _pid, TILE + 6)
         if look.startswith("sheet:"):   # ("big": a legend standing two tiles tall, the Cave of Origin's Primal one)
             return self._sheet_frame(scene_sheet(self.game, look[6:]), fc, frame=fr, height=self.JUMBO if bar.get("big") else None)
         if look.startswith("ow:"):
@@ -1649,6 +1823,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             here = self._here_art() if self.run.recipe.get("art") else {}
             mo = m.motion = npc.Motion((m.x, m.y), npc.spec_at(here.get("moves"), (m.x, m.y)), seed=self.area_key, facing=tuple(m.facing or (0, 1)))
             m.facing = mo.facing
+            perch = (here.get("perch") or {}).get(f"{m.x},{m.y}")
+            if perch:   # (12-14: "perch" {"x,y": [x, y]} - they start up there, out of reach, till a scene brings them down to
+                        #  their spot: FireRed's Ho-Oh on Navel Rock's peak, flying down to you)
+                mo.pos = mo.frm = tuple(perch)
+                m.x, m.y = mo.pos
         return mo
 
     def _npc_free(self, t, mover=None):
@@ -1661,6 +1840,62 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return False
         return not any(o is not mover and (t == (o.x, o.y) or (getattr(o, "motion", None) is not None and t == o.motion.frm and o.motion.moving()))
                        for o in f.movers)
+
+    # Ilex Forest's runaway Farfetch'd (HGSS): a figure's "chase" {"corners": [[x, y], ...], "twigs": [[x, y, w, h], ...]}.
+    # Walk up in front of it and it runs off to the next corner and looks back; step on its twigs and it turns to the
+    # noise; come up from behind (it looks the way you do) and you catch it (its own option runs). SoulSilver's corners
+    # and twig patches; it starts again where it was each visit, as there (12-13).
+    def _chase_talk(self, mover):
+        """You talked to a chase figure. True if it ran (handled); False: caught from behind, its option runs."""
+        mo = self._motion(mover)
+        if mo is None or not mo.idle():
+            return True
+        if tuple(mo.facing) == tuple(self.facing):   # (its back to you)
+            return False
+        corners = [tuple(c) for c in mover.payload["chase"].get("corners") or []]
+        here, p = tuple(mo.pos), tuple(self.run.player)
+        near = [c for c in corners if c != here and (c[0] == here[0] or c[1] == here[1])] or [c for c in corners if c != here]
+        mo.emote = 30
+        lines = ["FARFETCH'D: Kwaa!"]
+        flags = self.game.story_manager.story_flags
+        if not flags.get("ilex_chase_hint"):
+            flags["ilex_chase_hint"] = True
+            lines.append("Sneak up on it from behind!")
+
+        def line(c):   # (it dashes straight along the path to the next corner, as there; None if the way's shut)
+            n = max(abs(c[0] - here[0]), abs(c[1] - here[1]))
+            sx, sy = (c[0] > here[0]) - (c[0] < here[0]), (c[1] > here[1]) - (c[1] < here[1])
+            out = [(here[0] + sx * k, here[1] + sy * k) for k in range(1, n + 1)]
+            return out if (sx == 0 or sy == 0) and all(self._npc_free(t, mover) for t in out) else None
+        ways = [(c, line(c)) for c in near]
+        ways = [w for w in ways if w[1]]
+        if ways:
+            goal, path = max(ways, key=lambda w: abs(w[0][0] - p[0]) + abs(w[0][1] - p[1]))
+            mo.path = path
+            dx, dy = here[0] - goal[0], here[1] - goal[1]   # (there it looks back the way it came)
+            mo.end_face = ((1 if dx > 0 else -1), 0) if abs(dx) > abs(dy) else (0, (1 if dy > 0 else -1))
+        self.say(lines)
+        return True
+
+    def _chase_step(self):
+        """You stepped: onto a chase figure's twigs, it turns toward the snap."""
+        p = tuple(self.run.player)
+        for m in list(self.run.floor.movers):
+            ch = isinstance(m.payload, dict) and m.payload.get("chase")
+            if not ch or not any(x <= p[0] < x + w and y <= p[1] < y + h for x, y, w, h in ch.get("twigs") or []):
+                continue
+            mo = self._motion(m)
+            if mo is None or not mo.idle():
+                continue
+            mo.face(p)
+            m.facing = mo.facing
+            mo.emote = 30
+            flags = self.game.story_manager.story_flags
+            if not flags.get("ilex_twig_hint"):
+                flags["ilex_twig_hint"] = True
+                self.say(["Snap! A twig cracked underfoot.", "FARFETCH'D heard it! It turns toward any snapping twig."])
+            else:
+                self.flash("Snap! A twig cracked underfoot.")
 
     def _copy_step(self, dx, dy):
         """You stepped: anyone who copies your steps takes theirs (Route 119's Mimic Circle; a "copy" person, npc.py)."""
@@ -1694,7 +1929,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             if mo.gone:  # (sent away after a scene, out of view: npc.Scenes.sweep)
                 self.run.remove(m)
                 continue
-            if mo.kind == "still" and mo.idle() and mo.emote == 0 and not mo.hold:
+            if mo.kind == "still" and mo.idle() and mo.emote == 0 and not mo.hold and not mo.end_face:
                 continue
             turned = mo.tick(lambda t, m=m: self._npc_free(t, m))
             if mo.gone:  # (walked off the map: gone for this visit)
@@ -1711,13 +1946,18 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             sc.tick()
             if not sc.busy():  # (a scene just ended: whoever it held and whose story step is done leaves: the beaten rival)
                 self._sync_figures()
+                self._clear_boulders()   # (whoever stands "when" the scene's flag is set: in their places now - G11)
+                _se = self.area_data.get("starter_event") or {}
+                if _se.get("scene_flag") and self.game.story_manager.story_flags.get(_se["scene_flag"]):
+                    self.route_starter_event()   # (the scene before the starter: now the bag - Route 101, G11)
         elif self._ready() and not self.walk_goal:
             sc.check()
 
     def _scenes(self):
         from src.dungeon import npc
-        key = (id(self.run.floor), self.run.index)
-        if getattr(self, "_scene_key", None) != key:
+        key = (self.run.floor, self.run.index)   # (12-14, Hoenn: the floor itself, not its id() - a new floor could take a freed
+        old = getattr(self, "_scene_key", None)  #  floor's id and get its stale scene list: Sky Pillar's chapters, now and then)
+        if old is None or old[0] is not key[0] or old[1] != key[1]:
             here = self._here_art() if self.run.recipe.get("art") else {}
             self._scene_key, self._scene_run = key, npc.Scenes(here.get("scenes"), self)
         return self._scene_run
@@ -1800,8 +2040,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             shown.append(1)
             self.npc_say(lines, then)
         _run_story_event(self, key, lambda c: self._check_route_condition(c, False), show)
-        if not shown:  # (a battle or a scene of its own began instead: the scene carries on once you're back)
-            then()
+        _ev = key if isinstance(key, dict) else {}
+        if not shown and _ev.get("scene") != "wally_catch":  # (a battle or a scene of its own began instead: the scene carries on once you're back;
+            then()                                          #  Wally's catch says its "after" lines once back, and goes on from those - G11)
 
     def _actor_img(self, sheet, facing, frame, native=False):
         """A scene's walker: a person's walking sheet, or a Pokemon ("mon:<species>": its following sprite). native: drawn
@@ -1810,7 +2051,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return self._sheet_frame(sheet, facing, frame=frame, scale=max(1, round(TILE / 16)))
         if str(sheet).startswith("mon:"):
             class _Mon:  # (just what the walking sheet needs)
-                id, form, is_shiny, gender = int(str(sheet)[4:]), "normal", False, None
+                (id, form), is_shiny, gender = mon_look(sheet), False, None
             return self._follower_img(_Mon(), tuple(facing))
         return self._sheet_frame(sheet, facing, frame=frame)
 
@@ -1847,6 +2088,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         x, y = t
         return grid[y][x] if 0 <= y < len(grid) and 0 <= x < len(grid[0]) else None
 
+    def npc_cry(self, pid):
+        """A scene plays a Pokemon's cry (a cast member's "cry")."""
+        from src.states.systems.pokedex import play_cry
+        play_cry(self.game, int(pid))
+
     def npc_look(self, t):
         """A scene moves the view to a tile (None: back to you); what it looks at is seen (the fog lifts there)."""
         self._cam_ease_until = pygame.time.get_ticks() + 1500   # (it glides there)
@@ -1869,6 +2115,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def _use_figure(self, mover):
         self.walk_goal = None
         mo = getattr(mover, "motion", None)
+        if isinstance(mover.payload, dict) and mover.payload.get("chase") and self._chase_talk(mover):
+            return
         if mo is not None:  # (they stop and turn to you)
             mo.path = []
             mo.face(self.run.player)
@@ -1882,6 +2130,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return
         if item.get("action") == "GAME_CORNER":
             self.talk_to_clerk()
+            return
+        if item.get("action") == "FUNFEST":   # (a Funfest Mission's people: src/world/funfest.py, 12-13)
+            from src.world import funfest as _ff
+            _ff.talk(self, mover)
             return
         if item.get("action") == "BUG_CONTEST":  # the officer at National Park's gate
             contest_entry(self)
@@ -1944,8 +2196,18 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return "CHECK", self.flip_statue
         if self._beside("water") and self._menu_item("FISH"):
             return "FISH", self.fish_here
+        _ugx = __import__("src.world.underground", fromlist=["act"]).act(self)   # (the Underground: BURY / DIG UP a sphere, G7 part 3)
+        if _ugx:
+            return _ugx
+        from src.world import honey_trees as _honey   # (Sinnoh's 21 Honey Trees, 12-13)
+        _ht = _honey.ahead(self)
+        if _ht:
+            return "HONEY", lambda: _honey.slather(self, _ht)
         if self._beside("tree") and self._menu_item("HEADBUTT"):
             return "HEADBUTT", self.headbutt_here
+        _over = self._ride_fly()   # (Paldea, after The Indigo Disk: over what's in the way, on your ride; 12-12)
+        if _over:
+            return "FLY", lambda: self._ride_land(_over, "fly", *self.facing)
         return None
 
     # ---------------------------------------------------------------- braille puzzles (Emerald's Regi caves)
@@ -2005,7 +2267,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """On deep, dark sea: Dive to the seabed floor, the same spot below."""
         if not self._ready():
             return
-        if self.game.story_manager.inventory.get("HM_DIVE", 0) <= 0 and self.game.story_manager.inventory.get("SCUBA_GEAR", 0) <= 0:   # (Orange 5.7: the Scuba Gear dives, 11-18)
+        if self.game.story_manager.inventory.get("HM_DIVE", 0) <= 0 and self.game.story_manager.inventory.get("SCUBA_GEAR", 0) <= 0 \
+                and not __import__("src.world.hms", fromlist=["by_move"]).by_move(self.game.story_manager, "HM_DIVE"):   # (Orange 5.7: the Scuba Gear dives, 11-18; Orre: by the move)
             self.say(["The sea is deep and dark here.", "A Pokemon could DIVE down to the seabed."])
             return
         plan = self._plan()
@@ -2094,6 +2357,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.walk_goal = None
             from src.world import phenomena as _phen
             self._fish_ripple = _phen.is_ripple(self, self._beside("water"))   # (casting into rippling water: its own bites)
+            self.game.fish_spot = (self.area_key, self.run.index, tuple(self._beside("water")))   # (Route 119's Feebas tiles)
+            self._fish_at = self._beside("water")   # (the tile cast at: Feebas's daily tiles, src/world/feebas.py)
             if self._player_extra("fish"):   # (your own casting frames, Orange 5.7's Ash: face the water, cast, then the bite)
                 w = self._beside("water")
                 self.facing = (w[0] - self.run.player[0], w[1] - self.run.player[1])
@@ -2131,14 +2396,28 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     got = _hordes.one(self.game, self.area_key, self.area_data, rng)
                     if got is not None:
                         return got
+            from src.world import roamers as _roamers   # (a roaming legend on its route: Raikou, Entei - HGSS, 12-13)
+            got = _roamers.roll(self.game, self.area_key, rng)
+            if got is not None:
+                return got
             if self.area_data.get("beast_hunt") or self.area_data.get("warp_visitor") or story.story_flags.get("al_scan_visitor"):   # (Alola's Ultra Beasts at Looker's
                 #  spots while the mission is on; the Ultra Warp Ride's one visitor where you landed - 14c)
                 from src.world import beast_hunt as _bh
                 got = _bh.roll(self.game, self.area_key, rng)
                 if got is not None:
                     return got
+            if self.area_data.get("wild_world"):   # (a region's own wild Pokemon, now and then: area data "wild_world":
+                import importlib                      #  "<module>" asks src/world/<module>.py wild() - Unova's N's Pokemon, 12-13)
+                got = importlib.import_module("src.world." + self.area_data["wild_world"]).wild(self.game, self.area_key, rng)
+                if got is not None:
+                    return got
             from src.world import meals as _meals   # (an Encounter Power meal: its type turns up more; Paldea, 12-07)
-            return _meals.pick(self.game, lambda: self._wild_for_pool(rng))
+            mon = _meals.pick(self.game, lambda: self._wild_for_pool(rng))
+            from src.pokemon import variants as _variants   # (its born form on the map too: an East Sea Shellos, 12-12)
+            from src.pokemon import field_abilities as _fab   # (the lead's Intimidate / Keen Eye: fewer weak ones about, 12-13)
+            if mon is not None and _fab.scared_off(self.game, mon, rng):
+                return None
+            return _variants.for_new(self.game, mon, self.area_key) if mon is not None else None
         finally:
             if keep is not None:
                 story.story_flags[flag] = keep
@@ -2173,14 +2452,20 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if pool and own_kind == "surf_pool_percentages" and area.get("wild_pool_percentages") == self.area_data.get(own_kind):
             from src.world import swarms as _swarms   # (a swarm out on the water: Route 27's Luvdisc, SoulSilver; 11-19)
             pool = _swarms.adjust(self.game, pool, self.area_key, "surf")
+            if self.area_key == "JOHTO_SAFARI_ZONE":   # (each Safari area's own water, its objects in: src/world/johto_safari.py, 12-14)
+                pool = __import__("src.world.johto_safari", fromlist=["pool"]).pool(self.game, "surf") or pool
         if not pool:
             return None
-        pid = int(Utils.weighted_random_choice(pool))
-        raw = self.game.loader._fetch_raw(id_pool=[pid], area_data=self.area_data)
+        pid = int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, pool))   # (the lead's Static / Magnet Pull and the like, 12-13)
+        fetch_area = self.area_data
+        _fw = (self.area_data.get("floor_alt_forms") or {}).get(str(core.CURRENT_FLOOR))
+        if _fw:   # (a floor's own forms: each Tanoby chamber's Unown letters, FireRed's - Jordan 12-13)
+            fetch_area = dict(self.area_data, alt_forms={"enabled": True, "weights": _fw})
+        raw = self.game.loader._fetch_raw(id_pool=[pid], area_data=fetch_area)
         if not raw or raw.get("id", 0) == 0:
             return None
         p = Pokemon(raw, self.game.assets, size_mult=3.125)
-        levels.set_wild(self.game, p, self.area_key)
+        levels.set_wild(self.game, p, self.area_key, kind="smash" if kind == "smash" else None)
         return p
 
     def _dark_tiles(self):
@@ -2262,7 +2547,13 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.btn_flee.set_visibility(False)
         pygame.event.clear()
         self.game.story_manager.story_flags[f"visited_{self.area_key}"] = True
+        for _k, _a in self.game.loader.area_data.get("STORY_PROGRESSION", {}).items():   # (a Mirage day's island stands in for
+            if ((_a or {}).get("mirage") or {}).get("area") == self.area_key:              #  Route 130: you've been to Route 130; 12-14)
+                self.game.story_manager.story_flags[f"visited_{_k}"] = True
         self.is_resuming = False
+        if hasattr(self, "run"):
+            from src.world import funfest as _ff
+            _ff.sync(self)   # (a Funfest Mission's people on the map as you arrive, and a battle of theirs just won)
         # a starter chosen out on a map (REGION_START "starter_area": Sinnoh's Lake Verity, walked to by Route 201): the
         # professor's bag, then the wild Pokemon to drive off, then home (the old route screen's own event, here too)
         if (self.area_data.get("starter_event") and self.game.story_manager.starter_on_route(self.game.story_manager.get_current_region()) == self.area_key
@@ -2282,12 +2573,21 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         home = self.__dict__.pop("_ow_home", None)
         if mover is not None:
             if kind == "wild":
+                from src.world import roamers as _roamers   # (a roamer keeps its HP and status, or is put away; it runs off)
+                _roamers.after_battle(self.game, mover.payload)
                 if getattr(mover.payload, "snack_visitor", None):   # (the snack tray's visitor: gone - Orre batch 8d)
                     from src.world import poke_snacks as _snacks
                     _snacks.visitor_gone(self.game, mover.payload.snack_visitor)
                 self.run.remove(mover)
             elif kind == "trainer":
                 idx = mover.payload[0]
+                pair, self._pair = getattr(self, "_pair", None), None
+                if pair is not None and pair in self.run.floor.movers:   # (the pair's second trainer: beaten with the first, or looks away)
+                    if self.game.story_manager.beaten_today(self.area_key, idx):
+                        self.game.story_manager.mark_trainer_defeated(self.area_key, pair.payload[0])
+                        self.run.remove(pair)
+                    else:
+                        pair.facing = (-pair.facing[0], -pair.facing[1])
                 if self.game.story_manager.beaten_today(self.area_key, idx):
                     self.run.remove(mover)
                     from src.world import vs_seeker as _vs
@@ -2381,6 +2681,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def _ready(self):
         return self.mode == "MAP" and self.anim == 0 and not self.dialogue_box.visible and not getattr(self, "_scene_lock", False) \
             and not getattr(self, "_pose_then", None) \
+            and not getattr(self, "_stun", 0) \
             and not getattr(self, "_ride", None)   # (mid-cast: see fish_here; riding a platform or hook, or falling: Citadark 11-21)
 
     braking = False  # (on a slope: you've braked (WAIT), and stay put till you move again)
@@ -2424,11 +2725,56 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """Top gear on the Bicycle (Shift held): off a bike ramp you fly the far way (Platinum's fourth gear)."""
         return running()
 
+    def _ride_over(self, at, dx, dy):
+        """(landing, "jump" | "glide") over the steep face beside you that way on Koraidon / Miraidon, where it's clear to
+        land, or None (src/world/paldea_rides.py)."""
+        from src.world import paldea_rides as _pr
+        if not _pr.here(self.game.story_manager) or not hasattr(self, "run"):
+            return None
+        f = self.run.floor
+        if not str(f.decor.get((at[0] + dx, at[1] + dy), "")).startswith("climb:"):
+            return None
+        got = _pr.landing(self.game.story_manager, self.area_key, self._here_art().get("art") or [], at, dx, dy)
+        return got if got and f.walkable(*got[0]) and f.mover_at(*got[0]) is None else None
+
+    def _ride_land(self, to, kind, dx, dy):
+        """Through the air to tile to: the landing is a step like any other (what's there happens), shown as the flight."""
+        from src.world import paldea_rides as _pr
+        before = tuple(self.run.player)
+        self.run.player = (to[0] - dx, to[1] - dy)
+        self.run.step(dx, dy)
+        if tuple(self.run.player) != tuple(to):
+            self.run.player = before
+            self.walk_goal = None
+            return False
+        self.sliding, self.hop = None, False
+        self.anim_from = before
+        self.anim = _pr.take_off(self, before, to, kind, self._dl_height if self._dl_live() else None)
+        self.partner_from, self.partner = self.partner, before
+        self._ctrail_from = list(self._ctrail)
+        self._ctrail = [before] + self._ctrail[:3]
+        self.steps += 1
+        self._note_area()
+        return True
+
+    def _ride_fly(self):
+        """The way you face is barred: your ride can fly you over it (Amarys's gift) - the landing tile, or None."""
+        from src.world import paldea_rides as _pr
+        story = self.game.story_manager
+        if not _pr.has(story, "fly") or _pr.crater(self.area_key) or self.area_data.get("area_type") != "wild_route" \
+                or str(self.area_data.get("battle_type") or "") == "cave" or self.anim > 0:
+            return None
+        f = self.run.floor
+        wet = self._can_surf()
+        opened = lambda t: (f.walkable(*t) and f.mover_at(*t) is None and t not in f.exits
+                            and (wet or not self._on_surf(t)))
+        return _pr.fly_to(tuple(self.run.player), self.facing[0], self.facing[1], opened, (f.w, f.h))
+
     def _ramp_landing(self, ramp, dx, dy):
         """Where riding (dx, dy) onto the bike ramp at ramp lands you, or None (not a ramp that way, no Bicycle, or
         nowhere clear to land: someone or something there)."""
         f = self.run.floor
-        if str(f.decor.get(tuple(ramp), "")) != f"ramp:{dx},{dy}" or self.game.story_manager.inventory.get("BICYCLE", 0) <= 0:
+        if str(f.decor.get(tuple(ramp), "")) != f"ramp:{dx},{dy}" or not __import__("src.world.bikes", fromlist=["has"]).has(self.game.story_manager):
             return None
         from src.dungeon import art as _art
         k = _art.RAMP_JUMP[1 if self._ramp_far() else 0]
@@ -2440,7 +2786,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def _cycling(self, t=None):
         """Are you riding here (the map's "cycling": true, or [x0, y0, x1, y1]; with the Bicycle)?"""
         area = self._here_art().get("cycling")
-        if not area or self.game.story_manager.inventory.get("BICYCLE", 0) <= 0:
+        if not area or not __import__("src.world.bikes", fromlist=["has"]).has(self.game.story_manager):   # (any bike: Hoenn's Mach / Acro too, G5b)
             return False
         x, y = t or self.run.player
         return area is True or (area[0] <= x <= area[2] and area[1] <= y <= area[3])
@@ -2560,6 +2906,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     if self.run.floor.walkable(self.run.player[0] + s[0], self.run.player[1] + s[1]):
                         return self.step(*s)
                 return
+        if getattr(self, "_ug_trap", None):   # (the Underground: a trap has you - held, or your steps turned; Sinnoh G7 part 4)
+            _tstep = __import__("src.world.traps", fromlist=["intercept"]).intercept(self, dx, dy)
+            if _tstep is None:
+                return
+            dx, dy = _tstep
         if self.sliding and (dx, dy) != self.sliding:  # (no turning on the ice)
             return
         from src.coop import roster
@@ -2577,6 +2928,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         self._clear_boulders()  # (one already pushed aside isn't in the way)
         before = self.run.player
         to = (before[0] + dx, before[1] + dy)
+        over = self._ride_over(tuple(before), dx, dy)   # (Paldea's ride: over a steep face - High Jump, Glide; 12-12)
+        if over:
+            return self._ride_land(over[0], over[1], dx, dy)
         if self._level_edge(tuple(before), tuple(to)) or self._height_edge(tuple(before), tuple(to)):   # (a drop between two levels: no stepping off it, as in Black 2; a Gen 3 cliff: 11-23)
             self.walk_goal = None
             return
@@ -2599,6 +2953,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             over = (to[0] + dx, to[1] + dy)
             if self.run.floor.walkable(*over) and self.run.floor.mover_at(*over) is None:
                 self.run.player = to
+                hopped = True
+        _hops = self._here_art().get("hops")   # (stepping pillars, a map's "hops": from one, over the gap onto the next two tiles
+        if _hops and not hopped and "%d,%d" % tuple(before) in _hops and not self.run.floor.walkable(*to):   # on, both ways - Kalos's
+            over = (to[0] + dx, to[1] + dy)                                                                   # pillar fields, 12-14)
+            if "%d,%d" % over in _hops and self.run.floor.walkable(*over) and self.run.floor.mover_at(*over) is None:
+                self.run.player = (over[0] - dx, over[1] - dy)
                 hopped = True
         ramp = self._ramp_landing(to, dx, dy)
         if ramp:   # (a bike ramp, ridden its way: you jump off it, one tile on in normal gear, three in top gear: Platinum)
@@ -2640,6 +3000,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.partner_from, self.partner = self.partner, _follow_gap.next_partner(self, before)  # it steps where you were (Hisui: 2 back)
             self._ctrail_from = list(self._ctrail); self._ctrail = [before] + self._ctrail[:3]   # (companions: a step behind each other)
             self.steps += 1
+            from src.world import scenery as _scenery
+            _scenery.stepped(self)   # (into tall grass: its leaves fly up, 12-14)
             from src.world import vs_seeker as _vs
             _vs.step(self.game.story_manager)   # (the VS Seeker charges as you walk)
             from src.world import shadow as _shadow, purify_chamber as _chamber
@@ -2649,24 +3011,45 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 self.flash(_said[-1], 150)                                  #  never called before)
             from src.world import feats as _feats
             _feats.note(self.game.story_manager, "steps")   # (a Feat: steps walked)
+            _ride = bool(self._cycling())
+            if _ride and not self.__dict__.get("_was_riding"):
+                _feats.note(self.game.story_manager, "bike")   # (Black 2's cycling Medals: each time you get riding, 12-13)
+            self._was_riding = _ride
             self._lap_step()
             if not self._hidden_item(self.run.player):
                 self._cracked_floor(self.run.player) or self._thin_ice(self.run.player)
                 self._itemfinder(self.run.player)
             self._copy_step(dx, dy)
+            self._chase_step()
+            if __import__("src.world.underground", fromlist=["on_step"]).on_step(self):   # (onto a buried trap: Sinnoh G7 part 4)
+                return
+            __import__("src.world.accessories", fromlist=["on_step"]).on_step(self)   # (Amity Square: your lead picks up Accessories - Sinnoh G8-2)
             self._note_area()
             self._contest_tick()
             from src.world import meals as _meals   # (a meal's power wears down a step at a time, 12-07)
             _worn = _meals.on_step(self.game)
             if _worn:
                 self.say([_worn])
+            from src.world import pokewalker as _pw   # (a Pokemon on a Pokewalker Stroll walks with you, 12-14)
+            _pw.on_step(self.game)
             if getattr(self, "safari", None) and self.safari["steps"] > 0:
                 self.safari["steps"] -= 1
+            from src.world import funfest as _ff
+            from src.pokemon import field_abilities as _fab   # (and the lead's Stench / Arena Trap and the like, 12-13)
+            self.run.pp_encounter = __import__("src.world.boosts", fromlist=["encounter_mult"]).encounter_mult(self.game.story_manager) * _fab.rate_mult(self.game, self.area_key)   # (an Encounter / Stealth boost: src/world/boosts.py)
+            _ff.on_step(self)   # (a Funfest Mission: its sparkles, its people, its timer - Black 2, 12-13)
+            _tread = ((self._here_art() or {}).get("step_events") or {}).get("%d,%d" % tuple(self.run.player))
+            if isinstance(_tread, dict) and _tread.get("world"):   # (a tile that does something as you step on it - a floor's "step_events"
+                _said = __import__("importlib").import_module("src.world." + str(_tread["world"])).on_step(self, _tread)   # {"x,y": {"world": module, ...}}: module.on_step(state, ev) -> lines or None; the Regi ruins' dots, Platinum 12-14)
+                if _said:
+                    self.say(_said)
+                    return
             if self._step_limit():   # (a place you can only stay so long in: B2W2's Abyssal Ruins, 11-29)
                 return
             from src.world import poke_radar as _radar
             if _radar.on_step(self):   # (into a shaking patch: a wild Pokemon jumps out; Platinum's Poke Radar, 11-19)
                 return
+            __import__("src.world.ash", fromlist=["on_step"]).on_step(self)   # (Route 113's ash into the Soot Sack: Hoenn G5)
             from src.world import dexnav as _dexnav
             if _dexnav.on_step(self):   # (onto a hidden Pokemon's spot: ORAS's DexNav, Hoenn; 11-19)
                 return
@@ -2688,8 +3071,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self._contest_tick()
             self._handle(self.run.wait())
 
+    def _slope_on(self):
+        return bool(self.game.story_manager.story_flags.get("pd_slope_run"))
+
     def _handle(self, events):
-        if getattr(self.game, "coop_host_down", False):  # (nothing to fight with: nothing starts a fight)
+        if getattr(self.game, "coop_host_down", False) or self._slope_on():  # (nothing to fight with - or riding Grusha's slope run: nothing starts a fight)
             events = [ev for ev in events if ev[0] not in ("ambush", "spotted") and not (ev[0] == "bump" and ev[1].kind in ("wild", "trainer"))]
         for ev in events:
             kind = ev[0]
@@ -3018,7 +3404,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     MAX_REVIVE_BADGES = 6  # (late in a region's story a Max Revive can lie on a floor; trainers never give one)
 
     def _floor_loot(self, loot):
+        _lw = (self.recipe.get("art") or {}).get("loot_world") if isinstance(self.recipe.get("art"), dict) else None
+        if _lw:   # (a place whose items its region module picks: loot(game, rng) - the Battle Pyramid's, by round and floor)
+            return lambda rng: __import__("importlib").import_module("src.world." + str(_lw)).loot(self.game, rng)
         def roll(rng):  # (asked as each floor is made)
+            if list(loot.get("per_floor") or []) == [0, 0]:   # (a place with nothing lying about - the Trainer Tower and Hill, the
+                return []                                     #  Trick House: not even the late-game Max Revive; 12-14)
             items = core.roll_loot(rng, loot)
             from src.states.overworld.route_encounters import _story_badges
             if _story_badges(self.game) >= self.MAX_REVIVE_BADGES and rng.random() < 0.2:
@@ -3054,7 +3445,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if f"{t[0]},{t[1]}" not in set(cr.get("tiles") or ()):
             self._on_crack = None
             return False
-        if self._cycling(t):
+        if self._cycling(t) and __import__("src.world.bikes", fromlist=["has"]).can(self.game.story_manager, "crack"):   # (Hoenn: only the Mach Bike is quick enough, G5b)
             self._on_crack = (self.run.index, tuple(t))   # (riding over it: it holds while you keep going)
             return False
         return self._fall_through(t)
@@ -3102,20 +3493,22 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     def _hidden_item(self, t):
         """An item hidden on this floor (a map's "hidden" {"x,y": item}, the game's own hidden items): found by stepping on
-        its spot, or by walking into it where the spot is solid. Once each."""
+        its spot, or by walking into it where the spot is solid. Once each (Paldea: new ones each day)."""
+        from src.world import daily_hidden
         m = self.run.recipe.get("art") or {}
         if m.get("floors"):
             m = m["floors"][self.run.index] if self.run.index < len(m["floors"]) else {}
         item = (m.get("hidden") or {}).get(f"{t[0]},{t[1]}")
         story = self.game.story_manager
         flag = f"hidden_{self.area_key}_{self.run.index}_{t[0]}_{t[1]}"
-        if not item or story.story_flags.get(flag):
+        if not item or daily_hidden.found(story, flag):
             return False
+        item = daily_hidden.today(story, m["hidden"], flag, item)
         from src.world import hisui_rides
         _dig = str(story.get_current_region()).upper() == hisui_rides.REGION
         if _dig and not hisui_rides.digs(story):   # (Hisui's buried things: only Ursaluna's nose finds them, 12-02)
             return False
-        story.story_flags[flag] = True
+        daily_hidden.mark(story, flag)
         if item == "POKE_BALLS":  # (Poke Balls are the one ball count)
             story.balls_left = getattr(story, "balls_left", 0) + 1
         else:
@@ -3169,6 +3562,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if self.swarm_call(mover):   # (today's swarm here: it calls two friends over, and they battle you on the map)
             return
         self.walk_goal = None
+        if getattr(self, "safari", None) and not self.contest and self._safari_screen():   # (the shared Safari screen, Ball / Bait / Rock / Run)
+            self._safari_meet(mover)
+            return
         self.encounter = mover
         self.choice = 0 if self._can_catch() else 1
         p = mover.payload
@@ -3176,6 +3572,37 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if p.cry:
             p.cry.play()
         self.mode = "CHOICE"
+
+    def _safari_screen(self):
+        """The Safari screen is on for Kanto's Safari Zone, and for any Safari Game area whose "safari_game" says
+        "screen": true (Johto's and Hoenn's, when their lanes switch it on)."""
+        sg = self.area_data.get("safari_game")
+        return (isinstance(sg, dict) and bool(sg.get("screen"))) or self.game.story_manager.get_current_region() == "KANTO"
+
+    def _safari_meet(self, mover):
+        """A Safari Pokemon met on the map: FireRed's Safari battle on its own screen (src/states/battle_safari.py, shared
+        with Johto's and Hoenn's Safaris - Kanto G8, 12-14). Caught: kept as any catch here; else it's gone from the map."""
+        from src.states import battle_safari
+        self.encounter = mover
+        self.mode = "MAP"
+
+        def done(result, mon):
+            if result == "caught":
+                self._thrown_ball, self.throw_result = "SAFARI_BALL", "caught"
+                self._resolve_throw()
+                return
+            from src.world import dexnav as _dexnav
+            _dexnav.ended(self.game, mon, "fled")
+            if mover in self.run.floor.movers:
+                self.run.remove(mover)
+            if getattr(mon, "snack_visitor", None):
+                from src.world import poke_snacks as _snacks
+                _snacks.visitor_gone(self.game, mon.snack_visitor)
+            self.encounter = None
+
+        pygame.event.clear()
+        battle_safari.start(self.game, self, mover.payload, self.safari, done,
+                            background=self._get_battle_background_for_area())
 
     def _pick(self, which):
         if which == 0:
@@ -3195,6 +3622,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self._battle_wild(self.encounter)
 
     def _start_math(self):
+        __import__("src.world.dexnav", fromlist=["seen"]).seen(self.game, self.encounter.payload.id)   # (met to catch: its Search Level, G4)
         self.mode = "MATH"
         self.problem_str, self.correct_ans, self.options = self.generate_math_set(self.total_caught, num_options=3)
         self.math_timer = self.math_full = self.game.story_manager.timer_frames(MATH_SECONDS)
@@ -3232,6 +3660,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     def _resolve_throw(self):
         mover, p = self.encounter, self.encounter.payload
+        from src.world import dexnav as _dexnav   # (a hidden Pokemon caught adds to the DexNav's chain; it got away: broken, G4 12-13)
+        _dexnav.ended(self.game, p, "caught" if self.throw_result == "caught" else self.throw_result)
         name = p.display_name.upper()
         self.run.remove(mover)
         if getattr(p, "snack_visitor", None):   # (a Poke Spot's snack visitor: caught or gone - Orre batch 8d)
@@ -3274,7 +3704,13 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         self.rounds_completed += 1
         from src.world import walk_partners, hordes
         wp = walk_partners.active(self.game.story_manager, self.area_key)
-        if not wp and hordes.roll(self.game, self.area_data):   # (a horde: five at once, ORAS; the area's horde pool and rate)
+        _roamer = getattr(mover.payload, "roamer", None) is not None   # (a roaming legend: always one on one)
+        if _roamer:
+            wp = None
+        _hidden = getattr(mover.payload, "_dexnav", False)   # (a DexNav Pokemon: always itself, one on one - G4 12-13)
+        if _hidden:
+            wp = None
+        if not wp and not _roamer and not _hidden and hordes.roll(self.game, self.area_data):   # (a horde: five at once, ORAS; the area's horde pool and rate)
             horde = hordes.make(self.game, self.area_key, self.area_data)
             if horde:
                 from src.states.battle_horde import HordeBattleState
@@ -3295,7 +3731,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 pygame.event.clear()
                 self.game.change_state(battle)
                 return
-        if (mover.x, mover.y) in self._dark_tiles() and random.random() < float(self.area_data.get("dark_double_rate", self.DARK_DOUBLE)):
+        if not _roamer and not _hidden and (mover.x, mover.y) in self._dark_tiles() and random.random() < float(self.area_data.get("dark_double_rate", self.DARK_DOUBLE)):
             # (dark grass: now and then two wild Pokemon at once, a wild double battle - Gen 5; Unova 11-24. A ball can be
             #  thrown only once one of them is down, as in the games: battle_wild_double.py)
             other = self._make_wild(random.Random(), (mover.x, mover.y))
@@ -3310,6 +3746,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         battle = WildBattleState(self.game, mover.payload, self.area_key,
                                  background_image=self._get_battle_background_for_area())
         battle.play_state_data = self._play_data()
+        if self.area_data.get("wild_world"):   # (the region module's own rules for the battle: wild_battle(state, battle) -
+            _wm = __import__("importlib").import_module("src.world." + self.area_data["wild_world"])   # the Battle Pyramid's)
+            if hasattr(_wm, "wild_battle"):
+                _wm.wild_battle(self, battle)
+        if getattr(mover.payload, "catch_flag", None):   # (one of a kind: set only if it's caught - N's Pokemon, 12-13)
+            battle.catch_flag = mover.payload.catch_flag
         if self._ow_on():  # Options > BATTLE STYLE: OVERWORLD: fought here on the map
             from src.states.overworld.overworld_battle import OverworldView
 
@@ -3331,6 +3773,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def _meet_trainer(self, mover, spotted=False):
         self.walk_goal = None
         self.encounter = mover
+        self._pair = self._pair_for(mover) if spotted else None
         if spotted:
             self.mode, self.spot_timer = "SPOTTED", int(FPS * 0.8)
             sfx = getattr(self.game.assets, "ui_sfx", None)
@@ -3339,6 +3782,22 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 sound.play()
         else:
             self._battle_trainer(mover)
+
+    def _trainer_info(self, mover):
+        return mover.payload[1] if isinstance(mover.payload, (list, tuple)) and len(mover.payload) > 1 and isinstance(mover.payload[1], dict) else {}
+
+    def _pair_for(self, mover):
+        """A second trainer who sees you at the same moment (Platinum, Sinnoh G3 12-13: two trainers whose eyes meet yours
+        together battle you as a pair, a double battle - only with two of your Pokemon able to battle, as the games).
+        Neither may be a story battle or a double / triple of its own; None otherwise."""
+        def plain(m):
+            info = self._trainer_info(m)
+            return not (self.story_battle(info) or info.get("double") or info.get("triple") or info.get("battle_options"))
+        story = self.game.story_manager
+        if self._ow_on() or len([p for p in story.player_team if p and p.current_hp > 0]) < 2 or not plain(mover):
+            return None
+        return next((m for m in self.run.floor.movers if m is not mover and m.kind == "trainer" and plain(m)
+                     and isinstance(m.payload, (list, tuple)) and self.run._sees(m)), None)
 
     STORY_CLASSES = ("RIVAL", "ROCKET_LEADER", "GYM_LEADER", "ELITE_FOUR", "CHAMPION")
 
@@ -3358,7 +3817,17 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         self.pending = ("trainer", mover)
         self.mode = "MAP"
         self.rounds_completed += 1
-        self.trigger_trainer_battle(specific_index=mover.payload[0])  # intro, battle, rewards: the route's own
+        pair = getattr(self, "_pair", None)
+        self._pair_info = None
+        if pair is not None and pair in self.run.floor.movers:   # (two who saw you together: one double battle)
+            from src.states.overworld.common import _cast_trainer
+            pool = self.area_data.get("trainer_pool", [])
+            if 0 <= pair.payload[0] < len(pool):
+                self._pair_info = dict(_cast_trainer(self.game, pool[pair.payload[0]]))
+        try:
+            self.trigger_trainer_battle(specific_index=mover.payload[0])  # intro, battle, rewards: the route's own
+        finally:
+            self._pair_info = None
 
     # ---------------------------------------------------------------- Sweet Scent and Honey
     def _scent_source(self):
@@ -3960,7 +4429,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return
         if self.mode not in ("WALKUP", "SWARM"):   # (not while wild ones walk up to you or battle you on the map)
             events = [e for e in events if not self._qp_event(e)]  # (the POKEMON button and its list first)
+        from src.world import third_cam as _tcm
         for e in events:
+            if _tcm.mouse(self, self.game, e, self._dl_live()):   # (middle mouse held: the camera turned freely, 12-10)
+                continue
             if e.type == pygame.MOUSEBUTTONUP and e.button == 1:
                 self._map_press = False
             if self.dialogue_box.visible:  # a tap anywhere (or Enter) moves the text on
@@ -3993,6 +4465,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 self.wait_turn()
             elif e.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_f):
                 _f8 = __import__("src.world.third_cam", fromlist=["face8"]).face8(self)
+                _pk = __import__("src.world.pika_talk", fromlist=["at"]).at(self, (self.run.player[0] + _f8[0], self.run.player[1] + _f8[1]))
+                if _pk is not None:   # (Yellow: turn round to the rowdy Pikachu and it shows how it feels; Kanto G7)
+                    __import__("src.world.pika_talk", fromlist=["speak"]).speak(self, _pk)
+                    return
                 _cw = self._companion_at((self.run.player[0] + _f8[0], self.run.player[1] + _f8[1]))
                 if _cw:
                     self._talk_companion(_cw)
@@ -4039,6 +4515,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     return
             if (tx, ty) == (px, py):
                 self.wait_turn()
+            elif abs(tx - px) + abs(ty - py) == 1 and __import__("src.world.pika_talk", fromlist=["at"]).at(self, (tx, ty)) is not None:
+                self.walk_goal = None   # (a tap on the rowdy Pikachu beside you: turn to it and it answers - Yellow, Kanto G7)
+                self.facing = (tx - px, ty - py)
+                __import__("src.world.pika_talk", fromlist=["speak"]).speak(self, __import__("src.world.pika_talk", fromlist=["at"]).at(self, (tx, ty)))
             elif abs(tx - px) + abs(ty - py) == 1:
                 self.walk_goal = None
                 self.step(tx - px, ty - py)
@@ -4228,7 +4708,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     if str(f.decor.get(t, "")).startswith(kind + ":"):
                         del f.decor[t]
                         f.tiles[t[1]][t[0]] = core.FLOOR
-                elif t not in f.decor or (f.decor[t] == "building" and bar.get("look")):  # (or on the picture's own solid ground: the legend asleep in its pool)
+                elif t not in f.decor or (bar.get("look") and (f.decor[t] == "building" or (bar.get("when") and str(f.decor[t]).startswith("ledge:")))):  # (or on the picture's own solid ground: the legend asleep in its pool; one who turns up after a scene, on a ledge's tile: Birch, G11)
                     f.decor[t] = f"{kind}:{t[0]},{t[1]}"
                     f.tiles[t[1]][t[0]] = core.WALL
         for t, what in core.marked_decor(f.decor):   # (only "kind:x,y" entries are looked at: not a whole-area map's every wall, 12-07)
@@ -4238,13 +4718,14 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             elif str(what).startswith("falls:") and __import__("src.world.hms", fromlist=["field"]).field(self.game.story_manager, "HM_WATERFALL"):
                 del f.decor[t]
                 f.tiles[t[1]][t[0]] = core.SURF  # (you climb it: water you Surf up)
-            elif str(what).startswith("cut:") and __import__("src.world.hms", fromlist=["usable"]).usable(self.game.story_manager, "HM_CUT"):
+            elif str(what).startswith("cut:") and (__import__("src.world.hms", fromlist=["usable"]).usable(self.game.story_manager, "HM_CUT")
+                                                   or __import__("src.world.hms", fromlist=["by_move"]).by_move(self.game.story_manager, "HM_CUT")):   # (Orre: by the move)
                 del f.decor[t]
                 f.tiles[t[1]][t[0]] = core.FLOOR  # (your Pokemon cuts it down)
-            elif str(what).startswith("slope:") and self.game.story_manager.inventory.get("BICYCLE", 0) > 0:
+            elif str(what).startswith("slope:") and __import__("src.world.bikes", fromlist=["has"]).can(self.game.story_manager, "slope"):   # (Hoenn: the Mach Bike)
                 del f.decor[t]
                 f.tiles[t[1]][t[0]] = core.FLOOR  # (you ride up it)
-            elif str(what).startswith("stones:") and self.game.story_manager.inventory.get("BICYCLE", 0) > 0:
+            elif str(what).startswith("stones:") and __import__("src.world.bikes", fromlist=["has"]).can(self.game.story_manager, "stones"):   # (Hoenn: the Acro Bike)
                 del f.decor[t]
                 f.tiles[t[1]][t[0]] = core.FLOOR  # (you hop across them on the Bicycle: the Jagged Pass's round stones)
                 self.__dict__.setdefault("_stones", set()).add(t)
@@ -4279,6 +4760,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def _whirlpool(self, t):
         """Walked into a whirlpool (Jordan, 11-09): it bars the way until you clear it with Whirlpool."""
         story = self.game.story_manager
+        if self.area_data.get("region") == "ORANGE":   # (5.7's ring whirlpools: carried across each time, or spun round)
+            return self._ring_whirlpool(t)
         if story.inventory.get("HM_WHIRLPOOL", 0) <= 0 and story.inventory.get("WHIRLPULLER", 0) <= 0:   # (Orange 5.7's Whirlpuller does it too, 11-17)
             self.say(["A fierce whirlpool blocks the way!", "A Pokemon that knows Whirlpool could calm it."
                       if self.area_data.get("region") != "ORANGE" else "A Whirlpuller would get you across it."])
@@ -4295,6 +4778,52 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     todo.append(n)
         self._clear_boulders()
         self.say(["Your Pokemon used Whirlpool!", "The water calmed. The way is clear!"])
+
+    SPIN_ORDER = ((0, 1), (-1, 0), (0, -1), (1, 0))
+
+    def _ring_whirlpool(self, t):
+        """Orange's ring whirlpools, as 5.7 (Jordan's cards, 12-13): with the Whirlpuller you're pulled straight through to
+        the far side every time (it isn't cleared); without it the whirlpool catches you, spins you round and throws you
+        back where you came from. Returns True when you were carried across."""
+        px, py = self.run.player
+        dx, dy = t[0] - px, t[1] - py
+        if abs(dx) + abs(dy) != 1:
+            dx, dy = self.facing
+        f = self.run.floor
+        if self.game.story_manager.inventory.get("WHIRLPULLER", 0) > 0:
+            x, y = t
+            while str(f.decor.get((x, y), "")).startswith("whirl:"):
+                x, y = x + dx, y + dy
+            land = (x, y)
+            if f.decor.get(land) or not (f.walkable(*land) or self._on_surf(land)) or f.mover_at(*land):
+                self.say(["The Whirlpuller can't find a way out on the far side."])
+                return False
+            self.run.player = land
+            self.anim_from, self.anim = (px, py), STEP_FRAMES
+            self.walk_goal = None
+            self.flash("The Whirlpuller pulls you through the whirlpool!", 70)
+            return True
+        self._spin = 40   # (round and round: update turns you, then you're thrown back - _spin_tick)
+        self._spin_back = (-dx, -dy)
+        self.walk_goal = None
+        self.flash("You're caught in the whirlpool! It spins you round and round...", 90)
+        return False
+
+    def _spin_tick(self):
+        """A ring whirlpool's spin (Orange, 12-13): you turn round on the spot, then it throws you back a tile."""
+        self._spin -= 1
+        self.facing = self.SPIN_ORDER[(self._spin // 3) % 4]
+        if self._spin > 0:
+            return
+        bx, by = self._spin_back
+        px, py = self.run.player
+        back = (px + bx, py + by)
+        f = self.run.floor
+        if not f.decor.get(back) and (f.walkable(*back) or self._on_surf(back)) and not f.mover_at(*back):
+            self.run.player = back
+            self.anim_from, self.anim = (px, py), STEP_FRAMES
+        self.facing = (-bx, -by)
+        self.flash("...and throws you back out!", 60)
 
     # ---------------------------------------------------------------- crates you push (XD's Cipher Key Lair, Jordan 11-21)
     # A floor's "boxes": [[x, y], ...] where its crates start; walk into one and it slides a tile ahead, if the tile beyond
@@ -4502,7 +5031,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         return self._here_art().get(key) or []
 
     def _ride_art(self, name, w, h):
-        """Ride art from the fan sheets (assets/tiles/orre_ride, Jordan 11-21): platform.png (Orre Mt. Battle's square lift),
+        """Ride art from the fan sheets (assets/graphics/tiles/orre_ride, Jordan 11-21): platform.png (Orre Mt. Battle's square lift),
         pad_<colour>.png (Orre's coloured warp pads), hook.png (the Sinnoh crane's hook). None if missing: shapes are drawn."""
         cache = self.__dict__.setdefault("_ride_art_cache", {})
         key = (name, int(w), int(h))
@@ -4510,7 +5039,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             img = None
             try:
                 import os
-                path = os.path.join(self.game.assets.assets_dir, "tiles", "orre_ride", name)
+                path = os.path.join(self.game.assets.assets_dir, "graphics", "tiles", "orre_ride", name)
                 if os.path.exists(path):
                     img = pygame.transform.smoothscale(pygame.image.load(path).convert_alpha(), (int(w), int(h)))
             except Exception:
@@ -4689,7 +5218,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         return cache[(look, size)]
 
     def _crate_img(self):
-        """A crate as the region's own art draws it (assets/tiles/<folder>/ow_crate.png: Orre's, from the fan game's sheet),
+        """A crate as the region's own art draws it (assets/graphics/tiles/<folder>/ow_crate.png: Orre's, from the fan game's sheet),
         else a plain wooden box."""
         if getattr(self, "_crate", None) is None:
             from src.dungeon import art as _art
@@ -4745,6 +5274,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     self.say(sw.get("lines") or ["Your Pokemon used Strength!", "The boulder rolled onto the floor switch!",
                                                  "Click! Somewhere, a rock barrier sank into the ground."])
                 elif any(tuple(b) == tuple(t) for b, _h, _l in self._drops(self.run.index)):
+                    from src.world import feats as _feats
+                    _feats.note(story, "boulders")   # (Black 2's Hustle Muscle Medal: boulders dropped, 12-13)
                     self.say(["Your Pokemon used Strength!", "The boulder dropped through the hole!", "It landed on the floor below."])
                 else:
                     self.say(["Your Pokemon used Strength!", "The boulder slid out of the way!"])
@@ -4756,6 +5287,28 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         self.say(["A huge boulder is in the way.", "Use Strength to push it? Slide the numbers into order!"], then=go)
 
     SMASH_WILD = 0.4   # (how often a broken rock hides a wild Pokemon: ORAS's Rock Smash, the area's own Pokemon)
+
+    # A rock with no Pokemon may hide an item: HGSS's own lists per place (SoulSilver's side; Bulbapedia's tables, 12-13) -
+    # the Shards for Violet's Shard trader. [item, weight]; SMASH_ITEM: how often an empty rock holds one (ours).
+    SMASH_ITEM = 0.5
+    _SHARDS = [["RED_SHARD", 10], ["BLUE_SHARD", 10], ["YELLOW_SHARD", 10], ["GREEN_SHARD", 10]]
+    _JOHTO_ROCKS = [["MAX_ETHER", 25], ["REVIVE", 20]] + _SHARDS + [["HEART_SCALE", 10], ["STAR_PIECE", 5]]
+    SMASH_ITEMS = {"DARK_CAVE": _JOHTO_ROCKS, "CIANWOOD_CITY": _JOHTO_ROCKS, "MT_SILVER": _JOHTO_ROCKS,
+                   "JOHTO_CLIFF_CAVE": [["MAX_ETHER", 25], ["PEARL", 20], ["BIG_PEARL", 10], ["BLUE_SHARD", 10],
+                                        ["GREEN_SHARD", 10], ["ROOT_FOSSIL", 20], ["RARE_BONE", 5]],
+                   "RUINS_OF_ALPH": [["BLUE_SHARD", 25], ["GREEN_SHARD", 20], ["DOME_FOSSIL", 10], ["MAX_ETHER", 10],
+                                     ["OLD_AMBER", 10], ["RED_SHARD", 10], ["YELLOW_SHARD", 10], ["MAX_REVIVE", 5]]}
+
+    def _smash_item(self, rng):
+        """An item found in the broken rock (SMASH_ITEMS for this place), into the bag. Returns the lines (or none)."""
+        table = self.SMASH_ITEMS.get(self.area_key)
+        if not table or rng.random() >= self.SMASH_ITEM:
+            return []
+        item = rng.choices([i for i, _w in table], weights=[w for _i, w in table])[0]
+        inv = self.game.story_manager.inventory
+        inv[item] = inv.get(item, 0) + 1
+        from src.pokemon import forms as _forms
+        return [f"{self.game.player_name} found a {_forms.item_label(item).upper()} in the rubble!"]
 
     def _smash(self, t):
         """Your Pokemon breaks a cracked rock (Soaring's Mirage spots, map "smash_wild"); a wild Pokemon may jump out."""
@@ -4771,12 +5324,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.say([_fill_names(self.game, line) for line in words])
             return
         rng = random.Random()
-        if rng.random() >= self.SMASH_WILD:
-            self.say(["Your Pokemon used Rock Smash!", "The rock crumbled away."])
-            return
-        mon = self._wild_for_pool(rng, "smash")
+        mon = self._wild_for_pool(rng, "smash") if rng.random() < self.SMASH_WILD else None
         if mon is None:
-            self.say(["Your Pokemon used Rock Smash!", "The rock crumbled away."])
+            self.say(["Your Pokemon used Rock Smash!", "The rock crumbled away."] + self._smash_item(rng))
             return
         mover = core.Mover("wild", t[0], t[1], payload=mon)
         f.movers.append(mover)
@@ -4821,6 +5371,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         m = self.run.recipe.get("art") or {}
         if m.get("floors"):  # (a map of floors: this floor's signs)
             m = dict(m, signs=m["floors"][self.run.index].get("signs", []))
+        if m.get("dig") and __import__("src.world.underground", fromlist=["face"]).face(self, t):   # (a glinting spot in the Underground's wall: dig it, G7)
+            return True
         if self._hidden_item(t):  # (an item hidden in something solid: the Abandoned Ship's Rm. 6 Key)
             return True
         if what.startswith("whirl:"):  # a whirlpool in the way: Whirlpool clears it
@@ -4836,18 +5388,18 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.say(["A small tree is in the way.", "A Pokemon that knows Cut could cut it down."])
             return True
         if what.startswith("slope:"):
-            self.say(["A steep, muddy slope.", "You could ride up it on a Bicycle."])
+            self.say(__import__("src.world.bikes", fromlist=["has"]).blocked_words(self.game.story_manager, "slope") or ["A steep, muddy slope.", "You could ride up it on a Bicycle."])
             return True
         if what.startswith("ramp:"):
             way = "west" if what.startswith("ramp:-1") else "east" if what.startswith("ramp:1") else "on"
-            if self.game.story_manager.inventory.get("BICYCLE", 0) <= 0:
+            if not __import__("src.world.bikes", fromlist=["has"]).has(self.game.story_manager):
                 self.say(["A bike ramp, sloping up to the " + way + ".", "On a Bicycle, you could jump off it!"])
             else:
                 self.say(["A bike ramp, sloping up to the " + way + ".", "Ride at it heading " + way + ": a short hop in normal gear,",
                           "or hold Shift for top gear and a long jump."])
             return True
         if what.startswith("stones:"):
-            self.say(["Round stones, in a row.", "On a Bicycle, you could hop across them!"])
+            self.say(__import__("src.world.bikes", fromlist=["has"]).blocked_words(self.game.story_manager, "stones") or ["Round stones, in a row.", "On a Bicycle, you could hop across them!"])
             return True
         if what.startswith("crack:"):
             if m.get("smash_wild") and __import__("src.world.hms", fromlist=["field"]).field(self.game.story_manager, "HM_ROCK_SMASH"):
@@ -4860,7 +5412,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.say(["A wall of rushing water!", "A Pokemon that knows Waterfall could climb it."])
             return True
         if what.startswith("climb:"):
-            self.say(["A steep rock wall, with footholds.", "A Pokemon that knows Rock Climb could scale it."
+            _rw = __import__("src.world.hms", fromlist=["ride_words"]).ride_words(self.game.story_manager, "HM_ROCK_CLIMB")   # (Hisui: Sneasler; Paldea: Koraidon)
+            self.say(list(_rw) if _rw else ["A steep rock wall, with footholds.", "A Pokemon that knows Rock Climb could scale it."
                       if self.area_data.get("region") != "ORANGE" else "A Climb Kit would get you up it."])
             return True
         if what.startswith("hole:"):
@@ -4945,7 +5498,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         def load(name):
             if name not in cache:
                 try:
-                    cache[name] = pygame.image.load(os.path.join(self.game.assets.assets_dir, "dungeon", "berries", name + ".png")).convert_alpha()
+                    cache[name] = pygame.image.load(os.path.join(self.game.assets.assets_dir, "graphics", "dungeon", "berries", name + ".png")).convert_alpha()
                 except (pygame.error, FileNotFoundError):
                     cache[name] = None
             return cache[name]
@@ -4988,6 +5541,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     # ---------------------------------------------------------------- each frame
     def update(self):
+        if getattr(self, "_spin", 0) and getattr(self, "run", None) is not None:   # (an Orange ring whirlpool spinning you: no moving meanwhile)
+            return self._spin_tick()
         if getattr(self, "_climb", None):   # (up or down the lighthouse's ladder, in sight: src/world/ladder_climb.py)
             from src.world import ladder_climb as _lc
             return _lc.tick(self)
@@ -5048,7 +5603,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if self.banner > 0:
             self.banner -= 1
         if self.anim > 0:
-            self.anim = max(0, self.anim - (2 if self._may_run() or (skating(self.game) and self._may_skate()) else 1))
+            self.anim = max(0, self.anim - _run_pace(self, self._may_run() or (skating(self.game) and self._may_skate())))
         if getattr(self, "_walker", None):
             self._walker_step()
             return
@@ -5061,6 +5616,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if self.mode == "MAP" and hasattr(self, "run") and not self.dialogue_box.visible:
             self._sync_partners()
             self._npc_tick()
+        if hasattr(self, "run") and self.game.story_manager.story_flags.get("pd_slope_run"):   # (Grusha's Snow Slope Run: its clock, gates and goal, 12-13)
+            __import__("src.world.slope_run", fromlist=["tick"]).tick(self)
         if self.mode == "MAP":
             self._contest_check()
             self._safari_check()
@@ -5313,7 +5870,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         return self._t_scale
 
     def _mon_img(self, pid, facing=(0, 1), form=None, shiny=False):
-        """Species pid's following-Pokemon sheet (assets/dungeon/followers), facing its way, stepping; None if it has none."""
+        """Species pid's following-Pokemon sheet (assets/graphics/dungeon/followers), facing its way, stepping; None if it has none."""
         class _Mon:  # (just what the walking sheet needs)
             pass
         m = _Mon()
@@ -5375,7 +5932,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             def part(s):   #  Jordan 11-19 - Kanto's Jessie & James were one figure; "+mon:52": their Meowth follows them too, its follower sprite)
                 if s.startswith("mon:"):
                     class _Mon:
-                        id, form, is_shiny, gender = int(s[4:]), "normal", False, None
+                        (id, form), is_shiny, gender = mon_look(s), False, None
                     return self._follower_img(_Mon(), tuple(facing))
                 return self._sheet_frame(s, facing, col=col, frame=frame, height=height, scale=scale)
 
@@ -5417,7 +5974,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """(bottom, image, rect) for you surfing: the Pokemon carrying you (Pokemon Orre's base_surf sheet,
         bobbing), you on its back; stepping on or off the sea you hop across (an arc) while it stays put."""
         from src.world import rides as _rides
-        if _rides.active(self) in _rides.WATER:   # (12-02: on your own ride Pokemon - its picture is you on it: no Surf mount under you)
+        if _rides.swimming(_rides.active(self)):   # (12-02: on your own ride Pokemon - its picture is you on it: no Surf mount under you)
             return [(pr.bottom, me, me.get_rect(midbottom=(pr.centerx, pr.bottom + 4)))]
         frame = (pygame.time.get_ticks() // 160) % 4
         from src.pokemon import rowdy   # (Pokemon Yellow: with the rowdy Pikachu along, you ride its surfboard; Jordan's sheet, 11-16)
@@ -5614,9 +6171,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         return tuple(spot)
 
     def _draw_ring(self, screen, r):
-        """Hoopa's ring floating over a tile (the Hyperspace Fury picture, Pokemon Orre's animation set: assets/soaring)."""
+        """Hoopa's ring floating over a tile (the Hyperspace Fury picture, Pokemon Orre's animation set: assets/graphics/soaring)."""
         def make():
-            img = pygame.image.load(os.path.join(self.game.assets.assets_dir, "soaring", "hoopa_ring.png")).convert_alpha()
+            img = pygame.image.load(os.path.join(self.game.assets.assets_dir, "graphics", "soaring", "hoopa_ring.png")).convert_alpha()
             side = int(TILE * 2.1)
             return pygame.transform.smoothscale(img, (side, side))
         img = self._sprite(("hoopa_ring",), make)
@@ -5631,8 +6188,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         sm = sprite_map(self.game)
         spec = (sm.get("figures") or {}).get(f"{self.area_key}:{item.get('text')}") or {}
         _own = str(item.get("_look") or "")   # (no entry in the table: the person's own map look - Galar's people, many to one name, 12-08)
-        if not spec and _own.startswith(("sheet:", "mon:", "pokemon:")):
+        if (not spec or spec.get("own")) and _own.startswith(("sheet:", "mon:", "pokemon:")):   # ("own": a crowd's one name, a look each; 12-13)
             spec = {"pokemon": int(_own[8:])} if _own.startswith("pokemon:") else {"sheet": _own[6:] if _own.startswith("sheet:") else _own}
+            if _own.count(":") > 1 and _own.startswith("mon:"):   # ("mon:901:bloodmoon": a form's own sheet)
+                spec = {"pokemon": mon_look(_own)[0], "form": mon_look(_own)[1]}
         _mom =sm.get("player_mom") or {}   # (your own Mom: one look in every region, Jordan 11-29)
         if _mom.get("sheet") and f"{self.area_key}:{item.get('text')}" in (_mom.get("who") or ()):
             spec = dict(spec, sheet=_mom["sheet"])
@@ -5644,6 +6203,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 if not os.path.exists(full):
                     return None
                 img = pygame.image.load(full).convert_alpha()
+                if spec.get("px"):   # ("px": the picture's pixels a tile, drawn true to size - Platinum's Villa furniture, 12-14)
+                    k = TILE / float(spec["px"])
+                    return pygame.transform.scale(img, (round(img.get_width() * k), round(img.get_height() * k)))
                 h = TILE * 2 if img.get_height() > img.get_width() * 1.2 else TILE + 14
                 return pygame.transform.smoothscale(img, (round(img.get_width() * h / img.get_height()), h))
             got = self._sprite(("pic", spec["pic"]), _make)
@@ -5668,13 +6230,13 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if pid is None and item.get("action") == "BOSS" and not spec.get("sheet"):   # (a boss with a sheet of its own: the legend, Emerald's)
             pid = (item.get("boss") or self.area_data.get("area_boss") or {}).get("id")
         if pid is None and str(spec.get("sheet") or "").startswith("mon:"):
-            pid = int(str(spec["sheet"])[4:])
+            pid = mon_look(spec["sheet"])[0]
         if pid is None:   # (someone standing about who is a Pokemon: "Poliwrath", "Cubone")
             pid = species_named(self.game, item.get("text"))
         if pid is not None:
             boss = (item.get("boss") or self.area_data.get("area_boss") or {}) if item.get("action") == "BOSS" else {}  # (a shiny boss shiny on the map too: the Red Gyarados, the Giant Volcano's Moltres)
             turns = spec.get("face", item.get("action") != "BOSS")   # (11-18: a Pokemon standing about turns like a person, to you
-            img = self._mon_img(pid, tuple(facing) if turns else (0, 1), spec.get("form") or boss.get("form"), boss.get("is_shiny"))   # (a look's own form: Kaminko's Robo Groudon/Kyogre, "robo")   #  as you talk; a boss keeps facing out)
+            img = self._mon_img(pid, tuple(facing) if turns else (0, 1), spec.get("form") or boss.get("form"), boss.get("is_shiny") or spec.get("shiny"))   # (a look's own form: Kaminko's Robo Groudon/Kyogre, "robo")   #  as you talk; a boss keeps facing out)
             if img is not None:   # (every Pokemon on the maps: its following-Pokemon sheet, Jordan 11-14)
                 return img
             ow = (sm.get("pokemon") or {}).get(str(pid))
@@ -5709,7 +6271,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         def make():  # (a whole number of times, so its pixels stay square; at least 2 tiles tall)
             k = max(1, round(height / max(1, img.get_height())))
             return pygame.transform.scale(img, (img.get_width() * k, img.get_height() * k))
-        return self._sprite(("jumbo", id(img), height), make)  # (the frames it's made from are kept: their ids hold)
+        self._sprite(("jumbo_of", id(img)), lambda: img)   # (kept: a dropped picture's id goes to the next one, which then
+        return self._sprite(("jumbo", id(img), height), make)   #  showed the wrong way round, or another Pokemon - 12-12)
 
     def _fit_jumbo(self, m):
         """A Max Raid den's figure takes up 2 x 2 tiles: moved, once, to where all four are free."""
@@ -5798,8 +6361,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         return next((p for p in team if p and p.current_hp > 0), team[0] if team else None)
 
     def follower(self):
-        """The Pokemon walking behind you: the rowdy Pikachu whenever it's in the party (Yellow), else your lead."""
+        """The Pokemon walking behind you: the rowdy Pikachu whenever it's in the party (Yellow), else your lead; none while
+        it carries you (Kanto: rides.on_partner, 12-12)."""
         from src.pokemon import rowdy
+        from src.world import rides
+        if rides.on_partner(self):
+            return None
         return rowdy.in_party(self.game.story_manager) or self.lead()
 
     _backdrop = False
@@ -5905,6 +6472,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         else:
             self._cam_tick()
             at = self._draw_world(screen, view, fonts)
+        if not self._dl_live():   # (12-14: the light of the hour on the flat route - src/world/day_light.py; the live view tints in 3D)
+            from src.world import night_tint
+            night_tint.overlay(screen, view, night_tint.of_state(self))
         if self._backdrop:  # (only the map: an OVERWORLD-style battle is drawn over it)
             return
         if getattr(self, "_under_catch", False):   # (the map in its frame: the catch screen is drawn over it)
@@ -5912,6 +6482,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return
         self._draw_weather(screen, view)
         self._draw_rest(screen, view, fonts, at)
+        from src.world import funfest as _ff
+        _ff.hud(self.game, screen)   # (a Funfest Mission's name, score and time, over everything)
 
     def _draw_weather(self, screen, view):
         """The day's weather over an outdoor route - rain, harsh sun, sandstorm, snow (12-01, src/world/weather_fx.py:
@@ -5919,14 +6491,21 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         from src.world import weather_fx
         lay = (self.recipe.get("layout") or []) if isinstance(getattr(self, "recipe", None), dict) else []
         i = getattr(self.run, "index", 0)
+        _fx = weather_fx.map_fx(self.game, self.area_key, floor=i, pos=tuple(self.run.player))   # (the place's own: Emerald's ash, fog - G5)
+        if _fx:
+            weather_fx.draw_fx(screen, view, _fx)
         if i < len(lay) and isinstance(lay[i], dict) and lay[i].get("indoors"):
             return
+        try:   # (where you stand, for a weather over only part of the route: seasons.in_weather_zone, 12-13)
+            self.game.weather_spot = (self.area_key, i, tuple(self.run.player))
+        except Exception:
+            pass
         w = weather_fx.shown(self.game, self.area_key)
         if not w:
             return
         _l = self._dl_live()
-        if _l and getattr(_l[0], "indoor", False):
-            return
+        if _l and getattr(_l[0], "indoor", False) and not (weather_fx.seasons_area(self.game, self.area_key).get("weather_floors")):
+            return   # (a cave's scene: no weather - but for its open floors with their own: Mt. Coronet's snowy mountainsides)
         weather_fx.draw(screen, view, w)
 
     CATCH_TINT = (8, 12, 24, 150)   # (how dark the map is under the catch screen)
@@ -6074,6 +6653,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         _dexnav.draw(self, screen, at)   # (a hidden Pokemon's tail in the grass, ripples on the water)
         from src.world import phenomena as _phen
         _phen.draw(self, screen, at)   # (rustling grass, rippling water: B2W2's phenomena)
+        from src.world import funfest as _ff
+        _ff.draw(self, screen, at)   # (a Funfest Mission's sparkling spots and its timer, 12-13)
+        __import__("src.world.underground", fromlist=["draw"]).draw(self, screen, at)   # (the Underground's glinting dig spots, G7)
         __import__("src.world.hisui_distortion_fx", fromlist=["draw"]).draw(self, screen, at)   # (Hisui's space-time distortions, 12-03)
         from src.world import ambush as _amb
         _amb.draw(self, screen, at)   # (an ambush spot: shaking grass, dust, ripples)
@@ -6097,6 +6679,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 c = r.center
                 pygame.draw.circle(screen, (250, 220, 110) if lit else (190, 196, 220), c, max(3, r.w // 4))
                 pygame.draw.circle(screen, (70, 74, 92), (c[0] + max(2, r.w // 8), c[1] - 1), max(3, r.w // 4))   # (a crescent moon)
+        if any(isinstance(_e, dict) and _e.get("world") == "regi_ruins" for _e in (self._here_art().get("step_events") or {}).values()):
+            __import__("src.world.regi_ruins", fromlist=["draw_dots"]).draw_dots(self, screen, lambda x, y: at(x, y) if (x, y) in f.seen and x0 <= x < x1 and y0 <= y < y1 else None)
         for (x, y), what in f.decor.items():  # boulders (Strength and the slide puzzle push them aside)
             if str(what).startswith("soil:") and (x, y) in f.seen and x0 <= x < x1 and y0 <= y < y1:  # (soft soil and its Berry tree)
                 from src.world import berries as _berries
@@ -6265,14 +6849,24 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             img = self._actor_img(a["sheet"], a["m"].facing, a["m"].frame(), native=bool(a.get("native")))
             if img is not None:
                 screen.blit(img, img.get_rect(midbottom=(ar.centerx, ar.bottom - 2)))
+            if a["m"].emote > 0:   # (a scene's "!": ORAS's surprised people, G10)
+                emotes.append(ar)
+        if hasattr(self, "run") and getattr(self._scenes(), "you_emote", 0) > 0:   # (your own "!" in a scene)
+            emotes.append(at(*self.run.player))
         for er in emotes:  # (someone has noticed you: a "!" over them)
             theme.shadow_text(screen, "!", fonts["label"], er.centerx - 4, er.y - 34, color=(230, 60, 50))
         # you, your trainer, with your lead Pokemon a step behind
         k = 1 - self.anim / STEP_FRAMES if self.anim > 0 else 1
         lead = self.follower()
         pr = pygame.Rect(0, 0, TILE, TILE)
+        from src.world import paldea_rides as _prd   # (over a steep face on Paldea's ride: 12-12)
+        _air = _prd.air(self)
+        if _air:
+            k = _prd.part(self, _air)
         (fx0, fy0), (tx0, ty0) = (self.anim_from if self.anim > 0 else self.run.player), self.run.player
         pr.topleft = (int(ox + (fx0 + (tx0 - fx0) * k) * TILE), int(oy + (fy0 + (ty0 - fy0) * k) * TILE))  # (you, mid-step)
+        if _air:
+            pr.y -= int(math.sin(math.pi * k) * TILE * _air["arc"])
         stones = self._on_stones() or (self.anim > 0 and self._on_stones(self.anim_from))
         if self.hop and self.anim > 0:  # (over a ledge: up and down again; from stone to stone on the Bicycle, a smaller hop)
             pr.y -= int(math.sin(math.pi * k) * TILE * (0.3 if stones else 0.55))
@@ -6292,6 +6886,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         else:
             me = self._player_img()
         me = self._snow(me)   # (deep snow: you sink in it, src/dungeon/snow.py)
+        from src.world import scenery as _scenery
+        me = _scenery.grass_hide(self, me)   # (in tall grass: your legs hidden, 12-14)
         drawn = []  # (bottom, image, rect): the lower one in front
         surfing = self._on_surf() or (self.anim > 0 and self._on_surf(self.anim_from))
         _mine = len(drawn)   # (from here: you and your Pokemon, drawn again over the top layer while you're up on a bridge)
@@ -6314,19 +6910,13 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     img = white(img)
             _trail[len(drawn)] = (self.partner_from, self.partner)
             drawn.append((r.bottom, img, img.get_rect(midbottom=(r.centerx, r.bottom - 2))))
-        for _ci, _who in enumerate(self._companions() if me is not None and not self._backdrop and not surfing else ()):
-            (fx, fy), (tx, ty) = self._ctrail_from[_ci + 1], self._ctrail[_ci + 1]
-            if (tx, ty) in (self.run.player, self.partner):
-                continue                                  # (not out yet: they come out from behind you)
+        for _who, (fx, fy), (tx, ty), ahead in (self._companion_spots() if me is not None and not self._backdrop and not surfing else ()):
             r = pygame.Rect(int(ox + (fx + (tx - fx) * k) * TILE), int(oy + (fy + (ty - fy) * k) * TILE), TILE, TILE)
-            ahead = self._ctrail[_ci] if _ci else self.partner
             way = (ahead[0] - tx, ahead[1] - ty)
             way = (max(-1, min(1, way[0])), 0) if way[0] else (0, max(-1, min(1, way[1])) or 1)
-            img = (self._mon_img(149, way) if _who == "Dragonite"
-                   else self._sheet_frame("orre_partner_rui.png", way, frame=(1 + 2 * (self.steps % 2)) if self.anim > STEP_FRAMES // 2 else 0)
-                   if _who == "Rui" else self._figure_img({"text": _who}, way, (1 + 2 * (self.steps % 2)) if self.anim > STEP_FRAMES // 2 else 0))
+            img = self._companion_img(_who, way)
             if img is not None:
-                _trail[len(drawn)] = (self._ctrail_from[_ci + 1], self._ctrail[_ci + 1])
+                _trail[len(drawn)] = ((fx, fy), (tx, ty))
                 drawn.append((r.bottom, img, img.get_rect(midbottom=(r.centerx, r.bottom - 2))))
         if me is not None and surfing:  # on the sea: you ride your Pokemon (a hop on and off)
             drawn += self._surf_draw(me, pr, at, k)
@@ -6401,6 +6991,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 _o = _gv.spin_point((rect.centerx, rect.centery), _tc, -_gdeg)
                 _ups.append((_b, _up, _up.get_rect(center=(round(_o[0]), round(_o[1])))))
             drawn[:] = _ups
+        _scenery.draw(self, screen, at)   # (the leaves you threw up stepping into the grass: under you, your hidden legs show them)
         for _b, img, rect in sorted(drawn + _extra, key=lambda t: t[0]):
             if _shadow is not None and id(rect) in _feet:
                 screen.blit(_shadow, _shadow.get_rect(center=_feet[id(rect)]))
@@ -6485,8 +7076,16 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     def _draw_rest(self, screen, view, fonts, at):
         """Over the map: its frame, the HUD, the encounter, the dialogue."""
+        _sc = getattr(self, "_scene_run", None)
+        if _sc is not None and getattr(_sc, "fade_left", 0) > 0 and _sc.fade_n:   # (a scene's fade: to black and back, G10)
+            half = _sc.fade_n / 2.0
+            _dark = pygame.Surface(view.size)
+            _dark.set_alpha(int(255 * max(0.0, 1.0 - abs(_sc.fade_left - half) / half)))
+            screen.blit(_dark, view.topleft)
         draw_frame(screen, view)
         self._draw_hud(screen)
+        if self._slope_on():
+            __import__("src.world.slope_run", fromlist=["draw"]).draw(self, screen, fonts, view)
         self._draw_qparty(screen)
         if self.mode in ("CHOICE", "MATH", "THROW"):
             self._draw_encounter(screen)
@@ -6502,6 +7101,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             theme.shadow_text(screen, "!", fonts["button"], bubble.centerx, bubble.centery, color=(220, 60, 50), align="center")
         if self.dialogue_box.visible:
             self.dialogue_box.draw(screen)
+        if getattr(self, "_pika_face", None):   # (Yellow's Pikachu: its face over its words, gone with them - src/world/pika_talk.py)
+            __import__("src.world.pika_talk", fromlist=["draw_face"]).draw_face(self, screen)
         for b in self.hud_buttons:
             b.draw(screen)
 
@@ -6568,8 +7169,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if walked:  # (a drawn map: the way out toward the next stop that you can walk to, over every floor and room: Mt. Moon's ladders; 11-17)
             start = (self.run.index, *self.run.player)
             wkey = (start, hop, (mission or {}).get("id"), tuple(sorted(k for k, v in story.inventory.items() if v)), len(story.story_flags), sum(1 for v in story.story_flags.values() if v))
-            if getattr(self, "_way_key", None) != wkey:
+            if getattr(self, "_way_key", None) != wkey and not self._big_kept("_way_big", wkey[1:], start):
+                self._route_tiles = frozenset()
                 self._way_key, self._way_hit = wkey, self._guide_way(start, hop, mission)
+                self._way_big = (wkey[1:], self._route_tiles, start)
             if self._way_hit:
                 self._guide_hit = self._way_hit
                 return self._guide_hit
@@ -6637,7 +7240,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         _cs = guide.current_step(self.game, mission) if mission else None
         if not (_pgoal and _pgoal[0] == _goal and _cs and _cs.get("area") == _goal and list(_pgoal[1][1:]) == list(_cs.get("at") or [])):
             _pgoal = None
-        if _goal and _goal != self.area_key and (guide.place_from(self.game, self.area_key) is not None or guide.place_from(self.game, hop) is not None):
+        if _pgoal is None and _cs and _cs.get("area") == _goal and _goal != self.area_key and not _cs.get("room"):   # (not been in yet:
+            _gt = guide.step_ways(self.game, _goal, _cs)   # the way-point's part from the table - Route 131's Wallace, 12-11)
+            if _gt:
+                _pgoal = (_goal, (_cs.get("floor", 0), *_cs["at"]), _gt)
+        if _goal and _goal != self.area_key and (_pgoal or guide.place_from(self.game, self.area_key) is not None or guide.place_from(self.game, hop) is not None):
             _trips = {}                        #  past Twist Mountain going back south: its upper floor from the north
             for t_, ts_ in outs.items():         #  part only drops into a pocket. Every way out you can get to, part by
                 for tl in ts_:                   #  part: the next stop is the one with the shortest trip on;
@@ -6647,7 +7254,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     elif t_ == _goal:                #  every floor's ways - Route 213's gate room, floor 6, is its
                         v = 0                        #  only way on to Pastoria: Sinnoh 11-29)
                     elif guide.place_groups(self.game, t_):
-                        v = guide.part_trip(self.game, self.area_key, (tl[1], tl[2]) if tl[0] == 0 else None, t_, _goal)
+                        v = guide.part_trip(self.game, self.area_key, (tl[1], tl[2]) if tl[0] == 0 else None, t_, _goal,
+                                            goal_tiles=_pgoal[2] if _pgoal else None)   # (through to the goal's own part, 12-11)
                     else:
                         p_ = guide.path_to(self.game, t_, _goal, came=self.area_key)
                         v = len(p_) - 1 if p_ else None
@@ -6721,6 +7329,21 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             hit = self._step_route(start, goals, label, loose=True)
         return hit
 
+    def _big_kept(self, name, key, start):
+        """On a big map, is the marker worked out before (self.<name>: (key, the way's tiles, where you stood)) still the
+        one? While nothing it goes by changed and you're on the way it found, or within 40 tiles of where you last were:
+        it's a spot far off, not a step, and a search crosses the whole map (12-12, Paldea: one for every step you took)."""
+        if max(self.run.floor.w, self.run.floor.h) <= self.BIG_MAP:
+            return False
+        was = getattr(self, name, None)
+        hit = getattr(self, "_step_hit" if name == "_step_big" else "_way_hit", None)
+        if not was or was[0] != key or was[2][0] != start[0] or (hit and hit[1] in ("Boulder", "Switch")):   # (things you move: looked at anew)
+            return False
+        if start in was[1]:
+            setattr(self, name, (key, was[1], start))
+            return True
+        return abs(was[2][1] - start[1]) + abs(was[2][2] - start[2]) <= 40
+
     def _guide_step(self, mission):
         """(tile, label) toward a Journal mission's next "steps" way-point in this place ({"floor", "at", "label",
         "done"}: Jordan, 11-14: Silph Co. guided floor by floor): on its floor, the spot itself; elsewhere, the stairs
@@ -6733,6 +7356,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         step = next((s for s in mission["steps"] if s.get("area", guide.mission_target(self.game, mission)) == self.area_key
                      and not (s.get("done") and guide._ok(story, s["done"])) and guide._ok(story, s.get("when"))), None)
         _cur = guide.current_step(self.game, mission)   # (an earlier way-point elsewhere not done yet: that one first - Team Galactic
+        if step is None and _cur is not None and _cur.get("area") == self.area_key:   # (the way-point read onto this map: a Mirage
+            step = _cur                                                            #  day's island in Route 130's place; 12-14)
         if step is not None and _cur is not None and _cur is not step and _cur.get("area", guide.mission_target(self.game, mission)) != self.area_key                 and not (_cur.get("done") and _cur.get("done") == step.get("done")):   # (one leg under one flag: any of its places - Hoenn's sail to Sky Pillar, 11-25)
             return None                                  #  HQ's Cyrus waits till the warehouse's Galactic Key; Sinnoh 11-25)
         _rooms = (self.run.recipe.get("art") or {}).get("room_floors")   # (a route with rooms: its ground is floor 0, the rooms the rest -
@@ -6744,10 +7369,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         goal = (fl, *step["at"])
         start = (self.run.index, *self.run.player)
         key = (start, goal, tuple(sorted(k for k, v in story.inventory.items() if v)), len(story.story_flags), sum(1 for v in story.story_flags.values() if v))
-        if getattr(self, "_step_key", None) != key:
+        if getattr(self, "_step_key", None) != key and not self._big_kept("_step_big", key[1:], start):
+            self._route_tiles = frozenset()
             self._step_key, self._step_hit = key, self._guide_route(start, goal, step.get("label") or "Here")
             if self._step_hit is None:   # (the step is in a part of this place you can't reach from here: out, and round to a
                 self._step_hit = self._guide_round(start, goal)   #  way in that reaches it - Team Galactic HQ's front door; 11-24)
+            self._step_big = (key[1:], self._route_tiles, start)
         return self._step_hit
 
     def _guide_round(self, start, goal):
@@ -6767,7 +7394,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             t = run.made(i).exits.get((x, y))
             if isinstance(t, str) and t in prog and t != self.area_key and (i, x, y) != start:
                 outs.setdefault(t, set()).add((i, x, y))
-        if guide.place_from(self.game, self.area_key) is not None:   # (a place in the parts table: part by part, out and
+        _whole = str(self.game.story_manager.area_region(self.area_key)).upper() in guide.MAP_LINKS   # (Paldea's table: whole parts, no "from")
+        if guide.place_from(self.game, self.area_key) is not None or (_whole and guide.place_groups(self.game, self.area_key)):   # (a place in the parts table: part by part, out and
             gt = frozenset((i, x, y) for i, x, y in there        #  back in where the way-point's part can be walked to - Hisui's
                            if isinstance(run.made(i).exits.get((x, y)), str))   # Diamond Settlement: out to Cloudpool Ridge led back
             self.game.story_manager._guide_part_goal = (self.area_key, tuple(goal), gt)   # into the part you'd left, round and
@@ -6810,6 +7438,55 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         free = (0, 1, 15)
         return ha not in free and hb not in free and ha != hb
 
+    def _open_ground(self, i, fl, surf, shut, warps=()):
+        """A big floor's open ground (12-12, Paldea's whole-area maps: 100,000s of tiles a search): a byte a tile, 1 where the
+        tile and the four beside it are plain - walkable (water too, with Surf), nothing drawn on them that stops or carries
+        you, no way out, no bar, no drop to the next level. Off such a tile every step is just a step. None: this floor has
+        no such table (small, or a Gen 3 floor with levels). Kept while those stand."""
+        if max(fl.w, fl.h) < 100:
+            return None
+        live = self._dl_live() if i == self.run.index else None
+        key = (surf, frozenset(shut), frozenset(warps), len(fl.decor), len(fl.exits), live is not None)
+        kept = self.__dict__.setdefault("_open_kept", {}).get(i)
+        if kept and kept[0] is fl and kept[1] == key:
+            return kept[2]
+        art = self.run.recipe.get("art") or {}
+        plans = art.get("floors") or [art]
+        plan = plans[i] if i < len(plans) and isinstance(plans[i], dict) else {}
+        table = None
+        if not plan.get("heights"):
+            from src.states.overworld.dungeon_live import LEVEL_STEP
+            W, H = fl.w, fl.h
+            odd = set(shut) | set(warps) | set(fl.decor) | set(fl.exits) | set(getattr(fl, "current", None) or ()) | set(getattr(fl, "ice", None) or ())
+            no = (core.WALL, core.WATER) if surf else (core.WALL, core.WATER, core.SURF)
+            plain = bytearray(W * H)
+            grid = None
+            if live:   # (the ground's height a tile, as _dl_height keeps it)
+                self._dl_height(*self.run.player)
+                grid = self._dl_ground.get((id(live[0]), self.area_key, self.run.index))
+            for y in range(H):
+                for x in range(W):
+                    if fl.tile(x, y) not in no and (x, y) not in odd:
+                        plain[y * W + x] = 1
+            if live:   # (where the ground may drop between two tiles _level_edge is asked, as before)
+                hs = {}
+                for y in range(H):
+                    for j in range(y * W, y * W + W):
+                        if plain[j]:
+                            v = grid.get((j - y * W, y)) if grid else None
+                            hs[j] = self._dl_height(j - y * W, y) if v is None else v
+                for j, v in hs.items():
+                    for o in (j + 1, j + W):
+                        if o in hs and abs(v - hs[o]) > LEVEL_STEP:
+                            plain[j] = plain[o] = 0
+            table = bytearray(W * H)
+            for y in range(1, H - 1):
+                for j in range(y * W + 1, y * W + W - 1):
+                    if plain[j] and plain[j - 1] and plain[j + 1] and plain[j - W] and plain[j + W]:
+                        table[j] = 1
+        self._open_kept[i] = (fl, key, table)
+        return table
+
     def _step_route(self, start, goal, label, reach=False, loose=False):
         """The first tile to head for on the shortest way from start to beside goal ((floor, x, y) each; goal can be a
         set of them: the nearest is taken), by ways you can walk now: over ledges their one way, across water with
@@ -6834,7 +7511,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                                   ("crack", _hms.field(story, "HM_ROCK_SMASH") and not art.get("smash_wild")),
                                   ("climb", story.inventory.get("HM_ROCK_CLIMB", 0) > 0 or story.inventory.get("CLIMB_KIT", 0) > 0
                                    or _hms.usable(story, "HM_ROCK_CLIMB")),   # (a ride that climbs - Hisui's Sneasler, a story flag: the walk lets you, so the marker's reach does too; 12-03)
-                                  ("slope", story.inventory.get("BICYCLE", 0) > 0), ("stones", story.inventory.get("BICYCLE", 0) > 0)) if on}
+                                  ("slope", __import__("src.world.bikes", fromlist=["has"]).can(story, "slope")), ("stones", __import__("src.world.bikes", fromlist=["has"]).can(story, "stones"))) if on}
         # (what a floor drawn before you had the HM still shows, cleared the next time you stand on it: Icefall Cave's
         #  entrance falls, seen first without Waterfall; 11-17)
         press = [(plan_of(i).get("switch") or {}).get("flag") for i in range(len(floors))]   # (each floor's statue switch flag)
@@ -6870,6 +7547,14 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             soft.append(wait)
             swing.append(turn)
         gates = {}
+        stood = []   # (each floor's movers by their tiles, the first on a tile as Floor.mover_at finds it: asked for every tile
+        for fl in floors:   # searched, a walk down the whole list each time - Casseroya's 186 took 15 s a search; 12-12)
+            at_ = {}
+            for m in fl.movers:
+                for dx_ in range(getattr(m, "size", 1)):
+                    for dy_ in range(getattr(m, "size", 1)):
+                        at_.setdefault((m.x + dx_, m.y + dy_), m)
+            stood.append(at_)
 
         def swung(i, tog):
             """(tiles shut, tiles open) of floor i's swinging gates, with the switches in tog pressed once more."""
@@ -6889,7 +7574,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 return "bar"
             if not (fl.walkable(x, y) or (x, y) in opened[i] or (x, y) in free or str(fl.decor.get((x, y), "")).split(":")[0] in clears):
                 return "boulder" if str(fl.decor.get((x, y), "")).startswith("boulder:") else "wall"
-            m = fl.mover_at(x, y)
+            m = stood[i].get((x, y))
             if m is not None and m.kind not in ("trainer", "wild"):
                 return "mover"
             return "boss" if fl.exits.get((x, y)) == "BOSS" else None
@@ -6935,10 +7620,16 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         _puller = self.game.story_manager.inventory.get("WHIRLPULLER", 0) > 0   # (Orange 5.7: through flowing whirlpools, _whirl_pull)
         pulls = [({tuple(t) for t in (plan_of(i).get("whirl") or ())} if _puller else set()) for i in range(len(floors))]
 
+        from src.world import paldea_rides as _prd
+        _links = _prd.links(story, self.area_key, art.get("art") or []) if _prd.here(story) else {}
+
         def slide(i, x, y, tog, dx, dy):
             """Where a step from (x, y) ends: over a ledge, or on a spin tile or ice you're carried on (the Rocket
             Hideout's maze). None: no step that way."""
             fl, at, seen = floors[i], (x + dx, y + dy), set()
+            _lk = _links.get((x, y, dx, dy)) if i == 0 else None
+            if _lk and "climb" not in clears:   # (over a steep face on Paldea's ride: src/world/paldea_rides.py, 12-12)
+                return (i, *_lk[0], tog) if hard(i, *_lk[0], tog) is None else None
             if str(fl.decor.get(at, "")) == "ledge:%d,%d" % (dx, dy):  # (a ledge, from its high side: you land beyond it)
                 over = (at[0] + dx, at[1] + dy)
                 return (i, *over, tog) if fl.inside(*over) and hard(i, *over, tog) is None else None
@@ -6959,7 +7650,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 at, (dx, dy) = nxt, d
             return (i, *at, tog)
 
-        bike = story.inventory.get("BICYCLE", 0) > 0
+        bike = __import__("src.world.bikes", fromlist=["has"]).has(story)
         from src.dungeon import art as _art
 
         def ramp_lands(i, x, y, tog):
@@ -7048,12 +7739,26 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         warped = {}
         first = (*start, frozenset())
         prev, q, passed = {first: None}, deque([first]), set()
+        _open = [None if press[i] or secrets[i] or panels[i] or thin[i][1] or cracks[i][1] or pulls[i] or swing[i]
+                 or (_diver and (getattr(fl, "deep", None) or lay(i).get("surface") is not None))
+                 else self._open_ground(i, fl, surf, bars[i], warps[i]) for i, fl in enumerate(floors)]   # (a big floor's open ground: 12-12)
         while q:
             cur = q.popleft()
             if cur[:3] in goals:
                 goal = cur
                 break
             i, x, y, tog = cur
+            if _open[i] is not None and _open[i][y * floors[i].w + x]:
+                for dx, dy in core.DIRS:
+                    n = (i, x + dx, y + dy, tog)
+                    if n not in prev:
+                        if not loose:
+                            m = stood[i].get((x + dx, y + dy))
+                            if m is not None and m.kind not in ("trainer", "wild") and n[:3] not in goals:
+                                continue
+                        prev[n] = cur
+                        q.append(n)
+                continue
             through = cur != first and (x, y) in floors[i].exits and not (loose and floors[i].exits[(x, y)] == "BOSS")   # (stairs or a pad: on through it)
             nxt = onward(i, x, y, tog) if through else [slide(i, x, y, tog, dx, dy) for dx, dy in core.DIRS] + ramp_lands(i, x, y, tog)
             if not through and thin[i][1]:   # (onto a thin-ice tile beside you, once more: down to the floor below, the same spot)
@@ -7116,6 +7821,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             path.append(c)
             c = prev[c]
         path.reverse()
+        self._route_tiles = frozenset(n[:3] for n in path)   # (the last way found: _big_kept)
         if loose:   # (who or what stands across the way: the way to the first of them)
             for node in path[1:]:
                 kind = None if node[:3] in goals else hard(*node)
@@ -7303,9 +8009,16 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     def _mini_ground(self, f, s):
         """A big floor's seen open ground for the mini-map, as a picture: only tiles newly seen are painted on."""
+        if s < 1:   # (drawn at one pixel a tile, then scaled down)
+            full = self._mini_ground(f, 1)
+            d = self.__dict__.get("_mini_down")
+            if not d or d[0] is not full or d[1:3] != [s, len(f.seen)]:
+                d = self._mini_down = [full, s, len(f.seen), mini_shrunk(full, s)]
+            return d[3]
         c = self.__dict__.get("_mini_cache")
         if not c or c[0] is not f or c[1] != s:
             c = self._mini_cache = [f, s, pygame.Surface((f.w * s, f.h * s), pygame.SRCALPHA), set()]
+            c[2].fill((150, 190, 230, 0))   # (clear, in the ground's own colour: scaled down, its edges don't darken)
         if len(c[3]) != len(f.seen):
             new = f.seen - c[3]
             for (x, y) in new:
@@ -7329,7 +8042,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         f = self.run.floor
         s = self._mini_scale()
         top = self._mini_room()[0]
-        return pygame.Rect(16, top, f.w * s + 8, f.h * s + 8)
+        w, h = mini_size(f.w, f.h, s)
+        return pygame.Rect(16, top, w + 8, h + 8)
 
     def _draw_journal(self, screen):
         r = self._journal_rect()
@@ -7430,7 +8144,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         panel.fill((10, 14, 24, 170))
         screen.blit(panel, mm.topleft)
         s = self._mini_scale()
-        if max(f.w, f.h) > self.BIG_MAP:   # (12-07, Paldea's whole-area routes: 100,000s of seen tiles - painted once each, kept)
+        mark = lambda x, y, grow=0: pygame.Rect(mini_mark(x, y, s, grow)).move(mm.x + 4, mm.y + 4)
+        if s < 1 or max(f.w, f.h) > self.BIG_MAP:   # (12-07, Paldea's whole-area routes: 100,000s of seen tiles - painted once each, kept)
             screen.blit(self._mini_ground(f, s), (mm.x + 4, mm.y + 4))
         else:
             for (x, y) in f.seen:
@@ -7438,20 +8153,20 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     screen.fill((150, 190, 230), (mm.x + 4 + x * s, mm.y + 4 + y * s, s, s))
         for (x, y), target in f.exits.items():
             if (x, y) in f.seen:
-                screen.fill((250, 200, 60), (mm.x + 3 + x * s, mm.y + 3 + y * s, s + 2, s + 2))
+                screen.fill((250, 200, 60), mark(x, y, 1) if s >= 1 else mark(x, y))
         for (x, y) in list(f.items) + list(f.tm_spots):
             if (x, y) in f.seen:
-                screen.fill((90, 220, 120), (mm.x + 4 + x * s, mm.y + 4 + y * s, s, s))
+                screen.fill((90, 220, 120), mark(x, y))
         for m in f.movers:
             if self.run.visible(m.x, m.y) or (m.kind == "figure" and (m.x, m.y) in f.seen):
                 color = {"wild": (230, 80, 70), "figure": (250, 210, 60)}.get(m.kind, (170, 110, 230))
-                screen.fill(color, (mm.x + 4 + m.x * s, mm.y + 4 + m.y * s, s, s))
+                screen.fill(color, mark(m.x, m.y))
         hit = self._guide_spot() if self.mode == "MAP" else None
         if hit and (pygame.time.get_ticks() // 300) % 2:
             gx, gy = hit[0]
-            pygame.draw.rect(screen, (255, 214, 64), (mm.x + 2 + gx * s, mm.y + 2 + gy * s, s + 4, s + 4))
+            pygame.draw.rect(screen, (255, 214, 64), mark(gx, gy, 2))
         px, py = self.run.player
-        pygame.draw.circle(screen, (255, 255, 255), (mm.x + 4 + px * s + s // 2, mm.y + 4 + py * s + s // 2), 3)
+        pygame.draw.circle(screen, (255, 255, 255), (int(mm.x + 4 + px * s + s // 2), int(mm.y + 4 + py * s + s // 2)), 3)
         # the buttons
         if self.mode == "MAP" and not self.dialogue_box.visible:
             mouse = pygame.mouse.get_pos()

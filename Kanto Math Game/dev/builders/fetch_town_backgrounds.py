@@ -4,7 +4,7 @@ in several generations (Hoenn: Emerald/Ruby-Sapphire, Sinnoh: Platinum/Diamond-P
 Black-White, Sevii: FireRed/LeafGreen, Johto: HeartGold/SoulSilver); Kalos, Alola, Galar and
 Paldea only exist in 3D; the Orange and Decolore Islands only in the anime.
 
-Saved as assets/backgrounds/<folder>/<area key>.png (the name CityState looks for), scaled up
+Saved as assets/graphics/backgrounds/<folder>/<area key>.png (the name CityState looks for), scaled up
 with whole-pixel scaling so pixel art stays sharp. Already-present backgrounds are left alone.
 Run from the game folder:  python dev/builders/fetch_town_backgrounds.py
 """
@@ -107,9 +107,9 @@ def main(missing_json):
     pygame.display.set_mode((1, 1))
     missing = json.load(open(missing_json, encoding="utf-8"))  # [region, area key, ...] (see dev/checks)
     names = {}
-    for f in os.listdir("assets"):
+    for f in os.listdir("assets/data"):
         if f.endswith("_area_data.json"):
-            for k, a in json.load(open(os.path.join("assets", f), encoding="utf-8")).get("STORY_PROGRESSION", {}).items():
+            for k, a in json.load(open(os.path.join("assets", "data", f), encoding="utf-8")).get("STORY_PROGRESSION", {}).items():
                 names[k] = a.get("route_name")
     got, failed = [], []
     for region, key, *_ in missing:
@@ -129,7 +129,7 @@ def main(missing_json):
             failed.append((key, img))
             continue
         folder = FOLDER.get(region, region.lower())
-        size = save(data, f"assets/backgrounds/{folder}/{key.lower()}.png")
+        size = save(data, f"assets/graphics/backgrounds/{folder}/{key.lower()}.png")
         got.append((key, img, size))
         print("ok", key, "<-", img, size, flush=True)
         time.sleep(1.0)

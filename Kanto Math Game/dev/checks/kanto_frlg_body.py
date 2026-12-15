@@ -345,7 +345,7 @@ check(t.room == "center", "...its Center is the shared room")
 t._go(None, "OUT:22,19")
 enter(t, (31, 21))
 # (11-14: FireRed's Picnicker Diana and Swimmer Luis stand in it too, talk to battle)
-check(t.room == "gym" and t.people.get((8, 6), {}).get("action") == "GYM" and len([o for o in t.people.values() if o.get("_partner_of") is None]) == 5   # (11-24: not counting Misty's partner Pokemon, src/world/partners.py)
+check(t.room == "gym" and t.people.get((8, 6), {}).get("action") == "GYM" and len([o for o in t.people.values() if o.get("_partner_of") is None and o.get("text") != "Rocket Grunt"]) == 5   # (11-24: not counting Misty's partner Pokemon, src/world/partners.py; nor the Machine Part Rocket, there during that HGSS errand - G6)
       and {o.get("text") for o in t.people.values()} >= {"Gym Guide", "Search the Gym's Pool", "Picnicker Diana", "Swimmer Luis"},
       f"...its Gym: FireRed's room, Misty, the guide, her two trainers and the poolside spot ({t.room})")
 t.draw(); t._go(None, "OUT:31,21")
@@ -355,7 +355,7 @@ check(t.player[1] <= 5 and 21 <= t.player[0] <= 28 and (tuple(t.player) not in t
 t.draw()
 
 import json as _json
-_tmaps = _json.load(open(os.path.join("assets", "town_maps.json"), encoding="utf-8"))
+_tmaps = _json.load(open(os.path.join("assets", "data", "town_maps.json"), encoding="utf-8"))
 # ---- Route 24 (Nugget Bridge), Route 25, Bill's Sea Cottage, Route 5
 # (11-14: rebuilt from FireRed by the Hoenn method: Cerulean's river and the sea east of the bridge cross to Route 24 too,
 # so the bridge is found by its tile; the rival, who now walks up at the bridge's foot, already beaten for these steps)
@@ -535,7 +535,7 @@ g.walk_town_room = None
 
 # ---- every room, Pallet to Saffron: through its door you stand inside by the mat, someone in it has something to do, the mat leads back out
 import json as _json
-_tm = _json.load(open(os.path.join("assets", "town_maps.json"), encoding="utf-8"))
+_tm = _json.load(open(os.path.join("assets", "data", "town_maps.json"), encoding="utf-8"))
 _came = {"PALLET_TOWN": "KANTO_ROUTE_1", "VIRIDIAN_CITY": "KANTO_ROUTE_1", "PEWTER_CITY": "KANTO_ROUTE_2", "CERULEAN_CITY": "KANTO_ROUTE_4",
          "VERMILLION_CITY": "KANTO_ROUTE_6", "LAVENDER_TOWN": "KANTO_ROUTE_8", "CELADON_CITY": "KANTO_ROUTE_7", "SAFFRON_CITY": "KANTO_ROUTE_5"}
 _bad, _n = [], 0
@@ -1029,7 +1029,7 @@ for _town, _came, _doors in (
     t = town(_town, _came)
     for _d, _room, _size, _n in _doors:
         enter(t, _d)
-        _said = [o.get("event", {}).get("lines") for o in t.people.values() if isinstance(o, dict)]
+        _said = [o.get("event", {}).get("lines") or o.get("event", {}).get("world") for o in t.people.values() if isinstance(o, dict)]   # (or a world module that speaks: Cerulean's Berry Powder man, G10)
         check(t.room == _room and (t.w, t.h) == _size and len(t.people) in (_n if isinstance(_n, tuple) else (_n,)) and all(_said) and set(t.exits.values()) <= {"OUT:%d,%d" % q for q, r, _s, _c in _doors if r == _room},
               f"{_town} door {_d}: FireRed's room {_size[0]} x {_size[1]} ({t.room}), {len(t.people)} people with something to say, in by the mat {tuple(t.player)}")
         _near = [q for q in t.people if any(t._open((q[0] + a, q[1] + b)) or t._open((q[0] + 2 * a, q[1] + 2 * b)) for a, b in ((0, 1), (0, -1), (1, 0), (-1, 0)))]

@@ -19,7 +19,7 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 story.starting_region = "ALOLA"
-TM = json.load(open("assets/town_maps.json", encoding="utf-8"))
+TM = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 from src.pokemon import zpower, moves as movelib, evolution
 from src.world import alola_ribbons as AR, frontier as FR, battle_tree as BT, game_clock
 
@@ -114,13 +114,13 @@ check(not b._z_moves_for(mon), "Decidueye's crystal only works on Spirit Shackle
 
 print("2) Lycanroc's Midnight and Dusk forms")
 fm = g.loader.area_data.get("FORM_MAP", {})
-sd = json.load(open("assets/species_data.json", encoding="utf-8"))
+sd = json.load(open("assets/data/species_data.json", encoding="utf-8"))
 check(fm.get("7044", {}).get("form") == "midnight" and sd.get("7044", {}).get("form_of") == 745 and sd["7044"]["hidden"] == "NOGUARD",
       "Midnight Lycanroc: form 7044 (FORM_MAP, species_data's abilities)")
 _raw = g.loader.fetch_specific(745, form="midnight")
 check(_raw.get("form") == "midnight" and _raw.get("img") and (_raw.get("stats") or {}).get("HP") == 85,
       f"fetched by form: its sprite and its own stats ({(_raw.get('stats') or {}).get('HP')})")
-check(os.path.isfile("assets/sprites/pokemon/altform/745_midnight.png") and os.path.isfile("assets/dungeon/followers/745_midnight.png"),
+check(os.path.isfile("assets/graphics/sprites/pokemon/altform/745_midnight.png") and os.path.isfile("assets/graphics/dungeon/followers/745_midnight.png"),
       "its battle sprite and its walking sheet")
 _real_now = game_clock.now
 
@@ -282,6 +282,7 @@ _dl = [(k, r) for k, m in TM.items() for r in [m] + list((m.get("rooms") or {}).
        if isinstance(r, dict) and any(c.get("text") == "Deliveryman" for c in opts(r.get("people") or []))]
 _heal = [r for m in TM.values() for r in [m] + list((m.get("rooms") or {}).values())
          if isinstance(r, dict) and any(c.get("action") == "HEAL" and c.get("_look") == "sheet:al_nurse.png" for c in opts(r.get("people") or []))]
+_dl = [(k, r) for k, r in _dl if any(r is h for h in _heal)]   # Alola's own Centers (Galar's World Cap deliverymen too, 12-10)
 check(len(_dl) >= 10 and len(_dl) == len(_heal), f"the Mystery Gift deliveryman in every Alola Pokemon Center ({len(_dl)} of {len(_heal)})")
 _gifts = [c["event"] for c in opts(_dl[0][1]["people"]) if (c.get("event") or {}).get("gift_pokemon")]
 check(len(_gifts) == 2 and all(e["gift_pokemon"] == 7006 and e["gift_level"] == 10 and e["gift_held"] == "FOCUS_BAND" for e in _gifts)

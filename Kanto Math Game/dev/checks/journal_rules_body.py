@@ -19,10 +19,11 @@ book = quest_book.table(g)
 ft = feats.table(g)
 prog = g.loader.area_data["STORY_PROGRESSION"]
 missions = {m["id"]: m for m in g.loader.area_data["JOURNAL_MISSIONS"]}
-tms = json.load(open("assets/tms.json", encoding="utf-8"))
-_tmaps = json.load(open("assets/town_maps.json", encoding="utf-8"))
+tms = json.load(open("assets/data/tms.json", encoding="utf-8"))
+_tmaps = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+_bymove = {d.get("move"): k for k, d in tms.items()}   # (a shelf's "TM:MOVE" -> its TM key, Hoenn G2 12-13)
 regions = [r for r in book if not r.startswith("_")]
-moves = json.load(open("assets/moves.json", encoding="utf-8"))
+moves = json.load(open("assets/data/moves.json", encoding="utf-8"))
 
 
 def power(tm):
@@ -34,7 +35,6 @@ def power(tm):
 # MAIN missions left out of a book on purpose (with why); anything else missing fails.
 LEFT_OUT = {
     "ORANGE": {"orange_m2", "orange_m3"},   # (the old all-badges / League missions: exact missions cover them, 11-23)
-    "JOHTO": {"kanto_johto_travel"},   # (a Kanto Champion's way in, before Johto's own story starts at New Bark)
 }
 # Open items already on the Journal plan (ROADMAP_JOURNAL): listed so the check stays green until they're done; a NEW
 # one fails. Remove an entry when it is fixed.
@@ -122,7 +122,8 @@ for r in regions:
     given = [x for t in given for x in (t if isinstance(t, list) else [t])]
     check(all(k in tms for k in given) and len(given) == len(set(given)), f"{r}: Feat TMs are real and none is given twice")
     _rk = [k for k, a in prog.items() if isinstance(a, dict) and str(a.get("region", "KANTO")).upper() == r]   # (11-29: every
-    _on = set(re.findall(r"TM\d{3}", json.dumps([prog[k] for k in _rk]) + json.dumps([_tmaps[k] for k in _rk if k in _tmaps])))   # region,
+    _txt = json.dumps([prog[k] for k in _rk]) + json.dumps([_tmaps[k] for k in _rk if k in _tmaps])   # region,
+    _on = set(re.findall(r"TM\d{3}", _txt)) | {_bymove[m] for m in re.findall(r"\"TM:([A-Z0-9-]+)\"", _txt) if m in _bymove}   # ("TM:MOVE" shelves, Hoenn G2)
     check(not (set(given) & _on), f"{r}: no Feat TM is also on its own maps / people ({sorted(set(given) & _on)})")   # Kalos's first)
     weaker = []   # (J8, Jordan 11-24: each tier pays a move at least as strong as the tier before; multi-hit moves x3)
     for f in fl:
@@ -141,7 +142,7 @@ for r in regions:
 #  something in the game sets (data or code), a badge, an Unown goal, or a "_not" condition that stops it showing)
 print("Every SIDE mission can be found and finished")
 import glob as _glob
-_blob = json.dumps(g.loader.area_data) + open("assets/town_maps.json", encoding="utf-8").read() + "".join(
+_blob = json.dumps(g.loader.area_data) + open("assets/data/town_maps.json", encoding="utf-8").read() + "".join(
     open(_f, encoding="utf-8", errors="ignore").read() for _f in _glob.glob("src/**/*.py", recursive=True))
 KNOWN_SIDE_END = set()   # (none open: Johto dfe44cd9, Hoenn dae15759)  # (card clean-hoenn-journal-side-finish)
 _bad_t, _bad_f = [], []

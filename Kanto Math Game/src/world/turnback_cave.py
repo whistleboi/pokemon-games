@@ -94,7 +94,7 @@ def event(state_, ev, lines, show):
     story = state_.game.story_manager
     st = story.story_flags.get("turnback") or {}
     if ev.get("item") and st.get("end") and not st.get("took"):
-        it = item_for(int(st["end"]))
+        it = item_for(int(st["end"]) - 2)   # (the rooms between: not the first room or Giratina's; all three pillars in a row = 3, the Reaper Cloth, 12-10)
         story.inventory[it] = story.inventory.get(it, 0) + 1
         st["took"] = True
         show([f"You found a {it.replace('_', ' ').title()}!"])

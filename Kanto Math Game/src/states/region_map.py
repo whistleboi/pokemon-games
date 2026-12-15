@@ -1,8 +1,8 @@
 # [REF-0080: Region map and Fly]
 """The Town Map and Fly on the region's map (Jordan): each region's own town map from Pokemon
-Journeys (assets/region_maps/, dev/builders/build_region_maps.py), with its towns on their squares;
-a region without one (Paldea) is its part of the world map (assets/world_map 2.png), towns where
-assets/map_points.json puts them (dev/builders/build_map_points.py).
+Journeys (assets/graphics/region_maps/, dev/builders/build_region_maps.py), with its towns on their squares;
+a region without one (Paldea) is its part of the world map (assets/graphics/region_maps/world_map.png), towns where
+assets/data/map_points.json puts them (dev/builders/build_map_points.py).
 
 - TOWN MAP: where you are (a blinking marker), the towns you've visited, and the town your
   active Journal mission points to (a gold marker, see src/world/guide.py).
@@ -21,10 +21,10 @@ _IMAGES = {}  # the region maps, loaded once
 
 
 def map_data(game):
-    """assets/map_points.json, loaded once."""
+    """assets/data/map_points.json, loaded once."""
     if "d" not in _DATA:
         try:
-            with open(os.path.join(game.assets.assets_dir, "map_points.json"), encoding="utf-8") as f:
+            with open(os.path.join(game.assets.assets_dir, "data", "map_points.json"), encoding="utf-8") as f:
                 _DATA["d"] = json.load(f)
         except OSError:
             _DATA["d"] = {"views": {}, "points": {}, "sub_views": {}}
@@ -69,7 +69,7 @@ class RegionMapState(GameState):
         self.hover = None
         self.frame = 0
         try:
-            self.world = pygame.image.load(os.path.join(game.assets.assets_dir, data.get("map", "world_map 2.png"))).convert()
+            self.world = pygame.image.load(os.path.join(game.assets.assets_dir, data.get("map", "graphics/region_maps/world_map.png"))).convert()
         except (pygame.error, FileNotFoundError):
             self.world = None
         from src.world import guide
@@ -228,6 +228,30 @@ class RegionMapState(GameState):
         theme.card(screen, rect, selected=color != WHITE, accent=color, radius=10)
         theme.shadow_text(screen, text, font, rect.centerx, rect.centery, align="center")
 
+    def _draw_roamers(self, screen):
+        """Where the roaming legends are now (HGSS's Pokegear map: Raikou, Entei; src/world/roamers.py)."""
+        if not self.view or not self._region_map():
+            return
+        from src.world import roamers
+        size = max(56, int(self.scale * 30))
+        for pid, (x, y) in roamers.markers(self.game.story_manager, self.view):
+            key = f"_roam_{pid}_{size}"
+            if key not in _IMAGES:
+                try:
+                    img = pygame.image.load(os.path.join(self.game.assets.assets_dir, "graphics", "sprites", "icons", f"{pid}.png")).convert_alpha()
+                    if img.get_width() >= 2 * img.get_height():   # (a two-frame icon sheet: the first frame)
+                        img = img.subsurface((0, 0, img.get_width() // 2, img.get_height())).copy()
+                    _IMAGES[key] = pygame.transform.scale(img, (size, size * img.get_height() // max(1, img.get_width())))
+                except (pygame.error, FileNotFoundError):
+                    _IMAGES[key] = None
+            sx = self.map_rect.x + (x - self.origin[0]) * self.scale
+            sy = self.map_rect.y + (y - self.origin[1]) * self.scale
+            pygame.draw.circle(screen, GOLD, (int(sx), int(sy)), size // 4 + 2, 3)
+            if _IMAGES[key] is not None:
+                screen.blit(_IMAGES[key], _IMAGES[key].get_rect(center=(int(sx), int(sy))))
+            else:
+                pygame.draw.circle(screen, GOLD, (int(sx), int(sy)), size // 3)
+
     def draw(self):
         screen = self.game.screen
         fonts = self.game.assets.fonts
@@ -256,6 +280,7 @@ class RegionMapState(GameState):
                 pygame.draw.rect(screen, WHITE, rect, 3, border_radius=3)
             if key == self.selected:
                 pygame.draw.rect(screen, GREEN, rect.inflate(16, 16), 4, border_radius=6)
+        self._draw_roamers(screen)
         for key, (x, y) in self.towns():  # you are here (blinks)
             if key == here and (self.frame // 15) % 2 == 0:
                 pygame.draw.circle(screen, RED, (x, y), size // 2 + 4)

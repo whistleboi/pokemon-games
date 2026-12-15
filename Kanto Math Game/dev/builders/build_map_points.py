@@ -1,5 +1,5 @@
-"""Town positions on assets/world_map 2.png (Jordan's world map in the Town Map style) for the region
-maps and Fly (src/states/region_map.py), written to assets/map_points.json:
+"""Town positions on assets/graphics/region_maps/world_map.png (Jordan's world map in the Town Map style) for the region
+maps and Fly (src/states/region_map.py), written to assets/data/map_points.json:
 
   views:  map name -> [x0, y0, x1, y1], the part of the world map each region's map shows
   points: area key -> [x, y], where the town sits (world-map pixels)
@@ -14,7 +14,7 @@ import os
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 import pygame  # noqa: E402
 
-MAP = "assets/world_map 2.png"
+MAP = "assets/graphics/region_maps/world_map.png"
 
 
 def find_markers(img):
@@ -117,8 +117,9 @@ MARKER = {
     "WYNDON": 8, "HAMMERLOCKE": 54, "MOTOSTOKE": 83, "STOW_ON_SIDE": 44, "BALLONLEA": 27, "CIRCHESTER": 23,
     "SPIKEMUTH": 35, "HULBURY": 72, "WEDGEHURST": 91, "POSTWICK": 119,
     # Paldea (Scarlet / Violet)
-    "MESAGOZA": 172, "CABO_POCO": 188, "CORTONDO": 187, "ARTAZON": 175, "LEVINCIA": 158, "CASCARRAFA": 160,
-    "PORTO_MARINADA": 157, "MEDALI": 151, "MONTENEVERA": 141, "GLASEADO": 147, "ALFORNADA": 176,
+    # (12-10: the walked maps' keys - the menu-era town keys are gone; Cortondo stands in Area Two)
+    "PALDEA_MESAGOZA": 172, "CABO_POCO": 188, "PALDEA_AREA_TWO": 187, "PALDEA_ARTAZON": 175, "PALDEA_LEVINCIA": 158, "PALDEA_CASCARRAFA": 160,
+    "PALDEA_PORTO_MARINADA": 157, "PALDEA_MEDALI": 151, "PALDEA_MONTENEVERA": 141, "PALDEA_GLASEADO": 147, "PALDEA_ALFORNADA": 176,
     # Orange Islands (the anime)
     "VALENCIA_ISLAND": 269, "NAVEL_ISLAND": 282, "PUMMELO_ISLAND": 292, "SHAMOUTI_ISLAND": 284,
 }
@@ -132,7 +133,7 @@ SPOT = {
     "STRIATON_CITY": [503, 798], "MISTRALTON_CITY": [350, 743], "ICIRRUS_CITY": [380, 718],
     "SNOWBELLE_CITY": [435, 430], "ALOLA_POKEMON_LEAGUE": [771, 1220],
     "TURFFIELD": [135, 450], "MEETUP_SPOT": [175, 415],
-    "TERARIUM_CENTRAL_PLAZA": [276, 822], "BLUEBERRY_ACADEMY": [282, 818],
+    "TERARIUM_CENTRAL_PLAZA": [276, 822],
     "KITAKAMI_HALL": [275, 681], "MOSSUI_TOWN": [281, 685],
     "MIKAN_ISLAND": [925, 1104], "PINKAN_ISLAND": [878, 1099], "TROVITA_ISLAND": [848, 1168],
     "KUMQUAT_ISLAND": [866, 1218], "SUNBURST_ISLAND": [993, 1104],
@@ -140,7 +141,7 @@ SPOT = {
 # Next to another town's marker (same place, a step away).
 NEAR = {"SILPH_CITY": "SAFFRON_CITY", "OLIVINE_LIGHTHOUSE": "OLIVINE_CITY",
         "ECRUTEAK_DANCE_THEATER": "ECRUTEAK_CITY",
-        "SINJOH_CABIN": "CELESTIC_TOWN", "NARANJA_ACADEMY": "MESAGOZA", "BIG_WAVE_BEACH": "HANO_GRAND_RESORT"}
+        "SINJOH_CABIN": "CELESTIC_TOWN", "PALDEA_ACADEMY": "PALDEA_MESAGOZA", "BIG_WAVE_BEACH": "HANO_GRAND_RESORT"}
 
 pygame.display.init()
 pygame.display.set_mode((1, 1))
@@ -150,6 +151,6 @@ points.update(SPOT)
 for k, other in NEAR.items():
     x, y = points[other]
     points[k] = [x + 6, y + 6]
-json.dump({"map": os.path.basename(MAP), "views": VIEWS, "sub_views": SUB_VIEWS, "points": points},
-          open("assets/map_points.json", "w", encoding="utf-8"), indent=1)
+json.dump({"map": os.path.relpath(MAP, "assets").replace("\\", "/"), "views": VIEWS, "sub_views": SUB_VIEWS, "points": points},
+          open("assets/data/map_points.json", "w", encoding="utf-8"), indent=1)
 print(len(markers), "markers;", len(points), "towns placed")

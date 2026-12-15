@@ -6,8 +6,8 @@ Bulbapedia ("Academy Ace Tournament"): once Geeta's Gym Inspections are done (al
 "paldea_insp_*"), Nemona starts the first tournament in front of the Academy: Arven, Jacq, Dendra, then Geeta, healed
 before each battle. After that you may enter again at the front desk: rounds 1-3 drawn from Arven, Penny, Jacq, Dendra,
 Saguaro, Salvatore, Tyme, Miriam and Raifort, the final from Nemona, Geeta, Hassel and Clavell. A loss ends the run (no
-whiting out). Prizes: the first win the Sporty Cap and the Paldea Champion Ribbon (we have neither: SKIPPED_TO_VERIFY,
-said only), each later win one item from Bulbapedia's list. Teams: Scarlet's own (assets/paldea_postgame.json;
+whiting out). Prizes: the first win the Sporty Cap (the Bag's, SPORTY_CAP) and, for each Pokemon that won it with you, the
+Paldea Champion Ribbon (src/pokemon/contest.py; on its Summary) - later winners' too; each later win one item from Bulbapedia's list. Teams: Scarlet's own (assets/data/paldea_postgame.json;
 dev/builders/paldea_postgame.py). Flags: pd_ace_run (the run now), pd_ace_won (the first tournament won), pd_ace_wins."""
 import json
 import os
@@ -21,7 +21,8 @@ PRIZES = [("FAST_BALL", 1), ("LEVEL_BALL", 1), ("LURE_BALL", 1), ("HEAVY_BALL", 
           ("MOON_BALL", 1), ("DREAM_BALL", 1), ("BEAST_BALL", 1), ("RARE_CANDY", 3), ("NUGGET", 1), ("BIG_NUGGET", 1),
           ("HP_UP", 3), ("PROTEIN", 3), ("IRON", 3), ("CALCIUM", 3), ("ZINC", 3), ("CARBOS", 3), ("PP_UP", 1),
           ("PP_MAX", 1), ("BOTTLE_CAP", 1), ("GOLD_BOTTLE_CAP", 1), ("ADAMANT_MINT", 1), ("MODEST_MINT", 1),
-          ("JOLLY_MINT", 1), ("TIMID_MINT", 1)]   # (Bulbapedia's list; the Tera Shards we don't have)
+          ("JOLLY_MINT", 1), ("TIMID_MINT", 1), ("TERA_SHARD", 5)]   # (Bulbapedia's list; 12-10: the Tera Shards too -
+#  "TERA_SHARD" draws one of the 18 types, zpower's <TYPE>_TERA_SHARD; how many Scarlet gives is our guess, SKIPPED)
 _DATA = None
 
 
@@ -29,7 +30,7 @@ def data(game=None):
     global _DATA
     if _DATA is None:
         base = getattr(getattr(game, "assets", None), "assets_dir", None) or os.path.join(os.path.dirname(__file__), "..", "..", "assets")
-        with open(os.path.join(base, "paldea_postgame.json"), encoding="utf-8") as f:
+        with open(os.path.join(base, "data", "paldea_postgame.json"), encoding="utf-8") as f:
             _DATA = json.load(f)
     return _DATA
 
@@ -144,16 +145,24 @@ def after_battle(game, info, won):
                                                 "Your Pokemon were healed."])
     f.pop("pd_ace_run", None)
     f["pd_ace_wins"] = int(f.get("pd_ace_wins", 0) or 0) + 1
+    from src.world import alola_ribbons
+    new = alola_ribbons.give(alola_ribbons.team(game.story_manager), "PALDEA_CHAMPION")
+    ribbon = ["Your Pokemon received the Paldea Champion Ribbon!"] if new else []
     if run.get("first") and not f.get(WON):
         f[WON] = True
+        game.story_manager.inventory["SPORTY_CAP"] = 1
         return _back(game, ["Announcer: And the winner of the Academy Ace Tournament is... %s!" % game.player_name,
                             "Geeta: Splendid. Paldea's Champion, through and through.",
                             "Nemona: You won the whole thing! The Academy's greatest! Here - a Sporty Cap and the Paldea"
                             " Champion Ribbon, for the winner!",
+                            "%s received the Sporty Cap!" % game.player_name] + ribbon + [
                             "Nemona: And the front desk will sign you up whenever you want a rematch. Every time - I'll be there!"])
     story = game.story_manager
     item, n = random.choice(PRIZES)
+    if item == "TERA_SHARD":
+        from src.pokemon import zpower
+        item = random.choice(sorted(zpower.CRYSTAL)) + "_TERA_SHARD"
     story.inventory[item] = story.inventory.get(item, 0) + n
     return _back(game, ["Announcer: And the winner of the Academy Ace Tournament is... %s!" % game.player_name,
                         "Receptionist: Congratulations! Here's your prize!",
-                        "%s received %s%s!" % (game.player_name, "" if n == 1 else "%d " % n, item.replace("_", " ").title())])
+                        "%s received %s%s!" % (game.player_name, "" if n == 1 else "%d " % n, item.replace("_", " ").title())] + ribbon)

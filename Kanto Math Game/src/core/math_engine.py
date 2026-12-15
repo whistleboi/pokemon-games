@@ -2,7 +2,7 @@
 """
 One place that makes every math question in the game.
 
-Difficulty levels live in assets/math_levels.json so new regions can add
+Difficulty levels live in assets/data/math_levels.json so new regions can add
 new kinds of math (fractions, decimals...) without touching game states.
 
 The player picks a level (or AUTO) per save file. AUTO follows the story:

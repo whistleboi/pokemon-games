@@ -4,7 +4,7 @@ Nothing here is loaded by the game. Rules for map work and which checks to run: 
 (outside the repo). Paths here are used by many tools and notes: **don't rename or move files**; add new ones beside them.
 
 ## builders/ — scripts that make the game's data and pictures
-- `build_town_maps.py`: draws and checks every walkable map, writes `assets/town_maps.json` (`--only=<region>`).
+- `build_town_maps.py`: draws and checks every walkable map, writes `assets/data/town_maps.json` (`--only=<region>`).
   Its previews go to `out/maps/` (rebuilt every run).
 - `town_maps/<region>.py`: the walkable maps themselves (written by each region's tool in `kanto_handoff`; edit
   those, never the JSON). `town_maps/made/` = maps exported from the Pokemath Map Maker. `MAPPING_GUIDE.md` = the
@@ -13,7 +13,7 @@ Nothing here is loaded by the game. Rules for map work and which checks to run: 
   (learnsets, TMs, EV yields, followers, music, region maps...). Some are one-offs whose output was hand-edited
   since: read one before re-running it.
 - Old (menu) region builders: `build_orange.py`, `orange_*.py`, `build_orre.py`, `orre_shadows.py`,
-  `build_decolore.py`, `build_sinjoh.py`, `build_dlc.py`, `kalos_*.py`, `make_kalos_*`, `make_unova_buildings.py`.
+  `build_decolore.py` (stale, refuses to run), `build_sinjoh.py`, `build_dlc.py`, `kalos_*.py`, `make_kalos_*`, `make_unova_buildings.py`.
 - `data/`, `sources/`, `art/`: inputs the builders read. `rxdata.py`, `gba_maps.py`, `textjson.py`, `sublib.py`: helpers.
 - Not in git: `out/` (generated; `out/pokeapi_csv` and `out/swsh_maps` are builder inputs, keep them),
   `bulbapedia_cache/` (saved character pages).
@@ -42,7 +42,7 @@ suites; `share_helpers.py` moves word-for-word copies into one (Checks C5). Plan
 `dex_audit_body.py` (every region's dex obtainable; join with `checks/harness_head.py`), `map_grid.py`,
 `map_compare.py`, `tile_classify.py`, `journeys_layout.py`, `journeys_render.py` (older map-making helpers),
 `export_map_audit.py` (writes `dev/map_audit/`, every map beside its source; not in git), `make_android_copy.py`,
-`make_all_champions_save.py`, `make_orre_test_save.py`, `generate_names.py`, `fix_png_crc.py`.
+`make_all_champions_save.py` (every region's title; `--check <save>` loads and checks one), `make_orre_test_save.py`, `generate_names.py`, `fix_png_crc.py`.
 
 ## reference/ — pictures kept for reference
 Region and world maps, a few source town pictures (`maps/`), Hisuian overworld sheets (`followers/`). See its README.

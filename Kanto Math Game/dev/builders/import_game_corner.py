@@ -1,7 +1,7 @@
 """Game Corner pictures (Jordan, 11-01): the Slot Machine and Voltorb Flip graphics from Pokemon Orre
 2.1.1 (Pokemon Essentials' set, the HeartGold/SoulSilver look; Orre's copy has the clean cabinet top
 and board without key hints), and its Tile Puzzle (the Ruins of Alph panels and wall, used by the
-Ruins and the Gym challenge). Copied as they are to assets/sprites/game_corner/{slots,voltorb,tiles}/.
+Ruins and the Gym challenge). Copied as they are to assets/graphics/sprites/game_corner/{slots,voltorb,tiles}/.
     python dev/builders/import_game_corner.py ["<Pokemon Orre folder>"]
 """
 import os
@@ -9,7 +9,7 @@ import shutil
 import sys
 
 ORRE_GAME = os.path.join(r"C:\Users\Dad\Games\Python Games\pokemon-games\sources\orre", "Pokemon_Orre_2.1.1", "Pokemon_Orre_2.1.1_reupload")
-OUT = os.path.join("assets", "sprites", "game_corner")
+OUT = os.path.join("assets", "graphics", "sprites", "game_corner")
 SETS = {
     "slots": ("Slot Machine", {"bg.png": "bg.png", "images.png": "images.png", "numbers.png": "numbers.png",
                                "button.png": "button.png", "lights.png": "lights.png", "insert.png": "insert.png",

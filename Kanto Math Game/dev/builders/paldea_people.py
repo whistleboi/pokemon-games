@@ -1,5 +1,5 @@
 """Paldea's people (ROADMAP_PALDEA pilot, 12-06): fan-made 2D walking sheets for the live 3D Paldea, as Galar. Writes
-assets/dungeon/characters/pd_<name>.png: Essentials 4 x 4 sheets of 64 px cells, an adult about 50 px tall (the engine
+assets/graphics/dungeon/characters/pd_<name>.png: Essentials 4 x 4 sheets of 64 px cells, an adult about 50 px tall (the engine
 sizes pd_ people by SET_ADULT ("pd_", 50)).
 
 Sources: the DeviantArt sheets Jordan saved in pokemon-games/sources/paldea (12-06), named by Jordan on cards (the
@@ -37,7 +37,7 @@ VERSIONS = ("violet", "scarlet")   # (a gif's frames, in order)
 
 def main():
     src = os.path.join(os.path.dirname(ap._sources()), "paldea")
-    out = os.path.join(GAME, "assets", "dungeon", "characters")
+    out = os.path.join(GAME, "assets", "graphics", "dungeon", "characters")
     files = {f.split("-")[0]: f for f in os.listdir(src) if f.lower().endswith((".png", ".gif"))}
     wrote = []
     for key, name in SHEETS.items():

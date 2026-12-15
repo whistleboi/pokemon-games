@@ -56,6 +56,8 @@ RIDE_FLAGS = {"ALOLA": {"HM_ROCK_SMASH": "al_ride_tauros", "HM_STRENGTH": "al_ri
               #  swims (Iscan), Sneasler climbs rock faces (Ingo), Braviary glides - our Fly between the camps (Sabi);
               #  Wyrdeer is the speed on land (dungeon.skating) and Ursaluna's digging comes with batch 2, where Calaba gives it)
               "HISUI": {"HM_SURF": "hi_ride_basculegion", "HM_ROCK_CLIMB": "hi_ride_sneasler", "HM_FLY": "hi_ride_braviary"},
+              # (Orange, 12-13 Jordan's card: 5.7's way - Lapras is your surf ride once it joins you on Tangelo; no HM)
+              "ORANGE": {"HM_SURF": "orange_got_lapras"},
               # (Galar, 12-06: Sword / Shield have no Surf - the Rotom Bike's water mode, fitted on Route 9 once you see off
               #  the Team Yell grunts holding up the bike doctor; it crosses Circhester Bay to Outer Spikemuth)
               "GALAR": {"HM_SURF": "gl_bike_water"},
@@ -83,8 +85,19 @@ def ride_words(story, item):
     return w
 
 
+# Places where a region's ride does an HM's job whatever its flag says (12-12: Kitakami's water, from the day you come - The
+# Teal Mask's ride swims there before its Titan, the ride itself given with the Treasure Hunt, pd_ceremony).
+RIDE_PLACES = {"PALDEA": {"HM_SURF": ("pd_ceremony", {
+    "KITAKAMI", "KITAKAMI_REVELERS_ROAD", "KITAKAMI_PARADISE_BARRENS", "KITAKAMI_TIMELESS_WOODS", "KITAKAMI_HALL", "MOSSUI_TOWN",
+    "APPLE_HILLS", "WISTFUL_FIELDS", "MOSSFELL_CONFLUENCE", "FELLHORN_GORGE", "INFERNAL_PASS", "ONI_MOUNTAIN", "ONI_MOUNTAIN_CAVE",
+    "ONIS_MAW", "CHILLING_WATERHEAD", "DREADED_DEN"})}}
+
+
 def _carried(story, item):
     region = str(story.get_current_region()).upper()
+    _flag, _areas = RIDE_PLACES.get(region, {}).get(item, (None, ()))
+    if _flag and getattr(story, "current_area_key", None) in _areas and (getattr(story, "story_flags", None) or {}).get(_flag):
+        return True
     ride = RIDE_ITEMS.get(region, {}).get(item)
     flag = RIDE_FLAGS.get(region, {}).get(item)
     flags = getattr(story, "story_flags", None) or {}
@@ -108,7 +121,10 @@ FIELD_STRICT = {"KANTO", "ORRE", "JOHTO", "HOENN", "SINNOH"}   # (Sinnoh 11-24, 
 # Field moves a region's game uses by the move alone, with no HM item (Orange Islands 5.7: Route L's swimmer teaches Waterfall
 # and a Pokemon that knows it climbs Butwal's falls; 11-18). {region: {our HM item: the move}}
 FIELD_BY_MOVE = {"ORANGE": {"HM_WATERFALL": "WATERFALL"},
-                 "UNOVA": {"HM_FLASH": "FLASH"}, "KALOS": {"HM_FLASH": "FLASH"}}   # (Gen 5-6: Flash is a TM; a Pokemon that knows it lights a dark cave)
+                 "UNOVA": {"HM_FLASH": "FLASH"}, "KALOS": {"HM_FLASH": "FLASH"},
+                 # (Orre has no HMs: the fan game's Kaizo House asks for the moves, taught at its door - G7b 12-14)
+                 "ORRE": {"HM_CUT": "CUT", "HM_STRENGTH": "STRENGTH", "HM_SURF": "SURF", "HM_WATERFALL": "WATERFALL",
+                          "HM_ROCK_SMASH": "ROCK_SMASH", "HM_DIVE": "DIVE"}}   # (Gen 5-6: Flash is a TM; a Pokemon that knows it lights a dark cave)
 
 
 def by_move(story, item):
@@ -122,6 +138,8 @@ def field(story, item):
     """Can it be used on the map here: usable() in a FIELD_STRICT region, else just carried."""
     if item == "HM_ROCK_SMASH" and story.inventory.get("PICKAXE", 0) > 0:   # (Orange 5.7's Pickaxe breaks the same rocks, 11-17)
         return True
+    if item == "HM_SURF" and story.story_flags.get("surf_lent_" + str(getattr(story, "current_area_key", "") or "")):
+        return True   # (someone there lends you a ride on the water: Orre's Safari Zone, its fisherman's Wailmer - Safari S2, 12-14)
     if item in FIELD_BY_MOVE.get(str(story.get_current_region()).upper(), {}) and any(
             p and FIELD_BY_MOVE[str(story.get_current_region()).upper()][item] in [str(m).upper().replace("-", "_") for m in (getattr(p, "moves", None) or [])]
             for p in (story.player_team or [])):
@@ -176,6 +194,10 @@ def item_name(key):
         return "Z-Ring"
     if key in ("N_SOLARIZER", "N_LUNARIZER"):   # (Colress's machines, USUM)
         return "N-" + key[2:].title()
+    if key in ("MYSTICTICKET", "WINNERS_TROPHY"):   # (Orange 5.7's spellings, 12-13)
+        return {"MYSTICTICKET": "MysticTicket", "WINNERS_TROPHY": "Winner's Trophy"}[key]
+    if key in ("PP_UP", "PP_MAX"):
+        return "PP " + key[3:].title()
     return key.replace("_", " ").title()
 
 

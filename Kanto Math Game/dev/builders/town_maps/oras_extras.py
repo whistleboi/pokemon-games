@@ -14,7 +14,7 @@ The options are hoenn_area_data.json's (door "gofish", "reminder"; "Chomper").
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TILES = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), "assets", "tiles")
+TILES = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), "assets", "graphics", "tiles")
 SHACK = (42, 4)          # (its top-left tile on Route 123: 4 x 4, the door on its bottom row, second from the left)
 HOUSE = (18, 11, 4, 4)   # (Emerald's small pink house in Mauville's picture, 0_2.png: x, y, w, h in tiles; door column 1)
 CHOMPER = ((38, 10), (45, 8))   # (from the old Gyaradosite spot to the shack's door)

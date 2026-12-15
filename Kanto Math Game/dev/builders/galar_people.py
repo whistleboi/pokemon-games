@@ -1,5 +1,5 @@
 """Galar's people (ROADMAP_GALAR pilot, 12-06): fan-made 2D walking sheets for the live 3D Galar, as Hisui. Writes
-assets/dungeon/characters/gl_<name>.png: Essentials 4 x 4 sheets of 64 px cells, an adult about 54 px tall (Hisui's
+assets/graphics/dungeon/characters/gl_<name>.png: Essentials 4 x 4 sheets of 64 px cells, an adult about 54 px tall (Hisui's
 size: the engine sizes gl_ people by SET_ADULT ("gl_", 54)).
 
 Sources (credited in CREDITS.md): Zender1752's DeviantArt Sword / Shield overworld sheets saved by Jordan in
@@ -213,7 +213,7 @@ def plain(src, out):
 
 def main():
     src = os.path.join(os.path.dirname(ap._sources()), "galar")
-    out = os.path.join(GAME, "assets", "dungeon", "characters")
+    out = os.path.join(GAME, "assets", "graphics", "dungeon", "characters")
     bad = []
     for name, f in ZENDER.items():
         try:

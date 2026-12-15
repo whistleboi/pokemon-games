@@ -16,6 +16,7 @@ import random
 import pygame
 
 from src.pokemon import zpower, dynamax, moves as movelib
+from src.pokemon import items as itemlib
 
 LEADERS = ("GYM_LEADER", "ELITE_FOUR", "CHAMPION")
 
@@ -145,18 +146,35 @@ class GimmickEffects:
     def tera_option(self):
         story = self.game.story_manager
         mon = self.player_pokemon
+        if self.__dict__.get("boss_rules"):   # (Terapagos's shields empty the Tera Orb: F8 12-12)
+            from src.world import paldea_bosses
+            if not paldea_bosses.tera_ready(self):
+                return False
         return bool(mon and not getattr(self, "starter_battle", False) and story.inventory.get(zpower.TERA_ORB)
                     and story.get_current_region() == "PALDEA"  # (Paldea only, for now: Jordan 11-03)
                     and not self._gimmicks()["tera_used"].get("player") and not getattr(mon, "_tera_types", None)
-                    and not getattr(mon, "_form_state", None))
+                    and (not getattr(mon, "_form_state", None) or int(getattr(mon, "id", 0) or 0) == itemlib.TERAPAGOS))   # (Terapagos: Terastal Form, then Stellar)
 
     def terastallize(self, mon):
         """Turn into its Tera Type for the rest of the battle. Returns the lines."""
         self._gimmicks()["tera_used"][self.side_of(mon)] = True
-        if int(getattr(mon, "id", 0) or 0) == 1024:   # (Terapagos: always Stellar, keeping its own types; 11-17)
+        if int(getattr(mon, "id", 0) or 0) == 1024 or str(getattr(mon, "tera_type", "") or "").upper() == "STELLAR":
+            # (Terapagos: always Stellar, keeping its own types; 11-17. And a story Pokemon set to Stellar - the Indigo Disk's
+            #  Underdepths: Glimmora, Noivern... 12-10 - the same: its types kept, Terapagos's boost on its moves)
+            stellar = []
+            if int(getattr(mon, "id", 0) or 0) == itemlib.TERAPAGOS:   # (its Stellar Form: stats, picture - F6 12-12)
+                from src.pokemon import forms
+                if forms.is_changed(mon):
+                    forms.revert_form(mon)
+                itemlib.terapagos_form(self.game.assets, mon, "stellar")
+                stellar = [f"{self._label(mon)} transformed into its Stellar Form!"]
+                if self.ab(mon) == "TERAFORMZERO" and not getattr(mon, "_hp_mult", None) and (self.weather or self.terrain()):
+                    self.weather, self.weather_turns = (self.weather, self.weather_turns) if self.weather_primal else (None, 0)   # (Teraform Zero: the weather and the terrain gone - the boss's doesn't work, as in Scarlet)
+                    self.field().pop("terrain", None)
+                    stellar.append(f"{self._label(mon)}'s Teraform Zero cleared the weather and the terrain!")
             mon._tera_types = list(mon.types or [])
             mon._stellar = True
-            return [f"{self._label(mon)} terastallized!", "It became the Stellar type!"]
+            return [f"{self._label(mon)} terastallized!", "It became the Stellar type!"] + stellar
         t = zpower.tera_type(mon)
         mon._tera_types = list(mon.types or [])
         mon.types = [t]
@@ -197,8 +215,11 @@ class GimmickEffects:
         of them."""
         types = attacker.types or []
         old = getattr(attacker, "_tera_types", None)
-        if old and getattr(attacker, "_stellar", False):   # (Stellar Terapagos: 2x on its own types, 1.2x on any other,
-            return 2.0 if move_type in old else 1.2       #  every time: its boost isn't used up as other Stellar ones are)
+        if old and getattr(attacker, "_stellar", False):   # (Stellar: 2x on its own types, 1.2x on any other - once a type,
+            used = attacker.__dict__.get("_stellar_used") or {}          #  for that type's first turn; Terapagos every time.
+            if int(getattr(attacker, "id", 0) or 0) == itemlib.TERAPAGOS or used.get(move_type, self.turn_count) == self.turn_count:
+                return 2.0 if move_type in old else 1.2                  #  F8 12-12)
+            return 1.5 if move_type in old else 1.0
         if old:
             if move_type in types and move_type in old:
                 return 2.0
@@ -540,6 +561,7 @@ def end_battle(mon):
         mon.types = old
         del mon._tera_types
     mon.__dict__.pop("_stellar", None)
+    mon.__dict__.pop("_stellar_used", None)
     end_dynamax(mon)
 
 

@@ -18,7 +18,7 @@ assets_dir = os.path.join(script_dir, 'assets')
 # Make sure the assets folder exists
 os.makedirs(assets_dir, exist_ok=True)
 
-with open(os.path.join(assets_dir, "pokemon_names.json"), "w") as f:
+with open(os.path.join(assets_dir, "data", "pokemon_names.json"), "w") as f:
     json.dump(names, f, indent=2)
 
 print("✅ Done! pokemon_names.json is ready in the assets folder.")

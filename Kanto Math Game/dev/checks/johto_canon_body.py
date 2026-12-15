@@ -16,8 +16,8 @@ def check(c, m):
 
 
 g.dungeon_routes = True; g.walk_towns = True; g.player_character = "red"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8")); _tm = _tm.get("maps", _tm)
-_ad = json.load(open("assets/johto_area_data.json", encoding="utf-8")); _area = _ad["STORY_PROGRESSION"]
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8")); _tm = _tm.get("maps", _tm)
+_ad = json.load(open("assets/data/johto_area_data.json", encoding="utf-8")); _area = _ad["STORY_PROGRESSION"]
 story.badges = {"JOHTO": ["ZEPHYR"]}
 story.story_flags.update({"received_starter_johto": True, "visited_NEW_BARK_TOWN": True})
 story.balls_left = max(getattr(story, "balls_left", 0), 5)
@@ -145,6 +145,8 @@ check(phone.register_after_win(g, "JOHTO_ROUTE_30", joey) == [], "Phone: no Poke
 story.inventory["POKEGEAR"] = 1
 lines = phone.register_after_win(g, "JOHTO_ROUTE_30", joey)
 check(lines and "JOHTO_ROUTE_30|Youngster Joey" in phone.contacts(story), f"...with the Pokegear, Joey asks for your number ({lines[:1]})")
+from src.world import johto_phone as _jp
+_jp._NOW = __import__("datetime").datetime(2026, 11, 23, 14, 0)   # (Joey's day: Monday afternoon, HGSS - 12-14)
 story.mark_trainer_defeated("JOHTO_ROUTE_30", joey_i)
 story.badges["JOHTO"] = ["ZEPHYR"]
 check(phone.ring(g, "VIOLET_CITY") == [] and phone.rematch_info(g, "JOHTO_ROUTE_30", joey_i, joey) is joey, "...with one Badge his next team isn't ready: no call, his old team")
@@ -154,10 +156,17 @@ re = phone.rematch_info(g, "JOHTO_ROUTE_30", joey_i, joey)
 check(call and "Joey" in " ".join(call) and re.get("team") == [20] and re.get("levels") == [34],
       f"...later his Raticate (lv 34, SoulSilver's rematch) is ready: he calls, and you meet that team ({re.get('team')}, {re.get('levels')})")
 check(phone.ring(g, "VIOLET_CITY") == [], "...one call a team")
+_jp._NOW = None
 # (11-19, the re-audit: every SoulSilver phone trainer; a gift on a team you skipped by waiting still comes - Vance's Carbos)
 _phones = {t["name"] for a in _area.values() for t in (a.get("trainer_pool") or []) if isinstance(t, dict) and t.get("phone")}
 check(len(_phones) >= 26 and {"Bird Keeper Vance", "Hiker Parry", "Picnicker Erin", "Fisherman Wilton", "Pokefan Beverly"} <= _phones,
       f"Phone: SoulSilver's phone trainers all have rematch teams ({len(_phones)})")
+_four = {t["name"]: t["phone"] for a in _area.values() for t in (a.get("trainer_pool") or []) if isinstance(t, dict) and t.get("phone")
+         and t["name"] in ("Youngster Ian", "Firebreather Walt", "Lass Krise", "Gentleman Alfred")}
+check(len(_four) == 4 and _four["Firebreather Walt"]["tiers"][2]["team"] == [240, 126, 467] and _four["Gentleman Alfred"]["tiers"][2]["levels"] == [58]
+      and _four["Lass Krise"]["tiers"][2]["team"] == [45, 105] and _four["Youngster Ian"]["tiers"][0].get("gift") == {"CHERI_BERRY": 1}
+      and all(_jp.SCHEDULE.get(k, (None,))[0] for k in _four),
+      f"...the last four too (12-14): Ian, Walt (Magmortar at last), Krise, Alfred - SoulSilver's teams and call days, Ian's Berries ({sorted(_four)})")
 vance_i, vance = next((i, t) for i, t in enumerate(_area["JOHTO_ROUTE_44"]["trainer_pool"]) if t["name"] == "Bird Keeper Vance")
 check(vance["phone"]["tiers"][1].get("gift") == {"CARBOS": 1}, "...Vance's second rematch has his Carbos")
 phone.register_after_win(g, "JOHTO_ROUTE_44", vance)
@@ -261,8 +270,13 @@ play2(lambda: story.story_flags.get("johto_lyra_after") and not g.current_state.
 check(any("show your mom" in x for x in said), f"Lyra waits outside: show your mom ({said[:1]})")
 story.current_area_key = "NEW_BARK_TOWN"
 t.visit_mom()
-play2(lambda: not g.current_state.npc_active, 400)
+play2(lambda: type(g.current_state).__name__ == "PickListState" or not g.current_state.npc_active, 400)
+_ask = g.current_state
+if type(_ask).__name__ == "PickListState":   # (HGSS: then she offers to save your money - src/world/mom_savings.py, 12-13)
+    _ask.pick("yes")
+    play2(lambda: not getattr(g.current_state, "npc_active", True) and not getattr(getattr(g.current_state, "dialogue_box", None), "visible", False), 400)
 check(story.inventory.get("POKEGEAR") == 1, "Mom gives you the Pokegear")
+check(type(_ask).__name__ == "PickListState" and story.story_flags.get("mom_saving"), "...and offers to save some of your prize money (yes)")
 # Route 29: Lyra's catching lesson
 _b = story.balls_left
 r29 = open_map("JOHTO_ROUTE_29", "NEW_BARK_TOWN")
@@ -438,7 +452,7 @@ check(_gate, "...the contest helper in the Route 35 gate signs you up for the Bu
 check("ss_ground/D22R0101" in __import__("json").dumps(_tm["BUG_CONTEST"]),
       "...the contest runs in the park itself (SoulSilver's picture of it)")
 _r37 = {p.get("text"): p for p in _ppl("JOHTO_ROUTE_37")}
-check(_r37.get("Sunny", {}).get("condition") == "weekday:sun" and (_r37["Sunny"].get("event") or {}).get("gift_item", {}).get("MAGNET"),
+check(_r37.get("Sunny", {}).get("condition") == "weekday:sun" and ((_r37["Sunny"].get("event") or {}).get("stages") or [_r37["Sunny"].get("event") or {}])[0].get("gift_item", {}).get("MAGNET"),
       "Route 37: Sunny, on Sundays, gives a Magnet")
 check(sum("APRICORN TREE" in t for t in _r37) == 3, "...and its three Apricorn trees (Red, Blue, Black)")
 _dw = [o for o in _area["ECRUTEAK_CITY"]["explore_options"] if o.get("door") == "dowsing" and (o.get("event") or {}).get("gift_item", {}).get("ITEMFINDER")]
@@ -526,7 +540,7 @@ check(_sh is not None and getattr(_sh, "held_item", None) == "BERRY_JUICE", "...
 story.player_team = _had_team
 check(any(sc.get("flag") == "johto_suicune_cianwood" for sc in _tm["CIANWOOD_CITY"].get("scenes", [])), "...Suicune by the north rocks, then gone across the sea")
 _r40 = {p.get("text"): p for p in _ppl("JOHTO_ROUTE_40")}
-check(_r40.get("Monica", {}).get("condition") == "weekday:mon" and (_r40["Monica"].get("event") or {}).get("gift_item", {}).get("SHARP_BEAK"),
+check(_r40.get("Monica", {}).get("condition") == "weekday:mon" and ((_r40["Monica"].get("event") or {}).get("stages") or [_r40["Monica"].get("event") or {}])[0].get("gift_item", {}).get("SHARP_BEAK"),
       "Route 40: Monica, on Mondays, gives a Sharp Beak")
 check("Swimmer Kirk" in _tm["JOHTO_ROUTE_41"].get("trainer_spots", []) and len(_tm["JOHTO_ROUTE_41"]["trainer_spots"]) == 11,
       "Route 41: SoulSilver's swimmers, and our own Swimmer Kirk still out on the water")
@@ -535,7 +549,7 @@ _lg = next((o for o in _area["WHIRL_ISLANDS"]["route_menu"] if o.get("text") == 
 check({"has_tidal_bell", "has_silver_wing"} <= set(_lg.get("condition") or []), "Whirl Islands: Lugia appears to the holder of the Silver Wing and the Tidal Bell (SoulSilver)")
 _ho = next((o for o in _area["BELL_TOWER"]["route_menu"] if o.get("text") == "CHALLENGE HO-OH"), {})
 check("has_rainbow_wing" in (_ho.get("condition") or []), "Bell Tower: Ho-Oh, for the holder of the Rainbow Wing")
-check(_area["BELL_TOWER"]["area_boss"]["level"] == 60 and _area["WHIRL_ISLANDS"]["area_boss"]["level"] == 60, "...both legends at level 60, as in Crystal")
+check(_area["BELL_TOWER"]["area_boss"]["level"] == 70 and _area["WHIRL_ISLANDS"]["area_boss"]["level"] == 45, "...at SoulSilver's levels: Lugia (its own legend) 45, Ho-Oh 70 (Jordan, 12-13)")
 _inv = story.inventory; _rw = _inv.pop("RAINBOW_WING", None)
 from src.states.overworld.route_actions import RouteActions as _RA
 class _SL: pass
@@ -592,7 +606,7 @@ if "Bug Catcher Don" in _figs and "Venonat" in _figs:
           f"...a contestant's Pokemon follows, then rests at their side - never in front ({_was} -> {_to}; Venonat at {_fo.pos}, Don at {_lp} facing {_lf})")
 # ---- N11: Lake of Rage, Route 43 (HGSS)
 _lr = {p.get("text"): p for p in _ppl("LAKE_OF_RAGE")}
-check(_lr.get("Wesley", {}).get("condition") == "weekday:wed" and (_lr["Wesley"].get("event") or {}).get("gift_item", {}).get("BLACK_BELT"),
+check(_lr.get("Wesley", {}).get("condition") == "weekday:wed" and ((_lr["Wesley"].get("event") or {}).get("stages") or [_lr["Wesley"].get("event") or {}])[0].get("gift_item", {}).get("BLACK_BELT"),
       "Lake of Rage: Wesley, on Wednesdays, gives a Black Belt")
 check({"hiddenpower", "magikarphouse"} <= set(_tm["LAKE_OF_RAGE"].get("rooms", {})), "...the hermit's house (Hidden Power) and the Fishing Guru's are open")
 _r43 = {p.get("text"): p for p in _ppl("JOHTO_ROUTE_43")}
@@ -677,7 +691,7 @@ _hmw = [o for o in _area["ICE_PATH"]["route_menu"] if (o.get("event") or {}).get
 check(_hmw and _hms.HM_BY_BADGE["JOHTO"].get("RISING") is None and _hms.USE_BADGE["JOHTO"].get("HM_WATERFALL") == "RISING",
       "Ice Path: HM Waterfall lies in an icy corner (usable with the Rising Badge, no longer given by it)")
 _bt = {p.get("text"): p for p in _ppl("BLACKTHORN_CITY")}
-check(_bt.get("Santos", {}).get("condition") == "weekday:sat" and (_bt["Santos"].get("event") or {}).get("gift_item", {}).get("SOFT_SAND"),
+check(_bt.get("Santos", {}).get("condition") == "weekday:sat" and ((_bt["Santos"].get("event") or {}).get("stages") or [_bt["Santos"].get("event") or {}])[0].get("gift_item", {}).get("SOFT_SAND"),
       "Blackthorn: Santos, on Saturdays, gives Soft Sand")
 _bo = _area["BLACKTHORN_CITY"]["explore_options"]
 check(any((o.get("event") or {}).get("trade", {}).get("give") == 85 for o in _bo) and {"dratinihouse", "dodriotrade", "movehouse"} <= set(_tm["BLACKTHORN_CITY"].get("rooms", {})),
@@ -839,7 +853,7 @@ if all(w in _aqP for w in _need):
     from src.pokemon import items as _itA
     check(all(_itA.HELD_BOOSTS.get(f"{p}_PLATE") for p in ("FLAME", "IRON", "DRACO")), "...each Plate boosts its type when held (Flame: Fire, Iron: Steel, Draco: Dragon)")
 story.story_flags.clear(); story.story_flags.update(_flA); story.badges.clear(); story.badges.update(_bA); story.inventory.clear(); story.inventory.update(_invA)
-_tm139 = json.load(open("assets/tms.json", encoding="utf-8")).get("TM125") or {}
+_tm139 = json.load(open("assets/data/tms.json", encoding="utf-8")).get("TM125") or {}
 _silver_balls = [o for o in _area["MT_SILVER_CITY"].get("explore_options", []) + _area["MT_SILVER_CITY"].get("route_menu", []) if o.get("found")]
 check(_tm139.get("move") == "FLAMETHROWER" and any("TM125" in json.dumps(o) for o in _silver_balls),
       f"Mt. Silver: TM139 Flamethrower (HGSS TM35) lies outside the Pokemon Center ({[o['text'] for o in _silver_balls]})")
@@ -920,6 +934,8 @@ story.current_area_key, story.last_area_key = "ROCKET_HQ", "MAHOGANY_TOWN"
 _hq = PlayState(g); g.change_state(_hq)
 _left = [m.payload.get("text") for fl in _hq.run.floors for m in fl.movers if m.kind == "figure" and isinstance(m.payload, dict)
          and m.payload.get("text", "").strip() in ("Lance", "Dragonite")]
+_hq.run.floor.movers[:] = [m for m in _hq.run.floor.movers if m.kind != "wild"]   # (a wandering wild one that caught you on the
+#  second step opened its battle, and the later steps were ignored: 4 runs in 300, 12-12)
 for _d in [(-1, 0), (-1, 0), (0, -1), (-1, 0), (1, 0), (0, 1), (-1, 0), (0, -1)]:   # (until three real steps: someone
     if len(set(list(_hq._ctrail)[:3])) == 3:                                                    # wandering can block one, 11-22)
         break
@@ -1126,8 +1142,8 @@ story.player_team = _lteam; story.story_flags.clear(); story.story_flags.update(
 
 print("Found TMs on the maps are drawn as item balls (11-23, Dev Map clean-johto-kanto-tm-figures: their looks were under old TM numbers)")
 import re as _re2
-_fig = (json.load(open("assets/dungeon_sprites.json", encoding="utf-8-sig")).get("figures") or {})
-_P = json.load(open("assets/johto_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]   # (Johto's own places)
+_fig = (json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8-sig")).get("figures") or {})
+_P = json.load(open("assets/data/johto_area_data.json", encoding="utf-8"))["STORY_PROGRESSION"]   # (Johto's own places)
 _tm_found = [(a, str(o.get("text"))) for a, d in _P.items() for o in (d.get("route_menu") or []) if o.get("found") and _re2.fullmatch(r"TM\d+", str(o.get("text") or ""))]
 _no_look = [f"{a}:{t}" for a, t in _tm_found if (_fig.get(f"{a}:{t}") or {}).get("item") != "POKE_BALL"]
 check(_tm_found and not _no_look, f"{len(_tm_found)} found TMs, each with its item-ball look ({_no_look[:6]})")
@@ -1137,4 +1153,43 @@ check(not _stale, f"no TM looks left under numbers no option has ({_stale[:6]})"
 
 if fails:
     print("FAILS:", len(fails))
+print("The Rock Climb walls in Johto's towns: SoulSilver's hidden items at the top (Paldea's find, 12-12)")
+_flK, _bK, _invK = dict(story.story_flags), {k: list(v) for k, v in story.badges.items()}, dict(story.inventory)
+for _key, _foot, _steps, _item in (
+        ("CHERRYGROVE_CITY", (13, 8), [(0, -1)] * 3 + [(-1, 0)] * 3 + [(0, -1)], "NUGGET"),
+        ("OLIVINE_CITY", (49, 32), [(1, 0)] * 4, "RARE_CANDY")):
+    story.current_area_key, story.last_area_key = _key, None
+    g.walk_town_pos = None; g.walk_town_room = None
+    for _k in [k for k in story.story_flags if k.startswith(f"hidden_{_key}_")]:
+        story.story_flags.pop(_k)
+    story.inventory.pop(_item, None); story.inventory.pop("HM_ROCK_CLIMB", None); story.badges["JOHTO"] = []
+    _ct = CityState(g); g.change_state(_ct); _ct = g.current_state
+
+    def _go1(d):
+        _ct.step(*d)
+        for _ in range(20):
+            _ct.update()
+            if _ct.npc_active:   # (what you found: read and closed)
+                _ct.end_npc_interaction()
+    for _ in range(40):   # (whatever greets you on the way in: read and closed first)
+        if _ct.npc_active:
+            _ct.end_npc_interaction()
+        _ct.update()
+    _ct.player = _ct.partner = _ct.partner_from = _ct.anim_from = _foot; _ct.anim = 0
+    _quiet = not _ct._busy()
+    _ct.step(*_steps[0])
+    _stay = _quiet and tuple(_ct.player) == _foot                       # (no Rock Climb yet: the wall stops you)
+    for _ in range(20):
+        _ct.update()
+    story.badges["JOHTO"] = ["ZEPHYR", "HIVE", "PLAIN", "FOG", "STORM", "MINERAL", "GLACIER", "RISING"]
+    story.inventory["HM_ROCK_CLIMB"] = 1
+    for _d in _steps:
+        _go1(_d)
+    _top, _got = tuple(_ct.player), story.inventory.get(_item, 0)
+    for _d in reversed(_steps):
+        _go1((-_d[0], -_d[1]))
+    check(_stay and _got == 1 and tuple(_ct.player) == _foot,
+          f"{_key}: the wall stops you without Rock Climb ({_stay}); with it you climb to {_top}, find the hidden {_item} ({_got}) and come back down to {tuple(_ct.player)}")
+story.story_flags.clear(); story.story_flags.update(_flK); story.badges.clear(); story.badges.update(_bK); story.inventory.clear(); story.inventory.update(_invK)
+
 print(f"##### {len(fails)} failures")

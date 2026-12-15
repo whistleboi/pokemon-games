@@ -24,8 +24,8 @@ def slot_font(assets, size):
     """The GSC pixel font (rebuilt, with a proper accented e), crisp at multiples of 8 px."""
     if size not in _fonts:
         font = None
-        for name in ("pokemon_gsc_rebuilt.ttf", "pokemon_gsc.ttf", "pokemon_gsc.ttf.ttf"):
-            path = os.path.join(assets.assets_dir or "", name)
+        for name in ("pokemon_gsc.ttf",):   # (assets/fonts/, 12-09)
+            path = os.path.join(assets.assets_dir or "", "fonts", name)
             if os.path.exists(path):
                 try:
                     from src.ui.fonts import TightFont

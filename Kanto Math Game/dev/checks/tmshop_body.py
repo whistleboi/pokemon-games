@@ -31,6 +31,9 @@ walk_meet(city, "Dept. Store", play=False)   # (up the Dept. Store to its counte
 walk_frames(2)
 m = g.current_state
 check(isinstance(m, PokeMartState), f"the Dept. Store's counter opens the shop ({type(m).__name__})")
+# (12-13: Celadon's counters sell FireRed's own lists now - six TMs on 2F - so the TM tab is tried on the game's
+#  standard shelf, every TM for 8 badges, the one most Marts in other regions show)
+m = PokeMartState(g, city); g.change_state(m); walk_frames(2)
 if m.phase == "DIALOGUE":
     m.on_welcome_dialogue_end()
 click(m.cat_buttons["TMs"])

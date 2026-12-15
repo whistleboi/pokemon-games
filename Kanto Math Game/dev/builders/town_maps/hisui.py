@@ -2,7 +2,7 @@
 
 The layout comes from hisui_geo.json, which kanto_handoff/hisui_rom_tools/hisui_import.py writes from Jordan's own file
 (the walk grid from the game's height map, models and water; doors from its scene links; people with their spot at every
-story stage; the game's place names) and each map's live 3D scene (assets/la_3d, "la_ground/<scene>.png"). This file
+story stage; the game's place names) and each map's live 3D scene (assets/3d/hisui, "la_ground/<scene>.png"). This file
 adds what the file can't say in our words: who each person is and what they say, what each door opens, the story.
 People are fan-made 2D sheets (dev/builders/hisui_people.py, hi_*.png). Plan: kanto_handoff/ROADMAP_HISUI.md; answers:
 questions/HISUI.md.
@@ -1855,7 +1855,7 @@ _add6(PORTAL, "STONE_PORTAL", 8, 37, [
     _ev("Beni", BENI, {"flag": "hi_beni_battled", "heal": True, "lines": [
         "Beni: I'd rather be at the Wallflower. But the Commander's right hand has a job: no one gets past.",
         "(A puff of smoke - Beni's in a ninja's garb!) Beni: Show me what you've got!"],
-        "battle": {"name": "Beni", "class": "GALAXY_TEAM", "sprite": "beni.png", "team": [429, 903, 282, 475],
+        "battle": {"name": "Beni", "class": "GALAXY_TEAM", "sprite": "sd_beni_ninja.png", "team": [429, 903, 282, 475],
                    "levels": [59, 59, 60, 60], "rewards": {"balls": 5}, "dialogue": {"player_won": [
                        "Beni: Hm. You'll do. Kamado only wants Hisui safe - save him from himself, if it comes to it."]}}},
         ["hi_reinstated", "not:hi_beni_battled"]),

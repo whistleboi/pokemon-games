@@ -29,7 +29,7 @@ story.starting_region = "KALOS"; story.badges["KALOS"] = ["BUG"]
 flags.update({"xy_woke": True, "xy_mom_morning": True, "xy_met_neighbors": True, "received_starter_kalos": True,
               "xy_pokedex_given": True, "xy_aquacorde_done": True, "xy_route2_lesson": True, "xy_forest_done": True,
               "xy_alexa": True, "xy_sina_dexio": True, "kalos_version": "X"})
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 LUM = ["LUMIOSE_GATE_SOUTH", "LUMIOSE_CITY", "LUMIOSE_SOUTH_WEST", "LUMIOSE_GATE_WEST"]
 
 

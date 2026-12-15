@@ -4,7 +4,7 @@ Black 2's battle graphics (a/0/0/4, 20 files a Pokemon) hold Basculin's two pale
 Blue-Striped form's at 732 * 20 + 18 / 19. The two forms share one picture and differ only in those palettes (the stripe, fins
 and eyes), so each of our red-striped pictures is recoloured: the battle sprites (front, back, shiny front, shiny back: Black 2's
 own colours, one for one), and the follower sheets and menu icon (their shades of the red mapped onto the same shades of blue).
-Writes assets/sprites/pokemon/5010.png, back/, shiny/, back/shiny/; assets/dungeon/followers/5010.png, shiny/; icons/5010.png."""
+Writes assets/graphics/sprites/pokemon/5010.png, back/, shiny/, back/shiny/; assets/graphics/dungeon/followers/5010.png, shiny/; icons/5010.png."""
 import colorsys
 import os
 import struct
@@ -84,14 +84,14 @@ def main():
     red, red_s = palette(n[550 * 20 + 18]), palette(n[550 * 20 + 19])
     blue, blue_s = palette(n[732 * 20 + 18]), palette(n[732 * 20 + 19])
     assert red[1:11] == blue[1:11] and red_s[1:11] == blue_s[1:11], "732 is no longer Basculin's Blue-Striped form"
-    sp = os.path.join(GAME, "assets", "sprites", "pokemon")
+    sp = os.path.join(GAME, "assets", "graphics", "sprites", "pokemon")
     for sub, (r, b) in {"": (red, blue), "back": (red, blue), "shiny": (red_s, blue_s),
                         os.path.join("back", "shiny"): (red_s, blue_s)}.items():
         exact(os.path.join(sp, sub, "550.png"), os.path.join(sp, sub, "%d.png" % FORM_ID), r, b)
-    fol = os.path.join(GAME, "assets", "dungeon", "followers")
+    fol = os.path.join(GAME, "assets", "graphics", "dungeon", "followers")
     shaded(os.path.join(fol, "550.png"), os.path.join(fol, "%d.png" % FORM_ID), red, blue)
     shaded(os.path.join(fol, "shiny", "550.png"), os.path.join(fol, "shiny", "%d.png" % FORM_ID), red_s, blue_s)
-    ic = os.path.join(GAME, "assets", "sprites", "icons")
+    ic = os.path.join(GAME, "assets", "graphics", "sprites", "icons")
     shaded(os.path.join(ic, "550.png"), os.path.join(ic, "%d.png" % FORM_ID), red, blue)
     print("wrote Blue-Striped Basculin's pictures as", FORM_ID)
 

@@ -1,5 +1,5 @@
 """Battle intros (Jordan, 10-30): the screen you were on gives way to the battle, with Pokemon Journeys'
-transition art (assets/transitions, from its Graphics/Transitions):
+transition art (assets/graphics/transitions, from its Graphics/Transitions):
 
 - wild: a wipe to black along one of its patterns (light parts last), or a spinning Poke Ball;
   on the water, bubbles rising;
@@ -26,9 +26,9 @@ BIG = ("GYM_LEADER", "ELITE_FOUR", "CHAMPION", "RIVAL")
 
 
 def image(game, name):
-    """A picture from assets/transitions, loaded once (None if missing)."""
+    """A picture from assets/graphics/transitions, loaded once (None if missing)."""
     if name not in _IMAGES:
-        path = os.path.join(game.assets.assets_dir, "transitions", name)
+        path = os.path.join(game.assets.assets_dir, "graphics", "transitions", name)
         try:
             _IMAGES[name] = pygame.image.load(path).convert_alpha()
         except (pygame.error, FileNotFoundError):

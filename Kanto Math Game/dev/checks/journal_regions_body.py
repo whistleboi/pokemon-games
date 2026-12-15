@@ -1,7 +1,7 @@
 # The Journal between regions (Journal branch J9, 11-24; kanto_handoff/ROADMAP_JOURNAL.md).
 #   bash dev/checks/run.sh journal_regions
 # One save through several regions: each region's Quest Book, marker and Feats are its own; a finished region keeps its
-# place; the missions that link two regions (assets/journeys_area_data.json, journey_*) show at the right end.
+# place; the missions that link two regions (assets/data/journeys_area_data.json, journey_*) show at the right end.
 exec(open("dev/checks/quest_book_lib.py", encoding="utf-8").read())
 
 

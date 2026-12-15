@@ -1,5 +1,5 @@
 """Hisui's people (ROADMAP_HISUI step 0g / pilot, 12-01): fan-made 2D walking sheets for the live 3D Hisui, as Kalos and
-Alola. Writes assets/dungeon/characters/hisui/hi_<name>.png: Essentials 4 x 4 sheets of 64 px cells (rows down, left, right,
+Alola. Writes assets/graphics/dungeon/characters/hisui/hi_<name>.png: Essentials 4 x 4 sheets of 64 px cells (rows down, left, right,
 up; columns stand, step, stand, step), an adult figure about 54 px tall (the Apotheosis pack's Wergan sheets' height, so
 every hi_ sheet matches; the engine sizes hi_ people by SET_ADULT ("hi_", 54) - main card).
 
@@ -121,7 +121,7 @@ def zender(path, out, tall=ADULT):
 
 def main():
     src = os.path.join(os.path.dirname(ap._sources()), "hisui")
-    out = os.path.join(GAME, "assets", "dungeon", "characters")
+    out = os.path.join(GAME, "assets", "graphics", "dungeon", "characters")
     bad = []
     for name, f in ZENDER.items():
         try:

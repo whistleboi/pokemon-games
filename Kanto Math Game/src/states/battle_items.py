@@ -33,7 +33,8 @@ CRIT_ITEMS = {"STICK": ({83, 865}, 2), "LUCKY_PUNCH": ({113}, 2), "SCOPE_LENS": 
 SLOW_ITEMS = {"IRON_BALL", "MACHO_BRACE", "POWER_WEIGHT", "POWER_BRACER", "POWER_BELT", "POWER_LENS", "POWER_BAND", "POWER_ANKLET"}
 LAST_ITEMS = {"LAGGING_TAIL", "FULL_INCENSE"}
 FLINCH_ITEMS = {"KINGS_ROCK", "RAZOR_FANG"}
-HP_BERRIES = {"ORAN_BERRY": 10, "SITRUS_BERRY": 0.25, "BERRY_JUICE": 20}
+HP_BERRIES = {"ORAN_BERRY": 10, "SITRUS_BERRY": 0.25, "BERRY_JUICE": 20,
+              "FIGY_BERRY": 0.125, "WIKI_BERRY": 0.125, "MAGO_BERRY": 0.125, "AGUAV_BERRY": 0.125, "IAPAPA_BERRY": 0.125}   # (Gen IV's)
 STATUS_BERRIES = {"CHERI_BERRY": ("paralysis",), "CHESTO_BERRY": ("sleep",), "PECHA_BERRY": ("poison", "toxic"),
                   "RAWST_BERRY": ("burn",), "ASPEAR_BERRY": ("freeze",)}
 SEEDS = {"GRASSY_SEED": ("grassy", "DEFENSE"), "MISTY_SEED": ("misty", "SPDEF"),   # (12-02: Gen 7's terrain seeds -
@@ -152,6 +153,8 @@ class HeldItemEffects:
         item = self.held(attacker)
         if name == "JUDGMENT" and item in itemlib.PLATE_TYPES:
             return dict(d, type=itemlib.PLATE_TYPES[item])
+        if name == "MULTI-ATTACK" and item in itemlib.MEMORY_TYPES:   # (Silvally's Memory - Alola gap G1)
+            return dict(d, type=itemlib.MEMORY_TYPES[item])
         if name == "TECHNO-BLAST" and item in itemlib.DRIVES:
             return dict(d, type=itemlib.DRIVES[item])
         return d

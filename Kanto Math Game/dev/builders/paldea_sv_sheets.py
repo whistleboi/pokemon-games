@@ -1,6 +1,6 @@
 """Paldea's Team Star Grunts, Mr. Jacq and Dendra as Gen 5 walking sheets (12-09): Black 2's own sheets repainted
 (b2_c73 scientist -> Grunt M and Jacq, b2_c26 -> Grunt F, b2_c47 -> Dendra), the Grunts' motorcycle helmets drawn
-as clean domes over the head, each garment on one shade ramp. Writes assets/dungeon/characters/g5_<who>.png.
+as clean domes over the head, each garment on one shade ramp. Writes assets/graphics/dungeon/characters/g5_<who>.png.
     python dev/builders/paldea_sv_sheets.py            (all four)
     python dev/builders/paldea_sv_sheets.py jacq out.png
 """
@@ -14,10 +14,10 @@ from PIL import Image
 NAMES = {'grunt_m': 'g5_star_grunt_m', 'grunt_f': 'g5_star_grunt_f', 'jacq': 'g5_jacq', 'dendra': 'g5_dendra'}
 if len(sys.argv) < 2:
     for _w, _f in NAMES.items():
-        subprocess.check_call([sys.executable, __file__, _w, char_at(os.path.join('assets', 'dungeon', 'characters'), _f + '.png')])
+        subprocess.check_call([sys.executable, __file__, _w, char_at(os.path.join('assets', 'graphics', 'dungeon', 'characters'), _f + '.png')])
     sys.exit()
 WHO, OUT = sys.argv[1], sys.argv[2]
-BASE = os.path.join('assets', 'dungeon', 'characters')   # (read through char_at: a b2_ sheet wherever it is under characters/)
+BASE = os.path.join('assets', 'graphics', 'dungeon', 'characters')   # (read through char_at: a b2_ sheet wherever it is under characters/)
 
 
 def hx(s):

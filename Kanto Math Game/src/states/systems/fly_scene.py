@@ -47,14 +47,14 @@ def caught_pikachu(game):
 
 
 def carrier_frames(game):
-    """The carrier's following-Pokemon sheet (assets/dungeon/followers), its four steps facing right, doubled; None for
+    """The carrier's following-Pokemon sheet (assets/graphics/dungeon/followers), its four steps facing right, doubled; None for
     Pikachu's balloons."""
     mon = carrier(game)
     if mon is None:
         return None
     try:
         from src.states.overworld.dungeon import follower_names
-        base = os.path.join(game.assets.assets_dir, "dungeon", "followers")
+        base = os.path.join(game.assets.assets_dir, "graphics", "dungeon", "followers")
         path = next((p for p in (os.path.join(base, f"{n}.png") for n in follower_names(game, mon)) if os.path.isfile(p)), None)
         if not path:
             return None
@@ -76,7 +76,7 @@ class FlyScene(GameState):
         self.bg = None
         if self.style != "takeoff":
             name = "background.png" if self.style == "sky" else "mountain_bg.png"
-            raw = pygame.image.load(os.path.join(game.assets.assets_dir, "fly", name)).convert()
+            raw = pygame.image.load(os.path.join(game.assets.assets_dir, "graphics", "fly", name)).convert()
             k = game.height / raw.get_height()
             self.bg = pygame.transform.scale(raw, (int(raw.get_width() * k), game.height))
         host = getattr(game, "coop_host", None)

@@ -21,9 +21,9 @@ def check(c, m):
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
 g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 story.starting_region = "ALOLA"
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 _geo = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))
-_ad = json.load(open("assets/alola_area_data.json", encoding="utf-8"))
+_ad = json.load(open("assets/data/alola_area_data.json", encoding="utf-8"))
 _sp = _ad["STORY_PROGRESSION"]
 TOWNS = {"ROYAL_AVENUE", "HEAHEA_CITY", "PANIOLA_TOWN"}
 
@@ -148,7 +148,7 @@ check("661" in _ad.get("ALOLA_WELA_VOLCANO_PERCENTAGES", {}) and "757" in _ad["A
       "Wela's table from the file (Fletchling, Salandit...)")
 _kt = next(c for c in _opts_of(W["rooms"]["summit"]["people"]) if c.get("text") == "Captain Kiawe")
 _stg = _kt["event"]["stages"]
-check([bool(x.get("quiz")) for x in _stg] == [True, False, True, False, True, False, False], "Kiawe: three dances, two battles, the Totem, the gifts")
+check([x.get("world") == "alola_trials" and bool(x.get("dance")) for x in _stg] == [True, False, True, False, True, False, False], "Kiawe: three dances (spot what changed: gap G5), two battles, the Totem, the gifts")
 _tb = _stg[5]["battle"]
 check(_tb["team"] == [2018] and _tb["levels"] == [22] and _tb["totem"]["aura"] == {"SPE": 2} and _tb["totem"]["ally"]["id"] == 758
       and _tb["held"] == ["THICK_CLUB"], "Totem Alolan Marowak Lv. 22 (+2 Speed, Thick Club), ally Salazzle")
@@ -162,7 +162,7 @@ for f in ("al_wela_d1", "al_wela_m1", "al_wela_d2", "al_wela_david", "al_wela_d3
     story.story_flags.pop(f, None)
 _cm._run_story_event(_NS(game=g), dict(_kt["event"]), lambda c: (story.story_flags.get(c[4:]) is None) if c.startswith("not:")
                      else bool(story.story_flags.get(c)), lambda ls: picked.extend(ls))
-check(isinstance(g.current_state, _PLS), f"talk to Kiawe: the first dance's question ({type(g.current_state).__name__})")
+check(type(g.current_state).__name__ == "TrialShowState", f"talk to Kiawe: the first dance plays ({type(g.current_state).__name__})")
 story.story_flags["al_wela_d1"] = True
 try:
     st = _cm._start_event_battle(g, "WELA_VOLCANO_PARK", dict(_tb), "al_kiawe_trial")

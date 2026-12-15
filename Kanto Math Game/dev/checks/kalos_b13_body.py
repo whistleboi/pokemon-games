@@ -33,7 +33,7 @@ flags.update({"received_starter_kalos": True, "kalos_version": "X", "xy_mega_rin
               "pokeball_factory_cleared": True, "frost_cavern_cleared": True, "lysandre_labs_cleared": True,
               "geosenge_flare_cleared": True, "xy_legend_caught": True, "beat_kalos_champion": True, "starter_kalos": 650,
               "move_offer_kalos": True})   # (Mom's move offer after the title: already made)
-_tm = json.load(open("assets/town_maps.json", encoding="utf-8"))
+_tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 AREAS = g.loader.area_data["STORY_PROGRESSION"]
 B13 = ["KILOUDE_CITY", "UNKNOWN_DUNGEON", "TERMINUS_DEPTHS", "SEA_SPIRITS_DEN", "XEROSIC_HIDEOUT"]
 
@@ -53,7 +53,7 @@ for k in B13:
     pic = json.dumps((_tm.get(k, {}).get("roofs") or {}).get("_picture") or {})
     check(k in _tm and "xy_ground/" in pic and k in AREAS, f"{k}: walkable, drawn by X's own 3D scene")
 for k, pid, spot in (("UNKNOWN_DUNGEON", 150, [8, 8]), ("TERMINUS_DEPTHS", 718, [36, 22])):
-    check(AREAS[k]["area_boss"]["id"] == pid and _tm[k].get("boss_spot") == spot and os.path.exists(f"assets/b2_3d/prop_xy_{pid}.npz"),
+    check(AREAS[k]["area_boss"]["id"] == pid and _tm[k].get("boss_spot") == spot and os.path.exists(f"assets/3d/unova/prop_xy_{pid}.npz"),
           f"{k}: {AREAS[k]['area_boss']['name']} Lv. {AREAS[k]['area_boss']['level']} on its own tile, drawn by X's own 3D field model")
 PV, TC1 = _tm["POKEMON_VILLAGE"], _tm["TERMINUS_CAVE"]["rooms"]["1f"]
 check(PV["exits"].get("^") == "UNKNOWN_DUNGEON" and any(b.get("until", {}).get("flag_condition") == "beat_kalos_champion" for b in PV.get("barred", [])),
@@ -104,6 +104,12 @@ shot("03_zygarde")
 
 print("4) the Looker Bureau")
 LUM = "LUMIOSE_PLAZAS"
+_lk = [c for o in _tm[LUM]["rooms"]["vacant"]["people"] for c in _opts(o) if isinstance(c, dict) and c.get("text") == "Looker"
+       and "not:xy_looker_1" in (c.get("condition") or [])]
+_clip = [sc for m in _tm.values() for sc in (m.get("scenes") or []) if sc.get("flag") == "xy_looker_0"]
+check(_lk and _clip and all("xy_home_champion" in x["condition"] for x in _lk + _clip),
+      "the Holo Clip and Looker's first talk wait till you've gone home as Champion (xy_home_champion, as X)")
+flags["xy_home_champion"] = True
 st = town(LUM, (6, 11), room="vacant", face=(0, -1))
 check(talk(st, "Looker") and flags.get("xy_looker_1"), f"Looker hires you: find five Looker Tickets ({said[-1:]})")
 st = town("LUMIOSE_NORTH_EAST", (30, 13), room="museum", face=(0, -1))
@@ -137,7 +143,7 @@ check(ok and flags.get("xy_looker_sting_1"), f"the suspicious woman - a suit und
 flags.update({"xy_looker_sting_2": True, "xy_looker_sting_3": True})
 st = town(LUM, (6, 11), room="vacant", face=(0, -1))
 check(talk(st, "Looker") and flags.get("xy_looker_7"), "Essentia is Emma; Looker 'goes to the hospital'")
-ok, t = fight(g.current_state, "Butler", 628)
+ok, t = fight(g.current_state, "Butler Chalmers", 628)
 check(ok and flags.get("xy_looker_chalmers"), f"Chalmers the butler ({t})")
 st = town("LUMIOSE_NORTH_EAST", (5, 5), room="hotel_5f")
 ok, t = fight(st, "Malva", 668)
@@ -159,7 +165,7 @@ ok, t = fight(g.current_state, "Essentia", 687)
 check(ok and (687, 75) in t, f"Essentia's own battle, Malamar Lv. 75 ({t})")
 
 print("5) X's music")
-mj = json.load(open("assets/music/kalos/music.json", encoding="utf-8"))
+mj = json.load(open("assets/audio/music/kalos/music.json", encoding="utf-8"))
 check(mj["areas"].get("KILOUDE_CITY") == "c_09" and mj["areas"].get("UNKNOWN_DUNGEON") == "d_08",
       "Kiloude's own c_09; the lairs' d_08 (X's map-track table)")
 

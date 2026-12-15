@@ -54,8 +54,15 @@ check(flags.get("pd_kt_carmine3"), "Carmine beaten: a mask for the festival")
 print("83) The Mask Festival at Kitakami Hall; the masked child; the night; Grandpa's true story")
 st = town(KH, open_tile(KH)); settle(200)
 check(flags.get("pd_kt_fest_on"), f"lanterns over Kitakami Hall - the festival {said[-2:]}")
-talk_to(KH, "Kieran")
-check(flags.get("pd_kt_oustin"), f"Kieran at the apple stall: Ogre Oustin' {said[-2:]}")
+talk_to(KH, "Kieran"); settle(60)
+from src.states.ogre_oustin import OgreOustinState as _OOS
+_oo = g.current_state
+check(isinstance(_oo, _OOS) and _oo.story_round and _oo.mode == "EASY", f"Kieran's round of Ogre Oustin' opens, Easy ({type(_oo).__name__})")
+if isinstance(_oo, _OOS):
+    _oo._finish(False); _oo.leave(); settle(120)
+check(flags.get("pd_kt_oustin") and flags.get("pd_kt_oustin_charm"), f"Kieran at the apple stall: Ogre Oustin', the Exp. Charm {said[-2:]}")
+check(any((o.get("event") or {}).get("world") == "ogre_oustin" and not (o.get("event") or {}).get("story")
+          for p in _tm[KH]["people"] for o in (p if isinstance(p, list) else [p])), "and the stall stays open for more rounds")
 talk_to(KH, "Masked child")
 check(flags.get("pd_kt_mask") and "Teal Mask" in heard(), f"the masked child runs - and drops a Teal Mask {said[-2:]}")
 talk_to(KH, "Kieran"); settle(250)
