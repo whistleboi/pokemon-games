@@ -307,6 +307,37 @@ def hud_line(story):
     return "%s (%d steps)" % (power_name(m["power"], m.get("type")), m["steps"])
 
 
+def corner_rows(story):
+    """The meal going, for the walked maps' left band: [the dish, its steps left, then each power]; [] with none."""
+    m = active(story)
+    if not m:
+        return []
+    return [str(m.get("dish", "Meal")), "%d steps left" % m["steps"]] + [
+        power_name(p.get("power"), p.get("type"), p.get("level")) for p in powers(story)]
+
+
+def draw_corner(game, screen, x, top, width=276):
+    """The meal going, under the small map in the walked maps' left band (sign-off 12-15: only the old menu screens said it).
+    Moved up, over the small map's foot, where a tall map leaves no room above the CAMERA button."""
+    rows = corner_rows(game.story_manager)
+    if not rows:
+        return None
+    import pygame
+    font = game.assets.fonts["small"]
+    lh = font.get_linesize() + 2
+    h = lh * len(rows) + 14
+    r = pygame.Rect(x, min(top, game.height - 100 - h), min(width, max(font.size(t)[0] for t in rows) + 24), h)
+    shade = pygame.Surface(r.size, pygame.SRCALPHA)
+    shade.fill((10, 14, 24, 215))
+    screen.blit(shade, r.topleft)
+    pygame.draw.rect(screen, (240, 150, 90), r, 2, border_radius=8)
+    for i, t in enumerate(rows):
+        while font.size(t)[0] > r.w - 20 and len(t) > 4:
+            t = t[:-2].rstrip() + "."
+        screen.blit(font.render(t, True, (250, 220, 110) if i == 0 else (235, 238, 245)), (r.x + 12, r.y + 7 + i * lh))
+    return r
+
+
 def dish_powers(dish):
     """A MENUS row's powers as they read: ["Egg Power Lv. 1", ...]."""
     if isinstance(dish[2], list):

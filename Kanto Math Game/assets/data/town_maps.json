@@ -3029995,7 +3029995,7 @@
      ],
      "event": {
       "lines": [
-       "Woman: That beautiful bird flew up Oni Mountain - into the big cave on its west side, Chilling Waterhead."
+       "Woman: That beautiful bird? I saw it flying round the top of Oni Mountain, on the east side - by the big cave up there."
       ],
       "flag": "pd_kt_hint_fez"
      }
@@ -3030005,7 +3030005,7 @@
      "action": "EVENT",
      "event": {
       "lines": [
-       "Woman: That beautiful bird flew up Oni Mountain - into the big cave on its west side, Chilling Waterhead."
+       "Woman: That beautiful bird? I saw it flying round the top of Oni Mountain, on the east side - by the big cave up there."
       ]
      },
      "_look": "sheet:b2_c20.png",
@@ -3044819,7 +3044819,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc..c...cc............c..ccccccccc.......ccc....ccccc............cc............cccccccccccccccccc..............vcccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccc.cc..cc......cc.............ccc........cc..cccccc.........c................cccccccccccccccccc................vccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccc.ccccc..cc.cc.......c..............ccc........cccccc..........cccccccccc........ccccccccccccccccc..................vccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccc...ccccc.....................ccc.....cc.ccccccc....cccccccccc............cccccccccccccccccc...................vcccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccc...ccccc.....................ccc.....cc.ccccccc....cccccccccc............cccccccccccccccccc.................N.vcccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccc.cccc...cccccc....................cc.....c...ccccccccccccccccc..............cccccccccccccccccccc..................vcccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..cccccccccc..ccc....cccccc...............c...cc......cccccccccccccccccc................ccccccccccccccccccccc..................vccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccc...c......ccccccc............cc...cc.......cccccccccccccc......ccccc...c....ccccccccccccccccccccc..................vccccccccccccccccccccccccccccc",
@@ -3044831,14 +3044831,14 @@
    "cccccccccccccccccccccccccccccccccccccccccc..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<................cccccccccc...cc........ccccc..c...............ccccc.............c.......................ccccccccccccccccccccccc...............vcccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<.................ccccccccc......c......ccccc....c................ccc.............c.........................cccccccccccccccccccccc...............vccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<..................ccccccc............cccccccc.....................cc.............c...........................cccccccccccccccccccc...............cccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<...................ccccccc.............ccccccccc.c...................c............cc............................cccccccccccccccccc...............cccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<...................ccccccc.............ccccccccc.c...................c............cc............................cccccccccccccccccci..............cccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<...................cccccc..............ccccccccccc................................cc.............................cccccccccccccccccc............c..vcccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<....................cccccc...............ccccccccc.................................ccc.........................c..cccccccccccccccccc..........cccc..vccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<........N............cccccccc............ccccccccccc................................cccc........cc.............cc..cccccccccccccccccc........ccccc...cvcccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc............cc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<....................cccccccccccc..cccc..cccccccccccc................................ccccc.........c............c...cccccccccccccccccc.....cccccccc.....vccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc............cc......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<.....................cccccccccccccccccccccccccccccc..c..........................cc....ccccc.......ccc...........c...ccccccccccccccccccccccccccccccccc...vccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc..........ccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<.....................ccccc...cccccccccccccccccccccccc....................cccc...cc.......ccc.......c.c...........c....ccccccccccccccccccccccccccccccc....cccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc..........cc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<....................ccc........ccccccccccccccccccccccc.c....................c...c.........ccccccc.....c..............ccccccccccccccccccccccccccccccc......ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc..........cc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<....................ccc........cccccccccccccccccccccccic....................c...c.........ccccccc.....c..............ccccccccccccccccccccccccccccccc......ccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc...........cc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<................................cccccccccccccccccccccccccc.......................c.......ccccccccccccc............cc..cccccccccccccccccccccccccccccc........cvcccccccccccccccccc",
    "ccccccccccccccccccccccccccccccc...........cc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<...................ccc..........ccccccccccccccccccccccccccc..............................ccccccccccccccc..........cc..ccccccccccccccccccccccccc...c........../vccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc.........cccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<...................cccccc.......cc........ccccccccccccccccc...........................c...cccccccccccccc.c........cccccccccccccccccccccccccc....................vcccccccccccccccc",
@@ -3045342,6 +3045342,164 @@
      "condition": [
       "pd_kt_ogre_munechika"
      ]
+    }
+   ],
+   [
+    {
+     "text": "Fezandipiti",
+     "action": "EVENT",
+     "_look": "mon:1016",
+     "event": {
+      "flag": "pd_kt_fezan",
+      "heal": true,
+      "battle": {
+       "name": "Fezandipiti",
+       "class": "POKEMON",
+       "sprite": "mon:1016",
+       "team": [
+        1016
+       ],
+       "levels": [
+        35
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "Fezandipiti shrank back down and fled! It dropped the Hearthflame Mask. Carmine picks it up, to keep it safe at the house for now."
+        ],
+        "player_lost": [
+         "The huge Fezandipiti is too strong... Heal up and try again."
+        ]
+       },
+       "titan": 2,
+       "totem": {
+        "aura": {
+         "SPE": 1
+        }
+       },
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Carmine",
+         "class": "PKMN_TRAINER",
+         "sprite": "carmine.png",
+         "team": [
+          262,
+          877,
+          542,
+          38,
+          1013
+         ],
+         "levels": [
+          33,
+          33,
+          34,
+          34,
+          35
+         ]
+        }
+       },
+       "movesets": {
+        "1016": [
+         "QUICK-ATTACK",
+         "WING-ATTACK",
+         "POISON-JAB",
+         "DAZZLING-GLEAM"
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_fezandipiti",
+     "condition": [
+      "pd_kt_hint_fez",
+      "pd_kt_fez_seen",
+      "not:pd_kt_fezan",
+      "not:beat_paldea_champion"
+     ],
+     "color": "RED",
+     "big": 3.75
+    },
+    {
+     "text": "Fezandipiti",
+     "action": "EVENT",
+     "_look": "mon:1016",
+     "event": {
+      "flag": "pd_kt_fezan",
+      "heal": true,
+      "battle": {
+       "name": "Fezandipiti",
+       "class": "POKEMON",
+       "sprite": "mon:1016",
+       "team": [
+        1016
+       ],
+       "levels": [
+        85
+       ],
+       "rewards": {
+        "balls": 3
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "Fezandipiti shrank back down and fled! It dropped the Hearthflame Mask. Carmine picks it up, to keep it safe at the house for now."
+        ],
+        "player_lost": [
+         "The huge Fezandipiti is too strong... Heal up and try again."
+        ]
+       },
+       "titan": 2,
+       "totem": {
+        "aura": {
+         "SPE": 1
+        }
+       },
+       "battle_options": {
+        "double": true,
+        "partner": {
+         "name": "Carmine",
+         "class": "PKMN_TRAINER",
+         "sprite": "carmine.png",
+         "team": [
+          262,
+          877,
+          542,
+          38,
+          1013
+         ],
+         "levels": [
+          70,
+          71,
+          72,
+          72,
+          74
+         ]
+        }
+       },
+       "movesets": {
+        "1016": [
+         "CROSS-POISON",
+         "PLAY-ROUGH",
+         "DUAL-WINGBEAT",
+         "DAZZLING-GLEAM"
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_fezandipiti_strong",
+     "condition": [
+      "pd_kt_hint_fez",
+      "pd_kt_fez_seen",
+      "not:pd_kt_fezan",
+      "beat_paldea_champion"
+     ],
+     "color": "RED",
+     "big": 3.75
     }
    ],
    {
@@ -3047671,6 +3047829,14 @@
     24,
     86
    ],
+   "398,177": [
+    35,
+    51
+   ],
+   "478,170": [
+    112,
+    41
+   ],
    "360,282": [
     137,
     34
@@ -3047829,6 +3047995,163 @@
       ],
       "stay": true,
       "then": "event:kitakami_munkidori_1_strong"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      404,
+      167,
+      416,
+      179
+     ]
+    },
+    "condition": [
+     "pd_kt_hint_fez",
+     "not:pd_kt_fez_seen",
+     "not:pd_kt_fezan"
+    ],
+    "flag": "pd_kt_fez_seen",
+    "cast": [
+     {
+      "sheet": "mon:1016",
+      "from": [
+       422,
+       177
+      ],
+      "to": [
+       422,
+       177
+      ],
+      "fly": true,
+      "big": 3.75,
+      "air": 163.5,
+      "cry": 1016,
+      "look": [
+       420,
+       181,
+       162.5
+      ],
+      "wait": 70,
+      "lines": [
+       "Fezandipiti: Yip-ip-ippy!"
+      ],
+      "stay": true
+     },
+     {
+      "as": 0,
+      "path": [
+       [
+        398,
+        177
+       ]
+      ],
+      "fly": true,
+      "big": 3.75,
+      "air": [
+       163.5,
+       161.2
+      ],
+      "look": [
+       406,
+       182,
+       161.0
+      ]
+     },
+     {
+      "you": [],
+      "face": "l",
+      "look": "you",
+      "lines": [
+       "(Fezandipiti flew into the cave! It must come out somewhere on the far side - after it!)"
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      477,
+      158,
+      489,
+      170
+     ]
+    },
+    "condition": [
+     "pd_kt_fez_seen",
+     "not:pd_kt_fez_on",
+     "not:pd_kt_fezan",
+     "not:beat_paldea_champion"
+    ],
+    "flag": "pd_kt_fez_on",
+    "cast": [
+     {
+      "you": [],
+      "look": [
+       485,
+       162,
+       88.0
+      ],
+      "wait": 80
+     },
+     {
+      "sheet": "sheet:g5_carmine.png",
+      "from": [
+       479,
+       169
+      ],
+      "to": "player",
+      "lines": [
+       "Carmine: There you are! And there's Fezandipiti - look at the size of it!",
+       "Carmine: No more flying off. Let's get that mask back, together!"
+      ],
+      "stay": true,
+      "look": "you",
+      "then": "event:kitakami_fezandipiti"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      477,
+      158,
+      489,
+      170
+     ]
+    },
+    "condition": [
+     "pd_kt_fez_seen",
+     "not:pd_kt_fez_on",
+     "not:pd_kt_fezan",
+     "beat_paldea_champion"
+    ],
+    "flag": "pd_kt_fez_on",
+    "cast": [
+     {
+      "you": [],
+      "look": [
+       485,
+       162,
+       88.0
+      ],
+      "wait": 80
+     },
+     {
+      "sheet": "sheet:g5_carmine.png",
+      "from": [
+       479,
+       169
+      ],
+      "to": "player",
+      "lines": [
+       "Carmine: There you are! And there's Fezandipiti - look at the size of it!",
+       "Carmine: No more flying off. Let's get that mask back, together!"
+      ],
+      "stay": true,
+      "look": "you",
+      "then": "event:kitakami_fezandipiti_strong"
      }
     ]
    },
@@ -3050100,7 +3050423,8 @@
       "not:pd_kt_munki2",
       "not:beat_paldea_champion"
      ],
-     "color": "RED"
+     "color": "RED",
+     "big": 4.5
     },
     {
      "text": "Munkidori",
@@ -3050176,7 +3050500,8 @@
       "not:pd_kt_munki2",
       "beat_paldea_champion"
      ],
-     "color": "RED"
+     "color": "RED",
+     "big": 4.5
     },
     {
      "text": "Munkidori",
@@ -3057386,7 +3057711,8 @@
       "not:pd_kt_okidogi",
       "not:beat_paldea_champion"
      ],
-     "color": "RED"
+     "color": "RED",
+     "big": 3.0
     },
     {
      "text": "Okidogi",
@@ -3057462,7 +3057788,8 @@
       "not:pd_kt_okidogi",
       "beat_paldea_champion"
      ],
-     "color": "RED"
+     "color": "RED",
+     "big": 3.0
     },
     {
      "text": "Okidogi",
@@ -3065168,7 +3065495,7 @@
    "cccccccccccccccccccccccccccccccccN........Nccccccccccooccccocooo........c.....cccccccccc.....ccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccc/...ccc...cc.......cccccccccoccoooooco..cooo.........ccc.coccccc....ccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccc.....ccc............cccccccccccoocooooocc....oco..........occcccc...ccccccccccccc.ccccccccccccc",
-   "cccccccccccccccccccccccccc....ccccc..cc.....Ncccccccccccooocccc...../ccco..........ccccccc...ccccccccccccc..cc...ccccccc",
+   "cccccccccccccccccccccccccc....ccccc..cc.....Ncccccccccccooocccc...../ccco..........ccccccc...ccccccccccccc..cc..^ccccccc",
    "ccccccccccccccccccccccccc.....ccc.c.....cc...coccccooccccoco...........ccc.........ccccccc...cccccccccccccc......ccccccc",
    "cccccccccccccccccccccccc.....cc.....cc..ccccoocccccoccccccc...NNccc......cc........occccccc...ccccccccccc.....cccccccccc",
    "cccccccccccccccccccccccc.....cc...c.//...ccooocccccccccccccc..ccccccc.....ccc......cccccccc....cc...........cccccccccccc",
@@ -3065178,7 +3065505,7 @@
    "ccccccccccccccccccccc........cccccccccocccccccccccoccccccccccccccccc.....cccc.......cccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc..............ccccc.ccccccccccccccocccccccccccccccccc..c......ccc.....Nccccccccccccccccccccccccccccccccccc",
    "ccccccccccccc.............cccccc...cccccccccccccccccccccccccccccccc.../..............ccccccccccccccccccccccccccccccccccc",
-   "cccccccccccc............/cccccc...N.cccc.cc..cccccccccccccccc.c..ccc.cc...........c.cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc............/cccccc...N^cccc.cc..cccccccccccccccc.c..ccc.cc...........c.cccccccccccccccccccccccccccccccccccc",
    "ccccccccccc............cccccc......ccccc.ccc...ccccccccc/ccc.........cccc...cc....cccccccccccccccccccccccccccccccccccccc",
    "cccccccccc..............cccc......cccccc.ccc......cccccN...cc....c.cNccccc..cc....cccccccccccccccccccccccccccccccccccccc",
    "cccccccccN.........c.c..ccc.....cc.N/ccc..ccccN....cccc.....cc.ccccccccccc......cccccccccccccccccccccccccccccccccccccccc",
@@ -3065202,7 +3065529,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccc.c..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccc.c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc..c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccc..cN^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc..c.^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -3065692,160 +3066019,6 @@
      "flag": "pd_kt_chilling_waterhead_6"
     }
    },
-   [
-    {
-     "text": "Fezandipiti",
-     "action": "EVENT",
-     "_look": "mon:1016",
-     "event": {
-      "flag": "pd_kt_fezan",
-      "heal": true,
-      "battle": {
-       "name": "Fezandipiti",
-       "class": "POKEMON",
-       "sprite": "mon:1016",
-       "team": [
-        1016
-       ],
-       "levels": [
-        35
-       ],
-       "rewards": {
-        "balls": 3
-       },
-       "is_boss_battle": true,
-       "no_catch": true,
-       "dialogue": {
-        "player_won": [
-         "Fezandipiti shrank back down and fled! It dropped the Hearthflame Mask. Carmine picks it up, to keep it safe at the house for now."
-        ],
-        "player_lost": [
-         "The huge Fezandipiti is too strong... Heal up and try again."
-        ]
-       },
-       "titan": 2,
-       "totem": {
-        "aura": {
-         "SPE": 1
-        }
-       },
-       "battle_options": {
-        "double": true,
-        "partner": {
-         "name": "Carmine",
-         "class": "PKMN_TRAINER",
-         "sprite": "carmine.png",
-         "team": [
-          262,
-          877,
-          542,
-          38,
-          1013
-         ],
-         "levels": [
-          33,
-          33,
-          34,
-          34,
-          35
-         ]
-        }
-       },
-       "movesets": {
-        "1016": [
-         "QUICK-ATTACK",
-         "WING-ATTACK",
-         "POISON-JAB",
-         "DAZZLING-GLEAM"
-        ]
-       }
-      }
-     },
-     "_from_event": "kitakami_fezandipiti",
-     "condition": [
-      "pd_kt_hint_fez",
-      "not:pd_kt_fezan",
-      "not:beat_paldea_champion"
-     ],
-     "color": "RED"
-    },
-    {
-     "text": "Fezandipiti",
-     "action": "EVENT",
-     "_look": "mon:1016",
-     "event": {
-      "flag": "pd_kt_fezan",
-      "heal": true,
-      "battle": {
-       "name": "Fezandipiti",
-       "class": "POKEMON",
-       "sprite": "mon:1016",
-       "team": [
-        1016
-       ],
-       "levels": [
-        85
-       ],
-       "rewards": {
-        "balls": 3
-       },
-       "is_boss_battle": true,
-       "no_catch": true,
-       "dialogue": {
-        "player_won": [
-         "Fezandipiti shrank back down and fled! It dropped the Hearthflame Mask. Carmine picks it up, to keep it safe at the house for now."
-        ],
-        "player_lost": [
-         "The huge Fezandipiti is too strong... Heal up and try again."
-        ]
-       },
-       "titan": 2,
-       "totem": {
-        "aura": {
-         "SPE": 1
-        }
-       },
-       "battle_options": {
-        "double": true,
-        "partner": {
-         "name": "Carmine",
-         "class": "PKMN_TRAINER",
-         "sprite": "carmine.png",
-         "team": [
-          262,
-          877,
-          542,
-          38,
-          1013
-         ],
-         "levels": [
-          70,
-          71,
-          72,
-          72,
-          74
-         ]
-        }
-       },
-       "movesets": {
-        "1016": [
-         "CROSS-POISON",
-         "PLAY-ROUGH",
-         "DUAL-WINGBEAT",
-         "DAZZLING-GLEAM"
-        ]
-       }
-      }
-     },
-     "_from_event": "kitakami_fezandipiti_strong",
-     "condition": [
-      "pd_kt_hint_fez",
-      "not:pd_kt_fezan",
-      "beat_paldea_champion"
-     ],
-     "color": "RED"
-    }
-   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -3065875,6 +3066048,14 @@
    "40,103": [
     400,
     231
+   ],
+   "35,51": [
+    398,
+    177
+   ],
+   "112,41": [
+    478,
+    170
    ]
   },
   "fog3d": {

@@ -3772,6 +3772,11 @@ for _cv in [c for c in K_CAVES if not K_MOUTHS.get(c)]:   # (12-09: a cave no mo
         K_MOUTHS[_cv] = [(_best[1], _best[2], _best[3])]
 # (12-12: Oni Mountain Cave's south mouth was in the neck between the mountain and the nook north of it)
 _mouth_aside(K1["ONI_MOUNTAIN"], (284, 300), (283, 300), K1["ONI_MOUNTAIN_CAVE"])
+# (12-15, G13: Chilling Waterhead's two ends, which Fezandipiti's chase goes in by and comes out of - the high one off the
+#  ledge where it is sighted, floors at 160 tiles both sides, and the low one over Fellhorn Gorge, at 87; the cut left 3-6
+#  tiles without a floor in each, so no mouth was found there)
+_mouth("ONI_MOUNTAIN", K1["ONI_MOUNTAIN"], (398, 177), "CHILLING_WATERHEAD", K1["CHILLING_WATERHEAD"], (35, 51))
+_mouth("ONI_MOUNTAIN", K1["ONI_MOUNTAIN"], (478, 170), "CHILLING_WATERHEAD", K1["CHILLING_WATERHEAD"], (112, 41))
 # (12-12, F10's leftovers: the cave's two shafts, climbed on your ride once Dondozo's fallen - the pool's east shore up to the
 #  middle hall, and the hall up to the high hall's ledge. Jumping down needs no climb)
 for (_lo, _at_lo), (_hi, _at_hi) in ((("ONI_MOUNTAIN_CAVE", (41, 39)), ("ONI_MOUNTAIN_CAVE_MIDDLE", (39, 41))),
@@ -4232,7 +4237,7 @@ _K_HINTS = (("Boy", "sheet:b2_c1.png", _kpts["pos_talk_kaifuku"][0] + 3, _kpts["
             ("Old man", "sheet:b2_c79.png", 8, 40, "pd_kt_hint_munki",
              "Old man: The monkey one? It was by Wisteria Pond, at the far south-east of Wistful Fields."),
             ("Woman", "sheet:b2_c20.png", 41, 36, "pd_kt_hint_fez",
-             "Woman: That beautiful bird flew up Oni Mountain - into the big cave on its west side, Chilling Waterhead."))
+             "Woman: That beautiful bird? I saw it flying round the top of Oni Mountain, on the east side - by the big cave up there."))
 for _nm, _lk, _hx, _hy, _hf, _hl in _K_HINTS:
     _add(MT, _hx, _hy, [{"text": _nm, "action": "EVENT", "_look": _lk, "condition": ["pd_kt_munki1", "not:" + _hf],
                           "event": {"lines": [_hl], "flag": _hf}},
@@ -4240,20 +4245,37 @@ for _nm, _lk, _hx, _hy, _hf, _hl in _K_HINTS:
 MT.setdefault("scenes", []).append({"trigger": "enter", "condition": ["pd_kt_munki1", "not:pd_kt_og_town"], "flag": "pd_kt_og_town",
                                     "cast": [], "call": ["(Ogerpon follows you into Mossui Town, hiding behind you. The villagers stare...)",
                                                          "Carmine: Ask around - somebody must've seen where the Loyal Three went."]})
-# the Loyal Three, grown huge like Titans (Carmine fights alongside you in Scarlet; here your team alone): their masks back
-_K_THREE = (("PARADISE_BARRENS", "Okidogi", "okidogi", 1014, "pd_kt_hint_oki", "pd_kt_okidogi", _spot(PB, len(PB["art"][0]) // 2, 20)),
-            ("WISTFUL_FIELDS", "Munkidori", "munkidori_2", 1015, "pd_kt_hint_munki", "pd_kt_munki2",
+# the Loyal Three, grown huge like Titans (Carmine fights alongside you): their masks back. "big": the size each stands at in
+# Scarlet's own scenes (sdc01_3gods_a / _b / _c: 3, 4.5 and 3.75 times)
+_K_THREE = (("PARADISE_BARRENS", "Okidogi", "okidogi", 1014, 3.0, ["pd_kt_hint_oki"], "pd_kt_okidogi", _spot(PB, len(PB["art"][0]) // 2, 20)),
+            ("WISTFUL_FIELDS", "Munkidori", "munkidori_2", 1015, 4.5, ["pd_kt_hint_munki"], "pd_kt_munki2",
              _spot(WF, len(WF["art"][0]) - 30, len(WF["art"]) - 30)),
-            ("CHILLING_WATERHEAD", "Fezandipiti", "fezandipiti", 1016, "pd_kt_hint_fez", "pd_kt_fezan", None))
+            # (G13, 12-15: outside the cave's low mouth, over Fellhorn Gorge - the file's spot is (491, 158), across the seam)
+            ("ONI_MOUNTAIN", "Fezandipiti", "fezandipiti", 1016, 3.75, ["pd_kt_hint_fez", "pd_kt_fez_seen"], "pd_kt_fezan", _spot(OM, 486, 158)))
 K_THREE_AT = {}
-for _gk, _nm, _ek, _pid, _hf, _vf, _at in _K_THREE:
-    _m = K1[_gk]
-    if _at is None:   # (Fezandipiti: inside Chilling Waterhead, by its far mouth - the light at the end, as in Scarlet)
-        _mo = max(((x, y) for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c in _m["exits"]), key=lambda t: t[0] - t[1])
-        _at = _spot(_m, _mo[0], _mo[1] + 3)
+for _gk, _nm, _ek, _pid, _big, _hf, _vf, _at in _K_THREE:
     K_THREE_AT[_nm] = (_gk, _at)
-    _add(_m, *_at, [_ev(_nm, "mon:%d" % _pid, "kitakami_" + _ek + _sfx, [_hf, "not:" + _vf, _c], color="RED")
-                    for _sfx, _c in (("", _OLD), ("_strong", _NEW))])
+    _add(K1[_gk], *_at, [_ev(_nm, "mon:%d" % _pid, "kitakami_" + _ek + _sfx, _hf + ["not:" + _vf, _c], color="RED", big=_big)
+                         for _sfx, _c in (("", _OLD), ("_strong", _NEW))])
+# G13 (Jordan 12-15): Fezandipiti sighted, as Scarlet stages it (sdc01_3gods_c_before): stepping out on the mountain's high east
+# ledge - its event spot, tile (410, 173) - you see it hanging in the air off the edge at (422, 177), 3.75 times its size, 327 m
+# up; it calls, and flies off past you into the cave's high mouth. You follow it down through Chilling Waterhead and out of
+# the low one, where Carmine catches up and the battle starts (sdc01_3gods_c).
+K_FEZ_SKY, K_FEZ_MOUTH = [422, 177], [398, 177]
+OM["scenes"].append({
+    "trigger": {"zone": _zone(OM, 410, 173, 6)}, "condition": ["pd_kt_hint_fez", "not:pd_kt_fez_seen", "not:pd_kt_fezan"], "flag": "pd_kt_fez_seen",
+    "cast": [{"sheet": "mon:1016", "from": K_FEZ_SKY, "to": K_FEZ_SKY, "fly": True, "big": 3.75, "air": 163.5, "cry": 1016,
+              "look": [420, 181, 162.5], "wait": 70, "lines": ["Fezandipiti: Yip-ip-ippy!"], "stay": True},
+             {"as": 0, "path": [K_FEZ_MOUTH], "fly": True, "big": 3.75, "air": [163.5, 161.2], "look": [406, 182, 161.0]},
+             {"you": [], "face": "l", "look": "you",
+              "lines": ["(Fezandipiti flew into the cave! It must come out somewhere on the far side - after it!)"]}]})
+for _sfx, _c in (("", _OLD), ("_strong", _NEW)):
+    OM["scenes"].append({
+        "trigger": {"zone": _zone(OM, 483, 164, 6)}, "condition": ["pd_kt_fez_seen", "not:pd_kt_fez_on", "not:pd_kt_fezan", _c], "flag": "pd_kt_fez_on",
+        "cast": [{"you": [], "look": [485, 162, 88.0], "wait": 80},   # (there it is, over the gorge)
+                 _cast(OM, CARMINE, (479, 169), ["Carmine: There you are! And there's Fezandipiti - look at the size of it!",
+                                                 "Carmine: No more flying off. Let's get that mask back, together!"], stay=True, look="you",
+                       then="event:kitakami_fezandipiti" + _sfx)]})
 MT["scenes"].append({"trigger": "enter", "condition": ["pd_kt_okidogi", "pd_kt_munki2", "pd_kt_fezan", "not:pd_kt_hailed"], "flag": "pd_kt_hailed",
                      "cast": [], "call": ["(The whole village has gathered. They've heard what the Loyal Three really were...)",
                                           "Villager: Ogerpon... we were wrong about you. For all these years. Thank you, ogre of Kitakami.",

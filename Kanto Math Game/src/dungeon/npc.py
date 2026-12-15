@@ -334,6 +334,7 @@ class Scenes:
     A cast scene's "run": an option's text - that person's own option runs when the cast is done (a battle).
     Any cast member's "picture": the map is drawn with that picture (a name in oi_ground / oi_top) from then till the scene
     ends (None: its own again): 5.7's metatile flashes, the shrine's pillars lighting up (host.npc_picture).
+    "big" / "air" / "air_off": a giant, or someone up in the air (the live 3D view: src/world/scene_air.py, 12-15).
     Any cast member's "look": [x, y] moves the view to that tile as they set off (5.7's camera pans: host.npc_look),
     "look": "you" back to you; the view comes back to you when the scene ends. "zoom": the camera moves in (1.4) or out
     (0.8) as they set off, 1 back (host.npc_zoom: the DS games' scene cameras; back to normal when the scene ends).

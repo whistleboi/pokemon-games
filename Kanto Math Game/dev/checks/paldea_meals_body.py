@@ -132,6 +132,21 @@ else:
           f"a Jam Sandwich: three powers ({story.meal}, ${story.money}) {said[-2:]}")
     t = g.current_state
     if type(t).__name__ == "WalkTownState":
+        import pygame as _pgm   # (the meal line on the walked maps, 12-15: in this shop, on a wide route, a one-power dish, none)
+        _drew, _dc = [], meals.draw_corner
+        meals.draw_corner = lambda *a, **k: _drew.append(_dc(*a, **k)) or _drew[-1]
+        _full = story.meal
+        for _nm, _st, _ml in (("shop", t, _full), ("route", None, _full), ("dish", None, {"dish": "Cafe Latte", "power": "catch", "type": None, "steps": 9}),
+                              ("none", None, None)):
+            if _st is None:
+                _st = town("PALDEA_AREA_TWO", (102, 330)); settle(150); _st = g.current_state
+            story.meal = _ml; _drew.clear(); _st.draw()
+            _pgm.image.save(g.screen, "dev/checks/out/paldea_meal_line_%s.png" % _nm)
+            _r = _drew[-1] if _drew else "never called"
+            check((_r is None) if _ml is None else (hasattr(_r, "right") and _r.right <= 296 and _r.bottom <= g.height - 90 and len(meals.corner_rows(story)) == (5 if _ml is _full else 3)),
+                  f"the meal line, {_nm}: {meals.corner_rows(story)} at {_r}")
+        meals.draw_corner, story.meal = _dc, _full
+        t = town("PALDEA_ARTAZON", (0, 0), room="sandwich"); settle(150); t = g.current_state
         n0 = story.meal["steps"]
         for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             x, y = t.player

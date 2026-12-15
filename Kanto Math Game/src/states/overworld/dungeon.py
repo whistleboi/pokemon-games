@@ -2064,6 +2064,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def _actor_img(self, sheet, facing, frame, native=False):
         """A scene's walker: a person's walking sheet, or a Pokemon ("mon:<species>": its following sprite). native: drawn
         at the source game's own size (its 16-pixel tiles as our tiles: 5.7's Lugia in flight, Orange 11-18)."""
+        if str(sheet).startswith("sheet:"):   # (12-15: a look's own form, as maps name people - 78 of Paldea's cast drew nobody)
+            sheet = str(sheet)[6:]
         if native and not str(sheet).startswith("mon:"):
             return self._sheet_frame(sheet, facing, frame=frame, scale=max(1, round(TILE / 16)))
         if str(sheet).startswith("mon:"):
@@ -8267,6 +8269,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             pygame.draw.rect(screen, (255, 214, 64), mark(gx, gy, 2))
         px, py = self.run.player
         pygame.draw.circle(screen, (255, 255, 255), (int(mm.x + 4 + px * s + s // 2), int(mm.y + 4 + py * s + s // 2)), 3)
+        from src.world import meals as _meals   # (a meal's powers going, under the small map; sign-off 12-15)
+        _meals.draw_corner(self.game, screen, mm.x, mm.bottom + 10)
         # the buttons
         if self.mode == "MAP" and not self.dialogue_box.visible:
             mouse = pygame.mouse.get_pos()
