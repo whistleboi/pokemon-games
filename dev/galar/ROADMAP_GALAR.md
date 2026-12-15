@@ -465,7 +465,7 @@ Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule
       Dynamax Candy icon: Shield's item 1129. Left out: the Raihan Dynamax in the Piers + Raihan final (Piers' name
       turns trainer Dynamax off for the pair), Peony's Gigantamax Copperajah (only as a Star Tournament entrant, not in
       our rosters).
-- [ ] G13. Isle of Armor extras (two batches): the Cram-o-matic (Watts; its Bottle Cap recipes kept, Jordan 12-14), Restricted Sparring (the Dojo's single-type
+- [x] G13. Isle of Armor extras (two batches): the Cram-o-matic (Watts; its Bottle Cap recipes kept, Jordan 12-14), Restricted Sparring (the Dojo's single-type
       tower), Armorite Ore + its tutor + the Diglett gifts, the daily Dojo rematches, Lady Clear / Regina.
       Batch 1 DONE 12-15 (src/world/galar_cram.py + galar_cram_data.py, galar_armorite.py; check galar_g13): the
       Cram-o-matic by Hyde in the Dojo (500 W once; Bulbapedia's 295 inputs, 18 type rows x 15 total columns, the
@@ -485,14 +485,20 @@ Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule
       the fridge (100k) waits for G15's curry. Regina: a Galar-native Pokemon for its other form at Lv 15, any number of
       times, by version; she moves Workout Sea -> Training Lowlands -> Soothing Wetlands after each trade (spots ours).
       G13 complete.
-- [ ] G14. Battle forms (two batches): a raid-style 2-v-1 / 4-v-1 form on the Max Lair's partner engine - Motostoke's
+- [x] G14. Battle forms (two batches): a raid-style 2-v-1 / 4-v-1 form on the Max Lair's partner engine - Motostoke's
       wild-plus-trainer battles (galar.py's Motostoke mission), the post-game stadium battles as 4-player Max Raids, the
       Eternamax raid with Zacian and Zamazenta beside you.
       Batch 1 DONE 12-15 (src/states/battle_rival_wild.py on S10's S.O.S. battle; check galar_g14): Kabu's mission - each
       wild battle 2-on-1 with the patch's Gym Trainer competing (Bulbapedia's Darren / Chaka / Elle teams; their first
       Pokemon only - ours); only the wild one can be caught, no Exp. for the trainer's, no point if their Pokemon knocks
       the wild one out, you can run. Ours: the trainer's Pokemon stands on the wild one's side (in Shield it may hit
-      either). Batch 2 left: the stadium 4-player Max Raids, the Eternamax raid with Zacian and Zamazenta.
+      either).
+      Batch 2 DONE 12-15 (galar_story.raid_partners + Systems' give_raid_partners; galar_g14 part 4): the post-game
+      Dynamax Pokemon at Turffield, Hulbury and Motostoke are Max Raids with Hop, Piers and the Leader (Bulbapedia's
+      Pokemon and moves; Hop's by your starter); Stow-on-Side, Circhester and Hammerlocke stay one-on-one, as Shield has
+      them ("with their party" while the others handle the rest). Eternamax Eternatus: a Max Raid with Hop and the
+      crowned Zacian and Zamazenta (Lv 70, their learnsets - ours; "Ally" as their name). Four knockouts a raid. The
+      raid panel shows a form with no party icon as its species (battle.py). G14 complete.
 - [ ] G15. Camp and curry (two batches): a Camp button on walked Galar maps outside towns, the play scene, curry from
       berries and ingredients (151 curries, the Curry Dex), Exp. / friendship / healing, visitors' camps; replaces the
       menu-era src/states/camp.py for Galar.

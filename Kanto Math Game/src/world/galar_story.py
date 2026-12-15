@@ -204,6 +204,45 @@ def _starter_item(state, ev, lines, show):
     return True
 
 
+# G14 (12-15): the boss battles fought as Max Raids, partners as Bulbapedia has them - Sordward and Shielbert's Dynamax
+# Pokemon at Turffield, Hulbury and Motostoke with Hop, Piers and the Leader (Stow-on-Side, Circhester and Hammerlocke
+# you fight with your own party, as in Shield); Eternamax Eternatus with Hop and the crowned Zacian and Zamazenta
+# (their levels and moves ours: Lv 70, their learnsets; Hop's ace his starter's last form, Lv 60).
+RAID_KOS = 4
+HOP_ACE = {810: 818, 813: 812, 816: 815}   # (your starter -> Hop's: the one yours is strong against)
+_PIERS = {"name": "Piers", "sprite": "piers.png", "id": 862, "level": 62,
+          "moves": ["CROSS-CHOP", "SNARL", "THROAT-CHOP", "SHADOW-CLAW"]}
+_HOP_MOVES = {818: ["SNIPE-SHOT", "SUCKER-PUNCH", "LIQUIDATION"], 812: ["DRUM-BEATING", "SLAM", "UPROAR"],
+              815: ["DOUBLE-EDGE", "HEADBUTT", "PYRO-BALL", "AGILITY"]}
+RAID_PARTNERS = {
+    "pg_milo": [{"name": "Milo", "sprite": "milo.png", "id": {"SWORD": 841, "SHIELD": 842}, "level": 62,
+                 "moves": {"SWORD": ["GRAV-APPLE", "DRAGON-PULSE", "DRAGON-DANCE", "SEED-BOMB"],
+                           "SHIELD": ["APPLE-ACID", "DRAGON-PULSE", "ROUND", "IRON-DEFENSE"]}}],
+    "pg_nessa": [{"name": "Nessa", "sprite": "nessa.png", "id": 834, "level": 62,
+                  "moves": ["LIQUIDATION", "JAW-LOCK", "BODY-SLAM", "ROCK-TOMB"]}],
+    "pg_kabu": [{"name": "Kabu", "sprite": "kabu.png", "id": 851, "level": 62, "moves": ["FIRE-SPIN", "CRUNCH", "X-SCISSOR"]}],
+    "eternamax": [{"name": "Ally", "sprite": None, "id": 8001, "level": 70},   # ("Ally's ZACIAN": no trainer)
+                  {"name": "Ally", "sprite": None, "id": 8002, "level": 70}],
+}
+
+
+def raid_partners(story, key):
+    """The partners' list for battle_many.raid_partners: Hop first (his ace by your starter), then the rest."""
+    from src.world import galar_version
+    v = galar_version.version(story)
+    ace = HOP_ACE.get(int(story.story_flags.get("starter_galar") or 810), 818)
+    out = [{"name": "Hop", "sprite": "hop.png", "id": ace, "level": 60, "moves": list(_HOP_MOVES[ace])}]
+    if key != "eternamax":
+        out.append(dict(_PIERS))
+    for p in RAID_PARTNERS.get(key, []):
+        q = dict(p)
+        for k in ("id", "moves"):
+            if isinstance(q.get(k), dict):
+                q[k] = q[k].get(v) or next(iter(q[k].values()))
+        out.append(q)
+    return out
+
+
 def _boss(state, ev, lines):
     from src.pokemon.data import Pokemon
     from src.states.battle import WildBattleState
@@ -234,6 +273,9 @@ def _boss(state, ev, lines):
         battle.no_catch = not b.get("catch")   # (no balls: the win goes through trigger_outro and sets the flag;
         #  "catch": a legend you may catch - the flag on the catch, or on a win with its rematch the next day)
         battle.victory_flag = b.get("flag")
+        if b.get("partners"):   # (G14 12-15: a Max Raid with partners beside you - Bulbapedia's stadium pages, part 19)
+            from src.states import battle_many
+            battle_many.give_raid_partners(battle, raid_partners(game.story_manager, b["partners"]), kos=RAID_KOS)
         if b.get("win_lines"):   # (after the win: the post-game stadiums' Leaders hand over their rare League Cards)
             who = getattr(game, "player_name", None) or "You"
             battle.win_lines = [str(x).replace("{player_name}", who) for x in b["win_lines"]]
