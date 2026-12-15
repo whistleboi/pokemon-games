@@ -6286,6 +6286,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             spec = {"pokemon": int(_own[8:])} if _own.startswith("pokemon:") else {"sheet": _own[6:] if _own.startswith("sheet:") else _own}
             if _own.count(":") > 1 and _own.startswith("mon:"):   # ("mon:901:bloodmoon": a form's own sheet)
                 spec = {"pokemon": mon_look(_own)[0], "form": mon_look(_own)[1]}
+        if item.get("draw") == "none":   # (the map's own word for the same: nothing drawn - a daily camp's tent, Galar G16 12-15)
+            spec = {"draw": "none"}
         _mom =sm.get("player_mom") or {}   # (your own Mom: one look in every region, Jordan 11-29)
         if _mom.get("sheet") and f"{self.area_key}:{item.get('text')}" in (_mom.get("who") or ()):
             spec = dict(spec, sheet=_mom["sheet"])
