@@ -110,4 +110,29 @@ by_day = mean(g.screen)
 check(sum(at_night) < sum(by_day) * 0.85, f"Twinleaf walked: darker at 2:00 than at 13:30 ({tuple(round(c) for c in at_night)} vs {tuple(round(c) for c in by_day)})")
 DL._minute = real
 
+print("5) Unova: Black 2's light, moving with the season")
+import datetime as _dt
+us = (data.get("UNOVA") or {}).get("seasons") or {}
+check(sorted(us) == ["AUTUMN", "SPRING", "SUMMER", "WINTER"] and "Black 2" in data["UNOVA"].get("from", ""), f"Black 2's outdoor light, a set per season ({sorted(us)})")
+check(all(len({m for m, _v in k}) == len(k) >= 12 and all(0 < c <= 1 for _m, v in k for c in v) for k in us.values()), "each season: twelve keys or more, one per minute, multipliers in 0-1")
+D = lambda mo, h, mi=0: _dt.datetime(2026, mo, 1, h, mi)   # noqa: E731  (Black 2's month -> season: Feb summer, Apr winter)
+su, wi = DL.light(g, "UNOVA", "ASPERTIA_CITY", D(2, 20, 30)), DL.light(g, "UNOVA", "ASPERTIA_CITY", D(4, 20, 30))
+check(su and su[0] > su[2] * 1.5, f"a summer 20:30 in Aspertia: still the orange evening {su}")
+check(wi and wi[2] > wi[0], f"a winter 20:30: already the blue night {wi}")
+sp6, wi6 = DL.light(g, "UNOVA", "ASPERTIA_CITY", D(1, 6, 30)), DL.light(g, "UNOVA", "ASPERTIA_CITY", D(4, 6, 30))
+check(sum(sp6) > sum(wi6), f"6:30: spring's morning brighter than winter's night ({round(sum(sp6), 2)} vs {round(sum(wi6), 2)})")
+ucaves = [a for a, d in g.loader.area_data.get("STORY_PROGRESSION", {}).items() if str(d.get("battle_type")).lower() == "cave" and story.area_region(a) == "UNOVA"]
+check(ucaves and all(DL.light(g, "UNOVA", a, D(1, 2)) is None for a in ucaves), f"Unova's caves: never ({len(ucaves)})")
+story.starting_region = "UNOVA"; story.story_flags["unova_version"] = "BLACK_2"   # (past the Black 2 / White 2 choice)
+story.current_area_key = "ASPERTIA_CITY"; story.story_flags["visited_ASPERTIA_CITY"] = True
+g.walk_town_pos = None; g.walk_town_room = None
+DL._minute = lambda t=None: float(H(2)) if t is None else real(t)
+g.change_state(CityState(g)); settle()
+at_night = mean(g.screen)
+DL._minute = lambda t=None: float(H(15, 30)) if t is None else real(t)
+settle(4)
+by_day = mean(g.screen)
+check(sum(at_night) < sum(by_day) * 0.8, f"Aspertia walked: darker at 2:00 than at 15:30 ({tuple(round(c) for c in at_night)} vs {tuple(round(c) for c in by_day)})")
+DL._minute = real
+
 print(f"##### {len(fails)} failures")

@@ -3,6 +3,8 @@ first", and a gentle cycle for regions whose games have none).
 
 One clock (src/world/game_clock.now()); each region's light from its own game, as data in assets/data/day_light.json:
   {"JOHTO": {"keys": [[minute of the day, [r, g, b]], ...]}, "GENTLE": {...}, "KANTO": {"use": "GENTLE"}}
+  or keys by season, {"UNOVA": {"seasons": {"SPRING": [...], "SUMMER": ..., "AUTUMN": ..., "WINTER": ...}}} (Black 2's
+  light moves with the season; src/world/seasons.current_season picks it, as the month does for Unova's seasons).
 The [r, g, b] are multipliers of the map's own picture, which is the game's midday look (1, 1, 1 = as drawn). Between keys the
 light is blended, round midnight too, so it changes little by little and never jumps. A region with no entry stays as drawn.
 
@@ -11,7 +13,8 @@ Where it shows: outdoors only - not in a room, not in an indoor 3D scene, not in
 wins over it. Drawn the way the story night is: live 3D multiplies the scene by it and keeps lamps and lit windows at full
 (cam["night"]), the flat maps get a multiply overlay. story_manager.day_night = False -> always as drawn.
 
-Each region's light is its own tip: Johto's from SoulSilver (kanto_handoff/johto_map_tools/j_day_light.py)."""
+Each region's light is its own tip: Johto's from SoulSilver (kanto_handoff/johto_map_tools/j_day_light.py), Sinnoh's from
+Platinum (sinnoh_map_tools/s_day_light.py, the same table), Unova's from Black 2 by season (unova_map_tools/u_day_light.py)."""
 import json
 import os
 
@@ -39,7 +42,16 @@ def entry(game, region):
     for _ in range(3):
         if isinstance(e, dict) and e.get("use"):
             e = d.get(e["use"])
-    return e if isinstance(e, dict) and e.get("keys") else None
+    return e if isinstance(e, dict) and (e.get("keys") or e.get("seasons")) else None
+
+
+def keys_of(e, t=None):
+    """An entry's keys: its own, or (an entry by season) the season of t's date or today's."""
+    if e.get("seasons"):
+        from src.world import seasons
+        date = t.date() if hasattr(t, "date") and callable(t.date) else None
+        return e["seasons"].get(seasons.current_season(date)) or next(iter(e["seasons"].values()))
+    return e["keys"]
 
 
 def at(keys, minute):
@@ -87,7 +99,7 @@ def light(game, region, area=None, t=None):
         return None
     if area is not None and not outdoors(game, area):
         return None
-    c = at(e["keys"], _minute(t))
+    c = at(keys_of(e, t), _minute(t))
     return None if all(abs(k - 1.0) < 0.004 for k in c) else c
 
 
