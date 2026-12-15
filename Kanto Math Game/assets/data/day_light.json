@@ -1839,5 +1839,86 @@
    "WINDBREAK_STAND": "ha_area03",
    "WINDSWEPT_RUN": "ha_area01"
   }
+ },
+ "GENTLE": {
+  "from": "ours (Jordan 12-14: a gentle cycle for regions whose own games have no day and night - FireRed, Emerald / ORAS, Colosseum / XD, the Orange Islands): milder than any game's own, on SoulSilver's hours (morning 4, day 10, night 20)",
+  "keys": [
+   [
+    0,
+    [
+     0.64,
+     0.68,
+     0.84
+    ]
+   ],
+   [
+    240,
+    [
+     0.64,
+     0.68,
+     0.84
+    ]
+   ],
+   [
+    330,
+    [
+     0.9,
+     0.84,
+     0.86
+    ]
+   ],
+   [
+    420,
+    [
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   [
+    1110,
+    [
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   [
+    1170,
+    [
+     0.96,
+     0.82,
+     0.7
+    ]
+   ],
+   [
+    1215,
+    [
+     0.78,
+     0.74,
+     0.84
+    ]
+   ],
+   [
+    1260,
+    [
+     0.64,
+     0.68,
+     0.84
+    ]
+   ]
+  ]
+ },
+ "KANTO": {
+  "use": "GENTLE"
+ },
+ "HOENN": {
+  "use": "GENTLE"
+ },
+ "ORRE": {
+  "use": "GENTLE"
+ },
+ "ORANGE": {
+  "use": "GENTLE"
  }
 }

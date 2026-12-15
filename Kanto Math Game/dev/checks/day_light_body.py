@@ -17,6 +17,7 @@ def check(c, m):
 
 
 g.dungeon_routes = True; g.walk_towns = True; g.live3d_headless = True
+story.day_night = True   # (Checks 12-14: harness_head keeps maps as drawn for every other suite; this one tests the light)
 story.starting_region = "JOHTO"
 data = json.load(open("assets/data/day_light.json", encoding="utf-8"))
 H = lambda h, m=0: h * 60 + m   # noqa: E731
@@ -245,5 +246,29 @@ settle(4)
 by_day = mean(g.screen)
 check(sum(at_night) < sum(by_day) * 0.8, f"Jubilife walked: darker at 23:00 than at 14:00 ({tuple(round(c) for c in at_night)} vs {tuple(round(c) for c in by_day)})")
 DL._minute = real
+
+print("11) The gentle cycle: Kanto, Hoenn, Orre, Orange (their games had no day and night)")
+check(all((data.get(r) or {}).get("use") == "GENTLE" for r in ("KANTO", "HOENN", "ORRE", "ORANGE")), "the four use GENTLE")
+gn = DL.light(g, "KANTO", None, H(23))
+check(gn and gn[2] > gn[0] and all(DL.light(g, r, None, H(23)) == gn for r in ("HOENN", "ORRE", "ORANGE")), f"23:00: one soft blue night {gn}")
+_sourced = [min(DL.at(DL.keys_of(data[r]), m)[0] for m in range(0, 1440, 15)) for r in ("JOHTO", "UNOVA", "KALOS", "ALOLA", "GALAR", "PALDEA")]
+check(gn[0] > max(_sourced), f"  - milder than every game's own night (darkest red {round(max(_sourced), 3)})")
+check(DL.light(g, "HOENN", None, H(12)) is None and DL.light(g, "ORANGE", None, H(17)) is None, "7:00-18:30: as drawn")
+ge = DL.light(g, "ORRE", None, H(19, 30))
+check(ge and ge[0] > ge[2], f"19:30: a light warm dusk {ge}")
+for region, town_key, flag in (("KANTO", "PALLET_TOWN", None), ("HOENN", "LITTLEROOT_TOWN", ("hoenn_version", "OMEGA_RUBY"))):
+    story.starting_region = region
+    if flag:
+        story.story_flags[flag[0]] = flag[1]
+    story.current_area_key = town_key; story.story_flags["visited_" + town_key] = True
+    g.walk_town_pos = None; g.walk_town_room = None
+    DL._minute = lambda t=None: float(H(23)) if t is None else real(t)
+    g.change_state(CityState(g)); settle()
+    at_night = mean(g.screen)
+    DL._minute = lambda t=None: float(H(14)) if t is None else real(t)
+    settle(4)
+    by_day = mean(g.screen)
+    check(sum(at_night) < sum(by_day) * 0.9, f"{town_key} walked: darker at 23:00 ({tuple(round(c) for c in at_night)} vs {tuple(round(c) for c in by_day)}, {type(g.current_state).__name__})")
+    DL._minute = real
 
 print(f"##### {len(fails)} failures")
