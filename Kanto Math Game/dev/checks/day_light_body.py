@@ -135,4 +135,26 @@ by_day = mean(g.screen)
 check(sum(at_night) < sum(by_day) * 0.8, f"Aspertia walked: darker at 2:00 than at 15:30 ({tuple(round(c) for c in at_night)} vs {tuple(round(c) for c in by_day)})")
 DL._minute = real
 
+print("6) Kalos: X's field lights, the sun's and the night's")
+kk = (data.get("KALOS") or {}).get("keys") or []
+check(len(kk) >= 8 and "a/0/6/6" in data["KALOS"].get("from", ""), f"X's field light: {len(kk)} keys")
+check(DL.light(g, "KALOS", "VANIVILLE_TOWN", H(14)) is None, "14:00: as drawn (X's sun light)")
+kn = DL.light(g, "KALOS", "VANIVILLE_TOWN", H(23))
+check(kn and kn[0] < 0.6 and kn[2] > kn[1] > kn[0], f"23:00: X's night light, darker and blue {kn}")
+ke = DL.light(g, "KALOS", "VANIVILLE_TOWN", H(19))
+check(ke and sum(kn) < sum(ke) < 3, f"19:00 (evening): between the two {ke}")
+check(DL.light(g, "KALOS", None, H(20, 40)) == ke and DL.light(g, "KALOS", None, H(21)) == kn, "evening lasts till 21:00, then the night (Gen VI's hours)")
+check(DL.light(g, "KALOS", None, H(10, 30)) == ke and DL.light(g, "KALOS", None, H(11)) is None, "morning 4:00-11:00, then the day")
+story.starting_region = "KALOS"; story.story_flags["kalos_version"] = "X"   # (past the X / Y choice)
+story.current_area_key = "VANIVILLE_TOWN"; story.story_flags["visited_VANIVILLE_TOWN"] = True
+g.walk_town_pos = None; g.walk_town_room = None
+DL._minute = lambda t=None: float(H(23)) if t is None else real(t)
+g.change_state(CityState(g)); settle()
+at_night = mean(g.screen)
+DL._minute = lambda t=None: float(H(14)) if t is None else real(t)
+settle(4)
+by_day = mean(g.screen)
+check(sum(at_night) < sum(by_day) * 0.85, f"Vaniville walked: darker at 23:00 than at 14:00 ({tuple(round(c) for c in at_night)} vs {tuple(round(c) for c in by_day)})")
+DL._minute = real
+
 print(f"##### {len(fails)} failures")

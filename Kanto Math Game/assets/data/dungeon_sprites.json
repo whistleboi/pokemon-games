@@ -3874,6 +3874,8 @@
     "PALDEA_ZERO_LAB:Item ball": {
       "sheet": "b2_item_ball.png"
     },
+    "PALDEA_MONTENEVERA:Abomasnow": {"pokemon": 460},
+    "PALDEA_MONTENEVERA:Hyper Trainer": {"sheet": "b2_c64.png"},
     "AETHER_PARADISE:Aether Branch Chief Faba": {
       "sheet": "al_faba.png"
     },
@@ -40283,6 +40285,9 @@
     },
     "PYRITE_TOWN:Hyper Trainer": {
       "sheet": "orre_trainer_ace_trainer.png"
+    },
+    "HOENN_BATTLE_FRONTIER:Hyper Trainer": {
+      "sheet": "g5_hoenn_expert_m.png"
     }
   },
   "townsperson": "NPC 17.png",

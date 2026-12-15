@@ -29,6 +29,8 @@ METEO_K = 0.45                    # (its size: the model is 56 tiles across)
 PIECES = 17
 DART = ((0.0, 122.0, -150.0), (-9.0, 128.0, -146.0), (8.0, 116.0, -152.0), (-5.0, 113.0, -144.0), (6.0, 126.0, -148.0), (0.0, 121.0, -150.0))
 NIGHT = (0.34, 0.40, 0.62)
+AURA_K = 0.3     # (ORAS's aura model is 36 tiles long: about Rayquaza's length on the ride picture)
+FIRE_YAW = 0.0
 
 
 def _ease(u):
@@ -62,15 +64,6 @@ def rider(game, col=0):
         return None
 
 
-def glow(r=64, col=(150, 255, 170)):
-    """Rayquaza's glow in space: a soft round light, ours."""
-    s = pygame.Surface((2 * r, 2 * r), pygame.SRCALPHA)
-    for i in range(r, 0, -2):
-        a = int(150 * (1 - i / r) ** 1.6)
-        pygame.draw.circle(s, col + (a,), (r, r), i)
-    return s
-
-
 class DeltaRide(GameState):
     def __init__(self, game, done=None):
         super().__init__(game)
@@ -80,7 +73,6 @@ class DeltaRide(GameState):
         self._scenes = None
         self._pieces = []
         self._rider = {}
-        self._glow = None
         self._live = None
         self._pics = {}
 
@@ -180,7 +172,7 @@ class DeltaRide(GameState):
             return self._scenes
         d = _dir(self.game)
         try:
-            for k in ("sky", "space", "delta"):
+            for k in ("sky", "space", "delta", "aura", "fire"):
                 self._scenes[k] = live3d.Scene(os.path.join(d, k + ".npz"))
             self._pieces = [live3d.Scene(os.path.join(d, "meteo_%d.npz" % i)) for i in range(PIECES)]
         except Exception:
@@ -222,12 +214,12 @@ class DeltaRide(GameState):
                 cam["night"] = _lerp((1.0, 1.0, 1.0), NIGHT, u)
             sc["sky"].props = []
             return sc["sky"].render(size, cam, sprites=sprites, sky=(150, 190, 235), backdrop=False)
-        from src.dungeon import live3d
-        if self._glow is None:
-            self._glow = live3d.see_through(glow())
-        if t < HIT + 0.1:
-            sprites.insert(0, (self._glow, (r[0], r[1] - 1.5, r[2] + 0.3), 9.0))
         props = []
+        if t < HIT + 0.1:   # (ORAS's own glow round Mega Rayquaza in space - spacebodyM, along its body, behind you)
+            props.append((sc["aura"], (r[0], r[1] + 0.5, r[2] + 1.0), False, (90.0, 0.0, AURA_K)))
+        if t < HIT:   # (and the meteoroid's burning trail - meteoM)
+            m = self.meteo_at(t)
+            props.append((sc["fire"], m, False, (FIRE_YAW, 0.0, METEO_K)))
         for i, at, turn in self.pieces_at(t):
             if i < len(self._pieces):
                 props.append((self._pieces[i], at, False, turn))
@@ -235,6 +227,7 @@ class DeltaRide(GameState):
         if dl is not None:
             props.append((sc["delta"], dl[0], False, (t * 140.0 % 360, 0.0, dl[1])))
         sc["space"].props = props
+        sc["space"].prop_glows = True
         return sc["space"].render(size, cam, sprites=sprites, sky=(4, 4, 16), backdrop=False)
 
     # -- pictures (no live 3D: the phone) -------------------------------------------------------------------------------
@@ -298,9 +291,12 @@ class DeltaRide(GameState):
             u = _ease((t - (HIT - 1.3)) / 1.3) if t > HIT - 1.3 else 0.0
             k = h * (0.4 - 0.3 * u) / you.get_height()
             img = pygame.transform.scale(you, (int(you.get_width() * k), int(you.get_height() * k)))
-            g = glow(int(img.get_height() * 0.7))
-            out.blit(g, g.get_rect(center=(cx, int(h * (0.78 - 0.34 * u)))))
             out.blit(img, img.get_rect(center=(cx, int(h * (0.78 - 0.34 * u)))))
+            aura = self._pic("aura.png")   # (ORAS's own glow, baked: added over the picture)
+            if aura is not None:
+                k2 = img.get_height() * 1.8 / aura.get_height()
+                g = pygame.transform.smoothscale(aura, (int(aura.get_width() * k2), int(aura.get_height() * k2)))
+                out.blit(g, g.get_rect(center=(cx, int(h * (0.78 - 0.34 * u)))), special_flags=pygame.BLEND_ADD)
         return out
 
     # -- drawing --------------------------------------------------------------------------------------------------------

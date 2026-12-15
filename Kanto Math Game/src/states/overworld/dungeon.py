@@ -1955,8 +1955,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     def _scenes(self):
         from src.dungeon import npc
-        key = (id(self.run.floor), self.run.index)
-        if getattr(self, "_scene_key", None) != key:
+        key = (self.run.floor, self.run.index)   # (12-14, Hoenn: the floor itself, not its id() - a new floor could take a freed
+        old = getattr(self, "_scene_key", None)  #  floor's id and get its stale scene list: Sky Pillar's chapters, now and then)
+        if old is None or old[0] is not key[0] or old[1] != key[1]:
             here = self._here_art() if self.run.recipe.get("art") else {}
             self._scene_key, self._scene_run = key, npc.Scenes(here.get("scenes"), self)
         return self._scene_run

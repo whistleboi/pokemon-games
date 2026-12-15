@@ -706,6 +706,7 @@
       ],
       "next_area": "AETHER_PARADISE"
     },
+    "FESTIVAL_PLAZA": {"area_type": "town", "route_name": "Festival Plaza", "region": "ALOLA", "travel_options": [], "next_area": null},
     "BATTLE_TREE": {"area_type": "town", "route_name": "Battle Tree", "region": "ALOLA", "travel_options": [{"text": "Poni Gauntlet", "target_area": "PONI_GAUNTLET"}], "next_area": "PONI_GAUNTLET"},
     "RESOLUTION_CAVE": {"beast_hunt": [{"id": 799, "level": 70, "when": ["beat_alola_champion", "al_ub5"]}], 
       "area_type": "dungeon",

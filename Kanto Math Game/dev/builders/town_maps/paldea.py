@@ -1391,6 +1391,15 @@ for _m, _g in ((AT, "AREA_TWO"), (A3, "AREA_THREE"), (AZ, "ARTAZON"), (A4, "AREA
         _s = min(_near, key=lambda p: abs(p["x"] - _h["x"]) + abs(p["y"] - _h["y"]))
         _add(_m, _h["x"], _h["y"], {"text": "Pokemon Center", "action": "HEAL", "_look": NURSE})
         _add(_m, _s["x"], _s["y"], {"text": "Shop", "action": "SHOP", "_look": CLERK})
+# ---- Hyper Training (12-14, Jordan via the hub: Bottle Caps work only here, never from the Bag): Montenevera's man with an
+# Abomasnow, next to the Pokemon Center (Bulbapedia's Montenevera page; Exp. Candy M x2 on the snow heap near him). The
+# file's own pair: tr0860_hunkm and the Pokemon at his side (npc_poke_base), north-east of the Center's counters.
+_HT = next((p["x"], p["y"]) for p in GEO["MONTENEVERA"]["people"] if p["name"] == "tr0860_hunkm" and p["y"] < 40)
+_HT_MON = next((p["x"], p["y"]) for p in GEO["MONTENEVERA"]["people"] if p["name"] == "npc_poke_base" and p["y"] < 40)
+_add(MV, *_HT, {"text": "Hyper Trainer", "action": "EVENT", "_look": "sheet:b2_c64.png",
+                "event": {"world": "hyper_training", "region": "PALDEA"}})
+_add(MV, *_HT_MON, {"text": "Abomasnow", "action": "EVENT", "_look": "mon:460", "no_tag": True,
+                    "event": {"lines": ["Abomasnow: Abooo! (It looks ready for a hard workout.)"]}})
 KATY_COURT = next((p["x"], p["y"]) for p in GEO["AREA_TWO"]["points"] if p["name"].startswith("event_npc_gym_mushi"))
 # ---- Katy's Gym Test, the olive roll (Jordan 12-07: "Walkable push puzzle"). The course from Scarlet's file
 # (paldea_olive_course.json, paldea-2: rows[r][c] is AREA_TWO tile (c0 + c, r0 + r)): the olive is a crate you push a tile

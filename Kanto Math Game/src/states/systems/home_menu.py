@@ -95,6 +95,12 @@ def entries_for(state):
     if not __import__("src.world.pelago", fromlist=["unlocked"]).unlocked(game.story_manager):
         pelago = None
 
+    def plaza():   # (12-14, Alola gap G11: Festival Plaza and back - src/world/festival_plaza.py)
+        __import__("src.world.festival_plaza", fromlist=["menu"]).menu(game, state)
+    if not (__import__("src.world.festival_plaza", fromlist=["unlocked"]).unlocked(game.story_manager)
+            and hasattr(state, "go_to_area")):
+        plaza = None
+
     def coop():
         from src.states.coop_lobby import CoopState
         game.change_state(CoopState(game, state, "host"))
@@ -105,7 +111,7 @@ def entries_for(state):
            ("PHONE", phone_open, theme.FIGHT), ("RADIO", radio_open, theme.RUN),
            ("POKETCH", __import__("src.world.poketch", fromlist=["opener"]).opener(game), theme.POKEMON),   # (Platinum's watch: src/world/poketch.py)
            ("STATS", lambda: game.change_state(StatsState(game, game.current_state)), theme.MEGA), ("AMIE", amie_open, theme.FIGHT),
-           ("TRAINING", training_open, theme.POKEMON), ("STOUTLAND", stoutland, theme.RUN), ("ROTO LOTO", roto_loto, theme.MEGA), ("PELAGO", pelago, theme.RUN),
+           ("TRAINING", training_open, theme.POKEMON), ("STOUTLAND", stoutland, theme.RUN), ("ROTO LOTO", roto_loto, theme.MEGA), ("PELAGO", pelago, theme.RUN), ("PLAZA", plaza, theme.MEGA),
            ("SAVE", by_name.get("SAVE"), theme.POKEMON), ("LOAD", by_name.get("LOAD"), theme.BAG), ("CO-OP", coop, theme.MEGA),
            ("OPTIONS", by_name.get("OPTIONS"), theme.BACK), ("QUIT", "quit", theme.FIGHT)]
     return [e for e in out if e[1]]

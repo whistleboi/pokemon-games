@@ -4,7 +4,8 @@ these, baked from the same scenes (assets/3d/hoenn_delta). Run on a PC with mode
     python dev/builders/bake_delta_ride.py
 
 Writes assets/graphics/delta_ride/: apex.jpg (the Sky Pillar's top, as the ride starts), space.jpg (space ahead, the planet
-below), meteo.png and delta.png (the meteoroid whole and what comes out of it, on see-through)."""
+below), meteo.png and delta.png (the meteoroid whole and what comes out of it, on see-through), aura.png (ORAS's
+glow round Mega Rayquaza, on black: added over the picture)."""
 import os
 import sys
 
@@ -53,6 +54,12 @@ def main():
     holder.props = [(delta, (0.0, -1.8, 0.0), False, (30.0, 0.0, 1.0))]
     near = {"eye": (0.0, 2.0, 16.0), "target": (0.0, 2.0, 0.0), "fov": 40, "clip": (0.5, 400.0)}
     pygame.image.save(cut(holder.render((240, 240), near, sky=KEY, backdrop=False)), os.path.join(OUT, "delta.png"))
+    aura = live3d.Scene(os.path.join(d, "aura.npz"))   # (ORAS's glow round Mega Rayquaza, seen from behind as on the ride;
+    holder.props = [(aura, (0.0, 0.0, 0.0), False, (90.0, 0.0, D.AURA_K))]   #  on black: the phone adds it over the picture)
+    holder.prop_glows = True
+    near = {"eye": (0.0, 3.0, 22.0), "target": (0.0, 0.0, 0.0), "fov": 40, "clip": (0.5, 400.0)}
+    pygame.image.save(holder.render((320, 320), near, sky=(0, 0, 0), backdrop=False), os.path.join(OUT, "aura.png"))
+    holder.prop_glows = False
     holder.parts = holder_parts
     print("baked", sorted(os.listdir(OUT)))
 

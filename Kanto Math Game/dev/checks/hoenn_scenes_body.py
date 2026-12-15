@@ -777,19 +777,22 @@ check(_ok and any("Wallace:" in l for l in said), f"Sootopolis: Wallace by the C
 _o = find_opt("HOENN_ROUTE_131", "BATTLE WALLACE") if "find_opt" in globals() else None
 story.story_flags["delta_wallace_131"] = True
 _rep_sp = getattr(story, "repel_routes", 0)
-story.repel_routes = 99   # (no wild Pokemon on the Sky Pillar in the way of the scenes: one now and then made these flaky)
+story.repel_routes = 99
 for _n, (_fl, _at, _d) in enumerate(((2, [11, 7], (0, -1)), (3, [5, 2], (-1, 0)), (4, [9, 4], (1, 0)), (5, [7, 2], (-1, 0)),
                                      (6, [9, 3], (1, 0))), 1):
     said.clear()
     _go_floor("HOENN_SKY_PILLAR", _fl, _at, "HOENN_ROUTE_131")
     try:
+        g.current_state.run.floor.movers[:] = [m for m in g.current_state.run.floor.movers if m.kind != "wild"]   # (the wild Pokemon walking
+        #  the floors: one reaching you opened its catch / run choice now and then, and the chapter never came - the flaky fails)
         g.current_state.run.player = tuple(_at); frames(1)
         g.current_state.step(*_d)
     except Exception:
         pass
     _ok = _play(lambda: story.story_flags.get("delta_pillar_ch%d" % _n), 3000,
                 on=_shot_when("Zinnia:", "scene_delta_pillar_%d" % _n))
-    check(_ok and any("Zinnia:" in l for l in said), f"Sky Pillar floor {_fl - 1}F: Zinnia's chapter {_n} of the Draconids' story ({said[:1]})")
+    check(_ok and any("Zinnia:" in l for l in said), f"Sky Pillar floor {_fl - 1}F: Zinnia's chapter {_n} of the Draconids' story ({said[:1]})"
+          + ("" if _ok else f" [{type(g.current_state).__name__} {getattr(getattr(g.current_state, 'run', None), 'index', None)} {getattr(getattr(g.current_state, 'run', None), 'player', None)} ch{_n - 1}={story.story_flags.get('delta_pillar_ch%d' % (_n - 1))} w131={story.story_flags.get('delta_wallace_131')} mode={getattr(g.current_state, 'mode', None)}]"))
 story.story_flags.clear(); story.story_flags.update(_keep); story.inventory.clear(); story.inventory.update(_inv)
 
 print("q) G12 bundle D: the apex in ORAS's order - Rayquaza comes, Dragon Ascent, Zinnia, then the 3D ride and Deoxys")
