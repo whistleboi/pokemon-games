@@ -3922,6 +3922,8 @@
     "PALDEA_PORTO_MARINADA:Gimmighoul": {"pokemon": 999},
     "PALDEA_ZAPAPICO:Chic Kebab": {"sheet": "b2_c79.png"},
     "PALDEA_ZAPAPICO:Gimmighoul": {"pokemon": 999},
+    "TERARIUM_CENTRAL_PLAZA:Crispin": {"sheet": "g5_crispin.png"},
+    "TERARIUM_CENTRAL_PLAZA:Perrin": {"sheet": "pd_perrin.png"},
     "AETHER_PARADISE:Aether Branch Chief Faba": {
       "sheet": "al_faba.png"
     },

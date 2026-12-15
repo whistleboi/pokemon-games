@@ -100,4 +100,6 @@ def condition(story, arg):
     kind, _, n = arg.partition(":")
     if kind == "kitakami":
         return len(registered(story, kitakami_dex(story))) >= int(n or 0)
+    if kind == "blueberry":   # (Perrin's hot tip in the Terarium: 200 of the Blueberry Pokedex - G4 12-14)
+        return len(registered(story, blueberry_dex(story))) >= int(n or 0)
     return False
