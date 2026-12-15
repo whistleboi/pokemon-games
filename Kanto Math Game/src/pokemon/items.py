@@ -649,6 +649,10 @@ MORE_ITEMS = {**{k: {"price": 20000, "text": (f"Its scent gives a Pokemon a {n.t
               # (12-10, Kitakami / Blueberry: Mossfell Confluence's stall sells the apple at $500; the School Store
               #  the alloy for 300 BP - its money price is for any Mart that stocks it)
               "SYRUPY_APPLE": {"price": 500, "text": "A very syrupy apple. Give it to Applin and it evolves into Dipplin."},
+              "BREAD": {"price": 160, "text": "Bread for cooking curry at camp. (A Poke Job reward.)"},
+              "SAUSAGES": {"price": 400, "text": "Sausages for cooking curry at camp. (A Poke Job reward.)"},
+              "PACKAGED_CURRY": {"price": 600, "text": "Ready-made curry for cooking at camp. (A Poke Job reward.)"},
+              "MOOMOO_CHEESE": {"price": 900, "text": "Rich Moomoo cheese for cooking curry at camp. (A Poke Job reward.)"},   # (Galar G10: Poke Job rewards; camp: G15)
               "STRAWBERRY_SWEET": {"price": 500, "text": "A sweet shaped like a strawberry. Give it to Milcery, then spin - it evolves into Alcremie."},
               "BERRY_SWEET": {"price": 500, "text": "A sweet shaped like a berry. Give it to Milcery, then spin - it evolves into Alcremie."},
               "LOVE_SWEET": {"price": 500, "text": "A sweet shaped like a heart. Give it to Milcery, then spin - it evolves into Alcremie."},
