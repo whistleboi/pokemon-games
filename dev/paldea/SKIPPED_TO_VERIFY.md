@@ -971,3 +971,6 @@ Still to verify:
 - The Loyal Three stand spread across the rubble, side to side (they were in a north-south line, one behind another from the camera), facing you.
 - The stations' terminal, bed, journals and warp panels, and the Zero Gate's panel, draw nothing now ("none": a route map's room). A stand-in person was standing on each. The yellow tag over the station's pad is the Journal's route guide: the current mission's way to West Province now goes by the warp.
 - The schoolyard at night: closed. Clive's "after dark" sets pd_star_night; the Academy, Mesagoza and the schoolyard (a room, main 8018a28c7's room tint) draw at night till the gathering ends and you wake in your dorm (assets/data/night_tint.json). Other Academy rooms stay lit. Part 17 checks both ends.
+
+## Hyper Training (12-14, paldea-2; Jordan's rule via the hub: Bottle Caps only through a Hyper Training vendor)
+- Montenevera's Hyper Trainer: Bulbapedia's "next to the Pokemon Center, a man with an Abomasnow" (Exp. Candy M x2 on the snow heap near him). Placed on the file's own pair, tr0860_hunkm (39,23) and the Pokemon at his side (39,22), north-east of the Center's counters. {"world": "hyper_training", "region": "PALDEA"}, Lv. 50. Ours: the Hiker sheet for him and Abomasnow's line. Part 9 checks the Bag does nothing and a Lv. 50 trades a cap for a 31.
