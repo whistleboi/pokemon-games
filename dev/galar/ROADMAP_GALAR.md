@@ -392,15 +392,21 @@ Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule
       Glare / Thunderous Kick / Fiery Wrath at 45); the Reins of Unity untie and tie Calyrex (fusion.py: two pairs, a Rider
       caught fused gives a fresh steed at its level); full Star Tournament teams (three each, levels and moves by version -
       Bulbapedia; our Shield extract has no Crown Tundra trainers, so no TRID_*_ST); Peony's calls (three, on the tundra's
-      maps once each Clue is done). Regi rematches: they already fight again till caught; "Peony's ring" has nothing
-      behind it on Bulbapedia - left as is (tell the hub if it means something else).
+      maps once each Clue is done). Regi rematches: they already fight again till caught - the hub 12-14: that covers
+      the gap card's "Regi rematches"; nothing more.
 - [x] G6. Sword's own tables (tip B): the Shield file carries Sword's (encount_k / encount_symbol_k) -
       galar_rom_tools/swsword.py -> town_maps/galar_sword_wild.json; galar_wild.build(sword=True) gives the Wild Area's
       Sword parts as they are; routes/dungeons with a stretch in the file swap by what it holds (it agreed with the pairs
       everywhere; one Wild Area slot changed: Sword's Rolling Fields Metapod). Route 6's fossil spot by version (Sword
       Dino 44,74, Shield Fish 45,74 - hidden_when; both were there for everyone before).
-- [ ] G7. Marks and titles: weather / time / personality / rare marks on wild Pokemon, the title in battle, the Mark
-      Charm from Peonia (Crown Tundra).
+- [x] G7. Marks and titles (12-14, src/world/galar_marks.py): Galar's wild Pokemon roll for a mark in Sword/Shield's
+      order (Rare 1/1000, the 28 personality 1/100, Uncommon 1/50, the weather's 1/50, the hour's 1/50, Fishing 1/25 on a
+      rod); never a set encounter. Marks sit with the ribbons ("MARK_..."), a marked catch wears it as its title. Titles:
+      every mark + the ribbons Bulbapedia's "Title" lists ("Wild SKWOVET the Peckish appeared!", "Go! ... the Sodden!");
+      the Summary's INFO card shows it, a click changes it. Our four weathers give Shield's nine by the day (a third of
+      rainy days are thunderstorms, snowy ones snowstorms, a quarter of clear ones overcast, fog Misty). The Mark Charm:
+      Bulbapedia has it from Armor Station's Doctor for the Isle of Armor Pokedex (210, Zarude aside), not Peonia - built
+      there (3 extra goes). The Curry Mark waits for G15's camp. Check: galar_g7 (28).
 - [ ] G8. Alcremie: the seven sweets (Hammerlocke's Strawberry Sweet ball back), the spin rule for its 63 forms, the
       Battle Cafe's daily battles giving sweets. (Sprites: Alcremie's forms if the dex art lacks them.)
 - [ ] G9. Gym uniforms on the player's sheet (Sprites lane makes them first) + a League Card editor (background, pose,
