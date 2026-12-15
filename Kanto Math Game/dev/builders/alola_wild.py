@@ -319,11 +319,30 @@ def room_tables():
     return out
 
 
+
+def write_sos():
+    """Alola gap G9 a (12-14): each area with an S.O.S. table ("sos_pool") gets "sos": the helper joins the field at once
+    (two out: the caller and its helper, as Sun / Moon), with Ultra Sun / Ultra Moon's chain rewards (perfect IVs, a
+    Hidden Ability chance, more Shiny rolls) - S10's src/states/battle_many.py SosBattleState. One line after "sos_pool"."""
+    path = os.path.join(GAME, "assets", "data", "alola_area_data.json")
+    s = open(path, encoding="utf-8", newline="").read()
+    s = re.sub(r'\n[ \t]*"sos": \{[^\n]*\},\r?(?=\n)', "", s)   # (rerun: replaced, never twice)
+    s = re.sub(r'\n([ \t]*)("sos_pool": "[A-Z0-9_]+")', lambda m: "\n%s\"sos\": %s,%s\n%s%s" % (
+        m.group(1), json.dumps(SOS), "\r" if "\r\n" in s else "", m.group(1), m.group(2)), s)
+    s = re.sub(r'(?<=[{,] )"sos": \{[^}]*\}, (?="sos_pool")', "", s)   # (an area on one line: inline, before "sos_pool")
+    s = re.sub(r'(?<=[{,] )("sos_pool": "[A-Z0-9_]+")', lambda m: '"sos": %s, %s' % (json.dumps(SOS), m.group(1)), s)
+    json.loads(s)
+    open(path, "w", encoding="utf-8", newline="").write(s)
+
+
+SOS = {"join": True, "max": 2, "bonus": True}
+
 if __name__ == "__main__":
     room_tables()
     p = pools()
     write(p)
     write_versions()
+    write_sos()
     ft = fish_tables()
     write_fish(ft)
     print(len(ft), "places with their own fishing:", sorted(ft))

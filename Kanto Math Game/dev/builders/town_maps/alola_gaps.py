@@ -56,3 +56,25 @@ for (_x, _y), (_shop, _name) in {(15, 3): ("usum_royal_1", "Exchange: stat items
                                  (19, 3): ("usum_royal_4", "Exchange: held items")}.items():
     _add_person(_dome, *_art_near(_dome, _x, _y), {"text": _name, "action": "BP_SHOP", "shop": _shop,
                                                    "_look": "sheet:kx_lady.png", "condition": [B5_ROYAL]})
+
+# ---------------------------------------------------------------- G9 b: Totems fight beside their allies (USUM)
+# Every Totem battle with an ally (the trials, the SM rematches, the Totem Stickers' ones) is two-on-one: battle option
+# "many" (S10, src/states/battle_many.py) - the Totem calls its ally onto the field beside it on turn one, knocking out
+# the Totem wins and its allies leave. A "totem" with no ally (an aura alone: Ultra Necrozma, the Island Kahunas'
+# Z-powered partners) stays a one-on-one battle.
+def _g9_totems(node):
+    n = 0
+    if isinstance(node, dict):
+        t = node.get("totem")
+        if isinstance(t, dict) and (t.get("ally") or t.get("ally2")) and "team" in node:
+            node["battle_options"] = dict(node.get("battle_options") or {}, many=True)
+            n += 1
+        for v in node.values():
+            n += _g9_totems(v)
+    elif isinstance(node, list):
+        for v in node:
+            n += _g9_totems(v)
+    return n
+
+
+_G9_TOTEMS = _g9_totems(MAPS)

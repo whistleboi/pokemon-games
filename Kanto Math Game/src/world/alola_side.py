@@ -122,8 +122,11 @@ def _wild_flag(state, ev, lines, show):
         natures.set_nature(mon, w["nature"])
     mon.current_hp = mon.get_max_hp()
 
+    class OneOnOne(WildBattleState):   # (a story Pokemon, one on one: never the S.O.S. field - S10's hook is for
+        pass                           #  WildBattleState itself; its flag is the plain battle's win / catch, gap G9)
+
     def go():
-        battle = WildBattleState(game, mon, game.story_manager.current_area_key)
+        battle = OneOnOne(game, mon, game.story_manager.current_area_key)
         battle.victory_flag = w["flag"]   # (set once it's beaten or caught: battle.py's boss win / catch)
         if hasattr(state, "_play_data"):
             battle.play_state_data = state._play_data()
