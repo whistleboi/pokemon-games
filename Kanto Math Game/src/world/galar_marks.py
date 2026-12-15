@@ -78,6 +78,7 @@ RIBBON_TITLES = {
     "Kalos Champion Ribbon": "the Kalos Champion", "Hoenn Champion Ribbon": "the Hoenn Champion",
     "Alola Champion Ribbon": "the Alola Champion", "Galar Champion Ribbon": "the Galar Champion",
     "Paldea Champion Ribbon": "the Paldea Champion",
+    "Mightiest Mark": "the Unrivaled",   # (Scarlet/Violet's 7-star raids, kept as a ribbon key: src/world/paldea_seven.py, Paldea G10 12-15)
     "Coolness Master Ribbon": "the Former Star", "Beauty Master Ribbon": "the Vintage Beauty",
     "Cuteness Master Ribbon": "the Former Idol", "Cleverness Master Ribbon": "the Historic Genius",
     "Toughness Master Ribbon": "the Formerly Buff", "Contest Star Ribbon": "the Shining Star",

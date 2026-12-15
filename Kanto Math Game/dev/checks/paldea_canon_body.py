@@ -426,4 +426,36 @@ story.current_area_key = _ar15
 check(_m15.tera_type == "FIRE" and not getattr(_m15, "_wild_tera", False) and _n15.tera_type == "FAIRY",
       f"Entei's set Tera stays Fire; a plain wild one still shimmers ({_m15.tera_type}, {_n15.tera_type})")
 
+print("G10 (12-15): the Item Printer (Bulbapedia's Item Printer page)")
+from src.world import paldea_printer as _pr, paldea_lp as _lp10, battle_points as _bp10
+import random as _r10
+_f10 = dict(story.story_flags); _inv10 = dict(story.inventory)
+_rs = [c for k, c in _ev4 if k == "TERARIUM_CENTRAL_PLAZA" and (c.get("event") or {}).get("world") == "paldea_printer"]
+check(len(_rs) == 1 and _rs[0]["condition"] == ["pd_bb_club"], "Reese by the printer in the League Club Room")
+check(len(_pr.standard(1)) >= 115 and not any(r[0] in _pr.NEVER for r in _pr.standard(4)) and "STELLAR_TERA_SHARD" not in
+      [r[0] for r in _pr.standard(3)] and len(_pr.lotto()) >= 20,
+      f"Scarlet's table: {len(_pr.standard(1))} items (no Bottle Caps; no Stellar Shards below Master Ball), {len(_pr.lotto())} balls")
+check(_pr.rate("Ditto Goo", 1) == 45 and _pr.rate("Ditto Goo", 2) == 54 and _pr.rate("Ditto Goo", 3) == 68 and _pr.rate("Venonat Fang", 2) == 14,
+      "the material rates by tier")
+story.story_flags.pop(_pr.FLAG, None)
+check(_pr.run(story, 1) == "not installed", "not installed at first")
+_pr.kept(story)["tier"] = 1
+story.story_flags[_lp10.MATS_FLAG] = {"Venonat Fang": 9, "Gimmighoul Coin": 500}
+story.story_flags[_bp10.BP_FLAG] = 100
+check(_pr.pick_materials(story, 1, 1) == {"Venonat Fang": 9} and _pr.pick_materials(story, 2, 1) is None,
+      f"the materials are picked for you, never a Gimmighoul Coin ({_pr.pick_materials(story, 1, 1)})")
+_out = _pr.run(story, 1, _r10.Random(3))
+check(isinstance(_out, tuple) and len(_out[0]) == 1 and _bp10.bp(story) == 95 and "Venonat Fang" not in _lp10.materials(story),
+      f"one job: 5 BP and 100% of materials for {_out[0] if isinstance(_out, tuple) else _out}")
+story.story_flags[_lp10.MATS_FLAG] = {"Ditto Goo": 30}
+k = _pr.kept(story); k.update(tier=3, jobs=0, bonus="ball", left=10)
+_out = _pr.run(story, 10, _r10.Random(5))
+check(isinstance(_out, tuple) and all(any(key == r[0] for r in _pr.LOTTO) for key, _n in _out[0]) and k["left"] == 0 and k["jobs"] == 10,
+      f"the Poke Ball Lotto for its 10 jobs: {_out[0] if isinstance(_out, tuple) else _out}")
+k.update(tier=1, jobs=25)
+check(_pr.upgrade_due(story) == ("Great Ball", 200), "the Great Ball upgrade after 25 jobs")
+k.update(tier=3, jobs=200); story.story_flags.pop("pd_ud_done", None)
+check(_pr.upgrade_due(story) is None, "the Master Ball one waits for Terapagos")
+story.story_flags.clear(); story.story_flags.update(_f10); story.inventory = _inv10
+
 print(f"\n##### {len(fails)} failures")

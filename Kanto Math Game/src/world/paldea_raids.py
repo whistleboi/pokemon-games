@@ -78,6 +78,13 @@ def dress(pokemon, star, area, rng=random, game=None):
     """The boss takes its row of the table: its moves, and the rules the battle reads (pokemon.tera_row)."""
     def base(i):
         return {7007: 745, 7044: 745}.get(int(i), int(i))
+    seven = getattr(pokemon, "_seven", None)
+    if seven:   # (the 7-star crystal's boss: its own row - src/world/paldea_seven.py, G10 12-15)
+        from src.world import paldea_seven
+        pokemon.tera_row = paldea_seven.tera_row(seven)
+        pokemon.moves = list(seven["moves"])
+        pokemon.__dict__.pop("pp", None)
+        return
     got = [r for p in (part_of(area), "", "su1", "su2") for r in rows(star, p) if base(r["id"]) == base(pokemon.id)]
     if not got:   # (not in the table: Area Zero's event crystals - the other version's Paradox Pokemon: a 5-star's numbers, its own moves)
         from src.pokemon import moves
@@ -111,7 +118,8 @@ def state(battle):
         return None
     st = battle.__dict__.get("_tera_raid")
     if st is None:
-        st = battle._tera_raid = {"time": TIME, "cheers": CHEERS, "atk": 0, "def": 0, "shield": None, "top": 1, "acts": list(row["acts"]),
+        total = TIME + (6 if row.get("seven") else 0)   # (a 7-star raid's few more turns: ours, G10)
+        st = battle._tera_raid = {"time": total, "total": total, "cheers": CHEERS, "atk": 0, "def": 0, "shield": None, "top": 1, "acts": list(row["acts"]),
                                   "row": row, "over": False}
     return st
 
@@ -191,7 +199,7 @@ def turn_end(battle):
         battle.turn_actions.clear()
         battle.show_message(["Time's up!", f"{name} blew everyone out of the crystal..."], callback=battle.on_flee_complete)
         return
-    hp, left = _share(battle), 100.0 * st["time"] / TIME
+    hp, left = _share(battle), 100.0 * st["time"] / st.get("total", TIME)
     row = st["row"]
     if st["shield"] is None and row["shield_hp"] and (hp <= row["shield_hp"] or left <= (row["shield_time"] or 0)):
         st["shield"] = st["top"] = max(1, int(battle.opp_max_hp * SHIELD))
@@ -211,6 +219,10 @@ def turn_end(battle):
                 its[k] = max(0, v)
             foe.cure_status()
             lines.append(f"{name} shook off everything holding it back!")
+        elif act[1] == 4:   # (7-star bosses: your Tera Orb's charge stolen - G10 12-15)
+            from src.pokemon import zpower
+            battle.game.story_manager.story_flags[zpower.ORB_EMPTY] = True
+            lines.append(f"{name} stole the Tera Orb's charge!")
         elif act[1] == 3:
             battle._foe_next_move = act[3]
             battle.turn_actions.insert(0, battle.opponent_attack)
@@ -327,6 +339,9 @@ def rewards(game, boss, rng=random):
     star, kind_of = row["star"], str(getattr(boss, "tera_type", None) or "NORMAL").upper()
     got, lot = [(k, n) for k, n, who in (data.get("fixed") or {}).get(row["fixed"], ()) if who in (0, 1)], \
         (data.get("lottery") or {}).get(row["lottery"], ())
+    if row.get("seven"):   # (the 7-star boss's own fixed rewards: src/world/paldea_seven.py)
+        from src.world import paldea_seven
+        got = paldea_seven.drops(game.story_manager, paldea_seven.by_key(row["seven"]), kind_of)
     if lot:
         got += [(k, n) for k, n, _w in rng.choices(lot, weights=[w for _k, _n, w in lot], k=DRAWS.get(star, 4))]
     out = {}

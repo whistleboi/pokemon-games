@@ -6333,9 +6333,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         gmax = pick.endswith("-gmax")
         pid = int(pick.split("-")[0])
 
+        form = "gmax" if gmax else (pick.split("-", 1)[1] if star == 7 and "-" in pick else "normal")   # (7: Hisuian forms, G10)
+
         class _Look:  # (just what the walking sheet needs)
             def __init__(self):
-                self.id, self.form, self.is_shiny = pid, "gmax" if gmax else "normal", False
+                self.id, self.form, self.is_shiny = pid, form, False
         img = self._follower_img(_Look(), (0, 1))
         if img is None:
             from src.minigames.base import icon
