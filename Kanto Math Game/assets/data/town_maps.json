@@ -2612758,7 +2612758,34 @@
        },
        "condition": [
         "hi_origin_ore",
-        "not:hi_origin_ball"
+        "not:hi_origin_ball",
+        "not:world:hisui_research:promote"
+       ]
+      },
+      {
+       "text": "Cyllene",
+       "action": "EVENT",
+       "_look": "sheet:hi_cyllene.png",
+       "event": {
+        "world": "hisui_research",
+        "promote": true,
+        "lines": []
+       },
+       "condition": [
+        "world:hisui_research:promote"
+       ]
+      },
+      {
+       "text": "Cyllene",
+       "action": "EVENT",
+       "_look": "sheet:hi_cyllene.png",
+       "event": {
+        "world": "hisui_research",
+        "shiny_charm": true,
+        "lines": []
+       },
+       "condition": [
+        "world:hisui_research:shiny_charm"
        ]
       }
      ],
@@ -2612846,12 +2612873,12 @@
       {
        "text": "Professor Laventon",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Laventon: Every Pokemon you catch tells us more about Hisui. Keep it up!"
-        ]
-       },
        "_look": "sheet:hi_laventon.png",
+       "event": {
+        "world": "hisui_research",
+        "report": true,
+        "lines": []
+       },
        "condition": [
         "hi_buizel_shown"
        ]

@@ -406,6 +406,8 @@ def _start_event_battle(game, area_key, t_info, flag):
     titan_view.start(game, battle, t_info)
     from src.world import paldea_bosses   # (Paldea's Titans, Starmobiles, Terapagos...: the wide named HP bar, its own rules; F8 12-12)
     paldea_bosses.attach(battle, t_info)
+    from src.world import hisui_research   # (Hisui: a Trainer's battle counts for research tasks - moves seen, foes
+    hisui_research.attach(battle)          #  knocked out; nothing elsewhere: G11 12-15)
     return TrainerIntroState(game, sprite, t_info.get("_intro_lines") or ["..."], battle)
 
 

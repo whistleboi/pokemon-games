@@ -307,8 +307,8 @@ _add(_r["hall_1f"], "GALAXY_HALL_1F", 31, 21, [
     _ev("Professor Laventon", LAVENTON, {"flag": "hi_buizel_shown", "lines": [
         "Laventon: A Buizel! Look at that tail - two tails! Wonderful research. Go and tell Cyllene, she keeps the"
         " records."]}, ["received_pokedex_hisui", W + "caught:418", "not:hi_buizel_shown"]),
-    _say("Professor Laventon", "Laventon: Every Pokemon you catch tells us more about Hisui. Keep it up!", _look=LAVENTON,
-         condition=["hi_buizel_shown"]),
+    # (G11, 12-15: Legends: Arceus's research report - every task done since the last, credited as research points)
+    _ev("Professor Laventon", LAVENTON, {"world": "hisui_research", "report": True, "lines": []}, ["hi_buizel_shown"]),
 ])
 _add(_r["hall_1f"], "GALAXY_HALL_1F", 33, 8, [
     _say("Cyllene", "Cyllene: I'm Cyllene, captain of the Survey Corps. Members only beyond this desk.", _look=CYLLENE,
@@ -1981,6 +1981,13 @@ _more(_r["hall_1f"], "Cyllene", [
         "Cyllene: And balms for the fight, from Calaba's recipes. Go.",
         "{player_name} received the Origin Ball, 10 Time Balms and 10 Space Balms!"]}, ["hi_origin_ore", "not:hi_origin_ball"]),
 ], "hi_origin_ore")   # ("The summit..." stays till the ore is found)
+# (G11, 12-15: past the sixth star - the story's last - Cyllene promotes on research points alone, at the game's own
+#  thresholds; every entry Complete and Arceus's too: her Shiny Charm. src/world/hisui_research.py)
+_more(_r["hall_1f"], "Cyllene", [
+    _ev("Cyllene", CYLLENE, {"world": "hisui_research", "promote": True, "lines": []}, ["world:hisui_research:promote"]),
+    _ev("Cyllene", CYLLENE, {"world": "hisui_research", "shiny_charm": True, "lines": []},
+        ["world:hisui_research:shiny_charm"]),
+], "world:hisui_research:promote")
 _add6(JUB, "JUBILIFE_VILLAGE", 74, 30, _say(
     "Cogita", "Cogita: Take the legend you caught with you. Time and space must stand together against it.", _look=COGITA,
     condition=["hi_origin_ball", "not:hi_credits"]))

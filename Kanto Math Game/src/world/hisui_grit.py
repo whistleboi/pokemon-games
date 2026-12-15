@@ -108,6 +108,9 @@ def wild_battle(state, battle):
     mover = (getattr(state, "pending", None) or (None, None))[1] or getattr(state, "encounter", None)
     from src.world import hisui_spawns
     hisui_spawns.gone(state, mover)   # (its spawner waits before filling the place: G10a)
+    from src.world import hisui_research   # (research tasks: its catch, the moves seen and foes knocked out - G11)
+    hisui_research.watch(state, mover)
+    hisui_research.attach(battle)
     if mover is not None:
         got = throw_hooks(state, mover)
         if got.get("sneak"):
