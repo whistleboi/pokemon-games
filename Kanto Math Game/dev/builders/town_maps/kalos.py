@@ -31,7 +31,9 @@ NO_BALL = {(285, 7), (285, 8),            # (Route 22 past the river: shut till 
 _XV, _YV = "world:kalos_story:version_x", "world:kalos_story:version_y"
 GLINT = {38: [("GYARADOSITE", None)], 200: [("MEDICHAMITE", None)], 316: [("SCIZORITE", None)],
          307: [("ALAKAZITE", None)], 325: [("GARCHOMPITE", None)], 350: [("BANETTITE", None)],
-         276: [("MANECTITE", _XV), ("HOUNDOOMINITE", _YV)], 160: [("TYRANITARITE", _XV), ("AGGRONITE", _YV)]}
+         276: [("MANECTITE", _XV), ("HOUNDOOMINITE", _YV)], 160: [("TYRANITARITE", _XV), ("AGGRONITE", _YV)],
+         286: [("PINSIRITE", _XV), ("HERACRONITE", _YV)]}   # (12-14 gap G1: Santalune's stone glints in the grass north of
+#  Route 2's way in after the League, as X; its ball #8 holds X's Potion again)
 
 
 # (Reflection Cave B2F's pool of light, X's (6, 23), is in the west pocket X reaches through zone 308 - not built: the
@@ -595,10 +597,7 @@ FOREST_PEOPLE = {
        _rival("Rival ", "Santalune Forest... a good place to test my skills.", condition=FOREST_FRIENDS + ["xy_forest_ball"]),
     6: _ball("Poke Ball deep in the trees", "POTION", "xy_ball_forest_1", name="a Potion"),
     7: _ball("Poke Ball beside the lass", "balls", "xy_ball_forest_2", name="a Poke Ball"),
-    8: [_ball("Poke Ball near the way in", "PINSIRITE", "xy_ball_forest_mega", name="the Pinsirite",
-              condition=["world:kalos_story:version_x"]),
-        _ball("Poke Ball near the way in ", "HERACRONITE", "xy_ball_forest_mega", name="the Heracronite",
-              condition=["world:kalos_story:version_y"])],
+    8: _ball("Poke Ball near the way in", "POTION", "xy_ball_forest_3", name="a Potion"),
     9: _ball("Poke Ball by the grass", "POTION", "xy_ball_forest_4", name="a Potion"),
     10: _ball("Poke Ball in the corner", "ANTIDOTE", "xy_ball_forest_5", name="an Antidote"),
 }
@@ -911,7 +910,14 @@ LAB_2F = room(84, {1: _gift("Scientist by the plants", ["Being with Pokemon all 
                             "LUXURY_BALL", "xy_lab_luxury",
                             ["A Pokemon caught in a Luxury Ball becomes friendly more quickly."], count=5),
                    0: _say("Researcher", "The professor studies Evolution and change. They say he learned a lot from Professor Rowan in Sinnoh."),
-                   2: _say("Inventor", "I'm developing a tool for my research. It's hard work! Please be patient."),
+                   2: [_say("Inventor", "I'm developing a tool for my research. It's hard work! Please be patient.",
+                            condition=["not:beat_kalos_champion"]),
+                       _gift("Inventor", ["Oh, the Champion! Perfect timing - my tool is finished at last!",   # (X: the Lab 2F
+                                          "It's called the Poke Radar. Use it in tall grass and the grass nearby shakes.",   #  Scientist,
+                                          "Keep meeting the same kind of Pokemon and you'll build a chain... and rare ones may turn up!"],  # after the League)
+                             "POKE_RADAR", "xy_poke_radar",
+                             ["The Poke Radar charges as you walk. Chain the same Pokemon and see what turns up!"],
+                             condition=["beat_kalos_champion"])],
                    3: _say("Researcher by the desk", "Some Pokemon look different depending on whether they're male or female."),
                    4: _say("Boy by the machine", "Every Pokemon has an Ability. Some work in battle, some out in the field."),
                    5: _say("Girl by the window", "Battling in perfect step with my favourite Pokemon gives me chills!")},
@@ -2143,7 +2149,18 @@ COUMARINE = town(
                             4: _say("Tourist", "I'm just like Ramos! I always keep a Gogoat with me too!"),
                             5: _say("Tourist", "Diantha the movie star stays at this hotel often. Imagine!")},
                       {}, links={195: ("^", "ROOM:hotel_2f")}),
-        "hotel_2f": room(195, {0: _say("Game Director", "Hello! I am the Game Director. Fill in your Pokedex and come and show me!"),
+        "hotel_2f": room(195, {0: {"text": "Game Director", "action": "EVENT", "event": {   # (X: the Oval Charm for the Kalos
+                                   "stages": [                                            #  Pokedex, the Shiny Charm for the National)
+                                       {"flag": "xy_oval_charm", "ready": ["dex_caught:KALOS"], "gift_item": {"OVAL_CHARM": 1},
+                                        "lines": ["Game Director: Is that... the Kalos Pokedex? Every page filled in! Splendid work!",
+                                                  "Game Director: A game is only as good as its players. Please take this Oval Charm.",
+                                                  "Game Director: It's said Eggs turn up at the Day Care more often for whoever carries it.",
+                                                  "You received the Oval Charm!"]},
+                                       {"flag": "xy_shiny_charm", "ready": ["dex_caught:NATIONAL:721"], "gift_item": {"SHINY_CHARM": 1},
+                                        "lines": ["Game Director: The National Pokedex, complete?! You've met every Pokemon there is!",
+                                                  "Game Director: This is the Shiny Charm. With it, Pokemon in rare colours are said to appear more often.",
+                                                  "You received the Shiny Charm!"]}],
+                                   "then": {"lines": ["Game Director: Hello! I am the Game Director. Fill in your Pokedex and come and show me!"]}}},
                                1: _say("Gentleman", "Team Flare are out and about causing a ruckus. Nothing good comes of that lot."),
                                2: _say("Tourist", "Give a Pokemon a Lucky Egg and it earns a bit more Exp.!")},
                          {}, links={194: ("v", "ROOM:hotel")}),
@@ -6200,20 +6217,21 @@ _GOURMET_F = {"Audrey", "Talia", "Michelle", "Adeline"}
 
 
 def _course(no, stages, tm, cond):
-    """Rintaro's Full Course of Battles at Le Nah: the Gourmets one after another (Z-A's no-healing rule isn't built -
-    each is its own battle). One table, its options in order; the last sets za_sm<no>."""
-    out, prev = [], list(cond)
+    """Rintaro's Full Course of Battles at Le Nah: the Gourmets one after another with no healing between (12-14 gap G1,
+    as Z-A: kalos_story "course" - each win goes straight on to the next; a loss starts the meal over). Sets za_sm<no>."""
+    flag = "za_sm%03d" % no
+    battles, intros = [], []
     for i, (who, team, lv) in enumerate(stages):
-        flag = "za_sm%03d" % no if i == len(stages) - 1 else "za_sm%03d_%d" % (no, i + 1)
-        out.append(_za_fight("Full Course %s" % ("*" * {29: 1, 60: 2, 94: 3}[no]), "b2_c44.png",   # (Jordan 12-08: a class Kalos has no sheet
-                             #  or picture for wears Black 2's - a Gourmet the Gentleman / Socialite, kanto_handoff/standin_sprites)
-                             ["Rintaro: Full Course of Battles, course %d of %d - %s, at your table." % (i + 1, len(stages), who)],
-                             flag, _za_battle(who, "GOURMET", "b2_socialite.png" if who.split()[-1] in _GOURMET_F else "b2_gentleman.png", team, [lv] * len(team),
-                                              "%s: My compliments to the Trainer." % who,
-                                              **({"mega": 248} if 248 in team else {})),
-                             prev, done=["Rintaro: The full course, finished. Bravo."]))
-        prev = list(cond) + [flag]
-    return out
+        battles.append(_za_battle(who, "GOURMET", "b2_socialite.png" if who.split()[-1] in _GOURMET_F else "b2_gentleman.png",   # (Jordan
+                                  team, [lv] * len(team), "%s: My compliments to the Trainer." % who,   #  12-08: a class Kalos has no sheet or
+                                  **({"mega": 248} if 248 in team else {})))   #  picture for wears Black 2's - kanto_handoff/standin_sprites)
+        intros.append(["Rintaro: Full Course of Battles, course %d of %d - %s, at your table." % (i + 1, len(stages), who)])
+    o = _za_fight("Full Course %s" % ("*" * {29: 1, 60: 2, 94: 3}[no]), "b2_c44.png",
+                  ["Rintaro: The Full Course of Battles - %d courses, served one after another. No breaks, no healing between." % len(stages)],
+                  flag, battles[0], cond, done=["Rintaro: The full course, finished. Bravo."])
+    o["event"] = {"world": "kalos_story", "lines": o["event"]["lines"], "flag": flag, "done": o["event"]["done"],
+                  "course": {"flag": flag, "stages": battles, "lines": intros, "done": ["Rintaro: The full course, finished. Bravo."]}}
+    return o
 
 
 # ---------------------------------------------------------------------- Lv. 30-34 (after Zygarde's test, MM10)
@@ -6719,8 +6737,11 @@ def _b15r_rocks(m, z, model):
     m["smash_wild"] = True
 
 
-def _b15r_mount(flag, lines):
-    return {"trigger": "enter", "every": True, "condition": ["not:" + flag], "cast": [], "call": list(lines), "mark": flag}
+def _b15r_mount(m, spots, name, look, flag, lines):
+    """(12-14 gap G1, as X) The ride waits at each end of its route: talk to it to climb on. Gone while you ride it."""
+    for x, y in spots:
+        _add_person(m, x, y, {"text": name, "action": "EVENT", "_look": look, "condition": ["not:" + flag],
+                              "event": {"lines": list(lines), "flag_values": {flag: True}}})
 
 
 def _b15r_dismount(m, flag, lines):
@@ -6748,8 +6769,9 @@ def _b15r_unperson(m, text):
 # route, but they can be easily smashed apart by Rhyhorn" - you climb on at the route's start and ride to Glittering Cave.
 # Here: X's rough ground (kind 0x25, and its rocky rims 0x20 / 0x31) is barred till you ride; the Rhyhorn kneels for you
 # as you come onto the route (from the gate or the cave), and you get off going into the gate or the cave. X's ten rocks
-# (model 8205) are cracked rocks Rhyhorn smashes. Not X-exact: X mounts by talking to Rhyhorn and lets you get off on
-# plain ground anywhere. (You're drawn seated on it: src/world/rides.py, region/systems 12-02.)
+# (model 8205) are cracked rocks Rhyhorn smashes. 12-14 gap G1: you talk to the Rhyhorn to climb on, as X - one waits
+# by the gate's strip, one by the cave mouth. Not X-exact: X lets you get off on plain ground anywhere. (You're drawn
+# seated on it: src/world/rides.py, region/systems 12-02.)
 _R9 = ROUTE_9
 _R9["barred"] = list(_R9.get("barred") or []) + [{
     "tiles": [[x, y] for x, y in _RIDES["route9_rough"] if _R9["art"][y][x] == "."], "look": "unseen",
@@ -6759,9 +6781,9 @@ _R9["slopes"] = ["%d,%d" % (x, y) for x, y in _RIDES["route9_rims"] if _R9["art"
 #  down off the gate's strip and up to the cave mouth - the live walk's level edges let you ride over them)
 _b15r_rocks(_R9, 267, 8205)
 _R9["smash_words"] = ["Rhyhorn charged the rock and smashed it to pieces!"]
-_R9["scenes"] = list(_R9.get("scenes") or []) + [_b15r_mount("xy_ride_rhyhorn", [
-    "Rhyhorn: Groooh! (A Rhyhorn kneels down for you.)", "{player_name} climbed onto Rhyhorn's back!"])]
 _b15r_unperson(_R9, "Rhyhorn")
+_b15r_mount(_R9, [(13, 16), (84, 6)], "Rhyhorn", "mon:111", "xy_ride_rhyhorn", [
+    "Rhyhorn: Groooh! (A Rhyhorn kneels down for you.)", "{player_name} climbed onto Rhyhorn's back!"])
 for _m in (GATE_AMBRETTE, GLITTERING):
     _b15r_dismount(_m, "xy_ride_rhyhorn", ["{player_name} hopped down from Rhyhorn's back."])
 
@@ -6778,9 +6800,10 @@ _R17["barred"] = list(_R17.get("barred") or []) + [{
     "lines": ["The snow is far too deep to wade through on foot. Only a Mamoswine could plow through it."]}]
 _b15r_rocks(_R17, 278, 8245)
 _R17["smash_words"] = ["Mamoswine plowed into the snow-covered rock and smashed it!"]
-_R17["scenes"] = list(_R17.get("scenes") or []) + [_b15r_mount("xy_ride_mamoswine", [
-    "Mamoswine: Swiii! (Mamoswine lowers its head for you.)", "{player_name} climbed onto Mamoswine's back!"])]
 _b15r_unperson(_R17, "Mamoswine")
+_b15r_mount(_R17, [(66, 54), tuple(_near_open(_R17, 143, 94))], "Mamoswine", "mon:473", "xy_ride_mamoswine", [
+    "Mamoswine: Swiii! (Mamoswine lowers its head for you.)", "{player_name} climbed onto Mamoswine's back!"])   # (G1: talk to
+#  it, as X - by the Dendemille side where its Trainer waits, and by the Anistar gate)
 for _m in (DENDEMILLE_GATE_EAST, ANISTAR_GATE_WEST):
     _b15r_dismount(_m, "xy_ride_mamoswine", ["{player_name} hopped down from Mamoswine's back."])
 
@@ -6822,7 +6845,7 @@ _R12["scenes"] = list(_R12.get("scenes") or []) + [{"trigger": "enter", "every":
 # in Lumiose, not Coumarine (Coumarine's way between the bay and Hillcrest is the monorail, built in batch 6), so it is
 # built where X has it: a Gogoat waits at each stop (X's stops, east to west, where a door names them; the two avenue
 # stops have no door and are left out), and takes you to any other stop on its boulevard for $200 (X goes stop by stop,
-# east or west; here you pick the stop). After the blackout, as the cabs.
+# east or west - 12-14 gap G1: here too, the next stop east or the next stop west). After the blackout, as the cabs.
 _SHUTTLE = {"south": [("South Blvd. East Stop", LUMIOSE_SOUTH, 63, 83), ("Route 4 Gate Stop", LUMIOSE_SOUTH, 63, 70),
                       ("Video Studio Stop", LUMIOSE_SOUTH, 63, 107), ("Cafe Soleil Stop", LUMIOSE_SOUTH_W, 64, 125),
                       ("South Blvd. West Stop", LUMIOSE_SOUTH_W, 64, 71)],
@@ -6834,9 +6857,12 @@ for _blvd, _stops in _SHUTTLE.items():
     for _k, (_label, _m, _z, _rz) in enumerate(_stops):
         _x, _y = _door_spot(_m, _z, _rz)
         _x, _y = _near_open(_m, _x - 2, _y + 1)
+        _next = ([["East to " + _at[_k - 1][0]] + _at[_k - 1][1:]] if _k > 0 else []) + \
+                ([["West to " + _at[_k + 1][0]] + _at[_k + 1][1:]] if _k + 1 < len(_at) else [])
         _add_person(_m, _x, _y, {"text": "Gogoat Shuttle", "action": "EVENT", "_look": "mon:673", "condition": [POWER],
-                                 "event": {"world": "kalos_story", "flat": 200, "cab": [s for j, s in enumerate(_at) if j != _k],
-                                           "lines": ["Gogoat Shuttle: %s. Ride a Gogoat to any stop on this boulevard - $200!" % _label]}})
+                                 "event": {"world": "kalos_story", "flat": 200, "cab": _next,
+                                           "lines": ["Gogoat Shuttle: %s. The Gogoat runs stop by stop along the boulevard - "
+                                                     "$200 to the next stop east or west!" % _label]}})
 
 
 # ---------------------------------------------------------------------------------------- 5. Route 5's grind rails
@@ -6896,12 +6922,15 @@ _b15r_person(_LH, "Punk Guy", lambda o: [
 # (the map's "belts", src/states/overworld/dungeon.py): the first carries you from the entry hall north and west to 10,16,
 # the second east over the stairwell from the northwest walkway to 14,3 (X's belt model spans the gap at 13,3: opened).
 # The computer at 4,22 turns both round; coming back onto the floor they run their own way again ("temporarily").
-# Not X-exact: X's belts run longer (its triggers also stand at 9,15 / 9,11 / 27,18 - belts our one floor can't hold
-# without cutting the switch's room and the stairs off), and X's two floors are one here.
+# 12-14 gap G1: X's belt at 9,15 / 9,11 too - a third belt carrying you north up the west passage from 10,16's landing
+# (checked: the switch, the stairs, the president's door and every ball stay reachable). Still not X-exact: X's 27,18
+# trigger stands in the east hall's only way in - a belt there would leave it one-way into a dead end on our one floor
+# (X's two floors are one here).
 _FF = POKEBALL_FACTORY["rooms"]["floor"]
 _b15_set(_FF, [(13, 3)], ".")
 _FF["belts"] = [{"flag": "xy_factory_belts", "path": [[15, y] for y in range(20, 15, -1)] + [[x, 16] for x in range(14, 9, -1)]},
-                {"flag": "xy_factory_belts", "path": [[x, 3] for x in range(9, 15)]}]
+                {"flag": "xy_factory_belts", "path": [[x, 3] for x in range(9, 15)]},
+                {"flag": "xy_factory_belts", "path": [[9, y] for y in range(15, 10, -1)]}]
 _FF["sign_events"] = {"4,22": {"text": "Conveyor switch", "action": "EVENT", "event": {
     "world": "kalos_story", "toggle": "xy_factory_belts",
     "lines": ["{player_name} pressed the conveyor switch.", "Ka-chunk! The conveyor belts are running the other way!"]}}}

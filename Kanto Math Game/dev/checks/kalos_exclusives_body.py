@@ -83,4 +83,13 @@ for ver in ("X", "Y"):
     visit("LUMIOSE_CITY", "lab_3f", gives(zard))
     check(inv.get(zard, 0) >= 1 and flags.get("xy_charizardite_other"), f"Sycamore: the {zard} with a Charizard in the Hall of Fame (kalos_s15)")
 
+# 12-14 gap G1: Santalune Forest's ball holds X's Potion again; the version's stone glints there after the League (as X)
+_sf = [c for o in _tm["SANTALUNE_FOREST"]["people"] for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict)]
+_ball = [c for c in _sf if c.get("text") == "Poke Ball near the way in"]
+check(len(_ball) == 1 and (_ball[0]["event"].get("gift_item") or {}) == {"POTION": 1},
+      f"Santalune: the ball near the way in holds a Potion ({[c['event'].get('gift_item') for c in _ball]})")
+_gl = {k: c.get("condition") for c in _sf if c.get("text") == "Something sparkling" for k in (c["event"].get("gift_item") or {})}
+check(set(_gl) == {"PINSIRITE", "HERACRONITE"} and all("xy_mega_ring_power" in v for v in _gl.values())
+      and "world:kalos_story:version_x" in _gl["PINSIRITE"] and "world:kalos_story:version_y" in _gl["HERACRONITE"],
+      f"Santalune: the Pinsirite (X) / Heracronite (Y) glints after the Mega Ring's power-up ({_gl})")
 print(f"##### {len(fails)} failures")
