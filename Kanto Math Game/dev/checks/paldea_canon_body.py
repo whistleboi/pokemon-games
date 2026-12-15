@@ -758,4 +758,72 @@ check(story.inventory.get(_sw9.HERBS[0], 0) >= 1, "Ogre Oustin' Hard: Herba Myst
 story.inventory = _inv9b
 story.story_flags.clear(); story.story_flags.update(_f9); story.inventory = _inv9; story.meal = _meal9
 
+print("Sign-off (12-15): what its verify list still had open")
+_tso = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+from src.world import paldea_lp as _lpso0
+
+
+def _find(o, key):
+    """Every Paldea world event inside o that has `key`."""
+    if isinstance(o, dict):
+        if o.get("world") == "paldea_others" and key in o:
+            yield o
+        for v in o.values():
+            yield from _find(v, key)
+    elif isinstance(o, list):
+        for v in o:
+            yield from _find(v, key)
+
+
+_jso = {k: json.dumps(_tso[k]) for k in ("SAVANNA_BIOME", "COASTAL_BIOME", "POLAR_BIOME", "KITAKAMI_TIMELESS_WOODS", "APPLE_HILLS", "PALDEA_ZERO_LAB")}
+_nso = {s: sum(_jso[k].count('{"%s": 1}' % s) for k in ("SAVANNA_BIOME", "COASTAL_BIOME", "POLAR_BIOME"))
+        for s in ("BERRY_SWEET", "LOVE_SWEET", "CLOVER_SWEET", "FLOWER_SWEET")}
+check(_nso == {"BERRY_SWEET": 6, "LOVE_SWEET": 3, "CLOVER_SWEET": 1, "FLOWER_SWEET": 1}, f"the Terarium's eleven Sweets in their balls ({_nso})")
+from src.world import paldea_others as _otso
+_mb = {e["material"]: e for k in _tso for e in _find(_tso[k], "material")}
+_was_m = dict(_lpso0.materials(story)); _said_m = []
+for _e in _mb.values():
+    _otso.event(g.current_state if hasattr(g.current_state, "game") else type("S", (), {"game": g})(), _e, [], _said_m.extend)
+check({k: e["n"] for k, e in _mb.items()} == {"Gimmighoul Coin": 15, "Murkrow Bauble": 1, "Meditite Sweat": 1}
+      and all(_lpso0.materials(story).get(k, 0) - _was_m.get(k, 0) == e["n"] for k, e in _mb.items()), f"the file's three balls of materials {_said_m}")
+check(sum('"MASTERPIECE_TEACUP": 1' in json.dumps(v) for v in _tso.values()) == 1, "Kitakami's Masterpiece Teacup")
+from src.pokemon import evolution as _evso, items as _itso
+_pso = mk(1012)
+check(all((_evso.item_evolution(g, _pso, t) or g.loader.evolution_map["EVOLUTION_ITEMS"].get(t, {}).get("POLTCHAGEIST")) and _itso.describe(t)
+          for t in ("UNREMARKABLE_TEACUP", "MASTERPIECE_TEACUP")), "either Teacup evolves Poltchageist")
+from src.world import game_clock as _gcso, version_pools as _vpso, paldea_auction as _auso, paldea_lp as _lpso
+_aso = g.loader.area_data["STORY_PROGRESSION"]
+for _k, _day, _night in (("FELLHORN_GORGE", None, "7044"), ("WISTFUL_FIELDS", "745", None), ("PALDEA_GLASEADO", "745", "7044"),
+                         ("PALDEA_SOUTH_SIX", "745", "7044"), ("PALDEA_NORTH_ONE", "745", "7044")):
+    _a = _aso[_k]
+    _got = []
+    for _n in (_a["wild_pool_percentages"], _a["night_pool_percentages"]):
+        _pl = g.loader.area_data[_vpso.pool_name(story, _a, _n)]
+        _got.append(next((f for f in ("745", "7044") if f in _pl), None))
+    check(_got == [_day, _night], f"{_k}: Lycanroc by day {_day}, by night {_night} ({_got})")
+_vso = {r[0] for v in _auso.VENUES.values() for r in v}
+check({"CRACKED_POT", "CHIPPED_POT", "FRIED_FILLET", "HERBED_SAUSAGE", "HORSERADISH", "CURRY_POWDER", "KLAWF_STICK"} <= _vso
+      and not [i for i in _vso if not (_itso.describe(i) or i in ("POKE_BALLS",))], "the auctions sell pots and sandwich fillings, every lot a real item")
+_lso = json.dumps(_lpso.data()["lottery"])
+check(all(b in _lso for b in ("FIGY_BERRY", "WIKI_BERRY", "MAGO_BERRY", "AGUAV_BERRY", "IAPAPA_BERRY")), "Tera Raids give the five pinch Berries")
+check("Ball lock" in _jso["PALDEA_ZERO_LAB"], "the Professor's note about the Ball lock in the Zero Lab")
+_urs, _dod = mk(901), mk(915)
+_bso = WildBattleState(g, _dod, "PALDEA_MEDALI")
+_bso.stages(_dod)["EVASION"] = 3
+_plain = _bso.acc_mult(_urs, _dod)
+_bso.vol(_urs)["ability"] = "MINDSEYE"
+check(_plain < 1.0 and _bso.acc_mult(_urs, _dod) == 1.0, f"Mind's Eye sees through raised evasion ({_plain:.2f} -> {_bso.acc_mult(_urs, _dod):.2f})")
+_mon = next(o["tiles"] for o in _tso["APPLE_HILLS"]["barred"] if o.get("look") == "prop:sv_loyal_monument")
+_jm = {s["done"]: s["at"] for m in g.loader.area_data["JOURNAL_MISSIONS"] if m["id"] == "indigo_m3" for s in m["steps"]}
+_ah = _tso["APPLE_HILLS"]
+_who = {}
+for (_x, _y), _o in zip([(x, y) for y, r in enumerate(_ah["art"]) for x, ch in enumerate(r) if ch == "N"], _ah["people"]):
+    for _c in _o if isinstance(_o, list) else _o.get("any") or [_o]:
+        if _c.get("text") in ("Nemona", "Pecharunt"):
+            _who[_c["text"]] = [_x, _y]
+check(_who == {"Nemona": _jm["pd_mochi_nemona"], "Pecharunt": _jm["pd_mochi_pecharunt"]}
+      and not [p for p in _who.values() if p in _mon or [p[0], p[1] + 1] in _mon]
+      and all(min(abs(x - p[0]) + abs(y - p[1]) for x, y in _mon) <= 8 for p in (_who["Nemona"], _who["Pecharunt"], _jm["pd_mochi_done"])),
+      f"Mochi Mayhem ends before the Loyal Three Monument, in reach, the Journal's marks on them ({_who})")
+
 print(f"\n##### {len(fails)} failures")

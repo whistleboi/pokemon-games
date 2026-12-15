@@ -207,6 +207,24 @@ class MusicManager:
             room = next((n for n, i in floors.items() if i == getattr(run, "index", -1)), None)
         return area, room if isinstance(room, str) else None
 
+    def zone_track(self, table, area):
+        """A part of an outdoor map with a track of its own (music.json "zones": {area: [{"track", "rect": [x0, y0, x1, y1]
+        (none: the whole map), "flags": ["flag", "not:flag"]}]}), by where you stand; else None. (Paldea 12-15: Cortondo
+        inside South Province Area Two, the Crystal Pool, the Festival of Masks)"""
+        zones = (table.get("zones") or {}).get(area)
+        if not zones:
+            return None
+        st = getattr(self.game, "current_state", None)
+        at = getattr(getattr(st, "run", None), "player", None) or getattr(st, "player", None)
+        flags = getattr(self.game.story_manager, "story_flags", None) or {}
+        for z in zones:
+            if any(bool(flags.get(f[4:])) if f.startswith("not:") else not flags.get(f) for f in z.get("flags") or ()):
+                continue
+            r = z.get("rect")
+            if r is None or (isinstance(at, (tuple, list)) and r[0] <= at[0] <= r[2] and r[1] <= at[1] <= r[3]):
+                return z.get("track")
+        return None
+
     def region_track(self, kind, region):
         """The region's own track for this kind of music here (its music.json), or None."""
         table = self.region_table(region) if region else {}
@@ -215,7 +233,7 @@ class MusicManager:
         if kind in ("town", "route"):
             area, room = self.place_key()
             name = (table.get("rooms") or {}).get(f"{area}:{room}") if room else None
-            name = name or (table.get("areas") or {}).get(area)
+            name = name or (self.zone_track(table, area) if not room else None) or (table.get("areas") or {}).get(area)
             if isinstance(name, dict):
                 name = self._pick_variant(name)
             if name == SILENCE:

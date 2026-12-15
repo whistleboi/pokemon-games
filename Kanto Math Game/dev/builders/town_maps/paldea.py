@@ -2129,6 +2129,13 @@ for _b in _CONTENT["balls"]:
     _gift = {"balls": _b["num"]} if _b["item"] == "POKE_BALLS" else {_b["item"]: _b["num"]}
     _nm = _b["name"] if _b["num"] == 1 else "%s x%d" % (_b["name"], _b["num"])
     _ball(_BY_GEO[_b["map"]], _b["x"], _b["y"], _b["flag"], _gift, _nm.replace("é", "e"))
+# The file's three balls of materials (the reader skips them: no item of ours has these names; sign-off 12-15), into the
+# materials case (src/world/paldea_lp.py) the way a roaming Gimmighoul's coins go.
+for _mk, _x, _y, _mat, _n in (("MESAGOZA_EAST", 94, 184, "Gimmighoul Coin", 15), ("WEST_THREE", 282, 223, "Murkrow Bauble", 1),
+                              ("DALIZAPA", 247, 114, "Meditite Sweat", 1)):
+    _fl = "pd_mat_" + _mk.lower()
+    _add(_BY_GEO[_mk], _x, _y, {"text": "Item ball", "action": "EVENT", "no_tag": True, "_look": BALL, "flag_condition": "not " + _fl,
+                                "event": {"world": "paldea_others", "material": _mat, "n": _n, "flag": _fl}})
 # Nemona's house drew flat: four floor tiles by the side walls (row 2) have no floor triangles under their middles,
 # so the live scene's "covers" test failed. Shut them and the whole house is drawn in Scarlet's 3D.
 _NH = CP["rooms"]["nemona_house"]
@@ -2200,8 +2207,8 @@ def _shop_room(kind, out_xy):
 
 
 def _meal_clerk(name, kind, line):
-    """A food counter: region-paldea's meals (src/world/meals.py) - the sweets stands eat from the patisserie's menu."""
-    meal = {"churros": "patisserie", "crepes": "patisserie", "ice cream": "patisserie"}.get(kind, kind.lower())
+    """A food counter: region-paldea's meals (src/world/meals.py), each chain's own menu (Scarlet's)."""
+    meal = kind.lower()
     return {"text": name, "action": "EVENT", "_look": CLERK,
             "event": {"world": "meals", "meal": meal, "shop": name, "lines": [line]}}
 
@@ -3172,6 +3179,11 @@ LAB.setdefault("barred", []).append({"tiles": [list(_ld)], "until": {"condition"
                                      "lines": ["(The lift won't move. Someone is waiting in the hall.)"]})
 # Booster Energy on the hall floor (as in Scarlet - IGN's Way Home: an item in the Zero Lab's hall; the hall's east side, ours)
 _ball(LAB, *_spot(LAB, 25, 8), "pd_zero_lab_booster", {"BOOSTER_ENERGY": 1}, "Booster Energy")
+# The Professor's research note (sign-off 12-15: Scarlet's notes lie about this hall; words our own): the Poke Ball lock the AI
+# Professor uses at the end. On the workbench south-west of the lift (a shut tile of the file's own).
+_at_desk(LAB, 13, 11, [_say("Research note", "(The Professor's research note. \"The Ball lock works. While it runs, no Poke Ball opens but those "
+                                "registered to my own ID.\")", "(\"If anyone ever comes to switch off the machine, their Pokemon won't "
+                                "be able to help them...\")", _look="none", no_tag=True)])
 DEEP = _base("ZERO_LAB_DEEP", room=True)
 _dl = _spot(DEEP, 50, 2)   # (the time machine room's lift, back up)
 DEEP["art"][_dl[1]][_dl[0]] = "v"
@@ -5839,7 +5851,8 @@ for _nm, _sh, _pt, _at, _tm, _lv in MOCHI_VILLAGERS:
 # battle (a legend battle: knocked out uncaught, it's back the next day). The morning: everyone themselves again,
 # pd_mochi_night cleared (the night tint off), pd_mochi_done - Mochi Mayhem complete; Nemona, Arven and Penny can be invited
 # to the League Club from now (src/world/blueberry_club.py AFTER_MOCHI).
-M_PLAZA = K_SIGN_1
+M_PLAZA = (K_VIEW[0], K_VIEW[1] + 5)   # (sign-off 12-15: before the monument, as in Scarlet; it was the signpost, 40 tiles west.
+#  Pecharunt floats at the shrine's foot, Nemona guards it three tiles south, you come from the south: the shrine's own tiles are shut)
 M_NEMONA = _spot(AH, M_PLAZA[0], M_PLAZA[1] - 3)
 M_PECHA = _spot(AH, M_PLAZA[0], M_PLAZA[1] - 6)
 _CROWD = [(-5, -4), (-6, -1), (-5, 2), (5, -4), (6, -1), (5, 2), (-3, -6), (3, -6)]

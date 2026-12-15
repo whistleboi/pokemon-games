@@ -1131,3 +1131,18 @@ Still to verify:
 - NOT DONE: the ingredients' Bag icons. Bulbapedia has Scarlet's own 58 ("Bag X SV Sprite.png"), but they can only be fetched through the browser, a costly copy, so they're left for a later batch. The Bag shows them without an icon.
 - NOT DONE: Scarlet's premade dishes at our restaurants still give our old single powers (not Scarlet's sets of three).
 - Shared engine edits: meals.py (powers with levels/types; the old one-power dishes unchanged), catching.py and battle.py and wild_walkup.py (the target's/foe's type passed), battle.py WildBattleState (Sparkling rolls), galar_marks.py (Title rolls outside Galar), route_catch.py (size), walk_town.py (grass Encounter Power, the herb line), items.py and cases.py (Picnic Items), paldea_lp.py, paldea_raids.py.
+
+## Sign-off pass (12-15, region-paldea)
+Every line above was sorted against main 0b53e902d; the sorted list and Jordan's questions are in the hub's notes, PALDEA_SIGNOFF_12-15.md. Nothing is signed off as skipped until Jordan answers.
+- Built in this pass, so closed above:
+  - Restaurants: Scarlet's menus, prices and three powers a dish in thirteen kinds of shop, and the Blueberry Cafeteria's. The powers are read out first, then EAT or BACK TO THE MENU. Bakery, deli and patisserie dishes are still ours, with one power.
+  - Mochi Mayhem's plaza scenes, at the Loyal Three Monument.
+  - The Masterpiece Teacup, the Terarium's Sweets, Vinegar, the five pinch Berries (hidden items and raids).
+  - The three balls of materials (src/world/paldea_others.py "material").
+  - Auctions: pots and five sandwich fillings. Their place in the tables and the fillings' prices: check against Scarlet.
+  - Lycanroc by day and night in five areas (dev/builders/paldea_lycanroc_night.py).
+  - Music for Cortondo, the Crystal Pool and the Festival of Masks (music.json "zones"; the rectangles are ours).
+  - Mind's Eye against raised evasion.
+  - The Zero Lab's Ball lock note. The words and the desk are ours.
+- Approved by Jordan 12-14 but not built: Perrin's photo requests, the teachers' get-together, the dens of Klawf, Great Tusk / Iron Treads and Dondozo.
+- Still to do: walked towns and routes draw no meal line (only the old menu screens do), so the Meal Powers going and the steps left can't be seen in Paldea.

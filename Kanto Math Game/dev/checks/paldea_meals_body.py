@@ -25,19 +25,29 @@ TYPES = {"NORMAL", "FIRE", "WATER", "GRASS", "ELECTRIC", "ICE", "FIGHTING", "POI
          "ROCK", "GHOST", "DRAGON", "DARK", "STEEL", "FAIRY"}
 
 print("1) the menus")
-bad = [(k, d) for k, ds in meals.MENUS.items() for d in ds
-       if d[2] not in ("encounter", "catch", "exp") or (d[2] == "encounter") != (d[3] in TYPES) or d[1] <= 0]
+def _rows(d):
+    return d[2] if isinstance(d[2], list) else [(d[2], d[3], 1)]
+
+
+bad = [(k, d) for k, ds in meals.MENUS.items() for d in ds if d[1] <= 0 or not _rows(d) or any(
+    p not in meals.NAMES or lv not in (1, 2) or (t is not None and t not in TYPES) or (p == "encounter" and not t) for p, t, lv in _rows(d))]
+check(all(len(_rows(d)) == 3 for k in ("sandwich", "cafe", "seafood", "spanish bar", "sushi", "chinese", "french", "family", "kebab", "churros",
+                                       "crepes", "ice cream", "treasure eatery") for d in meals.MENUS[k]),
+      "Scarlet's thirteen menus: every dish three powers (sign-off 12-15, Bulbapedia's chain pages)")
+check(meals.MENUS["family"][0] == ("Dry Curry", 1800, [("humungo", "FAIRY", 1), ("raid", "GROUND", 1), ("catch", "WATER", 1)]), "Barato's Dry Curry")
 check(not bad and len(meals.MENUS) >= 11, f"{len(meals.MENUS)} kinds, every dish a power and a price ({bad[:2]})")
 check(meals.menu("Spanish Bar") == meals.MENUS["spanish bar"] and meals.menu("restaurant") == meals.MENUS["family"]
       and meals.menu("nowhere") == meals.MENUS["family"], "a kind's menu, any case; an unknown kind the family one")
 
 print("2) eating: it costs money, one meal at a time")
 story.meal, story.money = None, 100
-check(not meals.eat(story, meals.MENUS["cafe"][0]) and story.money == 100 and meals.active(story) is None, "too little money: nothing eaten")
+OLD = [("Cafe Latte", 400, "catch", None), ("Sushi Platter", 1200, "encounter", "WATER"), ("Hamburg Steak", 900, "exp", None),
+       ("Grilled Fish", 900, "encounter", "WATER")]   # (one-power dishes: ours, as a bakery's)
+check(not meals.eat(story, OLD[0]) and story.money == 100 and meals.active(story) is None, "too little money: nothing eaten")
 story.money = 5000
-check(meals.eat(story, meals.MENUS["cafe"][0]) and story.money == 4600 and meals.catch_mult(g) == meals.CATCH_MULT
+check(meals.eat(story, OLD[0]) and story.money == 4600 and meals.catch_mult(g) == meals.CATCH_MULT
       and meals.exp_mult(g) == 1.0 and meals.type_power(g) is None, f"a Cafe Latte: Catching Power, $400 ({story.meal})")
-meals.eat(story, meals.MENUS["sushi"][0])
+meals.eat(story, OLD[1])
 check(meals.type_power(g) == "WATER" and meals.catch_mult(g) == 1.0, "a second meal replaces the first: Encounter Power: Water")
 check(meals.hud_line(story) == "Encounter Power: Water (%d steps)" % meals.STEPS, f"on the HUD ({meals.hud_line(story)!r})")
 
@@ -48,7 +58,7 @@ worn = meals.on_step(g)
 check(worn and "wore off" in worn and meals.active(story) is None and meals.hud_line(story) is None, f"the last step: worn off ({worn!r})")
 
 print("4) the save keeps it")
-meals.eat(story, meals.MENUS["family"][1])
+meals.eat(story, OLD[2])
 data = json.loads(json.dumps(story._serialize()))
 check(data.get("meal", {}).get("power") == "exp", "saved")
 story.meal = None
@@ -67,7 +77,7 @@ def draw_many(n=300):
 
 
 off = draw_many()
-meals.eat(story, meals.MENUS["seafood"][0])
+meals.eat(story, OLD[3])
 on = draw_many()
 check(on > off * 1.8, f"Water picks: {off} of 300 without, {on} of 300 with a Grilled Fish")
 story.meal = None
@@ -76,9 +86,19 @@ print("6) Catching Power: the ball works better")
 foe = mk(147)   # (Dratini: catch rate 45)
 foe.level = 30; foe.current_hp = foe.get_max_hp()
 c0 = catching.chance(g, foe, "POKE_BALL", hp=foe.get_max_hp(), max_hp=foe.get_max_hp())
-meals.eat(story, meals.MENUS["cafe"][0])
+meals.eat(story, OLD[0])
 c1 = catching.chance(g, foe, "POKE_BALL", hp=foe.get_max_hp(), max_hp=foe.get_max_hp())
 check(c1 > c0, f"a full-HP Dratini Lv30: {c0:.3f} -> {c1:.3f}")
+story.money = 5000
+meals.eat(story, meals.MENUS["family"][0])
+check(meals.catch_mult(g, mk(129)) == meals.CATCH_LV[1] and meals.catch_mult(g, foe) == 1.0 and len(meals.powers(story)) == 3,
+      "Dry Curry: Catching Power Lv. 1 for Water types only, its other two powers going too")
+check(meals.hud_line(story) == "Dry Curry: 3 Meal Powers (%d steps)" % meals.STEPS, f"three powers on the HUD ({meals.hud_line(story)!r})")
+story.meal = None
+
+from src.world import paldea_sandwich as _swh
+_swh.eat(story, {"powers": [{"power": p, "type": None, "level": 1} for p in ("egg", "catch", "exp")]})
+check(meals.hud_line(story) == "Sandwich: 3 Meal Powers (%d steps)" % meals.STEPS, f"a picnic sandwich on the HUD (it crashed it, 12-15): {meals.hud_line(story)!r}")
 story.meal = None
 
 print("7) Artazon's sandwich shop: the counter's menu")
@@ -104,8 +124,12 @@ else:
           f"the menu: {len(rows)} sandwiches ({rows[:1]})")
     if type(pk).__name__ == "PickListState":
         pk.pick(1); settle(60)
-    check(meals.type_power(g) == "GRASS" and story.money == 3000 - meals.MENUS["sandwich"][1][1] and "delicious" in heard(),
-          f"a Veggie Sandwich: Encounter Power: Grass ({story.meal}, ${story.money}) {said[-2:]}")
+    pk = until(("PickListState",), 300)   # (its powers read out, then EAT or back to the menu)
+    if type(pk).__name__ == "PickListState":
+        check("Egg Power Lv. 1" in heard() and len(pk.choices) == 2 and story.meal is None, f"its three powers first, nothing eaten yet {said[-1:]}")
+        pk.pick(True); settle(60)
+    check(len(meals.powers(story)) == 3 and story.money == 3000 - meals.MENUS["sandwich"][1][1] and "delicious" in heard(),
+          f"a Jam Sandwich: three powers ({story.meal}, ${story.money}) {said[-2:]}")
     t = g.current_state
     if type(t).__name__ == "WalkTownState":
         n0 = story.meal["steps"]

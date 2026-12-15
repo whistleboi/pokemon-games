@@ -67,6 +67,8 @@ def foe(name, cls="PKMN_TRAINER", area="PALDEA_AREA_TWO", flag="", what="trainer
 _was = g.current_state
 print("1) the files")
 names = set()
+for _z in (TABLE.get("zones") or {}).values():
+    names.update(z["track"] for z in _z)
 for key in ("areas", "rooms", "kinds", "wild_areas", "flags", "trainers", "trainer_classes", "trainer_areas", "legends", "classes", "eyes", "phases"):
     for v in (TABLE.get(key) or {}).values():
         names.update(v.values() if isinstance(v, dict) else [v])
@@ -85,6 +87,27 @@ for area, room, want in (("KITAKAMI", None, "kitakami"), ("MOSSUI_TOWN", None, "
                          ("PALDEA_ROUTE_1", "lighthouse", _music.SILENCE)):
     got = place(area, room)
     check(got == want, f"{area}{' ' + room if room else ''}: {want} ({got})")
+
+story.current_area_key = "PALDEA_AREA_TWO"
+
+
+def spot(area, xy):   # (a part of a map with its own track: music.json "zones", sign-off 12-15)
+    at(area)
+    g.current_state.player = xy
+    return stem(M.region_track("town", "PALDEA"))
+
+
+for area, xy, want in (("PALDEA_AREA_TWO", (102, 330), "south_town"), ("PALDEA_AREA_TWO", (300, 100), "south_normal"),
+                       ("INFERNAL_PASS", (202, 141), "crystal_pool"), ("INFERNAL_PASS", (20, 20), "kitakami")):
+    got = spot(area, xy)
+    check(got == want, f"{area} at {xy}: {want} ({got})")
+_fso = dict(story.story_flags)
+story.story_flags.pop("pd_kt_festival", None); story.story_flags.pop("pd_kt_fest_on", None)
+_off = spot("KITAKAMI_HALL", (40, 40)); story.story_flags["pd_kt_fest_on"] = True
+_on = spot("KITAKAMI_HALL", (40, 40)); story.story_flags["pd_kt_festival"] = True
+_after = spot("KITAKAMI_HALL", (40, 40))
+check((_off, _on, _after) == ("kitakami", "mask_festival", "kitakami"), f"Kitakami Hall: the festival's music while it's on ({_off}, {_on}, {_after})")
+story.story_flags.clear(); story.story_flags.update(_fso)
 
 print("3) wild Pokemon, by province")
 for area, want in (("INLET_GROTTO", "wild_start"), ("PALDEA_AREA_TWO", "wild_south"), ("PALDEA_EAST_TWO", "wild_east"), ("PALDEA_WEST_TWO", "wild_west"),
