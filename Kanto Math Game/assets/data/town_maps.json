@@ -2554535,7 +2554535,7 @@
        "action": "EVENT",
        "event": {
         "lines": [
-         "Chairman: Welcome to the Pokemon Fan Club! Your lead Pokemon adores you - it shows! (Photo Club backgrounds aren't kept in this game.)"
+         "Chairman: Welcome to the Pokemon Fan Club! Your lead Pokemon adores you - it shows! Have its picture taken at the Photo Club in Hau'oli City!"
         ]
        },
        "_look": "sheet:b2_c44.png",
@@ -2599439,7 +2599439,7 @@
      "action": "EVENT",
      "event": {
       "lines": [
-       "Dexio: Sina's off chasing Zygarde Cells again. Good luck, Champion!"
+       "Dexio: Sina will be sorry she missed this one. Good luck, Champion!"
       ]
      },
      "_look": "sheet:kx_dexio.png",

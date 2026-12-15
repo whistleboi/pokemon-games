@@ -4138,7 +4138,7 @@ _add_person(PONI_PLAINS, *_open_near("PONI_PLAINS", _dx["x"], _dx["y"] + 2), _t1
                   "199": ["PSYCHIC", "POWER-GEM", "ICE-BEAM", "FLAMETHROWER"], "376": ["METEOR-MASH", "ZEN-HEADBUTT", "BULLET-PUNCH", "BRICK-BREAK"],
                   "65": ["PSYCHIC", "PSYSHOCK", "FOCUS-BLAST", "ENERGY-BALL"]},
      "dialogue": {"player_won": ["Dexio: Magnificent. Keep that Alakazite - Mega Evolution suits you."]}},
-    "Dexio: Sina's off chasing Zygarde Cells again. Good luck, Champion!", cond=[ALOLA_CHAMP]))
+    "Dexio: Sina will be sorry she missed this one. Good luck, Champion!", cond=[ALOLA_CHAMP]))
 _lk = next(p for p in GEO["PONI_PLAINS"]["people"] if p["n"] == 4)
 _add_person(PONI_PLAINS, *_open_near("PONI_PLAINS", _lk["x"], _lk["y"] + 2), [
     {"text": "Looker", "action": "EVENT", "_look": _LOOKER, "condition": [ALOLA_CHAMP, "not:al_red_card"],
