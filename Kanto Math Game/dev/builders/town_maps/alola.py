@@ -1645,7 +1645,8 @@ MAPS.update({"ALOLA_ROUTE_6": ALOLA_ROUTE_6, "ALOLA_ROUTE_7": ALOLA_ROUTE_7})
 # dungeon.py "warps") and by slopes the walk grid has no floor on: the path down the west side from the gate, the
 # ledges down the east side back to the switchbacks (one-way drops, as USUM's ledges). The "cutest" Seismic Sister by
 # the first tunnel heals your team. Trainers: Sightseer Mariah, Ace Trainer Jim, Hiker Calhoun (Ultra Moon's teams).
-# Kiawe's trial (USUM part 9) on the summit: three dances - our questions are about each dance's numbers (a math game) -
+# Kiawe's trial (USUM part 9) on the summit: three dances - watch, then spot what changed (12-14, gap G5: as USUM, no
+# maths; src/world/alola_trials.py) -
 # then Kiawe's Marowak, Hiker David (trainer 186), and Totem Alolan Marowak (Lv. 22, Thick Club, +2 Speed aura; ally
 # Salazzle Lv. 20). After: the Firium Z, ten Quick Balls, Charizard on the Ride Pager (a flag, al_ride_charizard: the
 # RIDE_PAGER item itself waits for Olivia's grand trial - main 11-30).
@@ -1695,10 +1696,10 @@ _items(WELA_VOLCANO_PARK, "WELA_VOLCANO_PARK", "wela")
 _KIAWE = "sheet:al_kiawe.png"
 
 
-def _dance(n, flag, ask, options, right, after, need):
-    return {"requires": list(need) + ["not:" + flag], "lines": ["(Kiawe and the Marowak dance by the firelight...)"] + ask[:-1],
-            "quiz": [{"q": ask[-1], "options": options, "right": right}], "quiz_flag": flag, "must_be_right": True,
-            "wrong": ["Kiawe: Not quite! Watch the dance again and think it through."], "after": after}
+def _dance(n, flag, ask, after, need):
+    return {"requires": list(need) + ["not:" + flag], "world": "alola_trials", "dance": n, "flag": flag,
+            "lines": list(ask) + ["(Kiawe and the Marowak dance by the firelight...)"],
+            "wrong": ["Kiawe: Not quite! Watch the dance again - talk to me when you're ready."], "after": after}
 
 
 _TOTEM_MAROWAK = {"name": "Totem Marowak", "class": "POKEMON", "sprite": "sm_kiawe.png", "team": [2018], "levels": [22],
@@ -1708,23 +1709,21 @@ _TOTEM_MAROWAK = {"name": "Totem Marowak", "class": "POKEMON", "sprite": "sm_kia
                                                           "moves": ["POISON-GAS", "VENOSHOCK", "EMBER", "SMOG"]}},
                   "dialogue": {"player_won": ["(Totem Marowak drops its flaming bone and backs away into the smoke.)"]}}
 _KIAWE_TRIAL = {"text": "Captain Kiawe", "action": "EVENT", "_look": _KIAWE, "event": {"stages": [
-    _dance(1, "al_wela_d1", ["Kiawe: My trial is a test of the eyes! Watch my dance, then answer.",
-                             "Four Marowak each spun their flaming bone 3 times. How many spins in all?"],
-           ["7", "12", "10"], 1, ["Kiawe: Right! ...Hm? Marowak, what are you doing?!"], [B5_ROYAL]),
+    _dance(1, "al_wela_d1", ["Kiawe: My trial is a test of the eyes! Watch our dance, then we dance it again.",
+                             "Kiawe: Tell me what changed the second time!"],
+           ["Kiawe: Right! ...Hm? Marowak, what are you doing?!"], [B5_ROYAL]),
     {"requires": ["al_wela_d1"], "flag": "al_wela_m1", "lines": ["(Kiawe's Marowak leaps at you!)"],
      "battle": {"name": "Wild Pokemon", "class": "POKEMON", "sprite": "sm_kiawe.png", "team": [2018], "levels": [18],
                 "movesets": {"2018": ["FLAME-WHEEL", "BONE-CLUB", "TAIL-WHIP", "GROWL"]}, "rewards": {"balls": 0},
                 "is_boss_battle": True, "no_catch": True, "dialogue": {"player_won": ["(Marowak hops back into line.)"]}}},
-    _dance(2, "al_wela_d2", ["Kiawe: The second dance! Count carefully.",
-                             "The first dance had 9 steps, the second had 15. How many more steps?"],
-           ["6", "24", "5"], 0, ["Kiawe: Right again! ...Who's that dancing with us?"], ["al_wela_m1"]),
+    _dance(2, "al_wela_d2", ["Kiawe: The second dance! Keep your eyes on every dancer."],
+           ["Kiawe: Right again! ...Who's that dancing with us?"], ["al_wela_m1"]),
     {"requires": ["al_wela_d2"], "flag": "al_wela_david", "lines": ["Hiker David: Heh, you caught me! Battle me instead!"],
      "battle": {"name": "Hiker David", "class": "HIKER", "sprite": "sm_hiker_gen7.png", "team": [126], "levels": [19],
                 "movesets": {"126": ["SMOKESCREEN", "FEINT-ATTACK", "FIRE-SPIN", "CLEAR-SMOG"]}, "rewards": {"balls": 2},
                 "dialogue": {"player_won": ["Hiker David: My dancing's better than my battling!"]}}},
-    _dance(3, "al_wela_d3", ["Kiawe: The last dance - the Totem's own!",
-                             "Three rows of 5 Marowak danced. How many Marowak?"],
-           ["8", "15", "35"], 1, ["Kiawe: That's it! ...The ground shakes - the Totem Pokemon is here!"], ["al_wela_david"]),
+    _dance(3, "al_wela_d3", ["Kiawe: The last dance - five of us now! Watch closely."],
+           ["Kiawe: That's it! ...The ground shakes - the Totem Pokemon is here!"], ["al_wela_david"]),
     {"requires": ["al_wela_d3"], "flag": KIAWE_DONE, "also_flags": ["WELA_VOLCANO_PARK_boss_defeated"],
      "lines": ["Totem Marowak appears! Its aura flares up!"], "battle": _TOTEM_MAROWAK},
     {"requires": [KIAWE_DONE], "flag": "al_firium",
@@ -2210,7 +2209,8 @@ MAPS["LUSH_JUNGLE"] = LUSH_JUNGLE
 # Ula'ula's west (USUM parts 15-16, Bulbapedia; 11-30 main): Malie City (the ferry from Aether; Hau's battle; the library,
 # Lillie and the legend book; the Outer Cape), Malie Garden (Kukui at the tea shop - Guzma's battle there is 8b's),
 # Route 10 (the bus stop's Skull grunts, the bus up the mountain), Mount Hokulani (Molayne's Steelium Z) and Hokulani
-# Observatory: Sophocles' trial - USUM's Roller puzzle as three math questions (as Kiawe's dances: line up the Charjabug),
+# Observatory: Sophocles' trial - USUM's: Pokemon on the big screen, the lights go out, what did you see? (12-14, gap G5:
+# no maths; src/world/alola_trials.py),
 # each drawing a Pokemon to the Pinger: Elekid, Electabuzz, then Totem Togedemaru (aura +2 Defense, allies Skarmory /
 # Dedenne), the Electrium Z. Malie City and Route 10 share world 117's ground on the diagonal between their seam warps
 # (Malie's 301, Route 10's 301): each map shuts the other's part. The Charjabug hunt and the Stufful roundup are left out.
@@ -2310,10 +2310,10 @@ _items(ALOLA_ROUTE_10, "ALOLA_ROUTE_10", "route10")
 # ------------------------------------------------------------------------------------------------- Mount Hokulani + the trial
 # Zone 187: the bus stop (way back down), 301 -> 242 the observatory (243 its hall; 245 the trial room, 244 a lab),
 # 302 -> 263 the Pokemon Center. Molayne (person 2) gives the Steelium Z; Sophocles waits in the trial room.
-_sl = (lambda n, flag, q, opts, right, after, need: {
-    "requires": list(need) + ["not:" + flag], "lines": ["(Sophocles turns the Roller's panels... the Charjabug shuffle about.)"],
-    "quiz": [{"q": q, "options": opts, "right": right}], "quiz_flag": flag, "must_be_right": True,
-    "wrong": ["Sophocles: Hmm, that line won't power up. Try again!"], "after": after})
+_sl = (lambda n, flag, q, after, need: {
+    "requires": list(need) + ["not:" + flag], "world": "alola_trials", "lights": n, "flag": flag,
+    "lines": [q, "(The lights dim... the big screen flickers on.)"],
+    "wrong": ["Sophocles: Nope! Memory's a muscle - talk to me and we'll run it again."], "after": after})
 
 
 def _pinger(flag, need, sid, level, moves, line):
@@ -2331,15 +2331,15 @@ _TOTEM_TOGEDEMARU = {"name": "Totem Togedemaru", "class": "POKEMON", "sprite": "
                                "ally2": {"id": 702, "level": 31, "moves": ["SUPER-FANG", "EERIE-IMPULSE", "CHARM", "DISCHARGE"]}},
                      "dialogue": {"player_won": ["(Totem Togedemaru rolls up in a huff - its aura fades.)"]}}
 _SOPHOCLES_TRIAL = {"text": "Captain Sophocles", "action": "EVENT", "_look": _SOPHOCLES, "event": {"stages": [
-    _sl(1, "al_hoku_l1", "Sophocles: Line up three Charjabug and feed the Pinger! Each Charjabug gives 7 volts. How many "
-        "volts from a line of 3?", ["21", "10", "24"], 0, ["Sophocles: The Pinger's picking something up!"], ["al_steelium"]),
+    _sl(1, "al_hoku_l1", "Sophocles: My trial tests your memory! Watch the Pokemon on the screen - then the lights go out.",
+        ["Sophocles: Right! And the Pinger's picking something up!"], ["al_steelium"]),
     _pinger("al_hoku_p1", ["al_hoku_l1"], 239, 29, ["QUICK-ATTACK", "THUNDER-PUNCH", "LOW-KICK", "LEER"],
             "(An Elekid comes zapping in after the signal!)"),
-    _sl(2, "al_hoku_l2", "Sophocles: Second line! The Pinger needs 40 volts. Two Charjabug give 16. How many volts are still "
-        "missing?", ["24", "56", "26"], 0, ["Sophocles: Signal's even stronger this time!"], ["al_hoku_p1"]),
+    _sl(2, "al_hoku_l2", "Sophocles: Round two - more Pokemon this time. Remember every one!",
+        ["Sophocles: Right again! Signal's even stronger this time!"], ["al_hoku_p1"]),
     _pinger("al_hoku_p2", ["al_hoku_l2"], 125, 30, ["ELECTRO-BALL", "LIGHT-SCREEN", "SWIFT", "THUNDER-WAVE"],
             "(An Electabuzz answers the Pinger's call!)"),
-    _sl(3, "al_hoku_l3", "Sophocles: Last line - full power! 9 Charjabug, 3 in each line. How many lines?", ["3", "6", "27"], 0,
+    _sl(3, "al_hoku_l3", "Sophocles: Last round - full power! Keep track of the order they come in.",
         ["Sophocles: Too much power! The Pinger's cables are tearing loose - Togedemaru, no!",
          "(A huge Togedemaru bursts in and soaks up the blast with its Lightning Rod... then turns on you!)"], ["al_hoku_p2"]),
     {"requires": ["al_hoku_l3"], "flag": SOPHOCLES_DONE, "lines": ["Totem Togedemaru's aura flares up!"],
