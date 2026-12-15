@@ -12,10 +12,13 @@ sell one lot each a day:
     lots whose base price is $10,000 or more are "expensive": every raise is ten times as much
     you can only bid what you have; won or lost, the venue's lot is gone till tomorrow
 
-Ours: left out of the tables are Bottle Caps (Hyper Training's caps come only from its vendors); venue 4's legend items and Atticus's clothes are
-on Paldea's final-pass list. The "expensive" line ($10,000 base) is ours - Bulbapedia doesn't give it.
+Venue 4 (Jordan 12-15) sells the legends' own items, one of each for good: an item is in the draw while its Pokemon is in your
+party or Boxes and you don't have the item (the first such row counts double); the auctioneer shows the next one up if you ask.
 
-Event: {"world": "paldea_auction", "venue": 1|2|3}."""
+Ours: left out of the tables are Bottle Caps (Hyper Training's caps come only from its vendors) and venue 4's Prison Bottle (Hoopa
+has no Unbound form here). Atticus's stall sells ninja suits, not Scarlet's replica clothes: src/world/paldea_ninja.py. The "expensive" line ($10,000 base) is ours - Bulbapedia doesn't give it.
+
+Event: {"world": "paldea_auction", "venue": 1|2|3|4}."""
 import datetime
 import random
 
@@ -53,6 +56,17 @@ for _v in (1, 2, 3):   # (in all three venues)
                       ("KLAWF_STICK", 300, 500, (20, 50), 0.5, 23)]   # (sandwich fillings, in since sandwiches: sign-off 12-15)
                    + [(b, 100000, 200000, (1, 1), 0, 2) for b in ("FAST_BALL", "LEVEL_BALL", "LURE_BALL", "HEAVY_BALL",
                                                                   "LOVE_BALL", "FRIEND_BALL", "MOON_BALL", "DREAM_BALL")])
+PLATES = ("FLAME", "SPLASH", "ZAP", "MEADOW", "ICICLE", "FIST", "TOXIC", "EARTH", "SKY", "MIND", "INSECT", "STONE", "SPOOKY",
+          "DRACO", "DREAD", "IRON", "PIXIE")
+# venue 4: (item, the Pokemon whose item it is) - a row each, one chance each
+LEGEND_LOTS = ([("SOUL_DEW", 380), ("SOUL_DEW", 381), ("METEORITE", 386), ("ROTOM_CATALOG", 479), ("ADAMANT_ORB", 483),
+                ("ADAMANT_CRYSTAL", 483), ("LUSTROUS_ORB", 484), ("LUSTROUS_GLOBE", 484), ("GRISEOUS_ORB", 487),
+                ("GRISEOUS_CORE", 487), ("GRACIDEA", 492)] + [(p + "_PLATE", 493) for p in PLATES]
+               + [("REVEAL_GLASS", n) for n in (641, 642, 645, 905)]
+               + [("DNA_SPLICERS", 646), ("N_SOLARIZER", 800), ("N_LUNARIZER", 800), ("RUSTED_SWORD", 888), ("RUSTED_SHIELD", 889),
+                  ("SCROLL_OF_DARKNESS", 891), ("SCROLL_OF_WATERS", 891), ("REINS_OF_UNITY", 898)])
+LEGEND_PRICE = (500, 4000)   # (the minimum and the base price of every one)
+GOT_FLAG, SHOWN_FLAG = "pd_auction_legends", "pd_auction_shown"   # ([row won], {"day", "row"}: the one up now)
 # the market's regulars: (who, wish item, base budget rate, wish budget rate, low raise, high raise, wish line)
 BIDDERS = [
     ("Boy", "MOOMOO_MILK", 1.0, 1.3, 500, 500, "Oooh, I want this lot real bad!!!"),
@@ -79,10 +93,36 @@ def discount(qty, rate):
     return (100 - qty * rate) / 100 if rate else 1.0
 
 
-def lot(venue, day=None):
-    """Today's lot at a venue: {"item", "qty", "start", "base", "expensive", "bidders": [...]} - the same all day."""
+def legend_rows(story):
+    """Venue 4's rows up for you: the Pokemon's with you (party or Boxes), and the item isn't yet."""
+    have = {int(getattr(p, "id", 0) or 0) for p in list(story.player_team) + list(story.pc_pokemon) if p}
+    got = story.story_flags.get(GOT_FLAG) or []
+    return [i for i, (item, pid) in enumerate(LEGEND_LOTS)
+            if pid in have and i not in got and not story.inventory.get(item, 0)]
+
+
+def legend_row(story, next_one=False, day=None):
+    """The row up at venue 4 today (None: nothing for you); next_one: the auctioneer puts the next one up instead."""
+    rows = legend_rows(story)
+    if not rows:
+        return None
+    day = day or today()
+    shown = story.story_flags.get(SHOWN_FLAG)
+    if not isinstance(shown, dict) or shown.get("day") != day or shown.get("row") not in rows:
+        row = random.Random("%s|4" % day).choices(rows, weights=[2] + [1] * (len(rows) - 1))[0]
+    elif next_one:
+        row = rows[(rows.index(shown["row"]) + 1) % len(rows)]
+    else:
+        row = shown["row"]
+    story.story_flags[SHOWN_FLAG] = {"day": day, "row": row}
+    return row
+
+
+def lot(venue, day=None, legend=None):
+    """Today's lot at a venue: {"item", "qty", "start", "base", "expensive", "bidders": [...]} - the same all day.
+    legend: venue 4's row (legend_row)."""
     rng = random.Random("%s|%d" % (day or today(), int(venue)))
-    rows = VENUES[int(venue)]
+    rows = VENUES[int(venue)] if legend is None else [(LEGEND_LOTS[legend][0],) + LEGEND_PRICE + ((1, 1), 0, 1)]
     item, low, base, (q0, q1), rate, _w = rng.choices(rows, weights=[r[5] for r in rows])[0]
     qty = rng.randint(q0, q1)
     disc = discount(qty, rate)
@@ -136,7 +176,13 @@ def event(state, ev, lines, show):
         return show(["Auctioneer: Sorry, the auctions are for regulars. Kofu's Gym Test is the way in."])
     if sold_today(story, venue):
         return show(["Auctioneer: Today's lot is sold! A new one goes up tomorrow."])
-    au = lot(venue)
+    row = None
+    if venue == 4:
+        row = legend_row(story, ev.get("_next"))
+        if row is None:
+            return show(["Auctioneer: I deal in rare keepsakes of legendary Pokemon. They only mean something to whoever travels with one!",
+                         "Auctioneer: Nothing here for you today. Come back with a legend of your own."])
+    au = lot(venue, legend=row)
     what = _name(au["item"], au["qty"])
     times = 10 if au["expensive"] else 1
 
@@ -153,6 +199,8 @@ def event(state, ev, lines, show):
         if leader == "you" and not inn:
             story.money = purse - top
             give(story, au["item"], au["qty"])
+            if row is not None:
+                story.story_flags[GOT_FLAG] = list(story.story_flags.get(GOT_FLAG) or []) + [row]
             return close(said + ["Auctioneer: Going once... going twice... Sold! %s for %s!" % (what, money(top)),
                                  "You got %s!" % what])
         if top is None:
@@ -164,12 +212,21 @@ def event(state, ev, lines, show):
         rows = [("%s %s" % (w, money(v)), v) for w, v in zip(words, raises) if v <= purse]
         if leader != "you" and len(inn) == 2:
             rows.append(("Skip this turn", "skip"))
-        rows.append(("Drop out", "out"))
+        if top is None and row is not None:   # (venue 4: look without joining in)
+            if len(legend_rows(story)) > 1:
+                rows.append(("See another lot", "next"))
+            rows.append(("Not today", "leave"))
+        else:
+            rows.append(("Drop out", "out"))
         head = said + ["(The bid stands at %s%s. You have %s.)" % (money(top), " - " + leader if leader else "", money(purse))
                        if top is not None else "(You have %s.)" % money(purse)]
 
         def picked(v):
             game.change_state(state)
+            if v == "leave" or (v is None and top is None and row is not None):
+                return None
+            if v == "next":
+                return event(state, dict(ev, _next=True), [], show)
             if v is None or v == "out":
                 return rivals_only(top, leader, inn, ["You dropped out."])
             mine, who = (top, leader) if v == "skip" else (v, "you")

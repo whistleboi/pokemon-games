@@ -147,7 +147,7 @@ class BagState(GameState):
         return (key in itemlib.MEDICINE or key in itemlib.FIELD or key in self.USABLE_KEYS or key in pplib.PP_ITEMS
                 or key in itemlib.EV_BERRIES or itemlib.holdable(key) or key in itemlib.VITAMINS or key in itemlib.GRIT or key in itemlib.ABILITY_ITEMS or key == "MAX_MUSHROOMS" or key in ("GRACIDEA", "REVEAL_GLASS") or key in self.NECTARS
                 or key in itemlib.EXP_CANDY or key in itemlib.ORIGIN_ITEMS or (key in itemlib.MORE_ITEMS and key not in itemlib.CAPS)
-                or key in ("N_SOLARIZER", "N_LUNARIZER")
+                or key in ("N_SOLARIZER", "N_LUNARIZER") or key in self.SCROLLS
                 or key == "EVERSTONE" or key in self.evo_keys or key in ALL_POKEBLOCKS or tms.is_tm(key)
                 or bool(zpower.shard_type(key)) or zpower.is_crystal(key) or key in itemlib.HELD)
 
@@ -335,6 +335,11 @@ class BagState(GameState):
         if item_key in ("N_SOLARIZER", "N_LUNARIZER", "REINS_OF_UNITY") and self.context != "battle":   # (USUM: Necrozma + Solgaleo / Lunala; SwSh: the Reins, Calyrex + its steed)
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item", on_select=self.on_pokemon_select_fusion))
+            return
+        if item_key in self.SCROLLS and self.context != "battle":   # (Scarlet's: Kubfu evolves into the scroll's style; Paldea 12-15)
+            self.game.change_state(PokemonPartyMenuState(
+                self.game, previous_state=self, context="use_item",
+                on_select=lambda i, k=item_key: self.on_pokemon_select_scroll(i, k)))
             return
         if item_key == "REVEAL_GLASS":  # (ORAS / B2W2: the Forces of Nature, Incarnate <-> Therian)
             self.game.change_state(PokemonPartyMenuState(
@@ -839,6 +844,23 @@ class BagState(GameState):
         from src.pokemon import fusion
         self._back_to_bag(fusion.use(self.game, self.selected_item, slot_index))
 
+    SCROLLS = {"SCROLL_OF_DARKNESS": 8004, "SCROLL_OF_WATERS": 8005}   # (Single Strike and Rapid Strike Urshifu)
+
+    def on_pokemon_select_scroll(self, slot_index, item_key):
+        """A Scroll of Darkness or Waters: Kubfu evolves; the scroll is used up."""
+        story = self.game.story_manager
+        party = story.player_team
+        if slot_index >= len(party) or party[slot_index] is None:
+            return
+        p = party[slot_index]
+        if int(getattr(p, "id", 0) or 0) != 891 or story.inventory.get(item_key, 0) <= 0:
+            self._back_to_bag(["It won't have any effect."])
+            return
+        old = p.display_name
+        story.inventory[item_key] -= 1
+        party[slot_index] = story.change_species(p, self.SCROLLS[item_key])
+        self._back_to_bag([f"{old} read the scroll closely...", f"{old} evolved into {party[slot_index].species_name}!"])
+
     def on_pokemon_select_reveal_glass(self, slot_index):
         """The Reveal Glass: Tornadus, Thundurus or Landorus switches between Incarnate and Therian Forme (any time)."""
         story = self.game.story_manager
@@ -957,6 +979,8 @@ class BagState(GameState):
             return itemlib.use_ev_berry(copy.deepcopy(p), item)[0]
         if item == "GRACIDEA":
             return int(getattr(p, "id", 0) or 0) == 492
+        if item in self.SCROLLS:
+            return int(getattr(p, "id", 0) or 0) == 891
         if item == "REVEAL_GLASS":
             return int(getattr(p, "id", 0) or 0) in self.FORCES_OF_NATURE
         if item in ("N_SOLARIZER", "N_LUNARIZER", "REINS_OF_UNITY"):

@@ -2851235,7 +2851235,7 @@
       "battle": {
        "name": "Segin Starmobile",
        "class": "POKEMON",
-       "sprite": "mon:966",
+       "sprite": "alt:966_starmobile_segin",
        "team": [
         966
        ],
@@ -2880287,7 +2880287,7 @@
       "battle": {
        "name": "Schedar Starmobile",
        "class": "POKEMON",
-       "sprite": "mon:966",
+       "sprite": "alt:966_starmobile_schedar",
        "team": [
         966
        ],
@@ -2908061,9 +2908061,9 @@
    "oooooooooooooooooooooooocc.........................................................c...ccc...............cc......ccc.........................^",
    "oooooooooooooooooooooooocc......................N.......................................cc...............cc.......ccc........................^",
    "oooooooooooooooooooooooooc..............................................................cc...............cc........ccc/c.....................^",
-   "oooooooooooooooooooooooooc...................................N..N..N....................//...............//..........c/ccccc/c...............^",
+   "oooooooooooooooooooooooooc...................................N..N..N..N.................//...............//..........c/ccccc/c...............^",
    "oooooooooooooooooooooooooc..............................................................cc...............ccc............cccc/ccccc/ccccc/ccccc",
-   "ooooooooooooooooooooooooocc.....................N.......................................cc...............ccc....................../ccccc/c...^",
+   "ooooooooooooooooooooooooocc.....................N.........................N.............cc...............ccc....................../ccccc/c...^",
    "ooooooooooooooooooooooooocc.............................................................cc................cc.................................^",
    "ooooooooooooooooooooooooooc..............................................................cc........ccc....cc..................................",
    "ooooooooooooooooooooooooooc...............................................cc.............cc.......c..c....cc..................................",
@@ -2908521,6 +2908521,33 @@
    ],
    [
     {
+     "text": "Auctioneer",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Auctioneer: The auctions here are for regulars. Kofu's Gym Test is the way in."
+      ]
+     },
+     "_look": "sheet:b2_c18.png",
+     "condition": [
+      "not:pd_kofu_test"
+     ]
+    },
+    {
+     "text": "Auctioneer",
+     "action": "EVENT",
+     "_look": "sheet:b2_c18.png",
+     "condition": [
+      "pd_kofu_test"
+     ],
+     "event": {
+      "world": "paldea_auction",
+      "venue": 4
+     }
+    }
+   ],
+   [
+    {
      "text": "Kofu",
      "action": "EVENT",
      "event": {
@@ -2908606,6 +2908633,19 @@
      }
     }
    ],
+   {
+    "text": "Atticus",
+    "action": "EVENT",
+    "_look": "sheet:g5_atticus.png",
+    "condition": [
+     "pd_atticus",
+     "pd_ud_done"
+    ],
+    "event": {
+     "world": "paldea_ninja",
+     "lines": []
+    }
+   },
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2910461,7 +2910501,7 @@
        "Youssef: This is the Navi Squad's base. Atticus doesn't want visitors."
       ]
      },
-     "_look": "sheet:@student_m1",
+     "_look": "sheet:@student_youssef",
      "condition": [
       "not:pd_cassiopeia_1"
      ]
@@ -2910469,7 +2910509,7 @@
     {
      "text": "Youssef",
      "action": "EVENT",
-     "_look": "sheet:@student_m1",
+     "_look": "sheet:@student_youssef",
      "event": {
       "flag": "pd_youssef",
       "heal": true,
@@ -2910516,7 +2910556,7 @@
        "Youssef: Atticus... I hope he's okay."
       ]
      },
-     "_look": "sheet:@student_m1",
+     "_look": "sheet:@student_youssef",
      "condition": [
       "pd_youssef"
      ]
@@ -2910606,7 +2910646,7 @@
       "battle": {
        "name": "Navi Starmobile",
        "class": "POKEMON",
-       "sprite": "mon:966",
+       "sprite": "alt:966_starmobile_navi",
        "team": [
         966
        ],
@@ -2925309,7 +2925349,7 @@
       {
        "text": "Regular",
        "action": "EVENT",
-       "_look": "sheet:b2_c44.png",
+       "_look": "sheet:g5_eatery_regular.png",
        "condition": [
         "pd_larry_signup"
        ],
@@ -2925329,7 +2925369,7 @@
          "Regular: Best food in Medali, this place."
         ]
        },
-       "_look": "sheet:b2_c44.png",
+       "_look": "sheet:g5_eatery_regular.png",
        "condition": [
         "not:pd_larry_signup"
        ]
@@ -2925929,7 +2925969,7 @@
        "MC Sledge: Sign up at the Gym first, then come show the crowd what you've got!"
       ]
      },
-     "_look": "sheet:b2_c56.png",
+     "_look": "sheet:g5_mc_sledge.png",
      "condition": [
       "not:pd_ryme_signup"
      ]
@@ -2925937,7 +2925977,7 @@
     {
      "text": "MC Sledge",
      "action": "EVENT",
-     "_look": "sheet:b2_c56.png",
+     "_look": "sheet:g5_mc_sledge.png",
      "condition": [
       "pd_ryme_signup",
       "not:pd_ryme_3"
@@ -2926060,7 +2926100,7 @@
        "MC Sledge: Ryme's on! Make some noise!"
       ]
      },
-     "_look": "sheet:b2_c56.png",
+     "_look": "sheet:g5_mc_sledge.png",
      "condition": [
       "pd_ryme_3"
      ]
@@ -2927319,7 +2927359,7 @@
    "cccccccccv....................................cccccccccccccccccccccccccccccccccccc............ccccccccccccccc......cccc.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cc..ccccccc.c.......ccccccccccccccccccccccc.....c.....c.....c.c............ccccc..c.....c...c.........ccccccccccccc..c...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccv................................cccccccccccccccccccccccccccccccccccc................ccccccc..ccc.c.....cccc.......N........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............c...cccccc.........cccccccccccccccccccccc......c....c.......cc............cccc...c.....c...c........cccccccccccc....c.ccccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccv.............................cccccccccccccccccccccccccccccccccccc....................ccccc........c....cc.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............c...cccccc........ccccccccccccccccccccc.......c...c......c.c.............cccc...cc....c...c........cccccccccccc/cccc.c..........cc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccc............................cccccccccccccccccccccccccccccccccccc......................cccc..........cccc.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............c...ccccc........cccccccccccccccccccc...........cc......cc.............cccc....c.....c...c.......cccccccccccc..ccc...................N..c...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccc............................cccccccccccccccccccccccccccccccccccc......................cccc..........cccc.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............c...ccccc........cccccccccccccccccccc...........cc......cc............Ncccc....c.....c...c.......cccccccccccc..ccc...................N..c...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccv...........................cccccccccccccccccccccccccccccccccc...............cN........cc.........ccc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............c...cccc........cccccccccccccccccccc.......c...........cc......N......ccc....cc.....c...c......cccccccccccccc..cc.....................cccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccv.........................cccccccccccccccccccccccccccccccccc................cc.........cc......ccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............cc....cc........ccccccccccccccccccc........c...c...cc.ccc............ccc.....c.........cc.....cccccccccccccccNccc....................ccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccv........................ccccccccccccccccccccccccccccccccc.............................cc....cc.......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............c....c.........ccccccccccccccccc.........c..cc..ccc.ccccc..........cc......c........cc.....cccccccccccccccccccc.........ccc.......cccc.cc..ccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2928293,6 +2928333,40 @@
       "NEST_BALL": 1
      },
      "flag": "pd_dalizapa_4"
+    }
+   },
+   {
+    "text": "The Black Fog",
+    "action": "EVENT",
+    "color": "PURPLE",
+    "_look": "mon:93:black_fog",
+    "condition": [
+     "world:black_fog:dalizapa"
+    ],
+    "event": {
+     "world": "walked_legend",
+     "lines": [
+      "The air turns ice-cold. Black fog pours through the passage...",
+      "Two huge eyes open in the mist. A giant Haunter rises: the Black Fog!",
+      "Long ago people worshipped it as a god. It feeds on dreams. Don't let it get yours!"
+     ],
+     "legend": {
+      "id": 10501,
+      "name": "Black Fog",
+      "level": 50,
+      "victory_flag": "black_fog_banished_dalizapa",
+      "fog": "dalizapa",
+      "no_catch": true,
+      "won": [
+       "The Black Fog is too proud to ever be caught.",
+       "It Self-Destructs in a burst of black mist... and is gone.",
+       "But a cold whisper lingers: it will rise again in another haunted place."
+      ],
+      "rewards": {
+       "balls": 10,
+       "RARE_CANDY": 3
+      }
+     }
     }
    },
    {
@@ -2947859,7 +2947933,7 @@
       "battle": {
        "name": "Ruchbah Starmobile",
        "class": "POKEMON",
-       "sprite": "mon:966",
+       "sprite": "alt:966_starmobile_ruchbah",
        "team": [
         966
        ],
@@ -2949212,7 +2949286,7 @@
       "battle": {
        "name": "Caph Starmobile",
        "class": "POKEMON",
-       "sprite": "mon:966",
+       "sprite": "alt:966_starmobile_caph",
        "team": [
         966
        ],
@@ -3031933,7 +3032007,7 @@
    {
     "text": "Peachy",
     "action": "EVENT",
-    "_look": "sheet:b2_c66.png",
+    "_look": "sheet:g5_peachy.png",
     "condition": [
      "pd_mochi_friends",
      "not:pd_mochi_done"
@@ -3031986,7 +3032060,7 @@
        "Peachy: Welcome to Peachy's! Kitakami's own mochi - sweet as anything!"
       ]
      },
-     "_look": "sheet:b2_c66.png",
+     "_look": "sheet:g5_peachy.png",
      "condition": [
       {
        "any": [
@@ -3031999,7 +3032073,7 @@
     {
      "text": "Peachy",
      "action": "EVENT",
-     "_look": "sheet:b2_c66.png",
+     "_look": "sheet:g5_peachy.png",
      "condition": [
       "pd_mochi_berry",
       "not:pd_mochi_start"
@@ -3032395,7 +3032469,7 @@
     {
      "text": "Aya",
      "action": "EVENT",
-     "_look": "sheet:b2_c23.png",
+     "_look": "sheet:g5_aya.png",
      "condition": [
       "pd_mochi_out",
       "not:pd_mochi_workers"
@@ -3032491,7 +3032565,7 @@
        "Aya: ...Zzz... mochi..."
       ]
      },
-     "_look": "sheet:b2_c23.png",
+     "_look": "sheet:g5_aya.png",
      "condition": [
       "pd_mochi_workers",
       "not:pd_mochi_done"
@@ -3032507,7 +3032581,7 @@
        "Shige: More... mochi..."
       ]
      },
-     "_look": "sheet:b2_c69.png",
+     "_look": "sheet:g5_shige.png",
      "condition": [
       "pd_mochi_out",
       "not:pd_mochi_workers"
@@ -3032521,7 +3032595,7 @@
        "Shige: ...Zzz..."
       ]
      },
-     "_look": "sheet:b2_c69.png",
+     "_look": "sheet:g5_shige.png",
      "condition": [
       "pd_mochi_workers",
       "not:pd_mochi_done"
@@ -3075443,7 +3075517,7 @@
     {
      "text": "Synclaire",
      "action": "EVENT",
-     "_look": "sheet:g5_student_blueberry_f2.png",
+     "_look": "sheet:g5_synclaire.png",
      "condition": [
       "pd_ud_done"
      ],
@@ -3081434,7 +3081508,7 @@
      {
       "text": "Reese",
       "action": "EVENT",
-      "_look": "sheet:g5_student_blueberry_f1.png",
+      "_look": "sheet:g5_reese.png",
       "condition": [
        "pd_bb_club"
       ],
@@ -3089344,7 +3089418,7 @@
     {
      "text": "Instructor",
      "action": "EVENT",
-     "_look": "sheet:b2_c52.png",
+     "_look": "sheet:g5_bb_instructor.png",
      "condition": [
       "pd_bb_terarium",
       "not:pd_bb_class1",
@@ -3089368,7 +3089442,7 @@
        "Instructor: (Bring it with you in your party.)"
       ]
      },
-     "_look": "sheet:b2_c52.png",
+     "_look": "sheet:g5_bb_instructor.png",
      "condition": [
       "pd_bb_terarium",
       "not:pd_bb_class1",
