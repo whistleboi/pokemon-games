@@ -2843764,6 +2843764,86 @@
     {
      "text": "Giacomo",
      "action": "EVENT",
+     "_look": "sheet:g5_giacomo.png",
+     "condition": [
+      "pd_segin_lp",
+      "pd_penny"
+     ],
+     "event": {
+      "lines": [
+       "Giacomo: Back again? The training center's open - and a boss never turns down a challenge."
+      ],
+      "daily": true,
+      "flag": "pd_star_re_giacomo",
+      "heal": true,
+      "done": [
+       "Giacomo: That's enough for today. Come back tomorrow and we'll go again."
+      ],
+      "battle": {
+       "name": "Giacomo",
+       "class": "BOSS",
+       "sprite": "giacomo.png",
+       "team": [
+        332,
+        430,
+        943,
+        553,
+        983
+       ],
+       "levels": [
+        65,
+        65,
+        65,
+        65,
+        66
+       ],
+       "team_moves": [
+        [
+         "BULLET-SEED",
+         "SUCKER-PUNCH",
+         "SPIKY-SHIELD",
+         "THUNDER-PUNCH"
+        ],
+        [
+         "HURRICANE",
+         "DARK-PULSE",
+         "PSYCHIC",
+         "TAILWIND"
+        ],
+        [
+         "PLAY-ROUGH",
+         "CRUNCH",
+         "PAYBACK",
+         "ICE-FANG"
+        ],
+        [
+         "EARTHQUAKE",
+         "CRUNCH",
+         "DRAGON-CLAW",
+         "FIRE-FANG"
+        ],
+        [
+         "KOWTOW-CLEAVE",
+         "IRON-HEAD",
+         "SWORDS-DANCE",
+         "STONE-EDGE"
+        ]
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Giacomo: Yeah... you really are the one who took down Team Star."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Giacomo",
+     "action": "EVENT",
      "event": {
       "lines": [
        "Giacomo: The Segin Squad's broken up. Guess I'll find a new sound."
@@ -2872621,6 +2872701,86 @@
     {
      "text": "Mela",
      "action": "EVENT",
+     "_look": "sheet:g5_mela.png",
+     "condition": [
+      "pd_schedar_lp",
+      "pd_penny"
+     ],
+     "event": {
+      "lines": [
+       "Mela: Back again? The training center's open - and a boss never turns down a challenge."
+      ],
+      "daily": true,
+      "flag": "pd_star_re_mela",
+      "heal": true,
+      "done": [
+       "Mela: That's enough for today. Come back tomorrow and we'll go again."
+      ],
+      "battle": {
+       "name": "Mela",
+       "class": "BOSS",
+       "sprite": "mela.png",
+       "team": [
+        324,
+        839,
+        229,
+        59,
+        936
+       ],
+       "levels": [
+        65,
+        65,
+        65,
+        65,
+        66
+       ],
+       "team_moves": [
+        [
+         "BODY-PRESS",
+         "YAWN",
+         "FLARE-BLITZ",
+         "STONE-EDGE"
+        ],
+        [
+         "HEAT-CRASH",
+         "ROCK-BLAST",
+         "BODY-PRESS",
+         "EARTHQUAKE"
+        ],
+        [
+         "FIRE-BLAST",
+         "DARK-PULSE",
+         "SLUDGE-BOMB",
+         "THUNDER-FANG"
+        ],
+        [
+         "FLARE-BLITZ",
+         "EXTREME-SPEED",
+         "CLOSE-COMBAT",
+         "OVERHEAT"
+        ],
+        [
+         "AURA-SPHERE",
+         "ARMOR-CANNON",
+         "ENERGY-BALL",
+         "PSYCHIC"
+        ]
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Mela: Yeah... you really are the one who took down Team Star."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Mela",
+     "action": "EVENT",
      "event": {
       "lines": [
        "Mela: The Schedar Squad's finished. I'll... figure out what's next."
@@ -2900157,7 +2900317,7 @@
    "oooooooooooooooooooooooocc.........................................................c...ccc...............cc......ccc.........................^",
    "oooooooooooooooooooooooocc......................N.......................................cc...............cc.......ccc........................^",
    "oooooooooooooooooooooooooc..............................................................cc...............cc........ccc/c.....................^",
-   "oooooooooooooooooooooooooc......................................N.......................//...............//..........c/ccccc/c...............^",
+   "oooooooooooooooooooooooooc...................................N..N..N....................//...............//..........c/ccccc/c...............^",
    "oooooooooooooooooooooooooc..............................................................cc...............ccc............cccc/ccccc/ccccc/ccccc",
    "ooooooooooooooooooooooooocc.....................N.......................................cc...............ccc....................../ccccc/c...^",
    "ooooooooooooooooooooooooocc.............................................................cc................cc.................................^",
@@ -2900487,6 +2900647,33 @@
      "action": "EVENT",
      "event": {
       "lines": [
+       "Auctioneer: The auctions here are for regulars. Kofu's Gym Test is the way in."
+      ]
+     },
+     "_look": "sheet:b2_c19.png",
+     "condition": [
+      "not:pd_kofu_test"
+     ]
+    },
+    {
+     "text": "Auctioneer",
+     "action": "EVENT",
+     "_look": "sheet:b2_c19.png",
+     "condition": [
+      "pd_kofu_test"
+     ],
+     "event": {
+      "world": "paldea_auction",
+      "venue": 3
+     }
+    }
+   ],
+   [
+    {
+     "text": "Auctioneer",
+     "action": "EVENT",
+     "event": {
+      "lines": [
        "Auctioneer: Today's big lot: legendary wakame, all the way from Hoenn!"
       ]
      },
@@ -2900539,13 +2900726,53 @@
      "action": "EVENT",
      "event": {
       "lines": [
-       "Auctioneer: Thanks for bidding! Come back for the next lot."
+       "Auctioneer: Thanks for bidding! Pass Kofu's Gym Test and you're a regular here."
       ]
      },
      "_look": "sheet:b2_c18.png",
      "condition": [
-      "pd_kofu_auction"
+      "pd_kofu_auction",
+      "not:pd_kofu_test"
      ]
+    },
+    {
+     "text": "Auctioneer",
+     "action": "EVENT",
+     "_look": "sheet:b2_c18.png",
+     "condition": [
+      "pd_kofu_test"
+     ],
+     "event": {
+      "world": "paldea_auction",
+      "venue": 1
+     }
+    }
+   ],
+   [
+    {
+     "text": "Auctioneer",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Auctioneer: The auctions here are for regulars. Kofu's Gym Test is the way in."
+      ]
+     },
+     "_look": "sheet:b2_c21.png",
+     "condition": [
+      "not:pd_kofu_test"
+     ]
+    },
+    {
+     "text": "Auctioneer",
+     "action": "EVENT",
+     "_look": "sheet:b2_c21.png",
+     "condition": [
+      "pd_kofu_test"
+     ],
+     "event": {
+      "world": "paldea_auction",
+      "venue": 2
+     }
     }
    ],
    [
@@ -2902714,6 +2902941,86 @@
        "Penny: Um... h-hi. Cassiopeia asked me to bring you some supplies. ...Wah! Your Pokemon popped out!",
        "Penny: Taking down the boss matters to me too. ...Bye."
       ]
+     }
+    },
+    {
+     "text": "Atticus",
+     "action": "EVENT",
+     "_look": "sheet:g5_atticus.png",
+     "condition": [
+      "pd_navi_lp",
+      "pd_penny"
+     ],
+     "event": {
+      "lines": [
+       "Atticus: Back again? The training center's open - and a boss never turns down a challenge."
+      ],
+      "daily": true,
+      "flag": "pd_star_re_atticus",
+      "heal": true,
+      "done": [
+       "Atticus: That's enough for today. Come back tomorrow and we'll go again."
+      ],
+      "battle": {
+       "name": "Atticus",
+       "class": "BOSS",
+       "sprite": "atticus.png",
+       "team": [
+        435,
+        89,
+        691,
+        748,
+        966
+       ],
+       "levels": [
+        65,
+        65,
+        65,
+        65,
+        66
+       ],
+       "team_moves": [
+        [
+         "SUCKER-PUNCH",
+         "TOXIC",
+         "VENOSHOCK",
+         "FLAMETHROWER"
+        ],
+        [
+         "SLUDGE-WAVE",
+         "MINIMIZE",
+         "DRAIN-PUNCH",
+         "ACID-ARMOR"
+        ],
+        [
+         "DRAGON-PULSE",
+         "VENOSHOCK",
+         "TOXIC",
+         "PROTECT"
+        ],
+        [
+         "BANEFUL-BUNKER",
+         "HYDRO-PUMP",
+         "VENOSHOCK",
+         "BLIZZARD"
+        ],
+        [
+         "SPIN-OUT",
+         "POISON-JAB",
+         "ZEN-HEADBUTT",
+         "OVERHEAT"
+        ]
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Atticus: Yeah... you really are the one who took down Team Star."
+        ]
+       }
+      }
      }
     },
     {
@@ -2939641,6 +2939948,86 @@
     {
      "text": "Ortega",
      "action": "EVENT",
+     "_look": "sheet:g5_ortega.png",
+     "condition": [
+      "pd_ruchbah_lp",
+      "pd_penny"
+     ],
+     "event": {
+      "lines": [
+       "Ortega: Back again? The training center's open - and a boss never turns down a challenge."
+      ],
+      "daily": true,
+      "flag": "pd_star_re_ortega",
+      "heal": true,
+      "done": [
+       "Ortega: That's enough for today. Come back tomorrow and we'll go again."
+      ],
+      "battle": {
+       "name": "Ortega",
+       "class": "BOSS",
+       "sprite": "ortega.png",
+       "team": [
+        707,
+        184,
+        40,
+        858,
+        927
+       ],
+       "levels": [
+        65,
+        65,
+        65,
+        65,
+        66
+       ],
+       "team_moves": [
+        [
+         "FLASH-CANNON",
+         "DAZZLING-GLEAM",
+         "REFLECT",
+         "LIGHT-SCREEN"
+        ],
+        [
+         "AQUA-TAIL",
+         "PLAY-ROUGH",
+         "ICE-PUNCH",
+         "BRICK-BREAK"
+        ],
+        [
+         "BODY-SLAM",
+         "PLAY-ROUGH",
+         "FIRE-PUNCH",
+         "THUNDER-PUNCH"
+        ],
+        [
+         "PSYCHIC",
+         "DAZZLING-GLEAM",
+         "SHADOW-BALL",
+         "MISTY-TERRAIN"
+        ],
+        [
+         "CRUNCH",
+         "PLAY-ROUGH",
+         "ICE-FANG",
+         "FIRE-FANG"
+        ]
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Ortega: Yeah... you really are the one who took down Team Star."
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Ortega",
+     "action": "EVENT",
      "event": {
       "lines": [
        "Ortega: Whatever. The Ruchbah Squad's done. ...Happy now?"
@@ -2940913,6 +2941300,86 @@
       "after": [
        "(Your phone buzzes.) Cassiopeia: Well done. Here's 20,000 LP for your trouble."
       ]
+     }
+    },
+    {
+     "text": "Eri",
+     "action": "EVENT",
+     "_look": "sheet:g5_eri.png",
+     "condition": [
+      "pd_caph_lp",
+      "pd_penny"
+     ],
+     "event": {
+      "lines": [
+       "Eri: Back again? The training center's open - and a boss never turns down a challenge."
+      ],
+      "daily": true,
+      "flag": "pd_star_re_eri",
+      "heal": true,
+      "done": [
+       "Eri: That's enough for today. Come back tomorrow and we'll go again."
+      ],
+      "battle": {
+       "name": "Eri",
+       "class": "BOSS",
+       "sprite": "eri.png",
+       "team": [
+        57,
+        454,
+        766,
+        448,
+        979
+       ],
+       "levels": [
+        65,
+        65,
+        65,
+        65,
+        66
+       ],
+       "team_moves": [
+        [
+         "GUNK-SHOT",
+         "STOMPING-TANTRUM",
+         "CROSS-CHOP",
+         "ROCK-SLIDE"
+        ],
+        [
+         "POISON-JAB",
+         "BRICK-BREAK",
+         "SUCKER-PUNCH",
+         "ICE-PUNCH"
+        ],
+        [
+         "CLOSE-COMBAT",
+         "GUNK-SHOT",
+         "SEED-BOMB",
+         "EARTHQUAKE"
+        ],
+        [
+         "DRAGON-PULSE",
+         "AURA-SPHERE",
+         "DARK-PULSE",
+         "EXTREME-SPEED"
+        ],
+        [
+         "RAGE-FIST",
+         "CLOSE-COMBAT",
+         "ICE-PUNCH",
+         "GUNK-SHOT"
+        ]
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Eri: Yeah... you really are the one who took down Team Star."
+        ]
+       }
+      }
      }
     },
     {
@@ -2985483,7 +2985950,7 @@
     ],
     "condition": [
      "pd_tera_orb",
-     "bb_league_champion",
+     "pd_bb_perrin",
      "world:paldea_story:scarlet",
      "world:paldea_raids:ZERO_1022"
     ]
@@ -2985531,7 +2985998,7 @@
     ],
     "condition": [
      "pd_tera_orb",
-     "bb_league_champion",
+     "pd_bb_perrin",
      "world:paldea_story:scarlet",
      "world:paldea_raids:ZERO_1023"
     ]
@@ -2985547,7 +2986014,7 @@
     ],
     "condition": [
      "pd_tera_orb",
-     "bb_league_champion",
+     "pd_bb_perrin",
      "world:paldea_story:violet",
      "world:paldea_raids:ZERO_1021"
     ]
@@ -2986504,7 +2986971,7 @@
     "color": "RED",
     "_look": "mon:1023",
     "condition": [
-     "bb_league_champion",
+     "pd_bb_perrin",
      "world:paldea_story:violet",
      {
       "any": [
@@ -2986532,7 +2986999,7 @@
     "color": "RED",
     "_look": "mon:1021",
     "condition": [
-     "bb_league_champion",
+     "pd_bb_perrin",
      "world:paldea_story:scarlet",
      {
       "any": [
@@ -2986560,7 +2987027,7 @@
     "color": "RED",
     "_look": "mon:1022",
     "condition": [
-     "bb_league_champion",
+     "pd_bb_perrin",
      "world:paldea_story:violet",
      {
       "any": [
@@ -2986588,7 +2987055,7 @@
     "color": "RED",
     "_look": "mon:1020",
     "condition": [
-     "bb_league_champion",
+     "pd_bb_perrin",
      "world:paldea_story:scarlet",
      {
       "any": [
@@ -2986721,7 +2987188,7 @@
     ],
     "condition": [
      "pd_tera_orb",
-     "bb_league_champion",
+     "pd_bb_perrin",
      "world:paldea_story:violet",
      "world:paldea_raids:ZERO_1020"
     ]
@@ -3065811,7 +3066278,7 @@
    "cccc>....................................ccccccccccc..c.......cco...N.N.c...........c........c................ccccccccc......cc.ccc..........ccccc.....<cccc",
    "cccc>.....................................cccc..c.c....c..............N............c.Nc.....c................cccccccccc....c.......cc........cccccc...<ccccc",
    "ccccc>.....................................cc.........ccc.......cc......N..........ccccc...c................cccccccccc....c.........ccc/.....cccccc...<ccccc",
-   "ccccc>...............................................ccc........cc..cc...........cc.......c.................cccccccccc.....c........cc..cc...cccc.....<ccccc",
+   "ccccc>...............................................ccc........cc..cc....N......cc.......c.................cccccccccc.....c........cc..cc...cccc.....<ccccc",
    "ccccc>........................................cc......cc..c.....................c.c........................//.cccccccc.....c.............cc...cc......<ccccc",
    "ccccc>.........................................c........cccc....................c.c........................cc.ccccccccc....c..............c..........<cccccc",
    "cccccc>.................................................ccc.c...................c.c........................cc.ccccccccc...../.............c..........<cccccc",
@@ -3066554,6 +3067021,161 @@
      "lines": []
     }
    },
+   [
+    {
+     "text": "Perrin",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Perrin: Partner! I'm the Academy's photographer now - promo shots of the Terarium.",
+       "Perrin: I've got a hot tip for you... but first, show me 200 Pokemon in your Blueberry Pokedex. I'll be watching!"
+      ]
+     },
+     "_look": "sheet:pd_perrin.png",
+     "condition": [
+      "bb_league_champion",
+      "not:world:paldea_dex:blueberry:200",
+      "not:pd_bb_perrin"
+     ]
+    },
+    {
+     "text": "Perrin",
+     "action": "EVENT",
+     "_look": "sheet:pd_perrin.png",
+     "condition": [
+      "bb_league_champion",
+      "world:paldea_dex:blueberry:200",
+      "not:pd_bb_perrin",
+      "world:paldea_story:scarlet"
+     ],
+     "event": {
+      "flag": "pd_bb_perrin",
+      "lines": [
+       "Perrin: 200! I knew it. Okay, the hot tip - look at these photos.",
+       "(Two blurry shots, deep in Area Zero: a Pokemon no one's ever seen... Gouging Fire and Raging Bolt, Perrin calls them.)",
+       "Perrin: They were by the Zero Lab. Find them for me, partner, and let me take their pictures!"
+      ]
+     }
+    },
+    {
+     "text": "Perrin",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Perrin: Gouging Fire and Raging Bolt, down by the Zero Lab in Area Zero. Catch them and come show me!"
+      ]
+     },
+     "_look": "sheet:pd_perrin.png",
+     "condition": [
+      "pd_bb_perrin",
+      "world:paldea_story:scarlet",
+      {
+       "any": [
+        "not:paradox_gouging_fire_caught",
+        "not:paradox_raging_bolt_caught"
+       ]
+      },
+      "not:pd_bb_perrin_done"
+     ]
+    },
+    {
+     "text": "Perrin",
+     "action": "EVENT",
+     "_look": "sheet:pd_perrin.png",
+     "condition": [
+      "pd_bb_perrin",
+      "world:paldea_story:scarlet",
+      "paradox_gouging_fire_caught",
+      "paradox_raging_bolt_caught",
+      "not:pd_bb_perrin_done"
+     ],
+     "event": {
+      "flag": "pd_bb_perrin_done",
+      "gift_item": {
+       "SPORT_BALL": 1
+      },
+      "lines": [
+       "Perrin: You caught them both?! Hold still... *click* *click*... Perfect!",
+       "Perrin: These are going on the cover. Here - it's not much, but it's a rare one."
+      ]
+     }
+    },
+    {
+     "text": "Perrin",
+     "action": "EVENT",
+     "_look": "sheet:pd_perrin.png",
+     "condition": [
+      "bb_league_champion",
+      "world:paldea_dex:blueberry:200",
+      "not:pd_bb_perrin",
+      "world:paldea_story:violet"
+     ],
+     "event": {
+      "flag": "pd_bb_perrin",
+      "lines": [
+       "Perrin: 200! I knew it. Okay, the hot tip - look at these photos.",
+       "(Two blurry shots, deep in Area Zero: a Pokemon no one's ever seen... Iron Boulder and Iron Crown, Perrin calls them.)",
+       "Perrin: They were by the Zero Lab. Find them for me, partner, and let me take their pictures!"
+      ]
+     }
+    },
+    {
+     "text": "Perrin",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Perrin: Iron Boulder and Iron Crown, down by the Zero Lab in Area Zero. Catch them and come show me!"
+      ]
+     },
+     "_look": "sheet:pd_perrin.png",
+     "condition": [
+      "pd_bb_perrin",
+      "world:paldea_story:violet",
+      {
+       "any": [
+        "not:paradox_iron_boulder_caught",
+        "not:paradox_iron_crown_caught"
+       ]
+      },
+      "not:pd_bb_perrin_done"
+     ]
+    },
+    {
+     "text": "Perrin",
+     "action": "EVENT",
+     "_look": "sheet:pd_perrin.png",
+     "condition": [
+      "pd_bb_perrin",
+      "world:paldea_story:violet",
+      "paradox_iron_boulder_caught",
+      "paradox_iron_crown_caught",
+      "not:pd_bb_perrin_done"
+     ],
+     "event": {
+      "flag": "pd_bb_perrin_done",
+      "gift_item": {
+       "SPORT_BALL": 1
+      },
+      "lines": [
+       "Perrin: You caught them both?! Hold still... *click* *click*... Perfect!",
+       "Perrin: These are going on the cover. Here - it's not much, but it's a rare one."
+      ]
+     }
+    },
+    {
+     "text": "Perrin",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Perrin: Every time I look at those photos, I think of you, partner."
+      ]
+     },
+     "_look": "sheet:pd_perrin.png",
+     "condition": [
+      "pd_bb_perrin_done"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -3068084,7 +3068706,8 @@
        },
        "_look": "sheet:g5_kieran_champion.png",
        "condition": [
-        "bb_league_champion"
+        "bb_league_champion",
+        "not:pd_mochi_done"
        ]
       }
      ],
@@ -3068942,12 +3069565,15 @@
      {
       "text": "Cafeteria Cook",
       "action": "EVENT",
+      "_look": "sheet:b2_c66.png",
       "event": {
+       "world": "meals",
+       "meal": "bb cafeteria",
+       "shop": "the Cafeteria",
        "lines": [
-        "Cook: Hungry? Eat up - there's always seconds at Blueberry!"
+        "Cook: Hungry? Eat up - there's always seconds at Blueberry! It's BP here."
        ]
-      },
-      "_look": "sheet:b2_c66.png"
+      }
      },
      [
       {
@@ -3069572,14 +3070198,14 @@
      "cccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccc",
-     "ccccccccccccccc.............ccc.cccc",
-     "cccccccccccccccc................cccc",
-     "cccccccccccccccc..N.N.N.N.N.N.N.cccc",
+     "cccccccccccccccN............ccc.cccc",
+     "ccccccccccccccccN...............cccc",
+     "ccccccccccccccccNNN.N.N.N.N.N.N.cccc",
      "cccccccccccccccc................cccc",
      "ccccccccccccccc!..N.N.N.N.N.N.N.cccc",
      "cccccccccccccccc................cccc",
-     "cccccccccccccccc.......N......N.cccc",
-     "cccccccccccccccc..N.N...........cccc",
+     "ccccccccccccccccN......N......N.cccc",
+     "ccccccccccccccccN.N.N...........cccc",
      "cccccccccccccccc................cccc",
      "cccccccccccccccc................cccc",
      "ccccccccccccccc!..N.N.N.N.N.N.N.cccc",
@@ -3069624,6 +3070250,421 @@
      ]
     ],
     "people": [
+     {
+      "text": "Drayton",
+      "action": "EVENT",
+      "_look": "sheet:g5_drayton.png",
+      "condition": [
+       "pd_ud_done"
+      ],
+      "event": {
+       "lines": [
+        "Drayton: Hey! Up for today's battle? Club rules - one a day!"
+       ],
+       "daily": true,
+       "flag": "pd_bb_re_drayton",
+       "heal": true,
+       "done": [
+        "Drayton: That was a good one. Same time tomorrow?"
+       ],
+       "battle": {
+        "name": "Drayton",
+        "class": "PKMN_TRAINER",
+        "sprite": "drayton.png",
+        "team": [
+         149,
+         330,
+         612,
+         254,
+         230,
+         1018
+        ],
+        "levels": [
+         78,
+         78,
+         79,
+         79,
+         79,
+         80
+        ],
+        "rewards": {
+         "balls": 6
+        },
+        "dialogue": {
+         "player_won": [
+          "Drayton: Whew! You're still the strongest in the club."
+         ]
+        },
+        "is_boss_battle": true,
+        "team_moves": [
+         [
+          "EXTREME-SPEED",
+          "THUNDER-PUNCH",
+          "ICE-SPINNER",
+          "TAILWIND"
+         ],
+         [
+          "EARTHQUAKE",
+          "STONE-EDGE",
+          "FIRE-PUNCH",
+          "BREAKING-SWIPE"
+         ],
+         [
+          "EARTHQUAKE",
+          "BREAKING-SWIPE",
+          "IRON-HEAD",
+          "DRAGON-DANCE"
+         ],
+         [
+          "DRAGON-CHEER",
+          "LEAF-STORM",
+          "X-SCISSOR",
+          "ACROBATICS"
+         ],
+         [
+          "RAIN-DANCE",
+          "ICE-BEAM",
+          "HYDRO-PUMP",
+          "HURRICANE"
+         ],
+         [
+          "ELECTRO-SHOT",
+          "FLASH-CANNON",
+          "SNARL"
+         ]
+        ],
+        "held": [
+         "YACHE_BERRY",
+         "LIFE_ORB",
+         "FOCUS_SASH",
+         "WEAKNESS_POLICY",
+         "EXPERT_BELT",
+         "ASSAULT_VEST"
+        ],
+        "tera": [
+         null,
+         null,
+         null,
+         null,
+         null,
+         "DRAGON"
+        ],
+        "double": true
+       }
+      }
+     },
+     {
+      "text": "Crispin",
+      "action": "EVENT",
+      "_look": "sheet:g5_crispin.png",
+      "condition": [
+       "pd_ud_done"
+      ],
+      "event": {
+       "lines": [
+        "Crispin: Hey! Up for today's battle? Club rules - one a day!"
+       ],
+       "daily": true,
+       "flag": "pd_bb_re_crispin",
+       "heal": true,
+       "done": [
+        "Crispin: That was a good one. Same time tomorrow?"
+       ],
+       "battle": {
+        "name": "Crispin",
+        "class": "PKMN_TRAINER",
+        "sprite": "crispin.png",
+        "team": [
+         4003,
+         663,
+         103,
+         323,
+         467,
+         257
+        ],
+        "levels": [
+         77,
+         77,
+         78,
+         78,
+         78,
+         79
+        ],
+        "rewards": {
+         "balls": 6
+        },
+        "dialogue": {
+         "player_won": [
+          "Crispin: Whew! You're still the strongest in the club."
+         ]
+        },
+        "is_boss_battle": true,
+        "team_moves": [
+         [
+          "WILL-O-WISP",
+          "OVERHEAT",
+          "THUNDERBOLT",
+          "HEX"
+         ],
+         [
+          "SUNNY-DAY",
+          "BRAVE-BIRD",
+          "FLARE-BLITZ",
+          "ROOST"
+         ],
+         [
+          "LEECH-SEED",
+          "PSYSHOCK",
+          "PROTECT",
+          "SOLAR-BEAM"
+         ],
+         [
+          "EARTH-POWER",
+          "HEAT-WAVE",
+          "ANCIENT-POWER",
+          "ZEN-HEADBUTT"
+         ],
+         [
+          "PSYCHIC",
+          "THUNDERBOLT",
+          "HEAT-WAVE",
+          "SUNNY-DAY"
+         ],
+         [
+          "STONE-EDGE",
+          "FOCUS-BLAST",
+          "TEMPER-FLARE",
+          "SHADOW-CLAW"
+         ]
+        ],
+        "held": [
+         "ROCKY_HELMET",
+         "FOCUS_SASH",
+         "SITRUS_BERRY",
+         "EXPERT_BELT",
+         "PASSHO_BERRY",
+         "ASSAULT_VEST"
+        ],
+        "tera": [
+         null,
+         null,
+         null,
+         null,
+         null,
+         "FIRE"
+        ],
+        "double": true
+       }
+      }
+     },
+     {
+      "text": "Lacey",
+      "action": "EVENT",
+      "_look": "sheet:g5_lacey.png",
+      "condition": [
+       "pd_ud_done"
+      ],
+      "event": {
+       "lines": [
+        "Lacey: Hey! Up for today's battle? Club rules - one a day!"
+       ],
+       "daily": true,
+       "flag": "pd_bb_re_lacey",
+       "heal": true,
+       "done": [
+        "Lacey: That was a good one. Same time tomorrow?"
+       ],
+       "battle": {
+        "name": "Lacey",
+        "class": "PKMN_TRAINER",
+        "sprite": "lacey.png",
+        "team": [
+         547,
+         210,
+         730,
+         2023,
+         869,
+         530
+        ],
+        "levels": [
+         78,
+         78,
+         79,
+         79,
+         79,
+         80
+        ],
+        "rewards": {
+         "balls": 6
+        },
+        "dialogue": {
+         "player_won": [
+          "Lacey: Whew! You're still the strongest in the club."
+         ]
+        },
+        "is_boss_battle": true,
+        "team_moves": [
+         [
+          "LIGHT-SCREEN",
+          "TAILWIND",
+          "ENERGY-BALL",
+          "MOONBLAST"
+         ],
+         [
+          "PLAY-ROUGH",
+          "FIRE-PUNCH",
+          "ICE-PUNCH",
+          "STOMPING-TANTRUM"
+         ],
+         [
+          "HYPER-VOICE",
+          "MOONBLAST",
+          "ICE-BEAM",
+          "SHADOW-BALL"
+         ],
+         [
+          "SHELL-SIDE-ARM",
+          "PSYCHIC",
+          "FLAMETHROWER",
+          "ICE-BEAM"
+         ],
+         [
+          "DECORATE",
+          "RECOVER",
+          "GIGA-DRAIN",
+          "ALLURING-VOICE"
+         ],
+         [
+          "TERA-BLAST",
+          "IRON-HEAD",
+          "ROCK-TOMB",
+          "HIGH-HORSEPOWER"
+         ]
+        ],
+        "held": [
+         "FOCUS_SASH",
+         "EXPERT_BELT",
+         "THROAT_SPRAY",
+         "SITRUS_BERRY",
+         "LEFTOVERS",
+         "ASSAULT_VEST"
+        ],
+        "tera": [
+         null,
+         null,
+         null,
+         null,
+         null,
+         "FAIRY"
+        ],
+        "double": true
+       }
+      }
+     },
+     {
+      "text": "Amarys",
+      "action": "EVENT",
+      "_look": "sheet:g5_amarys.png",
+      "condition": [
+       "pd_ud_done"
+      ],
+      "event": {
+       "lines": [
+        "Amarys: Hey! Up for today's battle? Club rules - one a day!"
+       ],
+       "daily": true,
+       "flag": "pd_bb_re_amarys",
+       "heal": true,
+       "done": [
+        "Amarys: That was a good one. Same time tomorrow?"
+       ],
+       "battle": {
+        "name": "Amarys",
+        "class": "PKMN_TRAINER",
+        "sprite": "amarys.png",
+        "team": [
+         227,
+         2009,
+         212,
+         579,
+         395,
+         376
+        ],
+        "levels": [
+         78,
+         78,
+         79,
+         79,
+         79,
+         80
+        ],
+        "rewards": {
+         "balls": 6
+        },
+        "dialogue": {
+         "player_won": [
+          "Amarys: Whew! You're still the strongest in the club."
+         ]
+        },
+        "is_boss_battle": true,
+        "team_moves": [
+         [
+          "STEALTH-ROCK",
+          "WHIRLWIND",
+          "BODY-PRESS",
+          "DUAL-WINGBEAT"
+         ],
+         [
+          "EARTHQUAKE",
+          "SUCKER-PUNCH",
+          "IRON-HEAD",
+          "STONE-EDGE"
+         ],
+         [
+          "BULLET-PUNCH",
+          "TRAILBLAZE",
+          "POUNCE",
+          "AERIAL-ACE"
+         ],
+         [
+          "TRICK-ROOM",
+          "PROTECT",
+          "ENERGY-BALL",
+          "PSYCHIC"
+         ],
+         [
+          "ICE-BEAM",
+          "HYDRO-PUMP",
+          "FLASH-CANNON",
+          "GRASS-KNOT"
+         ],
+         [
+          "HARD-PRESS",
+          "ICE-PUNCH",
+          "ZEN-HEADBUTT",
+          "BRICK-BREAK"
+         ]
+        ],
+        "held": [
+         "ROCKY_HELMET",
+         "FOCUS_SASH",
+         "OCCA_BERRY",
+         "LEFTOVERS",
+         "MYSTIC_WATER",
+         "EXPERT_BELT"
+        ],
+        "tera": [
+         null,
+         null,
+         null,
+         null,
+         null,
+         "STEEL"
+        ],
+        "double": true
+       }
+      }
+     },
      [
       {
        "text": "Nemona",
@@ -3071267,6 +3072308,110 @@
        }
       }
      ],
+     {
+      "text": "Kieran",
+      "action": "EVENT",
+      "_look": "sheet:g5_kieran_champion.png",
+      "condition": [
+       "pd_mochi_done"
+      ],
+      "event": {
+       "lines": [
+        "Kieran: Hey! Up for today's battle? Club rules - one a day!"
+       ],
+       "daily": true,
+       "flag": "pd_bb_re_kieran",
+       "heal": true,
+       "done": [
+        "Kieran: That was a good one. Same time tomorrow?"
+       ],
+       "battle": {
+        "name": "Kieran",
+        "class": "PKMN_TRAINER",
+        "sprite": "kieran.png",
+        "team": [
+         186,
+         149,
+         861,
+         474,
+         727,
+         1019
+        ],
+        "levels": [
+         85,
+         85,
+         86,
+         86,
+         86,
+         87
+        ],
+        "rewards": {
+         "balls": 6
+        },
+        "dialogue": {
+         "player_won": [
+          "Kieran: Whew! You're still the strongest in the club."
+         ]
+        },
+        "is_boss_battle": true,
+        "team_moves": [
+         [
+          "ICE-BEAM",
+          "HELPING-HAND",
+          "WEATHER-BALL",
+          "PSYCHIC"
+         ],
+         [
+          "BREAKING-SWIPE",
+          "HURRICANE",
+          "EXTREME-SPEED",
+          "THUNDER"
+         ],
+         [
+          "REFLECT",
+          "LIGHT-SCREEN",
+          "SPIRIT-BREAK",
+          "SUCKER-PUNCH"
+         ],
+         [
+          "HYPER-BEAM",
+          "SHADOW-BALL",
+          "THUNDERBOLT",
+          "ICE-BEAM"
+         ],
+         [
+          "DARKEST-LARIAT",
+          "FLARE-BLITZ",
+          "FAKE-OUT",
+          "BRICK-BREAK"
+         ],
+         [
+          "FICKLE-BEAM",
+          "TERA-BLAST",
+          "EARTH-POWER",
+          "GYRO-BALL"
+         ]
+        ],
+        "held": [
+         "WACAN_BERRY",
+         "EXPERT_BELT",
+         "FOCUS_SASH",
+         "LIFE_ORB",
+         "SITRUS_BERRY",
+         "ASSAULT_VEST"
+        ],
+        "tera": [
+         null,
+         null,
+         null,
+         null,
+         null,
+         "FIGHTING"
+        ],
+        "double": true
+       }
+      }
+     },
      [
       {
        "text": "Director Cyrano",
@@ -3071398,6 +3072543,110 @@
        "lines": [
         "Club member: The League Club's TMs - Draco Meteor, Steel Beam and the rest. BP only!"
        ]
+      }
+     },
+     {
+      "text": "Carmine",
+      "action": "EVENT",
+      "_look": "sheet:g5_carmine.png",
+      "condition": [
+       "pd_mochi_done"
+      ],
+      "event": {
+       "lines": [
+        "Carmine: Hey! Up for today's battle? Club rules - one a day!"
+       ],
+       "daily": true,
+       "flag": "pd_bb_re_carmine",
+       "heal": true,
+       "done": [
+        "Carmine: That was a good one. Same time tomorrow?"
+       ],
+       "battle": {
+        "name": "Carmine",
+        "class": "PKMN_TRAINER",
+        "sprite": "carmine.png",
+        "team": [
+         262,
+         733,
+         877,
+         38,
+         560,
+         1013
+        ],
+        "levels": [
+         82,
+         82,
+         82,
+         82,
+         82,
+         83
+        ],
+        "rewards": {
+         "balls": 6
+        },
+        "dialogue": {
+         "player_won": [
+          "Carmine: Whew! You're still the strongest in the club."
+         ]
+        },
+        "is_boss_battle": true,
+        "team_moves": [
+         [
+          "SUPER-FANG",
+          "HOWL",
+          "YAWN",
+          "SUCKER-PUNCH"
+         ],
+         [
+          "BEAK-BLAST",
+          "THROAT-CHOP",
+          "FLAME-CHARGE",
+          "DUAL-WINGBEAT"
+         ],
+         [
+          "AURA-WHEEL",
+          "LASH-OUT",
+          "THUNDER-WAVE",
+          "SEED-BOMB"
+         ],
+         [
+          "FLAMETHROWER",
+          "EXTRASENSORY",
+          "WILL-O-WISP",
+          "DISABLE"
+         ],
+         [
+          "BRICK-BREAK",
+          "CRUNCH",
+          "ICE-PUNCH",
+          "BULK-UP"
+         ],
+         [
+          "MATCHA-GOTCHA",
+          "HEX",
+          "STUN-SPORE",
+          "SCALD"
+         ]
+        ],
+        "held": [
+         null,
+         null,
+         "FOCUS_SASH",
+         null,
+         null,
+         "OCCA_BERRY"
+        ],
+        "tera": [
+         null,
+         null,
+         null,
+         null,
+         null,
+         "GRASS"
+        ],
+        "double": true
+       }
       }
      },
      [
@@ -3072514,6 +3073763,30 @@
      "20,11": {
       "m": "face",
       "d": "r"
+     },
+     "16,6": {
+      "m": "face",
+      "d": "d"
+     },
+     "15,4": {
+      "m": "face",
+      "d": "d"
+     },
+     "16,5": {
+      "m": "face",
+      "d": "d"
+     },
+     "17,6": {
+      "m": "face",
+      "d": "d"
+     },
+     "16,11": {
+      "m": "face",
+      "d": "d"
+     },
+     "16,10": {
+      "m": "face",
+      "d": "d"
      }
     }
    }

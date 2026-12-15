@@ -3142,9 +3142,7 @@
     "PALDEA_NORTH_TWO:Shop": {
       "sheet": "b2_c79.png"
     },
-    "PALDEA_PORTO_MARINADA:Auctioneer": {
-      "sheet": "b2_c18.png"
-    },
+    "PALDEA_PORTO_MARINADA:Auctioneer": {"sheet": "b2_c21.png", "own": true},
     "PALDEA_PORTO_MARINADA:Item ball": {
       "sheet": "b2_item_ball.png"
     },
