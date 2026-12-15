@@ -4885,6 +4885,17 @@ def _coach_battle(key, name, tid, sprite):
     return b
 
 
+# G9 (12-15): five coaches give three Herba Mystica each the first time you beat them (Bulbapedia's Herba Mystica page)
+_COACH_HERB = {"katy": "SWEET_HERBA_MYSTICA", "tyme": "BITTER_HERBA_MYSTICA", "larry": "SALTY_HERBA_MYSTICA",
+               "saguaro": "SOUR_HERBA_MYSTICA", "kofu": "SPICY_HERBA_MYSTICA"}
+
+
+def _coach_herbs(ck, b):
+    if ck in _COACH_HERB:
+        b["rewards"] = dict(b.get("rewards") or {}, **{_COACH_HERB[ck]: 3})
+    return b
+
+
 # (those who stand nowhere else in Paldea by this name; the school nurse is Miriam's own look)
 _COACH_OWN = {"jacq": "sheet:g5_jacq.png", "miriam": "sheet:g5_miriam.png",   # (12-13: Miriam's own, Sprites 8e34fad12)
               **{_c: "sheet:pd_%s.png" % _c for _c in ("raifort", "saguaro", "salvatore", "tyme")}}
@@ -4895,7 +4906,7 @@ for (_ck, _cn, _ct, _cs), _at in zip(_bbc.COACHES, _COACH_AT):
     _add(BB_CLUB, _cx, _cy, [
         {"text": _cn, "action": "EVENT", "_look": _lk, "condition": [_bbc.coach_flag(_ck), "not:pd_bb_cbeat_" + _ck] + _lc,
          "event": {"lines": ["%s: Thanks for the invite! I'm one of the club's special coaches now. Let's battle - doubles, Blueberry style!" % _cn],
-                   "flag": "pd_bb_cbeat_" + _ck, "heal": True, "battle": _coach_battle(_ck, _cn, _ct, _cs)}}
+                   "flag": "pd_bb_cbeat_" + _ck, "heal": True, "battle": _coach_herbs(_ck, _coach_battle(_ck, _cn, _ct, _cs))}}
         for _lk, _lc in _looks] + [
         # (12-12: again once a day - Scarlet's coaches battle you as often as you ask)
         {"text": _cn, "action": "EVENT", "_look": _lk, "condition": ["pd_bb_cbeat_" + _ck] + _lc,

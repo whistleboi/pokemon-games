@@ -1122,7 +1122,7 @@ Still to verify:
 - Herba Mystica: five flavours as items.
   - Arven shares each Titan's herb once as you walk after the Titan: Klawf Sweet, Bombirdier Bitter, Orthworm Salty, Great Tusk/Iron Treads Sour, Dondozo Spicy. In Scarlet he keeps them all (Jordan's pick).
   - 5-7 star raids: 15% a draw, 1-2 draws (ours).
-  - NOT DONE: Ogre Oustin Hard's herbs, and the Blueberry coaches' 3 each (Katy, Tyme, Larry, Saguaro, Kofu).
+  - Ogre Oustin' Hard: 25% a prize session for one (ours). The Blueberry coaches give 3 each on the first win: Katy Sweet, Tyme Bitter, Larry Salty, Saguaro Sour, Kofu Spicy (Bulbapedia).
   - Saguaro's cup takes any flavour (the old HERBA_MYSTICA item still counts).
 - Shops: Sure Cans (11) and Aquiesta (35) sell their Bulbapedia shelves. Every Artisan Bakery room now also has an ingredient counter and a Deli Cioso counter (Deli Cioso's own doors aren't in the file's shop list; Scarlet puts one beside the bakery in most towns).
   - Peachy's in Mossui doesn't sell (her stand is story-only). Her goods are all sold elsewhere.

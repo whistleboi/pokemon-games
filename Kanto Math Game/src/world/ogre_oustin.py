@@ -16,6 +16,7 @@ FLAG_CHARM = "pd_kt_oustin_charm"
 FIRST = {"EASY": [("AIR_BALLOON", 1), ("NUGGET", 3)], "NORMAL": [("FAIRY_FEATHER", 1), ("BIG_NUGGET", 1)], "HARD": "munchlax"}
 MOCHI = ("HEALTH_MOCHI", "MUSCLE_MOCHI", "RESIST_MOCHI", "GENIUS_MOCHI", "CLEVER_MOCHI", "SWIFT_MOCHI")
 MOCHI_COUNT = {"EASY": 3, "NORMAL": 5, "HARD": 8}
+HERB_CHANCE = 0.25   # (Hard's sessions: Herba Mystica, G9 12-15)
 PINCH = ("LIECHI_BERRY", "SALAC_BERRY", "APICOT_BERRY", "GANLON_BERRY")
 MIN_SCORE = 300
 SCORE_PER_BERRY = 10
@@ -61,6 +62,9 @@ def reward(game, result, rng=None):
             k = rng.choice(MOCHI)
             got[k] = got.get(k, 0) + 1
         got[rng.choice(PINCH)] = 1 + (mode != "EASY")
+        if mode == "HARD" and rng.random() < HERB_CHANCE:   # (Hard: a Herba Mystica now and then - Bulbapedia; the rate is ours, G9)
+            k = rng.choice(__import__("src.world.paldea_sandwich", fromlist=["HERBS"]).HERBS)
+            got[k] = got.get(k, 0) + 1
         for k, n in got.items():
             story.add_item(k, n)
             lines.append(f"You received {_label(k)}" + (f" x{n}!" if n > 1 else "!"))
