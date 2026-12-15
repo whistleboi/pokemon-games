@@ -2783488,7 +2783488,7 @@
      "cccccccccccccc",
      "cc......c....c",
      "c.N....N..N..c",
-     "c............c",
+     "c...........Nc",
      "c...N........c",
      "c...........cc",
      "ccccccccccvNcc",
@@ -2783534,6 +2783534,55 @@
       "action": "SHOP",
       "_look": "sheet:b2_c75.png"
      },
+     [
+      {
+       "text": "Doctor",
+       "action": "EVENT",
+       "_look": "sheet:gl_doctor_m.png",
+       "event": {
+        "lines": [
+         "Doctor: You've caught every Pokemon in the Isle of Armor Pokedex?! What a remarkable feat!",
+         "Doctor: Here - take this Mark Charm. With it, you'll find wild Pokemon wearing marks far more often.",
+         "You received the Mark Charm!"
+        ],
+        "gift_item": {
+         "MARK_CHARM": 1
+        },
+        "flag": "gl_ioa_markcharm"
+       },
+       "condition": [
+        "world:galar_marks:isle_dex",
+        "not:gl_ioa_markcharm"
+       ]
+      },
+      {
+       "text": "Doctor",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Doctor: I study the island's Pokemon. Catch every one in the Isle of Armor Pokedex and I'll give you something that turns up Pokemon wearing marks."
+        ]
+       },
+       "_look": "sheet:gl_doctor_m.png",
+       "condition": [
+        "not:world:galar_marks:isle_dex",
+        "not:gl_ioa_markcharm"
+       ]
+      },
+      {
+       "text": "Doctor",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Doctor: Marks show where and when a Pokemon was met - the weather, the hour, even its mood. The Mark Charm makes them turn up far more often."
+        ]
+       },
+       "_look": "sheet:gl_doctor_m.png",
+       "condition": [
+        "gl_ioa_markcharm"
+       ]
+      }
+     ],
      {
       "text": "Ticket man",
       "action": "EVENT",

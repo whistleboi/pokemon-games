@@ -922,6 +922,7 @@ STORY_TEXT = {
     "AMULET_COIN": "While you have it, battles pay out twice the prize money.",
     "SHINY_CHARM": "A shining charm: shiny Pokemon turn up more often while you have it.",
     "EXP_CHARM": "A charm from Kitakami's Ogre Oustin': while you have it, your Pokemon earn half again as much XP.",
+    "MARK_CHARM": "A mysterious and unique charm that increases the chance of finding a Pokemon with a mark.",
     "OVAL_CHARM": "An oval charm: while you have it, the Day Care finds Eggs sooner.",
     "PERMIT": "A permit to visit the Nature Preserve: show it to the pilot at Mistralton's Cargo Service.",
     "EVERSTONE": "Give it to a Pokemon to hold: it won't evolve while it does.",

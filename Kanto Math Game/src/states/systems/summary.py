@@ -164,6 +164,9 @@ class PokemonDetailState(GameState):
                 self.show_tab(self.tab_order[(i + step) % len(self.tab_order)])
             elif event.type == pygame.KEYDOWN and event.key in (pygame.K_UP, pygame.K_DOWN):
                 self.cycle_form(-1 if event.key == pygame.K_UP else 1)
+            elif (event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and self.tab == "INFO"
+                  and getattr(self, "title_rect", None) and self.title_rect.collidepoint(event.pos)):
+                __import__("src.world.galar_marks", fromlist=["next_title"]).next_title(self.pokemon)   # (G7: its title)
             elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and self.tab == "MOVES":
                 self.click_moves(event.pos)
             elif (event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and self.tab == "STATS"
@@ -576,5 +579,15 @@ class PokemonDetailState(GameState):
             for row in wrap_text(text, f["caption"], rect.w - 40)[:3]:
                 theme.shadow_text(screen, row, f["caption"], x, y + 40, color=(84, 90, 110))
                 y += 26
+        from src.world import galar_marks as _gm   # (the title it wears in battle; a click changes it - G7 12-14)
+        self.title_rect = None
+        if _gm.titles_of(p):
+            worn = _gm.title(p)
+            self.title_rect = pygame.Rect(x - 6, y + 34, rect.w - 28, 30)
+            if self.title_rect.collidepoint(pygame.mouse.get_pos()):
+                pygame.draw.rect(screen, (60, 66, 90), self.title_rect, border_radius=6)
+            theme.shadow_text(screen, f"Title: {worn or '(none)'}   - click to change", f["caption"], x, y + 40,
+                              color=(240, 184, 40))
+            y += 32
         if p.name.upper() == "FEEBAS" and not feebas_ready(p):
             theme.shadow_text(screen, f"Needs Beauty {FEEBAS_BEAUTY} to evolve", f["caption"], x, y + 40)

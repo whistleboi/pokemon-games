@@ -3618,7 +3618,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                         self.action_menu.set_visibility(False)
                         self.phase = "PLAYER_SUMMON"
                         self.player_summon_anim = PokemonSummonAnimation(self.game, self.player_pokemon, "player", use_back_sprite=True)
-                        self.dialogue_box.reset(f"Go! {self.player_pokemon.display_name}!")
+                        self.dialogue_box.reset(f"Go! {__import__('src.world.galar_marks', fromlist=['named']).named(self.player_pokemon, upper=False)}!")   # (its title too: G7)
 
                 elif self.fainting_side == "player":
                     self.player_pokemon.current_hp = 0
@@ -3956,6 +3956,10 @@ class WildBattleState(TrainerBattleState):
         self.btn_no.callback = self.catch_no
         self.sos_ally = None  # an ally called by S.O.S., waiting to step in
         self.sos_chain = 0
+        if not is_boss_battle:   # (Galar's marks: a wild one may carry one, worn as its title - src/world/galar_marks.py, G7)
+            from src.world import galar_marks as _gm
+            if _gm.roll(game, pokemon, area_name, fishing=bool(getattr(pokemon, "_hooked", False))):
+                self._form_msgs.insert(0, f"Wild {_gm.named(pokemon)} appeared!")
         if self.no_usable_party:
             self.trigger_outro(win=False)
 
@@ -4675,7 +4679,8 @@ class TrainerIntroState(GameState):
             mons = [m for m in (ns.o_slots if side == "opponent" else ns.p_slots) if m is not None]
         else:
             mons = [ns.opponent_pokemon if side == "opponent" else ns.player_pokemon]
-        names = [m.display_name.upper() for m in mons]
+        from src.world.galar_marks import named   # (each with the title it wears, if any: G7 12-14)
+        names = [named(m) for m in mons]
         return ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 2 else " and ".join(names)   # (three: a triple battle)
 
     def _start_foe_out(self):
@@ -4695,9 +4700,10 @@ class TrainerIntroState(GameState):
         self.t = 0
         self.hold = 0
         ns = self.next_state
+        from src.world import galar_marks as _gm   # (a title worn: "Go! NICKIT the Peckish!" - G7 12-14)
         if getattr(ns, "partner_name", None):   # (yours, then your partner's)
             mine, theirs = ns.p_slots[0], ns.p_slots[1]
-            self.dialogue_box.reset([f"Go! {mine.display_name.upper()}!"] +
+            self.dialogue_box.reset([f"Go! {_gm.named(mine)}!"] +
                                     ([f"{ns.partner_name.upper()} sent out {theirs.display_name.upper()}!"] if theirs else []))
         else:
             self.dialogue_box.reset([f"Go! {self._out_names('player')}!"])
