@@ -591,9 +591,10 @@ _add(_GA, "GRANDTREE_ARENA", 26, 47, [
 ])
 
 
-def _reach_near(m, x, y, sea=False):
+def _reach_near(m, x, y, sea=False, clear=0):
     """The nearest tile to (x, y) you can walk to from the map's ways out (the arena's middle is a raised platform in the
-    grid: the Noble waits at the nearest tile you can reach). sea: reached by water too (an island: Basculegion)."""
+    grid: the Noble waits at the nearest tile you can reach). sea: reached by water too (an island: Basculegion).
+    clear: that many tiles from anyone standing there (ValueError: no room)."""
     a = m["art"]
     H, W = len(a), len(a[0])
     outs = "<>^vjkqyzn" + ("".join(m.get("surf_exits", ())) if sea else "")
@@ -607,7 +608,10 @@ def _reach_near(m, x, y, sea=False):
             if 0 <= n[0] < W and 0 <= n[1] < H and n not in seen and a[n[1]][n[0]] in ok:
                 seen.add(n)
                 todo.append(n)
-    return min((p for p in seen if a[p[1]][p[0]] in OPEN), key=lambda p: abs(p[0] - x) + abs(p[1] - y))
+    folk = [(c, r) for r in range(H) for c in range(W) if a[r][c] == "N"] if clear else []
+    return min((p for p in seen if a[p[1]][p[0]] in OPEN
+                and all(abs(p[0] - c) + abs(p[1] - r) >= clear for c, r in folk)),
+               key=lambda p: abs(p[0] - x) + abs(p[1] - y))
 
 
 _GA["boss_spot"] = list(_reach_near(_GA, 32, 62))   # (the Noble by the middle of its arena: area_boss)
@@ -3221,17 +3225,33 @@ DIG_COUNT = _dig_spots()
 def _satchels():
     rev = {v: k for k, v in KEYS.items()}
     out = []
-    for key, m in MAPS.items():
+    field = set().union(*(map(_key, ms) for ms in (FIELD_MAPS, MIRE_MAPS, COAST_MAPS, HIGH_MAPS, ICE_MAPS)))
+    for key, m in MAPS.items():   # (all five areas' field maps: only the Fieldlands' had them until 12-15)
         g = GEO.get(rev.get(key, key))
-        if key not in FIELD_MAPS or not g or not g.get("outdoor") or "_s" in g["area"]:
+        if key not in field or not g or not g.get("outdoor") or "_s" in g["area"]:
             continue
         H, W_ = len(m["art"]), len(m["art"][0])
+        sea = False
+        try:
+            _reach_near(m, 0, 0)
+        except ValueError:   # (an island: no way in on foot, reached over the water)
+            sea = True
+            try:
+                _reach_near(m, 0, 0, sea=True)
+            except ValueError:
+                print("no satchels:", key)
+                continue
         digs = sorted(tuple(map(int, p.split(","))) for p in (m.get("hidden") or {}))   # (beside one of the file's dig
         for i, (fx, fy) in enumerate(((0.3, 0.35), (0.7, 0.65))):                     #  spots: dry ground - the grid's
-            x, y = _reach_near(m, int(W_ * fx), int(H * fy))                           #  open tiles take in shallow streams)
+            x, y = _reach_near(m, int(W_ * fx), int(H * fy), sea)                           #  open tiles take in shallow streams)
             if digs:
                 dx, dy = min(digs, key=lambda p: abs(p[0] - x) + abs(p[1] - y))
-                x, y = _reach_near(m, dx + 1, dy)
+                x, y = _reach_near(m, dx + 1, dy, sea)
+            try:   # (room of its own: not crowding a wisp off its islet)
+                x, y = _reach_near(m, x, y, sea, clear=3)
+            except ValueError:
+                print("no room for a satchel:", key)
+                continue
             sid = "%s_%d" % (key.lower(), i + 1)
             _add(m, key, x, y, _ev("Lost Satchel", "", {"world": "hisui_village", "satchel": sid, "lines": []},
                                    ["world:hisui_village:satchel:" + sid, W + "rank:1"]))

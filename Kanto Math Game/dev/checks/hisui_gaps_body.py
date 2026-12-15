@@ -137,7 +137,7 @@ check(len(rock) >= 1, f"Medi's Grit Rock (request 92) ({len(rock)})")
 
 print("5) Lost satchels and the Trading Post")
 sat = every(lambda e: e.get("satchel"))
-check(len(sat) == 30 and len({k for k, _c in sat}) == 15, f"two lost satchels on each field map ({len(sat)})")
+check(len(sat) == 130 and len({k for k, _c in sat}) == 65, f"two lost satchels on each field map ({len(sat)})")
 fig = json.load(open("assets/data/dungeon_sprites.json", encoding="utf-8"))["figures"]
 check(all(fig.get(k + ":Lost Satchel") == {"item": "LOST_SATCHEL"} for k, _c in sat), "drawn as PLA's Lost Satchel")
 sid = sat[0][1]["event"]["satchel"]
@@ -942,4 +942,47 @@ check(_lo is not None and HR.species(_lo.payload) in FA._pool("ore") and _cnt(HR
       "an ore deposit's Iron Chunk: one leaps out of the ore (counted)")
 check(FA.picked(ds, (px, py), "MEDICINAL_LEEK", _R0()) is None, "a plant: nothing leaps out")
 check(FA.shiny_rolls(g, 399) == 3 and FA.shiny_rolls(g, 41) in (1, 2), "shiny odds: Bidoof's research Perfect - three rolls")
+print("19) The encyclopedia's oddities: materials by the lakes, the Heartwood's Bibarel, hiding, the Reverie's points (12-15)")
+from src.world import hisui_craft as _HC19, hisui_spawns as _HS19, hisui_reverie as _HR19
+_sp19 = _HC19.data()["spots"]
+_five = ("LAKE_ACUITY", "LAKE_VALOR", "LAKE_VERITY", "SOLACEON_RUINS", "WAYWARD_CAVE")
+check(not any(k in _sp19 for k in _five) and sum(len(_sp19.get("HISUI_" + k, {})) for k in _five) == 103,
+      "materials lie on Hisui's lakes, ruins and cave, none under Sinnoh's names")
+check(all(_tm[k] for k in _sp19) and not [k for k in _sp19 if "HISUI_" + k in _tm], "every material map is Hisui's own")
+check(all(x[3] > 1 for k in _HS19.data() for sp in _HS19.of(k) for x in sp["slots"]), "no wild Pokemon at Lv 1 (the Heartwood's alpha Bibarel)")
+story.current_area_key = "HORSESHOE_PLAINS"
+ds = walked("HORSESHOE_PLAINS", (51, 67))
+f = ds.run.floor
+px, py = ds.run.player
+f.movers[:] = [m for m in f.movers if m.kind != "wild"]
+for _k in [t[1] for t in FA.throwables(story)]:
+    story.inventory.pop(_k, None)
+story.inventory.update({"SMOKE_BOMB": 1, "STEALTH_SPRAY": 1})
+ds.mode, ds.encounter = "MAP", None
+check(FA.act(ds) is None, "nothing wild about: no HIDE button")
+_w = _wild(35, (px + 4, py))
+_w.alert = True
+_a = FA.act(ds)
+check(_a is not None and _a[0] == "HIDE", "one about, a Smoke Bomb carried: HIDE")
+_s = ds.run.SIGHT
+FA.hide(ds, "SMOKE_BOMB", now=1000.0)
+check(ds.run.SIGHT == 0 and not _w.alert and "SMOKE_BOMB" not in story.inventory, "smoke: it loses sight of you, the bomb used up")
+FA.tick(ds, now=1000.0 + FA.SMOKE_S - 1)
+_still = ds.run.SIGHT
+FA.tick(ds, now=1000.0 + FA.SMOKE_S + 1)
+check(_still == 0 and ds.run.SIGHT == _s, "the smoke clears: they see as before")
+FA.hide(ds, "STEALTH_SPRAY", now=2000.0)
+check(ds.run.SIGHT == FA.SPRAY_SIGHT < _s, "Stealth Spray: noticed only close by")
+FA.tick(ds, now=2000.0 + FA.SPRAY_S + 1)
+check(ds.run.SIGHT == _s, "it wears off")
+_fl19 = _HR19._flags(g)
+_keep = {k: _fl19.get(k) for k in (_HR19.RUN, _HR19.WON, _HR19.BEST)}
+_fl19[_HR19.RUN] = {"wins": 0, "points": 0, "pending": [0, 0, 3], "double": True}
+_fl19[_HR19.WON] = True
+_ln = _HR19._resolve(g)
+check(_fl19[_HR19.RUN]["points"] == 6 and "thee 6 points" in _ln[0], f"double points: the line says what you got ({_ln[0]})")
+for _k, _v in _keep.items():
+    _fl19.pop(_k, None)
+    if _v is not None:
+        _fl19[_k] = _v
 print(f"##### {len(fails)} failures")
