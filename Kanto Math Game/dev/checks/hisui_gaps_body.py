@@ -167,11 +167,14 @@ d0 = _dt.date(2027, 3, 1)
 days = [MO.mo_today(g, d0 + _dt.timedelta(days=i)) for i in range(40)]
 on_days = [d for d in days if d]
 check(on_days and all(set(d) <= set(MO.AREAS) for d in on_days), f"ordinary outbreaks come and go by the day ({len(on_days)} of 40 days)")
-o_area, o = next(iter(on_days[-1].items()))
+_mo_day = d0 + _dt.timedelta(days=39)   # (the rest of this section on one simulated day, whatever the real date and hour -
+while not MO.mo_today(g, _mo_day):        #  the hub saw it fail after midnight, 12-15)
+    _mo_day += _dt.timedelta(days=1)
+_mo_today0, MO._today = MO._today, (lambda: _mo_day)
+o_area, o = next(iter(MO.mo_today(g).items()))
 check(o["species"] and o["map"] and MO.MO_TOTAL[0] <= o["left"] <= MO.MO_TOTAL[1]
       and str(o["species"]) in g.loader.area_data.get(o["map"] + "_PERCENTAGES", {}),
       f"one of the map's own Pokemon, 10-15 of them ({o['species']} on {o['map']}, {o['left']})")
-flags[MO.MO_STATE]["date"] = _dt.date.today().isoformat()   # (that day's outbreaks, as today's: not rerolled by the real date)
 check((o["species"], o["map"]) in MO.markers(story), "markers(): where they are, for a Town Map")
 p_ = MO.mo_spawn(g, o_area, 30, random.Random(2))
 check(p_ is not None and p_._hisui_mo == o_area and int(p_.id) == int(o["species"]), "its Pokemon, tagged")
@@ -218,6 +221,7 @@ MO.event(_St(), {"world": "hisui_outbreaks", "spot": f1}, [], heard.append)
 check(story.inventory.get("AGUAV_BERRY", 0) == a0 + 1, "a Berry spot: an Aguav Berry with each one")
 check(MO._evolved(g, 399) == 400, "the second wave's evolutions from the game's own pairs (Bidoof -> Bibarel)")
 
+MO._today = _mo_today0
 print("8) Space-time distortions, timed as PLA's (Tip B, G2)")
 check([HD.chance_by(t) for t in (0, 300, 600, 900, 1500, 2400)] == [0.0, 0.1, 0.3, 0.5, 0.75, 1.0],
       "PLA's chances by time walked: 10% at 5 min ... sure at 40")
