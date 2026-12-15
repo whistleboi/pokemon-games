@@ -174472,7 +174472,7 @@
      "cNcNNN.NNNccc",
      "c.mmmm.mmmmcc",
      "..mmmm.mmmm..",
-     ".............",
+     "............N",
      "...N.....N...",
      "cN.........Nc",
      "cc....nn...cc"
@@ -174496,6 +174496,33 @@
      "Triple Battle receptionist",
      "Maison prizes (held items)",
      "Rotation Battle receptionist",
+     [
+      {
+       "text": "Hyper Trainer",
+       "action": "EVENT",
+       "_hyper_training": true,
+       "event": {
+        "world": "hyper_training",
+        "region": "HOENN"
+       },
+       "condition": [
+        "beat_hoenn_champion"
+       ]
+      },
+      {
+       "text": "Hyper Trainer",
+       "action": "EVENT",
+       "condition": [
+        "not:beat_hoenn_champion"
+       ],
+       "_hyper_training": true,
+       "event": {
+        "lines": [
+         "Hyper Trainer: Hyper Training is for Champions! Take the title, then bring me a Lv. 100 Pokemon and a Bottle Cap."
+        ]
+       }
+      }
+     ],
      "Maison fan",
      "Streak hopeful",
      "Maison regular",
