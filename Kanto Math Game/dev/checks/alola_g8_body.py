@@ -1,8 +1,10 @@
-# Alola gap G8 (12-14, Tip D): the Ultra Warp Ride in 2.5D - a tunnel drawn in depth, warp rings coming at you, steered
-# into (arrows / WASD / a held finger); a right answer charges the ring (a size better: better odds), the maths kept for
-# the odds. src/minigames/ultra_warp_ride.py. Glue after harness_head.py:
+# Alola gap G8 (12-14): the Ultra Warp Ride in Ultra Moon's own tunnel - warp holes coming at you, steered into
+# (arrows / WASD / a held finger); its energy balls speed you up, its electrified rocks slow you, too slow and a hole
+# pulls you in; four tiers of hole, the flower tier sure of a Legendary (Jordan 12-14: no maths twist).
+# src/minigames/ultra_warp_ride.py. Glue after harness_head.py:
 #   bash dev/checks/run.sh alola_g8
 import math
+import random as _rnd
 from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib uses them)
 
 fails = []
@@ -64,25 +66,70 @@ while mg.phase == "PLAY" and mg.hole is h:
     mg.update()
 check(mg.phase == "PLAY" and FLAG not in story.story_flags and any("Missed" in p[2] for p in mg.popups), "steered wide: it passes, you fly on")
 
-print("3) The maths charges a ring")
+print("3) Energy balls and electrified rocks, as in the game")
 mg, done = ride(12)
-h = mg.hole
-r0 = mg.reach(h)
-q = h["q"]
-mg._answer([str(o) for o in q[2]].index(str(q[1])))
-check(h["charged"] and mg.reach(h) > r0, "a right answer: charged, a bigger reach")
-mg2, _d = ride(13)
-h2 = mg2.hole
-q2 = h2["q"]
-mg2._answer(next(i for i, o in enumerate(q2[2]) if str(o) != str(q2[1])))
-check(not h2["charged"] and q2[3] is False, "a wrong one: no charge (you can still fly in)")
-import random as _rnd
-_r = _rnd.Random(2)
-plain = sum(1 for _ in range(3000) if uw.landing(story, "red", uw.MAX_LY, _r, 1).get("legend"))
-charged = sum(1 for _ in range(3000) if uw.landing(story, "red", uw.MAX_LY, _r, 2).get("legend"))
-check(charged > plain, f"a charged ring lands better ({plain} vs {charged} Legendaries of 3000)")
+check(not hasattr(mg, "_answer") and not any(k == "q" for k in mg.hole), "no maths: a hole has no question")
+mg.things = [{"kind": "ball", "x": mg.px, "y": mg.py, "t": 1, "look": 0}]
+e0 = mg.energy
+mg.update()
+check(mg.energy > e0 + 0.15, f"flying into an energy ball: more energy, faster ({round(e0, 2)} -> {round(mg.energy, 2)})")
+ly0 = mg.ly
+mg.update()
+fast = mg.ly - ly0
+mg.things = [{"kind": "rock", "x": mg.px, "y": mg.py, "t": 1, "look": 1}]
+e1 = mg.energy
+mg.update()
+ly0 = mg.ly
+mg.update()
+check(mg.energy < e1 - 0.2 and mg.ly - ly0 < fast, f"hitting an electrified rock: less energy, slower ({round(e1, 2)} -> {round(mg.energy, 2)})")
+mg.things = [{"kind": "rock", "x": -mg.px if abs(mg.px) > 0.5 else (0.9 if mg.px < 0 else -0.9), "y": 0.6, "t": 1, "look": 2}]
+e2 = mg.energy
+mg.update()
+check(abs(mg.energy - e2) < 0.01, "a rock that passes wide does nothing")
+check(mg.ball_odds() > 0 and uw.BALLS_END < 1, "energy balls come early on")
+mg.ly = uw.MAX_LY * 0.5
+mid = mg.ball_odds()
+mg.ly = uw.MAX_LY * 0.95
+check(0 < mid < 0.7 and mg.ball_odds() == 0, f"fewer the farther you fly, then none ({round(mid, 2)}, {mg.ball_odds()})")
+mg, done = ride(3)
+for _ in range(int(1.5 * uw.FPS)):
+    if mg.phase != "PLAY":
+        break
+    mg.update()
+kinds = {th["kind"] for th in mg.things}
+mg.things += [{"kind": "ball", "x": 0.45, "y": -0.2, "t": int(0.6 * uw.FPS), "look": 0},
+              {"kind": "rock", "x": -0.5, "y": 0.25, "t": int(0.9 * uw.FPS), "look": 1}]
+mg.draw(); pygame.image.save(g.screen, "dev/checks/out/alola_g8_balls.png")
+check(len(mg.things) >= 2, f"balls and rocks come down the tunnel ({sorted(kinds)})")
 
-print("4) A finger anywhere steers toward it")
+print("4) Too slow: a hole pulls you in")
+mg, done = ride(21)
+h = mg.hole
+mg.energy = uw.ENERGY[0]
+mg.px, mg.py = max(-1.0, min(1.0, h["x"] + (0.5 if h["x"] < 0.3 else -0.5))), h["y"]
+mg.aim = None
+mg.things = []
+while mg.phase == "PLAY" and mg.hole is h:
+    mg.energy = uw.ENERGY[0]
+    mg.things = []
+    mg.update()
+check(mg.phase == "WON", f"low on energy, not steering: pulled into the hole ({mg.phase})")
+
+print("5) The flower tier")
+_r = _rnd.Random(5)
+check(all(uw.landing(story, "red", 0, _r, 4).get("legend") for _ in range(200)), "a flower-tier hole always holds a Legendary (when one can be there)")
+mg, done = ride(30)
+mg.ly = uw.MAX_LY * 0.9
+tiers = set()
+for _ in range(400):
+    mg._new_hole()
+    tiers.add(mg.hole["ring"])
+check(tiers == {1, 2, 3, 4}, f"far out, all four tiers come ({sorted(tiers)})")
+mg.hole["ring"], mg.hole["t"] = 4, int(0.4 * uw.HOLE_TIME * uw.FPS)
+mg.things = []
+mg.draw(); pygame.image.save(g.screen, "dev/checks/out/alola_g8_flower.png")
+
+print("6) A finger anywhere steers toward it")
 mg, done = ride(5)
 mg.on_tap((mg.area.right - 5, mg.area.centery - 30))
 for _ in range(30):
