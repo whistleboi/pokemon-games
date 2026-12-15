@@ -28,8 +28,8 @@ Emerald; caught or knocked out, Southern Island's step is done (southern_island_
 Kalos too (X, Kalos G3 12-14): the Kanto bird of your starter's line (Chespin's -> Articuno, Fennekin's -> Zapdos,
 Froakie's -> Moltres) meets you as you leave Lumiose Station with the TMV Pass after the League, flees, and roams Kalos's
 routes (1-22) at Lv 70. It always flees; after 11 meetings in all (the first counted) it settles in the Sea Spirit's Den
-(SETTLE: its flag "xy_kanto_bird_den"), the one place it stays to battle. Caught or knocked out while it roams: the den's
-step is done (xy_kanto_bird).
+(SETTLE: its flag "xy_kanto_bird_den"), the one place it stays to battle. Caught while it roams: the den's step is
+done (xy_kanto_bird). Knocked out, it isn't: it roams again after the next Hall of Fame.
 
 State: story_flags["roamers"] {"243": {"area": key, "hp": int or None, "status": str or None, "ko_hof": count or None}}.
 """
@@ -286,7 +286,7 @@ def after_battle(game, mon):
     hp = int(getattr(mon, "current_hp", 0) or 0)
     if hp <= 0:
         e.update(ko_hof=_hof_count(story, region), hp=None, status=None)
-        if done:
+        if done and int(pid) not in SETTLE:   # (X's bird: still to be caught, so its Journal step stays open)
             story.story_flags[done] = True
         return
     e.update(hp=hp, status=getattr(mon, "status", None) or None)

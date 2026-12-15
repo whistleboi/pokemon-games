@@ -82,14 +82,14 @@ den = opts(_tm["SEA_SPIRITS_DEN"])
 check(len(den) == 3 and all("xy_kanto_bird_den" in o["condition"] for o in den), "the den's bird waits only once it has settled")
 s9 = next(m for m in _kd["JOURNAL_MISSIONS"] if m["id"] == "kalos_s9")
 check(s9["condition"].get("flag") == "xy_bird_met" and "roams" in s9["description"], "the Journal's side mission: from the meeting, roaming first")
-# (caught or knocked out while roaming: the den's step is done)
+# (knocked out while roaming: still to be caught, so the den's step stays open - it roams again after the next Hall of Fame)
 flags.pop("xy_kanto_bird_den", None)
 story.story_flags["roamers"].pop("145", None)
 flags["xy_bird_roaming_144"] = True
 m2 = roamers.make(g, 144, roamers.loose(story, "KALOS")[144])
 m2.current_hp = 0
 roamers.after_battle(g, m2)
-check(flags.get("xy_kanto_bird"), "knocked out while it roams: its step is done (xy_kanto_bird)")
+check(not flags.get("xy_kanto_bird") and 144 not in roamers.loose(story, "KALOS"), "knocked out while it roams: gone for now, its step still open")
 
 print("2) Z-A's leftover mission pieces")
 sew = opts(_tm["LUMIOSE_PLAZAS_SOUTH"]["rooms"]["sewers"])

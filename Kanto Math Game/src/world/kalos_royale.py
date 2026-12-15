@@ -77,7 +77,7 @@ def next_ticket(story):
 
 def per_win(story):
     row = next_ticket(story)
-    return 0 if not row else max(100, int(round(row[2] / row[3], -2)))
+    return 0 if not row else max(100, -(-row[2] // (row[3] * 100)) * 100)   # (rounded up: the wins planned are enough)
 
 
 def points(story):
@@ -128,7 +128,7 @@ def status_lines(story):
     out = ["Royale app: %d points. Next: a Challenger's Ticket for %s - %d points (about %d a win)." % (
         points(story), row[1], row[2], per_win(story))]
     if night_id() is None:
-        out.append("Royale app: The Battle Zone opens at nightfall. Rest on a bench to get there sooner.")
+        out.append("Royale app: The Battle Zone opens at nightfall. Rest on the lobby seat at Hotel Z to get there sooner.")
     else:
         out.append("Royale app: Tonight's Battle Zone: %s. Bonus Cards: %s." % (
             BOULEVARDS[gate_tonight()], "; ".join(card_text(c) for c in cards())))
@@ -143,7 +143,7 @@ def team_for(story, gate, k, t=None):
     from src.world import kalos_wild_zones as wz
     row = next_ticket(story)
     lv = row[4] if row else 65
-    pool = sorted({pid for n, z in wz.ZONES.items() if story.story_flags.get(wz.OPENS[n]) for pid, _lo, _hi in z["mons"]})
+    pool = sorted({pid for n, z in wz.ZONES.items() if wz.opened(story, n) for pid, _lo, _hi in z["mons"]})
     pool = pool or [16, 661, 659]
     rng = random.Random((night_id(t) or 0) * 101 + gate * 11 + k)
     size = 2 if lv < 20 else 3
@@ -196,7 +196,7 @@ def rest(story, to_night):
     except Exception:
         region = "LUMIOSE"
     game_clock.rest_until(story, region, 20 if to_night else 6)
-    return ["(You sit on the bench and watch the city go by...)",
+    return ["(You sit back and watch the city go by...)",
             "(Night falls over Lumiose. Somewhere a Battle Zone lights up.)" if to_night else "(Morning comes to Lumiose.)"]
 
 
