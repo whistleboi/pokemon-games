@@ -393,6 +393,14 @@ TUNDRA_BALLS = (
 )
 for _m, _x, _y, _f, _g, _nm in TUNDRA_BALLS:
     _ball(_m, _x, _y, "gl_ct_ball_" + _f, _g, _nm)
+# The Roaring-Sea Caves' twig weaver (Shield's z_wr0311_OLD02_F, by TR92): fifteen Galarica Twigs for a Galarica Wreath
+# (G3 12-14).
+_add(CTE, 25, 63, _ev("Old woman", STAND_INS["tr0154_00_oldF"], {   # (old2f: no sheet yet)
+    "world": "galar_story", "lines": ["Old woman: A wreath of Galarica Twigs, on a Galarian Slowpoke's head... a fine sight."],
+    "twig_trade": {"need": 15, "give": "GALARICA_WREATH", "flag": "gl_ct_wreath",
+                   "short": ["Old woman: {need} Galarica Twigs, dear, and I'll weave you a wreath. (You have {have}.)"],
+                   "thanks": ["Old woman: There. A Galarica Wreath, as good as any I've made."],
+                   "done": ["Old woman: Crown a Galarian Slowpoke with that Wreath, dear."]}}))
 
 # Dynite Ore glinting round the tundra (eight, beside Shield's first item balls - the balls keep their spots): enough
 # for the seeds.

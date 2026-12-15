@@ -29,15 +29,20 @@ KINDS = {"center": "Play_bgm_or_fc_pokecen", "lab": "Play_bgm_or_fc_labo", "gym_
 # (Piers), vs08 Marnie, vs09 Bede, vs11 Tournament, vs13 Oleana, vs14 Zacian and Zamazenta, vs15 Rose, vs16 Champion,
 # vs17 / vs19 Eternatus 1 / 2, vs20 In the Fog, vs22 Battle Tower, rtower Rose Tower; the DLC's ri_vs_vs25 Mustard, vs27
 # Klara, vs28 Avery, tower01 / 02 the Towers of Darkness / Waters, vs30 Calyrex, vs31 Glastrier and Spectrier, vs32 Calyrex
-# riding, vs35 Peony. Not used (where they play isn't sure without Bulbapedia's soundtrack page): Hop 2 / Marnie 2 (vs21 /
-# vs23), Eternatus 3 (vs18), Mustard 2 (vs26), the DLC's Legend 1-3 (vs33 / 34 / 36). Each becomes <track>.ogg (the loop)
+# riding, vs35 Peony; G2 12-14 (by the soundtrack's titles and lengths): vs21 / vs23 Decisive Battle! (Hop / Marnie) for
+# their Champion Cup semi-finals and Hop's last battle, ri vs26 Serious Mustard (the Isle's last trial, a switch of two:
+# the theme and its Dynamax layer), ri vs33 The Giant of Legend (the Regis), ri vs34 The Bird Pokemon of Legend (the
+# Galarian birds), ri vs36 Dynamax Adventure (the Max Lair). Still not used: vs18 (a 2 min intro + 15 s loop - which
+# Eternatus battle isn't sure). Each becomes <track>.ogg (the loop)
 # + <track>_intro.ogg (played once first; src/core/music.py), from kanto_handoff/galar_rom_tools/swmusic.py battle_ogg.
 BATTLE = {   # track: (event, which of a switch's playlists: None = the event's own playlist)
     **{"or_vs_" + v: ("Play_bgm_or_vs_" + v, None) for v in (
         "vs01", "vs02", "vs03", "vs04", "vs06", "vs07", "vs08", "vs09", "vs13", "vs14", "vs15", "vs16", "vs17",
         "vs19", "vs20", "vs22", "rtower")},
     **{"ri_vs_" + v: ("Play_bgm_ri_vs_" + v, None) for v in (
-        "vs25", "vs27", "vs28", "tower01", "tower02", "vs30", "vs31", "vs32", "vs35")},
+        "vs25", "vs27", "vs28", "tower01", "tower02", "vs30", "vs31", "vs32", "vs35", "vs33", "vs34", "vs36")},
+    "or_vs_vs21": ("Play_bgm_or_vs_vs21", None), "or_vs_vs23": ("Play_bgm_or_vs_vs23", None),
+    "ri_vs_vs26": ("Play_bgm_ri_vs_vs26", 1), "ri_vs_vs26_dynamax": ("Play_bgm_ri_vs_vs26", 0),
     "or_vs_vs05": ("Play_bgm_or_vs_vs05", 2),           # (the Gym Leader's switch: its theme...
     "or_vs_vs05_dynamax": ("Play_bgm_or_vs_vs05", 0),   #  ...and the crowd version once the Leader Dynamaxes: music.py
     "or_vs_vs11": ("Play_bgm_or_vs_vs11", 1),           #  foe_dynamax plays <theme>_dynamax beside the theme playing)
@@ -56,8 +61,12 @@ TRAINERS = {"Hop": "or_vs_vs04", "Marnie": "or_vs_vs08", "Bede": "or_vs_vs09", "
             "Calyrex - Ice Rider": "ri_vs_vs32", "Calyrex - Shadow Rider": "ri_vs_vs32"}
 TRAINER_CLASSES = {"MACRO_COSMOSS": "or_vs_rtower"}   # (Macro Cosmos's staff: the Rose Tower theme, by each one's name)
 LEGENDS = {"888": "or_vs_vs14", "889": "or_vs_vs14", "890": "or_vs_vs17", "896": "ri_vs_vs31", "897": "ri_vs_vs31",
-           "898": "ri_vs_vs30"}
-CLASSES = {"MistBattle": "or_vs_vs20"}   # (the Weald's fog battle: src/world/galar_story.mist_battle_class)
+           "898": "ri_vs_vs30",
+           **{str(_n): "ri_vs_vs33" for _n in (377, 378, 379, 486, 894, 895)},   # (the Regis: G2 12-14)
+           **{str(_n): "ri_vs_vs34" for _n in (2027, 2028, 2029)}}             # (the Galarian birds)
+CLASSES = {"MistBattle": "or_vs_vs20", "LairBattleState": "ri_vs_vs36"}   # (the Max Lair: src/states/max_lair.py)
+FLAGS = {"defeated_hop_semis": "or_vs_vs21", "gl_pg_hop_final": "or_vs_vs21", "defeated_marnie_semis": "or_vs_vs23",
+         "gl_ioa_final": "ri_vs_vs26"}   # (one story battle's own theme, by its win flag: src/core/music.py "flags")   # (the Weald's fog battle: src/world/galar_story.mist_battle_class)
 BATTLE_ROOMS = {"WYNDON:battle_tower": "or_vs_vs22", "WYNDON:pitch": "or_vs_vs11", "WYNDON:stadium": "or_vs_vs11",
                 "ISLE_OF_ARMOR_NORTH:darkness": "ri_vs_tower01", "ISLE_OF_ARMOR_NORTH:waters": "ri_vs_tower02"}
 
@@ -152,6 +161,7 @@ def main(convert=True):
     data["trainers"] = own(dict(TRAINERS, **{n: TRAINER_CLASSES["MACRO_COSMOSS"] for n in macro_names() if n not in TRAINERS}))
     data["legends"] = own(LEGENDS)
     data["classes"] = own(CLASSES)
+    data["flags"] = own(FLAGS)
     data["battle_rooms"] = own(BATTLE_ROOMS)
     data["_about"] += (" Battle themes (12-08): Shield's battle music list (eraberu_bgm), each an intro played once then its"
                        " loop (swmusic.py battle_ogg); kinds, trainers by name, legends, classes and the rooms battles begin in.")
