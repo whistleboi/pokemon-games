@@ -461,6 +461,22 @@
     {
      "item": "MAX_REVIVE",
      "condition": "hi_store_wares_4"
+    },
+    {
+     "item": "HISUI_HEAVY_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "FEATHER_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "LEADEN_BALL",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "WING_BALL",
+     "condition": "hi_store_wares_3"
     }
    ]
   },
@@ -588,6 +604,22 @@
     {
      "item": "MAX_REVIVE",
      "condition": "hi_store_wares_4"
+    },
+    {
+     "item": "HISUI_HEAVY_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "FEATHER_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "LEADEN_BALL",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "WING_BALL",
+     "condition": "hi_store_wares_3"
     }
    ]
   },
@@ -1081,6 +1113,22 @@
     {
      "item": "MAX_REVIVE",
      "condition": "hi_store_wares_4"
+    },
+    {
+     "item": "HISUI_HEAVY_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "FEATHER_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "LEADEN_BALL",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "WING_BALL",
+     "condition": "hi_store_wares_3"
     }
    ]
   },
@@ -2220,6 +2268,22 @@
     {
      "item": "MAX_REVIVE",
      "condition": "hi_store_wares_4"
+    },
+    {
+     "item": "HISUI_HEAVY_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "FEATHER_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "LEADEN_BALL",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "WING_BALL",
+     "condition": "hi_store_wares_3"
     }
    ]
   },
@@ -2613,6 +2677,22 @@
     {
      "item": "MAX_REVIVE",
      "condition": "hi_store_wares_4"
+    },
+    {
+     "item": "HISUI_HEAVY_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "FEATHER_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "LEADEN_BALL",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "WING_BALL",
+     "condition": "hi_store_wares_3"
     }
    ]
   },
@@ -3819,6 +3899,22 @@
     {
      "item": "MAX_REVIVE",
      "condition": "hi_store_wares_4"
+    },
+    {
+     "item": "HISUI_HEAVY_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "FEATHER_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "LEADEN_BALL",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "WING_BALL",
+     "condition": "hi_store_wares_3"
     }
    ]
   },
@@ -4494,6 +4590,22 @@
     {
      "item": "MAX_REVIVE",
      "condition": "hi_store_wares_4"
+    },
+    {
+     "item": "HISUI_HEAVY_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "FEATHER_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "LEADEN_BALL",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "WING_BALL",
+     "condition": "hi_store_wares_3"
     }
    ],
    "surf_pool_percentages": "TOMBOLO_WALK_SURF_PERCENTAGES"
@@ -4745,6 +4857,22 @@
     {
      "item": "MAX_REVIVE",
      "condition": "hi_store_wares_4"
+    },
+    {
+     "item": "HISUI_HEAVY_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "FEATHER_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "LEADEN_BALL",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "WING_BALL",
+     "condition": "hi_store_wares_3"
     }
    ]
   },
@@ -5235,6 +5363,22 @@
     {
      "item": "MAX_REVIVE",
      "condition": "hi_store_wares_4"
+    },
+    {
+     "item": "HISUI_HEAVY_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "FEATHER_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "LEADEN_BALL",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "WING_BALL",
+     "condition": "hi_store_wares_3"
     }
    ]
   },
@@ -5512,6 +5656,22 @@
     {
      "item": "MAX_REVIVE",
      "condition": "hi_store_wares_4"
+    },
+    {
+     "item": "HISUI_HEAVY_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "FEATHER_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "LEADEN_BALL",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "WING_BALL",
+     "condition": "hi_store_wares_3"
     }
    ]
   },
@@ -6033,6 +6193,22 @@
     {
      "item": "MAX_REVIVE",
      "condition": "hi_store_wares_4"
+    },
+    {
+     "item": "HISUI_HEAVY_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "FEATHER_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "LEADEN_BALL",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "WING_BALL",
+     "condition": "hi_store_wares_3"
     }
    ],
    "surf_pool_percentages": "ICEPEAK_CAMP_SURF_PERCENTAGES"
@@ -6769,6 +6945,22 @@
     {
      "item": "MAX_REVIVE",
      "condition": "hi_store_wares_4"
+    },
+    {
+     "item": "HISUI_HEAVY_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "FEATHER_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "LEADEN_BALL",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "WING_BALL",
+     "condition": "hi_store_wares_3"
     }
    ]
   },
@@ -7788,6 +7980,22 @@
     {
      "item": "MAX_REVIVE",
      "condition": "hi_store_wares_4"
+    },
+    {
+     "item": "HISUI_HEAVY_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "FEATHER_BALL",
+     "condition": "hi_store_wares_1"
+    },
+    {
+     "item": "LEADEN_BALL",
+     "condition": "hi_store_wares_3"
+    },
+    {
+     "item": "WING_BALL",
+     "condition": "hi_store_wares_3"
     }
    ]
   },

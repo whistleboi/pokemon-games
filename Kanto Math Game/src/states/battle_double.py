@@ -1166,4 +1166,6 @@ def battle_options(t_info):
     if story is not None:
         from src.world import walk_partners
         opts = walk_partners.trainer_options(story, opts)
+        from src.world import hisui_styles   # (Hisui: Legends: Arceus's battle styles, action order, Frostbite / Drowsy - G8)
+        opts = hisui_styles.trainer_options(story, opts)
     return opts

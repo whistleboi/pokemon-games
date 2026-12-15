@@ -3,12 +3,12 @@
 The teams: area data "HISUI_TRAINING" (dev/builders/hisui_areas.py, from kanto_handoff/hisui_rom_tools/pltraining.py:
 the file's trainer files). Ingo runs it, as PLA's battle portal:
 - Regular battles: Bren, Wenton, Zisu, your senior, Kamado, Beni, Ingo, Ingo tougher, Mai, Sabi, Ress, Ingo with alphas
-  - healed first, any number of times, no flag (PLA's own list; the alphas fight as plain Pokemon here).
+  - healed first, any number of times, no flag (PLA's own list; Ingo's alphas fight as alphas).
 - The Path of Tenacity: three battles in a row against one group - the Galaxy Team (Zisu, Beni, Kamado); the Diamond Clan
   (Arezu, Melli, Adaman) after Adaman's Hope; the Pearl Clan (Lian, Gaeric, Irida) after Irida's Wish. Healed before
-  the first only. PLA chains them; here you talk to Ingo between them (each win's victory flag tells him). Win all three:
-  the group's team tier goes up (the file's five) and a prize. (PLA's foes send out all their Pokemon at once: ours one
-  at a time.)
+  the first only. As in PLA (canon gaps G9, 12-15): the three are chained - win one and the next steps up at once, no
+  talking in between - and each sends out all its Pokemon at once (Systems' S10 "many": {"out": "all"}). Win all three
+  and see Ingo: the group's team tier goes up (the file's five) and a prize.
 - The Path of Solitude: your one Pokemon (only it with you) against the file's set foe for its species; a win marks it
   ("hi_solo_<id>"); each first win 3 Exp. Candy L, and Ingo's prizes at 10, 100 and every species - PLA's own
   (Exp. Candy L, then XL). Gared asks for the fifteen he names (PLA's requests 261-275).
@@ -110,7 +110,7 @@ def tenacity(state, clan, show):
             return show(["Ingo: Bravo! Excellent! You've pushed through the whole Path of Tenacity against %s!" % CLAN_NAME[clan]]
                         + (["They'll come at you harder next time."] if t < 5 else ["The very best they have - beaten!"])
                         + ["{player_name} received %d Exp. Candy L!" % t])
-        run["step"] += 1
+        run["step"] += 1   # (an old save mid-Path: the next battle from here)
     else:
         if not condition(game.story_manager, "clan:" + clan):
             return show(["Ingo: That group isn't riding with us yet."])
@@ -118,11 +118,41 @@ def tenacity(state, clan, show):
         run = {"clan": clan, "step": 1}
         f[RUN] = run
     f.pop(WON, None)
-    who = group[run["step"] - 1]
+    from src.states.overworld.common import _say_then
+    intro = _tenacity_battle(game, clan, run, group)
+    _say_then(state, ["Ingo: The Path of Tenacity - %s, three in a row! No rest between stations. All aboard!"
+                      % CLAN_NAME[clan]], lambda: game.change_state(intro))
+
+
+def tenacity_info(game, clan, step, group=None):
+    """Battle step (1-3) of a clan's Path: all its Pokemon out at once."""
+    group = group or (data(game).get("tenacity") or {}).get(clan) or []
+    who = group[step - 1]
     e = who["tiers"][tier(game, clan) - 1]
-    _go(state, battle_info(game, e, name=who["name"], sprite=who["sprite"]), WON,
-        ["Ingo: Battle %d of %d - %s! No rest between stations. All aboard!" % (run["step"], len(group), who["name"]),
-         "(Win, then talk to me again for the next.)" if run["step"] < len(group) else "(The last one! Then come see me.)"])
+    info = battle_info(game, e, name=who["name"], sprite=who["sprite"])
+    info["battle_options"] = {"many": {"out": "all"}}
+    return info
+
+
+def _tenacity_battle(game, clan, run, group):
+    """The battle for this step, and once it's won the next one at once (back on the map only at the end, or a loss)."""
+    from src.states.overworld.common import _start_event_battle
+    info = tenacity_info(game, clan, run["step"], group)
+    lines = ["Battle %d of %d: %s!" % (run["step"], len(group), info["name"])]
+    intro = _start_event_battle(game, game.story_manager.current_area_key, dict(info, _intro_lines=lines), WON)
+    battle = getattr(intro, "next_state", None) or intro
+    back = battle._back_to_map
+
+    def _next():
+        f = _flags(game)
+        if f.get(WON) and getattr(battle, "player_won", True) and run["step"] < len(group) and f.get(RUN) is run:
+            back()   # (the battle's own wrap-up: prizes, flags)
+            f.pop(WON, None)
+            run["step"] += 1
+            return _tenacity_battle(game, clan, run, group)
+        return back()
+    battle._back_to_map = _next
+    return intro
 
 
 def solitude(state, show):

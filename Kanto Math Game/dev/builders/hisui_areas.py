@@ -272,7 +272,11 @@ def reverie(data):
 EXTRA_STOCK = [{"item": k} for k in ("STEALTH_SPRAY", "SCATTER_BANG", "SMOKE_BOMB", "STICKY_GLOB", "BEAN_CAKE",
                                      "GRAIN_CAKE", "MUSHROOM_CAKE", "HONEY_CAKE")] + [
     {"item": "X_ATTACK", "condition": "hi_store_wares_1"}, {"item": "X_DEFENSE", "condition": "hi_store_wares_2"},
-    {"item": "X_SPEED", "condition": "hi_store_wares_3"}, {"item": "MAX_REVIVE", "condition": "hi_store_wares_4"}]
+    {"item": "X_SPEED", "condition": "hi_store_wares_3"}, {"item": "MAX_REVIVE", "condition": "hi_store_wares_4"},
+    # (G5, 12-14: PLA's General Store - Heavy and Feather Balls after request 23, Leaden and Wing after 61; Gigaton and Jet
+    #  are crafted only)
+    {"item": "HISUI_HEAVY_BALL", "condition": "hi_store_wares_1"}, {"item": "FEATHER_BALL", "condition": "hi_store_wares_1"},
+    {"item": "LEADEN_BALL", "condition": "hi_store_wares_3"}, {"item": "WING_BALL", "condition": "hi_store_wares_3"}]
 
 
 def main():

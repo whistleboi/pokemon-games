@@ -2610363,6 +2610363,9 @@
       "flag": "hi_zisu_lesson",
       "lines": [
        "Zisu: So you're the one with the star already! I'm Zisu, captain of the Security Corps.",
+       "Zisu: First, a lesson. A move your Pokemon has mastered can be used two ways.",
+       "Zisu: Agile Style - weaker, but your Pokemon's next turn comes sooner. Strong Style - harder, but it waits longer.",
+       "Zisu: Your Pokemon master moves as they grow. A Seed of Mastery can teach one early - bring me one any time.",
        "Zisu: Out in the wilds, a battle can come at you any time. Your senior's here - show me what you've learned!"
       ]
      },
@@ -2610379,7 +2610382,7 @@
       "world": "hisui_grit",
       "zisu": true,
       "lines": [
-       "Zisu: Good form! What'll it be - a new move, or trading up your Grit?"
+       "Zisu: Good form! What'll it be - a new move, mastering one, or trading up your Grit?"
       ]
      },
      "condition": [
@@ -2616646,26 +2616649,13 @@
        ]
       },
       {
-       "text": "Wish: restore your team (10)",
+       "text": "Make a wish",
        "action": "EVENT",
        "_look": "mon:493",
        "event": {
         "world": "hisui_reverie",
         "lines": [],
-        "wish": "heal"
-       },
-       "condition": [
-        "world:hisui_reverie:in_run"
-       ]
-      },
-      {
-       "text": "Wish: new challenges (10)",
-       "action": "EVENT",
-       "_look": "mon:493",
-       "event": {
-        "world": "hisui_reverie",
-        "lines": [],
-        "wish": "reroll"
+        "wish": "menu"
        },
        "condition": [
         "world:hisui_reverie:in_run"

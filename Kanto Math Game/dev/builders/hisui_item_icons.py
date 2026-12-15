@@ -37,6 +37,9 @@ ICONS = {
     "AUX_EVASION": 1758, "AUX_POWERGUARD": 1615, "SALT_CAKE": 1728, "SWAP_SNACK": 1619,
     "CHOICE_DUMPLING": 1617, "TWICE_SPICED_RADISH": 1618, "CRAFTING_KIT": 1782,
     # (crafted goods with no picture till now - the Star Piece, Old Gateau and Max Elixir too: PLA's icons for every region)
+    # (G5, 12-14: the ancient balls - S11 drew them from la... icons; the game's own, under our keys)
+    "FEATHER_BALL": 1713, "WING_BALL": 1746, "JET_BALL": 1747, "HISUI_HEAVY_BALL": 1748, "LEADEN_BALL": 1749,
+    "GIGATON_BALL": 1750,
     "SMOKE_BOMB": 1717, "SCATTER_BANG": 1716, "STAR_PIECE": 91, "MUSHROOM_CAKE": 1727,
     "HONEY_CAKE": 1724, "GRAIN_CAKE": 1725, "BEAN_CAKE": 1726, "OLD_GATEAU": 54,
     "MAX_ELIXIR": 41, "STEALTH_SPRAY": 1693,

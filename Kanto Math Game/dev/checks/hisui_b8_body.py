@@ -185,8 +185,13 @@ flags["hi_db_training"] = True
 went = []
 _go0 = TG._go
 TG._go = lambda state, info, flag, lines: went.append((info["name"], info["team"], info["levels"], flag))
+_tb0 = TG._tenacity_battle   # (the Path's battles, chained since G9 12-15: each step's battle recorded, not started)
+TG._tenacity_battle = lambda game, clan, run, group: went.append(
+    (lambda i: (i["name"], i["team"], i["levels"], TG.WON))(TG.tenacity_info(game, clan, run["step"], group)))
 class _St2:
     game = g
+    def show_message(self, lines, callback=None):
+        pass
 said2 = []
 for k in [k for k in flags if k.startswith(("hi_ten_", "hi_solo_", "hi_db_adaman_hope"))]:
     del flags[k]
@@ -222,6 +227,7 @@ check(flags.get("hi_gared_paid") and TG.condition(story, "gared_done"), "Gared's
 
 print("7) in the game: Ingo's board on Jubilife's map, an outbreak spot on a walked map")
 TG._go = _go0
+TG._tenacity_battle = _tb0
 flags["move_offer_hisui"] = True   # (the Champion's move offer: not this check's)
 st = town("HISUI_JUBILIFE", (20, 18))
 ok = talk(st, "Battle Bren")
@@ -273,8 +279,8 @@ flags[RV.WON] = True
 RV.event(_St2(), {"world": "hisui_reverie", "pick": 1}, [], heard_r.append)
 check(run["wins"] == 1 and run["points"] == pts and "victory is thine" in heard_r[-1][0], "a win: points, new challenges")
 run["points"] = 10
-RV.event(_St2(), {"world": "hisui_reverie", "wish": "heal"}, [], heard_r.append)
-check(run["points"] == 0 and "granted" in " ".join(heard_r[-1]), "a wish: restore your team for 10 points")
+RV.event(_St2(), {"world": "hisui_reverie", "wish": "reroll"}, [], heard_r.append)   # (PLA's wishes since G9: hisui_gaps 14)
+check(run["points"] == 0 and "granted" in " ".join(heard_r[-1]), "a wish: new challenges for 10 points")
 run["wins"] = 48
 run["offers"] = RV.offers(g, run)
 RV.event(_St2(), {"world": "hisui_reverie", "pick": 0}, [], heard_r.append)

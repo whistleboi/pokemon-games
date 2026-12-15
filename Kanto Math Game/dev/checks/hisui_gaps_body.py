@@ -1,7 +1,7 @@
 # Hisui canon gaps (12-14, kanto_handoff/ROADMAP_HISUI.md "Canon gaps: batch plan"): Tip A - G1 (lost satchels, Vessa's
 # prizes, Adaman's Sticky Glob materials), G3 (Grit: EVs, drops, Zisu's exchange and tutor) and the morning / late-night
 # field music. Tip B part 1 - G2 (mass outbreaks, timed distortions). Tip C - G4 (crafting: recipes, materials, drops,
-# benches, Anvin, Tuli) and G6 (Braviary's glide). Tip B part 2 - G7 (the Noble dodge and stun).
+# benches, Anvin, Tuli) and G6 (Braviary's glide). Tip B part 2 - G7 (the Noble dodge and stun). Tip D - G5 (ancient balls, sneaking up). Tip E - G8 (battle styles, mastery). Tip F - G9 (Tenacity chained, Reverie wishes).
 # Glue after harness_head.py:  bash dev/checks/run.sh hisui_gaps
 import json
 import os
@@ -171,8 +171,8 @@ o_area, o = next(iter(on_days[-1].items()))
 check(o["species"] and o["map"] and MO.MO_TOTAL[0] <= o["left"] <= MO.MO_TOTAL[1]
       and str(o["species"]) in g.loader.area_data.get(o["map"] + "_PERCENTAGES", {}),
       f"one of the map's own Pokemon, 10-15 of them ({o['species']} on {o['map']}, {o['left']})")
+flags[MO.MO_STATE]["date"] = _dt.date.today().isoformat()   # (that day's outbreaks, as today's: not rerolled by the real date)
 check((o["species"], o["map"]) in MO.markers(story), "markers(): where they are, for a Town Map")
-flags[MO.MO_STATE]["date"] = _dt.date.today().isoformat()
 p_ = MO.mo_spawn(g, o_area, 30, random.Random(2))
 check(p_ is not None and p_._hisui_mo == o_area and int(p_.id) == int(o["species"]), "its Pokemon, tagged")
 left0 = o["left"]
@@ -429,4 +429,191 @@ check(nb["stunned"] == 0 and not cur.opponent_pokemon.stunned, "its turn while s
 story.inventory["FOREST_BALM"] = 0
 cur.opponent_hp = 0
 check(not cur._phase_next([]), "no balms left: knocked out, it faints (calmed) as before")
+
+print("12) Ancient balls and sneaking up (Tip D, G5)")
+from src.pokemon import catching as CT
+from src.world import hisui_grit as HGR
+from src.dungeon.core import Mover
+_sp2 = g.loader.area_data["STORY_PROGRESSION"]
+_xs = {(e["item"], e.get("condition")) for e in _sp2["HISUI_JUBILIFE"].get("extra_stock", [])} if "HISUI_JUBILIFE" in _sp2 else set()
+check({("HISUI_HEAVY_BALL", "hi_store_wares_1"), ("FEATHER_BALL", "hi_store_wares_1"), ("LEADEN_BALL", "hi_store_wares_3"),
+       ("WING_BALL", "hi_store_wares_3")} <= _xs and IL.price("FEATHER_BALL") == 140 and IL.price("LEADEN_BALL") == 320,
+      "Choy's store: Heavy + Feather Balls after request 23, Leaden + Wing after 61, PLA's prices")
+ds = walked("HORSESHOE_PLAINS", (51, 67))
+f = ds.run.floor
+px, py = ds.run.player
+spot = next((px + dx, py + dy) for dx, dy in ((0, -1), (1, 0), (-1, 0), (0, 1)) if f.walkable(px + dx, py + dy) and not f.mover_at(px + dx, py + dy))
+_mon = ds._make_wild(random.Random(3), spot)
+_mv = Mover("wild", spot[0], spot[1], _mon, facing=(spot[0] - px, spot[1] - py))
+_mv.temper = "wander"
+f.movers.append(_mv)
+ds.facing = (spot[0] - px, spot[1] - py)
+ds.mode, ds.encounter = "MAP", None
+HGR.watch(ds)
+check(HGR.throw_hooks(ds, _mv) == {"flying": HGR.flies(_mon), "noticed": False, "sneak": "behind"},
+      f"walking up behind a Pokemon that hasn't noticed you: a sneak from behind ({HGR.throw_hooks(ds, _mv)})")
+_mv.facing = (px - spot[0], py - spot[1]); HGR.watch(ds)
+check(HGR.throw_hooks(ds, _mv)["sneak"] == "unseen", "face to face, still unaware: unseen")
+_mv.alert = True; HGR.watch(ds)
+check(HGR.throw_hooks(ds, _mv)["sneak"] is None and HGR.throw_hooks(ds, _mv)["noticed"], "once it has noticed you (it chases): no sneak")
+_mv.alert = False; _mv.facing = tuple(ds.facing); HGR.watch(ds)
+_mv.alert = True   # (the meeting wakes it: watch() kept the frame before)
+ds._meet_wild(_mv)
+HGR.watch(ds)
+check(ds.mode == "CHOICE" and HGR.throw_hooks(ds, _mv)["sneak"] == "behind", "met: the sneak is what it knew the frame before")
+story.inventory["HISUI_HEAVY_BALL"] = 3
+_got = {}
+_wt = CT.window_throw
+CT.window_throw = lambda game, target, ball, **kw: (_got.update(kw, ball=ball), (False, 0, False))[1]
+story.selected_ball = "HISUI_HEAVY_BALL"
+ds._start_math()
+ds._answer(ds.options.index(ds.correct_ans))
+CT.window_throw = _wt
+check(_got.get("ball") == "HISUI_HEAVY_BALL" and _got.get("sneak") == "behind" and _got.get("noticed") is False,
+      f"the map's throw carries the sneak to the odds ({_got.get('ball')}, {_got.get('sneak')})")
+_pid = lambda i: g.loader.create_pokemon(i, 20) if hasattr(g.loader, "create_pokemon") else None
+_bird = ds._make_wild(random.Random(1), spot)
+_bird.types = ["NORMAL", "FLYING"]; _rock = ds._make_wild(random.Random(1), spot); _rock.types = ["ROCK"]
+c = lambda mon, ball, **kw: CT.chance(g, mon, ball, hp=mon.get_max_hp(), max_hp=mon.get_max_hp(), **kw)
+check(c(_bird, "FEATHER_BALL", flying=HGR.flies(_bird)) > c(_rock, "FEATHER_BALL", flying=HGR.flies(_rock)) and HGR.flies(_bird),
+      "a Feather Ball: better on a flying Pokemon")
+check(c(_rock, "HISUI_HEAVY_BALL", noticed=False) > c(_rock, "HISUI_HEAVY_BALL", noticed=True) and
+      c(_rock, "POKE_BALLS", sneak="behind") > c(_rock, "POKE_BALLS", sneak="unseen") > c(_rock, "POKE_BALLS"),
+      "a Heavy Ball on one that hasn't seen you; any ball from behind > unseen > seen")
+from src.states.battle import WildBattleState
+ds.pending = ("wild", _mv)
+_b = WildBattleState(g, _mon, ds.area_key)
+HGR.wild_battle(ds, _b)
+check(CT.battle_hooks(_b).get("sneak") == "behind", "a battle begun from behind: the sneak carries into its throws")
+ds.mode, ds.encounter = "CHOICE", _mv
+story.inventory.update({"FEATHER_BALL": 2, "GREAT_BALL": 2})
+_seen = set()
+for _ in range(6):
+    ds._next_ball(); _seen.add(CT.selected(story))
+check({"HISUI_HEAVY_BALL", "FEATHER_BALL", "GREAT_BALL"} <= _seen, f"tap the ball on the bar (or B): the next ball you own ({sorted(_seen)})")
+f.movers.remove(_mv); ds.mode, ds.encounter = "MAP", None
+
+print("13) Battle styles in Hisui: mastered moves, Agile / Strong, Zisu's seeds (Tip E, G8)")
+from src.world import hisui_styles as HSY
+from src.states import battle_styles as BS
+from src.states.battle_double import battle_options as _bopts
+check(HSY.level_of(type("M", (), {"id": 25})(), "Thunder Shock") == 9 and HSY.level_of(type("M", (), {"id": 900})(), "stone-axe") == 40,
+      "the game's own mastery levels (Pikachu's Thunder Shock at 9, Kleavor's Stone Axe at 40)")
+_pk = ds._make_wild(random.Random(5), spot)
+_pk.id, _pk.level = 25, 10
+_pk.moves = ["thunder-shock", "quick-attack", "tail-whip", "thunderbolt"]
+_pk.counters = {}
+check(HSY.mastered_list(_pk) == ["thunder-shock"], f"Lv 10: Thunder Shock mastered, the others not yet ({HSY.mastered_list(_pk)})")
+_pk.level = 40
+check(HSY.mastered_list(_pk) == ["thunder-shock", "quick-attack", "thunderbolt"], "Lv 40: Quick Attack and Thunderbolt too (Tail Whip never by level)")
+check(HSY.level_of(type("M", (), {"id": 258})(), "surf") == HSY.OUTSIDER_LEVEL, f"a species from outside Hisui (Mudkip): any move at Lv {HSY.OUTSIDER_LEVEL}")
+flags.pop(HSY.LESSON, None)
+story.current_area_key = "HORSESHOE_PLAINS"
+_o = _bopts({})
+check(_o.get("styles") == {"choose": False, "foe": False, "order": True, "statuses": True, "mastered": "all"},
+      "a trainer in Hisui: the action order and Frostbite / Drowsy - no styles before Zisu's lesson")
+flags[HSY.LESSON] = True
+check(_bopts({}).get("styles", {}).get("choose") is True, "after Zisu's lesson: Agile / Strong too")
+_was = story.current_area_key
+story.current_area_key = "PALLET_TOWN"
+check("styles" not in _bopts({}), "outside Hisui: no styles")
+story.current_area_key = _was
+story.player_team[0] = _pk
+_wb = WildBattleState(g, ds._make_wild(random.Random(6), spot), ds.area_key)
+HGR.wild_battle(ds, _wb)
+check(BS.on(_wb, "choose") and BS.on(_wb, "order") and BS.mastered(_wb, _pk, "THUNDERBOLT") and not BS.mastered(_wb, _pk, "TAIL-WHIP")
+      and BS.mastered(_wb, _wb.opponent_pokemon, "TACKLE"), "a wild battle: styles on mastered moves only (yours); the foe's all")
+_said = []
+story.inventory["SEED_OF_MASTERY"] = 1
+_orig = g.change_state
+_stack = []
+g.change_state = lambda st: _stack.append(st)
+HSY.seed_menu(ds, g, story, _said.extend)
+_stack[-1].done(0)
+_stack[-1].done("tail-whip")
+g.change_state = _orig
+check(HSY.is_mastered(_pk, "tail-whip") and "hi_mastered" in _pk.counters and not story.inventory.get("SEED_OF_MASTERY")
+      and any("mastered TAIL WHIP" in l for l in _said), f"Zisu: a Seed of Mastery masters Tail Whip ({_said[-1:]})")
+_zisu = [c for o in _tm["HISUI_JUBILIFE"]["people"] for c in (o if isinstance(o, list) else [o]) if c.get("text") == "Zisu"]
+check(any("Agile Style" in " ".join((c.get("event") or {}).get("lines") or []) for c in _zisu),
+      "Zisu's first lesson: Agile and Strong Style")
+
+print("14) The Path of Tenacity chained, all out at once; the Reverie's wishes (G9)")
+import src.states.overworld.common as _CM
+_say_was = _CM._say_then
+_CM._say_then = lambda st, ls, then: then()
+from src.world import hisui_training as HTR, hisui_reverie as HRV
+from src.states.battle_many import ManyTrainerBattleState
+_info = HTR.tenacity_info(g, "galaxy", 1)
+check(_info["battle_options"] == {"many": {"out": "all"}}, "a Tenacity foe sends all its Pokemon out at once")
+flags.pop(HTR.RUN, None); flags.pop(HTR.WON, None)
+_said = []
+_orig = g.change_state
+_stack = []
+g.change_state = lambda st: _stack.append(st)
+HTR.tenacity(ds, "galaxy", _said.extend)
+_intro = _stack[-1] if _stack else None
+_b1 = getattr(_intro, "next_state", None)
+check(isinstance(_b1, ManyTrainerBattleState) and flags[HTR.RUN]["step"] == 1, f"battle 1: the many-foe battle ({type(_b1).__name__})")
+flags[HTR.WON] = True
+_b1.player_won = True
+_n = _b1._back_to_map()
+_b2 = getattr(_n, "next_state", None)
+check(isinstance(_b2, ManyTrainerBattleState) and flags[HTR.RUN]["step"] == 2 and not flags.get(HTR.WON),
+      "won: battle 2 steps up at once, no talking to Ingo in between")
+flags[HTR.WON] = True
+_b2.player_won = True
+_b3 = getattr(_b2._back_to_map(), "next_state", None)
+flags[HTR.WON] = True
+_b3.player_won = True
+_end = _b3._back_to_map()
+check(flags[HTR.RUN]["step"] == 3 and not isinstance(getattr(_end, "next_state", None), ManyTrainerBattleState),
+      "after the third: back on the map to see Ingo")
+g.change_state = _orig
+_said.clear()
+_t = HTR.tier(g, "galaxy")
+HTR.tenacity(ds, "galaxy", _said.extend)
+check(HTR.tier(g, "galaxy") == _t + 1 and any("Bravo" in l for l in _said), "Ingo: the tier goes up and the prize")
+flags.pop(HRV.RUN, None)
+flags["hi_daybreak"] = True
+_said = []
+HRV.event(ds, {"enter": True}, [], _said.extend)
+_run = HRV._run(g)
+_w = dict(HRV.wishes_now(_run))
+check(set(_w) >= {"heal", "pp", "reroll", "lead", "double"} and _run["status"] in _w and len(_w) == 6,
+      f"PLA's wishes: HP, PP, new challenges, lead, double points and this round's status ({sorted(_w)})")
+_run["points"] = 100
+_said = []
+_orig = g.change_state
+_stack = []
+g.change_state = lambda st: _stack.append(st)
+HRV.wish_menu(ds, g, _run, _said.extend)
+_stack[-1].done("reroll")
+check(_run["points"] == 90 and HRV.cost(_run, "reroll") == 15, "new challenges: 10 points, then 15 (PLA's +5)")
+_a, _b = story.player_team[0], story.player_team[1] if len(story.player_team) > 1 else None
+if _b is not None:
+    HRV.wish_menu(ds, g, _run, _said.extend, "lead")
+    _stack[-1].done(1)
+    check(story.player_team[0] is _b, "change your lead")
+    story.player_team.insert(1, story.player_team.pop(0))
+_hp = _a.current_hp = _a.get_max_hp()
+HRV.wish_menu(ds, g, _run, _said.extend, "double")
+_stack[-1].done(0)
+check(_run.get("double") and _a.current_hp == _hp - _hp // 5, "double points for 20% of its HP")
+HRV.wish_menu(ds, g, _run, _said.extend, _run["status"])
+check(_run.get("inflict") == _run["status"], f"a status wish waits for the next foe ({_run['status']})")
+_pend = _run["offers"][0]
+_said = []
+HRV.event(ds, {"pick": 0}, [], _said.extend)
+_bt = getattr(_stack[-1], "next_state", None)
+_foe = getattr(_bt, "opponent_pokemon", None) or (getattr(_bt, "opponent_team", None) or [None])[0]
+check(_foe is not None and getattr(_foe, "status", None) == HRV.STATUSES[HRV.STATUSES.index(_run.get("status"))] and not _run.get("inflict"),
+      f"the foe starts with it, whatever its type ({getattr(_foe, 'status', None)})")
+g.change_state = _orig
+_pts = _run["points"]
+flags[HRV.WON] = True
+HRV._resolve(g)
+check(_run["points"] == _pts + 2 * int(_pend[2]) and not _run.get("double"), "a win with the wish: double points")
+flags.pop(HRV.RUN, None)
+_CM._say_then = _say_was
 print(f"##### {len(fails)} failures")

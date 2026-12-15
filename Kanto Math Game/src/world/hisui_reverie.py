@@ -6,8 +6,10 @@ time", "Pokemon of the lakes"...), each a lone Pokemon of that theme, worth its 
 Reverie ends. Your team is healed only as you enter (and by a wish).
 - Levels: Lv. 60 at the first battle, +2 a win, Lv. 100 from the 20th win on (PLA: Lv. 60-100, Lv. 100 from 20).
 - The 50th battle is Arceus itself, Lv. 100 (PLA: at a 50-win streak); beating it: flag "hi_rev_arceus".
-- Points: the theme's (PLA's 3-12), spent on wishes: restore your team (10), new challenges (10). (PLA's other wishes -
-  change your lead, a status on the foe, HP for double points - aren't in.)
+- Points: the theme's (PLA's 3-12), spent on wishes - PLA's own, each dearer every time it's used (canon gaps G9,
+  12-15; Bulbapedia's table): restore a Pokemon's HP (10, +10), all PP (30, +10), new challenges (10, +5), change your
+  lead (2), double points for 20% of a Pokemon's HP (2), and one status a round, at random, put on the next foe even if
+  its type would stop it: poison / frostbite / burn (2, +2), paralysis / drowsiness (5, +3).
 - Prizes when a Reverie ends: an Exp. Candy L for every 5 wins; 5 / 5 / 10 more at 30 / 40 / 50 wins (PLA's extra prizes at
   those streaks); the best streak is kept ("hi_rev_best"). (PLA's Exp. Candy, Grit items, Seeds of Mastery: Exp. Candy L,
   Nuggets here.)
@@ -23,7 +25,22 @@ RUN = "hi_rev_run"
 WON = "hi_rev_won"
 BEST = "hi_rev_best"
 ARCEUS_AT = 50
-WISHES = {"heal": 10, "reroll": 10}
+WISHES = {"heal": (10, 10), "pp": (30, 10), "reroll": (10, 5), "lead": (2, 0), "double": (2, 0),
+          "poison": (2, 2), "freeze": (2, 2), "burn": (2, 2), "paralysis": (5, 3), "sleep": (5, 3)}
+WISH_NAME = {"heal": "Restore a Pokemon's HP", "pp": "Restore all PP", "reroll": "New challenges", "lead": "Change your lead",
+             "double": "Double points (20% HP)", "poison": "Poison the foe", "freeze": "Frostbite on the foe",
+             "burn": "Burn the foe", "paralysis": "Paralyse the foe", "sleep": "Drowsiness on the foe"}
+STATUSES = ("poison", "freeze", "burn", "paralysis", "sleep")
+
+
+def cost(run, wish):
+    base, more = WISHES[wish]
+    return base + more * int((run.get("used") or {}).get(wish, 0))
+
+
+def _new_round(run, rng=None):
+    """Each round one status wish is on offer, at random (PLA)."""
+    run["status"] = (rng or random).choice(STATUSES)
 MILESTONES = {30: 5, 40: 5, 50: 10}
 
 
@@ -81,13 +98,14 @@ def _resolve(game):
     if not won:
         return _end(game, ["It is a pity, but thy challenge hath come to an end."])
     run["wins"] += 1
-    run["points"] += int(pend[2])
+    run["points"] += int(pend[2]) * (2 if run.pop("double", False) else 1)
     f[BEST] = max(int(f.get(BEST) or 0), run["wins"])
     out = ["In battle number %d, victory is thine. I grant thee %d points." % (run["wins"], pend[2])]
     if pend[0] < 0:
         f["hi_rev_arceus"] = True
         out.append("Thou hast bested me. So long as thou hast the will to fight, I shall be thine opponent.")
     run["offers"] = offers(game, run)
+    _new_round(run)
     return out
 
 
@@ -122,6 +140,13 @@ def _battle(state, game, run, o, lines):
     _flags(game).pop(WON, None)
     run["pending"] = o
     intro = _start_event_battle(game, game.story_manager.current_area_key, dict(info, _intro_lines=["..."]), WON)
+    st = run.pop("inflict", None)
+    if st:   # (a wish's status on the foe, whatever its type)
+        b = getattr(intro, "next_state", None) or intro
+        for mon in [m for m in (getattr(b, "opponent_team", None) or [getattr(b, "opponent_pokemon", None)]) if m is not None]:
+            mon.status = st
+            if st == "sleep":
+                mon.sleep_turns = 3
     _say_then(state, [s.replace("{player_name}", game.player_name) for s in lines], lambda: game.change_state(intro))
 
 
@@ -137,8 +162,9 @@ def event(state, ev, lines, show):
             return say(hear(game))
         from src.world import frontier
         frontier.heal(game)
-        run = {"wins": 0, "points": 0}
+        run = {"wins": 0, "points": 0, "used": {}}
         run["offers"] = offers(game, run)
+        _new_round(run)
         f[RUN] = run
         return say(["Welcome to the Eternal Battle Reverie.",
                     "I bestow upon thee this test of skill and luck. See how long thou canst remain victorious."]
@@ -150,17 +176,9 @@ def event(state, ev, lines, show):
     if ev.get("leave"):
         return say((told or []) + _end(game, ["Understood. I look forward to thy future efforts."]))
     if ev.get("wish"):
-        w = ev["wish"]
-        cost = WISHES.get(w, 999)
-        if run["points"] < cost:
-            return say((told or []) + ["Thou hast not sufficient points. (%d needed, %d held)" % (cost, run["points"])])
-        run["points"] -= cost
-        if w == "heal":
-            from src.world import frontier
-            frontier.heal(game)
-        else:
-            run["offers"] = offers(game, run)
-        return say((told or []) + ["I have granted thy wish."] + hear(game))
+        if told:
+            return say(told + hear(game))
+        return wish_menu(state, game, run, say, ev["wish"])
     if ev.get("pick") is not None:
         if told:   # (a battle just ended: hear the new challenges first)
             return say(told + hear(game))
@@ -170,3 +188,62 @@ def event(state, ev, lines, show):
         o = run["offers"][n]
         return _battle(state, game, run, o, list(lines or []) + ["%s! Demonstrate thy power." % _name(game, o[0])])
     say((told or []) + hear(game))
+
+
+def wishes_now(run):
+    """The wishes on offer this round: [(wish, cost)]."""
+    out = [(w, cost(run, w)) for w in ("heal", "pp", "reroll", "lead", "double")]
+    st = run.get("status")
+    if st in STATUSES:
+        out.insert(3, (st, cost(run, st)))
+    return out
+
+
+def wish_menu(state, game, run, say, pick="menu"):
+    """Make a wish: the list with this round's costs, then the Pokemon it's for where it needs one."""
+    from src.states.systems.pick_list import PickListState
+    story = game.story_manager
+    now = dict(wishes_now(run))
+
+    def grant(w, i=None):
+        c = now[w]
+        if run["points"] < c:
+            return say(["Thou hast not sufficient points. (%d needed, %d held)" % (c, run["points"])])
+        team = story.player_team
+        mon = team[i] if i is not None else None
+        if w == "heal":
+            mon.current_hp = mon.get_max_hp()
+            if hasattr(mon, "cure_status"):
+                mon.cure_status()
+        elif w == "pp":
+            for p in team:
+                if p is not None:
+                    p.pp = {}
+        elif w == "reroll":
+            run["offers"] = offers(game, run)
+        elif w == "lead":
+            team.insert(0, team.pop(i))
+        elif w == "double":
+            mon.current_hp = max(1, mon.current_hp - mon.get_max_hp() // 5)
+            run["double"] = True
+        elif w in STATUSES:
+            run["inflict"] = w
+        run["points"] -= c
+        run.setdefault("used", {})[w] = int(run["used"].get(w, 0)) + 1
+        say(["I have granted thy wish."] + hear(game))
+
+    def chose(w):
+        if w is None or w not in now:
+            return say(hear(game))
+        if w in ("heal", "lead", "double"):
+            mons = [(p.display_name.upper() + ("  %d/%d" % (p.current_hp, p.get_max_hp())), i)
+                    for i, p in enumerate(story.player_team) if p is not None and (w != "double" or p.current_hp > p.get_max_hp() // 5)]
+            if not mons:
+                return say(["None of thy Pokemon can bear that."])
+            return game.change_state(PickListState(game, state, WISH_NAME[w].upper(), mons,
+                                                   lambda i: say(hear(game)) if i is None else grant(w, i)))
+        grant(w)
+    if pick in now:
+        return chose(pick)
+    game.change_state(PickListState(game, state, "WISHES - %d POINTS" % run["points"],
+                                    [("%s (%d)" % (WISH_NAME[w], c), w) for w, c in wishes_now(run)], chose))
