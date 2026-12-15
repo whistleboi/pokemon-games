@@ -732,6 +732,8 @@ class RouteEncounters:
             from src.world import paldea_raids
             den, rng = paldea_raids.den(self.game, self.game.story_manager.current_area_key, den), paldea_raids.rng_for(item)
         star = self._roll_raid_star() if rng is random else self._roll_raid_star(rng)
+        if "tera" in cfg and paldea_raids.black(self.game, (item or {}).get("crystal")):   # (today's one black crystal: 6 stars, 12-15)
+            star = 6
         from src.world import galar_watts as _gw   # (a Wishing Piece thrown into a Galar den: a 4- or 5-star raid, G11 12-15)
         star = (_gw.wish_star(self.game.story_manager) if _gw.galar(self.game.story_manager) else None) or star
         while star > 1 and not den.get(str(star)):

@@ -22,11 +22,15 @@ def _day():
     return datetime.date.today().isoformat()
 
 
-def _pool(game, area):
-    """The area's wild species you meet on land."""
+def _pool(game, area, side=None):
+    """The area's wild species you meet on land, this save's side of them (or the side given)."""
     ad = game.loader.area_data
     a = (ad.get("STORY_PROGRESSION") or {}).get(area) or {}
-    pool = ad.get(a.get("wild_pool_percentages") or "") or {}
+    name_ = a.get("wild_pool_percentages") or ""
+    if side or a.get("version_pools"):
+        from src.world import version_pools
+        name_ = ((a.get("version_pools") or {}).get(side or version_pools.side(game.story_manager) or "") or {}).get(name_, name_)
+    pool = ad.get(name_) or {}
     if not pool:
         for slots in (a.get("wild_tables") or {}).values():
             for s in slots if isinstance(slots, list) else ():
@@ -53,9 +57,21 @@ def _areas(game, n):
     return sorted(out)
 
 
+def _others(game, areas):
+    """[(area, species)]: the other version's own Pokemon, where that version meets them (Jordan 12-15: its exclusives come in
+    outbreaks and raids)."""
+    from src.world import version_pools
+    other = {"SCARLET": "VIOLET", "VIOLET": "SCARLET"}.get(version_pools.side(game.story_manager))
+    if not other:
+        return []
+    mine = {s for a in areas for s in _pool(game, a)}
+    return [(a, int(s)) for a in areas for s in sorted(set(_pool(game, a, other)) - mine, key=int) if _fit(game, s) or s in ("2055", "2056")]
+
+
 def today(game, day=None):
-    """{area: species} of today's outbreaks, over ones too."""
-    day = day or _day()
+    """{area: species} of today's outbreaks, over ones too. Paldea's last one is always of the other version's own."""
+    from src.world import version_pools
+    day = (day or _day()) + "|" + str(version_pools.side(game.story_manager) or "")
     cache = game.__dict__.setdefault("_pd_outbreaks", {})
     if day not in cache:
         cache.clear()
@@ -69,6 +85,11 @@ def today(game, day=None):
             areas = [a for a in _areas(game, n) if any(_fit(game, s) for s in _pool(game, a))]
             for a in rng.sample(areas, min(many, len(areas))):
                 got[a] = int(rng.choice(sorted((s for s in _pool(game, a) if _fit(game, s)), key=int)))
+            theirs = _others(game, areas) if n == 0 else []
+            if theirs:   # (a species first, then one of its places: each comes round as often)
+                sp = rng.choice(sorted({s for _a, s in theirs}))
+                got.pop(next(reversed(got)), None)
+                got[rng.choice([a for a, s in theirs if s == sp])] = sp
             cache[day][n] = got
         out.update(cache[day][n])
     return out

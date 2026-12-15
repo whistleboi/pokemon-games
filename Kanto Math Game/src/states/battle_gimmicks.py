@@ -195,10 +195,9 @@ class GimmickEffects:
         (its team's "tera", common._story_team): that Pokemon in its own Tera Type as it comes out (Nemona's Pawmi)."""
         if self.game.story_manager.get_current_region() != "PALDEA":
             return []
-        if getattr(foe, "_story_tera", False) or (getattr(foe, "_wild_tera", False) and self.trainer_class in (None, "", "WILD")):
+        if getattr(foe, "_story_tera", False):   # (and the wild ones at their set spots: src/world/paldea_tera.py, 12-15)
             if self._gimmicks()["tera_used"].get("opponent") or getattr(foe, "_tera_types", None):
                 return []
-            foe._wild_tera = False   # (a shimmering wild one: once - G3 12-14; caught, it keeps its Tera Type, not this)
             return self.terastallize(foe)
         if self.trainer_class not in LEADERS:
             return []

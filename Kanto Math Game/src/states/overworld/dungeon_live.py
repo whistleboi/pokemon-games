@@ -62,7 +62,15 @@ class RouteLive:
 
     def _dl_props(self, sc, h):
         """Models a state stands in the live scene each frame: [(prop, (x, y, z), flip[, (yaw, tilt, scale)])]."""
-        return []
+        # (a bar's "prop:<name>", in the way now, as in the towns: the Loyal Three Monument, Alola Route 15's sea rocks - its
+        #  corners are in the map's own tiles; 12-15: on a route it was in your way and not drawn)
+        from src.dungeon import live3d
+        decor, names = self.run.floor.decor, []
+        for t, bar in (getattr(self, "_bars", None) or {}).items():
+            look = str(bar.get("look") or "")
+            if look.startswith("prop:") and look[5:] not in names and str(decor.get(t, "")).startswith("barrier:"):
+                names.append(look[5:])
+        return [(p, (0.0, 0.0, 0.0), False) for p in (live3d.prop(self.game, n) for n in names) if p is not None]
 
     def _dl_height(self, fx, fy):
         """The ground's height (tiles) under (fx, fy), blended between tiles (a kerb a slope mid-step)."""
@@ -100,7 +108,8 @@ class RouteLive:
             _ts = [(x, y) for y in range(f.h) for x in range(f.w) if f.walkable(x, y) or (x, y) in f.exits]
             from src.states.overworld.dungeon import recipe_for as _rf
             _sea = "o~x" + "".join(((_rf(self.game, self.area_key).get("art") or {}).get("surf_exits")) or ())   # (12-09: a map's sea ways out are water too - Paldea's seas; else the baked heights didn't match and were worked out again)
-            memo[mk] = sc.walk_heights(_ts, near, high=[t for t in _ts if _ch(t) in "|;"], low=[t for t in _ts if _ch(t) in _sea])   # (a bridge's deck, the water: 11-22)
+            _wet = {tuple(t) for t in (_rf(self.game, self.area_key).get("art") or {}).get("wet") or ()}   # (people in the water)
+            memo[mk] = sc.walk_heights(_ts, near, high=[t for t in _ts if _ch(t) in "|;"], low=[t for t in _ts if _ch(t) in _sea or t in _wet])   # (a bridge's deck, the water: 11-22)
         G = memo[mk]
         x, y = int(round(fx)), int(round(fy))
         own = G.get((x, y))
