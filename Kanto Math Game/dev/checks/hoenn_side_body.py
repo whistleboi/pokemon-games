@@ -370,5 +370,7 @@ check(_ok and _top.ivs["ATTACK"] == 31 and _top.ivs["SPEED"] == 10 and "BOTTLE_C
       f"after it: a Bottle Cap trains a Lv 100 Pokemon's Attack to the top ({_top.ivs['ATTACK']} {' '.join(said)[-60:]!r})")
 story.story_flags.clear(); story.story_flags.update(_ht_keep[0]); story.inventory.clear(); story.inventory.update(_ht_keep[1])
 story.player_team[:] = _ht_keep[2]
+from src.world import battle_points as _bpts
+check(("BOTTLE_CAP", 48) in _bpts.stock(g, "emerald"), "and Hoenn's Bottle Caps: 48 BP at the Frontier's Exchange Service Corner (Jordan, 12-14)")
 
 print(f"\n##### {fails} failures")
