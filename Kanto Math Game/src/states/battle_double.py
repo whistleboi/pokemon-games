@@ -769,7 +769,7 @@ class DoubleBattleState(TrainerBattleState):
             lines = [f"{self._label(new)} was dragged out!"]
         else:
             lines.append(f"{who} sent out {new.display_name.upper()}!" if theirs
-                         else f"Go! {new.display_name.upper()}!")
+                         else f"Go! {__import__('src.world.galar_marks', fromlist=['named']).named(new)}!")
         self._focus_pair(new, None)
         self._check_forms()
         if baton:

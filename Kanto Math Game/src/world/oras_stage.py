@@ -191,3 +191,121 @@ def draw(host, screen, view, fonts):
             r.midbottom = (view.x + int(q[0]), view.y + int(q[1]))
         return r
     return at
+
+
+# ---------------------------------------------------------------------------------------------------------- the rides
+# Briney's boat and the Eon pair's flight (12-14, the hub's 3D pass: "the rides ... as 3D over ORAS's sea routes"): a
+# ride in the area data's RIDE_SCENES may carry "legs3d" - legs flown over Omega Ruby's own world maps instead of the flat
+# Emerald pictures. A 3D leg: {"stage3d": {"stage": <assets/3d/hoenn_scenes name>, "path": [[x, z], ...] (stage tiles),
+# "lift": tiles above the ground/sea (or [from, to] over the leg), "level": the sea's height (else the ground's), "face":
+# a fixed heading, "cam": {"up", "back", "fov"}, "sky"}, "sprite": "...ow_boat_%s.png" (u/d/l/r: the way it heads; a
+# missing one: none drawn that way, its nearest kept), "frames"}. With "model" (an npz beside the stages: Briney's boat,
+# ORAS's com_bm_boat01, lifted off Route 104's dock) the model sails the path instead, turned the way it heads ("model_yaw":
+# its own nose), and "riders" [[token, tiles along it from its middle], ...] stand on its "deck", 2D, facing ahead. Without live 3D (a phone) or a stage, the ride plays its flat "legs" as before.
+RIDE_CAM = {"up": 7.5, "back": 12.0, "fov": 48.0}   # (further back than a scene's: the sea round the boat)
+
+
+_PROPS, _RIDERS = {}, {}
+ROWS = {"d": 0, "l": 1, "r": 2, "u": 3}   # (a walking sheet's rows)
+
+
+def _prop(game, name):
+    """A model to move about a stage (assets/3d/hoenn_scenes/<name>.npz: Briney's boat), or None."""
+    if name not in _PROPS:
+        from src.dungeon import live3d
+        path = os.path.join("assets", "3d", "hoenn_scenes", name + ".npz")
+        try:
+            _PROPS[name] = live3d.Scene(path) if os.path.exists(path) else None
+        except Exception:
+            _PROPS[name] = None
+    return _PROPS[name]
+
+
+def _rider(game, token, way):
+    """Someone riding along, standing the way the ride heads: "@player" (you) or a walking sheet."""
+    key = (token, way, getattr(game, "player_character", ""))
+    if key not in _RIDERS:
+        from src.states.delta_ending import figure
+        _RIDERS[key] = figure(game, token, ROWS.get(way, 0))
+    return _RIDERS[key]
+
+
+def ride_ready(game, legs):
+    """Whether these 3D legs can play here (live 3D, every stage on disk)."""
+    if getattr(game, "live3d", True) is False:
+        return False
+    try:
+        from src.dungeon import live3d
+        if not live3d.available(game):
+            return False
+    except Exception:
+        return False
+    return all(os.path.exists(os.path.join("assets", "3d", "hoenn_scenes", str(lg["stage3d"]["stage"]) + ".npz")) for lg in legs)
+
+
+def along(path, f):
+    """The point f (0..1) of the way along a path of [x, z] points, and its heading (dx, dz) there."""
+    segs = [(path[i], path[i + 1]) for i in range(len(path) - 1)]
+    total = sum(math.dist(a, b) for a, b in segs) or 1.0
+    d = max(0.0, min(1.0, f)) * total
+    for a, b in segs:
+        n = math.dist(a, b)
+        if d <= n or (a, b) == segs[-1]:
+            k = d / n if n else 0.0
+            return (a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k), (b[0] - a[0], b[1] - a[1])
+        d -= n
+    return tuple(path[-1]), (0.0, 1.0)
+
+
+def heading(dx, dz):
+    """Which way a sprite faces going (dx, dz): u / d / l / r."""
+    if abs(dx) > abs(dz):
+        return "r" if dx > 0 else "l"
+    return "d" if dz > 0 else "u"
+
+
+def draw_ride(state, leg, f, size):
+    """One frame of a 3D ride leg: the stage, the rider's sprite f of the way along its path, the camera trailing it.
+    Gives the picture (size), or None (then the flat leg)."""
+    st = leg.get("stage3d") or {}
+    sc = _stage(state.game, str(st.get("stage") or ""))
+    if sc is None:
+        return None
+    (x, z), (dx, dz) = along(st["path"], f)
+    if "level" in st:   # (on the sea: its surface, whatever the sea floor's tiles say)
+        g = float(st["level"])
+    else:
+        g = sc.ground_under(x, z)
+        g = g if g is not None else float(st.get("ground", 0.0))
+    lift = st.get("lift", 0.0)
+    if isinstance(lift, (list, tuple)):   # (taking off / coming down: from one height to the other over the leg)
+        u = max(0.0, min(1.0, f))
+        lift = lift[0] + (lift[1] - lift[0]) * (u * u * (3 - 2 * u))
+    y = g + float(lift)
+    way = st.get("face") or heading(dx, dz)
+    sc.props = []
+    if st.get("model"):   # (Omega Ruby's own model under the riders - Briney's boat - turned the way it heads)
+        pm = _prop(state.game, st["model"])
+        n = math.hypot(dx, dz) or 1.0
+        ux, uz = dx / n, dz / n
+        if pm is not None:
+            sc.props = [(pm, (x, y, z), False, (math.degrees(math.atan2(ux, uz)) + float(st.get("model_yaw", 0.0)), 0.0, 1.0))]
+        sprites = []
+        for token, off in st.get("riders") or ():   # (who stands on its deck, 2D, the way it heads)
+            img = _rider(state.game, token, way)
+            if img is not None:
+                sprites.append((img, (x + ux * off, y + float(st.get("deck", 1.0)), z + uz * off), _tall(img)))
+    else:
+        imgs = leg.get("imgs") or {}
+        img = imgs.get(way) or imgs.get("d" if way in "lr" else way) or next(iter(imgs.values()), None)
+        sprites = [(img, (x, y, z), float(st.get("h") or _tall(img)))] if img is not None else []
+    c = dict(RIDE_CAM, **(st.get("cam") or {}))
+    old = state.__dict__.get("_ride_cam")
+    tgt = (x, y, z)
+    cur = list(tgt) if old is None or old[0] is not leg else [a + (b - a) * GLIDE for a, b in zip(old[1], tgt)]
+    state._ride_cam = (leg, cur)
+    cam = {"eye": (cur[0], cur[1] + float(c["up"]), cur[2] + float(c["back"])), "target": (cur[0], cur[1] + 0.8, cur[2]),
+           "fov": float(c["fov"]), "clip": (0.3, 900.0)}
+    sea = "level" in st   # (on the sea: past the map's last blocks, more sea - not the sky's dome)
+    sky = tuple(st.get("sky") or ((40, 92, 158) if sea else (150, 190, 235)))
+    return sc.render(size, cam, sprites=sprites, sky=sky, backdrop=not sea)

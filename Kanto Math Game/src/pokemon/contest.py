@@ -104,6 +104,9 @@ SPECIAL_RIBBONS = {"GORGEOUS": "Gorgeous Ribbon", "ROYAL": "Royal Ribbon", "GORG
 
 
 def ribbon_label(ribbon):
+    if str(ribbon).startswith("MARK_"):   # (Galar's marks, kept with the ribbons: src/world/galar_marks.py, G7 12-14)
+        from src.world.galar_marks import mark_label
+        return mark_label(ribbon) or str(ribbon)
     if str(ribbon) in SPECIAL_RIBBONS:
         return SPECIAL_RIBBONS[str(ribbon)]
     if str(ribbon).startswith("SC_"):   # (Sinnoh's Super Contest ribbons, G8: src/world/super_contest.py)

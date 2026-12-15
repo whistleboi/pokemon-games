@@ -47,6 +47,11 @@ MENUS = {
     "treasure eatery": [("Grilled Rice Balls", 900, "encounter", "NORMAL"), ("Treasure Paella", 1200, "exp", None),
                         ("Golden Croquettes", 1000, "catch", None), ("Lemon Fritters", 800, "encounter", "FLYING")],
 }
+# (Blueberry Academy's Cafeteria, G5 12-14: Bulbapedia's four dishes and their BP prices; each gives the first of its
+#  Meal Powers that we have - Pizza's Teensy / Raid and Shake's Item Drop / Title aren't ours, so theirs are our picks)
+MENUS["bb cafeteria"] = [("Academy Pizza", 50, "encounter", "NORMAL"), ("Academy Shake", 100, "catch", None),
+                         ("Academy Fries", 50, "exp", None), ("Academy Special", 150, "catch", None)]
+BP_KINDS = {"bb cafeteria"}   # (paid in BP, as at Blueberry)
 KINDS = {"sandwich shop": "sandwich", "restaurant": "family"}
 
 
@@ -121,12 +126,18 @@ def menu(kind):
     return MENUS.get(kind) or MENUS.get(KINDS.get(kind, "family"))
 
 
-def eat(story, dish):
-    """Buy and eat dish (a MENUS row): True if paid for. The power replaces any meal going."""
+def eat(story, dish, bp=False):
+    """Buy and eat dish (a MENUS row): True if paid for (in BP when bp). The power replaces any meal going."""
     name, price, power, typ = dish
-    if int(getattr(story, "money", 0) or 0) < price:
+    if bp:
+        from src.world import battle_points as bpl
+        if bpl.bp(story) < price:
+            return False
+        bpl.add_bp(story, -price)
+    elif int(getattr(story, "money", 0) or 0) < price:
         return False
-    story.money -= price
+    else:
+        story.money -= price
     story.meal = {"dish": name, "power": power, "type": typ, "steps": STEPS}
     return True
 
@@ -137,19 +148,25 @@ def event(state, ev, lines, show):
     story = state.game.story_manager
     dishes = menu(ev.get("meal"))
     shop = ev.get("shop") or "the counter"
+    bp = str(ev.get("meal") or "").lower() in BP_KINDS
 
     def done(i):
         if i is None:
             return show(["Come back when you're hungry!"])
         d = dishes[i]
         old = active(story)
-        if not eat(story, d):
-            return show(["You don't have enough money for the %s." % d[0]])
+        if not eat(story, d, bp):
+            return show(["You don't have enough %s for the %s." % ("BP" if bp else "money", d[0])])
         out = ["You ate the %s! It was delicious." % d[0],
                "%s for the next %d steps!" % (power_name(d[2], d[3]), STEPS)]
         if old:
             out.insert(1, "(It replaced your %s's power.)" % old.get("dish", "meal"))
         show(out)
-    rows = [("%s  $%d  - %s" % (d[0].upper(), d[1], power_name(d[2], d[3])), i) for i, d in enumerate(dishes)]
-    _pick(state, list(lines or ["Welcome to %s! What would you like?" % shop]), "MENU  ($%d)" % int(getattr(story, "money", 0) or 0),
-          rows, done)
+    if bp:
+        from src.world import battle_points as bpl
+        rows = [("%s  %d BP  - %s" % (d[0].upper(), d[1], power_name(d[2], d[3])), i) for i, d in enumerate(dishes)]
+        head = "MENU  (%d BP)" % bpl.bp(story)
+    else:
+        rows = [("%s  $%d  - %s" % (d[0].upper(), d[1], power_name(d[2], d[3])), i) for i, d in enumerate(dishes)]
+        head = "MENU  ($%d)" % int(getattr(story, "money", 0) or 0)
+    _pick(state, list(lines or ["Welcome to %s! What would you like?" % shop]), head, rows, done)

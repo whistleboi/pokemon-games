@@ -927,6 +927,40 @@ if _l3.available(g):   # (a card that draws: the truck scene really drawn on its
         _st.draw(); pygame.image.save(g.screen, os.path.join(SHOTS, "scene_3d_truck.png"))
     story.player_team = _tm
     story.story_flags.clear(); story.story_flags.update(_keep)
+from src.states.overworld.area_transition import AreaTransitionState as _ATS, ride_scene as _ride
+_rides = ("hoenn_briney_dewford", "hoenn_briney_104", "hoenn_briney_slateport", "hoenn_briney_slateport_back",
+          "hoenn_eon_flight", "hoenn_eon_flight_back")
+g.live3d_headless = True
+_bad = []
+if _l3.available(g):
+    for _r in _rides:
+        _st = _ATS(g, "DEWFORD_TOWN", initial_message=["..."], ride=_r)
+        _legs = _st.scene or []
+        if not _legs or not all(l.get("stage3d") for l in _legs):
+            _bad.append((_r, "flat"))
+            continue
+        _tot = sum(l["frames"] for l in _legs)
+        for _k in (0.1, 0.5, 0.9):
+            _st.ride_t = int(_tot * _k)
+            _st._draw_scene()
+        _l0 = _legs[0]["stage3d"]
+        if "briney" in _r and _l0.get("model") != "boat":
+            _bad.append((_r, "no boat"))
+    check(not _bad, f"Briney's boat and the Eon pair's flight ride in 3D on Omega Ruby's own seas (its own boat model, you and Briney on deck) - 6 rides drawn ({_bad})")
+_had = g.__dict__.get("live3d", "none")
+g.live3d = False
+check(all(not any(l.get("stage3d") for l in (_ride(g, _r) or [{"stage3d": 1}])) for _r in _rides),
+      "no live 3D (a phone): the rides play their flat Emerald legs as before")
+g.__dict__.pop("live3d") if _had == "none" else setattr(g, "live3d", _had)
+from src.states import delta_ending as _dend
+_lit = max(len(_dend.stars(t)) for t in (2.0, 4.0, 6.0, 8.0))
+check(_lit >= 8 and os.path.exists("assets/3d/hoenn_delta/star.npz") and os.path.exists("assets/graphics/delta_ending/star.png"),
+      f"the Litleonid shower: Omega Ruby's own meteoroid flame, small and many ({_lit} at once; star.npz + the phone's star.png)")
+_de = _dend.DeltaEnding(g)
+_card = _de.letter_card((960, 540))
+_px = _card.get_at((12, _card.get_height() // 2))[:3] if _card is not None else (0, 0, 0)
+check(_card is not None and _card.get_width() > 500 and abs(_px[0] - 243) < 40 and abs(_px[2] - 204) < 50,
+      f"Zinnia's letter: a sheet of the Journal's parchment, its vines, woodcut and hand ({_px})")
 g.live3d_headless = False
 
 print(f"\n##### {fails} failures")

@@ -79,6 +79,22 @@ _add(_as, 10, 2, {"text": "Shop", "action": "SHOP", "_look": STAND_INS["tr0142_0
 _add(_as, 7, 2, {"text": "Nurse", "action": "HEAL", "_look": STAND_INS["tr0138_00_pc"]})
 _add(_as, 4, 4, _ev("Ticket man", RAILMAN, {"lines": ["Ticket man: Back to the mainland? All aboard for Wedgehurst!"],
                                              "travel": "WEDGEHURST", "land": ["station", 10, 5]}))
+# The Doctor who hands out the Isle of Armor Pokedex's reward: the Mark Charm, for every one of its Pokemon caught
+# (Zarude aside) - Bulbapedia's Mark Charm (Armor Station). Canon gap G7, 12-14.
+_add(_as, 12, 3, [
+    _ev("Doctor", "sheet:gl_doctor_m.png",
+        {"lines": ["Doctor: You've caught every Pokemon in the Isle of Armor Pokedex?! What a remarkable feat!",
+                   "Doctor: Here - take this Mark Charm. With it, you'll find wild Pokemon wearing marks far more often.",
+                   "You received the Mark Charm!"],
+         "gift_item": {"MARK_CHARM": 1}, "flag": "gl_ioa_markcharm"},
+        ["world:galar_marks:isle_dex", "not:gl_ioa_markcharm"]),
+    _say("Doctor", "Doctor: I study the island's Pokemon. Catch every one in the Isle of Armor Pokedex and I'll give"
+         " you something that turns up Pokemon wearing marks.", _look="sheet:gl_doctor_m.png",
+         condition=["not:world:galar_marks:isle_dex", "not:gl_ioa_markcharm"]),
+    _say("Doctor", "Doctor: Marks show where and when a Pokemon was met - the weather, the hour, even its mood."
+         " The Mark Charm makes them turn up far more often.", _look="sheet:gl_doctor_m.png",
+         condition=["gl_ioa_markcharm"]),
+])
 _add(_as, 2, 2, _say("Gentleman", "Gentleman: The whole island's a training ground. Even the Pokemon here look"
                      " like they've been doing push-ups!", _look=STAND_INS["tr0153_00_oldM"]))
 

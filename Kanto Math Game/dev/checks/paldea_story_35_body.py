@@ -195,5 +195,48 @@ check(len(_ps.normal_dex_ids({}, [])) == len(_pdx.blueberry_dex(story)) and _ps.
 g.data.data["pokedex"] = _dex0
 story.inventory.clear(); story.inventory.update(_inv0)
 lap("the dex rewards")
+
+# G5 (12-14): Porto Marinada's daily auction, walked: talk to venue 1's auctioneer and keep raising till the lot is yours;
+# the venue's sold for the day after. The Blueberry Cafeteria's menu in BP.
+from src.world import paldea_auction as _au
+PM5 = "PALDEA_PORTO_MARINADA"
+flags["pd_kofu_test"] = True
+flags.pop("pd_auction_1", None)
+story.money = 10 ** 7
+st = town(PM5, open_tile(PM5)); settle(10)
+_ak = next((k for k, o in st.people.items() for c in _opts(o) if isinstance(c, dict)
+            and (c.get("event") or {}).get("world") == "paldea_auction" and c["event"].get("venue") == 1), None)
+_lot = _au.lot(1)
+_inv_before = story.inventory.get(_lot["item"], 0) if _lot["item"] != "POKE_BALLS" else getattr(story, "balls_left", 0)
+_m_before = story.money
+if _ak:
+    st = town(PM5, beside(st, _ak)); settle(30); said.clear(); st._talk(_ak); settle(150)
+_rounds = 0
+for _ in range(60):
+    for _w in range(300):
+        if type(g.current_state).__name__ == "PickListState" or flags.get("pd_auction_1"):
+            break
+        settle(1)
+    if flags.get("pd_auction_1"):
+        break
+    _ch = [v for _l, v in g.current_state.choices if isinstance(v, int)]
+    g.current_state.pick(max(_ch)); settle(80); _rounds += 1
+settle(200)
+_got = (story.inventory.get(_lot["item"], 0) if _lot["item"] != "POKE_BALLS" else getattr(story, "balls_left", 0)) - _inv_before
+check(_ak and flags.get("pd_auction_1") == _au.today() and _got == _lot["qty"] and story.money < _m_before,
+      f"the auction: {_lot['item']} x{_lot['qty']} won after {_rounds} bids for ${_m_before - story.money:,} {said[-2:]}")
+said.clear(); st._talk(_ak); settle(150)
+check("sold" in heard().lower(), f"...and that venue's sold for today {said[-1:]}")
+_cafe5 = tiles_of(PLAZA, ".", "cafe")[0]
+st = town(PLAZA, _cafe5, room="cafe"); settle(10)
+_ck = spot_of(st, "Cafeteria Cook")
+flags["battle_points"] = 200
+if _ck:
+    st = town(PLAZA, beside(st, _ck), room="cafe"); settle(30); said.clear(); st._talk(_ck); settle(150)
+_rows5 = [l for l, _v in getattr(g.current_state, "choices", [])]
+picks(2); settle(100)
+check(len(_rows5) == 4 and "BP" in _rows5[0] and flags.get("battle_points") == 150 and (story.meal or {}).get("dish") == "Academy Fries",
+      f"the Blueberry Cafeteria's cook: Academy Fries for 50 BP {_rows5[2:3]}")
+lap("the auction and the cafeteria")
 if not GS_MAKING:
     print(f"##### {len(fails)} failures")

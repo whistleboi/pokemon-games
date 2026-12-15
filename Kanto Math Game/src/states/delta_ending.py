@@ -147,25 +147,45 @@ def figure(game, token, row=0, frame=0):
         return None
 
 
-def meteors(size, t, seed=7):
-    """Streaks across the night sky (ours): a few at a time, each a short fading line."""
-    w, h = size
-    layer = pygame.Surface(size, pygame.SRCALPHA)
+STAR_TURN = (90.0, 30.0)   # (the flame seen side on, tipped: a streak heading down to the left)
+STAR_GO = (-14.0, -8.0, 0.0)   # (tiles it travels in its life)
+STAR_K = 0.3   # (its size at its brightest: the 50-tile flame model to a few tiles)
+
+
+def stars(t, seed=7):
+    """The Litleonid meteor shower (Jordan 12-14: "ORAS's own meteoM fire-trail model, small and many"): the flame of the
+    meteoroid's own burning trail (assets/3d/hoenn_delta/star.npz - fire.npz's flame part, ORAS model 920) streaking over
+    Mossdeep's sky: [((x, y, z), size 0..1)] of those alight at t, each flaring up and dying away over its life."""
     rnd = random.Random(seed)
-    for i in range(40):
-        start = rnd.uniform(0, 11.0)
-        life = rnd.uniform(0.5, 0.9)
+    out = []
+    for _ in range(110):
+        start, life = rnd.uniform(0, 11.0), rnd.uniform(0.7, 1.1)
+        x0, y0, z0 = rnd.uniform(80.0, 125.0), rnd.uniform(18.0, 34.0), rnd.uniform(-50.0, -36.0)
         u = (t - start) / life
-        if not 0 <= u <= 1:
+        if 0 <= u <= 1:
+            out.append(((x0 + STAR_GO[0] * u, y0 + STAR_GO[1] * u, z0 + STAR_GO[2] * u), math.sin(math.pi * u)))
+    return out
+
+
+def meteors(size, t, cam, star_img, seed=7):
+    """The phone's shower: the same stars, as the baked picture of ORAS's flame (assets/graphics/delta_ending/star.png),
+    placed where the 3D camera would see them."""
+    layer = pygame.Surface(size)
+    if star_img is None:
+        return layer
+    from src.dungeon import live3d
+    try:
+        mvp = live3d._mvp(size, cam)   # (the camera's sums only: numpy, no card needed)
+    except Exception:
+        return layer
+    for (x, y, z), k in stars(t, seed):
+        q = mvp @ live3d.np.array([x, y, z, 1.0])
+        if q[3] <= 1e-6:
             continue
-        x0, y0 = rnd.uniform(0.1, 1.1) * w, rnd.uniform(-0.05, 0.35) * h
-        dx, dy = -0.32 * w, 0.2 * h
-        hx, hy = x0 + dx * u, y0 + dy * u
-        tail = 0.25
-        tx, ty = x0 + dx * max(0.0, u - tail), y0 + dy * max(0.0, u - tail)
-        a = int(255 * math.sin(math.pi * u))
-        pygame.draw.line(layer, (200, 230, 255, a // 2), (tx, ty), (hx, hy), 3)
-        pygame.draw.line(layer, (255, 255, 255, a), ((tx + hx) / 2, (ty + hy) / 2), (hx, hy), 2)
+        p = ((q[0] / q[3] + 1) * size[0] / 2, (1 - q[1] / q[3]) * size[1] / 2)
+        s = max(2, int(size[1] * 0.12 * k))
+        img = pygame.transform.smoothscale(star_img, (s, s))
+        layer.blit(img, (int(p[0] - s / 2), int(p[1] - s / 2)))
     return layer
 
 
@@ -180,6 +200,7 @@ class DeltaEnding(GameState):
         self._live = None
         self._figs = {}
         self._pics = {}
+        self._props = {}
         self._spots = None
         self._font = None
         self.words = words(game)
@@ -238,7 +259,20 @@ class DeltaEnding(GameState):
             self._scenes[name] = live3d.Scene(os.path.join(self.game.assets.assets_dir, "3d", "hoenn_delta", name + ".npz"))
         return self._scenes[name]
 
+    def _prop(self, name):
+        key = "prop:" + name
+        if key not in self._props:
+            from src.dungeon import live3d
+            self._props[key] = live3d.Scene(os.path.join(self.game.assets.assets_dir, "3d", "hoenn_delta", name + ".npz"))
+        return self._props[key]
+
     def _release(self):
+        for sc in self._props.values():
+            try:
+                sc.release()
+            except Exception:
+                pass
+        self._props = {}
         for sc in self._scenes.values():
             try:
                 sc.release()
@@ -286,7 +320,11 @@ class DeltaEnding(GameState):
         frame = int(t * 3) % 2 * 2 if s.get("key") == "apex" else 0
         sprites = [(self._fig(tok, row, frame if tok.startswith("mon:") else 0), at, h) for tok, row, at, h in self.placed(i, sc)]
         sky = (10, 14, 40) if s.get("night") else (150, 190, 235)
-        sc.props = []
+        sc.props, sc.prop_glows = [], False
+        if s.get("meteors"):   # (ORAS's own flame, small and many)
+            star = self._prop("star")
+            sc.props = [(star, at, False, (STAR_TURN[0], STAR_TURN[1], STAR_K * k)) for at, k in stars(t)]
+            sc.prop_glows = True
         return sc.render(size, cam, sprites=sprites, sky=sky, backdrop=s["stage"] == "sky")
 
     # -- pictures (no live 3D) -----------------------------------------------------------------------------------------
@@ -371,26 +409,65 @@ class DeltaEnding(GameState):
         for n, r in enumerate(rows):
             screen.blit(f.render(r, True, (240, 240, 250)), (60, h - bh + 12 + n * (f.get_height() + 4)))
 
+    def letter_card(self, size):
+        """Zinnia's letter as a sheet out of the Journal (Jordan 12-14: "keep the parchment card, restyled to match the
+        Journal's look: its folklore page, paper and type") - the notebook's aged parchment, foxed and grained, ink vines
+        in its corners, the version's woodcut faint behind the words (ruby or sapphire), an illuminated heading in the
+        Journal's small capitals, the words in its handwriting, signed at the foot. ORAS itself shows the letter only
+        as message-window text (no letter model in the game), so the sheet is the Journal's own art, not a new drawing."""
+        from src.ui import book
+        from src.states.story_scene import _wrap
+        w, h = size
+        key = ("letter", w, h, version(self.game))
+        if key in self._figs:
+            return self._figs[key]
+        pw = int(w * 0.64)
+        f, sig, cap = book.hand(self.game, max(18, h // 26)), book.hand(self.game, max(22, h // 21)), max(16, h // 34)
+        body = [_wrap(f, para, pw - 96) for para in LETTER[:-1]]
+        ph = 64 + int(cap * 1.45) + 30 + sum(len(r) * (f.get_height() + 2) + 10 for r in body) + sig.get_height() + 40
+        card = pygame.Surface((pw, ph), pygame.SRCALPHA)
+        pygame.draw.rect(card, book.PARCH, card.get_rect(), border_radius=6)
+        grain = pygame.Surface((pw, ph), pygame.SRCALPHA)
+        rnd = random.Random(19)
+        for i in range(14):   # (as the Journal's pages: browned edges, foxing, the grain)
+            pygame.draw.rect(grain, (140, 100, 50, 7), card.get_rect().inflate(-i * 3, -i * 3), 3, border_radius=6)
+        for _ in range(18):
+            r = rnd.choice((2, 2, 3, 4, 6, 12))
+            pygame.draw.circle(grain, (150, 104, 52, 14 if r > 6 else 26), (rnd.randrange(pw), rnd.randrange(ph)), r)
+        for _ in range(700):
+            grain.set_at((rnd.randrange(pw), rnd.randrange(ph)), (120, 90, 50, rnd.randrange(10, 26)))
+        name, colour = book.MOTIFS["HOENN"][0 if version(self.game) == "OMEGA_RUBY" else 1]
+        book._motif(grain, name, colour, pw // 2, ph // 2 + 10, min(pw, ph) // 3)
+        ink = (96, 70, 44, 150)
+        for x, y, sx, sy in ((14, 14, 1, 1), (pw - 15, 14, -1, 1), (14, ph - 15, 1, -1), (pw - 15, ph - 15, -1, -1)):
+            book._vine(grain, x, y, sx, sy, ink)
+        card.blit(grain, (0, 0))
+        y = 40
+        wide = book.initial(pygame.Surface((pw, ph), pygame.SRCALPHA), "A Letter", 0, y, book.COVERS["HOENN"], self.game, size=cap)
+        head = book.initial(card, "A Letter", (pw - wide.w) // 2, y, book.COVERS["HOENN"], self.game, size=cap)   # (centred)
+        y = head.bottom + 12
+        book.orn_rule(card, 70, pw - 70, y, book.MUTED)
+        y += 18
+        for para in body:
+            for r in para:
+                book.text(card, r, f, 48, y, book.INK)
+                y += f.get_height() + 2
+            y += 10
+        book.text(card, LETTER[-1], sig, pw - 52, y + 4, book.INK, align="right")   # (signed at the foot, on the right)
+        self._figs[key] = card
+        return card
+
     def _letter(self, screen, u):
         """Zinnia's letter, unfolding over the apex."""
-        from src.states.story_scene import _wrap
         w, h = screen.get_size()
-        f = self._fonts()
-        pw = int(w * 0.6)
-        rows = [[r for r in _wrap(f, para, pw - 64)] for para in LETTER]
-        ph = 56 + sum(len(r) * (f.get_height() + 2) + 12 for r in rows)
-        card = pygame.Surface((pw, ph), pygame.SRCALPHA)
-        card.fill((246, 236, 212, 245))
-        pygame.draw.rect(card, (150, 120, 80), card.get_rect(), 3)
-        y = 28
-        for n, para in enumerate(rows):
-            for r in para:
-                img = f.render(r, True, (60, 40, 30))
-                card.blit(img, (pw - 32 - img.get_width(), y) if n == len(rows) - 1 else (32, y))   # (signed on the right)
-                y += f.get_height() + 2
-            y += 12
+        card = self.letter_card((w, h)).copy()
+        shadow = pygame.Surface(card.get_size(), pygame.SRCALPHA)
+        shadow.fill((0, 0, 0, 90))
         card.set_alpha(int(255 * u))
-        screen.blit(card, ((w - pw) // 2, int(h * 0.08 + (1 - u) * 30)))
+        shadow.set_alpha(int(255 * u * 0.6))
+        x, y = (w - card.get_width()) // 2, int(h * 0.06 + (1 - u) * 30)
+        screen.blit(shadow, (x + 6, y + 8))
+        screen.blit(card, (x, y))
 
     def draw(self):
         screen = self.game.screen
@@ -398,8 +475,9 @@ class DeltaEnding(GameState):
         i, t = self.i, min(self.t, self.secs() - 0.01)
         screen.blit(self.frame(size, i, t), (0, 0))
         s = SHOTS[i]
-        if s.get("meteors"):
-            screen.blit(meteors(size, t), (0, 0))
+        if s.get("meteors") and not self.live():   # (the phone: the baked flame over the picture; live, they're in the 3D sky)
+            cam = dict(self.camera(i, t), clip=(0.3, 3000.0))
+            screen.blit(meteors(size, t, cam, self._pic("star.png")), (0, 0), special_flags=pygame.BLEND_ADD)
         if s.get("letter") and t > 6.0:
             self._letter(screen, _ease((t - 6.0) / 0.8))
         else:

@@ -995,3 +995,25 @@ Still to verify:
 - Wild Tera: 1 in 50 wild Pokemon in Paldea come out Terastallized, with any of the 18 types, kept if caught (zpower.wild_tera, called from variants.for_new). Ours: the rate; Scarlet's fixed Tera spawns are not placed. (Shared file: variants.py.)
 - Chic Kebab: the seven carts Scarlet's file places (objects_un_skewers_cart01): Mesagoza, two in Levincia, Zapapico, Montenevera, Cascarrafa and Medali. Bulbapedia's two dishes and prices (Pinchitos 1,200, Grilled Rice Balls 950), each with its first Meal Power in our simple system. Not placed: Artazon's (south-east of the pool) and Mesagoza's second, which the file read doesn't place.
 - Lighthouses: checked against the file. Porto Marinada's top holds a Moon Stone and TM163, Levincia's TM034, all already on our maps as item balls; the north coast's (by Glaseado) holds nothing. Poco Path's is the one with a door, and ours can be entered; Scarlet's other three are climbed outside.
+
+## Gaps G4 (12-14, paldea-2): Perrin's Terarium tip and the post-game rematches (Bulbapedia's character pages)
+- Perrin in the Terarium's Central Plaza after the Blueberry League. At 200 in the Blueberry Pokedex she shows photos of the version's two Indigo Disk Paradox Pokemon (Gouging Fire + Raging Bolt / Iron Boulder + Iron Crown); their spots by the Zero Lab (and the other version's Strange Tera Crystals) open on pd_bb_perrin, not the BB title as before. Show her both: a Sport Ball. Ours: Perrin's spot (Scarlet doesn't pin her to one), and her photos are lines, not pictures.
+- BB Elite Four (Lacey, Drayton, Crispin, Amarys): once a day in the League Club Room after Terapagos (pd_ud_done), their Elite Four teams, as Bulbapedia says. Carmine and Kieran there after Mochi Mayhem, once a day: Kieran's team is the Champion's at Lv 85-87; Carmine's six (Lv 82-83) are from Bulbapedia's page (not in the file's table we read). Scarlet has them drop in "sometimes"; ours are always there. Kieran at the front desk now steps away after Mochi Mayhem.
+- Team Star's bosses: once a day at their own bases after Penny, Bulbapedia's rematch teams (five at Lv 65, the ace at 66, no Starmobile or Tera).
+- Nemona, Arven and Penny: already once-a-day special coaches in the Club Room (their su2_bukatu teams), so nothing new.
+
+## Gaps G5 (12-14, paldea-2): Porto Marinada's auctions, the Blueberry Cafeteria, Blueberry Quest difficulties (Bulbapedia)
+- Auctions (src/world/paldea_auction.py): after Kofu's Gym Test, three auctioneers each sell one lot a day, as Bulbapedia's "Porto Marinada Market" describes: its tables, bundle discounts, opening bids, bidding, and the eight regulars' budgets. Ours, to verify:
+  - Left out of the lots: items we don't have yet (sandwich fillings; Cracked / Chipped Pot) and Bottle Caps (they come only from Hyper Training's vendors).
+  - Venue 4 (legend items) and Atticus's clothing emporium aren't built.
+  - The "expensive" line (base price $10,000 or more) is our own guess; Bulbapedia doesn't give it.
+  - The auctioneers' spots are ours: venue 1 where the story's stall was, venues 2 and 3 either side.
+  - You can only bid what you have (Scarlet's auctioneer holds the lot until you can pay).
+- Blueberry Cafeteria: Bulbapedia's four dishes at their BP prices. Each gives the first of its Meal Powers that we have; Pizza's and Shake's powers aren't ours, so Pizza gives Encounter Power: Normal and Shake gives Catching Power. Naranja's cafeteria still doesn't sell food, as in Scarlet.
+- Blueberry Quests:
+  - Three difficulties: Cyrano calls at 15 quests done (Scarlet's number) and at 40 (our number; Bulbapedia only says "later").
+  - A kind's bigger goals are its harder quests.
+  - Every 10 done queues a bonus quest (3 at most). Bonus quests are ours: hatch an Egg, win a Tera Raid, catch 15, beat 8 trainers, paying 1,300-1,500 BP.
+  - Swaps cost 100 BP, or 500 for the bonus quest: Scarlet's 10 and 50, times ten because our quests pay about ten times more.
+  - Team quests are co-op only (Union Circle) and aren't built.
+- The gap's "Bronze to Black ranks" aren't in Scarlet (Bulbapedia lists none), so we built Scarlet's difficulties instead.

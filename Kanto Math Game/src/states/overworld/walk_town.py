@@ -2108,6 +2108,7 @@ class WalkTownState(TownWalkUps, CityState):
         mon = RouteActions._fish_bite(self)
         if mon is None:
             return self.flash("Not even a nibble...")
+        mon._hooked = True   # (on a rod: Galar's Fishing Mark, src/world/galar_marks.py)
         if self._wu_town_swarm(mon, spot, "fish", first=["Oh! A bite!"]):   # (today's swarm on the line: its friends come up too)
             return
         self._remember()
