@@ -108,3 +108,36 @@ _add_person(_ent, *_art_near(_ent, 60, 15), [
     ])
 _add_person(_ent, *_art_near(_ent, 62, 15), _say("Lusamine", "Lusamine: ...", _look="sheet:al_lusamine.png",
                                                  condition=["al_title_won_1", "not:al_mohn_aether"]))
+
+# ---------------------------------------------------------------- G11: Festival Plaza (SM / USUM; Jordan: walkable 3D)
+# Ultra Moon's own plaza (its model pack a/1/2/2: the castle, the cobbled ring, the seven shops round it): scene and walk
+# grid by kanto_handoff/alola_rom_tools/smplaza.py (alola_geo.json FESTIVAL_PLAZA, assets/3d/alola/FESTIVAL_PLAZA.npz).
+# Reached from the MENU once Lillie has shown you Route 1's Pokemon Center; the rules are src/world/festival_plaza.py.
+import math   # noqa: E402
+_FP = "festival_plaza"
+FESTIVAL_PLAZA = town("FESTIVAL_PLAZA", {}, {}, {})
+FESTIVAL_PLAZA["landings"] = [list(GEO["FESTIVAL_PLAZA"]["start"])]   # (no way out on foot: the MENU flies you in and out)
+FESTIVAL_PLAZA["scenes"] = [{"trigger": "enter", "condition": ["not:al_plaza_met"], "flag": "al_plaza_met", "cast": [],
+                             "call": ["Sophocles: Hey, welcome! This is Festival Plaza - and I'm the owner, Sophocles.",
+                                      "Sophocles: People come from all over to visit. Help them out, and they'll pay you in Festival Coins!",
+                                      "Sophocles: Spend your FC at the shops round the ring. Earn enough, and your Plaza Rank goes up.",
+                                      "Sophocles: Each new rank, come see me at the castle steps - I'll have something for you!"]}]
+_add_person(FESTIVAL_PLAZA, *_art_near(FESTIVAL_PLAZA, 20, 26), {
+    "text": "Sophocles", "action": "EVENT", "_look": "sheet:al_sophocles.png", "event": {"world": _FP, "sophocles": True}})
+_FP_KEEPERS = {"lottery": "kx_clerk.png", "haunted": "kx_veteran_m.png", "bouncy": "kx_youngster.png", "food": "hg_middlewoman1.png",
+               "goody": "kx_lady.png", "fortune": "kx_veteran_f.png", "dye": "kx_rising_star_f.png"}
+for _k, (_x, _y) in GEO["FESTIVAL_PLAZA"]["keepers"].items():
+    _add_person(FESTIVAL_PLAZA, *_art_near(FESTIVAL_PLAZA, _x, _y), {
+        "text": "Shopkeeper", "action": "EVENT", "_look": "sheet:" + _FP_KEEPERS[_k], "event": {"world": _FP, "shop": _k}})
+_FP_GUESTS = [("Tourist Alana", "kx_tourist_m.png"), ("Leilani", "kx_lass.png"), ("Keoni", "kx_backpacker.png"),
+              ("Malia", "kx_ace_f.png"), ("Kai", "kx_rising_star_m.png"), ("Nalu", "kx_swimmer_m.png"),
+              ("Iolana", "hg_dancer.png"), ("Makoa", "kx_blackbelt.png"), ("Pua", "kx_breeder_m.png"), ("Ikaika", "kx_ace_m.png")]
+for _i, (_n, _sh) in enumerate(_FP_GUESTS):   # (round the ring's middle, 14.5 tiles out, between the shops)
+    _a = math.radians(18 + 36 * _i)
+    _add_person(FESTIVAL_PLAZA, *_art_near(FESTIVAL_PLAZA, int(20 + 14.5 * math.sin(_a)), int(20 + 14.5 * math.cos(_a))), {
+        "text": _n, "action": "EVENT", "_look": "sheet:" + _sh, "event": {"world": _FP, "guest": _i, "name": _n},
+        "condition": ["al_plaza_met"]})
+MAPS["FESTIVAL_PLAZA"] = FESTIVAL_PLAZA
+for _sc in HAUOLI_OUTSKIRTS["rooms"]["center"].get("scenes", []):   # (Lillie's Center tour: where the game opens the plaza)
+    if _sc.get("flag") == "sm_center_tour" and not any("Festival Plaza" in _l for _l in _sc["call"]):
+        _sc["call"].insert(2, "Lillie: Oh, and the Rotom Dex can take you to Festival Plaza now - it's in your MENU. Lots of people visit!")
