@@ -243,5 +243,10 @@ _bad_ci = [(r, c["mission"], c["steps"]) for r in regions for a in book[r] for c
            if c.get("steps") and c.get("mission") in missions
            and not all(0 <= k < len(missions[c["mission"]].get("steps") or []) for k in c["steps"])]
 check(not _bad_ci, f"every chapter's step numbers are steps of its mission ({_bad_ci[:12]})")
+# (J11, 12-15: every MAIN mission leads by way-points, not by its place alone - Jordan; the old all-badges / League
+#  missions the book leaves out are the only ones without)
+_no_steps = sorted(i for i, m in missions.items() if str(m.get("type", "")).upper() == "MAIN" and not m.get("steps")
+                   and i not in {x for v in LEFT_OUT.values() for x in v})
+check(not _no_steps, f"every MAIN mission has way-point steps ({_no_steps[:15]})")
 
 print(f"##### {fails} failures")
