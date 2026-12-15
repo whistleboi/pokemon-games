@@ -40,7 +40,7 @@ check(DL.at([[0, [0.5, 0.5, 0.5]], [720, [1, 1, 1]]], 360) == (0.75, 0.75, 0.75)
 check(DL.at([[60, [0.4, 0.4, 0.4]], [1380, [0.6, 0.6, 0.6]]], 0) == (0.5, 0.5, 0.5), "  - across midnight as well")
 
 print("2) Where it shows")
-check(DL.light(g, "PALDEA", None, H(2)) is None, "a region with no light yet: as drawn")
+check(DL.light(g, "NO_SUCH_REGION", None, H(2)) is None, "a region with no light: as drawn")
 check(DL.light(g, "JOHTO", "CHERRYGROVE_CITY", H(2)) is not None, "a Johto town outdoors: lit by the hour")
 caves = [a for a, d in g.loader.area_data.get("STORY_PROGRESSION", {}).items() if str(d.get("battle_type")).lower() == "cave" and story.area_region(a) == "JOHTO"]
 check(caves and all(DL.light(g, "JOHTO", a, H(2)) is None for a in caves), f"Johto's caves: never ({len(caves)}: {caves[:3]}...)")
@@ -197,6 +197,28 @@ DL._minute = lambda t=None: float(H(14)) if t is None else real(t)
 settle(4)
 by_day = mean(g.screen)
 check(sum(at_night) < sum(by_day) * 0.8, f"Postwick walked: darker at 23:00 than at 14:00 ({tuple(round(c) for c in at_night)} vs {tuple(round(c) for c in by_day)})")
+DL._minute = real
+
+print("9) Paldea: Scarlet's sun through the day")
+pk = (data.get("PALDEA") or {}).get("keys") or []
+check(len(pk) >= 8 and "master.trlgt" in data["PALDEA"].get("from", ""), f"Scarlet's master light file: {len(pk)} keys")
+check(DL.light(g, "PALDEA", "LOS_PLATOS", H(12)) is None and DL.light(g, "PALDEA", "LOS_PLATOS", H(16)) is None, "8:00-17:00: as drawn")
+pe = DL.light(g, "PALDEA", "LOS_PLATOS", H(18, 30))
+check(pe and pe[0] > pe[1] > pe[2], f"18:30: the orange evening {pe}")
+pn = DL.light(g, "PALDEA", "LOS_PLATOS", H(23))
+check(pn and pn[2] > pn[1] > pn[0] and pn[0] < 0.4, f"23:00: the blue night {pn}")
+pm = DL.light(g, "PALDEA", None, H(6, 30))
+check(pm and pn[0] < pm[0] < 1.0, f"6:30: dawn between night and day {pm}")
+story.starting_region = "PALDEA"; story.story_flags["paldea_version"] = "SCARLET"
+story.current_area_key = "LOS_PLATOS"; story.story_flags["visited_LOS_PLATOS"] = True
+g.walk_town_pos = None; g.walk_town_room = None
+DL._minute = lambda t=None: float(H(23)) if t is None else real(t)
+g.change_state(CityState(g)); settle()
+at_night = mean(g.screen)
+DL._minute = lambda t=None: float(H(12)) if t is None else real(t)
+settle(4)
+by_day = mean(g.screen)
+check(sum(at_night) < sum(by_day) * 0.8, f"Los Platos walked: darker at 23:00 than at noon ({tuple(round(c) for c in at_night)} vs {tuple(round(c) for c in by_day)})")
 DL._minute = real
 
 print(f"##### {len(fails)} failures")
