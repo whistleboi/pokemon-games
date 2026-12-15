@@ -3463,10 +3463,10 @@ _zx = _zx[len(_zx) // 2]   # (the Zero Lab's door in the Depths: the legends sta
 for _i, (_nm, _pid, _fl, _cond) in enumerate((
         ("Walking Wake", 1009, "paradox_walking_wake_caught", ["beat_paldea_champion", _SC]),
         ("Iron Leaves", 1010, "paradox_iron_leaves_caught", ["beat_paldea_champion", _VI]),
-        ("Gouging Fire", 1020, "paradox_gouging_fire_caught", ["bb_league_champion", _SC]),
-        ("Raging Bolt", 1021, "paradox_raging_bolt_caught", ["bb_league_champion", _SC]),
-        ("Iron Boulder", 1022, "paradox_iron_boulder_caught", ["bb_league_champion", _VI]),
-        ("Iron Crown", 1023, "paradox_iron_crown_caught", ["bb_league_champion", _VI]))):
+        ("Gouging Fire", 1020, "paradox_gouging_fire_caught", ["pd_bb_perrin", _SC]),   # (G4 12-14: after Perrin's photos -
+        ("Raging Bolt", 1021, "paradox_raging_bolt_caught", ["pd_bb_perrin", _SC]),     #  her Terarium tip, 200 in the
+        ("Iron Boulder", 1022, "paradox_iron_boulder_caught", ["pd_bb_perrin", _VI]),   #  Blueberry Pokedex; Bulbapedia's
+        ("Iron Crown", 1023, "paradox_iron_crown_caught", ["pd_bb_perrin", _VI]))):     #  Perrin page)
     _dx, _dy = ((-8, 6), (8, 6), (-14, 10), (14, 10), (-14, 10), (14, 10))[_i]
     _add(ZD, _zx[0] + _dx, _zx[1] + _dy, _zero_legend(_nm, _pid, _fl, 75, _cond,
                                                       "(A Paradox Pokemon prowls near the Zero Lab... %s attacks!)" % _nm))
@@ -4433,6 +4433,31 @@ def _bb_door(m, near, most=8):
 BB_DOOR = _bb_door(TP, next((p["x"], p["y"]) for p in GEO["TERARIUM_PLAZA"]["points"] if p["name"] == "pos_talk_kaifuku"))
 _door(TP, *BB_DOOR, "house", "entrance", iter(LETTERS))
 TP["labels"] = {"house": "BLUEBERRY ACADEMY"}
+# Perrin in the Terarium (G4 12-14, Bulbapedia's Perrin page): taking the Academy's photos after the Blueberry League;
+# with 200 in the Blueberry Pokedex she shows her photos of two Paradox Pokemon in Area Zero (Scarlet: Gouging Fire and
+# Raging Bolt; Violet: Iron Boulder and Iron Crown), whose spots by the Zero Lab open then; both caught, a Sport Ball.
+_PR = _spot(TP, 74, 94)
+_PRC = "world:paldea_dex:blueberry:200"
+_PR_OPTS = [_say("Perrin", "Perrin: Partner! I'm the Academy's photographer now - promo shots of the Terarium.",
+                 "Perrin: I've got a hot tip for you... but first, show me 200 Pokemon in your Blueberry Pokedex. I'll be watching!",
+                 _look=PERRIN, condition=["bb_league_champion", "not:" + _PRC, "not:pd_bb_perrin"])]
+for _who, (_a, _fa), (_b, _fb) in ((_SC, ("Gouging Fire", "paradox_gouging_fire_caught"), ("Raging Bolt", "paradox_raging_bolt_caught")),
+                                   (_VI, ("Iron Boulder", "paradox_iron_boulder_caught"), ("Iron Crown", "paradox_iron_crown_caught"))):
+    _PR_OPTS += [
+        {"text": "Perrin", "action": "EVENT", "_look": PERRIN, "condition": ["bb_league_champion", _PRC, "not:pd_bb_perrin", _who],
+         "event": {"flag": "pd_bb_perrin", "lines": [
+             "Perrin: 200! I knew it. Okay, the hot tip - look at these photos.",
+             "(Two blurry shots, deep in Area Zero: a Pokemon no one's ever seen... %s and %s, Perrin calls them.)" % (_a, _b),
+             "Perrin: They were by the Zero Lab. Find them for me, partner, and let me take their pictures!"]}},
+        _say("Perrin", "Perrin: %s and %s, down by the Zero Lab in Area Zero. Catch them and come show me!" % (_a, _b),
+             _look=PERRIN, condition=["pd_bb_perrin", _who, {"any": ["not:" + _fa, "not:" + _fb]}, "not:pd_bb_perrin_done"]),
+        {"text": "Perrin", "action": "EVENT", "_look": PERRIN, "condition": ["pd_bb_perrin", _who, _fa, _fb, "not:pd_bb_perrin_done"],
+         "event": {"flag": "pd_bb_perrin_done", "gift_item": {"SPORT_BALL": 1}, "lines": [
+             "Perrin: You caught them both?! Hold still... *click* *click*... Perfect!",
+             "Perrin: These are going on the cover. Here - it's not much, but it's a rare one."]}}]
+_PR_OPTS.append(_say("Perrin", "Perrin: Every time I look at those photos, I think of you, partner.", _look=PERRIN,
+                     condition=["pd_bb_perrin_done"]))
+_add(TP, *_PR, _PR_OPTS)
 BB_HALL_END = (47, 205)   # (the Entrance Hall's south end: the escalators' foot, down to the Terarium)
 BB_HALL_LOBBY = (47, 30)   # (the lobby inside the front doors: the academy map's board)
 BB_ROOMS = [("entrance", "BB_ENTRANCE", "Entrance Hall"), ("class_1", "BB_CLASS_1", "Classroom 1-4"),   # (Bulbapedia's
@@ -5782,8 +5807,8 @@ _add(ZP, *_spot(ZP, _x + 6, _y + 4), {"text": "Armor Collector", "action": "EVEN
 _add(OFFICE, 7, 5, [{"text": "Director Clavell", "action": "EVENT", "_look": "sheet:" + sh,
                      "condition": ["beat_paldea_champion", "not:pd_other_starters"] + INSPECTED + [c],
                      "event": {"world": "paldea_others", "starters": True, "gives": [906, 909, 912]}} for sh, c in CLAVELL])
-for _ids, _who, _post in (((990, 991, 992, 993, 994, 995, 1006, 1008, 1010), _SC, "pd_zero_koraidon"), ((1022, 1023), _SC, "bb_league_champion"),
-                          ((984, 985, 986, 987, 988, 989, 1005, 1007, 1009), _VI, "pd_zero_koraidon"), ((1020, 1021), _VI, "bb_league_champion")):
+for _ids, _who, _post in (((990, 991, 992, 993, 994, 995, 1006, 1008, 1010), _SC, "pd_zero_koraidon"), ((1022, 1023), _SC, "pd_bb_perrin"),
+                          ((984, 985, 986, 987, 988, 989, 1005, 1007, 1009), _VI, "pd_zero_koraidon"), ((1020, 1021), _VI, "pd_bb_perrin")):
     for _i, _pid in enumerate(_ids):
         _m = (ZU, ZL, ZD)[_i % 3] if len(_ids) > 2 else ZD
         _at = _crystal_spots(_m, 5, "")[_i // 3 if len(_ids) > 2 else 3 + _i]
