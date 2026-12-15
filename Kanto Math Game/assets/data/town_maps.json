@@ -2818916,15 +2818916,18 @@
      {
       "text": "Mr. Jacq",
       "action": "EVENT",
-      "event": {
-       "lines": [
-        "Jacq: Biology, Math and Battle Studies - sign up at the front desk whenever you like."
-       ]
-      },
       "_look": "sheet:g5_jacq.png",
       "condition": [
        "pd_homeroom"
-      ]
+      ],
+      "event": {
+       "world": "paldea_dex",
+       "rewards": "paldea",
+       "lines": [
+        "Jacq: Biology, Math and Battle Studies - sign up at the front desk whenever you like.",
+        "Jacq: Now, let's have a look at your Pokedex!"
+       ]
+      }
      }
     ],
     "edge_to": {},
@@ -3029835,15 +3029838,18 @@
     {
      "text": "Jacq",
      "action": "EVENT",
-     "event": {
-      "lines": [
-       "Jacq: Take good care of that Egg! I'd wager it's one of Sinnoh's first partners."
-      ]
-     },
      "_look": "sheet:g5_jacq.png",
      "condition": [
       "pd_kt_egg"
-     ]
+     ],
+     "event": {
+      "world": "paldea_dex",
+      "rewards": "kitakami",
+      "lines": [
+       "Jacq: Take good care of that Egg! I'd wager it's one of Sinnoh's first partners.",
+       "Jacq: And how's your Kitakami Pokedex coming along?"
+      ]
+     }
     }
    ],
    {
@@ -3064141,6 +3064147,21 @@
         "pd_bb_card",
         "not:pd_bb_terarium"
        ]
+      },
+      {
+       "text": "Director Cyrano",
+       "action": "EVENT",
+       "_look": "sheet:g5_cyrano.png",
+       "condition": [
+        "pd_bb_terarium"
+       ],
+       "event": {
+        "world": "paldea_dex",
+        "rewards": "blueberry",
+        "lines": [
+         "Cyrano: Settling in all right? Let's see that Blueberry Pokedex of yours, yeah?"
+        ]
+       }
       }
      ],
      {
