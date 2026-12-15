@@ -115946,6 +115946,18 @@
      5,
      1
     ],
+    "stage3d": {
+     "stage": "z6",
+     "fit": [
+      1.0,
+      15.0,
+      1.0,
+      4.0
+     ],
+     "hide": [
+      "ow:em:truck"
+     ]
+    },
     "cast": [
      {
       "you_by": [
@@ -116102,7 +116114,16 @@
     "oras": [
      6,
      12
-    ]
+    ],
+    "stage3d": {
+     "stage": "z6",
+     "fit": [
+      1.3279,
+      7.0,
+      2.25,
+      -7.625
+     ]
+    }
    },
    {
     "trigger": {
@@ -117317,7 +117338,16 @@
     "oras": [
      23,
      1
-    ]
+    ],
+    "stage3d": {
+     "stage": "z23",
+     "fit": [
+      1.6667,
+      -0.333,
+      1.6667,
+      5.0
+     ]
+    }
    },
    {
     "trigger": "enter",
@@ -118180,6 +118210,15 @@
      24,
      6
     ],
+    "stage3d": {
+     "stage": "z24",
+     "fit": [
+      1.4286,
+      -1.643,
+      1.4286,
+      4.357
+     ]
+    },
     "event": {
      "lines": [
       "Norman: Wally, you caught a Pokémon on your own. Well done!",
@@ -124188,7 +124227,17 @@
     "oras": [
      75,
      3
-    ]
+    ],
+    "stage3d": {
+     "stage": "z75",
+     "fit": [
+      1.7994,
+      6.344,
+      1.3816,
+      5.625
+     ],
+     "indoor": true
+    }
    },
    {
     "trigger": {
@@ -162077,6 +162126,16 @@
        111,
        2
       ],
+      "stage3d": {
+       "stage": "z111",
+       "fit": [
+        1.0,
+        1.0,
+        2.25,
+        -70.125
+       ],
+       "indoor": true
+      },
       "cast": [
        {
         "sheet": "@leader",
@@ -162144,6 +162203,16 @@
        111,
        2
       ],
+      "stage3d": {
+       "stage": "z111",
+       "fit": [
+        1.0,
+        1.0,
+        2.25,
+        -70.125
+       ],
+       "indoor": true
+      },
       "cast": [
        {
         "sheet": "@legend_primal",
@@ -166579,7 +166648,17 @@
        "{leader}: The rocket fuel is {team}'s now. Come - both of you, together, if you dare!"
       ],
       "then": "talk",
-      "after": "stay"
+      "after": "stay",
+      "stage3d": {
+       "stage": "z338",
+       "fit": [
+        1.6667,
+        7.667,
+        2.5714,
+        2.071
+       ],
+       "indoor": true
+      }
      },
      {
       "trigger": "enter",
@@ -169364,7 +169443,17 @@
        "{leader}: {team} needs Captain Stern's submarine. If you want to stop us, you'll have to beat me!"
       ],
       "then": "talk",
-      "after": "stay"
+      "after": "stay",
+      "stage3d": {
+       "stage": "z274",
+       "fit": [
+        1.0526,
+        4.974,
+        2.6667,
+        1.833
+       ],
+       "indoor": true
+      }
      }
     ]
    }
@@ -172237,6 +172326,15 @@
        214,
        2
       ],
+      "stage3d": {
+       "stage": "z214",
+       "fit": [
+        1.0,
+        9.0,
+        1.0,
+        8.0
+       ]
+      },
       "cast": [
        {
         "sheet": "em_134.png",
@@ -172442,6 +172540,15 @@
       "lines": [
        "Grunt: Hah! The boss wants the Pokémon of this island, and nobody's stopping me!"
       ],
+      "stage3d": {
+       "stage": "z214",
+       "fit": [
+        1.0,
+        10.0,
+        1.0,
+        8.0
+       ]
+      },
       "then": "talk",
       "after": "leave",
       "exit": [
@@ -172467,6 +172574,15 @@
        214,
        3
       ],
+      "stage3d": {
+       "stage": "z214",
+       "fit": [
+        1.0,
+        10.0,
+        1.0,
+        8.0
+       ]
+      },
       "cast": [
        {
         "sheet": "em_134.png",
