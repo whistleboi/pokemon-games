@@ -499,6 +499,22 @@ def wild(key):
             for r in rows:
                 seen.setdefault(sig(r), (r, []))[1].append(side)
         res = []
+        if str((PLACES.get(key) or {}).get("region", "")).upper() == "PALDEA":   # (12-15: a side's own one or two nudge every other
+            near = {}                                                            # rate a little: the same Pokemon, one row)
+            for r, ss in seen.values():
+                near.setdefault(sig({k: v for k, v in r.items() if k not in ("rate", "times")}), []).append((r, ss))
+            seen = {}
+            for n, rs in enumerate(near.values()):
+                got = [dict(r.get("times") or {}, _=r.get("rate") or 0) for r, _ss in rs]   # ("_": its one rate)
+                if len(rs) == len(sides) and all(g.keys() == got[0].keys() for g in got) \
+                        and all(min(g[t] for g in got) >= 0.7 * max(g[t] for g in got) for t in got[0]):
+                    mean = {t: sum(g[t] for g in got) / len(got) for t in got[0]}
+                    one = dict(rs[0][0], rate=mean.pop("_"))
+                    if mean:
+                        one["times"] = mean
+                    seen[n] = (one, [x for _r, ss in rs for x in ss])
+                else:
+                    seen.update({(n, i): x for i, x in enumerate(rs)})
         for r, ss in seen.values():
             if len(set(ss)) < len(sides):
                 r = dict(r, how=f"{r.get('how', '')} ({' / '.join(SIDE_WORDS.get(x, x.title()) for x in dict.fromkeys(ss))} side)".strip())
@@ -1007,6 +1023,34 @@ def gym_levels(key, size):
     return [max(2, ace - (size - 1 - i) * 2) for i in range(size)]
 
 
+def tera_of(m):
+    """Paldea's wild Tera Pokemon standing on this map (src/world/paldea_tera.py): the set ones, and the Terarium's Stellar
+    crystals with the first Pokemon and the others that take turns. Where: which part of the map's walkable ground."""
+    art = m.get("art") or []
+    spots = sorted((y, x) for y, r in enumerate(art) for x, c in enumerate(r) if c == "N")
+    people = m.get("people") or []
+    if len(spots) != len(people):
+        return []
+    out, box = {}, None
+    for (y, x), p in zip(spots, people):
+        for o in p if isinstance(p, list) else [p]:
+            ev = o.get("event") if isinstance(o, dict) else None
+            t = ev.get("tera") if isinstance(ev, dict) and ev.get("world") == "paldea_tera" else None
+            if not t:
+                continue
+            if box is None:
+                ground = [(b, a) for b, r in enumerate(art) for a, c in enumerate(r) if c != "#"]
+                box = (min(b for b, _ in ground), max(b for b, _ in ground), min(a for _, a in ground), max(a for _, a in ground))
+            v, h = (y - box[0]) / max(1, box[1] - box[0]), (x - box[2]) / max(1, box[3] - box[2])
+            ns, ew = "north" if v < 1 / 3 else "south" if v > 2 / 3 else "", "west" if h < 1 / 3 else "east" if h > 2 / 3 else ""
+            where = "-".join(w for w in (ns, ew) if w).capitalize() or "Middle"
+            mon = {"id": t["id"], "name": mon_name(t["id"]), "icon": f"{base_id(t['id'])}.png", "lv": t["level"]}
+            row = out.setdefault(t["key"], {"tera": str(t["tera"]).title(), "where": where, "mons": []})
+            if mon not in row["mons"]:
+                row["mons"].append(mon)
+    return list(out.values())
+
+
 def place(key):
     CUR["region"] = region_of(key)
     p = PLACES.get(key) or {}
@@ -1015,6 +1059,7 @@ def place(key):
     facts = {"key": key, "name": fix(p.get("route_name") or key.replace("_", " ").title()), "type": p.get("area_type"),
              "level": area_level(key), "exits": m.get("exits"), "items": [], "battles": [], "rooms": {}}
     facts["wild"] = wild(key)
+    facts["wild"]["tera"] = tera_of(m)
     facts["trainers"] = trainers_of(key)
     facts["people"] = scan_map(m, by, "outside", facts)
     facts["signs"] = deep_fix(m.get("signs") or [])

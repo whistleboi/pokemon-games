@@ -275,6 +275,13 @@ def build_region(region, title):
                 {"p": k, "how": r["how"] + (f" ({r['zone']})" if r.get("zone") else ""), "lv": B.lv(r), "rate": (" / ".join(f"{t[0]} {B.rate(v)}" for t, v in r["times"].items()) if r.get("times") else B.rate(r["rate"])),
                  "form": r["name"] if r["name"] != F.mon_name(b) else "", "after": (r.get("after") or "").title(),
                  "ours": bool(r.get("ours") or r.get("after"))})
+        for r in w.get("tera") or []:   # (Paldea's wild Tera Pokemon: facts.tera_of)
+            for m in r["mons"]:
+                e = {"p": k, "how": f"Wild Tera Pokémon ({r['tera']} Tera Type)", "lv": str(m["lv"]), "rate": "Every day" if len(r["mons"]) == 1 else "Some days",
+                     "form": m["name"] if m["name"] != F.mon_name(F.base_id(m["id"])) else "", "after": "", "ours": False}
+                got = mons.setdefault(F.base_id(m["id"]), {"wild": [], "used": []})["wild"]
+                if e not in got:
+                    got.append(e)
         for t in B.all_trainers(f):
             for m in [m for tm in ((t.get("by_starter") or {}).values() or [t["team"]]) for m in tm] or t["team"]:
                 b = F.base_id(m["id"])
