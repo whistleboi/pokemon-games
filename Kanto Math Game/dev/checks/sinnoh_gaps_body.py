@@ -765,7 +765,7 @@ check(_npe["world"] == "news_press" and _want == 25 and _still and _paid and "to
 
 _rm = _TMJ["SINNOH_ROUTE_222"]["rooms"]["house_0201"]
 story.story_flags.pop("remoraid_record", None)
-_r1, _r2 = mk(224), mk(224)
+_r1, _r2 = mk(223), mk(223)
 _r1.ivs = {k: 31 for k in ("HP", "ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED")}
 _r2.ivs = {k: 5 for k in ("HP", "ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED")}
 story.player_team = [mk(387), _r2]

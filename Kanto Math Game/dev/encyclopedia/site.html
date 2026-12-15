@@ -168,8 +168,8 @@ function placeView(s) {
   const first = maps[0] ? `<a href="#" data-scroll="maps" class="mapthumb"><img data-region="${r.key}" data-map="${maps[0].src}" alt="Map of ${esc(p.name)}${maps[0].label ? ", " + esc(maps[0].label) : ""}" loading="lazy"></a>` : "";
   const box = `<aside class="infobox"><div class="ib-name">${esc(p.name)}</div>${first}
     <div class="ib-h">Connecting locations</div>${compass}${other}
-    <div class="ib-h">In the walkthrough</div><div class="ib-row">${part}</div>
-    <div class="ib-h">Wild level</div><div class="ib-row">Lv ${Math.max(2, p.level - 2)}–${p.level + 1}</div></aside>`;
+    <div class="ib-h">In the walkthrough</div><div class="ib-row">${part}</div>${p.wild ? `
+    <div class="ib-h">Wild levels</div><div class="ib-row">Lv ${p.wild[0] === p.wild[1] ? p.wild[0] : p.wild[0] + "–" + p.wild[1]}</div>` : ""}</aside>`;
   const all = maps.length ? `<h2 id="maps">${maps.length > 1 ? "Maps" : "Map"}</h2>` + maps.map(m => `${m.label ? `<h4>${esc(m.label)}</h4>` : ""}<div class="mapfull"><img data-region="${r.key}" data-map="${m.src}" alt="Map of ${esc(p.name)}${m.label ? ", " + esc(m.label) : ""}" width="${m.w}" height="${m.h}" loading="lazy"></div>`).join("") : "";
   return `<div class="crumb"><a href="#home">${esc(r.title)}</a> · ${esc((allBoxes().find(b => b.keys.includes(k)) || {}).title || r.title)} · Place</div>
     <div class="placegrid">${box}<div class="placemain">${p.html}${(p.buildings || []).length ? `<h2 id="buildings">Buildings</h2><div class="chips">${p.buildings.map(([id, n]) => `<a href="#building-${id}">${esc(n)}</a>`).join("")}</div>` : ""}${all}</div></div>${navbox(allBoxes().find(b => b.keys.includes(k)), k, true)}`;

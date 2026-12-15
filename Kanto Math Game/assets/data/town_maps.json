@@ -7187,21 +7187,39 @@
      ]
     }
    },
-   {
-    "text": "Misty",
-    "action": "EVENT",
-    "_look": "fr_81.png",
-    "condition": [
-     "heard_machine_part",
-     "not:misty_date_done",
-     "has_badge:CASCADE"
-    ],
-    "event": {
-     "lines": [
-      "Misty: ..."
-     ]
+   [
+    {
+     "text": "Misty",
+     "action": "EVENT",
+     "_look": "fr_81.png",
+     "condition": [
+      "heard_machine_part",
+      "not:misty_date_done",
+      "has_badge:CASCADE"
+     ],
+     "event": {
+      "lines": [
+       "Misty: ..."
+      ]
+     }
+    },
+    {
+     "text": "Misty",
+     "action": "EVENT",
+     "_look": "fr_81.png",
+     "condition": [
+      "misty_date_done",
+      "world:leader_phone:can:MISTY"
+     ],
+     "event": {
+      "world": "leader_phone",
+      "who": "MISTY",
+      "lines": [
+       "Misty: I love the sunset here... It always cheers me up."
+      ]
+     }
     }
-   },
+   ],
    {
     "text": "Girlfriend",
     "action": "EVENT",
@@ -32470,27 +32488,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -215308,7 +215323,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Put Honey on a tree, then check back. If it's rustling, a rare Pokemon may be there!"
+        "Put Honey on a tree and Pokemon come running! A rare one may turn up, too."
        ]
       }
      }
@@ -221253,7 +221268,7 @@
       "event": {
        "lines": [
         "I'm the Underground Man! I dug the very first tunnels under Sinnoh.",
-        "They're not ready for visitors yet. Come back someday!"
+        "They go everywhere now! With an Explorer Kit you can climb down from any town and dig."
        ]
       }
      },
@@ -221271,7 +221286,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The tunnels under Sinnoh go everywhere! Someday I'll dig with my friends."
+        "The tunnels under Sinnoh go everywhere! I dig down there every day."
        ]
       }
      }
@@ -268134,7 +268149,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Grab Flags from friends to improve your Secret Base!"
+        "I'd love a Secret Base of my own down there, with all my treasure in it!"
        ]
       }
      },
@@ -303829,7 +303844,7 @@
      }
     },
     "people": [
-     "TM087",
+     "TM286",
      {
       "text": "Guard",
       "action": "EVENT",
@@ -366284,7 +366299,7 @@
       ]
      },
      {
-      "text": "TM WATER PULSE",
+      "text": "TM ICE BEAM",
       "action": "EVENT",
       "color": "GOLD",
       "flag_condition": "not gap_phenac_city_tm135",
@@ -437555,7 +437570,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Here you win the Winner's Trophy in one battle. Other regions make you beat an Elite Four first."
+        "Here you win three battles, then face Drake for the Winner's Trophy. Other regions make you beat an Elite Four first."
        ]
       }
      }
@@ -1746969,7 +1746984,7 @@
        },
        "flag": "w1_ope_guide",
        "done": [
-        "The path around this Gym is shaped like two dragons. It changes as you go: climb the first dragon, and cross over to the head of the second, where Iris waits!",
+        "The path around this Gym is shaped like two dragons. It changes as you go: climb the first dragon, and cross over to the head of the second, where the Leader waits!",
         "Dragon types are weak to Ice-type moves, and to Dragon-type moves too!"
        ]
       },
@@ -1760965,7 +1760980,7 @@
           },
           "flag": "w1_ope_guide",
           "done": [
-           "The path around this Gym is shaped like two dragons. It changes as you go: climb the first dragon, and cross over to the head of the second, where Iris waits!",
+           "The path around this Gym is shaped like two dragons. It changes as you go: climb the first dragon, and cross over to the head of the second, where the Leader waits!",
            "Dragon types are weak to Ice-type moves, and to Dragon-type moves too!"
           ]
          },
@@ -2440066,7 +2440081,8 @@
       "cast": [],
       "call": [
        "Corbeau: Team MZ. Quasartico's busy rebuilding - so the Rust Syndicate's surveying this Hyperspace of yours.",
-       "Corbeau: Every rift core you reach, we measure. Bring me 7,000 Survey Points. Ansha's donuts get you in.",
+       "Corbeau: Every rift core you reach, we measure. Bring me 7,000 Survey Points.",
+       "Corbeau: Hoopa's left a portal on South Boulevard West, by Cafe Soleil. One of Ansha's donuts opens a rift inside.",
        "Vinnie: Ultra Balls, for the survey. Hyperspace Pokemon are strong - Lv. 86 and up."
       ],
       "event": {
@@ -2441107,21 +2441123,39 @@
      ]
     }
    },
-   {
-    "text": "Hyperspace portal",
-    "action": "EVENT",
-    "_look": "sheet:hs_ring_gold.png",
-    "condition": [
-     "has_voltage_badge"
-    ],
-    "event": {
-     "lines": [
-      "(A ring of light hangs in the air. Through it: Lumiose, twisted and glowing...)",
-      "(You step through!)"
+   [
+    {
+     "text": "Hyperspace portal",
+     "action": "EVENT",
+     "_look": "sheet:hs_ring_gold.png",
+     "condition": [
+      "has_voltage_badge"
      ],
-     "travel": "HYPERSPACE_LUMIOSE"
+     "event": {
+      "lines": [
+       "(A ring of light hangs in the air. Through it: Lumiose, twisted and glowing...)",
+       "(You step through!)"
+      ],
+      "travel": "HYPERSPACE_LUMIOSE"
+     }
+    },
+    {
+     "text": "Hyperspace portal",
+     "action": "EVENT",
+     "_look": "sheet:hs_ring_gold.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "zmd_hm0"
+     ],
+     "event": {
+      "lines": [
+       "(A ring of light hangs in the air. Through it: Lumiose, twisted and glowing...)",
+       "(You step through!)"
+      ],
+      "travel": "HYPERSPACE_LUMIOSE"
+     }
     }
-   },
+   ],
    {
     "text": "Lumi Cab",
     "action": "EVENT",
@@ -2463653,7 +2463687,7 @@
         "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
        ],
        "again": [
-        "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+        "Mr. Bonding: Hello again!"
        ]
       },
       "_look": "sheet:kx_mr_bonding.png"
@@ -2464195,7 +2464229,7 @@
            "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
           ],
           "again": [
-           "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+           "Mr. Bonding: Hello again!"
           ]
          },
          "_look": "sheet:kx_mr_bonding.png"
@@ -2464757,7 +2464791,7 @@
            "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
           ],
           "again": [
-           "Mr. Bonding: Hello again, friend! Here - another O-Power, for the bonds you've made."
+           "Mr. Bonding: Hello again!"
           ]
          },
          "_look": "sheet:kx_mr_bonding.png"
@@ -2701794,10 +2701828,10 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....cc......\"...................cc............ccN..............................................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".....................\"\"\"\"\"\"\"\"\"\"\"\"\".........ccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................................................................................................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".....................\"\"\"\"\"\"\"\"\"\"\"\"\".........ccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccc...........N.N............................................................................................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".............\"........\"\"\"\"\"\"\"\"\"\"\"\"...........cccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\".........cccccccccccccccccccccc..................................m.........................................................................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"............\"\"\"\"\"......\"\"\"\"\"\"\"\"\"\"\"\"...........cccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\".........\"\"cccccccccccccccc...............................................................................................................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"............\"\"\"\"\"\".....\"\"\"\"\"\"\"\"\"\"\"\"...........cccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\".....\"\"\"\"\"\"\"\"\"..cccccc................................NN................................................................................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...........\"\"\"\"\"\"\"\".....\"\"\"\"\"\"\"\"\"\"\"\"...........cccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".................................................N.........................................................................\"\"\"\"\"\"\"\"\"\"\"\"\".........\"\"\"\"\"\"\"\"\"\"\"\".....\"\"\"\"\"\"\"\"\"\"\"\"...........cccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\".........cccccccccccccccccccccc...................ccc............m.........................................................................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"............\"\"\"\"\"......\"\"\"\"\"\"\"\"\"\"\"\"...........cccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\".........\"\"cccccccccccccccc......................ccc......................................................................................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"............\"\"\"\"\"\".....\"\"\"\"\"\"\"\"\"\"\"\"...........cccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\".....\"\"\"\"\"\"\"\"\"..cccccc.........................ccc....NN................................................................................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...........\"\"\"\"\"\"\"\".....\"\"\"\"\"\"\"\"\"\"\"\"...........cccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"..................................N..............N.........................................................................\"\"\"\"\"\"\"\"\"\"\"\"\".........\"\"\"\"\"\"\"\"\"\"\"\".....\"\"\"\"\"\"\"\"\"\"\"\"...........cccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".................................................................................................................................\"\"\"\"\"..........\"\"\"\"\"\"\"\"\"\"\"\"\".....\"\"\"\"\"\"\"\"\"\"\"\"...........cccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".............................................................................ccccccccc......................................\"\"\"\"\"\"\"............\"\"\"\"\"\"\"\"\"\"\"\"\".....\"\"\"\"\"\"\"\"\"\"\"\"...........cccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...................................................cc..............cccccccccccccccccccccccccccc.cc.........................\"\"\"\"\"\"\"\"\"\".........\"\"\"\"\"\"\"\"\"\"\"\"\"\".....\"\"\"\"\"\"\"\"\"\"\"\"...........cccccccccccccccc",
@@ -2701923,10 +2701957,10 @@
    "ccccccccccccc\"\"\"\"\"\"\"\"\"...........................\"\"\"\"\"\"\"\".................\"\"\"\"\"\"\"\"\"\"\"\"\".............\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"..\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"............................................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"........cccccccccccccccccooooooooooooooooooooooooooooooooooooooooo...\"\"\"\"\"\"\"\"\"\"\"\"cccccccccccccccccccccc",
    "cccccccccccccc\"\"\"\"\"\"\"\"............................\"\"\"\"\"\"\"..................\"\"\"\"\"\"\"\"\"\"\"\".............\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"..........................................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...........ccccccccccccccccccooooooooooooooooooooooooooooooooooooooo..\"\"\"ccc\"\"\"\"cccccccccccccccccccccccc",
    "ccccccccccccccc\"\"\"\"\"\"\"...........................\"\"\"\"\"\"\"\"...................\"\"\"\"\"\"\"\"\"\"..............\"\"\"\"\"\"\"\"\"\"\"\"\"\"....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"..........................................\"\"\"\"\"\"\"\"\"\"\"\"\"\"............cccccccccccccccccccccoooooooooooooooooooooooooooooooooooo...ccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccc\"\"\"\"\"\"........................\"\"\"\"\"\"\"\"\"\"\".....................\"\"\"\"\"\"\"\".............\"\"\"\"\"\"\"\"\"\"\"\"\"\".....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...........................................\"\"\"\"\"\"\"\"\"\"................cccccccccccccccccccccccooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccc\"\"\"\"\"\".......................\"\"\"\"\"\"\"\"\"\"\"...........................................\"\"\"\"\"\"\"\"\"\"\"\"\"\"......\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".....................................................................ccccccccccccccccccccccccccccooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccc\"\"\"\"\"......................\"\"\"\"\"\"\"\"\"\"\"\"..........................................\"\"\"\"\"\"\"\"\"\"\"\"\"\".......\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".......................................................................cccccccccccccccccccccccccccccccccccoooooooocccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccc\"......................\"\"\"\"\"\"\"\"\"\"\"...........................................\"\"\"\"\"\"\"\"\"\"\"\"\"\".......\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"......................................................\"...................c..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc\"\"\"\"\"\"........................\"\"\"\"\"\"\"\"\"\"\".....................\"\"\"\"\"\"\"\".............\"\"\"\"\"\"\"\"\"\"\"\"\"\".....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".....ccc...................................\"\"\"\"\"\"\"\"\"\"................cccccccccccccccccccccccooooooooooooooooooooooooooooooooocccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc\"\"\"\"\"\".......................\"\"\"\"\"\"\"\"\"\"\"...........................................\"\"\"\"\"\"\"\"\"\"\"\"\"\"......\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"....ccc..............................................................ccccccccccccccccccccccccccccooooooooooooooooooooooooccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc\"\"\"\"\"......................\"\"\"\"\"\"\"\"\"\"\"\"..........................................\"\"\"\"\"\"\"\"\"\"\"\"\"\".......\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"....ccc................................................................cccccccccccccccccccccccccccccccccccoooooooocccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc\"......................\"\"\"\"\"\"\"\"\"\"\"...........................................\"\"\"\"\"\"\"\"\"\"\"\"\"\".......\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".....N................................................\"...................c..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc....................\"\"\"\"\"\"\"\"\"\"\"..........................................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".......\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...................................................\"\"\"\"\"\".........\"\"\"\"\"\"........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc..................\"\"\"\"\"\"\"\"\"...........................................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"........\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"..................................................\"\"\"\"\"\"\"\".......\"\"\"\"\"\"\"\"........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccc..................\"\"...............................................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".........\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".................\"\"..................N.............\"\"\"\"\"\"\"\"\".....\"\"\"\"\"\"\"\"\".........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2702117,6 +2702151,17 @@
      "world": "galar_curry",
      "who": "king"
     }
+   },
+   {
+    "text": "Pokemon Camp",
+    "action": "EVENT",
+    "_look": "sheet:b2_c64.png",
+    "event": {
+     "spot": "axewell",
+     "world": "galar_camps"
+    },
+    "draw": "none",
+    "no_tag": true
    },
    {
     "text": "Hop",
@@ -2702520,6 +2702565,17 @@
      ]
     },
     "_look": "sheet:gl_breeder_f.png",
+    "no_tag": true
+   },
+   {
+    "text": "Pokemon Camp",
+    "action": "EVENT",
+    "_look": "sheet:b2_c64.png",
+    "event": {
+     "spot": "rolling",
+     "world": "galar_camps"
+    },
+    "draw": "none",
     "no_tag": true
    },
    {
@@ -2703204,6 +2703260,34 @@
     },
     "lines": [
      "(League staff: The north of the Wild Area is open to Challengers with three badges.)"
+    ]
+   }
+  ],
+  "camps": [
+   {
+    "spot": "rolling",
+    "at": [
+     151.0,
+     218.0
+    ],
+    "yaw": 0,
+    "model": "tent02",
+    "by": [
+     151,
+     220
+    ]
+   },
+   {
+    "spot": "axewell",
+    "at": [
+     139.0,
+     89.0
+    ],
+    "yaw": 0,
+    "model": "tent02",
+    "by": [
+     139,
+     91
     ]
    }
   ]
@@ -2710082,8 +2710166,8 @@
    ".....ccc.....cccccccccccccccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccccc",
    ".....ccc.....cccccccccccccccc.ccccccccccccccc............ccccccccccccccccccccccccccccccccccccccccc",
    "c....ccc......ccccccccccccc......ccccccccccc......N.......cccccccccccccccccccccccccccccccccccccccc",
-   "c...Ncccc.........cccccccc.........ccccccc.................ccccccccccccccccccccccccccccccccccccccc",
-   "cccc..ccc......\"\"\"...ccccc...........ccc.................\"..cccccccccccccccccccccccccccccccccccccc",
+   "c...Ncccc.........cccccccc...ccc...ccccccc.................ccccccccccccccccccccccccccccccccccccccc",
+   "cccc..ccc......\"\"\"...ccccc...ccc.....ccc.................\"..cccccccccccccccccccccccccccccccccccccc",
    "ccccccccc\"\"\"\"\"\"\"\"\"...........N..........................\"\"\"..ccccccccccccccccccccccccccccccccccccc",
    "ccccccccc\"\"\"\"\"\"\"\"\".X...............X...\"\".\"............X\"\"\"\"..cccccccccccccccccccccccccccccccccccc",
    "cccccccccc.N\"\"\"\"\"\"\"....................\"\"\"\"\"....cccccc..\"\"\"\"\"..ccccccccccccccccccccccccccccccccccc",
@@ -2710181,39 +2710265,15 @@
      "flag": "gl_r3_tm54"
     }
    },
-   [
-    {
-     "text": "Camper",
-     "action": "EVENT",
-     "_look": "sheet:b2_c16.png",
-     "condition": [
-      "not:gl_r3_berry"
-     ],
-     "event": {
-      "lines": [
-       "Girl: I'm camping out with my Pokemon! Curry tastes better outdoors.",
-       "Girl: Here, I picked too many of these."
-      ],
-      "gift_item": {
-       "CHERI_BERRY": 1
-      },
-      "flag": "gl_r3_berry"
-     }
-    },
-    {
-     "text": "Camper",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Girl: Set up camp with your Pokemon sometime - they love it!"
-      ]
-     },
-     "_look": "sheet:b2_c16.png",
-     "condition": [
-      "gl_r3_berry"
-     ]
+   {
+    "text": "Becca",
+    "action": "EVENT",
+    "_look": "sheet:b2_c16.png",
+    "event": {
+     "who": "becca",
+     "world": "galar_camps"
     }
-   ],
+   },
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2711007,7 +2711067,22 @@
    "45,17": "REVIVE",
    "11,3": "X_DEFENSE",
    "55,29": "BURN_HEAL"
-  }
+  },
+  "camps": [
+   {
+    "who": "becca",
+    "at": [
+     29.77,
+     14.6
+    ],
+    "yaw": 0,
+    "model": "tent01",
+    "by": [
+     29,
+     16
+    ]
+   }
+  ]
  },
  "GALAR_MINE": {
   "art": [
@@ -2712273,9 +2712348,9 @@
    "cccccc.........\"\"\"\"\"\"\"\"N\"\"\"\"\"\"\"\"cccc",
    "ccccc..........\"\"\"\".\"\"\"\"\"\"\"\"\"\"\"\"cccc",
    "ccccc........X..\"\"...\"\"\"\"\"\"\"\".c.cccc",
-   "cccc............c....\"\"\".\"\"\"\"ccccccc",
-   "cccc........c........\"c\"cccccccccccc",
-   "ccccc.................cccccccccccccc",
+   "cccc..c.........c....\"\"\".\"\"\"\"ccccccc",
+   "cccc.cc.....c........\"c\"cccccccccccc",
+   "cccccccc..............cccccccccccccc",
    "ccccc.N...............cccccccccccccc",
    "cccccc...............ccccccccccccccc",
    "cccccccc.............ccccccccccccccc",
@@ -2712397,15 +2712472,13 @@
     }
    },
    {
-    "text": "Man",
+    "text": "Molly",
     "action": "EVENT",
+    "_look": "sheet:b2_c48.png",
     "event": {
-     "lines": [
-      "Turffield's just up the hill. Farms as far as you can see - and Milo's Gym!"
-     ]
-    },
-    "_look": "sheet:b2_c24.png",
-    "no_tag": true
+     "who": "molly",
+     "world": "galar_camps"
+    }
    },
    {
     "text": "Woman",
@@ -2714587,6 +2714660,21 @@
        0
       ]
      }
+    ]
+   }
+  ],
+  "camps": [
+   {
+    "who": "molly",
+    "at": [
+     5.68,
+     19.44
+    ],
+    "yaw": 30,
+    "model": "tent01",
+    "by": [
+     6,
+     21
     ]
    }
   ]
@@ -2734327,8 +2734415,8 @@
    "cccccccccccccccc\"\"..ccccccccc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccc\"\"\"..c.......c...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccc\"N\"\"\"\".cc......c...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccc\"\"\"\"\"..........c...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccc\"\"\"\"...........c..Xccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccc\"\"\"\"\".....ccc..c...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccc\"\"\"\"......ccc..c..Xccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccc\"\"..\"\"\"o...N.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccc.....\"\".ooooo......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccc.X....\"\"\"ooooo......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2734503,15 +2734591,13 @@
     }
    },
    {
-    "text": "Breeder",
+    "text": "Harrison",
     "action": "EVENT",
-    "event": {
-     "lines": [
-      "Raising Pokemon is all about patience. The Nursery up the hill knows that best."
-     ]
-    },
     "_look": "sheet:gl_breeder_m.png",
-    "no_tag": true
+    "event": {
+     "who": "harrison",
+     "world": "galar_camps"
+    }
    },
    {
     "text": "Item ball",
@@ -2735655,7 +2735741,22 @@
    "62,34": "PRETTY_WING",
    "22,42": "BIG_MUSHROOM",
    "120,27": "ABSORB_BULB"
-  }
+  },
+  "camps": [
+   {
+    "who": "harrison",
+    "at": [
+     24.19,
+     43.5
+    ],
+    "yaw": 0,
+    "model": "tent01",
+    "by": [
+     24,
+     45
+    ]
+   }
+  ]
  },
  "HULBURY": {
   "art": [
@@ -2742944,10 +2743045,10 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooo............cccc....................................................................................................................N......................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccc..ccccccccccooooooooooooooo............cccc.............................................................................................................................................ccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc.....cccc........cccccccooooooooooooooooo..........ccccc...............................................................................................................................................ccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccc...c..................ccccccoooooooooooooooooo..........ccccc...............................................................................................................................................ccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccc..........................ccccccoooooooooooooooooooo.......ccccc................................................................................................................................................ccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccc.ccc..............................cccccoooooooooooooooooooooo......cccc..................................................................................................................................................cccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccc..............................N...ccccccoooooooooooooooooooooooo...cccc....................................................................................................................................................ccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccc...c..................ccccccoooooooooooooooooo..........ccccc..............................................................................ccc..............................................................ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc..........................ccccccoooooooooooooooooooo.......ccccc...............................................................................ccc..............................................................ccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc.ccc..............................cccccoooooooooooooooooooooo......cccc................................................................................ccc...............................................................cccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc..............................N...ccccccoooooooooooooooooooooooo...cccc..................................................................................N.................................................................ccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccc..................................ccccccooooooooooooooooooooooooo.ccccc......................................................................................................................................................ccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccc...................................ccccccoooooooooooooooooooooooooccccc........................................................................................................................................................cccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccc...................................cccccooooooooooooooooooooooooooocccc..........................................................................................................................................................cccccccccccccccccccccccccccccccccccccccc",
@@ -2743283,6 +2743384,17 @@
      },
      "flag": "gl_wn_vest"
     }
+   },
+   {
+    "text": "Pokemon Camp",
+    "action": "EVENT",
+    "_look": "sheet:b2_c64.png",
+    "event": {
+     "spot": "hills",
+     "world": "galar_camps"
+    },
+    "draw": "none",
+    "no_tag": true
    },
    {
     "text": "Hiker",
@@ -2743957,7 +2744069,22 @@
    "70,57": "PEARL",
    "47,104": "PEARL",
    "60,78": "PEARL"
-  }
+  },
+  "camps": [
+   {
+    "spot": "hills",
+    "at": [
+     181.0,
+     42.0
+    ],
+    "yaw": 0,
+    "model": "tent02",
+    "by": [
+     181,
+     44
+    ]
+   }
+  ]
  },
  "HAMMERLOCKE": {
   "art": [
@@ -2750703,8 +2750830,8 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccc",
    "cccccccccccccccccccccccccccccccccccccccc...cccccccccccc..ccccc",
-   "cccccccccccccccccccccccccccccccccccccccc....c......cccc..ccccc",
-   "cccccccccccccccccccccccccccccccccccccccc.........N.cccc...cccc",
+   "cccccccccccccccccccccccccccccccccccccccc....cccc...cccc..ccccc",
+   "cccccccccccccccccccccccccccccccccccccccc.....ccc.N.cccc...cccc",
    "ccccccccccccccccccccccccccccccccccccccc...N...N....ccc....cccc",
    "cccccccccccccccccccccccccccccccccccccccc............cc....cccc",
    "cccccccccccccccccccccccccccccccccccccccc....ccc..cccc...c..ccc",
@@ -2751046,15 +2751173,13 @@
     "_look": "sheet:g5_cara_liss.png"
    },
    {
-    "text": "Backpacker",
+    "text": "Cam",
     "action": "EVENT",
-    "event": {
-     "lines": [
-      "Camping's the best! Cook a curry, and your Pokemon will love you for it."
-     ]
-    },
     "_look": "sheet:b2_c48.png",
-    "no_tag": true
+    "event": {
+     "who": "cam",
+     "world": "galar_camps"
+    }
    },
    {
     "text": "Item ball",
@@ -2757474,6 +2757599,21 @@
   "labels": {
    "gym": "STOW-ON-SIDE STADIUM"
   },
+  "camps": [
+   {
+    "who": "cam",
+    "at": [
+     45.89,
+     69.53
+    ],
+    "yaw": 30,
+    "model": "tent01",
+    "by": [
+     46,
+     71
+    ]
+   }
+  ],
   "hidden_when": {
    "44,74": [
     "world:galar_story:version_sword"
@@ -2760203,8 +2760343,8 @@
    "cccccccccccccccccccccccccccccccccccc\"\"\"ccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc\".\"cccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc.\"\".\"cccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccc.\"\"\"..ccccc.......cccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccc...\"\"\".cccccc.......cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.\"\"\"..ccccc..ccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc...\"\"\".cccccc..ccc..cccccccccccccccccccccccccccccccc",
    "c.....................................ccccc..N....cccccccccccccccccccccccccccccccc",
    "c.......................................ccc.......ccccccccccccccccccccc..\"\"\"\"ccccc",
    "c.h................................X....N........Nccccccccccccccccccccc...\"\"\"ccccc",
@@ -2760258,15 +2760398,13 @@
     }
    },
    {
-    "text": "Madame",
+    "text": "Renee",
     "action": "EVENT",
-    "event": {
-     "lines": [
-      "Madame: Circhester's hot springs are just the thing after a long walk. Up Route 8, dear!"
-     ]
-    },
     "_look": "sheet:gl_madame.png",
-    "no_tag": true
+    "event": {
+     "who": "renee",
+     "world": "galar_camps"
+    }
    },
    {
     "text": "Team Yell Grunt",
@@ -2761152,6 +2761290,21 @@
      }
     ]
    }
+  ],
+  "camps": [
+   {
+    "who": "renee",
+    "at": [
+     46.08,
+     16.7
+    ],
+    "yaw": 0,
+    "model": "tent01",
+    "by": [
+     45,
+     18
+    ]
+   }
   ]
  },
  "GALAR_ROUTE_8": {
@@ -2761163,12 +2761316,12 @@
    "cccccccccccccccccc..k..ccccccccccccc",
    "cccccccccccccccccc.....ccccccccccccc",
    "cccccccccccccccccc.....ccccccccccccc",
-   "cccccccccccccccccc......c.cc....cccc",
-   "cccccccccccccccccc......c.N......ccc",
-   "ccccccccccccccccccc.....c.NNNNNN.ccc",
-   "ccccccccccccccccccc.....X........ccc",
+   "cccccccccccccccccc......cccc....cccc",
+   "cccccccccccccccccc......cccc.....ccc",
+   "ccccccccccccccccccc.....ccc......ccc",
+   "ccccccccccccccccccc.....X.N......ccc",
    "cccccccccccccccccc...cc.N......N.ccc",
-   "ccccccccccccccccccc..ccc........cccc",
+   "ccccccccccccccccccc..ccc..NNNNNNcccc",
    "ccccccccccccccccccc..ccccc.ccccccccc",
    "cccccccccccN......c..ccccccccccccccc",
    "cccc....cccccc..cc...ccccccccccccccc",
@@ -2761236,15 +2761389,39 @@
   "signs": [],
   "people": [
    {
-    "text": "Girl",
+    "text": "Lisa",
+    "action": "EVENT",
+    "_look": "sheet:b2_c15.png",
+    "event": {
+     "who": "lisa",
+     "world": "galar_camps"
+    }
+   },
+   {
+    "text": "Alison",
     "action": "EVENT",
     "event": {
      "lines": [
-      "The camp up top's a lovely spot for a curry before Circhester. Brr!"
+      "Alison: Our team-building trip! Jordan insisted on the ruins."
      ]
     },
-    "_look": "sheet:b2_c16.png",
-    "no_tag": true
+    "_look": "sheet:b2_c22.png"
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not gl_r8_terrain",
+    "event": {
+     "lines": [
+      "You found a Terrain Extender!"
+     ],
+     "gift_item": {
+      "TERRAIN_EXTENDER": 1
+     },
+     "flag": "gl_r8_terrain"
+    }
    },
    {
     "text": "Falinks 6",
@@ -2761340,32 +2761517,6 @@
       870,
       40
      ]
-    }
-   },
-   {
-    "text": "Alison",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Alison: Our team-building trip! Jordan insisted on the ruins."
-     ]
-    },
-    "_look": "sheet:b2_c22.png"
-   },
-   {
-    "text": "Item ball",
-    "action": "EVENT",
-    "no_tag": true,
-    "_look": "sheet:b2_item_ball.png",
-    "flag_condition": "not gl_r8_terrain",
-    "event": {
-     "lines": [
-      "You found a Terrain Extender!"
-     ],
-     "gift_item": {
-      "TERRAIN_EXTENDER": 1
-     },
-     "flag": "gl_r8_terrain"
     }
    },
    {
@@ -2762843,7 +2762994,7 @@
    ]
   },
   "moves": {
-   "31,9": {
+   "31,12": {
     "m": "wander",
     "d": "lrud",
     "r": [
@@ -2762851,23 +2763002,23 @@
      1
     ]
    },
-   "30,9": {
+   "30,12": {
     "m": "trail",
     "who": "Falinks"
    },
-   "29,9": {
+   "29,12": {
     "m": "trail",
     "who": "Falinks 2"
    },
-   "28,9": {
+   "28,12": {
     "m": "trail",
     "who": "Falinks 3"
    },
-   "27,9": {
+   "27,12": {
     "m": "trail",
     "who": "Falinks 4"
    },
-   "26,9": {
+   "26,12": {
     "m": "trail",
     "who": "Falinks 5"
    },
@@ -2762904,7 +2763055,26 @@
    "19,17": "NUGGET",
    "10,27": "PIXIE_PLATE",
    "7,15": "BIG_NUGGET"
-  }
+  },
+  "camps": [
+   {
+    "who": "lisa",
+    "at": [
+     25.93,
+     8.2
+    ],
+    "yaw": 30,
+    "model": "tent01",
+    "by": [
+     26,
+     10
+    ],
+    "fire": [
+     0,
+     2.6
+    ]
+   }
+  ]
  },
  "STEAMDRIFT_WAY": {
   "art": [
@@ -2770960,8 +2771130,8 @@
    "ccccccccccooooooooooooooooooooocNcccccccccccccccccccccccoooooooooooooooccccccccccccc",
    "ccccccccc.oooooooooooooooooooooo.ccc.ccc......ccccccccccoooooooooooooooccccccccccccc",
    "cccccccc.Xoooooooooooooooooooooo..cc.cc........cccccccccoooooooooooooocccccccccccccc",
-   "cccccccc..oooooooooooooooooooooo..cc.cc........cccccccccoooooooooooooocccccccccccccc",
-   "ccccccoooooooooooooooooooooooooooccc...........cccccc\"\".Xooooooooooooocccccccccccccc",
+   "cccccccc..oooooooooooooooooooooo..cc.cc...ccc..cccccccccoooooooooooooocccccccccccccc",
+   "ccccccoooooooooooooooooooooooooooccc......ccc..cccccc\"\".Xooooooooooooocccccccccccccc",
    "ccccccooooooooooooooooooooooooccccccc.....N....ccccc\"\"\"..ooooooooooooocccccccccccccc",
    "cccccooooooooooooooooooooooooocccccccccc......cccc\"\"\"\"\"..ooooooooooooccccccccccccccc",
    "cccccooooooooooooooooooooooooocccccccccccc...ccccc\"\"\"\"\"..ooooooooooooccccccccccccccc",
@@ -2771037,14 +2771207,13 @@
     }
    },
    {
-    "text": "Police officer",
+    "text": "Stephan",
     "action": "EVENT",
+    "_look": "sheet:b2_c72.png",
     "event": {
-     "lines": [
-      "Officer: Spikemuth's south across the bay. Watch out for Team Yell!"
-     ]
-    },
-    "_look": "sheet:gl_league_staff.png"
+     "who": "stephan",
+     "world": "galar_camps"
+    }
    },
    {
     "text": "Item ball",
@@ -2771934,7 +2772103,22 @@
    "71,48": "PP_UP",
    "28,7": "PEARL",
    "32,4": "BIG_PEARL"
-  }
+  },
+  "camps": [
+   {
+    "who": "stephan",
+    "at": [
+     42.89,
+     19.52
+    ],
+    "yaw": 0,
+    "model": "tent01",
+    "by": [
+     42,
+     21
+    ]
+   }
+  ]
  },
  "OUTER_SPIKEMUTH": {
   "art": [
@@ -2774270,8 +2774454,8 @@
    "cccccccc......ccccccccccccccccccccccccccccc",
    "cccccccc......ccccccccccccccccccccccccccccc",
    "cc.............cccccccccccccccccccccccccccc",
-   "cc...............cccccccccccccccccccccccccc",
-   "cc...........\"\"\"....ccccccccccccccccccccccc",
+   "cc...ccc.........cccccccccccccccccccccccccc",
+   "cc...ccc.....\"\"\"....ccccccccccccccccccccccc",
    "cc...N......\"\"\"\"\"\"\"...ccccccccccccccccccccc",
    "cc.........\"\"\"\"\"\"\"\"\"..\"\"ccccccccccccccccccc",
    "cccccc.....\"\"\"\"\"\"cc\"\"\"\"\"\"\"\"cccccccccccccccc",
@@ -2774367,15 +2774551,13 @@
     }
    },
    {
-    "text": "Hiker",
+    "text": "Tristan",
     "action": "EVENT",
-    "event": {
-     "lines": [
-      "Hiker: A camp in the snow! Nothing beats a hot curry up here."
-     ]
-    },
     "_look": "sheet:b2_c64.png",
-    "no_tag": true
+    "event": {
+     "who": "tristan",
+     "world": "galar_camps"
+    }
    },
    {
     "text": "Item ball",
@@ -2775198,7 +2775380,22 @@
     ]
    }
   ],
-  "weather": "SNOW"
+  "weather": "SNOW",
+  "camps": [
+   {
+    "who": "tristan",
+    "at": [
+     5.7,
+     66.3
+    ],
+    "yaw": 0,
+    "model": "tent01",
+    "by": [
+     5,
+     68
+    ]
+   }
+  ]
  },
  "WYNDON": {
   "art": [
@@ -2786523,10 +2786720,10 @@
    "koooooooooooooooooooooooooooooooooooooooooooooooooo..........occccccccccccccccccoooooo................ccccccoooooocccccccccccccccccccccccccccccccccccccccccccc..........c....................cccc............cccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooog",
    "koooooooooooooooooooooooooooooooooooooooooooooooooooo........coccccccccccccccccoooooo..................ccccccooooooccccccccccccccccccccccccccccccccccccccccccc................................................ccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooog",
    "koooooooooooooooooooooooooooooooooooooooooooooooooooooo.......ooccccccccccccccoooooo................N..ccccccooooooccccccccccccccccccccccccccccccccccccccccccccc.........c............N........................cccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooog",
-   "koooooooooooooooooooooooooooooooooooooooooooooooooooooooooo...oooccccccccccccooooooo.................ccccccccooooooccccccccccccccccccccccccccccccccccccccccccccc.........Nccc............N.......................ccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooog",
-   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccooooooo..............cccccccccccccooooooccccccccccccccccccccccccccccccccccccccccccccc.............c.............c....................ccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooo",
-   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccoooooooo.............cccccccccccccccoooooocc....ccccccccccccccccccccccccccccccccccccccc...............cc................................ccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooo",
-   "koooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccooooooooo.............cccccccccccccccccooooo.......ccccccccccccccccccccccccccccccccccccccc...................c...........................cccccccccooooooooooooooooooooooooooooooooooooooooooooooooooog",
+   "koooooooooooooooooooooooooooooooooooooooooooooooooooooooooo...oooccccccccccccooooooo.................ccccccccooooooccccccccccccccccccccccccccccccccccccccccccccc.........Nccc............N.......ccc.............ccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooog",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccccccooooooo..............cccccccccccccooooooccccccccccccccccccccccccccccccccccccccccccccc.............c.............c....ccc.............ccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccoooooooo.............cccccccccccccccoooooocc....ccccccccccccccccccccccccccccccccccccccc...............cc...............ccc..............ccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "koooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccooooooooo.............cccccccccccccccccooooo.......ccccccccccccccccccccccccccccccccccccccc...................c............N..............cccccccccooooooooooooooooooooooooooooooooooooooooooooooooooog",
    "koooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocooooooooooc............ccccccccccccccccccooooo...c...ccccccccccccccccccccccccccccccccccccccc...................c...........................ccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooog",
    "koooooooooooooooooooooooooooooccooooooooooooooooooooooooooooooooooooooooooooooo.............cccccccccccccccccccoooooocccccccccccccccccccccccccccccccccccccccccccccc.................c......N.....................ccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooog",
    "koooooooooooooooooooooooooooc.....cooooooooooooooooooooooooooooooooooooooooooo............ccccccccccccccccccccccooooooocccccccccccccccccccccccccccccccccccccccccccc................cc............................ccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooog",
@@ -2786766,6 +2786963,17 @@
       "Watt Trader: Wotcher! I'm your Watt Trader! You want to get something?"
      ]
     }
+   },
+   {
+    "text": "Pokemon Camp",
+    "action": "EVENT",
+    "_look": "sheet:b2_c64.png",
+    "event": {
+     "spot": "honor",
+     "world": "galar_camps"
+    },
+    "draw": "none",
+    "no_tag": true
    },
    {
     "text": "Ingredients Seller",
@@ -2792194,6 +2792402,21 @@
     ]
    }
   },
+  "camps": [
+   {
+    "spot": "honor",
+    "at": [
+     194.0,
+     20.0
+    ],
+    "yaw": 0,
+    "model": "tent02",
+    "by": [
+     194,
+     22
+    ]
+   }
+  ],
   "hidden": {
    "127,89": "GALARICA_TWIG",
    "121,90": "TINY_MUSHROOM",
@@ -2798819,10 +2799042,10 @@
    "ccccccccccccccccccc..........................cccccccccccccccccccccccccccccc...........ccccccccccccccccccccccccc.............cc...........N....ccccccccc............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccc.............................cccccccccccccccccc..ccccccc...........cccccccccccccccccccccccccc.............cc.........ccc.....cccccccc............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccc....................................ccccc...........................cccccccccccccccccccccccccc........................cccc....cccccccc............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccc...................................................................ccccccccccccccccccccccccccc.............c..........cccc....cccccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccc...................................................................cccccccccccccccccccccccccccc.............cc.........ccc......cccccc..............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccc....................................c.............................ccccccccccccccccccccccccccccc.............c...................ccccc...............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccc..................................................................cccccccccccccccccccccccccccccc.............c..................ccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc...................................................................ccccccccccccccccccccccccccc.............c.....ccc..cccc....cccccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc...................................................................cccccccccccccccccccccccccccc.............cc....ccc..ccc......cccccc..............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccc....................................c.............................ccccccccccccccccccccccccccccc.............c.....ccc...........ccccc...............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc..................................................................cccccccccccccccccccccccccccccc.............c......N...........ccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc..................................................................cccccccccccccccccccccccccccccccc...........cc.................ccccc.................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc...............\"\"...............................................c.ccccccccccccccccccccccccccccccccc..........ccc...............cccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccc.........c..\"\"\"\"\"\"................................................cccccccccccccccccccccccccccccccccc.........ccc..............ccccc....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2799195,6 +2799418,17 @@
      },
      "flag": "gl_ct_ball_tr05"
     }
+   },
+   {
+    "text": "Pokemon Camp",
+    "action": "EVENT",
+    "_look": "sheet:b2_c64.png",
+    "event": {
+     "spot": "tundra",
+     "world": "galar_camps"
+    },
+    "draw": "none",
+    "no_tag": true
    },
    {
     "text": "Item ball",
@@ -2802570,6 +2802804,21 @@
     ]
    }
   },
+  "camps": [
+   {
+    "spot": "tundra",
+    "at": [
+     131.0,
+     118.0
+    ],
+    "yaw": 0,
+    "model": "tent02",
+    "by": [
+     131,
+     120
+    ]
+   }
+  ],
   "hidden": {
    "34,106": "EXP_CANDY_S",
    "26,99": "HYPER_POTION",
@@ -3106382,7 +3106631,7 @@
     "PROFESSOR OAK'S POKéMON RESEARCH LAB"
    ],
    [
-    "GARY'S HOUSE"
+    "THE RIVAL'S HOUSE"
    ],
    [
     "PALLET TOWN",
@@ -3106666,7 +3106915,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Hi! Gary's already off on a new adventure after the Indigo League. You're going somewhere too?"
+        "Hi! {rival_name}'s already off on a new adventure after the Indigo League. You're going somewhere too?"
        ]
       }
      }

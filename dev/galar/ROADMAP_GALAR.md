@@ -521,7 +521,18 @@ Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule
       Bulbapedia's pools and prices, Bob's/Bach's by version); the Camping King (file spot, East Lake Axewell; muscled
       man stand-in) - all 151 -> golden tools (flag gl_curry_gold); the Dojo fridge (100,000 W: up to 5 a day of
       Sausages / Large Leek / Fruit Bunch / Moomoo Cheese); a Gigantamix from Wild Area raids (1 in 10 - ours).
-      Not built: visitors' camps (other players' camps online in the games - no online here; on the skip list).
+- [x] G16 (12-15, Jordan's review: "an offline version of visitors' camps"). Correction: Shield does have offline camps,
+      one on each of Routes 3-10 (Bulbapedia's "Pokemon Camp"; the file's z_r0N_Road_Tent_0 and pokecamp_npccamp), missed
+      in G15. Built: those eight at the file's own spots and turns (Becca, Molly + Susan, Harrison, Cam + Jervis + Arvis,
+      Renee + Isaac + Athena, Lisa + Kay + Sara, Stephan, Tristan), with their nicknamed Pokemon, key ingredient and Berries;
+      five daily tents for Shield's online ones (Wild Area x 3, Fields of Honor, Crown Tundra): Leaders, Hop, Marnie, Sonia,
+      Bede, Leon and the tournament's Gym Challengers with their tournament teams. In a camp: chat, meet, play and cook
+      together (each once a day). src/world/galar_camps.py, CampVisitState in src/states/galar_camp.py,
+      dev/builders/town_maps/galar_camps.py. Check: galar_g16.
+      Ours (no numbers given): a tenth more Exp. per fellow cook, 10% gift from their Pokemon, play = 3 friendship + 5% of a
+      level, the daily hosts and their lines. Route 8's Falinks troop moved three rows south to clear Lisa's tent.
+      Left out: Shawn and Alana (in the file for Route 9 with no Pokemon; not on Bulbapedia).
+      Seen on the page, not built: the toys and tent colours from the Camping King; the route camps as Flying Taxi stops.
 - Sprites lane: Galar's stand-ins (PEOPLE_SHEETS_NEEDED.md: Peony, Peonia, the Mayor, Mustard, Rail Staff, Team Yell);
       the Gym uniforms on the player's sheet (before G9).
 

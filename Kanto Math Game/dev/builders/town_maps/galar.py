@@ -2407,14 +2407,14 @@ HL["barred"].append({"tiles": [list(_door_of("HAMMERLOCKE", "ROUTE_7"))], "look"
 # The ruins: ladders and stairs up to the snow. Five trainers (the two colleagues battle together); a Falinks troop on patrol.
 R8 = _base("ROUTE_8")
 # A Falinks troop on patrol in the ruins' east court (G2 12-14: Shield's Route 8 Falinks march in a line): the head
-# wanders, the other five trail it a step behind each; walk into any of them for a battle (Lv 40, the route's level).
+# wanders, the other five trail it a step behind each (row 12 since 12-15: Lisa's tent stands on the court's north side); walk into any of them for a battle (Lv 40, the route's level).
 _FAL = ["Falinks"] + ["Falinks %d" % _i for _i in range(2, 7)]
 R8.setdefault("moves", {})
 for _i, (_x, _nm) in enumerate(zip(range(31, 25, -1), _FAL)):
-    _add(R8, _x, 9, {"text": _nm, "action": "EVENT", "no_tag": True, "_look": "mon:870",
+    _add(R8, _x, 12, {"text": _nm, "action": "EVENT", "no_tag": True, "_look": "mon:870",
                      "event": {"lines": ["(The Falinks troop halts and turns to face you!)"], "world": "galar_story",
                                "wild_fixed": [870, 40]}})
-    R8["moves"]["%d,9" % _x] = ({"m": "wander", "d": "lrud", "r": [2, 1]} if not _i else {"m": "trail", "who": _FAL[_i - 1]})
+    R8["moves"]["%d,12" % _x] = ({"m": "wander", "d": "lrud", "r": [2, 1]} if not _i else {"m": "trail", "who": _FAL[_i - 1]})
 _trainers(R8, [(16, 37, "Doctor Joanna", "l"), (4, 17, "Backpacker Barbara", "d"), (12, 16, "Musician Charles", "r"),
                (24, 10, "Colleagues Jordan and Alison", "l")])
 _add(R8, 24, 11, _say("Alison", "Alison: Our team-building trip! Jordan insisted on the ruins.",
@@ -3595,6 +3595,8 @@ exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gala
              "galar_watts.py", "exec"))   # (the Watt Traders: G11 12-15)
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_camp.py"), encoding="utf-8").read(),
              "galar_camp.py", "exec"))   # (the Ingredients Sellers, the Camping King, the Dojo fridge: G15 12-15)
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_camps.py"), encoding="utf-8").read(),
+             "galar_camps.py", "exec"))   # (other Trainers' camps: G16 12-15)
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_card.py"), encoding="utf-8").read(),
              "galar_card.py", "exec"))   # (the fitting rooms, Ballonlea's TM Acrobatics: G9 12-15)
 MAPS = {"POSTWICK": PW, "GALAR_ROUTE_1": R1, "WEDGEHURST": WH, "GALAR_ROUTE_2": R2, "GALAR_ROUTE_2_LAKESIDE": LK,

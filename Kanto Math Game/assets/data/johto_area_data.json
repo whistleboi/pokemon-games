@@ -393,7 +393,7 @@
             "route_menu": [
                 {"text": "Embedded Tower", "action": "BOSS", "condition": ["boss_not_defeated", "has_item:RED_ORB"], "color": "GOLD"},
                 {"text": "AWAKEN KYOGRE", "action": "BOSS", "color": "GOLD", "flag_condition": "not embedded_kyogre_defeated", "boss": {"id": 382, "name": "Kyogre", "victory_flag": "embedded_kyogre_defeated", "lines": ["The Blue Orb glows... Kyogre rises from the water!"]}, "condition": ["has_item:BLUE_ORB"]},
-                {"text": "CALL RAYQUAZA", "action": "BOSS", "color": "GOLD", "flag_condition": "not embedded_rayquaza_defeated", "boss": {"id": 384, "name": "Rayquaza", "victory_flag": "embedded_rayquaza_defeated", "lines": ["The Jade Orb glows... Rayquaza descends from the sky!"]}, "condition": ["JOHTO_EMBEDDED_TOWER_boss_defeated", "embedded_kyogre_defeated"]},
+                {"text": "CALL RAYQUAZA", "action": "BOSS", "color": "GOLD", "flag_condition": "not embedded_rayquaza_defeated", "boss": {"id": 384, "name": "Rayquaza", "victory_flag": "embedded_rayquaza_defeated", "lines": ["Groudon and Kyogre have been calmed. A cry from high above... Rayquaza descends from the sky!"]}, "condition": ["JOHTO_EMBEDDED_TOWER_boss_defeated", "embedded_kyogre_defeated"]},
                 {"text": "Cliff Cave", "action": "EXIT", "target_area": "JOHTO_CLIFF_CAVE", "condition": "can_exit", "color": "RED"},
                 {"text": "Route 47", "action": "EXIT", "target_area": "JOHTO_ROUTE_47", "condition": "can_exit", "color": "RED"}
             ],

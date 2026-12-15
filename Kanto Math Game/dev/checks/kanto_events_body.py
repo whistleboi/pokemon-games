@@ -606,6 +606,12 @@ _r = place("KANTO_ROUTE_25", "KANTO_ROUTE_24")
 _w = meet(_r, "Misty") or []
 play(n=2000, until=lambda: story.story_flags.get("kanto_phone_MISTY"))
 check(story.story_flags.get("kanto_phone_MISTY") and any("Wednesday" in str(l) for l in said), f"...with a phone and the title, she gives her number: Wednesday mornings ({said[-2:]})")
+story.story_flags.pop("kanto_phone_MISTY", None); said.clear()   # (12-15: the date long over before the title - she's back on the cape)
+_r = place("KANTO_ROUTE_25", "KANTO_ROUTE_24")
+_w = meet(_r, "Misty") or []
+play(n=2000, until=lambda: story.story_flags.get("kanto_phone_MISTY"))
+check(story.story_flags.get("misty_date_done") and story.story_flags.get("kanto_phone_MISTY") and not any("Pests" in str(l) for l in said),
+      f"...and after the date too, when the title came later ({said[-2:]})")
 _spots = (("BROCK", "Brock", "DIGGLETT_CAVE", "KANTO_ROUTE_2"), ("ERIKA", "Erika", "CELADON_CITY", "KANTO_ROUTE_7"),
           ("KOGA", "Koga", "KANTO_ROUTE_22", "VIRIDIAN_CITY"), ("BLAINE", "Blaine", "CINNABAR_ISLAND", "KANTO_ROUTE_21"))
 for _who, _nm, _area, _came in _spots:

@@ -85,6 +85,9 @@ files' LF line endings; check the file has no NUL bytes after writing.
 - `assets/data/town_maps.json[AREA]`: people, signs, scenes, rooms, hidden items, barred tiles (what blocks the way, and until when).
 - Story code: `src/world/story.py`, `src/world/story_events.py`, `src/world/kanto_lab.py`, `src/world/kanto_safari.py`,
   `src/states/overworld/town_story.py`, `src/states/overworld/common.py`; HMs and badges `src/world/hms.py`.
-- Levels: `src/world/levels.py` (wild = area level -2..+1); fishing `src/states/overworld/route_actions.py`.
+- Levels: `src/world/levels.py` (wild = area level -2..+1 where the area has no slot levels of its own: Kanto, Sevii and Hoenn
+  have `"wild_levels"`, Hisui its spawners in `hisui_spawners.json`, the Johto Safari `johto_safari_blocks.json`; facts.py reads them); fishing `src/states/overworld/route_actions.py`.
+- `ENC_SOFT=1` before build.py or build_site.py lists broken markers as `SOFT` lines instead of stopping: for drafts only, never
+  publish such a build.
 - `pokemon-games/kanto_handoff/KANTO_INVENTORY.md`: a record of what Kanto got. Useful to know what exists, but check
   each fact against the data before writing it.

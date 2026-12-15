@@ -328,6 +328,7 @@ kalos_g13              kalos    story   # (12-14 canon gap G13: Hyper Training -
 kalos_g10              kalos    story   # (12-14 canon gap G10: Z-A's Wild Zones - five gates, a zone a day, Alphas, zone TMs)
 kalos_g11              kalos    story   # (12-14 canon gap G11: Z-A Royale nights - Battle Zone, points, Bonus Cards, tickets, Lumiose's clock)
 kalos_g12              kalos    story   # (12-15 canon gap G12: Z-A's Mega Dimension - Ansha, the survey, Rogue Mega arenas, the legends' donuts)
+kalos_za_trip          kalos    story   # (12-15: a Lumiose City game alone, nothing linked - Wild Zone and Hyperspace trips keep its party, every zone, Zygarde and the Mega Dimension reachable)
 
 
 
@@ -500,6 +501,7 @@ galar_g12              galar    story   # (12-15 canon gap G12 batch 1: Dynamax 
 galar_g13              galar    story   # (12-15 canon gap G13: the Cram-o-matic, Armorite Ore + its uses; Restricted Sparring, the daily rematches, donations, Regina)
 galar_g14              galar    story   # (12-15 canon gap G14: Kabu's mission 2-on-1 with the Gym Trainers, src/states/battle_rival_wild.py)
 galar_g15              galar    story   # (12-15 canon gap G15: curry - ingredients, Berries, the 151 kinds, ratings, the Curry Dex; src/world/galar_curry.py, src/states/galar_camp.py)
+galar_g16              galar    story   # (12-15 canon gap G16: visiting other Trainers' camps - Shield's eight route camps, the daily tents; src/world/galar_camps.py, CampVisitState)
 
 # paldea (12-06: step 0 - the Pokemon Scarlet file readers, lean: the pilot Cabo Poco to Los Platos; paldea_live3d after Jordan's OK on the cuts)
 paldea_tools           paldea   canon,report

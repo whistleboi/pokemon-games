@@ -62,7 +62,8 @@ class RouteLive:
 
     def _dl_props(self, sc, h):
         """Models a state stands in the live scene each frame: [(prop, (x, y, z), flip[, (yaw, tilt, scale)])]."""
-        return []
+        from src.world import galar_camps as _gcs   # (Galar's campers' tents: G16 12-15)
+        return _gcs.props(self, sc, h)
 
     def _dl_height(self, fx, fy):
         """The ground's height (tiles) under (fx, fy), blended between tiles (a kerb a slope mid-step)."""
@@ -257,7 +258,7 @@ class RouteLive:
         sprites, shadows, emotes = [], [], []
 
         def put(img, fx, fy, lift=0.0, tall=None):
-            if img is not None:
+            if img is not None and img.get_width() > 1:   # (1 x 1: a spot with nobody drawn - no shadow either, 12-15)
                 from src.states.overworld.dungeon import live_height
                 sprites.append((img, (fx + 0.5, h(fx, fy) + lift, sc.wz(fx, fy) + 0.55), tall or live_height(img, LIVE_SPRITE)))   # (a person: one adult height, 11-23)
                 shadows.append((fx + 0.5, h(fx, fy), sc.wz(fx, fy) + 0.55))
