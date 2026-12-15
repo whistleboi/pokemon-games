@@ -40153,6 +40153,10 @@
     }
   },
   "townsperson": "NPC 17.png",
+  "players_uniform": {
+    "male": {"grass": "gl_uni_male_grass.png", "water": "gl_uni_male_water.png", "fire": "gl_uni_male_fire.png", "fighting": "gl_uni_male_fighting.png", "ghost": "gl_uni_male_ghost.png", "fairy": "gl_uni_male_fairy.png", "rock": "gl_uni_male_rock.png", "ice": "gl_uni_male_ice.png", "dark": "gl_uni_male_dark.png", "dragon": "gl_uni_male_dragon.png", "champion": "gl_uni_male_champion.png"},
+    "female": {"grass": "gl_uni_female_grass.png", "water": "gl_uni_female_water.png", "fire": "gl_uni_female_fire.png", "fighting": "gl_uni_female_fighting.png", "ghost": "gl_uni_female_ghost.png", "fairy": "gl_uni_female_fairy.png", "rock": "gl_uni_female_rock.png", "ice": "gl_uni_female_ice.png", "dark": "gl_uni_female_dark.png", "dragon": "gl_uni_female_dragon.png", "champion": "gl_uni_female_champion.png"}
+  },
   "players": {
     "lucas": "pt_hero.png",
     "dawn": "pt_heroine.png",
