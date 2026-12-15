@@ -1879,6 +1879,12 @@ class MoveMechanics:
                 return []
             itemlib.terapagos_form(self.game.assets, mon, "terastal")
             return [f"{self._label(mon)} transformed into its Terastal Form!"]
+        memory = itemlib.memory_form(mon)
+        if memory:   # (Silvally holding a Memory: RKS System makes it that type - Alola gap G1, 12-14; no line, as in USUM)
+            from src.pokemon import forms
+            if not forms.is_changed(mon):
+                forms.apply_form(self.game.assets, mon, memory)
+            return []
         crown = itemlib.CROWNED.get((int(getattr(mon, "id", 0) or 0), getattr(mon, "held_item", None)))
         if crown:   # (Zacian / Zamazenta with its Rusted Sword / Shield: its Crowned form - Galar 12-07)
             return self.mv_crown_form(mon, crown)

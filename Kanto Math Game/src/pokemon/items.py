@@ -387,8 +387,8 @@ def friend_gain(pokemon, n):
     if n > 0:   # (a Befriending Pass Power working: Black 2's C-Gear, src/world/funfest.py, 12-13)
         from src.ui import theme as _th
         if getattr(_th, "GAME", None) is not None:
-            from src.world import funfest as _ff
-            n += int(_ff.power(_th.GAME.story_manager, "befriending") or 0)
+            from src.world import boosts as _bst   # (any source's: src/world/boosts.py)
+            n += int(_bst.add(_th.GAME.story_manager, "befriending"))
     if getattr(pokemon, "held_item", None) == "SOOTHE_BELL":
         n = max(n + 1, n * 3 // 2)
     pokemon.friendship = min(255, int(getattr(pokemon, "friendship", 70) or 70) + n)
@@ -864,6 +864,22 @@ for _k, (_id, _t, _who) in ORB_BOOSTS.items():
 for _k, _t in DRIVES.items():
     HELD[_k] = {"price": 1000, "text": f"Held by Genesect: its Techno Blast becomes {_t.title()} type."}
 PLATE_TYPES = {k: t for k, t in HELD_BOOSTS.items() if k.endswith("_PLATE")}  # (and Judgment takes the Plate's type)
+# Silvally's Memories (Alola gap G1, 12-14): held by Silvally, RKS System makes it that type in battle (its picture:
+# sprites/pokemon/mega/773_<type>.png, dev/builders/import_silvally_memories.py) and Multi-Attack takes the type too.
+SILVALLY = 773
+MEMORY_TYPES = {f"{t}_MEMORY": t for t in ("FIGHTING", "FLYING", "POISON", "GROUND", "ROCK", "BUG", "GHOST", "STEEL", "FIRE",
+                                           "WATER", "GRASS", "ELECTRIC", "PSYCHIC", "ICE", "DRAGON", "DARK", "FAIRY")}
+for _k, _t in MEMORY_TYPES.items():
+    HELD.setdefault(_k, {"price": 0, "text": f"A disc of {_t.title()}-type data. Held by Silvally, it becomes {_t.title()} type."})
+
+
+def memory_form(mon):
+    """Silvally's battle form for the Memory it holds (forms.apply_form's dict), or None."""
+    t = MEMORY_TYPES.get(getattr(mon, "held_item", None))
+    if int(getattr(mon, "id", 0) or 0) != SILVALLY or not t:
+        return None
+    return {"form": "memory_" + t.lower(), "name": getattr(mon, "display_name", "SILVALLY"), "types": [t],
+            "stats": dict(getattr(mon, "base_stats", None) or {}), "sprite": f"773_{t.lower()}.png"}
 # Ogerpon's masks (Scarlet / Violet's Teal Mask DLC; 11-17): held by Ogerpon, it takes that mask's form (Grass and the
 # mask's type, the mask's Ability), its moves hit 1.2x harder and Ivy Cudgel takes the mask's type. No mask: the
 # Teal Mask form (Grass, Defiant). Ogerpon's mask can't be knocked off or stolen (battle_moves._removable).

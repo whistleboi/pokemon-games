@@ -39,6 +39,16 @@ check(NT.tint_for(g, "MOSSUI_TOWN", room="MOSSUI_COMMUNITY_CENTER") is None, "ne
 check(NT.tint_for(g, "MESAGOZA") is None and NT.tint_for(g, "PALLET_TOWN") is None, "maps not listed stay by day")
 check(NT.tint_for(g, "PALLET_TOWN", {"night_tint": {"flag": FLAG, "tint": [0.2, 0.2, 0.5]}}) == (0.2, 0.2, 0.5),
       "a map's own night_tint key (with its own colour)")
+# 12-14 rooms: a listed room takes the tint (Paldea's schoolyard), every other room stays as it is
+_rm = {"night_tint": {"flag": FLAG, "rooms": ["schoolyard"]}}
+check(NT.tint_for(g, "PALDEA_ACADEMY", _rm, room="schoolyard") == NT.NIGHT, "a room the rule lists: at night too")
+check(NT.tint_for(g, "PALDEA_ACADEMY", _rm, room="cafeteria") is None, "  - a room it doesn't list: unchanged")
+check(NT.tint_for(g, "PALDEA_ACADEMY", _rm) == NT.NIGHT, "  - and the map outdoors as before")
+NT._RULES["_rooms_t"] = [{"flag": FLAG, "maps": ["PALDEA_ACADEMY"], "rooms": ["schoolyard"]}]
+_ga = type("G", (), {"assets": type("A", (), {"assets_dir": "_rooms_t"})(), "story_manager": story})()
+check(NT.tint_for(_ga, "PALDEA_ACADEMY", {}, room="schoolyard") == NT.NIGHT and NT.tint_for(_ga, "PALDEA_ACADEMY", {}, room="dorm") is None,
+      "  - the same from the rules file")
+NT._RULES.pop("_rooms_t", None)
 story.story_flags.pop(FLAG, None)
 check(NT.tint_for(g, "PALLET_TOWN", {"night_tint": {"flag": FLAG}}) is None, "  - and only while its flag is set")
 cam = {"eye": (0, 0, 0)}
