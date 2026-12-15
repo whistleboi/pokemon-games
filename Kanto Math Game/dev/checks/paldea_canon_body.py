@@ -238,23 +238,8 @@ check(story.story_flags.get(_zp.ORB_EMPTY) and not _b4.tera_option(), "...used: 
 story.story_flags.pop(_zp.ORB_EMPTY, None)
 
 
-class _R:
-    def __init__(self, v):
-        self.v = v
-
-    def random(self):
-        return self.v
-
-    def choice(self, s):
-        return s[3]
-
-
-_w = mk(915)
-_zp.wild_tera(g, _w, _R(0.001))
-_w2 = mk(915)
-_zp.wild_tera(g, _w2, _R(0.5))
-check(getattr(_w, "_wild_tera", False) and _zp.tera_type(_w) == "ELECTRIC" and not getattr(_w2, "_wild_tera", False),
-      "wild Tera: now and then (1 in 50) a wild one shimmers, with any type")
+from src.world import paldea_tera as _pt5   # (12-15: at set spots, back every midnight - no longer 1 in 50; its own checks: paldea_signoff)
+_w = _pt5.make(g, {"key": "x", "id": 915, "level": 20, "tera": "ELECTRIC"})
 _b5 = WildBattleState(g, _w, "PALDEA_MEDALI")
 g.change_state(_b5)
 _seen5 = drive(_b5)   # (the foe's entry runs as the battle opens)
@@ -335,7 +320,7 @@ check(_ok5 and _bp5.bp(story) == 70 and story.money == _money5 and story.meal["d
 _cafe = [c for k, c in _ev4 if k == "TERARIUM_CENTRAL_PLAZA" and (c.get("event") or {}).get("meal") == "bb cafeteria"]
 _auc = sorted((c.get("event") or {}).get("venue") for k, c in _ev4 if k == "PALDEA_PORTO_MARINADA"
               and (c.get("event") or {}).get("world") == "paldea_auction")
-check(len(_cafe) == 1 and _auc == [1, 2, 3], f"the Cafeteria's cook serves it; Porto Marinada's three auctioneers {_auc}")
+check(len(_cafe) == 1 and _auc == [1, 2, 3, 4], f"the Cafeteria's cook serves it; Porto Marinada's four auctioneers {_auc}")
 _q5 = story.story_flags.pop("pd_bbq", None)
 story.story_flags["pd_bbq"] = {"active": [], "done": 0}
 _d5 = _bb5.quests(story)
@@ -410,21 +395,6 @@ check(_w0 == 0 and _w1 == 1 and _k11 in ("rayquaza", "kyurem", "necrozma") and _
       f"three raids won with friends: a group-only treat ({_k11})")
 _fc11["group_quests"] = _gq0
 story.story_flags.clear(); story.story_flags.update(_f11)
-
-print("12-15 (the hub): a set encounter keeps its own Tera Type - no shimmering wild Tera on a legend, a raid or a boss")
-from src.pokemon import zpower as _zp15
-class _R15:
-    def random(self): return 0.0
-    def choice(self, xs): return "FAIRY"
-_ar15 = story.current_area_key
-story.current_area_key = "PALDEA_MESAGOZA"
-_m15 = mk(244); _m15.tera_type = "FIRE"; _m15._set_tera = True
-_zp15.wild_tera(g, _m15, _R15())
-_n15 = mk(244); _n15.tera_type = "FIRE"
-_zp15.wild_tera(g, _n15, _R15())
-story.current_area_key = _ar15
-check(_m15.tera_type == "FIRE" and not getattr(_m15, "_wild_tera", False) and _n15.tera_type == "FAIRY",
-      f"Entei's set Tera stays Fire; a plain wild one still shimmers ({_m15.tera_type}, {_n15.tera_type})")
 
 print("G10 (12-15): the Item Printer (Bulbapedia's Item Printer page)")
 from src.world import paldea_printer as _pr, paldea_lp as _lp10, battle_points as _bp10

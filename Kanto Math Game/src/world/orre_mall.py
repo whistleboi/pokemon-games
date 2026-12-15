@@ -3,7 +3,9 @@ Orre's towns). Its plain shelves are "SHOP" options with their own stock (the ar
 the Mart has no part for:
     {"world": "orre_mall", "sell": "starters" | "fossils"}   a Pokemon for $3,000 (the fan game's sets: level, moves, nature)
     {"world": "orre_mall", "shiny": true}                     makes a party Pokemon Shiny for $3,000
-    {"world": "orre_mall", "mega": true}                      the Mega Stone for a party Pokemon that has one, $50,000
+    {"world": "orre_mall", "mega": true}                      the Mega Stone for a party Pokemon that has one, $50,000;
+                                                             the first visit: a Mega Ring, free (Jordan 12-15: ours - nobody
+                                                             in Orre had a Key Stone to use the stones with)
 Moves the game doesn't know are left out of a set (its own level-up moves stay)."""
 PRICE = 3000          # (the fan game's: each Pokemon, and the shiny-maker)
 MEGA_PRICE = 50000
@@ -112,6 +114,12 @@ def _stones(game, pid):
 
 def _mega(state, lines, show):
     game, story = state.game, state.game.story_manager
+    from src.pokemon import forms
+    if not forms.has_key_stone(story.inventory):
+        story.add_item("MEGA_RING", 1)
+        return show(["Mega Dealer: You've no Key Stone? Then the finest Mega Stone in Orre is only a pretty marble!",
+                     "Mega Dealer: Here, a Mega Ring, on the house. It's good for business.", "You received a MEGA RING!",
+                     "Mega Dealer: With it, a Pokemon can Mega Evolve once a battle, if you have its Mega Stone. Now, shall we talk stones?"])
     team = [p for p in story.player_team if p]
     rows = [(f"{_name(game, p.id)} Lv {p.level}", i) for i, p in enumerate(team)]
     label = lambda k: k.replace("_", " ").title()

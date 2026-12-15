@@ -341,7 +341,9 @@ class WalkTownState(TownWalkUps, CityState):
                 self.doors[(x, y)] = kinds.get(letter, "house")
         deep = art.SEA_CHARS if m.get("surf", True) else ""  # (a town's water is crossed with Surf, as on the routes (11-18: every town and room, as in the games: Cerulean
         wade = {tuple(t) for t in m.get("wade", [])}   # and Mikan Gyms' pools too); "surf": false walks it. "wade": water tiles walked anyway, Tangelo's to Lapras)
-        self.rows = ["".join("D" if (x, y) in doors else "$" if c == "$" else "/" if c == "/" and m.get("rock_climb") else "o" if c in deep and (x, y) not in wade else "2" if c == "2" else ("." if c in art.OPEN and (not m.get("walk_on") or c in m["walk_on"]) else "#") for x, c in enumerate(row))
+        wet = {tuple(t) for t in m.get("wet", [])}   # ("wet": people standing in the water - a wild Tera Slowbro on its lake, 12-15: their
+        #  tile is water under them, surfed over once they are gone)
+        self.rows = ["".join("D" if (x, y) in doors else "$" if c == "$" else "/" if c == "/" and m.get("rock_climb") else "o" if (c in deep or (c == "N" and deep and (x, y) in wet)) and (x, y) not in wade else "2" if c == "2" else ("." if c in art.OPEN and (not m.get("walk_on") or c in m["walk_on"]) else "#") for x, c in enumerate(row))
                      for y, row in enumerate(grid)]
         _soil = {(int(t[0]), int(t[1])) for t in (m.get("berry_soil") or [])}
         if _soil:   # (a town's soft soil: plain ground in the flat picture, the soil and its plant drawn over it - _draw_town_soil;
@@ -3258,7 +3260,8 @@ class WalkTownState(TownWalkUps, CityState):
         tm = self.town_map if isinstance(getattr(self, "town_map", None), dict) else {}
         m = (tm.get("rooms") or {}).get(self.room) if getattr(self, "room", None) else tm
         art = (m or {}).get("art") or []
-        return art[t[1]][t[0]] if 0 <= t[1] < len(art) and 0 <= t[0] < len(art[t[1]]) else "."
+        c = art[t[1]][t[0]] if 0 <= t[1] < len(art) and 0 <= t[0] < len(art[t[1]]) else "."
+        return "o" if c == "N" and [t[0], t[1]] in ((m or {}).get("wet") or []) else c   # (someone standing in the water)
 
     def _live_feet(self):
         """Where you are now (tiles, mid-step too)."""
@@ -3483,6 +3486,8 @@ class WalkTownState(TownWalkUps, CityState):
         sc.props.extend(__import__("src.world.paldea_photos", fromlist=["props"]).props(self, sc))   # (Perrin's tent: G14)
         from src.world import drayden_gym as _dg   # (Drayden's Gym: the black dragon heads under the lift pads)
         sc.props.extend(_dg.props(self, sc, h))
+        from src.world import galar_camps as _gcs   # (Galar's campers' tents: G16 12-15)
+        sc.props.extend(_gcs.props(self, sc, h))
         if getattr(self, "teacup", None):   # (Stow-on-Side Gym's teacups, Shield's own model: src/world/galar_teacup.py)
             from src.world import galar_teacup as _tcup
             sc.props.extend(_tcup.props(self, sc, h))

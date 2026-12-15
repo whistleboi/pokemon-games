@@ -1403,7 +1403,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         state = self._map_to_go_back_to()
         if self.game.story_manager.get_current_region() == "PALDEA":   # (the materials a beaten wild Pokemon drops; F9 12-12)
             from src.world import paldea_lp
-            said = paldea_lp.battle_over(self)
+            from src.world import paldea_tera   # (a wild Tera Pokemon's League Points; gone till midnight - 12-15)
+            said = " ".join(t for t in (paldea_lp.battle_over(self), paldea_tera.over(self)) if t)
             if said and hasattr(state, "flash"):
                 state.flash(said, 150)
         return state
@@ -2558,6 +2559,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             self.opponent_pokemon.current_hp = self.opponent_hp
             messages += self.mv_note_hit(mon, target, damage)  # (Counter, Rage, Destiny Bond...)
         messages += self.held_after_action()  # (held berries: HP, a condition, a pinch)
+        if getattr(self.opponent_pokemon, "_tera_jewel", False):   # (a wild Tera Pokemon's jewel breaks at a fifth of its HP: 12-15)
+            from src.world import paldea_tera
+            messages += paldea_tera.crack(self.opponent_pokemon, self.opponent_hp, self.opp_max_hp)
         if damage:
             mon.counters["attacks"] = mon.counters.get("attacks", 0) + 1
             if self._last_was_crit:
@@ -4149,6 +4153,10 @@ class WildBattleState(TrainerBattleState):
             lines = list(getattr(self, "win_lines", None) or
                          [f"{self.opponent_pokemon.display_name.upper()} was defeated!"])
             for item, qty in getattr(self, "boss_rewards", {}).items():
+                if item == "balls":   # (the Black Fog's: Poke Balls have their own count, 12-15)
+                    story.balls_left += qty
+                    lines.append(f"You received {qty} POKé BALLS!")
+                    continue
                 story.inventory[item] = story.inventory.get(item, 0) + qty
                 lines.append(f"You received {forms.item_label(item).upper()}" + (f" x{qty}!" if qty > 1 else "!"))
             self.player_won = True
@@ -4447,6 +4455,11 @@ class WildBattleState(TrainerBattleState):
     def throw_from_bag(self):
         """A ball thrown from the Bag during a wild battle (it still has its HP): the foe gets its
         turn if the ball doesn't hold."""
+        from src.world import paldea_tera
+        if paldea_tera.sealed(self.opponent_pokemon, self.opponent_hp, self.opp_max_hp):   # (a wild Tera Pokemon in its jewel: 12-15)
+            self.action_menu.set_visibility(False)
+            self.show_message(["The Tera Jewel would knock the Ball away!", "Wear it down until the jewel breaks."], callback=self.return_to_menu)
+            return
         self._mid_battle_throw = True
         self.action_menu.set_visibility(False)
         if self.math_ui:

@@ -1107,6 +1107,11 @@ if _pl is not None:
     _pl.pick(len(story.player_team) - 1)
 _g7c["shiny"] = _new is not None and _new.is_shiny and story.money == 94000
 _tap_through(t)
+for _k in ("MEGA_RING", "MEGA_BRACELET"):
+    story.inventory.pop(_k, None)
+_talk_to(t, "Mega Stone Dealer")   # (12-15: no Key Stone yet, so he gives a Mega Ring, free, and once)
+_tap_through(t)
+_g7c["mega ring"] = story.inventory.get("MEGA_RING", 0) == 1 and story.money == 94000 and not isinstance(g.current_state, _PLS)
 _talk_to(t, "Mega Stone Dealer")
 _pl = _til(lambda s: isinstance(s, _PLS))
 if _pl is not None:

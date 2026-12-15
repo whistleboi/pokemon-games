@@ -54,6 +54,8 @@ class DonutShopState(_MenuState):
                         "Each star berry adds a star, and deeper zones need more stars.",
                         "Secret recipes: 3 of the same taste makes a PERFECT donut (+1 star),",
                         "and 3 different tastes makes a RAINBOW donut (more time in a rift of its taste)!"] if first else None
+        from src.world import kalos_mega_dimension as zmd   # (the legends' recipes, while they're needed - Kalos, 12-15)
+        self.pending = (self.pending or []) + zmd.recipe_lines(self.story) or None
 
     # -- picking
     def star_berries(self):

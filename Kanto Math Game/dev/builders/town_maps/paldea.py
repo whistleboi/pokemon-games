@@ -2017,6 +2017,16 @@ for _vn, _vdx, _vlook in ((2, 3, "sheet:kx_woman_1.png"), (3, -3, "sheet:kx_man_
              condition=["not:pd_kofu_test"]),
         {"text": "Auctioneer", "action": "EVENT", "_look": _vlook, "condition": ["pd_kofu_test"],
          "event": {"world": "paldea_auction", "venue": _vn}}])
+# (Sign-off 7, Jordan 12-15: the fourth auction, the legends' own items; and Atticus's stall at the side - in Scarlet once Team Star's
+#  stories and The Indigo Disk are told - selling ninja suits: src/world/paldea_ninja.py. Their spots are ours.)
+_add(PM, _AUCTION_AT[0] + 6, _AUCTION_AT[1], [
+    _say("Auctioneer", "Auctioneer: The auctions here are for regulars. Kofu's Gym Test is the way in.", _look="sheet:kx_man_2.png",
+         condition=["not:pd_kofu_test"]),
+    {"text": "Auctioneer", "action": "EVENT", "_look": "sheet:kx_man_2.png", "condition": ["pd_kofu_test"],
+     "event": {"world": "paldea_auction", "venue": 4}}])
+_add(PM, _AUCTION_AT[0] + 10, _AUCTION_AT[1] + 2, {"text": "Atticus", "action": "EVENT", "_look": "sheet:g5_atticus.png",
+                                                  "condition": ["pd_atticus", "pd_ud_done"],
+                                                  "event": {"world": "paldea_ninja", "lines": []}})
 _add(CA, *KOFU_COURT, [
     _ev("Kofu", KOFU, "paldea_kofu", ["pd_kofu_test", "not:pd_kofu"]),
     _say("Kofu", "Kofu: What a feast of a battle! Come back hungry anytime.", _look=KOFU, condition=["pd_kofu"])])
@@ -2036,10 +2046,10 @@ NAVI_GATE = _w5("NAVI_BASE", 3182, 3248)
 NAVI_GRUNT = _w5("NAVI_BASE", 3186, 3254)
 ATTICUS_SPOT = _w5("NAVI_BASE", 3118, 3202)
 _add(NB, *NAVI_GATE, [
-    _say("Youssef", "Youssef: This is the Navi Squad's base. Atticus doesn't want visitors.", _look="sheet:kx_schoolboy.png",
+    _say("Youssef", "Youssef: This is the Navi Squad's base. Atticus doesn't want visitors.", _look="sheet:@student_youssef",
          condition=["not:pd_cassiopeia_1"]),
-    _ev("Youssef", "sheet:kx_schoolboy.png", "paldea_youssef", ["pd_cassiopeia_1", "not:pd_youssef"]),
-    _say("Youssef", "Youssef: Atticus... I hope he's okay.", _look="sheet:kx_schoolboy.png", condition=["pd_youssef"])])
+    _ev("Youssef", "sheet:@student_youssef", "paldea_youssef", ["pd_cassiopeia_1", "not:pd_youssef"]),
+    _say("Youssef", "Youssef: Atticus... I hope he's okay.", _look="sheet:@student_youssef", condition=["pd_youssef"])])
 _add(NB, *NAVI_GRUNT, [
     _say("Team Star Grunt", "Grunt: Get past Youssef first, if you can!", _look="sheet:g5_star_grunt_m.png", condition=["not:pd_youssef"]),
     {"text": "Team Star Grunt", "action": "EVENT", "_look": "sheet:g5_star_grunt_m.png",
@@ -2444,10 +2454,10 @@ _add(MD, *GRATE, [
                   "(Clue: extra crispy, Fire Blast style!)"], "flag": "pd_clue_cook"}},
     _say("Grate", "(A dark grate, with steps all around it.)", _look="unseen", condition=["not:pd_larry_signup"])])
 _add(EATERY, 4, 30, [
-    {"text": "Regular", "action": "EVENT", "_look": "sheet:kx_gentleman.png", "condition": ["pd_larry_signup"], "event": {
+    {"text": "Regular", "action": "EVENT", "_look": "sheet:g5_eatery_regular.png", "condition": ["pd_larry_signup"], "event": {
         "lines": ["Regular: The secret menu? The regulars always have it with a squeeze of lemon.",
                   "(Clue: lemon!)"], "flag": "pd_clue_garnish"}},
-    _say("Regular", "Regular: Best food in Medali, this place.", _look="sheet:kx_gentleman.png",
+    _say("Regular", "Regular: Best food in Medali, this place.", _look="sheet:g5_eatery_regular.png",
          condition=["not:pd_larry_signup"])])
 _add(EATERY, 16, 30, [
     {"text": "Waiter", "action": "EVENT", "_look": CLERK, "condition": ["pd_larry_signup", "not:pd_larry_menu"],
@@ -2494,10 +2504,10 @@ _RYME_STAGES = [dict(json.loads(json.dumps(__import__('src.world.story_events', 
                 for k, f in (("paldea_ryme_tas", "pd_ryme_1"), ("paldea_ryme_lani", "pd_ryme_2"), ("paldea_ryme_sledge", "pd_ryme_3"))]
 _add(MV, *_SLEDGE, [
     _say("MC Sledge", "MC Sledge: Sign up at the Gym first, then come show the crowd what you've got!",
-         _look="sheet:kx_punk_m.png", condition=["not:pd_ryme_signup"]),
-    {"text": "MC Sledge", "action": "EVENT", "_look": "sheet:kx_punk_m.png", "condition": ["pd_ryme_signup", "not:pd_ryme_3"],
+         _look="sheet:g5_mc_sledge.png", condition=["not:pd_ryme_signup"]),
+    {"text": "MC Sledge", "action": "EVENT", "_look": "sheet:g5_mc_sledge.png", "condition": ["pd_ryme_signup", "not:pd_ryme_3"],
      "event": {"stages": _RYME_STAGES}},   # (after the first, the next comes by itself: the scenes below)
-    _say("MC Sledge", "MC Sledge: Ryme's on! Make some noise!", _look="sheet:kx_punk_m.png", condition=["pd_ryme_3"])])
+    _say("MC Sledge", "MC Sledge: Ryme's on! Make some noise!", _look="sheet:g5_mc_sledge.png", condition=["pd_ryme_3"])])
 for _r in (1, 2):   # (back to back, as in Scarlet: the next Gym Trainer steps up as you come off the last battle, your team healed)
     MV.setdefault("scenes", []).append(
         {"trigger": {"zone": _zone(MV, *_SLEDGE, 2)}, "condition": ["pd_ryme_%d" % _r, "not:pd_ryme_%d" % (_r + 1)],
@@ -4885,13 +4895,13 @@ BB_COASTAL_PLAZA = (101, 194)   # (the file's subarea_su2bigfourfairy, its middl
 BB_PLAZAS = {"SAVANNA_BIOME": (74, 315), "COASTAL_BIOME": BB_COASTAL_PLAZA, "CANYON_BIOME": (241, 235), "POLAR_BIOME": (189, 259)}
 _CO = T3["COASTAL_BIOME"]
 _add(_CO, BB_COASTAL_PLAZA[0] - 2, BB_COASTAL_PLAZA[1] + 1, [
-    {"text": "Instructor", "action": "EVENT", "_look": "sheet:b2_c52.png", "condition": ["pd_bb_terarium", "not:pd_bb_class1", "world:blueberry_story:alolan"], "event": {
+    {"text": "Instructor", "action": "EVENT", "_look": "sheet:g5_bb_instructor.png", "condition": ["pd_bb_terarium", "not:pd_bb_class1", "world:blueberry_story:alolan"], "event": {
         "lines": ["Instructor: An Alolan form! Same Pokemon, but Alola's sun and sea changed how it looks. Full marks!",
                   "Lacey: Nice work. Class dismissed! Oh - Blueberry Quests: little jobs that earn you Blueberry Points. BP pays for most things here.",
                   "Lacey: And someone's waiting for you at the Central Plaza. Go on!"],
         "flag": "pd_bb_class1"}},
     _say("Instructor", "Instructor: Today's assignment: catch an Alolan form and show it to me. Alolan Grimer and Muk live right here in the Coastal Biome!",
-         "Instructor: (Bring it with you in your party.)", _look="sheet:b2_c52.png",
+         "Instructor: (Bring it with you in your party.)", _look="sheet:g5_bb_instructor.png",
          condition=["pd_bb_terarium", "not:pd_bb_class1", "not:world:blueberry_story:alolan"])])
 _add(_CO, BB_COASTAL_PLAZA[0] + 2, BB_COASTAL_PLAZA[1] + 1, [
     _say("Lacey", "Lacey: Welcome to class! Today's lesson is regional forms. Listen to the instructor!", _look=LACEY,
@@ -5040,13 +5050,13 @@ _add(BB_CLUB, *_spot(BB_CLUB, 23, 10), [
 # students who battle only Pokemon caught in the Terarium.
 CRISPIN, AMARYS = "sheet:g5_crispin.png", "sheet:g5_amarys.png"   # (12-13: their own, dev/builders/paldea_walkers.py)
 # The Item Printer (G10 12-15, Bulbapedia: Reese of the Science Club, in the League Club Room; 200 BP installs it -
-# src/world/paldea_printer.py). Her spot is ours; her sheet a Blueberry student's stand-in (skip list).
-_add(BB_CLUB, *_spot(BB_CLUB, 30, 13), {"text": "Reese", "action": "EVENT", "_look": "sheet:g5_student_blueberry_f1.png",
+# src/world/paldea_printer.py). Her spot is ours; her sheet her own (dev/builders/paldea_named.py).
+_add(BB_CLUB, *_spot(BB_CLUB, 30, 13), {"text": "Reese", "action": "EVENT", "_look": "sheet:g5_reese.png",
                                         "condition": ["pd_bb_club"], "event": {"world": "paldea_printer"}})
 # Synclaire and the Synchro Machine (G11 12-15, Bulbapedia: from Synclaire in the Central Plaza after her trial test, once
-# The Indigo Disk is done - here once Terapagos is caught). Her spot is ours; her sheet a Blueberry student's stand-in (skip list).
+# The Indigo Disk is done - here once Terapagos is caught). Her spot is ours; her sheet her own (dev/builders/paldea_named.py).
 _add(TP, *_spot(TP, BB_DOOR[0] - 4, BB_DOOR[1] + 4), [
-    {"text": "Synclaire", "action": "EVENT", "_look": "sheet:g5_student_blueberry_f2.png", "condition": ["pd_ud_done"],
+    {"text": "Synclaire", "action": "EVENT", "_look": "sheet:g5_synclaire.png", "condition": ["pd_ud_done"],
      "event": {"world": "paldea_synchro"}}])
 # The League Club Room's rematches (G4 12-14, Bulbapedia's Lacey / Drayton / Crispin / Amarys / Carmine / Kieran pages):
 # once Terapagos is caught, the BB Elite Four battle you here once a day with their Elite Four teams; after Mochi Mayhem
@@ -5253,7 +5263,7 @@ _B2_SHEET = {   # everyone else on a borrowed class sheet (Center, shops, Gym st
     # Academy Students (Jordan 12-08: classes walk on Black 2's own sheet before any Gemini one): School Kid boy/girl
     "kx_schoolboy": "b2_c13", "kx_school_boy_t": "b2_c13", "kx_schoolgirl": "b2_c15", "kx_school_girl_t": "b2_c15"}
 _B2_KEEP = ("Dendra", "Gisela", "Adara", "Jacq", "Mr. Jacq")   # (named: on Jordan's Gemini list)
-_B2_BY_NAME = {"Emily": "b2_c184", "Rafael": "b2_c183", "Old Man": "b2_c28", "MC Sledge": "b2_c56"}
+_B2_BY_NAME = {"Emily": "b2_c184", "Rafael": "b2_c183", "Old Man": "b2_c28"}
 
 
 # Jordan 12-09: the Academy's students walk on our own student sheets (dev/paldea/drawn_sheets/make_students.py; sources
@@ -5275,7 +5285,7 @@ def _b2_sheet(val, who, student=False):
     pre = "sheet:" if val.startswith("sheet:") else ""
     base = val[len(pre):]
     stem = base[:-4] if base.endswith(".png") else base
-    if stem.startswith("g5_student_"):   # (a uniform already: Blueberry's students changed into the Academy's for their battles, 12-13)
+    if stem.startswith(("g5_student_", "@student_")):   # (a uniform already: Blueberry's students changed into the Academy's for their battles, 12-13)
         return val
     if who in ("Gisela", "Adara"):   # (Medali's two students, in Academy uniform)
         return pre + _student_look(who, "f")
@@ -5745,7 +5755,7 @@ _add(HALL, *M_PARCEL, [
     _say("Delivery Worker", "Delivery Worker: All delivered! Have a good one.", _look=CLERK, condition=["pd_mochi_berry"])])
 # Peachy's stand, beside the Community Center
 M_PEACHY = _spot(MT, _KC_DOOR[0] + 4, _KC_DOOR[1] + 1)
-PEACHY = "sheet:b2_c66.png"
+PEACHY = "sheet:g5_peachy.png"
 _add(MT, *M_PEACHY, [
     _say("Peachy", "Peachy: Welcome to Peachy's! Kitakami's own mochi - sweet as anything!", _look=PEACHY,
          condition=[{"any": ["not:pd_mochi_berry", "pd_mochi_start"]}]),
@@ -5857,7 +5867,7 @@ MT.setdefault("scenes", []).append({
     "cast": [_here(MT, KIERAN, (M_KIERAN[0], M_KIERAN[1]), ["Kieran: Nemona! ...She's not out here either.",
                                                            "Kieran: Hey - those two from the orchard. Let's ask them!"])]})
 _add(MT, *M_WORKERS, [
-    {"text": "Aya", "action": "EVENT", "_look": "sheet:b2_c23.png", "condition": ["pd_mochi_out", "not:pd_mochi_workers"], "event": {
+    {"text": "Aya", "action": "EVENT", "_look": "sheet:g5_aya.png", "condition": ["pd_mochi_out", "not:pd_mochi_workers"], "event": {
         "lines": ["Kieran: Excuse me - have you seen a girl go by? Green hair, really loud...",
                   "Aya: Mochi... mochiii...", "Shige: More... mochi...",
                   "(Their eyes glow a dull purple - the same as Carmine's!)",
@@ -5867,10 +5877,10 @@ _add(MT, *M_WORKERS, [
                              ["Aya: Mochi... ...Huh? Where am I?",
                               "Kieran: They - they've gone to sleep, standing up. Come here, Champ - let me patch your team up first.",
                               "Kieran: Nemona went up the road - towards Kitakami Hall. Come on!"])}},
-    _say("Aya", "Aya: ...Zzz... mochi...", _look="sheet:b2_c23.png", condition=["pd_mochi_workers", "not:pd_mochi_done"])])
+    _say("Aya", "Aya: ...Zzz... mochi...", _look="sheet:g5_aya.png", condition=["pd_mochi_workers", "not:pd_mochi_done"])])
 _add(MT, M_WORKERS[0] + 1, M_WORKERS[1], [
-    _say("Shige", "Shige: More... mochi...", _look="sheet:b2_c69.png", condition=["pd_mochi_out", "not:pd_mochi_workers"]),
-    _say("Shige", "Shige: ...Zzz...", _look="sheet:b2_c69.png", condition=["pd_mochi_workers", "not:pd_mochi_done"])])
+    _say("Shige", "Shige: More... mochi...", _look="sheet:g5_shige.png", condition=["pd_mochi_out", "not:pd_mochi_workers"]),
+    _say("Shige", "Shige: ...Zzz...", _look="sheet:g5_shige.png", condition=["pd_mochi_workers", "not:pd_mochi_done"])])
 # (Kieran heals you after the workers: the battle's rewards can't, so the heal rides on his next words, as a nurse's)
 _add(MT, M_KIERAN[0] - 2, M_KIERAN[1] + 3, {
     "text": "Kieran", "action": "EVENT", "_look": KIERAN, "condition": ["pd_mochi_workers", "not:pd_mochi_grand_on"], "event": {
@@ -6160,6 +6170,79 @@ _spec = _ilu.spec_from_file_location("paldea_looks", os.path.join(os.path.dirnam
 _looks = _ilu.module_from_spec(_spec)
 _spec.loader.exec_module(_looks)
 _looks.portraits(MAPS)
+# Sign-off 11 (Jordan 12-15): the Black Fog haunts the fog of Dalizapa Passage (src/world/black_fog.py).
+_add(DZ, *_spot(DZ, 293, 98), {"text": "The Black Fog", "action": "EVENT", "color": "PURPLE", "_look": "mon:93:black_fog",
+                              "condition": ["world:black_fog:dalizapa"], "event": {"world": "walked_legend", "lines": [
+                                  "The air turns ice-cold. Black fog pours through the passage...",
+                                  "Two huge eyes open in the mist. A giant Haunter rises: the Black Fog!",
+                                  "Long ago people worshipped it as a god. It feeds on dreams. Don't let it get yours!"],
+                                  "legend": {"id": 10501, "name": "Black Fog", "level": 50, "victory_flag": "black_fog_banished_dalizapa",
+                                             "fog": "dalizapa", "no_catch": True, "won": [
+                                                 "The Black Fog is too proud to ever be caught.",
+                                                 "It Self-Destructs in a burst of black mist... and is gone.",
+                                                 "But a cold whisper lingers: it will rise again in another haunted place."],
+                                             "rewards": {"balls": 10, "RARE_CANDY": 3}}}})
+# Sign-off 13 (Jordan 12-15): Scarlet's 110 fixed wild Tera Pokemon, each on its own spot of the file, back every midnight, and
+# the Terarium's twelve Stellar crystals after The Indigo Disk (paldea_tera.json; src/world/paldea_tera.py).
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_tera.json"), encoding="utf-8") as _f:
+    _TERA = json.load(_f)
+_TERA_IN = {"t_su1_area04_08": "ONIS_MAW", "area06_05": "ALFORNADA_CAVERN", "area06_06": "ALFORNADA_CAVERN", "area06_14": "SOUTH_SIX",
+            "t_su2_area04_32": "CHARGESTONE_CAVERN", "t_su2_area04_34": "CHARGESTONE_CAVERN", "t_su2_area02_33": "TORCHLIT_LABYRINTH",
+            "t_su2_area02_27": "COASTAL_BIOME", "area17_23": "DALIZAPA"}   # (two maps over one another there: Bulbapedia's place)
+_TERA_FORM = {128: 2057, 89: 2016, 75: 2013}   # (Combat Breed Tauros, Alolan Muk and Graveler: our numbers)
+_T3_KEYS = ("SAVANNA_BIOME", "COASTAL_BIOME", "CANYON_BIOME", "POLAR_BIOME", "CHARGESTONE_CAVERN", "TORCHLIT_LABYRINTH")
+TERA_AT = {}   # spot -> (geo name, x, y, how far from the file's own spot)
+_TERA_CAN = {}
+
+
+def _tera_place(key, at):
+    """The file's spot on our maps: the one whose reachable ground (or, for one that swims, water) is nearest."""
+    mons = [k for k in _BY_ANY if (k in _T3_KEYS if ("su2" in key or key.startswith("stellar")) else k in K1 if "su1" in key else k not in K1 and k not in T3)]
+    best = None
+    for g in [_TERA_IN[key]] if key in _TERA_IN else mons:
+        geo, m = GEO[g], _BY_ANY[g]
+        if not geo.get("origin") or not (geo.get("outdoor") or key in _TERA_IN) or "ZERO" in g:
+            continue
+        x, y = int((at[0] - geo["origin"][0]) / geo["tile_m"]), int((geo["origin"][1] + at[2]) / geo["tile_m"])
+        if not (-20 <= x < len(m["art"][0]) + 20 and -20 <= y < len(m["art"]) + 20):
+            continue
+        if g not in _TERA_CAN:
+            _TERA_CAN[g] = _walked(m, OPEN + "/o$2")
+        near = [(abs(a - x) + abs(b - y), b, a) for b in range(max(0, y - 40), min(len(m["art"]), y + 41))
+                for a in range(max(0, x - 40), min(len(m["art"][0]), x + 41)) if (a, b) in _TERA_CAN[g] and m["art"][b][a] in OPEN + "o"]
+        if near and (best is None or min(near)[0] < best[0]):
+            d, b, a = min(near)
+            best = (d, g, a, b)
+    assert best, key
+    return best
+
+
+def _tera_one(key, e, cond, spot=None):
+    t = {"key": spot or key, "id": _TERA_FORM.get(e["id"], e["id"]) if e.get("form") else e["id"], "level": e["level"], "tera": e["tera"]}
+    if e["moves"]:
+        t["moves"] = e["moves"]
+    return {"text": "Tera Pokemon", "action": "EVENT", "_look": "mon:%d" % t["id"], "no_tag": True, "condition": cond,
+            "event": {"world": "paldea_tera", "tera": t}}
+
+
+def _wet(m, x, y):
+    """Someone to stand here in the water: the tile stays water under them (the map's "wet")."""
+    if m["art"][y][x] == "o":
+        m.setdefault("wet", []).append([x, y])
+
+
+for _key, _e in _TERA["spots"].items():
+    _d, _g, _x, _y = _tera_place(_key, _e["at"])
+    TERA_AT[_key] = (_g, _x, _y, _d)
+    _wet(_BY_ANY[_g], _x, _y)
+    _at_desk(_BY_ANY[_g], _x, _y, _tera_one(_key, _e, ["world:paldea_tera:" + _key]))
+for _key, _e in _TERA["stellar"].items():
+    _key = "stellar_" + _key
+    _d, _g, _x, _y = _tera_place(_key, _e["at"])
+    TERA_AT[_key] = (_g, _x, _y, _d)
+    _wet(_BY_ANY[_g], _x, _y)
+    _at_desk(_BY_ANY[_g], _x, _y, [_tera_one(_key, _o, ["pd_ud_done", "world:paldea_tera:%s:%d/%d" % (_key, _i, len(_e["mons"]))])
+                                   for _i, _o in enumerate(_e["mons"])])
 # G8 (12-15): where a picnic can be set up, as in Scarlet - out in the fields (zones a_w, a_r, and Kitakami's a_su), not
 # in towns or Team Star's bases (src/world/paldea_picnic.py). Each map's geo entry by its 3D picture, P_<name>.png.
 _NO_PICNIC = ("MOSSUI_TOWN", "KITAKAMI_HALL", "LEAGUE", "LEAGUE_ROOF")   # (the League: its grounds, a building's)
@@ -6178,5 +6261,7 @@ if __name__ == "__main__":
     print("gates opened", GATES_OPENED)
     print("Underdepths: levels", UD_LEVELS, "joins", UD_JOINED, "pits", len(UD_PITS), "gated", UD_GATED)
     print("Stellar Pokemon:", UD_STELLAR_AT)
+    print("wild Tera over 8 tiles from the file's spot:", {k: v for k, v in TERA_AT.items() if v[3] > 8})
+    print("wild Tera by map:", sorted((v[0], k) for k, v in TERA_AT.items()))
     for (a, b), n in sorted(SEAMS.items()):
         print("%s -> %s: %d tiles" % (a, b, n))

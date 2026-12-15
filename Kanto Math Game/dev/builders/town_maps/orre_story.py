@@ -1574,7 +1574,7 @@ GAP_BALLS = {
     "PHENAC_CITY": [("out", "HYPER POTIONS", "HYPER_POTION", 2, "orre_part2", "by the fountain"),
                     ("out", "ULTRA BALLS", "ULTRA_BALL", 3, "orre_part2", "by the canal"),
                     ("gym", "PP UP", "PP_UP", 1, "orre_part2", "behind the counter"),
-                    ("gym", "TM WATER PULSE", "TM135", 1, "orre_part2", "by the pool"),
+                    ("gym", "TM ICE BEAM", "TM135", 1, "orre_part2", "by the pool"),
                     ("gym", "WATER STONE", "WATER_STONE", 1, "orre_part2", "in the fountain")],
     "POKEMON_HQ_LAB": [("out", "ANTIDOTES", "ANTIDOTE", 2, None, "by the gate"),
                        ("lab", "POTIONS", "POTION", 3, None, "on a shelf")],

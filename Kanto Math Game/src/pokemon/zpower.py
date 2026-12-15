@@ -41,25 +41,6 @@ def orb_charged(story):
     return not story.story_flags.get(ORB_EMPTY)
 
 
-WILD_TERA_CHANCE = 1 / 50   # (Paldea's wild Pokemon that come Terastallized - any type, often not their own; Scarlet's)
-
-
-def wild_tera(game, mon, rng=random):
-    """A newly met wild Pokemon in Paldea: now and then it shimmers, Terastallized as the battle starts, with a Tera Type
-    that is any of the 18 - kept if you catch it (G3 12-14, Bulbapedia's Terastal phenomenon page)."""
-    if (getattr(mon, "_set_tera", False) or getattr(mon, "raid_stage", None) or getattr(mon, "tera_crystal", None)
-            or mon.__dict__.get("_hp_mult")):   # (a set encounter - a legend, a raid, a boss: its own Tera Type stays, 12-15)
-        return mon
-    try:
-        if game.story_manager.get_current_region() != "PALDEA" or rng.random() >= WILD_TERA_CHANCE:
-            return mon
-    except Exception:
-        return mon
-    mon.tera_type = rng.choice(TYPES)
-    mon._wild_tera = True
-    return mon
-
-
 def recharge(story):
     """A Pokemon Center or a Tera crystal fills the Tera Orb again. True if it was empty."""
     return bool(story.story_flags.pop(ORB_EMPTY, None))

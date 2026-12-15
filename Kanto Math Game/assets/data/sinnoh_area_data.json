@@ -1398,7 +1398,7 @@
             {"text": "Shop", "action": "SHOP"},
             {"text": "Day Care Center", "action": "EVENT", "door": "daycare", "event": {"lines": ["Leave two Pokemon with the lady at the counter, and they'll grow while you travel.", "If they get along, sometimes an Egg turns up. Nobody knows where it comes from!"]}},
             {"text": "Solaceon Ruins", "action": "TRAVEL", "target_area": "SOLACEON_RUINS"},
-            {"text": "PP UP", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_pp_up_solaceon_town_t04_40_22", "event": {"lines": ["A Pp Up, lying by the path."], "gift_item": {"PP_UP": 1}, "flag": "got_pp_up_solaceon_town_t04_40_22"}},
+            {"text": "PP UP", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_pp_up_solaceon_town_t04_40_22", "event": {"lines": ["A PP Up, lying by the path."], "gift_item": {"PP_UP": 1}, "flag": "got_pp_up_solaceon_town_t04_40_22"}},
             {"text": "RARE CANDY", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_rare_candy_solaceon_town_t04_50_13", "event": {"lines": ["A Rare Candy, left on the ground."], "gift_item": {"RARE_CANDY": 1}, "flag": "got_rare_candy_solaceon_town_t04_50_13"}}
         ],
         "on_enter_event": null,
@@ -2253,7 +2253,7 @@
             {"text": "Route 207", "action": "EXIT", "target_area": "SINNOH_ROUTE_207", "condition": "can_exit", "color": "RED"},
             {"text": "Wayward Cave", "action": "EXIT", "target_area": "WAYWARD_CAVE", "condition": "can_exit", "color": "RED"},
             {"text": "POISON BARB", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_poison_barb_sinnoh_route_206_r206_4_47", "event": {"lines": ["A Poison Barb, lying in the grass."], "gift_item": {"POISON_BARB": 1}, "flag": "got_poison_barb_sinnoh_route_206_r206_4_47"}},
-            {"text": "PP UP", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_pp_up_sinnoh_route_206_r206_25_103", "event": {"lines": ["A Pp Up, dropped by the path."], "gift_item": {"PP_UP": 1}, "flag": "got_pp_up_sinnoh_route_206_r206_25_103"}},
+            {"text": "PP UP", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_pp_up_sinnoh_route_206_r206_25_103", "event": {"lines": ["A PP Up, dropped by the path."], "gift_item": {"PP_UP": 1}, "flag": "got_pp_up_sinnoh_route_206_r206_25_103"}},
             {"text": "BURN HEAL", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_burn_heal_sinnoh_route_206_r206_14_76", "event": {"lines": ["A Burn Heal, tucked behind a tree."], "gift_item": {"BURN_HEAL": 1}, "flag": "got_burn_heal_sinnoh_route_206_r206_14_76"}},
             {"text": "SUPER REPEL", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_super_repel_sinnoh_route_206_r206_26_55", "event": {"lines": ["A Super Repel, left near a ledge."], "gift_item": {"SUPER_REPEL": 1}, "flag": "got_super_repel_sinnoh_route_206_r206_26_55"}}
         ],
@@ -2518,7 +2518,7 @@
             {"text": "ELIXIR ", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_elixir_sinnoh_route_212_r212b_83_17", "event": {"lines": ["An Elixir, tucked behind a tree."], "gift_item": {"ELIXIR": 1}, "flag": "got_elixir_sinnoh_route_212_r212b_83_17"}},
             {"text": "BLUE SHARD", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_blue_shard_sinnoh_route_212_r212b_4_8", "event": {"lines": ["A Blue Shard, left near a ledge."], "gift_item": {"BLUE_SHARD": 1}, "flag": "got_blue_shard_sinnoh_route_212_r212b_4_8"}},
             {"text": "LUXURY BALL", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_luxury_ball_sinnoh_route_212_r212ar0102_4_3", "event": {"lines": ["A Luxury Ball, tucked by a bed."], "gift_item": {"LUXURY_BALL": 1}, "flag": "got_luxury_ball_sinnoh_route_212_r212ar0102_4_3"}},
-            {"text": "TM087", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_tm286_sinnoh_route_212_r212ar0103_21_3", "event": {"lines": ["A TM, on the shelf. It's Swagger!"], "gift_item": {"TM286": 1}, "flag": "got_tm286_sinnoh_route_212_r212ar0103_21_3"}}
+            {"text": "TM286", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_tm286_sinnoh_route_212_r212ar0103_21_3", "event": {"lines": ["A TM, on the shelf. It's Swagger!"], "gift_item": {"TM286": 1}, "flag": "got_tm286_sinnoh_route_212_r212ar0103_21_3"}}
         ],
         "next_area": "PASTORIA_CITY",
         "weather_yearly": "ROUTE_212_SOUTH",
@@ -2563,7 +2563,7 @@
             {"text": "MAX REVIVE", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_max_revive_sinnoh_route_213_r213_46_51", "event": {"lines": ["A Max Revive, tucked behind a tree."], "gift_item": {"MAX_REVIVE": 1}, "flag": "got_max_revive_sinnoh_route_213_r213_46_51"}},
             {"text": "WATER STONE", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_water_stone_sinnoh_route_213_r213_86_37", "event": {"lines": ["A Water Stone, left near a ledge."], "gift_item": {"WATER_STONE": 1}, "flag": "got_water_stone_sinnoh_route_213_r213_86_37"}},
             {"text": "TM172", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_tm172_sinnoh_route_213_r213_49_26", "event": {"lines": ["A TM (Roar), sitting in the weeds."], "gift_item": {"TM172": 1}, "flag": "got_tm172_sinnoh_route_213_r213_49_26"}},
-            {"text": "PP UP", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_pp_up_sinnoh_route_213_r213_50_11", "event": {"lines": ["A Pp Up, lying in the grass."], "gift_item": {"PP_UP": 1}, "flag": "got_pp_up_sinnoh_route_213_r213_50_11"}},
+            {"text": "PP UP", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_pp_up_sinnoh_route_213_r213_50_11", "event": {"lines": ["A PP Up, lying in the grass."], "gift_item": {"PP_UP": 1}, "flag": "got_pp_up_sinnoh_route_213_r213_50_11"}},
             {"text": "PROTEIN", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_protein_sinnoh_route_213_r213_77_13", "event": {"lines": ["A Protein, dropped by the path."], "gift_item": {"PROTEIN": 1}, "flag": "got_protein_sinnoh_route_213_r213_77_13"}}
         ],
         "next_area": "PASTORIA_CITY",
@@ -2789,7 +2789,7 @@
             {"text": "FULL RESTORE", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_full_restore_sinnoh_route_222_r222_49_13", "event": {"lines": ["A Full Restore, lying in the grass."], "gift_item": {"FULL_RESTORE": 1}, "flag": "got_full_restore_sinnoh_route_222_r222_49_13"}},
             {"text": "CARBOS", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_carbos_sinnoh_route_222_r222_80_15", "event": {"lines": ["A Carbos, dropped by the path."], "gift_item": {"CARBOS": 1}, "flag": "got_carbos_sinnoh_route_222_r222_80_15"}},
             {"text": "QUICK BALL", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_quick_ball_sinnoh_route_222_r222_73_22", "event": {"lines": ["A Quick Ball, tucked behind a tree."], "gift_item": {"QUICK_BALL": 1}, "flag": "got_quick_ball_sinnoh_route_222_r222_73_22"}},
-            {"text": "PP UP", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_pp_up_sinnoh_route_222_r222_62_14", "event": {"lines": ["A Pp Up, left near a ledge."], "gift_item": {"PP_UP": 1}, "flag": "got_pp_up_sinnoh_route_222_r222_62_14"}}
+            {"text": "PP UP", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_pp_up_sinnoh_route_222_r222_62_14", "event": {"lines": ["A PP Up, left near a ledge."], "gift_item": {"PP_UP": 1}, "flag": "got_pp_up_sinnoh_route_222_r222_62_14"}}
         ],
         "next_area": "SUNYSHORE_CITY",
         "berry_trees": ["AGUAV_BERRY", "BELUE_BERRY", "DURIN_BERRY", "MAGO_BERRY", "QUALOT_BERRY", "SPELON_BERRY", "WIKI_BERRY"],
@@ -2920,7 +2920,7 @@
             {"text": "MAX ELIXIR", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_max_elixir_stark_mountain_d16_26_8", "event": {"lines": ["A Max Elixir, in a dark corner."], "gift_item": {"MAX_ELIXIR": 1}, "flag": "got_max_elixir_stark_mountain_d16_26_8"}},
             {"text": "FULL HEAL", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_full_heal_stark_mountain_d16r0101_6_6", "event": {"lines": ["A Full Heal, beside the cave wall."], "gift_item": {"FULL_HEAL": 1}, "flag": "got_full_heal_stark_mountain_d16r0101_6_6"}},
             {"text": "ESCAPE ROPE", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_escape_rope_stark_mountain_d16r0101_8_23", "event": {"lines": ["An Escape Rope, left behind by a hiker."], "gift_item": {"ESCAPE_ROPE": 1}, "flag": "got_escape_rope_stark_mountain_d16r0101_8_23"}},
-            {"text": "PP UP", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_pp_up_stark_mountain_d16r0101_33_25", "event": {"lines": ["A Pp Up, lying among the rocks."], "gift_item": {"PP_UP": 1}, "flag": "got_pp_up_stark_mountain_d16r0101_33_25"}},
+            {"text": "PP UP", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_pp_up_stark_mountain_d16r0101_33_25", "event": {"lines": ["A PP Up, lying among the rocks."], "gift_item": {"PP_UP": 1}, "flag": "got_pp_up_stark_mountain_d16r0101_33_25"}},
             {"text": "FULL RESTORE", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_full_restore_stark_mountain_d16r0101_25_7", "event": {"lines": ["A Full Restore, in a dark corner."], "gift_item": {"FULL_RESTORE": 1}, "flag": "got_full_restore_stark_mountain_d16r0101_25_7"}},
             {"text": "TM157", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_tm157_stark_mountain_d16r0102_11_44", "event": {"lines": ["A TM (Overheat), beside the cave wall."], "gift_item": {"TM157": 1}, "flag": "got_tm157_stark_mountain_d16r0102_11_44"}},
             {"text": "CALCIUM", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_calcium_stark_mountain_d16r0102_49_49", "event": {"lines": ["A Calcium, left behind by a hiker."], "gift_item": {"CALCIUM": 1}, "flag": "got_calcium_stark_mountain_d16r0102_49_49"}},

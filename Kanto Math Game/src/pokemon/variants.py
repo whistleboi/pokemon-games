@@ -100,8 +100,6 @@ def for_new(game, mon, area_key=None, rng=random, wild=True):
     if wild:   # (the lead's Synchronize / Cute Charm, 12-13: src/pokemon/field_abilities.py)
         from src.pokemon import field_abilities
         field_abilities.wild_traits(game, mon, rng)
-        from src.pokemon import zpower   # (Paldea's shimmering wild Tera Pokemon, G3 12-14: src/pokemon/zpower.py wild_tera)
-        zpower.wild_tera(game, mon, rng)
     if sid in ALL or (getattr(mon, "form", "normal") or "normal") != "normal":
         return mon
     from src.pokemon import natures

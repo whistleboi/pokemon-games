@@ -5,7 +5,9 @@
 #   bash dev/checks/run.sh kalos_g10
 import datetime
 import json
+import os
 import random as _rnd
+import re
 
 from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib's town() / walked() use them)
 from src.world import kalos_wild_zones as wz, kalos_story
@@ -90,10 +92,15 @@ else:
 check(len(looks) == 20, f"twenty parks, each its own stretch of X's maps ({len(looks)})")
 
 print("2) the gates turn with the light")
+# (only flags the story really sets - 12-15: za_mm09 and za_mm18, set here by hand, hid five zones that never opened)
+SET = set(re.findall(r'"flag": "(za_[a-z0-9_]+)"', open("assets/data/town_maps.json", encoding="utf-8").read()))
+NEED = set(wz.OPENS.values())
+check(not NEED - SET, f"every flag a zone waits for is set by the story ({sorted(NEED - SET)})")
+ZA_DONE = {f for f in SET if re.fullmatch(r"za_mm([0-2]\d|3[0-8])", f)} | {f for f in SET if f.startswith("za_rogue_")}
 story.starting_region = "LUMIOSE"
 flags.update({"lumiose_active": True, "za_started": True})
 check(all(wz.today(story, gt) is None for gt in range(5)), "before the story: every gate shut")
-flags.update({"za_mm%02d" % n: True for n in range(1, 39)})
+flags.update({f: True for f in ZA_DONE})
 d0 = datetime.datetime(2026, 12, 14, 4, 0)   # (a dawn)
 H8 = datetime.timedelta(hours=8)
 for gt in range(5):
@@ -111,10 +118,42 @@ check([wz.until(d0.replace(hour=h)) for h in (3, 4, 12, 20)] == ["dawn", "midday
 for k in list(flags):
     if k.startswith("za_mm") and k[5:7].isdigit() and int(k[5:7]) > 4:
         flags.pop(k)
+    elif k.startswith("za_rogue_"):
+        flags.pop(k)
 check(wz.open_zones(story, 1) == [2] and wz.open_zones(story, 0) == [1], f"after MM04: Zone 1 and 2-4 open, the rest not yet ({wz.open_zones(story, 1)})")
-flags.update({"za_mm%02d" % n: True for n in range(1, 39)})
+flags.update({f: True for f in ZA_DONE})
 gates = [c for k, _s in wz.GATES for c in opts(_tm[k]) if (c.get("event") or {}).get("wild_zone") is not None]
 check(sorted(c["event"]["wild_zone"] for c in gates) == [0, 1, 2, 3, 4], "a gate on each of the five boulevard maps")
+
+flags.pop("za_mm19")
+check(not wz.opened(story, 14) and wz.opened(story, 8), "Zones 14-15 after MM19 (Bulbapedia, Part 15)")
+flags["za_mm19"] = True
+
+print("2b) a Lumiose game's party comes along (no Kalos game played; 12-15, the encyclopedia)")
+_sp = _ad["STORY_PROGRESSION"]
+ZA_PLACES = [k for k in _sp if k.startswith(("WILD_ZONE_", "HYPERSPACE_"))]
+_links, story.linked_regions = story.linked_regions, set()   # (the harness links every region's storage: that hid it)
+_rk = {k: flags.pop(k, None) for k in ("received_starter_kalos", "pending_starter")}
+story.current_area_key = "LUMIOSE_CITY"
+_where = [story.prepare_travel(k) for k in ZA_PLACES]
+check(len(ZA_PLACES) >= 28 and [w for w, _l in _where] == ZA_PLACES and not any(l for _w, l in _where),
+      f"to each Wild Zone and Hyperspace place: there, no 'Welcome to Kalos' ({[k for k, (w, _l) in zip(ZA_PLACES, _where) if w != k][:4]})")
+_stores = set()
+for k in ZA_PLACES:
+    story.current_area_key = k
+    _stores.add((story.get_current_region(), story.active_store))
+check(_stores == {("LUMIOSE", "LUMIOSE")}, f"the same party, Bag and clock inside ({_stores})")
+flags["lumiose_active"] = False
+check(story.get_current_region() == "KALOS", "a Kalos game: still Kalos's")
+flags["lumiose_active"] = True
+story.current_area_key = "LUMIOSE_CITY"
+story.linked_regions = _links
+flags.update({k: v for k, v in _rk.items() if v is not None})
+
+_mus = json.load(open("assets/audio/music/lumiose/music.json", encoding="utf-8"))
+_trk = [t for part in ("areas", "rooms", "kinds") for t in _mus[part].values()]
+check(all(k in _mus["areas"] for k in ZA_PLACES) and all(os.path.isfile(f"assets/audio/music/lumiose/{t}.ogg") for t in _trk if isinstance(t, str)),
+      f"Lumiose's own music list: Kalos's tracks, every file there ({len(_trk)})")
 
 print("3) through a gate, into today's zone")
 st = town("LUMIOSE_CITY", near("LUMIOSE_CITY", "Wild Zone gate"))

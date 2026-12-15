@@ -1,5 +1,6 @@
 """A legendary (or another lone Pokemon) met on a walked map: a wild boss battle you can catch it in (Kalos batch 14d; its own
 module since 12-12, for Lumiose, Paldea and Kitakami alike)."""
+import datetime
 
 
 def event(state, ev, lines, show):
@@ -17,7 +18,6 @@ def event(state, ev, lines, show):
     raw["name"] = raw["display_name"] = b.get("name") or raw.get("name")
     mon = Pokemon(raw, game.assets, size_mult=2.0)
     mon.level = int(b["level"])
-    mon._set_tera = True   # (a set encounter: no shimmering wild Tera on top - zpower.wild_tera, 12-15)
     if b.get("hp_mult"):   # (a boss with more HP: Kitakami's Bloodmoon Beast, five times - F6 12-12; taken off on a catch, battle.py)
         mon.__dict__["_hp_mult"] = int(b["hp_mult"])
     if b.get("moves"):
@@ -30,6 +30,9 @@ def event(state, ev, lines, show):
         mon.is_shiny = False
     if b.get("base_stats"):
         mon.base_stats = dict(b["base_stats"])
+    if b.get("fog"):   # (the Black Fog, at the area key given: as strong as your strongest, and back some days - black_fog.py)
+        from src.world import black_fog
+        mon.level = black_fog.level(game.story_manager)
     mon.current_hp = mon.get_max_hp()
 
     def go():
@@ -37,6 +40,13 @@ def event(state, ev, lines, show):
                                  is_boss_battle=True)
         battle.victory_flag = b["victory_flag"]
         battle.back_to_town = True
+        if b.get("fog"):
+            game.story_manager.story_flags.pop(b["victory_flag"], None)
+            game.story_manager.story_flags["black_fog_back_" + b["fog"]] = datetime.date.today().isoformat()
+        if b.get("no_catch"):   # (beaten, not caught; "won": what's said then, "rewards": what it leaves)
+            battle.no_catch = True
+            battle.win_lines = list(b.get("won") or [])
+            battle.boss_rewards = dict(b.get("rewards") or {})
         if b.get("hp_forms"):
             battle.battle_options["hp_forms"] = [dict(st) for st in b["hp_forms"]]
         battle.worn_lines = list(b.get("worn") or ())
@@ -46,7 +56,7 @@ def event(state, ev, lines, show):
             if mon.id == 1025:
                 battle.__dict__.setdefault("_form_msgs", []).extend(paldea_bosses.pecharunt_lines(game))
         if b.get("rematch"):   # (not a legendary, but back the next day if beaten and not caught, as one is: Kitakami's
-            import datetime    #  Bloodmoon Ursaluna, 12-09 - a catch takes the flag away again, battle.py)
+                               #  Bloodmoon Ursaluna, 12-09 - a catch takes the flag away again, battle.py)
             game.story_manager.story_flags[f"legend_rematch_{b['victory_flag']}"] = datetime.date.today().toordinal()
         game.change_state(battle)
     _say_then(state, list(lines or []), go)

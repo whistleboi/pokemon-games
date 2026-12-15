@@ -29,6 +29,16 @@ def fog_flag(area_data):
     return boss.get("victory_flag") if boss.get("id") == BOSS_ID else None
 
 
+def condition(story, arg):
+    """"world:black_fog:<area>": it's on a walked map now - not banished yet (flag black_fog_banished_<arg>), or back, by the
+    day's own dice (Dalizapa Passage, Jordan 12-15; walked_legend's "fog" begins the battle)."""
+    if not story.story_flags.get("black_fog_banished_" + arg):
+        return True
+    day = datetime.date.today().isoformat()
+    return (story.story_flags.get("black_fog_back_" + arg) != day
+            and random.Random("fog@%s@%s" % (day, arg)).random() < RETURN_CHANCE)
+
+
 def maybe_return(story, area_key, area_data, rng=random, today=None):
     """On entering an area: a banished Black Fog may gather again (10%, once a day there).
     Returns True when it came back."""
