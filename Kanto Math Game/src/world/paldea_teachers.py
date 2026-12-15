@@ -5,6 +5,10 @@ school nurse Miriam has one that follows your Gym badges. Each ends with a gift:
 Where each step happens and what starts it come from the teachers' Quotes pages on Bulbapedia ("In the cafeteria, after
 taking four math classes"); the words are ours. Miriam's badge counts are ours (Scarlet's are not listed).
 
+Director Clavell's own (G14 12-15, Jordan: instead of a get-together): four talks in his office - during the Treasure Hunt,
+after two and after four of Team Star's bosses, and once Starfall Street is done, his Big Nugget (Bulbapedia's Clavell
+Quotes page; "every couple of bosses": Gamer Journalist's guide). Where the main story has him busy, it comes first.
+
 A teacher stands in one room at a time: the room of their next step once it has started, else their own room
 (Tyme, Raifort and Salvatore the Staff Room, Hassel the Art Room, Saguaro the Home Ec Room, Dendra the Schoolyard,
 Miriam the Infirmary). Each teacher has an option in every room they can stand in (paldea.py), shown by
@@ -14,18 +18,20 @@ story_flags["pd_teachers"] = {who: steps done}."""
 FLAG = "pd_teachers"
 
 HOME = {"tyme": "director", "raifort": "director", "salvatore": "director", "hassel": "art", "saguaro": "home_ec",
-        "dendra": "schoolyard", "miriam": "infirmary"}
+        "dendra": "schoolyard", "miriam": "infirmary", "clavell": "director"}
 NAMES = {"tyme": "Ms. Tyme", "raifort": "Ms. Raifort", "salvatore": "Mr. Salvatore", "hassel": "Mr. Hassel",
-         "saguaro": "Mr. Saguaro", "dendra": "Ms. Dendra", "miriam": "Nurse Miriam"}
+         "saguaro": "Mr. Saguaro", "dendra": "Ms. Dendra", "miriam": "Nurse Miriam", "clavell": "Director Clavell"}
 SHEETS = {"tyme": "pd_tyme.png", "raifort": "pd_raifort.png", "salvatore": "pd_salvatore.png", "hassel": "pd_hassel.png",
-          "saguaro": "pd_saguaro.png", "dendra": "g5_dendra.png", "miriam": "g5_miriam.png"}
+          "saguaro": "pd_saguaro.png", "dendra": "g5_dendra.png", "miriam": "g5_miriam.png",
+          "clavell": {"scarlet": "pd_clavell_scarlet.png", "violet": "pd_clavell_violet.png"}}   # (his tie by your academy)
 IDLE = {"tyme": "Come ask me anything, any time. Numbers are friends!",
         "raifort": "You wish to converse with me? How very curious of you.",
         "salvatore": "Bonjour, mon ami! Communication is everything!",
         "hassel": "What is the true meaning of strength, I wonder...?",
         "saguaro": "Please, relax and unwind. Pay me no mind.",
         "dendra": "Osu, new kid! Getting your training in?",
-        "miriam": "Tired? Lie down for a bit - I'll patch your team up!"}
+        "miriam": "Tired? Lie down for a bit - I'll patch your team up!",
+        "clavell": "Do go wherever your heart takes you. My door is always open."}
 
 
 def S(room, need, lines, gift=None, ask=None, take=None, heal=False, mon=None):
@@ -177,9 +183,59 @@ STORIES = {
            "Nurse Miriam: No room for new classes this year, so I'm still Nurse Miriam for now. Here - for your team!"],
           heal=True, gift={"MAX_REVIVE": 10}),
     ],
+    "clavell": [
+        S("director", ("flag", "pd_treasure_hunt"),
+          ["Director Clavell: Why, hello! I trust your Treasure Hunt is full of adventures?",
+           "Director Clavell: There is no set course, remember. Follow your heart, and you shall do splendidly.",
+           "Director Clavell: As it happens, I could use your expertise. I overheard a word I cannot make sense of. Slang, I believe.", "|",
+           "Director Clavell: The words young people use are often beyond me. But each one I learn brings me a little closer to my students.",
+           "Director Clavell: You have my sincere thanks."],
+          ask=("Tell me - what does 'cheugy' mean?",
+               ["Something super cool", "Outdated and uncool", "A really chewy gumball"], None,
+               ["I see! So I might say, 'Today's lesson was the cheugiest!' Is that right?",
+                "Ah... I believe I understand. Not a word one hopes to hear about oneself.",
+                "A gumball? Then I simply must try one of these 'cheugies' for myself."])),
+        S("director", ("stars", 2),
+          ["Director Clavell: Ah, how kind of you to stop by. Travel is a fine teacher, but it is good to see you on school grounds.",
+           "Director Clavell: There is something I have been meaning to ask you.", "|",
+           "Director Clavell: We are truly blessed in our staff. No one is more devoted to our students than they are.",
+           "Director Clavell: Thank you for sharing your thoughts with me."],
+          ask=("Which member of our faculty has made the best impression on you?",
+               ["Mr. Jacq", "Ms. Tyme", "Ms. Raifort", "Mr. Salvatore", "Ms. Dendra", "Mr. Hassel", "Mr. Saguaro", "Nurse Miriam", "Director Clavell"],
+               None,
+               ["Oho, Mr. Jacq! A most earnest and hardworking fellow.", "Oho, Ms. Tyme! As warm as she is clever with numbers.",
+                "Oho, Ms. Raifort! Extremely... particular in her interests.", "Oho, Mr. Salvatore! He has never met a stranger, that one.",
+                "Oho, Ms. Dendra! Such energy. I am tired just watching her.", "Oho, Mr. Hassel! A passionate soul. Do keep a handkerchief ready.",
+                "Oho, Mr. Saguaro! A calm and steady hand.", "Oho, Nurse Miriam! A kind and gentle soul.",
+                "M-me?! I suspect you are being diplomatic... but if you mean it, I am most happy to hear it."])),
+        S("director", ("stars", 4),
+          ["Director Clavell: Thank you for coming. A good friend of mine has been telling me of your exploits.",
+           "Director Clavell: Who? Ha ha... I shall leave that to your imagination.",
+           "Director Clavell: Now, there is another matter on which I would value your opinion.", "|",
+           "Director Clavell: Could the pompadour have had its day, then? Perhaps I ought to change my wig...",
+           "Director Clavell: Ah. That is to say... never mind! Most enlightening. Thank you."],
+          ask=("What sort of gentleman's hairstyle do the young consider cool these days?",
+               ["Short styles", "Two-block cuts", "Bowl cuts", "Long locks", "Giant pompadours"], None,
+               ["Is that so? I suppose I have seen a few of our students wearing theirs short.",
+                "Is that so? Yes, I do believe I have seen that one in the halls.",
+                "Is that so? How reassuring. I wore one myself, once.",
+                "Is that so? I suppose I have seen a few of our students with long hair.",
+                "Oho! I suspected as much! Though I can't recall any of our students wearing one..."])),
+        S("director", ("flag", "starfall_street_complete"),
+          ["Director Clavell: Thank you again for your outstanding work on Operation Starfall.",
+           "Director Clavell: I cannot tell you how relieved I am that we could help Miss Penny. She is grateful to you as well, I know.",
+           "Director Clavell: I have one more request. It is a delicate one.", "|",
+           "Director Clavell: I am truly glad to have you as one of my students. Please accept this small token of my appreciation.",
+           "Director Clavell: May you always stay just as you are now."],
+          ask=("Would you go on being a good friend to Miss Penny?",
+               ["You bet!", "Of course - we're best buds!"], None,
+               ["Splendid. I had hoped you would say so.", "Best buds! How wonderful. I am delighted to hear it."]),
+          gift={"BIG_NUGGET": 1}),
+    ],
 }
 ORDER = list(STORIES)
 RUIN_FLAG = "pd_ruin_legends_caught"
+STARS = ("pd_giacomo", "pd_mela", "pd_atticus", "pd_ortega", "pd_eri")
 
 
 def done(story):
@@ -199,6 +255,10 @@ def met(story, need):
         return bool(paldea_classes.kept(story).get(need[1] + "_fin"))
     if kind == "badges":
         return len((getattr(story, "badges", None) or {}).get("PALDEA", []) or []) >= need[1]
+    if kind == "flag":
+        return bool(story.story_flags.get(need[1]))
+    if kind == "stars":   # (Team Star's bosses beaten)
+        return sum(1 for f in STARS if story.story_flags.get(f)) >= need[1]
     if kind == "ruin":
         return bool(story.story_flags.get(RUIN_FLAG))
     if kind == "item":
@@ -218,8 +278,19 @@ def step_now(story, who):
     return None
 
 
+def _clavell_busy(story, s):
+    """The main story has him standing elsewhere in his office (or out of it): no talk now."""
+    f = story.story_flags
+    if not f.get("pd_treasure_hunt") or (f.get("pd_zero_home") and not f.get("beat_paldea_champion")) or (
+            f.get("pd_star_gather") and not f.get("pd_star_office")):
+        return True
+    return bool(s is None and f.get("beat_paldea_champion") and not f.get("pd_other_starters"))   # (the Gym inspections: his own lines)
+
+
 def where(story, who):
     s = step_now(story, who)
+    if who == "clavell" and _clavell_busy(story, s):
+        return None
     return s["room"] if s else HOME[who]
 
 

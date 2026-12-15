@@ -1048,7 +1048,7 @@ Still to verify:
   - Camera: you and a Pokemon over the map where you stand, using the Photo Club's composer with the live view as the backdrop. Scarlet's free camera, stickers and filters aren't built.
   - League Card: pick a background colour, frame, title and photo (your last photo or your trainer). The save screen's Trainer Card wears it in Paldea (trainer_card.py).
   - Titles are ours, from story milestones; Scarlet's come from Title Power meals, which we don't have. The colour and frame lists are ours.
-- Perrin's photo requests: not built (still one talk).
+- (Done, G14 12-15: Perrin's photo survey - see the G14 section.)
 - Union Circle: Tera Raids won with co-op friends count as group quests (feats "group_quests"), and every 3 bring one of Snacksworth's group-only treats sooner (Rayquaza, Kyurem, Necrozma). Unverified: whether co-op guests can join a Paldea Tera Raid at all (coop/raid.py is Galar's Max Raids). If they can't, nothing counts yet; solo players still get these treats once the rest are out, as before. Group BBQ quests themselves aren't built.
 
 ## Gaps G10 (12-15, paldea-2): Item Printer, 7-star raids
@@ -1094,7 +1094,7 @@ Still to verify:
   - Dendra's first-step snack is 2 Potions (ours).
   - The Galarian Meowth's level is the area's wild level.
   - No battles: the teachers don't battle in these stories in Scarlet (the gap note's "one battle" isn't canon); they battle in the Ace Tournament.
-  - The teachers' get-together at the end isn't built.
+  - (Closed, G14 12-15: Scarlet has no teachers' get-together; Jordan chose Director Clavell's own four talks instead.)
 - Shared files: items.py (the Slowpoke Cup's text); kanto_handoff paldea_import.py (the four rooms). Checks: paldea_story_2 now counts 11 rooms.
 
 ## Gaps G8 (12-15, paldea-2): picnics and Eggs
@@ -1151,5 +1151,16 @@ Every line above was sorted against main 0b53e902d; the sorted list and Jordan's
   - Music for Cortondo, the Crystal Pool and the Festival of Masks (music.json "zones"; the rectangles are ours).
   - Mind's Eye against raised evasion.
   - The Zero Lab's Ball lock note. The words and the desk are ours.
-- Approved by Jordan 12-14 but not built: Perrin's photo requests, the teachers' get-together, the dens of Klawf, Great Tusk / Iron Treads and Dondozo.
+- (Done, G14 12-15: Perrin's photo survey, Clavell's talks in place of a get-together, the last three dens.)
 - Built 12-15: walked towns, routes and caves show the meal going, its steps left and each power under the small map (meals.draw_corner; checked in paldea_meals).
+
+## Gap G14 (12-15, paldea-2): Perrin's photo survey, three Titan dens, Director Clavell's talks
+- Salandit: Scarlet puts three families in caves under the Timeless Woods, which our map has no floor for. One stands on the ground right above its cave; the other two (npc_kuma_fieldwork_poke_002a, 002c) are left out.
+- The shy Pokemon run at 3 tiles (6 m), a clear photo needs 8-13 tiles by the Pokemon's size, and Duskull show 5 seconds in 8: our numbers, Scarlet's are in its scripts.
+- Photos are taken with a PHOTO button, aimed for you at the nearest Pokemon you face; Scarlet's free camera isn't built. Ending the survey early keeps your photos (Scarlet's rule not checked).
+- Two Pokemon in one photo (Scarlet has a line for Volbeat with Illumise) count one at a time.
+- Perrin's search for the Beast is one walk north from her camp: you go alone and she catches up at its spot; in Scarlet you walk there together after another wait in the tent.
+- The den doors stand in front of the file's mouths; the Asado Desert and Casseroya ones face north, away from the usual camera, so each den has a name tag.
+- The sandwich in each den is told in lines, as in the first two dens: Arven's cooking isn't animated.
+- Clavell's second and third talks start after two and four of Team Star's bosses (Gamer Journalist's guide: every couple of bosses); Scarlet's own triggers not read from the file.
+- Skwovet's photo is half hidden by a branch at Scarlet's own spot; the other 14 kinds frame well.
