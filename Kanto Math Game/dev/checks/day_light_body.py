@@ -1,0 +1,96 @@
+# The light through the day on walked outdoor maps (12-14, Systems 2; Dev Map DN): src/world/day_light.py + assets/data/
+# day_light.json. Johto's light is SoulSilver's own (data/arealight.narc, kanto_handoff/johto_map_tools/j_day_light.py):
+# midday as drawn, a blue night, an orange dusk, blended so it never jumps; outdoors only; a story night wins; regions with
+# no entry yet stay as drawn.
+#   bash dev/checks/run.sh day_light
+import json
+from src.states.overworld import CityState
+from src.world import day_light as DL, night_tint as NT
+
+fails = []
+
+
+def check(c, m):
+    print(("   ok  " if c else "   FAIL ") + m)
+    if not c:
+        fails.append(m)
+
+
+g.dungeon_routes = True; g.walk_towns = True; g.live3d_headless = True
+story.starting_region = "JOHTO"
+data = json.load(open("assets/data/day_light.json", encoding="utf-8"))
+H = lambda h, m=0: h * 60 + m   # noqa: E731
+
+print("1) Johto's light from SoulSilver")
+keys = (data.get("JOHTO") or {}).get("keys") or []
+check(len(keys) >= 12 and "arealight" in data["JOHTO"].get("from", ""), f"SoulSilver's outdoor light set, {len(keys)} keys")
+check(all(0 <= m < 1440 and len(v) == 3 and all(0 < c <= 1 for c in v) for m, v in keys), "every key a minute of the day and three multipliers in 0-1")
+noon = DL.light(g, "JOHTO", None, H(13, 30))
+check(noon is None, "13:30: as drawn (the game's brightest light is the map's own picture)")
+night = DL.light(g, "JOHTO", None, H(2))
+check(night and max(night) < 0.8 and night[2] > night[0] and night[2] > night[1], f"2:00: darker and blue ({night})")
+dusk = DL.light(g, "JOHTO", None, H(18, 15))
+check(dusk and dusk[0] > dusk[1] > dusk[2], f"18:15: the dusk is orange ({dusk})")
+morn = DL.light(g, "JOHTO", None, H(6, 30))
+check(morn and morn[2] > morn[0], f"6:30: SoulSilver's cool morning ({morn})")
+steps = [DL.light(g, "JOHTO", None, m) or DL.DAY for m in range(0, 1440, 5)]
+jump = max(max(abs(a - b) for a, b in zip(steps[i], steps[i - 1])) for i in range(len(steps)))
+check(jump < 0.06, f"blended: never more than a small change in five minutes (largest {jump:.3f}), round midnight too")
+check(DL.at([[0, [0.5, 0.5, 0.5]], [720, [1, 1, 1]]], 360) == (0.75, 0.75, 0.75), "halfway between two keys: halfway")
+check(DL.at([[60, [0.4, 0.4, 0.4]], [1380, [0.6, 0.6, 0.6]]], 0) == (0.5, 0.5, 0.5), "  - across midnight as well")
+
+print("2) Where it shows")
+check(DL.light(g, "PALDEA", None, H(2)) is None, "a region with no light yet: as drawn")
+check(DL.light(g, "JOHTO", "CHERRYGROVE_CITY", H(2)) is not None, "a Johto town outdoors: lit by the hour")
+caves = [a for a, d in g.loader.area_data.get("STORY_PROGRESSION", {}).items() if str(d.get("battle_type")).lower() == "cave" and story.area_region(a) == "JOHTO"]
+check(caves and all(DL.light(g, "JOHTO", a, H(2)) is None for a in caves), f"Johto's caves: never ({len(caves)}: {caves[:3]}...)")
+story.day_night = False
+check(DL.light(g, "JOHTO", None, H(2)) is None, "story.day_night False: always as drawn")
+story.day_night = True
+
+
+class _St:
+    game, area_key, town_map, room = g, "CHERRYGROVE_CITY", {}, None
+
+
+st = _St()
+real = DL._minute
+DL._minute = lambda t=None: float(H(2)) if t is None else real(t)   # (the clock held at 2:00 for the rest)
+check(NT.of_state(st) == DL.light(g, "JOHTO", "CHERRYGROVE_CITY"), "the walkers' night_tint.of_state gives the hour's light")
+st.room = "center"
+check(NT.of_state(st) is None, "  - never in a room")
+st.room = None
+story.story_flags["_dl_test_night"] = True
+st.town_map = {"night_tint": {"flag": "_dl_test_night", "tint": [0.2, 0.2, 0.5]}}
+check(NT.of_state(st) == (0.2, 0.2, 0.5), "  - a story night wins over it")
+story.story_flags.pop("_dl_test_night", None)
+st.town_map = {}
+cam = NT.dress(st, {"eye": (0, 0, 0)})
+check(cam.get("night") == DL.light(g, "JOHTO", "CHERRYGROVE_CITY"), "the live camera carries it (cam['night']: lamps and windows stay lit)")
+
+
+def settle(n=12):
+    for _ in range(n):
+        g.current_state.update(); g.current_state.draw()
+
+
+def mean(surf):
+    a = pygame.surfarray.array3d(surf)
+    return tuple(float(a[..., i].mean()) for i in range(3))
+
+
+print("3) In the game: Cherrygrove at 2:00 and at 13:30")
+story.current_area_key = "CHERRYGROVE_CITY"; story.story_flags["visited_CHERRYGROVE_CITY"] = True
+g.walk_town_pos = None; g.walk_town_room = None
+g.change_state(CityState(g)); settle()
+s = g.current_state
+check(type(s).__name__ == "WalkTownState", f"Cherrygrove walked ({type(s).__name__})")
+at_night = mean(g.screen)
+DL._minute = lambda t=None: float(H(13, 30)) if t is None else real(t)
+settle(4)
+by_day = mean(g.screen)
+check(sum(at_night) < sum(by_day) * 0.85 and at_night[2] / max(1, sum(at_night)) > by_day[2] / max(1, sum(by_day)),
+      f"darker and bluer at night ({tuple(round(c) for c in at_night)} vs {tuple(round(c) for c in by_day)})")
+DL._minute = real
+
+print(f"##### {len(fails)} failures")
