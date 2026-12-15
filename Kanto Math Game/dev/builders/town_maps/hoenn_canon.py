@@ -158,6 +158,13 @@ HIDDEN += [
     ("HOENN_CAVE_OF_ORIGIN", 2, 11, 6, "REVIVE"),
 ]
 PATCH = [   # (someone already on the map gets more to their event)
+    # 12-15: feeding in Hoenn is ORAS's (src/pokemon/contest.py): no sheen, a block is refused only once its conditions are full
+    ("LILYCOVE_CITY", None, "pokeblock_house", "Pok\u00e9block Master",
+     {"lines": ["Pok\u00e9block Master: Travelling alone at your age? Good for you! Let me teach you about Pok\u00e9blocks.",
+                "Each colour raises one condition: red Cool, blue Beauty, pink Cute, green Smart, yellow Tough.",
+                "A Pok\u00e9mon can eat as many as you like, until that condition can't go any higher.",
+                "Here, one of each to start you off."],
+      "done": ["Pok\u00e9block Master: Feed the colour that matches the Contest you're entering!"]}),
     # H5 (Jordan 11-23, DECISIONS #3): every HM from ORAS's giver, no more HMs on badges (src/world/hms.py)
     ("RUSTBORO_CITY", None, "cut_house", "Cutter",
      {"lines": ["That look in your eye, the way you move... you're a skilled Trainer, I can tell!",
@@ -238,6 +245,10 @@ PEOPLE += [
 # (Mt. Chimney's south end: Emerald's other-team grunt stands where the Lava Cookie lady sells, until the fight is over;
 # then she is back. The person on the tile becomes the pair, one at a time)
 SET = [
+    # (12-15: Pacifidlog's watcher says when Mirage Island is out, as Emerald's does)
+    ("PACIFIDLOG_TOWN", None, "mirage_house", 9, 4, [
+        _say("Mirage watcher", "I look for Mirage Island every day. I can't see it today...", condition="not:mirage_island:today"),
+        _say("Mirage watcher", "Look, out to sea! I can see Mirage Island today!", condition="mirage_island:today")]),
     ("HOENN_MT_CHIMNEY", None, None, 19, 39, [
         _say("Worried grunt", "If they make more land, where will all the Water Pokémon live?", condition="not:mt_chimney_boss_defeated"),
         {"text": "Lava Cookie lady", "action": "SHOP", "stock": ["LAVA_COOKIE"], "condition": "mt_chimney_boss_defeated"}]),
@@ -254,6 +265,8 @@ ROOM_TRAINERS = [   # (area, room, [(name, x, y, how they move, the beach tile's
         ("Tuber Simon", 14, 9, {"m": "face", "d": "l", "s": 2}, "o")]),
 ]
 DROP = [   # (someone oras_fill stood on a map who is now elsewhere: area, floor, text, the tile's own ground)
+    ("MOSSDEEP_CITY", None, "Battle Courtney", "."),   # (12-15: their battle is in the Space Center; nothing stood here)
+    ("MOSSDEEP_CITY", None, "Battle Matt", "."),
     ("HOENN_ROUTE_109", None, "SODA POP", "="),   # (ORAS's six Soda Pop are Mr. Sea's prize, not a ball on the beach)
 ]
 
@@ -617,6 +630,25 @@ def _r112_cable_side(maps):
     part = m["floors"][0] if m.get("floors") else m
     part.setdefault("scenes", []).append(
         {"trigger": {"zone": [0, 20, 39, 59]}, "condition": "meteor_falls_cleared", "flag": "r112_cable_side", "cast": []})
+
+
+def _r112_no_battles(maps):
+    """12-15: Route 112's two battling grunts were in no game (Emerald and ORAS: only the two who block the Cable Car,
+    who stay); out of the area data too, where they were the pool's last, so nobody else's beaten mark moves."""
+    m = maps.get("HOENN_ROUTE_112")
+    if not m:
+        return
+    rows = [list(r) for r in m["art"]]
+    spots = [(x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c == "X"]
+    keep = []
+    for (x, y), n in zip(spots, list(m.get("trainer_spots") or [])):
+        if n in ("Team Magma Grunt", "Team Aqua Grunt"):
+            rows[y][x] = "."
+            (m.get("moves") or {}).pop(f"{x},{y}", None)
+        else:
+            keep.append(n)
+    m["art"] = ["".join(r) for r in rows]
+    m["trainer_spots"] = keep
 
 
 def _fortree_gym_side(maps):
@@ -1706,6 +1738,7 @@ def apply(maps):
     _rusturf_west(maps)
     _stray_tiles(maps)
     _r112_cable_side(maps)
+    _r112_no_battles(maps)
     _fortree_gym_side(maps)
     _sootopolis_wallace(maps)
     _seafloor_lookout(maps)
