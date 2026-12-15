@@ -83,6 +83,12 @@ def entries_for(state):
     if not (_al and (game.story_manager.story_flags or {}).get("al_ride_stoutland")):
         stoutland = None
 
+    def roto_loto():   # (12-14, Alola gap G3: the Rotom Dex's daily spin - src/world/roto_loto.py)
+        from src.world import roto_loto as _rl
+        _rl.open_loto(game, state)
+    if not __import__("src.world.roto_loto", fromlist=["unlocked"]).unlocked(game.story_manager):
+        roto_loto = None
+
     def coop():
         from src.states.coop_lobby import CoopState
         game.change_state(CoopState(game, state, "host"))
@@ -93,7 +99,7 @@ def entries_for(state):
            ("PHONE", phone_open, theme.FIGHT), ("RADIO", radio_open, theme.RUN),
            ("POKETCH", __import__("src.world.poketch", fromlist=["opener"]).opener(game), theme.POKEMON),   # (Platinum's watch: src/world/poketch.py)
            ("STATS", lambda: game.change_state(StatsState(game, game.current_state)), theme.MEGA), ("AMIE", amie_open, theme.FIGHT),
-           ("TRAINING", training_open, theme.POKEMON), ("STOUTLAND", stoutland, theme.RUN),
+           ("TRAINING", training_open, theme.POKEMON), ("STOUTLAND", stoutland, theme.RUN), ("ROTO LOTO", roto_loto, theme.MEGA),
            ("SAVE", by_name.get("SAVE"), theme.POKEMON), ("LOAD", by_name.get("LOAD"), theme.BAG), ("CO-OP", coop, theme.MEGA),
            ("OPTIONS", by_name.get("OPTIONS"), theme.BACK), ("QUIT", "quit", theme.FIGHT)]
     return [e for e in out if e[1]]
