@@ -82,6 +82,7 @@ gym_tms	10	2026-11-24
 held_more	16	2026-12-02
 hisui_b9	95	2026-12-09
 hisui_engine	20	2026-12-01
+hisui_gaps	25	2026-12-14
 hisui_live3d	97	2026-12-07
 hisui_played	7	2026-12-07
 hisui_tools	13	2026-12-01
@@ -169,7 +170,7 @@ area_memory	5	2026-12-14
 day_parts	27	2026-12-14
 battle_forms	22	2026-12-14
 boosts	43	2026-12-14
-hyper_training	22	2026-12-14
+hyper_training	25	2026-12-14
 battle_many	39	2026-12-14
 battle_styles	30	2026-12-14
 battle_paradox	21	2026-12-14
@@ -367,14 +368,15 @@ hoenn_side	54	2026-12-14
 hoenn_contest	64	2026-12-14
 alola_g1	33	2026-12-14
 alola_g2	27	2026-12-14
+day_light	70	2026-12-14
 alola_g4	27	2026-12-14
 alola_g6	10	2026-12-14
 alola_g3	25	2026-12-14
 alola_g9	14	2026-12-14
 alola_g10	33	2026-12-14
-hoenn_scenes	91	2026-12-14
 alola_g11	52	2026-12-14
 kalos_g9	53	2026-12-14
 kalos_g13	11	2026-12-14
-day_light	49	2026-12-14
 galar_g1	42	2026-12-14
+kalos_g10	35	2026-12-14
+hoenn_scenes	93	2026-12-14

@@ -7,8 +7,9 @@ switches share one parent: climbing it reached every area's music). Which map is
 hisui_geo.json "area" (ha_area01, ha_area02_s01 ...). Time of day (12-02, the hub's clock fix 328fbfb23: region_track picks
 DAY / EVE / NIGHT by the game clock): each field area's AreaSettings slots are its own DAY theme, then the five areas'
 shared HA_FI_CMN_MORNING, HA_FI_CMN_NIGHT and HA_FI_CMN_NIGHT_LATE. A field area is {"DAY": its theme, "NIGHT":
-ha_fi_cmn_night}; PLA has no evening piece (EVE falls back to DAY), and our clock has no MORNING or late-night key, so the
-morning and late-night pieces aren't used. No sub-area has time slots: they keep one track.
+ha_fi_cmn_night, "MORNING": ha_fi_cmn_morning, "LATE_NIGHT": ha_fi_cmn_night_late} (canon gaps, 12-14: Systems'
+game_clock.music_pick plays MORNING 4:00-9:59 and LATE_NIGHT 0:00-3:59; the events are PLAY_BGM_HA_FI_CMN_MORNING /
+_NIGHT_LATE); PLA has no evening piece (EVE falls back to DAY). No sub-area has time slots: they keep one track.
 Where the file reuses one piece, so does this (TRACK below): the cave theme of ha_area01_s01 also in ha_area02_s02 and
 ha_area05_s03; the settlement theme of ha_area02_s01 (Diamond) also in ha_area05_s04 (Pearl). Areas whose event reaches
 no stream of its own (ha_area03_s01, ha_area03_s04, ha_area04_s04, ha_area05_s02) play their field area's theme.
@@ -27,7 +28,7 @@ NIGHT = "ha_fi_cmn_night"
 
 
 def _field(day):
-    return {"DAY": day, "NIGHT": NIGHT}
+    return {"DAY": day, "NIGHT": NIGHT, "MORNING": "ha_fi_cmn_morning", "LATE_NIGHT": "ha_fi_cmn_night_late"}
 
 
 TRACK = {"ha_area00": "ha_fi_area00", "ha_area00_s01": "ha_fi_area00_s01",

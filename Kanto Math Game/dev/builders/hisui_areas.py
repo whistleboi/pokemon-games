@@ -300,7 +300,8 @@ def main():
         if key not in TOWNS:
             routes.append((key, gk))
             e.update({"battle_type": "cave" if m.get("theme") == "cave" else "grass",
-                      "wild_pool_percentages": key + "_PERCENTAGES", "min_rounds": 1, "trainer_pool": []})
+                      "wild_pool_percentages": key + "_PERCENTAGES", "min_rounds": 1, "trainer_pool": [],
+                      "wild_world": "hisui_grit"})   # (a beaten wild Pokemon may drop Grit: src/world/hisui_grit.py, 12-14)
             e["route_menu"] = ([{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
                                 {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}]
                                + [{"text": t["text"], "action": "EXIT", "target_area": t["target_area"],

@@ -18,6 +18,7 @@ def check(c, m):
 FLAG = "pd_mochi_night"
 g.dungeon_routes = True; g.walk_towns = True; g.live3d_headless = True
 story.starting_region = "PALDEA"; story.story_flags["paldea_version"] = "SCARLET"
+story.day_night = False   # (12-14: the hour's light off - this suite compares a story night with the day look, whatever the clock says)
 tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 # --- the data ---

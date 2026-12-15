@@ -316,6 +316,9 @@ def draw(battle, screen):
 
 
 # ------------------------------------------------------------------------------------------- after it
+GLIMMER = {3: 2, 4: 5, 5: 10, 6: 12}   # (the Glimmering Charm's extra Tera Shards by stars - Bulbapedia; G2 12-14)
+
+
 def rewards(game, boss, rng=random):
     """What a beaten boss leaves: [(kind, name, how many)] - "item", "material" or "lp"."""
     from src.world import paldea_lp
@@ -339,6 +342,9 @@ def rewards(game, boss, rng=random):
             if ("item", k) in out or k in tms.owned(game.story_manager):
                 continue
         out[("item", k)] = out.get(("item", k), 0) + n
+    if game.story_manager.inventory.get("GLIMMERING_CHARM", 0) > 0 and star in GLIMMER:
+        k = f"{kind_of}_TERA_SHARD"
+        out[("item", k)] = out.get(("item", k), 0) + GLIMMER[star]
     return [(a, b, n) for (a, b), n in out.items()]
 
 

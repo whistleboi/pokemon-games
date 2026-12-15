@@ -2812,6 +2812,9 @@ class WalkTownState(TownWalkUps, CityState):
         """The map in its frame: ground, people, buildings, tags, the guide (draw() adds the frame and the HUD)."""
         screen.fill((10, 14, 24), view)
         screen.set_clip(view)  # (the map stays in its frame)
+        if __import__("src.world.oras_stage", fromlist=["draw"]).draw(self, screen, view, fonts) is not None:   # (12-14, Hoenn:
+            screen.set_clip(None)   #  a story scene played on Omega Ruby's own 3D place - src/world/oras_stage.py)
+            return
         if self._live():   # (Black 2's own models from a moving camera: Castelia, 11-20)
             self._draw_world_live(screen, view, fonts)
             screen.set_clip(None)

@@ -87,8 +87,11 @@ _once = copy.deepcopy(_tm)
 pht.apply(_once)
 check(json.dumps(_once, sort_keys=True) == json.dumps(_tm, sort_keys=True), "placing again changes nothing (a rebuild keeps one each)")
 
-print("4) Walked up to: Unova's in the PWT lobby, Orre's at the Pyrite Colosseum")
-for region, area, room, champ in (("UNOVA", "PWT", "lobby", "beat_unova_champion"), ("ORRE", "PYRITE_TOWN", "arena", None)):
+print("4) Walked up to: Unova's in the PWT lobby, Orre's at the Pyrite Colosseum, Galar's at Wyndon's Battle Tower")
+flags["galar_version"] = "SHIELD"
+for region, area, room, champ in (("UNOVA", "PWT", "lobby", "beat_unova_champion"), ("ORRE", "PYRITE_TOWN", "arena", None),
+                                  ("GALAR", "WYNDON", "battle_tower", "beat_galar_champion")):   # (Systems 2, 12-14: the right-hand desk)
+    who = ht.rule(region)["who"]
     story.starting_region = region
     top = mon(6, 100, ivs=dict(LOW))
     story.player_team[:] = [top]
@@ -97,13 +100,13 @@ for region, area, room, champ in (("UNOVA", "PWT", "lobby", "beat_unova_champion
     spot = next(t for (k, r, f, t, rg, c, s) in pht.PLACES if rg == region)
     st = town(area, (2, 2), room=room)
     if champ:
-        check(talk(st, "Hyper Trainer") and "Champions" in heard() and top.ivs == LOW, f"{region}: before the title it only talks")
+        check(talk(st, who) and "Champions" in heard() and top.ivs == LOW, f"{region}: before the title it only talks")
         flags[champ] = True; flags[f"move_offer_{region.lower()}"] = True   # (no move offer call)
         st = town(area, (2, 2), room=room)
     else:
         check(not any(c.get("condition") for o in st.people.values() for c in (o if isinstance(o, list) else [o])
-                      if isinstance(c, dict) and c.get("text") == "Hyper Trainer"), f"{region}: no title wait (Orre keeps its title for the post-game)")
-    talk(st, "Hyper Trainer")
+                      if isinstance(c, dict) and c.get("text") == who), f"{region}: no title wait (Orre keeps its title for the post-game)")
+    talk(st, who)
     check(pick(0) and pick("ATTACK") and top.ivs["ATTACK"] == 31 and "BOTTLE_CAP" not in story.inventory,
           f"{region}: after it, a Bottle Cap trains Attack to the top ({heard()[-60:]!r})")
     flags.pop(champ or "-", None)

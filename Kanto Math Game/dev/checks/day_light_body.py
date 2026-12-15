@@ -17,6 +17,7 @@ def check(c, m):
 
 
 g.dungeon_routes = True; g.walk_towns = True; g.live3d_headless = True
+story.day_night = True   # (Checks 12-14: harness_head keeps maps as drawn for every other suite; this one tests the light)
 story.starting_region = "JOHTO"
 data = json.load(open("assets/data/day_light.json", encoding="utf-8"))
 H = lambda h, m=0: h * 60 + m   # noqa: E731
@@ -40,7 +41,7 @@ check(DL.at([[0, [0.5, 0.5, 0.5]], [720, [1, 1, 1]]], 360) == (0.75, 0.75, 0.75)
 check(DL.at([[60, [0.4, 0.4, 0.4]], [1380, [0.6, 0.6, 0.6]]], 0) == (0.5, 0.5, 0.5), "  - across midnight as well")
 
 print("2) Where it shows")
-check(DL.light(g, "PALDEA", None, H(2)) is None, "a region with no light yet: as drawn")
+check(DL.light(g, "NO_SUCH_REGION", None, H(2)) is None, "a region with no light: as drawn")
 check(DL.light(g, "JOHTO", "CHERRYGROVE_CITY", H(2)) is not None, "a Johto town outdoors: lit by the hour")
 caves = [a for a, d in g.loader.area_data.get("STORY_PROGRESSION", {}).items() if str(d.get("battle_type")).lower() == "cave" and story.area_region(a) == "JOHTO"]
 check(caves and all(DL.light(g, "JOHTO", a, H(2)) is None for a in caves), f"Johto's caves: never ({len(caves)}: {caves[:3]}...)")
@@ -198,5 +199,76 @@ settle(4)
 by_day = mean(g.screen)
 check(sum(at_night) < sum(by_day) * 0.8, f"Postwick walked: darker at 23:00 than at 14:00 ({tuple(round(c) for c in at_night)} vs {tuple(round(c) for c in by_day)})")
 DL._minute = real
+
+print("9) Paldea: Scarlet's sun through the day")
+pk = (data.get("PALDEA") or {}).get("keys") or []
+check(len(pk) >= 8 and "master.trlgt" in data["PALDEA"].get("from", ""), f"Scarlet's master light file: {len(pk)} keys")
+check(DL.light(g, "PALDEA", "LOS_PLATOS", H(12)) is None and DL.light(g, "PALDEA", "LOS_PLATOS", H(16)) is None, "8:00-17:00: as drawn")
+pe = DL.light(g, "PALDEA", "LOS_PLATOS", H(18, 30))
+check(pe and pe[0] > pe[1] > pe[2], f"18:30: the orange evening {pe}")
+pn = DL.light(g, "PALDEA", "LOS_PLATOS", H(23))
+check(pn and pn[2] > pn[1] > pn[0] and pn[0] < 0.4, f"23:00: the blue night {pn}")
+pm = DL.light(g, "PALDEA", None, H(6, 30))
+check(pm and pn[0] < pm[0] < 1.0, f"6:30: dawn between night and day {pm}")
+story.starting_region = "PALDEA"; story.story_flags["paldea_version"] = "SCARLET"
+story.current_area_key = "LOS_PLATOS"; story.story_flags["visited_LOS_PLATOS"] = True
+g.walk_town_pos = None; g.walk_town_room = None
+DL._minute = lambda t=None: float(H(23)) if t is None else real(t)
+g.change_state(CityState(g)); settle()
+at_night = mean(g.screen)
+DL._minute = lambda t=None: float(H(12)) if t is None else real(t)
+settle(4)
+by_day = mean(g.screen)
+check(sum(at_night) < sum(by_day) * 0.8, f"Los Platos walked: darker at 23:00 than at noon ({tuple(round(c) for c in at_night)} vs {tuple(round(c) for c in by_day)})")
+DL._minute = real
+
+print("10) Hisui: Legends: Arceus's light, area by area")
+he = data.get("HISUI") or {}
+check(len(he.get("sets") or {}) >= 6 and "light.gfpak" in he.get("from", ""), f"an area light set each: {sorted(he.get('sets') or {})}")
+check("lifted" in he.get("from", "") and he.get("maps", {}).get("ASPIRATION_HILL") == "ha_area01" and he.get("maps", {}).get("ARENAS_APPROACH") == "ha_area05",
+      "maps take their area's set by their scene's sky; lifted for the game's exposure (Jordan: Lifted)")
+check(DL.light(g, "HISUI", "ASPIRATION_HILL", H(15)) is None and DL.light(g, "HISUI", "HISUI_JUBILIFE", H(14)) is None, "12:00-18:00: as drawn")
+hm = DL.light(g, "HISUI", "ASPIRATION_HILL", H(8))
+check(hm and all(0.6 < c < 0.95 for c in hm), f"8:00: the softer morning {hm}")
+hv = DL.light(g, "HISUI", "ASPIRATION_HILL", H(19, 30))
+check(hv and hv[0] > hv[1] > hv[2], f"19:30: the orange evening {hv}")
+hn = DL.light(g, "HISUI", "ASPIRATION_HILL", H(23)); hi = DL.light(g, "HISUI", "ARENAS_APPROACH", H(23))
+check(hn and hi and sum(hi) > sum(hn), f"23:00: the Icelands' snow night lighter than the Fieldlands' ({hi} vs {hn})")
+check(DL.light(g, "HISUI", "HISUI_JUBILIFE", H(23)) == tuple(he["keys"][0][1]), "Jubilife (no scene of its own name): the entry's own keys, Jubilife's area")
+story.starting_region = "HISUI"
+story.current_area_key = "HISUI_JUBILIFE"; story.story_flags["visited_HISUI_JUBILIFE"] = True; story.story_flags["hi_village_seen"] = True
+g.walk_town_pos = None; g.walk_town_room = None
+DL._minute = lambda t=None: float(H(23)) if t is None else real(t)
+g.change_state(CityState(g)); settle()
+at_night = mean(g.screen)
+DL._minute = lambda t=None: float(H(14)) if t is None else real(t)
+settle(4)
+by_day = mean(g.screen)
+check(sum(at_night) < sum(by_day) * 0.8, f"Jubilife walked: darker at 23:00 than at 14:00 ({tuple(round(c) for c in at_night)} vs {tuple(round(c) for c in by_day)})")
+DL._minute = real
+
+print("11) The gentle cycle: Kanto, Hoenn, Orre, Orange (their games had no day and night)")
+check(all((data.get(r) or {}).get("use") == "GENTLE" for r in ("KANTO", "HOENN", "ORRE", "ORANGE")), "the four use GENTLE")
+gn = DL.light(g, "KANTO", None, H(23))
+check(gn and gn[2] > gn[0] and all(DL.light(g, r, None, H(23)) == gn for r in ("HOENN", "ORRE", "ORANGE")), f"23:00: one soft blue night {gn}")
+_sourced = [min(DL.at(DL.keys_of(data[r]), m)[0] for m in range(0, 1440, 15)) for r in ("JOHTO", "UNOVA", "KALOS", "ALOLA", "GALAR", "PALDEA")]
+check(gn[0] > max(_sourced), f"  - milder than every game's own night (darkest red {round(max(_sourced), 3)})")
+check(DL.light(g, "HOENN", None, H(12)) is None and DL.light(g, "ORANGE", None, H(17)) is None, "7:00-18:30: as drawn")
+ge = DL.light(g, "ORRE", None, H(19, 30))
+check(ge and ge[0] > ge[2], f"19:30: a light warm dusk {ge}")
+for region, town_key, flag in (("KANTO", "PALLET_TOWN", None), ("HOENN", "LITTLEROOT_TOWN", ("hoenn_version", "OMEGA_RUBY"))):
+    story.starting_region = region
+    if flag:
+        story.story_flags[flag[0]] = flag[1]
+    story.current_area_key = town_key; story.story_flags["visited_" + town_key] = True
+    g.walk_town_pos = None; g.walk_town_room = None
+    DL._minute = lambda t=None: float(H(23)) if t is None else real(t)
+    g.change_state(CityState(g)); settle()
+    at_night = mean(g.screen)
+    DL._minute = lambda t=None: float(H(14)) if t is None else real(t)
+    settle(4)
+    by_day = mean(g.screen)
+    check(sum(at_night) < sum(by_day) * 0.9, f"{town_key} walked: darker at 23:00 ({tuple(round(c) for c in at_night)} vs {tuple(round(c) for c in by_day)}, {type(g.current_state).__name__})")
+    DL._minute = real
 
 print(f"##### {len(fails)} failures")

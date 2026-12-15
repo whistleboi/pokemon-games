@@ -494,6 +494,7 @@
    "wild_pool_percentages": "ASPIRATION_HILL_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -608,6 +609,7 @@
    "wild_pool_percentages": "HORSESHOE_PLAINS_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -666,6 +668,7 @@
    "wild_pool_percentages": "FLOARO_GARDENS_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE SHAYMIN",
@@ -741,6 +744,7 @@
    "wild_pool_percentages": "GRUELING_GROVE_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE ALPHA VESPIQUEN",
@@ -821,6 +825,7 @@
    "wild_pool_percentages": "HISUI_LAKE_VERITY_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -899,6 +904,7 @@
    "wild_pool_percentages": "DEERTRACK_PATH_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -982,6 +988,7 @@
    "wild_pool_percentages": "DEERTRACK_HEIGHTS_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -1097,6 +1104,7 @@
    "wild_pool_percentages": "OBSIDIAN_FALLS_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -1174,6 +1182,7 @@
    "wild_pool_percentages": "SANDGEM_FLATS_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -1247,6 +1256,7 @@
    "wild_pool_percentages": "WINDSWEPT_RUN_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -1324,6 +1334,7 @@
    "wild_pool_percentages": "NATURES_PANTRY_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -1393,6 +1404,7 @@
    "wild_pool_percentages": "THE_HEARTWOOD_NORTH_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -1459,6 +1471,7 @@
    "wild_pool_percentages": "SANDGEM_FLATS_SOUTH_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -1522,6 +1535,7 @@
    "wild_pool_percentages": "RAMANAS_ISLAND_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE LANDORUS",
@@ -1609,6 +1623,7 @@
    "wild_pool_percentages": "THE_HEARTWOOD_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -1674,6 +1689,7 @@
    "wild_pool_percentages": "GRANDTREE_ARENA_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE NOBLE KLEAVOR",
@@ -1755,6 +1771,7 @@
    "wild_pool_percentages": "OREBURROW_TUNNEL_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE ALPHA ONIX",
@@ -1831,6 +1848,7 @@
    "wild_pool_percentages": "CLOUDPOOL_RIDGE_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -1899,6 +1917,7 @@
    "wild_pool_percentages": "DIAMOND_SETTLEMENT_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE NOBLE LILLIGANT",
@@ -1997,6 +2016,7 @@
    "wild_pool_percentages": "HISUI_LAKE_VALOR_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -2080,6 +2100,7 @@
    "wild_pool_percentages": "GOLDEN_LOWLANDS_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -2208,6 +2229,7 @@
    "wild_pool_percentages": "HISUI_SOLACEON_RUINS_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -2286,6 +2308,7 @@
    "wild_pool_percentages": "BOLDEROLL_SLOPE_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -2355,6 +2378,7 @@
    "wild_pool_percentages": "GAPEJAW_BOG_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -2438,6 +2462,7 @@
    "wild_pool_percentages": "SCARLET_BOG_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE ENAMORUS",
@@ -2585,6 +2610,7 @@
    "wild_pool_percentages": "DRONING_MEADOW_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -2650,6 +2676,7 @@
    "wild_pool_percentages": "HOLM_OF_TRIALS_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -2719,6 +2746,7 @@
    "wild_pool_percentages": "SLUDGE_MOUND_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -2790,6 +2818,7 @@
    "wild_pool_percentages": "URSAS_RING_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE CALABA'S URSALUNA",
@@ -2873,6 +2902,7 @@
    "wild_pool_percentages": "SOLACEON_RUINS_INSIDE_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -2934,6 +2964,7 @@
    "wild_pool_percentages": "SPRING_PATH_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -3011,6 +3042,7 @@
    "wild_pool_percentages": "ISLESPY_SHORE_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -3089,6 +3121,7 @@
    "wild_pool_percentages": "SEAGRASS_HAVEN_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -3171,6 +3204,7 @@
    "wild_pool_percentages": "FIRESPIT_ISLAND_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE NOBLE ARCANINE",
@@ -3279,6 +3313,7 @@
    "wild_pool_percentages": "WINDBREAK_STAND_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -3364,6 +3399,7 @@
    "wild_pool_percentages": "CASTAWAY_SHORE_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -3464,6 +3500,7 @@
    "wild_pool_percentages": "VEILSTONE_CAPE_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -3556,6 +3593,7 @@
    "wild_pool_percentages": "LUNKERS_LAIR_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -3641,6 +3679,7 @@
    "wild_pool_percentages": "GINKGO_LANDING_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -3775,6 +3814,7 @@
    "wild_pool_percentages": "TRANQUILITY_COVE_WEST_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -3875,6 +3915,7 @@
    "wild_pool_percentages": "TRANQUILITY_COVE_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -3967,6 +4008,7 @@
    "wild_pool_percentages": "SANDS_REACH_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE THUNDURUS",
@@ -4062,6 +4104,7 @@
    "wild_pool_percentages": "AIPOM_HILL_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -4143,6 +4186,7 @@
    "wild_pool_percentages": "BATHERS_LAGOON_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -4228,6 +4272,7 @@
    "wild_pool_percentages": "DEADWOOD_HAUNT_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -4309,6 +4354,7 @@
    "wild_pool_percentages": "TOMBOLO_WALK_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -4421,6 +4467,7 @@
    "wild_pool_percentages": "SEASIDE_HOLLOW_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE MANAPHY",
@@ -4518,6 +4565,7 @@
    "wild_pool_percentages": "MOONVIEW_ARENA_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE NOBLE ELECTRODE",
@@ -4679,6 +4727,7 @@
    "wild_pool_percentages": "CELESTICA_RUINS_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -4757,6 +4806,7 @@
    "wild_pool_percentages": "CLAMBERCLAW_CLIFFS_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE DARKRAI",
@@ -4851,6 +4901,7 @@
    "wild_pool_percentages": "SACRED_PLAZA_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -4931,6 +4982,7 @@
    "wild_pool_percentages": "CELESTICA_TRAIL_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -5024,6 +5076,7 @@
    "wild_pool_percentages": "SONOROUS_PATH_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -5151,6 +5204,7 @@
    "wild_pool_percentages": "FABLED_SPRING_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -5220,6 +5274,7 @@
    "wild_pool_percentages": "ANCIENT_QUARRY_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -5302,6 +5357,7 @@
    "wild_pool_percentages": "WAYWARD_WOOD_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -5422,6 +5478,7 @@
    "wild_pool_percentages": "GLACIER_TERRACE_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -5499,6 +5556,7 @@
    "wild_pool_percentages": "HISUI_LAKE_ACUITY_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -5593,6 +5651,7 @@
    "wild_pool_percentages": "PEARL_SETTLEMENT_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -5671,6 +5730,7 @@
    "wild_pool_percentages": "ICEPEAK_ARENA_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE NOBLE AVALUGG",
@@ -5785,6 +5845,7 @@
    "wild_pool_percentages": "ICEPEAK_CAMP_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -5946,6 +6007,7 @@
    "wild_pool_percentages": "AVALUGGS_LEGACY_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -6032,6 +6094,7 @@
    "wild_pool_percentages": "HEARTS_CRAG_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -6105,6 +6168,7 @@
    "wild_pool_percentages": "ARENAS_APPROACH_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -6195,6 +6259,7 @@
    "wild_pool_percentages": "ICE_ROCK_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -6288,6 +6353,7 @@
    "wild_pool_percentages": "BONECHILL_WASTES_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE TORNADUS",
@@ -6383,6 +6449,7 @@
    "wild_pool_percentages": "AVALANCHE_SLOPES_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -6451,6 +6518,7 @@
    "wild_pool_percentages": "ICEBOUND_FALLS_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -6533,6 +6601,7 @@
    "wild_pool_percentages": "WHITEOUT_VALLEY_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -6649,6 +6718,7 @@
    "wild_pool_percentages": "ICEPEAK_CAVERN_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -6702,6 +6772,7 @@
    "wild_pool_percentages": "SECRET_HOLLOW_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -6759,6 +6830,7 @@
    "wild_pool_percentages": "ICE_COLUMN_CHAMBER_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -6819,6 +6891,7 @@
    "wild_pool_percentages": "BONECHILL_CAVE_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -6872,6 +6945,7 @@
    "wild_pool_percentages": "HIBERNAL_CAVE_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -6925,6 +6999,7 @@
    "wild_pool_percentages": "CREVASSE_PASSAGE_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -6986,6 +7061,7 @@
    "wild_pool_percentages": "SNOWPOINT_TEMPLE_1F_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -7057,6 +7133,7 @@
    "wild_pool_percentages": "SNOWPOINT_TEMPLE_2F_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -7121,6 +7198,7 @@
    "wild_pool_percentages": "SNOWPOINT_TEMPLE_TOP_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE SABI'S BRAVIARY",
@@ -7194,6 +7272,7 @@
    "wild_pool_percentages": "ANCIENT_RETREAT_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -7224,6 +7303,7 @@
    "wild_pool_percentages": "HISUI_VERITY_CAVERN_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE ALPHA GOODRA",
@@ -7305,6 +7385,7 @@
    "wild_pool_percentages": "HISUI_VALOR_CAVERN_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE ALPHA OVERQWIL",
@@ -7392,6 +7473,7 @@
    "wild_pool_percentages": "HISUI_ACUITY_CAVERN_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE ALPHA ZOROARK",
@@ -7483,6 +7565,7 @@
    "wild_pool_percentages": "STONE_PORTAL_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -7543,6 +7626,7 @@
    "wild_pool_percentages": "TEMPLE_OF_SINNOH_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -7638,6 +7722,7 @@
    "wild_pool_percentages": "TEMPLE_STAIRWAY_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -7691,6 +7776,7 @@
    "wild_pool_percentages": "TEMPLE_STAIRWAY_TOP_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE DIALGA",
@@ -7765,6 +7851,7 @@
    "wild_pool_percentages": "TEMPLE_OF_SINNOH_SKY_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE ORIGIN PALKIA",
@@ -7896,6 +7983,7 @@
    "wild_pool_percentages": "LAVA_DOME_SANCTUM_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE HEATRAN",
@@ -7972,6 +8060,7 @@
    "wild_pool_percentages": "SNOWPOINT_TEMPLE_B1_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -8032,6 +8121,7 @@
    "wild_pool_percentages": "SNOWPOINT_TEMPLE_B2_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE REGIGIGAS",
@@ -8106,6 +8196,7 @@
    "wild_pool_percentages": "HISUI_WAYWARD_CAVE_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "CATCH WILD PKMN",
@@ -8167,6 +8258,7 @@
    "wild_pool_percentages": "HISUI_TURNBACK_CAVE_PERCENTAGES",
    "min_rounds": 1,
    "trainer_pool": [],
+   "wild_world": "hisui_grit",
    "route_menu": [
     {
      "text": "FACE GIRATINA",

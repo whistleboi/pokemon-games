@@ -15,6 +15,11 @@ from src.pokemon.data import Pokemon
 from src.pokemon import forms
 
 
+# A region's other Pokedexes, each its own tab after the region's (12-14, Paldea gap G2): view -> (region, its
+# REGION_START list, the flag that opens it). Scarlet's Kitakami and Blueberry Pokedexes (dev/builders/paldea_dex.py).
+SUB_DEXES = {"KITAKAMI": ("PALDEA", "kitakami_dex", "pd_kt_arrived"), "BLUEBERRY": ("PALDEA", "blueberry_dex", "pd_bb_flown")}
+
+
 def dex_regions(story):
     """Regional Pokedexes the player has: the starting region's, and each region whose starter
     they've received (a new region's dex arrives with its starter, as in the games)."""
@@ -255,6 +260,9 @@ class PokedexState(GameState):
 
     def normal_dex_ids(self, caught_data, seen_ids):
         view = getattr(self, "dex_view", None)
+        if view in SUB_DEXES:
+            parent, key, _flag = SUB_DEXES[view]
+            return list(self.game.story_manager.get_region_start(parent).get(key) or [])
         if view in TRAVEL_DEXES and not self.game.story_manager.get_region_start(view).get("dex_list"):
             return travel_dex(self.game, view)
         return _dex_ids(self.game.story_manager, caught_data, seen_ids, getattr(self, "dex_view", None))
@@ -266,6 +274,9 @@ class PokedexState(GameState):
         views = dex_regions(story)
         visited = story.visited_regions()
         views = sorted(views + [r for r in TRAVEL_DEXES if r in visited and r not in views], key=gen_rank)
+        for sub, (parent, _key, flag) in SUB_DEXES.items():   # (a region's other dexes, after its own, once you've been)
+            if parent in views and story.story_flags.get(flag):
+                views.insert(views.index(parent) + 1 + sum(1 for v in views if SUB_DEXES.get(v, ("",))[0] == parent), sub)
         if story.story_flags.get("unlocked_national_dex") or len(views) > 1:
             views = views + ["NATIONAL"]
         return views
