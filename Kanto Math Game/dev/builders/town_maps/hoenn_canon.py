@@ -1133,6 +1133,14 @@ def _oras_scenes(maps):
             "event": {"lines": [], "ride": "hoenn_eon_flight_back", "travel": "HOENN_ROUTE_118", "land_floor": [0, 44, 7]}})
 
     _delta_a(maps)
+    _delta_b(maps)
+    for _m in maps.values():   # (the Delta scenes' people speak again and stay on - "as" without "stay" would walk them off
+        for _part in [_m] + list((_m.get("rooms") or {}).values()) + list(_m.get("floors") or []):   # after their line)
+            for _sc in _part.get("scenes") or []:
+                if str(_sc.get("flag", "")).startswith(("delta_", "got_meteorite_shard")):
+                    for _c in _sc.get("cast") or []:
+                        if _c.get("as") is not None and len(_c) > 1:
+                            _c.setdefault("stay", True)
 
 
 def _delta_a(maps):
@@ -1247,6 +1255,133 @@ def _delta_a(maps):
                 {"you_by": [], "lines": [
                     "Your PokeNav Plus rings: an Entry Call!",
                     "Steven: {player_name}, did you get the Meteorite Shard? Wonderful. Please bring it to the Space Center in Mossdeep."]}]})
+
+
+def _delta_b(maps):
+    """The Delta Episode, bundle B (G12; Bulbapedia's ORAS walkthrough part 23, ORAS's own scripts where the files have
+    them: Meteor Falls zone 72 script 1, the Space Center's grunts zone 337 script 12; the Space Center's 2F talks are
+    cutscenes, staged from the walkthrough and zone 338's people). Every line in our own words."""
+    m = maps.get("HOENN_SPACE_CENTER")
+    if m and len(m.get("floors") or []) > 1:
+        f1 = m["floors"][1]
+        m.setdefault("figure_floors", {}).update({"Team Grunts (Delta)": 0, "Team Grunt (Delta 2F)": 1})   # (their own floors: not
+        #                                                                                                    spread at random)
+        for p in f1.get("people") or []:   # (the main story's Steven at the window: not there in the Delta Episode)
+            if isinstance(p, dict) and p.get("text") == "Steven ":
+                c = p.get("condition") or []
+                p["condition"] = (c if isinstance(c, list) else [c]) + ["not:delta_started"]
+        # 2F: Steven and Professor Cozmo take the Meteorite Shard; Cozmo's plan, Zinnia's warning, and the second shard.
+        f1.setdefault("scenes", []).append({
+            "trigger": "enter", "condition": ["got_meteorite_shard", "not:delta_space_center_plan"], "flag": "delta_space_center_plan",
+            "oras": [338, 7], "cast": [
+                {"sheet": "em_134.png", "from": [10, 5], "to": "player", "stay": True, "lines": [
+                    "Steven: {player_name}! You got a Meteorite Shard? Professor - here it is."]},
+                {"sheet": "em_46.png", "from": [9, 3], "to": [12, 3], "stay": True, "look": "you", "lines": [
+                    "Cozmo: Splendid! Now listen. The rocket runs on Infinity Energy - and we'll add the energy in Key Stones to it.",
+                    "Cozmo: Together that's as much power as a Mega Evolution. Fired from the rocket, it will open a warp hole...",
+                    "Cozmo: ...and the meteoroid will fall through it, far away from us!"]},
+                {"sheet": "g5_zinnia.png", "from": [15, 5], "path": [[14, 5], [14, 4], [14, 3]], "stay": True, "look": "you", "lines": [
+                    "Zinnia: Infinity Energy again? Then you'll only make the same mistake as long ago.",
+                    "Zinnia: No - something even worse. All that knowledge, and that's the best plan you have?"]},
+                {"sheet": "mon:293", "from": [15, 6], "path": [[15, 5], [15, 4]], "stay": True, "concurrent": True},
+                {"as": 2, "path": [[14, 4], [14, 5], [15, 5]]}, {"as": 3, "path": [[15, 5], [15, 6]], "concurrent": True},
+                {"as": 2}, {"as": 3},
+                {"as": 1, "lines": [
+                    "Cozmo: Ahem. One shard isn't enough, though. The warp hole needs a second, purer one...",
+                    "Cozmo: ...and the only place to find one is Meteor Falls."]},
+                {"as": 0, "lines": ["Steven: Then I'm going to Meteor Falls. Follow me as soon as you can, {player_name}."]},
+                {"as": 0, "path": [[14, 2], [14, 3], [14, 4], [15, 4], [15, 5]]}, {"as": 0}]})
+        # After the multi battle (2F): Aster snatches the dimensional shifter, and Zinnia crushes it - it would save this
+        # world by sending the meteoroid to another one. She takes the admin's Key Stone and goes for their leader's next.
+        f1["scenes"].append({
+            "trigger": {"zone": [0, 0, 16, 10]}, "condition": ["delta_space_center_multi", "not:delta_shifter_crushed"],
+            "flag": "delta_shifter_crushed", "cast": [
+                {"sheet": "em_134.png", "from": [14, 2], "to": [14, 2], "face": "l", "stay": True, "lines": [
+                    "Steven: It's over. Now, give back the dimensional shifter - the Link Cable can't work without it."]},
+                {"sheet": "mon:293", "from": [15, 5], "path": [[15, 4], [15, 3], [14, 3]], "emote": True, "cry": 293, "stay": True,
+                 "lines": ["Aster: Murrr!", "Aster snatched the dimensional shifter!"]},
+                {"sheet": "g5_zinnia.png", "from": [15, 5], "path": [[15, 4], [15, 3]], "stay": True, "look": "you", "lines": [
+                    "Zinnia: Good boy, Aster. This little thing could save our world, all right...",
+                    "Zinnia: But my people's stories say Mega Evolution bends space - and that there's another world, a lot like this one.",
+                    "Zinnia: A world with no Mega Evolution, no ancient war, no weapon. If the meteoroid lands there, nobody can stop it."]},
+                {"as": 2, "shake": True, "lines": ["Zinnia crushed the dimensional shifter!",
+                                                   "Zinnia: I'll protect both worlds - my own way."]},
+                {"as": 0, "lines": ["Steven: No... that was our only hope..."]},
+                {"as": 2, "path": [[14, 3]], "lines": [
+                    "Zinnia snatched the Key Stone from {admin_b}!",
+                    "Zinnia: Thanks for this. Next is your leader's Key Stone - I'll go and get it at your base."]},
+                {"as": 2, "path": [[15, 3], [15, 4], [15, 5]]}, {"as": 1, "path": [[15, 3], [15, 4], [15, 5]], "concurrent": True},
+                {"as": 2}, {"as": 1}]})
+        # 1F (ORAS zone 337 script 12): the team's grunts hold the stairs; they line up, and battle you all at once.
+        f0 = m["floors"][0]
+        for ver, team, pic in (("OMEGA_RUBY", "Magma", "magma_grunt.png"), ("ALPHA_SAPPHIRE", "Aqua", "aqua_grunt.png")):
+            f0.setdefault("scenes", []).append({
+                "trigger": "enter", "condition": ["delta_shifter_stolen", "hoenn_version:" + ver, "not:delta_space_center_horde"],
+                "flag_condition": "not delta_space_center_horde_met", "flag": "delta_space_center_horde_met", "oras": [337, 12],
+                "event": {"flag": "delta_space_center_horde", "battle": {
+                    "name": f"Team {team} Grunts", "class": "TEAM_" + team.upper(), "sprite": pic, "team": [262] * 5, "levels": [25] * 5,
+                    "rewards": {"balls": 3}, "dialogue": {"player_won": ["Grunt: All five of us... beaten by one kid!"]}}},
+                "cast": [{"sheet": "@grunt", "from": [x, 3], "to": [x, 3], "face": "d", "stay": True} for x in (9, 10, 11, 12, 13)] + [
+                    {"as": 2, "path": [[11, 4]], "emote": True, "lines": ["Grunt: It's the Champion! Nobody goes up those stairs!"]},
+                    {"as": 0, "path": [[9, 4]], "lines": ["Grunt: Our Admin's busy up there."]},
+                    {"as": 4, "path": [[13, 4]], "lines": ["Grunt: All together now - get 'em!"]}]})
+    m = maps.get("MOSSDEEP_CITY")
+    if m:
+        # Outside the Space Center: this version's admin and grunts hurrying in, the dimensional shifter with them.
+        m.setdefault("scenes", []).append({
+            "trigger": {"zone": [62, 19, 66, 24]}, "condition": ["delta_shifter_stolen", "not:delta_admin_space_glimpse"],
+            "flag": "delta_admin_space_glimpse", "cast": [
+                {"sheet": "@grunt", "from": [63, 17], "to": [63, 17], "face": "u", "stay": True, "look": [64, 17]},
+                {"sheet": "@grunt", "from": [65, 17], "to": [65, 17], "face": "u", "stay": True, "concurrent": True},
+                {"sheet": "@admin_b", "from": [64, 17], "to": [64, 17], "face": "u", "stay": True, "concurrent": True},
+                {"as": 2, "lines": ["{admin_b}: Inside, quickly! The rocket's upstairs - and so is that meddling Steven."]},
+                {"as": 2, "path": [[64, 16], [64, 15]]},
+                {"as": 0, "path": [[64, 17], [64, 16], [64, 15]], "concurrent": True},
+                {"as": 1, "path": [[64, 17], [64, 16], [64, 15]], "concurrent": True},
+                {"as": 2}, {"as": 0}, {"as": 1, "look": "you"}]})
+    m = maps.get("HOENN_METEOR_FALLS")
+    if m and len(m.get("floors") or []) > 1:
+        # Meteor Falls' upper room (ORAS zone 72 script 1): Steven with the Draconids' elder. She tells of Rayquaza and the
+        # first Mega Evolution, and of the Lorekeeper - Zinnia, who taught the team to wake the ancient ones.
+        m["floors"][1].setdefault("scenes", []).append({
+            "trigger": {"zone": [8, 4, 12, 5]}, "condition": ["delta_space_center_plan", "not:delta_draconid_story"],
+            "flag": "delta_draconid_story", "oras": [72, 1], "cast": [
+                {"sheet": "em_134.png", "from": [10, 3], "to": [10, 3], "face": "l", "emote": True, "stay": True,
+                 "lines": ["Steven: {player_name}, over here."]},
+                {"you": [[9, 4], [9, 3]], "face": "r"},
+                {"as": 0, "face": "r", "lines": ["Steven: This is an elder of the Draconids - the people who keep the story of Mega Evolution."]},
+                {"person": "AN OLD WOMAN", "lines": [
+                    "Elder: Long ago, whenever disaster came to Hoenn, Rayquaza came down and saved us.",
+                    "Elder: Our Lorekeeper made a wish before a stone that shone like a rainbow, and Rayquaza was wrapped in light...",
+                    "Elder: ...and it changed. Strong enough to stand against even the ancient ones. Later, people called it Mega Evolution.",
+                    "Elder: Today's Lorekeeper is Zinnia. It was she who taught {team} how to wake the ancient Pok\u00e9mon...",
+                    "Elder: ...so that Rayquaza would come - and stop the falling star."]},
+                {"as": 0, "lines": ["Steven: Zinnia did that? Knowing how many people the ancient ones could hurt?"]},
+                {"person": "AN OLD WOMAN", "lines": [
+                    "Elder: The world keeps its balance. Even your plan asks something in return, young man.",
+                    "Elder: And Zinnia will hold to hers until the very end - even if it costs her own life."]},
+                {"as": 0, "lines": ["Steven: ...I need to think about this. I'm going back to Devon, {player_name}."]},
+                {"as": 0, "path": [[10, 4], [9, 4], [9, 5], [9, 6], [9, 7]]}, {"as": 0}]})
+    m = maps.get("RUSTBORO_CITY")
+    if m:
+        # Devon (after Meteor Falls): a scientist runs out with the team's grunts on his heels. Beat all three; then he tells
+        # you they took the dimensional shifter - the Link Cable's control device - to the Space Center.
+        m.setdefault("scenes", []).append({
+            "trigger": {"zone": [7, 16, 24, 25]}, "condition": ["delta_draconid_story", "not:delta_devon_raid_seen"],
+            "flag": "delta_devon_raid_seen", "cast": [
+                {"sheet": "em_46.png", "from": [11, 15], "path": [[11, 16], [11, 17]], "emote": True, "look": "you", "lines": [
+                    "Scientist: Help! Somebody help! {team} burst into Devon!"]},
+                {"person": "Team Magma Grunt (Devon 1)", "lines": ["Grunt: Out of the way! Orders from the top!"]},
+                {"person": "Team Aqua Grunt (Devon 1)", "lines": ["Grunt: Out of the way! Orders from the top!"]}]})
+        m["scenes"].append({
+            "trigger": {"zone": [0, 0, 40, 40]}, "condition": ["h4_rustboro_city_delta_grunt_1", "h4_rustboro_city_delta_grunt_2",
+                                                                "h4_rustboro_city_delta_grunt_3", "not:delta_shifter_stolen"],
+            "flag": "delta_shifter_stolen", "cast": [
+                {"sheet": "em_46.png", "from": [11, 15], "to": "player", "stay": True, "lines": [
+                    "Scientist: Thank you! But it's too late - one of them got away with the dimensional shifter.",
+                    "Scientist: It controls the Link Cable! Without it the rocket plan can't work.",
+                    "Scientist: I think they're heading for the Space Center in Mossdeep - and Steven's there!"]},
+                {"as": 0, "path": [[11, 16], [11, 15]]}, {"as": 0}]})
 
 
 def apply(maps):

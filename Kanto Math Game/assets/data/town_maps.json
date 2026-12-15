@@ -116098,7 +116098,8 @@
       "as": 0,
       "lines": [
        "Zinnia: You'll be seeing me again soon, I think. Bye-bye!"
-      ]
+      ],
+      "stay": true
      },
      {
       "as": 0,
@@ -116123,7 +116124,8 @@
         10,
         1
        ]
-      ]
+      ],
+      "stay": true
      },
      {
       "as": 1,
@@ -116149,7 +116151,8 @@
         1
        ]
       ],
-      "concurrent": true
+      "concurrent": true,
+      "stay": true
      },
      {
       "as": 0
@@ -116537,7 +116540,8 @@
         "lines": [
          "{rival_name}: {player_name}! A girl with a Whismur climbed in at the window and took it - just like that!",
          "{rival_name}: She said something about Petalburg City on her way out. Be careful - she looked really strong."
-        ]
+        ],
+        "stay": true
        }
       ]
      }
@@ -118687,7 +118691,8 @@
       "emote": true,
       "lines": [
        "Wally: {player_name}!"
-      ]
+      ],
+      "stay": true
      },
      {
       "as": 1,
@@ -118714,7 +118719,8 @@
       "lines": [
        "{admin_b}: The Champion, wearing a Key Stone of their own. Even better.",
        "{admin_b}: We need every Key Stone we can get. Yours is next!"
-      ]
+      ],
+      "stay": true
      }
     ]
    },
@@ -118762,7 +118768,8 @@
         7,
         5
        ]
-      ]
+      ],
+      "stay": true
      },
      {
       "as": 0
@@ -118860,7 +118867,8 @@
       "emote": true,
       "lines": [
        "Wally: {player_name}!"
-      ]
+      ],
+      "stay": true
      },
      {
       "as": 1,
@@ -118887,7 +118895,8 @@
       "lines": [
        "{admin_b}: The Champion, wearing a Key Stone of their own. Even better.",
        "{admin_b}: We need every Key Stone we can get. Yours is next!"
-      ]
+      ],
+      "stay": true
      }
     ]
    },
@@ -118935,7 +118944,8 @@
         7,
         5
        ]
-      ]
+      ],
+      "stay": true
      },
      {
       "as": 0
@@ -121612,6 +121622,107 @@
       }
      }
     ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      7,
+      16,
+      24,
+      25
+     ]
+    },
+    "condition": [
+     "delta_draconid_story",
+     "not:delta_devon_raid_seen"
+    ],
+    "flag": "delta_devon_raid_seen",
+    "cast": [
+     {
+      "sheet": "em_46.png",
+      "from": [
+       11,
+       15
+      ],
+      "path": [
+       [
+        11,
+        16
+       ],
+       [
+        11,
+        17
+       ]
+      ],
+      "emote": true,
+      "look": "you",
+      "lines": [
+       "Scientist: Help! Somebody help! {team} burst into Devon!"
+      ]
+     },
+     {
+      "person": "Team Magma Grunt (Devon 1)",
+      "lines": [
+       "Grunt: Out of the way! Orders from the top!"
+      ]
+     },
+     {
+      "person": "Team Aqua Grunt (Devon 1)",
+      "lines": [
+       "Grunt: Out of the way! Orders from the top!"
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      0,
+      40,
+      40
+     ]
+    },
+    "condition": [
+     "h4_rustboro_city_delta_grunt_1",
+     "h4_rustboro_city_delta_grunt_2",
+     "h4_rustboro_city_delta_grunt_3",
+     "not:delta_shifter_stolen"
+    ],
+    "flag": "delta_shifter_stolen",
+    "cast": [
+     {
+      "sheet": "em_46.png",
+      "from": [
+       11,
+       15
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "Scientist: Thank you! But it's too late - one of them got away with the dimensional shifter.",
+       "Scientist: It controls the Link Cable! Without it the rocket plan can't work.",
+       "Scientist: I think they're heading for the Space Center in Mossdeep - and Steven's there!"
+      ]
+     },
+     {
+      "as": 0,
+      "path": [
+       [
+        11,
+        16
+       ],
+       [
+        11,
+        15
+       ]
+      ],
+      "stay": true
+     },
+     {
+      "as": 0
+     }
+    ]
    }
   ],
   "overheads": [
@@ -122605,7 +122716,8 @@
         "as": 0,
         "lines": [
          "Steven: I'll take the Link Cable to the Space Center in Mossdeep and start getting ready. See you there."
-        ]
+        ],
+        "stay": true
        },
        {
         "as": 0,
@@ -122634,7 +122746,8 @@
           2,
           2
          ]
-        ]
+        ],
+        "stay": true
        },
        {
         "as": 0
@@ -125413,7 +125526,8 @@
         "emote": true,
         "lines": [
          "Zinnia: What is it, Aster? ...Oh!"
-        ]
+        ],
+        "stay": true
        },
        {
         "as": 0,
@@ -125509,7 +125623,8 @@
           7,
           4
          ]
-        ]
+        ],
+        "stay": true
        },
        {
         "as": 1,
@@ -125523,7 +125638,8 @@
           4
          ]
         ],
-        "concurrent": true
+        "concurrent": true,
+        "stay": true
        },
        {
         "as": 0
@@ -136333,7 +136449,128 @@
       "d": "udlr",
       "s": 3
      }
-    }
+    },
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        8,
+        4,
+        12,
+        5
+       ]
+      },
+      "condition": [
+       "delta_space_center_plan",
+       "not:delta_draconid_story"
+      ],
+      "flag": "delta_draconid_story",
+      "oras": [
+       72,
+       1
+      ],
+      "cast": [
+       {
+        "sheet": "em_134.png",
+        "from": [
+         10,
+         3
+        ],
+        "to": [
+         10,
+         3
+        ],
+        "face": "l",
+        "emote": true,
+        "stay": true,
+        "lines": [
+         "Steven: {player_name}, over here."
+        ]
+       },
+       {
+        "you": [
+         [
+          9,
+          4
+         ],
+         [
+          9,
+          3
+         ]
+        ],
+        "face": "r"
+       },
+       {
+        "as": 0,
+        "face": "r",
+        "lines": [
+         "Steven: This is an elder of the Draconids - the people who keep the story of Mega Evolution."
+        ],
+        "stay": true
+       },
+       {
+        "person": "AN OLD WOMAN",
+        "lines": [
+         "Elder: Long ago, whenever disaster came to Hoenn, Rayquaza came down and saved us.",
+         "Elder: Our Lorekeeper made a wish before a stone that shone like a rainbow, and Rayquaza was wrapped in light...",
+         "Elder: ...and it changed. Strong enough to stand against even the ancient ones. Later, people called it Mega Evolution.",
+         "Elder: Today's Lorekeeper is Zinnia. It was she who taught {team} how to wake the ancient Pokémon...",
+         "Elder: ...so that Rayquaza would come - and stop the falling star."
+        ]
+       },
+       {
+        "as": 0,
+        "lines": [
+         "Steven: Zinnia did that? Knowing how many people the ancient ones could hurt?"
+        ],
+        "stay": true
+       },
+       {
+        "person": "AN OLD WOMAN",
+        "lines": [
+         "Elder: The world keeps its balance. Even your plan asks something in return, young man.",
+         "Elder: And Zinnia will hold to hers until the very end - even if it costs her own life."
+        ]
+       },
+       {
+        "as": 0,
+        "lines": [
+         "Steven: ...I need to think about this. I'm going back to Devon, {player_name}."
+        ],
+        "stay": true
+       },
+       {
+        "as": 0,
+        "path": [
+         [
+          10,
+          4
+         ],
+         [
+          9,
+          4
+         ],
+         [
+          9,
+          5
+         ],
+         [
+          9,
+          6
+         ],
+         [
+          9,
+          7
+         ]
+        ],
+        "stay": true
+       },
+       {
+        "as": 0
+       }
+      ]
+     }
+    ]
    },
    {
     "art": [
@@ -149384,6 +149621,138 @@
        "Steven: It was sealed since ancient times by a Pokémon's power. They mean to wake the super-ancient Pokémon inside!",
        "Steven: I can't stop them alone. With the Mind Badge, your Pokémon can Dive. Go to Route 128 and dive down!"
       ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      62,
+      19,
+      66,
+      24
+     ]
+    },
+    "condition": [
+     "delta_shifter_stolen",
+     "not:delta_admin_space_glimpse"
+    ],
+    "flag": "delta_admin_space_glimpse",
+    "cast": [
+     {
+      "sheet": "@grunt",
+      "from": [
+       63,
+       17
+      ],
+      "to": [
+       63,
+       17
+      ],
+      "face": "u",
+      "stay": true,
+      "look": [
+       64,
+       17
+      ]
+     },
+     {
+      "sheet": "@grunt",
+      "from": [
+       65,
+       17
+      ],
+      "to": [
+       65,
+       17
+      ],
+      "face": "u",
+      "stay": true,
+      "concurrent": true
+     },
+     {
+      "sheet": "@admin_b",
+      "from": [
+       64,
+       17
+      ],
+      "to": [
+       64,
+       17
+      ],
+      "face": "u",
+      "stay": true,
+      "concurrent": true
+     },
+     {
+      "as": 2,
+      "lines": [
+       "{admin_b}: Inside, quickly! The rocket's upstairs - and so is that meddling Steven."
+      ],
+      "stay": true
+     },
+     {
+      "as": 2,
+      "path": [
+       [
+        64,
+        16
+       ],
+       [
+        64,
+        15
+       ]
+      ],
+      "stay": true
+     },
+     {
+      "as": 0,
+      "path": [
+       [
+        64,
+        17
+       ],
+       [
+        64,
+        16
+       ],
+       [
+        64,
+        15
+       ]
+      ],
+      "concurrent": true,
+      "stay": true
+     },
+     {
+      "as": 1,
+      "path": [
+       [
+        64,
+        17
+       ],
+       [
+        64,
+        16
+       ],
+       [
+        64,
+        15
+       ]
+      ],
+      "concurrent": true,
+      "stay": true
+     },
+     {
+      "as": 2
+     },
+     {
+      "as": 0
+     },
+     {
+      "as": 1,
+      "look": "you",
+      "stay": true
      }
     ]
    }
@@ -165165,6 +165534,310 @@
        10
       ]
      }
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "delta_shifter_stolen",
+       "hoenn_version:OMEGA_RUBY",
+       "not:delta_space_center_horde"
+      ],
+      "flag_condition": "not delta_space_center_horde_met",
+      "flag": "delta_space_center_horde_met",
+      "oras": [
+       337,
+       12
+      ],
+      "event": {
+       "flag": "delta_space_center_horde",
+       "battle": {
+        "name": "Team Magma Grunts",
+        "class": "TEAM_MAGMA",
+        "sprite": "magma_grunt.png",
+        "team": [
+         262,
+         262,
+         262,
+         262,
+         262
+        ],
+        "levels": [
+         25,
+         25,
+         25,
+         25,
+         25
+        ],
+        "rewards": {
+         "balls": 3
+        },
+        "dialogue": {
+         "player_won": [
+          "Grunt: All five of us... beaten by one kid!"
+         ]
+        }
+       }
+      },
+      "cast": [
+       {
+        "sheet": "@grunt",
+        "from": [
+         9,
+         3
+        ],
+        "to": [
+         9,
+         3
+        ],
+        "face": "d",
+        "stay": true
+       },
+       {
+        "sheet": "@grunt",
+        "from": [
+         10,
+         3
+        ],
+        "to": [
+         10,
+         3
+        ],
+        "face": "d",
+        "stay": true
+       },
+       {
+        "sheet": "@grunt",
+        "from": [
+         11,
+         3
+        ],
+        "to": [
+         11,
+         3
+        ],
+        "face": "d",
+        "stay": true
+       },
+       {
+        "sheet": "@grunt",
+        "from": [
+         12,
+         3
+        ],
+        "to": [
+         12,
+         3
+        ],
+        "face": "d",
+        "stay": true
+       },
+       {
+        "sheet": "@grunt",
+        "from": [
+         13,
+         3
+        ],
+        "to": [
+         13,
+         3
+        ],
+        "face": "d",
+        "stay": true
+       },
+       {
+        "as": 2,
+        "path": [
+         [
+          11,
+          4
+         ]
+        ],
+        "emote": true,
+        "lines": [
+         "Grunt: It's the Champion! Nobody goes up those stairs!"
+        ],
+        "stay": true
+       },
+       {
+        "as": 0,
+        "path": [
+         [
+          9,
+          4
+         ]
+        ],
+        "lines": [
+         "Grunt: Our Admin's busy up there."
+        ],
+        "stay": true
+       },
+       {
+        "as": 4,
+        "path": [
+         [
+          13,
+          4
+         ]
+        ],
+        "lines": [
+         "Grunt: All together now - get 'em!"
+        ],
+        "stay": true
+       }
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "delta_shifter_stolen",
+       "hoenn_version:ALPHA_SAPPHIRE",
+       "not:delta_space_center_horde"
+      ],
+      "flag_condition": "not delta_space_center_horde_met",
+      "flag": "delta_space_center_horde_met",
+      "oras": [
+       337,
+       12
+      ],
+      "event": {
+       "flag": "delta_space_center_horde",
+       "battle": {
+        "name": "Team Aqua Grunts",
+        "class": "TEAM_AQUA",
+        "sprite": "aqua_grunt.png",
+        "team": [
+         262,
+         262,
+         262,
+         262,
+         262
+        ],
+        "levels": [
+         25,
+         25,
+         25,
+         25,
+         25
+        ],
+        "rewards": {
+         "balls": 3
+        },
+        "dialogue": {
+         "player_won": [
+          "Grunt: All five of us... beaten by one kid!"
+         ]
+        }
+       }
+      },
+      "cast": [
+       {
+        "sheet": "@grunt",
+        "from": [
+         9,
+         3
+        ],
+        "to": [
+         9,
+         3
+        ],
+        "face": "d",
+        "stay": true
+       },
+       {
+        "sheet": "@grunt",
+        "from": [
+         10,
+         3
+        ],
+        "to": [
+         10,
+         3
+        ],
+        "face": "d",
+        "stay": true
+       },
+       {
+        "sheet": "@grunt",
+        "from": [
+         11,
+         3
+        ],
+        "to": [
+         11,
+         3
+        ],
+        "face": "d",
+        "stay": true
+       },
+       {
+        "sheet": "@grunt",
+        "from": [
+         12,
+         3
+        ],
+        "to": [
+         12,
+         3
+        ],
+        "face": "d",
+        "stay": true
+       },
+       {
+        "sheet": "@grunt",
+        "from": [
+         13,
+         3
+        ],
+        "to": [
+         13,
+         3
+        ],
+        "face": "d",
+        "stay": true
+       },
+       {
+        "as": 2,
+        "path": [
+         [
+          11,
+          4
+         ]
+        ],
+        "emote": true,
+        "lines": [
+         "Grunt: It's the Champion! Nobody goes up those stairs!"
+        ],
+        "stay": true
+       },
+       {
+        "as": 0,
+        "path": [
+         [
+          9,
+          4
+         ]
+        ],
+        "lines": [
+         "Grunt: Our Admin's busy up there."
+        ],
+        "stay": true
+       },
+       {
+        "as": 4,
+        "path": [
+         [
+          13,
+          4
+         ]
+        ],
+        "lines": [
+         "Grunt: All together now - get 'em!"
+        ],
+        "stay": true
+       }
+      ]
+     }
     ]
    },
    {
@@ -165232,7 +165905,10 @@
        "lines": [
         "Steven: {team} is after the rocket fuel! Let's stop them together!"
        ]
-      }
+      },
+      "condition": [
+       "not:delta_started"
+      ]
      },
      {
       "text": "Old dreamer",
@@ -165320,6 +165996,337 @@
       ],
       "then": "talk",
       "after": "stay"
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "got_meteorite_shard",
+       "not:delta_space_center_plan"
+      ],
+      "flag": "delta_space_center_plan",
+      "oras": [
+       338,
+       7
+      ],
+      "cast": [
+       {
+        "sheet": "em_134.png",
+        "from": [
+         10,
+         5
+        ],
+        "to": "player",
+        "stay": true,
+        "lines": [
+         "Steven: {player_name}! You got a Meteorite Shard? Professor - here it is."
+        ]
+       },
+       {
+        "sheet": "em_46.png",
+        "from": [
+         9,
+         3
+        ],
+        "to": [
+         12,
+         3
+        ],
+        "stay": true,
+        "look": "you",
+        "lines": [
+         "Cozmo: Splendid! Now listen. The rocket runs on Infinity Energy - and we'll add the energy in Key Stones to it.",
+         "Cozmo: Together that's as much power as a Mega Evolution. Fired from the rocket, it will open a warp hole...",
+         "Cozmo: ...and the meteoroid will fall through it, far away from us!"
+        ]
+       },
+       {
+        "sheet": "g5_zinnia.png",
+        "from": [
+         15,
+         5
+        ],
+        "path": [
+         [
+          14,
+          5
+         ],
+         [
+          14,
+          4
+         ],
+         [
+          14,
+          3
+         ]
+        ],
+        "stay": true,
+        "look": "you",
+        "lines": [
+         "Zinnia: Infinity Energy again? Then you'll only make the same mistake as long ago.",
+         "Zinnia: No - something even worse. All that knowledge, and that's the best plan you have?"
+        ]
+       },
+       {
+        "sheet": "mon:293",
+        "from": [
+         15,
+         6
+        ],
+        "path": [
+         [
+          15,
+          5
+         ],
+         [
+          15,
+          4
+         ]
+        ],
+        "stay": true,
+        "concurrent": true
+       },
+       {
+        "as": 2,
+        "path": [
+         [
+          14,
+          4
+         ],
+         [
+          14,
+          5
+         ],
+         [
+          15,
+          5
+         ]
+        ],
+        "stay": true
+       },
+       {
+        "as": 3,
+        "path": [
+         [
+          15,
+          5
+         ],
+         [
+          15,
+          6
+         ]
+        ],
+        "concurrent": true,
+        "stay": true
+       },
+       {
+        "as": 2
+       },
+       {
+        "as": 3
+       },
+       {
+        "as": 1,
+        "lines": [
+         "Cozmo: Ahem. One shard isn't enough, though. The warp hole needs a second, purer one...",
+         "Cozmo: ...and the only place to find one is Meteor Falls."
+        ],
+        "stay": true
+       },
+       {
+        "as": 0,
+        "lines": [
+         "Steven: Then I'm going to Meteor Falls. Follow me as soon as you can, {player_name}."
+        ],
+        "stay": true
+       },
+       {
+        "as": 0,
+        "path": [
+         [
+          14,
+          2
+         ],
+         [
+          14,
+          3
+         ],
+         [
+          14,
+          4
+         ],
+         [
+          15,
+          4
+         ],
+         [
+          15,
+          5
+         ]
+        ],
+        "stay": true
+       },
+       {
+        "as": 0
+       }
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        16,
+        10
+       ]
+      },
+      "condition": [
+       "delta_space_center_multi",
+       "not:delta_shifter_crushed"
+      ],
+      "flag": "delta_shifter_crushed",
+      "cast": [
+       {
+        "sheet": "em_134.png",
+        "from": [
+         14,
+         2
+        ],
+        "to": [
+         14,
+         2
+        ],
+        "face": "l",
+        "stay": true,
+        "lines": [
+         "Steven: It's over. Now, give back the dimensional shifter - the Link Cable can't work without it."
+        ]
+       },
+       {
+        "sheet": "mon:293",
+        "from": [
+         15,
+         5
+        ],
+        "path": [
+         [
+          15,
+          4
+         ],
+         [
+          15,
+          3
+         ],
+         [
+          14,
+          3
+         ]
+        ],
+        "emote": true,
+        "cry": 293,
+        "stay": true,
+        "lines": [
+         "Aster: Murrr!",
+         "Aster snatched the dimensional shifter!"
+        ]
+       },
+       {
+        "sheet": "g5_zinnia.png",
+        "from": [
+         15,
+         5
+        ],
+        "path": [
+         [
+          15,
+          4
+         ],
+         [
+          15,
+          3
+         ]
+        ],
+        "stay": true,
+        "look": "you",
+        "lines": [
+         "Zinnia: Good boy, Aster. This little thing could save our world, all right...",
+         "Zinnia: But my people's stories say Mega Evolution bends space - and that there's another world, a lot like this one.",
+         "Zinnia: A world with no Mega Evolution, no ancient war, no weapon. If the meteoroid lands there, nobody can stop it."
+        ]
+       },
+       {
+        "as": 2,
+        "shake": true,
+        "lines": [
+         "Zinnia crushed the dimensional shifter!",
+         "Zinnia: I'll protect both worlds - my own way."
+        ],
+        "stay": true
+       },
+       {
+        "as": 0,
+        "lines": [
+         "Steven: No... that was our only hope..."
+        ],
+        "stay": true
+       },
+       {
+        "as": 2,
+        "path": [
+         [
+          14,
+          3
+         ]
+        ],
+        "lines": [
+         "Zinnia snatched the Key Stone from {admin_b}!",
+         "Zinnia: Thanks for this. Next is your leader's Key Stone - I'll go and get it at your base."
+        ],
+        "stay": true
+       },
+       {
+        "as": 2,
+        "path": [
+         [
+          15,
+          3
+         ],
+         [
+          15,
+          4
+         ],
+         [
+          15,
+          5
+         ]
+        ],
+        "stay": true
+       },
+       {
+        "as": 1,
+        "path": [
+         [
+          15,
+          3
+         ],
+         [
+          15,
+          4
+         ],
+         [
+          15,
+          5
+         ]
+        ],
+        "concurrent": true,
+        "stay": true
+       },
+       {
+        "as": 2
+       },
+       {
+        "as": 1
+       }
+      ]
      }
     ]
    }
@@ -165331,7 +166338,9 @@
   "figure_floors": {
    "Team Magma Grunt": 0,
    "Magma Admin Tabitha": 1,
-   "Magma Leader Maxie": 1
+   "Magma Leader Maxie": 1,
+   "Team Grunts (Delta)": 0,
+   "Team Grunt (Delta 2F)": 1
   }
  },
  "HOENN_SEALED_CHAMBER": {
