@@ -49,22 +49,24 @@ pm = g.current_state
 check(type(pm).__name__ == "PokemonPartyMenuState", f"the party to pick from ({type(pm).__name__})")
 pm.on_select(len(story.player_team) - 1)
 settle(10)
-check(len([p for p in story.player_team if p]) == n0 - 1 and hv.points(story) == mp0 + hv.merit(extra) == mp0 + 9,
+check(len([p for p in story.player_team if p]) == n0 - 1 and hv.points(story) == mp0 + hv.merit(extra) == mp0 + 50 + 10 * (extra.level // 5),
       f"given away: {hv.merit(extra)} Merit Points ({hv.points(story)})")
 heard.clear()
 hv.event(st, {"trade_give": True}, [], heard.extend)
 check(any("only partner" in l for l in heard), "never your last Pokemon")
-flags[hv.MP] = 45
+flags[hv.MP] = 1005
 hv.event(st, {"trade_shop": True}, [], heard.extend)
 settle(20)
 pk = g.current_state
-check(type(pk).__name__ == "PickListState" and [v for _l, v in pk.choices][0] == "RARE_CANDY", "the shelf, Merit Points marked")
+check(type(pk).__name__ == "PickListState" and [v for _l, v in pk.choices][:2] == ["POKE_BALLS", "RARE_CANDY"],
+      "the shelf (PLA's: Poke Balls first), Merit Points marked")
 rc = story.inventory.get("RARE_CANDY", 0)
 pk.done("RARE_CANDY"); settle(10)
-check(story.inventory.get("RARE_CANDY", 0) == rc + 1 and hv.points(story) == 5, "a Rare Candy for 40 Merit Points")
+check(story.inventory.get("RARE_CANDY", 0) == rc + 1 and hv.points(story) == 5, "a Rare Candy for 1,000 Merit Points (PLA's price)")
 hv.event(st, {"trade_shop": True}, [], heard.extend); settle(10)
-g.current_state.done("COMET_SHARD"); settle(10)
-check(hv.points(story) == 5 and story.inventory.get("COMET_SHARD", 0) == 0, "not enough points: nothing traded")
+lc = story.inventory.get("LINKING_CORD", 0)
+g.current_state.done("LINKING_CORD"); settle(10)
+check(hv.points(story) == 5 and story.inventory.get("LINKING_CORD", 0) == lc, "not enough points: nothing traded")
 
 print("2) Marie's Pastures, Lucille's charm")
 st = town("HISUI_JUBILIFE", (40, 30))

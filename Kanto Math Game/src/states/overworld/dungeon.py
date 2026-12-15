@@ -6560,6 +6560,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     def _draw_world(self, screen, view, fonts):
         """The map in its frame (draw() adds the frame, the HUD, the encounter): its tile-to-screen function."""
+        _stage = __import__("src.world.oras_stage", fromlist=["draw"]).draw(self, screen, view, fonts)   # (12-14, Hoenn: a story
+        if _stage is not None:   #  scene played on Omega Ruby's own 3D place - src/world/oras_stage.py)
+            return _stage
         if self._dl_live():   # (Black 2's own models from a moving camera: dungeon_live.py, 11-21)
             return self._draw_world_live(screen, view, fonts)
         f = self.run.floor

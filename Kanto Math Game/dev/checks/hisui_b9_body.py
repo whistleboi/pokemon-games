@@ -79,9 +79,10 @@ heard = []
 for n in range(1, 41):
     HC.event(_St(), {"world": "hisui_collect", "wisp": n}, [], heard.append)
 check(HC.found(story) == 40 and "(40 of 107)" in heard[-1][-1], "each wisp drawn in, counted")
-s0 = story.inventory.get("STAR_PIECE", 0)
+s0 = {k: story.inventory.get(k, 0) for k in ("OVAL_STONE", "RARE_CANDY", "SEED_OF_MASTERY", "DUSK_STONE", "EXP_CANDY_L")}
 HC.event(_St(), {"world": "hisui_collect", "vessa": True}, [], heard.append)
-check(story.inventory.get("STAR_PIECE", 0) == s0 + 2 and flags.get("hi_vessa_paid") == 2, "Vessa's prize every 20 wisps")
+check(all(story.inventory.get(k, 0) == s0[k] + 1 for k in s0) and flags.get("hi_vessa_prizes") == 5,
+      "Vessa's prizes at 40 wisps: PLA's five (Oval Stone, Rare Candy, Seed of Mastery, Dusk Stone, Exp. Candy L)")
 for n in range(41, 108):
     HC.event(_St(), {"world": "hisui_collect", "wisp": n}, [], heard.append)
 HC.event(_St(), {"world": "hisui_collect", "vessa": True}, [], heard.append)

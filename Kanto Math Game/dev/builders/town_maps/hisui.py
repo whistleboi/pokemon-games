@@ -271,7 +271,8 @@ _add(JUB, "JUBILIFE_VILLAGE", 19, 18, [
         "Zisu: So you're the one with the star already! I'm Zisu, captain of the Security Corps.",
         "Zisu: Out in the wilds, a battle can come at you any time. Your senior's here - show me what you've learned!"]},
         [W + "rank:1", "not:hi_zisu_lesson"]),
-    _say("Zisu", "Zisu: Good form! Keep training, and come back any time.", _look=ZISU, condition=["hi_zisu_lesson"]),
+    _ev("Zisu", ZISU, {"world": "hisui_grit", "zisu": True, "lines": [   # (her services, PLA's: moves, Grit; canon gaps G3)
+        "Zisu: Good form! What'll it be - a new move, or trading up your Grit?"]}, ["hi_zisu_lesson"]),
 ])
 _TG = _senior(["hi_zisu_lesson", "not:hi_senior_battled"],
               "{senior}: All right, let's do this properly! My Pikachu's been itching for a battle.",
@@ -1533,10 +1534,10 @@ for _m in MAPS.values():
 # Azelf's Fang and Uxie's Claw; the Red Chain at the Shrouded Ruins; Cyllene takes you back; Volo at the Summit Camp; Beni
 # in the Stone Portal; Kamado at the temple steps; Dialga or Palkia caught at the altar; the other bursts out of the rift;
 # the Origin Ore at Primeval Grotto (Charm); the Origin Ball; the Origin Forme battle; the festival - the credits.
-# Teams: the game's own trainer files (trdata_trainer08_01 Beni, 09_01 Kamado, 01_02 Charm). Stand-ins, the Hisui
-# session's to swap (questions sent 12-02): the plume / fang / claw / chain / ore / Origin Ball and Space / Time Balms are
-# bag items by key; while you're banished Jubilife is shut (Aspiration Hill barred, the camps' way home hidden); the legends are Kalos's "legend" event (a catchable boss);
-# the Origin Forme is the plain species named so, fought as a boss (no balm gauge yet); the credits are the flag hi_credits.
+# Teams: the game's own trainer files (trdata_trainer08_01 Beni, 09_01 Kamado, 01_02 Charm). The plume / fang / claw /
+# chain / ore / Origin Ball and Space / Time Balms are key items (src/pokemon/items.py); while you're banished Jubilife is shut (Aspiration Hill barred, the camps' way home hidden); the legends are Kalos's "legend" event (a catchable boss);
+# the Origin Forme is a noble-style boss at the altar (hisui_areas: form "origin", balm gauge 6 - Time Balms for Palkia,
+# Space Balms for Dialga), then caught with the Origin Ball; the credits are the flag hi_credits.
 KEYS.update({"VERITY_CAVERN": "HISUI_VERITY_CAVERN", "VALOR_CAVERN": "HISUI_VALOR_CAVERN", "ACUITY_CAVERN": "HISUI_ACUITY_CAVERN"})
 COGITA, BENI, MELLI6 = "sheet:hi_cogita.png", "sheet:hi_beni.png", "sheet:hi_melli.png"   # (Cogita: the elder sheet in her colours, 12-02)
 LAKES = {"VERITY_CAVERN": (FIELD_MAPS, "LAKE_VERITY"), "VALOR_CAVERN": (MIRE_MAPS, "LAKE_VALOR"),
@@ -2169,6 +2170,9 @@ _add6(_DH, "DEERTRACK_HEIGHTS", 22, 119, [
         "{player_name} received a Gracidea!"]}, [POST, "beat_sinnoh_champion", "not:hi_shaymin_task"]),
     _say("Medi", "Medi: A flower Pokemon came to me once... You'd need to have seen far lands to believe me.", _look=DIAMOND,
          condition=[POST, "not:beat_sinnoh_champion"]),
+    _ev("Medi", DIAMOND, {"flag": "hi_rq92_done", "gift_item": {"GRIT_ROCK": 1}, "lines": [   # (PLA's request 92 reward:
+        "Medi: The gardens are blooming again... You found it, didn't you? Thank you.",       #  a Grit Rock - canon gaps G3)
+        "{player_name} received a Grit Rock!"]}, ["hi_shaymin_caught", "not:hi_rq92_done"]),
 ])
 _FG = FIELD_MAPS["FLOARO_GARDENS"]
 _FG["boss_spot"] = list(_reach_near(_FG, 78, 72))   # (where the file's Shaymin spawner stands)
@@ -2202,12 +2206,13 @@ _add6(_SH, "SEASIDE_HOLLOW", *_open_near("SEASIDE_HOLLOW", 20 - 2, 40 - 12), [  
 # senior's battle at Ginkgo Landing (204), a Zorua posing as Mai at the Secret Hollow (205), the Highlands with Sabi and
 # Adaman (206), the Icelands in blizzards with Lian and Melli (207) - and the sunrise over the Fieldlands, "Daybreak"
 # (208). Then: Zisu's secret weapon, Ress (250); Adaman and Irida, each against your lone Dialga / Palkia (252 / 256 -
-# PLA wants their Origin Formes: our game has no Origin Forme, so your Dialga / Palkia alone); Kochika's alpha Onix in
+# PLA wants their Origin Formes: the Adamant Crystal / Lustrous Globe change yours, but it isn't required); Kochika's alpha Onix in
 # Oreburrow Tunnel (258). Teams: the file's trainer files (trdata_trainer13_04A senior, 21_01 Ress, 11_05 Adaman,
 # 12_05 Irida). An area's outbreaks done = flag "hi_mmo_done_<area>" (set by the outbreak spots - the Hisui session's
 # engine call); 3 spots each, as PLA.
 # Left out / changed: PLA's crafting (questions 10 open): Mai's fake errand wants no Mushroom Cakes - the Zorua just runs;
-# Gaeric's Sticky Globs and Adaman's materials are words only; PLA's Grit Rock is an Exp. Candy L. The senior brings the
+# Gaeric only recommends Sticky Globs (PLA's words: he bought the recipe), Adaman's materials are bag items (12-14);
+# PLA's Grit Rocks are Grit Rocks now (requests 88, 91, 92 - 12-14). The senior brings the
 # Sinnoh starter of your starter's type (below, 12-02). The alpha Onix's level isn't in the file's tables (a scripted
 # spawn): Lv. 70, the post-game's legends' level. The balloon race, the Training Grounds' formats and the Eternal Battle
 # Reverie are built (12-02).
@@ -2276,6 +2281,9 @@ _STEPS = [   # area, the flag that opens it, the flag it gives, camp words, fini
         "Irida: Then come along, all of you. There's somewhere we have to be before morning!"]),
 ]
 _GATE_MAI = []
+# (canon gaps G1, 12-14: Adaman's "materials for those Sticky Glob things" are real - PLA's recipe, Bulbapedia's Crafting:
+#  Spoiled Apricorn + Ball of Mud + Caster Fern; how many he gives isn't in the text: ours, enough for three)
+STICKY_STUFF = {"SPOILED_APRICORN": 3, "BALL_OF_MUD": 3, "CASTER_FERN": 3}
 _BRIEF = {"ha_area02": ("Warden Melli", MELLI), "ha_area03": ("Warden Gaeric", GAERIC), "ha_area04": ("Warden Sabi", SABI),
           "ha_area05": ("Irida", IRIDA)}   # (the encyclopedia, 12-02: the brief's words are theirs, so are the people)
 for _area, _open, _done, _camp_words, _end in _STEPS:
@@ -2290,7 +2298,9 @@ for _area, _open, _done, _camp_words, _end in _STEPS:
             [_done + "_go", "not:" + _done + "_brief"]),
         _say("Warden Mai", "Mai: Three '?' spots on your map - catch or beat what's gathered there.", _look=MAI,
              condition=[_done + "_brief", "not:" + _mmo(_area)]),
-        _ev("Warden Mai", MAI, {"flag": _done, "lines": list(_end)}, [_mmo(_area), "not:" + _done]),
+        _ev("Warden Mai", MAI, dict({"flag": _done, "lines": list(_end)}, **({"gift_item": STICKY_STUFF, "lines": list(_end[:1]) + [
+            "{player_name} received the Sticky Glob materials: 3 Spoiled Apricorns, 3 Balls of Mud and 3 Caster Ferns!"]
+            + list(_end[1:])} if _area == "ha_area04" else {})), [_mmo(_area), "not:" + _done]),
     ])
 _add6(JUB, "JUBILIFE_VILLAGE", 74, 27, _GATE_MAI)
 
@@ -2676,7 +2686,7 @@ _rq(4, "Dorian", GUARD_M, ("J", 58, 30), 1, ["Dorian: My Buizel's tiny. Bring me
     [_RQW + "size_over:418:155"], ["Dorian: Now that's a Buizel!"], gift={"STAR_PIECE": 1}, give=418,
     extra={"min_size": 155}, wait="Dorian: A big Buizel, please - an L or bigger!")   # (Jordan 12-02: SV's sizes - over M)
 _rq(5, "Sho", V_M, ("J", 34, 40), 1, ["Sho: Awesome people carry loads of Poke Balls. Can you give me five?"],
-    [_RQW + "item:POKE_BALLS:5"], ["Sho: Five Poke Balls! I'm awesome now."], gift={"STARDUST": 1},
+    [_RQW + "item:POKE_BALLS:5"], ["Sho: Five Poke Balls! I'm awesome now."], gift={"GRIT_DUST": 3},   # (PLA's: Grit Dust x3)
     take={"POKE_BALLS": 5}, wait="Sho: Five Poke Balls, please!")
 _rq(7, "Miki", GUARD_F, ("J", 70, 34), 1, ["Miki: A boy named Taki went to Prelude Beach to play with a Drifloon and isn't"
                                             " back. Could you look - after dark?"],
@@ -2849,7 +2859,7 @@ _rq(85, "Ida", V_F, ("J", 68, 54), 1, ["Ida: The Chimecho under my eaves needs a
                (18, 18, "The Training Grounds", "hi_rq85_c", "Too noisy! Chimecho flees.", ["hi_rq85_b"]),
                (70, 52, "The house next door", "hi_rq85_d", "Chimecho settles under the eaves and rings softly.", ["hi_rq85_c"]))])
 _rq(88, "Lucario's trainer", GUARD_M, ("J", 24, 20), 5, ["Trainer: My Lucario reads auras. It wants to battle you."],
-    [], ["Trainer: Steely! Come back for a rematch any time."], gift={"NUGGET": 1},
+    [], ["Trainer: Steely! Come back for a rematch any time."], gift={"GRIT_ROCK": 1},   # (PLA's request 88: a Grit Rock)
     battle={"name": "Lucario's trainer", "class": "GALAXY_TEAM", "sprite": "security.png", "team": [448], "levels": [55]})
 # -- the Crimson Mirelands (rank 2)
 _rq(29, "Anise", V_F, ("J", 46, 40), 2, ["Anise: Bitter leaves make good medicine - from a three-leaved Pokemon in the"
@@ -2957,7 +2967,7 @@ _rq(90, "Irida", IRIDA, ("PEARL_SETTLEMENT", 40, 40), 5, ["Irida: Our clan's tre
     battle={"name": "Irida", "class": "CLAN_LEADER", "sprite": "irida.png", "team": [471, 196, 136], "levels": [64, 32, 32]})
 _rq(91, "Professor Laventon", LAVENTON, ("J", 74, 36), 5, ["Laventon: A huge shadow's been seen in the Coastlands - near"
                                                            " Spring Path. Look into it?"],
-    ["hi_giratina_caught"], ["Laventon: Giratina itself! Remarkable."], gift={"EXP_CANDY_L": 1}, cond=["hi_spooky_plate"])
+    ["hi_giratina_caught"], ["Laventon: Giratina itself! Remarkable."], gift={"GRIT_ROCK": 1}, cond=["hi_spooky_plate"])   # (PLA's: a Grit Rock)
 _rq(94, "Cogita", COGITA, ("ANCIENT_RETREAT", 41, 27), 5, ["Cogita: Four beings of wind, thunder, earth and love roam Hisui."
                                                              " Catch them all - then I'll show you their other faces."],
     ["hi_tornadus_caught", "hi_thundurus_caught", "hi_landorus_caught", "hi_enamorus_caught"],
@@ -3180,6 +3190,33 @@ def _dig_spots():
 
 
 DIG_COUNT = _dig_spots()
+
+
+# Lost satchels (canon gaps G1, 12-14): PLA's come from other players, online; ours lie on the field maps - two a map, a
+# new one each day once taken back to the Trading Post's Lost & Found (src/world/hisui_village.py "satchel"). Drawn as PLA's
+# own Lost Satchel icon (dungeon_sprites "AREA:Lost Satchel" -> {"item": "LOST_SATCHEL"}: dev/builders/hisui_item_icons.py).
+def _satchels():
+    rev = {v: k for k, v in KEYS.items()}
+    out = []
+    for key, m in MAPS.items():
+        g = GEO.get(rev.get(key, key))
+        if key not in FIELD_MAPS or not g or not g.get("outdoor") or "_s" in g["area"]:
+            continue
+        H, W_ = len(m["art"]), len(m["art"][0])
+        digs = sorted(tuple(map(int, p.split(","))) for p in (m.get("hidden") or {}))   # (beside one of the file's dig
+        for i, (fx, fy) in enumerate(((0.3, 0.35), (0.7, 0.65))):                     #  spots: dry ground - the grid's
+            x, y = _reach_near(m, int(W_ * fx), int(H * fy))                           #  open tiles take in shallow streams)
+            if digs:
+                dx, dy = min(digs, key=lambda p: abs(p[0] - x) + abs(p[1] - y))
+                x, y = _reach_near(m, dx + 1, dy)
+            sid = "%s_%d" % (key.lower(), i + 1)
+            _add(m, key, x, y, _ev("Lost Satchel", "", {"world": "hisui_village", "satchel": sid, "lines": []},
+                                   ["world:hisui_village:satchel:" + sid, W + "rank:1"]))
+            out.append(key)
+    return sorted(set(out))
+
+
+SATCHEL_MAPS = _satchels()
 
 
 # (hisui-2 12-02, the playthrough's run 2: each lake's cavern side and its ways-out side reach the water, a beach cut

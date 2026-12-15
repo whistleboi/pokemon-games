@@ -883,4 +883,50 @@ story.player_team = _team
 story.story_flags.clear(); story.story_flags.update(_keep); story.inventory.clear(); story.inventory.update(_inv)
 story.repel_routes = _rep_sp
 
+print("r) the 3D pass (Jordan 12-14: every scene 3D with 2D sprites): G11's walked scenes on Omega Ruby's own places")
+_staged = {}
+for _k, _m in MAPS.items():
+    if not _k.startswith(("HOENN_", "LITTLEROOT", "PETALBURG")):
+        continue
+    for _part in [_m] + list((_m.get("rooms") or {}).values()) + list(_m.get("floors") or []):
+        for _sc in _part.get("scenes") or []:
+            if isinstance(_sc, dict) and _sc.get("stage3d"):
+                _staged[_sc.get("flag")] = _sc["stage3d"]
+_want = ["hoenn_truck_intro", "hoenn_mom_sendoff", "hoenn_birch_chased", "hoenn_wally_caught", "rusturf_briney_thanks",
+         "seafloor_orb_raised", "seafloor_awakening_seen", "hoenn_eon_island_landed", "southern_island_grunt_met",
+         "hoenn_eon_met", "museum_leader_met", "space_center_leader_met"]
+_bad = [f for f in _want if f not in _staged or not os.path.exists("assets/3d/hoenn_scenes/%s.npz" % _staged[f]["stage"])
+        or len(_staged[f].get("fit") or []) != 4]
+check(not _bad, f"{len(_want)} scenes have a stage (assets/3d/hoenn_scenes, ORAS's own maps) and a fit onto it (missing: {_bad})")
+from src.world import oras_stage as _ost
+from src.dungeon import live3d as _l3
+g.live3d_headless = True
+if _l3.available(g):   # (a card that draws: the truck scene really drawn on its stage, you on Omega Ruby's ground there)
+    for _k in list(story.story_flags):
+        if "hoenn" in _k:
+            story.story_flags.pop(_k, None)
+    story.story_flags["hoenn_version"] = "OMEGA_RUBY"
+    _tm = list(story.player_team); story.player_team = []
+    g.walk_town_pos, g.walk_town_room, g.walk_town_exit = ("LITTLEROOT_TOWN", (3, 10), (1, 0)), None, None
+    story.current_area_key, story.last_area_key = "LITTLEROOT_TOWN", None
+    g.change_state(_CS(g))
+    _drawn, _sp = None, None
+    for _ in range(400):
+        _st = g.current_state
+        _st.update()
+        _sp = _ost.spec(_st)
+        if _sp:
+            _drawn = _ost.draw(_st, g.screen, _st._view(), g.assets.fonts)
+            break
+    _scn = _ost._SCENES.get("z6")
+    _fx = _sp["fit"] if _sp else [0, 0, 0, 0]
+    _g0 = _scn.ground_under(_fx[0] * 4.5 + _fx[1], _fx[2] * 10.5 + _fx[3]) if _scn is not None else None
+    check(_drawn is not None and _sp.get("hide") == ["ow:em:truck"] and _g0 is not None and abs(_g0) < 0.5,
+          f"the truck scene drawn on ORAS's Littleroot (its own truck there, ours left off); you on its ground ({_g0})")
+    if SHOTS:
+        _st.draw(); pygame.image.save(g.screen, os.path.join(SHOTS, "scene_3d_truck.png"))
+    story.player_team = _tm
+    story.story_flags.clear(); story.story_flags.update(_keep)
+g.live3d_headless = False
+
 print(f"\n##### {fails} failures")

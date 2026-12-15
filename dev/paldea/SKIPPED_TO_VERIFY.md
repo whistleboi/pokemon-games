@@ -974,3 +974,15 @@ Still to verify:
 
 ## Hyper Training (12-14, paldea-2; Jordan's rule via the hub: Bottle Caps only through a Hyper Training vendor)
 - Montenevera's Hyper Trainer: Bulbapedia's "next to the Pokemon Center, a man with an Abomasnow" (Exp. Candy M x2 on the snow heap near him). Placed on the file's own pair, tr0860_hunkm (39,23) and the Pokemon at his side (39,22), north-east of the Center's counters. {"world": "hyper_training", "region": "PALDEA"}, Lv. 50. Ours: the Hiker sheet for him and Abomasnow's line. Part 9 checks the Bag does nothing and a Lv. 50 trades a cap for a 31.
+
+## Gaps G1 (12-14, paldea-2): the mainland species with no wild source
+- Why they were missing: the pools took Scarlet's biome-wide rows only on the biome numbers we had named, inside a -2..+1 level band. Squawkabilly, Igglybuff, Klefki (biome 3), Drowzee, Tinkatink (21) and Cetitan (6) are on unnamed biomes; Rellor and Larvesta sat above the desert's band.
+- Fixed from Bulbapedia's saved area pages, at each page's weight (dev/builders/paldea_missing_wild.py): Igglybuff and Drowzee in South One/Two (Drowzee also Three); Tinkatink in South Two-Five, West One, East Two; Squawkabilly in South Three and East One-Three; Rellor and Larvesta in the desert; Klefki at Glaseado and South Six; Cetitan at Casseroya, North One and North Three.
+- Ours: Squawkabilly's four plumages are one species (no plumage forms in our game; their weights added, 50). Spiritomb has no wild row in Scarlet, only fixed Lv 49 spawns; here it's a weight-1 row in Glaseado, Casseroya, North One and Socarrat Trail. Igglybuff's Pokemon League rows aren't used (no wild pool there).
+
+## Gaps G2 (12-14, paldea-2): the dex rewards (Bulbapedia's Jacq, Diploma and Glimmering Charm pages)
+- Jacq in the Homeroom checks your Paldea Pokedex (its 400): 30 caught - TM057 (False Swipe), 100 - 20 Ultra Balls, 200 - 20 Quick Balls, 400 - the Shiny Charm and the Paldea diploma. src/world/paldea_dex.py.
+- Jacq on Reveler's Road, the whole Kitakami Pokedex (200): its diploma and the Glimmering Charm. Cyrano by Blueberry's front doors, the Blueberry Pokedex but Walking Wake, Iron Leaves and Pecharunt: its diploma. (The gap list had the Glimmering Charm with Blueberry; Bulbapedia gives it for Kitakami.)
+- The Glimmering Charm: a beaten raid's extra Tera Shards of its type, 3-6 stars: 2 / 5 / 10 / 12 (src/world/paldea_raids.py GLIMMER).
+- The Pokedex screen: Kitakami's and Blueberry's dexes are tabs of their own after Paldea's, once you've been (src/states/systems/pokedex.py SUB_DEXES, shared). The Paldea tab still lists all three in a row (Jordan's 8a, as Kalos).
+- Ours: Scarlet gives 3 TM057s; ours is one (TMs are reusable here). Scarlet's Clavell gives the Paldea diploma in the Biology Lab, which we don't have, so Jacq gives it for him. The diplomas are key items (Scarlet shows them in the Pokedex).

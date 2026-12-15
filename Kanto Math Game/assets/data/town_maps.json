@@ -115946,6 +115946,18 @@
      5,
      1
     ],
+    "stage3d": {
+     "stage": "z6",
+     "fit": [
+      1.0,
+      15.0,
+      1.0,
+      4.0
+     ],
+     "hide": [
+      "ow:em:truck"
+     ]
+    },
     "cast": [
      {
       "you_by": [
@@ -116102,7 +116114,16 @@
     "oras": [
      6,
      12
-    ]
+    ],
+    "stage3d": {
+     "stage": "z6",
+     "fit": [
+      1.3279,
+      7.0,
+      2.25,
+      -7.625
+     ]
+    }
    },
    {
     "trigger": {
@@ -117317,7 +117338,16 @@
     "oras": [
      23,
      1
-    ]
+    ],
+    "stage3d": {
+     "stage": "z23",
+     "fit": [
+      1.6667,
+      -0.333,
+      1.6667,
+      5.0
+     ]
+    }
    },
    {
     "trigger": "enter",
@@ -118180,6 +118210,15 @@
      24,
      6
     ],
+    "stage3d": {
+     "stage": "z24",
+     "fit": [
+      1.4286,
+      -1.643,
+      1.4286,
+      4.357
+     ]
+    },
     "event": {
      "lines": [
       "Norman: Wally, you caught a Pokémon on your own. Well done!",
@@ -124188,7 +124227,17 @@
     "oras": [
      75,
      3
-    ]
+    ],
+    "stage3d": {
+     "stage": "z75",
+     "fit": [
+      1.7994,
+      6.344,
+      1.3816,
+      5.625
+     ],
+     "indoor": true
+    }
    },
    {
     "trigger": {
@@ -162077,6 +162126,16 @@
        111,
        2
       ],
+      "stage3d": {
+       "stage": "z111",
+       "fit": [
+        1.0,
+        1.0,
+        2.25,
+        -70.125
+       ],
+       "indoor": true
+      },
       "cast": [
        {
         "sheet": "@leader",
@@ -162144,6 +162203,16 @@
        111,
        2
       ],
+      "stage3d": {
+       "stage": "z111",
+       "fit": [
+        1.0,
+        1.0,
+        2.25,
+        -70.125
+       ],
+       "indoor": true
+      },
       "cast": [
        {
         "sheet": "@legend_primal",
@@ -166579,7 +166648,17 @@
        "{leader}: The rocket fuel is {team}'s now. Come - both of you, together, if you dare!"
       ],
       "then": "talk",
-      "after": "stay"
+      "after": "stay",
+      "stage3d": {
+       "stage": "z338",
+       "fit": [
+        1.6667,
+        7.667,
+        2.5714,
+        2.071
+       ],
+       "indoor": true
+      }
      },
      {
       "trigger": "enter",
@@ -169364,7 +169443,17 @@
        "{leader}: {team} needs Captain Stern's submarine. If you want to stop us, you'll have to beat me!"
       ],
       "then": "talk",
-      "after": "stay"
+      "after": "stay",
+      "stage3d": {
+       "stage": "z274",
+       "fit": [
+        1.0526,
+        4.974,
+        2.6667,
+        1.833
+       ],
+       "indoor": true
+      }
      }
     ]
    }
@@ -172237,6 +172326,15 @@
        214,
        2
       ],
+      "stage3d": {
+       "stage": "z214",
+       "fit": [
+        1.0,
+        9.0,
+        1.0,
+        8.0
+       ]
+      },
       "cast": [
        {
         "sheet": "em_134.png",
@@ -172442,6 +172540,15 @@
       "lines": [
        "Grunt: Hah! The boss wants the Pokémon of this island, and nobody's stopping me!"
       ],
+      "stage3d": {
+       "stage": "z214",
+       "fit": [
+        1.0,
+        10.0,
+        1.0,
+        8.0
+       ]
+      },
       "then": "talk",
       "after": "leave",
       "exit": [
@@ -172467,6 +172574,15 @@
        214,
        3
       ],
+      "stage3d": {
+       "stage": "z214",
+       "fit": [
+        1.0,
+        10.0,
+        1.0,
+        8.0
+       ]
+      },
       "cast": [
        {
         "sheet": "em_134.png",
@@ -2607116,12 +2607232,14 @@
     {
      "text": "Zisu",
      "action": "EVENT",
+     "_look": "sheet:hi_zisu.png",
      "event": {
+      "world": "hisui_grit",
+      "zisu": true,
       "lines": [
-       "Zisu: Good form! Keep training, and come back any time."
+       "Zisu: Good form! What'll it be - a new move, or trading up your Grit?"
       ]
      },
-     "_look": "sheet:hi_zisu.png",
      "condition": [
       "hi_zisu_lesson"
      ]
@@ -2607214,7 +2607332,7 @@
        "Trainer: Steely! Come back for a rematch any time."
       ],
       "gift_item": {
-       "NUGGET": 1
+       "GRIT_ROCK": 1
       }
      },
      "condition": [
@@ -2609280,7 +2609398,7 @@
       },
       "flag": "hi_rq5_done",
       "gift": {
-       "STARDUST": 1
+       "GRIT_DUST": 3
       },
       "lines": [
        "Sho: Five Poke Balls! I'm awesome now."
@@ -2611065,7 +2611183,7 @@
        "Laventon: Giratina itself! Remarkable."
       ],
       "gift_item": {
-       "EXP_CANDY_L": 1
+       "GRIT_ROCK": 1
       }
      },
      "condition": [
@@ -2613754,7 +2613872,7 @@
    "cccccccccccccccccccccccc....\"...c....\"...cccccccccc......cc.c..ccccc............ccc............................cccccccc........>",
    "ccccccccccccccccccccccccc..\"\"c..ccc......cccccccccc..........c.ccc.cc............ccc...........................ccccccc.........>",
    "ccccccccccccccccc\"\"ccccccc\".....ccc.\"\"....ccccccccc.............cc.c.cccc.......ccc.............................cccccc.........>",
-   "cccccccccccccc....c..cccccc.\".c.\"\"cc\".\"\"...cccccccc.cc.....N..c..................cc..............................cccc..........>",
+   "cccccccccccccc....c..cccccc.\".c.\"\"cc\".\"\"...cccccccc.cc.....N..c..................cc.............................Ncccc..........>",
    "ccccccccccccc..\".cc.\".ccccc.\".\"\"\"\".cc\"\"\".\"\".cccccccccc......N\"...................cc.c............................ccc...........>",
    "cccccccccccc....\".\".\"\"cccccc.\".\".cccc.cccccccccccccccc..\"..........cc.cc.......c..c............................................>",
    "ccccccccccc\"..cccccc\"..ccccc.\"..\"cccc..\"..\"\"\"ccccccc...\".\"\"......cccc.cc.......c..cc..................................c........>",
@@ -2613805,7 +2613923,7 @@
    "j.........ccccccccccccccc......\".......................\".\"\"cc.\"\"\".\"c.\"....\"..ccc\"\"\"\"\"...\"\"\".ccccccccc\"\"..\"...\"\".cccccc...\"cccccc",
    "j..........ccccccccccccc......\"\".\"..........c............\"c.\"...ccccc.............\"...\"\"\".\"..cc.\"cc\"\"\".\".\".\"cccccccccc\"..ccccccc",
    "j......c....cccccccc..........\"\"............ccc......\"...\"c.\"\"..c.\"cc......\"\"\"\"\"\"\".\"\".\"\".\"\"\".\"\"\"\"cc\"\"\"\"\"\".\".ccccccccccc\"\".\"ccccc",
-   "j....cc.......cccccc...........\"\"\"\"\"\"...\"...ccc...\".......c.\"\".............\"\"\"..\"\"\"\".\"\"\"\"....\"\"\"\"\".\"....\"\".ccccccccccccc.\"..cccc",
+   "j....cc.......cccccc...........\"\"\"\"N\"...\"...ccc...\".......c.\"\".............\"\"\"..\"\"\"\".\"\"\"\"....\"\"\"\"\".\"....\"\".ccccccccccccc.\"..cccc",
    "j..............ccccc.........ccccccc..\".\".\"\"c\"\".......\"...c..\".cc......cc.\".\"\".....\"\"\"\".\"\"\"\"..\"\"\"\"\"\"\"..\"..\".ccccccccccccc..\"cccc",
    "j...............cccc.........ccccccccc.....\"\"...\".............\"\"....cc..c\"\"c.\".\"\"..\"..\"....\"..\"\".\"\"\"\"\".\"..\".cccccccccc\"cc.\".\"\"cc",
    "j.................ccc......cccccccccccc....\"\"\"..\"\"\".\"....c...\"\"...\"\"\"\".\"cc..\"\"\"\"\".\".\"\"........\"\"\".\"\"\"ccc\"\"...ccccccccc.\".\"\"\"..\">",
@@ -2614109,6 +2614227,20 @@
      ]
     }
    ],
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "aspiration_hill_2",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:aspiration_hill_2",
+     "world:hisui_story:rank:1"
+    ]
+   },
    [
     {
      "text": "Warden Mai",
@@ -2614169,6 +2614301,20 @@
      "world:hisui_collect:wisp:9"
     ],
     "no_tag": true
+   },
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "aspiration_hill_1",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:aspiration_hill_1",
+     "world:hisui_story:rank:1"
+    ]
    }
   ],
   "edge_to": {
@@ -2615058,14 +2615204,14 @@
    "<.......................\".....\"...........\"\".........................\"\"........ccccccc...........\"\"...\"\"...\".\"...>",
    "<.....................\"\"\".\"...\"\"............\"....................................cccc............\".\"\"........\"...>",
    "<.....................\".\".c.....\"\"..\"........\"\"..................................ccc..............\"\"............\">",
-   "<................\".............\".\".\"\"\".......\"\"\"..\"..............................ccc...............\"\"............>",
+   "<................\".............\".\".\"\"\".......\"\"\"..\".............................Nccc...............\"\"............>",
    "<................\"...............\"...\"....c....\"..................................cc................\".\"..\"\"......>",
    "<..............\"\".................\"\"....ccccccc..................................................................>",
    "<...........\".\"........\".\".\"...........ccccccccccc.......................................................\".......>",
    "<........................\"\"............ccccccccccc..\"......................................................\"\".\"\".>",
    "<.........\"\".\".........................cccccccccccc.......................................................\".\"....>",
    "<...........\".\"............\"........\"\"\"ccccccccccc...\".\"..\".\"........................................\"\"..........>",
-   "<.........\"\"\".\"........................cccccccccccc.....\"\"\".....................................................\">",
+   "<.........\"\"\".\"........................cccccccccccc.....\"\"\".........................N...........................\">",
    "<.......\".\"..\"\"\"\"\"...cc...............cccccccccccc\"........\"\".....\"\".............................................>",
    "<.........\".\".\"...\"...........\"\"\"..\"..\"ccccccccccc.................\".............................................>",
    "<..........\"\"...\"\"......\"\"\"\".\"\"........ccccccccccc\".\".....\".........\"..\".......\".................................>",
@@ -2615206,6 +2615352,34 @@
      "world:hisui_collect:wisp:4"
     ],
     "no_tag": true
+   },
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "horseshoe_plains_1",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:horseshoe_plains_1",
+     "world:hisui_story:rank:1"
+    ]
+   },
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "horseshoe_plains_2",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:horseshoe_plains_2",
+     "world:hisui_story:rank:1"
+    ]
    },
    {
     "text": "A space-time distortion",
@@ -2615986,7 +2616160,7 @@
    "................cccc..cccccc.cc..................c.ccccccccccccccccccc..ccc..ccc.cccc\"cccccccccccccccc..............c...",
    "...................c..cccccc.....................ccccccccccccccccccccc\"ccccc.\"\"\"\"\"\".\"\"\"cccccccccccccccc...........c....c",
    "...............ccccc...cccc....................c.ccccccccccccccccccc......\"\"\"\"cc.\"\"\"\".\"ccccccccccccccccc.........c.....c",
-   "................cccccccccc.....................c..ccccccccccccccccc.\"\"\".\"...\"\"\"\".cc..\".cccccccccccccc..........cc.......",
+   "................cccccccccc..........N..........c..ccccccccccccccccc.\"\"\".\"...\"\"\"\".cc..\".cccccccccccccc..........cc.......",
    "...............ccccccccccccc...................cccccccccccccccc...\".....\".\"\"\"\"\"\".\"\"\"\"\"\"\"\"ccccccccccccccc......c.........",
    "..............ccccccccccccc.....................cccccccccccccc\".\"\"\".\"..\"\"\"\"\"\"\"\"\".c\".\".\"\"\"ccccccccccccccc.....c..........",
    ".................ccccccccc..................c..ccccccccccccc..\"..\".\".\"\"\".\"\".\"\"\".\"\"c\"c\".\"\".c.c..ccccccccc...c............",
@@ -2616028,7 +2616202,7 @@
    "...........c..........................\"..\"\"ccccccccccccc............\"cc.....c......cc.cc...................c............",
    "..........ccc.........................\"\"...cccccccccccccc...................c.......c.............cc....................",
    "...........cccc.............c....c...cccc\"..ccccccccccccc....c..................cc.......c.........c...........c....c...",
-   "...........ccccc............c..ccc....\"cccccccccccccccccc..........c..........c................................c..ccc...",
+   "...........ccccc............c..ccc....\"cccccccccccccccccc..........c..........c.....N..........................c..ccc...",
    "...............c............c..ccc...cccccccccccccccccccc..........cc........cc.........................................",
    "...........................ccc.cccc..\"ccccccccccccccccccc...............cc..............................................",
    ".........ccc..............cccc.cccccc.cccccccccccccccccccc..............cc.........................................cc...",
@@ -2616098,6 +2616272,34 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "floaro_gardens_1",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:floaro_gardens_1",
+     "world:hisui_story:rank:1"
+    ]
+   },
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "floaro_gardens_2",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:floaro_gardens_2",
+     "world:hisui_story:rank:1"
+    ]
+   },
    {
     "text": "Massive mass outbreak",
     "action": "EVENT",
@@ -2616418,12 +2616620,12 @@
    "<......oooooooooooo........cc..c......cc....................\".\"\".c.\".cc\".c.\"..\"\".\"\".\"...\".\"\"\"ccccccccccccc.....\"\"coooooooooooooccccccccccccccccccccccc",
    "<......oooooooooooo........................................\"ccc\".c..\"cc..\"\"....\"\"\".\"..\"..\".\"\"\"\"ccccccccccc\"\"\"..\"cooooooooooooooocccccccccccccccccccccc",
    "<......oooooooooooooo..............................\".........c.\"\"\"\"....\".\"\"\".\".\"...\".\"\"...\"\"\"\"\".cccccc\"cc..\"\"...cooooooooooooooocccccccccccccccccccccc",
-   "<.....oooooooooooooooo..............................\"\"........\"..\"..\"\".\"....cc\"\"\"\"\"\"\"\"\"..\"\".\"\"..cc\"ccc\"c\".\".\"\"..oooooooooooooooocccccccccccccccccccccc",
+   "<.....oooooooooooooooo..............................\"\"........\"..\"..\"N.\"....cc\"\"\"\"\"\"\"\"\"..\"\".\"\"..cc\"ccc\"c\".\".\"\"..oooooooooooooooocccccccccccccccccccccc",
    "<.....oooooooooooooooo..............................\"\"..\"\".....\"\"\"\"\"\"\"..\"\"\"\"cc\"\"\"\"\"\"\"\".\"\".\".\".cc\".\"\"\"\".\"...\"\"\"\"\"oooooooooooooooocccccccccccccccccccccc",
    "<.....oooooooooooooooooo............................\"...\"\"\"\"\".\"..\"\"....\"cc\"...\"\"\"\".\"...\"\"\"\"\"\"\".\"\"\".\"..\"\"\"\"\"\"\".\"\"oooooooooooooooooccccccccccccccccccccc",
    "<.....oooooooooooooooooooo\"\"........................\".\"....\"\"\"\"\"\"\"...\"\"\"cc\"......\".\"..\"\".\"\"\".\"\"\"\"\"\"......\"\".\".\"coooooooooooooooooccccccccccccccccccccc",
    "<....cooooooooooooooooooooo.\"\"\"......\".............ooooo...\"\"..\".\".....\"\"\"...\"..\".\"...\".\"...\".\"\"\"\".\".....\".\"\"\"..oooooooooooooooooccccccccccccccccccccc",
-   "<....ooooooooooooooooooooooo.\"....\"................ooooooo..\"..\".......\"\"..\"......\"\"\"\".....\"\"\"\"\"\"\".\"\"\"......\".\"\"oooooooooooooooooccccccccccccccccccccc",
+   "<....ooooooooooooooooooooooo.\"....\"................ooooooo..\"..\".......\"\"..\"N.....\"\"\"\".....\"\"\"\"\"\"\".\"\"\"......\".\"\"oooooooooooooooooccccccccccccccccccccc",
    "<..\".oooooooooooooooooooooooo..\".\"\"\".\"...............ooooo.....\"\".\"..\".cc\"\"\"\"\"...\".\"\"\"......\"\"\"\"\"\"..\"\"\"..\".\".\"\".ooooooooccccoooooccccccccccccccccccccc",
    "<.....oooooooooooooooooooooooo.........\"...............ooo.......\".\"cc.\"cc\"..\".\"..\".\"\"..........\"\"\"\"\".\"..\".\"\".\"\"oooooooocccccooooocccccccccccccccccccc",
    "<...\"\"ooooooooooooooooooooooooooo.\"\"\"..........................\"....cc.\"\"\"\".\".\".\"\"\"\"\".\"\"\".....\".\"\".....\"\"\"\"..\"\"Noooooooocccccooooocccccccccccccccccccc",
@@ -2616577,6 +2616779,34 @@
     "condition": [
      "hi_stone_plate",
      "not:hi_plate_tasks"
+    ]
+   },
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "grueling_grove_1",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:grueling_grove_1",
+     "world:hisui_story:rank:1"
+    ]
+   },
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "grueling_grove_2",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:grueling_grove_2",
+     "world:hisui_story:rank:1"
     ]
    },
    {
@@ -2617470,7 +2617700,7 @@
    "<..c...cccccccc.\"..c\"...c.c.........cc\"ccc\"\"\"\"\"\"\"\"cc\"\"\"\"cc....................\"c...c\"......cccccccccoooooooocccc....c......cc....................................>",
    "<.......cccccccc\"...cc\"...cc.....\"....\"..c\"\"\"\"\"\"\"\"c\"\"\"\"\"\".....................\"..\".\".....ccccoocoooooooooooocccc.................................................>",
    "<....cc.\"cccccccc.....................\"..\"\"\"\"\"\"\"\"\"\"\"\"\"\".\"\"\".....cc.\"........\"\"\".\"....cc.cccccccoooooooooooocccc.........ccc......................................>",
-   "c....ccccccccccccc.......\"...\"..\"..\"\"\"\".\"\".\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"..\"\"\"\"\".\"..c\"\"..\"\"\"\"\"..\".ccccoococcoooooooooocccccc........cccc.\"\"\".cc...............................>",
+   "c....ccccccccccccc.......\"...\"..\"..\"\"\"\".\"\".\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"..\"\"\"\"\".\"..c\"\"..\"\"\"\"\"..\".ccccoococcoooooooooocccccc........cccc.\"\"\".cc.......NN......................>",
    "<......\".cccccccccccc......\"\"...\"..\"\".\"\"c.\"\"\".\"\"\"\"\"\"\"\"\"\"c\"c\"\"\"\"\"\".\"\"\"\"\"cc\"\"\"\"\"\"\"\"\"\".cccoccoooooooooooooccccccc..cc......c.c.\"..cc...............c................>",
    ".......\".\"\".cccccccccc........\"..\".\"..\"\"c\"\"\"\"\"\"\"cc\"\"\"\"\"\"c\"cc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".\"ccccccoooooooooooooooccccc...ccc.............cccc\"\"............................>",
    ".............cccccccccc.......\"....cc.\"\".\".\"\"\"\"\"cccccc\"\"\"\"\"\"c\"c\"\"\"\"\"\"\"\"\"\".\"\"\"\"\"\"\"\"cccocooooooooooooooooccccc..................\"\"\"c.........................cc....>",
@@ -2617618,6 +2617848,34 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "deertrack_path_2",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:deertrack_path_2",
+     "world:hisui_story:rank:1"
+    ]
+   },
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "deertrack_path_1",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:deertrack_path_1",
+     "world:hisui_story:rank:1"
+    ]
+   },
    {
     "text": "Massive mass outbreak",
     "action": "EVENT",
@@ -2618758,13 +2619016,13 @@
    "<.cccc\"\"\".\"\".........c........cc.c.................ccccccccccc.....\"................ccc..........ccc........",
    "<.\"\"ccccc\".ccc.........cc........c.....................ccccccccccc..........c......cccc..........cc.........",
    "<.\"\"\"..ccccc.cc\"ccccc.ccc.........c...............c.....ccccccccccc.........c......ccc......................",
-   "<...\"...c....cccccccccccc\".......................c......cccccccccccc........c.....cccc...........c..........",
+   "<...\"...c....cccccccccccc\"......N................c......cccccccccccc........c.....cccc...........c..........",
    "<.............\"\".ccccccc..\".....................cc.......cccccccccccc......c.....ccccc...........c..........",
    "<.........\"\".\"\"\"ccccccccc.......................c........c.........ccc..........cccccc...........cc.........",
    "\".\"\"......\"\"\"\"\"\"\"c.cccccccc....................c........cc..........ccc...cccccccc..cc......................",
    "cccc.cc..\"\"\"\"\"\"\"..\"\"cccccccc..................c.....\".ccc............ccccccccccc.....c......................",
    "cccccccc\"\"\"\".\"....\"..cc..ccccccc..............c......cccc.............ccccccc.c......c......................",
-   "cccccccc\"\"\"\"\".....\".\"\".\"\"...cc.ccccc.ccc......c.......ccc...c....\".....ccc...........c..............cc......",
+   "cccccccc\"\"\"\"\".....\".\"\".\"\"...cc.ccccc.ccc......cN......ccc...c....\".....ccc...........c..............cc......",
    "cccccccccc\"cc.....\".\"\"\"\"\"\".\"....c......c.cc...c.........c..ccccc\"....................c.............cccc.....",
    "cccccccccccc.....\".\"\".\"\"\".\"\"..............ccccccccc....c...ccccccc...................c.............ccc......",
    "ccccccccccccc......\"\"\"\"\"\"\"..\".................ccccccccc...cccccccc........cccc.......cc.............c.....N.",
@@ -2618880,6 +2619138,34 @@
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_009"
     ],
     "no_tag": true
+   },
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "deertrack_heights_1",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:deertrack_heights_1",
+     "world:hisui_story:rank:1"
+    ]
+   },
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "deertrack_heights_2",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:deertrack_heights_2",
+     "world:hisui_story:rank:1"
+    ]
    },
    {
     "text": "Massive mass outbreak",
@@ -2619167,6 +2619453,25 @@
      "condition": [
       "beat_hisui_champion",
       "not:beat_sinnoh_champion"
+     ]
+    },
+    {
+     "text": "Medi",
+     "action": "EVENT",
+     "_look": "sheet:hi_diamond_clan.png",
+     "event": {
+      "flag": "hi_rq92_done",
+      "gift_item": {
+       "GRIT_ROCK": 1
+      },
+      "lines": [
+       "Medi: The gardens are blooming again... You found it, didn't you? Thank you.",
+       "{player_name} received a Grit Rock!"
+      ]
+     },
+     "condition": [
+      "hi_shaymin_caught",
+      "not:hi_rq92_done"
      ]
     }
    ]
@@ -2619687,7 +2619992,7 @@
    "ccccccccc.......................cccccccccccccooooooooooooooooooooooooooooooooooo\"\"......\"...\"c\"\"......ccccccccccccccc.\"..\"",
    "cccccccccc.c....................cccccccccccccooooooooooooooooooooooooooooooooooo.........\"...c..\"\".....cccccccccccccc...c.",
    ".......ccccc......................cccccccccccooooooooooooooooooooooooooooooooooo\"\"\"\"....\"..ccc..\"......cccccccccccccc.....",
-   "........ccc.......................ccccccccccoooooooooooocooooooooooooooooooooooo\".\"\"\".....\"c\"\".\"...\"...cccccccccccccc.....",
+   "........ccc....NN.................ccccccccccoooooooooooocooooooooooooooooooooooo\".\"\"\".....\"c\"\".\"...\"...cccccccccccccc.....",
    "<.......ccc....................c.cccccccccccoooooooooocccooooooooooooooooooooooo\"\"\"\"\"\"...\"c.\"..\"\"\".\".\"\"ccccccccccccc......",
    "<.......ccc..................ccccccccccccccooooooooooocccoooooooooooooooooooooo\"\".\"...\"\"\"c.\"...\"\"\"\".\"\"\"ccccccccccc...c....",
    "........ccc..............c.ccccccccccccccccoooooooooooccooooooooooooooooooooooo\".\"\"\".\"\"\"\"cccc.\"\"..\".\"..ccccccccccccc.cc...",
@@ -2619852,6 +2620157,34 @@
      ]
     }
    ],
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "obsidian_falls_1",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:obsidian_falls_1",
+     "world:hisui_story:rank:1"
+    ]
+   },
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "obsidian_falls_2",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:obsidian_falls_2",
+     "world:hisui_story:rank:1"
+    ]
+   },
    {
     "text": "A wisp",
     "action": "EVENT",
@@ -2620265,7 +2620598,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......c..ccccccccccccccc...ccc......cc....cc........c.....cccccccccccccccccccc...cc..>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........cccccccccccccc...cccc.ccccc....c.........cc....ccccccccccccccccccccc.......>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........ccccccccccccccc......ccccc...............c....cccccccccccccccccccccc.......>",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........ccccccccccccccccc........................cc...cccccccccccccccccccccc........>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....N.....ccccccccccccccccc........................cc...cccccccccccccccccccccc........>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.\"..........ccccccccccccccccccc.....................cccccccccccccccccccccccccccc.........>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.\"..........ccccccccccccccccccccc............c.ccccccccccccccccccccccccccccccccc....cc..ccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............ccccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccc........cccc",
@@ -2620294,7 +2620627,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"c\"\"\".\"\".\"\"\"....cccccccccc.......c..............................................c...>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..\"\"\"\".\"\".\"........cccccccc...........cc........................cc....................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\".\"\"\"\"\"\".............................c..........cc...cc.............................>",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\".\"\"..............c................................c....c.............................>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\".\"\"..............c................................c....c.........................N...>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c...............c...................................................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.cc.c...................................................................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c................................cc.......................N.......................cc..>",
@@ -2620376,6 +2620709,34 @@
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_019"
     ],
     "no_tag": true
+   },
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "sandgem_flats_1",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:sandgem_flats_1",
+     "world:hisui_story:rank:1"
+    ]
+   },
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "sandgem_flats_2",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:sandgem_flats_2",
+     "world:hisui_story:rank:1"
+    ]
    },
    {
     "text": "Massive mass outbreak",
@@ -2620988,7 +2621349,7 @@
    "<.....ccccccccccc..ccc....................ooooooooooooooooooooooooooooooooooooooooooo.............................ccc.....cc.cc..c.c",
    "<......cccccccccccc......................oooooooooooooooooooooooooooooooooooooooooooo............................cccc.....cc.cc..c.c",
    "<........cccccc.........................oooooooooooooooooooooooooooooooooooooooooooooo...........................cccc.....cc.cc....>",
-   "<ccc.........cc..\".\"c...................oooooooooooooooooooooooooooooooooooooooooooooo............................ccc.....c........>",
+   "<ccc.........cc..\".\"c...................oooooooooooooooooooooooooooooooooooooooooooooo.................N..........ccc.....c........>",
    "cccccc.......cc.cc\"\"\"\"..................oooooooooooooooooooooooooooooooooooooooooooooo......................c.c...ccc.....c.cc.....>",
    "ccccccc......c.c.c....\"...............Noooooooooooooooooooooooooooooooooooooooooooooooo........................c..cccc....c........>",
    "ccccccc......c.c....\"\".\"\"..............oooooooooooooooooooooooooooooooooooooooooooooooo...........................cccc...c....cc...>",
@@ -2621011,7 +2621372,7 @@
    "cc..............c.........coooooooooooooooooooooooo.c..............ooooooooooooooooooooooo.cc.........\"\"..\"..\"\"\"....\"..ccc....c..\".c",
    "<...............c.........coooooooooooooooooooooooo.c...........c.oooooooooooooooooooooooooocc.........\"\".\"\".\"\"\"\"\".cc\"..ccc....\"\"\"c.",
    "<.........................cooooooooooooooooooooooocccc..........coooooooooooooooooooooooooooocc..\"\"\".\"\"\"\"\"\".\"\"\"\"\"\"cc...\"cccc.\"..\".c\"",
-   "<..c.......c..............coooooooooooooooooooooo.c.............ccoooooooooooooooooooooooooooocc.\"\".\"\"\".\"\"\".\"\"\"..cc....\"\"ccc........",
+   "<.Nc.......c..............coooooooooooooooooooooo.c.............ccoooooooooooooooooooooooooooocc.\"\".\"\"\".\"\"\".\"\"\"..cc....\"\"ccc........",
    "<.cc....c................cooooooooooooooooooooooo................c.ooooooooooooooooooooooooooooc\"..\"\"....\"..\".\"\"\"cc\"..\"c.\"cc........",
    "<..c....c...............cooooooooooooooooooooooo.......cc...........ooooooooooooooooooooooooooocc.......\".\"\"\"\"\"\"cc\"..\".c.\"cc........",
    "<.cc....................cooooooooooooooooooooooo.\"\"\"\"...............ooooooooooooooooooooooooooocc...\"\"\"........\"cc\"\".\"\"\".ccc......\">",
@@ -2621118,6 +2621479,20 @@
     "no_tag": true
    },
    {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "windswept_run_2",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:windswept_run_2",
+     "world:hisui_story:rank:1"
+    ]
+   },
+   {
     "text": "A red glow",
     "action": "EVENT",
     "_look": "mon:390",
@@ -2621151,6 +2621526,20 @@
      "world:hisui_collect:wisp:13"
     ],
     "no_tag": true
+   },
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "windswept_run_1",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:windswept_run_1",
+     "world:hisui_story:rank:1"
+    ]
    }
   ],
   "edge_to": {
@@ -2621902,7 +2622291,7 @@
    "cccccccccccccccccccccccccccccccccccc\"......\"\"\"\"\".\".\"\"..........c..\"....\".\".ccc\"\"....................cccc................cc.........ccccccc",
    "cccccccccccccccccccccccccccccccccccc\"...\"\"\".\"\".\"\"\"\"\"\"\"c....\"......\"\"\".\"\"...ccc.\"\"....................ccc.........cc.....cc....cc...ccccocc",
    "cccccccccccccccccccccccccccccccccc\"....\".\"\"\"..\".c..\"\"\"\"......\"......\"....\".ccc.\"......................ccc........ccc..........c....cccoooo",
-   "cccccccccccccccccccccccccccccc\"\"\".......\"\"\".\"\".\"cc.\".\"c...\".\"......cc...\"..cc..........N...............cc.........cc.N.............cccoooo",
+   "cccccccccccccccccccccccccccccc\"\"\".......\"\"\".\"\".\"cc.\".\"c...\".\"......cc...\"..cc..........N...............cc........Ncc.N.............cccoooo",
    "cccccccccccccccccccccccccccc...\".....\".\"\"\"\"\"\"\"\".ccc.\"\"c....\".\"\".\"...c......cc...........................cc.cc.....................ccccoooo",
    "cccccccccccccccccccccccccccc..........\"\".\"\"\".\"\"\".ccc..c....\"\"\"..\".........ccc............................c.cc.....................cccccooc",
    "<ccccccccccccccccccccccccccc.\"..c.\"\"\".\"\".\".\"....\"ccc.cc.....\"...\".......\"cccc............................c.cc....................ccccccooc",
@@ -2621972,7 +2622361,7 @@
    "c.........ccc.....cc.....ccccccc.....................oooooooooooooocccooooooooooooooooooocccc....cc...........cccc...........cccccccc.....",
    "ccc.....cccc.c...........cccccc......................oooooooooooocccccooooooooooooooooccccc.....cc........c..ccc..........N..cccc.........",
    "cccccccccc..............cccccc......................ooooooooooocccccccoooooooooooooooccc.........c...........cc.....c........cccc...c.....",
-   "ccccc.ccc..............cccccc......................ooooooooooccocccccccoooooooooooooocc..........c............c.........c...ccccc......c..",
+   "ccccc.ccc..............cccccc................N.....ooooooooooccocccccccoooooooooooooocc..........c............c.........c...ccccc......c..",
    "<...................cc..cccc...................c..oooooooooooccccccccccooooooooooooocc...........c.....c......c............cccc.c.........",
    "<...c..............cc.........................ccccoooooooooooooccccccccooooooooooooccc..............cccc......c............cc...cc........",
    "<.................cc.........................cccccccoooooooooooccccccccoooooooooooccc.........cc..cc..........c....c.......cc...cc.....cc.",
@@ -2622037,6 +2622426,20 @@
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_012"
     ],
     "no_tag": true
+   },
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "natures_pantry_2",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:natures_pantry_2",
+     "world:hisui_story:rank:1"
+    ]
    },
    {
     "text": "Charm",
@@ -2622183,6 +2622586,20 @@
      "world:hisui_collect:wisp:20"
     ],
     "no_tag": true
+   },
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "natures_pantry_1",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:natures_pantry_1",
+     "world:hisui_story:rank:1"
+    ]
    }
   ],
   "edge_to": {
@@ -2622889,7 +2623306,7 @@
    "oooooooooooooooooooooooooooooccccccccccccccccc...........................ccccc........c.\"\"..",
    "oooooooooooooooooooooooooooocccccccccccccccccc..........................cccccc........c.....",
    "ooooooooooooooooooooooooooooccccccccccccccccc.......c...................cccccc\".......cc...c",
-   "ooooooooooooooooooooooooooooccccccccccccccc.............................cccccc......cccc....",
+   "ooooooooooooooooooooooooooooccccccccccccccc.........................N...cccccc......cccc....",
    "ooooooooooooooooooooooooooooccccccccccccccc................N............ccccccc.....cccc...c",
    "ooooooooooooooooooooooooooocccccccccccccccc.............................cccccc....\"\".cccc.cc",
    "oooooooooooooocccoooooooooocccccccccccccccc...cc.........................ccccc.c.....c.ccccc",
@@ -2622897,7 +2623314,7 @@
    "oooooooooooooccccooooooooocccccccccccccccc......cc.......................cccccc......\"ccccc.",
    "ooooooooooooocccoooooooooocccccccccccccccc......................c.......cccccc..c....ccccc..",
    "ooooooooooooooooooooooooooccccccccccccccc..............................ccccccc..cc\"..\"cccc..",
-   "ooooooooooooooooooooooooccccccccccccccccc..................c...........ccccccc..cc..\"\"cccc..",
+   "ooooooooooooooooooooooooccccccccccccccccc..................c........N..ccccccc..cc..\"\"cccc..",
    "oooooooooooooooooooooocccccccccccccccccc...................c............cccccc..cc....cccc..",
    "oooooooooccoooooooooocccccccccccccccccc.................................cccccc...c.....ccc..",
    "ooooooooccccoooooooooccccccccccccccccc...c..............................cccccc.ccc.....ccc..",
@@ -2622976,6 +2623393,20 @@
     "no_tag": true
    },
    {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "the_heartwood_north_1",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:the_heartwood_north_1",
+     "world:hisui_story:rank:1"
+    ]
+   },
+   {
     "text": "Massive mass outbreak",
     "action": "EVENT",
     "_look": "mon:201",
@@ -2622991,6 +2623422,20 @@
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_022"
     ],
     "no_tag": true
+   },
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "the_heartwood_north_2",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:the_heartwood_north_2",
+     "world:hisui_story:rank:1"
+    ]
    }
   ],
   "edge_to": {
@@ -2623342,11 +2623787,11 @@
    "cccccccccccccccccccccccccccccccc\"..c.....c.............c......c...........\"..\"............cc...........\".cooooooooooooooooooooooo....................>",
    "cccccccccccccccccccccccccccccccc...cc....c............cc......c..c..........\"....c.c......\"c............cooooooooooooooooooooooo.............\"\"\"...cc>",
    "cccccccccccccccccccccccccccccccc\"..cc....c.........................c..............c..........\"..........coooooooooooooooooooooo...........\"\"\"\"..cc\"\".>",
-   "ccccccccccccccccccccccccccccccccccccc...cc........................c............................\"......ccoooooooooooooooooooooo..........\"\"\"\"\".c.\"\"\"\".>",
+   "ccccccccccccccccccccccccccccccccccccc...cc.......................Nc............................\"......ccoooooooooooooooooooooo..........\"\"\"\"\".c.\"\"\"\".>",
    "occcccccccccccccccccccccccccccccccc....cc....c...................c.........................c...\".\"\"\".cooooooooooooooooooooooo.......\"..\"\"\"\"\".c...\"\"..>",
    "occccccccccccccccccccccccccccccccc..c........cc.......c.....cccccc...\"..........................\"\"...cooooooooooooooooooooooo........\"\"\"\"\".c....\"\"\"\".>",
    "occcccccccccccccccccccccccccccccc...c.........cc......cc.cccccccc...\"\"............................\"ccoooooooooooooooooooooooo.......\"\".\"\"\"\"c.\"\"\"\"\"\"..>",
-   "occccccccccccccccccccccccccccccc...cc.........ccc.......ccccccc.....c..............................coooooooooooooooooooooooo...\".....\"\"\"..cc\"\"\"\".....>",
+   "occccccccccccccccccccccccccccccc...cc.........ccc.......ccccccc.....c........N.....................coooooooooooooooooooooooo...\".....\"\"\"..cc\"\"\"\".....>",
    "occccccccccccccccccccccccccccccccc.c\"....c......cccccccccccccc......c.......\"\"\".....cc............cooooooooooooooooooooooooo.....\"\".\"\"...\"...........>",
    "occccccccccccccccccccccccccccccccc\"\"\"....c.......ccccccccc.cc..............\"\"\"\".....cc............coooooooooooooooooooooooo\".\"\"\"\"\"\"\"\"\"\"\".............>",
    "occccccccccccccccccccccccccccccccc\"..\"...c.........cccc.....................\"\"\"\"..................ccooooooooooooooooooooooo\".\".\"\"\".\"\"\".\"\"............>",
@@ -2623470,6 +2623915,34 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "sandgem_flats_south_1",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:sandgem_flats_south_1",
+     "world:hisui_story:rank:1"
+    ]
+   },
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "sandgem_flats_south_2",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:sandgem_flats_south_2",
+     "world:hisui_story:rank:1"
+    ]
+   },
    {
     "text": "Massive mass outbreak",
     "action": "EVENT",
@@ -2624108,7 +2624581,7 @@
    "<...........................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocc..cccccccccccc",
    "<..........................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccc.cccc.ccccc..>",
    "<...c.......c..............................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccc...............>",
-   "<...cc.....cc.............................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccc..........c........",
+   "<...cc.....cc.............................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccc..........c....N...",
    "<...ccc..ccc.............................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccc...c...............>",
    "<....cccccc.............................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocc.....................>",
    "<......c................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccc......................>",
@@ -2624118,7 +2624591,7 @@
    "<..................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocc............................>",
    "<.................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccc..........................c.c>",
    "<................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccc..............c..........cccccccc",
-   "<..............................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocc....................cc......c..cc.cc",
+   "<..............................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocc....................cc......cN.cc.cc",
    "<............................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccc....................cc....cccc.......",
    "<..........................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccc.......................cc..............>",
    "<........................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocc..........................cc..............>",
@@ -2624294,6 +2624767,34 @@
      "world:hisui_collect:wisp:14"
     ],
     "no_tag": true
+   },
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "ramanas_island_1",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:ramanas_island_1",
+     "world:hisui_story:rank:1"
+    ]
+   },
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "ramanas_island_2",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:ramanas_island_2",
+     "world:hisui_story:rank:1"
+    ]
    },
    {
     "text": "A wisp",
@@ -2624919,7 +2625420,7 @@
    "ooooooooooooooo\"..............\"\"\"..........\"\".\"\"\"cccccccccccccccccccccc...........................\"......\".\"..\"...\"\"\"\".c.c..\".......occccc",
    "oooooooooooo.......\"\"...\"\"\"\"\"\"\"\"\"..........\"\"\"ccccccccccccccccccc.cccccc....................\"c\"\"\"\"\"..\"....\"\"....\"\"..\"\"\"c\".\"\"\"\".\"\"...occccc",
    "oooooooooo.........\"\".\"\"\"\"\"\"\".\"\"...........\"\"\"ccccccccccccccccc....cccccc...................\"\".\"\".\"\".\".\"\"\".c..\"......\".c.....\"\"\".\".ooccccc",
-   "ooooooooo..............\".....................ccccccccccccccccc......ccccc..................cc\"\"..\"\"\".\"..\"............\".c.....\".c\".cooccccc",
+   "ooooooooo..............\".....................ccccccccccccccccc......ccccc..................cc\"\"..\"\"\".\"..\".........N..\".c.....\".c\".cooccccc",
    "ooooooooo.................................\"\"ccccc\"\"\"\"ccccccc.....N.cccccc...............\"..\".\"....\"..\"\"\"...\".\"\"\".\".....\"\".......\".cooccccc",
    "oooooooo..................c..............\"\"ccccc\"\".....cccc.........ccccc...........\"...\"......\"\".\"\"...\"....\".\"..\".............\".\"cooccccc",
    "oooooooc.................ccc..............cccccc.......ccc...........cccc..................\"..........\"\"....\".\"............\"\".\"...oocccccc",
@@ -2624950,7 +2625451,7 @@
    "<...............c..............c.....c.............................c................cccc......ccccccccc.ccccc..c..................ccoccccc",
    "c......................c.......c...........................c.............c.c......cccccccccccccccccccccccccc.....c................ccoocccc",
    "<.......c..............c...............................ccc.c...............c....cccccccccccccccccccccccccc.............c..........ccoocccc",
-   "<....................................c.................cccc...................ccccccccccccccccccccccccccc..c.......................coocccc",
+   "<.......N............................c.................cccc...................ccccccccccccccccccccccccccc..c.......................coocccc",
    "<...........c..................c........c..........c...cccc.................ccccccccccccccccccccccccccccccc.c......................ccocccc",
    "<..........ccc..........................................cc................ccccccccccccccccccccccccccccccccc.c......................ccooccc",
    "<..........ccc.......................c......................................ccccccccccccccccccccccccccccccc..............c..c......ccooccc",
@@ -2625065,6 +2625566,20 @@
     "no_tag": true
    },
    {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "the_heartwood_2",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:the_heartwood_2",
+     "world:hisui_story:rank:1"
+    ]
+   },
+   {
     "text": "A wisp",
     "action": "EVENT",
     "_look": "mon:607",
@@ -2625111,6 +2625626,20 @@
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_025"
     ],
     "no_tag": true
+   },
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "the_heartwood_1",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:the_heartwood_1",
+     "world:hisui_story:rank:1"
+    ]
    },
    {
     "text": "A wisp",
@@ -2625596,7 +2626125,7 @@
    "...............cc......cccccc...ccc....c...............ccccccccccccccccccccccccccccccccccccc",
    ".........c......ccc......ccccc..cc.....c...............ccccccccccccccccccccccccccccccccccccc",
    ".................ccc.....cc.........c..cc........N.....ccccccccccccccccccccccccccccccccccccc",
-   "............c...c.ccc....cc.............c..............ccccccccccccccccccccccccccccccccccccc",
+   "............c...c.ccc....ccN............c..............ccccccccccccccccccccccccccccccccccccc",
    "..................cccc....cc..c.........c..............ccccccccccccccccccccccccccccccccccccc",
    "...................ccc....ccc...........cc.............ccccccccccccccccccccccccccccccccccccc",
    "....................cc.....cccc..........c.............ccccccccccccccccccccccccccccccccccccc",
@@ -2625633,7 +2626162,7 @@
    "..c.c...........ccccc....c........................cccccccccccccccccccccccccccccccccccccccccc",
    ".................cccccc...cc.c....................cccccccccccccccccccccccccccccccccccccccccc",
    "............c........ccc.........................ccccccccccccccccccccccccccccccccccccccccccc",
-   "..............c.......cccc..........cccccc.......ccccccccccccccccccccccccccccccccccccccccccc",
+   "..............c.......cccc..........cccccc......Nccccccccccccccccccccccccccccccccccccccccccc",
    "........................cccc......cccccc.......ccccccccccccccccccccccccccccccccccccccccccccc",
    "c......................c.ccccc...ccc...........ccccccccccccccccccccccccccccccccccccccccccccc",
    "c..........................cccccccc.............cccccccccccccccccccccccccccccccccccccccccccc",
@@ -2625714,6 +2626243,20 @@
      "world:hisui_outbreaks:spot:FSYS_NEW_OUTBREAK_AREA01_023"
     ],
     "no_tag": true
+   },
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "grandtree_arena_1",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:grandtree_arena_1",
+     "world:hisui_story:rank:1"
+    ]
    },
    [
     {
@@ -2625916,6 +2626459,20 @@
      "world:hisui_collect:unown:x"
     ],
     "no_tag": true
+   },
+   {
+    "text": "Lost Satchel",
+    "action": "EVENT",
+    "_look": "",
+    "event": {
+     "world": "hisui_village",
+     "satchel": "grandtree_arena_2",
+     "lines": []
+    },
+    "condition": [
+     "world:hisui_village:satchel:grandtree_arena_2",
+     "world:hisui_story:rank:1"
+    ]
    }
   ],
   "edge_to": {
@@ -2665611,8 +2666168,14 @@
       "flag": "hi_db_mmo4",
       "lines": [
        "Adaman: Thought I'd bring something useful - stuff for those Sticky Globs. Maybe this is a test from mighty Dialga...",
+       "{player_name} received the Sticky Glob materials: 3 Spoiled Apricorns, 3 Balls of Mud and 3 Caster Ferns!",
        "Mai: Only the icelands left."
-      ]
+      ],
+      "gift_item": {
+       "SPOILED_APRICORN": 3,
+       "BALL_OF_MUD": 3,
+       "CASTER_FERN": 3
+      }
      },
      "condition": [
       "hi_mmo_done_ha_area04",
@@ -2779898,7 +2780461,7 @@
      "cccccccccccc...ccc.....c.ccc...ccccccccccccc",
      "cccccccccccc.Nc........c.....N.ccccccccccccc",
      "ccccccccccc.N..........c....c.N.cccccccccccc",
-     "cccccccccc..c..........c.....c..cccccccccccc",
+     "cccccccccc..c..........c.....c.Ncccccccccccc",
      "ccccccccccc.....................cccccccccccc",
      "cccccccccc........................cccccccccc",
      "cccccccc.c.............c...........ccccccccc",
@@ -2780016,6 +2780579,33 @@
       "shop": "swsh_tower",
       "_look": "sheet:gl_league_staff.png"
      },
+     [
+      {
+       "text": "League Staff",
+       "action": "EVENT",
+       "_hyper_training": true,
+       "event": {
+        "world": "hyper_training",
+        "region": "GALAR"
+       },
+       "condition": [
+        "beat_galar_champion"
+       ]
+      },
+      {
+       "text": "League Staff",
+       "action": "EVENT",
+       "condition": [
+        "not:beat_galar_champion"
+       ],
+       "_hyper_training": true,
+       "event": {
+        "lines": [
+         "League Staff: Hyper Training is for Champions! Take the title, then bring me a Lv. 100 Pokemon and a Bottle Cap."
+        ]
+       }
+      }
+     ],
      [
       {
        "text": "Battle Tower: TMs",
@@ -2819679,15 +2820269,18 @@
      {
       "text": "Mr. Jacq",
       "action": "EVENT",
-      "event": {
-       "lines": [
-        "Jacq: Biology, Math and Battle Studies - sign up at the front desk whenever you like."
-       ]
-      },
       "_look": "sheet:g5_jacq.png",
       "condition": [
        "pd_homeroom"
-      ]
+      ],
+      "event": {
+       "world": "paldea_dex",
+       "rewards": "paldea",
+       "lines": [
+        "Jacq: Biology, Math and Battle Studies - sign up at the front desk whenever you like.",
+        "Jacq: Now, let's have a look at your Pokedex!"
+       ]
+      }
      }
     ],
     "edge_to": {},
@@ -3030598,15 +3031191,18 @@
     {
      "text": "Jacq",
      "action": "EVENT",
-     "event": {
-      "lines": [
-       "Jacq: Take good care of that Egg! I'd wager it's one of Sinnoh's first partners."
-      ]
-     },
      "_look": "sheet:g5_jacq.png",
      "condition": [
       "pd_kt_egg"
-     ]
+     ],
+     "event": {
+      "world": "paldea_dex",
+      "rewards": "kitakami",
+      "lines": [
+       "Jacq: Take good care of that Egg! I'd wager it's one of Sinnoh's first partners.",
+       "Jacq: And how's your Kitakami Pokedex coming along?"
+      ]
+     }
     }
    ],
    {
@@ -3064904,6 +3065500,21 @@
         "pd_bb_card",
         "not:pd_bb_terarium"
        ]
+      },
+      {
+       "text": "Director Cyrano",
+       "action": "EVENT",
+       "_look": "sheet:g5_cyrano.png",
+       "condition": [
+        "pd_bb_terarium"
+       ],
+       "event": {
+        "world": "paldea_dex",
+        "rewards": "blueberry",
+        "lines": [
+         "Cyrano: Settling in all right? Let's see that Blueberry Pokedex of yours, yeah?"
+        ]
+       }
       }
      ],
      {

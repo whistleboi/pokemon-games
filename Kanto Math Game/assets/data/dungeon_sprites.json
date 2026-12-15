@@ -76,6 +76,21 @@
     ]
   },
   "figures": {
+    "ASPIRATION_HILL:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "DEERTRACK_HEIGHTS:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "DEERTRACK_PATH:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "FLOARO_GARDENS:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "GRANDTREE_ARENA:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "GRUELING_GROVE:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "HORSESHOE_PLAINS:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "NATURES_PANTRY:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "OBSIDIAN_FALLS:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "RAMANAS_ISLAND:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "SANDGEM_FLATS:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "SANDGEM_FLATS_SOUTH:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "THE_HEARTWOOD:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "THE_HEARTWOOD_NORTH:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "WINDSWEPT_RUN:Lost Satchel": {"item": "LOST_SATCHEL"},
     "HOENN_TRAINER_HILL:Receptionist": {
       "sheet": "em_85.png"
     },
@@ -40288,6 +40303,9 @@
     },
     "HOENN_BATTLE_FRONTIER:Hyper Trainer": {
       "sheet": "g5_hoenn_expert_m.png"
+    },
+    "WYNDON:League Staff": {
+      "sheet": "gl_league_staff.png"
     }
   },
   "townsperson": "NPC 17.png",
