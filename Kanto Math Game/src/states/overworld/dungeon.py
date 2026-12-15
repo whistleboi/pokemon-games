@@ -410,6 +410,13 @@ def scene_sheet(game, token):
         except Exception:
             return "mon:381"
         return "mon:%d" % v["eon_id" if token == "@eon" else "other_eon_id"]
+    if token == "@admin_a":  # (this version's first admin: Tabitha in Omega Ruby, Shelly in Alpha Sapphire - G12's hideout)
+        try:
+            from src.world import hoenn as _h
+            aqua = _h.version(story) == "ALPHA_SAPPHIRE"
+        except Exception:
+            aqua = False
+        return "g5_hoenn_shelly.png" if aqua else "g5_hoenn_tabitha.png"
     if token == "@admin_b":  # (this version's second admin, the Delta Episode's: Courtney in Omega Ruby, Matt in Alpha Sapphire - G12)
         try:
             from src.world import hoenn as _h

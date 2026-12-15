@@ -1462,6 +1462,7 @@ _talk13("steven", "Beldum's Poké Ball")
 check(len(story.player_team) == _n13 + 1 and story.player_team[-1].id == 374, "Mossdeep: once you're Champion, Steven leaves you a Beldum")
 story.player_team = _team13
 # the Space Center: quiet before the Mind Badge, stormed after it
+_ch13 = story.story_flags.pop("beat_hoenn_champion", None)   # (G12 C: the story's team leaves the Space Center after the title)
 story.story_flags.pop("badge_mind_earned", None)
 st = open_map("HOENN_SPACE_CENTER", "MOSSDEEP_CITY")
 _quiet = not any(m.kind == "trainer" and "beat_hoenn_champion" not in ((m.payload[1] if isinstance(m.payload, tuple) else m.payload).get("when_flags") or []) for f in st.run.floors for m in f.movers)
@@ -1474,6 +1475,8 @@ _delta13 = [t.get("spot_name") for t in _pay13 if "beat_hoenn_champion" in (t.ge
 _dneed13 = next((t.get("when_flags") for t in _pay13 if "beat_hoenn_champion" in (t.get("when_flags") or [])), None) or next((t.get("when_flags") for t in _area["HOENN_SPACE_CENTER"].get("trainer_pool", []) if "beat_hoenn_champion" in (t.get("when_flags") or [])), [])
 check(_quiet and len(_all13) == 3 and len(_delta13) == (2 if all(story.story_flags.get(f) for f in _dneed13) else 0),   # (H5: the Delta chain's own step)
       f"Space Center: Emerald's two floors; the team storms it only after the Mind Badge; ORAS's Delta Episode grunts after the Champion ({_all13}, {_delta13})")
+if _ch13:
+    story.story_flags["beat_hoenn_champion"] = True
 _r125 = _tm13["HOENN_ROUTE_125"]
 check(not _r125.get("floors") and "HOENN_SHOAL_CAVE" in _r125["exits"].values() and len(_r125.get("trainer_spots", [])) >= 3,
       "Route 125: Emerald's map, its Trainers (Emerald's three and ORAS's), and Shoal Cave's mouth")
