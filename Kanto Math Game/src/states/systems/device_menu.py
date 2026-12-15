@@ -61,8 +61,7 @@ DEVICES = {
                "grid": (320, 52, 468, 396), "back": (34, 22, 46), "card": (56, 38, 74), "line": (124, 92, 158), "lit": (255, 190, 90),
                "ink": (246, 238, 250), "dim": (190, 168, 208)},
     "HISUI": {"pic": "arc_phone.png", "title": "ARC PHONE", "screen": (467, 59, 346, 611), "bar": 30, "keys": {},
-              "cards": {"POKEMON": (8, 36, 330, 106, "party"), "JOURNAL": (8, 150, 330, 126, "goal")}, "grid": (8, 284, 330, 320), "small": True, "foot": 12,
-              # (no MAP card: the region map has no Hisui of its own yet)
+              "cards": {"MAP": (8, 36, 330, 196, "land"), "JOURNAL": (8, 238, 330, 78, "goal")}, "grid": (8, 322, 330, 284), "small": True, "foot": 12,
               "back": (18, 34, 56), "card": (30, 52, 80), "line": (176, 146, 84), "lit": (250, 220, 140), "ink": (246, 236, 210), "dim": (196, 182, 146)},
     "ORRE": {"pic": "pda.png", "title": "P*DA", "screen": (202, 134, 877, 498), "extra": ["SNAG LIST", "MAIL"],
              "keys": {"POKEDEX": (98, 204, 60, 38), "SNAG LIST": (98, 251, 60, 38), "MAIL": (98, 298, 60, 38), "JOURNAL": (98, 345, 60, 38)},
@@ -379,6 +378,49 @@ class DeviceMenuState(HomeMenuState):
             at = (int(box.x + spot[0]), int(box.y + spot[1]))
             pygame.draw.circle(to, (226, 60, 60), at, 7)
             pygame.draw.circle(to, (255, 255, 255), at, 7, 2)
+        self._tag(to, r, "MAP")
+
+    def _card_land(self, to, r):
+        """Hisui: the ground around you on the land's own survey map, with today's outbreaks (src/states/hisui_map.py)."""
+        from src.states import hisui_map as hm
+        inner = r.inflate(-6, -6)
+        if "land" not in self._parts:
+            got = None
+            me = hm.here(self.game, self.previous_state)
+            img = me and hm.pic(self.game, f"land{me[0]}.jpg")
+            if img:
+                k = .66
+                w, h = round(inner.w / k), round(inner.h / k)
+                box = pygame.Rect(0, 0, w, h)
+                box.center = me[1]
+                box.clamp_ip(img.get_rect())
+                view = pygame.transform.smoothscale(img.subsurface(box), inner.size)
+                at = lambda p: (round((p[0] - box.x) * k), round((p[1] - box.y) * k))
+                f = self.game.assets.fonts["caption"]
+                for key, p in hm.spots(self.game, me[0]):
+                    if box.collidepoint(p):
+                        x, y = at(p)
+                        pygame.draw.circle(view, hm.INK, (x, y), 4)
+                        text = hm.name_of(self.game, key)
+                        half = f.size(text)[0] // 2 + 4
+                        if abs(x - at(me[1])[0]) + abs(y - at(me[1])[1]) > 30 and 30 < y < inner.h - 24:
+                            hm.write(view, f, text, max(half, min(inner.w - half, x)), y + 14)
+                for i, p, pid, _key in hm.outbreaks(self.game):
+                    if i == me[0] and box.collidepoint(p):
+                        badge = hm.mon_icon(self.game, pid, 38)
+                        view.blit(badge, badge.get_rect(center=at(p)))
+                got = view, at(me[1])
+            self._parts["land"] = got
+        if self._parts["land"] is None:
+            return self._card_map(to, r)
+        view, (x, y) = self._parts["land"]
+        to.blit(view, inner)
+        x, y = inner.x + x, inner.y + y
+        you = hm.icon(self.game, "icon_you.png", 32)
+        if (pygame.time.get_ticks() // 400) % 2:
+            pygame.draw.circle(to, (255, 255, 255), (x, y), 19, 2)
+        if you:
+            to.blit(you, you.get_rect(center=(x, y)))
         self._tag(to, r, "MAP")
 
     def _tag(self, to, r, word):
