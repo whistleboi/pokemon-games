@@ -92,6 +92,34 @@ def zone_fit(zone):
     return fit([tuple(map(tuple, d)) for d in p["doors"]]) if p and p.get("doors") else None
 
 
+STAGES = os.path.join(HERE, "..", "..", "..", "assets", "3d", "hoenn_scenes")
+
+
+def stage(name, pairs, **more):
+    """A scene's "stage3d" (src/world/oras_stage.py, 12-14 - Jordan: "everything always 3d with 2d sprites"): Omega
+    Ruby's own map of the place (assets/3d/hoenn_scenes/<name>.npz, kanto_handoff/oras_map_tools/scene_stages.py) and
+    the straight line on each axis from our tile to its stage tile, through pairs [((ORAS x, y), (our x, y)), ...] (the
+    same pairs the scene's steps were fitted by). more: "cam" {"up", "back", "fov"}, "indoor", "sky", "ground"."""
+    with open(os.path.join(STAGES, name + ".json"), encoding="utf-8") as f:
+        ox, oy = json.load(f)["origin"]
+
+    def line(us, them):
+        n = len(us)
+        mu, mt = sum(us) / n, sum(them) / n
+        var = sum((u - mu) ** 2 for u in us)
+        a = sum((u - mu) * (t - mt) for u, t in zip(us, them)) / var if var else 1.0
+        return round(a, 4), round(mt - a * mu, 3)
+    ax, bx = line([p[1][0] + 0.5 for p in pairs], [p[0][0] + 0.5 - ox for p in pairs])
+    ay, by = line([p[1][1] + 0.5 for p in pairs], [p[0][1] + 0.5 - oy for p in pairs])
+    return dict({"stage": name, "fit": [ax, bx, ay, by]}, **more)
+
+
+def zone_pairs(zone):
+    """The (ORAS, ours) door pairs a zone's tiles were fitted by (hoenn_oras_places.json), or []."""
+    p = next((p for p in places() if p["zone"] == int(zone)), None)
+    return [tuple(map(tuple, d)) for d in p["doors"]] if p and p.get("doors") else []
+
+
 def fit(pairs):
     """Our tile from an ORAS tile: a straight line on each axis through the (ORAS, ours) pairs (least squares)."""
     def line(us, them):

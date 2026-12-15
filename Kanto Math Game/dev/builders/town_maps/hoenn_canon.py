@@ -937,18 +937,24 @@ def _oras_scenes(maps):
             if sc.get("flag") == "hoenn_mom_sendoff":
                 sc["cast"] = cast
                 sc["oras"] = [6, 12]
+                sc["stage3d"] = _oc.stage("z6", [((100, 162), (10, 4)), ((94, 171), (5, 8)), ((106, 171), (14, 8))])   # (by the
+                #  scene's own spots - ORAS's north way out and the two doors - not every door of the town: they put you on the truck)
     if m:
         # The truck (G11 part 3; ORAS zone 5, scripts 1/3: you step east out of the moving truck's back, then Mom, zone 6
         # script 13, greets you outside and goes in). The truck is Emerald's own (object 94, read from the game by
         # hoenn_rom_tools/em_obj.py) at Emerald's own spot by your house, (2,10); you start at its open back (REGION_START
         # "start_pos"), and it stays till you've been out to Route 101.
         gone = {"flag_condition": "hoenn_birch_chased"}
+        # In 3D (oras_stage): ORAS's Littleroot has its own truck, on the east side (Emerald's is on the west), so ours is
+        # left off the stage and the scene plays on the open ground before your house, where ORAS's Mom waits, at ORAS's own
+        # scale (one tile a tile).
+        truck3d = _oc.stage("z6", [((99, 174), (4, 10)), ((100, 175), (5, 11))], hide=["ow:em:truck"])
         m.setdefault("barred", []).extend([
             {"tiles": [[2, 10]], "look": "ow:em:truck", "until": gone, "lines": ["The moving truck. The movers are still unloading boxes."]},
             {"tiles": [[1, 9], [2, 9], [3, 9], [1, 10]], "look": "unseen", "until": gone, "lines": ["The moving truck."]}])
         m.setdefault("scenes", []).insert(0, {
             "trigger": "enter", "condition": ["not:received_starter_hoenn", "not:hoenn_birch_chased"], "flag": "hoenn_truck_intro",
-            "oras": [5, 1], "cast": [
+            "oras": [5, 1], "stage3d": truck3d, "cast": [
                 {"you_by": [[1, 0]], "face": "r"},
                 {"sheet": "b2_mom.png", "from": [5, 9], "to": "player", "leave": [5, 9], "lines": [
                     "Mom: {player_name}, we're here! This is Littleroot Town, our new home in Hoenn.",
@@ -966,7 +972,8 @@ def _oras_scenes(maps):
             1: ["Professor Birch: You there! Please, help me! This Poochyena won't leave me be! In my bag - grab a Pok\u00e9 Ball!"],
         }, start={5: (6, 15), 2: (5, 15)})
         m.setdefault("scenes", []).insert(0, {"trigger": "enter", "condition": "not:received_starter_hoenn",
-                                              "flag": "hoenn_birch_chased", "cast": cast, "oras": [23, 1]})
+                                              "flag": "hoenn_birch_chased", "cast": cast, "oras": [23, 1],
+                                              "stage3d": _oc.stage("z23", [((95, 147), (9, 13)), ((105, 157), (15, 19))])})
         for bar in m.get("barred") or []:      # (Birch and the Poochyena stand where the chase left them; the bag too)
             if bar.get("look") in ("sheet:em_64.png", "mon:261", "ow:em:bag"):
                 bar["when"] = {"flag_condition": "hoenn_birch_chased"}
@@ -993,6 +1000,7 @@ def _oras_scenes(maps):
         m.setdefault("scenes", []).insert(0, {
             "trigger": "enter", "condition": "hoenn_wally_lesson", "flag_condition": "not helped_wally",
             "flag": "hoenn_wally_caught", "cast": cast, "oras": [24, 6],
+            "stage3d": _oc.stage("z24", [((120, 136), (1, 8)), ((130, 146), (8, 15))]),
             "event": {"lines": ["Norman: Wally, you caught a Pok\u00e9mon on your own. Well done!",
                                 "Wally: I'll take good care of Ralts. Thank you both! I'm off to Verdanturf now.",
                                 "Norman: {player_name}, I'm a Gym Leader. Earn four badges, then come and challenge me.",
@@ -1044,6 +1052,12 @@ def _oras_scenes(maps):
             if sc.get("flag") == "rusturf_briney_thanks":
                 sc["cast"] = cast
                 sc["oras"] = [75, 3]
+                sc["stage3d"] = _oc.stage("z75", [((14, 20), (4, 10)), ((39, 34), (18, 20)), ((59, 27), (29, 16))], indoor=True)
+    # (In 3D, oras_stage: the Museum's upstairs is ORAS zone 274, the Space Center's control room zone 338 - our floor's
+    # walls onto ORAS's room's walls.)
+    STAGE_ROOMS = {
+        "HOENN_OCEANIC_MUSEUM": _oc.stage("z274", [((5, 8), (0, 2)), ((25, 24), (19, 8))], indoor=True),
+        "HOENN_SPACE_CENTER": _oc.stage("z338", [((8, 8), (0, 2)), ((33, 26), (15, 9))], indoor=True)}
     # Two leaders who only stood at their spots (G11 bundle 3, the story figures): as ORAS has them, they come to you once
     # their people are beaten - the Museum's upstairs (zone 274 script 1) and the Space Center's top floor (zone 333).
     for key, fl, who, beaten, done, flag, lines in (
@@ -1057,7 +1071,8 @@ def _oras_scenes(maps):
         if mm and len(mm.get("floors") or []) > fl:
             mm["floors"][fl].setdefault("scenes", []).insert(0, {
                 "who": "trainer:" + who, "trigger": {"zone": [0, 0, 60, 60]}, "condition": beaten + ["not:" + done],
-                "flag": flag, "approach": True, "lines": lines, "then": "talk", "after": "stay"})
+                "flag": flag, "approach": True, "lines": lines, "then": "talk", "after": "stay",
+                "stage3d": STAGE_ROOMS[key]})
     m = maps.get("HOENN_SEAFLOOR_CAVERN")
     if m and len(m.get("floors") or []) >= 10:
         # The Primal awakening (G11 bundle 3; ORAS zone 111 / 110, script 2): the leader, beaten, walks up to the sleeping
@@ -1065,20 +1080,22 @@ def _oras_scenes(maps):
         # gone from its spot) Primal Groudon / Kyogre wakes with a roar and bursts away; the other team's leader runs in
         # with word of the weather up top, and everyone flees. Our cavern's own layout: placed by hand.
         f9 = m["floors"][9]
+        deep3d = _oc.stage("z111", [((18, 16), (17, 38)), ((17, 25), (16, 42))], indoor=True)   # (in 3D: the sleeping one and the
+        #  leader's spot on ORAS's own cavern, zone 111's people 1 and 0)
         for bar in f9.get("barred") or []:
             w = bar.get("when") or {}
             if "not:seafloor_awakening_seen" in (w.get("condition") or []):
                 w["condition"] = list(w["condition"]) + ["not:seafloor_orb_raised"]
         f9["scenes"] = [sc for sc in f9.get("scenes") or [] if sc.get("flag") != "seafloor_awakening_seen"] + [
             {"trigger": {"zone": [3, 30, 24, 44]}, "condition": ["seafloor_cavern_cleared", "not:seafloor_awakening_seen"],
-             "flag_condition": "not seafloor_orb_raised", "flag": "seafloor_orb_raised", "oras": [111, 2], "cast": [
+             "flag_condition": "not seafloor_orb_raised", "flag": "seafloor_orb_raised", "oras": [111, 2], "stage3d": deep3d, "cast": [
                 {"sheet": "@leader", "from": [9, 42], "path": [[10, 42], [13, 42], [16, 42]], "face": "u", "look": [17, 38],
                  "stay": True, "lines": ["{leader}: You beat me... but it changes nothing now.",
                                          "{leader}: Behold - the super-ancient {legend}, asleep beneath the sea since the world was young."]},
                 {"as": 0, "wait": 20, "lines": ["{leader}: {legend}! Take the power of the {orb}, and become what you once were!"]},
                 {"as": 0, "fade": 40, "lines": ["The {orb} blazes with light!"]}]},
             {"trigger": {"zone": [3, 30, 24, 44]}, "condition": ["seafloor_orb_raised", "not:seafloor_awakening_seen"],
-             "flag": "seafloor_awakening_seen", "shake": True, "oras": [111, 2], "cast": [
+             "flag": "seafloor_awakening_seen", "shake": True, "oras": [111, 2], "stage3d": deep3d, "cast": [
                 {"sheet": "@legend_primal", "from": [17, 38], "stay": True,
                  "lines": ["Primal {legend} has awoken! Its roar shakes the whole cavern!"]},
                 {"sheet": "@leader", "from": [16, 42], "face": "u", "stay": True,
@@ -1099,11 +1116,12 @@ def _oras_scenes(maps):
         # flying off, Steven's uneasy feeling, then in the island's heart the grunt (ORAS: a multi battle with Steven; ours:
         # the grunt alone), and this story's Eon comes down to you (hoenn.event "eon_gift"), and home the way you came.
         beach, heart = m["floors"][0], m["floors"][1]
+        heart3d = _oc.stage("z214", [((23, 20), (13, 12)), ((24, 21), (14, 13))])   # (in 3D: the heart's sandy clearing on ORAS's island)
         m.setdefault("figure_floors", {}).update({"Team Grunt (Southern Island)": 1, "SEEK THE EON POKEMON": 1})   # (the grunt
         #  stood on the beach floor: a map of floors names nobody's floor, and the default is the first)
         beach.setdefault("scenes", []).insert(0, {
             "trigger": "enter", "condition": ["hoenn_eon_flight", "not:got_mega_bracelet"], "flag": "hoenn_eon_island_landed",
-            "oras": [214, 2], "cast": [
+            "oras": [214, 2], "stage3d": _oc.stage("z214", [((24, 29), (15, 21)), ((25, 30), (16, 22))]), "cast": [
                 {"sheet": "em_134.png", "from": [15, 21], "face": "l", "stay": True, "lines": [
                     "Steven: Here we are - Southern Island. Thank you, both of you."]},
                 {"sheet": "@eon", "from": [13, 21], "face": "r", "stay": True, "emote": True},
@@ -1118,10 +1136,11 @@ def _oras_scenes(maps):
             "who": "trainer:Team Grunt (Southern Island)", "trigger": {"zone": [8, 6, 19, 17]},
             "condition": ["hoenn_eon_flight", "not:southern_island_grunt_beaten"], "flag": "southern_island_grunt_met",
             "approach": True, "lines": ["Grunt: Hah! The boss wants the Pok\u00e9mon of this island, and nobody's stopping me!"],
+            "stage3d": heart3d,
             "then": "talk", "after": "leave", "exit": [14, 17]})   # (off by the path back to the beach)
         heart["scenes"].insert(1, {
             "trigger": {"zone": [8, 6, 19, 17]}, "condition": ["southern_island_grunt_beaten", "not:got_mega_bracelet"],
-            "flag": "hoenn_eon_met", "oras": [214, 3], "cast": [
+            "flag": "hoenn_eon_met", "oras": [214, 3], "stage3d": heart3d, "cast": [
                 {"sheet": "em_134.png", "from": [14, 17], "to": "player", "stay": True, "lines": [
                     "Steven: Well battled. They won't trouble this island again."]},
                 {"sheet": "@eon", "from": [13, 7], "to": "player", "emote": True, "stay": True, "lines": [
