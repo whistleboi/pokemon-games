@@ -377,10 +377,9 @@ Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule
       final trial. Twigs are found once each (32 spots), not daily as in Shield.
 - [ ] G4. Post-game desks: the Battle Tower's rental teams and ranks, the tower's second counter (find what it sells),
       Marnie's daily rematch, the Maximizers' credits.
-      Hyper Training (Jordan 12-14, every region): Bottle Caps work only by trading them to the Hyper Training man at
-      Wyndon's Battle Tower (Lv 100 Pokemon, Bulbapedia's details), never from the Bag; uses Systems' shared
-      src/world/hyper_training.py (per-region rule + map-person event) once it is in main. The Cram-o-matic stays a
-      Bottle Cap source as in Sword/Shield (G13).
+      Hyper Training: NOT Galar's any more (12-14) - Systems builds the Battle Tower lobby's vendor itself (the last region's
+      one, after its day/night light tips) and sends the hash. Galar keeps out of the tower lobby's vendor spot; the
+      Cram-o-matic stays a Bottle Cap source as in Sword/Shield (G13).
 - [ ] G5. Crown Tundra extras: the Galarian birds' own moves, untying Calyrex from its steed (the Reins), the Regi
       rematches at Peony's ring, full Star Tournament teams (the file's TRID_*_ST), Peony's calls.
 - [ ] G6. Sword's own tables: Sword's encount tables from pkNX / Serebii (we hold only Shield's file) replacing the
