@@ -306,6 +306,11 @@ kalos_played           kalos    story,battle
 kalos_canon            kalos    canon,report
 kalos_portraits        kalos    look
 canon_species_kalos    kalos    dex
+kalos_g1               kalos    story   # (12-14 canon gaps Tip A: the Poke Radar, the charms)
+kalos_g2               kalos    story   # (12-14 canon gaps Tip A: Reflection Cave's pocket, the E4 entrances, the Holo Caster)
+kalos_g3               kalos    story   # (12-14 canon gaps Tip A: the roaming Kanto bird, Z-A's leftovers, Zygarde's forms, MM36 loss-ok)
+kalos_g4               kalos    story   # (12-14 canon gaps Tip B: the Battle Chateau as X - points, titles, X's nobles, writs, prizes)
+kalos_g5               kalos    story   # (12-14 canon gaps Tip B: X's O-Powers - the gauge, the menu, levels, Mr. Bonding)
 
 
 
@@ -401,6 +406,8 @@ alola_b15              alola    story
 alola_b16              alola    story
 alola_g1               alola    story
 alola_g2               alola    story
+alola_g4               alola    story
+alola_g6               alola    world
 alola_b17              alola    story
 alola_b18              alola    story
 gone alola_open folded into alola_b10/b14/b15/b16/b19_world/pilot (12-06, Checks' review)

@@ -89,6 +89,8 @@ def event(state, ev, lines, show):
             return fn(state, ev, lines, show)
     if ev.get("za_starter"):
         return _za_starter(state, ev, lines, show)
+    if ev.get("course"):
+        return _course(state, ev, lines, show)
     if ev.get("legend"):
         from src.world import walked_legend
         return walked_legend.event(state, ev, lines, show)
@@ -510,6 +512,106 @@ def _maison_multi(state, multi=MAISON_MULTI):
 
     _normal_or_super(state, multi, partner)
     return True
+
+
+# Rintaro's Full Course of Battles (Z-A's side missions 029 / 060 / 094 at Le Nah; 12-14 gap G1, as Z-A): the Gourmets
+# one after another with no healing between - each win goes straight on to the next course; a loss ends the meal (your
+# team is healed, as any facility's) and the next try starts again from the first course.
+# {"world": "kalos_story", "course": {"flag", "title", "stages": [battle info, ...], "lines": [[intro], ...]}, "flag"}
+def _course_battle(game, course, i):
+    from src.states.overworld.common import _start_event_battle
+    info = dict(course["stages"][i], _intro_lines=list(course["lines"][i]))
+    intro = _start_event_battle(game, game.story_manager.current_area_key, info, None)
+    battle = getattr(intro, "next_state", None) or intro
+    battle.facility = {"world": "kalos_story", "course": course, "i": i}
+    return intro
+
+
+def _course(state, ev, lines, show):
+    from src.states.overworld.common import _say_then
+    game = state.game
+    _say_then(state, list(lines or ["Rintaro: Your table is ready."]),
+              lambda: game.change_state(_course_battle(game, ev["course"], 0)))
+    return True
+
+
+def after_battle(game, info, won):
+    """A facility battle of Kalos's own (battle.facility {"world": "kalos_story"}): the Full Course's courses."""
+    course = info.get("course")
+    if not course:
+        return []
+    i = int(info.get("i", 0))
+    if not won:
+        return ["Rintaro: Ah... the meal ends here, I'm afraid. Your team has been looked after.",
+                "Rintaro: Come back hungry - the full course starts again from the first plate."]
+    if i + 1 < len(course["stages"]):
+        return lambda: game.change_state(_course_battle(game, course, i + 1))
+    game.story_manager.story_flags[course["flag"]] = True
+    return list(course.get("done") or ["Rintaro: The full course, finished. Bravo."])
+
+
+# The Holo Caster (X; 12-14 gap G2): you start with it, and it keeps the Holo Clips you've been sent to watch again -
+# each clip's own lines from its scene on the map (found by its flag), in story order.
+HOLO_CLIPS = [("xy_holo_clip", "Professor Sycamore - Route 11", None),
+              ("xy_coumarine_call", "Your rival - Coumarine City", None),
+              ("xy_lysandre_clip", "Lysandre - Coumarine City", None),
+              ("xy_r15_clip", "Lysandre - Route 15", None),
+              ("xy_r17_clip", "Your rival - Route 17", None),
+              ("xy_lysandre_broadcast", "Lysandre - to all of Kalos", None),
+              ("xy_az_crater", "Professor Sycamore - after the weapon", [
+                  "Sycamore: It's over... The ultimate weapon is gone, and Kalos is safe. Thank you, truly.",
+                  "Sycamore: There's something I want to talk to you about. Come and meet me in Couriway Town."]),
+              ("xy_looker_0", "Someone who won't give a name", None)]
+
+
+def _clip_scene(maps, flag):
+    def walk(o):
+        if isinstance(o, dict):
+            if o.get("flag") == flag and ("call" in o or "cast" in o):
+                return o
+            for v in o.values():
+                got = walk(v)
+                if got:
+                    return got
+        elif isinstance(o, list):
+            for v in o:
+                got = walk(v)
+                if got:
+                    return got
+        return None
+    return walk(maps)
+
+
+def clip_lines(game, flag, own=None):
+    """A clip's lines to play again: its scene's call and cast lines, the chime itself left out."""
+    if own:
+        return list(own)
+    from src.states.overworld import walk_town
+    maps = walk_town.custom(game)
+    sc = _clip_scene({k: v for k, v in maps.items() if not k.startswith(("KANTO", "JOHTO"))}, flag) or {}
+    out = [ln for ln in (sc.get("call") or []) if "chime" not in ln]
+    for c in sc.get("cast") or []:
+        out += [ln for ln in (c.get("lines") or []) if "chime" not in ln]
+    return out or ["(The clip has faded.)"]
+
+
+def holo_caster(bag, back_to_bag):
+    from src.states.overworld.common import _fill_names
+    from src.states.systems.pick_list import PickListState
+    game = bag.game
+    flags = game.story_manager.story_flags
+    have = [(title, i) for i, (flag, title, _own) in enumerate(HOLO_CLIPS) if flags.get(flag)]
+    if not have:
+        back_to_bag(["The Holo Caster: no Holo Clips yet."])
+        return
+
+    def chose(i):
+        if i is None:
+            back_to_bag(["You put the Holo Caster away."])
+            return
+        flag, title, own = HOLO_CLIPS[i]
+        back_to_bag(["(Holo Clip: %s)" % title] + [_fill_names(game, ln) for ln in clip_lines(game, flag, own)])
+    game.change_state(PickListState(game, bag, "HOLO CASTER", have, chose))
 
 
 # Inver's Inverse Battles (Route 18's house; X, Batch 15 - Bulbapedia's Inver page, 12-01): once a day, three of his pool

@@ -1132,6 +1132,122 @@ def _oras_scenes(maps):
                 {"as": 0, "lines": ["Steven: Shall we head back? My partner will carry us both."]}],
             "event": {"lines": [], "ride": "hoenn_eon_flight_back", "travel": "HOENN_ROUTE_118", "land_floor": [0, 44, 7]}})
 
+    _delta_a(maps)
+
+
+def _delta_a(maps):
+    """The Delta Episode's opening, walked (G12 bundle A; Bulbapedia's ORAS walkthrough part 23, ORAS's own scripts where the
+    game files have them: Petalburg zone 13 script 11, Devon zone 288 script 2, Granite Cave zone 81 script 2). Littleroot's
+    part is a cutscene in ORAS (not in the script files): staged here from the walkthrough. Every line in our own words."""
+    m = maps.get("LITTLEROOT_TOWN")
+    if m:
+        # Out of your door after Mom's news: Zinnia and Aster (her Whismur) are waiting. She knows all about you and your
+        # Key Stone, and is gone up Route 101.
+        m.setdefault("scenes", []).append({
+            "trigger": {"zone": [3, 9, 8, 11]}, "condition": ["delta_started", "not:delta_zinnia_littleroot"],
+            "flag": "delta_zinnia_littleroot", "cast": [
+                {"sheet": "g5_zinnia.png", "from": [9, 10], "to": "player", "emote": True, "stay": True, "lines": [
+                    "???: So you're the one. The new Champion... and a Key Stone on your wrist, too.",
+                    "Zinnia: I'm Zinnia. And this is Aster. Don't mind us - we were only passing through."]},
+                {"sheet": "mon:293", "from": [10, 10], "to": [10, 10], "stay": True, "lines": ["Aster: Murrr!"]},
+                {"as": 0, "lines": ["Zinnia: You'll be seeing me again soon, I think. Bye-bye!"]},
+                {"as": 0, "path": [[9, 9], [10, 9], [10, 5], [10, 2], [10, 1]]},
+                {"as": 1, "path": [[10, 9], [11, 9], [11, 5], [11, 2], [11, 1]], "concurrent": True},
+                {"as": 0}, {"as": 1}]})
+        room = (m.get("rooms") or {}).get("rival_2")
+        if room is not None:
+            # Next door, upstairs: your friend's Key Stone is gone - someone came in by the window.
+            room.setdefault("scenes", []).append({
+                "trigger": "enter", "condition": ["delta_zinnia_littleroot", "not:delta_rival_keystone"],
+                "flag": "delta_rival_keystone", "cast": [
+                    {"sheet": "@rival", "from": [5, 3], "to": [5, 3], "face": "u", "stay": True, "lines": [
+                        "{rival_name}: It's gone... My Key Stone was right here a minute ago!"]},
+                    {"as": 0, "path": [[4, 3], [3, 3], [2, 3]], "emote": True, "lines": [
+                        "{rival_name}: {player_name}! A girl with a Whismur climbed in at the window and took it - just like that!",
+                        "{rival_name}: She said something about Petalburg City on her way out. Be careful - she looked really strong."]}]})
+    _ad = json.load(open(os.path.join(os.path.dirname(__file__), "..", "..", "..", "assets", "data", "hoenn_area_data.json"),
+                         encoding="utf-8"))["STORY_PROGRESSION"]
+    _opt = lambda area, text: next(o for k in ("explore_options", "route_menu") for o in _ad[area].get(k) or []
+                                   if isinstance(o, dict) and o.get("text") == text)   # (its battle: the scene plays it; the button
+    m = maps.get("PETALBURG_CITY")                                                      #  shows after, for a try again)
+    if m:
+        # Petalburg (ORAS zone 13 script 11): this version's admin has Wally cornered by his door, after a Key Stone he
+        # hasn't got; Wally sees you, and the admin turns on you instead. Afterwards Wally's own is missing too, he goes
+        # in, and Steven gets through on the PokeNav Plus's Entry Call. ORAS's tiles onto ours by the town's doors.
+        for ver, who in (("OMEGA_RUBY", "Battle Courtney"), ("ALPHA_SAPPHIRE", "Battle Matt")):
+            m.setdefault("scenes", []).append({
+                "trigger": {"zone": [1, 9, 12, 13]}, "condition": ["delta_rival_keystone", "hoenn_version:" + ver, "not:delta_admin_petalburg_met"],
+                "flag": "delta_admin_petalburg_met", "oras": [13, 11], "event": _opt("PETALBURG_CITY", who)["event"], "cast": [
+                    {"sheet": "em_135.png", "from": [7, 6], "to": [7, 6], "face": "d", "stay": True, "look": [7, 8]},
+                    {"sheet": "@admin_b", "from": [7, 8], "to": [7, 8], "face": "u", "stay": True, "lines": [
+                        "{admin_b}: Don't play dumb with me. Hand over your Key Stone, and nobody gets hurt.",
+                        "Wally: I keep telling you - I don't have it!"]},
+                    {"as": 0, "emote": True, "lines": ["Wally: {player_name}!"]},
+                    {"as": 1, "path": [[7, 9], [7, 10], [6, 10], [6, 11]], "emote": True, "look": "you", "lines": [
+                        "{admin_b}: The Champion, wearing a Key Stone of their own. Even better.",
+                        "{admin_b}: We need every Key Stone we can get. Yours is next!"]}]})
+            m["scenes"].append({
+                "trigger": {"zone": [0, 0, 30, 30]}, "condition": ["hoenn_version:" + ver, "delta_" + who.split()[-1].lower() + "_petalburg",
+                                                                    "not:delta_steven_call_petalburg"],
+                "flag": "delta_steven_call_petalburg", "oras": [13, 11], "cast": [
+                    {"sheet": "em_135.png", "from": [7, 6], "to": "player", "stay": True, "lines": [
+                        "Wally: Thank you, {player_name}. But my Key Stone went missing before they even got here...",
+                        "Wally: I'd better go and tell Mom and Dad. Be careful!"]},
+                    {"as": 0, "path": [[7, 6], [7, 5]]}, {"as": 0},
+                    {"you_by": [], "lines": [
+                        "Your PokeNav Plus rings: an Entry Call!",
+                        "Steven: {player_name}? It's Steven. Sorry to call out of nowhere - this app is still being tested.",
+                        "Steven: Something has come up. Please come to Devon in Rustboro City. I'll tell you everything there."]}]})
+    room = ((maps.get("RUSTBORO_CITY") or {}).get("rooms") or {}).get("devon_3")
+    if room is not None:
+        # Devon's top floor (ORAS zone 288 script 2): Steven is with his father, who tells you about the falling star and
+        # the plan to stop it - and asks you to bring a Meteorite Shard from Granite Cave.
+        room.setdefault("scenes", []).append({
+            "trigger": "enter", "condition": ["delta_steven_call_petalburg", "not:delta_devon_story"],
+            "flag": "delta_devon_story", "oras": [288, 2], "cast": [
+                {"sheet": "em_134.png", "from": [15, 7], "to": "player", "stay": True, "lines": [
+                    "Steven: Thank you for coming. My father has something to tell you."]},
+                {"person": "Mr. Stone", "lines": [
+                    "Mr. Stone: Three thousand years ago, far from here, a man built a weapon that ran on Pok\u00e9mon's own life.",
+                    "Mr. Stone: My grandfather learned of it, and set out to use that same power for good. Devon calls it Infinity Energy.",
+                    "Mr. Stone: Now a meteoroid more than six miles wide is on its way to us. The Space Center and Devon have a plan: a rocket.",
+                    "Mr. Stone: For it to work, we need a Meteorite Shard. Will you bring one from Granite Cave, by Dewford Town?"]},
+                {"as": 0, "lines": [
+                    "Steven: I'll take the Link Cable to the Space Center in Mossdeep and start getting ready. See you there."]},
+                {"as": 0, "path": [[14, 7], [10, 7], [6, 7], [3, 7], [3, 3], [2, 2]]}, {"as": 0}]})
+    m = maps.get("HOENN_GRANITE_CAVE")
+    if m and m.get("floors"):
+        # Granite Cave's back room (ORAS zone 81 script 2): Zinnia is talking to the old wall painting with Aster; she
+        # notices you, asks if you came for a Meteorite Shard - and has to battle you first. Afterwards she gives you one
+        # and goes. ORAS's room runs south to north; ours north to south (its way in at the top): placed by hand.
+        f0 = m["floors"][0]
+        f0.setdefault("scenes", []).append({
+            "trigger": "enter", "condition": ["delta_devon_story", "not:delta_zinnia_granite"],
+            "flag_condition": "not delta_zinnia_granite_met", "flag": "delta_zinnia_granite_met", "oras": [81, 2],
+            "event": _opt("HOENN_GRANITE_CAVE", "BATTLE ZINNIA")["event"], "cast": [
+                {"sheet": "g5_zinnia.png", "from": [8, 9], "to": [8, 9], "face": "d", "stay": True, "look": [8, 10], "lines": [
+                    "Zinnia: Hmm... it's just like they said. The painting shows the old ones in their Primal shapes.",
+                    "Zinnia: My ancestors lived here once - the ones who passed down how to keep the world safe."]},
+                {"sheet": "mon:293", "from": [9, 9], "to": [9, 9], "face": "u", "emote": True, "cry": 293, "stay": True, "lines": ["Aster: Murrr?"]},
+                {"as": 0, "face": "u", "emote": True, "lines": ["Zinnia: What is it, Aster? ...Oh!"]},
+                {"as": 0, "path": [[8, 8], [8, 7], [8, 6], [7, 5]], "stay": True, "look": "you", "lines": [
+                    "Zinnia: We keep running into each other, {player_name}. Did you come for the painting?",
+                    "Zinnia: Or for a Meteorite Shard - the kind that gives a rocket its power?",
+                    "Zinnia: Either way... I can't help it. I have to battle you! Show me everything you and your team have got!"]}]})
+        f0["scenes"].append({
+            "trigger": {"zone": [0, 0, 15, 14]}, "condition": ["delta_zinnia_granite", "not:got_meteorite_shard"], "flag": "got_meteorite_shard",
+            "oras": [81, 2], "cast": [
+                {"sheet": "g5_zinnia.png", "from": [7, 6], "to": "player", "stay": True, "lines": [
+                    "Zinnia: Ahh, that was fun! Here - a Meteorite Shard. Take it. I won't stop you.",
+                    "Zinnia: But tell me, {player_name}... do you really know what that rocket of theirs will do?"],
+                 "event": {"lines": ["You received a Meteorite Shard!"], "gift_item": {"METEORITE_SHARD": 1}}},
+                {"sheet": "mon:293", "from": [8, 6], "to": [8, 6], "stay": True, "cry": 293},
+                {"as": 0, "path": [[7, 5], [7, 4]]}, {"as": 1, "path": [[8, 5], [8, 4]], "concurrent": True},
+                {"as": 0}, {"as": 1},
+                {"you_by": [], "lines": [
+                    "Your PokeNav Plus rings: an Entry Call!",
+                    "Steven: {player_name}, did you get the Meteorite Shard? Wonderful. Please bring it to the Space Center in Mossdeep."]}]})
+
 
 def apply(maps):
     _slateport_sub(maps)
