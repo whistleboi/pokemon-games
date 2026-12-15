@@ -4,10 +4,13 @@ shards from the Bag). {"world": "paldea_tera_chef"}: pick a type you've 50 shard
 """
 from src.pokemon import zpower
 
+TYPES = tuple(zpower.TYPES) + ("STELLAR",)   # (Stellar Tera Shards: the Terarium's crystals, the Item Printer - 12-15)
+KEEPS = {1017: "Ogerpon's Tera Type comes from its mask", 1024: "Terapagos is Stellar through and through"}   # (as in Scarlet)
+
 
 def can_cook(story):
     """The types you have enough shards for, in type order."""
-    return [t for t in zpower.TYPES if story.inventory.get(f"{t}_TERA_SHARD", 0) >= zpower.SHARDS_TO_CHANGE]
+    return [t for t in TYPES if story.inventory.get(f"{t}_TERA_SHARD", 0) >= zpower.SHARDS_TO_CHANGE]
 
 
 def cook(story, p, t):
@@ -16,6 +19,8 @@ def cook(story, p, t):
     name = getattr(p, "display_name", None) or getattr(p, "name", "It")
     if getattr(p, "is_egg", False):
         return ["Chef: An Egg can't eat, friend!"]
+    if int(getattr(p, "id", 0) or 0) in KEEPS:
+        return ["Chef: No meal can change this one! %s." % KEEPS[int(p.id)]]
     if zpower.tera_type(p) == t:
         return [f"Chef: {name}'s Tera Type is already {t.title()}. Keep your shards!"]
     if story.inventory.get(item, 0) < zpower.SHARDS_TO_CHANGE:

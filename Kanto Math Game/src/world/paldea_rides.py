@@ -22,6 +22,7 @@ FLAGS = {"dash": "pd_klawf", "swim": "pd_bombirdier", "jump": "pd_orthworm", "gl
 RIDE = "pd_ceremony"        # (the Treasure Hunt's send-off: it wants you on its back)
 JUMP = 2.0                  # tiles up (4 m: a tile is 2)
 FLY = 40                    # tiles
+OVER = 15                   # tiles (a Pokemon you're synced with, gliding over what bars the way)
 HOP_FRAMES = 12
 _DATA = None
 _links = {}
@@ -39,6 +40,10 @@ def here(story):
 
 
 def has(story, skill):
+    from src.world import paldea_synchro   # (synced with your lead: what it can do, not your ride - 12-15)
+    me = paldea_synchro.lead(story) if here(story) else None
+    if me is not None:
+        return paldea_synchro.skill(me, skill)
     return here(story) and bool(_flags(story).get(RIDE) and _flags(story).get(FLAGS[skill]))
 
 
@@ -100,14 +105,14 @@ def landing(story, area, art, at, dx, dy):
     return links(story, area, art).get((at[0], at[1], dx, dy))
 
 
-def fly_to(at, dx, dy, opened, size):
-    """Flying straight on from at: the first open tile past what's in the way (within FLY tiles), or None."""
+def fly_to(at, dx, dy, opened, size, reach=FLY):
+    """Flying straight on from at: the first open tile past what's in the way (within reach tiles), or None."""
     if (dx and dy) or not (dx or dy):
         return None
     x, y = at[0] + dx, at[1] + dy
     if not (0 <= x < size[0] and 0 <= y < size[1]) or opened((x, y)):
         return None
-    for _ in range(FLY):
+    for _ in range(reach):
         x, y = x + dx, y + dy
         if not (0 <= x < size[0] and 0 <= y < size[1]):
             return None

@@ -323,7 +323,7 @@ def _run_pace(state, fast):
     if not fast:
         return 1
     from src.world import paldea_rides, rides
-    if paldea_rides.has(state.game.story_manager, "dash") and rides.active(state):
+    if paldea_rides.has(state.game.story_manager, "dash") and (rides.active(state) or __import__("src.world.paldea_synchro", fromlist=["on"]).on(state)):
         return 3
     return 2
 
@@ -2830,7 +2830,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         wet = self._can_surf()
         opened = lambda t: (f.walkable(*t) and f.mover_at(*t) is None and t not in f.exits
                             and (wet or not self._on_surf(t)))
-        return _pr.fly_to(tuple(self.run.player), self.facing[0], self.facing[1], opened, (f.w, f.h))
+        _syn = __import__("src.world.paldea_synchro", fromlist=["on"]).on(self)   # (synced with a flier: a short glide over it, 12-15)
+        return _pr.fly_to(tuple(self.run.player), self.facing[0], self.facing[1], opened, (f.w, f.h), _pr.OVER if _syn else _pr.FLY)
 
     def _ramp_landing(self, ramp, dx, dy):
         """Where riding (dx, dy) onto the bike ramp at ramp lands you, or None (not a ramp that way, no Bicycle, or
@@ -2998,7 +2999,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return
         if self._on_surf(to) and not self._on_surf(before) and not self._can_surf():
             self.walk_goal = None  # (the open sea: Surf it, Routes 19-21)
-            self.flash("The sea is deep. You need Surf to cross it!", 100)
+            _syn = __import__("src.world.paldea_synchro", fromlist=["on"]).on(self)   # (synced with one that can't swim: 12-15)
+            self.flash("%s can't swim!" % self.lead().display_name.upper() if _syn else "The sea is deep. You need Surf to cross it!", 100)
             return
         if str(self.run.floor.decor.get(to, "")).startswith("box:"):   # (a crate you push by walking into it: XD's Key Lair, 11-21)
             self._push_box(to, dx, dy)
@@ -6236,6 +6238,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         from src.world import paldea_synchro as _syn   # (Paldea G11, 12-15: synced with your lead in the Terarium - you're it)
         if _syn.on(self) and self.lead() is not None:
             _me = self._follower_img(self.lead(), self.facing)
+            if _me is not None and getattr(self, "_lg", None):   # (you've dashed out at a wild one: LET'S GO, synced)
+                return self._sprite(("synced_out", _me.get_size()), lambda: pygame.Surface(_me.get_size(), pygame.SRCALPHA))
             if _me is not None:
                 return _me
         on = getattr(self, "_on_stones", None) if hasattr(self, "run") else None   # (towns borrow this: no stones there)
@@ -7020,7 +7024,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         from src.world import scenery as _scenery
         me = _scenery.grass_hide(self, me)   # (in tall grass: your legs hidden, 12-14)
         drawn = []  # (bottom, image, rect): the lower one in front
-        surfing = self._on_surf() or (self.anim > 0 and self._on_surf(self.anim_from))
+        surfing = (self._on_surf() or (self.anim > 0 and self._on_surf(self.anim_from))) \
+            and not __import__("src.world.paldea_synchro", fromlist=["on"]).on(self)   # (synced, you swim yourself: 12-15)
         _mine = len(drawn)   # (from here: you and your Pokemon, drawn again over the top layer while you're up on a bridge)
         _partner_at = None
         _trail = {}   # (index in drawn: (from, to) tiles, for your Pokemon and companions)

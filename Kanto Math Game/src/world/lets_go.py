@@ -94,11 +94,19 @@ def near(state, start, me=None):
 
 
 # ------------------------------------------------------------------------------------------- out and back
+def _mine(state):
+    """(the Pokemon that goes, True if it's you: synced with it in the Terarium, src/world/paldea_synchro.py - 12-15)."""
+    from src.world import paldea_synchro
+    if paldea_synchro.on(state):
+        return paldea_synchro.lead(state.game.story_manager), True
+    return state.follower(), False
+
+
 def can(state):
     """Is there a LET'S GO button here: a route or cave with its own wild Pokemon, and one of yours walking with you."""
     return (hasattr(state, "run") and not getattr(state, "contest", None) and not getattr(state, "safari", None)
             and not getattr(state, "no_lets_go", False)
-            and (getattr(state, "_lg", None) is not None or state.follower() is not None))
+            and (getattr(state, "_lg", None) is not None or _mine(state)[0] is not None))
 
 
 def button(state):
@@ -106,7 +114,7 @@ def button(state):
     lg = getattr(state, "_lg", None)
     if lg is not None:
         return ("COME BACK", True, lg["mon"].display_name) if not lg["home"] else ("LET'S GO", False, "coming back")
-    mon = state.follower()
+    mon = _mine(state)[0]
     return "LET'S GO", mon is not None and mon.current_hp > 1, "needs a rest" if mon is None or mon.current_hp <= 1 else "auto battle"
 
 
@@ -118,7 +126,7 @@ def press(state):
         _let_be(lg)
         lg["home"] = True
         return
-    mon = state.follower()
+    mon, synced = _mine(state)
     name = mon.display_name.upper()
     if state.run.floor.tile(*state.run.player) == core.SURF:
         state.flash("Not out on the water!")
@@ -128,7 +136,7 @@ def press(state):
         return
     for f in getattr(state.run, "floors", None) or [state.run.floor]:   # (never two of it)
         f.movers[:] = [m for m in f.movers if not getattr(m, "lets_go", False)]
-    at = tuple(getattr(state, "partner", None) or state.run.player)
+    at = tuple(state.run.player if synced else getattr(state, "partner", None) or state.run.player)
     seen = near(state, at)
     if not seen:
         state.flash("No wild Pokemon nearby.")
@@ -144,7 +152,8 @@ def press(state):
     me.motion = npc.Motion(at, seed="letsgo", facing=me.facing)
     me.through = me.lets_go = True   # (you walk through it: Floor.mover_at leaves it out)
     state.run.floor.movers.append(me)
-    state._lg = {"mon": mon, "me": me, "floor": state.run.floor, "foe": None, "t": 0, "home": False, "wait": 0}
+    state._lg = {"mon": mon, "me": me, "floor": state.run.floor, "foe": None, "t": 0, "home": False, "wait": 0,
+                 "synced": at if synced else None}   # (synced: it's you that dashes out, for one round, and back)
     if getattr(mon, "cry", None):
         mon.cry.play()
 
@@ -170,6 +179,7 @@ def tick(state):
     lg = state._lg
     me, mon = lg["me"], lg["mon"]
     if (state.mode != "MAP" or state.run.floor is not lg["floor"] or me not in state.run.floor.movers
+            or (lg.get("synced") and tuple(state.run.player) != lg["synced"])
             or mon not in state.game.story_manager.player_team or getattr(state, "_scene_lock", False)):
         back(state)   # (a battle, another floor, a scene: back in step with you)
         return
@@ -210,7 +220,7 @@ def tick(state):
             lg["foe"] = None
             return
         lg["home"] = True
-    spot = tuple(state.partner or state.run.player)   # (home: the step behind you)
+    spot = tuple(lg.get("synced") or state.partner or state.run.player)   # (home: the step behind you)
     if here == spot or abs(me.x - px) + abs(me.y - py) <= 1:
         back(state)
         return
@@ -241,6 +251,7 @@ def _fight(state, lg):
     if t >= f0 + FAINT:
         me._wu_off = (0, 0)
         lg["foe"] = None
+        lg["home"] = lg["home"] or bool(lg.get("synced"))
         won(state, lg["mon"], foe)
 
 

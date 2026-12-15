@@ -113,7 +113,7 @@ DATA_FIX = {
     "WILDBOLT-STORM": {"ailment": "paralysis", "ailment_chance": 20, "category_meta": "damage-ailment"},
     "ELECTRO-SHOT": {"stat_changes": [], "stat_chance": 0},   # (its Sp. Atk rise comes on the charge turn)
     "METEOR-BEAM": {"stat_changes": [], "stat_chance": 0},
-    "TERA-BLAST": {"stat_changes": [], "stat_chance": 0},     # (Stellar only: there's no Stellar type here)
+    "TERA-BLAST": {"stat_changes": [], "stat_chance": 0},     # (Stellar only: battle_moves.py)
     "TERA-STARSTORM": {"stat_changes": [], "stat_chance": 0},
     # Effects the copy has wrong for singles play
     "BURNING-JEALOUSY": {"ailment": "none", "ailment_chance": 0},   # (only on a foe whose stats rose: battle_moves.py)

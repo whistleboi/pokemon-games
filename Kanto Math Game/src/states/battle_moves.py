@@ -320,6 +320,9 @@ class MoveMechanics:
             if self._bstat(attacker, "ATTACK") * self.stat_mult(attacker, "ATTACK") > \
                     self._bstat(attacker, "SPATK") * self.stat_mult(attacker, "SPATK"):
                 d["category"] = "PHYSICAL"
+            if t == STELLAR and name == "TERA-BLAST":   # (Stellar: 100 power, and the user's Attack and Sp. Atk fall; 12-15)
+                power = 100
+                d.update(category_meta="damage-raise", stat_chance=100, stat_changes=[["ATTACK", -1], ["SPATK", -1]])
         elif name == "SHELL-SIDE-ARM" and defender is not None:
             phys = self._bstat(attacker, "ATTACK") / max(1, self._bstat(defender, "DEFENSE"))
             spec = self._bstat(attacker, "SPATK") / max(1, self._bstat(defender, "SPDEF"))
