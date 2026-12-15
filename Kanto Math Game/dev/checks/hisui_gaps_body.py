@@ -1,7 +1,7 @@
 # Hisui canon gaps (12-14, kanto_handoff/ROADMAP_HISUI.md "Canon gaps: batch plan"): Tip A - G1 (lost satchels, Vessa's
 # prizes, Adaman's Sticky Glob materials), G3 (Grit: EVs, drops, Zisu's exchange and tutor) and the morning / late-night
 # field music. Tip B part 1 - G2 (mass outbreaks, timed distortions). Tip C - G4 (crafting: recipes, materials, drops,
-# benches, Anvin, Tuli) and G6 (Braviary's glide). Tip B part 2 - G7 (the Noble dodge and stun). Tip D - G5 (ancient balls, sneaking up). Tip E - G8 (battle styles, mastery). Tip F - G9 (Tenacity chained, Reverie wishes). Tip G - G10a (spawners). Tip H - G10b (temperaments, blacking out).
+# benches, Anvin, Tuli) and G6 (Braviary's glide). Tip B part 2 - G7 (the Noble dodge and stun). Tip D - G5 (ancient balls, sneaking up). Tip E - G8 (battle styles, mastery). Tip F - G9 (Tenacity chained, Reverie wishes). Tip G - G10a (spawners). Tip H - G10b (temperaments, blacking out). Tip I - G11 (research tasks). Tip J - G11b (field actions).
 # Glue after harness_head.py:  bash dev/checks/run.sh hisui_gaps
 import json
 import os
@@ -708,6 +708,9 @@ HTM.tick(ds, now=201.5)
 for _k in range(8):
     HTM.tick(ds, now=201.5 + HTM.REST_S + _k)
 check(HTM.hp(ds) == HTM.MAX_HP, "rest a while: your HP back")
+for _k in HTM._droppable(story):   # (only these three: the satchel takes up to five stacks, picked at random)
+    story.inventory.pop(_k, None)
+story.balls_left = 0
 for _k, _n in (("APRICORN", 6), ("TUMBLESTONE", 3), ("IRON_CHUNK", 1)):
     story.inventory[_k] = _n
 story.story_flags.pop(HTM.DROPPED, None)
@@ -737,4 +740,206 @@ ds._pick_up(HTM.ICON)
 HTM.tick(ds, now=401.0)
 check(story.inventory.get("APRICORN") == 6 and story.inventory.get("IRON_CHUNK") == 1 and not story.story_flags.get(HTM.DROPPED)
       and not story.inventory.get(HTM.ICON), "walk over it: everything back")
+print("17) Research tasks: the game's own tasks counted, Laventon's reports, ranks past the sixth star (G11)")
+from src.world import hisui_research as HR, game_clock as _GC
+from src.states.battle import WildBattleState as _WBS
+_d = HR.data()
+check(len(_d["tasks"]) == 242 and _d["ranks"] == [0, 500, 1800, 3500, 6000, 8500, 11000, 15000, 20000, 30000, 60000],
+      "the game's own task table (242 species) and its star thresholds")
+_z = HR.tasks(41)
+check(["catch_at_time", "daylight", [1, 2, 5, 10, 20], 20] in _z and HR.label(_z[1], g, 41) == "Number caught during daylight hours"
+      and HR.label(_z[-1], g, 41) == "Investigated Zubat's knack for navigating in the dark",
+      "Zubat: caught in daylight (a double-arrow task) and its request - in the game's own words")
+story.current_area_key = "HORSESHOE_PLAINS"
+flags.pop(HR.KEY, None)
+ds = walked("HORSESHOE_PLAINS", (51, 67))
+px, py = ds.run.player
+_pi = _HO.make_mon(g, 25, 10, random.Random(4), 0)
+_mv = _Mv("wild", px + 1, py, _pi)
+_pt = _GC.part
+_GC.part = lambda t=None: "night"
+ds.encounter, ds.mode = _mv, "CHOICE"
+HR.tick(ds)
+_GC.part = _pt
+_pi.caught_ball, _pi.size = "POKE_BALL", 20
+ds.encounter, ds.mode = None, "MAP"
+HR.tick(ds)
+_c = {HR.tasks(25)[i][0]: HR.count(story, 25, i) for i in range(len(HR.tasks(25)))}
+check(_c.get("catch") == 1 and _c.get("catch_unseen") == 1 and _c.get("forms") == 1,
+      f"a Pikachu caught before it saw you: caught, caught unseen, a form ({_c})")
+HR.tick(ds)
+check(HR.count(story, 25, 0) == 1, "counted once")
+_z0 = HR.count(story, 41, 1)
+_zb = _HO.make_mon(g, 41, 10, random.Random(4), 0)
+_GC.part = lambda t=None: "day"
+ds.encounter, ds.mode = _Mv("wild", px + 1, py, _zb), "CHOICE"
+HR.tick(ds)
+_GC.part = _pt
+_zb.caught_ball = "POKE_BALL"
+ds.encounter, ds.mode = None, "MAP"
+HR.tick(ds)
+check(HR.count(story, 41, 1) == _z0 + 1, "a Zubat caught at midday: its daylight task")
+_foe = _HO.make_mon(g, 399, 5, random.Random(8), 0)
+_wb = _WBS(g, _foe, ds.area_key)
+HR.attach(_wb)
+_me = story.player_team[0]
+_d_i = [i for i, t in enumerate(HR.tasks(399)) if t[0] == "defeat"][0]
+_d0 = HR.count(story, 399, _d_i)
+try:
+    _foe.current_hp = _wb.opponent_hp = 1
+    _dm = _wb._use_move(_me, _foe, "TACKLE", "Yours", "Foe", _foe.get_max_hp(), _foe.current_hp)[0]
+    _wb.opponent_hp = _foe.current_hp = 0
+    _wb._foe_on_faint([])   # (the battle's own knock-out step)
+    _ok = True
+except Exception as _e:
+    _ok = repr(_e)
+check(_ok is True and HR.count(story, 399, _d_i) == _d0 + 1, f"a Bidoof knocked out in a Hisui battle: defeated ({_ok})")
+_um = [i for i, t in enumerate(HR.tasks(399)) if t[0] == "use_move"]
+_bf = _HO.make_mon(g, 399, 30, random.Random(8), 0)
+_wb2 = _WBS(g, _bf, ds.area_key)
+HR.attach(_wb2)
+_mvn = HR.tasks(399)[_um[0]][1] if _um else "tackle"
+_u0 = HR.count(story, 399, _um[0]) if _um else 0
+for _k in range(4):
+    try:
+        _wb2._use_move(_bf, _me, _mvn.upper(), "Foe", "Yours", _me.get_max_hp(), _me.current_hp)
+    except Exception:
+        pass
+check(not _um or HR.count(story, 399, _um[0]) > _u0, f"its moves seen: Bidoof's {_mvn} counts")
+_was_area = story.current_area_key
+story.current_area_key = "PALLET_TOWN"
+check(HR.note(story, 399, "catch") == 0, "outside Hisui: nothing counts")
+story.current_area_key = _was_area
+# evolution: the region's "evolved" Feat rises and a party slot changes species
+HR._PARTY.pop(id(story), None)
+_pk0 = story.player_team[0]
+_sh = _HO.make_mon(g, 403, 15, random.Random(2), 0)
+story.player_team[0] = _sh
+HR._evolutions(story)
+_lx = _HO.make_mon(g, 404, 15, random.Random(2), 0)
+story.player_team[0] = _lx
+story.__dict__.setdefault("feat_counts", {}).setdefault("HISUI", {})["evolved"] = \
+    story.feat_counts.get("HISUI", {}).get("evolved", 0) + 1
+HR._evolutions(story)
+_ev_i = [i for i, t in enumerate(HR.tasks(403)) if t[0] == "evolve"]
+_ev_j = [i for i, t in enumerate(HR.tasks(404)) if t[0] == "evolve"]
+check(_ev_i and HR.count(story, 403, _ev_i[0]) == 1 and (not _ev_j or HR.count(story, 404, _ev_j[0]) == 1),
+      "Shinx evolves into Luxio: both species' evolve tasks")
+story.player_team[0] = _pk0
+# Laventon's report: only caught species, points once
+_dex = g.data.data.setdefault("pokedex", {})
+_dex["hr_25"] = {"id": 25, "caught": True}
+_p0 = HR.points(story)
+_rows, _tot = HR.report(story)
+check(_tot > 0 and any(r[0] == 25 for r in _rows) and not any(r[0] == 399 for r in _rows) and HR.points(story) == _p0 + _tot,
+      f"a report: the caught Pikachu's goals credited (+{_tot}); Bidoof, never caught, not yet")
+check(HR.report(story)[1] == 0, "a second report: nothing new, nothing more")
+check(HR.level_of(story, 25, paid=True) >= 1, f"Pikachu's research level rises ({HR.level_of(story, 25, paid=True)})")
+_dex["hr_399"] = {"id": 399, "caught": True}
+flags["hi_rq8_done"] = True
+for _i, _t in enumerate(HR.tasks(399)):
+    HR._store(story)["n"].setdefault("399", {})[str(_i)] = max(_t[2])
+_rows, _tot = HR.report(story)
+check(HR.complete(story, 399) and HR.perfect(story, 399) and any(r[0] == 399 and r[2] == 10 for r in _rows),
+      "every Bidoof goal met (its request too): Complete and Perfect, with the bonus")
+check(HR.mark(story, 399) == "perfect" and HR.mark(story, 41) is None, "the Pokedex marks: Bidoof Perfect, Zubat not yet")
+# the ranks: the story's to six; then Cyllene, on points
+story.badges["HISUI"] = ["STAR_%d" % i for i in range(1, 6)]
+HR._store(story)["points"] = 16000
+check(not HR.can_promote(story), "five stars: the sixth is the story's, not points'")
+story.badges["HISUI"].append("STAR_6")
+check(HR.can_promote(story), "six stars and 16,000 points: Cyllene can promote you")
+said.clear()
+HR.event(ds, {"world": "hisui_research", "promote": True}, [], lambda ls: said.extend(ls))
+check("STAR_7" in story.badges["HISUI"] and not HR.can_promote(story), "the seventh star, on points alone")
+HR._store(story)["points"] = 30000
+story.inventory.pop("RARE_CANDY", None)
+HR.event(ds, {"world": "hisui_research", "promote": True}, [], lambda ls: said.extend(ls))
+HR.event(ds, {"world": "hisui_research", "promote": True}, [], lambda ls: said.extend(ls))
+check("STAR_9" in story.badges["HISUI"] and story.inventory.get("RARE_CANDY") == 10 and story.inventory.get("GRIT_PEBBLE", 0) >= 20,
+      "the ninth star: the game's 10 Rare Candies and 20 Grit Pebbles")
+_rep = every(lambda e: e.get("world") == "hisui_research" and e.get("report"))
+_pro = every(lambda e: e.get("world") == "hisui_research" and e.get("promote"))
+check(len(_rep) == 1 and len(_pro) == 1, f"Galaxy Hall: Laventon takes reports, Cyllene promotes ({len(_rep)}, {len(_pro)})")
+# the Pokedex: Hisui's view - the TASKS page, the marks
+from src.states.systems.pokedex import PokedexState as _PS, DexEntryState as _DES
+from src.states.systems.hisui_research_screen import HisuiResearchState as _HRS
+_px = _PS(g, ds)
+_px.set_dex_view("HISUI")
+_ix = next((i for i, e in enumerate(_px.full_dex) if e.get("id") == 399), None)
+_en = _DES(g, _px, _ix) if _ix is not None else None
+check(_en is not None and _en.btn_tasks is not None and _en.btn_tasks.text == "TASKS", "a Hisui entry: its TASKS button")
+try:
+    _px.draw(); _en.draw()
+    _rs = _HRS(g, _en, 399, "Bidoof"); _rs.draw()
+    _ok = len(_rs.rows()) == len(HR.tasks(399))
+except Exception as _e:
+    _ok = repr(_e)
+check(_ok is True, f"the list, the entry and the task page draw ({_ok})")
+print("18) Field actions: throwing food, stun items, Scatter Bangs; sleeping ones; leaping out; research shiny odds (G11b)")
+from src.world import hisui_field_acts as FA
+story.current_area_key = "HORSESHOE_PLAINS"
+ds = walked("HORSESHOE_PLAINS", (51, 67))
+f = ds.run.floor
+px, py = ds.run.player
+f.movers[:] = [m for m in f.movers if m.kind != "wild"]
+def _wild(sid, at):
+    m = _Mv("wild", at[0], at[1], _HO.make_mon(g, sid, 10, random.Random(5), 0))
+    f.movers.append(m)
+    return m
+def _cnt(sid, kind):
+    return sum(HR.count(story, sid, i) for i, t in enumerate(HR.tasks(sid)) if t[0] == kind)
+for _k in ("ORAN_BERRY", "BALL_OF_MUD", "SCATTER_BANG"):
+    story.inventory[_k] = 2
+_cl = _wild(35, (px + 2, py))
+ds.mode, ds.encounter = "MAP", None
+_a = ds._act_here()
+check(_a is not None and _a[0] == "THROW", f"a wild Clefairy close by, a Berry in the bag: the THROW button ({_a and _a[0]})")
+_f0 = _cnt(35, "give_food")
+FA.throw(ds, _cl, "ORAN_BERRY", "food", now=1000.0)
+_cl.x += 1
+FA.tick(ds, now=1001.0)
+check(_cnt(35, "give_food") == _f0 + 1 and story.inventory.get("ORAN_BERRY") == 1 and (_cl.x, _cl.y) == (px + 2, py)
+      and not _cl.alert, "food thrown: it stays put eating, unaware - given food counts, one Berry used")
+FA.tick(ds, now=1000.0 + FA.FOOD_S + 1)
+check(not getattr(_cl, "_hi_pin", None), "its meal over: it moves again")
+_ma = _wild(66, (px + 1, py + 1))
+HTM.dress(_ma)
+_s0 = _cnt(66, "stun_with_items")
+FA.throw(ds, _ma, "BALL_OF_MUD", "stun")
+check(_cnt(66, "stun_with_items") == _s0 + 1 and FA.pinned(_ma) and not _ma.alert, "a Ball of Mud: Machop stunned (counted)")
+_ab = _wild(63, (px - 2, py))
+_c0 = _cnt(63, "scare_with_scatter_bang")
+FA.throw(ds, _ab, "SCATTER_BANG", "scare")
+check(_ab not in f.movers and _cnt(63, "scare_with_scatter_bang") == _c0 + 1, "a Scatter Bang: Abra runs off (counted)")
+_pt = _GC.part
+_GC.part = lambda t=None: "night"
+_vx = _wild(37, (px + 3, py))
+HTM.dress(_vx)
+_vx._hi_temper = "skittish"
+class _R0(random.Random):
+    def random(self): return 0.0
+check(FA.maybe_sleep(_vx, _R0()) and FA.asleep(_vx), "night: a Vulpix asleep where it spawned")
+_al = _wild(37, (px + 4, py)); _al.payload.make_alpha()
+check(not FA.maybe_sleep(_al, _R0()), "an alpha never sleeps")
+f.movers.remove(_al)
+HTM.tick(ds, now=500.0); HTM.tick(ds, now=500.0 + HTM.FLEE_S * 3)
+check(_vx in f.movers, "asleep, a skittish one doesn't run")
+_GC.part = _pt
+_z0 = _cnt(37, "catch_sleeping")
+ds.encounter, ds.mode = _vx, "CHOICE"
+HR.tick(ds)
+_vx.payload.caught_ball = "POKE_BALL"
+ds.encounter, ds.mode = None, "MAP"
+HR.tick(ds)
+check(_cnt(37, "catch_sleeping") == _z0 + 1, "caught while it slept: counted")
+_n0 = len(f.movers)
+_lp = FA.picked(ds, (px, py), "WOOD", _R0())
+check(_lp is not None and _lp in f.movers and HR.species(_lp.payload) in FA._pool("tree") and _lp.alert,
+      f"Wood picked from a tree: a {getattr(_lp and _lp.payload, 'display_name', None)} leaps out, having seen you")
+_lo = FA.picked(ds, (px, py), "IRON_CHUNK", _R0())
+check(_lo is not None and HR.species(_lo.payload) in FA._pool("ore") and _cnt(HR.species(_lo.payload), "leap_from_ore") >= 1,
+      "an ore deposit's Iron Chunk: one leaps out of the ore (counted)")
+check(FA.picked(ds, (px, py), "MEDICINAL_LEEK", _R0()) is None, "a plant: nothing leaps out")
+check(FA.shiny_rolls(g, 399) == 3 and FA.shiny_rolls(g, 41) in (1, 2), "shiny odds: Bidoof's research Perfect - three rolls")
 print(f"##### {len(fails)} failures")

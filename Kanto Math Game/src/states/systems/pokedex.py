@@ -636,6 +636,7 @@ class PokedexState(GameState):
         # the list
         own, seen = fr.part("icon_own"), fr.part("icon_seen")
         f = self.game.assets.fonts["button"]
+        from src.world import hisui_research   # (Hisui's view: Legends: Arceus's Complete / Perfect marks - G11)
         for i in range(self.top, min(len(self.full_dex), self.top + ROWS_SHOWN)):
             e = self.full_dex[i]
             r = self._row_rect(i)
@@ -650,6 +651,7 @@ class PokedexState(GameState):
                 if mark:
                     screen.blit(mark, fr.p(232, y + 8 - 6))
                 fr.text(screen, f"{num}  {name}", 268, y, font=f)
+                hisui_research.list_mark(self, screen, fr, e, y)
                 if e.get("shiny"):
                     Utils.draw_star(screen, GOLD, fr.p(452, y + 16), int(5 * fr.k))
             else:
@@ -723,11 +725,13 @@ class DexEntryState(GameState):
                                       bg_color=(48, 160, 200), autosize=False)
         self.area_region = None
         self._load()
+        from src.world import hisui_research   # (Hisui's view: the research tasks' page - G11)
+        self.btn_tasks = hisui_research.tasks_button(self)
         play_cry(game, self.pid)
 
     def start(self):
-        for b in (self.btn_back, self.btn_prev, self.btn_next):
-            if b not in self.game.ui_manager.elements:
+        for b in (self.btn_back, self.btn_prev, self.btn_next, getattr(self, "btn_tasks", None)):
+            if b is not None and b not in self.game.ui_manager.elements:
                 self.game.ui_manager.add_element(b)
 
     def turn_page(self, d):
@@ -878,6 +882,7 @@ class DexEntryState(GameState):
     def draw(self):
         screen = self.game.screen
         {1: self._draw_info, 2: self._draw_area, 3: self._draw_forms}[self.page](screen)
+        __import__("src.world.hisui_research", fromlist=["entry_mark"]).entry_mark(self, screen)   # (Hisui: its level, G11)
         self.game.ui_manager.draw(screen)
 
     def _draw_info(self, screen):

@@ -307,8 +307,8 @@ _add(_r["hall_1f"], "GALAXY_HALL_1F", 31, 21, [
     _ev("Professor Laventon", LAVENTON, {"flag": "hi_buizel_shown", "lines": [
         "Laventon: A Buizel! Look at that tail - two tails! Wonderful research. Go and tell Cyllene, she keeps the"
         " records."]}, ["received_pokedex_hisui", W + "caught:418", "not:hi_buizel_shown"]),
-    _say("Professor Laventon", "Laventon: Every Pokemon you catch tells us more about Hisui. Keep it up!", _look=LAVENTON,
-         condition=["hi_buizel_shown"]),
+    # (G11, 12-15: Legends: Arceus's research report - every task done since the last, credited as research points)
+    _ev("Professor Laventon", LAVENTON, {"world": "hisui_research", "report": True, "lines": []}, ["hi_buizel_shown"]),
 ])
 _add(_r["hall_1f"], "GALAXY_HALL_1F", 33, 8, [
     _say("Cyllene", "Cyllene: I'm Cyllene, captain of the Survey Corps. Members only beyond this desk.", _look=CYLLENE,
@@ -1981,6 +1981,13 @@ _more(_r["hall_1f"], "Cyllene", [
         "Cyllene: And balms for the fight, from Calaba's recipes. Go.",
         "{player_name} received the Origin Ball, 10 Time Balms and 10 Space Balms!"]}, ["hi_origin_ore", "not:hi_origin_ball"]),
 ], "hi_origin_ore")   # ("The summit..." stays till the ore is found)
+# (G11, 12-15: past the sixth star - the story's last - Cyllene promotes on research points alone, at the game's own
+#  thresholds; every entry Complete and Arceus's too: her Shiny Charm. src/world/hisui_research.py)
+_more(_r["hall_1f"], "Cyllene", [
+    _ev("Cyllene", CYLLENE, {"world": "hisui_research", "promote": True, "lines": []}, ["world:hisui_research:promote"]),
+    _ev("Cyllene", CYLLENE, {"world": "hisui_research", "shiny_charm": True, "lines": []},
+        ["world:hisui_research:shiny_charm"]),
+], "world:hisui_research:promote")
 _add6(JUB, "JUBILIFE_VILLAGE", 74, 30, _say(
     "Cogita", "Cogita: Take the legend you caught with you. Time and space must stand together against it.", _look=COGITA,
     condition=["hi_origin_ball", "not:hi_credits"]))
@@ -3148,12 +3155,12 @@ _add6(SKY, "TEMPLE_OF_SINNOH_SKY", SKY_LAND[0] + 2, SKY_LAND[1], _go("Way down",
 
 # ============================================================================== Ursaluna's dig spots (every walked area, 12-02)
 # The game's own buried things: each area's "search_items" (kanto_handoff/hisui_rom_tools/content/areas/<area>.json) -
-# a spot and up to five around it, where Ursaluna's nose finds something (loot table "common_01", not in our dumps: our
-# own pick below, the kinds PLA's Ursaluna turns up). They go in each map's "hidden" {"x,y": item}: only dug up while you
+# a spot and up to five around it, where Ursaluna's nose finds something: each spot names its area's loot set (Field_03:
+# common_01-04, common_01_snow), stored "DIG:<set>" and rolled at dig time from the game's own table (G1b, 12-15:
+# dev/builders/hisui_dig.py -> assets/data/hisui_dig.json; src/world/hisui_rides.dig_roll). They go in each map's
+# "hidden" {"x,y": "DIG:<set>"}: only dug up while you
 # ride Ursaluna (src/world/hisui_rides.py; dungeon._hidden_item), its panel pointing the way. The Old Verse spots
 # (search_item_poem*) wait for the Old Verses (request 16, batch 9).
-_DIG_LOOT = ("STARDUST", "STARDUST", "TINY_MUSHROOM", "TINY_MUSHROOM", "BIG_MUSHROOM", "REVIVE", "STAR_PIECE",
-             "BALM_MUSHROOM", "RARE_BONE", "NUGGET", "COMET_SHARD")
 
 
 def _content_dir():
@@ -3200,7 +3207,7 @@ def _dig_spots():
                     spot = "%d,%d" % (best[1], best[2])
                     hidden = m.setdefault("hidden", {})
                     if spot not in hidden:
-                        hidden[spot] = _DIG_LOOT[sum(map(ord, ident + spot)) % len(_DIG_LOOT)]
+                        hidden[spot] = "DIG:" + (str(t.get("Field_03") or "") or "common_01")
                         n += 1
     return n
 

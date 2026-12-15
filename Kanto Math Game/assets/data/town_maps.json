@@ -2616473,7 +2616473,34 @@
        },
        "condition": [
         "hi_origin_ore",
-        "not:hi_origin_ball"
+        "not:hi_origin_ball",
+        "not:world:hisui_research:promote"
+       ]
+      },
+      {
+       "text": "Cyllene",
+       "action": "EVENT",
+       "_look": "sheet:hi_cyllene.png",
+       "event": {
+        "world": "hisui_research",
+        "promote": true,
+        "lines": []
+       },
+       "condition": [
+        "world:hisui_research:promote"
+       ]
+      },
+      {
+       "text": "Cyllene",
+       "action": "EVENT",
+       "_look": "sheet:hi_cyllene.png",
+       "event": {
+        "world": "hisui_research",
+        "shiny_charm": true,
+        "lines": []
+       },
+       "condition": [
+        "world:hisui_research:shiny_charm"
        ]
       }
      ],
@@ -2616561,12 +2616588,12 @@
       {
        "text": "Professor Laventon",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "Laventon: Every Pokemon you catch tells us more about Hisui. Keep it up!"
-        ]
-       },
        "_look": "sheet:hi_laventon.png",
+       "event": {
+        "world": "hisui_research",
+        "report": true,
+        "lines": []
+       },
        "condition": [
         "hi_buizel_shown"
        ]
@@ -2618870,17 +2618897,17 @@
    }
   ],
   "hidden": {
-   "34,112": "COMET_SHARD",
-   "27,122": "TINY_MUSHROOM",
-   "23,120": "BALM_MUSHROOM",
-   "27,126": "STAR_PIECE",
-   "39,125": "RARE_BONE",
-   "115,55": "TINY_MUSHROOM",
-   "120,54": "RARE_BONE",
-   "113,52": "RARE_BONE",
-   "110,57": "COMET_SHARD",
-   "112,61": "BALM_MUSHROOM",
-   "119,60": "TINY_MUSHROOM"
+   "34,112": "DIG:common_01",
+   "27,122": "DIG:common_01",
+   "23,120": "DIG:common_01",
+   "27,126": "DIG:common_01",
+   "39,125": "DIG:common_01",
+   "115,55": "DIG:common_01",
+   "120,54": "DIG:common_01",
+   "113,52": "DIG:common_01",
+   "110,57": "DIG:common_01",
+   "112,61": "DIG:common_01",
+   "119,60": "DIG:common_01"
   }
  },
  "HORSESHOE_PLAINS": {
@@ -2619845,12 +2619872,12 @@
   },
   "split": true,
   "hidden": {
-   "88,65": "COMET_SHARD",
-   "83,70": "STARDUST",
-   "91,64": "TINY_MUSHROOM",
-   "80,63": "STARDUST",
-   "85,67": "NUGGET",
-   "90,71": "STARDUST"
+   "88,65": "DIG:common_01",
+   "83,70": "DIG:common_01",
+   "91,64": "DIG:common_01",
+   "80,63": "DIG:common_01",
+   "85,67": "DIG:common_01",
+   "90,71": "DIG:common_01"
   }
  },
  "FLOARO_GARDENS": {
@@ -2621010,12 +2621037,12 @@
    40
   ],
   "hidden": {
-   "70,63": "STARDUST",
-   "68,67": "STARDUST",
-   "68,56": "NUGGET",
-   "75,61": "TINY_MUSHROOM",
-   "70,64": "STARDUST",
-   "71,58": "REVIVE"
+   "70,63": "DIG:common_01",
+   "68,67": "DIG:common_01",
+   "68,56": "DIG:common_01",
+   "75,61": "DIG:common_01",
+   "70,64": "DIG:common_01",
+   "71,58": "DIG:common_01"
   }
  },
  "HISUI_LAKE_VERITY": {
@@ -2622675,10 +2622702,10 @@
   },
   "split": true,
   "hidden": {
-   "146,3": "BALM_MUSHROOM",
-   "137,6": "COMET_SHARD",
-   "155,5": "NUGGET",
-   "143,7": "RARE_BONE"
+   "146,3": "DIG:common_01",
+   "137,6": "DIG:common_01",
+   "155,5": "DIG:common_01",
+   "143,7": "DIG:common_01"
   }
  },
  "DEERTRACK_HEIGHTS": {
@@ -2623707,12 +2623734,12 @@
   },
   "split": true,
   "hidden": {
-   "40,79": "STAR_PIECE",
-   "37,75": "RARE_BONE",
-   "45,83": "STAR_PIECE",
-   "31,77": "BIG_MUSHROOM",
-   "44,79": "COMET_SHARD",
-   "42,77": "STAR_PIECE"
+   "40,79": "DIG:common_01",
+   "37,75": "DIG:common_01",
+   "45,83": "DIG:common_01",
+   "31,77": "DIG:common_01",
+   "44,79": "DIG:common_01",
+   "42,77": "DIG:common_01"
   }
  },
  "OBSIDIAN_FALLS": {
@@ -2624306,12 +2624333,12 @@
   },
   "split": true,
   "hidden": {
-   "12,26": "BALM_MUSHROOM",
-   "10,23": "TINY_MUSHROOM",
-   "21,17": "BALM_MUSHROOM",
-   "14,30": "BIG_MUSHROOM",
-   "11,32": "TINY_MUSHROOM",
-   "17,21": "BALM_MUSHROOM"
+   "12,26": "DIG:common_01",
+   "10,23": "DIG:common_01",
+   "21,17": "DIG:common_01",
+   "14,30": "DIG:common_01",
+   "11,32": "DIG:common_01",
+   "17,21": "DIG:common_01"
   }
  },
  "SANDGEM_FLATS": {
@@ -2625054,14 +2625081,14 @@
   },
   "split": true,
   "hidden": {
-   "66,31": "TINY_MUSHROOM",
-   "64,30": "STARDUST",
-   "67,32": "REVIVE",
-   "66,37": "NUGGET",
-   "68,25": "RARE_BONE",
-   "64,34": "BIG_MUSHROOM",
-   "146,74": "BIG_MUSHROOM",
-   "144,66": "TINY_MUSHROOM"
+   "66,31": "DIG:common_01",
+   "64,30": "DIG:common_01",
+   "67,32": "DIG:common_01",
+   "66,37": "DIG:common_01",
+   "68,25": "DIG:common_01",
+   "64,34": "DIG:common_01",
+   "146,74": "DIG:common_01",
+   "144,66": "DIG:common_01"
   }
  },
  "WINDSWEPT_RUN": {
@@ -2626005,16 +2626032,16 @@
   },
   "split": true,
   "hidden": {
-   "4,67": "TINY_MUSHROOM",
-   "5,71": "NUGGET",
-   "1,61": "BIG_MUSHROOM",
-   "3,65": "COMET_SHARD",
-   "106,28": "STAR_PIECE",
-   "107,29": "RARE_BONE",
-   "110,26": "COMET_SHARD",
-   "102,38": "TINY_MUSHROOM",
-   "104,33": "STARDUST",
-   "112,29": "BIG_MUSHROOM"
+   "4,67": "DIG:common_01",
+   "5,71": "DIG:common_01",
+   "1,61": "DIG:common_01",
+   "3,65": "DIG:common_01",
+   "106,28": "DIG:common_01",
+   "107,29": "DIG:common_01",
+   "110,26": "DIG:common_01",
+   "102,38": "DIG:common_01",
+   "104,33": "DIG:common_01",
+   "112,29": "DIG:common_01"
   }
  },
  "NATURES_PANTRY": {
@@ -2626985,18 +2627012,18 @@
   },
   "split": true,
   "hidden": {
-   "119,18": "COMET_SHARD",
-   "112,26": "TINY_MUSHROOM",
-   "118,16": "BALM_MUSHROOM",
-   "125,25": "REVIVE",
-   "108,16": "STAR_PIECE",
-   "125,18": "BALM_MUSHROOM",
-   "37,97": "TINY_MUSHROOM",
-   "30,96": "REVIVE",
-   "44,97": "STARDUST",
-   "42,102": "STARDUST",
-   "23,96": "BALM_MUSHROOM",
-   "36,103": "BIG_MUSHROOM"
+   "119,18": "DIG:common_01",
+   "112,26": "DIG:common_01",
+   "118,16": "DIG:common_01",
+   "125,25": "DIG:common_01",
+   "108,16": "DIG:common_01",
+   "125,18": "DIG:common_01",
+   "37,97": "DIG:common_01",
+   "30,96": "DIG:common_01",
+   "44,97": "DIG:common_01",
+   "42,102": "DIG:common_01",
+   "23,96": "DIG:common_01",
+   "36,103": "DIG:common_01"
   }
  },
  "THE_HEARTWOOD_NORTH": {
@@ -2627517,12 +2627544,12 @@
   },
   "split": true,
   "hidden": {
-   "67,68": "STAR_PIECE",
-   "69,69": "NUGGET",
-   "71,73": "RARE_BONE",
-   "64,79": "REVIVE",
-   "69,64": "BIG_MUSHROOM",
-   "67,60": "NUGGET"
+   "67,68": "DIG:common_01",
+   "69,69": "DIG:common_01",
+   "71,73": "DIG:common_01",
+   "64,79": "DIG:common_01",
+   "69,64": "DIG:common_01",
+   "67,60": "DIG:common_01"
   }
  },
  "SANDGEM_FLATS_SOUTH": {
@@ -2628257,12 +2628284,12 @@
   },
   "split": true,
   "hidden": {
-   "73,17": "STAR_PIECE",
-   "68,13": "STAR_PIECE",
-   "64,16": "REVIVE",
-   "83,12": "TINY_MUSHROOM",
-   "76,19": "STARDUST",
-   "75,10": "STARDUST"
+   "73,17": "DIG:common_01",
+   "68,13": "DIG:common_01",
+   "64,16": "DIG:common_01",
+   "83,12": "DIG:common_01",
+   "76,19": "DIG:common_01",
+   "75,10": "DIG:common_01"
   }
  },
  "RAMANAS_ISLAND": {
@@ -2629126,11 +2629153,11 @@
    43
   ],
   "hidden": {
-   "131,80": "REVIVE",
-   "130,75": "RARE_BONE",
-   "123,79": "TINY_MUSHROOM",
-   "127,84": "TINY_MUSHROOM",
-   "127,69": "STAR_PIECE"
+   "131,80": "DIG:common_01",
+   "130,75": "DIG:common_01",
+   "123,79": "DIG:common_01",
+   "127,84": "DIG:common_01",
+   "127,69": "DIG:common_01"
   }
  },
  "THE_HEARTWOOD": {
@@ -2629827,14 +2629854,14 @@
   },
   "split": true,
   "hidden": {
-   "1,78": "STARDUST",
-   "7,71": "COMET_SHARD",
-   "118,39": "BIG_MUSHROOM",
-   "119,33": "COMET_SHARD",
-   "127,43": "COMET_SHARD",
-   "120,40": "STARDUST",
-   "113,40": "TINY_MUSHROOM",
-   "127,37": "TINY_MUSHROOM"
+   "1,78": "DIG:common_01",
+   "7,71": "DIG:common_01",
+   "118,39": "DIG:common_01",
+   "119,33": "DIG:common_01",
+   "127,43": "DIG:common_01",
+   "120,40": "DIG:common_01",
+   "113,40": "DIG:common_01",
+   "127,37": "DIG:common_01"
   }
  },
  "GRANDTREE_ARENA": {
@@ -2631290,17 +2631317,17 @@
   },
   "split": true,
   "hidden": {
-   "101,41": "STAR_PIECE",
-   "106,40": "COMET_SHARD",
-   "97,44": "RARE_BONE",
-   "105,33": "STARDUST",
-   "97,35": "RARE_BONE",
-   "102,32": "BALM_MUSHROOM",
-   "55,150": "STARDUST",
-   "55,152": "TINY_MUSHROOM",
-   "56,146": "BALM_MUSHROOM",
-   "63,150": "STARDUST",
-   "58,146": "NUGGET"
+   "101,41": "DIG:common_02",
+   "106,40": "DIG:common_02",
+   "97,44": "DIG:common_02",
+   "105,33": "DIG:common_02",
+   "97,35": "DIG:common_02",
+   "102,32": "DIG:common_02",
+   "55,150": "DIG:common_02",
+   "55,152": "DIG:common_02",
+   "56,146": "DIG:common_02",
+   "63,150": "DIG:common_02",
+   "58,146": "DIG:common_02"
   }
  },
  "DIAMOND_SETTLEMENT": {
@@ -2632684,17 +2632711,17 @@
   ],
   "split": true,
   "hidden": {
-   "10,129": "COMET_SHARD",
-   "8,126": "COMET_SHARD",
-   "14,125": "COMET_SHARD",
-   "10,134": "STAR_PIECE",
-   "14,131": "BALM_MUSHROOM",
-   "133,118": "COMET_SHARD",
-   "125,126": "COMET_SHARD",
-   "133,116": "RARE_BONE",
-   "135,120": "REVIVE",
-   "138,115": "STARDUST",
-   "128,117": "TINY_MUSHROOM"
+   "10,129": "DIG:common_02",
+   "8,126": "DIG:common_02",
+   "14,125": "DIG:common_02",
+   "10,134": "DIG:common_02",
+   "14,131": "DIG:common_02",
+   "133,118": "DIG:common_02",
+   "125,126": "DIG:common_02",
+   "133,116": "DIG:common_02",
+   "135,120": "DIG:common_02",
+   "138,115": "DIG:common_02",
+   "128,117": "DIG:common_02"
   }
  },
  "HISUI_LAKE_VALOR": {
@@ -2632987,9 +2633014,9 @@
   },
   "split": true,
   "hidden": {
-   "79,84": "STARDUST",
-   "80,87": "STAR_PIECE",
-   "84,89": "STARDUST"
+   "79,84": "DIG:common_02",
+   "80,87": "DIG:common_02",
+   "84,89": "DIG:common_02"
   }
  },
  "GOLDEN_LOWLANDS": {
@@ -2633823,11 +2633850,11 @@
   },
   "split": true,
   "hidden": {
-   "68,83": "STARDUST",
-   "69,87": "STAR_PIECE",
-   "64,82": "BALM_MUSHROOM",
-   "75,87": "TINY_MUSHROOM",
-   "66,78": "TINY_MUSHROOM"
+   "68,83": "DIG:common_02",
+   "69,87": "DIG:common_02",
+   "64,82": "DIG:common_02",
+   "75,87": "DIG:common_02",
+   "66,78": "DIG:common_02"
   }
  },
  "HISUI_SOLACEON_RUINS": {
@@ -2634836,14 +2634863,14 @@
   },
   "split": true,
   "hidden": {
-   "81,34": "STARDUST",
-   "76,36": "STAR_PIECE",
-   "90,31": "RARE_BONE",
-   "85,38": "RARE_BONE",
-   "88,37": "COMET_SHARD",
-   "74,27": "BIG_MUSHROOM",
-   "22,95": "STAR_PIECE",
-   "38,103": "BALM_MUSHROOM"
+   "81,34": "DIG:common_02",
+   "76,36": "DIG:common_02",
+   "90,31": "DIG:common_02",
+   "85,38": "DIG:common_02",
+   "88,37": "DIG:common_02",
+   "74,27": "DIG:common_02",
+   "22,95": "DIG:common_02",
+   "38,103": "DIG:common_02"
   }
  },
  "BOLDEROLL_SLOPE": {
@@ -2635236,11 +2635263,11 @@
   },
   "split": true,
   "hidden": {
-   "47,33": "TINY_MUSHROOM",
-   "47,31": "STARDUST",
-   "42,40": "BALM_MUSHROOM",
-   "50,40": "STAR_PIECE",
-   "60,35": "STARDUST"
+   "47,33": "DIG:common_02",
+   "47,31": "DIG:common_02",
+   "42,40": "DIG:common_02",
+   "50,40": "DIG:common_02",
+   "60,35": "DIG:common_02"
   }
  },
  "GAPEJAW_BOG": {
@@ -2637436,19 +2637463,19 @@
    20
   ],
   "hidden": {
-   "30,4": "TINY_MUSHROOM",
-   "15,2": "TINY_MUSHROOM",
-   "117,39": "TINY_MUSHROOM",
-   "117,42": "RARE_BONE",
-   "121,40": "STARDUST",
-   "121,46": "BALM_MUSHROOM",
-   "118,46": "TINY_MUSHROOM",
-   "24,94": "BIG_MUSHROOM",
-   "28,94": "RARE_BONE",
-   "23,97": "STAR_PIECE",
-   "23,92": "STARDUST",
-   "18,93": "STAR_PIECE",
-   "28,98": "STARDUST"
+   "30,4": "DIG:common_02",
+   "15,2": "DIG:common_02",
+   "117,39": "DIG:common_02",
+   "117,42": "DIG:common_02",
+   "121,40": "DIG:common_02",
+   "121,46": "DIG:common_02",
+   "118,46": "DIG:common_02",
+   "24,94": "DIG:common_02",
+   "28,94": "DIG:common_02",
+   "23,97": "DIG:common_02",
+   "23,92": "DIG:common_02",
+   "18,93": "DIG:common_02",
+   "28,98": "DIG:common_02"
   }
  },
  "DRONING_MEADOW": {
@@ -2639881,12 +2639908,12 @@
   },
   "split": true,
   "hidden": {
-   "31,78": "REVIVE",
-   "41,76": "BIG_MUSHROOM",
-   "34,78": "RARE_BONE",
-   "29,78": "STARDUST",
-   "24,78": "BALM_MUSHROOM",
-   "32,72": "STARDUST"
+   "31,78": "DIG:common_02",
+   "41,76": "DIG:common_02",
+   "34,78": "DIG:common_02",
+   "29,78": "DIG:common_02",
+   "24,78": "DIG:common_02",
+   "32,72": "DIG:common_02"
   }
  },
  "URSAS_RING": {
@@ -2640463,12 +2640490,12 @@
   ],
   "split": true,
   "hidden": {
-   "85,51": "STAR_PIECE",
-   "82,50": "TINY_MUSHROOM",
-   "88,49": "REVIVE",
-   "87,53": "COMET_SHARD",
-   "84,52": "STAR_PIECE",
-   "84,49": "STARDUST"
+   "85,51": "DIG:common_02",
+   "82,50": "DIG:common_02",
+   "88,49": "DIG:common_02",
+   "87,53": "DIG:common_02",
+   "84,52": "DIG:common_02",
+   "84,49": "DIG:common_02"
   }
  },
  "SOLACEON_RUINS_INSIDE": {
@@ -2643430,8 +2643457,8 @@
   ],
   "split": true,
   "hidden": {
-   "2,82": "TINY_MUSHROOM",
-   "7,80": "STAR_PIECE"
+   "2,82": "DIG:common_03",
+   "7,80": "DIG:common_03"
   }
  },
  "FIRESPIT_ISLAND": {
@@ -2645694,9 +2645721,9 @@
   },
   "split": true,
   "hidden": {
-   "133,93": "BIG_MUSHROOM",
-   "132,98": "RARE_BONE",
-   "127,102": "TINY_MUSHROOM"
+   "133,93": "DIG:common_03",
+   "132,98": "DIG:common_03",
+   "127,102": "DIG:common_03"
   }
  },
  "CASTAWAY_SHORE": {
@@ -2647403,13 +2647430,13 @@
   ],
   "split": true,
   "hidden": {
-   "1,95": "TINY_MUSHROOM",
-   "2,89": "BALM_MUSHROOM",
-   "83,43": "BIG_MUSHROOM",
-   "87,41": "STAR_PIECE",
-   "76,35": "BALM_MUSHROOM",
-   "84,39": "COMET_SHARD",
-   "74,39": "NUGGET"
+   "1,95": "DIG:common_03",
+   "2,89": "DIG:common_03",
+   "83,43": "DIG:common_03",
+   "87,41": "DIG:common_03",
+   "76,35": "DIG:common_03",
+   "84,39": "DIG:common_03",
+   "74,39": "DIG:common_03"
   }
  },
  "VEILSTONE_CAPE": {
@@ -2649338,8 +2649365,8 @@
   ],
   "split": true,
   "hidden": {
-   "71,27": "COMET_SHARD",
-   "78,26": "REVIVE"
+   "71,27": "DIG:common_03",
+   "78,26": "DIG:common_03"
   }
  },
  "LUNKERS_LAIR": {
@@ -2650630,7 +2650657,7 @@
   ],
   "split": true,
   "hidden": {
-   "50,9": "BIG_MUSHROOM"
+   "50,9": "DIG:common_03"
   }
  },
  "GINKGO_LANDING": {
@@ -2652654,14 +2652681,14 @@
   ],
   "split": true,
   "hidden": {
-   "44,11": "REVIVE",
-   "45,7": "BALM_MUSHROOM",
-   "41,16": "BALM_MUSHROOM",
-   "111,94": "REVIVE",
-   "104,100": "COMET_SHARD",
-   "112,97": "NUGGET",
-   "98,93": "TINY_MUSHROOM",
-   "105,96": "COMET_SHARD"
+   "44,11": "DIG:common_03",
+   "45,7": "DIG:common_03",
+   "41,16": "DIG:common_03",
+   "111,94": "DIG:common_03",
+   "104,100": "DIG:common_03",
+   "112,97": "DIG:common_03",
+   "98,93": "DIG:common_03",
+   "105,96": "DIG:common_03"
   }
  },
  "TRANQUILITY_COVE_WEST": {
@@ -2656647,8 +2656674,8 @@
   ],
   "split": true,
   "hidden": {
-   "83,30": "STARDUST",
-   "80,18": "BIG_MUSHROOM"
+   "83,30": "DIG:common_03",
+   "80,18": "DIG:common_03"
   }
  },
  "SANDS_REACH": {
@@ -2657970,11 +2657997,11 @@
    59
   ],
   "hidden": {
-   "52,71": "STARDUST",
-   "51,64": "STARDUST",
-   "48,74": "RARE_BONE",
-   "53,75": "REVIVE",
-   "56,66": "RARE_BONE"
+   "52,71": "DIG:common_03",
+   "51,64": "DIG:common_03",
+   "48,74": "DIG:common_03",
+   "53,75": "DIG:common_03",
+   "56,66": "DIG:common_03"
   }
  },
  "AIPOM_HILL": {
@@ -2660040,16 +2660067,16 @@
   ],
   "split": true,
   "hidden": {
-   "36,20": "RARE_BONE",
-   "41,15": "RARE_BONE",
-   "30,14": "REVIVE",
-   "41,24": "RARE_BONE",
-   "23,21": "REVIVE",
-   "108,86": "TINY_MUSHROOM",
-   "113,88": "STARDUST",
-   "110,81": "TINY_MUSHROOM",
-   "103,90": "BIG_MUSHROOM",
-   "101,85": "STAR_PIECE"
+   "36,20": "DIG:common_03",
+   "41,15": "DIG:common_03",
+   "30,14": "DIG:common_03",
+   "41,24": "DIG:common_03",
+   "23,21": "DIG:common_03",
+   "108,86": "DIG:common_03",
+   "113,88": "DIG:common_03",
+   "110,81": "DIG:common_03",
+   "103,90": "DIG:common_03",
+   "101,85": "DIG:common_03"
   }
  },
  "DEADWOOD_HAUNT": {
@@ -2661299,11 +2661326,11 @@
   ],
   "split": true,
   "hidden": {
-   "56,26": "BALM_MUSHROOM",
-   "54,34": "BIG_MUSHROOM",
-   "55,20": "STARDUST",
-   "58,30": "BIG_MUSHROOM",
-   "61,29": "STAR_PIECE"
+   "56,26": "DIG:common_03",
+   "54,34": "DIG:common_03",
+   "55,20": "DIG:common_03",
+   "58,30": "DIG:common_03",
+   "61,29": "DIG:common_03"
   }
  },
  "TOMBOLO_WALK": {
@@ -2662344,8 +2662371,8 @@
   ],
   "split": true,
   "hidden": {
-   "63,82": "RARE_BONE",
-   "68,79": "RARE_BONE"
+   "63,82": "DIG:common_03",
+   "68,79": "DIG:common_03"
   }
  },
  "SEASIDE_HOLLOW": {
@@ -2663415,11 +2663442,11 @@
   ],
   "split": true,
   "hidden": {
-   "85,120": "BIG_MUSHROOM",
-   "75,128": "STARDUST",
-   "77,122": "BALM_MUSHROOM",
-   "93,122": "REVIVE",
-   "72,128": "RARE_BONE"
+   "85,120": "DIG:common_04",
+   "75,128": "DIG:common_04",
+   "77,122": "DIG:common_04",
+   "93,122": "DIG:common_04",
+   "72,128": "DIG:common_04"
   }
  },
  "CELESTICA_RUINS": {
@@ -2664363,12 +2664390,12 @@
    }
   ],
   "hidden": {
-   "108,113": "NUGGET",
-   "115,112": "STAR_PIECE",
-   "113,110": "TINY_MUSHROOM",
-   "103,119": "COMET_SHARD",
-   "106,110": "BIG_MUSHROOM",
-   "100,112": "STARDUST"
+   "108,113": "DIG:common_04",
+   "115,112": "DIG:common_04",
+   "113,110": "DIG:common_04",
+   "103,119": "DIG:common_04",
+   "106,110": "DIG:common_04",
+   "100,112": "DIG:common_04"
   }
  },
  "CLAMBERCLAW_CLIFFS": {
@@ -2665025,11 +2665052,11 @@
    92
   ],
   "hidden": {
-   "60,95": "NUGGET",
-   "50,92": "REVIVE",
-   "65,87": "BIG_MUSHROOM",
-   "62,100": "TINY_MUSHROOM",
-   "59,85": "REVIVE"
+   "60,95": "DIG:common_04",
+   "50,92": "DIG:common_04",
+   "65,87": "DIG:common_04",
+   "62,100": "DIG:common_04",
+   "59,85": "DIG:common_04"
   }
  },
  "SACRED_PLAZA": {
@@ -2665642,14 +2665669,14 @@
   },
   "split": true,
   "hidden": {
-   "35,76": "TINY_MUSHROOM",
-   "32,80": "REVIVE",
-   "32,74": "RARE_BONE",
-   "38,71": "STARDUST",
-   "42,69": "TINY_MUSHROOM",
-   "133,77": "RARE_BONE",
-   "128,79": "TINY_MUSHROOM",
-   "138,75": "STARDUST"
+   "35,76": "DIG:common_04",
+   "32,80": "DIG:common_04",
+   "32,74": "DIG:common_04",
+   "38,71": "DIG:common_04",
+   "42,69": "DIG:common_04",
+   "133,77": "DIG:common_04",
+   "128,79": "DIG:common_04",
+   "138,75": "DIG:common_04"
   }
  },
  "CELESTICA_TRAIL": {
@@ -2666847,12 +2666874,12 @@
   },
   "split": true,
   "hidden": {
-   "87,81": "STARDUST",
-   "77,80": "COMET_SHARD",
-   "84,88": "REVIVE",
-   "91,72": "BALM_MUSHROOM",
-   "87,85": "REVIVE",
-   "95,84": "TINY_MUSHROOM"
+   "87,81": "DIG:common_04",
+   "77,80": "DIG:common_04",
+   "84,88": "DIG:common_04",
+   "91,72": "DIG:common_04",
+   "87,85": "DIG:common_04",
+   "95,84": "DIG:common_04"
   }
  },
  "SONOROUS_PATH": {
@@ -2668527,12 +2668554,12 @@
   },
   "split": true,
   "hidden": {
-   "130,84": "TINY_MUSHROOM",
-   "121,89": "BALM_MUSHROOM",
-   "130,87": "REVIVE",
-   "134,78": "NUGGET",
-   "126,81": "BIG_MUSHROOM",
-   "127,88": "STARDUST"
+   "130,84": "DIG:common_04",
+   "121,89": "DIG:common_04",
+   "130,87": "DIG:common_04",
+   "134,78": "DIG:common_04",
+   "126,81": "DIG:common_04",
+   "127,88": "DIG:common_04"
   }
  },
  "ANCIENT_QUARRY": {
@@ -2669655,11 +2669682,11 @@
   },
   "split": true,
   "hidden": {
-   "84,80": "BIG_MUSHROOM",
-   "84,86": "COMET_SHARD",
-   "85,76": "COMET_SHARD",
-   "75,87": "STARDUST",
-   "74,75": "BALM_MUSHROOM"
+   "84,80": "DIG:common_04",
+   "84,86": "DIG:common_04",
+   "85,76": "DIG:common_04",
+   "75,87": "DIG:common_04",
+   "74,75": "DIG:common_04"
   }
  },
  "WAYWARD_WOOD": {
@@ -2670583,17 +2670610,17 @@
   },
   "split": true,
   "hidden": {
-   "83,85": "NUGGET",
-   "82,81": "BIG_MUSHROOM",
-   "76,86": "STARDUST",
-   "92,85": "NUGGET",
-   "85,84": "COMET_SHARD",
-   "33,9": "RARE_BONE",
-   "29,10": "NUGGET",
-   "17,15": "STARDUST",
-   "31,4": "STARDUST",
-   "34,13": "RARE_BONE",
-   "37,10": "RARE_BONE"
+   "83,85": "DIG:common_04",
+   "82,81": "DIG:common_04",
+   "76,86": "DIG:common_04",
+   "92,85": "DIG:common_04",
+   "85,84": "DIG:common_04",
+   "33,9": "DIG:common_04",
+   "29,10": "DIG:common_04",
+   "17,15": "DIG:common_04",
+   "31,4": "DIG:common_04",
+   "34,13": "DIG:common_04",
+   "37,10": "DIG:common_04"
   }
  },
  "HISUI_WAYWARD_CAVE": {
@@ -2671452,12 +2671479,12 @@
   ],
   "split": true,
   "hidden": {
-   "44,63": "STARDUST",
-   "52,57": "TINY_MUSHROOM",
-   "44,66": "BIG_MUSHROOM",
-   "41,60": "STAR_PIECE",
-   "47,59": "NUGGET",
-   "50,55": "COMET_SHARD"
+   "44,63": "DIG:common_01_snow",
+   "52,57": "DIG:common_01_snow",
+   "44,66": "DIG:common_01_snow",
+   "41,60": "DIG:common_01_snow",
+   "47,59": "DIG:common_01_snow",
+   "50,55": "DIG:common_01_snow"
   }
  },
  "HISUI_LAKE_ACUITY": {
@@ -2672569,11 +2672596,11 @@
   ],
   "split": true,
   "hidden": {
-   "93,29": "RARE_BONE",
-   "88,29": "STARDUST",
-   "85,31": "TINY_MUSHROOM",
-   "95,34": "STAR_PIECE",
-   "91,24": "STARDUST"
+   "93,29": "DIG:common_01_snow",
+   "88,29": "DIG:common_01_snow",
+   "85,31": "DIG:common_01_snow",
+   "95,34": "DIG:common_01_snow",
+   "91,24": "DIG:common_01_snow"
   }
  },
  "PEARL_SETTLEMENT": {
@@ -2677671,15 +2677698,15 @@
   ],
   "split": true,
   "hidden": {
-   "85,9": "BIG_MUSHROOM",
-   "79,17": "COMET_SHARD",
-   "91,9": "STARDUST",
-   "75,2": "BALM_MUSHROOM",
-   "14,71": "TINY_MUSHROOM",
-   "7,71": "STARDUST",
-   "14,65": "REVIVE",
-   "3,67": "STARDUST",
-   "5,62": "NUGGET"
+   "85,9": "DIG:common_01_snow",
+   "79,17": "DIG:common_01_snow",
+   "91,9": "DIG:common_01_snow",
+   "75,2": "DIG:common_01_snow",
+   "14,71": "DIG:common_01_snow",
+   "7,71": "DIG:common_01_snow",
+   "14,65": "DIG:common_01_snow",
+   "3,67": "DIG:common_01_snow",
+   "5,62": "DIG:common_01_snow"
   }
  },
  "HEARTS_CRAG": {
@@ -2678307,10 +2678334,10 @@
   ],
   "split": true,
   "hidden": {
-   "49,96": "BIG_MUSHROOM",
-   "56,103": "STAR_PIECE",
-   "59,99": "RARE_BONE",
-   "52,93": "STAR_PIECE"
+   "49,96": "DIG:common_01_snow",
+   "56,103": "DIG:common_01_snow",
+   "59,99": "DIG:common_01_snow",
+   "52,93": "DIG:common_01_snow"
   }
  },
  "ARENAS_APPROACH": {
@@ -2679278,17 +2679305,17 @@
   },
   "split": true,
   "hidden": {
-   "58,32": "STARDUST",
-   "57,40": "COMET_SHARD",
-   "54,35": "STARDUST",
-   "65,33": "STARDUST",
-   "62,26": "COMET_SHARD",
-   "59,34": "BIG_MUSHROOM",
-   "96,118": "TINY_MUSHROOM",
-   "94,113": "BALM_MUSHROOM",
-   "106,108": "NUGGET",
-   "103,118": "BALM_MUSHROOM",
-   "98,107": "TINY_MUSHROOM"
+   "58,32": "DIG:common_01_snow",
+   "57,40": "DIG:common_01_snow",
+   "54,35": "DIG:common_01_snow",
+   "65,33": "DIG:common_01_snow",
+   "62,26": "DIG:common_01_snow",
+   "59,34": "DIG:common_01_snow",
+   "96,118": "DIG:common_01_snow",
+   "94,113": "DIG:common_01_snow",
+   "106,108": "DIG:common_01_snow",
+   "103,118": "DIG:common_01_snow",
+   "98,107": "DIG:common_01_snow"
   }
  },
  "ICE_ROCK": {
@@ -2680840,8 +2680867,8 @@
   },
   "split": true,
   "hidden": {
-   "117,52": "RARE_BONE",
-   "118,40": "STAR_PIECE"
+   "117,52": "DIG:common_01_snow",
+   "118,40": "DIG:common_01_snow"
   }
  },
  "BONECHILL_WASTES": {
@@ -2682372,9 +2682399,9 @@
    59
   ],
   "hidden": {
-   "2,48": "NUGGET",
-   "3,44": "STAR_PIECE",
-   "1,40": "STARDUST"
+   "2,48": "DIG:common_01_snow",
+   "3,44": "DIG:common_01_snow",
+   "1,40": "DIG:common_01_snow"
   }
  },
  "AVALANCHE_SLOPES": {
@@ -2682935,13 +2682962,13 @@
   },
   "split": true,
   "hidden": {
-   "22,55": "BALM_MUSHROOM",
-   "18,55": "STARDUST",
-   "23,53": "STAR_PIECE",
-   "22,46": "BALM_MUSHROOM",
-   "24,59": "TINY_MUSHROOM",
-   "29,55": "TINY_MUSHROOM",
-   "101,1": "COMET_SHARD"
+   "22,55": "DIG:common_01_snow",
+   "18,55": "DIG:common_01_snow",
+   "23,53": "DIG:common_01_snow",
+   "22,46": "DIG:common_01_snow",
+   "24,59": "DIG:common_01_snow",
+   "29,55": "DIG:common_01_snow",
+   "101,1": "DIG:common_01_snow"
   }
  },
  "ICEBOUND_FALLS": {
@@ -2683511,11 +2683538,11 @@
   },
   "split": true,
   "hidden": {
-   "6,79": "COMET_SHARD",
-   "10,81": "TINY_MUSHROOM",
-   "19,74": "TINY_MUSHROOM",
-   "8,75": "RARE_BONE",
-   "20,80": "TINY_MUSHROOM"
+   "6,79": "DIG:common_01_snow",
+   "10,81": "DIG:common_01_snow",
+   "19,74": "DIG:common_01_snow",
+   "8,75": "DIG:common_01_snow",
+   "20,80": "DIG:common_01_snow"
   }
  },
  "WHITEOUT_VALLEY": {
@@ -2684579,12 +2684606,12 @@
   },
   "split": true,
   "hidden": {
-   "30,35": "STAR_PIECE",
-   "36,34": "STARDUST",
-   "32,29": "STARDUST",
-   "40,38": "COMET_SHARD",
-   "30,36": "BALM_MUSHROOM",
-   "41,29": "STARDUST"
+   "30,35": "DIG:common_01_snow",
+   "36,34": "DIG:common_01_snow",
+   "32,29": "DIG:common_01_snow",
+   "40,38": "DIG:common_01_snow",
+   "30,36": "DIG:common_01_snow",
+   "41,29": "DIG:common_01_snow"
   }
  },
  "ICEPEAK_CAVERN": {

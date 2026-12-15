@@ -209,6 +209,8 @@ def shiny_odds(game, times=1.0):
 
 
 def make_mon(game, sid, level, rng, shiny_times=1.0, alpha=False):
+    from src.world import hisui_field_acts   # (research Complete: twice the shiny rolls, Perfect three times - G11b)
+    shiny_times = shiny_times * hisui_field_acts.shiny_rolls(game, sid)
     from src.pokemon.data import Pokemon
     raw = game.loader.fetch_specific(int(sid), is_shiny=rng.random() < shiny_odds(game, shiny_times))
     p = Pokemon(raw, game.assets, size_mult=3.125)

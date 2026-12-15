@@ -177,7 +177,8 @@ def tick(ds, now=None, rng=None):
     sight = int(getattr(run, "SIGHT", 5) or 5)
     from src.world import hisui_spawns
     for m in list(f.movers):
-        if m.kind != "wild" or getattr(m, "_hi_temper", None) != "skittish" or m is getattr(ds, "encounter", None):
+        if m.kind != "wild" or getattr(m, "_hi_temper", None) != "skittish" or m is getattr(ds, "encounter", None) \
+                or getattr(m, "_hi_pin", None):   # (eating, stunned, lured or asleep: it stays - G11b)
             continue
         if abs(m.x - px) + abs(m.y - py) <= sight:
             m._hi_seen = float(getattr(m, "_hi_seen", 0.0) or 0.0) + dt

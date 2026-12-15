@@ -256,6 +256,8 @@ def field(ds):
         for at, (spot, item) in list(mine.items()):
             if f.items.get(at) != item:   # (picked up)
                 mine.pop(at)
+                from src.world import hisui_field_acts   # (a tree's or ore deposit's: a Pokemon may leap out - G11b)
+                hisui_field_acts.picked(ds, at, item)
                 if spot not in t["spots"]:
                     t["spots"].append(spot)
         return
