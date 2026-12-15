@@ -189,7 +189,7 @@ for sk, area, nm, pid, col in RUIN:
     bar = next((b for b in _tm[area].get("barred") or [] if door and [door[0], door[1]] in b.get("tiles", [])), None)
     leg = [c for o in (rm or {}).get("people", []) for c in (o if isinstance(o, list) else [o])
            if isinstance(c, dict) and (c.get("event") or {}).get("legend")]
-    check(rm and door and bar and sorted(bar["until"]["condition"]) == sorted(STK) and rm.get("theme") == "cave"
+    check(rm and door and bar and sorted(bar["until"]["condition"]) == sorted(STK) and "P_RUIN_SHRINE_" + sk.upper() in str(rm.get("roofs"))
           and leg and leg[0]["event"]["legend"] == {"id": pid, "name": nm, "level": 60, "victory_flag": VF[sk]},
           f"{nm}: the shrine's door ({door}) shut till its stakes are out; inside, {nm} Lv60 ({rm and rm.get('title')})")
 
@@ -220,7 +220,7 @@ for _ in range(3):
 check(flags.get("pd_ruin_open_se") and "cry" in heard(), f"a cry from far off: the chains fall {said[-2:]}")
 st = town(area, beside(town(area, open_tile(area)), _d)); settle(20)
 check(_d not in st.barred, "Grasswither's door opens")
-st = town(area, (5, 7), room="shrine_se"); settle(20)
+st = town(area, (13, 14), room="shrine_se"); settle(20)
 k, c, on = shown_opt(st, lambda c: (c.get("event") or {}).get("legend"))
 check(on, f"Wo-Chien waits in the shrine ({type(st).__name__} {getattr(st, 'room', None)})")
 shot("p19_grasswither_shrine")
@@ -235,19 +235,19 @@ if k is not None:
         b._record_boss_win()   # (beaten, not caught)
         b.player_won = True; b.exit_battle(); settle(300)
     check(flags.get(VF[sk]) and flags.get("legend_rematch_" + VF[sk]), "beaten, not caught: it's back another day")
-    st = town(area, (5, 7), room="shrine_se"); settle(20)
+    st = town(area, (13, 14), room="shrine_se"); settle(20)
     k, c, on = shown_opt(st, lambda c: (c.get("event") or {}).get("legend"))
     _q = shown_opt(st, lambda c: c.get("text") == "Shrine")
     check(not on and _q[2], "today the shrine is quiet")
     flags["legend_rematch_" + VF[sk]] = flags["legend_rematch_" + VF[sk]] - 1   # (the next day)
-    st = town(area, (5, 7), room="shrine_se"); settle(20)
+    st = town(area, (13, 14), room="shrine_se"); settle(20)
     k, c, on = shown_opt(st, lambda c: (c.get("event") or {}).get("legend"))
     check(on, "the next day, Wo-Chien is back")
     flags.pop("legend_rematch_" + VF[sk], None)   # (caught: the battle's catch takes its rematch away - battle.py)
 for f in VF.values():   # (the other three caught as well)
     flags[f] = True
     flags.pop("legend_rematch_" + f, None)
-st = town(area, (5, 7), room="shrine_se"); settle(20)
+st = town(area, (13, 14), room="shrine_se"); settle(20)
 for _ in range(3):
     if flags.get("pd_ruin_legends_caught"):
         break

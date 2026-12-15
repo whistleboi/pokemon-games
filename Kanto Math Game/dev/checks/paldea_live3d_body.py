@@ -31,7 +31,6 @@ def scene(m):
 
 print("1) every walked map and room has its scene")
 parts = [(k, T[k]) for k in PALDEA] + [(f"{k}/{r}", m) for k in PALDEA for r, m in (T[k].get("rooms") or {}).items()]
-parts = [p for p in parts if "/shrine_" not in p[0]]   # (the four shrines' insides are our own cave rooms: Scarlet has none)
 none = [k for k, m in parts if not os.path.isfile("assets/3d/paldea/" + os.path.splitext(os.path.basename(str(pic(m).get("f"))))[0] + ".npz")]
 check(len(parts) > 190 and not none, f"{len(parts)} maps and rooms, each with its scene ({none[:8] or 'all'})")
 

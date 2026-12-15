@@ -3585,17 +3585,19 @@ for _sk, _mk, _shrine, _leg, _pid, _col, (_sx, _sn) in RUIN:
     _m.setdefault("labels", {})["shrine"] = _shrine.upper()
     _m.setdefault("barred", []).append({"tiles": [list(_d)], "until": {"condition": _flags}, "look": "unseen",
                                         "lines": ["(A door sealed with four heavy chains. Eight %s stakes nearby hold them fast.)" % _col]})
-    _rm = {"art": [list(r) for r in ("ccccccccccc", "ccccccccccc", "cccc.N.cccc", "ccc.....ccc", "cc.......cc", "cc.......cc",
-                                     "cc.......cc", "ccc.....ccc", "cccc...cccc", "cccccvccccc")],
-           "exits": {"v": "OUT:%d,%d" % _d}, "buildings": {}, "people": [], "theme": "cave", "title": _shrine}
-    _rm["people"].append([
+    _rm = _room("RUIN_SHRINE_" + _sk.upper())   # (12-15, Jordan's sign-off 10: in 3D - Scarlet's cave shell and the shrine's own
+    _rm["title"] = _shrine                      #  vault, open at the back: paldea_rom_tools svexport3d.room_models)
+    _ex, _ey = GEO["RUIN_SHRINE_" + _sk.upper()]["entry"]
+    _rm["art"][_ey][_ex] = "v"
+    _rm["exits"]["v"] = "OUT:%d,%d" % _d
+    _add(_rm, 13, 10, [
         {"text": _leg, "action": "EVENT", "color": "RED", "_look": "mon:%d" % _pid,
          "condition": [{"any": ["not:" + _vf, "legend_back:" + _vf]}],
          "event": {"world": "walked_legend",
                    "lines": ["(The sealed door creaks open... %s comes out, its eyes burning!)" % _leg],
                    "legend": {"id": _pid, "name": _leg, "level": 60, "victory_flag": _vf}}},
         _say("Shrine", "(The %s is quiet. Its door stands open.)" % _shrine, _look="unseen", no_tag=True,
-             condition=[_vf, "not:legend_back:" + _vf])])
+             condition=[_vf, "not:legend_back:" + _vf])])   # (it waits in the vault's mouth)
     _m.setdefault("rooms", {})[_rk] = _rm
 # ---- Batch 11 part C (paldea-2 12-09, Jordan's "fold into the walk"): the menu-only Area Zero goes (its entries left
 # paldea_area_data.json); what it held comes onto the walked levels and the Zero Lab, open after the ending. Each level's
@@ -3638,7 +3640,7 @@ _add(ZD, *_spot(ZD, _zx[0], _zx[1] + 16), [
 for _sk, *_r in RUIN:   # (all four caught - none of them back: paldea_side_03's "The Ruin Legendaries" done)
     _rm = _BY_KEY[RUIN_AT[_sk]]["rooms"]["shrine_" + _sk]
     _rm.setdefault("scenes", []).append({
-        "trigger": {"zone": [0, 0, 10, 9]}, "condition": RUIN_CAUGHT + ["not:legend_rematch_" + f for f in RUIN_CAUGHT]
+        "trigger": {"zone": [0, 0, 26, 31]}, "condition": RUIN_CAUGHT + ["not:legend_rematch_" + f for f in RUIN_CAUGHT]
         + ["not:pd_ruin_legends_caught"], "flag": "pd_ruin_legends_caught", "cast": [],
         "call": ["(Wo-Chien, Chien-Pao, Ting-Lu and Chi-Yu: all four Treasures of Ruin are with you now.)"]})
 

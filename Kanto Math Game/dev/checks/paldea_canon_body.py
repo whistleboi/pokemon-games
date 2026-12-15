@@ -674,7 +674,10 @@ check(len(_st8._picnic["basket"]) == _pp8.BASKET_MAX, "the basket holds ten at m
 _ln8 = _pp8.take_basket(_st8)
 check(len(story.player_team) == 6 and not _st8._picnic["basket"] and any("PC" in l for l in _ln8), f"taken: onto your team, the rest to the PC {_ln8}")
 _pp8.play(_st8)
-check(_st8._picnic["played"] and "resting" in _pp8.play(_st8)[0], "the ball game once a picnic")
+_fr8 = [p.friendship for p in story.player_team if not getattr(p, "is_egg", False)]
+_again8 = _pp8.play(_st8, 10)
+check(_st8._picnic["played"] and "10 hits" in _again8[0] and _fr8 == [p.friendship for p in story.player_team if not getattr(p, "is_egg", False)],
+      "the ball game: play it as often as you like, its friendship once a picnic")
 check("washed" in _pp8.wash(_st8, 0)[0] and "already" in _pp8.wash(_st8, 0)[0], "a wash, once each")
 _pp8.end(_st8)
 check(_st8._picnic is None, "packed up")

@@ -215,6 +215,8 @@ def _pp_enc(town):
     from src.world import funfest
     from src.pokemon import field_abilities   # (the lead's Stench / Arena Trap and the like, 12-13)
     from src.world import boosts   # (an Encounter / Stealth boost from any source: src/world/boosts.py)
+    if getattr(town, "_picnic", None):   # (no wild Pokemon come up to a picnic: Paldea, 12-15)
+        return 0.0
     return boosts.encounter_mult(town.game.story_manager) * field_abilities.rate_mult(town.game, getattr(town, "area_key", None))
 
 
@@ -1073,6 +1075,8 @@ class WalkTownState(TownWalkUps, CityState):
     def _open(self, t, people=None):
         """people: the _people() of now, when many tiles are asked at once (12-07: the whole map's tiles on arrival)."""
         x, y = t
+        if getattr(self, "_picnic", None) and __import__("src.world.paldea_picnic", fromlist=["blocks"]).blocks(self, t):   # (12-15)
+            return False
         return 0 <= x < self.w and 0 <= y < self.h and (self.rows[y][x] == "." or tuple(t) in self.exits or (self.rows[y][x] == "$" and self._has_waterfall()) or (self.rows[y][x] == "/" and self._has("HM_ROCK_CLIMB"))
                                                        or (self.rows[y][x] == "o" and self._has("HM_SURF")) or (self.rows[y][x] == "2" and self._has("HM_CUT")))             and tuple(t) not in (self._people() if people is None else people) and tuple(t) not in getattr(self, "barred", {})
 
@@ -2142,6 +2146,8 @@ class WalkTownState(TownWalkUps, CityState):
         from src.world import paldea_photos as _pho   # (Perrin's photo survey in the Timeless Woods: G14 12-15)
         if _pho.on(self):
             out.append((side[0], "PHOTO", (70, 120, 190), lambda: _pho.snap(self)))
+        elif _pic.on(self):   # (walking round your own picnic: its menu, 12-15)
+            out.append((side[0], "PICNIC", (90, 160, 90), lambda: _pic.menu(self)))
         elif _pic.can(self):
             out.append((side[0], "PICNIC", (90, 160, 90), lambda: _pic.start(self)))
         from src.world import third_cam as _tc
@@ -2291,6 +2297,8 @@ class WalkTownState(TownWalkUps, CityState):
                 elif e.key in (pygame.K_SPACE, pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_f):
                     t = self._facing_tile()
                     _pk = __import__("src.world.pika_talk", fromlist=["at"]).at(self, t)
+                    if getattr(self, "_picnic", None) and __import__("src.world.paldea_picnic", fromlist=["touch"]).touch(self, t):
+                        return   # (your own picnic: its table, or one of your Pokemon - Paldea 12-15)
                     if _pk is not None:   # (Yellow: turn round to the rowdy Pikachu and it shows how it feels; Kanto G7)
                         __import__("src.world.pika_talk", fromlist=["speak"]).speak(self, _pk)
                     elif t in self.signs:
@@ -2334,6 +2342,9 @@ class WalkTownState(TownWalkUps, CityState):
                 self.tap_mark = [goal, bool(self._open(goal)) or goal in self.doors or goal in self.signs or goal in self._people(), 12]
                 if goal == self.player:
                     continue
+                if getattr(self, "_picnic", None) and abs(goal[0] - self.player[0]) <= 2 and abs(goal[1] - self.player[1]) <= 2 \
+                        and __import__("src.world.paldea_picnic", fromlist=["touch"]).touch(self, goal):
+                    return   # (a tap on one of your Pokemon by you, or the table: Paldea's picnic, 12-15)
                 if abs(goal[0] - self.player[0]) + abs(goal[1] - self.player[1]) == 1 and not self._busy() \
                         and __import__("src.world.pika_talk", fromlist=["at"]).at(self, goal) is not None:
                     self.walk_goal = None   # (a tap on the rowdy Pikachu beside you: turn to it and it answers - Yellow, Kanto G7)
@@ -2487,6 +2498,8 @@ class WalkTownState(TownWalkUps, CityState):
 
     def follower(self):
         """The Pokemon walking behind you: the rowdy Pikachu whenever it's in the party (Yellow), else your lead."""
+        if getattr(self, "_picnic", None):   # (out at the picnic with the rest: Paldea, 12-15)
+            return None
         from src.pokemon import rowdy
         if getattr(self, "teacup", None):   # (riding Stow-on-Side Gym's teacup alone: none behind you, as in Shield - 12-09)
             from src.world import galar_teacup as _tcup

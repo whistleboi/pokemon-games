@@ -342,9 +342,9 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - The first win's Sporty Cap and Paldea Champion Ribbon: built 12-12 (F11). Not built: Tera Shards as a prize; prize money per battle; Geeta's own words on each inspection.
   - The front desk's receptionist uses the Gym clerk's look.
 - The Ruin stakes and shrines (Jordan's cave rooms):
-  - Each shrine's inside is a small cave room drawn by hand (theme cave, no 3D scene). Scarlet's shrine is a cliff alcove in the open world (ground_un_slshrine_cliff01 and objects_un_slshrine01), with no room behind the door.
+  - Each shrine's inside is a small cave room drawn by hand (theme cave, no 3D scene). Scarlet's shrine is a cliff alcove in the open world (ground_un_slshrine_cliff01 and objects_un_slshrine01), with no room behind the door. **Done 12-15 (sign-off 10).** Now 3D rooms.
   - Each shrine's door is put in the cliff tile nearest Scarlet's shrine object, on whichever map has it. Check each in game.
-  - In live 3D the shrine door is a plain cliff tile with no marker (12-09 shot, Grasswither from Area Five). Check whether Scarlet's shrine door model shows in the scene. Grasswither's door landed on Area Five (Bulbapedia: South Province Area One), the map that holds the cliff.
+  - In live 3D the shrine door is a plain cliff tile with no marker (12-09 shot, Grasswither from Area Five). Check whether Scarlet's shrine door model shows in the scene. Grasswither's door landed on Area Five (Bulbapedia: South Province Area One), the map that holds the cliff. **Done 12-15 (sign-off 10).**
   - Each stake is on the open tile nearest the file's stake, on whichever map is nearest. Bulbapedia's per-area list was compared by eye only.
   - The stakes are hand-drawn pictures (assets/tiles/paldea/stake_*.png), not Scarlet's stake model.
   - No stake counter (Scarlet's "N stakes left") and no shrine lighting up; only the cry when the last stake comes out.
@@ -395,7 +395,7 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
   - Ogre Oustin' (the festival minigame) is told, not played; its prize, the EXP Charm, is not in our game.
   - The masked child is drawn with Ogerpon's own look ("mon:1017"), not a person sheet; the follow-it-twice chase is told in lines. The Teal Mask isn't an item yet (D1-D: Ogerpon).
   - Grandpa's two talks are one; Grandma isn't drawn. Jacq's picnic is told in lines. His Egg is Turtwig, Chimchar or Piplup at random, which needs room in the party.
-  - Kitakami Hall's festival stalls, lanterns and crowd are not drawn; the festival is a scene on entering.
+  - Kitakami Hall's festival stalls, lanterns and crowd are not drawn; the festival is a scene on entering. **Done 12-15 (sign-off 10).**
   - Story placements chosen by hand (the file has no story anchors): Jacq 6 tiles into Reveler's Road from Mossui; Kieran 3 tiles east of the Dreaded Den's mouth; the festival's Kieran and the masked child north-east of the signpost.
 - D1 part B (all of Kitakami walked: Jordan's 12 maps + the four caves):
   - Kitakami's mountain is models standing on the ground, with its caves inside them. svgrid.cave_floor (Kitakami only) now takes a cave's floor from its own cave models (ground_un_dlc1_areaNN_cave*, common_cave*, *_inside*), wherever it lies against the height map. Check the four caves in game: Dreaded Den has only 19 walkable tiles, and Chilling Waterhead's pools are floor, not water.
@@ -680,7 +680,7 @@ Still to verify:
 
 ## Final pass, plan 2 group 2 fixes (12-11)
 - The bases' barricades (363 panels of Scarlet's barricade04 along the open edges, base_fences.py) are our placement: the file stands barricades only at the gates. Look at each base from outside, and check that no panel floats over or sinks into a slope.
-- Not re-exported with the barricades: Glaseado (1 panel by Navi) and Dalizapa (6 panels by Navi; a cave scene drawn from below). From those maps, those panels don't show.
+- Not re-exported with the barricades: Glaseado (1 panel by Navi) and Dalizapa (6 panels by Navi; a cave scene drawn from below). From those maps, those panels don't show. **Done 12-15 (sign-off 10).**
 - Navi's second way in from Glaseado (27-36, 1-10) is kept: open ground in Scarlet's terrain with nothing placed there, but the file's only exit event for the base is the Tagtree gate. Check it in Scarlet.
 
 ## Final pass, plan 2 group 3 fixes: the caves (paldea-2, 12-11)
@@ -706,7 +706,7 @@ Still to verify:
 - Area Zero's landing: the Depths and West Three signs overlap.
 - The lift room shows West Three's name, and its lift up is signed "Stairs".
 - Kitakami Wilds: bare orange ground, no forest seen; its 20,861 shut no-ground tiles not seen from walked tiles.
-- The shrine doors show no door model, and the shrine rooms are flat 2D rooms.
+- The shrine doors show no door model, and the shrine rooms are flat 2D rooms. **Done 12-15 (sign-off 10).**
 
 ## Final pass, plan 2 group 5 fixes (paldea-2, 12-11)
 - Cascarrafa's falls: a STAND-IN, not Scarlet's particles. 21 see-through water sheets, their picture sliding down (live3d's new per-part "f" flow), one per area10_waterfall emitter with 1.5 m or more of drop under it (41 emitters; the rest are splash spots at a pool). Built by kanto_handoff/paldea_rom_tools/cascarrafa_falls.py, which paldea_import runs on every CASCARRAFA export. To verify: how they look beside the game's falls, sheet widths, and the two 4.5 m falls (02_00, 02_01).
@@ -932,7 +932,7 @@ Still to verify:
   - (Built in batch 5: the second copy from the Professor, and the Entrance Hall shelf.)
 - Station No. 4 (IGN: through the underground, and wrecked, so nothing guards it):
   - Coming up to its door in the Depths, the four of you see it wrecked (a scene: pd_zero_st4_seen). The Journal has a step for it.
-  - The station looks like the others: no wrecked model.
+  - The station looks like the others: no wrecked model. **Done 12-15 (sign-off 10).** Scarlet's wrecked exterior (objects_un_a_w23base02) and room were already in; nothing to build.
   - (Built in batch 5: the warp panels and journals.)
 - The Loyal Three Monument breaking (Bulbapedia's Loyalty Plaza page; the words our own):
   - After Kieran's battle, he strikes the fencepost (a purple mist) and hands back the mask before running home.
@@ -1164,3 +1164,20 @@ Every line above was sorted against main 0b53e902d; the sorted list and Jordan's
 - The sandwich in each den is told in lines, as in the first two dens: Arven's cooking isn't animated.
 - Clavell's second and third talks start after two and four of Team Star's bosses (Gamer Journalist's guide: every couple of bosses); Scarlet's own triggers not read from the file.
 - Skwovet's photo is half hidden by a branch at Scarlet's own spot; the other 14 kinds frame well.
+
+## Sign-off 10 (12-15): place details
+- The exporter skipped models placed as bare templates. kanto_handoff/paldea_rom_tools/overlay.py adds them to the maps' scenes without re-exporting the maps (later hand fixes stay), and shuts the open tiles they stand on.
+- New on the maps: Kitakami Hall's lanterns, stalls and arches; Porto Marinada's market hall; Montenevera's stage; Medali's Treasure Eatery; Mossui's shop and pond; West Province (Area One)'s windmills and waterwheels; fountains, town boards and torches; the Terarium's TM machines; the barricades by Navi.
+- The market hall's deck (1.5 m up) and the stage (1.25 m up) have their own floor heights: people stand on them.
+- The four shrine rooms: Scarlet has no room behind the doors. Ours is the Titans' den cave shell with the shrine's own vault, its sealed door rolled aside.
+- To verify: the windmills and waterwheels stand still (Scarlet's turn).
+- To verify: Artazon's windmill blades and the Terarium's TM machines are only models there (the TM machines that work are the Centers').
+- Not drawn: the drinking fountain and town boards that only showed from over the border of South Province Areas Two and Four.
+- The festival's own music (mask_festival) still isn't in.
+
+## Sign-off 9 (12-15): live picnics
+- Your team strolls, looks about, naps, chases and kicks the ball; you walk round the table (up to 8 tiles). Face a Pokemon or tap it to pet or wash it. No wild Pokemon come while the picnic is out.
+- The ball game (hit the ball as the ring closes, ten hits) and the washing game (rub suds on, rinse them off) are ours, after Scarlet's: Scarlet's ball is thrown for one Pokemon, with no score. The ball, the shower head and the suds are Scarlet's own.
+- Friendship from the ball game counts once a picnic; washing once each a picnic.
+- To verify: the throw's pace (1.4 s down to 0.85 s) and the hit window (0.3 s either side) for a child.
+- Not built: the other picnickers you can meet, your own set-up's tablecloth and cup, choosing a ball.
