@@ -11,31 +11,67 @@
     {
      "id": 117,
      "level": 47,
+     "moves": [
+      "HYDRO-PUMP",
+      "ICE-BEAM",
+      "FLIP-TURN",
+      "AGILITY"
+     ],
      "item": null
     },
     {
      "id": 9,
      "level": 47,
+     "moves": [
+      "SHELL-SMASH",
+      "HYDRO-PUMP",
+      "ICE-BEAM",
+      "DARK-PULSE"
+     ],
      "item": null
     },
     {
      "id": 121,
      "level": 47,
+     "moves": [
+      "HYDRO-PUMP",
+      "ICE-BEAM",
+      "THUNDERBOLT",
+      "RECOVER"
+     ],
      "item": null
     },
     {
      "id": 91,
      "level": 47,
+     "moves": [
+      "SHELL-SMASH",
+      "ICICLE-SPEAR",
+      "ROCK-BLAST",
+      "HYDRO-PUMP"
+     ],
      "item": null
     },
     {
      "id": 131,
      "level": 47,
+     "moves": [
+      "FREEZE-DRY",
+      "HYDRO-PUMP",
+      "ALLURING-VOICE",
+      "THUNDERBOLT"
+     ],
      "item": "MYSTIC_WATER"
     },
     {
      "id": 55,
      "level": 48,
+     "moves": [
+      "HYDRO-PUMP",
+      "ICE-BEAM",
+      "PSYCHIC",
+      "FLIP-TURN"
+     ],
      "item": null
     }
    ],
@@ -52,31 +88,67 @@
     {
      "id": 76,
      "level": 47,
+     "moves": [
+      "STEALTH-ROCK",
+      "EARTHQUAKE",
+      "STONE-EDGE",
+      "EXPLOSION"
+     ],
      "item": null
     },
     {
      "id": 101,
      "level": 47,
+     "moves": [
+      "THUNDERBOLT",
+      "VOLT-SWITCH",
+      "SIGNAL-BEAM",
+      "EXPLOSION"
+     ],
      "item": null
     },
     {
      "id": 68,
      "level": 47,
+     "moves": [
+      "CLOSE-COMBAT",
+      "KNOCK-OFF",
+      "BULLET-PUNCH",
+      "FACADE"
+     ],
      "item": null
     },
     {
      "id": 123,
      "level": 47,
+     "moves": [
+      "SWORDS-DANCE",
+      "DUAL-WINGBEAT",
+      "CLOSE-COMBAT",
+      "TRAILBLAZE"
+     ],
      "item": null
     },
     {
      "id": 31,
      "level": 47,
+     "moves": [
+      "STEALTH-ROCK",
+      "EARTH-POWER",
+      "SLUDGE-WAVE",
+      "ICE-BEAM"
+     ],
      "item": null
     },
     {
      "id": 130,
      "level": 48,
+     "moves": [
+      "DRAGON-DANCE",
+      "WATERFALL",
+      "EARTHQUAKE",
+      "SCALE-SHOT"
+     ],
      "item": "SOFT_SAND"
     }
    ],
@@ -93,31 +165,67 @@
     {
      "id": 125,
      "level": 47,
+     "moves": [
+      "THUNDERBOLT",
+      "VOLT-SWITCH",
+      "PSYCHIC",
+      "FOCUS-BLAST"
+     ],
      "item": null
     },
     {
      "id": 103,
      "level": 47,
+     "moves": [
+      "LEAF-STORM",
+      "PSYSHOCK",
+      "ANCIENT-POWER",
+      "GIGA-DRAIN"
+     ],
      "item": null
     },
     {
      "id": 121,
      "level": 47,
+     "moves": [
+      "HYDRO-PUMP",
+      "ICE-BEAM",
+      "THUNDERBOLT",
+      "RECOVER"
+     ],
      "item": null
     },
     {
      "id": 135,
      "level": 47,
+     "moves": [
+      "CALM-MIND",
+      "THUNDERBOLT",
+      "ALLURING-VOICE",
+      "VOLT-SWITCH"
+     ],
      "item": null
     },
     {
      "id": 71,
      "level": 47,
+     "moves": [
+      "STRENGTH-SAP",
+      "POWER-WHIP",
+      "POISON-JAB",
+      "KNOCK-OFF"
+     ],
      "item": null
     },
     {
      "id": 134,
      "level": 48,
+     "moves": [
+      "SCALD",
+      "WISH",
+      "PROTECT",
+      "FLIP-TURN"
+     ],
      "item": "MAGNET"
     }
    ],
@@ -134,31 +242,67 @@
     {
      "id": 65,
      "level": 48,
+     "moves": [
+      "NASTY-PLOT",
+      "PSYCHIC",
+      "FOCUS-BLAST",
+      "SHADOW-BALL"
+     ],
      "item": null
     },
     {
      "id": 105,
      "level": 48,
+     "moves": [
+      "SWORDS-DANCE",
+      "BONEMERANG",
+      "KNOCK-OFF",
+      "STONE-EDGE"
+     ],
      "item": "THICK_CLUB"
     },
     {
      "id": 97,
      "level": 48,
+     "moves": [
+      "NASTY-PLOT",
+      "PSYCHIC",
+      "GRASS-KNOT",
+      "THUNDER-WAVE"
+     ],
      "item": null
     },
     {
      "id": 124,
      "level": 48,
+     "moves": [
+      "ICE-BEAM",
+      "PSYCHIC",
+      "FOCUS-BLAST",
+      "LOVELY-KISS"
+     ],
      "item": null
     },
     {
      "id": 80,
      "level": 48,
+     "moves": [
+      "CALM-MIND",
+      "PSYCHIC-NOISE",
+      "SCALD",
+      "SLACK-OFF"
+     ],
      "item": null
     },
     {
      "id": 196,
      "level": 49,
+     "moves": [
+      "CALM-MIND",
+      "PSYSHOCK",
+      "DRAINING-KISS",
+      "SHADOW-BALL"
+     ],
      "item": "TWISTED_SPOON"
     }
    ],
@@ -175,31 +319,67 @@
     {
      "id": 133,
      "level": 48,
+     "moves": [
+      "RETURN",
+      "QUICK-ATTACK",
+      "BITE",
+      "CHARM"
+     ],
      "item": null
     },
     {
      "id": 34,
      "level": 48,
+     "moves": [
+      "EARTH-POWER",
+      "SLUDGE-WAVE",
+      "ICE-BEAM",
+      "FLAMETHROWER"
+     ],
      "item": null
     },
     {
      "id": 31,
      "level": 48,
+     "moves": [
+      "STEALTH-ROCK",
+      "EARTH-POWER",
+      "SLUDGE-WAVE",
+      "ICE-BEAM"
+     ],
      "item": null
     },
     {
      "id": 59,
      "level": 48,
+     "moves": [
+      "FLARE-BLITZ",
+      "EXTREME-SPEED",
+      "CLOSE-COMBAT",
+      "MORNING-SUN"
+     ],
      "item": null
     },
     {
      "id": 76,
      "level": 48,
+     "moves": [
+      "STEALTH-ROCK",
+      "EARTHQUAKE",
+      "STONE-EDGE",
+      "EXPLOSION"
+     ],
      "item": null
     },
     {
      "id": 9,
      "level": 49,
+     "moves": [
+      "SHELL-SMASH",
+      "HYDRO-PUMP",
+      "ICE-BEAM",
+      "DARK-PULSE"
+     ],
      "item": "MYSTIC_WATER"
     }
    ],
@@ -216,31 +396,67 @@
     {
      "id": 87,
      "level": 48,
+     "moves": [
+      "SURF",
+      "ICE-BEAM",
+      "ICE-SHARD",
+      "ENCORE"
+     ],
      "item": null
     },
     {
      "id": 91,
      "level": 48,
+     "moves": [
+      "SHELL-SMASH",
+      "ICICLE-SPEAR",
+      "ROCK-BLAST",
+      "HYDRO-PUMP"
+     ],
      "item": null
     },
     {
      "id": 131,
      "level": 48,
+     "moves": [
+      "FREEZE-DRY",
+      "HYDRO-PUMP",
+      "ALLURING-VOICE",
+      "THUNDERBOLT"
+     ],
      "item": "NEVER_MELT_ICE"
     },
     {
      "id": 124,
      "level": 48,
+     "moves": [
+      "ICE-BEAM",
+      "PSYCHIC",
+      "FOCUS-BLAST",
+      "LOVELY-KISS"
+     ],
      "item": null
     },
     {
      "id": 80,
      "level": 48,
+     "moves": [
+      "CALM-MIND",
+      "PSYCHIC-NOISE",
+      "SCALD",
+      "SLACK-OFF"
+     ],
      "item": null
     },
     {
      "id": 73,
      "level": 49,
+     "moves": [
+      "KNOCK-OFF",
+      "FLIP-TURN",
+      "RAPID-SPIN",
+      "SLUDGE-BOMB"
+     ],
      "item": null
     }
    ],
@@ -257,31 +473,67 @@
     {
      "id": 121,
      "level": 46,
+     "moves": [
+      "HYDRO-PUMP",
+      "ICE-BEAM",
+      "THUNDERBOLT",
+      "RECOVER"
+     ],
      "item": null
     },
     {
      "id": 54,
      "level": 46,
+     "moves": [
+      "HYDRO-PUMP",
+      "PSYCHIC",
+      "ICE-BEAM",
+      "SCALD"
+     ],
      "item": null
     },
     {
      "id": 117,
      "level": 46,
+     "moves": [
+      "HYDRO-PUMP",
+      "ICE-BEAM",
+      "FLIP-TURN",
+      "AGILITY"
+     ],
      "item": null
     },
     {
      "id": 186,
      "level": 46,
+     "moves": [
+      "SCALD",
+      "ENCORE",
+      "HYPNOSIS",
+      "ICE-BEAM"
+     ],
      "item": null
     },
     {
      "id": 130,
      "level": 46,
+     "moves": [
+      "DRAGON-DANCE",
+      "WATERFALL",
+      "EARTHQUAKE",
+      "SCALE-SHOT"
+     ],
      "item": null
     },
     {
      "id": 176,
      "level": 47,
+     "moves": [
+      "NASTY-PLOT",
+      "DAZZLING-GLEAM",
+      "FLAMETHROWER",
+      "ROOST"
+     ],
      "item": null
     }
    ],
@@ -298,31 +550,67 @@
     {
      "id": 123,
      "level": 46,
+     "moves": [
+      "SWORDS-DANCE",
+      "DUAL-WINGBEAT",
+      "CLOSE-COMBAT",
+      "TRAILBLAZE"
+     ],
      "item": null
     },
     {
      "id": 184,
      "level": 46,
+     "moves": [
+      "BELLY-DRUM",
+      "PLAY-ROUGH",
+      "LIQUIDATION",
+      "AQUA-JET"
+     ],
      "item": null
     },
     {
      "id": 49,
      "level": 46,
+     "moves": [
+      "QUIVER-DANCE",
+      "BUG-BUZZ",
+      "SLUDGE-BOMB",
+      "MORNING-SUN"
+     ],
      "item": null
     },
     {
      "id": 127,
      "level": 46,
+     "moves": [
+      "SWORDS-DANCE",
+      "RETURN",
+      "QUICK-ATTACK",
+      "CLOSE-COMBAT"
+     ],
      "item": null
     },
     {
      "id": 12,
      "level": 46,
+     "moves": [
+      "QUIVER-DANCE",
+      "HURRICANE",
+      "BUG-BUZZ",
+      "SLEEP-POWDER"
+     ],
      "item": null
     },
     {
      "id": 55,
      "level": 47,
+     "moves": [
+      "HYDRO-PUMP",
+      "ICE-BEAM",
+      "PSYCHIC",
+      "FLIP-TURN"
+     ],
      "item": null
     }
    ],
@@ -339,31 +627,67 @@
     {
      "id": 25,
      "level": 47,
+     "moves": [
+      "THUNDERBOLT",
+      "VOLT-SWITCH",
+      "SURF",
+      "KNOCK-OFF"
+     ],
      "item": "LIGHT_BALL"
     },
     {
      "id": 131,
      "level": 47,
+     "moves": [
+      "FREEZE-DRY",
+      "HYDRO-PUMP",
+      "ALLURING-VOICE",
+      "THUNDERBOLT"
+     ],
      "item": null
     },
     {
      "id": 18,
      "level": 47,
+     "moves": [
+      "HURRICANE",
+      "HEAT-WAVE",
+      "U-TURN",
+      "ROOST"
+     ],
      "item": null
     },
     {
      "id": 57,
      "level": 47,
+     "moves": [
+      "STEALTH-ROCK",
+      "CLOSE-COMBAT",
+      "RAGE-FIST",
+      "U-TURN"
+     ],
      "item": null
     },
     {
      "id": 12,
      "level": 47,
+     "moves": [
+      "QUIVER-DANCE",
+      "HURRICANE",
+      "BUG-BUZZ",
+      "SLEEP-POWDER"
+     ],
      "item": null
     },
     {
      "id": 93,
      "level": 48,
+     "moves": [
+      "NASTY-PLOT",
+      "SHADOW-BALL",
+      "SLUDGE-BOMB",
+      "FOCUS-BLAST"
+     ],
      "item": null
     }
    ],
@@ -380,31 +704,67 @@
     {
      "id": 9501,
      "level": 46,
+     "moves": [
+      "QUIVER-DANCE",
+      "HURRICANE",
+      "BUG-BUZZ",
+      "SLEEP-POWDER"
+     ],
      "item": null
     },
     {
      "id": 9505,
      "level": 46,
+     "moves": [
+      "STEALTH-ROCK",
+      "EARTH-POWER",
+      "SLUDGE-WAVE",
+      "ICE-BEAM"
+     ],
      "item": null
     },
     {
      "id": 9508,
      "level": 46,
+     "moves": [
+      "EARTH-POWER",
+      "SLUDGE-WAVE",
+      "ICE-BEAM",
+      "FLAMETHROWER"
+     ],
      "item": null
     },
     {
      "id": 9509,
      "level": 46,
+     "moves": [
+      "GIGA-DRAIN",
+      "SLUDGE-BOMB",
+      "STRENGTH-SAP",
+      "SLEEP-POWDER"
+     ],
      "item": null
     },
     {
      "id": 9515,
      "level": 46,
+     "moves": [
+      "STRENGTH-SAP",
+      "POWER-WHIP",
+      "POISON-JAB",
+      "KNOCK-OFF"
+     ],
      "item": null
     },
     {
      "id": 9517,
      "level": 47,
+     "moves": [
+      "DRAGON-DANCE",
+      "WATERFALL",
+      "EARTHQUAKE",
+      "SCALE-SHOT"
+     ],
      "item": null
     }
    ],
@@ -421,31 +781,67 @@
     {
      "id": 95,
      "level": 46,
+     "moves": [
+      "EARTHQUAKE",
+      "ROCK-BLAST",
+      "STEALTH-ROCK",
+      "EXPLOSION"
+     ],
      "item": null
     },
     {
      "id": 76,
      "level": 46,
+     "moves": [
+      "STEALTH-ROCK",
+      "EARTHQUAKE",
+      "STONE-EDGE",
+      "EXPLOSION"
+     ],
      "item": null
     },
     {
      "id": 38,
      "level": 46,
+     "moves": [
+      "FLAMETHROWER",
+      "ENERGY-BALL",
+      "WILL-O-WISP",
+      "ENCORE"
+     ],
      "item": null
     },
     {
      "id": 42,
      "level": 46,
+     "moves": [
+      "BRAVE-BIRD",
+      "ROOST",
+      "TAUNT",
+      "SUPER-FANG"
+     ],
      "item": null
     },
     {
      "id": 141,
      "level": 46,
+     "moves": [
+      "SWORDS-DANCE",
+      "LIQUIDATION",
+      "STONE-EDGE",
+      "SUPERPOWER"
+     ],
      "item": null
     },
     {
      "id": 139,
      "level": 47,
+     "moves": [
+      "SHELL-SMASH",
+      "HYDRO-PUMP",
+      "ICE-BEAM",
+      "EARTH-POWER"
+     ],
      "item": "HARD_STONE"
     }
    ],
@@ -462,31 +858,67 @@
     {
      "id": 62,
      "level": 46,
+     "moves": [
+      "BULK-UP",
+      "DRAIN-PUNCH",
+      "KNOCK-OFF",
+      "LIQUIDATION"
+     ],
      "item": null
     },
     {
      "id": 26,
      "level": 46,
+     "moves": [
+      "NASTY-PLOT",
+      "THUNDERBOLT",
+      "FOCUS-BLAST",
+      "SURF"
+     ],
      "item": null
     },
     {
      "id": 59,
      "level": 46,
+     "moves": [
+      "FLARE-BLITZ",
+      "EXTREME-SPEED",
+      "CLOSE-COMBAT",
+      "MORNING-SUN"
+     ],
      "item": null
     },
     {
      "id": 112,
      "level": 46,
+     "moves": [
+      "STEALTH-ROCK",
+      "EARTHQUAKE",
+      "STONE-EDGE",
+      "SWORDS-DANCE"
+     ],
      "item": null
     },
     {
      "id": 103,
      "level": 46,
+     "moves": [
+      "LEAF-STORM",
+      "PSYSHOCK",
+      "ANCIENT-POWER",
+      "GIGA-DRAIN"
+     ],
      "item": null
     },
     {
      "id": 130,
      "level": 47,
+     "moves": [
+      "DRAGON-DANCE",
+      "WATERFALL",
+      "EARTHQUAKE",
+      "SCALE-SHOT"
+     ],
      "item": null
     }
    ],
@@ -503,31 +935,67 @@
     {
      "id": 55,
      "level": 46,
+     "moves": [
+      "HYDRO-PUMP",
+      "ICE-BEAM",
+      "PSYCHIC",
+      "FLIP-TURN"
+     ],
      "item": null
     },
     {
      "id": 119,
      "level": 46,
+     "moves": [
+      "WATERFALL",
+      "KNOCK-OFF",
+      "DRILL-RUN",
+      "MEGAHORN"
+     ],
      "item": null
     },
     {
      "id": 99,
      "level": 46,
+     "moves": [
+      "SWORDS-DANCE",
+      "CRABHAMMER",
+      "KNOCK-OFF",
+      "HIGH-HORSEPOWER"
+     ],
      "item": null
     },
     {
      "id": 73,
      "level": 46,
+     "moves": [
+      "KNOCK-OFF",
+      "FLIP-TURN",
+      "RAPID-SPIN",
+      "SLUDGE-BOMB"
+     ],
      "item": null
     },
     {
      "id": 171,
      "level": 46,
+     "moves": [
+      "SCALD",
+      "THUNDERBOLT",
+      "VOLT-SWITCH",
+      "TOXIC"
+     ],
      "item": null
     },
     {
      "id": 130,
      "level": 47,
+     "moves": [
+      "DRAGON-DANCE",
+      "WATERFALL",
+      "EARTHQUAKE",
+      "SCALE-SHOT"
+     ],
      "item": null
     }
    ],
@@ -544,31 +1012,67 @@
     {
      "id": 26,
      "level": 46,
+     "moves": [
+      "NASTY-PLOT",
+      "THUNDERBOLT",
+      "FOCUS-BLAST",
+      "SURF"
+     ],
      "item": null
     },
     {
      "id": 36,
      "level": 46,
+     "moves": [
+      "STEALTH-ROCK",
+      "MOONBLAST",
+      "MOONLIGHT",
+      "THUNDER-WAVE"
+     ],
      "item": null
     },
     {
      "id": 40,
      "level": 46,
+     "moves": [
+      "STEALTH-ROCK",
+      "HYPER-VOICE",
+      "DAZZLING-GLEAM",
+      "FIRE-BLAST"
+     ],
      "item": null
     },
     {
      "id": 124,
      "level": 46,
+     "moves": [
+      "ICE-BEAM",
+      "PSYCHIC",
+      "FOCUS-BLAST",
+      "LOVELY-KISS"
+     ],
      "item": null
     },
     {
      "id": 122,
      "level": 46,
+     "moves": [
+      "NASTY-PLOT",
+      "DAZZLING-GLEAM",
+      "FOCUS-BLAST",
+      "PSYSHOCK"
+     ],
      "item": null
     },
     {
      "id": 113,
      "level": 47,
+     "moves": [
+      "SEISMIC-TOSS",
+      "SOFT-BOILED",
+      "THUNDER-WAVE",
+      "STEALTH-ROCK"
+     ],
      "item": null
     }
    ],
@@ -585,31 +1089,67 @@
     {
      "id": 24,
      "level": 46,
+     "moves": [
+      "COIL",
+      "GUNK-SHOT",
+      "AQUA-TAIL",
+      "SUCKER-PUNCH"
+     ],
      "item": null
     },
     {
      "id": 110,
      "level": 46,
+     "moves": [
+      "SLUDGE-BOMB",
+      "FLAMETHROWER",
+      "TAUNT",
+      "PAIN-SPLIT"
+     ],
      "item": null
     },
     {
      "id": 71,
      "level": 46,
+     "moves": [
+      "STRENGTH-SAP",
+      "POWER-WHIP",
+      "POISON-JAB",
+      "KNOCK-OFF"
+     ],
      "item": null
     },
     {
      "id": 52,
      "level": 46,
+     "moves": [
+      "FAKE-OUT",
+      "U-TURN",
+      "PLAY-ROUGH",
+      "KNOCK-OFF"
+     ],
      "item": null
     },
     {
      "id": 108,
      "level": 46,
+     "moves": [
+      "BODY-SLAM",
+      "POWER-WHIP",
+      "FIRE-BLAST",
+      "ICE-BEAM"
+     ],
      "item": null
     },
     {
      "id": 42,
      "level": 47,
+     "moves": [
+      "BRAVE-BIRD",
+      "ROOST",
+      "TAUNT",
+      "SUPER-FANG"
+     ],
      "item": null
     }
    ],
