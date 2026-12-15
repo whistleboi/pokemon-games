@@ -100,7 +100,11 @@ lint() {
 }
 
 # timing: every finished suite's seconds go to out/timings.tsv (date, name, seconds, fails, checks made), for ROADMAP_CHECKS.md.
-note_time() { printf "%s\t%s\t%s\t%s\t%s\n" "$(date +%F)" "$1" "$2" "$3" "$4" >> "$O/timings.tsv"; }
+note_time() { printf "%s\t%s\t%s\t%s\t%s\t%s\n" "$(date +%F)" "$1" "$2" "$3" "$4" "$5" >> "$O/timings.tsv"; }   # (+ peak MB, 12-14)
+
+# peak <log>: the suite's peak memory in MB (harness_head.py prints it at exit; Checks 12-14); mb <log>: ", N MB" or nothing.
+peak() { grep -oE '\(peak memory: [0-9]+ MB\)' "$1" | tail -1 | grep -oE '[0-9]+'; }
+mb() { local p; p=$(peak "$1"); [ -n "$p" ] && echo ", $p MB"; }
 
 # checks <log>: how many checks a suite made (its "ok" / "FAIL" lines): compare before and after moving or merging tests.
 checks() { grep -cE '^ *(ok|OK|FAIL)( |$)' "$1"; }

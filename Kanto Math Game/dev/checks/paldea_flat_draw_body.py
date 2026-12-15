@@ -102,6 +102,7 @@ for _gk, _ge in _geo.items():
     _h = _sc.holes(_tl)
     if _h:
         _holes.append((_mk, len(_h), _h[:2]))
-    del _sc
+    _sc.release(); del _sc   # (Checks 12-14: its textures and buffers are on the card - del alone kept every one: 7.8 GB
+    #  after Paldea's 80-odd scenes; release() as live3d._keep does)
 check(_n >= 80 and not _holes, f"every Paldea / Kitakami / Terarium scene ({_n}) has floor under each walked tile {_holes[:5]}")
 print(f"##### {fails} failures")

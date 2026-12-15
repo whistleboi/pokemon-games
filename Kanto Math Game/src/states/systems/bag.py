@@ -760,7 +760,7 @@ class BagState(GameState):
             self._back_to_bag(["It won't have any effect."])
             return
         sky = str(getattr(p, "form", "normal")) != "sky"
-        if sky and not 6 <= __import__("src.world.game_clock", fromlist=["now"]).now().hour < 20:
+        if sky and __import__("src.world.game_clock", fromlist=["is_night"]).is_night():
             self._back_to_bag(["Nothing happened... Shaymin changes in the daytime."])
             return
         rec = story._pokemon_record(p)
@@ -1198,6 +1198,14 @@ class BagState(GameState):
         if "cgear" in data:  # the C-Gear (Black 2): the Entralink, Pass Powers, a Funfest Mission (src/world/funfest.py)
             from src.world import funfest
             funfest.cgear(self, self._back_to_bag)
+            return
+        if "world_item" in data:  # a key item that is a region's own menu: src/world/<module>.use_item(bag, back) (X's O-Powers, 12-14)
+            import importlib
+            importlib.import_module("src.world." + str(data["world_item"])).use_item(self, self._back_to_bag)
+            return
+        if "holo" in data:  # the Holo Caster (X): the Holo Clips you've been sent, to watch again (src/world/kalos_story.py)
+            from src.world import kalos_story
+            kalos_story.holo_caster(self, self._back_to_bag)
             return
         if "medals" in data:  # the Medal Box (B2W2's Medal Rally): the Medals you have
             from src.world import medals

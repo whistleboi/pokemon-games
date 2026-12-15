@@ -792,7 +792,19 @@ class Scene:
                 pass
         self.parts = []
         self.__dict__["_gl"] = []
-        self._sprites = {}
+        self.__dict__["_terr"] = {}
+        self.__dict__["_sprites"] = {}
+
+    def __del__(self):
+        """A scene let go of without release() frees its card memory here (12-14, Checks: 0.6-1 GB a Paldea scene kept on the
+        card after a check dropped it). Twice is fine (release() empties its lists), and so is no context or the interpreter
+        shutting down (errors swallowed)."""
+        try:
+            d = self.__dict__
+            if d.get("_gl") or d.get("_terr") or d.get("_sprites"):
+                self.release()
+        except Exception:
+            pass
 
     def holes(self, tiles):
         """The tiles given with nothing of the scene under their middles. (12-06: every triangle's tiles tested at once -

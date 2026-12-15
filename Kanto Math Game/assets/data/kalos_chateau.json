@@ -1,0 +1,1546 @@
+{
+ "_source": "Pokemon X's trainer table (kanto_handoff/kalos_map_tools/xchateau.py)",
+ "nobles": [
+  {
+   "id": 189,
+   "name": "Baron Moray",
+   "rank": 0,
+   "look": "butler",
+   "who": null,
+   "team": [
+    661
+   ],
+   "levels": [
+    15
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 190,
+   "name": "Viscount Ardmore",
+   "rank": 1,
+   "look": "butler",
+   "who": null,
+   "team": [
+    677
+   ],
+   "levels": [
+    20
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 191,
+   "name": "Earl Glen",
+   "rank": 2,
+   "look": "butler",
+   "who": null,
+   "team": [
+    702,
+    397
+   ],
+   "levels": [
+    25,
+    25
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 192,
+   "name": "Marquis Arran",
+   "rank": 3,
+   "look": "butler",
+   "who": null,
+   "team": [
+    617,
+    142
+   ],
+   "levels": [
+    35,
+    35
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 193,
+   "name": "Duke Turner",
+   "rank": 4,
+   "look": "butler",
+   "who": null,
+   "team": [
+    545,
+    189,
+    26
+   ],
+   "levels": [
+    45,
+    45,
+    45
+   ],
+   "items": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": 194,
+   "name": "Baron Evran",
+   "rank": 0,
+   "look": "rich_boy",
+   "who": null,
+   "team": [
+    406
+   ],
+   "levels": [
+    15
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 195,
+   "name": "Baron Marseille",
+   "rank": 0,
+   "look": "rich_boy",
+   "who": null,
+   "team": [
+    692
+   ],
+   "levels": [
+    15
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 196,
+   "name": "Baron Lyon",
+   "rank": 0,
+   "look": "rich_boy",
+   "who": null,
+   "team": [
+    280
+   ],
+   "levels": [
+    15
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 197,
+   "name": "Baron Orvault",
+   "rank": 0,
+   "look": "rich_boy",
+   "who": null,
+   "team": [
+    54
+   ],
+   "levels": [
+    15
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 198,
+   "name": "Baron Herisson",
+   "rank": 0,
+   "look": "rich_boy",
+   "who": null,
+   "team": [
+    116
+   ],
+   "levels": [
+    15
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 199,
+   "name": "Viscount Gourdon",
+   "rank": 1,
+   "look": "rich_boy",
+   "who": null,
+   "team": [
+    43
+   ],
+   "levels": [
+    20
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 200,
+   "name": "Viscount Braine",
+   "rank": 1,
+   "look": "rich_boy",
+   "who": null,
+   "team": [
+    690
+   ],
+   "levels": [
+    20
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 201,
+   "name": "Viscount Herault",
+   "rank": 1,
+   "look": "rich_boy",
+   "who": null,
+   "team": [
+    667
+   ],
+   "levels": [
+    20
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 202,
+   "name": "Earl Royan",
+   "rank": 2,
+   "look": "rich_boy",
+   "who": null,
+   "team": [
+    93,
+    583
+   ],
+   "levels": [
+    25,
+    25
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 203,
+   "name": "Marquis Caen",
+   "rank": 3,
+   "look": "rich_boy",
+   "who": null,
+   "team": [
+    561,
+    471
+   ],
+   "levels": [
+    35,
+    35
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 204,
+   "name": "Duke Lormont",
+   "rank": 4,
+   "look": "rich_boy",
+   "who": null,
+   "team": [
+    407,
+    65,
+    462
+   ],
+   "levels": [
+    45,
+    45,
+    45
+   ],
+   "items": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": 205,
+   "name": "Baron Denis",
+   "rank": 0,
+   "look": "monsieur",
+   "who": null,
+   "team": [
+    447
+   ],
+   "levels": [
+    15
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 206,
+   "name": "Viscount Cullinan",
+   "rank": 1,
+   "look": "monsieur",
+   "who": null,
+   "team": [
+    674
+   ],
+   "levels": [
+    20
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 207,
+   "name": "Viscount Tolkowsky",
+   "rank": 1,
+   "look": "monsieur",
+   "who": null,
+   "team": [
+    610
+   ],
+   "levels": [
+    20
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 208,
+   "name": "Viscount Orloff",
+   "rank": 1,
+   "look": "monsieur",
+   "who": null,
+   "team": [
+    619
+   ],
+   "levels": [
+    20
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 209,
+   "name": "Earl Lesotho",
+   "rank": 2,
+   "look": "monsieur",
+   "who": null,
+   "team": [
+    67,
+    611
+   ],
+   "levels": [
+    25,
+    25
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 210,
+   "name": "Earl Gruosi",
+   "rank": 2,
+   "look": "monsieur",
+   "who": null,
+   "team": [
+    70,
+    533
+   ],
+   "levels": [
+    25,
+    25
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 211,
+   "name": "Earl Nassak",
+   "rank": 2,
+   "look": "monsieur",
+   "who": null,
+   "team": [
+    335,
+    247
+   ],
+   "levels": [
+    25,
+    25
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 212,
+   "name": "Earl Sancy",
+   "rank": 2,
+   "look": "monsieur",
+   "who": null,
+   "team": [
+    148,
+    552
+   ],
+   "levels": [
+    25,
+    25
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 213,
+   "name": "Earl Nizam",
+   "rank": 2,
+   "look": "monsieur",
+   "who": null,
+   "team": [
+    455,
+    112
+   ],
+   "levels": [
+    25,
+    25
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 214,
+   "name": "Marquis Grisognono",
+   "rank": 3,
+   "look": "monsieur",
+   "who": null,
+   "team": [
+    469,
+    675
+   ],
+   "levels": [
+    35,
+    35
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 215,
+   "name": "Duke Hennessy",
+   "rank": 4,
+   "look": "monsieur",
+   "who": null,
+   "team": [
+    398,
+    34,
+    612
+   ],
+   "levels": [
+    50,
+    50,
+    50
+   ],
+   "items": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": 216,
+   "name": "Baroness Maryline",
+   "rank": 0,
+   "look": "lady",
+   "who": null,
+   "team": [
+    165
+   ],
+   "levels": [
+    15
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 217,
+   "name": "Baroness Estelle",
+   "rank": 0,
+   "look": "lady",
+   "who": null,
+   "team": [
+    187
+   ],
+   "levels": [
+    15
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 218,
+   "name": "Baroness Maelys",
+   "rank": 0,
+   "look": "lady",
+   "who": null,
+   "team": [
+    325
+   ],
+   "levels": [
+    15
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 219,
+   "name": "Baroness Cadette",
+   "rank": 0,
+   "look": "lady",
+   "who": null,
+   "team": [
+    412
+   ],
+   "levels": [
+    15
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 220,
+   "name": "Baroness Francine",
+   "rank": 0,
+   "look": "lady",
+   "who": null,
+   "team": [
+    669
+   ],
+   "levels": [
+    15
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 221,
+   "name": "Viscountess Danielle",
+   "rank": 1,
+   "look": "lady",
+   "who": null,
+   "team": [
+    352
+   ],
+   "levels": [
+    20
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 222,
+   "name": "Viscountess Anne-Laure",
+   "rank": 1,
+   "look": "lady",
+   "who": null,
+   "team": [
+    133
+   ],
+   "levels": [
+    20
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 223,
+   "name": "Viscountess Beatrice",
+   "rank": 1,
+   "look": "lady",
+   "who": null,
+   "team": [
+    72
+   ],
+   "levels": [
+    20
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 224,
+   "name": "Countess Anita",
+   "rank": 2,
+   "look": "lady",
+   "who": null,
+   "team": [
+    166,
+    122
+   ],
+   "levels": [
+    25,
+    25
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 225,
+   "name": "Marchioness Alyssa",
+   "rank": 3,
+   "look": "lady",
+   "who": null,
+   "team": [
+    334,
+    700
+   ],
+   "levels": [
+    35,
+    35
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 226,
+   "name": "Duchess Robin",
+   "rank": 4,
+   "look": "lady",
+   "who": null,
+   "team": [
+    182,
+    706,
+    671
+   ],
+   "levels": [
+    45,
+    45,
+    45
+   ],
+   "items": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": 227,
+   "name": "Baroness Renée",
+   "rank": 0,
+   "look": "madame",
+   "who": null,
+   "team": [
+    664
+   ],
+   "levels": [
+    15
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 228,
+   "name": "Viscountess Ayla",
+   "rank": 1,
+   "look": "madame",
+   "who": null,
+   "team": [
+    684
+   ],
+   "levels": [
+    20
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 229,
+   "name": "Viscountess Mathilde",
+   "rank": 1,
+   "look": "madame",
+   "who": null,
+   "team": [
+    543
+   ],
+   "levels": [
+    20
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 230,
+   "name": "Viscountess Regine",
+   "rank": 1,
+   "look": "madame",
+   "who": null,
+   "team": [
+    557
+   ],
+   "levels": [
+    20
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 231,
+   "name": "Countess Mira",
+   "rank": 2,
+   "look": "madame",
+   "who": null,
+   "team": [
+    28,
+    227
+   ],
+   "levels": [
+    25,
+    25
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 232,
+   "name": "Countess Eliane",
+   "rank": 2,
+   "look": "madame",
+   "who": null,
+   "team": [
+    305,
+    185
+   ],
+   "levels": [
+    25,
+    25
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 233,
+   "name": "Countess Patricia",
+   "rank": 2,
+   "look": "madame",
+   "who": null,
+   "team": [
+    324,
+    680
+   ],
+   "levels": [
+    25,
+    25
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 234,
+   "name": "Countess Edith",
+   "rank": 2,
+   "look": "madame",
+   "who": null,
+   "team": [
+    544,
+    75
+   ],
+   "levels": [
+    25,
+    25
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 235,
+   "name": "Countess Adele",
+   "rank": 2,
+   "look": "madame",
+   "who": null,
+   "team": [
+    372,
+    219
+   ],
+   "levels": [
+    25,
+    25
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 236,
+   "name": "Marchioness Amandine",
+   "rank": 3,
+   "look": "madame",
+   "who": null,
+   "team": [
+    470,
+    713
+   ],
+   "levels": [
+    35,
+    35
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 237,
+   "name": "Duchess Odele",
+   "rank": 4,
+   "look": "madame",
+   "who": null,
+   "team": [
+    76,
+    62,
+    306
+   ],
+   "levels": [
+    45,
+    45,
+    45
+   ],
+   "items": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": 238,
+   "name": "Baroness Camille",
+   "rank": 0,
+   "look": "maid",
+   "who": null,
+   "team": [
+    399
+   ],
+   "levels": [
+    15
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 239,
+   "name": "Viscountess Julia",
+   "rank": 1,
+   "look": "maid",
+   "who": null,
+   "team": [
+    672
+   ],
+   "levels": [
+    20
+   ],
+   "items": [
+    null
+   ]
+  },
+  {
+   "id": 240,
+   "name": "Countess Ida",
+   "rank": 2,
+   "look": "maid",
+   "who": null,
+   "team": [
+    183,
+    294
+   ],
+   "levels": [
+    25,
+    25
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 241,
+   "name": "Marchioness Amelie",
+   "rank": 3,
+   "look": "maid",
+   "who": null,
+   "team": [
+    321,
+    115
+   ],
+   "levels": [
+    35,
+    35
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 242,
+   "name": "Duchess Elise",
+   "rank": 4,
+   "look": "maid",
+   "who": null,
+   "team": [
+    184,
+    295,
+    31
+   ],
+   "levels": [
+    45,
+    45,
+    45
+   ],
+   "items": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": 244,
+   "name": "Marchioness Fiona",
+   "rank": 3,
+   "look": "furisode",
+   "who": null,
+   "team": [
+    531,
+    531
+   ],
+   "levels": [
+    35,
+    35
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 246,
+   "name": "Marchioness Keira",
+   "rank": 3,
+   "look": "furisode",
+   "who": null,
+   "team": [
+    531,
+    531
+   ],
+   "levels": [
+    35,
+    35
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 247,
+   "name": "Duchess Sabine",
+   "rank": 4,
+   "look": "furisode",
+   "who": null,
+   "team": [
+    531,
+    531,
+    531
+   ],
+   "levels": [
+    45,
+    45,
+    45
+   ],
+   "items": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": 249,
+   "name": "Marchioness Yolande",
+   "rank": 3,
+   "look": "furisode",
+   "who": null,
+   "team": [
+    531,
+    531
+   ],
+   "levels": [
+    35,
+    35
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 251,
+   "name": "Marchioness Meriel",
+   "rank": 3,
+   "look": "furisode",
+   "who": null,
+   "team": [
+    531,
+    531
+   ],
+   "levels": [
+    35,
+    35
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 252,
+   "name": "Duchess Rosalie",
+   "rank": 4,
+   "look": "furisode",
+   "who": null,
+   "team": [
+    531,
+    531,
+    531
+   ],
+   "levels": [
+    45,
+    45,
+    45
+   ],
+   "items": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": 253,
+   "name": "Duchess Ione",
+   "rank": 4,
+   "look": "furisode",
+   "who": null,
+   "team": [
+    531,
+    531,
+    531
+   ],
+   "levels": [
+    45,
+    45,
+    45
+   ],
+   "items": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": 254,
+   "name": "Marchioness Viola",
+   "rank": 3,
+   "look": "leader",
+   "who": "viola",
+   "team": [
+    284,
+    666
+   ],
+   "levels": [
+    40,
+    40
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 255,
+   "name": "Marchioness Korrina",
+   "rank": 3,
+   "look": "leader",
+   "who": "korrina",
+   "team": [
+    701,
+    68
+   ],
+   "levels": [
+    40,
+    40
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 256,
+   "name": "Marquis Ramos",
+   "rank": 3,
+   "look": "leader",
+   "who": "ramos",
+   "team": [
+    189,
+    673
+   ],
+   "levels": [
+    40,
+    40
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 257,
+   "name": "Marquis Clemont",
+   "rank": 3,
+   "look": "leader",
+   "who": "clemont",
+   "team": [
+    82,
+    695
+   ],
+   "levels": [
+    40,
+    40
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 258,
+   "name": "Marchioness Valerie",
+   "rank": 3,
+   "look": "leader",
+   "who": "valerie",
+   "team": [
+    303,
+    700
+   ],
+   "levels": [
+    40,
+    40
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 259,
+   "name": "Marchioness Olympia",
+   "rank": 3,
+   "look": "leader",
+   "who": "olympia",
+   "team": [
+    561,
+    678
+   ],
+   "levels": [
+    40,
+    40
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 260,
+   "name": "Marquis Wulfric",
+   "rank": 3,
+   "look": "leader",
+   "who": "wulfric",
+   "team": [
+    615,
+    713
+   ],
+   "levels": [
+    40,
+    40
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 261,
+   "name": "Marquis Grant",
+   "rank": 3,
+   "look": "leader",
+   "who": "grant",
+   "team": [
+    699,
+    697
+   ],
+   "levels": [
+    40,
+    40
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 262,
+   "name": "Marchioness Viola",
+   "rank": 3,
+   "look": "leader",
+   "who": "viola",
+   "team": [
+    284,
+    666
+   ],
+   "levels": [
+    50,
+    50
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 263,
+   "name": "Marchioness Korrina",
+   "rank": 3,
+   "look": "leader",
+   "who": "korrina",
+   "team": [
+    701,
+    448
+   ],
+   "levels": [
+    50,
+    50
+   ],
+   "items": [
+    null,
+    "Lucarionite"
+   ]
+  },
+  {
+   "id": 264,
+   "name": "Marquis Ramos",
+   "rank": 3,
+   "look": "leader",
+   "who": "ramos",
+   "team": [
+    71,
+    673
+   ],
+   "levels": [
+    50,
+    50
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 265,
+   "name": "Marquis Clemont",
+   "rank": 3,
+   "look": "leader",
+   "who": "clemont",
+   "team": [
+    462,
+    695
+   ],
+   "levels": [
+    50,
+    50
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 266,
+   "name": "Marchioness Valerie",
+   "rank": 3,
+   "look": "leader",
+   "who": "valerie",
+   "team": [
+    303,
+    700
+   ],
+   "levels": [
+    50,
+    50
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 267,
+   "name": "Marchioness Olympia",
+   "rank": 3,
+   "look": "leader",
+   "who": "olympia",
+   "team": [
+    199,
+    678
+   ],
+   "levels": [
+    50,
+    50
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 268,
+   "name": "Marquis Wulfric",
+   "rank": 3,
+   "look": "leader",
+   "who": "wulfric",
+   "team": [
+    460,
+    713
+   ],
+   "levels": [
+    50,
+    50
+   ],
+   "items": [
+    null,
+    null
+   ]
+  },
+  {
+   "id": 272,
+   "name": "Duke Wikstrom",
+   "rank": 4,
+   "look": "elite",
+   "who": "wikstrom",
+   "team": [
+    212,
+    476,
+    681
+   ],
+   "levels": [
+    55,
+    55,
+    55
+   ],
+   "items": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": 273,
+   "name": "Duchess Malva",
+   "rank": 4,
+   "look": "elite",
+   "who": "malva",
+   "team": [
+    668,
+    609,
+    663
+   ],
+   "levels": [
+    55,
+    55,
+    55
+   ],
+   "items": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": 274,
+   "name": "Duchess Drasna",
+   "rank": 4,
+   "look": "elite",
+   "who": "drasna",
+   "team": [
+    691,
+    334,
+    715
+   ],
+   "levels": [
+    55,
+    55,
+    55
+   ],
+   "items": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": 275,
+   "name": "Duke Siebold",
+   "rank": 4,
+   "look": "elite",
+   "who": "siebold",
+   "team": [
+    693,
+    121,
+    689
+   ],
+   "levels": [
+    55,
+    55,
+    55
+   ],
+   "items": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": 277,
+   "name": "Grand Duchess Diantha",
+   "rank": 5,
+   "look": "champion",
+   "who": "diantha",
+   "team": [
+    701,
+    711,
+    706,
+    282
+   ],
+   "levels": [
+    60,
+    60,
+    60,
+    60
+   ],
+   "items": [
+    null,
+    null,
+    null,
+    "Gardevoirite"
+   ]
+  },
+  {
+   "id": 278,
+   "name": "Duchess Nicolette",
+   "rank": 4,
+   "look": "furisode",
+   "who": null,
+   "team": [
+    531,
+    531,
+    531
+   ],
+   "levels": [
+    45,
+    45,
+    45
+   ],
+   "items": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": 279,
+   "name": "Marquis Grant",
+   "rank": 3,
+   "look": "leader",
+   "who": "grant",
+   "team": [
+    699,
+    697
+   ],
+   "levels": [
+    50,
+    50
+   ],
+   "items": [
+    null,
+    null
+   ]
+  }
+ ]
+}

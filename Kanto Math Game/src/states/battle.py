@@ -37,6 +37,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
     def __new__(cls, *args, **kwargs):
         # A double battle (options {"double": True}) is its own class, so every caller that builds a trainer battle from
         # data gets one by the flag alone (Luana now; Twins and tag battles later).
+        if cls is TrainerBattleState and (kwargs.get("options") or {}).get("many") not in (None, False):   # (several foes out at once: S10, battle_many.py; {} is on)
+            from src.states.battle_many import ManyTrainerBattleState
+            return super().__new__(ManyTrainerBattleState)
         if cls is TrainerBattleState and (kwargs.get("options") or {}).get("rotation"):   # (a wheel of three: Kalos's Maison)
             from src.states.battle_rotation import RotationBattleState
             return super().__new__(RotationBattleState)
@@ -464,6 +467,11 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 return
         self._clear_move_buttons()
         self.chosen_move = name
+        if self.battle_options.get("styles"):   # (S12: Agile / Strong on a mastered move - battle_styles.py)
+            from src.states import battle_styles as _bs
+            _bs.set_style(self, self.player_pokemon, None)
+            if _bs.offer(self, name):
+                return
         self.phase = "MENU"
         self.start_math_phase()
 
@@ -509,6 +517,10 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             if self.starter_battle:
                 text = lines + ["Your partner is worn out, but that was a great first battle!",
                                 "Your team was healed. Time to set off on your journey!"]
+            elif self.battle_options.get("loss_ok"):   # (a battle you may lose and the story goes on: Z-A's partner battle, 12-14)
+                text = lines + ["Player is out of usable Pok\u00e9mon!"] + (
+                    [] if isinstance(self.battle_options["loss_ok"], dict) and self.battle_options["loss_ok"].get("heal") is False
+                    else ["Your team was healed."])
             elif getattr(self, "frontier", None) or getattr(self, "facility", None) or self._sky_soft_loss():  # (a Battle Frontier streak, a facility's battle, a Sky Battle with others still able: it ends, no whiting out)
                 text = lines + ["Player is out of usable Pokémon!"]
             else:
@@ -1039,6 +1051,12 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             out += self.held_end_of_turn(mon)
             if hasattr(self, "_shadow_end_of_turn"):   # (Orre G6: Reverse Mode's chip, and going into it)
                 out += self._shadow_end_of_turn(mon)
+        from src.states import battle_paradox as _px   # (Protosynthesis / Quark Drive on or off as the sun / terrain comes and goes)
+        out += _px.end_of_turn(self, [m for m in (self.player_pokemon, self.opponent_pokemon) if m is not None])
+        if self.battle_options.get("styles"):   # (S12: frostbite's 1/12; Drowsy and Frostbite wear off)
+            from src.states import battle_styles as _bs
+            if _bs.statuses(self):
+                out += _bs.end_of_turn(self, [m for m in (self.player_pokemon, self.opponent_pokemon) if m is not None])
         return out + self.held_after_action()  # (a berry, if the damage put it in a pinch)
 
     STATUS_HELP = {"burn": "A burn takes 1/16 of its HP at the end of every turn and weakens its physical moves.",
@@ -1522,7 +1540,13 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 f"It's waiting to step in when {name} is done."]
 
     def return_to_menu(self):
+        if self.battle_options.get("styles"):   # (S12: DRW / FRB tags)
+            __import__("src.states.battle_styles", fromlist=["dress"]).dress(self)
         lines = self._totem_open()   # (a Totem's aura, as the battle opens: USUM)
+        if not lines and "_stage_q" not in self.__dict__:   # (stat boosts in waiting - Kalos's O-Powers: the queue taken as the
+            from src.world import boosts as _bst              #  battle opens, the first fired now, one at each turn's end)
+            self._stage_q = _bst.take_stages(self.game.story_manager)
+            lines = _bst.fire_stage(self)
         if lines:
             self.show_message(lines, callback=self.return_to_menu)
             return
@@ -1735,6 +1759,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         elif self.weather and not self._weather_announced and self.phase == "MENU":
             self._weather_announced = True
             self.show_message(self.WEATHER_TEXT[self.weather][0], callback=self.return_to_menu)
+        elif self.phase == "MENU" and "_stage_q" not in self.__dict__ and getattr(self.game.story_manager, "story_flags", {}).get("boost_stages"):
+            self.return_to_menu()   # (no opening lines: the first stat boost in waiting fires now - Kalos's O-Powers)
 
     def handle_events(self, events):
         if self.phase in ["OUTRO", "RESOLVE_TURN", "ENEMY_SUMMON", "VICTORY_TEXT", "REWARD_TEXT", "TRAINER_SLIDE_IN", "RETRACT_ANIM", "PLAYER_SUMMON"] or self.faint_anim.active:
@@ -1755,12 +1781,27 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                                     self.exit_battle()
                                 elif self._sky_soft_loss():   # (a Sky Battle lost with others still able: back where you stood, X)
                                     self.exit_battle(lost=True)
+                                elif self.battle_options.get("loss_ok"):   # (losing is fine: no white-out, the story goes on - 12-14)
+                                    self.continue_after_loss_ok()
                                 elif self.starter_battle or getattr(self, "frontier", None) or getattr(self, "xd_colo", None) or getattr(self, "facility", None):
                                     self.continue_after_starter_loss()  # (healed, back where you were)
                                 else:
 
                                     self.perform_battle_black_out()
             return
+
+    def continue_after_loss_ok(self):
+        """A battle you may lose (battle option "loss_ok"; {"heal": false} to leave the team as it is): no white-out, back
+        where you were and the story goes on - the battle's after_battle(battle, False) and its lose flag as any loss."""
+        opt = self.battle_options.get("loss_ok")
+        if not (isinstance(opt, dict) and opt.get("heal") is False):
+            for p in self.game.story_manager.player_team:
+                if p is None:
+                    continue
+                p.heal_full()
+                if hasattr(p, "revert_transform"):
+                    p.revert_transform()
+        self.exit_battle(lost=True)
 
     def continue_after_starter_loss(self):
         """Losing the starter rival battle heals the team and continues the story as if it were won (no prize money)."""
@@ -1844,7 +1885,14 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             if p_ord != o_ord:
                 player_first = p_ord > o_ord
         self._acts_second = id(self.opponent_pokemon if player_first else self.player_pokemon)
-        if player_first:
+        _acts = None
+        if self.battle_options.get("styles"):   # (S12: the foe's style; Legends: Arceus's action order - battle_styles.py)
+            from src.states import battle_styles as _bs
+            _bs.set_style(self, self.opponent_pokemon, _bs.foe_style(self, self.opponent_pokemon, theirs["name"]))
+            _acts = _bs.order(self)
+        if _acts is not None:
+            self.turn_actions += _acts
+        elif player_first:
             self.turn_actions += [self.player_attack, self.opponent_attack]
         else:
             self.turn_actions += [self.opponent_attack, self.player_attack]
@@ -1992,7 +2040,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             my_level = self._level(p)
             gained = max(1, int(growth.battle_xp(base_yield, foe_level, my_level, trainer=trainer)
                                 * affection.xp_mult(p) * xp_held_mult(p) * share_of[id(p)] * _meals.exp_mult(self.game)
-                                * _ffx.exp_mult(self.game.story_manager)))   # (an Exp. Point Pass Power, 12-13)   # (a Lucky Egg's holder: half again; an Exp. Point Power meal, 12-07)
+                                * __import__("src.world.boosts", fromlist=["mult"]).mult(self.game.story_manager, "exp")))   # (an Exp. Point boost: src/world/boosts.py)   # (a Lucky Egg's holder: half again; an Exp. Point Power meal, 12-07)
             if my_level >= cap:
                 if p is lead and my_level < 100:  # (Lv 100 is as high as it goes: no warning)
                     messages.append(f"{p.display_name.upper()} can't grow past Lv {cap} until you beat the next Gym!")
@@ -2049,6 +2097,11 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         target.status = ailment
         if ailment == "sleep":
             target.sleep_turns = random.randint(1, 3)
+        if self.battle_options.get("styles") and ailment in ("sleep", "freeze"):   # (S12: Drowsy / Frostbite, for their turns)
+            from src.states import battle_styles as _bs
+            if _bs.statuses(self):
+                d = self.__dict__.get("_mv_last_d") or {}
+                return _bs.inflicted(self, ailment, target, label, d, d.get("_style"))
         return self.STATUS_TEXT[ailment].format(n=label)
 
     def _status_stops(self, mon, label):
@@ -2067,6 +2120,10 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if held_up is not None and self.turn_count - held_up <= 1:
             return True, [f"{label} can't move while it's held up in the air!"]
         st = getattr(mon, "status", None)
+        if st in ("sleep", "freeze") and self.battle_options.get("styles"):   # (S12: Drowsy / Frostbite - battle_styles.py)
+            from src.states import battle_styles as _bs
+            if _bs.statuses(self):
+                return _bs.stops(self, mon, label)   # (no sleeping through turns, no frozen solid)
         if st == "sleep":
             if getattr(mon, "sleep_turns", 0) > 0:  # 1-3 turns it can't move, then it wakes and acts
                 mon.sleep_turns -= 1
@@ -2146,8 +2203,15 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if getattr(attacker, "_dynamax", None):   # (Dynamaxed: its Max Move / G-Max Move, Max Guard - battle_gimmicks.py)
             d, name = self.max_convert(attacker, name, d)
             self._mv_last_d = d
+        style_lines = []
+        if self.battle_options.get("styles"):   # (S12: its Agile / Strong power, accuracy and PP; a cure of the user's own)
+            from src.states import battle_styles as _bs
+            d, style_lines = _bs.apply_style(self, attacker, name, d)
+            self._mv_last_d = d
+            if _bs.statuses(self):
+                style_lines = style_lines + _bs.after_move(self, attacker, name, att_label)
         shown = d.get("_z_name") or d.get("_max_name") or name.replace("-", " ")
-        lines = z_lines + self.ability_protean(attacker, d, name) + [self.game.assets.get_text("used_move", name=att_label, move=shown)]
+        lines = z_lines + self.ability_protean(attacker, d, name) + [self.game.assets.get_text("used_move", name=att_label, move=shown)] + style_lines
         if d.get("_z_done") is not None:   # (a status Z-Move, Extreme Evoboost: done - no hit)
             return 0, lines + list(d["_z_done"]), False
         if name in movelib.EXPLODE:
@@ -2316,6 +2380,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         lines += berry_lines
         self._cur_move = (name, d)  # (for the abilities in the damage formula)
         extra_mult = self.mv_hit_mult(attacker, defender, name, d, eff)
+        if self.battle_options.get("styles"):   # (S12: frostbite halves special moves, a drowsy target takes 4/3)
+            from src.states import battle_styles as _bs
+            extra_mult *= _bs.hit_mult(self, attacker, defender, d) if _bs.statuses(self) else 1
         for i in range(hits):  # multi-hit moves (Double Kick, Fury Attack...) roll each hit
             if d.get("_each_acc") and i > 0 and acc and not self.mv_sure_hit(attacker, defender, name, d) \
                     and random.uniform(0, 100) >= acc * self.acc_mult(attacker, defender):
@@ -2851,8 +2918,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         own = paldea_prizes.prize(self.game.story_manager, self.trainer_name, self.trainer_class, top)
         if own is not None:
             return own
-        from src.world import funfest as _ffx   # (a Prize Money Pass Power, 12-13)
-        _pm = _ffx.power(self.game.story_manager, "prize")
+        from src.world import boosts as _bst   # (a Prize Money boost: a Pass Power, an O-Power... src/world/boosts.py)
+        _pm = _bst.value(self.game.story_manager, "prize")
         return int(rate * top * _pm) if _pm else rate * top
 
     def _calc_candy_reward(self):
@@ -3342,6 +3409,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if getattr(self, "raid_allies", None):
             self._draw_raid_allies(screen)
         screen.set_clip(None)   # draws into or behind the text box: a back sprite sliding in stops at its top edge)
+        if self.battle_options.get("styles"):   # (S12: who acts next)
+            __import__("src.states.battle_styles", fromlist=["draw_order"]).draw_order(self, screen)
 
         self.game.ui_manager.draw(screen)
         self._snag_draw(screen)
@@ -3495,7 +3564,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         return True
 
     AUTO_TEXT_FRAMES = 45  # (about 2 seconds) a line that's fully shown moves on by itself (Jordan, 11-08); a tap is still quicker
-    NO_AUTO_TEXT = ("SWITCH_PROMPT", "QUIZ_PROMPT", "CATCH_PROMPT", "MENU", "BATTLE", "MOVE_SELECT")
+    NO_AUTO_TEXT = ("SWITCH_PROMPT", "QUIZ_PROMPT", "CATCH_PROMPT", "MENU", "BATTLE", "MOVE_SELECT", "STYLE_SELECT")
     _auto_key, _auto_wait = None, 0
 
     def _auto_text(self):
@@ -3761,6 +3830,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                 elif not self._turn_end_done and self.player_hp > 0 and self.opponent_hp > 0:
                     self._turn_end_done = True
                     weather_msgs = self._weather_end_of_turn() + self.effects_end_of_turn() + self.dynamax_end_of_turn()
+                    weather_msgs = weather_msgs + __import__("src.states.battle_hp_forms", fromlist=["end_of_turn"]).end_of_turn(self)   # (a form change at set HP points: Zygarde's, 12-14)
+                    if self.__dict__.get("_stage_q"):   # (the next stat boost in waiting: Kalos's O-Powers)
+                        weather_msgs = weather_msgs + __import__("src.world.boosts", fromlist=["fire_stage"]).fire_stage(self)
                     if self.battle_options.get("arena") or self.battle_options.get("palace"):   # (the Frontier's rules: the
                         weather_msgs = weather_msgs + __import__("src.world.frontier_rules", fromlist=["pick"]).turn_end(self)                            #  judges, a style change)
                     if weather_msgs:
@@ -3844,6 +3916,17 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
 
 # [REF-0025: Wild Battle Core]
 class WildBattleState(TrainerBattleState):
+    def __new__(cls, game=None, pokemon=None, area_name=None, background_image=None, is_boss_battle=False, *args, **kwargs):
+        # (S10, 12-14) an area whose data asks for S.O.S. helpers that join at once ("sos": {"join": true}): the many-foe
+        # battle (src/states/battle_many.py). Off unless an area says so; never a boss's or a legend's.
+        if cls is WildBattleState and game is not None and pokemon is not None and not is_boss_battle:
+            from src.states import battle_many
+            from src.pokemon import balance as _bal
+            sos = battle_many.sos_options(game, area_name)
+            if sos and not _bal.is_legendary(pokemon.id):
+                return battle_many.SosBattleState(game, pokemon, area_name, background_image=background_image, options={"sos": sos})
+        return super().__new__(cls)
+
     def __init__(self, game, pokemon, area_name, background_image=None, is_boss_battle=False):
         from src.pokemon import variants   # (met in the wild: its born form - a female Oinkologne, a Droopy Tatsugiri... F6 12-12)
         pokemon = variants.for_new(game, pokemon, area_name)
@@ -4108,9 +4191,12 @@ class WildBattleState(TrainerBattleState):
     def catch_yes(self):
         """Throw the chosen ball: the games' catch formula decides (src/pokemon/catching.py). A
         knocked-out Pokemon counts as having 1 HP left."""
+        story = self.game.story_manager
+        _over = catching.blocked(self.game, self.opponent_pokemon)   # (a region's catch-level cap, S11 12-14: no ball is used)
+        if _over:
+            return self._catch_blocked(_over)
         self.phase = "CATCH_ANIMATION"
         self.catch_phase = "THROWN"
-        story = self.game.story_manager
         ball = catching.selected(story)
         catching.use(story, ball)
         self._thrown_ball = ball
@@ -4118,7 +4204,7 @@ class WildBattleState(TrainerBattleState):
         terrain = self.game.loader.area_data.get("STORY_PROGRESSION", {}).get(
             story.current_area_key, {}).get("battle_type", "")
         kw = dict(hp=max(1, self.opponent_hp), max_hp=self.opp_max_hp, turn=max(1, self.turn_count),
-                  fishing=getattr(self, "fishing", False), terrain=terrain)
+                  fishing=getattr(self, "fishing", False), terrain=terrain, **catching.battle_hooks(self))
         if getattr(self, "_mid_battle_throw", False):  # from the Bag mid-battle: the plain odds
             self._catch_result = catching.throw(self.game, foe, ball, **kw)
         else:  # the catch window: bosses are a sure catch, other fails are halved
@@ -4156,6 +4242,15 @@ class WildBattleState(TrainerBattleState):
         self.ball_pos = list(self.ball_start)
         self.catch_t = 0
         self.ball_angle = 0
+
+    def _catch_blocked(self, line):
+        """Over the catch cap: the ball stays in the Bag. Mid-battle, back to the menu; at the catch window, it's a win."""
+        self.phase = "MESSAGE"
+        if getattr(self, "_mid_battle_throw", False):
+            self._mid_battle_throw = False
+            self.show_message([line], callback=self.return_to_menu)
+        else:
+            self.show_message([line], callback=self.catch_no)
 
     def _sure_catch(self):
         """Legendaries, mythicals and boss Pokemon are a sure catch at the catch window (Jordan)."""
@@ -4398,6 +4493,8 @@ class WildBattleState(TrainerBattleState):
         if self.phase == "PLAYER_SUMMON" and getattr(self, "player_summon_anim", None):
             self.player_summon_anim.draw(screen)  # (a Pokemon sent in after a switch)
         screen.set_clip(None)
+        if self.battle_options.get("styles"):   # (S12: who acts next)
+            __import__("src.states.battle_styles", fromlist=["draw_order"]).draw_order(self, screen)
 
         self.game.ui_manager.draw(screen)
         self._draw_catch_extras(screen, catching_now)

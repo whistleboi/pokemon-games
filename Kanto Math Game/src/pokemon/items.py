@@ -112,6 +112,8 @@ FIELD = {
     "POKE_RADAR": {"radar": True, "keep": True, "price": 0, "text": "Use it in tall grass: patches nearby shake, and rare Pokemon may jump out. Keep meeting the same kind to build a chain. It charges as you walk."},
     "VS_SEEKER": {"seeker": True, "keep": True, "price": 0, "text": "Use it out on a route: trainers you've beaten today may want a rematch. It recharges as you walk."},
     "C_GEAR": {"cgear": True, "keep": True, "price": 0, "text": "Black 2's C-Gear: off to the Entralink from routes and towns, your Pass Powers, a Funfest Mission's progress."},   # (12-13: src/world/funfest.py)
+    "O_POWERS": {"world_item": "kalos_opowers", "keep": True, "price": 0, "text": "X's O-Powers: use one from the energy gauge - Capture, Exp. Point, Encounter and more, from Mr. Bonding."},   # (12-14: src/world/kalos_opowers.py)
+    "HOLO_CASTER": {"holo": True, "keep": True, "price": 0, "text": "X's Holo Caster: the Holo Clips you've been sent, kept to watch again."},   # (12-14: kalos_story.holo_caster)
     "MEDAL_BOX": {"medals": True, "keep": True, "price": 0, "text": "A box for the Medals Mr. Medal gives you. Open it to see them."},   # (B2W2's Medal Rally, starter set: src/world/medals.py; 11-20)
 }
 BALL_PRICES = {"POKE_BALLS": 1000, "GREAT_BALL": 600, "ULTRA_BALL": 800, "PREMIER_BALL": 20, "NET_BALL": 1000,
@@ -142,7 +144,8 @@ HELD_BOOSTS = {"SILK_SCARF": "NORMAL", "METAL_COAT": "STEEL", "SPELL_TAG": "GHOS
 FEWER_WILD = {"CLEANSE_TAG", "PURE_INCENSE"}
 DEFENCE_HELD = {"EVIOLITE"}  # (held by a Pokemon that can still evolve: its defences up by half. Route 123, 11-12)  # (held by your lead: fewer wild Pokemon on a map. Mt. Pyre's old woman, 11-12)
 HELD_BOOST = 1.2
-HELD = {"RUSTED_SWORD": {"text": "A worn old sword from the forest. Held by Zacian, it takes its Crowned Sword form in battle."},   # (Galar 12-07: CROWNED)
+HELD = {"BOOSTER_ENERGY": {"text": "Held by a Paradox Pokemon: turns on its Protosynthesis or Quark Drive once, without sun or Electric Terrain. Used up."},   # (12-14: battle_paradox.py; Paldea places them)
+        "RUSTED_SWORD": {"text": "A worn old sword from the forest. Held by Zacian, it takes its Crowned Sword form in battle."},   # (Galar 12-07: CROWNED)
         "RUSTED_SHIELD": {"text": "A worn old shield from the forest. Held by Zamazenta, it takes its Crowned Shield form in battle."},
         "MYSTIC_WATER": {"price": 1000, "text": "Give it to a Pokemon to hold: its Water-type moves hit harder."},
         "CHARCOAL": {"price": 1000, "text": "Give it to a Pokemon to hold: its Fire-type moves hit harder."},
@@ -310,7 +313,7 @@ HELD = {"RUSTED_SWORD": {"text": "A worn old sword from the forest. Held by Zaci
         "UTILITY_UMBRELLA": {"price": 15000, "text": "Held: rain and sun don't change its holder's moves, or the moves that hit it."},
         "MIRROR_HERB": {"price": 30000, "text": "Held: when a foe's stats rise, its holder copies them once. Used up."}}
 # Items that are used up when their effect happens (berries too): the holder's copy leaves the Bag.
-CONSUMED = {"POWER_HERB", "WHITE_HERB", "MENTAL_HERB", "WEAKNESS_POLICY", "BLUNDER_POLICY", "EJECT_PACK", "ROOM_SERVICE", "THROAT_SPRAY", "CELL_BATTERY", "ABSORB_BULB", "LUMINOUS_MOSS", "SNOWBALL", "MIRROR_HERB"}
+CONSUMED = {"BOOSTER_ENERGY", "POWER_HERB", "WHITE_HERB", "MENTAL_HERB", "WEAKNESS_POLICY", "BLUNDER_POLICY", "EJECT_PACK", "ROOM_SERVICE", "THROAT_SPRAY", "CELL_BATTERY", "ABSORB_BULB", "LUMINOUS_MOSS", "SNOWBALL", "MIRROR_HERB"}
 # Held berries (Gen 4 on): eaten in battle when their moment comes.
 PINCH_BERRIES = {"LIECHI_BERRY": "ATTACK", "GANLON_BERRY": "DEFENSE", "SALAC_BERRY": "SPEED", "PETAYA_BERRY": "SPATK",
                  "APICOT_BERRY": "SPDEF", "LANSAT_BERRY": "focus", "STARF_BERRY": "random"}
@@ -385,8 +388,8 @@ def friend_gain(pokemon, n):
     if n > 0:   # (a Befriending Pass Power working: Black 2's C-Gear, src/world/funfest.py, 12-13)
         from src.ui import theme as _th
         if getattr(_th, "GAME", None) is not None:
-            from src.world import funfest as _ff
-            n += int(_ff.power(_th.GAME.story_manager, "befriending") or 0)
+            from src.world import boosts as _bst   # (any source's: src/world/boosts.py)
+            n += int(_bst.add(_th.GAME.story_manager, "befriending"))
     if getattr(pokemon, "held_item", None) == "SOOTHE_BELL":
         n = max(n + 1, n * 3 // 2)
     pokemon.friendship = min(255, int(getattr(pokemon, "friendship", 70) or 70) + n)
@@ -734,6 +737,7 @@ def describe(item):
 
 # (11-22: items the games give that no table above covered; the items_pp suite's "no item without a description")
 OTHER_TEXT = {
+    "RIBBON_LEGEND": "The Legend Ribbon: beat Red on Mt. Silver and every Pokemon on the team wears it (a reward, not a Bag item).",
     "MAX_MUSHROOMS": "Rare mushrooms from the Max Raid dens. Cook three into Max Soup and a Pokemon that can Gigantamax gains the Gigantamax Factor.",
     "DYNITE_ORE": "A glowing ore from the Max Lair. The scientist there trades items for it.",
     "WOODEN_CROWN": "An old wooden crown, worn and weathered. It belongs on the statue in Freezington.",
@@ -765,6 +769,8 @@ OTHER_TEXT = {
     "SPORTY_CAP": "The cap given to the first winner of the Academy Ace Tournament. Wear it with pride!",
     "TEAL_STYLE_CARD": "Kitakami's festival clothes, from Kieran and Carmine's grandma. Proof you're the village's guest.",
     "INDIGO_STYLE_CARD": "Blueberry Academy's uniform and student card, from Director Cyrano.",
+    "SCARLET_BOOK": "A record of an expedition into the Great Crater of Paldea. A name is scrawled on it in a child's hand.",
+    "VIOLET_BOOK": "A record of an expedition into the Great Crater of Paldea. A name is scrawled on it in a child's hand.",
     "ZYGARDE_CELL": "A Cell of Zygarde. Collect them in the Zygarde Cube to put Zygarde together.",
     "ZYGARDE_CUBE": "A case that stores Zygarde Cells and Cores, and teaches Zygarde new moves.",
     "UP_GRADE": "A clear little device. Give it to Porygon and it evolves into Porygon2.",
@@ -859,6 +865,22 @@ for _k, (_id, _t, _who) in ORB_BOOSTS.items():
 for _k, _t in DRIVES.items():
     HELD[_k] = {"price": 1000, "text": f"Held by Genesect: its Techno Blast becomes {_t.title()} type."}
 PLATE_TYPES = {k: t for k, t in HELD_BOOSTS.items() if k.endswith("_PLATE")}  # (and Judgment takes the Plate's type)
+# Silvally's Memories (Alola gap G1, 12-14): held by Silvally, RKS System makes it that type in battle (its picture:
+# sprites/pokemon/mega/773_<type>.png, dev/builders/import_silvally_memories.py) and Multi-Attack takes the type too.
+SILVALLY = 773
+MEMORY_TYPES = {f"{t}_MEMORY": t for t in ("FIGHTING", "FLYING", "POISON", "GROUND", "ROCK", "BUG", "GHOST", "STEEL", "FIRE",
+                                           "WATER", "GRASS", "ELECTRIC", "PSYCHIC", "ICE", "DRAGON", "DARK", "FAIRY")}
+for _k, _t in MEMORY_TYPES.items():
+    HELD.setdefault(_k, {"price": 0, "text": f"A disc of {_t.title()}-type data. Held by Silvally, it becomes {_t.title()} type."})
+
+
+def memory_form(mon):
+    """Silvally's battle form for the Memory it holds (forms.apply_form's dict), or None."""
+    t = MEMORY_TYPES.get(getattr(mon, "held_item", None))
+    if int(getattr(mon, "id", 0) or 0) != SILVALLY or not t:
+        return None
+    return {"form": "memory_" + t.lower(), "name": getattr(mon, "display_name", "SILVALLY"), "types": [t],
+            "stats": dict(getattr(mon, "base_stats", None) or {}), "sprite": f"773_{t.lower()}.png"}
 # Ogerpon's masks (Scarlet / Violet's Teal Mask DLC; 11-17): held by Ogerpon, it takes that mask's form (Grass and the
 # mask's type, the mask's Ability), its moves hit 1.2x harder and Ivy Cudgel takes the mask's type. No mask: the
 # Teal Mask form (Grass, Defiant). Ogerpon's mask can't be knocked off or stolen (battle_moves._removable).

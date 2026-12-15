@@ -381,6 +381,20 @@ class Pokemon:
                 setattr(self, attr, pygame.transform.scale(img, (int(w * 1.25), int(h * 1.25))))
         return self
 
+    def make_totem(self):
+        """Totem-sized (Alola gap G1, 12-14: Samson Oak's sticker prizes, as USUM): its size the biggest there is and drawn
+        bigger in battle, as an alpha is; its stats stay its own. Saved ("totem") and put back as it loads."""
+        if getattr(self, "totem", False):
+            return self
+        self.totem = True
+        self.size = 255
+        for attr in ("image", "back_image"):
+            img = getattr(self, attr, None)
+            if img is not None:
+                w, h = img.get_size()
+                setattr(self, attr, pygame.transform.scale(img, (int(w * 1.25), int(h * 1.25))))
+        return self
+
     def set_volume(self, volume):
         if self.cry:
             self.cry.set_volume(volume)

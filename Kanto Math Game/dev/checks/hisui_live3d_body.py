@@ -207,7 +207,8 @@ check(len(_skp) == 7 and all(_os.path.exists("assets/3d/hisui/" + v) for v in _s
 _want = {_e["scene"]: "_sky_%s.png" % _e["area"] for _e in _geo.values() if _e["outdoor"]}
 check(_want == _skj, "every outdoor map shows its own area's sky (the Fieldlands', the Coastlands' deep blue, ...)")
 _hs = _l3.scene_of(g, "la_ground/L_HORSESHOE_PLAINS.png", at=(0, 0))
-_seen = [v for v in _l3._SCENES.values() if v is not None and "3d/hisui" in v.path.replace("\\", "/")]   # (the scenes this suite already loaded -
+_seen = [v for v in _M3D_SEEN.values() if "3d/hisui" in v.path.replace("\\", "/")]   # (Checks 12-14: maps3d_lib notes each scene it loaded - the old ones are let go now)
+#  (was: the scenes still in live3d._SCENES)   # (the scenes this suite already loaded -
 #  loading more runs out of memory)
 _out = [v for v in _seen if not v.indoor]
 _in = [v for v in _seen if v.indoor]

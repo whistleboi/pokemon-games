@@ -395,8 +395,11 @@ class StoryManager:
         if condition.startswith(("dex_seen:", "dex_caught:")):   # (a region's whole Pokedex seen / caught there, mythicals aside:
             kind, region = condition.split(":", 1)                  #  B2W2's Juniper - the Permit, the Oval Charm; 11-29)
             from src.world import feats, medals
+            top = 649
+            if region.upper().startswith("NATIONAL:"):   # ("dex_caught:NATIONAL:721": X's Game Director - the Shiny Charm,
+                region, top = "NATIONAL", int(region.split(":", 1)[1])   #  Diancie / Hoopa / Volcanion aside; 12-14)
             if region.upper() == "NATIONAL":   # (B2W2's National Pokedex: 1-649, caught anywhere - the Shiny Charm)
-                want = set(range(1, 650)) - medals.MYTHICAL
+                want = set(range(1, top + 1)) - medals.MYTHICAL - {719, 720, 721}
                 if kind == "dex_caught":
                     return want <= feats._owned_ids(self)
             else:
@@ -421,10 +424,8 @@ class StoryManager:
             today = random.Random(f"{_g}@{datetime.date.today().isoformat()}").sample(range(int(of)), int(pick))
             return int(i) in today
         if condition.startswith("time:"):  # (the real clock: "time:night" 8pm-6am, "time:day" otherwise - Platinum's night patrol on Routes 212 and 222, 11-19)
-            import datetime
-            hour = __import__("src.world.game_clock", fromlist=["now"]).now().hour   # (the game's clock)
-            night = hour < 6 or hour >= 20
-            return night if condition.split(":", 1)[1].strip().lower() == "night" else not night
+            from src.world import game_clock   # (the game's clock; 12-14: any part of the day too - "time:morning", "time:evening,night")
+            return game_clock.time_condition(condition.split(":", 1)[1])
         if condition.startswith("caught_kanto:"):  # (kinds of Kanto Pokemon caught: Route 2's aide wants ten before HM Flash, FireRed)
             return self.kanto_caught_count() >= int(condition.split(":", 1)[1])
         if condition.startswith("party_has:"):
@@ -1118,6 +1119,8 @@ class StoryManager:
         self.story_flags.update(cfg.get("start_flags") or {})   # (a region's own mode from the start: REGION_START "start_flags")
         self.story_flags["came_from_region"] = src  # the professor mentions it at the starter screen
         self.use_region_store(region)  # the new home region's own party, PC and Bag
+        for _it, _n in (cfg.get("start_items") or {}).items():   # (REGION_START "start_items": what its hero starts with -
+            self.inventory[_it] = max(self.inventory.get(_it, 0), int(_n))   #  X's Holo Caster, 12-14)
         self.enter_region(region)
         self.assign_region_rival(region)  # the region's canon rival until the player picks one
         self.active_badge_region = region
@@ -1606,8 +1609,8 @@ class StoryManager:
             ],
             "KALOS": [
                 ("BUG_BADGE", "KALOS_MAP"),   # (12-01: the walked maps give the rest as X does - the Old Rod the Ambrette
-                ("FAIRY_BADGE", "HOLO_CASTER"),   # Aquarium's, the Super Rod Route 16's fisherman's, the Amulet Coin the Palace's
-            ],                                    # ball, the TMV Pass Sycamore's, the Mega Ring Korrina's)
+            ],   # Aquarium's, the Super Rod Route 16's fisherman's, the Amulet Coin the Palace's ball, the TMV Pass Sycamore's,
+                 #  the Mega Ring Korrina's; the Holo Caster you start with, as X - REGION_START "start_items", 12-14)
             "ALOLA": [
                 ("MELEMELE_STAMP", "ALOLA_MAP"),
                 ("AKALA_STAMP", "RIDE_PAGER"),  # Charizard Glide, after Akala's grand trial (Sun/Moon)
@@ -1770,6 +1773,7 @@ class StoryManager:
             "caught_date": getattr(p, "caught_date", None),   # (the day it was caught: "YYYY-MM-DD", None before 11-25)
             "caught_area": getattr(p, "caught_area", None), "size": _kept_size(p),   # (Hisui, 12-02: where caught;
             "alpha": bool(getattr(p, "alpha", False)),                                          #  0-255 size; an alpha)
+            "totem": bool(getattr(p, "totem", False)),   # (Totem-sized: Samson Oak's prizes, Alola gap G1)
             "condition": p.condition, "sheen": p.sheen, "ribbons": p.ribbons, "capsule": list(getattr(p, "capsule", None) or []), "evs": dict(getattr(p, "evs", None) or {}),
             "ability_slot": getattr(p, "ability_slot", 0), "mint": getattr(p, "mint", None),
             "nature": __import__("src.pokemon.natures", fromlist=["of"]).of(p),
@@ -1811,6 +1815,8 @@ class StoryManager:
         if p_data.get("size") is not None:   # (an older save's Pokemon: the size rolled as it loads, then kept)
             pokemon.size = int(p_data["size"])
         pokemon.alpha = bool(p_data.get("alpha", False))
+        if p_data.get("totem"):   # (Samson Oak's Totem-sized Pokemon, Alola gap G1: drawn bigger again)
+            pokemon.make_totem()
         if p_data.get("pokerus"):   # (Pokerus: {"days", "since"} or "CURED" - src/pokemon/pokerus.py)
             pokemon.pokerus = p_data["pokerus"]
         if p_data.get("mint"):   # (a Mint's nature: items.NATURE_STATS)

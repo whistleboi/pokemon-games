@@ -354,8 +354,7 @@ def held_pointer():
 
 def high_tide(now=None):
     """Shoal Cave's tide (the games: in from 3:00 to 9:00 and from 15:00 to 21:00, real time)."""
-    import datetime as _dt
-    h = (now or _dt.datetime.now()).hour
+    h = (now or __import__("src.world.game_clock", fromlist=["now"]).now()).hour   # (the game's clock)
     return 3 <= h < 9 or 15 <= h < 21
 
 
@@ -3029,7 +3028,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 self.safari["steps"] -= 1
             from src.world import funfest as _ff
             from src.pokemon import field_abilities as _fab   # (and the lead's Stench / Arena Trap and the like, 12-13)
-            self.run.pp_encounter = _ff.encounter_mult(self.game.story_manager) * _fab.rate_mult(self.game, self.area_key)   # (an Encounter Pass Power)
+            self.run.pp_encounter = __import__("src.world.boosts", fromlist=["encounter_mult"]).encounter_mult(self.game.story_manager) * _fab.rate_mult(self.game, self.area_key)   # (an Encounter / Stealth boost: src/world/boosts.py)
             _ff.on_step(self)   # (a Funfest Mission: its sparkles, its people, its timer - Black 2, 12-13)
             _tread = ((self._here_art() or {}).get("step_events") or {}).get("%d,%d" % tuple(self.run.player))
             if isinstance(_tread, dict) and _tread.get("world"):   # (a tile that does something as you step on it - a floor's "step_events"

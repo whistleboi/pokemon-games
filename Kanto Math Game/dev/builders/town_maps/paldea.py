@@ -2761,6 +2761,10 @@ _NEM_MZ = next((p["x"], p["y"]) for p in GEO["MESAGOZA_PLAZA"]["people"] if p["n
 _add(MZ, *_NEM_MZ, [
     _ev("Nemona", NEMONA, "paldea_nemona_8", ["pd_nemona_ask", "not:pd_nemona_champ"]),
     _say("Nemona", "Nemona: Best. Battle. Ever. We're doing that again - soon!", _look=NEMONA, condition=["pd_nemona_champ"])])
+# (F12 12-14, as in Scarlet - IGN's Victory Road end: after her battle you go back to your dorm room)
+MZ.setdefault("scenes", []).append({
+    "trigger": {"zone": _zone(MZ, *_NEM_MZ, 6)}, "condition": ["pd_nemona_champ", "not:pd_nemona_dorm"], "flag": "pd_nemona_dorm_on",
+    "cast": [], "then": "event:paldea_nemona_dorm"})
 # Path of Legends: Arven's lighthouse lab, once all five Herba Mystica are found
 _add(PP["rooms"]["lighthouse"], 7, 4, [
     _ev("Arven", ARVEN, "paldea_arven_lab", ["pd_ride_climb", "not:path_of_legends_complete"]),   # (as m29, 12-09)
@@ -2771,7 +2775,16 @@ CLIVE = [("pd_clive_%s.png" % s, c) for s, c in SIDES]   # (F12 12-14, Bulbapedi
 _add(AC, 47, 60, [_ev("Clive", "sheet:" + sh, "paldea_clavell", _STARS + ["not:pd_clive", c]) for sh, c in CLIVE] +
      [_say("Clive", "Clive: The schoolyard, after dark. Cassiopeia's waiting!", _look="sheet:" + sh,
            condition=["pd_clive", "not:pd_penny", c]) for sh, c in CLIVE])
-YARD = AC["rooms"]["schoolyard"]
+# (12-14, 12. Paldea's look: talked to from below, you stood over him and only his hair showed. Walking up to the doors
+#  you're stopped two tiles under him, a free tile between, and he speaks from there: both in view, as in Rika's scene)
+_CLIVE_YOU = (47, 62)
+for sh, c in CLIVE:
+    AC.setdefault("scenes", []).append({
+        "trigger": {"zone": [44, 61, 50, 66]}, "condition": _STARS + ["not:pd_clive", c], "flag": "pd_clive_met",
+        "cast": [{"you": [list(_CLIVE_YOU)], "face": "u"},
+                 {"person": "Clive", "path": [[47, 60]], "face": "d"}],
+        "then": "event:paldea_clavell"})
+YARD =AC["rooms"]["schoolyard"]
 _add(YARD, 59, 54, [
     _ev("Penny", PENNY, "paldea_penny", ["pd_clive", "not:pd_penny"]),
     _say("Penny", "Penny: The Director wants you in his office.", _look=PENNY, condition=["pd_penny", "not:pd_star_office"])])
@@ -2809,12 +2822,30 @@ for sh, c in SIDES:
                  {"as": 4, "lines": ["Clavell: I'm sorry I never saw the bullying. Team Star needn't disband - but rules were broken.",
                                      "Clavell: So, as your punishment: you'll all run your old bases as Star Training Centers.",
                                      "Clavell: Now, off you go. And you - come to my office, please."], "leave_path": [[_CLV[0] + 8, _CLV[1]]]}] +
-                [{"as": 5 + k, "leave_path": [[_BSPOTS[k][0], _BSPOTS[k][1] - 9]]} for k in range(5)]})
+                [{"as": 5 + k, "leave_path": [[_BSPOTS[k][0], _BSPOTS[k][1] - 9]]} for k in range(5)],
+        "then": "event:paldea_star_dorm"})   # (F12 12-14, IGN's Starfall Street end: back to your dorm room, then the Director's call)
 _add(OFFICE, 9, 6, [_ev("Director Clavell", "sheet:" + sh, "paldea_star_office", ["pd_star_gather", "not:pd_star_office", c])
                     for sh, c in CLAVELL])
-_add(AC, 45, 100, [
-    _ev("Penny", PENNY, "paldea_penny_tm", ["pd_star_office", "not:starfall_street_complete"]),
-    _say("Penny", "Penny: See you around, okay?", _look=PENNY, condition=["starfall_street_complete"])])
+# Penny's call and the school stairs, as in Scarlet (F12 12-14, Bulbapedia's Penny page; the words our own): the next time
+# you step out of the Academy she calls, then waits at the foot of the stairs where you first met her. Walking down to her
+# you stop two tiles under her (both in view, as at the doors); she tells how "Hasta la vistar" began and runs up the stairs.
+_add(AC, 45, 100, _say("Penny", "Penny: ...Over here. Come down a bit?", _look=PENNY,
+                       condition=["pd_penny_call", "not:starfall_street_complete"]))
+AC["scenes"] += [
+    {"trigger": "enter", "condition": ["pd_star_office", "not:pd_penny_call"], "flag": "pd_penny_call", "cast": [],
+     "call": ["(Your phone rings. It's Penny.)",
+              "Penny: Um... hi. It's me. Got a minute? Meet me at the bottom of the school stairs - where we first met.",
+              "(The call ends.)"]},
+    {"trigger": {"zone": [45, 102, 49, 110]}, "condition": ["pd_penny_call", "not:starfall_street_complete"],
+     "flag": "pd_penny_stairs",
+     "cast": [{"you": [[45, 102]], "face": "u"},
+              {"person": "Penny", "path": [[45, 100]], "face": "d",
+               "lines": ["Penny: You came. ...Hey, want to know where 'Hasta la vistar' came from?",
+                         "Penny: The night we started Team Star, we wanted a goodbye nobody else had.",
+                         "Penny: Someone stuck 'star' on the end of 'hasta la vista', and we laughed so hard we kept it.",
+                         "Penny: Thanks - for all of it. I mean it. ...Hasta la vistar!"]},
+              {"as": 1, "path": [[45, 93], [47, 93], [47, 86]], "gone": True}],
+     "then": "event:paldea_penny_tm"}]
 for _sc in AC["rooms"]["schoolyard"].get("scenes") or []:
     _sc.setdefault("cast", [])
 
@@ -2910,6 +2941,15 @@ _add(ZL, *_pk[-1], [_ev(_nm, _lk, _key, ["pd_zero_lock2", "not:pd_zero_st3_mon",
                                                ("Iron Treads", "mon:990", "paldea_zero_irontreads", "world:paldea_story:violet"))])
 # the Zero Lab's door (Depths): the Paradox Pokemon swarm, your friends hold them off; the lab its own map
 LOCKS = ["pd_zero_lock1", "pd_zero_lock2", "pd_zero_lock3", "pd_zero_lock4"]
+# Research Station No. 4 (F12 12-14, as in Scarlet - IGN's Way Home, Bulbapedia's Area Zero): reached through the caves
+# under the cloud layer, and wrecked - nothing guards it. Coming up to its door, the four of you see it.
+_s4 = ZS[4][1]
+ZD.setdefault("scenes", []).append({
+    "trigger": {"zone": _zone(ZD, *_s4, 6)}, "condition": ["pd_zero_lock3", "not:pd_zero_st4_seen"], "flag": "pd_zero_st4_seen",
+    "cast": [], "call": ["(Research Station No. 4. Its walls are scored and its windows smashed - something tore through here.)",
+                         "Nemona: Whoa... what happened to this place?",
+                         "Penny: Paradox Pokemon, I bet. The Professor's notes said they get rough down here.",
+                         "Arven: Whatever did it is long gone. The lock's inside - let's go."]})
 LAB_DOOR = _door_of("AREA_ZERO_DEPTHS", "ZERO_LAB")
 ZD["art"][LAB_DOOR[1]][LAB_DOOR[0]] = "l"
 ZD["exits"]["l"] = "PALDEA_ZERO_LAB"
@@ -3869,6 +3909,30 @@ for _sfx, _c in (("", _OLD), ("_strong", _NEW)):
                                                 "Kieran: If I beat you, the mask stays with me!"], stay=True, then="event:kitakami_kieran_4" + _sfx)]})
 _add(AH, *K_KIERAN_4, [_ev("Kieran", KIERAN, "kitakami_kieran_4" + _sfx, ["pd_kt_kieran4_on", "not:pd_kt_kieran4", _c])
                        for _sfx, _c in (("", _OLD), ("_strong", _NEW))])
+# The Loyal Three Monument breaks (F12 12-14, as in Scarlet - Bulbapedia's Loyalty Plaza page; the words our own): Kieran
+# hands back the mask and runs home; the monument rumbles, shakes, and a pillar of purple light takes it; the Loyal Three
+# stand on its rubble, Carmine runs up, and they race off towards Kitakami Hall. (The monument's broken look isn't drawn.)
+K_MONUMENT = _spot(AH, K_KIERAN_4[0], K_KIERAN_4[1] - 2)
+_L3 = ((1014, "Okidogi", (-1, 0)), (1015, "Munkidori", (0, -1)), (1016, "Fezandipiti", (1, 0)))
+AH["scenes"].append({
+    "trigger": {"zone": _zone(AH, *K_SIGN_1, 9)}, "condition": ["pd_kt_kieran4", "not:pd_kt_loyal_wake"], "flag": "pd_kt_loyal_wake",
+    "cast": [{"sheet": KIERAN, "from": list(K_KIERAN_4), "to": "player", "lines": [
+                 "Kieran: ...Here. Take the stupid mask. I don't want it anymore."], "leave": [K_KIERAN_4[0], K_KIERAN_4[1] + 14]},
+             {"you": [], "face": "u", "look": list(K_MONUMENT), "shake": 1600, "lines": [
+                 "(A low rumble comes from the Loyal Three Monument...)", "(The ground shakes harder and harder -)",
+                 "(- and a pillar of purple light bursts from the monument, straight up into the sky!)"]}] +
+            [{"sheet": "mon:%d" % _pid, "from": [K_MONUMENT[0] + _dx, K_MONUMENT[1] + _dy], "path": [[K_MONUMENT[0] + _dx, K_MONUMENT[1] + _dy]],
+              "face": "d", "stay": True, "cry": _pid, "lines": ["(%s stands on the broken stones!)" % _nm], **({"concurrent": True} if _k else {})}
+             for _k, (_pid, _nm, (_dx, _dy)) in enumerate(_L3)] +
+            [{"sheet": CARMINE, "from": [K_SIGN_1[0], K_SIGN_1[1] + 10], "to": "player", "stay": True,
+              "lines": ["Carmine: What was that light?! ...No way. The Loyal Three? They're ALIVE?!",
+                        "Carmine: H-hey! What do you want?"]},
+             {"as": 2, "lines": ["(The Loyal Three mutter among themselves... then turn and race off towards Kitakami Hall!)"],
+              "leave_path": [[K_MONUMENT[0] + 30, K_MONUMENT[1]]]},
+             {"as": 3, "concurrent": True, "leave_path": [[K_MONUMENT[0] + 30, K_MONUMENT[1]]]},
+             {"as": 4, "concurrent": True, "leave_path": [[K_MONUMENT[0] + 30, K_MONUMENT[1]]]},
+             {"as": 5, "lines": ["Carmine: Kitakami Hall... Grandpa's there! Come on - we've got to warn the caretaker!"],
+              "leave_path": [[K_SIGN_1[0], K_SIGN_1[1] + 14]]}]})
 # Kitakami Hall: the caretaker at the big shrine - the Loyal Three are after Ogerpon, at the Dreaded Den
 K_CARETAKER = _spot(KH, K_SIGN_2[0] - 6, K_SIGN_2[1] - 6)
 _add(KH, *K_CARETAKER, [{"text": "Caretaker", "action": "EVENT", "_look": "sheet:b2_c79.png", "condition": ["pd_kt_kieran4", "not:pd_kt_caretaker"], "event": {

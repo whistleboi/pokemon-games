@@ -98,7 +98,7 @@ items	50	2026-12-13
 items_pp	83	2026-11-24
 johto_alph	26	2026-11-24
 johto_canon	316	2026-12-14
-johto_events	210	2026-12-14
+johto_events	269	2026-12-14
 johto_gates	62	2026-11-24
 johto_live3d	139	2026-12-14
 johto_live3d_depth	7	2026-12-01
@@ -140,12 +140,12 @@ kanto_gates	261	2026-11-24
 kanto_giant_volcano	44	2026-11-24
 kanto_looks	7	2026-11-24
 kanto_maps	936	2026-12-13
-kanto_played	44	2026-12-13
+kanto_played	44	2026-12-14
 kanto_rowdy_pikachu	26	2026-11-24
 kanto_start	43	2026-11-24
 kanto_yellow	30	2026-11-24
 kitakami_games	41	2026-12-09
-night_tint	26	2026-12-10
+night_tint	30	2026-12-14
 cam_drag	15	2026-12-12
 level_cap	9	2026-11-24
 loops	20	2026-11-24
@@ -166,11 +166,18 @@ super_training	24	2026-12-13
 field_abilities	47	2026-12-13
 scenery	32	2026-12-14
 area_memory	5	2026-12-14
+day_parts	27	2026-12-14
+battle_forms	22	2026-12-14
+boosts	43	2026-12-14
+battle_many	39	2026-12-14
+battle_styles	30	2026-12-14
+battle_paradox	21	2026-12-14
+catch_hooks	25	2026-12-14
 orange_canon	0	2026-11-24
 orange_events	45	2026-12-06
 orange_forms	38	2026-12-06
 orange_gates	94	2026-11-24
-orange_maps	1009	2026-12-13
+orange_maps	1010	2026-12-14
 orange_postgame	14	2026-12-06
 orange_story	31	2026-12-06
 orre_b1	52	2026-12-14
@@ -251,7 +258,7 @@ partners	23	2026-12-12
 quest_book	156	2026-12-08
 quest_book_hoenn	54	2026-11-24
 quest_book_johto	122	2026-11-24
-quest_book_orange	113	2026-11-24
+quest_book_orange	114	2026-12-14
 quest_book_orre	73	2026-11-24
 quest_book_sinnoh	58	2026-11-24
 reach_rides	9	2026-11-24
@@ -357,4 +364,13 @@ hoenn_hill	27	2026-12-14
 hoenn_pyramid	31	2026-12-14
 hoenn_side	51	2026-12-14
 hoenn_contest	64	2026-12-14
+<<<<<<< HEAD
 hoenn_scenes	83	2026-12-14
+=======
+alola_g1	33	2026-12-14
+alola_g2	27	2026-12-14
+alola_g4	27	2026-12-14
+alola_g6	10	2026-12-14
+hoenn_scenes	74	2026-12-14
+alola_g3	25	2026-12-14
+>>>>>>> main

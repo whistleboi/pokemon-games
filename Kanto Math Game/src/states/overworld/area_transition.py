@@ -246,6 +246,8 @@ class AreaTransitionState(GameState):
             from src.pokemon import breeding, pokerus
             pokerus.tick(self.game)   # (the party's Pokerus: cured once its days are up - 12-13)
             ready, news = breeding.on_travel(self.game)
+            from src.world import pokeathlon_dome   # (the Apriblender mixes as you go: Johto 12-14)
+            news = (news or []) + pokeathlon_dome.on_travel(self.game)
             if ready is not None:
                 from src.states.systems import EvolutionState
                 egg = self.game.story_manager.player_team[ready]

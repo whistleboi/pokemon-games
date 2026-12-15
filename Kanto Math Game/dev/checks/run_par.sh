@@ -68,8 +68,8 @@ for t in "${ran[@]}"; do
   c=$(count "$t" "$log" "$ex" 2> "$RUN/note_$n.txt")   # (its notes printed under its own line)
   total=$((total + c))
   k=$(checks "$log")
-  note_time "$t" "$secs" "$c" "$k"
-  echo "== $n: $c fails ($secs s, $k checks)"
+  note_time "$t" "$secs" "$c" "$k" "$(peak "$log")"
+  echo "== $n: $c fails ($secs s, $k checks$(mb "$log"))"
   cat "$RUN/note_$n.txt" 2>/dev/null; base_warn "$t" "$k"
   grep -E 'FAIL |Traceback|(Syntax|Indentation)Error' -B2 -A6 "$log" | grep -vE '^--$|##### 0 fail|^Sync: |^(exit|secs) ' | head -40
   cp "$log" "$O/par_$n.log"

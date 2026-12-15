@@ -1002,7 +1002,7 @@ R4["scenes"] = [
 # The farming town on the hill (Shield's a_0301): the stadium (sign up for Milo's Gym mission), the Pokemon Center, the
 # old geoglyph on the hill west of town (Sonia, after the badge). A girl's riddle about the old stones (an Expert Belt).
 # The Gym (Bulbapedia, part 6): the mission field - herd the Wooloo past Gym Trainers Samuel, Mark and Leah - then Milo
-# on the pitch. Shield's Wooloo herding itself is left out for now: the trainers stand on the field (ROADMAP_GALAR.md).
+# on the pitch. The herding is built (12-10, src/world/galar_wooloo.py, below).
 TF = _base("TURFFIELD")
 _letters = iter(LETTERS)
 _tdoors = {}
@@ -1516,7 +1516,7 @@ M2["edge_to"]["%d,%d" % (_mx, _my)] = [_ox, _oy]
 # ========================================================================================== Motostoke again: Marnie, Kabu
 # Back in Motostoke after the mine: Marnie battles you at the Budew Drop Inn (2 Burn Heals), a night's rest; next morning
 # Kabu's Gym - its front room (Shield's g0101, the door at 31,78), the mission (g0102: three patches of grass, each with a
-# Gym Trainer - battled here, as the file's catch-or-beat scoring is left out like Turffield's herding) and the pitch
+# Gym Trainer; the catch-or-beat scoring is built, 7b8e681ca, src/world/galar_gyms.py) and the pitch
 # (g0110 again, as for the ceremony): Kabu at the centre circle.
 _mr["inn"]["scenes"].append(
     {"trigger": {"zone": [2, 15, 17, 24]}, "condition": ["has_water_badge", "not:defeated_marnie_motostoke"],
@@ -2080,7 +2080,7 @@ for _x, _y, _f, _g, _nm in ((49, 70, "gl_st_tm15", {"TM055": 1}, "TM055 (Dig)"),
                             (15, 52, "gl_st_tm74", {"TM045": 1}, "TM045 (Venoshock)")):
     _ball(ST, _x, _y, _f, _g, _nm)
 # (The Rocky Helmet and TM30 sit by their spots - the lower tier and the clifftop are cut off in the walk grid.)
-# (Left out: the Cracked Pot at 32,52 - no Sinistea pots in the game yet.)
+# (The Cracked Pot at 32,52: the item exists now (the Tundra has one) - placed in ROADMAP_GALAR.md "Canon gaps" G1.)
 ST["hidden"] = {"44,74": "FOSSILIZED_FISH", "57,79": "RARE_CANDY", "51,75": "RARE_BONE", "25,64": "RARE_BONE",
                 "20,56": "X_SP_ATK", "3,32": "MAX_REVIVE", "22,52": "METAL_COAT"}
 ST["scenes"] = [
@@ -3218,8 +3218,9 @@ _warp(R10, "ROUTE_10", "k", WY, "WYNDON", "j")
 # Sword (galar_sword_research.md): you fight Sordward at the altar and the Energy Plant (Shielbert takes Hop), Bea's Dynamax
 # Conkeldurr at Stow-on-Side, Gordie's Gigalith at Circhester, Zamazenta maddened on the roof and Zacian crowned (the catch),
 # Hop's Zamazenta. Flags by role, the same on both: gl_pg_brother1 / 2, gl_pg_mad, gl_pg_crowned.
-# Left out for now (with why): League Cards (no card collection yet), the stadium battles' three partners (a Max Raid:
-# one-on-one here) (the Champion Cup rematches: built 12-07, src/world/galar_cup.py), the tower's rental teams and ranks, Marnie's daily rematch, the Maximizers' credits, Ball Guy's card.
+# Built since: League Cards and the Champion Cup rematches (12-07, src/world/galar_cup.py), Ball Guy's prizes.
+# Still to do (ROADMAP_GALAR.md "Canon gaps"): the stadium battles' three partners (G14: one-on-one here), the tower's
+# rental teams and ranks, Marnie's daily rematch, the Maximizers' credits (G4).
 SHIELBERT, SORDWARD = "sheet:gl_shielbert.png", "sheet:gl_sordward.png"   # (Jordan's Gemini sheets 12-08)
 ASSISTANT = STAND_INS["tr0150_00_youngF"]
 PG = "beat_galar_champion"
