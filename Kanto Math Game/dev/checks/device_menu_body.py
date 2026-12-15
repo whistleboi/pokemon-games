@@ -168,4 +168,65 @@ shot("4_route_29")
 press("B"); frame(dm.SINK + 3)
 check(name() == "DungeonState" and g.current_state is p, f"B: back on the route ({name()})")
 
+print("6) Every other region's own device")
+story.story_flags.update({"hoenn_version": "OMEGA_RUBY", "unova_version": "BLACK_2", "kalos_version": "X", "alola_version": "ULTRA_MOON", "galar_version": "SHIELD", "paldea_version": "VIOLET", "got_poketch": True, "sm_rotom_dex": True, "orre_kids_grid": True, "orre_beluh_tablet": True, "xy_holo_clip": True})
+for k in ("POKE_NAV", "C_GEAR", "HOLO_CASTER", "O_POWERS", "ROTOM_PHONE"):
+    story.inventory[k] = 1
+story.player_team = [mk(25), mk(6), mk(134), mk(143), mk(94)]
+for i, p_ in enumerate(story.player_team):
+    p_.level = 40; p_.current_hp = max(1, p_.get_max_hp() * (5 - i) // 5)
+story.player_team[0].condition = {"COOL": 200, "BEAUTY": 90, "CUTE": 240, "SMART": 120, "TOUGH": 60}
+story.player_team[0].affection = 160
+story.player_team[0].evs = {"HP": 40, "ATTACK": 120, "SPEED": 252}
+g.data.data["seen_pokemon"] = list(range(1, 60)); g.data.data["pokedex"] = {str(i): {"id": i} for i in range(1, 30)}
+HAND = {"HOENN": ("POKE_NAV", None), "SINNOH": (None, "got_poketch"), "UNOVA": ("C_GEAR", None), "KALOS": ("HOLO_CASTER", None),
+        "ALOLA": (None, "sm_rotom_dex"), "PALDEA": ("ROTOM_PHONE", None)}
+TOWNS = {"KANTO": "VIRIDIAN_CITY", "SEVII": "ONE_ISLAND", "ORANGE": "VALENCIA_ISLAND", "HOENN": "OLDALE_TOWN", "SINNOH": "SANDGEM_TOWN",
+         "UNOVA": "ACCUMULA_TOWN", "KALOS": "AQUACORDE_TOWN", "ALOLA": "IKI_TOWN", "GALAR": "WEDGEHURST", "PALDEA": "LOS_PLATOS",
+         "HISUI": "HISUI_JUBILIFE", "ORRE": "PHENAC_CITY"}
+EXTRA_OPENS = {"C-GEAR": "PickListState", "HOLO CASTER": "PickListState", "O-POWERS": None, "ROTOM PHONE": "PickListState", "MAIL": "JournalState",
+               "SNAG LIST": "JournalState"}
+prog = g.loader.area_data["STORY_PROGRESSION"]
+for region, town in TOWNS.items():
+    if town not in prog:
+        check(False, f"{region}: no area {town}")
+        continue
+    story.current_area_key = town
+    here = str(story.get_current_region()).upper()
+    b = WalkTownState(g); g.change_state(b); ready(); pause()
+    d = dm.device_for(g)
+    check(d is dm.DEVICES[here], f"{region} ({here}): {d and d['title']}")
+    item, flag = HAND.get(here, (None, None))
+    if item or flag:   # (not before you have it)
+        bag, flags = dict(story.inventory), dict(story.story_flags)
+        if item: story.inventory[item] = 0
+        if flag: story.story_flags[flag] = False
+        check(dm.device_for(g) is None, "   without it, the pop-up list")
+        story.inventory.clear(); story.inventory.update(bag); story.story_flags.clear(); story.story_flags.update(flags)
+    if not b.hud_buttons or not hasattr(b, "menu_entries"):
+        check(False, "   no MENU here"); continue
+    m = dm.menu_for(g, b, entries_for(b)); g.change_state(m); pause(); frame(dm.RISE + 1); pause()
+    check(g.current_state is m and m.up() == 1, "   up")
+    shot("6_" + region.lower())
+    rects = [x.rect for x in m.tiles + [m.btn_close]]
+    check(all(any(q.contains(r) for q in m.glasses) for r in rects) and not any(x.colliderect(y) for i, x in enumerate(rects) for y in rects[i + 1:]),
+          "   all on its screen, none over another")
+    check(not m.empty, f"   every card is something you have {sorted(m.empty)}")
+    small = [x.label for x in m.rest if x is not m.btn_close and f["caption"].size(x.label)[0] > x.rect.w - x.rect.h - 14]
+    check(not small and min(x.rect.h for x in m.rest) >= 24, f"   every word fits, rows {min(x.rect.h for x in m.rest)} high {small}")
+    check(all(r.x >= m.body.get_bounding_rect().x for r in m.glasses), "   on the device")
+    for label in list(m.cards) + [e for e in d.get("extra", ()) if e not in m.cards]:   # (each card, and what only it does, opens and comes back)
+        x = next(t for t in m.tiles if t.label == label)
+        pause(); tap(x.rect.center); pause(); frame(2)
+        got = name(); want_ = EXTRA_OPENS.get(label)
+        for _ in range(6):
+            if g.current_state is m and g.keyboard._dialogue() is None:
+                break
+            (g.current_state.leave() if name() in ("AmieState", "SuperTrainingState") else g.keyboard._select() if g.keyboard._dialogue() is not None else key(pygame.K_ESCAPE)); pause(); frame(2)
+        check(g.current_state is m and (want_ is None or got == want_), f"   {label}: {got}, then {name()}")
+        if g.current_state is not m:
+            g.change_state(m); pause(); frame()
+    m.close(); frame(dm.SINK + 2)
+    check(g.current_state is b, f"   away again ({name()})")
+
 print(f"##### {fails} failures")
