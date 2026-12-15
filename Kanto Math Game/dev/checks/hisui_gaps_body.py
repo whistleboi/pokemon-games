@@ -15,7 +15,10 @@ def check(c, m):
         fails.append(m)
 
 
+from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib uses them)
+g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
+said = []
 _tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 flags = story.story_flags
 from src.pokemon import items as IL
@@ -91,8 +94,8 @@ class _B:
     opponent_pokemon = None
 
 
-said = HG.battle_over(_B())
-check(story.inventory.get("GRIT_DUST", 0) == d0 + 1 and said.startswith("Found Grit Dust"), f"a beaten wild Pokemon's Grit, into the Bag ({said})")
+_got = HG.battle_over(_B())
+check(story.inventory.get("GRIT_DUST", 0) == d0 + 1 and _got.startswith("Found Grit Dust"), f"a beaten wild Pokemon's Grit, into the Bag ({_got})")
 b2 = _B()
 b2.catch_phase = "CAUGHT"
 check(HG.battle_over(b2) == "", "a caught one leaves none")
@@ -154,4 +157,96 @@ from src.world import game_clock
 check(game_clock.music_pick(fl[0], t=5) == "ha_fi_cmn_morning" and game_clock.music_pick(fl[0], t=2) == "ha_fi_cmn_night_late"
       and game_clock.music_pick(fl[0], t=13) == fl[0]["DAY"] and game_clock.music_pick(fl[0], t=21) == "ha_fi_cmn_night",
       "the clock picks them: 5:00 morning, 2:00 late night, 13:00 day, 21:00 night")
+
+print("7) Mass outbreaks: ordinary ones, PLA's sizes, second waves (Tip B, G2)")
+from src.world import hisui_outbreaks as MO, hisui_field as HF, hisui_distortions as HD
+import datetime as _dt, time as _tm9
+flags.pop(MO.MO_STATE, None)
+d0 = _dt.date(2027, 3, 1)
+days = [MO.mo_today(g, d0 + _dt.timedelta(days=i)) for i in range(40)]
+on_days = [d for d in days if d]
+check(on_days and all(set(d) <= set(MO.AREAS) for d in on_days), f"ordinary outbreaks come and go by the day ({len(on_days)} of 40 days)")
+o_area, o = next(iter(on_days[-1].items()))
+check(o["species"] and o["map"] and MO.MO_TOTAL[0] <= o["left"] <= MO.MO_TOTAL[1]
+      and str(o["species"]) in g.loader.area_data.get(o["map"] + "_PERCENTAGES", {}),
+      f"one of the map's own Pokemon, 10-15 of them ({o['species']} on {o['map']}, {o['left']})")
+check((o["species"], o["map"]) in MO.markers(story), "markers(): where they are, for a Town Map")
+flags[MO.MO_STATE]["date"] = _dt.date.today().isoformat()
+p_ = MO.mo_spawn(g, o_area, 30, random.Random(2))
+check(p_ is not None and p_._hisui_mo == o_area and int(p_.id) == int(o["species"]), "its Pokemon, tagged")
+left0 = o["left"]
+p_.current_hp = 0
+
+
+class _B2:
+    game = g
+    trainer_class = None
+    catch_phase = None
+    opponent_team = [p_]
+    opponent_pokemon = None
+
+
+MO.battle_over(_B2())
+check(MO.mo_today(g)[o_area]["left"] == left0 - 1, "beaten: one fewer")
+check(abs(MO.shiny_odds(g, MO.MO_SHINY) / MO.shiny_odds(g) - 4.6) < 0.01 and MO.MMO_SHINY == 2.7,
+      "shiny odds up as PLA's (x4.6 ordinary, x2.7 massive)")
+_ok_ds = None
+try:
+    _ok_ds = walked(o["map"], tuple(o["at"]))
+    _ok_ds.area_data = dict(_ok_ds.area_data, hisui_area=o_area)
+    HF.tick(_ok_ds)
+    _n = [m for m in _ok_ds.run.floor.movers if m.kind == "wild" and getattr(m.payload, "_hisui_mo", None) == o_area]
+    check(len(_n) == min(MO.MO_AT_ONCE, MO.mo_today(g)[o_area]["left"]), f"on its map: {MO.MO_AT_ONCE} at a time stand round the spot ({len(_n)})")
+except Exception as e:
+    check(False, f"on its map ({e})")
+fl = [k for k in flags if k.startswith(("hi_db_mmo", "hi_mmo_"))]
+for k in fl:
+    del flags[k]
+flags["hi_db_mmo1_brief"] = True
+sp = MO.today(g, "ha_area01")
+f0 = next(iter(sp))
+sp[f0].update(star=True, berry=False, left=1, wave=1)
+heard = []
+MO.event(_St(), {"world": "hisui_outbreaks", "spot": f0}, [], heard.append)
+check(sp[f0]["wave"] == 2 and MO.WAVE2[0] <= sp[f0]["left"] <= MO.WAVE2[1] and sp[f0]["second"] in ("evolve", "alpha", "both")
+      and "second wave" in " ".join(heard[-1]), "a starred spot: a second wave of 6-7 (evolved, alphas, or both)")
+f1 = list(sp)[1]
+sp[f1].update(star=False, berry=True, left=5)
+a0 = story.inventory.get("AGUAV_BERRY", 0)
+MO.event(_St(), {"world": "hisui_outbreaks", "spot": f1}, [], heard.append)
+check(story.inventory.get("AGUAV_BERRY", 0) == a0 + 1, "a Berry spot: an Aguav Berry with each one")
+check(MO._evolved(g, 399) == 400, "the second wave's evolutions from the game's own pairs (Bidoof -> Bibarel)")
+
+print("8) Space-time distortions, timed as PLA's (Tip B, G2)")
+check([HD.chance_by(t) for t in (0, 300, 600, 900, 1500, 2400)] == [0.0, 0.1, 0.3, 0.5, 0.75, 1.0],
+      "PLA's chances by time walked: 10% at 5 min ... sure at 40")
+DD = g.loader.area_data.get("HISUI_DISTORTIONS", {})
+dkey, dx, dy = DD["ha_area01"]["spots"][0][:3]
+flags.pop(HD.STATE, None)
+ds = walked(dkey, (dx, dy + 2))
+ds.area_data = dict(ds.area_data, hisui_area="ha_area01")
+t0 = _tm9.time()   # (real time: the figures check the clock themselves)
+HD.tick(ds, "ha_area01", now=t0, dt=0)
+for i in range(1, 2500):   # (40 minutes of walking, a second at a time)
+    HD.tick(ds, "ha_area01", now=t0 + i, dt=1.0)
+    if HD.current(g, t0 + i):
+        break
+d = HD.current(g, t0 + i)
+check(d is not None and 0 < i <= 2400 and d["opens"] > t0 + i, f"one forms within 40 minutes, opening a little later ({i} s)")
+check(not HD.is_open(g, "ha_area01", now=t0 + i) and HD.is_open(g, "ha_area01", now=d["opens"] + 1),
+      "the warning first; open once its wait is up")
+d.update(map=dkey, at=[dx, dy], spot=0)
+ds.run.player = [dx, dy + 1]
+it0 = len(ds.run.floor.items)
+HD.tick(ds, "ha_area01", now=d["opens"] + 1, dt=0)
+wild = [m for m in ds.run.floor.movers if m.kind == "wild" and getattr(m.payload, "_hisui_distortion", False)]
+check(HD.ITEMS[0] <= len(ds.run.floor.items) - it0 <= HD.ITEMS[1], f"inside: items lying about ({len(ds.run.floor.items) - it0})")
+check(HD.WAVE[0] <= len(wild) <= HD.WAVE[1] and all(str(int(m.payload.id)) in DD["ha_area01"]["mons"] for m in wild),
+      f"a wave of 2-3 of its Pokemon comes through ({len(wild)})")
+HD.tick(ds, "ha_area01", now=d["closes"] + 1, dt=0)
+check(HD.current(g, d["closes"] + 1) is None and len(ds.run.floor.items) == it0
+      and not [m for m in ds.run.floor.movers if getattr(m.payload, "_hisui_distortion", False)],
+      "it closes: its items and Pokemon go with it")
+HD.tick(ds, "ha_area02", now=d["closes"] + 2, dt=0)
+check(_st9 := (flags[HD.STATE]["walked"] == 0.0), "another area: the clock starts again")
 print(f"##### {len(fails)} failures")

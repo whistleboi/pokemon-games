@@ -10,15 +10,26 @@ When: an area has an outbreak today
   (hisui_areas "story_weather"), as PLA's request does;
 - after that, on a day its camp's weather is rain or snow (src/world/seasons.py, Hisui's climate) - PLA's own rule:
   rainstorms, blizzards in the Icelands.
-Today's outbreak picks SPOTS of the area's spots (by the date) and a pack for each: a rare2 pack 1 in 20 (5%), a
-rare1 pack about 1 in 6 (17%), else a common one, each by the file's rates (the file's common lists hold the rare packs
-too, at rates 1-2: kept as the file has them). A spot holds PACK Pokemon (PLA's 8-10 are many math battles: ours are fewer): each
-walk-up meets one on the map; when the last is met, the spot is cleared. Clearing DONE spots in an area in a day sets
-"hi_mmo_done_<area>" (Mai's chain, batch 8). A cleared spot may leave an Aguav Berry (the file's 10%).
+Today's outbreak picks 11-15 of the area's spots (PLA's SPOTS_MIN..SPOTS_MAX, by the date) and a pack for each: a rare2
+pack 1 in 20 (5%), a rare1 pack about 1 in 6 (17%), else a common one, each by the file's rates (the file's common lists
+hold the rare packs too, at rates 1-2: kept as the file has them). A spot holds PLA's 8-10 Pokemon (WAVE1): each walk-up
+meets one on the map. PLA's marks (canon gaps G2, 12-14; Bulbapedia, Mass outbreak): a starred spot (STAR, ours - PLA's
+rate isn't given) has a second wave of 6-7 (WAVE2) - the first wave's Pokemon evolved, or the same as alphas, or both;
+a plain spot still gets one now and then (SURPRISE, ours); a Berry spot (10% of the unstarred, PLA's) leaves an Aguav
+Berry with every Pokemon met. Shiny odds in a massive outbreak: MMO_SHINY times the usual (PLA: 0.46% against 0.17%).
+When the last is met, the spot is cleared. Clearing DONE spots in an area in a day sets "hi_mmo_done_<area>" (Mai's
+chain, batch 8).
+
+Ordinary mass outbreaks (canon gaps G2, 12-14 - PLA's, Bulbapedia): one species, one place per area, any day once the
+area's open: each day an area without one starts one 20% of the time and one that's on ends 20% of the time (PLA rolls
+those when you go back to Jubilife). Its Pokemon stand on the map together, MO_AT_ONCE at a time (PLA's 4), MO_TOTAL
+(PLA's 10-15) in all; shiny odds MO_SHINY times the usual (PLA: 0.78%). src/world/hisui_field.py puts them on the map;
+hisui_grit's wild_battle hook counts them off (battle_over). markers(story) - [(species, map key)] - for a Town Map.
 
 Conditions "world:hisui_outbreaks:<arg>":
 - "spot:<flag>": that spot has an outbreak now (today's, not cleared) - the spot's person shows.
 - "on:<area>": the area has an outbreak today.
+- "mo:<area>": the area has an ordinary mass outbreak today.
 Events {"world": "hisui_outbreaks", ...}:
 - "spot": <flag>, "at": [x, y]: walk up to a spot - meet one of its pack.
 - "aguav": true: feed Mai's Munchlax an Aguav Berry - it tells today's outbreaks: where, and which Pokemon.
@@ -26,10 +37,20 @@ Events {"world": "hisui_outbreaks", ...}:
 import datetime
 import random
 
-SPOTS = 4
+SPOTS_MIN, SPOTS_MAX = 11, 15
 ALPHA_CHANCE = 0.05
-PACK = 3
+WAVE1 = (8, 10)
+WAVE2 = (6, 7)
+STAR = 0.25        # (ours)
+SURPRISE = 0.10    # (ours)
+BERRY = 0.10
+MMO_SHINY = 2.7
 DONE = 3
+MO_STATE = "hi_mo_state"
+MO_ON = MO_OFF = 0.20
+MO_AT_ONCE = 4
+MO_TOTAL = (10, 15)
+MO_SHINY = 4.6
 STATE = "hi_mmo_state"
 AREAS = {"ha_area01": "the Obsidian Fieldlands", "ha_area02": "the Crimson Mirelands", "ha_area03": "the Cobalt Coastlands",
          "ha_area04": "the Coronet Highlands", "ha_area05": "the Alabaster Icelands"}
@@ -92,10 +113,12 @@ def today(game, area, day=None):
     rng = random.Random("%s:%s" % (day.toordinal(), area))
     spots = [s[3] for s in a.get("spots") or []]
     out = {}
-    for fl in rng.sample(spots, min(SPOTS, len(spots))):
+    for fl in rng.sample(spots, min(rng.randint(SPOTS_MIN, SPOTS_MAX), len(spots))):
         pk = _pick_pack(rng, a.get("groups") or {})
         if pk:
-            out[fl] = {"pack": [pk[1], pk[0]], "left": PACK}
+            star = rng.random() < STAR
+            out[fl] = {"pack": [pk[1], pk[0]], "left": rng.randint(*WAVE1), "wave": 1, "star": star,
+                       "berry": not star and rng.random() < BERRY}
     st["areas"][area] = out
     return out
 
@@ -127,7 +150,98 @@ def condition(story, arg):
         return spot_on(game, arg[5:])
     if arg.startswith("on:"):
         return on(game, arg[3:])
+    if arg.startswith("mo:"):
+        return bool(mo_today(game).get(arg[3:]))
     return False
+
+
+# ------------------------------------------------------------------------------------------- ordinary mass outbreaks
+def _area_open(story, area):
+    from src.world import hisui_story
+    return hisui_story.rank(story) >= STEP[area]
+
+
+def _mo_new(game, area, rng):
+    """A new ordinary outbreak in an area: one of its maps (where the file's outbreak spots are), one of that map's own
+    wild Pokemon, at one of its spots."""
+    a = data(game).get(area) or {}
+    spots = [s for s in a.get("spots") or [] if game.loader.area_data.get(s[0] + "_PERCENTAGES")]
+    if not spots:
+        return None
+    key, x, y, _fl = rng.choice(spots)
+    pool = {int(k): v for k, v in (game.loader.area_data.get(key + "_PERCENTAGES") or {}).items() if str(k).isdigit()}
+    if not pool:
+        return None
+    sid = rng.choices(list(pool), weights=[max(1, v) for v in pool.values()])[0]
+    return {"species": sid, "map": key, "at": [x, y], "left": rng.randint(*MO_TOTAL)}
+
+
+def mo_today(game, day=None):
+    """{area: outbreak or None}: today's ordinary mass outbreaks (rolled once a day, kept; PLA's 20% on / 20% off)."""
+    day = day or _today()
+    story = game.story_manager
+    st = _flags(story).get(MO_STATE)
+    if not isinstance(st, dict):
+        st = {"date": "", "areas": {}}
+    if st.get("date") != day.isoformat():
+        rng = random.Random("%s:mo" % day.toordinal())
+        for area in AREAS:
+            cur = st["areas"].get(area)
+            if cur and cur.get("left", 0) > 0 and rng.random() >= MO_OFF:
+                continue
+            st["areas"][area] = _mo_new(game, area, rng) if _area_open(story, area) and rng.random() < MO_ON else None
+        st["date"] = day.isoformat()
+        _flags(story)[MO_STATE] = st
+    return {a: o for a, o in st["areas"].items() if o and o.get("left", 0) > 0 and _area_open(story, a)}
+
+
+def markers(story):
+    """[(species, map key)]: where today's ordinary mass outbreaks are (PLA's map shows each one's Pokemon)."""
+    return [(o["species"], o["map"]) for o in mo_today(story.game).values()]
+
+
+def shiny_odds(game, times=1.0):
+    cfg = game.loader.area_data.get("GAME_CONFIG", {}).get("SHINY_ODDS", {})
+    odds = float(cfg.get("BASE", 0.01))
+    if game.story_manager.inventory.get("SHINY_CHARM", 0) > 0:
+        odds *= 3
+    return min(1.0, odds * times)
+
+
+def make_mon(game, sid, level, rng, shiny_times=1.0, alpha=False):
+    from src.pokemon.data import Pokemon
+    raw = game.loader.fetch_specific(int(sid), is_shiny=rng.random() < shiny_odds(game, shiny_times))
+    p = Pokemon(raw, game.assets, size_mult=3.125)
+    p.level = int(level)
+    p.current_hp = p.get_max_hp()
+    if alpha:
+        p.make_alpha()
+    return p
+
+
+def mo_spawn(game, area, level, rng):
+    """One of an ordinary outbreak's Pokemon (its level the place's own wild level), tagged to count it off."""
+    o = mo_today(game).get(area)
+    if not o:
+        return None
+    p = make_mon(game, o["species"], level, rng, MO_SHINY, alpha=rng.random() < ALPHA_CHANCE)
+    p._hisui_mo = area
+    return p
+
+
+def battle_over(battle):
+    """A wild battle ended (hisui_grit's hook): an ordinary outbreak's Pokemon beaten or caught counts off."""
+    if getattr(battle, "_mo_done", False):
+        return
+    battle._mo_done = True
+    foes = [p for p in (getattr(battle, "opponent_team", None) or [getattr(battle, "opponent_pokemon", None)]) if p is not None]
+    caught = getattr(battle, "catch_phase", None) == "CAUGHT"
+    st = _flags(battle.game.story_manager).get(MO_STATE) or {}
+    for p in foes:
+        area = getattr(p, "_hisui_mo", None)
+        o = (st.get("areas") or {}).get(area) if area else None
+        if o and (caught or p.current_hp <= 0):
+            o["left"] = max(0, o["left"] - 1)
 
 
 def _name(game, sid):
@@ -147,16 +261,31 @@ def _meet(state, p, at):
     state._meet_wild(m)
 
 
-def _make(game, wave, rng):
-    from src.pokemon.data import Pokemon
-    raw = game.loader.fetch_specific(int(wave["species"]))
-    p = Pokemon(raw, game.assets, size_mult=3.125)
+def _evolved(game, sid):
+    """The species a Pokemon evolves into (its first, by the game's pairs), or None."""
+    try:
+        import json, os
+        cache = game.__dict__.setdefault("_hi_evo", {})
+        if not cache:
+            pairs = json.load(open(os.path.join(game.assets.assets_dir, "data", "pokemon_levels.json"),
+                                   encoding="utf-8")).get("pairs", {})
+            for k in pairs:
+                a, _, b = k.partition(">")
+                cache.setdefault(int(a), int(b))
+        return cache.get(int(sid))
+    except Exception:
+        return None
+
+
+def _make(game, wave, rng, second=None):
+    """A pack's Pokemon (now and then an alpha - Jordan 12-02, the odds ours). second: a second wave's kind - "evolve"
+    (the next form), "alpha" (always an alpha) or "both" (PLA's)."""
     lo, hi = wave["levels"]
-    p.level = rng.randint(int(lo), int(hi))
-    p.current_hp = p.get_max_hp()
-    if rng.random() < ALPHA_CHANCE:   # (now and then an alpha among the pack - Jordan 12-02; the odds ours)
-        p.make_alpha()
-    return p
+    sid = int(wave["species"])
+    if second in ("evolve", "both"):
+        sid = _evolved(game, sid) or sid
+    alpha = second in ("alpha", "both") or rng.random() < ALPHA_CHANCE
+    return make_mon(game, sid, rng.randint(int(lo), int(hi)), rng, MMO_SHINY, alpha=alpha)
 
 
 def event(state, ev, lines, show):
@@ -178,6 +307,9 @@ def event(state, ev, lines, show):
                     g = pack(game, fl)
                     told.append("%s: %s (%s)" % (places.get(fl, "?").replace("_", " ").title(),
                                                  _name(game, g["waves"][0]["species"]), nm))
+        for area, o in mo_today(game).items():
+            told.append("%s: a mass outbreak of %s (%s)" % (o["map"].replace("_", " ").title(), _name(game, o["species"]),
+                                                            AREAS[area]))
         show(out + ["Munchlax gobbles the Aguav Berry... Munch!"] + (told or ["No outbreaks anywhere today."]))
         return
     fl = ev.get("spot")
@@ -189,18 +321,26 @@ def event(state, ev, lines, show):
     g = pack(game, fl)
     rng = random.Random()
     waves = g["waves"]
-    wave = waves[0] if s["left"] == PACK else rng.choices(waves, weights=[max(1, w["rate"]) for w in waves])[0]
+    wave = waves[0] if not s.get("met") else rng.choices(waves, weights=[max(1, w["rate"]) for w in waves])[0]
+    s["met"] = True
     s["left"] -= 1
-    if s["left"] <= 0:
+    second = s.get("second")
+    if s.get("berry"):   # (a Berry spot: an Aguav Berry with each one, PLA's)
+        story.add_item("AGUAV_BERRY", 1)
+    if s["left"] <= 0 and s.get("wave", 1) == 1 and (s.get("star") or rng.random() < SURPRISE):
+        s.update(wave=2, left=rng.randint(*WAVE2), second=rng.choice(("evolve", "alpha", "both")))
+        out.append("More Pokemon are gathering here - a second wave!")
+    elif s["left"] <= 0:
         done = _flags(story).setdefault("hi_mmo_cleared", {})
         day = _flags(story)[STATE]["date"]
         cleared = [f for f, d in done.items() if d == day and _area_of(f) == area] + [fl]
         done[fl] = day
         if len(cleared) >= DONE:
             _flags(story)["hi_mmo_done_" + area] = True
-        if rng.random() < 0.10:   # (quietly: the meeting comes next)
-            story.add_item("AGUAV_BERRY", 1)
+    mon = _make(game, wave, rng, second)
     if not hasattr(state, "_meet_wild"):
-        show(out + ["A pack of %s!" % _name(game, wave["species"])])
+        show(out + ["A pack of %s!" % _name(game, mon.id)])
         return
-    _meet(state, _make(game, wave, rng), ev.get("at"))
+    if out:
+        state.flash(out[-1], 150) if hasattr(state, "flash") else None
+    _meet(state, mon, ev.get("at"))
