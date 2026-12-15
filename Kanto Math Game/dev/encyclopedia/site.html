@@ -309,7 +309,7 @@ function mapView(rk) {
   const title = R === "SEVII" ? "Sevii Islands" : R === "ORANGE" ? "Orange Islands" : R.charAt(0) + R.slice(1).toLowerCase();
   setTitle(`${title} town map`);
   return `<div class="crumb"><a href="#list-places">Places</a> · Town map</div><h1>${esc(title)} town map</h1>
-    <p class="lede">The game's own town map, as its Fly screen shows it. Tap a marked place to open its page.</p><div id="region-map" data-r="${R}" data-title="${esc(title)}"><p class="loading">Loading…</p></div>`;
+    <p class="lede">The game's own town map${R === "HISUI" ? "" : ", as its Fly screen shows it"}. Tap a marked place to open its page.</p><div id="region-map" data-r="${R}" data-title="${esc(title)}"><p class="loading">Loading…</p></div>`;
 }
 
 function buildingView(id) {
