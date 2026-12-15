@@ -599,7 +599,7 @@ ABILITY_ITEMS = {"ABILITY_CAPSULE": {"price": 10000, "text": "Swaps a Pokemon be
 def use_ability_item(game, pokemon, item):
     """(worked, line): the Capsule or the Patch on a Pokemon (its ability slot: 0 / 1 usual, 2 hidden)."""
     from src.pokemon import abilities as ablib
-    entry = ablib.species(game, pokemon.id)
+    entry = ablib.species(game, pokemon.id, getattr(pokemon, "form", None))
     usual, hidden = list(entry.get("abilities") or []), entry.get("hidden")
     slot = getattr(pokemon, "ability_slot", None)
     slot = ablib.roll_slot() if slot is None else slot
