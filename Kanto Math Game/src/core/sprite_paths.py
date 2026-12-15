@@ -56,7 +56,8 @@ SWAP.update({"kx_%s.png" % w: "kxz_xy_%s.png" % w for w in (
     "shauna", "tierno", "trevor")})
 # Calem's and Serena's outfits and hair colours (Kalos G8, 12-15: dev/builders/kalos_hero_outfits.py), by the names Kalos uses.
 SWAP.update({"kx_%s_%s.png" % (w, v): "kxz_xy_%s_%s.png" % (w, v) for w in ("calem", "serena")
-             for v in ("o1", "o2", "o3", "o4", "o5", "h1", "h2", "h3", "h4")})
+             for v in ("o1", "o2", "o3", "o4", "o5", "h1", "h2", "h3", "h4")
+             + tuple("o%d_h%d" % (o, h) for o in range(1, 6) for h in range(1, 5))})
 
 
 def swapped(name):

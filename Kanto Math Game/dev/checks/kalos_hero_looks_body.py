@@ -22,9 +22,10 @@ check(players.get("calem") == "kx_calem.png" and players.get("serena") == "kx_se
       "Calem and Serena walk as the player")
 check(players.get("sd_urbain") == "kxz_urbain.png" and players.get("sd_taunie") == "kxz_taunie.png" and "sd_taunie" in players.get("girls", [])
       and all(os.path.isfile(char_sheet(g, players[w])) for w in ("sd_urbain", "sd_taunie")), "Urbain and Taunie (Z-A) walk as the player")
+bases = {}
 for who in ("calem", "serena"):
     base_p = char_sheet(g, f"kx_{who}.png")
-    base = pygame.image.load(base_p)
+    base = bases[who] = pygame.image.load(base_p)
     k = person_scale(f"kx_{who}.png", 64, 64)
     seen = set()
     for v in ("o1", "o2", "o3", "o4", "o5", "h1", "h2", "h3", "h4"):
@@ -39,4 +40,20 @@ for who in ("calem", "serena"):
         tag = pygame.image.tostring(im, "RGBA") if ok else None
         check(ok and diff and same_size and face and tag not in seen, f"kx_{who}_{v}: {os.path.basename(p) if ok else 'missing'}")
         seen.add(tag)
+# every outfit with every hair colour: the outfit's clothes and the hair colour's hair, pixel for pixel
+for who in ("calem", "serena"):
+    base, bad = bases[who], []
+    for o in range(1, 6):
+        O = pygame.image.load(char_sheet(g, f"kx_{who}_o{o}.png"))
+        for h in range(1, 5):
+            p = char_sheet(g, f"kx_{who}_o{o}_h{h}.png")
+            if not os.path.isfile(p):
+                bad.append(f"o{o}_h{h} missing")
+                continue
+            C, H = pygame.image.load(p), pygame.image.load(char_sheet(g, f"kx_{who}_h{h}.png"))
+            ok = all(C.get_at((x, y)) == (H.get_at((x, y)) if H.get_at((x, y)) != base.get_at((x, y)) else O.get_at((x, y)))
+                     for x in range(0, 256, 1) for y in range(0, 256, 2))
+            if not ok:
+                bad.append(f"o{o}_h{h}")
+    check(not bad, f"{who}: 20 outfit + hair sheets {bad[:4]}")
 print(f"##### {fails} failures")
