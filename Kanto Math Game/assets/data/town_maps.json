@@ -2545216,7 +2545216,7 @@
    "ccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccc....N......cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc.......N...cccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccN..........cccccccccccccccccccccccccccccccc",
@@ -2545664,6 +2545664,23 @@
      3
     ]
    },
+   [
+    {
+     "text": "Lillie",
+     "action": "EVENT",
+     "_look": "sheet:al_lillie.png",
+     "condition": [
+      "al_rr_start",
+      "not:al_rr_done"
+     ],
+     "event": {
+      "lines": [
+       "Lillie: Team Rainbow Rocket is still up there. Let's go back to the castle!"
+      ],
+      "travel": "ROCKET_CASTLE"
+     }
+    }
+   ],
    [
     {
      "text": "Gladion",

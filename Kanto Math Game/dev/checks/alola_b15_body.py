@@ -53,6 +53,11 @@ _want |= {"bs%d" % z for z in (352, 353, 354, 355, 357, 358, 359, 360, 361, 362,
 check(set(R) == _want, f"the courtyard walked, the castle's rooms from Ultra Moon's zones ({len(R)} rooms)")
 check(not _sp["ROCKET_CASTLE"]["trainer_pool"], "the old menu's trainers gone: everyone stands in the castle")
 
+_back = [c for p in _tm["AETHER_PARADISE"]["people"] for c in (p if isinstance(p, list) else [p])
+         if (c.get("event") or {}).get("travel") == "ROCKET_CASTLE"]
+check(len(_back) == 1 and _back[0]["condition"] == ["al_rr_start", "not:al_rr_done"] and not _back[0]["event"].get("flag"),
+      "left the castle early: Lillie on Aether's docks takes you back, as often as you need")
+
 print("2) the battles (Ultra Moon's teams)")
 f1 = _evs(C["people"], "al_rr_faba1")[0]["event"]["battle"]
 t, b = _team(f1, "al_rr_faba1")
