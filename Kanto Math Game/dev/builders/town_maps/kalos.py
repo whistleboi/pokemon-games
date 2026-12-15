@@ -6191,6 +6191,122 @@ def _za_after(m, flag, key, lines):
                                        "cast": [], "call": list(lines)})
 
 
+# ------------------------------------------------------- Legends: Z-A's Wild Zones (12-14 canon gap G10, Jordan's pick)
+# Five gates on Lumiose's streets, one a district; each opens one of its four zones a day (src/world/kalos_wild_zones.py:
+# Bulbapedia's walkthrough tables, the fixed Alphas, the TMs). Each zone is a small fenced park (the Friend Safari's meadow
+# cut, X has no Wild Zones of its own); its Alphas come back each day.
+from src.world import kalos_wild_zones as _WZ   # noqa: E402
+_NAMES = json.load(open(os.path.join("assets", "data", "pokemon_names.json"), encoding="utf-8"))
+_wzname = lambda pid: _NAMES[str(pid)].replace("-", " ").title()   # noqa: E731
+_WZ_MAPS = {"LUMIOSE_CITY": LUMIOSE_SOUTH, "LUMIOSE_SOUTH_WEST": LUMIOSE_SOUTH_W, "LUMIOSE_NORTH": LUMIOSE_NORTH,
+            "LUMIOSE_NORTH_EAST": LUMIOSE_NORTH_E, "LUMIOSE_PLAZAS_SOUTH": LUMIOSE_PLAZAS_S}
+_WZ_AT = {"LUMIOSE_CITY": (120, 40), "LUMIOSE_SOUTH_WEST": (30, 40), "LUMIOSE_NORTH": (150, 90),
+          "LUMIOSE_NORTH_EAST": (70, 40), "LUMIOSE_PLAZAS_SOUTH": (40, 20)}   # (where MM40's Alphas stood: by Mable's markers)
+_WZ_LAND = {}
+for _g, (_key, _side) in enumerate(_WZ.GATES):
+    _m = _WZ_MAPS[_key]
+    _gx, _gy = _street(_m, *_WZ_AT[_key])
+    _WZ_LAND[_key] = _near_open(_m, _gx, _gy + 1)
+    _add_person(_m, _gx, _gy, {"text": "Wild Zone gate", "action": "EVENT", "_look": "sheet:kx_scientist_m.png",
+                               "condition": [ZA_GO], "event": {"world": "kalos_story", "wild_zone": _g}})
+# (Jordan 12-14: "at least 3x as big and not just a square ... kinda like a safari zone", then "make 20 areas like you did"
+#  - every zone a stretch cut out of one of X's own maps, its picture and its paths, picked for the zone's Pokemon: the
+#  starter meadow on Route 3, the coast on Route 12, the swamps of Route 14, Santalune Forest, Route 7's riverside, Route 4's
+#  gardens, Route 18's rocky valley, Route 10's standing stones, Route 21 by Snowbelle, Route 16's autumn, Route 15's dark
+#  woods, Route 19's dragon valley, Pokemon Village, Route 6's great meadow. Only the stretch's largest walkable piece
+#  stays open.)
+_WZ_CUT = {1: ("KALOS_ROUTE_3", (0, 0, 46, 46)), 2: ("KALOS_ROUTE_12", (24, 24, 46, 46)), 3: ("KALOS_ROUTE_5", (4, 12, 46, 46)),
+           4: ("KALOS_ROUTE_14", (0, 56, 46, 46)), 5: ("SANTALUNE_FOREST", (12, 16, 46, 46)),
+           6: ("KALOS_ROUTE_7", (72, 16, 50, 28)), 7: ("KALOS_ROUTE_4", (0, 8, 46, 46)), 8: ("KALOS_ROUTE_18", (20, 20, 46, 46)),
+           9: ("KALOS_ROUTE_10", (0, 12, 28, 50)), 10: ("KALOS_ROUTE_14", (0, 20, 46, 46)), 11: ("KALOS_ROUTE_7", (8, 12, 46, 46)),
+           12: ("KALOS_ROUTE_21", (20, 4, 46, 46)), 13: ("KALOS_ROUTE_16", (24, 24, 46, 46)),
+           14: ("KALOS_ROUTE_10", (0, 48, 46, 46)), 15: ("KALOS_ROUTE_15", (20, 4, 46, 46)),
+           16: ("KALOS_ROUTE_5", (60, 0, 46, 46)), 17: ("KALOS_ROUTE_22", (8, 0, 46, 46)), 18: ("KALOS_ROUTE_19", (24, 20, 46, 46)),
+           19: ("POKEMON_VILLAGE", (12, 4, 46, 46)), 20: ("KALOS_ROUTE_6", (4, 16, 28, 50))}
+
+
+_WZ_WATER = "o[]{}:~q"   # (the art's water tiles)
+_WZ_SEA_ONLY = {72, 73, 90, 91, 116, 117, 118, 119, 120, 121, 129, 130, 131, 170, 171, 211, 222, 223, 224, 226, 230, 318, 319,
+                320, 321, 349, 350, 366, 367, 368, 369, 370, 382, 456, 457, 458, 489, 490, 550, 902, 904}   # (no walking on land)
+
+
+def _wz_park(n):
+    """A zone's park: the cut's art (all else wall), its way out at the bottom, where you arrive, spots spread out."""
+    key, (x0, y0, w, h) = _WZ_CUT[n]
+    src = MAPS[key]
+    art = src["art"]
+    walk = {(x, y) for y in range(y0, min(y0 + h, len(art))) for x in range(x0, min(x0 + w, len(art[0]))) if art[y][x] in '."'}
+    best, seen = set(), set()
+    for st in sorted(walk):
+        if st in seen:
+            continue
+        c, todo = {st}, [st]
+        while todo:
+            x, y = todo.pop()
+            for nb in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if nb in walk and nb not in c:
+                    c.add(nb)
+                    todo.append(nb)
+        seen |= c
+        best = max(best, c, key=len)
+    cx = x0 + w // 2
+    ex = max((t for t in best if (t[0], t[1] - 1) in best), key=lambda t: (t[1], -abs(t[0] - cx)))
+    arrive = (ex[0], ex[1] - 1)
+    rows = [list("c" * len(art[0])) for _ in art]
+    for x, y in best:
+        rows[y][x] = art[y][x]
+    # (the water beside it stays too - its own sea, pond or stream, to Surf and for the water Alphas)
+    inwin = lambda x, y: x0 <= x < min(x0 + w, len(art[0])) and y0 <= y < min(y0 + h, len(art))   # noqa: E731
+    sea, todo = set(), [t for t in best]
+    while todo:
+        x, y = todo.pop()
+        for nb in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if nb not in sea and nb not in best and inwin(*nb) and art[nb[1]][nb[0]] in _WZ_WATER:
+                sea.add(nb)
+                todo.append(nb)
+    for x, y in sea:
+        rows[y][x] = art[y][x]
+    rows[ex[1]][ex[0]] = "v"
+    wet = lambda x, y: sum(1 for nb in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)) if nb in sea)   # noqa: E731
+    shore = sorted(t for t in sea if wet(*t) >= 3 and any(nb in best for nb in ((t[0] + 1, t[1]), (t[0] - 1, t[1]), (t[0], t[1] + 1), (t[0], t[1] - 1))))
+    spots, dots = [arrive], [t for t in sorted(best) if art[t[1]][t[0]] == "." and t != ex and t != arrive]
+    for _ in range(7):   # (spread out: each next spot the farthest from those taken - the deep one first)
+        spots.append(max(dots, key=lambda t: min(abs(t[0] - a) + abs(t[1] - b) for a, b in spots)))
+    wspots = []
+    for _ in range(min(3, len(shore))):   # (water spots by the shore, spread out)
+        wspots.append(max(shore, key=lambda t: min([abs(t[0] - a) + abs(t[1] - b) for a, b in wspots + [arrive]])))
+    return {"art": ["".join(r) for r in rows], "roofs": dict(src["roofs"]), "exit": ex, "arrive": arrive, "spots": spots[1:],
+            "size": len(best), "water": wspots}
+
+
+_WZ_PARK = {n: _wz_park(n) for n in _WZ_CUT}
+for _n, _pk in _WZ_PARK.items():
+    assert tuple(_WZ.ENTRY[_n]) == _pk["arrive"], ("kalos_wild_zones.ENTRY", _n, _pk["arrive"])
+    assert _pk["size"] >= 3 * 182, (_n, _pk["size"])   # (at least 3x the old 13 x 14 square)
+WILD_ZONE, WZ_DEEP = {}, {}
+for _n in sorted(_WZ.ZONES):
+    _key, _pk = _WZ.GATES[_WZ.gate_of(_n)][0], _WZ_PARK[_n]
+    _m = {"art": list(_pk["art"]), "exits": {"v": _key}, "roofs": dict(_pk["roofs"]), "signs": [], "people": [],
+          "edge_to": {"%d,%d" % _pk["exit"]: list(_WZ_LAND[_key])}}
+    WZ_DEEP[_n] = _pk["spots"][0]   # (deepest in: MM40's Alphas, Xerneas)
+    _wet = list(_pk["water"])
+    for _k, (_pid, _lo, _hi) in enumerate(_WZ.ZONES[_n]["alphas"]):
+        _x, _y = _wet.pop(0) if _pid in _WZ_SEA_ONLY else _pk["spots"][1 + _k % 5]   # (a fish's Alpha out in the water)
+        _add_person(_m, _x, _y, {
+            "text": "Alpha " + _wzname(_pid), "action": "EVENT", "_look": "mon:%d" % _pid, "color": "RED",
+            "condition": [ZA_GO, "world:kalos_story:wz_alpha:%d:%d" % (_n, _k)],
+            "event": {"world": "kalos_story", "wild": [[_pid, 1, _lo, _hi]], "alpha": True, "wz_alpha": [_n, _k],
+                      "lines": ["(An Alpha %s - far bigger than the rest, eyes glowing red. It charges!)" % _wzname(_pid)]}})
+    if _n in _WZ.TMS:
+        _tm, _mv = _WZ.TMS[_n]
+        _add_person(_m, *_pk["spots"][6], _ball("Poke Ball in the Wild Zone", _tm, "za_wz%d_tm" % _n, name="%s (%s)" % (_tm, _mv)))
+    MAPS[_WZ.area(_n)] = WILD_ZONE[_n] = _m
+_gift_scene(WILD_ZONE[1], "za_mm02", "za_wz1_balls",
+            ["(Your Team MZ partner hands you 10 Poke Balls.)",
+             "Partner: The Wild Zones are the only places in Lumiose where Pokemon roam free. Weaken one, then throw!"],
+            {"gift_item": {"POKE_BALL": 10}})
+
+
 # ------------------------------------------------------------------------------ L at Hotel Z (after the Infinite Royale's first round)
 HOTEL_Z["scenes"].append({"trigger": "enter", "condition": [ZA_14D, "not:za_mm40a"], "flag": "za_mm40a", "cast": [],
                           "call": ["(A call brings you back to Hotel Z. L is waiting in the lobby.)",
@@ -6202,12 +6318,12 @@ HOTEL_Z["scenes"].append({"trigger": "enter", "condition": [ZA_14D, "not:za_mm40
 _add_person(_LAB3, *_near_open(_LAB3, 14, 6), {
     "text": "Mable", "action": "EVENT", "_look": "sheet:kxz_mable_za.png", "condition": ["za_mm40a", "not:za_mm40_mable"],
     "event": {"lines": ["Mable: The one that gives... Xerneas. Team Flare kept it for years, and I helped. I'd like to set that right.",
-                        "Mable: Three Alpha Pokemon are acting oddly near my Wild Zone markers: a Steelix, a Gallade and a Pangoro. Calm them for me."],
+                        "Mable: Three Alpha Pokemon are acting oddly in the Wild Zones: a Steelix in Wild Zone 3 (North Boulevard's gate), a Gallade in Zone 5 (the plazas'), a Pangoro in Zone 9 (North Boulevard's east side). Calm them for me."],
               "flag": "za_mm40_mable"}})
-ZA_ALPHA = [(LUMIOSE_SOUTH, (120, 40), 208, "Steelix"), (LUMIOSE_NORTH, (150, 90), 475, "Gallade"),
-            (LUMIOSE_SOUTH_W, (30, 40), 675, "Pangoro")]
+ZA_ALPHA = [(WILD_ZONE[3], WZ_DEEP[3], 208, "Steelix"), (WILD_ZONE[5], WZ_DEEP[5], 475, "Gallade"),
+            (WILD_ZONE[9], WZ_DEEP[9], 675, "Pangoro")]   # (in their Wild Zones, gap G10: the gates hold them open till calmed)
 for _m, _at, _pid, _nm in ZA_ALPHA:
-    _add_person(_m, *_street(_m, *_at), dict(_za_fight(
+    _add_person(_m, *_at, dict(_za_fight(
         "Alpha " + _nm, "kx_clerk.png", ["(An Alpha %s, huge and restless, glowing with a strange light. Calm it down.)" % _nm],
         "za_alpha_" + _nm.lower(),
         _za_battle("Alpha " + _nm, "POKEMON", "ow:%d" % _pid, [_pid], [70], "(The %s settles, and the strange light fades.)" % _nm,
@@ -6215,10 +6331,10 @@ for _m, _at, _pid, _nm in ZA_ALPHA:
 _add_person(_LAB3, *_near_open(_LAB3, 16, 8), {
     "text": "Mable ", "action": "EVENT", "_look": "sheet:kxz_mable_za.png",
     "condition": ["za_alpha_steelix", "za_alpha_gallade", "za_alpha_pangoro", "not:za_mm40_report"],
-    "event": {"lines": ["Mable: Calm, all three. And the readings point to one place now: Xerneas, out on North Boulevard's east side.",
+    "event": {"lines": ["Mable: Calm, all three. And the readings point to one place now: Xerneas, in Wild Zone 11 - South Boulevard's gate.",
                         "Mable: Catch it. Keep it safe this time."], "flag": "za_mm40_report"}})
-_add_person(LUMIOSE_NORTH_E, *_street(LUMIOSE_NORTH_E, 70, 40), _za_legend(716, "Xerneas", 75, "xerneas", ["za_mm40_report"], ["(Xerneas stands in the grass, glowing in every colour. It lowers its horns.)"]))
-_za_after(LUMIOSE_NORTH_E, ZA_LEGEND["xerneas"], "za_mm40",
+_add_person(WILD_ZONE[11], *WZ_DEEP[11], _za_legend(716, "Xerneas", 75, "xerneas", ["za_mm40_report"], ["(Xerneas stands in the grass, glowing in every colour. It lowers its horns.)"]))
+_za_after(WILD_ZONE[11], ZA_LEGEND["xerneas"], "za_mm40",
             ["(Mable runs up, out of breath.) Mable: You did it. Thank you - truly."])
 
 # --------------------------------------------------------------------------- Main Mission 41: The One That Takes (MM41)

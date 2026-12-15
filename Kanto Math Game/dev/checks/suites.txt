@@ -317,6 +317,7 @@ kalos_g6               kalos    story   # (12-14 canon gaps Tip C: X's items wal
 kalos_g7               kalos    story   # (12-14 canon gaps Tip C: Gym moving parts in live 3D - Shalour's rails rise, Snowbelle's turntables turn)
 kalos_g9               kalos    story   # (12-14 canon gaps Tip D: Z-A's gift-Pokemon side missions + the named Trainers)
 kalos_g13              kalos    story   # (12-14 canon gap G13: Hyper Training - X's Maison lobby, Z-A's Justice Dojo)
+kalos_g10              kalos    story   # (12-14 canon gap G10: Z-A's Wild Zones - five gates, a zone a day, Alphas, zone TMs)
 
 
 

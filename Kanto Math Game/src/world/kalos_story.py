@@ -30,6 +30,10 @@ def condition(story, arg):
         r = (getattr(story, "region_rivals", None) or {}).get("LUMIOSE") or {}   #  no pick yet: by look, as Z-A)
         who = str(r.get("character") or ("sd_urbain" if female(story) else "sd_taunie"))
         return who == "sd_" + arg[11:]
+    if arg.startswith("wz_alpha:"):   # (a Wild Zone's fixed Alpha not met today, wz_alpha:<zone>:<k> - gap G10)
+        from src.world import kalos_wild_zones as _wz
+        _a, n, k = arg.split(":")
+        return not (story.story_flags or {}).get(_wz.alpha_flag(int(n), int(k)))
     if arg == "za_mode":   # (Legends Z-A on the Lumiose maps: the Lumiose City region is being played - 12-01)
         return bool((story.story_flags or {}).get("lumiose_active"))
     if arg.startswith("plot:"):   # (a Berry plot's stage, plot:<n>:<stage>: its look, Route 7's Berry fields - Batch 15)
@@ -114,6 +118,8 @@ def event(state, ev, lines, show):
         return _ribbon(state, ev, lines, show)
     if ev.get("safari"):
         return _safari(state, show)
+    if ev.get("wild_zone") is not None:
+        return _wild_zone(state, int(ev["wild_zone"]), show)
     if ev.get("battle_test"):
         return _battle_test(state, show)
     if ev.get("plot") is not None:
@@ -202,10 +208,15 @@ def _wild(state, ev, lines, show):
     mon = Pokemon(game.loader.fetch_specific(int(pid)), game.assets, size_mult=3.125)
     mon.level = random.randint(int(lo), int(hi))
     mon.current_hp = mon.get_max_hp()
+    if ev.get("alpha"):   # (a Wild Zone's fixed Alpha, gap G10: stronger, bigger - Pokemon.make_alpha)
+        mon.make_alpha()
     if ev.get("shiny"):   # (one met Shiny: Z-A's Side Mission 017, the Shiny Mareep - 12-14 gap G9)
         mon.is_shiny = True
     if ev.get("flag"):    # (once only, met then gone)
         game.story_manager.story_flags[ev["flag"]] = True
+    if ev.get("wz_alpha"):   # (a Wild Zone Alpha: gone for today once met, back tomorrow)
+        from src.world import kalos_wild_zones as _wz
+        game.story_manager.story_flags[_wz.alpha_flag(*ev["wz_alpha"])] = True
 
     def go():
         battle = WildBattleState(game, mon, game.story_manager.current_area_key)
@@ -749,6 +760,21 @@ def _groom(state, show):
         add_style(story, 1)
         show(["Stylist: Voila! %s's new trim is magnifique!" % name, "A trim lasts about five days before it grows out."])
     _pick(state, ["Stylist: Bienvenue! Shall we give your Furfrou a new trim? It's $%d." % TRIM_COST], "WHICH TRIM?", rows, picked)
+    return True
+
+
+def _wild_zone(state, gate, show):
+    """{"world": "kalos_story", "wild_zone": gate}: a Wild Zone gate on Lumiose's streets (Legends Z-A; gap G10) - today's
+    zone of the gate's four, into its fenced park (src/world/kalos_wild_zones.py)."""
+    from src.world import kalos_wild_zones as wz
+    from src.states.overworld import AreaTransitionState
+    game = state.game
+    n = wz.today(game.story_manager, gate)
+    if n is None:
+        return show(["(The Wild Zone gate is shut. A sign: OPENING SOON - Pokemon Research Lab.)"])
+    game.arrive_floor = (wz.area(n), 0, list(wz.ENTRY[n]))
+    game.change_state(AreaTransitionState(game, wz.area(n), initial_message=[
+        "(The gate opens on Wild Zone %d until %s. Pokemon roam free inside - watch out for Alphas!)" % (n, wz.until())]))
     return True
 
 
