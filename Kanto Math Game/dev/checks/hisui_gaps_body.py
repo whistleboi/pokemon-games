@@ -1,7 +1,7 @@
 # Hisui canon gaps (12-14, kanto_handoff/ROADMAP_HISUI.md "Canon gaps: batch plan"): Tip A - G1 (lost satchels, Vessa's
 # prizes, Adaman's Sticky Glob materials), G3 (Grit: EVs, drops, Zisu's exchange and tutor) and the morning / late-night
 # field music. Tip B part 1 - G2 (mass outbreaks, timed distortions). Tip C - G4 (crafting: recipes, materials, drops,
-# benches, Anvin, Tuli) and G6 (Braviary's glide). Tip B part 2 - G7 (the Noble dodge and stun). Tip D - G5 (ancient balls, sneaking up). Tip E - G8 (battle styles, mastery).
+# benches, Anvin, Tuli) and G6 (Braviary's glide). Tip B part 2 - G7 (the Noble dodge and stun). Tip D - G5 (ancient balls, sneaking up). Tip E - G8 (battle styles, mastery). Tip F - G9 (Tenacity chained, Reverie wishes).
 # Glue after harness_head.py:  bash dev/checks/run.sh hisui_gaps
 import json
 import os
@@ -537,4 +537,83 @@ check(HSY.is_mastered(_pk, "tail-whip") and "hi_mastered" in _pk.counters and no
 _zisu = [c for o in _tm["HISUI_JUBILIFE"]["people"] for c in (o if isinstance(o, list) else [o]) if c.get("text") == "Zisu"]
 check(any("Agile Style" in " ".join((c.get("event") or {}).get("lines") or []) for c in _zisu),
       "Zisu's first lesson: Agile and Strong Style")
+
+print("14) The Path of Tenacity chained, all out at once; the Reverie's wishes (G9)")
+import src.states.overworld.common as _CM
+_say_was = _CM._say_then
+_CM._say_then = lambda st, ls, then: then()
+from src.world import hisui_training as HTR, hisui_reverie as HRV
+from src.states.battle_many import ManyTrainerBattleState
+_info = HTR.tenacity_info(g, "galaxy", 1)
+check(_info["battle_options"] == {"many": {"out": "all"}}, "a Tenacity foe sends all its Pokemon out at once")
+flags.pop(HTR.RUN, None); flags.pop(HTR.WON, None)
+_said = []
+_orig = g.change_state
+_stack = []
+g.change_state = lambda st: _stack.append(st)
+HTR.tenacity(ds, "galaxy", _said.extend)
+_intro = _stack[-1] if _stack else None
+_b1 = getattr(_intro, "next_state", None)
+check(isinstance(_b1, ManyTrainerBattleState) and flags[HTR.RUN]["step"] == 1, f"battle 1: the many-foe battle ({type(_b1).__name__})")
+flags[HTR.WON] = True
+_b1.player_won = True
+_n = _b1._back_to_map()
+_b2 = getattr(_n, "next_state", None)
+check(isinstance(_b2, ManyTrainerBattleState) and flags[HTR.RUN]["step"] == 2 and not flags.get(HTR.WON),
+      "won: battle 2 steps up at once, no talking to Ingo in between")
+flags[HTR.WON] = True
+_b2.player_won = True
+_b3 = getattr(_b2._back_to_map(), "next_state", None)
+flags[HTR.WON] = True
+_b3.player_won = True
+_end = _b3._back_to_map()
+check(flags[HTR.RUN]["step"] == 3 and not isinstance(getattr(_end, "next_state", None), ManyTrainerBattleState),
+      "after the third: back on the map to see Ingo")
+g.change_state = _orig
+_said.clear()
+_t = HTR.tier(g, "galaxy")
+HTR.tenacity(ds, "galaxy", _said.extend)
+check(HTR.tier(g, "galaxy") == _t + 1 and any("Bravo" in l for l in _said), "Ingo: the tier goes up and the prize")
+flags.pop(HRV.RUN, None)
+flags["hi_daybreak"] = True
+_said = []
+HRV.event(ds, {"enter": True}, [], _said.extend)
+_run = HRV._run(g)
+_w = dict(HRV.wishes_now(_run))
+check(set(_w) >= {"heal", "pp", "reroll", "lead", "double"} and _run["status"] in _w and len(_w) == 6,
+      f"PLA's wishes: HP, PP, new challenges, lead, double points and this round's status ({sorted(_w)})")
+_run["points"] = 100
+_said = []
+_orig = g.change_state
+_stack = []
+g.change_state = lambda st: _stack.append(st)
+HRV.wish_menu(ds, g, _run, _said.extend)
+_stack[-1].done("reroll")
+check(_run["points"] == 90 and HRV.cost(_run, "reroll") == 15, "new challenges: 10 points, then 15 (PLA's +5)")
+_a, _b = story.player_team[0], story.player_team[1] if len(story.player_team) > 1 else None
+if _b is not None:
+    HRV.wish_menu(ds, g, _run, _said.extend, "lead")
+    _stack[-1].done(1)
+    check(story.player_team[0] is _b, "change your lead")
+    story.player_team.insert(1, story.player_team.pop(0))
+_hp = _a.current_hp = _a.get_max_hp()
+HRV.wish_menu(ds, g, _run, _said.extend, "double")
+_stack[-1].done(0)
+check(_run.get("double") and _a.current_hp == _hp - _hp // 5, "double points for 20% of its HP")
+HRV.wish_menu(ds, g, _run, _said.extend, _run["status"])
+check(_run.get("inflict") == _run["status"], f"a status wish waits for the next foe ({_run['status']})")
+_pend = _run["offers"][0]
+_said = []
+HRV.event(ds, {"pick": 0}, [], _said.extend)
+_bt = getattr(_stack[-1], "next_state", None)
+_foe = getattr(_bt, "opponent_pokemon", None) or (getattr(_bt, "opponent_team", None) or [None])[0]
+check(_foe is not None and getattr(_foe, "status", None) == HRV.STATUSES[HRV.STATUSES.index(_run.get("status"))] and not _run.get("inflict"),
+      f"the foe starts with it, whatever its type ({getattr(_foe, 'status', None)})")
+g.change_state = _orig
+_pts = _run["points"]
+flags[HRV.WON] = True
+HRV._resolve(g)
+check(_run["points"] == _pts + 2 * int(_pend[2]) and not _run.get("double"), "a win with the wish: double points")
+flags.pop(HRV.RUN, None)
+_CM._say_then = _say_was
 print(f"##### {len(fails)} failures")

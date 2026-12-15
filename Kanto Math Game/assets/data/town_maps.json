@@ -2612038,26 +2612038,13 @@
        ]
       },
       {
-       "text": "Wish: restore your team (10)",
+       "text": "Make a wish",
        "action": "EVENT",
        "_look": "mon:493",
        "event": {
         "world": "hisui_reverie",
         "lines": [],
-        "wish": "heal"
-       },
-       "condition": [
-        "world:hisui_reverie:in_run"
-       ]
-      },
-      {
-       "text": "Wish: new challenges (10)",
-       "action": "EVENT",
-       "_look": "mon:493",
-       "event": {
-        "world": "hisui_reverie",
-        "lines": [],
-        "wish": "reroll"
+        "wish": "menu"
        },
        "condition": [
         "world:hisui_reverie:in_run"

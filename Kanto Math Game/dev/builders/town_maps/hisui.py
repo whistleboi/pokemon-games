@@ -2497,7 +2497,7 @@ _add(_QR, "YOUR_QUARTERS", 4, 12, [
     _ev(_t, "mon:493", dict({"world": "hisui_reverie", "lines": []}, **_e), [_REV + "in_run"])
     for _t, _e in (("Hear the challenges", {"hear": True}), ("First challenge", {"pick": 0}),
                    ("Second challenge", {"pick": 1}), ("Third challenge", {"pick": 2}),
-                   ("Wish: restore your team (10)", {"wish": "heal"}), ("Wish: new challenges (10)", {"wish": "reroll"}),
+                   ("Make a wish", {"wish": "menu"}),   # (PLA's wishes, their costs rising: G9 12-15)
                    ("Leave the Reverie", {"leave": True}))])
 
 # ============================================================================================ batch 9: requests
