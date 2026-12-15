@@ -10928,7 +10928,7 @@ def _past_dragon():
         8: _gift("Gym guide", ["Welcome to the Opelucid Gym, the Unova region's strongest and biggest trial! First off, please "
                                "take this Fresh Water."], "FRESH_WATER", "w1_ope_guide",
                  ["The path around this Gym is shaped like two dragons. It changes as you go: climb the first dragon, and cross "
-                  "over to the head of the second, where Iris waits!", "Dragon types are weak to Ice-type moves, and to "
+                  "over to the head of the second, where the Leader waits!", "Dragon types are weak to Ice-type moves, and to "
                   "Dragon-type moves too!"]),
         9: _say("Veteran by the stairs", "Advancing or retreating is up to you. But if you proceed, prepare yourself! Moving "
                 "forward halfheartedly is disrespectful to your Pokemon!"),

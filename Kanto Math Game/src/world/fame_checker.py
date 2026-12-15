@@ -15,7 +15,7 @@ PEOPLE = [
     ]),
     ("DAISY", "Daisy", "Your rival's sister", [
         ("visited:PALLET_TOWN", "Lives in Pallet Town, next door to Professor Oak's lab."),
-        ("item:TOWN_MAP", "She gave you a Town Map for the road."),
+        ("item:TOWN_MAP", "She always likes to know where her brother has got to on the map."),
         ("champ", "She grooms Pokemon so well they come back happier."),
     ]),
     ("BROCK", "Brock", "Pewter Gym Leader", [
@@ -59,7 +59,7 @@ PEOPLE = [
         ("badge:EARTH", "He was the Viridian City Gym Leader all along. Beaten for the Earth Badge."),
     ]),
     ("BILL", "Bill", "Pokemaniac", [
-        ("flag:got_ss_ticket_bill", "A Pokemaniac who lives on Cape Brink, past Cerulean. He made the Pokemon PC."),
+        ("flag:got_ss_ticket_bill", "A Pokemaniac who lives by Cerulean Cape, past Route 25. He made the Pokemon PC."),
         ("flag:got_ss_ticket_bill", "His teleporter went wrong, and he was stuck as a Pokemon! You helped him out."),
         ("visited:ONE_ISLAND", "He took you to the Sevii Islands, where his old friend Celio works."),
     ]),

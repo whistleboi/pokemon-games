@@ -6034,7 +6034,7 @@
           "flag_condition": "not orre_safari_deep_sea_tooth",
           "event": {
             "lines": [
-              "Six Deep Sea Tooths! You took them."
+              "Six Deep Sea Teeth! You took them."
             ],
             "flag": "orre_safari_deep_sea_tooth",
             "gift_item": {
@@ -6082,7 +6082,7 @@
           "flag_condition": "not orre_safari_aggronite",
           "event": {
             "lines": [
-              "A Aggronite! You took it."
+              "An Aggronite! You took it."
             ],
             "flag": "orre_safari_aggronite",
             "gift_item": {
@@ -18226,7 +18226,7 @@
                 ],
                 "flag": "orre_justy_col",
                 "lines": [
-                  "Justy: You've earned two badges? Then the Pre Gym's leader will test you himself!"
+                  "Justy: You won the Under Colosseum? Then the Pre Gym's leader will test you himself!"
                 ],
                 "battle": {
                   "name": "Pregymleader Justy",

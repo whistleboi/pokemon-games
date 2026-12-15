@@ -20,7 +20,7 @@ def tabs(game):
 MAIL = [
     ("orre_kids_grid", "Megg", "You're in the Kids Grid!", "Megg here. Your P*DA number's in our address book now. We'll send anything we hear."),
     ("orre_beluh_tablet", "Mt. Battle", "Mt. Battle is under attack!", "A Cipher Admin is storming Mt. Battle and beating every trainer on the mountain. Anyone who can, please come!"),
-    ("orre_got_jail_key", "Duking", "Caught them", "I caught two of Miror B.'s peons sneaking round Pyrite. They're in the cells at the sheriff's. One's got a key on his belt."),
+    ("orre_got_jail_key", "Duking", "Caught them", "I caught two of Miror B.'s peons sneaking round Pyrite. They're in the cells at the sheriff's. One's got a key on her belt."),
     ("orre_part2", "Professor Krane", "Please come", "It's been five years, and I need your help. Please come to the Pokemon HQ Lab at once."),   # (the time skip, story rework S1)
     ("xd_krane_taken", "Lily", "The Professor...", "Cipher took Professor Krane! Come back to the lab as soon as you can."),
     ("xd_nett_rom", "Nett", "Poke Spots", "Duking found places in the desert where wild Pokemon gather. Try the Rock Poke Spot off the Desert Trail."),

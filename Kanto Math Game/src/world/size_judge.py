@@ -3,7 +3,7 @@ he dreamt of a huge Remoraid. Show him one bigger than his record and he gives y
 Measured as Johto's Lake of Rage measures its Magikarp (Jordan 11-15: by its hidden strength, the sum of its six IVs, the
 record starting at 130; shown as a length, never as IVs). Event {"world": "size_judge"}; record story_flags["remoraid_record"].
 Our lines are our own."""
-SPECIES = 224
+SPECIES = 223
 START = 130
 
 

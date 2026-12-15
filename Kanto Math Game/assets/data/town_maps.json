@@ -7187,21 +7187,39 @@
      ]
     }
    },
-   {
-    "text": "Misty",
-    "action": "EVENT",
-    "_look": "fr_81.png",
-    "condition": [
-     "heard_machine_part",
-     "not:misty_date_done",
-     "has_badge:CASCADE"
-    ],
-    "event": {
-     "lines": [
-      "Misty: ..."
-     ]
+   [
+    {
+     "text": "Misty",
+     "action": "EVENT",
+     "_look": "fr_81.png",
+     "condition": [
+      "heard_machine_part",
+      "not:misty_date_done",
+      "has_badge:CASCADE"
+     ],
+     "event": {
+      "lines": [
+       "Misty: ..."
+      ]
+     }
+    },
+    {
+     "text": "Misty",
+     "action": "EVENT",
+     "_look": "fr_81.png",
+     "condition": [
+      "misty_date_done",
+      "world:leader_phone:can:MISTY"
+     ],
+     "event": {
+      "world": "leader_phone",
+      "who": "MISTY",
+      "lines": [
+       "Misty: I love the sunset here... It always cheers me up."
+      ]
+     }
     }
-   },
+   ],
    {
     "text": "Girlfriend",
     "action": "EVENT",
@@ -32470,27 +32488,24 @@
       "text": "Link attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "I'm sorry, the Union Room is closed for now."
-       ]
+       "world": "coop_desk",
+       "desk": "union"
       }
      },
      {
       "text": "Trade attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Trade Center is closed for maintenance. Please come back another time!"
-       ]
+       "world": "coop_desk",
+       "desk": "trade"
       }
      },
      {
       "text": "Colosseum attendant",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "The Colosseum is closed for now. Sorry about that!"
-       ]
+       "world": "coop_desk",
+       "desk": "colosseum"
       }
      }
     ],
@@ -215308,7 +215323,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Put Honey on a tree, then check back. If it's rustling, a rare Pokemon may be there!"
+        "Put Honey on a tree and Pokemon come running! A rare one may turn up, too."
        ]
       }
      }
@@ -221253,7 +221268,7 @@
       "event": {
        "lines": [
         "I'm the Underground Man! I dug the very first tunnels under Sinnoh.",
-        "They're not ready for visitors yet. Come back someday!"
+        "They go everywhere now! With an Explorer Kit you can climb down from any town and dig."
        ]
       }
      },
@@ -221271,7 +221286,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "The tunnels under Sinnoh go everywhere! Someday I'll dig with my friends."
+        "The tunnels under Sinnoh go everywhere! I dig down there every day."
        ]
       }
      }
@@ -268134,7 +268149,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Grab Flags from friends to improve your Secret Base!"
+        "I'd love a Secret Base of my own down there, with all my treasure in it!"
        ]
       }
      },
@@ -303829,7 +303844,7 @@
      }
     },
     "people": [
-     "TM087",
+     "TM286",
      {
       "text": "Guard",
       "action": "EVENT",
@@ -366284,7 +366299,7 @@
       ]
      },
      {
-      "text": "TM WATER PULSE",
+      "text": "TM ICE BEAM",
       "action": "EVENT",
       "color": "GOLD",
       "flag_condition": "not gap_phenac_city_tm135",
@@ -437555,7 +437570,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Here you win the Winner's Trophy in one battle. Other regions make you beat an Elite Four first."
+        "Here you win three battles, then face Drake for the Winner's Trophy. Other regions make you beat an Elite Four first."
        ]
       }
      }
@@ -1746969,7 +1746984,7 @@
        },
        "flag": "w1_ope_guide",
        "done": [
-        "The path around this Gym is shaped like two dragons. It changes as you go: climb the first dragon, and cross over to the head of the second, where Iris waits!",
+        "The path around this Gym is shaped like two dragons. It changes as you go: climb the first dragon, and cross over to the head of the second, where the Leader waits!",
         "Dragon types are weak to Ice-type moves, and to Dragon-type moves too!"
        ]
       },
@@ -1760965,7 +1760980,7 @@
           },
           "flag": "w1_ope_guide",
           "done": [
-           "The path around this Gym is shaped like two dragons. It changes as you go: climb the first dragon, and cross over to the head of the second, where Iris waits!",
+           "The path around this Gym is shaped like two dragons. It changes as you go: climb the first dragon, and cross over to the head of the second, where the Leader waits!",
            "Dragon types are weak to Ice-type moves, and to Dragon-type moves too!"
           ]
          },
@@ -3106616,7 +3106631,7 @@
     "PROFESSOR OAK'S POKéMON RESEARCH LAB"
    ],
    [
-    "GARY'S HOUSE"
+    "THE RIVAL'S HOUSE"
    ],
    [
     "PALLET TOWN",
@@ -3106900,7 +3106915,7 @@
       "action": "EVENT",
       "event": {
        "lines": [
-        "Hi! Gary's already off on a new adventure after the Indigo League. You're going somewhere too?"
+        "Hi! {rival_name}'s already off on a new adventure after the Indigo League. You're going somewhere too?"
        ]
       }
      }

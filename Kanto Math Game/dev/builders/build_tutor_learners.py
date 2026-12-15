@@ -8,7 +8,8 @@ it to (Snore, Mud-Slap, Covet...).
 
 This finds every tutor move in the game (any event with a "tutor": {"move"} or {"choices"} in assets/data/*_area_data.json
 and assets/data/town_maps.json) and adds to its list every Pokemon that learns it from a tutor in any main-series game
-(PokeAPI's pokemon_moves, method "tutor"); a move with no list yet also gets the Pokemon that learn it by TM in any game.
+(PokeAPI's pokemon_moves, method "tutor"); a move with no list yet also gets the Pokemon that learn it by TM in any game
+(or, with no TM either, by level or as an Egg move).
 A regional form uses its species' list. It only adds, never cuts, so running it twice changes nothing. From the game folder:
     python dev/builders/build_tutor_learners.py [<PokeAPI CSV folder>]
 """
@@ -19,7 +20,7 @@ import os
 import sys
 
 CSV = sys.argv[1] if len(sys.argv) > 1 else os.path.join("dev", "builders", "out", "pokeapi_csv")
-TUTOR, MACHINE = 3, 4
+LEVEL, EGG, TUTOR, MACHINE = 1, 2, 3, 4
 
 
 def norm(m):
@@ -47,7 +48,7 @@ def main():
     rows = lambda n: csv.DictReader(open(os.path.join(CSV, n + ".csv"), encoding="utf-8"))
     name = {int(r["id"]): norm(r["identifier"]) for r in rows("moves")}
     species_of = {int(r["id"]): int(r["species_id"]) for r in rows("pokemon")}
-    found = {TUTOR: {}, MACHINE: {}}
+    found = {LEVEL: {}, EGG: {}, TUTOR: {}, MACHINE: {}}
     for r in rows("pokemon_moves"):
         how, m = int(r["pokemon_move_method_id"]), name.get(int(r["move_id"]))
         if how in found and m in moves:
@@ -60,6 +61,8 @@ def main():
     for m in sorted(moves):
         have = set(learners.get(m, ()))
         new = set(found[TUTOR].get(m, ())) | (set(found[MACHINE].get(m, ())) if not have else set())
+        if not have and not new:   # (no game's tutor or TM teaches it - Orre's Lick and Meteor Mash: whoever learns it by level or as an Egg)
+            new = set(found[LEVEL].get(m, ())) | set(found[EGG].get(m, ()))
         if new - have:
             added[m] = len(new - have)
             learners[m] = sorted(have | new)
