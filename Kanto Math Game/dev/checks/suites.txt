@@ -419,6 +419,7 @@ alola_g2               alola    story
 alola_g3               alola    world
 alola_g4               alola    story
 alola_g6               alola    world
+alola_g8               alola    world
 alola_g9               alola    story
 alola_g10              alola    world
 alola_g11              alola    world
