@@ -134326,7 +134326,7 @@
    "ccccccccccccccccccccccccccccAccccccccccc",
    "ccccccccccccccccccccccccccccDDcccccccccc",
    "cccccccccccccccccccccccccc.......ccccccc",
-   "ccccccccccccccccccccccccc..X..Xccccccccc",
+   "ccccccccccccccccccccccccc..X...ccccccccc",
    "ccccccccccccccccccccccccccNNcccccccccccc",
    "ccccccccccccccccccccccc.......cccccccccc",
    "ccccccccccccccccccccccc......ccccccccccc",
@@ -134336,7 +134336,7 @@
    "cccccccccccvccc............ccccccccccccc",
    "ccccccccc.............!....ccccccccccccc",
    "ccccccccc.....N...........cccccccccccccc",
-   "ccccccccccc...........X...cccccccccccccc",
+   "ccccccccccc...............cccccccccccccc",
    "ccccccccccccc..X.......ccccccccccccccccc",
    "cccccccccccccccccccc..cccccccccccccccccc",
    "cccccccccccccccccccc..cccccccccccccccccc",
@@ -134433,9 +134433,7 @@
   ],
   "trainer_spots": [
    "Hiker Trent",
-   "Team Magma Grunt",
    "Camper Larry",
-   "Team Aqua Grunt",
    "Street Thug Jaylin",
    "Hiker Brice",
    "Picnicker Carol"
@@ -145672,7 +145670,7 @@
        "lines": [
         "Pokéblock Master: Travelling alone at your age? Good for you! Let me teach you about Pokéblocks.",
         "Each colour raises one condition: red Cool, blue Beauty, pink Cute, green Smart, yellow Tough.",
-        "Every Pokéblock adds sheen too. Once a Pokémon's sheen is full, it won't eat any more, so choose well!",
+        "A Pokémon can eat as many as you like, until that condition can't go any higher.",
         "Here, one of each to start you off."
        ],
        "gift_item": {
@@ -145684,7 +145682,7 @@
        },
        "flag": "got_pokeblock_master_gift",
        "done": [
-        "Pokéblock Master: Feed the colour that matches the Contest you're entering. And mind the sheen!"
+        "Pokéblock Master: Feed the colour that matches the Contest you're entering!"
        ]
       }
      },
@@ -149622,7 +149620,7 @@
    "<ooooooooo....ccccccc....cccccc.........ccccc......ccccccc..ccccccccc..ccccccccc",
    "<ooooooooo.N...cccIcc.cccc.cCcc.........cc.........cccccccc.ccccncccc..ccccccccc",
    "<oooooooooo....cccDcc....!.cDcc.....ccccccc.........cccccccc......!...cccccccccc",
-   "<oooooooooo....cc...................cFcccccc........ccccccccccN.....N.cccccccccc",
+   "<oooooooooo....cc...................cFcccccc........cccccccccc........cccccccccc",
    "<oooooooooo....ccc..................cDcc.ccc.N.......cccccccccc...cccccccccccccc",
    "<...ooooooo....ccc.cc.....................ccc.........ccccccccc...cccccccccccccc",
    "<......ooooo....ccccccc...................cccc...c......cccccc........cccccccccc",
@@ -149721,8 +149719,6 @@
    },
    "Boy",
    "Sailor",
-   "Battle Courtney",
-   "Battle Matt",
    {
     "text": "Flower girl",
     "action": "EVENT",
@@ -158069,15 +158065,28 @@
        ]
       }
      },
-     {
-      "text": "Mirage watcher",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "I look for Mirage Island every day. I can't see it today..."
-       ]
+     [
+      {
+       "text": "Mirage watcher",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "I look for Mirage Island every day. I can't see it today..."
+        ]
+       },
+       "condition": "not:mirage_island:today"
+      },
+      {
+       "text": "Mirage watcher",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Look, out to sea! I can see Mirage Island today!"
+        ]
+       },
+       "condition": "mirage_island:today"
       }
-     }
+     ]
     ],
     "moves": {
      "9,4": {
@@ -165910,7 +165919,11 @@
          ],
          "gift_item": {
           "CAMERUPTITE": 1
-         }
+         },
+         "flag": "got_cameruptite",
+         "done": [
+          "{admin}: ...You already have one? Then keep it. You'll need it."
+         ]
         },
         "stay": true
        },
@@ -166172,7 +166185,11 @@
          ],
          "gift_item": {
           "SHARPEDONITE": 1
-         }
+         },
+         "flag": "got_sharpedonite",
+         "done": [
+          "{admin}: ...You already have one? Then keep it. You'll need it."
+         ]
         },
         "stay": true
        },
@@ -175781,7 +175798,10 @@
        "gift_item": {
         "SHARPEDONITE": 1
        },
-       "flag": "got_sharpedonite_frontier"
+       "flag": "got_sharpedonite",
+       "done": [
+        "Matt: Huh? You've already got a Sharpedonite? Then we're square, kid."
+       ]
       }
      }
     ]
@@ -175813,7 +175833,10 @@
        "gift_item": {
         "CAMERUPTITE": 1
        },
-       "flag": "got_cameruptite_frontier"
+       "flag": "got_cameruptite",
+       "done": [
+        "Courtney: Huh? You've already got a Cameruptite? Then we're square, kid."
+       ]
       }
      }
     ]
