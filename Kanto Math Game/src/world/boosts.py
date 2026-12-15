@@ -30,7 +30,8 @@ LEVELS = {"exp": (1.2, 1.5, 2.0), "prize": (1.5, 2.0, 3.0), "capture": (1.1, 1.2
 ALIAS = {"encounter_up": "encounter", "encounter_down": "stealth", "exp_up": "exp", "exp_down": "exp",
          "hp": "hp_restore", "pp": "pp_restore"}
 # {source: (story flag, one at a time)} - the C-Gear keeps the flag it always had
-SOURCES = {"pass_power": ("pp_on", True), "boost": ("boosts", False)}
+SOURCES = {"pass_power": ("pp_on", True), "boost": ("boosts", False),
+           "roto_loto": ("boosts_roto_loto", False)}   # (Alola's Roto Loto: listed here so a loaded save counts it at once, 12-14)
 
 
 def register(source, flag=None, one_at_a_time=False):
