@@ -392,8 +392,8 @@ Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule
       Glare / Thunderous Kick / Fiery Wrath at 45); the Reins of Unity untie and tie Calyrex (fusion.py: two pairs, a Rider
       caught fused gives a fresh steed at its level); full Star Tournament teams (three each, levels and moves by version -
       Bulbapedia; our Shield extract has no Crown Tundra trainers, so no TRID_*_ST); Peony's calls (three, on the tundra's
-      maps once each Clue is done). Regi rematches: they already fight again till caught; "Peony's ring" has nothing
-      behind it on Bulbapedia - left as is (tell the hub if it means something else).
+      maps once each Clue is done). Regi rematches: they already fight again till caught - the hub 12-14: that covers
+      the gap card's "Regi rematches"; nothing more.
 - [x] G6. Sword's own tables (tip B): the Shield file carries Sword's (encount_k / encount_symbol_k) -
       galar_rom_tools/swsword.py -> town_maps/galar_sword_wild.json; galar_wild.build(sword=True) gives the Wild Area's
       Sword parts as they are; routes/dungeons with a stretch in the file swap by what it holds (it agreed with the pairs
