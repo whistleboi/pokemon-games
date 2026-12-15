@@ -568,6 +568,7 @@ paldea_bosses          paldea   quick   # (12-12, F8: the boss bar, Terapagos's 
 paldea_rides           paldea   quick   # (12-12, F11: Koraidon / Miraidon's Dash, High Jump, Glide, Climb and Fly from their Titans, Kitakami's water, Scarlet's prize money, daily coaches, the Champion Ribbon and Sporty Cap)
 paldea_ninja           paldea   look    # (12-15, sign-off 7: Atticus's two ninja suits on every character, walking and riding)
 paldea_starmobiles     paldea   look    # (12-15, sign-off: the five Starmobiles' battle pictures, worn by the story battles' Revavroom)
+paldea_named           paldea   look    # (12-15, sign-off: nine named people on their own sheets, and the Starmobile pictures in the built maps)
 paldea_snacks          paldea   quick   # (12-12, F11b: Snacksworth's treats for Blueberry Quests and the 25 legends they call, each at Scarlet's own spot; the menu-era Terarium gone)
 paldea_ways            paldea   maps    # (12-12: every way between Paldea's, Kitakami's and the Terarium's maps leads back - on foot, swimming, climbing; no one-way doors)
 canon_species_paldea   paldea   dex   # (12-12, F14: every Paldea dex species (906-1025) in one playthrough, Scarlet and Violet each)
