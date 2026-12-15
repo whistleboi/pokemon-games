@@ -2426664,7 +2426664,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\".......c",
    "ccccccc\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccccc\"\"\"\"\"\"\".......c",
    "ccccccc\"\"\"\"\"\"\"\"\"\"\"ccccccccccccccccccccccccccc\"\"\"\"\"\"\".......c",
-   "cccccccN\"\"\"\"\"\"\"\"\"\"ccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"ccccc\"\"\"...........c",
+   "cccccccN\"\"\"\"\"\"\"\"\"\"ccccccccc\"N\"\"\"\"\"\"\"\"\"\"\"ccccc\"\"\"...........c",
    "ccccccc.\"\"\"\"\"\"\"\"\"\"ccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"ccccc\"\"............c",
    "ccccccccccc.....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".......\"\"ccccc\"\".....N.....cc",
    "ccccccccccc.....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".......\"\"ccccc\"\"...........cc",
@@ -2426789,6 +2426789,50 @@
     },
     "_look": "sheet:b2_item_ball.png"
    },
+   [
+    {
+     "text": "Something sparkling",
+     "action": "EVENT",
+     "no_tag": true,
+     "_look": "sheet:b2_item_ball.png",
+     "condition": [
+      "xy_mega_ring_power",
+      "world:kalos_story:version_x"
+     ],
+     "flag_condition": "not xy_glint_1017",
+     "event": {
+      "lines": [
+       "Something glints... It's a Mega Stone!",
+       "You found the Pinsirite!"
+      ],
+      "gift_item": {
+       "PINSIRITE": 1
+      },
+      "flag": "xy_glint_1017"
+     }
+    },
+    {
+     "text": "Something sparkling",
+     "action": "EVENT",
+     "no_tag": true,
+     "_look": "sheet:b2_item_ball.png",
+     "condition": [
+      "xy_mega_ring_power",
+      "world:kalos_story:version_y"
+     ],
+     "flag_condition": "not xy_glint_1017",
+     "event": {
+      "lines": [
+       "Something glints... It's a Mega Stone!",
+       "You found the Heracronite!"
+      ],
+      "gift_item": {
+       "HERACRONITE": 1
+      },
+      "flag": "xy_glint_1017"
+     }
+    }
+   ],
    {
     "text": "Tierno",
     "action": "EVENT",
@@ -2426893,46 +2426937,22 @@
      "_look": "sheet:kx_calem.png"
     }
    ],
-   [
-    {
-     "text": "Poke Ball near the way in",
-     "action": "EVENT",
-     "no_tag": true,
-     "flag_condition": "not xy_ball_forest_mega",
-     "event": {
-      "lines": [
-       "You found the Pinsirite!"
-      ],
-      "gift_item": {
-       "PINSIRITE": 1
-      },
-      "flag": "xy_ball_forest_mega"
-     },
-     "condition": [
-      "world:kalos_story:version_x"
+   {
+    "text": "Poke Ball near the way in",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not xy_ball_forest_3",
+    "event": {
+     "lines": [
+      "You found a Potion!"
      ],
-     "_look": "sheet:b2_item_ball.png"
+     "gift_item": {
+      "POTION": 1
+     },
+     "flag": "xy_ball_forest_3"
     },
-    {
-     "text": "Poke Ball near the way in ",
-     "action": "EVENT",
-     "no_tag": true,
-     "flag_condition": "not xy_ball_forest_mega",
-     "event": {
-      "lines": [
-       "You found the Heracronite!"
-      ],
-      "gift_item": {
-       "HERACRONITE": 1
-      },
-      "flag": "xy_ball_forest_mega"
-     },
-     "condition": [
-      "world:kalos_story:version_y"
-     ],
-     "_look": "sheet:b2_item_ball.png"
-    }
-   ],
+    "_look": "sheet:b2_item_ball.png"
+   },
    {
     "text": "Schoolboy by the path",
     "action": "EVENT",
@@ -2432252,32 +2432272,20 @@
      "flat": 200,
      "cab": [
       [
-       "South Blvd. East Stop",
+       "East to South Blvd. East Stop",
        "LUMIOSE_CITY",
        46,
        73
       ],
       [
-       "Video Studio Stop",
+       "West to Video Studio Stop",
        "LUMIOSE_CITY",
        23,
        68
-      ],
-      [
-       "Cafe Soleil Stop",
-       "LUMIOSE_SOUTH_WEST",
-       48,
-       85
-      ],
-      [
-       "South Blvd. West Stop",
-       "LUMIOSE_SOUTH_WEST",
-       42,
-       130
       ]
      ],
      "lines": [
-      "Gogoat Shuttle: Route 4 Gate Stop. Ride a Gogoat to any stop on this boulevard - $200!"
+      "Gogoat Shuttle: Route 4 Gate Stop. The Gogoat runs stop by stop along the boulevard - $200 to the next stop east or west!"
      ]
     }
    },
@@ -2432294,32 +2432302,20 @@
      "flat": 200,
      "cab": [
       [
-       "South Blvd. East Stop",
-       "LUMIOSE_CITY",
-       46,
-       73
-      ],
-      [
-       "Route 4 Gate Stop",
+       "East to Route 4 Gate Stop",
        "LUMIOSE_CITY",
        132,
        64
       ],
       [
-       "Cafe Soleil Stop",
+       "West to Cafe Soleil Stop",
        "LUMIOSE_SOUTH_WEST",
        48,
        85
-      ],
-      [
-       "South Blvd. West Stop",
-       "LUMIOSE_SOUTH_WEST",
-       42,
-       130
       ]
      ],
      "lines": [
-      "Gogoat Shuttle: Video Studio Stop. Ride a Gogoat to any stop on this boulevard - $200!"
+      "Gogoat Shuttle: Video Studio Stop. The Gogoat runs stop by stop along the boulevard - $200 to the next stop east or west!"
      ]
     }
    },
@@ -2432374,32 +2432370,14 @@
      "flat": 200,
      "cab": [
       [
-       "Route 4 Gate Stop",
+       "West to Route 4 Gate Stop",
        "LUMIOSE_CITY",
        132,
        64
-      ],
-      [
-       "Video Studio Stop",
-       "LUMIOSE_CITY",
-       23,
-       68
-      ],
-      [
-       "Cafe Soleil Stop",
-       "LUMIOSE_SOUTH_WEST",
-       48,
-       85
-      ],
-      [
-       "South Blvd. West Stop",
-       "LUMIOSE_SOUTH_WEST",
-       42,
-       130
       ]
      ],
      "lines": [
-      "Gogoat Shuttle: South Blvd. East Stop. Ride a Gogoat to any stop on this boulevard - $200!"
+      "Gogoat Shuttle: South Blvd. East Stop. The Gogoat runs stop by stop along the boulevard - $200 to the next stop east or west!"
      ]
     }
    },
@@ -2432786,16 +2432764,44 @@
       },
       "_look": "sheet:kx_scientist_m.png"
      },
-     {
-      "text": "Inventor",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "I'm developing a tool for my research. It's hard work! Please be patient."
-       ]
+     [
+      {
+       "text": "Inventor",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "I'm developing a tool for my research. It's hard work! Please be patient."
+        ]
+       },
+       "condition": [
+        "not:beat_kalos_champion"
+       ],
+       "_look": "sheet:kx_scientist_m.png"
       },
-      "_look": "sheet:kx_scientist_m.png"
-     },
+      {
+       "text": "Inventor",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Oh, the Champion! Perfect timing - my tool is finished at last!",
+         "It's called the Poke Radar. Use it in tall grass and the grass nearby shakes.",
+         "Keep meeting the same kind of Pokemon and you'll build a chain... and rare ones may turn up!"
+        ],
+        "gift_item": {
+         "POKE_RADAR": 1
+        },
+        "flag": "xy_poke_radar",
+        "done": [
+         "The Poke Radar charges as you walk. Chain the same Pokemon and see what turns up!"
+        ]
+       },
+       "condition": [
+        "beat_kalos_champion",
+        "not:world:kalos_story:za_mode"
+       ],
+       "_look": "sheet:kx_scientist_m.png"
+      }
+     ],
      {
       "text": "Boy by the machine",
       "action": "EVENT",
@@ -2433224,6 +2433230,31 @@
         ]
        }
       ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm03",
+       "not:za_got_tm_rock_smash"
+      ],
+      "flag": "za_got_tm_rock_smash",
+      "cast": [],
+      "call": [
+       "Mable: And take this TM - Rock Smash. Boulders are everywhere in this city these days."
+      ],
+      "event": {
+       "gift_item": {
+        "TM294": 1
+       }
+      }
      }
     ]
    },
@@ -2433616,790 +2433647,558 @@
        ]
       }
      },
-     [
-      {
-       "text": "Full Course *",
-       "action": "EVENT",
-       "_look": "sheet:b2_c44.png",
-       "condition": [
-        "world:kalos_story:za_mode",
-        "za_mm10",
-        "not:za_sm029_1"
+     {
+      "text": "Full Course *",
+      "action": "EVENT",
+      "_look": "sheet:b2_c44.png",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm10"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "lines": [
+        "Rintaro: The Full Course of Battles - 3 courses, served one after another. No breaks, no healing between."
        ],
-       "event": {
-        "lines": [
-         "Rintaro: Full Course of Battles, course 1 of 3 - Gourmet Audrey, at your table."
-        ],
-        "flag": "za_sm029_1",
-        "battle": {
-         "name": "Gourmet Audrey",
-         "class": "GOURMET",
-         "sprite": "b2_socialite.png",
-         "team": [
-          511,
-          672
-         ],
-         "levels": [
-          30,
-          30
-         ],
-         "rewards": {
-          "balls": 4
-         },
-         "dialogue": {
-          "player_won": [
-           "Gourmet Audrey: My compliments to the Trainer."
-          ]
-         }
-        },
-        "done": [
-         "Rintaro: The full course, finished. Bravo."
-        ]
-       }
-      },
-      {
-       "text": "Full Course *",
-       "action": "EVENT",
-       "_look": "sheet:b2_c44.png",
-       "condition": [
-        "world:kalos_story:za_mode",
-        "za_mm10",
-        "za_sm029_1",
-        "not:za_sm029_2"
+       "flag": "za_sm029",
+       "done": [
+        "Rintaro: The full course, finished. Bravo."
        ],
-       "event": {
-        "lines": [
-         "Rintaro: Full Course of Battles, course 2 of 3 - Gourmet Thomas, at your table."
-        ],
-        "flag": "za_sm029_2",
-        "battle": {
-         "name": "Gourmet Thomas",
-         "class": "GOURMET",
-         "sprite": "b2_gentleman.png",
-         "team": [
-          515,
-          318
-         ],
-         "levels": [
-          30,
-          30
-         ],
-         "rewards": {
-          "balls": 4
-         },
-         "dialogue": {
-          "player_won": [
-           "Gourmet Thomas: My compliments to the Trainer."
-          ]
-         }
-        },
-        "done": [
-         "Rintaro: The full course, finished. Bravo."
-        ]
-       }
-      },
-      {
-       "text": "Full Course *",
-       "action": "EVENT",
-       "_look": "sheet:b2_c44.png",
-       "condition": [
-        "world:kalos_story:za_mode",
-        "za_mm10",
-        "za_sm029_2"
-       ],
-       "event": {
-        "lines": [
-         "Rintaro: Full Course of Battles, course 3 of 3 - Gourmet Thierry, at your table."
-        ],
+       "course": {
         "flag": "za_sm029",
-        "battle": {
-         "name": "Gourmet Thierry",
-         "class": "GOURMET",
-         "sprite": "b2_gentleman.png",
-         "team": [
-          513,
-          667
-         ],
-         "levels": [
-          30,
-          30
-         ],
-         "rewards": {
-          "balls": 4
+        "stages": [
+         {
+          "name": "Gourmet Audrey",
+          "class": "GOURMET",
+          "sprite": "b2_socialite.png",
+          "team": [
+           511,
+           672
+          ],
+          "levels": [
+           30,
+           30
+          ],
+          "rewards": {
+           "balls": 4
+          },
+          "dialogue": {
+           "player_won": [
+            "Gourmet Audrey: My compliments to the Trainer."
+           ]
+          }
          },
-         "dialogue": {
-          "player_won": [
-           "Gourmet Thierry: My compliments to the Trainer."
-          ]
+         {
+          "name": "Gourmet Thomas",
+          "class": "GOURMET",
+          "sprite": "b2_gentleman.png",
+          "team": [
+           515,
+           318
+          ],
+          "levels": [
+           30,
+           30
+          ],
+          "rewards": {
+           "balls": 4
+          },
+          "dialogue": {
+           "player_won": [
+            "Gourmet Thomas: My compliments to the Trainer."
+           ]
+          }
+         },
+         {
+          "name": "Gourmet Thierry",
+          "class": "GOURMET",
+          "sprite": "b2_gentleman.png",
+          "team": [
+           513,
+           667
+          ],
+          "levels": [
+           30,
+           30
+          ],
+          "rewards": {
+           "balls": 4
+          },
+          "dialogue": {
+           "player_won": [
+            "Gourmet Thierry: My compliments to the Trainer."
+           ]
+          }
          }
-        },
+        ],
+        "lines": [
+         [
+          "Rintaro: Full Course of Battles, course 1 of 3 - Gourmet Audrey, at your table."
+         ],
+         [
+          "Rintaro: Full Course of Battles, course 2 of 3 - Gourmet Thomas, at your table."
+         ],
+         [
+          "Rintaro: Full Course of Battles, course 3 of 3 - Gourmet Thierry, at your table."
+         ]
+        ],
         "done": [
          "Rintaro: The full course, finished. Bravo."
         ]
        }
       }
-     ],
-     [
-      {
-       "text": "Full Course **",
-       "action": "EVENT",
-       "_look": "sheet:b2_c44.png",
-       "condition": [
-        "world:kalos_story:za_mode",
-        "za_mm19",
-        "za_sm029",
-        "not:za_sm060_1"
+     },
+     {
+      "text": "Full Course **",
+      "action": "EVENT",
+      "_look": "sheet:b2_c44.png",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm19",
+       "za_sm029"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "lines": [
+        "Rintaro: The Full Course of Battles - 5 courses, served one after another. No breaks, no healing between."
        ],
-       "event": {
-        "lines": [
-         "Rintaro: Full Course of Battles, course 1 of 5 - Gourmet Talia, at your table."
-        ],
-        "flag": "za_sm060_1",
-        "battle": {
-         "name": "Gourmet Talia",
-         "class": "GOURMET",
-         "sprite": "b2_socialite.png",
-         "team": [
-          18,
-          334,
-          663
-         ],
-         "levels": [
-          45,
-          45,
-          45
-         ],
-         "rewards": {
-          "balls": 4
-         },
-         "dialogue": {
-          "player_won": [
-           "Gourmet Talia: My compliments to the Trainer."
-          ]
-         }
-        },
-        "done": [
-         "Rintaro: The full course, finished. Bravo."
-        ]
-       }
-      },
-      {
-       "text": "Full Course **",
-       "action": "EVENT",
-       "_look": "sheet:b2_c44.png",
-       "condition": [
-        "world:kalos_story:za_mode",
-        "za_mm19",
-        "za_sm029",
-        "za_sm060_1",
-        "not:za_sm060_2"
+       "flag": "za_sm060",
+       "done": [
+        "Rintaro: The full course, finished. Bravo."
        ],
-       "event": {
-        "lines": [
-         "Rintaro: Full Course of Battles, course 2 of 5 - Gourmet Georges, at your table."
-        ],
-        "flag": "za_sm060_2",
-        "battle": {
-         "name": "Gourmet Georges",
-         "class": "GOURMET",
-         "sprite": "b2_gentleman.png",
-         "team": [
-          95,
-          689,
-          306
-         ],
-         "levels": [
-          45,
-          45,
-          45
-         ],
-         "rewards": {
-          "balls": 4
-         },
-         "dialogue": {
-          "player_won": [
-           "Gourmet Georges: My compliments to the Trainer."
-          ]
-         }
-        },
-        "done": [
-         "Rintaro: The full course, finished. Bravo."
-        ]
-       }
-      },
-      {
-       "text": "Full Course **",
-       "action": "EVENT",
-       "_look": "sheet:b2_c44.png",
-       "condition": [
-        "world:kalos_story:za_mode",
-        "za_mm19",
-        "za_sm029",
-        "za_sm060_2",
-        "not:za_sm060_3"
-       ],
-       "event": {
-        "lines": [
-         "Rintaro: Full Course of Battles, course 3 of 5 - Gourmet Michelle, at your table."
-        ],
-        "flag": "za_sm060_3",
-        "battle": {
-         "name": "Gourmet Michelle",
-         "class": "GOURMET",
-         "sprite": "b2_socialite.png",
-         "team": [
-          315,
-          71,
-          460
-         ],
-         "levels": [
-          45,
-          45,
-          45
-         ],
-         "rewards": {
-          "balls": 4
-         },
-         "dialogue": {
-          "player_won": [
-           "Gourmet Michelle: My compliments to the Trainer."
-          ]
-         }
-        },
-        "done": [
-         "Rintaro: The full course, finished. Bravo."
-        ]
-       }
-      },
-      {
-       "text": "Full Course **",
-       "action": "EVENT",
-       "_look": "sheet:b2_c44.png",
-       "condition": [
-        "world:kalos_story:za_mode",
-        "za_mm19",
-        "za_sm029",
-        "za_sm060_3",
-        "not:za_sm060_4"
-       ],
-       "event": {
-        "lines": [
-         "Rintaro: Full Course of Battles, course 4 of 5 - Gourmet Adeline, at your table."
-        ],
-        "flag": "za_sm060_4",
-        "battle": {
-         "name": "Gourmet Adeline",
-         "class": "GOURMET",
-         "sprite": "b2_socialite.png",
-         "team": [
-          225,
-          713,
-          362
-         ],
-         "levels": [
-          45,
-          45,
-          45
-         ],
-         "rewards": {
-          "balls": 4
-         },
-         "dialogue": {
-          "player_won": [
-           "Gourmet Adeline: My compliments to the Trainer."
-          ]
-         }
-        },
-        "done": [
-         "Rintaro: The full course, finished. Bravo."
-        ]
-       }
-      },
-      {
-       "text": "Full Course **",
-       "action": "EVENT",
-       "_look": "sheet:b2_c44.png",
-       "condition": [
-        "world:kalos_story:za_mode",
-        "za_mm19",
-        "za_sm029",
-        "za_sm060_4"
-       ],
-       "event": {
-        "lines": [
-         "Rintaro: Full Course of Battles, course 5 of 5 - Gourmet Yannick, at your table."
-        ],
+       "course": {
         "flag": "za_sm060",
-        "battle": {
-         "name": "Gourmet Yannick",
-         "class": "GOURMET",
-         "sprite": "b2_gentleman.png",
-         "team": [
-          65,
-          80,
-          475
-         ],
-         "levels": [
-          45,
-          45,
-          45
-         ],
-         "rewards": {
-          "balls": 4
+        "stages": [
+         {
+          "name": "Gourmet Talia",
+          "class": "GOURMET",
+          "sprite": "b2_socialite.png",
+          "team": [
+           18,
+           334,
+           663
+          ],
+          "levels": [
+           45,
+           45,
+           45
+          ],
+          "rewards": {
+           "balls": 4
+          },
+          "dialogue": {
+           "player_won": [
+            "Gourmet Talia: My compliments to the Trainer."
+           ]
+          }
          },
-         "dialogue": {
-          "player_won": [
-           "Gourmet Yannick: My compliments to the Trainer."
-          ]
+         {
+          "name": "Gourmet Georges",
+          "class": "GOURMET",
+          "sprite": "b2_gentleman.png",
+          "team": [
+           95,
+           689,
+           306
+          ],
+          "levels": [
+           45,
+           45,
+           45
+          ],
+          "rewards": {
+           "balls": 4
+          },
+          "dialogue": {
+           "player_won": [
+            "Gourmet Georges: My compliments to the Trainer."
+           ]
+          }
+         },
+         {
+          "name": "Gourmet Michelle",
+          "class": "GOURMET",
+          "sprite": "b2_socialite.png",
+          "team": [
+           315,
+           71,
+           460
+          ],
+          "levels": [
+           45,
+           45,
+           45
+          ],
+          "rewards": {
+           "balls": 4
+          },
+          "dialogue": {
+           "player_won": [
+            "Gourmet Michelle: My compliments to the Trainer."
+           ]
+          }
+         },
+         {
+          "name": "Gourmet Adeline",
+          "class": "GOURMET",
+          "sprite": "b2_socialite.png",
+          "team": [
+           225,
+           713,
+           362
+          ],
+          "levels": [
+           45,
+           45,
+           45
+          ],
+          "rewards": {
+           "balls": 4
+          },
+          "dialogue": {
+           "player_won": [
+            "Gourmet Adeline: My compliments to the Trainer."
+           ]
+          }
+         },
+         {
+          "name": "Gourmet Yannick",
+          "class": "GOURMET",
+          "sprite": "b2_gentleman.png",
+          "team": [
+           65,
+           80,
+           475
+          ],
+          "levels": [
+           45,
+           45,
+           45
+          ],
+          "rewards": {
+           "balls": 4
+          },
+          "dialogue": {
+           "player_won": [
+            "Gourmet Yannick: My compliments to the Trainer."
+           ]
+          }
          }
-        },
+        ],
+        "lines": [
+         [
+          "Rintaro: Full Course of Battles, course 1 of 5 - Gourmet Talia, at your table."
+         ],
+         [
+          "Rintaro: Full Course of Battles, course 2 of 5 - Gourmet Georges, at your table."
+         ],
+         [
+          "Rintaro: Full Course of Battles, course 3 of 5 - Gourmet Michelle, at your table."
+         ],
+         [
+          "Rintaro: Full Course of Battles, course 4 of 5 - Gourmet Adeline, at your table."
+         ],
+         [
+          "Rintaro: Full Course of Battles, course 5 of 5 - Gourmet Yannick, at your table."
+         ]
+        ],
         "done": [
          "Rintaro: The full course, finished. Bravo."
         ]
        }
       }
-     ],
-     [
-      {
-       "text": "Full Course ***",
-       "action": "EVENT",
-       "_look": "sheet:b2_c44.png",
-       "condition": [
-        "world:kalos_story:za_mode",
-        "za_mm26",
-        "za_sm060",
-        "not:za_sm094_1"
+     },
+     {
+      "text": "Full Course ***",
+      "action": "EVENT",
+      "_look": "sheet:b2_c44.png",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm26",
+       "za_sm060"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "lines": [
+        "Rintaro: The Full Course of Battles - 10 courses, served one after another. No breaks, no healing between."
        ],
-       "event": {
-        "lines": [
-         "Rintaro: Full Course of Battles, course 1 of 10 - Gourmet, at your table."
-        ],
-        "flag": "za_sm094_1",
-        "battle": {
-         "name": "Gourmet",
-         "class": "GOURMET",
-         "sprite": "b2_gentleman.png",
-         "team": [
-          71,
-          545,
-          569
-         ],
-         "levels": [
-          55,
-          55,
-          55
-         ],
-         "rewards": {
-          "balls": 4
-         },
-         "dialogue": {
-          "player_won": [
-           "Gourmet: My compliments to the Trainer."
-          ]
-         }
-        },
-        "done": [
-         "Rintaro: The full course, finished. Bravo."
-        ]
-       }
-      },
-      {
-       "text": "Full Course ***",
-       "action": "EVENT",
-       "_look": "sheet:b2_c44.png",
-       "condition": [
-        "world:kalos_story:za_mode",
-        "za_mm26",
-        "za_sm060",
-        "za_sm094_1",
-        "not:za_sm094_2"
+       "flag": "za_sm094",
+       "done": [
+        "Rintaro: The full course, finished. Bravo."
        ],
-       "event": {
-        "lines": [
-         "Rintaro: Full Course of Battles, course 2 of 10 - Gourmet, at your table."
-        ],
-        "flag": "za_sm094_2",
-        "battle": {
-         "name": "Gourmet",
-         "class": "GOURMET",
-         "sprite": "b2_gentleman.png",
-         "team": [
-          323,
-          663,
-          668
-         ],
-         "levels": [
-          55,
-          55,
-          55
-         ],
-         "rewards": {
-          "balls": 4
-         },
-         "dialogue": {
-          "player_won": [
-           "Gourmet: My compliments to the Trainer."
-          ]
-         }
-        },
-        "done": [
-         "Rintaro: The full course, finished. Bravo."
-        ]
-       }
-      },
-      {
-       "text": "Full Course ***",
-       "action": "EVENT",
-       "_look": "sheet:b2_c44.png",
-       "condition": [
-        "world:kalos_story:za_mode",
-        "za_mm26",
-        "za_sm060",
-        "za_sm094_2",
-        "not:za_sm094_3"
-       ],
-       "event": {
-        "lines": [
-         "Rintaro: Full Course of Battles, course 3 of 10 - Gourmet, at your table."
-        ],
-        "flag": "za_sm094_3",
-        "battle": {
-         "name": "Gourmet",
-         "class": "GOURMET",
-         "sprite": "b2_gentleman.png",
-         "team": [
-          703,
-          36,
-          282
-         ],
-         "levels": [
-          55,
-          55,
-          55
-         ],
-         "rewards": {
-          "balls": 4
-         },
-         "dialogue": {
-          "player_won": [
-           "Gourmet: My compliments to the Trainer."
-          ]
-         }
-        },
-        "done": [
-         "Rintaro: The full course, finished. Bravo."
-        ]
-       }
-      },
-      {
-       "text": "Full Course ***",
-       "action": "EVENT",
-       "_look": "sheet:b2_c44.png",
-       "condition": [
-        "world:kalos_story:za_mode",
-        "za_mm26",
-        "za_sm060",
-        "za_sm094_3",
-        "not:za_sm094_4"
-       ],
-       "event": {
-        "lines": [
-         "Rintaro: Full Course of Battles, course 4 of 10 - Gourmet, at your table."
-        ],
-        "flag": "za_sm094_4",
-        "battle": {
-         "name": "Gourmet",
-         "class": "GOURMET",
-         "sprite": "b2_gentleman.png",
-         "team": [
-          713,
-          302,
-          715
-         ],
-         "levels": [
-          55,
-          55,
-          55
-         ],
-         "rewards": {
-          "balls": 4
-         },
-         "dialogue": {
-          "player_won": [
-           "Gourmet: My compliments to the Trainer."
-          ]
-         }
-        },
-        "done": [
-         "Rintaro: The full course, finished. Bravo."
-        ]
-       }
-      },
-      {
-       "text": "Full Course ***",
-       "action": "EVENT",
-       "_look": "sheet:b2_c44.png",
-       "condition": [
-        "world:kalos_story:za_mode",
-        "za_mm26",
-        "za_sm060",
-        "za_sm094_4",
-        "not:za_sm094_5"
-       ],
-       "event": {
-        "lines": [
-         "Rintaro: Full Course of Battles, course 5 of 10 - Gourmet, at your table."
-        ],
-        "flag": "za_sm094_5",
-        "battle": {
-         "name": "Gourmet",
-         "class": "GOURMET",
-         "sprite": "b2_gentleman.png",
-         "team": [
-          115,
-          94,
-          208
-         ],
-         "levels": [
-          55,
-          55,
-          55
-         ],
-         "rewards": {
-          "balls": 4
-         },
-         "dialogue": {
-          "player_won": [
-           "Gourmet: My compliments to the Trainer."
-          ]
-         }
-        },
-        "done": [
-         "Rintaro: The full course, finished. Bravo."
-        ]
-       }
-      },
-      {
-       "text": "Full Course ***",
-       "action": "EVENT",
-       "_look": "sheet:b2_c44.png",
-       "condition": [
-        "world:kalos_story:za_mode",
-        "za_mm26",
-        "za_sm060",
-        "za_sm094_5",
-        "not:za_sm094_6"
-       ],
-       "event": {
-        "lines": [
-         "Rintaro: Full Course of Battles, course 6 of 10 - Gourmet, at your table."
-        ],
-        "flag": "za_sm094_6",
-        "battle": {
-         "name": "Gourmet",
-         "class": "GOURMET",
-         "sprite": "b2_gentleman.png",
-         "team": [
-          212,
-          448,
-          681
-         ],
-         "levels": [
-          55,
-          55,
-          55
-         ],
-         "rewards": {
-          "balls": 4
-         },
-         "dialogue": {
-          "player_won": [
-           "Gourmet: My compliments to the Trainer."
-          ]
-         }
-        },
-        "done": [
-         "Rintaro: The full course, finished. Bravo."
-        ]
-       }
-      },
-      {
-       "text": "Full Course ***",
-       "action": "EVENT",
-       "_look": "sheet:b2_c44.png",
-       "condition": [
-        "world:kalos_story:za_mode",
-        "za_mm26",
-        "za_sm060",
-        "za_sm094_6",
-        "not:za_sm094_7"
-       ],
-       "event": {
-        "lines": [
-         "Rintaro: Full Course of Battles, course 7 of 10 - Gourmet, at your table."
-        ],
-        "flag": "za_sm094_7",
-        "battle": {
-         "name": "Gourmet",
-         "class": "GOURMET",
-         "sprite": "b2_gentleman.png",
-         "team": [
-          142,
-          121,
-          478
-         ],
-         "levels": [
-          55,
-          55,
-          55
-         ],
-         "rewards": {
-          "balls": 4
-         },
-         "dialogue": {
-          "player_won": [
-           "Gourmet: My compliments to the Trainer."
-          ]
-         }
-        },
-        "done": [
-         "Rintaro: The full course, finished. Bravo."
-        ]
-       }
-      },
-      {
-       "text": "Full Course ***",
-       "action": "EVENT",
-       "_look": "sheet:b2_c44.png",
-       "condition": [
-        "world:kalos_story:za_mode",
-        "za_mm26",
-        "za_sm060",
-        "za_sm094_7",
-        "not:za_sm094_8"
-       ],
-       "event": {
-        "lines": [
-         "Rintaro: Full Course of Battles, course 8 of 10 - Gourmet, at your table."
-        ],
-        "flag": "za_sm094_8",
-        "battle": {
-         "name": "Gourmet",
-         "class": "GOURMET",
-         "sprite": "b2_gentleman.png",
-         "team": [
-          24,
-          673,
-          407
-         ],
-         "levels": [
-          55,
-          55,
-          55
-         ],
-         "rewards": {
-          "balls": 4
-         },
-         "dialogue": {
-          "player_won": [
-           "Gourmet: My compliments to the Trainer."
-          ]
-         }
-        },
-        "done": [
-         "Rintaro: The full course, finished. Bravo."
-        ]
-       }
-      },
-      {
-       "text": "Full Course ***",
-       "action": "EVENT",
-       "_look": "sheet:b2_c44.png",
-       "condition": [
-        "world:kalos_story:za_mode",
-        "za_mm26",
-        "za_sm060",
-        "za_sm094_8",
-        "not:za_sm094_9"
-       ],
-       "event": {
-        "lines": [
-         "Rintaro: Full Course of Battles, course 9 of 10 - Gourmet, at your table."
-        ],
-        "flag": "za_sm094_9",
-        "battle": {
-         "name": "Gourmet",
-         "class": "GOURMET",
-         "sprite": "b2_gentleman.png",
-         "team": [
-          130,
-          691,
-          149
-         ],
-         "levels": [
-          55,
-          55,
-          55
-         ],
-         "rewards": {
-          "balls": 4
-         },
-         "dialogue": {
-          "player_won": [
-           "Gourmet: My compliments to the Trainer."
-          ]
-         }
-        },
-        "done": [
-         "Rintaro: The full course, finished. Bravo."
-        ]
-       }
-      },
-      {
-       "text": "Full Course ***",
-       "action": "EVENT",
-       "_look": "sheet:b2_c44.png",
-       "condition": [
-        "world:kalos_story:za_mode",
-        "za_mm26",
-        "za_sm060",
-        "za_sm094_9"
-       ],
-       "event": {
-        "lines": [
-         "Rintaro: Full Course of Battles, course 10 of 10 - Gourmet, at your table."
-        ],
+       "course": {
         "flag": "za_sm094",
-        "battle": {
-         "name": "Gourmet",
-         "class": "GOURMET",
-         "sprite": "b2_gentleman.png",
-         "team": [
-          780,
-          227,
-          248
-         ],
-         "levels": [
-          55,
-          55,
-          55
-         ],
-         "rewards": {
-          "balls": 4
+        "stages": [
+         {
+          "name": "Gourmet",
+          "class": "GOURMET",
+          "sprite": "b2_gentleman.png",
+          "team": [
+           71,
+           545,
+           569
+          ],
+          "levels": [
+           55,
+           55,
+           55
+          ],
+          "rewards": {
+           "balls": 4
+          },
+          "dialogue": {
+           "player_won": [
+            "Gourmet: My compliments to the Trainer."
+           ]
+          }
          },
-         "dialogue": {
-          "player_won": [
-           "Gourmet: My compliments to the Trainer."
-          ]
+         {
+          "name": "Gourmet",
+          "class": "GOURMET",
+          "sprite": "b2_gentleman.png",
+          "team": [
+           323,
+           663,
+           668
+          ],
+          "levels": [
+           55,
+           55,
+           55
+          ],
+          "rewards": {
+           "balls": 4
+          },
+          "dialogue": {
+           "player_won": [
+            "Gourmet: My compliments to the Trainer."
+           ]
+          }
          },
-         "mega": 248
-        },
+         {
+          "name": "Gourmet",
+          "class": "GOURMET",
+          "sprite": "b2_gentleman.png",
+          "team": [
+           703,
+           36,
+           282
+          ],
+          "levels": [
+           55,
+           55,
+           55
+          ],
+          "rewards": {
+           "balls": 4
+          },
+          "dialogue": {
+           "player_won": [
+            "Gourmet: My compliments to the Trainer."
+           ]
+          }
+         },
+         {
+          "name": "Gourmet",
+          "class": "GOURMET",
+          "sprite": "b2_gentleman.png",
+          "team": [
+           713,
+           302,
+           715
+          ],
+          "levels": [
+           55,
+           55,
+           55
+          ],
+          "rewards": {
+           "balls": 4
+          },
+          "dialogue": {
+           "player_won": [
+            "Gourmet: My compliments to the Trainer."
+           ]
+          }
+         },
+         {
+          "name": "Gourmet",
+          "class": "GOURMET",
+          "sprite": "b2_gentleman.png",
+          "team": [
+           115,
+           94,
+           208
+          ],
+          "levels": [
+           55,
+           55,
+           55
+          ],
+          "rewards": {
+           "balls": 4
+          },
+          "dialogue": {
+           "player_won": [
+            "Gourmet: My compliments to the Trainer."
+           ]
+          }
+         },
+         {
+          "name": "Gourmet",
+          "class": "GOURMET",
+          "sprite": "b2_gentleman.png",
+          "team": [
+           212,
+           448,
+           681
+          ],
+          "levels": [
+           55,
+           55,
+           55
+          ],
+          "rewards": {
+           "balls": 4
+          },
+          "dialogue": {
+           "player_won": [
+            "Gourmet: My compliments to the Trainer."
+           ]
+          }
+         },
+         {
+          "name": "Gourmet",
+          "class": "GOURMET",
+          "sprite": "b2_gentleman.png",
+          "team": [
+           142,
+           121,
+           478
+          ],
+          "levels": [
+           55,
+           55,
+           55
+          ],
+          "rewards": {
+           "balls": 4
+          },
+          "dialogue": {
+           "player_won": [
+            "Gourmet: My compliments to the Trainer."
+           ]
+          }
+         },
+         {
+          "name": "Gourmet",
+          "class": "GOURMET",
+          "sprite": "b2_gentleman.png",
+          "team": [
+           24,
+           673,
+           407
+          ],
+          "levels": [
+           55,
+           55,
+           55
+          ],
+          "rewards": {
+           "balls": 4
+          },
+          "dialogue": {
+           "player_won": [
+            "Gourmet: My compliments to the Trainer."
+           ]
+          }
+         },
+         {
+          "name": "Gourmet",
+          "class": "GOURMET",
+          "sprite": "b2_gentleman.png",
+          "team": [
+           130,
+           691,
+           149
+          ],
+          "levels": [
+           55,
+           55,
+           55
+          ],
+          "rewards": {
+           "balls": 4
+          },
+          "dialogue": {
+           "player_won": [
+            "Gourmet: My compliments to the Trainer."
+           ]
+          }
+         },
+         {
+          "name": "Gourmet",
+          "class": "GOURMET",
+          "sprite": "b2_gentleman.png",
+          "team": [
+           780,
+           227,
+           248
+          ],
+          "levels": [
+           55,
+           55,
+           55
+          ],
+          "rewards": {
+           "balls": 4
+          },
+          "dialogue": {
+           "player_won": [
+            "Gourmet: My compliments to the Trainer."
+           ]
+          },
+          "mega": 248
+         }
+        ],
+        "lines": [
+         [
+          "Rintaro: Full Course of Battles, course 1 of 10 - Gourmet, at your table."
+         ],
+         [
+          "Rintaro: Full Course of Battles, course 2 of 10 - Gourmet, at your table."
+         ],
+         [
+          "Rintaro: Full Course of Battles, course 3 of 10 - Gourmet, at your table."
+         ],
+         [
+          "Rintaro: Full Course of Battles, course 4 of 10 - Gourmet, at your table."
+         ],
+         [
+          "Rintaro: Full Course of Battles, course 5 of 10 - Gourmet, at your table."
+         ],
+         [
+          "Rintaro: Full Course of Battles, course 6 of 10 - Gourmet, at your table."
+         ],
+         [
+          "Rintaro: Full Course of Battles, course 7 of 10 - Gourmet, at your table."
+         ],
+         [
+          "Rintaro: Full Course of Battles, course 8 of 10 - Gourmet, at your table."
+         ],
+         [
+          "Rintaro: Full Course of Battles, course 9 of 10 - Gourmet, at your table."
+         ],
+         [
+          "Rintaro: Full Course of Battles, course 10 of 10 - Gourmet, at your table."
+         ]
+        ],
         "done": [
          "Rintaro: The full course, finished. Bravo."
         ]
        }
       }
-     ],
+     },
      {
       "text": "Diner",
       "action": "EVENT",
@@ -2435130,6 +2434929,33 @@
        ]
       }
      }
+    ],
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm24",
+       "not:za_got_tm_gunk_shot"
+      ],
+      "flag": "za_got_tm_gunk_shot",
+      "cast": [],
+      "call": [
+       "Corbeau: And something for the road. TM Gunk Shot - use it in good health."
+      ],
+      "event": {
+       "gift_item": {
+        "TM102": 1
+       }
+      }
+     }
     ]
    }
   },
@@ -2435814,32 +2435640,20 @@
      "flat": 200,
      "cab": [
       [
-       "South Blvd. East Stop",
-       "LUMIOSE_CITY",
-       46,
-       73
-      ],
-      [
-       "Route 4 Gate Stop",
-       "LUMIOSE_CITY",
-       132,
-       64
-      ],
-      [
-       "Video Studio Stop",
+       "East to Video Studio Stop",
        "LUMIOSE_CITY",
        23,
        68
       ],
       [
-       "South Blvd. West Stop",
+       "West to South Blvd. West Stop",
        "LUMIOSE_SOUTH_WEST",
        42,
        130
       ]
      ],
      "lines": [
-      "Gogoat Shuttle: Cafe Soleil Stop. Ride a Gogoat to any stop on this boulevard - $200!"
+      "Gogoat Shuttle: Cafe Soleil Stop. The Gogoat runs stop by stop along the boulevard - $200 to the next stop east or west!"
      ]
     }
    },
@@ -2436165,32 +2435979,14 @@
      "flat": 200,
      "cab": [
       [
-       "South Blvd. East Stop",
-       "LUMIOSE_CITY",
-       46,
-       73
-      ],
-      [
-       "Route 4 Gate Stop",
-       "LUMIOSE_CITY",
-       132,
-       64
-      ],
-      [
-       "Video Studio Stop",
-       "LUMIOSE_CITY",
-       23,
-       68
-      ],
-      [
-       "Cafe Soleil Stop",
+       "East to Cafe Soleil Stop",
        "LUMIOSE_SOUTH_WEST",
        48,
        85
       ]
      ],
      "lines": [
-      "Gogoat Shuttle: South Blvd. West Stop. Ride a Gogoat to any stop on this boulevard - $200!"
+      "Gogoat Shuttle: South Blvd. West Stop. The Gogoat runs stop by stop along the boulevard - $200 to the next stop east or west!"
      ]
     }
    }
@@ -2436808,13 +2436604,13 @@
      "ccccccc.....ccccccc",
      "ccccccc.....ccccccc",
      "c.ccccc...N.cc.c.cc",
-     "c..c..N.....cc...cc",
-     "cN..........ccN.Ncc",
+     "c..c..N.N...cc...cc",
+     "cN..N.......ccN.Ncc",
      "c...........cc...cc",
      "c...ccccc...c.....c",
      "c....c..c...ccc...c",
      "c...ccc.c........cc",
-     "c...N...c.......ccc",
+     "c...N.N.c.......ccc",
      "cc......c........cc",
      "ccccccccccccccccccc"
     ],
@@ -2436858,6 +2436654,29 @@
       "_look": "sheet:kx_waitress.png"
      },
      {
+      "text": "Gastly ",
+      "action": "EVENT",
+      "color": "RED",
+      "_look": "mon:92",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm20_philippe",
+       "not:za_flat_1"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "lines": [
+        "(The Gastly cackles and lunges!)"
+       ],
+       "legend": {
+        "id": 92,
+        "name": "Gastly",
+        "level": 44,
+        "victory_flag": "za_flat_1"
+       }
+      }
+     },
+     {
       "text": "Woman",
       "action": "EVENT",
       "event": {
@@ -2436867,6 +2436686,29 @@
        ]
       },
       "_look": "sheet:kx_woman.png"
+     },
+     {
+      "text": "Gengar",
+      "action": "EVENT",
+      "color": "RED",
+      "_look": "mon:94",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm20_philippe",
+       "not:za_flat_0"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "lines": [
+        "(The Gengar cackles and lunges!)"
+       ],
+       "legend": {
+        "id": 94,
+        "name": "Gengar",
+        "level": 46,
+        "victory_flag": "za_flat_0"
+       }
+      }
      },
      {
       "text": "Rising Star",
@@ -2436899,6 +2436741,67 @@
        ]
       },
       "_look": "mon:661"
+     },
+     {
+      "text": "Gastly  ",
+      "action": "EVENT",
+      "color": "RED",
+      "_look": "mon:92",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm20_philippe",
+       "not:za_flat_2"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "lines": [
+        "(The Gastly cackles and lunges!)"
+       ],
+       "legend": {
+        "id": 92,
+        "name": "Gastly",
+        "level": 44,
+        "victory_flag": "za_flat_2"
+       }
+      }
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm20_philippe",
+       "not:za_flat_seen"
+      ],
+      "flag": "za_flat_seen",
+      "cast": [],
+      "call": [
+       "(The flat Philippe sent you to. Something giggles in the dark... squatters: a Gengar and two Gastly!)",
+       "(Battle them out of here - or catch them.)"
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_flat_0",
+       "za_flat_1",
+       "za_flat_2",
+       "not:za_flat_job"
+      ],
+      "flag": "za_flat_job",
+      "cast": [],
+      "call": [
+       "(The flat's quiet at last. One job done for the Rust Syndicate.)"
+      ]
      }
     ]
    },
@@ -2437120,6 +2437023,33 @@
        "done": [
         "Canari: The Clawitzer Fountain - Gwynn's hiding under it. The way down's in Vernal Avenue."
        ]
+      }
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm14",
+       "not:za_got_tm_volt_switch"
+      ],
+      "flag": "za_got_tm_volt_switch",
+      "cast": [],
+      "call": [
+       "(Canari tosses you a TM: Volt Switch. \"For the stream's MVP!\")"
+      ],
+      "event": {
+       "gift_item": {
+        "TM048": 1
+       }
       }
      }
     ]
@@ -2449230,7 +2449160,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccc...cccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......c......ccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....N...c.......cccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................cccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........N.......cccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............N.....cccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccc..0.cccccc.............0.......................cc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccc......cccc.........................cccccccccccccc",
@@ -2449240,7 +2449170,7 @@
    "c<............ccccccccccccccccccccccccccccccccccc....cccccc......ccccccccccccccc.0.........ccccccc",
    "c<............ccccccccccccccccccccccccccccccccccc................ccccccccccccccc..........0....ccc",
    "ccccc.........cccccccccccccc...................0.................ccccccccccccccc................cc",
-   "ccccccccc.....ccccccccccc........................................ccccccccccccccc............c...cc",
+   "ccccccccc....Nccccccccccc........................................ccccccccccccccc............c...cc",
    "ccccccccc......................................0.................ccccccccccccccc............c...cc",
    "ccccccccc........................................................ccccccccccccccc.......cccccc...cc",
    "ccccccccc........................cccccccccccccccccccccccccc......ccccccNcccccc.Ncccccccc........cc",
@@ -2449286,6 +2449216,23 @@
     "_look": "sheet:kx_hiker.png"
    },
    {
+    "text": "Rhyhorn",
+    "action": "EVENT",
+    "_look": "mon:111",
+    "condition": [
+     "not:xy_ride_rhyhorn"
+    ],
+    "event": {
+     "lines": [
+      "Rhyhorn: Groooh! (A Rhyhorn kneels down for you.)",
+      "{player_name} climbed onto Rhyhorn's back!"
+     ],
+     "flag_values": {
+      "xy_ride_rhyhorn": true
+     }
+    }
+   },
+   {
     "text": "Hiker by the cave",
     "action": "EVENT",
     "event": {
@@ -2449310,6 +2449257,23 @@
      "flag": "xy_ball_r9_1"
     },
     "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Rhyhorn",
+    "action": "EVENT",
+    "_look": "mon:111",
+    "condition": [
+     "not:xy_ride_rhyhorn"
+    ],
+    "event": {
+     "lines": [
+      "Rhyhorn: Groooh! (A Rhyhorn kneels down for you.)",
+      "{player_name} climbed onto Rhyhorn's back!"
+     ],
+     "flag_values": {
+      "xy_ride_rhyhorn": true
+     }
+    }
    },
    {
     "text": "Poke Ball on a ledge ",
@@ -2452183,21 +2452147,6 @@
   "smash_wild": true,
   "smash_words": [
    "Rhyhorn charged the rock and smashed it to pieces!"
-  ],
-  "scenes": [
-   {
-    "trigger": "enter",
-    "every": true,
-    "condition": [
-     "not:xy_ride_rhyhorn"
-    ],
-    "cast": [],
-    "call": [
-     "Rhyhorn: Groooh! (A Rhyhorn kneels down for you.)",
-     "{player_name} climbed onto Rhyhorn's back!"
-    ],
-    "mark": "xy_ride_rhyhorn"
-   }
   ]
  },
  "GLITTERING_CAVE": {
@@ -2457046,8 +2456995,8 @@
      "ccccccccccccccccccccccccccccccccccccc",
      "ccccccccc..........................cc",
      "ccccccccc...................cccc...cc",
-     "ccccccccc.......N...........c......cc",
-     "ccccccccccccccccccccccccc...c......cc",
+     "ccccccccc...................c......cc",
+     "ccccccccccccccccc.ccccccc...c......cc",
      "ccccccccccccccccccccccccc...c...ccccc",
      "ccccccccccccccccccccccccc...c.......c",
      "ccccccccccccccccccccccccc...c.......c",
@@ -2457066,8 +2457015,8 @@
      "c..........cccccccccccccc...ccccccccc",
      "c...........ccccccccccccc...ccccccccc",
      "c...........ccccccccccccc...ccccccccc",
-     "c...........ccccccccccccc...ccccccccc",
-     "ccccc...ccccccccccccccccc...ccccccccc",
+     "c.....N.....ccccccccccccc...ccccccccc",
+     "ccccc...ccccccccc.ccccccc...ccccccccc",
      "ccccc...cccccc........c........cccccc",
      "ccccc...ccccc.........c..........cccc",
      "ccccc...ccccc.........c..........vccc",
@@ -2457097,6 +2457046,22 @@
     },
     "people": [
      {
+      "text": "Poke Ball over the hill",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not xy_ball_refl_8",
+      "event": {
+       "lines": [
+        "You found the Earth Plate!"
+       ],
+       "gift_item": {
+        "EARTH_PLATE": 1
+       },
+       "flag": "xy_ball_refl_8"
+      },
+      "_look": "sheet:b2_item_ball.png"
+     },
+     {
       "text": "Something sparkling",
       "action": "EVENT",
       "no_tag": true,
@@ -2457115,23 +2457080,194 @@
        },
        "flag": "xy_glint_1015"
       }
+     }
+    ],
+    "links": {
+     "17,4": [
+      "pocket",
+      7,
+      1
+     ],
+     "17,24": [
+      "pocket",
+      7,
+      16
+     ]
+    },
+    "landings": [
+     [
+      17,
+      25
+     ]
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        122,
+        0,
+        10,
+        22,
+        22
+       ],
+       [
+        122,
+        0,
+        10,
+        23,
+        23
+       ],
+       [
+        577,
+        0,
+        10,
+        22,
+        22
+       ],
+       [
+        577,
+        0,
+        10,
+        23,
+        23
+       ],
+       [
+        524,
+        0,
+        10,
+        21,
+        21
+       ],
+       [
+        524,
+        0,
+        10,
+        22,
+        22
+       ],
+       [
+        703,
+        0,
+        10,
+        23,
+        23
+       ],
+       [
+        433,
+        0,
+        10,
+        21,
+        21
+       ],
+       [
+        202,
+        0,
+        10,
+        22,
+        22
+       ],
+       [
+        433,
+        0,
+        5,
+        22,
+        22
+       ],
+       [
+        302,
+        0,
+        4,
+        22,
+        22
+       ],
+       [
+        302,
+        0,
+        1,
+        23,
+        23
+       ]
+      ]
+     }
+    }
+   },
+   "pocket": {
+    "theme": "room",
+    "art": [
+     "ccccccc.cc",
+     "cccccc...c",
+     "cccccc...c",
+     "cccccc...c",
+     "cccccc...c",
+     "cccccc...c",
+     "cccccc...c",
+     "cc......cc",
+     "c.N.....cc",
+     "c.......cc",
+     "c.......cc",
+     "cccccc..cc",
+     "cccccc...c",
+     "cccccc...c",
+     "cccccc...c",
+     "cccccc...c",
+     "cccccc...c",
+     "ccccccc.cc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K308.png",
+      "at": [
+       13,
+       11
+      ],
+      "px": 32
      },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
      {
-      "text": "Poke Ball over the hill",
+      "text": "Poke Ball",
       "action": "EVENT",
       "no_tag": true,
-      "flag_condition": "not xy_ball_refl_8",
+      "flag_condition": "not xy_ball_x7059",
       "event": {
        "lines": [
-        "You found the Earth Plate!"
+        "You found TM180 (Gyro Ball)!"
        ],
        "gift_item": {
-        "EARTH_PLATE": 1
+        "TM180": 1
        },
-       "flag": "xy_ball_refl_8"
+       "flag": "xy_ball_x7059"
       },
       "_look": "sheet:b2_item_ball.png"
      }
+    ],
+    "title": "Reflection Cave B2F",
+    "links": {
+     "7,0": [
+      "b2f",
+      17,
+      3
+     ],
+     "7,17": [
+      "b2f",
+      17,
+      25
+     ]
+    },
+    "landings": [
+     [
+      7,
+      1
+     ],
+     [
+      7,
+      16
+     ]
     ],
     "wild_tables": {
      "ALL": {
@@ -2462925,9 +2463061,42 @@
       "text": "Game Director",
       "action": "EVENT",
       "event": {
-       "lines": [
-        "Hello! I am the Game Director. Fill in your Pokedex and come and show me!"
-       ]
+       "stages": [
+        {
+         "flag": "xy_oval_charm",
+         "ready": [
+          "dex_caught:KALOS"
+         ],
+         "gift_item": {
+          "OVAL_CHARM": 1
+         },
+         "lines": [
+          "Game Director: Is that... the Kalos Pokedex? Every page filled in! Splendid work!",
+          "Game Director: A game is only as good as its players. Please take this Oval Charm.",
+          "Game Director: It's said Eggs turn up at the Day Care more often for whoever carries it.",
+          "You received the Oval Charm!"
+         ]
+        },
+        {
+         "flag": "xy_shiny_charm",
+         "ready": [
+          "dex_caught:NATIONAL:721"
+         ],
+         "gift_item": {
+          "SHINY_CHARM": 1
+         },
+         "lines": [
+          "Game Director: The National Pokedex, complete?! You've met every Pokemon there is!",
+          "Game Director: This is the Shiny Charm. With it, Pokemon in rare colours are said to appear more often.",
+          "You received the Shiny Charm!"
+         ]
+        }
+       ],
+       "then": {
+        "lines": [
+         "Game Director: Hello! I am the Game Director. Fill in your Pokedex and come and show me!"
+        ]
+       }
       },
       "_look": "sheet:kx_man_2.png"
      },
@@ -2464913,32 +2465082,20 @@
      "flat": 200,
      "cab": [
       [
-       "North Blvd. East Stop",
-       "LUMIOSE_NORTH_EAST",
-       9,
-       23
-      ],
-      [
-       "Route 16 Gate Stop",
-       "LUMIOSE_NORTH_EAST",
-       86,
-       78
-      ],
-      [
-       "Richissime Stop",
+       "East to Richissime Stop",
        "LUMIOSE_NORTH_EAST",
        33,
        17
       ],
       [
-       "North Blvd. West Stop",
+       "West to North Blvd. West Stop",
        "LUMIOSE_NORTH",
        5,
        103
       ]
      ],
      "lines": [
-      "Gogoat Shuttle: Route 14 Gate Stop. Ride a Gogoat to any stop on this boulevard - $200!"
+      "Gogoat Shuttle: Route 14 Gate Stop. The Gogoat runs stop by stop along the boulevard - $200 to the next stop east or west!"
      ]
     }
    },
@@ -2465487,32 +2465644,14 @@
      "flat": 200,
      "cab": [
       [
-       "North Blvd. East Stop",
-       "LUMIOSE_NORTH_EAST",
-       9,
-       23
-      ],
-      [
-       "Route 16 Gate Stop",
-       "LUMIOSE_NORTH_EAST",
-       86,
-       78
-      ],
-      [
-       "Richissime Stop",
-       "LUMIOSE_NORTH_EAST",
-       33,
-       17
-      ],
-      [
-       "Route 14 Gate Stop",
+       "East to Route 14 Gate Stop",
        "LUMIOSE_NORTH",
        144,
        3
       ]
      ],
      "lines": [
-      "Gogoat Shuttle: North Blvd. West Stop. Ride a Gogoat to any stop on this boulevard - $200!"
+      "Gogoat Shuttle: North Blvd. West Stop. The Gogoat runs stop by stop along the boulevard - $200 to the next stop east or west!"
      ]
     }
    }
@@ -2467241,32 +2467380,20 @@
      "flat": 200,
      "cab": [
       [
-       "North Blvd. East Stop",
-       "LUMIOSE_NORTH_EAST",
-       9,
-       23
-      ],
-      [
-       "Route 16 Gate Stop",
+       "East to Route 16 Gate Stop",
        "LUMIOSE_NORTH_EAST",
        86,
        78
       ],
       [
-       "Route 14 Gate Stop",
+       "West to Route 14 Gate Stop",
        "LUMIOSE_NORTH",
        144,
        3
-      ],
-      [
-       "North Blvd. West Stop",
-       "LUMIOSE_NORTH",
-       5,
-       103
       ]
      ],
      "lines": [
-      "Gogoat Shuttle: Richissime Stop. Ride a Gogoat to any stop on this boulevard - $200!"
+      "Gogoat Shuttle: Richissime Stop. The Gogoat runs stop by stop along the boulevard - $200 to the next stop east or west!"
      ]
     }
    },
@@ -2467380,32 +2467507,14 @@
      "flat": 200,
      "cab": [
       [
-       "Route 16 Gate Stop",
+       "West to Route 16 Gate Stop",
        "LUMIOSE_NORTH_EAST",
        86,
        78
-      ],
-      [
-       "Richissime Stop",
-       "LUMIOSE_NORTH_EAST",
-       33,
-       17
-      ],
-      [
-       "Route 14 Gate Stop",
-       "LUMIOSE_NORTH",
-       144,
-       3
-      ],
-      [
-       "North Blvd. West Stop",
-       "LUMIOSE_NORTH",
-       5,
-       103
       ]
      ],
      "lines": [
-      "Gogoat Shuttle: North Blvd. East Stop. Ride a Gogoat to any stop on this boulevard - $200!"
+      "Gogoat Shuttle: North Blvd. East Stop. The Gogoat runs stop by stop along the boulevard - $200 to the next stop east or west!"
      ]
     }
    },
@@ -2467526,32 +2467635,20 @@
      "flat": 200,
      "cab": [
       [
-       "North Blvd. East Stop",
+       "East to North Blvd. East Stop",
        "LUMIOSE_NORTH_EAST",
        9,
        23
       ],
       [
-       "Richissime Stop",
+       "West to Richissime Stop",
        "LUMIOSE_NORTH_EAST",
        33,
        17
-      ],
-      [
-       "Route 14 Gate Stop",
-       "LUMIOSE_NORTH",
-       144,
-       3
-      ],
-      [
-       "North Blvd. West Stop",
-       "LUMIOSE_NORTH",
-       5,
-       103
       ]
      ],
      "lines": [
-      "Gogoat Shuttle: Route 16 Gate Stop. Ride a Gogoat to any stop on this boulevard - $200!"
+      "Gogoat Shuttle: Route 16 Gate Stop. The Gogoat runs stop by stop along the boulevard - $200 to the next stop east or west!"
      ]
     }
    },
@@ -2468815,6 +2468912,92 @@
        ]
       },
       "_look": "sheet:kx_man_2.png"
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "beat_kalos_champion",
+       "xy_tmv_pass",
+       "world:kalos_story:starter:650",
+       "not:xy_bird_met",
+       "not:world:kalos_story:za_mode"
+      ],
+      "flag": "xy_bird_met",
+      "shake": 400,
+      "cast": [],
+      "call": [
+       "(A great cry rings out over the station - and a shadow sweeps past the glass roof!)",
+       "(It's Articuno! The legendary bird circles once... then it wheels away over Lumiose.)"
+      ],
+      "event": {
+       "world": "roamers",
+       "flee": 144
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "beat_kalos_champion",
+       "xy_tmv_pass",
+       "world:kalos_story:starter:653",
+       "not:xy_bird_met",
+       "not:world:kalos_story:za_mode"
+      ],
+      "flag": "xy_bird_met",
+      "shake": 400,
+      "cast": [],
+      "call": [
+       "(A great cry rings out over the station - and a shadow sweeps past the glass roof!)",
+       "(It's Zapdos! The legendary bird circles once... then it wheels away over Lumiose.)"
+      ],
+      "event": {
+       "world": "roamers",
+       "flee": 145
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "beat_kalos_champion",
+       "xy_tmv_pass",
+       "world:kalos_story:starter:656",
+       "not:xy_bird_met",
+       "not:world:kalos_story:za_mode"
+      ],
+      "flag": "xy_bird_met",
+      "shake": 400,
+      "cast": [],
+      "call": [
+       "(A great cry rings out over the station - and a shadow sweeps past the glass roof!)",
+       "(It's Moltres! The legendary bird circles once... then it wheels away over Lumiose.)"
+      ],
+      "event": {
+       "world": "roamers",
+       "flee": 146
+      }
      }
     ]
    },
@@ -2471337,6 +2471520,33 @@
        "done": [
         "Ivor: The Wild Zones should set Pokemon free!"
        ]
+      }
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm19",
+       "not:za_got_tm_bulk_up"
+      ],
+      "flag": "za_got_tm_bulk_up",
+      "cast": [],
+      "call": [
+       "Ivor: A Fist of Justice owes its debts. Take this - TM Bulk Up."
+      ],
+      "event": {
+       "gift_item": {
+        "TM064": 1
+       }
       }
      }
     ]
@@ -2479930,25 +2480140,25 @@
      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccc.N...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccc..N..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccc........N..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc..N..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc..........N..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc..N..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc..N..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2480026,6 +2480236,109 @@
     },
     "people": [
      {
+      "text": "TM at the far end",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not za_sewer_tm",
+      "event": {
+       "lines": [
+        "You found TM Taunt!"
+       ],
+       "gift_item": {
+        "TM087": 1
+       },
+       "flag": "za_sewer_tm"
+      },
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm20_philippe"
+      ]
+     },
+     {
+      "text": "Mega Crystal   ",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_mega_crystal.png",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm20_philippe",
+       "not:za_sewer_crystal_3"
+      ],
+      "event": {
+       "lines": [
+        "(You smash the Mega Crystal! It bursts into glittering Mega Shards - the stone shop pays for those.)"
+       ],
+       "gift_item": {
+        "money": 500
+       },
+       "flag": "za_sewer_crystal_3"
+      }
+     },
+     {
+      "text": "Mega Crystal  ",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_mega_crystal.png",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm20_philippe",
+       "not:za_sewer_crystal_2"
+      ],
+      "event": {
+       "lines": [
+        "(You smash the Mega Crystal! It bursts into glittering Mega Shards - the stone shop pays for those.)"
+       ],
+       "gift_item": {
+        "money": 500
+       },
+       "flag": "za_sewer_crystal_2"
+      }
+     },
+     {
+      "text": "Klefki",
+      "action": "EVENT",
+      "color": "RED",
+      "_look": "mon:707",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm19_canari",
+       "not:za_mm19",
+       "not:za_klefki"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "lines": [
+        "(Jingle-jangle! A wild Klefki is fiddling with the gate's lock.)"
+       ],
+       "legend": {
+        "id": 707,
+        "name": "Klefki",
+        "level": 43,
+        "victory_flag": "za_klefki"
+       }
+      }
+     },
+     {
+      "text": "Mega Crystal ",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_mega_crystal.png",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm20_philippe",
+       "not:za_sewer_crystal_1"
+      ],
+      "event": {
+       "lines": [
+        "(You smash the Mega Crystal! It bursts into glittering Mega Shards - the stone shop pays for those.)"
+       ],
+       "gift_item": {
+        "money": 500
+       },
+       "flag": "za_sewer_crystal_1"
+      }
+     },
+     {
       "text": "Gwynn",
       "action": "EVENT",
       "_look": "sheet:kxz_gwynn.png",
@@ -2480068,6 +2480381,76 @@
         "Gwynn: Ivor's waiting at the dojo. Go on."
        ]
       }
+     },
+     {
+      "text": "Mega Crystal",
+      "action": "EVENT",
+      "no_tag": true,
+      "_look": "sheet:obj_mega_crystal.png",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm20_philippe",
+       "not:za_sewer_crystal_0"
+      ],
+      "event": {
+       "lines": [
+        "(You smash the Mega Crystal! It bursts into glittering Mega Shards - the stone shop pays for those.)"
+       ],
+       "gift_item": {
+        "money": 500
+       },
+       "flag": "za_sewer_crystal_0"
+      }
+     }
+    ],
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm19_canari",
+       "not:za_mm19_ultra"
+      ],
+      "flag": "za_mm19_ultra",
+      "cast": [],
+      "call": [
+       "(Emma catches you up at the sewer door.) Emma: A Klefki's been jangling down here all week. Take these - it's slippery!"
+      ],
+      "event": {
+       "gift_item": {
+        "ULTRA_BALL": 10
+       }
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        255,
+        255
+       ]
+      },
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_sewer_crystal_0",
+       "za_sewer_crystal_1",
+       "za_sewer_crystal_2",
+       "za_sewer_crystal_3",
+       "not:za_sewer_job"
+      ],
+      "flag": "za_sewer_job",
+      "cast": [],
+      "call": [
+       "(Not a crystal left down here. Another job done for the Rust Syndicate.)"
+      ]
      }
     ]
    }
@@ -2480694,9 +2481077,15 @@
        "dialogue": {
         "player_won": [
          "Taunie: ...You win. But you're needed for Zygarde - so I'll be the one to climb. Watch the tower for me."
+        ],
+        "player_lost": [
+         "Taunie: I win! ...And you're needed down here for Zygarde anyway. I'll climb. Watch the tower for me."
         ]
        },
-       "mega": 500
+       "mega": 500,
+       "battle_options": {
+        "loss_ok": true
+       }
       },
       "done": [
        "..."
@@ -2480745,9 +2481134,15 @@
        "dialogue": {
         "player_won": [
          "Taunie: ...You win. But you're needed for Zygarde - so I'll be the one to climb. Watch the tower for me."
+        ],
+        "player_lost": [
+         "Taunie: I win! ...And you're needed down here for Zygarde anyway. I'll climb. Watch the tower for me."
         ]
        },
-       "mega": 160
+       "mega": 160,
+       "battle_options": {
+        "loss_ok": true
+       }
       },
       "done": [
        "..."
@@ -2480796,9 +2481191,15 @@
        "dialogue": {
         "player_won": [
          "Taunie: ...You win. But you're needed for Zygarde - so I'll be the one to climb. Watch the tower for me."
+        ],
+        "player_lost": [
+         "Taunie: I win! ...And you're needed down here for Zygarde anyway. I'll climb. Watch the tower for me."
         ]
        },
-       "mega": 154
+       "mega": 154,
+       "battle_options": {
+        "loss_ok": true
+       }
       },
       "done": [
        "..."
@@ -2480847,9 +2481248,15 @@
        "dialogue": {
         "player_won": [
          "Urbain: ...You win. But you're needed for Zygarde - so I'll be the one to climb. Watch the tower for me."
+        ],
+        "player_lost": [
+         "Urbain: I win! ...And you're needed down here for Zygarde anyway. I'll climb. Watch the tower for me."
         ]
        },
-       "mega": 500
+       "mega": 500,
+       "battle_options": {
+        "loss_ok": true
+       }
       },
       "done": [
        "..."
@@ -2480898,9 +2481305,15 @@
        "dialogue": {
         "player_won": [
          "Urbain: ...You win. But you're needed for Zygarde - so I'll be the one to climb. Watch the tower for me."
+        ],
+        "player_lost": [
+         "Urbain: I win! ...And you're needed down here for Zygarde anyway. I'll climb. Watch the tower for me."
         ]
        },
-       "mega": 160
+       "mega": 160,
+       "battle_options": {
+        "loss_ok": true
+       }
       },
       "done": [
        "..."
@@ -2480949,9 +2481362,15 @@
        "dialogue": {
         "player_won": [
          "Urbain: ...You win. But you're needed for Zygarde - so I'll be the one to climb. Watch the tower for me."
+        ],
+        "player_lost": [
+         "Urbain: I win! ...And you're needed down here for Zygarde anyway. I'll climb. Watch the tower for me."
         ]
        },
-       "mega": 154
+       "mega": 154,
+       "battle_options": {
+        "loss_ok": true
+       }
       },
       "done": [
        "..."
@@ -2482494,7 +2482913,7 @@
       "text": "Zygarde",
       "action": "EVENT",
       "color": "RED",
-      "_look": "mon:6002",
+      "_look": "mon:6001",
       "condition": [
        "world:kalos_story:za_mode",
        "za_mm42_rise",
@@ -2482508,14 +2482927,58 @@
       "event": {
        "world": "kalos_story",
        "lines": [
-        "(Zygarde in its Complete Forme turns to face you.)"
+        "(Zygarde, small again - its 10% Forme - turns to face you. Cells glitter all over the roof.)"
        ],
        "legend": {
         "id": 718,
         "name": "Zygarde",
         "level": 84,
         "victory_flag": "za_zygarde",
-        "form": "complete"
+        "form": "ten_percent",
+        "base_stats": {
+         "HP": 54,
+         "ATTACK": 100,
+         "DEFENSE": 71,
+         "SPECIAL-ATTACK": 61,
+         "SPECIAL-DEFENSE": 85,
+         "SPEED": 115
+        },
+        "hp_forms": [
+         {
+          "below": 0.67,
+          "id": 718,
+          "stats": {
+           "HP": 108,
+           "ATTACK": 100,
+           "DEFENSE": 121,
+           "SPECIAL-ATTACK": 81,
+           "SPECIAL-DEFENSE": 95,
+           "SPEED": 95
+          },
+          "name": "Zygarde",
+          "lines": [
+           "(Cells stream in from across the roof!)",
+           "Zygarde transformed into its 50% Forme!"
+          ]
+         },
+         {
+          "below": 0.34,
+          "id": 6002,
+          "stats": {
+           "HP": 216,
+           "ATTACK": 100,
+           "DEFENSE": 121,
+           "SPECIAL-ATTACK": 91,
+           "SPECIAL-DEFENSE": 95,
+           "SPEED": 85
+          },
+          "name": "Zygarde",
+          "lines": [
+           "(Every Cell in Lumiose answers its call!)",
+           "Zygarde transformed into its Complete Forme!"
+          ]
+         }
+        ]
        }
       }
      }
@@ -2482556,7 +2483019,7 @@
       "cast": [],
       "call": [
        "(Zygarde waits at the top of Prism Tower as a small 10% Forme.)",
-       "(It draws in its Cells - 50% Forme - and then all of them: its Complete Forme.)"
+       "(Cells glow all over the roof, waiting for its call. The harder you push it, the more it will draw in.)"
       ]
      },
      {
@@ -2487559,6 +2488022,31 @@
        [
         14,
         3
+       ]
+      ]
+     },
+     {
+      "flag": "xy_factory_belts",
+      "path": [
+       [
+        9,
+        15
+       ],
+       [
+        9,
+        14
+       ],
+       [
+        9,
+        13
+       ],
+       [
+        9,
+        12
+       ],
+       [
+        9,
+        11
        ]
       ]
      }
@@ -2493404,7 +2493892,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN....N...ccccccccccccccccc..ccccccccccccccccccNcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccc....!ccc.........ccccccccccccccccc..cccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc<....................ccccccccccccccccc..ccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccc<....................ccccccccccccccccc..ccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccc<..................N.ccccccccccccccccc..ccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccc<....................ccccccccccccccccc..cccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccc.......c.........ccccccccccccccccc..cccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccc..cccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2493444,7 +2493932,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccc......cccccccccccccc..cccccccccccccccccc!c........cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc0...cccccccc........0.......................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................cccccccc..........0........................................>cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccc...................................................>cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccc.................................................N.>cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccc..........0........................................>cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccc................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2493671,6 +2494159,23 @@
     }
    ],
    {
+    "text": "Mamoswine",
+    "action": "EVENT",
+    "_look": "mon:473",
+    "condition": [
+     "not:xy_ride_mamoswine"
+    ],
+    "event": {
+     "lines": [
+      "Mamoswine: Swiii! (Mamoswine lowers its head for you.)",
+      "{player_name} climbed onto Mamoswine's back!"
+     ],
+     "flag_values": {
+      "xy_ride_mamoswine": true
+     }
+    }
+   },
+   {
     "text": "Poke Ball north of the Anistar gate",
     "action": "EVENT",
     "no_tag": true,
@@ -2493685,6 +2494190,23 @@
      "flag": "xy_ball_r17_3"
     },
     "_look": "sheet:b2_item_ball.png"
+   },
+   {
+    "text": "Mamoswine",
+    "action": "EVENT",
+    "_look": "mon:473",
+    "condition": [
+     "not:xy_ride_mamoswine"
+    ],
+    "event": {
+     "lines": [
+      "Mamoswine: Swiii! (Mamoswine lowers its head for you.)",
+      "{player_name} climbed onto Mamoswine's back!"
+     ],
+     "flag_values": {
+      "xy_ride_mamoswine": true
+     }
+    }
    },
    {
     "text": "Poke Ball on the southwest path",
@@ -2495539,19 +2496061,6 @@
      "(Your Holo Caster chimes: a Holo Clip from {rival_name}!)",
      "{rival_name}: You're nearly at Anistar, aren't you? Meet me in front of the Gym - let's battle!"
     ]
-   },
-   {
-    "trigger": "enter",
-    "every": true,
-    "condition": [
-     "not:xy_ride_mamoswine"
-    ],
-    "cast": [],
-    "call": [
-     "Mamoswine: Swiii! (Mamoswine lowers its head for you.)",
-     "{player_name} climbed onto Mamoswine's back!"
-    ],
-    "mark": "xy_ride_mamoswine"
    }
   ],
   "barred": [
@@ -2515038,6 +2515547,60 @@
        "_look": "sheet:kx_malva.png"
       }
      ]
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "not:beat_kalos_champion",
+       "not:xy_e4_malva"
+      ],
+      "shake": 500,
+      "cast": [
+       {
+        "person": "Malva",
+        "fade": 18,
+        "look": [
+         19,
+         7
+        ],
+        "zoom": 1.4,
+        "face": "d",
+        "wait": 20,
+        "lines": [
+         "(The lift rises into a chamber of fire. Flames roar up along the walls, one pillar after another...)",
+         "(Through the heat haze, Malva watches you arrive.)"
+        ]
+       }
+      ]
+     },
+     {
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "beat_kalos_champion",
+       "not:xy_e4r_malva"
+      ],
+      "shake": 500,
+      "cast": [
+       {
+        "person": "Malva  ",
+        "fade": 18,
+        "look": [
+         19,
+         7
+        ],
+        "zoom": 1.4,
+        "face": "d",
+        "wait": 20,
+        "lines": [
+         "(The lift rises into a chamber of fire. Flames roar up along the walls, one pillar after another...)",
+         "(Through the heat haze, Malva watches you arrive.)"
+        ]
+       }
+      ]
+     }
     ]
    },
    "malva_hall": {
@@ -2515411,6 +2515974,60 @@
        "_look": "sheet:kx_siebold.png"
       }
      ]
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "not:beat_kalos_champion",
+       "not:xy_e4_siebold"
+      ],
+      "shake": 500,
+      "cast": [
+       {
+        "person": "Siebold",
+        "fade": 18,
+        "look": [
+         19,
+         7
+        ],
+        "zoom": 1.4,
+        "face": "d",
+        "wait": 20,
+        "lines": [
+         "(The lift rises into a chamber of water. Falls pour down every wall, and the floor ripples like a still pond...)",
+         "(Siebold waits at the far side, calm as the water.)"
+        ]
+       }
+      ]
+     },
+     {
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "beat_kalos_champion",
+       "not:xy_e4r_siebold"
+      ],
+      "shake": 500,
+      "cast": [
+       {
+        "person": "Siebold  ",
+        "fade": 18,
+        "look": [
+         19,
+         7
+        ],
+        "zoom": 1.4,
+        "face": "d",
+        "wait": 20,
+        "lines": [
+         "(The lift rises into a chamber of water. Falls pour down every wall, and the floor ripples like a still pond...)",
+         "(Siebold waits at the far side, calm as the water.)"
+        ]
+       }
+      ]
+     }
     ]
    },
    "siebold_hall": {
@@ -2515784,6 +2516401,60 @@
        "_look": "sheet:kx_wikstrom.png"
       }
      ]
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "not:beat_kalos_champion",
+       "not:xy_e4_wikstrom"
+      ],
+      "shake": 500,
+      "cast": [
+       {
+        "person": "Wikstrom",
+        "fade": 18,
+        "look": [
+         19,
+         7
+        ],
+        "zoom": 1.4,
+        "face": "d",
+        "wait": 20,
+        "lines": [
+         "(The lift rises into a chamber of steel. Rows of blades and shields flash as the lights come up...)",
+         "(At its heart, Wikstrom stands in his armour like a knight of old.)"
+        ]
+       }
+      ]
+     },
+     {
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "beat_kalos_champion",
+       "not:xy_e4r_wikstrom"
+      ],
+      "shake": 500,
+      "cast": [
+       {
+        "person": "Wikstrom  ",
+        "fade": 18,
+        "look": [
+         19,
+         7
+        ],
+        "zoom": 1.4,
+        "face": "d",
+        "wait": 20,
+        "lines": [
+         "(The lift rises into a chamber of steel. Rows of blades and shields flash as the lights come up...)",
+         "(At its heart, Wikstrom stands in his armour like a knight of old.)"
+        ]
+       }
+      ]
+     }
     ]
    },
    "wikstrom_hall": {
@@ -2516156,6 +2516827,60 @@
        "_look": "sheet:kx_drasna.png"
       }
      ]
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "not:beat_kalos_champion",
+       "not:xy_e4_drasna"
+      ],
+      "shake": 500,
+      "cast": [
+       {
+        "person": "Drasna",
+        "fade": 18,
+        "look": [
+         19,
+         7
+        ],
+        "zoom": 1.4,
+        "face": "d",
+        "wait": 20,
+        "lines": [
+         "(The lift rises into a chamber of dragons. Great stone dragons loom from the walls, their eyes flaring...)",
+         "(Beneath them, Drasna gives you a cheerful wave.)"
+        ]
+       }
+      ]
+     },
+     {
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "beat_kalos_champion",
+       "not:xy_e4r_drasna"
+      ],
+      "shake": 500,
+      "cast": [
+       {
+        "person": "Drasna  ",
+        "fade": 18,
+        "look": [
+         19,
+         7
+        ],
+        "zoom": 1.4,
+        "face": "d",
+        "wait": 20,
+        "lines": [
+         "(The lift rises into a chamber of dragons. Great stone dragons loom from the walls, their eyes flaring...)",
+         "(Beneath them, Drasna gives you a cheerful wave.)"
+        ]
+       }
+      ]
+     }
     ]
    },
    "drasna_hall": {
@@ -2519085,6 +2519810,7 @@
      "_look": "mon:144",
      "condition": [
       "beat_kalos_champion",
+      "xy_kanto_bird_den",
       "world:kalos_story:starter:650",
       {
        "any": [
@@ -2519107,6 +2519833,7 @@
      "_look": "mon:145",
      "condition": [
       "beat_kalos_champion",
+      "xy_kanto_bird_den",
       "world:kalos_story:starter:653",
       {
        "any": [
@@ -2519129,6 +2519856,7 @@
      "_look": "mon:146",
      "condition": [
       "beat_kalos_champion",
+      "xy_kanto_bird_den",
       "world:kalos_story:starter:656",
       {
        "any": [

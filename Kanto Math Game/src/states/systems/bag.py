@@ -1199,6 +1199,10 @@ class BagState(GameState):
             from src.world import funfest
             funfest.cgear(self, self._back_to_bag)
             return
+        if "holo" in data:  # the Holo Caster (X): the Holo Clips you've been sent, to watch again (src/world/kalos_story.py)
+            from src.world import kalos_story
+            kalos_story.holo_caster(self, self._back_to_bag)
+            return
         if "medals" in data:  # the Medal Box (B2W2's Medal Rally): the Medals you have
             from src.world import medals
             self._back_to_bag(medals.summary(story))

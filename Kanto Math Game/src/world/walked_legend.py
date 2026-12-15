@@ -4,7 +4,9 @@ module since 12-12, for Lumiose, Paldea and Kitakami alike)."""
 
 def event(state, ev, lines, show):
     """{"world": "walked_legend", "legend": {"id", "name", "level", "victory_flag", "form"?, "rematch"?, "hp_mult"?, "title"? (the
-    wide boss bar, its words), "moves"?, "mint"? (its nature), "tera"?, "no_shiny"?, "worn"? (lines as it's worn out)}}: a legendary met on a walked Lumiose map
+    wide boss bar, its words), "moves"?, "mint"? (its nature), "tera"?, "no_shiny"?, "worn"? (lines as it's worn out),
+    "base_stats"? (its own stats: a form the loader keeps only a name and picture for - Zygarde's 10% Forme), "hp_forms"? (it
+    changes form as it's worn down: src/states/battle_hp_forms.py - Z-A's Zygarde, 12-14)}}: a legendary met on a walked Lumiose map
     (Legends: Z-A's Xerneas, Yveltal, Zygarde; batch 14d) - a wild boss battle you can catch it in, as a route's BOSS button
     gives (a beaten, uncaught one is back the next day: legend_back), then back to the map. Towns have no BOSS button."""
     from src.pokemon.data import Pokemon
@@ -25,6 +27,8 @@ def event(state, ev, lines, show):
         mon.tera_type = b["tera"]
     if b.get("no_shiny"):
         mon.is_shiny = False
+    if b.get("base_stats"):
+        mon.base_stats = dict(b["base_stats"])
     mon.current_hp = mon.get_max_hp()
 
     def go():
@@ -32,6 +36,8 @@ def event(state, ev, lines, show):
                                  is_boss_battle=True)
         battle.victory_flag = b["victory_flag"]
         battle.back_to_town = True
+        if b.get("hp_forms"):
+            battle.battle_options["hp_forms"] = [dict(st) for st in b["hp_forms"]]
         battle.worn_lines = list(b.get("worn") or ())
         if b.get("title"):   # (Paldea's bosses: F8 12-12)
             from src.world import paldea_bosses
