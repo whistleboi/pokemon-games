@@ -714,7 +714,8 @@ check(_pt9.met(story, ("item", "HERBA_MYSTICA")) if hasattr(_pt9, "met") else Tr
 from src.world import paldea_raids as _rd9
 check(_rd9.HERB_DRAWS.get(5) and 0 < _rd9.HERB_CHANCE < 1, "Herba Mystica in 5-7 star raids")
 _js9b = json.dumps(T)
-check(all(('"%s": 3' % h) in _js9b for h in _sw9.HERBS), "Katy, Tyme, Larry, Saguaro and Kofu: three Herba Mystica each, first win")
+from src.world import paldea_coaches as _pc9   # (12-15: what each gives is the visitors' table's, by the battle's "visitor")
+check(all({h: 3} in _pc9.data()["gifts"].values() for h in _sw9.HERBS) and all('"visitor": "%s"' % k in _js9b for k in ("katy", "tyme", "larry", "saguaro", "kofu")), "Katy, Tyme, Larry, Saguaro and Kofu: three Herba Mystica each, first win")
 from src.world import ogre_oustin as _oo9
 class _AR9:
     def __init__(s): s.n = 0

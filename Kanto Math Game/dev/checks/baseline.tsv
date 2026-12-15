@@ -240,7 +240,7 @@ paldea_story_27	21	2026-12-10
 paldea_story_27b	19	2026-12-10
 paldea_story_28	43	2026-12-10
 paldea_story_29	29	2026-12-10
-paldea_story_30	29	2026-12-10
+paldea_story_30	29	2026-12-15
 paldea_story_31	33	2026-12-10
 paldea_story_32	20	2026-12-12
 paldea_story_33	23	2026-12-10
@@ -345,7 +345,7 @@ rotations	21	2026-12-11
 kalos_maison_b	40	2026-12-11
 paldea_music	53	2026-12-15
 paldea_gates	123	2026-12-12
-paldea_canon	163	2026-12-15
+paldea_canon	183	2026-12-15
 paldea_leaders	58	2026-12-12
 paldea_live3d	13	2026-12-12
 paldea_centers	2	2026-12-12
@@ -400,6 +400,7 @@ galar_g15	41	2026-12-15
 galar_uniforms	24	2026-12-15
 kalos_g12	56	2026-12-15
 kalos_g8	23	2026-12-15
+paldea_signoff	93	2026-12-15
 controller	59	2026-12-15
 lets_go	50	2026-12-15
 device_menu	150	2026-12-15
@@ -411,4 +412,3 @@ hoenn_scenes	103	2026-12-15
 paldea_ninja	48	2026-12-15
 paldea_starmobiles	16	2026-12-15
 paldea_named	38	2026-12-15
-paldea_signoff	67	2026-12-15

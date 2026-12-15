@@ -62,8 +62,6 @@ class RouteLive:
 
     def _dl_props(self, sc, h):
         """Models a state stands in the live scene each frame: [(prop, (x, y, z), flip[, (yaw, tilt, scale)])]."""
-        from src.world import galar_camps as _gcs   # (Galar's campers' tents: G16 12-15)
-        tents = list(_gcs.props(self, sc, h) or [])
         # (a bar's "prop:<name>", in the way now, as in the towns: the Loyal Three Monument, Alola Route 15's sea rocks - its
         #  corners are in the map's own tiles; 12-15: on a route it was in your way and not drawn)
         from src.dungeon import live3d
@@ -72,7 +70,9 @@ class RouteLive:
             look = str(bar.get("look") or "")
             if look.startswith("prop:") and look[5:] not in names and str(decor.get(t, "")).startswith("barrier:"):
                 names.append(look[5:])
-        return tents + [(p, (0.0, 0.0, 0.0), False) for p in (live3d.prop(self.game, n) for n in names) if p is not None]
+        out = [(p, (0.0, 0.0, 0.0), False) for p in (live3d.prop(self.game, n) for n in names) if p is not None]
+        from src.world import galar_camps as _gcs   # (Galar's campers' tents: G16 12-15)
+        return out + list(_gcs.props(self, sc, h) or [])
 
     def _dl_height(self, fx, fy):
         """The ground's height (tiles) under (fx, fy), blended between tiles (a kerb a slope mid-step)."""
