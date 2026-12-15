@@ -449,15 +449,22 @@ Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule
       (1,000 / 3,000 / 5,000 W); the Bike Lady (Fields of Honor, file's SUB_012 worker) paints it Sparkling White /
       Glistening Black (fully tuned) once it has Water Mode. Not done: Brilliant Pokemon's Watts (no Brilliant Pokemon
       in our Wild Area yet), the Rotom Rally (online/leaderboard - left out).
-- [ ] G12. Dynamax in full (may take two): Dynamax Level 0-10 + Dynamax Candy, Max Soup's G-Max Factor (Isle), the
+- [x] G12. Dynamax in full (may take two): Dynamax Level 0-10 + Dynamax Candy, Max Soup's G-Max Factor (Isle), the
       Dynamax Crystals' raids, Isle / Tundra trainers who Dynamax (now narrated).
       Batch 1 DONE 12-15 (src/world/galar_dynamax.py, check galar_g12): Dynamax Level 0-10 on every Pokemon (saved
       "dlevel"; Dynamaxed +50% HP, +5% a level - Pokemon.get_max_hp), trainers' / raids' Pokemon at 10 (double, as
       before); Dynamax Candy (Bag, +1; won Max Raids give 1 / 1 / 2 / 2 / 3 by stars - ours, the Max Lair none); Max Soup
       moved from the Bag to Honey in the Master Dojo (after gl_ioa_soup) - gives or takes the Gigantamax Factor, Urshifu's
-      takes a Max Honey (galar_max_lair's soup lines now use it). Batch 2 left: the Dynamax Crystals' raids (Watchtower
-      Lair), Isle / Tundra trainers who Dynamax, the Max Mushrooms regrowing after three raids, the summary's Dynamax
-      Level bar.
+      takes a Max Honey (galar_max_lair's soup lines now use it).
+      Batch 2 DONE 12-15 (same module + check): the twelve Dynamax Crystals (Shield's icon, item 1279) - the Rotomi's
+      MYSTERY GIFT row hands one a day once you're Champion (ours: Shield's were online gifts); used from the Bag in the
+      southern Wild Area (the Watchtower Lair) the area's next raid is that crystal's 5-star Pokemon until midnight or
+      until caught (Appletun on Shield). Every third won Max Raid after Mustard's mushroom trial: a Max Mushroom into the
+      Bag. The rival's trial 3 (Galarian Slowbro) and Mustard's last battle (Urshifu, Gigantamax) Dynamax on the Battle
+      Court (a Power Spot); the Star Tournament's Leaders already did. The Summary's Dynamax Level bar (with the Band).
+      Dynamax Candy icon: Shield's item 1129. Left out: the Raihan Dynamax in the Piers + Raihan final (Piers' name
+      turns trainer Dynamax off for the pair), Peony's Gigantamax Copperajah (only as a Star Tournament entrant, not in
+      our rosters).
 - [ ] G13. Isle of Armor extras (two batches): the Cram-o-matic (Watts; its Bottle Cap recipes kept, Jordan 12-14), Restricted Sparring (the Dojo's single-type
       tower), Armorite Ore + its tutor + the Diglett gifts, the daily Dojo rematches, Lady Clear / Regina.
 - [ ] G14. Battle forms (two batches): a raid-style 2-v-1 / 4-v-1 form on the Max Lair's partner engine - Motostoke's

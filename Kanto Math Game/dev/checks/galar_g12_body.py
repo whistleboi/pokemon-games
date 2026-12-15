@@ -1,6 +1,8 @@
 # Galar canon gaps, G12 batch 1 (12-15, ROADMAP_GALAR "Canon gaps"): Dynamax Level 0-10 (+50% HP, +5% a level, saved),
 # Dynamax Candy (the Bag; won Max Raids), trainers' Pokemon at Level 10, Honey's Max Soup at the Master Dojo (gives or
-# takes the Gigantamax Factor; Urshifu's takes Max Honey). Lean: a fresh Shield game, no save.
+# takes the Gigantamax Factor; Urshifu's takes Max Honey). Batch 2: the Dynamax Crystals (Mystery Gift, the Watchtower
+# Lair), Max Mushrooms regrowing, the rival's / Mustard's Dynamax, the Summary's Dynamax Level bar. Lean: a fresh
+# Shield game, no save.
 #   bash dev/checks/run.sh galar_g12
 import json
 from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib's town() uses them)
@@ -87,5 +89,69 @@ story.inventory["MAX_MUSHROOMS"] = 3
 check(not gdx.cook(g, urs)[0] and story.inventory["MAX_MUSHROOMS"] == 3, "Urshifu's needs a Max Honey")
 story.inventory["MAX_HONEY"] = 1
 check(gdx.cook(g, urs)[0] and urs.gmax_factor and story.inventory["MAX_HONEY"] == 0, "with it: Urshifu can Gigantamax")
+
+print("5) the Dynamax Crystals")
+import datetime
+from types import SimpleNamespace
+from src.states.overworld.route_encounters import RouteEncounters
+day = [datetime.date(2026, 12, 15)]
+gdx.TODAY = lambda: day[0]
+story.inventory["DYNAMAX_BAND"] = 1
+check(gdx.gift_rows(story) == [], "no Mystery Gift before you're Champion")
+F["beat_galar_champion"] = True
+check(gdx.gift_rows(story) != [], "the Rotomi's MYSTERY GIFT row once you are")
+gdx.gift(story)
+check(story.inventory.get("DYNAMAX_CRYSTAL_AND458") == 1, "the first gift: \u2605And458")
+check("already" in gdx.gift(story)[0] and not story.inventory.get("DYNAMAX_CRYSTAL_AND15"), "one a day")
+day[0] = datetime.date(2026, 12, 16)
+gdx.gift(story)
+check(story.inventory.get("DYNAMAX_CRYSTAL_AND15") == 1, "the next day: \u2605And15")
+story.current_area_key = "MOTOSTOKE"
+check(not gdx.use_crystal(g, "AND458")[0] and not gdx.crystal_raid(story), "not away from the Watchtower Lair")
+story.current_area_key = "WILD_AREA"
+from src.states.systems.bag import BagState
+bag = BagState(g, g.current_state); g.change_state(bag)
+story.inventory["DYNAMAX_CRYSTAL_SGR6913"] = 1
+bag._use_field_item("DYNAMAX_CRYSTAL_SGR6913"); settle(3)
+check(gdx.crystal_raid(story) == (5, "842-gmax"), f"the Bag's crystal at the Lair: G-Max Appletun on Shield ({gdx.crystal_raid(story)})")
+_rs = SimpleNamespace(game=g, area_data=g.loader.area_data["STORY_PROGRESSION"]["WILD_AREA"], _raid_next=None,
+                      _roll_raid_star=lambda *a: 1)
+check(RouteEncounters.roll_raid(_rs) == (5, "842-gmax"), "the den's next raid is the crystal's")
+gdx.crystal_done(story)
+check(RouteEncounters.roll_raid(_rs) != (5, "842-gmax"), "caught: the den is its own again")
+gdx.use_crystal(g, "AND458")
+day[0] = datetime.date(2026, 12, 17)
+check(gdx.crystal_raid(story) is None, "until midnight")
+check(g.assets.get_item_image("DYNAMAX_CRYSTAL_AND458") is not None and g.assets.get_item_image("DYNAMAX_CANDY") is not None,
+      "Shield's own icons for the crystals and the Candy")
+
+print("6) Max Mushrooms regrow")
+story.inventory["MAX_MUSHROOMS"] = 0
+F.pop("gl_ioa_mushrooms", None)
+check(gdx.raid_won(story) == [] and not story.inventory.get("MAX_MUSHROOMS"), "not before Mustard's trial")
+F["gl_ioa_mushrooms"] = True
+_got = [gdx.raid_won(story) for _ in range(3)]
+check(_got[0] == [] and _got[1] == [] and _got[2] and story.inventory["MAX_MUSHROOMS"] == 1, "every third raid: a Max Mushroom")
+
+print("7) Isle trainers who Dynamax")
+_court = _tm["ISLE_OF_ARMOR"]["rooms"]["court"]
+_bs = [c["event"]["battle"] for o in _court["people"] for c in (o if isinstance(o, list) else [o])
+       if isinstance(c, dict) and isinstance(c.get("event"), dict) and isinstance(c["event"].get("battle"), dict)]
+_r3 = [x for x in _bs if x.get("name") in ("Klara", "Avery")]
+_mu = [x for x in _bs if x.get("name") == "Mustard"]
+check(_r3 and all((x.get("battle_options") or {}).get("foe_dynamax_slot") == 3 and x["team"][3] == 2023 for x in _r3),
+      f"the rival's trial 3: Galarian Slowbro Dynamaxes ({len(_r3)} battles)")
+check(len(_mu) == 2 and all((x.get("battle_options") or {}).get("foe_dynamax_slot") == 5 and x["team"][5] in (8004, 8005) for x in _mu),
+      "Mustard's last battle: Urshifu Gigantamaxes")
+check(dynamax.species(mk(8005, 75)) == dynamax.URSHIFU, "his Urshifu counts as Urshifu (the G-Max Factor)")
+
+print("8) the Summary's Dynamax Level")
+from src.states.systems.summary import PokemonDetailState as SummaryState
+q = mk(6); q.dynamax_level = 7
+story.player_team = [q]
+s = SummaryState(g, q, g.current_state)
+g.change_state(s); s.show_tab("INFO"); s.update(); s.draw()
+pygame.image.save(g.screen, "dev/checks/out/galar_g12_summary.png")
+check(True, "drawn (dev/checks/out/galar_g12_summary.png)")
 
 print(f"##### {len(fails)} failures")

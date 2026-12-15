@@ -141,7 +141,7 @@ class EvolutionState(GameState):
                 )
                 # What the Pokémon has earned stays with it through evolution.
                 for attr in ("level", "xp", "friendship", "affection", "everstone", "counters", "condition", "sheen", "ribbons", "title", "capsule",
-                             "gmax_factor", "caught_region", "ivs", "moves", "move_pool", "status", "ability_slot",
+                             "gmax_factor", "dynamax_level", "caught_region", "ivs", "moves", "move_pool", "status", "ability_slot",
                              "gender", "tera_type", "held_item", "pp", "pp_ups", "nickname", "traded",
                              "shadow", "met_level", "caught_level", "caught_date", "caught_area", "size", "alpha", "totem", "mint", "nature", "pokerus", "evs"):   # (Orre: a Shadow Pokemon evolves still Shadow, its Heart Gauge kept - Jordan's rule, 11-20)
                     if hasattr(self.pokemon, attr):

@@ -2790743,6 +2790743,11 @@
           "player_lost": [
            "Klara: Ha! Back to training with you!"
           ]
+         },
+         "battle_options": {
+          "power_spot": true,
+          "foe_dynamax": true,
+          "foe_dynamax_slot": 3
          }
         }
        },
@@ -2790810,6 +2790815,11 @@
           "player_lost": [
            "Klara: Ha! Back to training with you!"
           ]
+         },
+         "battle_options": {
+          "power_spot": true,
+          "foe_dynamax": true,
+          "foe_dynamax_slot": 3
          }
         }
        },
@@ -2790877,6 +2790887,11 @@
           "player_lost": [
            "Avery: Ha! Back to training with you!"
           ]
+         },
+         "battle_options": {
+          "power_spot": true,
+          "foe_dynamax": true,
+          "foe_dynamax_slot": 3
          }
         }
        },
@@ -2790944,6 +2790959,11 @@
           "player_lost": [
            "Avery: Ha! Back to training with you!"
           ]
+         },
+         "battle_options": {
+          "power_spot": true,
+          "foe_dynamax": true,
+          "foe_dynamax_slot": 3
          }
         }
        },
@@ -2791041,6 +2791061,11 @@
          "rewards": {
           "balls": 15
          },
+         "battle_options": {
+          "power_spot": true,
+          "foe_dynamax": true,
+          "foe_dynamax_slot": 5
+         },
          "dialogue": {
           "player_won": [
            "Mustard: Hoo hoo hoo! Magnificent! You're the finest student this Dojo's ever had!"
@@ -2791128,6 +2791153,11 @@
          ],
          "rewards": {
           "balls": 15
+         },
+         "battle_options": {
+          "power_spot": true,
+          "foe_dynamax": true,
+          "foe_dynamax_slot": 5
          },
          "dialogue": {
           "player_won": [
@@ -2791354,6 +2791384,11 @@
            "player_lost": [
             "Klara: Ha! Back to training with you!"
            ]
+          },
+          "battle_options": {
+           "power_spot": true,
+           "foe_dynamax": true,
+           "foe_dynamax_slot": 3
           }
          }
         },
@@ -2791439,6 +2791474,11 @@
            "player_lost": [
             "Klara: Ha! Back to training with you!"
            ]
+          },
+          "battle_options": {
+           "power_spot": true,
+           "foe_dynamax": true,
+           "foe_dynamax_slot": 3
           }
          }
         },
@@ -2791524,6 +2791564,11 @@
            "player_lost": [
             "Avery: Ha! Back to training with you!"
            ]
+          },
+          "battle_options": {
+           "power_spot": true,
+           "foe_dynamax": true,
+           "foe_dynamax_slot": 3
           }
          }
         },
@@ -2791609,6 +2791654,11 @@
            "player_lost": [
             "Avery: Ha! Back to training with you!"
            ]
+          },
+          "battle_options": {
+           "power_spot": true,
+           "foe_dynamax": true,
+           "foe_dynamax_slot": 3
           }
          }
         },
