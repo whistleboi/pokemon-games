@@ -85,7 +85,14 @@ def battle_over(battle):
     if getattr(battle, "catch_phase", None) == "CAUGHT":
         return ""
     foes = [p for p in (getattr(battle, "opponent_team", None) or [getattr(battle, "opponent_pokemon", None)]) if p is not None]
-    return drops(battle.game, [p for p in foes if p.current_hp <= 0])
+    out = [p for p in foes if p.current_hp <= 0]
+    said = drops(battle.game, out)
+    from src.world import hisui_craft   # (and the materials it dropped - the file's own table: G4)
+    mats = hisui_craft.drops(battle.game, out)
+    if mats:
+        more = ", ".join("%s x%d" % (hisui_craft.label(k).title(), n) for k, n in mats.items())
+        said = (said[:-1] + ", " + more + "!") if said else "Found " + more + "!"
+    return said
 
 
 def wild(game, area_key, rng):

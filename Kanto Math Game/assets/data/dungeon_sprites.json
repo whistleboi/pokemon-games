@@ -76,6 +76,17 @@
     ]
   },
   "figures": {
+    "ASPIRATION_HILL:Crafting bench": {"item": "CRAFTING_KIT"},
+    "DEERTRACK_HEIGHTS:Crafting bench": {"item": "CRAFTING_KIT"},
+    "GOLDEN_LOWLANDS:Crafting bench": {"item": "CRAFTING_KIT"},
+    "SCARLET_BOG:Crafting bench": {"item": "CRAFTING_KIT"},
+    "GINKGO_LANDING:Crafting bench": {"item": "CRAFTING_KIT"},
+    "TOMBOLO_WALK:Crafting bench": {"item": "CRAFTING_KIT"},
+    "MOONVIEW_ARENA:Crafting bench": {"item": "CRAFTING_KIT"},
+    "SONOROUS_PATH:Crafting bench": {"item": "CRAFTING_KIT"},
+    "WAYWARD_WOOD:Crafting bench": {"item": "CRAFTING_KIT"},
+    "ICEPEAK_CAMP:Crafting bench": {"item": "CRAFTING_KIT"},
+    "WHITEOUT_VALLEY:Crafting bench": {"item": "CRAFTING_KIT"},
     "ASPIRATION_HILL:Lost Satchel": {"item": "LOST_SATCHEL"},
     "DEERTRACK_HEIGHTS:Lost Satchel": {"item": "LOST_SATCHEL"},
     "DEERTRACK_PATH:Lost Satchel": {"item": "LOST_SATCHEL"},

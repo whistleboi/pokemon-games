@@ -348,7 +348,14 @@ _r["quarters"]["scenes"] = [
      "call": ["(A small room with a bed and a window over the main street. You fall asleep the moment you lie down.)",
               "(Morning. Someone knocks: Laventon's voice - he'll wait for you at the village's front gate, to the east.)"]},
 ]
-_add(_r["craftworks"], "CRAFTWORKS", 4, 8, {"text": "Anvin", "action": "SHOP", "_look": ANVIN})
+# Anvin's counter (canon gaps G4, 12-14: src/world/hisui_craft.py): his first talk after the entry trial is Mission 3, "The
+# Basics of Crafting" (the Crafting Kit, Apricorns and Tumblestones); then CRAFT / his materials / his recipes / the goods
+# he always sold (his CRAFT is the Craftworks' bench).
+_add(_r["craftworks"], "CRAFTWORKS", 4, 8, [
+    _ev("Anvin", ANVIN, {"world": "hisui_craft", "anvin": True, "lines": []}, ["hi_trial_caught"]),
+    {"text": "Anvin", "action": "SHOP", "_look": ANVIN}])
+CRAFT_BENCH = _ev("Crafting bench", "none", {"world": "hisui_craft", "craft": True, "lines": []})   # (its name over it:
+# the camps' benches are part of their 3D scenery, which we can't point at otherwise)
 JUB["scenes"] = [
     {"trigger": "enter", "condition": ["hi_to_village", "not:hi_village_seen"], "flag": "hi_village_seen", "cast": [],
      "call": ["(Jubilife Village: wooden houses, busy streets, and a tall hall over everything.)"]},
@@ -381,6 +388,7 @@ _add(ASP, "ASPIRATION_HILL", 59, 61, _senior(
               event={"flag": "hi_trial_caught"})
     + _senior(["hi_trial_caught"], "{senior}: This camp is our base out here. Rest at the tent whenever you need to."))
 _add(ASP, "ASPIRATION_HILL", 60, 58, {"text": "Camp", "action": "HEAL", "_look": GUARD_F})   # (the Fieldlands Camp: heal)
+_add(ASP, "ASPIRATION_HILL", 62, 59, dict(CRAFT_BENCH))   # (its crafting bench, G4)
 _link("ASPIRATION_HILL", ASP, "HORSESHOE_PLAINS", HOR)
 _gate(JUB, "JUBILIFE_VILLAGE", [(80, y) for y in range(26, 31)], ">",
       ASP, "ASPIRATION_HILL", [(0, y) for y in range(28, 33)], "<")
@@ -540,6 +548,7 @@ _add(_DH, "DEERTRACK_HEIGHTS", 19, 104, [
     _say("Warden Mai", "Mai: Wyrdeer will come whenever you play the flute.", _look=MAI, condition=["hi_ride_wyrdeer"]),
 ])
 _add(_DH, "DEERTRACK_HEIGHTS", 21, 118, {"text": "Heights Camp", "action": "HEAL", "_look": GUARD_M})
+_add(_DH, "DEERTRACK_HEIGHTS", 23, 119, dict(CRAFT_BENCH))   # (its crafting bench, G4)
 _GA = FIELD_MAPS["GRANDTREE_ARENA"]
 _add(_GA, "GRANDTREE_ARENA", 24, 46, [
     _ev("Warden Lian", LIAN, {"flag": "hi_lian_battled", "heal": True, "gift_item": {"FOREST_BALM": 10}, "lines": [
@@ -687,6 +696,7 @@ def _camp_home(m, key, x, y):
     _add(m, key, x, y, {"text": "Back to Jubilife", "action": "EVENT", "_look": GUARD_F,
                         "event": {"lines": ["Guard: Heading back to the village? Safe travels."],
                                   "travel": "HISUI_JUBILIFE", "land": [None, 76, 28]}})
+    _add(m, key, x + 2, y + 1, dict(CRAFT_BENCH))   # (every camp's crafting bench, G4)
 
 
 _camp_home(MIRE_MAPS["GOLDEN_LOWLANDS"], "GOLDEN_LOWLANDS", 65, 44)
@@ -3059,6 +3069,9 @@ _add(JUB, "JUBILIFE_VILLAGE", 73, 45, _ev("Marie", "sheet:hi_villager_f.png", {"
 _add(JUB, "JUBILIFE_VILLAGE", 33, 10, _ev("Lucille", "sheet:hi_elder_f3.png", {"world": VILLAGE, "charm": True, "lines": []},
                                           ["hi_joined"]))
 _door(JUB, 63, 30, "house", "clothier", _letters)
+# Tuli's cart (G4, 12-14: the Ginkgo Guild's plants and Berries, more after each mission - src/world/hisui_craft.py
+# TULI_STOCK; PLA: from Mission 8, between Galaxy Hall and your quarters). Tuli has no sheet yet: a villager stands in.
+_add(JUB, "HISUI_JUBILIFE", *_jfree(54, 26), _ev("Tuli", V_F, {"world": "hisui_craft", "tuli": True, "lines": []}, ["hi_m8"]))
 _door(JUB, 58, 30, "house", "hairdresser", _letters)
 JUB["rooms"]["clothier"] = _room("CLOTHIER", (63, 30))
 JUB["rooms"]["hairdresser"] = _room("HAIRDRESSER", (58, 30))

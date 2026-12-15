@@ -642,6 +642,8 @@ class RouteEncounters:
             "pending_wild_encounters": 0,
             "initial_round_active": False
         }
+        if getattr(battle_state, "noble", None):   # (a Noble's fight opens with a dodge round on the map: canon gaps G7, 12-14)
+            battle_state = _noble.overworld(self.game, self.game.current_state, battle_state)
         self.game.change_state(battle_state)
 
     # Raid star rank -> battle stage (1★ easy, 4-5★ fully powered).

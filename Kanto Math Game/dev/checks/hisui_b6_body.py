@@ -116,7 +116,10 @@ bx, by = cv["boss_spot"]
 nx, ny = next((bx + dx, by + dy) for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)) if cv["art"][by + dy][bx + dx] in set('.",s'))
 walked("HISUI_VERITY_CAVERN", (nx, ny))
 go(bx - nx, by - ny)
-cur = until(("WildBattleState",), 300)
+cur = until(("WildBattleState", "DodgeState"), 300)
+if type(cur).__name__ == "DodgeState":   # (canon gaps G7: the Noble's opening dodge, on the arena - dodged)
+    cur.dodge.press(cur.dodge.way); cur.dodge.ended -= 10 ** 4; cur.update()
+    cur = until(("WildBattleState",), 300)
 check(type(cur).__name__ == "WildBattleState", f"walking up to the alpha Goodra: a battle ({type(cur).__name__})")
 
 print("4) the Red Chain, back in the Galaxy Team, missions 17-18")
