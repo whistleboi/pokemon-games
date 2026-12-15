@@ -3078066,7 +3078066,8 @@
           81
          ],
          "rewards": {
-          "balls": 6
+          "balls": 6,
+          "SWEET_HERBA_MYSTICA": 3
          },
          "dialogue": {
           "player_won": [
@@ -3078363,7 +3078364,8 @@
           81
          ],
          "rewards": {
-          "balls": 6
+          "balls": 6,
+          "SPICY_HERBA_MYSTICA": 3
          },
          "dialogue": {
           "player_won": [
@@ -3078462,7 +3078464,8 @@
           83
          ],
          "rewards": {
-          "balls": 6
+          "balls": 6,
+          "SALTY_HERBA_MYSTICA": 3
          },
          "dialogue": {
           "player_won": [
@@ -3079397,7 +3079400,8 @@
           81
          ],
          "rewards": {
-          "balls": 6
+          "balls": 6,
+          "BITTER_HERBA_MYSTICA": 3
          },
          "dialogue": {
           "player_won": [
@@ -3080101,7 +3080105,8 @@
           81
          ],
          "rewards": {
-          "balls": 6
+          "balls": 6,
+          "SOUR_HERBA_MYSTICA": 3
          },
          "dialogue": {
           "player_won": [
