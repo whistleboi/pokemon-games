@@ -130,7 +130,7 @@ class OverworldBattles:
     # ---------------------------------------------------------------- Mega Evolution on the map (Legends: Z-A)
     def _mega_rect(self):
         H = self.game.height
-        return pygame.Rect(20, H - 74 - 110, 170, 60)
+        return pygame.Rect(20, H - 74 - 136, 170, 60)   # (under it LET'S GO, then CAMERA)
 
     def _map_mega_button(self):
         """The map's MEGA button (rect, label, colour, action, enabled, small text), or None (no Key Stone, or

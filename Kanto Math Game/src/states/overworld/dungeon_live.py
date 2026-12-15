@@ -324,6 +324,18 @@ class RouteLive:
                         continue
             else:
                 img = self._trainer_img(m.payload[1], _tf(m.facing), mo.frame() if mo is not None else 0)
+            if m.kind == "walkup" and img is not None:   # (lunging, struck or fainting, as on the flat map: Let's Go, a swarm - 12-15)
+                _ox, _oy = getattr(m, "_wu_off", None) or (0, 0)
+                fx, fy = fx + _ox / TILE, fy + _oy / TILE
+                if getattr(m, "_wu_flash", False):
+                    from src.vfx.map_attacks import white
+                    img = white(img)
+                _al = getattr(m, "_wu_alpha", 255)
+                if _al <= 0:
+                    continue
+                if _al < 255:
+                    img = img.copy()
+                    img.set_alpha(_al)
             put(img, fx, fy)
         for a in self._scenes().actors:   # (a scene's cast)
             ax, ay = a["m"].at()

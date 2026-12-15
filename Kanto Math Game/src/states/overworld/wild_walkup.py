@@ -798,19 +798,21 @@ class WildWalkUps:
         self.mode = "MAP"
         self._wu_blackout()
 
-    def _sw_exp(self, foe, share):
+    def _sw_exp(self, foe, share, lead=None, auto=False):
         """Exp. for a swarm Pokemon knocked out or caught: the battle's own formula (src/states/battle.py
-        _award_battle_xp) at share (half for the two extras); the rest of the team half again with EXP SHARE on."""
+        _award_battle_xp) at share (half for the two extras); the rest of the team half again with EXP SHARE on. auto: an auto
+        battle (src/world/lets_go.py, lead the one that fought): no effort values, no win counted."""
         from src.pokemon import affection, growth
         from src.pokemon import moves as movelib
         from src.pokemon.evolution import base_id
         from src.pokemon.items import gain_battle_evs, xp_held_mult
         from src.world import levels
         story = self.game.story_manager
-        lead = self.lead()
+        lead = lead or self.lead()
         if lead is None or lead.current_hp <= 0:
             return []
-        lead.counters["wins"] = lead.counters.get("wins", 0) + 1
+        if not auto:
+            lead.counters["wins"] = lead.counters.get("wins", 0) + 1
         team = [p for p in story.player_team if p and p.current_hp > 0 and not getattr(p, "is_egg", False)]
         shares = [(lead, 1.0)] + ([(p, 0.5) for p in team if p is not lead] if getattr(story, "exp_share", True) else [])
         base_yield = self.game.assets.movesets.get(str(base_id(foe)), {}).get("base_xp") or 100
@@ -818,7 +820,8 @@ class WildWalkUps:
         lines = []
         from src.world import meals as _meals
         for p, k in shares:
-            gain_battle_evs(self.game, p, base_id(foe))
+            if not auto:
+                gain_battle_evs(self.game, p, base_id(foe))
             gained = max(1, int(growth.battle_xp(base_yield, foe.level, p.level) * affection.xp_mult(p)
                                 * xp_held_mult(p) * k * share * _meals.exp_mult(self.game, foe)))   # (an Exp. Point Power meal, 12-07)
             if p.level >= cap:

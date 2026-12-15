@@ -13,6 +13,8 @@ from src.states.overworld import CityState
 from src.states.overworld.walk_town import WalkTownState
 from src.vfx import area_changes as ac
 from src.vfx import menu_screens as ms
+from src.states.systems import device_menu as _dm
+_dm.DEVICES.clear()   # (here: the pop-up list, as without a region's device; the devices have their own suite, device_menu, 12-15)
 
 fails = []
 

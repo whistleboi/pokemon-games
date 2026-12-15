@@ -351,8 +351,9 @@ def _collapse_hud(state):
     def open_menu():
         if hasattr(state, "is_resuming"):
             state.is_resuming = True  # a route comes back to the same encounter
-        from src.states.systems.home_menu import HomeMenuState, entries_for
-        state.game.change_state(HomeMenuState(state.game, state, entries_for(state)))
+        from src.states.systems.home_menu import entries_for
+        from src.states.systems.device_menu import menu_for   # (on the region's own device: Johto's Pokegear, 12-15)
+        state.game.change_state(menu_for(state.game, state, entries_for(state)))
 
     state.hud_buttons = [CommandButton((20, 56, 170, 60), "MENU", state.game.assets.fonts["button"], open_menu,
                                        bg_color=theme.RUN, autosize=False)]
