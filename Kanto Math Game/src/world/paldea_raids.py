@@ -22,7 +22,8 @@ CHEERS, CHEER_TURNS = 3, 3
 SHIELD = 0.30             # the shield's own strength, of the boss's HP
 BOOST = 1.5
 HEALS = ((20, 30), (30, 25), (40, 20), (50, 15), (75, 7), (100, 3))   # (% of HP, chance: Scarlet's "Heal up!")
-VISIT_LP = {1: 500, 2: 700, 3: 1000, 4: 1200, 5: 1600, 6: 1800}       # (Scarlet's, the first time you touch a crystal)
+VISIT_LP = {1: 500, 2: 700, 3: 1000, 4: 1200, 5: 1500, 6: 1800, 7: 2000}   # (Scarlet's, the first time you touch a crystal)
+WINS, SIX, SIX_AT = "pd_raid_wins", "pd_six_star", 10   # (ten 4- or 5-star raids won after the Academy Ace Tournament: black crystals)
 HERB_DRAWS, HERB_CHANCE = {5: 1, 6: 2, 7: 2}, 0.15                   # (G9: Herba Mystica from 5-7 stars - ours)
 DRAWS = {1: 4, 2: 5, 3: 6, 4: 7, 5: 8, 6: 9}                          # (how many items are drawn: ours)
 CATCH_LEVEL = 75          # (a 6-star boss is caught at 75, as in Scarlet)
@@ -42,6 +43,41 @@ def condition(story, arg):
     """"world:paldea_raids:<crystal>": it still has its raid today."""
     kept = story.story_flags.get(FLAG)
     return not (isinstance(kept, dict) and kept.get("day") == datetime.date.today().isoformat() and arg in kept.get("done", ()))
+
+
+def crystals(game):
+    """{land: [its crystals]} off the walked maps ("", "su1", "su2"), the ones with a raid of their own left out."""
+    if "_pd_crystals" not in game.__dict__:
+        from src.states.overworld.walk_town import custom
+        out = {}
+        for area, m in custom(game).items():
+            if isinstance(m, dict):
+                for p in m.get("people") or ():
+                    for o in p if isinstance(p, list) else [p]:
+                        if isinstance(o, dict) and o.get("crystal") and not o.get("seven") and not o.get("raid"):
+                            out.setdefault(part_of(area), []).append(o["crystal"])
+        game.__dict__["_pd_crystals"] = {k: sorted(v) for k, v in out.items()}
+    return game.__dict__["_pd_crystals"]
+
+
+def black(game, crystal):
+    """Is this today's black crystal (6 stars)? One a day in each land, once Jacq has spotted them."""
+    if not crystal or not game.story_manager.story_flags.get(SIX):
+        return False
+    return any(crystal in v and crystal == random.Random(f"black@{datetime.date.today().isoformat()}@{k}").choice(v)
+               for k, v in crystals(game).items())
+
+
+def count_win(story, star):
+    """A raid won: after the Ace Tournament the 4- and 5-star ones count, and the tenth brings the black crystals. What's said."""
+    if star not in (4, 5) or story.story_flags.get(SIX) or not story.story_flags.get("pd_ace_won"):
+        return []
+    story.story_flags[WINS] = int(story.story_flags.get(WINS) or 0) + 1
+    if story.story_flags[WINS] < SIX_AT:
+        return []
+    story.story_flags[SIX] = True
+    return ["Your Rotom Phone is ringing... It's Mr. Jacq!", "Jacq: Black Tera Raid crystals have turned up! One a day, far stronger than the rest.",
+            "Jacq: The energy inside is overwhelming. Please, keep well away from them!"]
 
 
 def part_of(area):
@@ -400,6 +436,7 @@ def pay(battle, then):
         elif story.add_item(name, n):
             said.append(f"{forms.item_label(name)} x{n}")
     lines = ["The raid was a success! You got:"] + [", ".join(said[i:i + 3]) for i in range(0, len(said), 3)]
+    lines += count_win(story, st["row"].get("star"))
     battle.phase = "MESSAGE"
     battle.show_message(lines, callback=then)
     return True

@@ -103,16 +103,17 @@ if len(_cr) >= 2:
     _ra, _rb = st.roll_raid(_cr[0]), st.roll_raid(_cr[1])
     check(_ra and _rb and st.roll_raid(_cr[0]) is _ra and st.roll_raid(_cr[1]) is _rb, f"each crystal keeps its own raid till it's fought ({_ra}, {_rb})")
 _badges = story.badges.get("PALDEA", [])
-_keep = {f: flags.get(f) for f in ("pd_ace_won", "beat_paldea_champion")}
+_keep = {f: flags.get(f) for f in ("pd_ace_won", "beat_paldea_champion", "pd_six_star")}
 _stars = {}
 for _lab, _set, _bd in (("new", {"pd_ace_won": False, "beat_paldea_champion": False}, []),
                         ("champion", {"pd_ace_won": False, "beat_paldea_champion": True}, _badges),
-                        ("ace", {"pd_ace_won": True, "beat_paldea_champion": True}, _badges)):
+                        ("ace", {"pd_ace_won": True, "beat_paldea_champion": True, "pd_six_star": False}, _badges),
+                        ("ten wins", {"pd_ace_won": True, "beat_paldea_champion": True, "pd_six_star": True}, _badges)):
     flags.update(_set); story.badges["PALDEA"] = list(_bd)
     _stars[_lab] = {st._roll_raid_star() for _ in range(400)}
 flags.update(_keep); story.badges["PALDEA"] = _badges
-check(_stars["new"] <= {1, 2} and _stars["champion"] == {3, 4, 5} and 6 in _stars["ace"],
-      f"stars by progress: 1-2 at the start, 3-5 after the Champion, 6 after the Ace Tournament {_stars}")
+check(_stars["new"] <= {1, 2} and _stars["champion"] == _stars["ace"] == _stars["ten wins"] == {3, 4, 5},
+      f"stars by progress: 1-2 at the start, 3-5 after the Champion; 6 only on the day's black crystal (12-15: paldea_signoff 9) {_stars}")
 if _cr:
     _m0 = next(m for m in _movers if m.payload is _cr[0])
     _f = st.run.floor

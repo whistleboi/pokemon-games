@@ -18,7 +18,6 @@ def event(state, ev, lines, show):
     raw["name"] = raw["display_name"] = b.get("name") or raw.get("name")
     mon = Pokemon(raw, game.assets, size_mult=2.0)
     mon.level = int(b["level"])
-    mon._set_tera = True   # (a set encounter: no shimmering wild Tera on top - zpower.wild_tera, 12-15)
     if b.get("hp_mult"):   # (a boss with more HP: Kitakami's Bloodmoon Beast, five times - F6 12-12; taken off on a catch, battle.py)
         mon.__dict__["_hp_mult"] = int(b["hp_mult"])
     if b.get("moves"):

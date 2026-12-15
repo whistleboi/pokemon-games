@@ -732,6 +732,8 @@ def art_recipe(m):
                 else:
                     legend[ch] = {"figure": who.get("text") if isinstance(who, dict) else who}
                 legend[ch]["who"] = [w for w in (who if isinstance(who, list) else [who]) if isinstance(w, dict)]   # (each person's own tile)
+                if [x, y] in (m.get("wet") or ()):   # (standing in the water: sea under them, surfed over once they are gone - 12-15)
+                    legend[ch]["surf"] = True
                 out.append(ch)
             elif c == "D":  # a door: a way out (the building's own, or a gatehouse's), else walked into
                 letter = doors.get((x, y))
@@ -6356,6 +6358,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             turns = spec.get("face", item.get("action") != "BOSS")   # (11-18: a Pokemon standing about turns like a person, to you
             img = self._mon_img(pid, tuple(facing) if turns else (0, 1), spec.get("form") or boss.get("form"), boss.get("is_shiny") or spec.get("shiny"))   # (a look's own form: Kaminko's Robo Groudon/Kyogre, "robo")   #  as you talk; a boss keeps facing out)
             if img is not None:   # (every Pokemon on the maps: its following-Pokemon sheet, Jordan 11-14)
+                tera = (item.get("event") or {}).get("tera") if isinstance(item.get("event"), dict) else None
+                if tera:   # (a wild Tera Pokemon: Scarlet's icon of its Tera Type over its head - src/world/paldea_tera.py, 12-15)
+                    from src.world import paldea_tera
+                    return paldea_tera.crowned(self, img, tera["tera"])
                 return img
             ow = (sm.get("pokemon") or {}).get(str(pid))
             if ow:

@@ -6180,6 +6180,67 @@ _add(DZ, *_spot(DZ, 293, 98), {"text": "The Black Fog", "action": "EVENT", "colo
                                                  "It Self-Destructs in a burst of black mist... and is gone.",
                                                  "But a cold whisper lingers: it will rise again in another haunted place."],
                                              "rewards": {"balls": 10, "RARE_CANDY": 3}}}})
+# Sign-off 13 (Jordan 12-15): Scarlet's 110 fixed wild Tera Pokemon, each on its own spot of the file, back every midnight, and
+# the Terarium's twelve Stellar crystals after The Indigo Disk (paldea_tera.json; src/world/paldea_tera.py).
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_tera.json"), encoding="utf-8") as _f:
+    _TERA = json.load(_f)
+_TERA_IN = {"t_su1_area04_08": "ONIS_MAW", "area06_05": "ALFORNADA_CAVERN", "area06_06": "ALFORNADA_CAVERN", "area06_14": "SOUTH_SIX",
+            "t_su2_area04_32": "CHARGESTONE_CAVERN", "t_su2_area04_34": "CHARGESTONE_CAVERN", "t_su2_area02_33": "TORCHLIT_LABYRINTH",
+            "t_su2_area02_27": "COASTAL_BIOME", "area17_23": "DALIZAPA"}   # (two maps over one another there: Bulbapedia's place)
+_TERA_FORM = {128: 2057, 89: 2016, 75: 2013}   # (Combat Breed Tauros, Alolan Muk and Graveler: our numbers)
+_T3_KEYS = ("SAVANNA_BIOME", "COASTAL_BIOME", "CANYON_BIOME", "POLAR_BIOME", "CHARGESTONE_CAVERN", "TORCHLIT_LABYRINTH")
+TERA_AT = {}   # spot -> (geo name, x, y, how far from the file's own spot)
+_TERA_CAN = {}
+
+
+def _tera_place(key, at):
+    """The file's spot on our maps: the one whose reachable ground (or, for one that swims, water) is nearest."""
+    mons = [k for k in _BY_ANY if (k in _T3_KEYS if ("su2" in key or key.startswith("stellar")) else k in K1 if "su1" in key else k not in K1 and k not in T3)]
+    best = None
+    for g in [_TERA_IN[key]] if key in _TERA_IN else mons:
+        geo, m = GEO[g], _BY_ANY[g]
+        if not geo.get("origin") or not (geo.get("outdoor") or key in _TERA_IN) or "ZERO" in g:
+            continue
+        x, y = int((at[0] - geo["origin"][0]) / geo["tile_m"]), int((geo["origin"][1] + at[2]) / geo["tile_m"])
+        if not (-20 <= x < len(m["art"][0]) + 20 and -20 <= y < len(m["art"]) + 20):
+            continue
+        if g not in _TERA_CAN:
+            _TERA_CAN[g] = _walked(m, OPEN + "/o$2")
+        near = [(abs(a - x) + abs(b - y), b, a) for b in range(max(0, y - 40), min(len(m["art"]), y + 41))
+                for a in range(max(0, x - 40), min(len(m["art"][0]), x + 41)) if (a, b) in _TERA_CAN[g] and m["art"][b][a] in OPEN + "o"]
+        if near and (best is None or min(near)[0] < best[0]):
+            d, b, a = min(near)
+            best = (d, g, a, b)
+    assert best, key
+    return best
+
+
+def _tera_one(key, e, cond, spot=None):
+    t = {"key": spot or key, "id": _TERA_FORM.get(e["id"], e["id"]) if e.get("form") else e["id"], "level": e["level"], "tera": e["tera"]}
+    if e["moves"]:
+        t["moves"] = e["moves"]
+    return {"text": "Tera Pokemon", "action": "EVENT", "_look": "mon:%d" % t["id"], "no_tag": True, "condition": cond,
+            "event": {"world": "paldea_tera", "tera": t}}
+
+
+def _wet(m, x, y):
+    """Someone to stand here in the water: the tile stays water under them (the map's "wet")."""
+    if m["art"][y][x] == "o":
+        m.setdefault("wet", []).append([x, y])
+
+
+for _key, _e in _TERA["spots"].items():
+    _d, _g, _x, _y = _tera_place(_key, _e["at"])
+    TERA_AT[_key] = (_g, _x, _y, _d)
+    _wet(_BY_ANY[_g], _x, _y)
+    _at_desk(_BY_ANY[_g], _x, _y, _tera_one(_key, _e, ["world:paldea_tera:" + _key]))
+for _key, _e in _TERA["stellar"].items():
+    _key = "stellar_" + _key
+    _d, _g, _x, _y = _tera_place(_key, _e["at"])
+    TERA_AT[_key] = (_g, _x, _y, _d)
+    _wet(_BY_ANY[_g], _x, _y)
+    _at_desk(_BY_ANY[_g], _x, _y, [_tera_one(_key, _o, ["pd_ud_done", "world:paldea_tera:%s:%d/%d" % (_key, _i, len(_e["mons"]))])
+                                   for _i, _o in enumerate(_e["mons"])])
 # G8 (12-15): where a picnic can be set up, as in Scarlet - out in the fields (zones a_w, a_r, and Kitakami's a_su), not
 # in towns or Team Star's bases (src/world/paldea_picnic.py). Each map's geo entry by its 3D picture, P_<name>.png.
 _NO_PICNIC = ("MOSSUI_TOWN", "KITAKAMI_HALL", "LEAGUE", "LEAGUE_ROOF")   # (the League: its grounds, a building's)
@@ -6198,5 +6259,7 @@ if __name__ == "__main__":
     print("gates opened", GATES_OPENED)
     print("Underdepths: levels", UD_LEVELS, "joins", UD_JOINED, "pits", len(UD_PITS), "gated", UD_GATED)
     print("Stellar Pokemon:", UD_STELLAR_AT)
+    print("wild Tera over 8 tiles from the file's spot:", {k: v for k, v in TERA_AT.items() if v[3] > 8})
+    print("wild Tera by map:", sorted((v[0], k) for k, v in TERA_AT.items()))
     for (a, b), n in sorted(SEAMS.items()):
         print("%s -> %s: %d tiles" % (a, b, n))
