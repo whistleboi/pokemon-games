@@ -416,7 +416,15 @@ Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule
       (Sweets, treats, Exp. Candies by cafe). Sachet, Whipped Dream, Pewter Crunchies given descriptions. Check: galar_g8.
 - [ ] G9. Gym uniforms on the player's sheet (Sprites lane makes them first) + a League Card editor (background, pose,
       text) beside today's rare-card collection. Also the Ballonlea man who gives TM Acrobatics to a Fire-uniform wearer (from G1).
-- [ ] G10. Pokemon Jobs, offline: the Center PC's job board (Shield's jobs, durations, Exp. and item rewards), no online part.
+      12-15: WAITS on Sprites - no uniform sheets exist yet (the card's pose needs them too); skipped to G10.
+- [x] G10. Poke Jobs, offline (12-15, src/world/galar_jobs.py): a Rotomi at every Center's ATM spot (14 Centers; a Rotom
+      as its stand-in look); Bulbapedia's 157 jobs (assets/data/galar_jobs.txt) with their badge / great-job unlocks and
+      tiers I-VI leaving the board at Bulbapedia's badge counts; a daily board of up to 8 + the six seminars; send up to the
+      tier's most from the PC for the seven lengths (real clock; they leave the PC, flag gl_jobs); back: completion / good
+      / great (all the wanted type and the most sent: great), Exp. or the seminar's effort points, a reward from the tier's
+      table; cancel: straight back, nothing, the job gone for today. Ours (no figures on Bulbapedia): the Exp. per tier and
+      length, 4 effort points an hour. Bread / Sausages / Packaged Curry / Moomoo Cheese added as items (camp: G15).
+      Check: galar_g10.
 - [ ] G11. Watts (may take two): a Watts wallet, dens and Wishing Pieces pay Watts, the Watt Traders' daily stock (TRs,
       items), the Digging Duo for Watts (src/world/galar_dig.py), the Rotom Bike upgrades. Before G13's Cram-o-matic.
 - [ ] G12. Dynamax in full (may take two): Dynamax Level 0-10 + Dynamax Candy, Max Soup's G-Max Factor (Isle), the

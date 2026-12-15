@@ -2692711,7 +2692711,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N...ccc",
      "ccc...N......Nc.ccc",
      "ccc............cccc",
@@ -2692744,6 +2692744,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2705736,7 +2705744,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N.N.ccc",
      "ccc...........c.ccc",
      "ccc........N..Ncccc",
@@ -2705769,6 +2705777,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2706016,7 +2706032,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N.N.ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
@@ -2706049,6 +2706065,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2716008,7 +2716032,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N...ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
@@ -2716041,6 +2716065,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2737402,7 +2737434,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N...ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
@@ -2737435,6 +2737467,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2745362,7 +2745402,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N.N.ccc",
      "ccc...........c.ccc",
      "ccc..N.........cccc",
@@ -2745395,6 +2745435,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2745578,7 +2745626,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N.N.ccc",
      "ccc...........c.ccc",
      "ccc...........Ncccc",
@@ -2745611,6 +2745659,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2746289,7 +2746345,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N.N.ccc",
      "ccc...........cNccc",
      "ccc............cccc",
@@ -2746322,6 +2746378,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2753550,7 +2753614,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N...ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
@@ -2753583,6 +2753647,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2757599,7 +2757671,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N...ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
@@ -2757632,6 +2757704,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2764977,7 +2765057,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N...ccc",
      "ccc...........c.ccc",
      "ccc..N.........cccc",
@@ -2765010,6 +2765090,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2772794,7 +2772882,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N...ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
@@ -2772827,6 +2772915,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2778067,7 +2778163,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N.N.ccc",
      "ccc...........c.ccc",
      "ccc..N.........cccc",
@@ -2778100,6 +2778196,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
@@ -2778304,7 +2778408,7 @@
      "ccccccccccccccccccc",
      "ccccccccccccccccccc",
      "ccc....ccccN....ccc",
-     "ccc....ccccc.N..ccc",
+     "ccc...Nccccc.N..ccc",
      "ccc.N.......N.N.ccc",
      "ccc...........c.ccc",
      "ccc............cccc",
@@ -2778337,6 +2778441,14 @@
       "text": "Nurse",
       "action": "HEAL",
       "_look": "sheet:b2_c51.png"
+     },
+     {
+      "text": "Rotomi",
+      "action": "EVENT",
+      "_look": "mon:479",
+      "event": {
+       "world": "galar_jobs"
+      }
      },
      {
       "text": "Shop",
