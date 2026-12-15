@@ -2695399,6 +2695399,90 @@
       ]
      }
     ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      146,
+      82,
+      162,
+      93
+     ]
+    },
+    "condition": [
+     "has_fire_badge",
+     "not:gl_wa_bede_hop",
+     "not:gl_wn_bede"
+    ],
+    "flag": "gl_wa_bede_hop",
+    "cast": [
+     {
+      "sheet": "gl_hop.png",
+      "from": [
+       150,
+       86
+      ],
+      "to": "player",
+      "lines": [
+       "Hop: The north side of the Wild Area, finally! Hammerlocke's just past the bridge."
+      ],
+      "stay": true
+     },
+     {
+      "sheet": "gl_bede.png",
+      "from": [
+       160,
+       84
+      ],
+      "to": [
+       155,
+       86
+      ],
+      "lines": [
+       "Bede: The Champion's little brother. Battle me - I want to see what that name is worth."
+      ],
+      "stay": true
+     },
+     {
+      "as": 0,
+      "lines": [
+       "Hop: You're on! Wooloo, let's go!"
+      ],
+      "face": "r",
+      "cry": 831
+     },
+     {
+      "as": 1,
+      "lines": [
+       "(Bede's Pokemon cut through Hop's team one after another...)"
+      ],
+      "shake": true,
+      "cry": 856,
+      "face": "l"
+     },
+     {
+      "as": 1,
+      "lines": [
+       "Bede: Pathetic. You're an embarrassment to your brother.",
+       "Bede: Give up the Gym Challenge. It's wasted on you."
+      ],
+      "leave": [
+       166,
+       82
+      ]
+     },
+     {
+      "as": 0,
+      "lines": [
+       "Hop: ...I lost. Properly lost.",
+       "Hop: Go on ahead, mate. I need a bit of time to think."
+      ],
+      "leave": [
+       146,
+       82
+      ]
+     }
+    ]
    }
   ],
   "trainer_spots": [
@@ -2702233,6 +2702317,76 @@
       "then": "event:galar_hop_battle_3"
      }
     ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      26,
+      79,
+      37,
+      85
+     ]
+    },
+    "condition": [
+     "has_fire_badge",
+     "not:gl_mo_sendoff",
+     "not:gl_wn_bede"
+    ],
+    "flag": "gl_mo_sendoff",
+    "cast": [
+     {
+      "sheet": "gl_milo.png",
+      "from": [
+       31,
+       78
+      ],
+      "to": "player",
+      "lines": [
+       "Milo: There you are! We couldn't let you go without a proper send-off."
+      ],
+      "stay": true
+     },
+     {
+      "sheet": "gl_nessa.png",
+      "from": [
+       31,
+       78
+      ],
+      "to": "player",
+      "lines": [
+       "Nessa: Three badges already. Don't get comfy - the Gyms ahead bite back."
+      ],
+      "stay": true
+     },
+     {
+      "sheet": "gl_kabu.png",
+      "from": [
+       31,
+       78
+      ],
+      "to": "player",
+      "lines": [
+       "Kabu: The Wild Area's north side is open to you now. Hammerlocke waits past the bridge.",
+       "Kabu: Keep your flame burning, Challenger."
+      ],
+      "stay": true
+     },
+     {
+      "sheet": "gl_hop.png",
+      "from": [
+       24,
+       84
+      ],
+      "to": "player",
+      "lines": [
+       "Hop: Cheers, everyone! Right, mate - back to the Wild Area. Race you to the bridge!"
+      ],
+      "leave": [
+       24,
+       90
+      ]
+     }
+    ]
    }
   ],
   "hidden": {
@@ -2703282,7 +2703436,7 @@
    "cccccc..ccccccccccccccccccccccccc",
    "ccccccN..cccccccccccccccccccccccc",
    "cccccc...cccccc...ccccccccccccccc",
-   "ccccccc.............ccccccccccccc",
+   "ccccccc............Nccccccccccccc",
    "cccccccc...........Xccccccccccccc",
    "cccccccccccccc......ccccccccccccc",
    "ccccccccccccccc....cccccccccccccc",
@@ -2703379,6 +2703533,22 @@
       "SUPER_POTION": 2
      },
      "flag": "gl_gm_super"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not gl_gm_boots",
+    "event": {
+     "lines": [
+      "You found Heavy-Duty Boots!"
+     ],
+     "gift_item": {
+      "HEAVY_DUTY_BOOTS": 1
+     },
+     "flag": "gl_gm_boots"
     }
    },
    {
@@ -2727880,7 +2728050,8 @@
    "54,32": "PRETTY_WING",
    "46,35": "PRETTY_WING",
    "62,34": "PRETTY_WING",
-   "22,42": "BIG_MUSHROOM"
+   "22,42": "BIG_MUSHROOM",
+   "120,27": "ABSORB_BULB"
   }
  },
  "HULBURY": {
@@ -2736083,9 +2736254,9 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c.......cNN............D....cccccccc",
    ".......cccccccc..cccccND.cccccc...D.Ncccccccc...NN........Nccccccccccccccccccccccccccccccccccccccccccccccccccc..c..NN.............................cc",
    ".........N..............................................N..ccccccccccccccccccccccccccccccccccccccccccccccccccc..cNNN....N.....N...................cc",
-   ".......w..................................................Nccccccccccccccccccccccccc..cccccccccccccccccccccccc..c......NN...................y.....cc",
+   ".......w........NN........................................Nccccccccccccccccccccccccc..cccccccccccccccccccccccc..c......NN...................y.....cc",
    ".......cccccccc.....................ccccccccc...............cccccccccccccccccccccccc.DKccccccccccccccccccccccc..c.....N............N..............cc",
-   "ccccccccccccccc...ccc.........ccccccccccccccccccccccc.......cccccccccccccccccccccccc..cccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccc",
+   "ccccccccccccccc...ccc......N..ccccccccccccccccccccccc.......cccccccccccccccccccccccc..cccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccc",
    "cccccccccccccc...ccccc.N...N.cccccccccccccccccccccccc.......cccccccccccccccccccccccc..cccccccccccccccccccccccc.......ccccccccccccccccccccccccccccccc",
    "cccccccccccccc..cccccc........cccccccccccccccccccccccc......cccccccccccccccccccccccc..ccccccccccccccccccccccccN.....cccccccccccccccccccccccccccccccc",
    "cccccccccccccc.ccccccN.......Nccccccccccccccccccccccccc........ccccccccccccccccccccc..ccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccc",
@@ -2736448,6 +2736619,59 @@
      "not:gl_hl_opal"
     ]
    },
+   [
+    {
+     "text": "Paula",
+     "action": "EVENT",
+     "_look": "sheet:b2_c16.png",
+     "condition": [
+      "not:gl_hl_letter"
+     ],
+     "event": {
+      "lines": [
+       "Paula: Oh! Are you going on to Ballonlea? Could you take this letter to my great-grandad, Frank?",
+       "Paula: He lives in the house at the south of the village. It's ever so old!"
+      ],
+      "gift_item": {
+       "OLD_LETTER": 1
+      },
+      "flag": "gl_hl_letter"
+     }
+    },
+    {
+     "text": "Paula",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Paula: Did you find Grandad Frank yet? The south house in Ballonlea!"
+      ]
+     },
+     "_look": "sheet:b2_c16.png",
+     "condition": [
+      "gl_hl_letter",
+      "not:gl_bl_scarf"
+     ]
+    }
+   ],
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not gl_hl_reaper",
+    "condition": [
+     "gl_bl_scarf"
+    ],
+    "event": {
+     "lines": [
+      "You found a Reaper Cloth!"
+     ],
+     "gift_item": {
+      "REAPER_CLOTH": 1
+     },
+     "flag": "gl_hl_reaper"
+    }
+   },
    {
     "text": "Townsperson",
     "action": "EVENT",
@@ -2736503,6 +2736727,58 @@
     "_look": "sheet:b2_c46.png",
     "no_tag": true
    },
+   [
+    {
+     "text": "Boy",
+     "action": "EVENT",
+     "_look": "sheet:b2_c12.png",
+     "condition": [
+      "not:gl_hl_applin",
+      "world:galar_story:version_sword"
+     ],
+     "event": {
+      "lines": [
+       "Boy: Is that an Applin? Can I borrow it for a minute? I just want to see it up close!",
+       "Boy: Wow... thanks! Here - I've got a spare apple. It's a sour one."
+      ],
+      "requires": [
+       "party_has:840"
+      ],
+      "gift_item": {
+       "TART_APPLE": 1
+      },
+      "flag": "gl_hl_applin",
+      "fail": [
+       "Boy: I'd love to see an Applin up close. They live inside apples, you know!"
+      ]
+     }
+    },
+    {
+     "text": "Boy",
+     "action": "EVENT",
+     "_look": "sheet:b2_c12.png",
+     "condition": [
+      "not:gl_hl_applin",
+      "world:galar_story:version_shield"
+     ],
+     "event": {
+      "lines": [
+       "Boy: Is that an Applin? Can I borrow it for a minute? I just want to see it up close!",
+       "Boy: Wow... thanks! Here - I've got a spare apple. It's a sweet one."
+      ],
+      "requires": [
+       "party_has:840"
+      ],
+      "gift_item": {
+       "SWEET_APPLE": 1
+      },
+      "flag": "gl_hl_applin",
+      "fail": [
+       "Boy: I'd love to see an Applin up close. They live inside apples, you know!"
+      ]
+     }
+    }
+   ],
    {
     "text": "Townsperson",
     "action": "EVENT",
@@ -2742633,7 +2742909,7 @@
    "cccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccc....cccc.......ccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccN....c.c...c..........Nccccccccccccccccccccccc",
+   "ccccccccccccccccN....c.c...c....N.....Nccccccccccccccccccccccc",
    "cccccccccccccccc..c....N..........c.....cccccccccccccccccccccc",
    "cccccccccccccccc.......D..........c.....cccccccccccccccccccccc",
    "cccccccccccccccc...cc...............D...cccccccccccccccccccccc",
@@ -2742796,6 +2743072,22 @@
       "TM045": 1
      },
      "flag": "gl_st_tm74"
+    }
+   },
+   {
+    "text": "Item ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not gl_st_pot",
+    "event": {
+     "lines": [
+      "You found a Cracked Pot!"
+     ],
+     "gift_item": {
+      "CRACKED_POT": 1
+     },
+     "flag": "gl_st_pot"
     }
    },
    {
@@ -2749151,6 +2749443,54 @@
    {
     "trigger": {
      "zone": [
+      21,
+      39,
+      31,
+      44
+     ]
+    },
+    "condition": [
+     "world:galar_story:badge_stow",
+     "not:defeated_bede_stow",
+     "not:gl_st_sonia"
+    ],
+    "flag": "gl_st_sonia",
+    "cast": [
+     {
+      "sheet": "gl_sonia.png",
+      "from": [
+       29,
+       42
+      ],
+      "to": "player",
+      "lines": [
+       "Sonia: Nice battle! Yamper and I watched the whole thing from the stands.",
+       "Sonia: I've been reading up on the mural here - the old legend of the hero and the two Pokemon..."
+      ],
+      "stay": true
+     },
+     {
+      "as": 0,
+      "lines": [
+       "(CRASH! A thunderous rumble from the stairs to the west!)"
+      ],
+      "shake": true
+     },
+     {
+      "as": 0,
+      "lines": [
+       "Sonia: That came from the mural! Quick - up the stairs!"
+      ],
+      "leave": [
+       18,
+       41
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
       23,
       45,
       27,
@@ -2750828,16 +2751168,56 @@
       },
       "_look": "sheet:b2_c154.png"
      },
-     {
-      "text": "Old man",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Opal's looking for someone to take over. She says it needs a certain pink something."
+     [
+      {
+       "text": "Frank",
+       "action": "EVENT",
+       "_look": "sheet:b2_c25.png",
+       "condition": [
+        "gl_hl_letter",
+        "not:gl_bl_scarf"
+       ],
+       "event": {
+        "lines": [
+         "Frank: A letter? From my great-granddaughter Paula! Well, I never.",
+         "Frank: She writes that you're a Challenger. Take this - I was quick as anything in my day."
+        ],
+        "take_item": {
+         "OLD_LETTER": 1
+        },
+        "gift_item": {
+         "CHOICE_SCARF": 1
+        },
+        "flag": "gl_bl_scarf"
+       }
+      },
+      {
+       "text": "Old man",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Opal's looking for someone to take over. She says it needs a certain pink something."
+        ]
+       },
+       "_look": "sheet:b2_c25.png",
+       "condition": [
+        "not:gl_hl_letter"
        ]
       },
-      "_look": "sheet:b2_c25.png"
-     }
+      {
+       "text": "Frank",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Frank: Paula's letter is going straight on the mantelpiece. Thank you, young one."
+        ]
+       },
+       "_look": "sheet:b2_c25.png",
+       "condition": [
+        "gl_bl_scarf"
+       ]
+      }
+     ]
     ],
     "edge_to": {},
     "cam": {
@@ -2752981,8 +2753361,8 @@
    "cccccccccccccccccc.....ccccccccccccc",
    "cccccccccccccccccc.....ccccccccccccc",
    "cccccccccccccccccc......c.cc....cccc",
-   "cccccccccccccccccc......c........ccc",
-   "ccccccccccccccccccc.....c.N......ccc",
+   "cccccccccccccccccc......c.N......ccc",
+   "ccccccccccccccccccc.....c.NNNNNN.ccc",
    "ccccccccccccccccccc.....X........ccc",
    "cccccccccccccccccc...cc.N......N.ccc",
    "ccccccccccccccccccc..ccc........cccc",
@@ -2753062,6 +2753442,102 @@
     },
     "_look": "sheet:b2_c16.png",
     "no_tag": true
+   },
+   {
+    "text": "Falinks 6",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:870",
+    "event": {
+     "lines": [
+      "(The Falinks troop halts and turns to face you!)"
+     ],
+     "world": "galar_story",
+     "wild_fixed": [
+      870,
+      40
+     ]
+    }
+   },
+   {
+    "text": "Falinks 5",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:870",
+    "event": {
+     "lines": [
+      "(The Falinks troop halts and turns to face you!)"
+     ],
+     "world": "galar_story",
+     "wild_fixed": [
+      870,
+      40
+     ]
+    }
+   },
+   {
+    "text": "Falinks 4",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:870",
+    "event": {
+     "lines": [
+      "(The Falinks troop halts and turns to face you!)"
+     ],
+     "world": "galar_story",
+     "wild_fixed": [
+      870,
+      40
+     ]
+    }
+   },
+   {
+    "text": "Falinks 3",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:870",
+    "event": {
+     "lines": [
+      "(The Falinks troop halts and turns to face you!)"
+     ],
+     "world": "galar_story",
+     "wild_fixed": [
+      870,
+      40
+     ]
+    }
+   },
+   {
+    "text": "Falinks 2",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:870",
+    "event": {
+     "lines": [
+      "(The Falinks troop halts and turns to face you!)"
+     ],
+     "world": "galar_story",
+     "wild_fixed": [
+      870,
+      40
+     ]
+    }
+   },
+   {
+    "text": "Falinks",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "mon:870",
+    "event": {
+     "lines": [
+      "(The Falinks troop halts and turns to face you!)"
+     ],
+     "world": "galar_story",
+     "wild_fixed": [
+      870,
+      40
+     ]
+    }
    },
    {
     "text": "Alison",
@@ -2754563,13 +2755039,35 @@
     }
    ]
   },
-  "trainer_spots": [
-   "Colleagues Jordan and Alison",
-   "Musician Charles",
-   "Backpacker Barbara",
-   "Doctor Joanna"
-  ],
   "moves": {
+   "31,9": {
+    "m": "wander",
+    "d": "lrud",
+    "r": [
+     2,
+     1
+    ]
+   },
+   "30,9": {
+    "m": "trail",
+    "who": "Falinks"
+   },
+   "29,9": {
+    "m": "trail",
+    "who": "Falinks 2"
+   },
+   "28,9": {
+    "m": "trail",
+    "who": "Falinks 3"
+   },
+   "27,9": {
+    "m": "trail",
+    "who": "Falinks 4"
+   },
+   "26,9": {
+    "m": "trail",
+    "who": "Falinks 5"
+   },
    "16,37": {
     "m": "face",
     "d": "l",
@@ -2754591,6 +2755089,12 @@
     "s": 3
    }
   },
+  "trainer_spots": [
+   "Colleagues Jordan and Alison",
+   "Musician Charles",
+   "Backpacker Barbara",
+   "Doctor Joanna"
+  ],
   "hidden": {
    "20,34": "X_DEFENSE",
    "18,23": "ELIXIR",
@@ -2762643,7 +2763147,7 @@
    "ccccccccc.oooooooooooooooooooooo.ccc.ccc......ccccccccccoooooooooooooooccccccccccccc",
    "cccccccc.Xoooooooooooooooooooooo..cc.cc........cccccccccoooooooooooooocccccccccccccc",
    "cccccccc..oooooooooooooooooooooo..cc.cc........cccccccccoooooooooooooocccccccccccccc",
-   "ccccccoooooooooooooooooooooooooooccc...........cccccc\"\"Xoooooooooooooocccccccccccccc",
+   "ccccccoooooooooooooooooooooooooooccc...........cccccc\"\".Xooooooooooooocccccccccccccc",
    "ccccccooooooooooooooooooooooooccccccc.....N....ccccc\"\"\"..ooooooooooooocccccccccccccc",
    "cccccooooooooooooooooooooooooocccccccccc......cccc\"\"\"\"\"..ooooooooooooccccccccccccccc",
    "cccccooooooooooooooooooooooooocccccccccccc...ccccc\"\"\"\"\"..ooooooooooooccccccccccccccc",
@@ -2762676,7 +2763180,7 @@
    "ccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooccccccccccccc",
    "cccccccccccccccccccccccccccccccccccooooooooooooooooooccooooooooooooooccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccooooooo...ooooocccccccoooooooooocccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccoooX.......ooocccccccccccooooooccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccooX........ooocccccccccccooooooccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccco...........ccccccccccccccooocccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc............ccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccc...........ccccccccccccccccccccccccccccccccccc",
@@ -2763581,7 +2764085,7 @@
     "d": "d",
     "s": 3
    },
-   "55,20": {
+   "56,20": {
     "m": "face",
     "d": "l",
     "s": 3
@@ -2763596,7 +2764100,7 @@
     "d": "l",
     "s": 3
    },
-   "39,53": {
+   "38,53": {
     "m": "face",
     "d": "r",
     "s": 3
@@ -2764650,7 +2765154,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...........cccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...N.......cccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........N.cccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccc.....N......cccccc",
    "cccccc..ccN.D..cccc............c...cccc....cc...ccccccc...c.............c...ccc...cccc.........c............cccccc",
@@ -2764688,6 +2765192,47 @@
   },
   "signs": [],
   "people": [
+   [
+    {
+     "text": "Team Yell Grunt Edmund",
+     "action": "EVENT",
+     "_look": "sheet:gl_yell_m.png",
+     "condition": [
+      "not:gl_sp_trade"
+     ],
+     "event": {
+      "lines": [
+       "Edmund: Mymo here keeps the street shut for us. ...But I've always wanted an Obstagoon. Trade?"
+      ],
+      "trade": {
+       "want": 862,
+       "give": 122,
+       "nickname": "Mymo",
+       "level": 40
+      },
+      "flag": "gl_sp_trade",
+      "fail": [
+       "Edmund: No Obstagoon? Linoone from round here evolve into one at night, if they're strong enough."
+      ],
+      "done": [
+       "Edmund: An Obstagoon! Look at it! Piers'll be dead jealous. Look after Mymo, yeah?"
+      ]
+     }
+    },
+    {
+     "text": "Team Yell Grunt Edmund",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Edmund: Obstagoon and me, we're gonna start a band."
+      ]
+     },
+     "_look": "sheet:gl_yell_m.png",
+     "condition": [
+      "gl_sp_trade"
+     ]
+    }
+   ],
    [
     {
      "text": "Gym",
@@ -2767028,31 +2767573,8 @@
     "action": "EVENT",
     "_look": "sheet:gl_league_staff.png",
     "event": {
-     "flag": "gl_wy_eric_1",
-     "battle": {
-      "name": "Macro Cosmos's Eric",
-      "class": "MACRO_COSMOSS",
-      "sprite": "sd_officeworker.png",
-      "team": [
-       2019,
-       632
-      ],
-      "levels": [
-       47,
-       47
-      ],
-      "rewards": {
-       "balls": 3
-      },
-      "dialogue": {
-       "player_won": [
-        "Eric: Th-that won't happen again! Bye!"
-       ],
-       "player_lost": [
-        "Eric: The key stays with me!"
-       ]
-      }
-     }
+     "world": "galar_story",
+     "cheer_battle": "galar_wy_eric_1"
     },
     "condition": [
      "gl_wy_oleana",
@@ -2767150,31 +2767672,8 @@
     "action": "EVENT",
     "_look": "sheet:gl_league_staff.png",
     "event": {
-     "flag": "gl_wy_eric_3",
-     "battle": {
-      "name": "Macro Cosmos's Eric",
-      "class": "MACRO_COSMOSS",
-      "sprite": "sd_officeworker.png",
-      "team": [
-       597,
-       208
-      ],
-      "levels": [
-       47,
-       47
-      ],
-      "rewards": {
-       "balls": 3
-      },
-      "dialogue": {
-       "player_won": [
-        "Eric: You'll never get the key! ...To the station!"
-       ],
-       "player_lost": [
-        "Eric: Back to work, then."
-       ]
-      }
-     }
+     "world": "galar_story",
+     "cheer_battle": "galar_wy_eric_3"
     },
     "condition": [
      "gl_wy_eric_2",
@@ -2767209,31 +2767708,8 @@
     "action": "EVENT",
     "_look": "sheet:gl_league_staff.png",
     "event": {
-     "flag": "gl_wy_eric_2",
-     "battle": {
-      "name": "Macro Cosmos's Eric",
-      "class": "MACRO_COSMOSS",
-      "sprite": "sd_officeworker.png",
-      "team": [
-       303,
-       530
-      ],
-      "levels": [
-       47,
-       47
-      ],
-      "rewards": {
-       "balls": 3
-      },
-      "dialogue": {
-       "player_won": [
-        "Eric: Not again! I'm off!"
-       ],
-       "player_lost": [
-        "Eric: Ha! Fooled you!"
-       ]
-      }
-     }
+     "world": "galar_story",
+     "cheer_battle": "galar_wy_eric_2"
     },
     "condition": [
      "gl_wy_eric_1",
@@ -2773210,7 +2773686,9 @@
         ],
         "trade": {
          "want": 873,
-         "give": 884
+         "give": 884,
+         "nickname": "Linear",
+         "level": 50
         },
         "flag": "gl_wy_trade",
         "fail": [
@@ -2773577,6 +2774055,25 @@
       {
        "text": "League Staff Isaac",
        "action": "EVENT",
+       "_look": "sheet:gl_league_staff.png",
+       "condition": [
+        "gl_wy_isaac",
+        "not:gl_wy_catalog"
+       ],
+       "event": {
+        "lines": [
+         "Isaac: You've a way with Rotom. Here - this catalog's wasted on me.",
+         "Isaac: Show it to a Rotom and it'll pick an appliance to slip into."
+        ],
+        "gift_item": {
+         "ROTOM_CATALOG": 1
+        },
+        "flag": "gl_wy_catalog"
+       }
+      },
+      {
+       "text": "League Staff Isaac",
+       "action": "EVENT",
        "event": {
         "lines": [
          "Isaac: A Rotom in every appliance. My electricity bill's a nightmare!"
@@ -2773584,7 +2774081,7 @@
        },
        "_look": "sheet:gl_league_staff.png",
        "condition": [
-        "gl_wy_isaac"
+        "gl_wy_catalog"
        ]
       }
      ]
@@ -2774919,6 +2775416,115 @@
     },
     "theme": "room",
     "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "gl_wy_finals",
+       "not:gl_wy_walkout"
+      ],
+      "flag": "gl_wy_walkout",
+      "cast": [
+       {
+        "you": [
+         [
+          104,
+          146
+         ],
+         [
+          104,
+          136
+         ],
+         [
+          104,
+          126
+         ]
+        ],
+        "face": "u",
+        "lines": [
+         "(The stands roar as you walk out onto the pitch with the Gym Leaders.)"
+        ]
+       },
+       {
+        "sheet": "gl_nessa.png",
+        "from": [
+         101,
+         150
+        ],
+        "path": [
+         [
+          101,
+          127
+         ]
+        ],
+        "concurrent": true,
+        "stay": true,
+        "lines": [],
+        "face": "u"
+       },
+       {
+        "sheet": "gl_raihan.png",
+        "from": [
+         107,
+         150
+        ],
+        "path": [
+         [
+          107,
+          127
+         ]
+        ],
+        "concurrent": true,
+        "stay": true,
+        "lines": [],
+        "face": "u"
+       },
+       {
+        "sheet": "gl_bede.png",
+        "from": [
+         99,
+         150
+        ],
+        "path": [
+         [
+          99,
+          128
+         ]
+        ],
+        "concurrent": true,
+        "stay": true,
+        "lines": [],
+        "face": "u"
+       },
+       {
+        "sheet": "gl_rose.png",
+        "from": [
+         104,
+         110
+        ],
+        "to": [
+         104,
+         121
+        ],
+        "lines": [
+         "Chairman Rose: Welcome, one and all, to the Champion Cup!",
+         "Chairman Rose: Our Challengers and our Gym Leaders battle for one prize - the right to face the unbeatable Champion, Leon!"
+        ],
+        "stay": true
+       },
+       {
+        "as": 2,
+        "lines": [
+         "Raihan: Hear that crowd? Don't let it get to you. ...Actually, do. Makes it more fun."
+        ]
+       },
+       {
+        "as": 3,
+        "lines": [
+         "Bede: Try not to embarrass yourself in front of all these people."
+        ]
+       }
+      ]
+     },
      {
       "trigger": "enter",
       "condition": [
@@ -2779900,7 +2780506,7 @@
      "ccccc..N...c...c....N........ccccccccccccccccccc",
      "ccccc.....................N..cccccc.ccccccc.cccc",
      "ccccc..cc....................cccccc.........cccc",
-     "ccccc..c.....................c.....c..ccc...cccc",
+     "ccccc..c.....................c.N...c..ccc...cccc",
      "ccccc..c........N...........cc........ccc...cccc",
      "ccccc..c...c................cc.........cc..ccccc",
      "ccccc..c...c...c.........c..cccccc.....cc...cccc",
@@ -2780263,6 +2780869,53 @@
       },
       "_look": "sheet:b2_c46.png"
      },
+     [
+      {
+       "text": "Hyde",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hyde: I made the Exp. Charm, you know. Dad says I should go outside more. I disagree."
+        ]
+       },
+       "_look": "sheet:b2_c12.png",
+       "condition": [
+        "not:gl_ioa_final"
+       ]
+      },
+      {
+       "text": "Hyde",
+       "action": "EVENT",
+       "_look": "sheet:b2_c12.png",
+       "event": {
+        "lines": [
+         "Hyde: You beat Dad three times. Statistically, that's not luck.",
+         "Hyde: Here. A Porygon - it's made of data, like my best work. It's got a rare Ability, too."
+        ],
+        "gift_pokemon": 137,
+        "gift_level": 25,
+        "gift_ability": "hidden",
+        "flag": "gl_ioa_porygon"
+       },
+       "condition": [
+        "gl_ioa_final",
+        "not:gl_ioa_porygon"
+       ]
+      },
+      {
+       "text": "Hyde",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Hyde: Look after that Porygon. I'll want a full report."
+        ]
+       },
+       "_look": "sheet:b2_c12.png",
+       "condition": [
+        "gl_ioa_porygon"
+       ]
+      }
+     ],
      [
       {
        "text": "Hop",
@@ -2783640,7 +2784293,11 @@
       "boss": {
        "id": 2022,
        "level": 17,
-       "flag": "gl_ioa_slow1"
+       "flag": "gl_ioa_slow1",
+       "stages": {
+        "SPE": 6
+       },
+       "stages_line": "The Slowpoke is moving incredibly fast!"
       }
      },
      "condition": [
@@ -2783662,7 +2784319,11 @@
       "boss": {
        "id": 2022,
        "level": 60,
-       "flag": "gl_ioa_slow1"
+       "flag": "gl_ioa_slow1",
+       "stages": {
+        "SPE": 6
+       },
+       "stages_line": "The Slowpoke is moving incredibly fast!"
       }
      },
      "condition": [
@@ -2783719,7 +2784380,11 @@
       "boss": {
        "id": 2022,
        "level": 17,
-       "flag": "gl_ioa_slow2"
+       "flag": "gl_ioa_slow2",
+       "stages": {
+        "SPE": 6
+       },
+       "stages_line": "The Slowpoke is moving incredibly fast!"
       }
      },
      "condition": [
@@ -2783741,7 +2784406,11 @@
       "boss": {
        "id": 2022,
        "level": 60,
-       "flag": "gl_ioa_slow2"
+       "flag": "gl_ioa_slow2",
+       "stages": {
+        "SPE": 6
+       },
+       "stages_line": "The Slowpoke is moving incredibly fast!"
       }
      },
      "condition": [
@@ -2783782,7 +2784451,11 @@
       "boss": {
        "id": 2022,
        "level": 17,
-       "flag": "gl_ioa_slow3"
+       "flag": "gl_ioa_slow3",
+       "stages": {
+        "SPE": 6
+       },
+       "stages_line": "The Slowpoke is moving incredibly fast!"
       }
      },
      "condition": [
@@ -2783804,7 +2784477,11 @@
       "boss": {
        "id": 2022,
        "level": 60,
-       "flag": "gl_ioa_slow3"
+       "flag": "gl_ioa_slow3",
+       "stages": {
+        "SPE": 6
+       },
+       "stages_line": "The Slowpoke is moving incredibly fast!"
       }
      },
      "condition": [
@@ -2788322,6 +2788999,7 @@
    "199,93": "FLOAT_STONE",
    "232,89": "GREAT_BALL",
    "238,88": "STAR_PIECE",
+   "218,69": "ABSORB_BULB",
    "188,79": "GALARICA_TWIG",
    "171,83": "RARE_CANDY",
    "189,78": "GALARICA_TWIG",
@@ -2788333,6 +2789011,7 @@
    "217,149": "GREAT_BALL",
    "186,104": "LUMINOUS_MOSS",
    "256,124": "GREAT_BALL",
+   "225,90": "ABSORB_BULB",
    "264,84": "THICK_CLUB",
    "253,74": "REVIVE",
    "255,81": "QUICK_BALL",
@@ -2795338,6 +2796017,7 @@
    "218,153": "GALARICA_TWIG",
    "201,161": "REVIVAL_HERB",
    "222,160": "RED_APRICORN",
+   "230,173": "ABSORB_BULB",
    "214,197": "REVIVAL_HERB",
    "213,211": "PUNGENT_ROOT",
    "206,223": "GALARICA_TWIG",
@@ -2795353,6 +2796033,7 @@
    "163,229": "GALARICA_TWIG",
    "148,241": "REVIVAL_HERB",
    "93,244": "WISHING_PIECE",
+   "92,243": "ABSORB_BULB",
    "103,235": "GALARICA_TWIG",
    "125,206": "GALARICA_TWIG",
    "139,181": "GALARICA_TWIG",
@@ -2795460,7 +2796141,7 @@
    "cccccccccccccccccccccccccccccccccccccc...cccccccccccc............ooooooooooooooooooooooooooooooooooooooooooooooooooooo.........ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocc",
    "ccccccccccccccccccccccccccc..c...ccccc...ccccccccccc..............oooooooooooooooooooooooooooooooooooooooooooooooooooo..........oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
    "ccccccccccccccccccccccccc..........ccc...cccccccccc...............ooooooooooooooooooooooooooooooooooooooooooooooooooo..............ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
-   "ccccccccccccccccccccccccc............c...ccccccccc.................oooooooooooooooooooooooooooooooooooooooooooooooooo...............oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
+   "cccccccccccccccccccccccccN...........c...ccccccccc.................oooooooooooooooooooooooooooooooooooooooooooooooooo...............oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
    "ccccccccccccccccccccccccc................cccccccc..................oooooooooooooooooooooooooooooooooooooooooooooooooo.................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
    "ccccccccccccccccccccccccc......N..........ccccccc..c................oooooooooooooooooooooooooooooooooooooooooooooooooo................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocooc",
    "ccccccccccccccccccccccccc..................ccccccc..................oooooooooooooooooooooooooooooooooooooooooooooooooo.................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooc",
@@ -2795604,6 +2796285,32 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Old woman",
+    "action": "EVENT",
+    "_look": "sheet:b2_c29.png",
+    "event": {
+     "world": "galar_story",
+     "lines": [
+      "Old woman: A wreath of Galarica Twigs, on a Galarian Slowpoke's head... a fine sight."
+     ],
+     "twig_trade": {
+      "need": 15,
+      "give": "GALARICA_WREATH",
+      "flag": "gl_ct_wreath",
+      "short": [
+       "Old woman: {need} Galarica Twigs, dear, and I'll weave you a wreath. (You have {have}.)"
+      ],
+      "thanks": [
+       "Old woman: There. A Galarica Wreath, as good as any I've made."
+      ],
+      "done": [
+       "Old woman: Crown a Galarian Slowpoke with that Wreath, dear."
+      ]
+     }
+    },
+    "condition": []
+   },
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -2796793,6 +2797500,7 @@
    }
   ],
   "hidden": {
+   "4,129": "ABSORB_BULB",
    "3,143": "NUGGET",
    "2,154": "ENERGY_ROOT",
    "15,148": "HYPER_POTION",
@@ -3057541,7 +3058249,7 @@
    "jooooooooooooooooooooooooooooooooooooooooooooo....................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocc",
    "joooooooooooooooooooooooooooooooooooooooooooo.....................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccc",
    "jooooooooooooooooooooooooooooooooooooooooooo......................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccc",
-   "jooooooooooooooooooooooooooooooooooooooooooo.......................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccc",
+   "jooooooooooooooooooooooooooooooooooooooooooo.........N.............................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccc",
    "jooooooooooooooooooooooooooooooooooooooooooo.......................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccc",
    "ccoooooooooooooooooooooooooooooooooooooooooo.......................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccc",
    "cooooooooooooooooooooooooooooooooooooooooooo.......................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccc",
@@ -3057801,6 +3058509,32 @@
   },
   "signs": [],
   "people": [
+   {
+    "text": "Woman",
+    "action": "EVENT",
+    "_look": "sheet:b2_c26.png",
+    "event": {
+     "world": "galar_story",
+     "lines": [
+      "Woman: I weave Galarica Twigs into a cuff that Galarian Slowpoke just love."
+     ],
+     "twig_trade": {
+      "need": 8,
+      "give": "GALARICA_CUFF",
+      "flag": "gl_ioa_cuff",
+      "short": [
+       "Woman: Bring me {need} Galarica Twigs and I'll make you one. (You have {have}.)"
+      ],
+      "thanks": [
+       "Woman: Snip, twist, weave... there! A Galarica Cuff."
+      ],
+      "done": [
+       "Woman: Put that Cuff on a Galarian Slowpoke's arm and see what happens!"
+      ]
+     }
+    },
+    "condition": []
+   },
    {
     "text": "Item ball",
     "action": "EVENT",
