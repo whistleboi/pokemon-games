@@ -6475,16 +6475,22 @@ _za_after(_B3, ZA_LEGEND["mewtwo"], "za_ex2",
 # ----------------------------------------------------------------------- EX3: Raging Lightning (Zeraora)
 ZA_LEGEND.setdefault("zeraora", "za_zeraora")
 _add_person(LUMIOSE_NORTH_E, *_street(LUMIOSE_NORTH_E, _ST_OUT[0] + 6, _ST_OUT[1] - 2), {
-    "text": "Boy", "action": "EVENT", "_look": "sheet:kx_youngster.png", "condition": ["za_ex1", "za_ex2", "not:za_ex3_candy"],
+    "text": "Boy", "action": "EVENT", "_look": "sheet:kx_youngster.png", "condition": ["za_ex1", "za_ex2", "zmd_rayquaza", "not:za_ex3_candy"],   # (G12: after Hyperspace Mission 12, as Z-A)
     "event": {"lines": ["Boy: Want some Popping Candy? Go on - it crackles like lightning!",
                         "(It does. Somewhere nearby, the air crackles back.)",
-                        "(Emma calls: a strange portal has opened in front of the station.)"],
+                        "(Ansha might like this. Hotel Z's not far.)"],
               "flag": "za_ex3_candy"}})
 _add_person(LUMIOSE_NORTH_E, *_street(LUMIOSE_NORTH_E, _ST_OUT[0] - 6, _ST_OUT[1] + 3), [
-    dict(_za_fight("Portal", "kx_korrina.png", ["(Korrina skates up - Corbeau sent her. Through the portal: a Rogue Zeraora, crackling with Plasma Fists!)"],
-                   "za_ex3_rogue", _za_battle("Rogue Zeraora", "POKEMON", "ow:807", [807], [87], "(The lightning dies down. Zeraora stands, panting.)",
-                                              is_boss_battle=True), ["za_ex3_candy"]), _look="mon:807"),
-    _za_legend(807, "Zeraora", 87, "zeraora", ["za_ex3_rogue"], ["(Zeraora crouches, ready - catch it!)"])])
+    dict(_za_fight("Portal", "kx_korrina.png", ["(Emma's waiting, and Korrina skates up - Corbeau sent her. Hoopa gobbles the Plasma-Glazed Donut...)",
+                                                "(Through the distortion: Zeraora, pink lightning crackling - Rogue Mega Zeraora!)"],
+                   "za_ex3_rogue", _za_battle("Rogue Mega Zeraora", "POKEMON", "ow:807", [807], [100], "(The lightning dies down. Zeraora stands, panting.)",
+                                              mega=807, is_boss_battle=True),
+                   ["za_mm42", "zmd_candy", "world:kalos_mega_dimension:donut:plasma"]), _look="mon:807"),   # (G12: the Plasma-Glazed Donut,
+    _say("Portal", "(A distortion crackles in front of the station. Hoopa needs Ansha's Plasma-Glazed Donut to open it.)",   # Mega Zeraora at Z-A's
+         condition=["za_mm42", "zmd_candy", "not:world:kalos_mega_dimension:donut:plasma", "not:za_ex3_rogue"], _look="sheet:hs_ring_gold.png"),   # Lv. 200, ours 100)
+    _za_legend(807, "Zeraora", 85, "zeraora", ["za_ex3_rogue"], ["(Zeraora crouches, ready - catch it!)"])])
+_gift_scene(LUMIOSE_NORTH_E, ZA_LEGEND["zeraora"], "zmd_zeraorite", ["(Something crackles where Zeraora stood: the Zeraorite!)"],
+            {"gift_item": {"ZERAORITE": 1}})
 _za_after(LUMIOSE_NORTH_E, ZA_LEGEND["zeraora"], "za_ex3", ["Korrina: Now THAT was a battle! Lumiose is never boring."])
 
 # (11-30, found by batch 14d: a walked town has no BOSS button, so a BOSS person there never starts a battle - batch 10's
@@ -8147,3 +8153,376 @@ def _ticket_pass():
 
 
 _ticket_pass()
+
+
+# ================================================== 12-14 gap G12: Legends: Z-A's Mega Dimension (the hub's go, Jordan away)
+# The add-on's story on the Lumiose City region, after Main Mission 42 (Z-A's own start for it), from Serebii's Hyperspace
+# Missions list and GameTrek's walkthroughs of each (kanto_handoff/kalos_check/MEGA_DIMENSION.md), our own words: Ansha and
+# Hoopa at Hotel Z; the Rust Syndicate's Hyperspace survey (Survey Points from the rift cores, src/world/
+# kalos_mega_dimension.py); each Rogue Mega arena a distortion on the street where Z-A has it, into the same spot of
+# Hyperspace Lumiose (our city copy, X's own streets), the calmed Pokemon caught after; the four duo battles, the short
+# scenes at Hotel Z, the Museum and Cafe Soleil; Darkrai, Groudon, Kyogre and Rayquaza through Ansha's special donuts, in two
+# phases (src/states/battle_hp_forms.py: Mega / Primal at half HP); EX3's Zeraora now through the Plasma-Glazed Donut as Mega
+# Zeraora. Best calls (Jordan away, logged): levels over 100 on our scale (kalos_mega_dimension.za_level: 85 + 0.15 x over
+# 100), our donuts stay three berries (no butter upgrades: the Bonus Balls give star berries), the rift cores' Mega Stones
+# stay as they were (the story gives its own), Ansha bakes in Hotel Z's lobby and her GO IN! is Hoopa's way into the rifts.
+import json as _json12
+_MEGA12 = _json12.load(open(os.path.join("assets", "data", "mega_forms.json"), encoding="utf-8"))
+ZMD = "za_mm42"
+_ZL = lambda lv: min(100, int(round(85 + (lv - 100) * 0.15))) if lv > 100 else lv   # noqa: E731  (kalos_mega_dimension.za_level)
+_KEY12 = {id(MAPS[k]): k for k in CITY}
+_STAR_BALL = {"PINAP_BERRY": 1, "WATMEL_BERRY": 1, "BELUE_BERRY": 1, "NANAB_BERRY": 1, "DURIN_BERRY": 1}   # (a Bonus Ball's Hyperspace Berries)
+_RUST_IN = [6, 8]   # (the Rust Syndicate Office's floor, by the door)
+
+
+def _form12(pid, form):
+    return dict(next(f for f in _MEGA12[str(pid)] if f["form"] == form))
+
+
+def _distort(m, at, cond, lines, donut=None, text="Distortion"):
+    """A distortion on a Lumiose street, into the same spot of Hyperspace Lumiose. -> (copy map, its landing tile)."""
+    x, y = _street(m, *at)
+    copy = MAPS[CITY[_KEY12[id(m)]]]
+    cx, cy = _near_open(copy, x, y)
+    _add_person(m, x, y, {"text": text, "action": "EVENT", "_look": "sheet:hs_ring_gold.png", "condition": list(cond),
+                          "event": {"world": "kalos_mega_dimension", "distortion": {"to": CITY[_KEY12[id(m)]], "at": [cx, cy],
+                                                                                   "donut": donut, "lines": list(lines)}}})
+    return copy, (cx, cy), (_KEY12[id(m)], (x, y + 1))
+
+
+def _arena(m, at, cond, name, pid, lv, flag, lines, won, catch, gift_items, done_flag, after_lines, donut=None, mega_form=None,
+           phase=None, team=None, gift_lv=None, also=()):
+    """A Rogue Mega arena: the distortion, the Rogue in Hyperspace beside where you land, and once it's calm: caught (catch),
+    its stone, and back to the street."""
+    copy, (cx, cy), (real, back) = _distort(m, at, list(cond) + ["not:" + done_flag],
+                                            ["(A distortion crackles here: something's raging on the other side.)"], donut)
+    ex = {"mega_form": {str(pid): mega_form}} if mega_form else {}
+    b = _za_battle(name, "POKEMON", "ow:%d" % pid, team or [pid], [lv] * len(team or [pid]), won, is_boss_battle=True, **ex)
+    if phase:   # (two phases: plain, then Mega / Primal at half HP - Z-A's legends)
+        b["battle_options"] = {"hp_forms": [dict(phase[0], below=0.5, hp="full", lines=list(phase[1]))]}
+    else:
+        b["mega"] = (team or [pid]) if team else pid
+        if team:
+            b["mega_all"] = True
+    rx, ry = _beside(copy, cx, cy)
+    assert 1 <= abs(rx - cx) + abs(ry - cy) <= 4, (name, (cx, cy), (rx, ry))   # (beside where you land: Hyperspace's holes and
+    #                                                                           pieces keep clear of the first few tiles)
+    _add_person(copy, rx, ry, {"text": name, "action": "EVENT", "color": "RED", "_look": "mon:%d" % pid,
+                               "condition": list(cond) + ["not:" + flag], "event": {"lines": list(lines), "flag": flag, "battle": b}})
+    ev = {"world": "kalos_mega_dimension", "arena_out": {"to": real, "at": list(back)}, "gift_item": dict(gift_items)}
+    if catch:
+        ev.update(gift_pokemon=pid, gift_level=gift_lv or lv)
+    if also:
+        ev["also_flags"] = list(also)
+    copy.setdefault("scenes", []).append({"trigger": {"zone": [0, 0, 255, 255]}, "condition": [flag, "not:" + done_flag],
+                                          "flag": done_flag, "cast": [], "call": list(after_lines), "event": ev})
+
+
+def _beside(copy, cx, cy):
+    """An open tile two steps from where you land in Hyperspace (ahead first): someone waiting there."""
+    rows = copy["art"]
+    return min(((x, y) for y in range(cy - 3, cy + 4) for x in range(cx - 3, cx + 4)
+                if 0 <= y < len(rows) and 0 <= x < len(rows[0]) and rows[y][x] == "." and 1 <= abs(x - cx) + abs(y - cy) <= 3),
+               key=lambda t: (abs(abs(t[0] - cx) + abs(t[1] - cy) - 2), abs(t[0] - cx), t[1] - cy))
+
+
+def _tag12(name, cls, sprite, team, lv, mega, partner, second, won):
+    """Z-A's tag battles: you and a teammate (partner: name, battle sprite, team, levels, Mega) against two Trainers."""
+    b = _za_battle(name, cls, sprite, team, lv, won, mega=mega, is_boss_battle=True)
+    pn, ps, pt, pl, pm = partner
+    sn, sc, ss, st, sl, sm = second
+    b["battle_options"] = {"double": True,
+                           "partner": {"name": pn, "class": "PKMN_TRAINER", "sprite": ps, "team": list(pt), "levels": list(pl), "mega": pm},
+                           "second_trainer": _za_battle(sn, sc, ss, st, sl, won, mega=sm, is_boss_battle=True)}
+    return b
+
+
+def _mz_tag(text, sheet, lines, flag, cond, foe, second, won, done):
+    """A tag battle beside your Team MZ partner (their team by your Z-A starter, as at MM39)."""
+    out = []
+    for cond_p, pname, psprite in (("world:kalos_story:za_partner:taunie", "Taunie", "sd_taunie.png"),
+                                   ("world:kalos_story:za_partner:urbain", "Urbain", "sd_urbain.png")):
+        for s in ZA_STARTERS:
+            b = _tag12(*foe, (pname, psprite, [678, ZA_FINAL[ZA_OTHERS[s][0]], 670], [73, 73, 74], 670), second, won)
+            o = _za_fight(text, sheet, [ln.replace("{mz}", pname) for ln in lines], flag, b, cond, done=done)
+            o["condition"] = [cond_p, "world:kalos_story:za_starter:%d" % s] + list(o["condition"])
+            out.append(o)
+    return out
+
+
+def _scene12(m, cond, flag, call, ev=None, trigger="enter"):
+    sc = {"trigger": trigger, "condition": list(cond) + ["not:" + flag], "flag": flag, "cast": [], "call": list(call)}
+    if ev:
+        sc["event"] = dict(ev)
+    m.setdefault("scenes", []).append(sc)
+
+
+_WHOLE = {"zone": [0, 0, 255, 255]}
+
+# ----------------------------------------------------- Side Mission 122: Donuts of Unworldly Deliciousness (the start)
+_scene12(HOTEL_Z, [ZMD], "zmd_ansha",
+         ["(A girl in an apron waves you up to the roof. Floating beside her: a little Pokemon with golden rings - Hoopa!)",
+          "Ansha: I'm Ansha, a donut chef! Hoopa's power wakes up when it eats my donuts - real power.",
+          "Ansha: I'm looking for a Legendary Pokemon. To find it I need Hoopa at full strength... and I'm out of butter!",
+          "(Your partner knows the bakery stall by Hotel Z. Lumiosian Butter - they'll have some!)"])
+_BAKER = _street(LUMIOSE_PLAZAS, _HZ_OUT[0] - 6, _HZ_OUT[1] + 2)
+_add_person(LUMIOSE_PLAZAS, *_BAKER, _mz_tag(
+    "Baker's stall", "kxz_grisham.png",
+    ["Baker: The last pack of Lumiosian Butter? Ah - these two want it as well.",
+     "Grisham: The Patissier Pair claims this butter, petit. Tarragon, en garde!",
+     "{mz}: Not so fast! We'll battle you for it - together!"], "zmd_butter", [ZMD, "zmd_ansha"],
+    ("Grisham", "PKMN_TRAINER", "sd_grisham.png", [668, 248, 6], [73, 73, 74], 6),
+    ("Tarragon", "WORKER", "sd_tarragon.png", [450, 660, 530], [73, 73, 74], 530),
+    "Grisham: Bien joue. The butter is yours.",
+    ["Baker: Lumiosian Butter's sold out. Come back tomorrow!"]))
+_scene12(HOTEL_Z, [ZMD, "zmd_butter"], "zmd_shop",
+         ["(Ansha takes the butter and sets up shop in the lobby, Lida and Naveen helping with the sign.)",
+          "Ansha: Three berries, a little math, and a donut comes out! Lida's lending you the basket's berries.",
+          "Ansha: Bake one, then meet me by the Justice Dojo's canal - Hoopa's sensing something there!"])
+_add_person(HOTEL_Z, *_near_open(HOTEL_Z, 3, 9), {"text": "Ansha", "action": "DONUT", "color": "GOLD", "_look": "sheet:kx_rising_star_f.png",
+                                                  "condition": [ZMD, "zmd_shop"]})
+_add_person(HOTEL_Z, *_near_open(HOTEL_Z, 4, 9), {"text": "Hoopa", "action": "EVENT", "_look": "mon:720", "condition": [ZMD, "zmd_ansha"],
+                                                  "event": {"lines": ["Hoopa: Hoopa! (It peers at your Bag, hoping for donuts.)"]}})
+_DOJO_AT = next([int(v) for v in k.split(",")] for k, v in LUMIOSE_NORTH_E["inside"].items() if v == "dojo")
+_c12, _l12, _b12 = _distort(LUMIOSE_NORTH_E, (_DOJO_AT[0] + 3, _DOJO_AT[1] + 2), [ZMD, "zmd_shop", "not:zmd_hm0"],
+                            ["(By the canal, Hoopa twirls one of its rings - a hole opens in the air!)", "Ansha: In we go!"],
+                            text="Hoopa's ring")
+_m12 = _beside(_c12, *_l12)
+_add_person(_c12, *_m12, {"text": "Mankey", "action": "EVENT", "color": "RED", "_look": "mon:56", "condition": [ZMD, "zmd_shop", "not:zmd_mankey"],
+                          "event": {"lines": ["(Lumiose, twisted and glowing. Lida's beside you - and a troop of Mankey, furious, blocks the way!)"],
+                                    "flag": "zmd_mankey",
+                                    "battle": _za_battle("Angry Mankey", "POKEMON", "ow:56", [56, 56, 57], [_ZL(110)] * 3,
+                                                         "(The Mankey scatter, still grumbling.)", is_boss_battle=True)}})
+_c12.setdefault("scenes", []).append({"trigger": _WHOLE, "condition": ["zmd_mankey", "not:zmd_hm0"], "flag": "zmd_hm0", "cast": [],
+                                      "call": ["Ansha: (Up ahead, Ansha turns, her face falling.) It's not here... the one I'm looking for.",
+                                               "Ansha: This place is called Hyperspace. Hoopa can only open the way after a donut.",
+                                               "(Lida picks up a glowing berry from the ground: a star berry. Hyperspace grows them!)"],
+                                      "event": {"world": "kalos_mega_dimension", "arena_out": {"to": _b12[0], "at": list(_b12[1])},
+                                                "gift_item": {"PINAP_BERRY": 1, "WATMEL_BERRY": 1}}})
+
+# ----------------------------------------------------- Hyperspace Mission 1: Survey No. 1 (Korrina, Rogue Mega Absol Z)
+_scene12(RUST, [ZMD, "zmd_hm0"], "zmd_hm1",
+         ["Corbeau: Team MZ. Quasartico's busy rebuilding - so the Rust Syndicate's surveying this Hyperspace of yours.",
+          "Corbeau: Every rift core you reach, we measure. Bring me 7,000 Survey Points. Ansha's donuts get you in.",
+          "Vinnie: Ultra Balls, for the survey. Hyperspace Pokemon are strong - Lv. 86 and up."], {"gift_item": {"ULTRA_BALL": 20}})
+_C12 = "sheet:kxz_corbeau.png"
+_add_person(RUST, 8, 4, [
+    _say("Corbeau", "Corbeau: 7,000 Survey Points, Team MZ. Philippe keeps count.", _look=_C12,
+         condition=[ZMD, "zmd_hm1", "not:zmd_hm1_call", "not:world:kalos_mega_dimension:survey:7000"]),
+    {"text": "Corbeau", "action": "EVENT", "_look": _C12, "condition": [ZMD, "zmd_hm1", "world:kalos_mega_dimension:survey:7000", "not:zmd_hm1_call"],
+     "event": {"lines": ["Corbeau: 7,000 points. Good. Now - Hyperspace needs a guard who knows Mega Evolution.",
+                         "Corbeau: Korrina, the Mega Evolution successor, is in town. She's waiting on Centrico's court. Show her your Mega."],
+               "flag": "zmd_hm1_call"}},
+    _say("Corbeau", "Corbeau: Keep surveying. The rift cores tell us a lot.", _look=_C12, condition=[ZMD, "zmd_hm1_call", "not:zmd_hm11"]),
+    _say("Corbeau", "Corbeau: 50,000 Survey Points in all, and the recipe's yours.", _look=_C12,
+         condition=[ZMD, "zmd_hm11", "not:world:kalos_mega_dimension:survey:50000", "not:zmd_epice"]),
+    {"text": "Corbeau", "action": "EVENT", "_look": _C12, "condition": [ZMD, "zmd_hm11", "world:kalos_mega_dimension:survey:50000", "not:zmd_epice"],
+     "event": {"lines": ["Corbeau: 50,000. That's the data. The Pokemon behind it all dreams in the dark - it's Darkrai.",
+                         "Corbeau: A bottle of Epice Noire. Ansha's to bake a Bad Dreams Cruller with it - sweet, sour, a little spice.",
+                         "Corbeau: Then feed it to Hoopa at the great distortion over Prism Tower."],
+               "flag": "zmd_epice"}},
+    _say("Corbeau", "Corbeau: Darkrai, over Prism Tower. Go.", _look=_C12, condition=[ZMD, "zmd_epice", "not:zmd_darkrai"])])
+_add_person(RUST, 10, 4, {"text": "Philippe", "action": "EVENT", "_look": "sheet:kxz_philippe.png", "condition": [ZMD, "zmd_hm1"],
+                          "event": {"world": "kalos_mega_dimension", "survey": True, "lines": ["Philippe: The survey count."]}})
+_add_person(CENTRICO, *_street(CENTRICO, _CRT[0] - 3, _CRT[1] + 2), _za_fight(
+    "Korrina", "kx_korrina.png", ["Korrina: You're the one Corbeau told me about! Mega Evolution against Mega Evolution - let's go!"],
+    "zmd_korrina", _za_battle("Successor Korrina", "GYM_LEADER", "korrina.png", [68, 701, 865, 448], [85, 85, 85, 85],
+                              "Korrina: What a bond! I'm coming with you into Hyperspace - Lucario and me!", mega=448,
+                              mega_form={"448": "mega_z"}, is_boss_battle=True),
+    [ZMD, "zmd_hm1_call"], done=["Korrina: A Rogue Mega Absol near the Centrico Pokemon Center - Corbeau's on it. Bake a donut and go!"]))
+_arena(CENTRICO, (_CRT[0] + 8, _CRT[1] - 4), [ZMD, "zmd_korrina"], "Rogue Mega Absol Z", 359, _ZL(105), "zmd_absol",
+       ["(Korrina skates in beside you. Ahead: an Absol, wreathed in pink light - Rogue Mega Absol Z!)"],
+       "(The pink light flickers out. The Absol sways, calm.)", True, dict(_STAR_BALL, ABSOLITE_Z=1), "zmd_hm1_done",
+       ["(You throw a Poke Ball - it's caught! An Absolite Z lies where it stood.)",
+        "Korrina: Nice! And look - a Bonus Ball. (It bursts: Hyperspace berries!)"], mega_form="mega_z")
+
+# ----------------------------------------------------- Side Mission 129: Lebanne Arrives with a Bang! (Naveen beside you)
+_NAVEEN12 = ("Naveen", "sd_naveen.png", [302, 681, 560], [73, 73, 74], 302)
+_add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, _HZ_OUT[0] + 5, _HZ_OUT[1] + 3), _za_fight(
+    "Lebanne", "kxz_lebanne.png", ["(Hotel Z's door bangs open.) Lebanne: Team MZ! You went into some other dimension without us?!",
+                                   "Gwynn: She's been fuming all morning. Battle her - battle us - and she'll calm down.",
+                                   "Naveen: Two against two? I'm in."],
+    "zmd_lebanne", _tag12("Lebanne", "MAID", "sd_lebanne.png", [697, 715, 691], [73, 73, 74], 691, _NAVEEN12,
+                          ("Gwynn", "HEX_MANIAC", "sd_gwynn.png", [354, 711, 609], [73, 73, 74], 609),
+                          "Lebanne: ...Fine. Next time, you bring us along."),
+    [ZMD, "zmd_hm1_done"], done=["Lebanne: Sisters in Suffering, us. Don't forget it."]))
+
+# ----------------------------------------------------- Hyperspace Mission 3: Survey No. 2 (Rogue Mega Staraptor)
+_scene12(RUST, [ZMD, "zmd_lebanne"], "zmd_hm3",
+         ["Corbeau: The data's coming in. Hyperspace is growing - from somewhere over Prism Tower.",
+          "Corbeau: 10,000 Survey Points in all, then a Rogue on the Racine scaffolding. And two odd distortions besides.",
+          "Vinnie: Twenty more Ultra Balls."], {"gift_item": {"ULTRA_BALL": 20}})
+_RAC12 = next([int(v) for v in k.split(",")] for k, v in LUMIOSE_SOUTH_W["inside"].items() if v == "racine")
+_arena(LUMIOSE_SOUTH_W, (_RAC12[0] - 4, _RAC12[1] + 2), [ZMD, "zmd_hm3", "world:kalos_mega_dimension:survey:10000"],
+       "Rogue Mega Staraptor", 398, _ZL(120), "zmd_staraptor",
+       ["(High on the scaffolding of Hyperspace: a Staraptor, pink and screeching - Rogue Mega Staraptor! Korrina's with you.)"],
+       "(Staraptor drops to the girders, calm.)", True, dict(_STAR_BALL, STARAPTITE=1), "zmd_hm3_done",
+       ["(Caught! A Staraptite glints on the girder. Korrina cracks the Bonus Ball: more Hyperspace berries.)"])
+# Side Missions 148 / 149 (Corbeau's two odd distortions): a letter from across dimensions; two Rogue Mega Crabominable.
+_c12, _l12, _b12 = _distort(LUMIOSE_SOUTH, (_door_spot(LUMIOSE_SOUTH, 63, 83)[0] + 6, _door_spot(LUMIOSE_SOUTH, 63, 83)[1] + 3),
+                            [ZMD, "zmd_hm3", "not:zmd_letter_out"], ["(A small, quiet distortion. Someone's waiting on the other side.)"])
+_add_person(_c12, *_beside(_c12, *_l12), {
+    "text": "Cherir", "action": "EVENT", "_look": "sheet:kx_gentleman.png", "condition": [ZMD, "zmd_hm3", "not:zmd_letter"],
+    "event": {"lines": ["Cherir: You can see me? Then please... take this letter to Moire, at Academie Etoile.",
+                        "Cherir: I never managed to give her the ring. Tarragon has it now. Tell her... it was always hers.",
+                        "(You take the Important Letter. When you look up, he's gone.)"],
+              "flag": "zmd_letter"}})
+_c12.setdefault("scenes", []).append({"trigger": _WHOLE, "condition": ["zmd_letter", "not:zmd_letter_out"], "flag": "zmd_letter_out", "cast": [],
+                                      "call": ["(The distortion begins to fold up around you.)"],
+                                      "event": {"world": "kalos_mega_dimension", "arena_out": {"to": _b12[0], "at": list(_b12[1])}}})
+_add_person(ACADEMIE, *_near_open(ACADEMIE, 8, 4), {
+    "text": "Director Moire", "action": "EVENT", "_look": "sheet:kx_lady.png", "condition": [ZMD, "zmd_letter", "not:zmd_moire"],
+    "event": {"lines": ["Moire: A letter... in Cherir's hand? But he's been gone for years.",
+                        "Moire: \"Tarragon keeps the ring.\" Then I'll go to Racine Construction with you."],
+              "flag": "zmd_moire"}})
+_add_person(RACINE, *_near_open(RACINE, 8, 4), _za_fight(
+    "Tarragon", "kxz_tarragon.png", ["Tarragon: Cherir's ring? Aye, he gave it me to keep. I'll hand it to Moire - after a battle. That's my price."],
+    "zmd_ring", _za_battle("Tarragon", "WORKER", "sd_tarragon.png", [450, 618, 660, 553, 530], [74, 74, 74, 74, 75],
+                           "Tarragon: Ha! Here, Moire - it was always yours.", mega=530, is_boss_battle=True),
+    [ZMD, "zmd_moire"], done=["Tarragon: Cherir was a good man. Built half this street."]))
+_gift_scene(RACINE, "zmd_ring", "zmd_ring_gift", ["Moire: Thank you. Please - take these, for your trouble."],
+            {"gift_item": {"money": 5200, "DREAM_BALL": 5}})
+_WZ17 = _WZ_LAND["LUMIOSE_SOUTH_WEST"]
+_arena(LUMIOSE_SOUTH_W, (_WZ17[0] + 6, _WZ17[1] + 2), [ZMD, "zmd_hm3"], "Rogue Mega Crabominable", 740, _ZL(114), "zmd_crabs",
+       ["(Someone runs up, shouting: two Rogue Mega Pokemon are fighting each other! A pair of Crabominable, pink and enormous...)"],
+       "(Both Crabominable slump, calm at last.)", False, {"CRABOMINITE": 1, "money": 5300}, "zmd_crabs_done",
+       ["(They lumber off together, friends again. One leaves a Crabominite behind.)"], team=[740, 740])
+
+# ----------------------------------------------------- Side Missions 136 / 145: the Museum and Cafe Soleil; a boom upstairs
+_MUSEUM = LUMIOSE_NORTH_E["rooms"]["museum"]
+_scene12(_MUSEUM, [ZMD, "zmd_hm3_done"], "zmd_musee_a",
+         ["(Ansha and Korrina are waiting. A day off!)",
+          "(A painting of the old city; the holographic Lumiose upstairs, where Ansha points out Hotel Z; handmade Poke Balls from long ago.)",
+          "(The Temple of Sinnoh, the Tower of Mastery... Korrina tells Ansha all about Shalour.)",
+          "Korrina: Cafe Soleil next - my treat!"])
+_scene12(CAFE_SOLEIL, [ZMD, "zmd_musee_a"], "zmd_musee",
+         ["(The three of you squeeze round a table at Cafe Soleil.)",
+          "Ansha: The Legendary Pokemon I'm after... I saw it once, in a dream of the sky. Green, and so long.",
+          "Korrina: Then we'll find it. Back to Hotel Z - the others will be waiting."])
+_scene12(HOTEL_Z, [ZMD, "zmd_musee"], "zmd_boom",
+         ["(BOOM - from the strategy room! You rush in: Naveen, flat on the floor, under a squishy green Pokemon.)",
+          "Lida: A Gulpin. It smelled Ansha's donuts.", "Naveen: Get. It. Off. ...Oh, it's sort of cute.",
+          "(Your phone buzzes: Corbeau. More data's in.)"])
+
+# ----------------------------------------------------- Hyperspace Mission 6: Survey No. 3 (Rogue Mega Tatsugiri)
+_scene12(RUST, [ZMD, "zmd_boom"], "zmd_hm6",
+         ["Corbeau: Our tools pick up distortions better now - and the zones beyond get rougher.",
+          "Corbeau: 15,000 points in all. A Rogue's turned up at Sushi High Roller, of all places.",
+          "Vinnie: Twenty Ultra Balls."], {"gift_item": {"ULTRA_BALL": 20}})
+_SUSHI = next([int(v) for v in k.split(",")] for k, v in LUMIOSE_PLAZAS["inside"].items() if v == "sushi")
+_arena(LUMIOSE_PLAZAS, (_SUSHI[0] + 3, _SUSHI[1] + 1), [ZMD, "zmd_hm6", "world:kalos_mega_dimension:survey:15000"],
+       "Rogue Mega Tatsugiri", 978, _ZL(140), "zmd_tatsugiri",
+       ["(In the middle of a twisted Sushi High Roller: a Tatsugiri, glowing pink - Rogue Mega Tatsugiri!)"],
+       "(Tatsugiri flops onto the counter, calm.)", True, dict(_STAR_BALL, TATSUGIRINITE=1), "zmd_hm6_done",
+       ["(Caught! A Tatsugirinite, and the Bonus Ball's berries.)"])
+_scene12(HOTEL_Z_2F, [ZMD, "zmd_hm6_done"], "zmd_naveen",
+         ["(Breakfast's over and no Naveen. His Scrafty tugs you up to room 203.)",
+          "Naveen: It's gone. My Canari plush. I can't battle without it.",
+          "(The Gulpin wriggles under the bed - and comes out with the plush.)", "Naveen: ...Not a word. To anyone.",
+          "(Corbeau calls again.)"])
+
+# ----------------------------------------------------- Hyperspace Mission 8: Survey No. 4 (Jacinthe and Griselle, Meowstic)
+_scene12(RUST, [ZMD, "zmd_naveen"], "zmd_hm8",
+         ["Corbeau: The big distortion over Prism Tower is growing. 23,000 points, and we'll know where the next Rogue is.",
+          "Vinnie: More Ultra Balls."], {"gift_item": {"ULTRA_BALL": 20}})
+_RICH = _door_spot(LUMIOSE_NORTH_E, 66, 135)
+_LIDA12 = ("Lida", "sd_lida.png", [693, 587, 121], [73, 74, 75], 121)
+_add_person(LUMIOSE_NORTH_E, *_street(LUMIOSE_NORTH_E, _RICH[0] - 3, _RICH[1] + 2), _za_fight(
+    "Jacinthe", "kxz_jacinthe.png", ["(Hotel Richissime: Jacinthe and Griselle, nose to nose.)",
+                                     "Jacinthe: Tell her - elegance wins battles!", "Griselle: Grit wins battles! ...You know what? Let's settle it.",
+                                     "Lida: Two of them, two of us. Fine by me."],
+    "zmd_unstoppable", _tag12("Jacinthe", "LADY", "sd_jacinthe.png", [703, 700, 36], [73, 74, 75], 36, _LIDA12,
+                              ("Griselle", "PKMN_TRAINER", "px_griselle.png", [323, 376, 668], [73, 74, 75], 668),
+                              "Jacinthe: ...Both, then. Elegance AND grit."),
+    [ZMD, "zmd_hm8", "world:kalos_mega_dimension:survey:23000"], done=["Griselle: The Unstoppable Forces, that's us."]))
+_arena(LUMIOSE_NORTH_E, (_RICH[0] + 4, _RICH[1] + 2), [ZMD, "zmd_unstoppable"], "Rogue Mega Meowstic", 678, _ZL(150), "zmd_meowstic",
+       ["(Behind Hotel Richissime, the distortion: a Meowstic in a shimmering barrier - Rogue Mega Meowstic!)"],
+       "(Meowstic's barrier shatters. It sits, calm.)", True, dict(_STAR_BALL, MEOWSTICITE=1), "zmd_hm8_done",
+       ["(Caught! A Meowsticite, and the Bonus Ball's berries.)"])
+
+# ----------------------------------------------------- Hyperspace Mission 9: Survey No. 5 (Canari and Ivor, Rogue Mega Heatran)
+_CORBEAU12 = ("Corbeau", "sd_corbeau.png", [130, 569, 545], [74, 74, 75], 130)
+_add_person(RUST, 6, 4, _za_fight(
+    "Canari", "kxz_canari.png", ["(Canari and Ivor are in Corbeau's office!)",
+                                 "Canari: We heard you lot are hogging the fun in Hyperspace. Bolts and Brawn want in!",
+                                 "Corbeau: Then you'll battle us first."],
+    "zmd_hm9", _tag12("Canari", "PKMN_TRAINER", "sd_canari.png", [181, 618, 604], [74, 74, 75], 604, _CORBEAU12,
+                      ("Ivor", "BLACK_BELT", "sd_ivor.png", [214, 68, 870], [74, 74, 75], 870), "Ivor: Justice... bows to you. Again."),
+    [ZMD, "zmd_hm8_done"], done=["Canari: Survey on, then! Ivor's going to fight Hyperspace with his fists."]))
+_gift_scene(RUST, "zmd_hm9", "zmd_hm9_balls",
+            ["Corbeau: There's a worry: Hyperspace could swallow the real Lumiose. 28,000 points, then the Rogue in Wild Zone 9's corner.",
+             "Vinnie: Thirty Ultra Balls."], {"gift_item": {"ULTRA_BALL": 30}})
+_WZ9 = _WZ_LAND["LUMIOSE_NORTH_EAST"]
+_arena(LUMIOSE_NORTH_E, (_WZ9[0] + 6, _WZ9[1] + 2), [ZMD, "zmd_hm9", "world:kalos_mega_dimension:survey:28000"],
+       "Rogue Mega Heatran", 485, _ZL(170), "zmd_heatran",
+       ["(Magma bubbles through Hyperspace: Heatran, glowing pink - Rogue Mega Heatran!)"],
+       "(Heatran's glow cools to a dull red. It's calm.)", True, dict(_STAR_BALL, HEATRANITE=1), "zmd_hm9_done",
+       ["(Caught! A Heatranite, and the Bonus Ball's berries. That night, Team MZ eats dinner together.)"])
+_scene12(HOTEL_Z_2F, [ZMD, "zmd_hm9_done"], "zmd_midnight",
+         ["(Midnight. A shout from room 204 - Lida!)",
+          "(You burst in: Lida and her Mega Starmie, sound asleep... dancing.)",
+          "Lida: ...Mm? Why's everyone in my room? Go to bed."])
+
+# ----------------------------------------------------- Hyperspace Mission 11: Survey No. 6 (Darkrai, the Bad Dreams Cruller)
+_scene12(RUST, [ZMD, "zmd_midnight"], "zmd_hm11",
+         ["(The moment you step into Corbeau's office, the walls ripple - and the whole room falls into Hyperspace!)",
+          "(You find your way across the twisted rooftops to Corbeau, Philippe and Vinnie, and Hoopa pulls everyone home.)",
+          "Corbeau: Now we know. Hyperspace isn't growing on its own - one Pokemon is keeping it alive. Over Prism Tower.",
+          "Corbeau: 50,000 Survey Points, and I'll have the recipe that gets you to it. Operation Mega Donut."])
+_PRISM12 = (_CRT[0] - 6, _CRT[1] - 4)
+_arena(CENTRICO, _PRISM12, [ZMD, "zmd_epice"], "Darkrai", 491, 100, "zmd_darkrai_b",
+       ["(Hoopa eats the Bad Dreams Cruller - and the huge distortion over Prism Tower opens. Hyperspace Newmoon Nightmare.)",
+        "(In the dark at its heart: Darkrai. It has been dreaming all of Hyperspace.)"],
+       "(Darkrai's nightmare lifts. It floats, quiet, for the first time.)", True, {"DARKRANITE": 1}, "zmd_darkrai",
+       ["(You throw a Poke Ball - Darkrai is caught! A Darkranite lies where it hung. Hyperspace stops growing.)"],
+       donut="cruller", phase=({"form": _form12(491, "mega")}, ["Darkrai's power overflows - it Mega Evolved on its own!"]))
+
+# ----------------------------------------------------- Hyperspace Mission 12: The Greatest Gift (Groudon, Kyogre, Rayquaza)
+_scene12(RUST, [ZMD, "zmd_darkrai"], "zmd_hm12",
+         ["Corbeau: Hyperspace is safe. But your friend Ansha still hasn't found her Legendary Pokemon.",
+          "Corbeau: Survey on - 70,000 points in all - and Grisham at the Nouveau Cafe truck may know a recipe."])
+_add_person(LUMIOSE_PLAZAS, *_street(LUMIOSE_PLAZAS, _HZ_OUT[0] - 4, _HZ_OUT[1] + 6), [
+    _say("Grisham", "Grisham: The survey's not done, petit. 70,000 points - then we talk recipes.", _look="sheet:kxz_grisham.png",
+         condition=[ZMD, "zmd_hm12", "not:world:kalos_mega_dimension:survey:70000", "not:zmd_salt"]),
+    {"text": "Grisham", "action": "EVENT", "_look": "sheet:kxz_grisham.png",
+     "condition": [ZMD, "zmd_hm12", "world:kalos_mega_dimension:survey:70000", "not:zmd_salt"],
+     "event": {"lines": ["Grisham: A ruby distortion in Jaune, a sapphire one in Bleu. Behind them, they say: Groudon and Kyogre.",
+                         "Grisham: Hoennian Salt, from my own pantry. Ansha will know the rest - Omega and Alpha Old-Fashioneds."],
+               "flag": "zmd_salt"}},
+    _say("Grisham", "Grisham: Bon courage, petit.", _look="sheet:kxz_grisham.png", condition=[ZMD, "zmd_salt"])])
+_GRD = _WZ_LAND["LUMIOSE_NORTH"]
+_arena(LUMIOSE_NORTH, (_GRD[0] - 8, _GRD[1] + 2), [ZMD, "zmd_salt"], "Groudon", 383, 100, "zmd_groudon_b",
+       ["(Through the Ruby Distortion: Hyperspace's land of fire, and below the cliff - Groudon. Korrina and your partner are with you.)"],
+       "(Groudon sinks to the cooling ground, calm.)", True, {"RED_ORB": 1}, "zmd_groudon",
+       ["(Groudon is caught! It leaves the Red Orb glowing in the rock.)"],
+       donut="omega", phase=({"form": _form12(383, "primal")}, ["Groudon's power runs wild - Primal Reversion!"]))
+_KYG = _door_spot(LUMIOSE_PLAZAS_S, 68, 133)
+_arena(LUMIOSE_PLAZAS_S, (_KYG[0] - 5, _KYG[1] + 2), [ZMD, "zmd_salt"], "Kyogre", 382, 100, "zmd_kyogre_b",
+       ["(Through the Sapphire Distortion: Hyperspace's Primordial Sea, and below the cliff - Kyogre.)"],
+       "(Kyogre floats on the calm water.)", True, {"BLUE_ORB": 1}, "zmd_kyogre",
+       ["(Kyogre is caught! The Blue Orb bobs up out of the water.)"],
+       donut="alpha", phase=({"form": _form12(382, "primal")}, ["Kyogre's power runs wild - Primal Reversion!"]))
+_add_person(HOTEL_Z, *_near_open(HOTEL_Z, 7, 9), [
+    _say("Corbeau", "Corbeau: Groudon AND Kyogre. Now the last recipe - 100,000 Survey Points in all and it's done.",
+         _look="sheet:kxz_corbeau.png", condition=[ZMD, "zmd_groudon", "zmd_kyogre", "not:world:kalos_mega_dimension:survey:100000", "not:zmd_oil"]),
+    {"text": "Corbeau", "action": "EVENT", "_look": "sheet:kxz_corbeau.png",
+     "condition": [ZMD, "zmd_groudon", "zmd_kyogre", "world:kalos_mega_dimension:survey:100000", "not:zmd_oil"],
+     "event": {"lines": ["Corbeau: 100,000. The data's complete. The green Pokemon of Ansha's dream: Rayquaza, behind an emerald distortion.",
+                         "Corbeau: Arboliva Oil and the recipe. The Delta Old-Fashioned. The distortion's right above this hotel.",
+                         "Ansha: Rayquaza... at last!"],
+               "flag": "zmd_oil"}}])
+_arena(LUMIOSE_PLAZAS, (_HZ_OUT[0] - 2, _HZ_OUT[1] + 5), [ZMD, "zmd_oil"], "Rayquaza", 384, 100, "zmd_rayquaza_b",
+       ["(The Emerald Distortion above Hotel Z: Hyperspace's Sky Pillar. Korrina and your partner climb beside you - and Rayquaza descends.)"],
+       "(Rayquaza coils in the sky, calm, and looks at Ansha.)", True, {}, "zmd_rayquaza",
+       ["(Rayquaza is caught! Ansha can't stop crying. Hoopa spins in circles.)",
+        "Ansha: The greatest gift. Thank you - all of you."],
+       donut="delta", phase=({"form": _form12(384, "mega")}, ["Rayquaza's power overflows - it Mega Evolved on its own!"]))
+# (Raging Lightning: the Popping Candy to Ansha once Rayquaza's caught, as Z-A - the Plasma-Glazed Donut, below.)
+_scene12(HOTEL_Z, [ZMD, "za_ex3_candy", "zmd_rayquaza"], "zmd_candy",
+         ["(Ansha nibbles the Popping Candy. Her eyes go wide.)",
+          "Ansha: It crackles! A new recipe - the Plasma-Glazed Donut! Sour, bitter, a spark of spice...",
+          "(Your phone buzzes: Emma. A distortion in front of the station is giving off strange energy.)"])
+LUMIOSE_NORTH_E.setdefault("scenes", []).append({"trigger": _WHOLE, "condition": ["za_ex3_rogue", "not:zmd_plasma_eaten"],
+                                                 "flag": "zmd_plasma_eaten", "cast": [],
+                                                 "call": ["(Hoopa licks the last of the Plasma glaze off its rings.)"],
+                                                 "event": {"world": "kalos_mega_dimension", "eat": "plasma"}})
