@@ -171384,7 +171384,348 @@
       "23,17"
      ]
     },
-    "parts": true
+    "parts": true,
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        9,
+        10,
+        19,
+        12
+       ]
+      },
+      "condition": [
+       "delta_pillar_ch5",
+       "not:delta_apex_scene"
+      ],
+      "flag": "delta_apex_scene",
+      "oras": [
+       181,
+       4
+      ],
+      "cast": [
+       {
+        "sheet": "g5_zinnia.png",
+        "from": [
+         14,
+         6
+        ],
+        "to": [
+         14,
+         6
+        ],
+        "face": "u",
+        "stay": true,
+        "look": [
+         14,
+         7
+        ]
+       },
+       {
+        "sheet": "mon:293",
+        "from": [
+         13,
+         6
+        ],
+        "to": [
+         13,
+         6
+        ],
+        "face": "u",
+        "stay": true,
+        "concurrent": true
+       },
+       {
+        "as": 0,
+        "lines": [
+         "Streaks of light cross the night sky - the meteor shower has begun."
+        ],
+        "stay": true
+       },
+       {
+        "as": 0,
+        "lines": [
+         "Zinnia: Pretty, isn't it? I used to watch these with someone. My very first Aster.",
+         "Zinnia: Some things you lose, you never get back. I'm not letting this world be one of them."
+        ],
+        "stay": true
+       },
+       {
+        "as": 1,
+        "cry": 293,
+        "lines": [
+         "Aster: Murrr..."
+        ],
+        "stay": true
+       },
+       {
+        "as": 0,
+        "face": "d",
+        "emote": true,
+        "lines": [
+         "Zinnia: Sorry, {player_name}. This next part is mine alone. Aster - Hyper Voice!"
+        ],
+        "stay": true
+       },
+       {
+        "as": 1,
+        "shake": true,
+        "lines": [
+         "A roaring blast of sound! Everything goes dark..."
+        ],
+        "stay": true
+       },
+       {
+        "as": 0,
+        "lines": [
+         "...When you come to, Zinnia is kneeling before the altar."
+        ],
+        "stay": true
+       },
+       {
+        "as": 0,
+        "face": "u",
+        "lines": [
+         "Zinnia: Lord of the sky, guardian of this land - hear me! The Lorekeeper calls you!"
+        ],
+        "stay": true
+       },
+       {
+        "sheet": "mon:384",
+        "from": [
+         14,
+         2
+        ],
+        "to": [
+         14,
+         4
+        ],
+        "face": "d",
+        "stay": true,
+        "cry": 384,
+        "shake": true
+       },
+       {
+        "as": 0,
+        "emote": true,
+        "lines": [
+         "Zinnia: You came...! Now, Rayquaza - Mega Evolve! Stop the meteoroid!"
+        ],
+        "stay": true
+       },
+       {
+        "as": 0,
+        "lines": [
+         "Rayquaza only looks down at her. Nothing happens."
+        ],
+        "stay": true
+       },
+       {
+        "as": 0,
+        "lines": [
+         "Zinnia: No... The stones inside it have faded after all these centuries. It can't change any more...",
+         "Zinnia: Then everything I've done... was for nothing."
+        ],
+        "stay": true
+       },
+       {
+        "as": 0,
+        "lines": [
+         "Your Meteorite Shard starts to glow, bright as a Key Stone!"
+        ],
+        "stay": true
+       },
+       {
+        "as": 2,
+        "emote": true,
+        "cry": 384,
+        "shake": true,
+        "lines": [
+         "Rayquaza swooped down and swallowed the glowing shard!"
+        ],
+        "stay": true
+       },
+       {
+        "as": 0,
+        "face": "d",
+        "emote": true,
+        "lines": [
+         "Zinnia: The power's back in it - I can feel it! Ha... of course it was you, {player_name}.",
+         "Zinnia: But Rayquaza won't fly for just anyone. It wants to see what you're made of. Show it!"
+        ],
+        "stay": true
+       },
+       {
+        "as": 2
+       },
+       {
+        "as": 0,
+        "path": [
+         [
+          13,
+          6
+         ]
+        ],
+        "face": "d",
+        "stay": true
+       },
+       {
+        "as": 1
+       }
+      ]
+     },
+     {
+      "trigger": {
+       "zone": [
+        9,
+        4,
+        19,
+        17
+       ]
+      },
+      "condition": [
+       "rayquaza_awakened",
+       "not:delta_dragon_ascent"
+      ],
+      "flag": "delta_dragon_ascent",
+      "oras": [
+       181,
+       5
+      ],
+      "cast": [
+       {
+        "sheet": "g5_zinnia.png",
+        "from": [
+         13,
+         6
+        ],
+        "to": "player",
+        "emote": true,
+        "stay": true,
+        "lines": [
+         "Zinnia: It chose you. ...Good. I knew it would.",
+         "Zinnia: One last thing I can give it - the move the Draconids kept for it alone. Hold still, Rayquaza."
+        ],
+        "event": {
+         "teach": {
+          "384": {
+           "move": "DRAGON-ASCENT",
+           "replace": "FLY"
+          }
+         }
+        }
+       },
+       {
+        "as": 0,
+        "lines": [
+         "Zinnia: Dragon Ascent. It'll carry the two of you past the sky.",
+         "Zinnia: Now - the last duty of the last Lorekeeper. Let me see you ride that power. Battle me!"
+        ],
+        "stay": true
+       }
+      ],
+      "event": {
+       "flag": "delta_zinnia_defeated",
+       "battle": {
+        "name": "Lorekeeper Zinnia",
+        "class": "ROCKET_LEADER",
+        "sprite": "zinnia.png",
+        "team": [
+         706,
+         697,
+         334,
+         715,
+         373
+        ],
+        "levels": [
+         60,
+         60,
+         60,
+         60,
+         62
+        ],
+        "is_boss_battle": true,
+        "rewards": {
+         "balls": 10
+        },
+        "movesets": {
+         "706": [
+          "DRAGON-PULSE",
+          "MUDDY-WATER",
+          "ICE-BEAM",
+          "THUNDERBOLT"
+         ],
+         "697": [
+          "DRAGON-CLAW",
+          "EARTHQUAKE",
+          "STONE-EDGE",
+          "CRUNCH"
+         ],
+         "334": [
+          "DRAGON-PULSE",
+          "FLAMETHROWER",
+          "HYPER-VOICE",
+          "MOONBLAST"
+         ],
+         "715": [
+          "DRAGON-PULSE",
+          "AIR-SLASH",
+          "SHADOW-BALL",
+          "SUPER-FANG"
+         ],
+         "373": [
+          "DRAGON-CLAW",
+          "FIRE-FANG",
+          "THUNDER-FANG",
+          "CRUNCH"
+         ]
+        },
+        "dialogue": {
+         "player_won": [
+          "Zinnia: Ha! That's the power that'll save Hoenn. I'm sure of it now."
+         ],
+         "player_lost": [
+          "Zinnia: Shake it off. The sky's still waiting for you."
+         ]
+        }
+       }
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        0,
+        0,
+        40,
+        40
+       ]
+      },
+      "condition": [
+       "delta_episode_cleared",
+       "not:delta_ending_seen"
+      ],
+      "flag": "delta_ending_seen",
+      "cast": [
+       {
+        "sheet": "mon:293",
+        "from": [
+         13,
+         6
+        ],
+        "to": "player",
+        "emote": true,
+        "stay": true,
+        "lines": [
+         "Rayquaza set you down gently on the top of Sky Pillar, and flew off into the clear sky."
+        ]
+       }
+      ],
+      "event": {
+       "minigame": "delta_ending"
+      }
+     }
+    ]
    }
   ],
   "floor_names": [

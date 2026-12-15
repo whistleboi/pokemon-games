@@ -776,6 +776,8 @@ _ok = _tplay(lambda: story.story_flags.get("delta_wallace_sootopolis"), on=_shot
 check(_ok and any("Wallace:" in l for l in said), f"Sootopolis: Wallace by the Cave of Origin will open Sky Pillar ({getattr(g.current_state, 'player', None)} {said[:1]})")
 _o = find_opt("HOENN_ROUTE_131", "BATTLE WALLACE") if "find_opt" in globals() else None
 story.story_flags["delta_wallace_131"] = True
+_rep_sp = getattr(story, "repel_routes", 0)
+story.repel_routes = 99   # (no wild Pokemon on the Sky Pillar in the way of the scenes: one now and then made these flaky)
 for _n, (_fl, _at, _d) in enumerate(((2, [11, 7], (0, -1)), (3, [5, 2], (-1, 0)), (4, [9, 4], (1, 0)), (5, [7, 2], (-1, 0)),
                                      (6, [9, 3], (1, 0))), 1):
     said.clear()
@@ -789,5 +791,93 @@ for _n, (_fl, _at, _d) in enumerate(((2, [11, 7], (0, -1)), (3, [5, 2], (-1, 0))
                 on=_shot_when("Zinnia:", "scene_delta_pillar_%d" % _n))
     check(_ok and any("Zinnia:" in l for l in said), f"Sky Pillar floor {_fl - 1}F: Zinnia's chapter {_n} of the Draconids' story ({said[:1]})")
 story.story_flags.clear(); story.story_flags.update(_keep); story.inventory.clear(); story.inventory.update(_inv)
+
+print("q) G12 bundle D: the apex in ORAS's order - Rayquaza comes, Dragon Ascent, Zinnia, then the 3D ride and Deoxys")
+_keep = dict(story.story_flags); _inv = dict(story.inventory); _team = list(story.player_team)
+story.story_flags.update({"beat_hoenn_champion": True, "hoenn_version": "OMEGA_RUBY", "received_pokedex_hoenn": True,
+                          "hoenn_mom_sendoff": True, "got_meteorite_shard": True, "delta_wallace_131": True,
+                          **{"delta_pillar_ch%d" % _n: True for _n in range(1, 6)}})
+for _k in ("delta_apex_scene", "rayquaza_awakened", "delta_dragon_ascent", "delta_zinnia_defeated", "delta_episode_cleared"):
+    story.story_flags.pop(_k, None)
+story.defeated_trainers.pop("HOENN_SKY_PILLAR", None)
+said.clear()
+_go_floor("HOENN_SKY_PILLAR", 7, [12, 13], "HOENN_ROUTE_131")
+try:
+    g.current_state.run.player = (12, 13); frames(1)
+    g.current_state.step(0, -1)
+except Exception:
+    pass
+_ok = _play(lambda: story.story_flags.get("delta_apex_scene"), 5000, on=_shot_when("swallowed", "scene_delta_apex"))
+check(_ok and any("Mega Evolve" in l for l in said) and any("swallowed" in l for l in said) and any("Aster" in l for l in said),
+      f"the apex: Zinnia and Aster under the meteor shower, Rayquaza comes but can't change till it swallows your glowing shard ({said[:2]})")
+_sp = g.loader.area_data["STORY_PROGRESSION"]["HOENN_SKY_PILLAR"]
+_menu = {o["text"]: o for o in _sp["route_menu"]}
+check(_menu["SUMMON RAYQUAZA"]["condition"][0] == "delta_apex_scene" and _sp["area_boss"].get("level") == 70,
+      "then Rayquaza tests you (Lv 70) - before Zinnia's battle, as in ORAS")
+check(_sp["trainer_pool"][0].get("when_flags") == ["delta_dragon_ascent"] and _menu["RIDE RAYQUAZA INTO SPACE"]["condition"][0] == "delta_zinnia_defeated",
+      "Zinnia battles you after Rayquaza is caught (a rematch stands on the top if you lose); the ride opens once she's beaten")
+_ray = mk(384); _ray.moves = ["EXTREME-SPEED", "DRAGON-PULSE", "DRAGON-DANCE", "FLY"]
+story.player_team = [mk(258), _ray]
+story.story_flags["rayquaza_awakened"] = True
+said.clear()
+try:
+    g.current_state.run.player = (12, 12); frames(1)
+    g.current_state.step(0, -1)
+except Exception:
+    pass
+_ok = _play(lambda: type(g.current_state).__name__ != "PlayState"
+            and not hasattr(g.current_state, "run"), 5000, on=_shot_when("Dragon Ascent", "scene_delta_dragon_ascent"))
+check("DRAGON-ASCENT" in _ray.moves and "FLY" not in _ray.moves and "Battle" in type(g.current_state).__name__ + type(getattr(g.current_state, "next_state", None)).__name__,
+      f"Zinnia teaches Rayquaza Dragon Ascent in place of Fly, then battles you ({_ray.moves} {type(g.current_state).__name__})")
+from src.states.delta_ride import DeltaRide as _DR, END as _END
+_boss = dict(_menu["RIDE RAYQUAZA INTO SPACE"]["boss"])
+check(_boss.get("cutscene") == "delta_ride" and _boss.get("level") == 80, "the ride: the 3D ride into space first, then Deoxys (Lv 80)")
+story.story_flags["delta_zinnia_defeated"] = True
+_go_floor("HOENN_SKY_PILLAR", 7, [14, 10], "HOENN_ROUTE_131")
+_ps = g.current_state
+_ps.action_challenge_boss(dict(_boss, lines=None))
+_r = g.current_state
+check(isinstance(_r, _DR), f"RIDE RAYQUAZA INTO SPACE plays the ride ({type(_r).__name__})")
+if isinstance(_r, _DR) and SHOTS:
+    for _t, _n in ((2.5, "rise"), (9.5, "space"), (12.6, "meteoroid"), (15.0, "shatter"), (17.4, "delta")):
+        _r.t = _t; _r.draw(); pygame.image.save(g.screen, os.path.join(SHOTS, "scene_delta_ride_%s.png" % _n))
+    _r.t = 0.0
+for _ in range(int(_END * 25) + 30):
+    if not isinstance(g.current_state, _DR):
+        break
+    g.current_state.update()
+_b = g.current_state
+_foe = getattr(_b, "opponent_pokemon", None)
+check(type(_b).__name__ == "WildBattleState" and getattr(_foe, "id", None) == 386 and getattr(_foe, "level", None) == 80,
+      f"after the ride: Deoxys, Lv 80 ({type(_b).__name__} {getattr(_foe, 'id', None)} {getattr(_foe, 'level', None)})")
+# (back on top after Deoxys: Aster brings Zinnia's letter, then the ending on Omega Ruby's own stages - delta_ending.py)
+from src.states.delta_ending import DeltaEnding as _DE, SHOTS as _ESHOTS
+for _k in ("delta_episode_cleared", "delta_ending_seen"):
+    story.story_flags.pop(_k, None)
+story.story_flags["delta_episode_cleared"] = True
+_go_floor("HOENN_SKY_PILLAR", 7, [15, 10], "HOENN_ROUTE_131")
+said.clear()
+_ok = _play(lambda: isinstance(g.current_state, _DE), 3000)
+_e = g.current_state
+_shots = []
+if isinstance(_e, _DE):
+    for _i, _sh in enumerate(_ESHOTS):
+        _e.i, _e.t = _i, (9.0 if _i == 0 else _e.secs(_i) * 0.5)
+        _e.draw(); _shots.append(_e.caption(_i, _e.t))
+        if SHOTS:
+            pygame.image.save(g.screen, os.path.join(SHOTS, "scene_delta_end_%d_%s.png" % (_i, _sh["key"])))
+    _e.i, _e.t = 0, 0.0
+    for _ in range(int(sum(_e.secs(_j) for _j in range(len(_ESHOTS))) * 25) + 60):
+        if not isinstance(g.current_state, _DE):
+            break
+        g.current_state.update()
+_play(lambda: story.story_flags.get("delta_ending_seen"), 600)
+_zin = [m for m in getattr(getattr(getattr(g.current_state, "run", None), "floor", None), "movers", []) if m.kind == "trainer"
+        and "Zinnia" in str((m.payload[1] or {}).get("name") if isinstance(m.payload, (list, tuple)) else "")]
+check(_ok and len(_shots) == len(_ESHOTS) and story.story_flags.get("delta_ending_seen") and hasattr(g.current_state, "run") and not _zin,
+      f"after Deoxys: Aster brings Zinnia's letter; the ending plays on Omega Ruby's 3D stages ({len(_shots)} shots), then back on the top - Zinnia gone ({_ok} {story.story_flags.get('delta_ending_seen')} {type(g.current_state).__name__} {len(_zin)})")
+story.player_team = _team
+story.story_flags.clear(); story.story_flags.update(_keep); story.inventory.clear(); story.inventory.update(_inv)
+story.repel_routes = _rep_sp
 
 print(f"\n##### {fails} failures")

@@ -1135,6 +1135,7 @@ def _oras_scenes(maps):
     _delta_a(maps)
     _delta_b(maps)
     _delta_c(maps)
+    _delta_d(maps)
     for _m in maps.values():   # (the Delta scenes' people speak again and stay on - "as" without "stay" would walk them off
         for _part in [_m] + list((_m.get("rooms") or {}).values()) + list(_m.get("floors") or []):   # after their line)
             for _sc in _part.get("scenes") or []:
@@ -1489,6 +1490,71 @@ def _delta_c(maps):
                     {"sheet": "g5_zinnia.png", "from": at, "to": at, "face": "d", "stay": True, "look": at, "lines": lines},
                     {"as": 0, "path": way}, {"as": 0, "look": "you"}]})
 
+
+
+def _delta_d(maps):
+    """G12 bundle D (12-14): the Sky Pillar's apex, in ORAS's order (Walkthrough Part 23): Zinnia and Aster under the meteor
+    shower, she knocks you out and calls Rayquaza; it can't Mega Evolve until your Meteorite Shard lights up and it swallows
+    it; it tests you (SUMMON RAYQUAZA); Zinnia teaches it Dragon Ascent and battles you; then the ride into space
+    (src/states/delta_ride.py) and Deoxys; back on top, the ending (src/states/delta_ending.py). ORAS zone 181's scenes onto
+    Emerald's top floor (floor 7)."""
+    m = maps.get("HOENN_SKY_PILLAR")
+    if not m or len(m.get("floors") or []) < 8:
+        return
+    top = m["floors"][7]
+    top.setdefault("scenes", []).append({
+        "trigger": {"zone": [9, 10, 19, 12]}, "condition": ["delta_pillar_ch5", "not:delta_apex_scene"],
+        "flag": "delta_apex_scene", "oras": [181, 4], "cast": [
+            {"sheet": "g5_zinnia.png", "from": [14, 6], "to": [14, 6], "face": "u", "stay": True, "look": [14, 7]},
+            {"sheet": "mon:293", "from": [13, 6], "to": [13, 6], "face": "u", "stay": True, "concurrent": True},
+            {"as": 0, "lines": ["Streaks of light cross the night sky - the meteor shower has begun."]},
+            {"as": 0, "lines": [
+                "Zinnia: Pretty, isn't it? I used to watch these with someone. My very first Aster.",
+                "Zinnia: Some things you lose, you never get back. I'm not letting this world be one of them."]},
+            {"as": 1, "cry": 293, "lines": ["Aster: Murrr..."]},
+            {"as": 0, "face": "d", "emote": True, "lines": [
+                "Zinnia: Sorry, {player_name}. This next part is mine alone. Aster - Hyper Voice!"]},
+            {"as": 1, "shake": True, "lines": ["A roaring blast of sound! Everything goes dark..."]},
+            {"as": 0, "lines": ["...When you come to, Zinnia is kneeling before the altar."]},
+            {"as": 0, "face": "u", "lines": [
+                "Zinnia: Lord of the sky, guardian of this land - hear me! The Lorekeeper calls you!"]},
+            {"sheet": "mon:384", "from": [14, 2], "to": [14, 4], "face": "d", "stay": True, "cry": 384, "shake": True},
+            {"as": 0, "emote": True, "lines": [
+                "Zinnia: You came...! Now, Rayquaza - Mega Evolve! Stop the meteoroid!"]},
+            {"as": 0, "lines": ["Rayquaza only looks down at her. Nothing happens."]},
+            {"as": 0, "lines": [
+                "Zinnia: No... The stones inside it have faded after all these centuries. It can't change any more...",
+                "Zinnia: Then everything I've done... was for nothing."]},
+            {"as": 0, "lines": ["Your Meteorite Shard starts to glow, bright as a Key Stone!"]},
+            {"as": 2, "emote": True, "cry": 384, "shake": True, "lines": ["Rayquaza swooped down and swallowed the glowing shard!"]},
+            {"as": 0, "face": "d", "emote": True, "lines": [
+                "Zinnia: The power's back in it - I can feel it! Ha... of course it was you, {player_name}.",
+                "Zinnia: But Rayquaza won't fly for just anyone. It wants to see what you're made of. Show it!"]},
+            {"as": 2}, {"as": 0, "path": [[13, 6]], "face": "d"}, {"as": 1}]})
+    top["scenes"].append({
+        "trigger": {"zone": [9, 4, 19, 17]}, "condition": ["rayquaza_awakened", "not:delta_dragon_ascent"],
+        "flag": "delta_dragon_ascent", "oras": [181, 5], "cast": [
+            {"sheet": "g5_zinnia.png", "from": [13, 6], "to": "player", "emote": True, "stay": True, "lines": [
+                "Zinnia: It chose you. ...Good. I knew it would.",
+                "Zinnia: One last thing I can give it - the move the Draconids kept for it alone. Hold still, Rayquaza."],
+             "event": {"teach": {"384": {"move": "DRAGON-ASCENT", "replace": "FLY"}}}},
+            {"as": 0, "lines": [
+                "Zinnia: Dragon Ascent. It'll carry the two of you past the sky.",
+                "Zinnia: Now - the last duty of the last Lorekeeper. Let me see you ride that power. Battle me!"]}],
+        "event": {"flag": "delta_zinnia_defeated", "battle": {
+            "name": "Lorekeeper Zinnia", "class": "ROCKET_LEADER", "sprite": "zinnia.png", "team": [706, 697, 334, 715, 373],
+            "levels": [60, 60, 60, 60, 62], "is_boss_battle": True, "rewards": {"balls": 10},
+            "movesets": {"706": ["DRAGON-PULSE", "MUDDY-WATER", "ICE-BEAM", "THUNDERBOLT"], "697": ["DRAGON-CLAW", "EARTHQUAKE", "STONE-EDGE", "CRUNCH"],
+                         "334": ["DRAGON-PULSE", "FLAMETHROWER", "HYPER-VOICE", "MOONBLAST"], "715": ["DRAGON-PULSE", "AIR-SLASH", "SHADOW-BALL", "SUPER-FANG"],
+                         "373": ["DRAGON-CLAW", "FIRE-FANG", "THUNDER-FANG", "CRUNCH"]},
+            "dialogue": {"player_won": ["Zinnia: Ha! That's the power that'll save Hoenn. I'm sure of it now."],
+                         "player_lost": ["Zinnia: Shake it off. The sky's still waiting for you."]}}}})
+    top["scenes"].append({   # (back from Deoxys: the ending - Zinnia's letter, the montage, the meteor shower, home; on Omega
+        "trigger": {"zone": [0, 0, 40, 40]}, "condition": ["delta_episode_cleared", "not:delta_ending_seen"],   #  Ruby's 3D stages
+        "flag": "delta_ending_seen", "cast": [                                                                  #  with our 2D people,
+            {"sheet": "mon:293", "from": [13, 6], "to": "player", "emote": True, "stay": True, "lines": [         #  Jordan via the hub)
+                "Rayquaza set you down gently on the top of Sky Pillar, and flew off into the clear sky."]}],
+        "event": {"minigame": "delta_ending"}})
 
 def apply(maps):
     _slateport_sub(maps)
