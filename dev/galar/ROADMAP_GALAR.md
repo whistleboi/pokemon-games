@@ -361,6 +361,10 @@ Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule
       (check), Galarica Cuff / Wreath (Galarian Slowpoke evolves), Hyde's Porygon.
 - [ ] G4. Post-game desks: the Battle Tower's rental teams and ranks, the tower's second counter (find what it sells),
       Marnie's daily rematch, the Maximizers' credits.
+      Hyper Training (Jordan 12-14, every region): Bottle Caps work only by trading them to the Hyper Training man at
+      Wyndon's Battle Tower (Lv 100 Pokemon, Bulbapedia's details), never from the Bag; uses Systems' shared
+      src/world/hyper_training.py (per-region rule + map-person event) once it is in main. The Cram-o-matic stays a
+      Bottle Cap source as in Sword/Shield (G13).
 - [ ] G5. Crown Tundra extras: the Galarian birds' own moves, untying Calyrex from its steed (the Reins), the Regi
       rematches at Peony's ring, full Star Tournament teams (the file's TRID_*_ST), Peony's calls.
 - [ ] G6. Sword's own tables: Sword's encount tables from pkNX / Serebii (we hold only Shield's file) replacing the
@@ -376,7 +380,7 @@ Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule
       items), the Digging Duo for Watts (src/world/galar_dig.py), the Rotom Bike upgrades. Before G13's Cram-o-matic.
 - [ ] G12. Dynamax in full (may take two): Dynamax Level 0-10 + Dynamax Candy, Max Soup's G-Max Factor (Isle), the
       Dynamax Crystals' raids, Isle / Tundra trainers who Dynamax (now narrated).
-- [ ] G13. Isle of Armor extras (two batches): the Cram-o-matic (Watts), Restricted Sparring (the Dojo's single-type
+- [ ] G13. Isle of Armor extras (two batches): the Cram-o-matic (Watts; its Bottle Cap recipes kept, Jordan 12-14), Restricted Sparring (the Dojo's single-type
       tower), Armorite Ore + its tutor + the Diglett gifts, the daily Dojo rematches, Lady Clear / Regina.
 - [ ] G14. Battle forms (two batches): a raid-style 2-v-1 / 4-v-1 form on the Max Lair's partner engine - Motostoke's
       wild-plus-trainer battles (galar.py's Motostoke mission), the post-game stadium battles as 4-player Max Raids, the
