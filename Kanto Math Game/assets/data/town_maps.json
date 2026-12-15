@@ -116761,7 +116761,117 @@
      }
     ],
     "theme": "room",
-    "title": "Professor Birch's Lab"
+    "title": "Professor Birch's Lab",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "hoenn_rival_103",
+       "not:received_pokedex_hoenn"
+      ],
+      "flag": "hoenn_lab_dex_scene",
+      "oras": [
+       227,
+       4
+      ],
+      "stage3d": {
+       "stage": "z227",
+       "fit": [
+        1.0833,
+        6.958,
+        1.3,
+        6.25
+       ],
+       "indoor": true
+      },
+      "cast": [
+       {
+        "you_by": [
+         [
+          0,
+          -1
+         ],
+         [
+          0,
+          -1
+         ],
+         [
+          0,
+          -1
+         ],
+         [
+          0,
+          -1
+         ]
+        ],
+        "face": "u"
+       },
+       {
+        "person": "Professor Birch",
+        "lines": [
+         "Professor Birch: {player_name}! {rival_name} told me all about your battle on Route 103.",
+         "Professor Birch: Only a few days with your partner and already that strong. Then you should have this!"
+        ]
+       },
+       {
+        "sheet": "@rival",
+        "from": [
+         8,
+         4
+        ],
+        "path": [
+         [
+          7,
+          4
+         ],
+         [
+          7,
+          5
+         ]
+        ],
+        "face": "l",
+        "lines": [
+         "{rival_name}: And these are from me. You can't catch anything without Poké Balls!"
+        ]
+       },
+       {
+        "as": 2,
+        "path": [
+         [
+          7,
+          6
+         ],
+         [
+          7,
+          9
+         ],
+         [
+          7,
+          11
+         ],
+         [
+          6,
+          12
+         ]
+        ],
+        "lines": [
+         "{rival_name}: I'm off to fill my own Pokédex. Don't fall behind, {player_name}!"
+        ]
+       }
+      ],
+      "event": {
+       "lines": [
+        "{player_name} received a Pokédex and 10 Poké Balls!",
+        "Professor Birch: It records every Pokémon you meet. Fill it up for me!",
+        "Professor Birch: Your dad is in Petalburg City, west past Route 102. Go and see him!"
+       ],
+       "flag": "received_pokedex_hoenn",
+       "gift_item": {
+        "balls": 10
+       }
+      }
+     }
+    ]
    }
   },
   "inside": {
@@ -117397,7 +117507,16 @@
        "flag": "got_dexnav_hoenn"
       }
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z23",
+     "fit": [
+      1.6667,
+      -0.333,
+      1.6667,
+      5.0
+     ]
+    }
    }
   ],
   "barred": [
@@ -117614,7 +117733,16 @@
      0
     ],
     "after": "home",
-    "every": true
+    "every": true,
+    "stage3d": {
+     "stage": "z7",
+     "fit": [
+      1.5488,
+      3.738,
+      1.6804,
+      3.255
+     ]
+    }
    },
    {
     "who": "Poke Mart Clerk",
@@ -117625,7 +117753,16 @@
      "Poke Mart Clerk: Hi! Welcome to Oldale! Have you heard of Poké Marts? We sell all sorts of handy items!"
     ],
     "then": "talk",
-    "after": "home"
+    "after": "home",
+    "stage3d": {
+     "stage": "z7",
+     "fit": [
+      1.5488,
+      3.738,
+      1.6804,
+      3.255
+     ]
+    }
    }
   ],
   "overheads": [
@@ -118283,7 +118420,16 @@
        "{rival_name}: Wow... Petalburg City's just ahead. Your dad's the Gym Leader there, isn't he? I'm off to look around!"
       ]
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z24",
+     "fit": [
+      1.4286,
+      -1.643,
+      1.4286,
+      4.357
+     ]
+    }
    }
   ],
   "berry_soil": [
@@ -118474,7 +118620,16 @@
     "after_lines": [
      "{rival_name}: That was fun! Here, let me heal your Pokémon.",
      "{rival_name}: I'm heading back to the lab. Come by when you're done here!"
-    ]
+    ],
+    "stage3d": {
+     "stage": "z25",
+     "fit": [
+      1.0,
+      11.0,
+      1.0,
+      10.0
+     ]
+    }
    }
   ],
   "berry_soil": [
@@ -118700,7 +118855,16 @@
       ]
      ]
     ],
-    "after": "home"
+    "after": "home",
+    "stage3d": {
+     "stage": "z13",
+     "fit": [
+      1.3141,
+      -0.735,
+      1.656,
+      25.988
+     ]
+    }
    },
    {
     "who": "Talk to Dad",
@@ -118718,7 +118882,16 @@
      "Norman: Then borrow my Zigzagoon and this Poké Ball. {player_name}, go with Wally to Route 102!"
     ],
     "then": "event:norman_wally_walk",
-    "after": "home"
+    "after": "home",
+    "stage3d": {
+     "stage": "z13",
+     "fit": [
+      1.3141,
+      -0.735,
+      1.656,
+      25.988
+     ]
+    }
    },
    {
     "trigger": {
@@ -120583,7 +120756,16 @@
      "Grunt: Hand over those Devon papers! ...Huh? You want to get in my way, kid?"
     ],
     "then": "talk",
-    "after": "stay"
+    "after": "stay",
+    "stage3d": {
+     "stage": "z82",
+     "fit": [
+      1.2365,
+      8.346,
+      1.3636,
+      12.0
+     ]
+    }
    },
    {
     "who": "Devon researcher",
@@ -120607,7 +120789,16 @@
      "Devon researcher: Wait... did he say Rustboro? Oh no, I have to get back!"
     ],
     "after": "leave",
-    "then": "talk"
+    "then": "talk",
+    "stage3d": {
+     "stage": "z82",
+     "fit": [
+      1.2365,
+      8.346,
+      1.3636,
+      12.0
+     ]
+    }
    }
   ],
   "theme": null,
@@ -121095,7 +121286,16 @@
        "Grunt: But we're still on the trail of that energy reading. Understood. Moving on."
       ]
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z26",
+     "fit": [
+      1.4,
+      18.8,
+      1.25,
+      6.375
+     ]
+    }
    }
   ],
   "berry_soil": [

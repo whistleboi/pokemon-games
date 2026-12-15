@@ -1156,6 +1156,7 @@ def _oras_scenes(maps):
     _delta_c(maps)
     _delta_d(maps)
     _delta_stages(maps)
+    _g11_stages(maps)
     for _m in maps.values():   # (the Delta scenes' people speak again and stay on - "as" without "stay" would walk them off
         for _part in [_m] + list((_m.get("rooms") or {}).values()) + list(_m.get("floors") or []):   # after their line)
             for _sc in _part.get("scenes") or []:
@@ -1163,6 +1164,45 @@ def _oras_scenes(maps):
                     for _c in _sc.get("cast") or []:
                         if _c.get("as") is not None and len(_c) > 1:
                             _c.setdefault("stay", True)
+
+
+def _g11_stages(maps):
+    """G11 bundle 4 (12-15): the early story's walked scenes on Omega Ruby's own places (oras_stage; zones from
+    oras_map_tools/scene_stages.py), and Birch's lab played out - the Pokedex and Poke Balls after Route 103 (ORAS zone
+    227 script 4: you walk up, Birch at his desk, the rival at his side hands you the Balls). Fits by each place's ways
+    out and doors; Route 103 at one tile a tile round the rival's clearing."""
+    from . import oras_cast as _oc
+    lab3d = _oc.stage("z227", [((7, 9), (0, 2)), ((20, 22), (12, 12))], indoor=True)   # (the lab's corners)
+    lab = ((maps.get("LITTLEROOT_TOWN") or {}).get("rooms") or {}).get("lab")
+    if lab is not None:
+        lab.setdefault("scenes", []).insert(0, {
+            "trigger": "enter", "condition": ["hoenn_rival_103", "not:received_pokedex_hoenn"], "flag": "hoenn_lab_dex_scene",
+            "oras": [227, 4], "stage3d": lab3d, "cast": [
+                {"you_by": [[0, -1], [0, -1], [0, -1], [0, -1]], "face": "u"},
+                {"person": "Professor Birch", "lines": [
+                    "Professor Birch: {player_name}! {rival_name} told me all about your battle on Route 103.",
+                    "Professor Birch: Only a few days with your partner and already that strong. Then you should have this!"]},
+                {"sheet": "@rival", "from": [8, 4], "path": [[7, 4], [7, 5]], "face": "l", "lines": [
+                    "{rival_name}: And these are from me. You can't catch anything without Pok\u00e9 Balls!"]},
+                {"as": 2, "path": [[7, 6], [7, 9], [7, 11], [6, 12]], "lines": [
+                    "{rival_name}: I'm off to fill my own Pok\u00e9dex. Don't fall behind, {player_name}!"]}],
+            "event": {"lines": ["{player_name} received a Pok\u00e9dex and 10 Pok\u00e9 Balls!",
+                                "Professor Birch: It records every Pok\u00e9mon you meet. Fill it up for me!",
+                                "Professor Birch: Your dad is in Petalburg City, west past Route 102. Go and see him!"],
+                      "flag": "received_pokedex_hoenn", "gift_item": {"balls": 10}}})
+    stages = {
+        "OLDALE_TOWN": _oc.stage("z7", _oc.zone_pairs(7)),
+        "HOENN_ROUTE_103": _oc.stage("z25", [((101, 53), (10, 3)), ((111, 58), (20, 8))]),
+        "HOENN_PETALBURG_WOODS": _oc.stage("z82", [((26, 19), (14, 5)), ((28, 64), (16, 38)), ((53, 64), (36, 38))]),
+        "HOENN_ROUTE_104": _oc.stage("z26", [((106, 269), (5, 18)), ((113, 284), (10, 30))]),   # (the north half, ORAS zone 26:
+        #  the Flower Shop's door and the woods' north way in)
+        "HOENN_ROUTE_101": _oc.stage("z23", [((95, 147), (9, 13)), ((105, 157), (15, 19))]),
+        "HOENN_ROUTE_102": _oc.stage("z24", [((120, 136), (1, 8)), ((130, 146), (8, 15))]),
+        "PETALBURG_CITY": _oc.stage("z13", _oc.zone_pairs(13))}
+    for key, st in stages.items():
+        for sc in (maps.get(key) or {}).get("scenes") or []:
+            if not sc.get("stage3d") and not str(sc.get("flag", "")).startswith("delta_"):
+                sc["stage3d"] = st
 
 
 def _delta_stages(maps):
