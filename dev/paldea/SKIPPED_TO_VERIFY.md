@@ -1017,3 +1017,17 @@ Still to verify:
   - Swaps cost 100 BP, or 500 for the bonus quest: Scarlet's 10 and 50, times ten because our quests pay about ten times more.
   - Team quests are co-op only (Union Circle) and aren't built.
 - The gap's "Bronze to Black ranks" aren't in Scarlet (Bulbapedia lists none), so we built Scarlet's difficulties instead.
+
+## Gaps G12 (12-15, paldea-2): told-in-lines scenes played on the 3D maps (2D sprites walking)
+- Now played (the people's words kept; the staging is ours):
+  - Kitakami's bus stop: Briar counts heads and a carsick classmate sits down (a Naranja student sheet).
+  - The masked child's chase at Kitakami Hall: it runs, stops and runs again, leaves the mask behind, and Carmine comes over.
+  - Cyrano meets you at the Terarium's escalators and walks you into the Central Plaza.
+  - The League Club's vote in the Cafeteria: the Elite Four round the table, Kieran walks in, Carmine.
+  - Station 4: your three friends come up behind you.
+  - The Great Crater: Briar, Carmine and Kieran come down behind you to the Zero Lab's door.
+  - The Area Zero landing: Arven, Nemona and Penny come off the lift.
+  - Each station's terminal: a friend walks over before you press it.
+- The Professor still speaks only as a voice (over the radio), as in Scarlet; no picture of the Professor before the Zero Lab.
+- Not done: the Fezandipiti sighting (still told in a hint line). Pecharunt's finale was already a cast scene.
+- The spots the people come from and stand at are ours.
