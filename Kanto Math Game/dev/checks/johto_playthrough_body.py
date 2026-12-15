@@ -51,7 +51,7 @@ from src.dungeon import core, art as _art
 from src.world import guide
 
 T0 = time.time()
-TIME_LIMIT = float(os.environ.get("KPT_TIME", "2700"))   # (the whole story to Red: about 7 minutes on a quiet PC, 23 on a busy one; the runners give this suite 3600 s - suites_lib.sh limit - and the report must be out before)
+TIME_LIMIT = float(os.environ.get("KPT_TIME", "2700"))   # (the runners give this suite 3600 s - suites_lib.sh limit: the report must be out before)
 OUT = os.path.join(S, "johto_playthrough")
 os.makedirs(OUT, exist_ok=True)
 for _f in os.listdir(OUT):
