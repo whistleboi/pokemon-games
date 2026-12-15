@@ -29,6 +29,8 @@ def tick(ds):
         from src.world import hisui_craft
         hisui_craft.field(ds)   # (the crafting materials lying about, back each day: G4)
         _glide(ds)
+        from src.world import hisui_spawns
+        hisui_spawns.tick(ds)   # (the game's own spawners, their groups, times and weathers: G10a)
         from src.world import hisui_grit
         hisui_grit.watch(ds)   # (who has noticed you: the sneak throws, G5)
     except Exception:
