@@ -410,6 +410,13 @@ def scene_sheet(game, token):
         except Exception:
             return "mon:381"
         return "mon:%d" % v["eon_id" if token == "@eon" else "other_eon_id"]
+    if token == "@admin_b":  # (this version's second admin, the Delta Episode's: Courtney in Omega Ruby, Matt in Alpha Sapphire - G12)
+        try:
+            from src.world import hoenn as _h
+            aqua = _h.version(story) == "ALPHA_SAPPHIRE"
+        except Exception:
+            aqua = False
+        return "g5_hoenn_matt.png" if aqua else "g5_courtney.png"
     if token in ("@leader", "@other_leader"):  # (this version's villain leader, or the other team's: Emerald's Maxie and Archie)
         try:
             from src.world import hoenn as _h
@@ -2531,6 +2538,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.btn_flee.set_visibility(False)
         pygame.event.clear()
         self.game.story_manager.story_flags[f"visited_{self.area_key}"] = True
+        for _k, _a in self.game.loader.area_data.get("STORY_PROGRESSION", {}).items():   # (a Mirage day's island stands in for
+            if ((_a or {}).get("mirage") or {}).get("area") == self.area_key:              #  Route 130: you've been to Route 130; 12-14)
+                self.game.story_manager.story_flags[f"visited_{_k}"] = True
         self.is_resuming = False
         if hasattr(self, "run"):
             from src.world import funfest as _ff
@@ -7328,6 +7338,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         step = next((s for s in mission["steps"] if s.get("area", guide.mission_target(self.game, mission)) == self.area_key
                      and not (s.get("done") and guide._ok(story, s["done"])) and guide._ok(story, s.get("when"))), None)
         _cur = guide.current_step(self.game, mission)   # (an earlier way-point elsewhere not done yet: that one first - Team Galactic
+        if step is None and _cur is not None and _cur.get("area") == self.area_key:   # (the way-point read onto this map: a Mirage
+            step = _cur                                                            #  day's island in Route 130's place; 12-14)
         if step is not None and _cur is not None and _cur is not step and _cur.get("area", guide.mission_target(self.game, mission)) != self.area_key                 and not (_cur.get("done") and _cur.get("done") == step.get("done")):   # (one leg under one flag: any of its places - Hoenn's sail to Sky Pillar, 11-25)
             return None                                  #  HQ's Cyrus waits till the warehouse's Galactic Key; Sinnoh 11-25)
         _rooms = (self.run.recipe.get("art") or {}).get("room_floors")   # (a route with rooms: its ground is floor 0, the rooms the rest -

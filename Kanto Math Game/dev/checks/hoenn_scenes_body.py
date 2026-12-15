@@ -541,4 +541,112 @@ for _area, _beaten, _done, _start, _who in (
         g.change_state(p); frames(1)
     story.story_flags.clear(); story.story_flags.update(_keep)
 
+print("n) G12 bundle A: the Delta Episode's opening - Littleroot, Petalburg, Devon, Granite Cave")
+_keep = dict(story.story_flags); _inv = dict(story.inventory)
+for k in [k for k in story.story_flags if k.startswith("delta_")] + ["got_meteorite_shard"]:
+    story.story_flags.pop(k, None)
+story.story_flags.update({"beat_hoenn_champion": True, "hoenn_version": "OMEGA_RUBY", "received_pokedex_hoenn": True,
+                          "hoenn_mom_sendoff": True, "delta_started": True, "move_offer_hoenn": True,
+                          "helped_wally": True, "petalburg_center_tour": True})
+story.player_team = [mk(260)]; story.player_team[0].level = 60
+g.dungeon_routes = True; g.walk_towns = True
+
+
+def _tplay(until, n=3000, on=None):
+    """_play for a town's walking map (its scenes are st.scenes)."""
+    for _ in range(n):
+        st = g.current_state
+        if on:
+            on(st)
+        talking = getattr(st, "npc_active", False) or (getattr(st, "dialogue_box", None) is not None and st.dialogue_box.visible)
+        if talking:
+            _note(st)
+            if getattr(st, "npc_active", False):
+                st.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
+            else:
+                st.dialogue_box.advance()
+        st.update(); st.draw()
+        sc_ = getattr(st, "scenes", None) or _sc(st)
+        if until() and not talking and (sc_ is None or not sc_.busy()):
+            return True
+    return False
+
+
+def _shot_when(word, name):
+    done = []
+
+    def on(st):
+        if not done and any(word in l for l in said) and (getattr(st, "npc_active", False) or getattr(getattr(st, "dialogue_box", None), "visible", False)):
+            done.append(1); shot(name)
+    return on
+
+
+said.clear()
+t = town("LITTLEROOT_TOWN", "HOENN_ROUTE_101")
+t.player = t.anim_from = (5, 10); t.anim = 0; t.walk_goal = None; frames(2)
+t.step(0, -1)
+_ok = _tplay(lambda: story.story_flags.get("delta_zinnia_littleroot"), on=_shot_when("Zinnia", "scene_delta_zinnia_littleroot"))
+check(_ok and any("Zinnia" in l for l in said) and any("Aster" in l for l in said),
+      "Littleroot: out of your door after Mom's news, Zinnia and Aster are waiting, and leave up Route 101")
+said.clear()
+t = town("LITTLEROOT_TOWN", "HOENN_ROUTE_101", room="rival_2")
+_ok = _tplay(lambda: story.story_flags.get("delta_rival_keystone"), on=_shot_when("Key Stone", "scene_delta_rival_keystone"))
+check(_ok and any("Key Stone" in l for l in said) and any("Petalburg" in l for l in said),
+      f"next door, your friend's Key Stone is gone - in by the window - and she was heading for Petalburg ({type(g.current_state).__name__} {getattr(g.current_state, 'room', None)} {[(sc_.pending(x), x.get('flag')) for sc_ in [getattr(g.current_state, 'scenes', None)] if sc_ for x in sc_.list]} {said[:2]})")
+for ver, who, admin in (("ALPHA_SAPPHIRE", "Matt", "matt"), ("OMEGA_RUBY", "Courtney", "courtney")):
+    for k in ("delta_admin_petalburg_met", "delta_courtney_petalburg", "delta_matt_petalburg", "delta_steven_call_petalburg"):
+        story.story_flags.pop(k, None)
+    story.story_flags["hoenn_version"] = ver
+    said.clear(); _met = []
+    t = town("PETALBURG_CITY", "HOENN_ROUTE_102")
+    t.player = t.anim_from = (13, 10) if ver == "OMEGA_RUBY" else (5, 12); t.anim = 0; t.walk_goal = None; frames(2)   # (from the east too: the playthrough's way in)
+    t.step(-1, 0) if ver == "OMEGA_RUBY" else t.step(0, -1)
+    _sheets = set()
+
+    def _pb(st, _met=_met, _sheets=_sheets):
+        if isinstance(st, (_TIS, _TBS)):
+            _met.append(st)
+        for a in (getattr(getattr(st, "scenes", None), "actors", None) or []):
+            _sheets.add(str(a.get("sheet")))
+        if ver == "OMEGA_RUBY":
+            _shot_cw(st)
+    _shot_cw = _shot_when("Key Stone", "scene_delta_petalburg")
+    _tplay(lambda: _met, on=_pb)
+    _b = _met[0].next_state if _met and isinstance(_met[0], _TIS) and getattr(_met[0], "next_state", None) else (_met[0] if _met else None)
+    _name = str(getattr(_b, "trainer_name", "") or getattr(_b, "opponent_name", "") or (getattr(_b, "trainer_info", None) or {}).get("name", ""))
+    check(_met and any("Wally" in l for l in said) and any(f"{who}:" in l for l in said) and "em_135.png" in _sheets,
+          f"{ver}: Petalburg - {who} has Wally cornered by his door, turns on you, and battles ({_name or type(_b).__name__} {said[:3]} {sorted(_sheets)[:5]})")
+    if _met:
+        _beat(_met[0])
+        frames(2)
+    story.story_flags["delta_" + admin + "_petalburg"] = True
+    said.clear()
+    _ok = _tplay(lambda: story.story_flags.get("delta_steven_call_petalburg"), on=_shot_when("Entry Call", "scene_delta_steven_call"))
+    check(_ok and any("Steven" in l for l in said) and any("Devon" in l for l in said) and not story.story_flags.get(
+          "delta_" + ("courtney" if admin == "matt" else "matt") + "_petalburg"),
+          f"{ver}: afterwards Wally goes in, and Steven's Entry Call sends you to Devon (only {who} in this version) ({getattr(g.current_state, 'player', None)} {[(x['spec'].get('path'), x['m'].pos, x['m'].path) for x in getattr(getattr(g.current_state, 'scenes', None), 'actors', [])]} {getattr(getattr(g.current_state, 'scenes', None), 'playing', None) and g.current_state.scenes.playing[1]} {said[-2:]})")
+said.clear()
+t = town("RUSTBORO_CITY", "HOENN_ROUTE_104", room="devon_3")
+_ok = _tplay(lambda: story.story_flags.get("delta_devon_story"), on=_shot_when("Mr. Stone", "scene_delta_devon"))
+check(_ok and any("Infinity Energy" in l for l in said) and any("Granite Cave" in l for l in said),
+      "Devon's top floor: Mr. Stone tells the old weapon's story and the rocket plan, and asks for a Meteorite Shard")
+said.clear(); _met = []
+story.defeated_trainers.pop("HOENN_GRANITE_CAVE", None)
+g.walk_town_pos = g.walk_town_room = g.walk_town_exit = None
+g.arrive_floor = ("HOENN_GRANITE_CAVE", 0, [7, 4])
+story.current_area_key, story.last_area_key = "HOENN_GRANITE_CAVE", "HOENN_ROUTE_106"
+p = _PS(g); g.states["play"] = p; g.change_state(p); frames(2)
+_zon = _shot_when("painting", "scene_delta_zinnia_granite")
+_play(lambda: _met, 3000, on=lambda st: (_met.append(st) if isinstance(st, (_TIS, _TBS)) else _zon(st)))
+check(_met and any("painting" in l for l in said) and any("Aster" in l for l in said),
+      "Granite Cave's back room: Zinnia at the old painting with Aster, then her battle")
+if _met:
+    _beat(_met[0]); frames(2)
+story.story_flags["delta_zinnia_granite"] = True
+said.clear()
+_ok = _play(lambda: story.story_flags.get("got_meteorite_shard"), 3000, on=_shot_when("Meteorite Shard", "scene_delta_shard"))
+check(_ok and story.inventory.get("METEORITE_SHARD", 0) > 0 and any("Space Center" in l for l in said),
+      "she hands over a Meteorite Shard and goes; Steven calls you to the Space Center")
+story.story_flags.clear(); story.story_flags.update(_keep); story.inventory.clear(); story.inventory.update(_inv)
+
 print(f"\n##### {fails} failures")
