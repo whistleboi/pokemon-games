@@ -3342,6 +3342,9 @@ class WalkTownState(TownWalkUps, CityState):
             if _perch and img is not None:   # (someone up out of reach - Mina on the Wailord ship's roof, 12-06: drawn up there at
                 _qx, _qy, _qh = float(_perch[0]), float(_perch[1]), float(_perch[2])   # [x, y, height] in 3D; talked to from their spot below)
                 sprites.append((img, (_qx + 0.5, _qh, sc.wz(_qx, _qy) + 0.55), dn.live_height(img, LIVE_SPRITE)))
+            elif isinstance(opt, dict) and opt.get("big"):   # (far bigger than its kind: Kitakami's Loyal Three, 12-15)
+                from src.world import scene_air as _sa
+                put(img, fx, fy, tall=_sa.size({"spec": opt, "sheet": opt.get("_look")}, img, LIVE_SPRITE))
             else:
                 put(img, fx, fy)
             if mo and mo.emote > 0:   # (they've noticed you: a "!" over them)
@@ -3400,7 +3403,16 @@ class WalkTownState(TownWalkUps, CityState):
                     put(_ti, _x, _y, tall=dn.follower_height(type("_M", (), {"id": _sp})(), _ti, LIVE_SPRITE))
         for a in (self.scenes.actors if getattr(self, "scenes", None) else []):
             ax, ay = a["m"].at()
-            put(self._actor_img(a["sheet"], self._live_face(a["m"].facing), a["m"].frame(), native=bool(a.get("native"))), ax, ay)
+            _ai = self._actor_img(a["sheet"], self._live_face(a["m"].facing), a["m"].frame(), native=bool(a.get("native")))
+            if a["spec"].get("big") or a["spec"].get("air") is not None:   # (up in the air, or a giant: src/world/scene_air.py, 12-15)
+                from src.world import scene_air as _sa
+                _ah, _at = _sa.height(a, pygame.time.get_ticks()), _sa.size(a, _ai, LIVE_SPRITE)
+                if _ah is not None and _ai is not None:
+                    sprites.append((_ai, (ax + 0.5, _ah, sc.wz(ax, ay) + 0.55), _at or dn.live_height(_ai, LIVE_SPRITE)))
+                else:
+                    put(_ai, ax, ay, tall=_at)
+                continue
+            put(_ai, ax, ay)
         bar_props = []   # (models stood in the scene: [(key, prop, (x, y, z))] - a bar's "prop:" look, Alola's ride rocks)
         if getattr(sc, "bdhc", None) is not None and getattr(self, "grid", None):   # (SoulSilver's own small trees and cracked
             from src.states.overworld.dungeon_live import SS_THINGS, SS_THING_K, RouteLive   # rocks: people to the game, so not in

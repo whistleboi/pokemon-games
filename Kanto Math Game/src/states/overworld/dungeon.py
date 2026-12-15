@@ -2064,6 +2064,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def _actor_img(self, sheet, facing, frame, native=False):
         """A scene's walker: a person's walking sheet, or a Pokemon ("mon:<species>": its following sprite). native: drawn
         at the source game's own size (its 16-pixel tiles as our tiles: 5.7's Lugia in flight, Orange 11-18)."""
+        if str(sheet).startswith("sheet:"):   # (12-15: a look's own form, as maps name people - 78 of Paldea's cast drew nobody)
+            sheet = str(sheet)[6:]
         if native and not str(sheet).startswith("mon:"):
             return self._sheet_frame(sheet, facing, frame=frame, scale=max(1, round(TILE / 16)))
         if str(sheet).startswith("mon:"):

@@ -758,4 +758,25 @@ check(story.inventory.get(_sw9.HERBS[0], 0) >= 1, "Ogre Oustin' Hard: Herba Myst
 story.inventory = _inv9b
 story.story_flags.clear(); story.story_flags.update(_f9); story.inventory = _inv9; story.meal = _meal9
 
+# G13 (12-15): Fezandipiti's sighting at Scarlet's own spots; everyone in a Paldea scene draws (a "sheet:" look drew nobody)
+_om13 = T["ONI_MOUNTAIN"]
+_s13 = next((s for s in _om13["scenes"] if s.get("flag") == "pd_kt_fez_seen"), {"cast": [{}]})
+check(_s13["cast"][0].get("from") == [422, 177] and _s13["cast"][0].get("big") == 3.75 and _s13["cast"][0].get("air") == 163.5,
+      "Fezandipiti sighted off the high ledge, 3.75 times its size, 327 m up (sdc01_3gods_c_before)")
+from src.states.overworld.walk_town import WalkTownState as _WT13
+_w13 = object.__new__(_WT13); _w13.game = g
+_bad13, _n13 = set(), 0
+for _k, _m in T.items():
+    if not isinstance(_m, dict) or not any(str(a.get("sheet") or "").startswith("sheet:") for _r in [_m] + list((_m.get("rooms") or {}).values())
+                                           for _s in _r.get("scenes") or [] for a in _s.get("cast") or []):
+        continue
+    for _r in [_m] + list((_m.get("rooms") or {}).values()):
+        for _s in _r.get("scenes") or []:
+            for _a in _s.get("cast") or []:
+                if str(_a.get("sheet") or "").startswith("sheet:"):
+                    _n13 += 1
+                    if _w13._actor_img(_w13.npc_sheet(_a["sheet"]), (0, 1), 0) is None:
+                        _bad13.add(_a["sheet"])
+check(_n13 > 50 and not _bad13, f"every scene's people draw ({_n13}; none for {sorted(_bad13)})")
+
 print(f"\n##### {len(fails)} failures")
