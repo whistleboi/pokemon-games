@@ -47734,7 +47734,7 @@
      "cmccNccmc.mmccNcccc",
      "cmmmmmmm!..mmmmcmcm",
      "...................",
-     "..N................",
+     "..N.............N..",
      "............N......",
      "...................",
      "c.c.c....n....c.c.c",
@@ -47768,6 +47768,33 @@
        ]
       }
      },
+     [
+      {
+       "text": "Mr. Hyper",
+       "action": "EVENT",
+       "_hyper_training": true,
+       "event": {
+        "world": "hyper_training",
+        "region": "KANTO"
+       },
+       "condition": [
+        "beat_champion"
+       ]
+      },
+      {
+       "text": "Mr. Hyper",
+       "action": "EVENT",
+       "condition": [
+        "not:beat_champion"
+       ],
+       "_hyper_training": true,
+       "event": {
+        "lines": [
+         "Mr. Hyper: Hyper Training is for Champions! Take the title, then bring me a Lv. 100 Pokemon and a Bottle Cap."
+        ]
+       }
+      }
+     ],
      {
       "text": "Cooltrainer",
       "action": "EVENT",
@@ -112478,7 +112505,7 @@
      "cmmmm.................y.y.mmmmc",
      "c........N...............N....c",
      "c.N..........N...........N....c",
-     "c.............................c",
+     "c...N.........................c",
      "ccccccccc..........NN.ccccccccc",
      "ccccccccc.............ccccccccc",
      "ccccccccc.............ccccccccc",
@@ -112783,6 +112810,33 @@
        ]
       }
      },
+     [
+      {
+       "text": "Hyper Trainer",
+       "action": "EVENT",
+       "_hyper_training": true,
+       "event": {
+        "world": "hyper_training",
+        "region": "JOHTO"
+       },
+       "condition": [
+        "beat_johto_champion"
+       ]
+      },
+      {
+       "text": "Hyper Trainer",
+       "action": "EVENT",
+       "condition": [
+        "not:beat_johto_champion"
+       ],
+       "_hyper_training": true,
+       "event": {
+        "lines": [
+         "Hyper Trainer: Hyper Training is for Champions! Take the title, then bring me a Lv. 100 Pokemon and a Bottle Cap."
+        ]
+       }
+      }
+     ],
      {
       "text": "Pichu",
       "action": "EVENT",
@@ -360997,7 +361051,7 @@
      "cmmmm.................y.y.mmmmc",
      "c........N...............N....c",
      "c.N..........N...........N....c",
-     "c.............................c",
+     "c...N.........................c",
      "ccccccccc..........NN.ccccccccc",
      "ccccccccc.............ccccccccc",
      "ccccccccc.............ccccccccc",
@@ -361286,6 +361340,33 @@
        ]
       }
      },
+     [
+      {
+       "text": "Veteran",
+       "action": "EVENT",
+       "_hyper_training": true,
+       "event": {
+        "world": "hyper_training",
+        "region": "SINNOH"
+       },
+       "condition": [
+        "beat_sinnoh_champion"
+       ]
+      },
+      {
+       "text": "Veteran",
+       "action": "EVENT",
+       "condition": [
+        "not:beat_sinnoh_champion"
+       ],
+       "_hyper_training": true,
+       "event": {
+        "lines": [
+         "Veteran: Hyper Training is for Champions! Take the title, then bring me a Lv. 100 Pokemon and a Bottle Cap."
+        ]
+       }
+      }
+     ],
      {
       "text": "Pichu",
       "action": "EVENT",
@@ -367420,7 +367501,7 @@
      "c.N.........N.c",
      "c.............c",
      "c.............c",
-     "c.............c",
+     "c..N..........c",
      "c.............c",
      "c.............c",
      "ccccccccccccccc"
@@ -368181,6 +368262,15 @@
        "lines": [
         "A familiar tune... Miror B. is dancing in the Pyrite Colosseum, with Shadow Pokemon!"
        ]
+      }
+     },
+     {
+      "text": "Hyper Trainer",
+      "action": "EVENT",
+      "_hyper_training": true,
+      "event": {
+       "world": "hyper_training",
+       "region": "ORRE"
       }
      }
     ],
@@ -435091,7 +435181,7 @@
      "..N.......N..",
      "....!...!....",
      ".............",
-     ".............",
+     "...........N.",
      ".Ncc.....cc..",
      "..cc.....ccN.",
      "...N......N..",
@@ -435150,6 +435240,33 @@
       },
       "_look": "oi_pete.png"
      },
+     [
+      {
+       "text": "Hyper Trainer",
+       "action": "EVENT",
+       "_hyper_training": true,
+       "event": {
+        "world": "hyper_training",
+        "region": "ORANGE"
+       },
+       "condition": [
+        "beat_orange_champion"
+       ]
+      },
+      {
+       "text": "Hyper Trainer",
+       "action": "EVENT",
+       "condition": [
+        "not:beat_orange_champion"
+       ],
+       "_hyper_training": true,
+       "event": {
+        "lines": [
+         "Hyper Trainer: Hyper Training is for Champions! Take the title, then bring me a Lv. 100 Pokemon and a Bottle Cap."
+        ]
+       }
+      }
+     ],
      {
       "text": "Fan",
       "action": "EVENT",
@@ -771593,7 +771710,7 @@
      "ccc....N..c...NN....c..N....cccc",
      "cccccccmcccN........cccmcccccccc",
      "cccc.......................ccccc",
-     "ccc.........................cccc",
+     "ccc......................N..cccc",
      "cccc..N..ccc.......ccc.....ccccc",
      "cccc.....cccN......ccc.....ccccc",
      "ccc......ccc.......ccc......cccc",
@@ -772896,6 +773013,33 @@
       },
       "_look": "sheet:b2_c73.png"
      },
+     [
+      {
+       "text": "Hyper Trainer",
+       "action": "EVENT",
+       "_hyper_training": true,
+       "event": {
+        "world": "hyper_training",
+        "region": "UNOVA"
+       },
+       "condition": [
+        "beat_unova_champion"
+       ]
+      },
+      {
+       "text": "Hyper Trainer",
+       "action": "EVENT",
+       "condition": [
+        "not:beat_unova_champion"
+       ],
+       "_hyper_training": true,
+       "event": {
+        "lines": [
+         "Hyper Trainer: Hyper Training is for Champions! Take the title, then bring me a Lv. 100 Pokemon and a Bottle Cap."
+        ]
+       }
+      }
+     ],
      {
       "text": "Colress",
       "action": "EVENT",

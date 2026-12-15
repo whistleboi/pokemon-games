@@ -50,8 +50,10 @@ for _it in ("OVAL_STONE", "CRACKED_POT", "CHIPPED_POT", "REAPER_CLOTH", "UNREMAR
 check(itemlib.known("GOLD_BOTTLE_CAP"), "the Gold Bottle Cap is an item")
 _p = story.player_team[0]
 _p.ivs = {k: 3 for k in ("HP", "ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED")}
-_ok, _line = itemlib.use_more(g, _p, "GOLD_BOTTLE_CAP")
-check(_ok and set(_p.ivs.values()) == {31}, f"every gene to 31 ({_line})")
+from src.world import hyper_training as _ht   # (12-14: caps work only at Hyper Training, never from the Bag)
+_ok = not itemlib.use_more(g, _p, "GOLD_BOTTLE_CAP")[0]
+_line = _ht.train(story, _p, "ALL")
+check(_ok and set(_p.ivs.values()) == {31}, f"every gene to 31 at Hyper Training, not from the Bag ({_line})")
 check(("TERA_SHARD", 5) in paldea_ace.PRIZES, "the Ace Tournament's prizes draw Tera Shards")
 
 print("2) the forms")

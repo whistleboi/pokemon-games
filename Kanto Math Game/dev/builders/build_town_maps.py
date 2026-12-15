@@ -219,6 +219,8 @@ def main():
             reachable(name, part)
             preview(name, part)
             print(f"  {name}: {len(part['art'][0])} x {len(part['art'])}")
+    __import__("place_hyper_trainers").apply(MAPS)   # (12-14: Hyper Training in the closed regions' battle lobbies - their looks are
+    #  in dungeon_sprites.json already; dev/builders/place_hyper_trainers.py)
     safe_write(os.path.join("assets", "data", "town_maps.json"), json.dumps(MAPS, ensure_ascii=False, indent=1) + "\n")
 
 
