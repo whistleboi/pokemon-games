@@ -35,6 +35,7 @@ def heal_team(game):
     for p in game.story_manager.player_team:
         if p:
             p.heal_full()
+    game.story_manager.story_flags.pop("pd_tera_orb_empty", None)   # (and Paldea's Tera Orb charged: Scarlet's Centers, G3 12-14)
     if getattr(game.assets, "heal_sfx", None):
         game.assets.heal_sfx.play()
 

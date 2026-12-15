@@ -42,6 +42,8 @@ MENUS = {
                ("Kids' Plate", 700, "catch", None), ("Curry Rice", 900, "encounter", "ELECTRIC")],
     # (Medali's Treasure Eatery, 12-10: its own menu, not the family restaurant's - Larry's grilled rice balls, the
     #  Normal Gym's town; ordering the secret menu is still the Gym Test's)
+    # (Chic Kebab's carts, G3 12-14: Bulbapedia's two dishes and prices, their first Meal Power in ours)
+    "kebab": [("Pinchitos", 1200, "exp", None), ("Grilled Rice Balls", 950, "encounter", "FAIRY")],
     "treasure eatery": [("Grilled Rice Balls", 900, "encounter", "NORMAL"), ("Treasure Paella", 1200, "exp", None),
                         ("Golden Croquettes", 1000, "catch", None), ("Lemon Fritters", 800, "encounter", "FLYING")],
 }

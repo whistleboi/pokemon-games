@@ -1,5 +1,5 @@
 {
- "_about": "Paldea's open shops (paldea-2 12-07, Jordan's rule via region-paldea): doors into one shared room per kind, outdoor counters; names from Serebii. Made by paldea2/batch4/tools/shops_data.py; Cascarrafa added for Batch 5 (paldea2/batch5/BATCH5_BLOCKOUT.md); Medali and Montenevera added for Batch 6 (paldea2/batch6/BATCH6_BLOCKOUT.md); Alfornada added for Batch 7 (paldea2/batch7/BATCH7_BLOCKOUT.md).",
+ "_about": "Paldea's open shops (paldea-2 12-07, Jordan's rule via region-paldea): doors into one shared room per kind, outdoor counters; names from Serebii. Made by paldea2/batch4/tools/shops_data.py; Cascarrafa added for Batch 5 (paldea2/batch5/BATCH5_BLOCKOUT.md); Medali and Montenevera added for Batch 6 (paldea2/batch6/BATCH6_BLOCKOUT.md); Alfornada added for Batch 7 (paldea2/batch7/BATCH7_BLOCKOUT.md). Chic Kebab's carts added for gap G3 12-14 (the file's objects_un_skewers_cart01, by paldea-2).",
  "rooms": {
   "sandwich": "ARTAZON_SANDWICH",
   "eatery": "SHOP_EATERY",
@@ -1273,6 +1273,69 @@
    ],
    "name": "Smoochurro",
    "kind": "churros"
+  },
+  {
+   "town": "MESAGOZA",
+   "at": [
+    2392.6,
+    1655.6
+   ],
+   "name": "Chic Kebab",
+   "kind": "kebab"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4184.2,
+    2723.9
+   ],
+   "name": "Chic Kebab",
+   "kind": "kebab"
+  },
+  {
+   "town": "LEVINCIA",
+   "at": [
+    4010.7,
+    2455.8
+   ],
+   "name": "Chic Kebab",
+   "kind": "kebab"
+  },
+  {
+   "town": "ZAPAPICO",
+   "at": [
+    3086.0,
+    2813.7
+   ],
+   "name": "Chic Kebab",
+   "kind": "kebab"
+  },
+  {
+   "town": "MONTENEVERA",
+   "at": [
+    2711.9,
+    4063.5
+   ],
+   "name": "Chic Kebab",
+   "kind": "kebab"
+  },
+  {
+   "town": "CASCARRAFA",
+   "at": [
+    1504.1,
+    2828.5
+   ],
+   "name": "Chic Kebab",
+   "kind": "kebab"
+  },
+  {
+   "town": "MEDALI",
+   "at": [
+    1977.9,
+    3168.2
+   ],
+   "name": "Chic Kebab",
+   "kind": "kebab"
   }
  ]
 }
