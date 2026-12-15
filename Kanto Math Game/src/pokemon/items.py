@@ -33,12 +33,18 @@ MEDICINE = {
     "ENERGY_ROOT": {"heal": 200, "price": 1200, "text": "A very bitter root. Restores 200 HP."},
     "HEAL_POWDER": {"cure": "all", "price": 300, "text": "A very bitter powder. Cures any status condition."},
     "REVIVAL_HERB": {"revive": 1.0, "price": 2800, "text": "A very bitter herb. Revives a fainted Pokemon with all its HP."},
+    # (Hisui, crafted - G4 12-14: PLA's bitter remedies, the Potions' match; the Jubilife Muffin cures like a Full Heal)
+    "REMEDY": {"heal": 20, "price": 150, "text": "A bitter powder of Bugwort. Restores 20 HP."},
+    "FINE_REMEDY": {"heal": 60, "price": 500, "text": "A bitter remedy made finer with a Pep-Up Plant. Restores 60 HP."},
+    "SUPERB_REMEDY": {"heal": 120, "price": 1000, "text": "The finest bitter remedy, made with a Vivichoke. Restores 120 HP."},
+    "JUBILIFE_MUFFIN": {"cure": "all", "price": 250, "text": "Jubilife Village's own muffin. Cures any status condition."},
     "LAVA_COOKIE": {"cure": "all", "price": 200, "text": "Mt. Chimney's own treat, baked with volcanic ash. Cures any status condition."},
     "CASTELIACONE": {"cure": "all", "price": 100, "text": "Castelia City's famous soft-serve ice cream. Cures any status condition."},   # (B2W2, 11-20)
     "RAGE_CANDY_BAR": {"cure": "all", "price": 350, "text": "A Mahogany Town sweet you can buy in Alola too. Cures any status condition."},   # (12-02: Malie Garden's; Gen 7)
     "SWEET_HEART": {"heal": 20, "price": 100, "text": "A sweet heart-shaped chocolate. Restores 20 HP."},   # (12-02: B2W2's)
     "OLD_GATEAU": {"cure": "all", "price": 200, "text": "The Old Chateau's hidden specialty. Cures any status condition."},   # (the Royal Unova's Thursday prize, 11-21)
     "LUMIOSE_GALETTE": {"cure": "all", "price": 200, "text": "A popular pastry sold in Lumiose City. Cures any status condition."},   # (ORAS's Trick House, Hoenn 11-24)
+    "PEWTER_CRUNCHIES": {"cure": "all", "price": 250, "text": "Pewter City's famous crunchy snack. Cures any status condition."},   # (a Battle Cafe prize: Galar G8, 12-15)
     "SHALOUR_SABLE": {"cure": "all", "price": 200, "text": "Shalour City's famous shortbread. Cures any status condition."},   # (ORAS's Trick House, Hoenn 11-24)
     "BIG_MALASADA": {"cure": "all", "price": 350, "text": "Alola's favourite fried bread, extra large. Cures any status condition."},   # (USUM: Royal Avenue's malasada shop, Alola batch 19)
     "RAGECANDYBAR": {"cure": "all", "price": 300, "text": "Mahogany Town's famous candy. Cures any status condition."},   # (its Saturday prize)
@@ -73,6 +79,12 @@ BATTLE = {
     "X_SP_DEF": {"stat": "SPDEF", "price": 2000, "text": "Sharply raises Sp. Def in battle."},
     "X_SPEED": {"stat": "SPEED", "price": 1000, "text": "Sharply raises Speed in battle."},
     "X_ACCURACY": {"stat": "ACCURACY", "price": 1000, "text": "Sharply raises accuracy in battle."},
+    # (Hisui's Aux items, crafted - G4 12-14: two stats up at once, a stage each)
+    "AUX_POWER": {"stats": [["ATTACK", 1], ["SPATK", 1]], "price": 1000, "text": "Raises Attack and Sp. Atk in battle."},
+    "AUX_GUARD": {"stats": [["DEFENSE", 1], ["SPDEF", 1]], "price": 1000, "text": "Raises Defense and Sp. Def in battle."},
+    "AUX_EVASION": {"stats": [["EVASION", 1]], "price": 1000, "text": "Raises evasiveness in battle."},
+    "AUX_POWERGUARD": {"stats": [["ATTACK", 1], ["SPATK", 1], ["DEFENSE", 1], ["SPDEF", 1]], "price": 3000,
+                       "text": "Raises Attack, Sp. Atk, Defense and Sp. Def in battle."},
     "DIRE_HIT": {"focus": 2, "price": 1000, "text": "Makes critical hits much more likely in battle."},
     "GUARD_SPEC": {"mist": 5, "price": 1500, "text": "Stops your team's stats being lowered for five turns."},
     # Run from a wild Pokemon for sure (FireRed's Poke Doll, ORAS's Poke Toy, Gen 3's Fluffy Tail)
@@ -89,12 +101,16 @@ FIELD = {
     "JOY_SCENT": {"price": 600, "text": "A cologne. A Shadow Pokemon that smells it opens its heart a little."},
     "EXCITE_SCENT": {"price": 800, "text": "A cologne. A Shadow Pokemon that smells it opens its heart some more."},
     "VIVID_SCENT": {"price": 1000, "text": "A cologne. A Shadow Pokemon that smells it opens its heart a lot."},
-    # (Hisui, 12-02: what Legends: Arceus crafts, sold in Jubilife and the camps instead - Jordan, crafting is out; requests
-    #  ask for them. No effect of their own here.)
+    # (Hisui: what Legends: Arceus crafts - sold in Jubilife and the camps (12-02), and crafted since the canon gaps' G4
+    #  (12-14, src/world/hisui_craft.py); requests ask for them. No effect of their own here.)
     "MUSHROOM_CAKE": {"price": 300, "text": "A cake of mushrooms. Hisui's Pokemon love its smell."},
     "BEAN_CAKE": {"price": 200, "text": "A cake of beans. Some of Hisui's Pokemon can't resist it."},
     "GRAIN_CAKE": {"price": 250, "text": "A cake of grains, for the Pokemon of the plains."},
     "HONEY_CAKE": {"price": 400, "text": "A sweet honey cake. Pokemon follow its scent."},
+    "SALT_CAKE": {"price": 400, "text": "A salty cake. Pokemon of the shore and the snow like it."},
+    "SWAP_SNACK": {"price": 300, "text": "Bonn's swap snack, a sweet of truffle, root and mushroom."},
+    "CHOICE_DUMPLING": {"price": 400, "text": "A filling dumpling of ferns, mushrooms and grains."},
+    "TWICE_SPICED_RADISH": {"price": 600, "text": "A radish pickled twice over in salt and spice. Radisa's prize recipe."},
     "STICKY_GLOB": {"price": 300, "text": "A sticky glob. In Hisui, thrown to slow a Pokemon down."},
     "SMOKE_BOMB": {"price": 300, "text": "A smoke bomb. In Hisui, thrown to slip away unseen."},
     "SCATTER_BANG": {"price": 200, "text": "A scatter bang. In Hisui, thrown to startle a Pokemon."},
@@ -113,12 +129,16 @@ FIELD = {
     "VS_SEEKER": {"seeker": True, "keep": True, "price": 0, "text": "Use it out on a route: trainers you've beaten today may want a rematch. It recharges as you walk."},
     "C_GEAR": {"cgear": True, "keep": True, "price": 0, "text": "Black 2's C-Gear: off to the Entralink from routes and towns, your Pass Powers, a Funfest Mission's progress."},   # (12-13: src/world/funfest.py)
     "O_POWERS": {"world_item": "kalos_opowers", "keep": True, "price": 0, "text": "X's O-Powers: use one from the energy gauge - Capture, Exp. Point, Encounter and more, from Mr. Bonding."},   # (12-14: src/world/kalos_opowers.py)
+    "ROTOM_CATALOG": {"world_item": "galar_rotom", "keep": True, "price": 0, "text": "A catalog of appliances Rotom can slip into. Pick one and a Rotom in your team changes form."},   # (Galar G3 12-14: src/world/galar_rotom.py)
     "HOLO_CASTER": {"holo": True, "keep": True, "price": 0, "text": "X's Holo Caster: the Holo Clips you've been sent, kept to watch again."},   # (12-14: kalos_story.holo_caster)
     "MEDAL_BOX": {"medals": True, "keep": True, "price": 0, "text": "A box for the Medals Mr. Medal gives you. Open it to see them."},   # (B2W2's Medal Rally, starter set: src/world/medals.py; 11-20)
 }
 BALL_PRICES = {"POKE_BALLS": 1000, "GREAT_BALL": 600, "ULTRA_BALL": 800, "PREMIER_BALL": 20, "NET_BALL": 1000,
                "DIVE_BALL": 1000, "NEST_BALL": 1000, "REPEAT_BALL": 1000, "TIMER_BALL": 1000, "QUICK_BALL": 1000,
-               "DUSK_BALL": 1000, "HEAL_BALL": 300, "LUXURY_BALL": 3000}
+               "DUSK_BALL": 1000, "HEAL_BALL": 300, "LUXURY_BALL": 3000,
+               # (Hisui's own, S11: Jubilife's General Store prices - Bulbapedia; Jet / Gigaton aren't sold there: ours)
+               "HISUI_HEAVY_BALL": 120, "FEATHER_BALL": 140, "LEADEN_BALL": 320, "WING_BALL": 340,
+               "GIGATON_BALL": 640, "JET_BALL": 680}
 
 # Badges in the region -> what the Poke Mart counter adds (Gen 4 on).
 STANDARD_MART = [
@@ -170,6 +190,8 @@ HELD = {"BOOSTER_ENERGY": {"text": "Held by a Paradox Pokemon: turns on its Prot
         "FULL_INCENSE": {"price": 9600, "text": "Held: its holder always moves last."},   # (HGSS: Mt. Mortar; effect not built yet)
         "PURE_INCENSE": {"price": 9600, "text": "Give it to your lead Pokemon to hold: fewer wild Pokemon come near."},   # (HGSS: Mt. Silver, N16)
         "EXPERT_BELT": {"price": 4000, "text": "Held: its holder's super-effective moves hit harder."},   # (HGSS: Mt. Silver; effect not built yet)
+        "SACHET": {"price": 3000, "text": "A sachet filled with fragrant perfumes. (Traded holding it, a Spritzee evolves.)"},   # (Galar G8: a Battle Cafe prize)
+        "WHIPPED_DREAM": {"price": 3000, "text": "A soft and sweet treat made of fluffy, puffy whipped cream. (Traded holding it, a Swirlix evolves.)"},
         "PRISM_SCALE": {"price": 500, "text": "A mysterious scale that shines in many colours. (Traded holding it, a Feebas evolves.)"},   # (X: Lumiose, office 3 4F)
         "DESTINY_KNOT": {"price": 200, "text": "Held: if its holder falls in love, the foe does too. At the Day Care, it passes on more of a parent's strengths."},   # (HGSS: Route 26; effect not built yet)
         "BLACK_BELT": {"price": 1000, "text": "Give it to a Pokemon to hold: its Fighting-type moves hit harder."},   # (HGSS: Wesley, Lake of Rage)
@@ -398,6 +420,42 @@ def friend_gain(pokemon, n):
 # Vitamins (the games, Gen 3 on: Lilycove's 3F): each adds 10 effort points to one stat, up to 100 from vitamins
 # (and 510 in all). A stat gains a point for every 4 effort points at Lv 100 (data.Pokemon.stat_value).
 VITAMIN_EV, VITAMIN_CAP, EV_TOTAL = 10, 100, 510
+# Hisui's crafting materials (G4, 12-14): bought at PLA's prices (Anvin's Craftworks, Tuli's cart; the rest ours), sold for
+# half; found lying in the field, dropped by wild Pokemon, bought (src/world/hisui_craft.py)
+_MAT = {"APRICORN": (40, "A wild Apricorn. Crafted into Poke Balls."),
+        "TUMBLESTONE": (60, "A hard stone. Crafted into Poke Balls."),
+        "BLACK_TUMBLESTONE": (80, "A heavy black stone. Crafted into Heavy, Leaden and Gigaton Balls."),
+        "SKY_TUMBLESTONE": (100, "A light blue stone. Crafted into Feather, Wing and Jet Balls."),
+        "IRON_CHUNK": (200, "A chunk of iron. Makes Poke Balls stronger."),
+        "WOOD": (100, "A piece of wood. Anvin carves it into Pokeshi Dolls."),
+        "CAKE_LURE_BASE": (100, "The batter of every cake lure."),
+        "SPRINGY_MUSHROOM": (200, "A bouncy mushroom. Made into Mushroom Cakes."),
+        "DAZZLING_HONEY": (200, "Bright golden honey. Made into Honey Cakes."),
+        "HEARTY_GRAINS": (200, "Filling grains. Made into Grain Cakes."),
+        "PLUMP_BEANS": (200, "Fat beans. Made into Bean Cakes."),
+        "CRUNCHY_SALT": (200, "Coarse salt. Made into Salt Cakes."),
+        "CASTER_FERN": (140, "A fern that grows in the wild. Crafted into Sticky Globs, Smoke Bombs and Scatter Bangs."),
+        "SOOTFOOT_ROOT": (300, "A root that burns with a lot of smoke. Crafted into Smoke Bombs."),
+        "POP_POD": (400, "A pod that bursts with a bang. Crafted into Scatter Bangs."),
+        "SPOILED_APRICORN": (20, "An Apricorn gone bad. Crafted into Sticky Globs."),
+        "BALL_OF_MUD": (20, "A ball of sticky mud. Crafted into Sticky Globs."),
+        "MEDICINAL_LEEK": (120, "A leek good for the body. Crafted into Potions and Revives."),
+        "VIVICHOKE": (400, "A healing plant. Crafted into Hyper Potions, Superb Remedies and Revives."),
+        "PEP_UP_PLANT": (160, "A plant full of energy. Crafted into medicine."),
+        "BUGWORT": (180, "A bitter herb. Crafted into Remedies and Stealth Sprays."),
+        "KINGS_LEAF": (1000, "A rare leaf. Crafted into the strongest medicine."),
+        "SWORDCAP": (240, "A sharp mushroom. Crafted into Aux Powers."),
+        "IRON_BARKTONGUE": (240, "A hard mushroom. Crafted into Aux Guards."),
+        "DIRESHROOM": (480, "A fierce mushroom. Crafted into Dire Hits."),
+        "DOPPEL_BONNETS": (480, "A pair of mushrooms. Crafted into Aux Evasions."),
+        "CANDY_TRUFFLE": (600, "A sweet truffle. Crafted into Dire Hits and Aux Evasions."),
+        "SAND_RADISH": (800, "A radish from sandy ground. Pickled into Twice-Spiced Radishes."),
+        "HOPO_BERRY": (300, "A Berry of Hisui. Crafted into Stealth Sprays and Jubilife Muffins."),
+        "RAZZ_BERRY": (500, "A red Berry. Baked into Jubilife Muffins."),
+        "NANAB_BERRY": (200, "A sweet Berry. Pokemon like it."),
+        "PINAP_BERRY": (400, "A spicy-sour Berry. Pokemon like it.")}
+MATERIALS = {k: {"price": p, "text": t} for k, (p, t) in _MAT.items()}
+
 VITAMINS = {"HP_UP": {"stat": "HP", "price": 9800, "text": "Raises a Pokemon's HP a little, for good."},
             "PROTEIN": {"stat": "ATTACK", "price": 9800, "text": "Raises a Pokemon's Attack a little, for good."},
             "IRON": {"stat": "DEFENSE", "price": 9800, "text": "Raises a Pokemon's Defense a little, for good."},
@@ -632,6 +690,7 @@ NATURE_STATS = {"LONELY": ("ATTACK", "DEFENSE"), "ADAMANT": ("ATTACK", "SPATK"),
                 "JOLLY": ("SPEED", "SPATK"), "NAIVE": ("SPEED", "SPDEF"), "SERIOUS": None}
 MINTS = {f"{n}_MINT": n for n in NATURE_STATS}
 _STAT_LABEL = {"HP": "HP", "ATTACK": "Attack", "DEFENSE": "Defense", "SPATK": "Sp. Atk", "SPDEF": "Sp. Def", "SPEED": "Speed"}
+STAT_ORDER = ("HP", "ATTACK", "DEFENSE", "SPATK", "SPDEF", "SPEED")
 MORE_ITEMS = {**{k: {"price": 20000, "text": (f"Its scent gives a Pokemon a {n.title()} nature: more "
                                                f"{_STAT_LABEL[s[0]]}, less {_STAT_LABEL[s[1]]}." if s else
                                                "Its scent makes a Pokemon's stats grow evenly: none raised or lowered.")}
@@ -644,8 +703,16 @@ MORE_ITEMS = {**{k: {"price": 20000, "text": (f"Its scent gives a Pokemon a {n.t
               # (12-10, Kitakami / Blueberry: Mossfell Confluence's stall sells the apple at $500; the School Store
               #  the alloy for 300 BP - its money price is for any Mart that stocks it)
               "SYRUPY_APPLE": {"price": 500, "text": "A very syrupy apple. Give it to Applin and it evolves into Dipplin."},
+              "STRAWBERRY_SWEET": {"price": 500, "text": "A sweet shaped like a strawberry. Give it to Milcery, then spin - it evolves into Alcremie."},
+              "BERRY_SWEET": {"price": 500, "text": "A sweet shaped like a berry. Give it to Milcery, then spin - it evolves into Alcremie."},
+              "LOVE_SWEET": {"price": 500, "text": "A sweet shaped like a heart. Give it to Milcery, then spin - it evolves into Alcremie."},
+              "STAR_SWEET": {"price": 500, "text": "A sweet shaped like a star. Give it to Milcery, then spin - it evolves into Alcremie."},
+              "CLOVER_SWEET": {"price": 500, "text": "A sweet shaped like a clover. Give it to Milcery, then spin - it evolves into Alcremie."},
+              "FLOWER_SWEET": {"price": 500, "text": "A sweet shaped like a flower. Give it to Milcery, then spin - it evolves into Alcremie."},
+              "RIBBON_SWEET": {"price": 500, "text": "A sweet shaped like a ribbon. Give it to Milcery, then spin - it evolves into Alcremie."},
               "METAL_ALLOY": {"price": 6000, "text": "A strange metal. Give it to Duraludon and it evolves into Archaludon."}}
-APPLES = {"SWEET_APPLE", "TART_APPLE", "SYRUPY_APPLE", "METAL_ALLOY"}   # (evolution items used from the Bag:
+APPLES = {"SWEET_APPLE", "TART_APPLE", "SYRUPY_APPLE", "METAL_ALLOY",
+          "STRAWBERRY_SWEET", "BERRY_SWEET", "LOVE_SWEET", "STAR_SWEET", "CLOVER_SWEET", "FLOWER_SWEET", "RIBBON_SWEET"}   # (evolution items used from the Bag:
 #  pokemon_levels.json "840>841"/"840>842"/"840>1011"/"884>1018")
 
 
@@ -681,7 +748,7 @@ def known(item):
 
 def info(item):
     return (MEDICINE.get(item) or BATTLE.get(item) or FIELD.get(item) or HELD.get(item) or VITAMINS.get(item) or VALUABLES.get(item)
-            or ABILITY_ITEMS.get(item)
+            or ABILITY_ITEMS.get(item) or MATERIALS.get(item)
             or APRICORNS.get(item) or MORE_ITEMS.get(item) or PP_ITEMS.get(item) or ({"text": BERRY_TEXT[item]} if item in BERRY_TEXT else None)
             or ({"text": STORY_TEXT[item]} if item in STORY_TEXT else None) or {})
 
@@ -697,6 +764,8 @@ def price(item):
         from src.pokemon import cases as _cases   # (the evolution stones live in the Bag's stone case, with no entry here; Unova 11-24)
         if item in _cases.STONES:
             return STONE_PRICE
+        if item in GRIT_SELL:   # (Hisui's Grit: sells for half, as everything does - the Dust's $50 is PLA's)
+            return GRIT_SELL[item] * 2
     return got
 
 
@@ -726,6 +795,8 @@ OTHER_TEXT = {
     "RIBBON_LEGEND": "The Legend Ribbon: beat Red on Mt. Silver and every Pokemon on the team wears it (a reward, not a Bag item).",
     "MAX_MUSHROOMS": "Rare mushrooms from the Max Raid dens. Cook three into Max Soup and a Pokemon that can Gigantamax gains the Gigantamax Factor.",
     "DYNITE_ORE": "A glowing ore from the Max Lair. The scientist there trades items for it.",
+    "GALARICA_TWIG": "A twig from a Galarica tree on the Isle of Armor. Woven together, they make a Cuff or a Wreath.",   # (Galar G3 12-14)
+    "OLD_LETTER": "A letter written long ago. Paula in Hammerlocke asked you to take it to her great-grandad Frank in Ballonlea.",   # (Galar G3 12-14)
     "WOODEN_CROWN": "An old wooden crown, worn and weathered. It belongs on the statue in Freezington.",
     "LEGENDARY_CLUE_1": "Peony's first clue: the King of Bountiful Harvests, said to have lived in Freezington.",
     "LEGENDARY_CLUE_2": "Peony's second clue: giant Pokemon said to sleep in ancient ruins around the tundra.",
@@ -882,6 +953,40 @@ for _k, _t in OGERPON_MASKS.items():
 EXP_CANDY = {"EXP_CANDY_XS": 100, "EXP_CANDY_S": 800, "EXP_CANDY_M": 3000, "EXP_CANDY_L": 10000, "EXP_CANDY_XL": 30000}
 # Legends: Arceus's Origin Forme items (Jordan 12-02): used on the one Pokemon, it changes to its Origin Forme and back.
 ORIGIN_ITEMS = {"ADAMANT_CRYSTAL": 483, "LUSTROUS_GLOBE": 484, "GRISEOUS_CORE": 487}
+# Legends: Arceus's Grit (Hisui canon gaps G3, Jordan 12-14: "Grit raises EVs"). PLA's effort levels 0-10 become our effort
+# points: a level is 25 of them (level 10 = the stat's full 252). Each Grit raises one stat by one level, and only from the
+# levels it covers (Bulbapedia, Effort level): Dust 0-2, Gravel 3-5, Pebble 6-8, Rock 9. Never past 510 in all.
+GRIT = {"GRIT_DUST": (0, 2), "GRIT_GRAVEL": (3, 5), "GRIT_PEBBLE": (6, 8), "GRIT_ROCK": (9, 9)}
+GRIT_STEP = 25
+GRIT_SELL = {"GRIT_DUST": 50, "GRIT_GRAVEL": 250, "GRIT_PEBBLE": 1000, "GRIT_ROCK": 2500}   # (the Dust's $50 is PLA's; the rest ours)
+
+
+def effort_level(pokemon, stat):
+    """Legends: Arceus's effort level (0-10) for a stat, from its effort points."""
+    ev = int((getattr(pokemon, "evs", None) or {}).get(stat, 0) or 0)
+    return 10 if ev >= 252 else min(10, ev // GRIT_STEP)
+
+
+def use_grit(pokemon, item, stat):
+    """(raised, line): a Grit on one stat - the next effort level, if the Grit covers the stat's level now."""
+    lo, hi = GRIT[item]
+    lv = effort_level(pokemon, stat)
+    label = _STAT_LABEL[stat]
+    if lv >= 10:
+        return False, f"{pokemon.display_name}'s {label} can't go any higher."
+    if not lo <= lv <= hi:
+        need = next(k for k, (a, b) in GRIT.items() if a <= lv <= b).replace("_", " ").title()
+        return False, f"{pokemon.display_name}'s {label} is at effort level {lv}: that takes {need}."
+    evs = pokemon.__dict__.setdefault("evs", {})
+    have, total = int(evs.get(stat, 0) or 0), sum(int(v or 0) for v in evs.values())
+    gain = min((252 if lv == 9 else (lv + 1) * GRIT_STEP) - have, EV_TOTAL - total)
+    if gain <= 0:
+        return False, f"{pokemon.display_name} can't gain any more effort."
+    before = pokemon.get_max_hp()
+    evs[stat] = have + gain
+    if stat == "HP":
+        pokemon.current_hp = min(pokemon.get_max_hp(), pokemon.current_hp + pokemon.get_max_hp() - before)
+    return True, f"{pokemon.display_name}'s {label} rose to effort level {effort_level(pokemon, stat)}!"
 
 # Story and key items: what each is for (the Bag shows it). Kept short, in our own words.
 STORY_TEXT = {
@@ -893,6 +998,13 @@ STORY_TEXT = {
     "RED_CHAIN": "A chain woven from the lake beings' gifts. It can bind the mighty Pokemon of time and space.",
     "ORIGIN_ORE": "A strange ore from Primeval Grotto, full of power from the rift. Made into the Origin Ball.",
     "ORIGIN_BALL": "A Poke Ball made with Origin Ore, strong enough to hold a Pokemon from beyond the rift.",
+    # (Hisui canon gaps, 12-14: Grit, the Seed of Mastery and Sticky Glob materials, in our words)
+    "GRIT_DUST": "Mysterious dust. Raises the effort level of one of a Pokemon's stats - only up to level 3.",
+    "GRIT_GRAVEL": "Mysterious gravel. Raises the effort level of one of a Pokemon's stats from level 3 up to level 6.",
+    "GRIT_PEBBLE": "A mysterious pebble. Raises the effort level of one of a Pokemon's stats from level 6 up to level 9.",
+    "GRIT_ROCK": "A mysterious rock. Raises the effort level of one of a Pokemon's stats from level 9 to the top, 10.",
+    "CRAFTING_KIT": "A kit of tools for crafting items from materials anywhere you are, out in the wilds of Hisui.",
+    "SEED_OF_MASTERY": "A seed full of a Pokemon's will to grow. Zisu uses it to help a Pokemon master a move.",
     "FOREST_BALM": "A balm Kleavor loves. Throw it at the frenzied Lord of the Woods to calm it.",
     "MARSH_BALM": "A balm Lilligant loves. Throw it at the frenzied Lady of the Ridge to calm her.",
     "VOLCANO_BALM": "A balm Arcanine loves. Throw it at the frenzied Lord of the Isle to calm it.",
@@ -921,6 +1033,7 @@ STORY_TEXT = {
     "AMULET_COIN": "While you have it, battles pay out twice the prize money.",
     "SHINY_CHARM": "A shining charm: shiny Pokemon turn up more often while you have it.",
     "EXP_CHARM": "A charm from Kitakami's Ogre Oustin': while you have it, your Pokemon earn half again as much XP.",
+    "MARK_CHARM": "A mysterious and unique charm that increases the chance of finding a Pokemon with a mark.",
     "OVAL_CHARM": "An oval charm: while you have it, the Day Care finds Eggs sooner.",
     "PERMIT": "A permit to visit the Nature Preserve: show it to the pilot at Mistralton's Cargo Service.",
     "EVERSTONE": "Give it to a Pokemon to hold: it won't evolve while it does.",
@@ -949,6 +1062,8 @@ STORY_TEXT = {
     "COIN_CASE": "A case for Game Corner coins.",
     "CONTEST_PASS": "Lets you enter Pokemon Contests.",
     "DEVON_SCOPE": "A scope that shows Pokemon you can't see.",
+    "METEORITE_SHARD": "A glowing shard of an old meteorite. Rayquaza is drawn to its power.",
+    "PAIR_OF_TICKETS": "Two tickets to watch the meteor shower at the Mossdeep Space Center.",
     "SILPH_SCOPE": "A scope that shows ghosts for what they really are.",
     "DIPLOMA": "Proof that you completed the Pokedex.",
     "PALDEA_DIPLOMA": "Proof that you caught every Pokemon in the Paldea Pokedex. Signed by Director Clavell.",

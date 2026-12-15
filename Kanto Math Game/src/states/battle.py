@@ -1463,6 +1463,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
 
     def _phase_next(self, messages):
         """The foe is knocked out: with a phase left it is back in the next (True; its lines added to messages)."""
+        if self._foe_on_faint(messages):
+            return True
         ph = self.__dict__.get("phases")
         foe = self.opponent_pokemon
         if not ph or foe is None or self.opponent_hp > 0:
@@ -1478,6 +1480,26 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         self._phase_i = i + 1
         self.turn_actions.clear()   # (its queued move is gone with the old mask)
         messages.extend(self._phase_apply(foe, ph[i + 1]))
+        return True
+
+    def _foe_on_faint(self, messages):
+        """(12-14, Systems 2 for Hisui's Nobles; any region) A foe may carry on_faint(battle), set on the Pokemon itself:
+        when it is knocked out (by a move, or by poison, recoil...) the hook is called. True, or a list of lines, keeps it
+        standing - its HP back (to full if the hook left it at 0), no faint, no XP, no catch window, its queued move gone;
+        the lines are shown. False / None: it faints as usual. A foe with no on_faint is never touched."""
+        foe = self.opponent_pokemon
+        hook = foe.__dict__.get("on_faint") if foe is not None else None
+        if not callable(hook) or self.opponent_hp > 0:
+            return False
+        got = hook(self)
+        if not got:
+            return False
+        if foe.current_hp <= 0:
+            foe.current_hp = foe.get_max_hp()
+        self.opponent_hp = foe.current_hp
+        self.turn_actions.clear()
+        if isinstance(got, (list, tuple)):
+            messages.extend(str(x) for x in got)
         return True
 
     def _phase_apply(self, foe, p, first=False):
@@ -3618,7 +3640,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                         self.action_menu.set_visibility(False)
                         self.phase = "PLAYER_SUMMON"
                         self.player_summon_anim = PokemonSummonAnimation(self.game, self.player_pokemon, "player", use_back_sprite=True)
-                        self.dialogue_box.reset(f"Go! {self.player_pokemon.display_name}!")
+                        self.dialogue_box.reset(f"Go! {__import__('src.world.galar_marks', fromlist=['named']).named(self.player_pokemon, upper=False)}!")   # (its title too: G7)
 
                 elif self.fainting_side == "player":
                     self.player_pokemon.current_hp = 0
@@ -3956,6 +3978,10 @@ class WildBattleState(TrainerBattleState):
         self.btn_no.callback = self.catch_no
         self.sos_ally = None  # an ally called by S.O.S., waiting to step in
         self.sos_chain = 0
+        if not is_boss_battle:   # (Galar's marks: a wild one may carry one, worn as its title - src/world/galar_marks.py, G7)
+            from src.world import galar_marks as _gm
+            if _gm.roll(game, pokemon, area_name, fishing=bool(getattr(pokemon, "_hooked", False))):
+                self._form_msgs.insert(0, f"Wild {_gm.named(pokemon)} appeared!")
         if self.no_usable_party:
             self.trigger_outro(win=False)
 
@@ -4675,7 +4701,8 @@ class TrainerIntroState(GameState):
             mons = [m for m in (ns.o_slots if side == "opponent" else ns.p_slots) if m is not None]
         else:
             mons = [ns.opponent_pokemon if side == "opponent" else ns.player_pokemon]
-        names = [m.display_name.upper() for m in mons]
+        from src.world.galar_marks import named   # (each with the title it wears, if any: G7 12-14)
+        names = [named(m) for m in mons]
         return ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 2 else " and ".join(names)   # (three: a triple battle)
 
     def _start_foe_out(self):
@@ -4695,9 +4722,10 @@ class TrainerIntroState(GameState):
         self.t = 0
         self.hold = 0
         ns = self.next_state
+        from src.world import galar_marks as _gm   # (a title worn: "Go! NICKIT the Peckish!" - G7 12-14)
         if getattr(ns, "partner_name", None):   # (yours, then your partner's)
             mine, theirs = ns.p_slots[0], ns.p_slots[1]
-            self.dialogue_box.reset([f"Go! {mine.display_name.upper()}!"] +
+            self.dialogue_box.reset([f"Go! {_gm.named(mine)}!"] +
                                     ([f"{ns.partner_name.upper()} sent out {theirs.display_name.upper()}!"] if theirs else []))
         else:
             self.dialogue_box.reset([f"Go! {self._out_names('player')}!"])

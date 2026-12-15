@@ -1,0 +1,14551 @@
+{
+"source": "plmaterials.py (poke_misc / poke_drop_item / placement item.bin)",
+"drops": {
+"25": {
+"drop": [
+"Oran Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"26": {
+"drop": [
+"Sitrus Berry",
+25,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"35": {
+"drop": [
+"Leppa Berry",
+30,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"36": {
+"drop": [
+"Leppa Berry",
+30,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"37": {
+"drop": [
+"Rawst Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"37_1": {
+"drop": [
+"Aspear Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"38": {
+"drop": [
+"Rawst Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"38_1": {
+"drop": [
+"Aspear Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"41": {
+"drop": [
+"Chesto Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"42": {
+"drop": [
+"Chesto Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"46": {
+"drop": [
+"Springy Mushroom",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"47": {
+"drop": [
+"Springy Mushroom",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"54": {
+"drop": [
+"Medicinal Leek",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"55": {
+"drop": [
+"Medicinal Leek",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"58_1": {
+"drop": [
+"Rawst Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"59_1": {
+"drop": [
+"Rawst Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"59_2": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"63": {
+"drop": [
+"Hopo Berry",
+30,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"64": {
+"drop": [
+"Hopo Berry",
+30,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"65": {
+"drop": [
+"Hopo Berry",
+30,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"66": {
+"drop": [
+"Tumblestone",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"67": {
+"drop": [
+"Tumblestone",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"68": {
+"drop": [
+"Tumblestone",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"72": {
+"drop": [
+"Pecha Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"73": {
+"drop": [
+"Pecha Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"74": {
+"drop": [
+"Tumblestone",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"75": {
+"drop": [
+"Tumblestone",
+40,
+"Black Augurite",
+8
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"76": {
+"drop": [
+"Tumblestone",
+40,
+"Black Augurite",
+8
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"77": {
+"drop": [
+"Rawst Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"78": {
+"drop": [
+"Rawst Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"81": {
+"drop": [
+"Iron Chunk",
+30,
+"Metal Coat",
+7
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"82": {
+"drop": [
+"Iron Chunk",
+30,
+"Metal Coat",
+7
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"92": {
+"drop": [
+"Chesto Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"93": {
+"drop": [
+"Chesto Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"94": {
+"drop": [
+"Chesto Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"95": {
+"drop": [
+"Black Tumblestone",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"100_1": {
+"drop": [
+"Caster Fern",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"101_1": {
+"drop": [
+"Caster Fern",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"101_2": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"108": {
+"drop": [
+"Caster Fern",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"111": {
+"drop": [
+"Black Tumblestone",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"112": {
+"drop": [
+"Black Tumblestone",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"113": {
+"drop": [
+"Razz Berry",
+30,
+"Oval Stone",
+10
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"114": {
+"drop": [
+"Medicinal Leek",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"122": {
+"drop": [
+"Chesto Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"123": {
+"drop": [
+"Wood",
+25,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"125": {
+"drop": [
+"Cheri Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"126": {
+"drop": [
+"Rawst Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"129": {
+"drop": [
+"Tumblestone",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"130": {
+"drop": [
+"Sky Tumblestone",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"133": {
+"drop": [
+"Razz Berry",
+30,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"134": {
+"drop": [
+"Razz Berry",
+30,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"135": {
+"drop": [
+"Razz Berry",
+30,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"136": {
+"drop": [
+"Razz Berry",
+30,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"137": {
+"drop": [
+"Sky Tumblestone",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"143": {
+"drop": [
+"Sitrus Berry",
+25,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"155": {
+"drop": [
+"Oran Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"156": {
+"drop": [
+"Sitrus Berry",
+25,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"157_1": {
+"drop": [
+"Sitrus Berry",
+35,
+"King's Leaf",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"169": {
+"drop": [
+"Chesto Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"172": {
+"drop": [
+"Oran Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"173": {
+"drop": [
+"Leppa Berry",
+30,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"175": {
+"drop": [
+"Leppa Berry",
+30,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"176": {
+"drop": [
+"Leppa Berry",
+30,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"185": {
+"drop": [
+"Black Tumblestone",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"190": {
+"drop": [
+"Nanab Berry",
+30,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"193": {
+"drop": [
+"Hearty Grains",
+35,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"196": {
+"drop": [
+"Razz Berry",
+30,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"197": {
+"drop": [
+"Razz Berry",
+30,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"198": {
+"drop": [
+"Plump Beans",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"200": {
+"drop": [
+"Bugwort",
+35,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_1": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_2": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_3": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_4": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_5": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_6": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_7": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_8": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_9": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_10": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_11": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_12": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_13": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_14": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_15": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_16": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_17": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_18": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_19": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_20": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_21": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_22": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_23": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_24": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_25": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_26": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"201_27": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"207": {
+"drop": [
+"Crunchy Salt",
+35,
+"Razor Fang",
+8
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"208": {
+"drop": [
+"Iron Chunk",
+30,
+"Metal Coat",
+7
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"211_1": {
+"drop": [
+"Pop Pod",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"212": {
+"drop": [
+"Iron Chunk",
+30,
+"Metal Coat",
+7
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"214": {
+"drop": [
+"Dazzling Honey",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"215": {
+"drop": [
+"Pep-Up Plant",
+35,
+"Razor Claw",
+8
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"215_1": {
+"drop": [
+"Pep-Up Plant",
+35,
+"Razor Claw",
+8
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"216": {
+"drop": [
+"Dazzling Honey",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"217": {
+"drop": [
+"Dazzling Honey",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"220": {
+"drop": [
+"Crunchy Salt",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"221": {
+"drop": [
+"Crunchy Salt",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"223": {
+"drop": [
+"Pop Pod",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"224": {
+"drop": [
+"Pop Pod",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"226": {
+"drop": [
+"Sky Tumblestone",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"233": {
+"drop": [
+"Sky Tumblestone",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"234": {
+"drop": [
+"Pep-Up Plant",
+35,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"239": {
+"drop": [
+"Cheri Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"240": {
+"drop": [
+"Rawst Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"242": {
+"drop": [
+"Razz Berry",
+30,
+"Oval Stone",
+10
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"265": {
+"drop": [
+"Apricorn",
+40,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"266": {
+"drop": [
+"Apricorn",
+40,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"267": {
+"drop": [
+"Dazzling Honey",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"268": {
+"drop": [
+"Apricorn",
+40,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"269": {
+"drop": [
+"Dazzling Honey",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"280": {
+"drop": [
+"Medicinal Leek",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"281": {
+"drop": [
+"Medicinal Leek",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"282": {
+"drop": [
+"Medicinal Leek",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"299": {
+"drop": [
+"Iron Chunk",
+30,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"315": {
+"drop": [
+"Hearty Grains",
+35,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"339": {
+"drop": [
+"Oran Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"340": {
+"drop": [
+"Sitrus Berry",
+25,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"355": {
+"drop": [
+"Bugwort",
+35,
+"Reaper Cloth",
+8
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"356": {
+"drop": [
+"Bugwort",
+35,
+"Reaper Cloth",
+8
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"358": {
+"drop": [
+"Sky Tumblestone",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"361": {
+"drop": [
+"Medicinal Leek",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"362": {
+"drop": [
+"Iron Chunk",
+30,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"363": {
+"drop": [
+"Plump Beans",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"364": {
+"drop": [
+"Plump Beans",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"365": {
+"drop": [
+"Plump Beans",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"387": {
+"drop": [
+"Oran Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"388": {
+"drop": [
+"Sitrus Berry",
+25,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"389": {
+"drop": [
+"Sitrus Berry",
+35,
+"King's Leaf",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"390": {
+"drop": [
+"Oran Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"391": {
+"drop": [
+"Sitrus Berry",
+25,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"392": {
+"drop": [
+"Sitrus Berry",
+35,
+"King's Leaf",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"393": {
+"drop": [
+"Oran Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"394": {
+"drop": [
+"Sitrus Berry",
+25,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"395": {
+"drop": [
+"Sitrus Berry",
+35,
+"King's Leaf",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"396": {
+"drop": [
+"Apricorn",
+40,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"397": {
+"drop": [
+"Apricorn",
+40,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"398": {
+"drop": [
+"Apricorn",
+40,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"399": {
+"drop": [
+"Oran Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"400": {
+"drop": [
+"Oran Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"401": {
+"drop": [
+"Apricorn",
+40,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"402": {
+"drop": [
+"Apricorn",
+40,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"403": {
+"drop": [
+"Cheri Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"404": {
+"drop": [
+"Cheri Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"405": {
+"drop": [
+"Cheri Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"406": {
+"drop": [
+"Hearty Grains",
+35,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"407": {
+"drop": [
+"Hearty Grains",
+35,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"408": {
+"drop": [
+"Black Tumblestone",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"409": {
+"drop": [
+"Black Tumblestone",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"410": {
+"drop": [
+"Black Tumblestone",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"411": {
+"drop": [
+"Black Tumblestone",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"412": {
+"drop": [
+"Vivichoke",
+65,
+"Lum Berry",
+20
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"412_1": {
+"drop": [
+"Vivichoke",
+65,
+"Lum Berry",
+20
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"412_2": {
+"drop": [
+"Vivichoke",
+65,
+"Lum Berry",
+20
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"413": {
+"drop": [
+"Lum Berry",
+65,
+"King's Leaf",
+30
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"413_1": {
+"drop": [
+"Lum Berry",
+65,
+"King's Leaf",
+30
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"413_2": {
+"drop": [
+"Lum Berry",
+65,
+"King's Leaf",
+30
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"414": {
+"drop": [
+"Dazzling Honey",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"414_1": {
+"drop": [
+"Dazzling Honey",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"414_2": {
+"drop": [
+"Dazzling Honey",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"415": {
+"drop": [
+"Dazzling Honey",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"416": {
+"drop": [
+"Dazzling Honey",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"417": {
+"drop": [
+"Oran Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"418": {
+"drop": [
+"Medicinal Leek",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"419": {
+"drop": [
+"Medicinal Leek",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"420": {
+"drop": [
+"Vivichoke",
+65,
+"Lum Berry",
+20
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"421": {
+"drop": [
+"Lum Berry",
+65,
+"King's Leaf",
+30
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"421_1": {
+"drop": [
+"Lum Berry",
+65,
+"King's Leaf",
+30
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"422": {
+"drop": [
+"Pinap Berry",
+30,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"422_1": {
+"drop": [
+"Nanab Berry",
+30,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"423": {
+"drop": [
+"Pinap Berry",
+30,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"423_1": {
+"drop": [
+"Nanab Berry",
+30,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"424": {
+"drop": [
+"Nanab Berry",
+30,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"425": {
+"drop": [
+"Bugwort",
+35,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"426": {
+"drop": [
+"Bugwort",
+35,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"427": {
+"drop": [
+"Oran Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"428": {
+"drop": [
+"Oran Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"429": {
+"drop": [
+"Bugwort",
+35,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"430": {
+"drop": [
+"Plump Beans",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"431": {
+"drop": [
+"Caster Fern",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"432": {
+"drop": [
+"Caster Fern",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"433": {
+"drop": [
+"Sky Tumblestone",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"434": {
+"drop": [
+"Pecha Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"435": {
+"drop": [
+"Pecha Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"436": {
+"drop": [
+"Iron Chunk",
+30,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"437": {
+"drop": [
+"Iron Chunk",
+30,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"438": {
+"drop": [
+"Black Tumblestone",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"439": {
+"drop": [
+"Chesto Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"440": {
+"drop": [
+"Razz Berry",
+30,
+"Oval Stone",
+10
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"441": {
+"drop": [
+"Plump Beans",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"442": {
+"drop": [
+"Bugwort",
+35,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"443": {
+"drop": [
+"Crunchy Salt",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"444": {
+"drop": [
+"Crunchy Salt",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"445": {
+"drop": [
+"Crunchy Salt",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"446": {
+"drop": [
+"Sitrus Berry",
+25,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"447": {
+"drop": [
+"Iron Chunk",
+30,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"448": {
+"drop": [
+"Iron Chunk",
+30,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"449": {
+"drop": [
+"Sootfoot Root",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"450": {
+"drop": [
+"Sootfoot Root",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"451": {
+"drop": [
+"Black Tumblestone",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"452": {
+"drop": [
+"Black Tumblestone",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"453": {
+"drop": [
+"Tumblestone",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"454": {
+"drop": [
+"Tumblestone",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"455": {
+"drop": [
+"Caster Fern",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"456": {
+"drop": [
+"Bugwort",
+35,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"457": {
+"drop": [
+"Bugwort",
+35,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"458": {
+"drop": [
+"Sky Tumblestone",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"459": {
+"drop": [
+"Sootfoot Root",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"460": {
+"drop": [
+"Sootfoot Root",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"461": {
+"drop": [
+"Pep-Up Plant",
+35,
+"Razor Claw",
+8
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"462": {
+"drop": [
+"Iron Chunk",
+30,
+"Metal Coat",
+7
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"463": {
+"drop": [
+"Caster Fern",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"464": {
+"drop": [
+"Black Tumblestone",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"465": {
+"drop": [
+"Medicinal Leek",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"466": {
+"drop": [
+"Cheri Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"467": {
+"drop": [
+"Rawst Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"468": {
+"drop": [
+"Leppa Berry",
+30,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"469": {
+"drop": [
+"Hearty Grains",
+35,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"470": {
+"drop": [
+"Razz Berry",
+30,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"471": {
+"drop": [
+"Razz Berry",
+30,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"472": {
+"drop": [
+"Crunchy Salt",
+35,
+"Razor Fang",
+8
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"473": {
+"drop": [
+"Crunchy Salt",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"474": {
+"drop": [
+"Sky Tumblestone",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"475": {
+"drop": [
+"Medicinal Leek",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"476": {
+"drop": [
+"Iron Chunk",
+30,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"477": {
+"drop": [
+"Bugwort",
+35,
+"Reaper Cloth",
+8
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"478": {
+"drop": [
+"Hopo Berry",
+30,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"479": {
+"drop": [
+"Tumblestone",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"479_1": {
+"drop": [
+"Tumblestone",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"479_2": {
+"drop": [
+"Tumblestone",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"479_3": {
+"drop": [
+"Tumblestone",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"479_4": {
+"drop": [
+"Tumblestone",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"479_5": {
+"drop": [
+"Tumblestone",
+40,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"480": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"481": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"482": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"483": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"483_1": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"484": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"484_1": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"485": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"486": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"487": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"487_1": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"488": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"489": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"490": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"491": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"492": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"492_1": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"493": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"493_1": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"493_2": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"493_3": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"493_4": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"493_5": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"493_6": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"493_7": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"493_8": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"493_9": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"493_10": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"493_11": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"493_12": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"493_13": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"493_14": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"493_15": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"493_16": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"493_17": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"493_18": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"501": {
+"drop": [
+"Oran Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"502": {
+"drop": [
+"Sitrus Berry",
+25,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"503_1": {
+"drop": [
+"Sitrus Berry",
+35,
+"King's Leaf",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"548": {
+"drop": [
+"Vivichoke",
+65,
+"Lum Berry",
+20
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"549_1": {
+"drop": [
+"Lum Berry",
+65,
+"King's Leaf",
+30
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"549_2": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"550_2": {
+"drop": [
+"Pop Pod",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"570_1": {
+"drop": [
+"Hopo Berry",
+30,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"571_1": {
+"drop": [
+"Hopo Berry",
+30,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"627": {
+"drop": [
+"Sootfoot Root",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"628_1": {
+"drop": [
+"Sootfoot Root",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"641": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"641_1": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"642": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"642_1": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"645": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"645_1": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"700": {
+"drop": [
+"Razz Berry",
+30,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"704": {
+"drop": [
+"Springy Mushroom",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"705_1": {
+"drop": [
+"Springy Mushroom",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"706_1": {
+"drop": [
+"Springy Mushroom",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"712": {
+"drop": [
+"Crunchy Salt",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"713_1": {
+"drop": [
+"Crunchy Salt",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"713_2": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"722": {
+"drop": [
+"Oran Berry",
+35,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy S",
+100,
+"Seed of Mastery",
+10
+]
+},
+"723": {
+"drop": [
+"Sitrus Berry",
+25,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"724_1": {
+"drop": [
+"Sitrus Berry",
+35,
+"King's Leaf",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"899": {
+"drop": [
+"Pep-Up Plant",
+35,
+"Vivichoke",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"900": {
+"drop": [
+"Wood",
+25,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"900_1": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"901": {
+"drop": [
+"Sitrus Berry",
+25,
+"Spoiled Apricorn",
+15
+],
+"alpha": [
+"Exp. Candy L",
+100,
+"Seed of Mastery",
+40
+]
+},
+"902": {
+"drop": [
+"Pop Pod",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"902_1": {
+"drop": [
+"Pop Pod",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"903": {
+"drop": [
+"Pep-Up Plant",
+35,
+"Razor Claw",
+8
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"904": {
+"drop": [
+"Pop Pod",
+35,
+"Ball of Mud",
+15
+],
+"alpha": [
+"Exp. Candy M",
+100,
+"Seed of Mastery",
+20
+]
+},
+"905": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+},
+"905_1": {
+"drop": [
+"None",
+0,
+"None",
+0
+],
+"alpha": [
+"None",
+0,
+"None",
+0
+]
+}
+},
+"spots": [
+[
+"ASPIRATION_HILL",
+115,
+130,
+"Medicinal Leek"
+],
+[
+"ASPIRATION_HILL",
+83,
+107,
+"Medicinal Leek"
+],
+[
+"ASPIRATION_HILL",
+91,
+92,
+"Medicinal Leek"
+],
+[
+"ASPIRATION_HILL",
+65,
+91,
+"Medicinal Leek"
+],
+[
+"ASPIRATION_HILL",
+32,
+82,
+"Medicinal Leek"
+],
+[
+"ASPIRATION_HILL",
+77,
+86,
+"Apricorn"
+],
+[
+"ASPIRATION_HILL",
+84,
+129,
+"Medicinal Leek"
+],
+[
+"ASPIRATION_HILL",
+118,
+110,
+"Medicinal Leek"
+],
+[
+"ASPIRATION_HILL",
+104,
+85,
+"Medicinal Leek"
+],
+[
+"ASPIRATION_HILL",
+83,
+128,
+"Medicinal Leek"
+],
+[
+"ASPIRATION_HILL",
+80,
+62,
+"Medicinal Leek"
+],
+[
+"HORSESHOE_PLAINS",
+26,
+18,
+"Iron Chunk"
+],
+[
+"ASPIRATION_HILL",
+94,
+32,
+"Iron Chunk"
+],
+[
+"ASPIRATION_HILL",
+107,
+70,
+"Medicinal Leek"
+],
+[
+"HORSESHOE_PLAINS",
+29,
+88,
+"Medicinal Leek"
+],
+[
+"HORSESHOE_PLAINS",
+5,
+111,
+"Medicinal Leek"
+],
+[
+"GRUELING_GROVE",
+24,
+80,
+"Medicinal Leek"
+],
+[
+"HORSESHOE_PLAINS",
+69,
+119,
+"Medicinal Leek"
+],
+[
+"GRUELING_GROVE",
+4,
+100,
+"Medicinal Leek"
+],
+[
+"ASPIRATION_HILL",
+110,
+56,
+"Medicinal Leek"
+],
+[
+"HORSESHOE_PLAINS",
+35,
+63,
+"Medicinal Leek"
+],
+[
+"GRUELING_GROVE",
+13,
+93,
+"Medicinal Leek"
+],
+[
+"GRUELING_GROVE",
+18,
+111,
+"Medicinal Leek"
+],
+[
+"HORSESHOE_PLAINS",
+68,
+82,
+"Medicinal Leek"
+],
+[
+"ASPIRATION_HILL",
+111,
+38,
+"Medicinal Leek"
+],
+[
+"ASPIRATION_HILL",
+88,
+53,
+"Medicinal Leek"
+],
+[
+"HORSESHOE_PLAINS",
+13,
+82,
+"Medicinal Leek"
+],
+[
+"HORSESHOE_PLAINS",
+67,
+95,
+"Medicinal Leek"
+],
+[
+"HORSESHOE_PLAINS",
+81,
+93,
+"Medicinal Leek"
+],
+[
+"HORSESHOE_PLAINS",
+85,
+74,
+"Medicinal Leek"
+],
+[
+"ASPIRATION_HILL",
+119,
+88,
+"Medicinal Leek"
+],
+[
+"HORSESHOE_PLAINS",
+20,
+99,
+"Medicinal Leek"
+],
+[
+"HORSESHOE_PLAINS",
+25,
+49,
+"Medicinal Leek"
+],
+[
+"HORSESHOE_PLAINS",
+33,
+106,
+"Medicinal Leek"
+],
+[
+"ASPIRATION_HILL",
+126,
+59,
+"Medicinal Leek"
+],
+[
+"HORSESHOE_PLAINS",
+5,
+29,
+"Medicinal Leek"
+],
+[
+"HORSESHOE_PLAINS",
+32,
+30,
+"Medicinal Leek"
+],
+[
+"HORSESHOE_PLAINS",
+2,
+43,
+"Medicinal Leek"
+],
+[
+"HORSESHOE_PLAINS",
+79,
+62,
+"Medicinal Leek"
+],
+[
+"HORSESHOE_PLAINS",
+92,
+41,
+"Medicinal Leek"
+],
+[
+"HORSESHOE_PLAINS",
+104,
+58,
+"Medicinal Leek"
+],
+[
+"HORSESHOE_PLAINS",
+75,
+37,
+"Medicinal Leek"
+],
+[
+"HORSESHOE_PLAINS",
+53,
+38,
+"Medicinal Leek"
+],
+[
+"HORSESHOE_PLAINS",
+99,
+38,
+"Iron Chunk"
+],
+[
+"HORSESHOE_PLAINS",
+70,
+20,
+"Iron Chunk"
+],
+[
+"HORSESHOE_PLAINS",
+59,
+123,
+"Iron Chunk"
+],
+[
+"GRUELING_GROVE",
+25,
+134,
+"Vivichoke"
+],
+[
+"HORSESHOE_PLAINS",
+81,
+46,
+"Vivichoke"
+],
+[
+"HORSESHOE_PLAINS",
+45,
+68,
+"Vivichoke"
+],
+[
+"DEERTRACK_PATH",
+61,
+55,
+"Medicinal Leek"
+],
+[
+"ASPIRATION_HILL",
+31,
+118,
+"Iron Chunk"
+],
+[
+"FLOARO_GARDENS",
+94,
+125,
+"Iron Chunk"
+],
+[
+"ASPIRATION_HILL",
+10,
+50,
+"Iron Chunk"
+],
+[
+"DEERTRACK_PATH",
+21,
+12,
+"Iron Chunk"
+],
+[
+"DEERTRACK_PATH",
+22,
+1,
+"Wood"
+],
+[
+"DEERTRACK_PATH",
+59,
+32,
+"Wood"
+],
+[
+"DEERTRACK_PATH",
+50,
+6,
+"Wood"
+],
+[
+"ASPIRATION_HILL",
+13,
+83,
+"King's Leaf"
+],
+[
+"FLOARO_GARDENS",
+97,
+112,
+"Medicinal Leek"
+],
+[
+"ASPIRATION_HILL",
+7,
+113,
+"Vivichoke"
+],
+[
+"DEERTRACK_PATH",
+35,
+38,
+"Iron Chunk"
+],
+[
+"FLOARO_GARDENS",
+109,
+102,
+"Medicinal Leek"
+],
+[
+"ASPIRATION_HILL",
+46,
+108,
+"Medicinal Leek"
+],
+[
+"DEERTRACK_PATH",
+70,
+26,
+"Medicinal Leek"
+],
+[
+"ASPIRATION_HILL",
+18,
+123,
+"Medicinal Leek"
+],
+[
+"ASPIRATION_HILL",
+60,
+100,
+"Medicinal Leek"
+],
+[
+"ASPIRATION_HILL",
+16,
+67,
+"Vivichoke"
+],
+[
+"FLOARO_GARDENS",
+62,
+109,
+"Iron Chunk"
+],
+[
+"FLOARO_GARDENS",
+72,
+65,
+"Vivichoke"
+],
+[
+"FLOARO_GARDENS",
+94,
+77,
+"Bugwort"
+],
+[
+"FLOARO_GARDENS",
+68,
+52,
+"Bugwort"
+],
+[
+"FLOARO_GARDENS",
+64,
+82,
+"Bugwort"
+],
+[
+"LAKE_VERITY",
+69,
+28,
+"Iron Chunk"
+],
+[
+"FLOARO_GARDENS",
+80,
+92,
+"Bugwort"
+],
+[
+"FLOARO_GARDENS",
+83,
+59,
+"Bugwort"
+],
+[
+"FLOARO_GARDENS",
+88,
+70,
+"Vivichoke"
+],
+[
+"FLOARO_GARDENS",
+72,
+80,
+"Vivichoke"
+],
+[
+"FLOARO_GARDENS",
+71,
+118,
+"Iron Chunk"
+],
+[
+"DEERTRACK_PATH",
+133,
+18,
+"Wood"
+],
+[
+"DEERTRACK_PATH",
+105,
+29,
+"Wood"
+],
+[
+"DEERTRACK_HEIGHTS",
+3,
+11,
+"Wood"
+],
+[
+"DEERTRACK_HEIGHTS",
+40,
+10,
+"Medicinal Leek"
+],
+[
+"DEERTRACK_PATH",
+141,
+9,
+"Medicinal Leek"
+],
+[
+"DEERTRACK_PATH",
+96,
+48,
+"Medicinal Leek"
+],
+[
+"DEERTRACK_PATH",
+114,
+12,
+"Medicinal Leek"
+],
+[
+"DEERTRACK_PATH",
+117,
+45,
+"Iron Chunk"
+],
+[
+"DEERTRACK_HEIGHTS",
+7,
+34,
+"Iron Chunk"
+],
+[
+"DEERTRACK_HEIGHTS",
+60,
+21,
+"Iron Chunk"
+],
+[
+"DEERTRACK_PATH",
+148,
+63,
+"Iron Chunk"
+],
+[
+"DEERTRACK_PATH",
+141,
+30,
+"Medicinal Leek"
+],
+[
+"DEERTRACK_PATH",
+157,
+45,
+"Pep-Up Plant"
+],
+[
+"DEERTRACK_HEIGHTS",
+12,
+41,
+"Pep-Up Plant"
+],
+[
+"HORSESHOE_PLAINS",
+91,
+136,
+"Medicinal Leek"
+],
+[
+"HORSESHOE_PLAINS",
+95,
+130,
+"Medicinal Leek"
+],
+[
+"DEERTRACK_PATH",
+124,
+16,
+"Medicinal Leek"
+],
+[
+"DEERTRACK_HEIGHTS",
+12,
+56,
+"Medicinal Leek"
+],
+[
+"DEERTRACK_PATH",
+109,
+90,
+"Iron Chunk"
+],
+[
+"DEERTRACK_PATH",
+158,
+88,
+"Pep-Up Plant"
+],
+[
+"DEERTRACK_PATH",
+145,
+117,
+"Pep-Up Plant"
+],
+[
+"NATURES_PANTRY",
+6,
+19,
+"Iron Chunk"
+],
+[
+"WINDSWEPT_RUN",
+121,
+64,
+"Iron Chunk"
+],
+[
+"DEERTRACK_PATH",
+127,
+123,
+"Pep-Up Plant"
+],
+[
+"NATURES_PANTRY",
+18,
+22,
+"Iron Chunk"
+],
+[
+"OBSIDIAN_FALLS",
+12,
+105,
+"Iron Chunk"
+],
+[
+"OBSIDIAN_FALLS",
+18,
+93,
+"Iron Chunk"
+],
+[
+"NATURES_PANTRY",
+58,
+12,
+"Iron Chunk"
+],
+[
+"DEERTRACK_PATH",
+119,
+109,
+"Vivichoke"
+],
+[
+"DEERTRACK_HEIGHTS",
+27,
+91,
+"Medicinal Leek"
+],
+[
+"DEERTRACK_HEIGHTS",
+26,
+91,
+"Medicinal Leek"
+],
+[
+"WINDSWEPT_RUN",
+103,
+15,
+"Medicinal Leek"
+],
+[
+"DEERTRACK_PATH",
+126,
+67,
+"Medicinal Leek"
+],
+[
+"DEERTRACK_PATH",
+111,
+109,
+"Medicinal Leek"
+],
+[
+"DEERTRACK_PATH",
+103,
+77,
+"Medicinal Leek"
+],
+[
+"NATURES_PANTRY",
+43,
+8,
+"Pep-Up Plant"
+],
+[
+"NATURES_PANTRY",
+28,
+7,
+"Pep-Up Plant"
+],
+[
+"DEERTRACK_HEIGHTS",
+48,
+104,
+"Pep-Up Plant"
+],
+[
+"DEERTRACK_HEIGHTS",
+55,
+66,
+"Pep-Up Plant"
+],
+[
+"DEERTRACK_HEIGHTS",
+74,
+88,
+"Pep-Up Plant"
+],
+[
+"DEERTRACK_HEIGHTS",
+1,
+119,
+"Pep-Up Plant"
+],
+[
+"DEERTRACK_HEIGHTS",
+55,
+115,
+"Medicinal Leek"
+],
+[
+"DEERTRACK_HEIGHTS",
+42,
+115,
+"Medicinal Leek"
+],
+[
+"DEERTRACK_PATH",
+144,
+69,
+"Medicinal Leek"
+],
+[
+"DEERTRACK_PATH",
+130,
+56,
+"Vivichoke"
+],
+[
+"DEERTRACK_PATH",
+140,
+18,
+"Vivichoke"
+],
+[
+"NATURES_PANTRY",
+14,
+36,
+"Vivichoke"
+],
+[
+"DEERTRACK_HEIGHTS",
+76,
+7,
+"Vivichoke"
+],
+[
+"DEERTRACK_PATH",
+92,
+27,
+"Vivichoke"
+],
+[
+"DEERTRACK_PATH",
+121,
+80,
+"Vivichoke"
+],
+[
+"DEERTRACK_HEIGHTS",
+56,
+125,
+"Pep-Up Plant"
+],
+[
+"DEERTRACK_PATH",
+87,
+73,
+"Bugwort"
+],
+[
+"WINDSWEPT_RUN",
+120,
+96,
+"Bugwort"
+],
+[
+"WINDSWEPT_RUN",
+102,
+65,
+"Bugwort"
+],
+[
+"DEERTRACK_PATH",
+96,
+76,
+"Bugwort"
+],
+[
+"WINDSWEPT_RUN",
+112,
+76,
+"Bugwort"
+],
+[
+"WINDSWEPT_RUN",
+78,
+11,
+"Bugwort"
+],
+[
+"DEERTRACK_PATH",
+90,
+105,
+"Bugwort"
+],
+[
+"WINDSWEPT_RUN",
+94,
+18,
+"Bugwort"
+],
+[
+"WINDSWEPT_RUN",
+111,
+48,
+"Bugwort"
+],
+[
+"DEERTRACK_PATH",
+110,
+123,
+"Bugwort"
+],
+[
+"OBSIDIAN_FALLS",
+1,
+120,
+"Pep-Up Plant"
+],
+[
+"NATURES_PANTRY",
+7,
+82,
+"Wood"
+],
+[
+"NATURES_PANTRY",
+18,
+85,
+"Wood"
+],
+[
+"NATURES_PANTRY",
+61,
+42,
+"Springy Mushroom"
+],
+[
+"NATURES_PANTRY",
+33,
+59,
+"Springy Mushroom"
+],
+[
+"NATURES_PANTRY",
+43,
+64,
+"Springy Mushroom"
+],
+[
+"NATURES_PANTRY",
+65,
+20,
+"Springy Mushroom"
+],
+[
+"DEERTRACK_HEIGHTS",
+65,
+123,
+"Swordcap"
+],
+[
+"NATURES_PANTRY",
+75,
+16,
+"Swordcap"
+],
+[
+"NATURES_PANTRY",
+40,
+53,
+"Swordcap"
+],
+[
+"NATURES_PANTRY",
+87,
+23,
+"Wood"
+],
+[
+"WINDSWEPT_RUN",
+128,
+87,
+"Wood"
+],
+[
+"NATURES_PANTRY",
+123,
+44,
+"Medicinal Leek"
+],
+[
+"DEERTRACK_HEIGHTS",
+86,
+125,
+"Medicinal Leek"
+],
+[
+"NATURES_PANTRY",
+97,
+65,
+"Medicinal Leek"
+],
+[
+"NATURES_PANTRY",
+72,
+32,
+"Medicinal Leek"
+],
+[
+"NATURES_PANTRY",
+33,
+82,
+"Medicinal Leek"
+],
+[
+"NATURES_PANTRY",
+57,
+73,
+"Medicinal Leek"
+],
+[
+"NATURES_PANTRY",
+113,
+2,
+"Vivichoke"
+],
+[
+"NATURES_PANTRY",
+101,
+4,
+"Medicinal Leek"
+],
+[
+"NATURES_PANTRY",
+15,
+71,
+"Swordcap"
+],
+[
+"NATURES_PANTRY",
+88,
+13,
+"Springy Mushroom"
+],
+[
+"NATURES_PANTRY",
+86,
+22,
+"Springy Mushroom"
+],
+[
+"NATURES_PANTRY",
+23,
+44,
+"Swordcap"
+],
+[
+"NATURES_PANTRY",
+66,
+61,
+"Swordcap"
+],
+[
+"WINDSWEPT_RUN",
+131,
+43,
+"Wood"
+],
+[
+"NATURES_PANTRY",
+65,
+79,
+"Vivichoke"
+],
+[
+"GRANDTREE_ARENA",
+11,
+23,
+"Vivichoke"
+],
+[
+"NATURES_PANTRY",
+78,
+1,
+"Vivichoke"
+],
+[
+"THE_HEARTWOOD_NORTH",
+64,
+91,
+"Vivichoke"
+],
+[
+"NATURES_PANTRY",
+130,
+20,
+"Pep-Up Plant"
+],
+[
+"OBSIDIAN_FALLS",
+9,
+99,
+"Vivichoke"
+],
+[
+"NATURES_PANTRY",
+92,
+58,
+"Pep-Up Plant"
+],
+[
+"NATURES_PANTRY",
+46,
+32,
+"Vivichoke"
+],
+[
+"NATURES_PANTRY",
+5,
+57,
+"Pep-Up Plant"
+],
+[
+"WINDSWEPT_RUN",
+117,
+73,
+"Pep-Up Plant"
+],
+[
+"NATURES_PANTRY",
+7,
+94,
+"Vivichoke"
+],
+[
+"WINDSWEPT_RUN",
+117,
+24,
+"Vivichoke"
+],
+[
+"DEERTRACK_HEIGHTS",
+93,
+113,
+"Vivichoke"
+],
+[
+"OBSIDIAN_FALLS",
+16,
+66,
+"Pep-Up Plant"
+],
+[
+"DEERTRACK_HEIGHTS",
+102,
+76,
+"Pep-Up Plant"
+],
+[
+"DEERTRACK_HEIGHTS",
+102,
+51,
+"Pep-Up Plant"
+],
+[
+"DEERTRACK_HEIGHTS",
+77,
+101,
+"Pep-Up Plant"
+],
+[
+"OBSIDIAN_FALLS",
+2,
+94,
+"Pep-Up Plant"
+],
+[
+"OBSIDIAN_FALLS",
+16,
+15,
+"Pep-Up Plant"
+],
+[
+"DEERTRACK_HEIGHTS",
+103,
+21,
+"Pep-Up Plant"
+],
+[
+"DEERTRACK_HEIGHTS",
+23,
+27,
+"Pep-Up Plant"
+],
+[
+"DEERTRACK_HEIGHTS",
+62,
+37,
+"Pep-Up Plant"
+],
+[
+"DEERTRACK_HEIGHTS",
+76,
+24,
+"Pep-Up Plant"
+],
+[
+"DEERTRACK_HEIGHTS",
+84,
+49,
+"Pep-Up Plant"
+],
+[
+"OBSIDIAN_FALLS",
+4,
+66,
+"Vivichoke"
+],
+[
+"DEERTRACK_HEIGHTS",
+15,
+20,
+"Vivichoke"
+],
+[
+"DEERTRACK_HEIGHTS",
+80,
+77,
+"Vivichoke"
+],
+[
+"DEERTRACK_HEIGHTS",
+34,
+66,
+"Vivichoke"
+],
+[
+"DEERTRACK_HEIGHTS",
+43,
+80,
+"Pep-Up Plant"
+],
+[
+"NATURES_PANTRY",
+50,
+98,
+"Iron Chunk"
+],
+[
+"THE_HEARTWOOD",
+45,
+12,
+"Iron Chunk"
+],
+[
+"THE_HEARTWOOD",
+77,
+2,
+"Iron Chunk"
+],
+[
+"THE_HEARTWOOD",
+52,
+7,
+"Iron Chunk"
+],
+[
+"THE_HEARTWOOD",
+34,
+53,
+"Iron Chunk"
+],
+[
+"THE_HEARTWOOD",
+58,
+40,
+"Iron Chunk"
+],
+[
+"THE_HEARTWOOD",
+41,
+16,
+"Iron Chunk"
+],
+[
+"THE_HEARTWOOD",
+34,
+53,
+"Iron Chunk"
+],
+[
+"THE_HEARTWOOD",
+14,
+2,
+"Iron Chunk"
+],
+[
+"THE_HEARTWOOD",
+109,
+37,
+"Medicinal Leek"
+],
+[
+"THE_HEARTWOOD",
+80,
+37,
+"Medicinal Leek"
+],
+[
+"NATURES_PANTRY",
+96,
+94,
+"Medicinal Leek"
+],
+[
+"THE_HEARTWOOD",
+68,
+84,
+"Iron Chunk"
+],
+[
+"THE_HEARTWOOD",
+101,
+75,
+"Iron Chunk"
+],
+[
+"THE_HEARTWOOD_NORTH",
+30,
+81,
+"Iron Chunk"
+],
+[
+"RAMANAS_ISLAND",
+119,
+92,
+"Iron Chunk"
+],
+[
+"THE_HEARTWOOD",
+100,
+59,
+"Springy Mushroom"
+],
+[
+"THE_HEARTWOOD",
+121,
+36,
+"Springy Mushroom"
+],
+[
+"THE_HEARTWOOD",
+124,
+46,
+"Springy Mushroom"
+],
+[
+"THE_HEARTWOOD",
+102,
+2,
+"Dazzling Honey"
+],
+[
+"THE_HEARTWOOD",
+104,
+29,
+"Iron Barktongue"
+],
+[
+"THE_HEARTWOOD",
+120,
+28,
+"Iron Barktongue"
+],
+[
+"THE_HEARTWOOD",
+79,
+28,
+"Iron Barktongue"
+],
+[
+"THE_HEARTWOOD",
+107,
+55,
+"Iron Barktongue"
+],
+[
+"THE_HEARTWOOD",
+136,
+7,
+"Iron Barktongue"
+],
+[
+"THE_HEARTWOOD",
+92,
+12,
+"Iron Barktongue"
+],
+[
+"GRANDTREE_ARENA",
+5,
+35,
+"Springy Mushroom"
+],
+[
+"THE_HEARTWOOD",
+124,
+70,
+"Springy Mushroom"
+],
+[
+"THE_HEARTWOOD",
+124,
+17,
+"Medicinal Leek"
+],
+[
+"THE_HEARTWOOD",
+60,
+53,
+"Dazzling Honey"
+],
+[
+"THE_HEARTWOOD",
+37,
+62,
+"Dazzling Honey"
+],
+[
+"THE_HEARTWOOD",
+22,
+92,
+"Iron Chunk"
+],
+[
+"RAMANAS_ISLAND",
+97,
+84,
+"Iron Chunk"
+],
+[
+"GRANDTREE_ARENA",
+18,
+89,
+"Vivichoke"
+],
+[
+"GRANDTREE_ARENA",
+40,
+22,
+"Vivichoke"
+],
+[
+"THE_HEARTWOOD",
+50,
+56,
+"Dazzling Honey"
+],
+[
+"THE_HEARTWOOD",
+49,
+54,
+"Dazzling Honey"
+],
+[
+"THE_HEARTWOOD",
+29,
+72,
+"Dazzling Honey"
+],
+[
+"THE_HEARTWOOD",
+65,
+63,
+"Dazzling Honey"
+],
+[
+"THE_HEARTWOOD",
+23,
+66,
+"Dazzling Honey"
+],
+[
+"GRANDTREE_ARENA",
+36,
+40,
+"Springy Mushroom"
+],
+[
+"GRANDTREE_ARENA",
+31,
+28,
+"Springy Mushroom"
+],
+[
+"GRANDTREE_ARENA",
+50,
+65,
+"Springy Mushroom"
+],
+[
+"THE_HEARTWOOD",
+126,
+59,
+"Wood"
+],
+[
+"GRANDTREE_ARENA",
+26,
+1,
+"Wood"
+],
+[
+"GRANDTREE_ARENA",
+11,
+47,
+"Wood"
+],
+[
+"GRANDTREE_ARENA",
+59,
+3,
+"Dazzling Honey"
+],
+[
+"GRANDTREE_ARENA",
+40,
+8,
+"Dazzling Honey"
+],
+[
+"GRANDTREE_ARENA",
+60,
+26,
+"Dazzling Honey"
+],
+[
+"RAMANAS_ISLAND",
+56,
+101,
+"Vivichoke"
+],
+[
+"RAMANAS_ISLAND",
+117,
+86,
+"Dazzling Honey"
+],
+[
+"RAMANAS_ISLAND",
+86,
+96,
+"Dazzling Honey"
+],
+[
+"RAMANAS_ISLAND",
+88,
+86,
+"Dazzling Honey"
+],
+[
+"RAMANAS_ISLAND",
+131,
+76,
+"Wood"
+],
+[
+"RAMANAS_ISLAND",
+73,
+96,
+"Dazzling Honey"
+],
+[
+"RAMANAS_ISLAND",
+107,
+94,
+"Dazzling Honey"
+],
+[
+"THE_HEARTWOOD_NORTH",
+57,
+72,
+"Medicinal Leek"
+],
+[
+"THE_HEARTWOOD_NORTH",
+55,
+73,
+"Medicinal Leek"
+],
+[
+"THE_HEARTWOOD_NORTH",
+27,
+91,
+"Pep-Up Plant"
+],
+[
+"THE_HEARTWOOD_NORTH",
+52,
+56,
+"Pep-Up Plant"
+],
+[
+"THE_HEARTWOOD_NORTH",
+62,
+106,
+"Iron Chunk"
+],
+[
+"THE_HEARTWOOD_NORTH",
+66,
+40,
+"Pep-Up Plant"
+],
+[
+"THE_HEARTWOOD_NORTH",
+40,
+79,
+"Pep-Up Plant"
+],
+[
+"THE_HEARTWOOD_NORTH",
+47,
+21,
+"Iron Chunk"
+],
+[
+"THE_HEARTWOOD_NORTH",
+32,
+9,
+"Iron Chunk"
+],
+[
+"OBSIDIAN_FALLS",
+103,
+84,
+"Iron Chunk"
+],
+[
+"THE_HEARTWOOD_NORTH",
+40,
+30,
+"Iron Chunk"
+],
+[
+"THE_HEARTWOOD_NORTH",
+75,
+13,
+"Iron Chunk"
+],
+[
+"OBSIDIAN_FALLS",
+93,
+124,
+"Iron Chunk"
+],
+[
+"OBSIDIAN_FALLS",
+116,
+86,
+"Iron Chunk"
+],
+[
+"OBSIDIAN_FALLS",
+98,
+79,
+"Iron Chunk"
+],
+[
+"OBSIDIAN_FALLS",
+105,
+67,
+"Iron Chunk"
+],
+[
+"OBSIDIAN_FALLS",
+102,
+17,
+"Bugwort"
+],
+[
+"GRUELING_GROVE",
+90,
+137,
+"Iron Chunk"
+],
+[
+"GRUELING_GROVE",
+81,
+113,
+"Iron Chunk"
+],
+[
+"GRUELING_GROVE",
+108,
+111,
+"Iron Chunk"
+],
+[
+"OBSIDIAN_FALLS",
+96,
+30,
+"Bugwort"
+],
+[
+"GRUELING_GROVE",
+103,
+134,
+"Medicinal Leek"
+],
+[
+"GRUELING_GROVE",
+92,
+129,
+"Medicinal Leek"
+],
+[
+"GRUELING_GROVE",
+72,
+65,
+"Dazzling Honey"
+],
+[
+"GRUELING_GROVE",
+108,
+65,
+"Vivichoke"
+],
+[
+"GRUELING_GROVE",
+44,
+40,
+"Iron Chunk"
+],
+[
+"GRUELING_GROVE",
+84,
+84,
+"Iron Chunk"
+],
+[
+"GRUELING_GROVE",
+99,
+51,
+"Iron Chunk"
+],
+[
+"GRUELING_GROVE",
+96,
+75,
+"Iron Chunk"
+],
+[
+"GRUELING_GROVE",
+37,
+46,
+"Vivichoke"
+],
+[
+"GRUELING_GROVE",
+57,
+32,
+"Vivichoke"
+],
+[
+"GRUELING_GROVE",
+65,
+50,
+"Dazzling Honey"
+],
+[
+"GRUELING_GROVE",
+93,
+56,
+"Dazzling Honey"
+],
+[
+"GRUELING_GROVE",
+71,
+96,
+"Medicinal Leek"
+],
+[
+"GRUELING_GROVE",
+64,
+87,
+"Medicinal Leek"
+],
+[
+"GRUELING_GROVE",
+76,
+78,
+"Medicinal Leek"
+],
+[
+"OBSIDIAN_FALLS",
+96,
+66,
+"Medicinal Leek"
+],
+[
+"OBSIDIAN_FALLS",
+47,
+129,
+"King's Leaf"
+],
+[
+"THE_HEARTWOOD_NORTH",
+35,
+59,
+"King's Leaf"
+],
+[
+"THE_HEARTWOOD_NORTH",
+57,
+27,
+"King's Leaf"
+],
+[
+"OBSIDIAN_FALLS",
+25,
+48,
+"Vivichoke"
+],
+[
+"OBSIDIAN_FALLS",
+41,
+26,
+"King's Leaf"
+],
+[
+"GRUELING_GROVE",
+115,
+120,
+"King's Leaf"
+],
+[
+"OBSIDIAN_FALLS",
+99,
+67,
+"Medicinal Leek"
+],
+[
+"OBSIDIAN_FALLS",
+99,
+71,
+"Medicinal Leek"
+],
+[
+"OBSIDIAN_FALLS",
+89,
+86,
+"Vivichoke"
+],
+[
+"RAMANAS_ISLAND",
+16,
+29,
+"Vivichoke"
+],
+[
+"RAMANAS_ISLAND",
+4,
+35,
+"King's Leaf"
+],
+[
+"RAMANAS_ISLAND",
+21,
+46,
+"King's Leaf"
+],
+[
+"WINDSWEPT_RUN",
+57,
+60,
+"King's Leaf"
+],
+[
+"RAMANAS_ISLAND",
+22,
+34,
+"Dazzling Honey"
+],
+[
+"RAMANAS_ISLAND",
+13,
+46,
+"Dazzling Honey"
+],
+[
+"RAMANAS_ISLAND",
+36,
+34,
+"King's Leaf"
+],
+[
+"SANDGEM_FLATS_SOUTH",
+136,
+45,
+"Vivichoke"
+],
+[
+"RAMANAS_ISLAND",
+53,
+2,
+"Vivichoke"
+],
+[
+"RAMANAS_ISLAND",
+31,
+53,
+"Medicinal Leek"
+],
+[
+"RAMANAS_ISLAND",
+8,
+69,
+"Medicinal Leek"
+],
+[
+"RAMANAS_ISLAND",
+21,
+10,
+"Medicinal Leek"
+],
+[
+"RAMANAS_ISLAND",
+0,
+43,
+"Dazzling Honey"
+],
+[
+"RAMANAS_ISLAND",
+50,
+26,
+"Medicinal Leek"
+],
+[
+"SANDGEM_FLATS_SOUTH",
+144,
+19,
+"Medicinal Leek"
+],
+[
+"RAMANAS_ISLAND",
+130,
+96,
+"King's Leaf"
+],
+[
+"THE_HEARTWOOD",
+58,
+85,
+"King's Leaf"
+],
+[
+"DEERTRACK_PATH",
+56,
+123,
+"Medicinal Leek"
+],
+[
+"LAKE_VERITY",
+110,
+0,
+"Iron Chunk"
+],
+[
+"DEERTRACK_PATH",
+42,
+88,
+"Iron Chunk"
+],
+[
+"LAKE_VERITY",
+113,
+36,
+"Iron Chunk"
+],
+[
+"SANDGEM_FLATS",
+136,
+12,
+"Pep-Up Plant"
+],
+[
+"SANDGEM_FLATS",
+77,
+63,
+"Pep-Up Plant"
+],
+[
+"SANDGEM_FLATS",
+71,
+36,
+"Pep-Up Plant"
+],
+[
+"SANDGEM_FLATS",
+75,
+12,
+"Pep-Up Plant"
+],
+[
+"DEERTRACK_PATH",
+41,
+120,
+"Iron Chunk"
+],
+[
+"SANDGEM_FLATS",
+124,
+27,
+"Iron Chunk"
+],
+[
+"SANDGEM_FLATS",
+100,
+57,
+"Iron Chunk"
+],
+[
+"DEERTRACK_PATH",
+28,
+46,
+"Pep-Up Plant"
+],
+[
+"DEERTRACK_PATH",
+46,
+108,
+"Pep-Up Plant"
+],
+[
+"WINDSWEPT_RUN",
+14,
+44,
+"Pep-Up Plant"
+],
+[
+"WINDSWEPT_RUN",
+2,
+21,
+"Pep-Up Plant"
+],
+[
+"SANDGEM_FLATS",
+86,
+79,
+"Bugwort"
+],
+[
+"SANDGEM_FLATS",
+64,
+4,
+"Iron Chunk"
+],
+[
+"SANDGEM_FLATS",
+61,
+88,
+"Bugwort"
+],
+[
+"DEERTRACK_PATH",
+21,
+95,
+"Iron Chunk"
+],
+[
+"DEERTRACK_PATH",
+41,
+80,
+"Iron Chunk"
+],
+[
+"SANDGEM_FLATS",
+89,
+34,
+"Iron Chunk"
+],
+[
+"WINDSWEPT_RUN",
+7,
+56,
+"Pep-Up Plant"
+],
+[
+"SANDGEM_FLATS",
+133,
+38,
+"King's Leaf"
+],
+[
+"SANDGEM_FLATS",
+140,
+77,
+"Medicinal Leek"
+],
+[
+"SANDGEM_FLATS",
+108,
+77,
+"Medicinal Leek"
+],
+[
+"SANDGEM_FLATS",
+115,
+91,
+"Medicinal Leek"
+],
+[
+"WINDSWEPT_RUN",
+25,
+20,
+"Medicinal Leek"
+],
+[
+"SANDGEM_FLATS_SOUTH",
+74,
+36,
+"Medicinal Leek"
+],
+[
+"SANDGEM_FLATS_SOUTH",
+84,
+26,
+"Medicinal Leek"
+],
+[
+"SANDGEM_FLATS",
+129,
+65,
+"Pep-Up Plant"
+],
+[
+"LAKE_VERITY",
+110,
+24,
+"Pep-Up Plant"
+],
+[
+"SANDGEM_FLATS",
+96,
+15,
+"King's Leaf"
+],
+[
+"LAKE_VERITY",
+59,
+32,
+"King's Leaf"
+],
+[
+"DEERTRACK_PATH",
+23,
+109,
+"Pep-Up Plant"
+],
+[
+"DEERTRACK_PATH",
+9,
+78,
+"King's Leaf"
+],
+[
+"LAKE_VERITY",
+115,
+27,
+"Pep-Up Plant"
+],
+[
+"SANDGEM_FLATS",
+83,
+55,
+"Iron Chunk"
+],
+[
+"SANDGEM_FLATS",
+53,
+68,
+"Iron Chunk"
+],
+[
+"SANDGEM_FLATS_SOUTH",
+34,
+18,
+"Iron Chunk"
+],
+[
+"SANDGEM_FLATS",
+76,
+100,
+"Iron Chunk"
+],
+[
+"LAKE_VERITY",
+75,
+74,
+"Bugwort"
+],
+[
+"SANDGEM_FLATS",
+33,
+77,
+"King's Leaf"
+],
+[
+"LAKE_VERITY",
+79,
+84,
+"Vivichoke"
+],
+[
+"LAKE_VERITY",
+71,
+74,
+"Bugwort"
+],
+[
+"DEERTRACK_PATH",
+0,
+120,
+"Vivichoke"
+],
+[
+"FLOARO_GARDENS",
+51,
+90,
+"King's Leaf"
+],
+[
+"SANDGEM_FLATS_SOUTH",
+32,
+49,
+"King's Leaf"
+],
+[
+"SANDGEM_FLATS",
+42,
+103,
+"Bugwort"
+],
+[
+"SANDGEM_FLATS",
+86,
+108,
+"Bugwort"
+],
+[
+"SANDGEM_FLATS_SOUTH",
+68,
+3,
+"Bugwort"
+],
+[
+"SANDGEM_FLATS_SOUTH",
+53,
+4,
+"Bugwort"
+],
+[
+"SANDGEM_FLATS_SOUTH",
+51,
+38,
+"Bugwort"
+],
+[
+"SANDGEM_FLATS_SOUTH",
+62,
+61,
+"Vivichoke"
+],
+[
+"SANDGEM_FLATS_SOUTH",
+72,
+13,
+"Vivichoke"
+],
+[
+"SANDGEM_FLATS",
+55,
+100,
+"Vivichoke"
+],
+[
+"SANDGEM_FLATS",
+104,
+43,
+"Vivichoke"
+],
+[
+"DEERTRACK_PATH",
+8,
+57,
+"Vivichoke"
+],
+[
+"WINDSWEPT_RUN",
+12,
+29,
+"Vivichoke"
+],
+[
+"GOLDEN_LOWLANDS",
+116,
+47,
+"Caster Fern"
+],
+[
+"GOLDEN_LOWLANDS",
+134,
+81,
+"Caster Fern"
+],
+[
+"GOLDEN_LOWLANDS",
+97,
+86,
+"Caster Fern"
+],
+[
+"GOLDEN_LOWLANDS",
+97,
+61,
+"Caster Fern"
+],
+[
+"GOLDEN_LOWLANDS",
+79,
+55,
+"Hearty Grains"
+],
+[
+"GOLDEN_LOWLANDS",
+112,
+70,
+"Hearty Grains"
+],
+[
+"GOLDEN_LOWLANDS",
+118,
+80,
+"Swordcap"
+],
+[
+"GOLDEN_LOWLANDS",
+114,
+94,
+"Iron Chunk"
+],
+[
+"GOLDEN_LOWLANDS",
+101,
+98,
+"Swordcap"
+],
+[
+"GOLDEN_LOWLANDS",
+91,
+37,
+"Hearty Grains"
+],
+[
+"GOLDEN_LOWLANDS",
+89,
+47,
+"Hearty Grains"
+],
+[
+"GOLDEN_LOWLANDS",
+110,
+12,
+"Caster Fern"
+],
+[
+"GOLDEN_LOWLANDS",
+87,
+13,
+"Springy Mushroom"
+],
+[
+"CLOUDPOOL_RIDGE",
+61,
+125,
+"Iron Barktongue"
+],
+[
+"CLOUDPOOL_RIDGE",
+66,
+126,
+"Iron Barktongue"
+],
+[
+"CLOUDPOOL_RIDGE",
+69,
+152,
+"Springy Mushroom"
+],
+[
+"CLOUDPOOL_RIDGE",
+63,
+143,
+"Springy Mushroom"
+],
+[
+"CLOUDPOOL_RIDGE",
+68,
+113,
+"Vivichoke"
+],
+[
+"GOLDEN_LOWLANDS",
+97,
+29,
+"Bugwort"
+],
+[
+"CLOUDPOOL_RIDGE",
+82,
+137,
+"Vivichoke"
+],
+[
+"GOLDEN_LOWLANDS",
+80,
+28,
+"Bugwort"
+],
+[
+"GAPEJAW_BOG",
+124,
+4,
+"Iron Chunk"
+],
+[
+"GOLDEN_LOWLANDS",
+125,
+19,
+"Bugwort"
+],
+[
+"CLOUDPOOL_RIDGE",
+69,
+146,
+"Bugwort"
+],
+[
+"SOLACEON_RUINS",
+2,
+66,
+"Vivichoke"
+],
+[
+"GOLDEN_LOWLANDS",
+87,
+74,
+"Hearty Grains"
+],
+[
+"GOLDEN_LOWLANDS",
+71,
+0,
+"Bugwort"
+],
+[
+"GAPEJAW_BOG",
+123,
+13,
+"Hearty Grains"
+],
+[
+"GAPEJAW_BOG",
+122,
+29,
+"Hearty Grains"
+],
+[
+"GAPEJAW_BOG",
+108,
+6,
+"Medicinal Leek"
+],
+[
+"GAPEJAW_BOG",
+115,
+36,
+"Medicinal Leek"
+],
+[
+"GAPEJAW_BOG",
+139,
+25,
+"Vivichoke"
+],
+[
+"GAPEJAW_BOG",
+97,
+40,
+"Hearty Grains"
+],
+[
+"GAPEJAW_BOG",
+101,
+37,
+"Pep-Up Plant"
+],
+[
+"GAPEJAW_BOG",
+94,
+15,
+"Pep-Up Plant"
+],
+[
+"GAPEJAW_BOG",
+129,
+56,
+"Medicinal Leek"
+],
+[
+"GAPEJAW_BOG",
+75,
+3,
+"Hearty Grains"
+],
+[
+"GAPEJAW_BOG",
+92,
+29,
+"Iron Chunk"
+],
+[
+"GAPEJAW_BOG",
+79,
+41,
+"Iron Chunk"
+],
+[
+"GAPEJAW_BOG",
+107,
+48,
+"Iron Chunk"
+],
+[
+"GAPEJAW_BOG",
+91,
+70,
+"Bugwort"
+],
+[
+"GOLDEN_LOWLANDS",
+88,
+100,
+"Medicinal Leek"
+],
+[
+"GOLDEN_LOWLANDS",
+35,
+87,
+"Vivichoke"
+],
+[
+"GAPEJAW_BOG",
+55,
+11,
+"Bugwort"
+],
+[
+"GAPEJAW_BOG",
+100,
+56,
+"Bugwort"
+],
+[
+"GOLDEN_LOWLANDS",
+79,
+83,
+"Bugwort"
+],
+[
+"GOLDEN_LOWLANDS",
+57,
+72,
+"Direshroom"
+],
+[
+"GAPEJAW_BOG",
+43,
+6,
+"Bugwort"
+],
+[
+"GOLDEN_LOWLANDS",
+65,
+92,
+"Bugwort"
+],
+[
+"GAPEJAW_BOG",
+63,
+16,
+"Iron Chunk"
+],
+[
+"GAPEJAW_BOG",
+63,
+36,
+"Iron Chunk"
+],
+[
+"GOLDEN_LOWLANDS",
+70,
+74,
+"Direshroom"
+],
+[
+"GOLDEN_LOWLANDS",
+62,
+72,
+"Direshroom"
+],
+[
+"GOLDEN_LOWLANDS",
+72,
+100,
+"Bugwort"
+],
+[
+"GOLDEN_LOWLANDS",
+62,
+59,
+"Vivichoke"
+],
+[
+"GAPEJAW_BOG",
+94,
+80,
+"Vivichoke"
+],
+[
+"GAPEJAW_BOG",
+127,
+71,
+"Caster Fern"
+],
+[
+"SCARLET_BOG",
+1,
+57,
+"Sootfoot Root"
+],
+[
+"GAPEJAW_BOG",
+117,
+85,
+"Medicinal Leek"
+],
+[
+"GAPEJAW_BOG",
+129,
+82,
+"Vivichoke"
+],
+[
+"SCARLET_BOG",
+6,
+78,
+"Sootfoot Root"
+],
+[
+"SLUDGE_MOUND",
+41,
+6,
+"Sootfoot Root"
+],
+[
+"SCARLET_BOG",
+75,
+103,
+"Medicinal Leek"
+],
+[
+"SLUDGE_MOUND",
+47,
+23,
+"Sootfoot Root"
+],
+[
+"SCARLET_BOG",
+28,
+96,
+"Iron Chunk"
+],
+[
+"SLUDGE_MOUND",
+122,
+45,
+"Sootfoot Root"
+],
+[
+"SLUDGE_MOUND",
+69,
+13,
+"Iron Chunk"
+],
+[
+"SCARLET_BOG",
+23,
+56,
+"Iron Chunk"
+],
+[
+"SLUDGE_MOUND",
+83,
+33,
+"Sootfoot Root"
+],
+[
+"SLUDGE_MOUND",
+54,
+0,
+"Vivichoke"
+],
+[
+"SCARLET_BOG",
+30,
+85,
+"Iron Chunk"
+],
+[
+"SCARLET_BOG",
+49,
+79,
+"Vivichoke"
+],
+[
+"SCARLET_BOG",
+111,
+42,
+"Sootfoot Root"
+],
+[
+"SCARLET_BOG",
+56,
+27,
+"Sootfoot Root"
+],
+[
+"SOLACEON_RUINS",
+90,
+102,
+"Medicinal Leek"
+],
+[
+"SCARLET_BOG",
+80,
+58,
+"Caster Fern"
+],
+[
+"SCARLET_BOG",
+76,
+44,
+"Sootfoot Root"
+],
+[
+"SCARLET_BOG",
+65,
+57,
+"Caster Fern"
+],
+[
+"SCARLET_BOG",
+110,
+28,
+"Iron Chunk"
+],
+[
+"SCARLET_BOG",
+91,
+18,
+"Iron Chunk"
+],
+[
+"SCARLET_BOG",
+24,
+24,
+"Iron Chunk"
+],
+[
+"SCARLET_BOG",
+111,
+59,
+"Medicinal Leek"
+],
+[
+"SCARLET_BOG",
+132,
+60,
+"Iron Chunk"
+],
+[
+"SCARLET_BOG",
+110,
+77,
+"Caster Fern"
+],
+[
+"SCARLET_BOG",
+79,
+34,
+"Iron Chunk"
+],
+[
+"SCARLET_BOG",
+134,
+106,
+"Iron Chunk"
+],
+[
+"SOLACEON_RUINS",
+40,
+65,
+"Caster Fern"
+],
+[
+"SOLACEON_RUINS",
+36,
+74,
+"Caster Fern"
+],
+[
+"SCARLET_BOG",
+32,
+34,
+"Medicinal Leek"
+],
+[
+"SOLACEON_RUINS",
+95,
+90,
+"Medicinal Leek"
+],
+[
+"SOLACEON_RUINS",
+47,
+101,
+"Iron Chunk"
+],
+[
+"SOLACEON_RUINS",
+76,
+79,
+"Iron Chunk"
+],
+[
+"SOLACEON_RUINS",
+58,
+72,
+"Caster Fern"
+],
+[
+"SOLACEON_RUINS",
+33,
+89,
+"Iron Chunk"
+],
+[
+"SOLACEON_RUINS",
+65,
+84,
+"Sootfoot Root"
+],
+[
+"SCARLET_BOG",
+18,
+0,
+"Vivichoke"
+],
+[
+"SOLACEON_RUINS",
+120,
+52,
+"Springy Mushroom"
+],
+[
+"SOLACEON_RUINS",
+105,
+101,
+"Springy Mushroom"
+],
+[
+"SOLACEON_RUINS",
+126,
+24,
+"Iron Barktongue"
+],
+[
+"SOLACEON_RUINS",
+143,
+23,
+"Iron Barktongue"
+],
+[
+"SOLACEON_RUINS",
+92,
+66,
+"Pep-Up Plant"
+],
+[
+"SOLACEON_RUINS",
+111,
+15,
+"Caster Fern"
+],
+[
+"SOLACEON_RUINS",
+88,
+43,
+"Medicinal Leek"
+],
+[
+"SOLACEON_RUINS",
+73,
+40,
+"Medicinal Leek"
+],
+[
+"SOLACEON_RUINS",
+76,
+25,
+"Vivichoke"
+],
+[
+"SOLACEON_RUINS",
+40,
+39,
+"Vivichoke"
+],
+[
+"SOLACEON_RUINS",
+126,
+12,
+"Medicinal Leek"
+],
+[
+"SOLACEON_RUINS",
+119,
+8,
+"Caster Fern"
+],
+[
+"SOLACEON_RUINS",
+95,
+23,
+"Bugwort"
+],
+[
+"SOLACEON_RUINS",
+93,
+36,
+"Bugwort"
+],
+[
+"SOLACEON_RUINS",
+101,
+48,
+"Bugwort"
+],
+[
+"SOLACEON_RUINS",
+59,
+57,
+"Bugwort"
+],
+[
+"SOLACEON_RUINS",
+54,
+48,
+"Bugwort"
+],
+[
+"SOLACEON_RUINS",
+125,
+1,
+"Vivichoke"
+],
+[
+"BOLDEROLL_SLOPE",
+5,
+43,
+"Vivichoke"
+],
+[
+"SOLACEON_RUINS",
+129,
+78,
+"Iron Chunk"
+],
+[
+"SOLACEON_RUINS",
+109,
+66,
+"Iron Chunk"
+],
+[
+"SOLACEON_RUINS",
+114,
+99,
+"Springy Mushroom"
+],
+[
+"SOLACEON_RUINS",
+124,
+28,
+"Pep-Up Plant"
+],
+[
+"SOLACEON_RUINS",
+68,
+76,
+"King's Leaf"
+],
+[
+"DIAMOND_SETTLEMENT",
+117,
+146,
+"Caster Fern"
+],
+[
+"SOLACEON_RUINS",
+80,
+66,
+"Vivichoke"
+],
+[
+"SOLACEON_RUINS",
+62,
+76,
+"Pep-Up Plant"
+],
+[
+"SOLACEON_RUINS",
+76,
+74,
+"Medicinal Leek"
+],
+[
+"SOLACEON_RUINS",
+59,
+63,
+"Pep-Up Plant"
+],
+[
+"SOLACEON_RUINS",
+48,
+64,
+"Iron Chunk"
+],
+[
+"SOLACEON_RUINS",
+63,
+29,
+"Direshroom"
+],
+[
+"SOLACEON_RUINS",
+46,
+41,
+"Direshroom"
+],
+[
+"BOLDEROLL_SLOPE",
+3,
+24,
+"King's Leaf"
+],
+[
+"SOLACEON_RUINS",
+138,
+30,
+"Pep-Up Plant"
+],
+[
+"SOLACEON_RUINS",
+50,
+27,
+"Direshroom"
+],
+[
+"BOLDEROLL_SLOPE",
+6,
+31,
+"Vivichoke"
+],
+[
+"SOLACEON_RUINS",
+143,
+40,
+"Iron Barktongue"
+],
+[
+"SOLACEON_RUINS",
+142,
+45,
+"Iron Chunk"
+],
+[
+"DIAMOND_SETTLEMENT",
+110,
+145,
+"Springy Mushroom"
+],
+[
+"DIAMOND_SETTLEMENT",
+107,
+137,
+"Springy Mushroom"
+],
+[
+"BOLDEROLL_SLOPE",
+5,
+14,
+"Iron Barktongue"
+],
+[
+"BOLDEROLL_SLOPE",
+4,
+11,
+"Iron Barktongue"
+],
+[
+"DIAMOND_SETTLEMENT",
+105,
+116,
+"Pep-Up Plant"
+],
+[
+"DIAMOND_SETTLEMENT",
+98,
+136,
+"Swordcap"
+],
+[
+"DIAMOND_SETTLEMENT",
+66,
+124,
+"Iron Chunk"
+],
+[
+"DIAMOND_SETTLEMENT",
+69,
+131,
+"Iron Chunk"
+],
+[
+"DIAMOND_SETTLEMENT",
+83,
+130,
+"Iron Chunk"
+],
+[
+"DIAMOND_SETTLEMENT",
+49,
+134,
+"Sootfoot Root"
+],
+[
+"DIAMOND_SETTLEMENT",
+68,
+149,
+"Bugwort"
+],
+[
+"DIAMOND_SETTLEMENT",
+61,
+143,
+"Bugwort"
+],
+[
+"DIAMOND_SETTLEMENT",
+93,
+114,
+"Swordcap"
+],
+[
+"DIAMOND_SETTLEMENT",
+51,
+123,
+"Sootfoot Root"
+],
+[
+"DIAMOND_SETTLEMENT",
+98,
+110,
+"King's Leaf"
+],
+[
+"DIAMOND_SETTLEMENT",
+115,
+103,
+"Pep-Up Plant"
+],
+[
+"CLOUDPOOL_RIDGE",
+96,
+150,
+"Vivichoke"
+],
+[
+"CLOUDPOOL_RIDGE",
+97,
+58,
+"Vivichoke"
+],
+[
+"CLOUDPOOL_RIDGE",
+109,
+152,
+"Medicinal Leek"
+],
+[
+"DIAMOND_SETTLEMENT",
+16,
+105,
+"Bugwort"
+],
+[
+"DIAMOND_SETTLEMENT",
+36,
+109,
+"Bugwort"
+],
+[
+"DIAMOND_SETTLEMENT",
+28,
+108,
+"Bugwort"
+],
+[
+"DIAMOND_SETTLEMENT",
+15,
+92,
+"Swordcap"
+],
+[
+"DIAMOND_SETTLEMENT",
+39,
+89,
+"Swordcap"
+],
+[
+"DIAMOND_SETTLEMENT",
+24,
+155,
+"Medicinal Leek"
+],
+[
+"DIAMOND_SETTLEMENT",
+22,
+100,
+"Swordcap"
+],
+[
+"CLOUDPOOL_RIDGE",
+134,
+123,
+"Medicinal Leek"
+],
+[
+"DIAMOND_SETTLEMENT",
+11,
+138,
+"Medicinal Leek"
+],
+[
+"CLOUDPOOL_RIDGE",
+97,
+96,
+"Caster Fern"
+],
+[
+"CLOUDPOOL_RIDGE",
+90,
+75,
+"Medicinal Leek"
+],
+[
+"CLOUDPOOL_RIDGE",
+105,
+71,
+"Medicinal Leek"
+],
+[
+"CLOUDPOOL_RIDGE",
+103,
+48,
+"Medicinal Leek"
+],
+[
+"CLOUDPOOL_RIDGE",
+83,
+69,
+"Vivichoke"
+],
+[
+"DIAMOND_SETTLEMENT",
+4,
+57,
+"Wood"
+],
+[
+"CLOUDPOOL_RIDGE",
+92,
+37,
+"Medicinal Leek"
+],
+[
+"CLOUDPOOL_RIDGE",
+101,
+106,
+"Medicinal Leek"
+],
+[
+"CLOUDPOOL_RIDGE",
+99,
+28,
+"Vivichoke"
+],
+[
+"CLOUDPOOL_RIDGE",
+103,
+83,
+"Bugwort"
+],
+[
+"CLOUDPOOL_RIDGE",
+118,
+90,
+"Bugwort"
+],
+[
+"CLOUDPOOL_RIDGE",
+119,
+107,
+"Bugwort"
+],
+[
+"CLOUDPOOL_RIDGE",
+118,
+71,
+"Bugwort"
+],
+[
+"DIAMOND_SETTLEMENT",
+37,
+120,
+"Pep-Up Plant"
+],
+[
+"CLOUDPOOL_RIDGE",
+84,
+40,
+"King's Leaf"
+],
+[
+"DIAMOND_SETTLEMENT",
+20,
+41,
+"King's Leaf"
+],
+[
+"GOLDEN_LOWLANDS",
+132,
+13,
+"Iron Chunk"
+],
+[
+"DIAMOND_SETTLEMENT",
+2,
+136,
+"Dazzling Honey"
+],
+[
+"DIAMOND_SETTLEMENT",
+30,
+141,
+"Dazzling Honey"
+],
+[
+"DIAMOND_SETTLEMENT",
+18,
+55,
+"Wood"
+],
+[
+"DIAMOND_SETTLEMENT",
+28,
+47,
+"King's Leaf"
+],
+[
+"CLOUDPOOL_RIDGE",
+127,
+126,
+"Dazzling Honey"
+],
+[
+"CLOUDPOOL_RIDGE",
+125,
+131,
+"Dazzling Honey"
+],
+[
+"CLOUDPOOL_RIDGE",
+127,
+36,
+"Dazzling Honey"
+],
+[
+"CLOUDPOOL_RIDGE",
+131,
+158,
+"Pep-Up Plant"
+],
+[
+"CLOUDPOOL_RIDGE",
+112,
+158,
+"Vivichoke"
+],
+[
+"CLOUDPOOL_RIDGE",
+107,
+129,
+"Iron Chunk"
+],
+[
+"CLOUDPOOL_RIDGE",
+135,
+31,
+"Dazzling Honey"
+],
+[
+"DIAMOND_SETTLEMENT",
+1,
+151,
+"King's Leaf"
+],
+[
+"CLOUDPOOL_RIDGE",
+117,
+30,
+"Dazzling Honey"
+],
+[
+"CLOUDPOOL_RIDGE",
+121,
+123,
+"Dazzling Honey"
+],
+[
+"CLOUDPOOL_RIDGE",
+103,
+116,
+"Iron Chunk"
+],
+[
+"DIAMOND_SETTLEMENT",
+16,
+125,
+"Pep-Up Plant"
+],
+[
+"SOLACEON_RUINS",
+45,
+12,
+"Iron Chunk"
+],
+[
+"CLOUDPOOL_RIDGE",
+80,
+84,
+"Pep-Up Plant"
+],
+[
+"CLOUDPOOL_RIDGE",
+129,
+137,
+"Vivichoke"
+],
+[
+"DIAMOND_SETTLEMENT",
+47,
+35,
+"Pep-Up Plant"
+],
+[
+"DIAMOND_SETTLEMENT",
+33,
+51,
+"Vivichoke"
+],
+[
+"DIAMOND_SETTLEMENT",
+122,
+48,
+"Swordcap"
+],
+[
+"DIAMOND_SETTLEMENT",
+106,
+37,
+"Vivichoke"
+],
+[
+"DIAMOND_SETTLEMENT",
+113,
+46,
+"Swordcap"
+],
+[
+"DIAMOND_SETTLEMENT",
+95,
+53,
+"Vivichoke"
+],
+[
+"DIAMOND_SETTLEMENT",
+96,
+46,
+"Iron Chunk"
+],
+[
+"DIAMOND_SETTLEMENT",
+37,
+34,
+"King's Leaf"
+],
+[
+"DIAMOND_SETTLEMENT",
+49,
+80,
+"Springy Mushroom"
+],
+[
+"DIAMOND_SETTLEMENT",
+46,
+73,
+"Springy Mushroom"
+],
+[
+"DIAMOND_SETTLEMENT",
+42,
+75,
+"Springy Mushroom"
+],
+[
+"DIAMOND_SETTLEMENT",
+97,
+84,
+"Pep-Up Plant"
+],
+[
+"DIAMOND_SETTLEMENT",
+92,
+60,
+"Iron Chunk"
+],
+[
+"DIAMOND_SETTLEMENT",
+34,
+68,
+"Vivichoke"
+],
+[
+"DIAMOND_SETTLEMENT",
+83,
+72,
+"Pep-Up Plant"
+],
+[
+"DIAMOND_SETTLEMENT",
+144,
+59,
+"King's Leaf"
+],
+[
+"DIAMOND_SETTLEMENT",
+80,
+95,
+"Vivichoke"
+],
+[
+"DIAMOND_SETTLEMENT",
+122,
+80,
+"Vivichoke"
+],
+[
+"DIAMOND_SETTLEMENT",
+56,
+91,
+"Pep-Up Plant"
+],
+[
+"DIAMOND_SETTLEMENT",
+72,
+94,
+"Pep-Up Plant"
+],
+[
+"LAKE_VALOR",
+12,
+57,
+"Iron Chunk"
+],
+[
+"SCARLET_BOG",
+53,
+62,
+"Medicinal Leek"
+],
+[
+"SCARLET_BOG",
+54,
+76,
+"Medicinal Leek"
+],
+[
+"SCARLET_BOG",
+92,
+90,
+"Medicinal Leek"
+],
+[
+"SCARLET_BOG",
+62,
+83,
+"Pep-Up Plant"
+],
+[
+"SCARLET_BOG",
+97,
+87,
+"Pep-Up Plant"
+],
+[
+"SCARLET_BOG",
+81,
+79,
+"Vivichoke"
+],
+[
+"SCARLET_BOG",
+27,
+52,
+"Medicinal Leek"
+],
+[
+"SOLACEON_RUINS",
+13,
+61,
+"Medicinal Leek"
+],
+[
+"SCARLET_BOG",
+14,
+13,
+"Medicinal Leek"
+],
+[
+"SOLACEON_RUINS",
+18,
+97,
+"Medicinal Leek"
+],
+[
+"SCARLET_BOG",
+30,
+36,
+"Pep-Up Plant"
+],
+[
+"SCARLET_BOG",
+0,
+15,
+"Pep-Up Plant"
+],
+[
+"SOLACEON_RUINS",
+7,
+87,
+"Pep-Up Plant"
+],
+[
+"SOLACEON_RUINS",
+20,
+51,
+"Vivichoke"
+],
+[
+"SCARLET_BOG",
+93,
+98,
+"Vivichoke"
+],
+[
+"SCARLET_BOG",
+106,
+63,
+"King's Leaf"
+],
+[
+"SCARLET_BOG",
+97,
+96,
+"Pep-Up Plant"
+],
+[
+"SCARLET_BOG",
+37,
+73,
+"Pep-Up Plant"
+],
+[
+"SCARLET_BOG",
+102,
+59,
+"Caster Fern"
+],
+[
+"SCARLET_BOG",
+47,
+45,
+"Caster Fern"
+],
+[
+"SCARLET_BOG",
+14,
+34,
+"Caster Fern"
+],
+[
+"SCARLET_BOG",
+5,
+32,
+"Medicinal Leek"
+],
+[
+"SCARLET_BOG",
+6,
+26,
+"Wood"
+],
+[
+"SOLACEON_RUINS",
+26,
+98,
+"King's Leaf"
+],
+[
+"SOLACEON_RUINS",
+17,
+47,
+"Medicinal Leek"
+],
+[
+"SOLACEON_RUINS",
+3,
+101,
+"Wood"
+],
+[
+"HOLM_OF_TRIALS",
+73,
+32,
+"Caster Fern"
+],
+[
+"HOLM_OF_TRIALS",
+55,
+18,
+"Medicinal Leek"
+],
+[
+"GAPEJAW_BOG",
+33,
+108,
+"Pep-Up Plant"
+],
+[
+"GAPEJAW_BOG",
+38,
+105,
+"Pep-Up Plant"
+],
+[
+"HOLM_OF_TRIALS",
+71,
+43,
+"Bugwort"
+],
+[
+"GAPEJAW_BOG",
+36,
+96,
+"Pep-Up Plant"
+],
+[
+"HOLM_OF_TRIALS",
+76,
+49,
+"Bugwort"
+],
+[
+"HOLM_OF_TRIALS",
+67,
+50,
+"Bugwort"
+],
+[
+"HOLM_OF_TRIALS",
+75,
+68,
+"King's Leaf"
+],
+[
+"HOLM_OF_TRIALS",
+94,
+33,
+"Vivichoke"
+],
+[
+"LAKE_VALOR",
+23,
+88,
+"Medicinal Leek"
+],
+[
+"LAKE_VALOR",
+50,
+89,
+"Medicinal Leek"
+],
+[
+"LAKE_VALOR",
+71,
+96,
+"Medicinal Leek"
+],
+[
+"LAKE_VALOR",
+82,
+90,
+"Pep-Up Plant"
+],
+[
+"LAKE_VALOR",
+79,
+105,
+"Pep-Up Plant"
+],
+[
+"LAKE_VALOR",
+90,
+111,
+"Pep-Up Plant"
+],
+[
+"LAKE_VALOR",
+44,
+77,
+"Caster Fern"
+],
+[
+"LAKE_VALOR",
+94,
+142,
+"Caster Fern"
+],
+[
+"BOLDEROLL_SLOPE",
+52,
+22,
+"Medicinal Leek"
+],
+[
+"BOLDEROLL_SLOPE",
+45,
+99,
+"Caster Fern"
+],
+[
+"BOLDEROLL_SLOPE",
+92,
+93,
+"Dazzling Honey"
+],
+[
+"BOLDEROLL_SLOPE",
+95,
+100,
+"Dazzling Honey"
+],
+[
+"DIAMOND_SETTLEMENT",
+137,
+74,
+"Dazzling Honey"
+],
+[
+"LAKE_VALOR",
+3,
+71,
+"Dazzling Honey"
+],
+[
+"LAKE_VALOR",
+12,
+76,
+"Dazzling Honey"
+],
+[
+"LAKE_VALOR",
+5,
+86,
+"Pep-Up Plant"
+],
+[
+"LAKE_VALOR",
+56,
+67,
+"Caster Fern"
+],
+[
+"BOLDEROLL_SLOPE",
+9,
+19,
+"Pep-Up Plant"
+],
+[
+"BOLDEROLL_SLOPE",
+40,
+21,
+"Pep-Up Plant"
+],
+[
+"BOLDEROLL_SLOPE",
+65,
+30,
+"Iron Chunk"
+],
+[
+"BOLDEROLL_SLOPE",
+73,
+40,
+"Bugwort"
+],
+[
+"BOLDEROLL_SLOPE",
+61,
+41,
+"Bugwort"
+],
+[
+"BOLDEROLL_SLOPE",
+30,
+50,
+"Bugwort"
+],
+[
+"BOLDEROLL_SLOPE",
+73,
+99,
+"King's Leaf"
+],
+[
+"BOLDEROLL_SLOPE",
+19,
+75,
+"Direshroom"
+],
+[
+"BOLDEROLL_SLOPE",
+48,
+83,
+"Pep-Up Plant"
+],
+[
+"BOLDEROLL_SLOPE",
+35,
+94,
+"Bugwort"
+],
+[
+"BOLDEROLL_SLOPE",
+23,
+89,
+"Bugwort"
+],
+[
+"LAKE_VALOR",
+5,
+95,
+"Vivichoke"
+],
+[
+"DRONING_MEADOW",
+61,
+27,
+"Caster Fern"
+],
+[
+"DRONING_MEADOW",
+28,
+39,
+"Caster Fern"
+],
+[
+"DRONING_MEADOW",
+81,
+44,
+"Caster Fern"
+],
+[
+"DRONING_MEADOW",
+68,
+52,
+"Caster Fern"
+],
+[
+"DRONING_MEADOW",
+81,
+3,
+"Swordcap"
+],
+[
+"DRONING_MEADOW",
+60,
+56,
+"Medicinal Leek"
+],
+[
+"DRONING_MEADOW",
+98,
+4,
+"Medicinal Leek"
+],
+[
+"DRONING_MEADOW",
+109,
+8,
+"Vivichoke"
+],
+[
+"DRONING_MEADOW",
+109,
+50,
+"Vivichoke"
+],
+[
+"DRONING_MEADOW",
+68,
+42,
+"Vivichoke"
+],
+[
+"DRONING_MEADOW",
+51,
+67,
+"Caster Fern"
+],
+[
+"DRONING_MEADOW",
+69,
+94,
+"Medicinal Leek"
+],
+[
+"DRONING_MEADOW",
+105,
+39,
+"Swordcap"
+],
+[
+"DRONING_MEADOW",
+60,
+84,
+"Medicinal Leek"
+],
+[
+"DRONING_MEADOW",
+66,
+71,
+"Medicinal Leek"
+],
+[
+"DRONING_MEADOW",
+74,
+25,
+"Swordcap"
+],
+[
+"DRONING_MEADOW",
+65,
+20,
+"Vivichoke"
+],
+[
+"DRONING_MEADOW",
+23,
+9,
+"Vivichoke"
+],
+[
+"DRONING_MEADOW",
+31,
+30,
+"King's Leaf"
+],
+[
+"DRONING_MEADOW",
+48,
+14,
+"Direshroom"
+],
+[
+"DRONING_MEADOW",
+66,
+8,
+"King's Leaf"
+],
+[
+"DRONING_MEADOW",
+72,
+71,
+"Bugwort"
+],
+[
+"DRONING_MEADOW",
+80,
+58,
+"Medicinal Leek"
+],
+[
+"DRONING_MEADOW",
+87,
+49,
+"Iron Barktongue"
+],
+[
+"DRONING_MEADOW",
+72,
+100,
+"Medicinal Leek"
+],
+[
+"DRONING_MEADOW",
+100,
+83,
+"Pep-Up Plant"
+],
+[
+"DRONING_MEADOW",
+81,
+97,
+"Pep-Up Plant"
+],
+[
+"DRONING_MEADOW",
+72,
+54,
+"Iron Chunk"
+],
+[
+"DRONING_MEADOW",
+102,
+91,
+"King's Leaf"
+],
+[
+"DRONING_MEADOW",
+12,
+18,
+"Vivichoke"
+],
+[
+"DRONING_MEADOW",
+86,
+52,
+"Iron Barktongue"
+],
+[
+"DRONING_MEADOW",
+45,
+3,
+"Pep-Up Plant"
+],
+[
+"DRONING_MEADOW",
+81,
+21,
+"Pep-Up Plant"
+],
+[
+"DRONING_MEADOW",
+96,
+67,
+"Iron Barktongue"
+],
+[
+"DRONING_MEADOW",
+82,
+17,
+"Pep-Up Plant"
+],
+[
+"DRONING_MEADOW",
+89,
+73,
+"Bugwort"
+],
+[
+"DRONING_MEADOW",
+52,
+4,
+"Direshroom"
+],
+[
+"DRONING_MEADOW",
+28,
+56,
+"Medicinal Leek"
+],
+[
+"DRONING_MEADOW",
+54,
+30,
+"Direshroom"
+],
+[
+"DRONING_MEADOW",
+91,
+87,
+"Wood"
+],
+[
+"DRONING_MEADOW",
+1,
+6,
+"Caster Fern"
+],
+[
+"URSAS_RING",
+69,
+3,
+"Iron Chunk"
+],
+[
+"DRONING_MEADOW",
+72,
+71,
+"Bugwort"
+],
+[
+"DRONING_MEADOW",
+59,
+74,
+"Bugwort"
+],
+[
+"DRONING_MEADOW",
+76,
+105,
+"Iron Chunk"
+],
+[
+"DRONING_MEADOW",
+49,
+76,
+"Caster Fern"
+],
+[
+"DRONING_MEADOW",
+97,
+96,
+"Wood"
+],
+[
+"DRONING_MEADOW",
+65,
+64,
+"Vivichoke"
+],
+[
+"URSAS_RING",
+102,
+29,
+"Pep-Up Plant"
+],
+[
+"URSAS_RING",
+93,
+38,
+"Pep-Up Plant"
+],
+[
+"URSAS_RING",
+99,
+13,
+"Pep-Up Plant"
+],
+[
+"URSAS_RING",
+79,
+46,
+"Iron Barktongue"
+],
+[
+"URSAS_RING",
+82,
+52,
+"King's Leaf"
+],
+[
+"URSAS_RING",
+73,
+39,
+"Iron Chunk"
+],
+[
+"URSAS_RING",
+80,
+17,
+"Dazzling Honey"
+],
+[
+"URSAS_RING",
+74,
+21,
+"Dazzling Honey"
+],
+[
+"URSAS_RING",
+76,
+32,
+"Dazzling Honey"
+],
+[
+"URSAS_RING",
+43,
+44,
+"Sootfoot Root"
+],
+[
+"SCARLET_BOG",
+142,
+104,
+"Medicinal Leek"
+],
+[
+"URSAS_RING",
+11,
+11,
+"Medicinal Leek"
+],
+[
+"DRONING_MEADOW",
+12,
+59,
+"Direshroom"
+],
+[
+"SCARLET_BOG",
+141,
+57,
+"Vivichoke"
+],
+[
+"SCARLET_BOG",
+142,
+70,
+"Direshroom"
+],
+[
+"URSAS_RING",
+48,
+34,
+"Sootfoot Root"
+],
+[
+"SCARLET_BOG",
+139,
+95,
+"Iron Chunk"
+],
+[
+"DRONING_MEADOW",
+18,
+88,
+"Springy Mushroom"
+],
+[
+"SLUDGE_MOUND",
+123,
+1,
+"Iron Chunk"
+],
+[
+"DRONING_MEADOW",
+15,
+82,
+"Springy Mushroom"
+],
+[
+"DRONING_MEADOW",
+8,
+44,
+"King's Leaf"
+],
+[
+"DRONING_MEADOW",
+20,
+82,
+"Springy Mushroom"
+],
+[
+"URSAS_RING",
+20,
+3,
+"Iron Chunk"
+],
+[
+"URSAS_RING",
+25,
+84,
+"King's Leaf"
+],
+[
+"URSAS_RING",
+37,
+16,
+"Sootfoot Root"
+],
+[
+"URSAS_RING",
+38,
+92,
+"Medicinal Leek"
+],
+[
+"URSAS_RING",
+27,
+59,
+"Iron Chunk"
+],
+[
+"URSAS_RING",
+34,
+71,
+"Medicinal Leek"
+],
+[
+"URSAS_RING",
+33,
+49,
+"Iron Chunk"
+],
+[
+"URSAS_RING",
+34,
+31,
+"Iron Chunk"
+],
+[
+"SLUDGE_MOUND",
+134,
+49,
+"Medicinal Leek"
+],
+[
+"URSAS_RING",
+34,
+56,
+"Iron Chunk"
+],
+[
+"SLUDGE_MOUND",
+144,
+82,
+"Iron Chunk"
+],
+[
+"URSAS_RING",
+14,
+34,
+"Iron Chunk"
+],
+[
+"URSAS_RING",
+51,
+90,
+"Vivichoke"
+],
+[
+"URSAS_RING",
+1,
+47,
+"Sootfoot Root"
+],
+[
+"URSAS_RING",
+3,
+37,
+"Sootfoot Root"
+],
+[
+"SLUDGE_MOUND",
+132,
+15,
+"King's Leaf"
+],
+[
+"URSAS_RING",
+20,
+41,
+"King's Leaf"
+],
+[
+"SLUDGE_MOUND",
+136,
+30,
+"Iron Chunk"
+],
+[
+"URSAS_RING",
+9,
+71,
+"Vivichoke"
+],
+[
+"SCARLET_BOG",
+3,
+105,
+"Pep-Up Plant"
+],
+[
+"HOLM_OF_TRIALS",
+135,
+12,
+"Pep-Up Plant"
+],
+[
+"HOLM_OF_TRIALS",
+138,
+66,
+"Bugwort"
+],
+[
+"GAPEJAW_BOG",
+115,
+107,
+"Pep-Up Plant"
+],
+[
+"HOLM_OF_TRIALS",
+70,
+3,
+"Medicinal Leek"
+],
+[
+"HOLM_OF_TRIALS",
+112,
+56,
+"Medicinal Leek"
+],
+[
+"SLUDGE_MOUND",
+6,
+15,
+"Iron Chunk"
+],
+[
+"SLUDGE_MOUND",
+10,
+1,
+"Pep-Up Plant"
+],
+[
+"SLUDGE_MOUND",
+2,
+57,
+"Bugwort"
+],
+[
+"SLUDGE_MOUND",
+8,
+61,
+"Bugwort"
+],
+[
+"HOLM_OF_TRIALS",
+136,
+86,
+"Iron Chunk"
+],
+[
+"HOLM_OF_TRIALS",
+138,
+39,
+"Vivichoke"
+],
+[
+"SLUDGE_MOUND",
+22,
+4,
+"Vivichoke"
+],
+[
+"HOLM_OF_TRIALS",
+83,
+3,
+"Vivichoke"
+],
+[
+"SLUDGE_MOUND",
+51,
+63,
+"Iron Chunk"
+],
+[
+"SLUDGE_MOUND",
+61,
+47,
+"Caster Fern"
+],
+[
+"SLUDGE_MOUND",
+110,
+83,
+"King's Leaf"
+],
+[
+"SLUDGE_MOUND",
+53,
+91,
+"Vivichoke"
+],
+[
+"SLUDGE_MOUND",
+65,
+53,
+"Hearty Grains"
+],
+[
+"SLUDGE_MOUND",
+78,
+49,
+"Hearty Grains"
+],
+[
+"SLUDGE_MOUND",
+93,
+51,
+"Hearty Grains"
+],
+[
+"SLUDGE_MOUND",
+129,
+91,
+"Vivichoke"
+],
+[
+"SLUDGE_MOUND",
+28,
+80,
+"Hearty Grains"
+],
+[
+"SLUDGE_MOUND",
+78,
+87,
+"Pep-Up Plant"
+],
+[
+"SLUDGE_MOUND",
+121,
+65,
+"Medicinal Leek"
+],
+[
+"SLUDGE_MOUND",
+120,
+85,
+"Vivichoke"
+],
+[
+"SLUDGE_MOUND",
+34,
+60,
+"Iron Chunk"
+],
+[
+"SLUDGE_MOUND",
+27,
+53,
+"Iron Chunk"
+],
+[
+"SLUDGE_MOUND",
+94,
+81,
+"Bugwort"
+],
+[
+"SLUDGE_MOUND",
+63,
+89,
+"Pep-Up Plant"
+],
+[
+"SLUDGE_MOUND",
+84,
+80,
+"Bugwort"
+],
+[
+"SLUDGE_MOUND",
+121,
+82,
+"Pep-Up Plant"
+],
+[
+"SLUDGE_MOUND",
+31,
+91,
+"Pep-Up Plant"
+],
+[
+"SLUDGE_MOUND",
+40,
+94,
+"Caster Fern"
+],
+[
+"SLUDGE_MOUND",
+22,
+83,
+"Hearty Grains"
+],
+[
+"GOLDEN_LOWLANDS",
+50,
+15,
+"Pep-Up Plant"
+],
+[
+"GOLDEN_LOWLANDS",
+66,
+10,
+"King's Leaf"
+],
+[
+"GOLDEN_LOWLANDS",
+63,
+4,
+"Vivichoke"
+],
+[
+"GAPEJAW_BOG",
+58,
+82,
+"Caster Fern"
+],
+[
+"GAPEJAW_BOG",
+40,
+78,
+"Bugwort"
+],
+[
+"GAPEJAW_BOG",
+22,
+65,
+"Dazzling Honey"
+],
+[
+"GAPEJAW_BOG",
+31,
+85,
+"Bugwort"
+],
+[
+"GAPEJAW_BOG",
+38,
+29,
+"Caster Fern"
+],
+[
+"GAPEJAW_BOG",
+23,
+81,
+"Bugwort"
+],
+[
+"GAPEJAW_BOG",
+66,
+89,
+"Pep-Up Plant"
+],
+[
+"GAPEJAW_BOG",
+50,
+47,
+"Pep-Up Plant"
+],
+[
+"GAPEJAW_BOG",
+55,
+57,
+"Dazzling Honey"
+],
+[
+"GAPEJAW_BOG",
+49,
+61,
+"Dazzling Honey"
+],
+[
+"GAPEJAW_BOG",
+22,
+55,
+"Dazzling Honey"
+],
+[
+"GAPEJAW_BOG",
+17,
+40,
+"Vivichoke"
+],
+[
+"GAPEJAW_BOG",
+34,
+12,
+"Direshroom"
+],
+[
+"GAPEJAW_BOG",
+45,
+22,
+"Direshroom"
+],
+[
+"GAPEJAW_BOG",
+27,
+15,
+"Direshroom"
+],
+[
+"GAPEJAW_BOG",
+50,
+26,
+"Direshroom"
+],
+[
+"LAKE_VALOR",
+68,
+109,
+"Direshroom"
+],
+[
+"BOLDEROLL_SLOPE",
+70,
+6,
+"Medicinal Leek"
+],
+[
+"LAKE_VALOR",
+64,
+105,
+"Direshroom"
+],
+[
+"LAKE_VALOR",
+71,
+115,
+"Direshroom"
+],
+[
+"LAKE_VALOR",
+75,
+143,
+"Direshroom"
+],
+[
+"LAKE_VALOR",
+74,
+152,
+"Direshroom"
+],
+[
+"LAKE_VALOR",
+65,
+159,
+"Direshroom"
+],
+[
+"GINKGO_LANDING",
+111,
+4,
+"Iron Chunk"
+],
+[
+"CASTAWAY_SHORE",
+91,
+91,
+"Iron Chunk"
+],
+[
+"CASTAWAY_SHORE",
+115,
+92,
+"Iron Chunk"
+],
+[
+"GINKGO_LANDING",
+130,
+106,
+"Iron Chunk"
+],
+[
+"BATHERS_LAGOON",
+22,
+22,
+"Iron Chunk"
+],
+[
+"GINKGO_LANDING",
+100,
+76,
+"Iron Chunk"
+],
+[
+"GINKGO_LANDING",
+125,
+12,
+"Iron Chunk"
+],
+[
+"CASTAWAY_SHORE",
+25,
+107,
+"Iron Chunk"
+],
+[
+"TRANQUILITY_COVE",
+63,
+39,
+"Iron Chunk"
+],
+[
+"BATHERS_LAGOON",
+114,
+113,
+"Iron Chunk"
+],
+[
+"TRANQUILITY_COVE_WEST",
+138,
+24,
+"Iron Chunk"
+],
+[
+"SANDS_REACH",
+6,
+111,
+"Iron Chunk"
+],
+[
+"FIRESPIT_ISLAND",
+75,
+63,
+"Iron Chunk"
+],
+[
+"FIRESPIT_ISLAND",
+79,
+49,
+"Iron Chunk"
+],
+[
+"CASTAWAY_SHORE",
+74,
+60,
+"Iron Chunk"
+],
+[
+"CASTAWAY_SHORE",
+120,
+65,
+"Iron Chunk"
+],
+[
+"SANDS_REACH",
+56,
+81,
+"Iron Chunk"
+],
+[
+"TOMBOLO_WALK",
+7,
+40,
+"Iron Chunk"
+],
+[
+"CASTAWAY_SHORE",
+75,
+103,
+"Iron Chunk"
+],
+[
+"CASTAWAY_SHORE",
+96,
+94,
+"Iron Chunk"
+],
+[
+"CASTAWAY_SHORE",
+104,
+84,
+"Iron Chunk"
+],
+[
+"BATHERS_LAGOON",
+60,
+22,
+"Iron Chunk"
+],
+[
+"BATHERS_LAGOON",
+60,
+22,
+"Iron Chunk"
+],
+[
+"LUNKERS_LAIR",
+37,
+88,
+"Iron Chunk"
+],
+[
+"LUNKERS_LAIR",
+11,
+100,
+"Iron Chunk"
+],
+[
+"TOMBOLO_WALK",
+47,
+82,
+"Iron Chunk"
+],
+[
+"FIRESPIT_ISLAND",
+78,
+94,
+"Iron Chunk"
+],
+[
+"FIRESPIT_ISLAND",
+30,
+65,
+"Iron Chunk"
+],
+[
+"FIRESPIT_ISLAND",
+47,
+91,
+"Iron Chunk"
+],
+[
+"TRANQUILITY_COVE",
+25,
+85,
+"Iron Chunk"
+],
+[
+"GINKGO_LANDING",
+106,
+101,
+"Iron Chunk"
+],
+[
+"SEAGRASS_HAVEN",
+9,
+11,
+"Iron Chunk"
+],
+[
+"ISLESPY_SHORE",
+86,
+121,
+"Iron Chunk"
+],
+[
+"ISLESPY_SHORE",
+55,
+27,
+"Iron Chunk"
+],
+[
+"GINKGO_LANDING",
+111,
+6,
+"Iron Chunk"
+],
+[
+"GINKGO_LANDING",
+88,
+21,
+"Iron Chunk"
+],
+[
+"CASTAWAY_SHORE",
+41,
+89,
+"Iron Chunk"
+],
+[
+"CASTAWAY_SHORE",
+85,
+82,
+"Iron Chunk"
+],
+[
+"CASTAWAY_SHORE",
+95,
+99,
+"Iron Chunk"
+],
+[
+"GINKGO_LANDING",
+101,
+68,
+"Iron Chunk"
+],
+[
+"GINKGO_LANDING",
+107,
+18,
+"Iron Chunk"
+],
+[
+"BATHERS_LAGOON",
+101,
+107,
+"Iron Chunk"
+],
+[
+"AIPOM_HILL",
+157,
+6,
+"Iron Chunk"
+],
+[
+"CASTAWAY_SHORE",
+5,
+105,
+"Iron Chunk"
+],
+[
+"TRANQUILITY_COVE_WEST",
+133,
+92,
+"Iron Chunk"
+],
+[
+"GINKGO_LANDING",
+87,
+19,
+"Iron Chunk"
+],
+[
+"FIRESPIT_ISLAND",
+29,
+91,
+"Iron Chunk"
+],
+[
+"WINDBREAK_STAND",
+133,
+113,
+"Iron Chunk"
+],
+[
+"ISLESPY_SHORE",
+54,
+121,
+"Iron Chunk"
+],
+[
+"BATHERS_LAGOON",
+6,
+53,
+"Iron Chunk"
+],
+[
+"VEILSTONE_CAPE",
+73,
+28,
+"Iron Chunk"
+],
+[
+"SEAGRASS_HAVEN",
+6,
+103,
+"Iron Chunk"
+],
+[
+"TRANQUILITY_COVE",
+63,
+17,
+"Caster Fern"
+],
+[
+"TRANQUILITY_COVE",
+59,
+21,
+"Caster Fern"
+],
+[
+"GINKGO_LANDING",
+38,
+84,
+"Caster Fern"
+],
+[
+"ISLESPY_SHORE",
+10,
+49,
+"Caster Fern"
+],
+[
+"BATHERS_LAGOON",
+116,
+34,
+"Caster Fern"
+],
+[
+"SPRING_PATH",
+129,
+73,
+"Caster Fern"
+],
+[
+"ISLESPY_SHORE",
+7,
+91,
+"Caster Fern"
+],
+[
+"GINKGO_LANDING",
+44,
+53,
+"Caster Fern"
+],
+[
+"GINKGO_LANDING",
+59,
+53,
+"Caster Fern"
+],
+[
+"GINKGO_LANDING",
+99,
+56,
+"Caster Fern"
+],
+[
+"DEADWOOD_HAUNT",
+66,
+19,
+"Caster Fern"
+],
+[
+"TOMBOLO_WALK",
+44,
+50,
+"Caster Fern"
+],
+[
+"GINKGO_LANDING",
+114,
+108,
+"Caster Fern"
+],
+[
+"GINKGO_LANDING",
+95,
+100,
+"Caster Fern"
+],
+[
+"VEILSTONE_CAPE",
+35,
+62,
+"Caster Fern"
+],
+[
+"WINDBREAK_STAND",
+133,
+85,
+"Caster Fern"
+],
+[
+"WINDBREAK_STAND",
+118,
+70,
+"Caster Fern"
+],
+[
+"CASTAWAY_SHORE",
+46,
+47,
+"Caster Fern"
+],
+[
+"DEADWOOD_HAUNT",
+26,
+45,
+"Caster Fern"
+],
+[
+"BATHERS_LAGOON",
+6,
+33,
+"Bugwort"
+],
+[
+"BATHERS_LAGOON",
+90,
+34,
+"Bugwort"
+],
+[
+"DEADWOOD_HAUNT",
+0,
+69,
+"Bugwort"
+],
+[
+"BATHERS_LAGOON",
+91,
+69,
+"Bugwort"
+],
+[
+"BATHERS_LAGOON",
+109,
+49,
+"Bugwort"
+],
+[
+"SANDS_REACH",
+4,
+117,
+"Bugwort"
+],
+[
+"CASTAWAY_SHORE",
+15,
+59,
+"Bugwort"
+],
+[
+"TOMBOLO_WALK",
+20,
+10,
+"Bugwort"
+],
+[
+"WINDBREAK_STAND",
+134,
+64,
+"Bugwort"
+],
+[
+"CASTAWAY_SHORE",
+8,
+46,
+"Bugwort"
+],
+[
+"VEILSTONE_CAPE",
+3,
+47,
+"Bugwort"
+],
+[
+"VEILSTONE_CAPE",
+43,
+70,
+"Bugwort"
+],
+[
+"SEAGRASS_HAVEN",
+62,
+121,
+"Bugwort"
+],
+[
+"VEILSTONE_CAPE",
+56,
+13,
+"Bugwort"
+],
+[
+"SPRING_PATH",
+101,
+62,
+"Bugwort"
+],
+[
+"SPRING_PATH",
+97,
+76,
+"Bugwort"
+],
+[
+"CASTAWAY_SHORE",
+54,
+81,
+"Bugwort"
+],
+[
+"CASTAWAY_SHORE",
+133,
+29,
+"Bugwort"
+],
+[
+"BATHERS_LAGOON",
+42,
+40,
+"Bugwort"
+],
+[
+"BATHERS_LAGOON",
+32,
+45,
+"Bugwort"
+],
+[
+"CASTAWAY_SHORE",
+121,
+51,
+"Bugwort"
+],
+[
+"AIPOM_HILL",
+140,
+18,
+"Bugwort"
+],
+[
+"AIPOM_HILL",
+129,
+12,
+"Bugwort"
+],
+[
+"FIRESPIT_ISLAND",
+2,
+56,
+"Bugwort"
+],
+[
+"FIRESPIT_ISLAND",
+16,
+49,
+"Bugwort"
+],
+[
+"WINDBREAK_STAND",
+89,
+0,
+"Bugwort"
+],
+[
+"SPRING_PATH",
+78,
+96,
+"Bugwort"
+],
+[
+"SPRING_PATH",
+106,
+69,
+"Bugwort"
+],
+[
+"GINKGO_LANDING",
+110,
+32,
+"Pop Pod"
+],
+[
+"GINKGO_LANDING",
+118,
+23,
+"Pop Pod"
+],
+[
+"GINKGO_LANDING",
+121,
+91,
+"Pop Pod"
+],
+[
+"GINKGO_LANDING",
+118,
+87,
+"Pop Pod"
+],
+[
+"GINKGO_LANDING",
+110,
+52,
+"Pop Pod"
+],
+[
+"DEADWOOD_HAUNT",
+49,
+24,
+"Pop Pod"
+],
+[
+"CASTAWAY_SHORE",
+28,
+103,
+"Pop Pod"
+],
+[
+"CASTAWAY_SHORE",
+34,
+101,
+"Pop Pod"
+],
+[
+"CASTAWAY_SHORE",
+13,
+108,
+"Pop Pod"
+],
+[
+"CASTAWAY_SHORE",
+46,
+97,
+"Pop Pod"
+],
+[
+"ISLESPY_SHORE",
+39,
+108,
+"Pop Pod"
+],
+[
+"SANDS_REACH",
+35,
+102,
+"Pop Pod"
+],
+[
+"TRANQUILITY_COVE",
+55,
+26,
+"Pop Pod"
+],
+[
+"TOMBOLO_WALK",
+70,
+27,
+"Pop Pod"
+],
+[
+"TOMBOLO_WALK",
+54,
+28,
+"Pop Pod"
+],
+[
+"TRANQUILITY_COVE_WEST",
+6,
+108,
+"Pop Pod"
+],
+[
+"SANDS_REACH",
+61,
+101,
+"Pop Pod"
+],
+[
+"SANDS_REACH",
+53,
+90,
+"Pop Pod"
+],
+[
+"SANDS_REACH",
+31,
+80,
+"Pop Pod"
+],
+[
+"TRANQUILITY_COVE",
+109,
+99,
+"Pop Pod"
+],
+[
+"DEADWOOD_HAUNT",
+56,
+20,
+"Pop Pod"
+],
+[
+"BATHERS_LAGOON",
+31,
+15,
+"Pop Pod"
+],
+[
+"BATHERS_LAGOON",
+46,
+18,
+"Pop Pod"
+],
+[
+"TRANQUILITY_COVE",
+69,
+11,
+"Pop Pod"
+],
+[
+"ISLESPY_SHORE",
+28,
+96,
+"Pop Pod"
+],
+[
+"TRANQUILITY_COVE",
+74,
+16,
+"Pop Pod"
+],
+[
+"TRANQUILITY_COVE_WEST",
+18,
+112,
+"Pop Pod"
+],
+[
+"FIRESPIT_ISLAND",
+0,
+78,
+"Pop Pod"
+],
+[
+"TOMBOLO_WALK",
+47,
+39,
+"Pop Pod"
+],
+[
+"TOMBOLO_WALK",
+44,
+69,
+"Pop Pod"
+],
+[
+"SANDS_REACH",
+26,
+59,
+"Pop Pod"
+],
+[
+"SANDS_REACH",
+48,
+67,
+"Pop Pod"
+],
+[
+"SANDS_REACH",
+74,
+77,
+"Pop Pod"
+],
+[
+"AIPOM_HILL",
+144,
+1,
+"Pop Pod"
+],
+[
+"WINDBREAK_STAND",
+71,
+119,
+"Medicinal Leek"
+],
+[
+"GINKGO_LANDING",
+64,
+22,
+"Medicinal Leek"
+],
+[
+"SPRING_PATH",
+55,
+71,
+"Medicinal Leek"
+],
+[
+"CASTAWAY_SHORE",
+40,
+35,
+"Medicinal Leek"
+],
+[
+"CASTAWAY_SHORE",
+121,
+60,
+"Medicinal Leek"
+],
+[
+"VEILSTONE_CAPE",
+6,
+59,
+"Medicinal Leek"
+],
+[
+"CASTAWAY_SHORE",
+37,
+78,
+"Medicinal Leek"
+],
+[
+"WINDBREAK_STAND",
+54,
+22,
+"Medicinal Leek"
+],
+[
+"CASTAWAY_SHORE",
+118,
+72,
+"Medicinal Leek"
+],
+[
+"DEADWOOD_HAUNT",
+71,
+23,
+"Medicinal Leek"
+],
+[
+"DEADWOOD_HAUNT",
+47,
+42,
+"Medicinal Leek"
+],
+[
+"DEADWOOD_HAUNT",
+20,
+41,
+"Medicinal Leek"
+],
+[
+"BATHERS_LAGOON",
+129,
+53,
+"Medicinal Leek"
+],
+[
+"GINKGO_LANDING",
+61,
+41,
+"Medicinal Leek"
+],
+[
+"GINKGO_LANDING",
+74,
+67,
+"Medicinal Leek"
+],
+[
+"GINKGO_LANDING",
+83,
+52,
+"Medicinal Leek"
+],
+[
+"WINDBREAK_STAND",
+113,
+82,
+"Medicinal Leek"
+],
+[
+"CASTAWAY_SHORE",
+109,
+39,
+"Medicinal Leek"
+],
+[
+"CASTAWAY_SHORE",
+68,
+41,
+"Medicinal Leek"
+],
+[
+"VEILSTONE_CAPE",
+29,
+47,
+"Medicinal Leek"
+],
+[
+"VEILSTONE_CAPE",
+61,
+68,
+"Medicinal Leek"
+],
+[
+"AIPOM_HILL",
+89,
+24,
+"Medicinal Leek"
+],
+[
+"AIPOM_HILL",
+101,
+62,
+"Medicinal Leek"
+],
+[
+"TOMBOLO_WALK",
+19,
+30,
+"Medicinal Leek"
+],
+[
+"FIRESPIT_ISLAND",
+8,
+73,
+"Medicinal Leek"
+],
+[
+"FIRESPIT_ISLAND",
+14,
+81,
+"Medicinal Leek"
+],
+[
+"ISLESPY_SHORE",
+26,
+118,
+"Medicinal Leek"
+],
+[
+"SPRING_PATH",
+130,
+108,
+"Medicinal Leek"
+],
+[
+"SPRING_PATH",
+119,
+82,
+"Medicinal Leek"
+],
+[
+"SPRING_PATH",
+52,
+87,
+"Medicinal Leek"
+],
+[
+"SPRING_PATH",
+44,
+119,
+"Medicinal Leek"
+],
+[
+"WINDBREAK_STAND",
+66,
+99,
+"Medicinal Leek"
+],
+[
+"GINKGO_LANDING",
+74,
+117,
+"Medicinal Leek"
+],
+[
+"AIPOM_HILL",
+42,
+10,
+"Medicinal Leek"
+],
+[
+"AIPOM_HILL",
+70,
+50,
+"Medicinal Leek"
+],
+[
+"BATHERS_LAGOON",
+39,
+57,
+"Medicinal Leek"
+],
+[
+"AIPOM_HILL",
+96,
+14,
+"Medicinal Leek"
+],
+[
+"BATHERS_LAGOON",
+80,
+78,
+"Medicinal Leek"
+],
+[
+"BATHERS_LAGOON",
+118,
+69,
+"Medicinal Leek"
+],
+[
+"WINDBREAK_STAND",
+88,
+80,
+"Vivichoke"
+],
+[
+"SPRING_PATH",
+51,
+100,
+"Vivichoke"
+],
+[
+"FIRESPIT_ISLAND",
+20,
+38,
+"Vivichoke"
+],
+[
+"CASTAWAY_SHORE",
+25,
+62,
+"Vivichoke"
+],
+[
+"CASTAWAY_SHORE",
+82,
+53,
+"Vivichoke"
+],
+[
+"CASTAWAY_SHORE",
+95,
+69,
+"Vivichoke"
+],
+[
+"BATHERS_LAGOON",
+14,
+53,
+"Vivichoke"
+],
+[
+"BATHERS_LAGOON",
+60,
+70,
+"Vivichoke"
+],
+[
+"DEADWOOD_HAUNT",
+39,
+28,
+"Vivichoke"
+],
+[
+"AIPOM_HILL",
+84,
+49,
+"Vivichoke"
+],
+[
+"CASTAWAY_SHORE",
+137,
+78,
+"Vivichoke"
+],
+[
+"SPRING_PATH",
+97,
+101,
+"Vivichoke"
+],
+[
+"DEADWOOD_HAUNT",
+19,
+61,
+"Vivichoke"
+],
+[
+"CASTAWAY_SHORE",
+24,
+85,
+"Vivichoke"
+],
+[
+"ISLESPY_SHORE",
+17,
+15,
+"Vivichoke"
+],
+[
+"BATHERS_LAGOON",
+7,
+6,
+"Vivichoke"
+],
+[
+"AIPOM_HILL",
+57,
+24,
+"Vivichoke"
+],
+[
+"SPRING_PATH",
+60,
+111,
+"Vivichoke"
+],
+[
+"GINKGO_LANDING",
+92,
+25,
+"Vivichoke"
+],
+[
+"CASTAWAY_SHORE",
+27,
+48,
+"Vivichoke"
+],
+[
+"AIPOM_HILL",
+70,
+36,
+"Pep-Up Plant"
+],
+[
+"GINKGO_LANDING",
+31,
+35,
+"Pep-Up Plant"
+],
+[
+"AIPOM_HILL",
+78,
+14,
+"Pep-Up Plant"
+],
+[
+"BATHERS_LAGOON",
+43,
+88,
+"Pep-Up Plant"
+],
+[
+"WINDBREAK_STAND",
+87,
+102,
+"Pep-Up Plant"
+],
+[
+"WINDBREAK_STAND",
+100,
+97,
+"Pep-Up Plant"
+],
+[
+"BATHERS_LAGOON",
+110,
+86,
+"Pep-Up Plant"
+],
+[
+"BATHERS_LAGOON",
+23,
+83,
+"Pep-Up Plant"
+],
+[
+"SPRING_PATH",
+108,
+97,
+"Pep-Up Plant"
+],
+[
+"BATHERS_LAGOON",
+101,
+71,
+"Pep-Up Plant"
+],
+[
+"BATHERS_LAGOON",
+60,
+60,
+"Pep-Up Plant"
+],
+[
+"SPRING_PATH",
+48,
+111,
+"Pep-Up Plant"
+],
+[
+"CASTAWAY_SHORE",
+97,
+20,
+"Pep-Up Plant"
+],
+[
+"BATHERS_LAGOON",
+74,
+82,
+"Pep-Up Plant"
+],
+[
+"WINDBREAK_STAND",
+57,
+8,
+"Pep-Up Plant"
+],
+[
+"CASTAWAY_SHORE",
+107,
+57,
+"Pep-Up Plant"
+],
+[
+"DEADWOOD_HAUNT",
+64,
+42,
+"Pep-Up Plant"
+],
+[
+"BATHERS_LAGOON",
+25,
+66,
+"Pep-Up Plant"
+],
+[
+"WINDBREAK_STAND",
+74,
+17,
+"Pep-Up Plant"
+],
+[
+"WINDBREAK_STAND",
+93,
+70,
+"Pep-Up Plant"
+],
+[
+"SPRING_PATH",
+89,
+100,
+"Pep-Up Plant"
+],
+[
+"WINDBREAK_STAND",
+102,
+42,
+"Pep-Up Plant"
+],
+[
+"WINDBREAK_STAND",
+124,
+25,
+"Pep-Up Plant"
+],
+[
+"CASTAWAY_SHORE",
+78,
+48,
+"Pep-Up Plant"
+],
+[
+"CASTAWAY_SHORE",
+19,
+10,
+"Pep-Up Plant"
+],
+[
+"VEILSTONE_CAPE",
+1,
+70,
+"Pep-Up Plant"
+],
+[
+"AIPOM_HILL",
+84,
+72,
+"Pep-Up Plant"
+],
+[
+"AIPOM_HILL",
+102,
+80,
+"Pep-Up Plant"
+],
+[
+"AIPOM_HILL",
+138,
+73,
+"Pep-Up Plant"
+],
+[
+"VEILSTONE_CAPE",
+67,
+71,
+"Pep-Up Plant"
+],
+[
+"CASTAWAY_SHORE",
+66,
+80,
+"Pep-Up Plant"
+],
+[
+"VEILSTONE_CAPE",
+26,
+63,
+"Vivichoke"
+],
+[
+"GINKGO_LANDING",
+48,
+35,
+"Vivichoke"
+],
+[
+"LUNKERS_LAIR",
+49,
+84,
+"Vivichoke"
+],
+[
+"WINDBREAK_STAND",
+44,
+38,
+"Swordcap"
+],
+[
+"WINDBREAK_STAND",
+62,
+87,
+"Swordcap"
+],
+[
+"CASTAWAY_SHORE",
+16,
+35,
+"Swordcap"
+],
+[
+"WINDBREAK_STAND",
+59,
+61,
+"Swordcap"
+],
+[
+"WINDBREAK_STAND",
+59,
+40,
+"Swordcap"
+],
+[
+"VEILSTONE_CAPE",
+15,
+46,
+"Swordcap"
+],
+[
+"CASTAWAY_SHORE",
+16,
+20,
+"Swordcap"
+],
+[
+"AIPOM_HILL",
+65,
+30,
+"Iron Barktongue"
+],
+[
+"AIPOM_HILL",
+63,
+27,
+"Iron Barktongue"
+],
+[
+"SPRING_PATH",
+57,
+83,
+"Iron Barktongue"
+],
+[
+"SPRING_PATH",
+50,
+123,
+"Iron Barktongue"
+],
+[
+"WINDBREAK_STAND",
+51,
+6,
+"Iron Barktongue"
+],
+[
+"SPRING_PATH",
+49,
+82,
+"Iron Barktongue"
+],
+[
+"CASTAWAY_SHORE",
+10,
+20,
+"Direshroom"
+],
+[
+"WINDBREAK_STAND",
+122,
+51,
+"Direshroom"
+],
+[
+"WINDBREAK_STAND",
+112,
+37,
+"Direshroom"
+],
+[
+"WINDBREAK_STAND",
+93,
+64,
+"Direshroom"
+],
+[
+"WINDBREAK_STAND",
+99,
+64,
+"Direshroom"
+],
+[
+"WINDBREAK_STAND",
+82,
+47,
+"Direshroom"
+],
+[
+"CASTAWAY_SHORE",
+7,
+25,
+"Direshroom"
+],
+[
+"WINDBREAK_STAND",
+53,
+49,
+"Direshroom"
+],
+[
+"GINKGO_LANDING",
+41,
+83,
+"Direshroom"
+],
+[
+"WINDBREAK_STAND",
+98,
+6,
+"Wood"
+],
+[
+"SPRING_PATH",
+101,
+122,
+"Wood"
+],
+[
+"WINDBREAK_STAND",
+91,
+12,
+"Wood"
+],
+[
+"WINDBREAK_STAND",
+70,
+31,
+"Wood"
+],
+[
+"WINDBREAK_STAND",
+66,
+23,
+"Wood"
+],
+[
+"GINKGO_LANDING",
+43,
+101,
+"Wood"
+],
+[
+"CASTAWAY_SHORE",
+47,
+67,
+"Wood"
+],
+[
+"CASTAWAY_SHORE",
+66,
+67,
+"Wood"
+],
+[
+"SPRING_PATH",
+76,
+93,
+"King's Leaf"
+],
+[
+"TOMBOLO_WALK",
+57,
+85,
+"King's Leaf"
+],
+[
+"AIPOM_HILL",
+81,
+42,
+"King's Leaf"
+],
+[
+"WINDBREAK_STAND",
+78,
+59,
+"King's Leaf"
+],
+[
+"GINKGO_LANDING",
+59,
+109,
+"King's Leaf"
+],
+[
+"BATHERS_LAGOON",
+76,
+103,
+"King's Leaf"
+],
+[
+"AIPOM_HILL",
+90,
+86,
+"King's Leaf"
+],
+[
+"BATHERS_LAGOON",
+88,
+94,
+"King's Leaf"
+],
+[
+"AIPOM_HILL",
+139,
+86,
+"King's Leaf"
+],
+[
+"WINDBREAK_STAND",
+121,
+103,
+"King's Leaf"
+],
+[
+"WINDBREAK_STAND",
+64,
+12,
+"King's Leaf"
+],
+[
+"SPRING_PATH",
+96,
+106,
+"King's Leaf"
+],
+[
+"WINDBREAK_STAND",
+48,
+114,
+"King's Leaf"
+],
+[
+"CASTAWAY_SHORE",
+11,
+72,
+"King's Leaf"
+],
+[
+"AIPOM_HILL",
+109,
+52,
+"Dazzling Honey"
+],
+[
+"AIPOM_HILL",
+107,
+42,
+"Dazzling Honey"
+],
+[
+"AIPOM_HILL",
+120,
+52,
+"Dazzling Honey"
+],
+[
+"AIPOM_HILL",
+58,
+38,
+"Dazzling Honey"
+],
+[
+"AIPOM_HILL",
+111,
+35,
+"Dazzling Honey"
+],
+[
+"AIPOM_HILL",
+58,
+45,
+"Dazzling Honey"
+],
+[
+"CASTAWAY_SHORE",
+60,
+52,
+"Dazzling Honey"
+],
+[
+"CASTAWAY_SHORE",
+69,
+47,
+"Dazzling Honey"
+],
+[
+"GINKGO_LANDING",
+55,
+40,
+"Plump Beans"
+],
+[
+"GINKGO_LANDING",
+75,
+31,
+"Plump Beans"
+],
+[
+"WINDBREAK_STAND",
+112,
+96,
+"Plump Beans"
+],
+[
+"WINDBREAK_STAND",
+109,
+100,
+"Plump Beans"
+],
+[
+"CASTAWAY_SHORE",
+80,
+55,
+"Plump Beans"
+],
+[
+"CASTAWAY_SHORE",
+81,
+59,
+"Plump Beans"
+],
+[
+"AIPOM_HILL",
+85,
+8,
+"Plump Beans"
+],
+[
+"AIPOM_HILL",
+74,
+3,
+"Plump Beans"
+],
+[
+"GINKGO_LANDING",
+75,
+93,
+"Plump Beans"
+],
+[
+"GINKGO_LANDING",
+77,
+103,
+"Plump Beans"
+],
+[
+"WINDBREAK_STAND",
+79,
+102,
+"Plump Beans"
+],
+[
+"CASTAWAY_SHORE",
+85,
+47,
+"Plump Beans"
+],
+[
+"WINDBREAK_STAND",
+72,
+60,
+"Springy Mushroom"
+],
+[
+"WINDBREAK_STAND",
+72,
+60,
+"Springy Mushroom"
+],
+[
+"WINDBREAK_STAND",
+71,
+56,
+"Springy Mushroom"
+],
+[
+"WINDBREAK_STAND",
+72,
+56,
+"Springy Mushroom"
+],
+[
+"WINDBREAK_STAND",
+49,
+44,
+"Springy Mushroom"
+],
+[
+"WINDBREAK_STAND",
+48,
+44,
+"Springy Mushroom"
+],
+[
+"LAVA_DOME_SANCTUM",
+11,
+17,
+"Ball of Mud"
+],
+[
+"LAVA_DOME_SANCTUM",
+8,
+22,
+"Ball of Mud"
+],
+[
+"LAVA_DOME_SANCTUM",
+7,
+29,
+"Ball of Mud"
+],
+[
+"LAVA_DOME_SANCTUM",
+7,
+25,
+"Ball of Mud"
+],
+[
+"LAVA_DOME_SANCTUM",
+27,
+22,
+"Ball of Mud"
+],
+[
+"LAVA_DOME_SANCTUM",
+27,
+23,
+"Ball of Mud"
+],
+[
+"LAVA_DOME_SANCTUM",
+29,
+28,
+"Ball of Mud"
+],
+[
+"LAVA_DOME_SANCTUM",
+25,
+34,
+"Ball of Mud"
+],
+[
+"LAVA_DOME_SANCTUM",
+24,
+31,
+"Ball of Mud"
+],
+[
+"LAVA_DOME_SANCTUM",
+19,
+36,
+"Ball of Mud"
+],
+[
+"LAVA_DOME_SANCTUM",
+16,
+37,
+"Ball of Mud"
+],
+[
+"LAVA_DOME_SANCTUM",
+12,
+40,
+"Ball of Mud"
+],
+[
+"LAVA_DOME_SANCTUM",
+10,
+35,
+"Ball of Mud"
+],
+[
+"LAVA_DOME_SANCTUM",
+8,
+34,
+"Ball of Mud"
+],
+[
+"LAVA_DOME_SANCTUM",
+11,
+28,
+"Ball of Mud"
+],
+[
+"LAVA_DOME_SANCTUM",
+12,
+20,
+"Ball of Mud"
+],
+[
+"LAVA_DOME_SANCTUM",
+24,
+17,
+"Ball of Mud"
+],
+[
+"LAVA_DOME_SANCTUM",
+26,
+17,
+"Ball of Mud"
+],
+[
+"LAVA_DOME_SANCTUM",
+29,
+34,
+"Ball of Mud"
+],
+[
+"LAVA_DOME_SANCTUM",
+22,
+40,
+"Ball of Mud"
+],
+[
+"WAYWARD_WOOD",
+47,
+82,
+"King's Leaf"
+],
+[
+"WAYWARD_WOOD",
+130,
+9,
+"Wood"
+],
+[
+"WAYWARD_WOOD",
+66,
+8,
+"Wood"
+],
+[
+"WAYWARD_WOOD",
+120,
+24,
+"Medicinal Leek"
+],
+[
+"WAYWARD_WOOD",
+92,
+68,
+"Iron Barktongue"
+],
+[
+"WAYWARD_WOOD",
+81,
+86,
+"Iron Barktongue"
+],
+[
+"WAYWARD_WOOD",
+21,
+81,
+"Medicinal Leek"
+],
+[
+"WAYWARD_WOOD",
+18,
+56,
+"Sootfoot Root"
+],
+[
+"SONOROUS_PATH",
+113,
+92,
+"Iron Chunk"
+],
+[
+"SONOROUS_PATH",
+128,
+70,
+"Iron Chunk"
+],
+[
+"SONOROUS_PATH",
+131,
+66,
+"Iron Chunk"
+],
+[
+"SONOROUS_PATH",
+138,
+69,
+"King's Leaf"
+],
+[
+"WAYWARD_WOOD",
+73,
+21,
+"Iron Chunk"
+],
+[
+"WAYWARD_WOOD",
+90,
+40,
+"Hearty Grains"
+],
+[
+"WAYWARD_WOOD",
+113,
+16,
+"Hearty Grains"
+],
+[
+"WAYWARD_WOOD",
+56,
+82,
+"Plump Beans"
+],
+[
+"SONOROUS_PATH",
+128,
+81,
+"Doppel Bonnets"
+],
+[
+"WAYWARD_WOOD",
+93,
+6,
+"Vivichoke"
+],
+[
+"WAYWARD_WOOD",
+88,
+17,
+"Iron Chunk"
+],
+[
+"WAYWARD_WOOD",
+106,
+1,
+"Iron Chunk"
+],
+[
+"WAYWARD_WOOD",
+84,
+71,
+"Direshroom"
+],
+[
+"WAYWARD_WOOD",
+114,
+53,
+"Springy Mushroom"
+],
+[
+"WAYWARD_WOOD",
+75,
+80,
+"Plump Beans"
+],
+[
+"WAYWARD_WOOD",
+95,
+61,
+"Springy Mushroom"
+],
+[
+"WAYWARD_WOOD",
+79,
+62,
+"Springy Mushroom"
+],
+[
+"SONOROUS_PATH",
+131,
+75,
+"Sootfoot Root"
+],
+[
+"WAYWARD_WOOD",
+22,
+62,
+"Pep-Up Plant"
+],
+[
+"WAYWARD_WOOD",
+36,
+35,
+"Pep-Up Plant"
+],
+[
+"WAYWARD_WOOD",
+71,
+85,
+"Iron Barktongue"
+],
+[
+"WAYWARD_WOOD",
+55,
+73,
+"Iron Barktongue"
+],
+[
+"WAYWARD_WOOD",
+102,
+58,
+"Iron Barktongue"
+],
+[
+"WAYWARD_WOOD",
+114,
+70,
+"Iron Barktongue"
+],
+[
+"WAYWARD_WOOD",
+67,
+87,
+"Direshroom"
+],
+[
+"WAYWARD_WOOD",
+97,
+53,
+"Direshroom"
+],
+[
+"WAYWARD_WOOD",
+18,
+79,
+"Doppel Bonnets"
+],
+[
+"WAYWARD_WOOD",
+23,
+56,
+"Doppel Bonnets"
+],
+[
+"SONOROUS_PATH",
+114,
+95,
+"Doppel Bonnets"
+],
+[
+"SONOROUS_PATH",
+120,
+78,
+"Doppel Bonnets"
+],
+[
+"WAYWARD_WOOD",
+113,
+43,
+"Iron Barktongue"
+],
+[
+"WAYWARD_WOOD",
+10,
+71,
+"Doppel Bonnets"
+],
+[
+"WAYWARD_WOOD",
+134,
+20,
+"Medicinal Leek"
+],
+[
+"WAYWARD_WOOD",
+44,
+69,
+"Vivichoke"
+],
+[
+"SONOROUS_PATH",
+135,
+104,
+"Vivichoke"
+],
+[
+"SONOROUS_PATH",
+28,
+106,
+"Medicinal Leek"
+],
+[
+"WAYWARD_WOOD",
+18,
+14,
+"Swordcap"
+],
+[
+"WAYWARD_WOOD",
+6,
+43,
+"Bugwort"
+],
+[
+"WAYWARD_WOOD",
+2,
+75,
+"Pep-Up Plant"
+],
+[
+"ANCIENT_QUARRY",
+122,
+97,
+"Vivichoke"
+],
+[
+"WAYWARD_WOOD",
+52,
+29,
+"Hearty Grains"
+],
+[
+"WAYWARD_WOOD",
+47,
+33,
+"Hearty Grains"
+],
+[
+"ANCIENT_QUARRY",
+133,
+99,
+"Swordcap"
+],
+[
+"ANCIENT_QUARRY",
+106,
+85,
+"Medicinal Leek"
+],
+[
+"WAYWARD_WOOD",
+7,
+14,
+"Doppel Bonnets"
+],
+[
+"SONOROUS_PATH",
+43,
+96,
+"Swordcap"
+],
+[
+"WAYWARD_WOOD",
+48,
+4,
+"Hearty Grains"
+],
+[
+"SONOROUS_PATH",
+53,
+108,
+"Hearty Grains"
+],
+[
+"WAYWARD_WOOD",
+24,
+30,
+"Sootfoot Root"
+],
+[
+"WAYWARD_WOOD",
+2,
+91,
+"Direshroom"
+],
+[
+"SONOROUS_PATH",
+88,
+97,
+"Direshroom"
+],
+[
+"ANCIENT_QUARRY",
+119,
+74,
+"Sootfoot Root"
+],
+[
+"ANCIENT_QUARRY",
+96,
+80,
+"Doppel Bonnets"
+],
+[
+"SONOROUS_PATH",
+131,
+53,
+"Vivichoke"
+],
+[
+"ANCIENT_QUARRY",
+120,
+50,
+"Iron Chunk"
+],
+[
+"ANCIENT_QUARRY",
+123,
+42,
+"Iron Chunk"
+],
+[
+"ANCIENT_QUARRY",
+121,
+34,
+"Iron Chunk"
+],
+[
+"ANCIENT_QUARRY",
+120,
+26,
+"Iron Chunk"
+],
+[
+"ANCIENT_QUARRY",
+125,
+18,
+"Iron Chunk"
+],
+[
+"SONOROUS_PATH",
+11,
+95,
+"Plump Beans"
+],
+[
+"SONOROUS_PATH",
+40,
+80,
+"Vivichoke"
+],
+[
+"SONOROUS_PATH",
+32,
+63,
+"Medicinal Leek"
+],
+[
+"WAYWARD_WOOD",
+32,
+16,
+"Plump Beans"
+],
+[
+"SONOROUS_PATH",
+0,
+95,
+"Direshroom"
+],
+[
+"WAYWARD_WOOD",
+5,
+27,
+"Plump Beans"
+],
+[
+"SONOROUS_PATH",
+11,
+80,
+"Iron Chunk"
+],
+[
+"SONOROUS_PATH",
+17,
+70,
+"Iron Chunk"
+],
+[
+"SONOROUS_PATH",
+48,
+75,
+"Bugwort"
+],
+[
+"SONOROUS_PATH",
+55,
+59,
+"Medicinal Leek"
+],
+[
+"SONOROUS_PATH",
+68,
+56,
+"Iron Chunk"
+],
+[
+"SONOROUS_PATH",
+70,
+38,
+"Iron Chunk"
+],
+[
+"SONOROUS_PATH",
+88,
+61,
+"Plump Beans"
+],
+[
+"SONOROUS_PATH",
+99,
+82,
+"Direshroom"
+],
+[
+"SONOROUS_PATH",
+60,
+15,
+"Doppel Bonnets"
+],
+[
+"SONOROUS_PATH",
+62,
+8,
+"Doppel Bonnets"
+],
+[
+"SONOROUS_PATH",
+67,
+4,
+"Iron Chunk"
+],
+[
+"SONOROUS_PATH",
+63,
+2,
+"Doppel Bonnets"
+],
+[
+"SONOROUS_PATH",
+65,
+1,
+"Doppel Bonnets"
+],
+[
+"SONOROUS_PATH",
+52,
+7,
+"Iron Chunk"
+],
+[
+"SONOROUS_PATH",
+49,
+3,
+"Doppel Bonnets"
+],
+[
+"SONOROUS_PATH",
+85,
+71,
+"Direshroom"
+],
+[
+"SONOROUS_PATH",
+109,
+89,
+"Iron Chunk"
+],
+[
+"SONOROUS_PATH",
+60,
+32,
+"Doppel Bonnets"
+],
+[
+"SONOROUS_PATH",
+59,
+35,
+"Doppel Bonnets"
+],
+[
+"SONOROUS_PATH",
+55,
+37,
+"King's Leaf"
+],
+[
+"SONOROUS_PATH",
+56,
+44,
+"Iron Chunk"
+],
+[
+"SONOROUS_PATH",
+55,
+31,
+"Iron Chunk"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+99,
+104,
+"Iron Chunk"
+],
+[
+"SONOROUS_PATH",
+58,
+9,
+"Direshroom"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+83,
+119,
+"Iron Chunk"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+58,
+95,
+"Iron Chunk"
+],
+[
+"SONOROUS_PATH",
+97,
+31,
+"Iron Barktongue"
+],
+[
+"SONOROUS_PATH",
+124,
+24,
+"Iron Barktongue"
+],
+[
+"SONOROUS_PATH",
+132,
+44,
+"Swordcap"
+],
+[
+"SONOROUS_PATH",
+112,
+50,
+"Iron Chunk"
+],
+[
+"SONOROUS_PATH",
+84,
+36,
+"Sootfoot Root"
+],
+[
+"SONOROUS_PATH",
+103,
+21,
+"Doppel Bonnets"
+],
+[
+"SONOROUS_PATH",
+128,
+25,
+"Doppel Bonnets"
+],
+[
+"SONOROUS_PATH",
+101,
+18,
+"Iron Chunk"
+],
+[
+"SONOROUS_PATH",
+131,
+24,
+"Iron Chunk"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+125,
+108,
+"Doppel Bonnets"
+],
+[
+"SONOROUS_PATH",
+135,
+25,
+"Swordcap"
+],
+[
+"SONOROUS_PATH",
+145,
+29,
+"Swordcap"
+],
+[
+"SONOROUS_PATH",
+139,
+53,
+"Iron Barktongue"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+118,
+123,
+"Swordcap"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+120,
+108,
+"Doppel Bonnets"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+118,
+111,
+"Doppel Bonnets"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+133,
+112,
+"Vivichoke"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+107,
+76,
+"Vivichoke"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+84,
+72,
+"King's Leaf"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+129,
+105,
+"Springy Mushroom"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+104,
+81,
+"Swordcap"
+],
+[
+"SONOROUS_PATH",
+87,
+18,
+"Sootfoot Root"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+55,
+98,
+"Doppel Bonnets"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+39,
+85,
+"Pep-Up Plant"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+26,
+83,
+"Iron Chunk"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+34,
+111,
+"Iron Chunk"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+62,
+99,
+"Doppel Bonnets"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+58,
+115,
+"Caster Fern"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+19,
+101,
+"Hearty Grains"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+21,
+106,
+"Hearty Grains"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+8,
+108,
+"Direshroom"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+15,
+119,
+"Caster Fern"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+7,
+122,
+"Swordcap"
+],
+[
+"CELESTICA_RUINS",
+134,
+114,
+"Direshroom"
+],
+[
+"CELESTICA_RUINS",
+129,
+115,
+"Swordcap"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+0,
+99,
+"Pep-Up Plant"
+],
+[
+"CELESTICA_RUINS",
+119,
+106,
+"Pep-Up Plant"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+26,
+97,
+"Vivichoke"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+10,
+98,
+"Doppel Bonnets"
+],
+[
+"SONOROUS_PATH",
+4,
+1,
+"Doppel Bonnets"
+],
+[
+"CELESTICA_TRAIL",
+137,
+3,
+"Doppel Bonnets"
+],
+[
+"CELESTICA_RUINS",
+122,
+113,
+"Doppel Bonnets"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+61,
+87,
+"Vivichoke"
+],
+[
+"CELESTICA_RUINS",
+90,
+95,
+"Medicinal Leek"
+],
+[
+"CELESTICA_RUINS",
+69,
+101,
+"Medicinal Leek"
+],
+[
+"CELESTICA_RUINS",
+66,
+94,
+"Medicinal Leek"
+],
+[
+"CELESTICA_RUINS",
+46,
+86,
+"Pep-Up Plant"
+],
+[
+"CELESTICA_RUINS",
+41,
+91,
+"Medicinal Leek"
+],
+[
+"CELESTICA_RUINS",
+29,
+85,
+"Pep-Up Plant"
+],
+[
+"CELESTICA_RUINS",
+34,
+92,
+"Caster Fern"
+],
+[
+"CELESTICA_RUINS",
+49,
+101,
+"Pep-Up Plant"
+],
+[
+"CELESTICA_RUINS",
+50,
+106,
+"Pep-Up Plant"
+],
+[
+"CELESTICA_RUINS",
+38,
+118,
+"Pep-Up Plant"
+],
+[
+"CELESTICA_RUINS",
+3,
+61,
+"Iron Chunk"
+],
+[
+"CELESTICA_RUINS",
+16,
+55,
+"Iron Chunk"
+],
+[
+"CELESTICA_RUINS",
+88,
+109,
+"Wood"
+],
+[
+"CELESTICA_RUINS",
+65,
+75,
+"Medicinal Leek"
+],
+[
+"CELESTICA_RUINS",
+79,
+79,
+"Medicinal Leek"
+],
+[
+"CELESTICA_RUINS",
+56,
+84,
+"Medicinal Leek"
+],
+[
+"CELESTICA_RUINS",
+43,
+98,
+"Pep-Up Plant"
+],
+[
+"CELESTICA_RUINS",
+51,
+116,
+"Wood"
+],
+[
+"CELESTICA_RUINS",
+83,
+61,
+"Medicinal Leek"
+],
+[
+"CELESTICA_RUINS",
+111,
+76,
+"Bugwort"
+],
+[
+"CELESTICA_RUINS",
+137,
+65,
+"Sootfoot Root"
+],
+[
+"CELESTICA_RUINS",
+18,
+98,
+"Doppel Bonnets"
+],
+[
+"CLAMBERCLAW_CLIFFS",
+20,
+71,
+"King's Leaf"
+],
+[
+"CELESTICA_RUINS",
+121,
+80,
+"Vivichoke"
+],
+[
+"CELESTICA_RUINS",
+99,
+77,
+"Medicinal Leek"
+],
+[
+"CELESTICA_RUINS",
+6,
+81,
+"Bugwort"
+],
+[
+"MOONVIEW_ARENA",
+137,
+87,
+"Bugwort"
+],
+[
+"CELESTICA_RUINS",
+0,
+103,
+"Caster Fern"
+],
+[
+"MOONVIEW_ARENA",
+106,
+103,
+"Bugwort"
+],
+[
+"MOONVIEW_ARENA",
+129,
+83,
+"Iron Chunk"
+],
+[
+"MOONVIEW_ARENA",
+107,
+74,
+"Iron Chunk"
+],
+[
+"MOONVIEW_ARENA",
+101,
+87,
+"Bugwort"
+],
+[
+"MOONVIEW_ARENA",
+87,
+101,
+"Medicinal Leek"
+],
+[
+"MOONVIEW_ARENA",
+120,
+85,
+"Bugwort"
+],
+[
+"MOONVIEW_ARENA",
+117,
+108,
+"Swordcap"
+],
+[
+"MOONVIEW_ARENA",
+96,
+85,
+"Iron Barktongue"
+],
+[
+"MOONVIEW_ARENA",
+129,
+81,
+"Crunchy Salt"
+],
+[
+"MOONVIEW_ARENA",
+123,
+73,
+"Iron Chunk"
+],
+[
+"CELESTICA_TRAIL",
+87,
+0,
+"Iron Chunk"
+],
+[
+"CELESTICA_RUINS",
+89,
+54,
+"Iron Chunk"
+],
+[
+"MOONVIEW_ARENA",
+56,
+57,
+"Caster Fern"
+],
+[
+"MOONVIEW_ARENA",
+65,
+48,
+"Crunchy Salt"
+],
+[
+"MOONVIEW_ARENA",
+57,
+61,
+"Vivichoke"
+],
+[
+"MOONVIEW_ARENA",
+49,
+47,
+"Wood"
+],
+[
+"MOONVIEW_ARENA",
+64,
+50,
+"Crunchy Salt"
+],
+[
+"CELESTICA_RUINS",
+98,
+51,
+"King's Leaf"
+],
+[
+"CELESTICA_RUINS",
+48,
+62,
+"Iron Chunk"
+],
+[
+"ANCIENT_QUARRY",
+110,
+22,
+"Sootfoot Root"
+],
+[
+"ANCIENT_QUARRY",
+70,
+52,
+"Sootfoot Root"
+],
+[
+"ANCIENT_QUARRY",
+66,
+42,
+"Iron Chunk"
+],
+[
+"CELESTICA_TRAIL",
+55,
+103,
+"Crunchy Salt"
+],
+[
+"ANCIENT_QUARRY",
+74,
+82,
+"Medicinal Leek"
+],
+[
+"ANCIENT_QUARRY",
+56,
+73,
+"Medicinal Leek"
+],
+[
+"ANCIENT_QUARRY",
+87,
+61,
+"King's Leaf"
+],
+[
+"ANCIENT_QUARRY",
+83,
+63,
+"Wood"
+],
+[
+"ANCIENT_QUARRY",
+91,
+64,
+"Wood"
+],
+[
+"ANCIENT_QUARRY",
+48,
+30,
+"Medicinal Leek"
+],
+[
+"ANCIENT_QUARRY",
+63,
+0,
+"Medicinal Leek"
+],
+[
+"CELESTICA_TRAIL",
+72,
+104,
+"Crunchy Salt"
+],
+[
+"CELESTICA_TRAIL",
+82,
+109,
+"Crunchy Salt"
+],
+[
+"CELESTICA_TRAIL",
+119,
+100,
+"Crunchy Salt"
+],
+[
+"CELESTICA_TRAIL",
+124,
+90,
+"Crunchy Salt"
+],
+[
+"ANCIENT_QUARRY",
+114,
+58,
+"Doppel Bonnets"
+],
+[
+"ANCIENT_QUARRY",
+126,
+43,
+"Vivichoke"
+],
+[
+"ANCIENT_QUARRY",
+111,
+8,
+"Iron Chunk"
+],
+[
+"ANCIENT_QUARRY",
+50,
+15,
+"Medicinal Leek"
+],
+[
+"ANCIENT_QUARRY",
+59,
+66,
+"Medicinal Leek"
+],
+[
+"ANCIENT_QUARRY",
+119,
+58,
+"Wood"
+],
+[
+"ANCIENT_QUARRY",
+116,
+52,
+"Pep-Up Plant"
+],
+[
+"FABLED_SPRING",
+145,
+77,
+"Iron Chunk"
+],
+[
+"ANCIENT_QUARRY",
+6,
+69,
+"Bugwort"
+],
+[
+"FABLED_SPRING",
+149,
+61,
+"Iron Chunk"
+],
+[
+"ANCIENT_QUARRY",
+9,
+47,
+"Iron Chunk"
+],
+[
+"FABLED_SPRING",
+121,
+61,
+"Iron Chunk"
+],
+[
+"FABLED_SPRING",
+136,
+18,
+"Bugwort"
+],
+[
+"ANCIENT_QUARRY",
+21,
+23,
+"King's Leaf"
+],
+[
+"ANCIENT_QUARRY",
+28,
+63,
+"Iron Chunk"
+],
+[
+"FABLED_SPRING",
+112,
+51,
+"King's Leaf"
+],
+[
+"FABLED_SPRING",
+140,
+44,
+"Medicinal Leek"
+],
+[
+"FABLED_SPRING",
+125,
+48,
+"Iron Chunk"
+],
+[
+"ANCIENT_QUARRY",
+10,
+29,
+"Doppel Bonnets"
+],
+[
+"ANCIENT_QUARRY",
+13,
+24,
+"Doppel Bonnets"
+],
+[
+"ANCIENT_QUARRY",
+38,
+17,
+"Crunchy Salt"
+],
+[
+"ANCIENT_QUARRY",
+32,
+19,
+"Crunchy Salt"
+],
+[
+"ANCIENT_QUARRY",
+35,
+59,
+"Doppel Bonnets"
+],
+[
+"ANCIENT_QUARRY",
+34,
+58,
+"Doppel Bonnets"
+],
+[
+"FABLED_SPRING",
+114,
+72,
+"Iron Chunk"
+],
+[
+"FABLED_SPRING",
+139,
+30,
+"Iron Chunk"
+],
+[
+"ANCIENT_QUARRY",
+94,
+14,
+"Iron Chunk"
+],
+[
+"SONOROUS_PATH",
+28,
+31,
+"Vivichoke"
+],
+[
+"SONOROUS_PATH",
+20,
+18,
+"Plump Beans"
+],
+[
+"SONOROUS_PATH",
+22,
+23,
+"Plump Beans"
+],
+[
+"SONOROUS_PATH",
+34,
+32,
+"Iron Chunk"
+],
+[
+"SONOROUS_PATH",
+23,
+54,
+"Iron Chunk"
+],
+[
+"SONOROUS_PATH",
+1,
+21,
+"King's Leaf"
+],
+[
+"SONOROUS_PATH",
+5,
+27,
+"Direshroom"
+],
+[
+"CELESTICA_TRAIL",
+138,
+27,
+"Direshroom"
+],
+[
+"CELESTICA_TRAIL",
+108,
+77,
+"Iron Chunk"
+],
+[
+"CELESTICA_TRAIL",
+139,
+68,
+"Iron Chunk"
+],
+[
+"CELESTICA_TRAIL",
+78,
+65,
+"Iron Chunk"
+],
+[
+"CELESTICA_TRAIL",
+111,
+57,
+"Bugwort"
+],
+[
+"CELESTICA_TRAIL",
+103,
+60,
+"Bugwort"
+],
+[
+"CELESTICA_TRAIL",
+114,
+53,
+"Wood"
+],
+[
+"CELESTICA_TRAIL",
+76,
+76,
+"Iron Chunk"
+],
+[
+"CELESTICA_TRAIL",
+58,
+80,
+"Iron Chunk"
+],
+[
+"CELESTICA_TRAIL",
+32,
+98,
+"Caster Fern"
+],
+[
+"ANCIENT_QUARRY",
+17,
+1,
+"Caster Fern"
+],
+[
+"ANCIENT_QUARRY",
+6,
+7,
+"Pep-Up Plant"
+],
+[
+"FABLED_SPRING",
+130,
+3,
+"Vivichoke"
+],
+[
+"FABLED_SPRING",
+130,
+21,
+"Springy Mushroom"
+],
+[
+"FABLED_SPRING",
+124,
+31,
+"Springy Mushroom"
+],
+[
+"FABLED_SPRING",
+132,
+6,
+"Springy Mushroom"
+],
+[
+"CELESTICA_TRAIL",
+34,
+85,
+"Wood"
+],
+[
+"CELESTICA_TRAIL",
+43,
+81,
+"Wood"
+],
+[
+"SONOROUS_PATH",
+90,
+4,
+"Iron Chunk"
+],
+[
+"SONOROUS_PATH",
+3,
+42,
+"Iron Chunk"
+],
+[
+"SONOROUS_PATH",
+8,
+56,
+"Iron Chunk"
+],
+[
+"SONOROUS_PATH",
+3,
+30,
+"Crunchy Salt"
+],
+[
+"CELESTICA_TRAIL",
+82,
+66,
+"Crunchy Salt"
+],
+[
+"CELESTICA_TRAIL",
+62,
+64,
+"Crunchy Salt"
+],
+[
+"CELESTICA_TRAIL",
+59,
+64,
+"Crunchy Salt"
+],
+[
+"SONOROUS_PATH",
+0,
+24,
+"Crunchy Salt"
+],
+[
+"CELESTICA_TRAIL",
+82,
+66,
+"Crunchy Salt"
+],
+[
+"FABLED_SPRING",
+101,
+92,
+"Wood"
+],
+[
+"FABLED_SPRING",
+113,
+82,
+"Wood"
+],
+[
+"FABLED_SPRING",
+102,
+61,
+"Iron Barktongue"
+],
+[
+"FABLED_SPRING",
+111,
+85,
+"Iron Barktongue"
+],
+[
+"FABLED_SPRING",
+131,
+86,
+"Swordcap"
+],
+[
+"FABLED_SPRING",
+72,
+68,
+"Wood"
+],
+[
+"FABLED_SPRING",
+51,
+45,
+"Wood"
+],
+[
+"FABLED_SPRING",
+61,
+60,
+"Iron Barktongue"
+],
+[
+"FABLED_SPRING",
+76,
+52,
+"Doppel Bonnets"
+],
+[
+"FABLED_SPRING",
+78,
+46,
+"King's Leaf"
+],
+[
+"FABLED_SPRING",
+80,
+53,
+"Doppel Bonnets"
+],
+[
+"FABLED_SPRING",
+102,
+69,
+"Bugwort"
+],
+[
+"FABLED_SPRING",
+78,
+68,
+"Bugwort"
+],
+[
+"FABLED_SPRING",
+61,
+78,
+"Iron Barktongue"
+],
+[
+"FABLED_SPRING",
+64,
+85,
+"Bugwort"
+],
+[
+"FABLED_SPRING",
+103,
+80,
+"Bugwort"
+],
+[
+"FABLED_SPRING",
+113,
+62,
+"Vivichoke"
+],
+[
+"FABLED_SPRING",
+76,
+9,
+"Pep-Up Plant"
+],
+[
+"FABLED_SPRING",
+90,
+26,
+"Pep-Up Plant"
+],
+[
+"FABLED_SPRING",
+41,
+14,
+"Iron Chunk"
+],
+[
+"SACRED_PLAZA",
+79,
+103,
+"Crunchy Salt"
+],
+[
+"SACRED_PLAZA",
+89,
+99,
+"Crunchy Salt"
+],
+[
+"SACRED_PLAZA",
+73,
+86,
+"Crunchy Salt"
+],
+[
+"SACRED_PLAZA",
+64,
+83,
+"Crunchy Salt"
+],
+[
+"SACRED_PLAZA",
+51,
+77,
+"Crunchy Salt"
+],
+[
+"SACRED_PLAZA",
+43,
+58,
+"Crunchy Salt"
+],
+[
+"SACRED_PLAZA",
+29,
+81,
+"Crunchy Salt"
+],
+[
+"SACRED_PLAZA",
+21,
+39,
+"Crunchy Salt"
+],
+[
+"SACRED_PLAZA",
+35,
+44,
+"Crunchy Salt"
+],
+[
+"FABLED_SPRING",
+94,
+4,
+"Springy Mushroom"
+],
+[
+"SACRED_PLAZA",
+101,
+95,
+"Crunchy Salt"
+],
+[
+"SACRED_PLAZA",
+96,
+100,
+"Crunchy Salt"
+],
+[
+"SACRED_PLAZA",
+45,
+26,
+"Vivichoke"
+],
+[
+"SACRED_PLAZA",
+56,
+30,
+"King's Leaf"
+],
+[
+"SACRED_PLAZA",
+60,
+47,
+"Medicinal Leek"
+],
+[
+"SACRED_PLAZA",
+75,
+54,
+"Medicinal Leek"
+],
+[
+"SACRED_PLAZA",
+76,
+21,
+"Bugwort"
+],
+[
+"SACRED_PLAZA",
+65,
+8,
+"Bugwort"
+],
+[
+"SACRED_PLAZA",
+73,
+36,
+"Bugwort"
+],
+[
+"SACRED_PLAZA",
+62,
+16,
+"Bugwort"
+],
+[
+"SACRED_PLAZA",
+78,
+5,
+"Bugwort"
+],
+[
+"MOONVIEW_ARENA",
+77,
+121,
+"Bugwort"
+],
+[
+"SACRED_PLAZA",
+91,
+31,
+"Sootfoot Root"
+],
+[
+"MOONVIEW_ARENA",
+84,
+117,
+"Crunchy Salt"
+],
+[
+"SACRED_PLAZA",
+87,
+7,
+"Crunchy Salt"
+],
+[
+"SACRED_PLAZA",
+95,
+53,
+"Sootfoot Root"
+],
+[
+"MOONVIEW_ARENA",
+125,
+125,
+"Direshroom"
+],
+[
+"MOONVIEW_ARENA",
+135,
+117,
+"Direshroom"
+],
+[
+"MOONVIEW_ARENA",
+146,
+123,
+"Springy Mushroom"
+],
+[
+"SACRED_PLAZA",
+109,
+6,
+"Iron Chunk"
+],
+[
+"SACRED_PLAZA",
+115,
+16,
+"Iron Barktongue"
+],
+[
+"CELESTICA_TRAIL",
+3,
+28,
+"Pep-Up Plant"
+],
+[
+"SACRED_PLAZA",
+132,
+35,
+"Sootfoot Root"
+],
+[
+"SACRED_PLAZA",
+117,
+37,
+"Pep-Up Plant"
+],
+[
+"SACRED_PLAZA",
+119,
+35,
+"Pep-Up Plant"
+],
+[
+"SACRED_PLAZA",
+122,
+17,
+"Iron Chunk"
+],
+[
+"SACRED_PLAZA",
+141,
+16,
+"King's Leaf"
+],
+[
+"CELESTICA_TRAIL",
+2,
+10,
+"Sootfoot Root"
+],
+[
+"MOONVIEW_ARENA",
+98,
+125,
+"Medicinal Leek"
+],
+[
+"CELESTICA_TRAIL",
+5,
+2,
+"Vivichoke"
+],
+[
+"SACRED_PLAZA",
+95,
+63,
+"Vivichoke"
+],
+[
+"SACRED_PLAZA",
+105,
+77,
+"Caster Fern"
+],
+[
+"SACRED_PLAZA",
+115,
+54,
+"Crunchy Salt"
+],
+[
+"SACRED_PLAZA",
+109,
+93,
+"Caster Fern"
+],
+[
+"SACRED_PLAZA",
+92,
+89,
+"King's Leaf"
+],
+[
+"SACRED_PLAZA",
+97,
+68,
+"Iron Chunk"
+],
+[
+"SACRED_PLAZA",
+141,
+77,
+"Caster Fern"
+],
+[
+"SACRED_PLAZA",
+138,
+45,
+"Wood"
+],
+[
+"SACRED_PLAZA",
+143,
+43,
+"Wood"
+],
+[
+"SACRED_PLAZA",
+143,
+46,
+"Doppel Bonnets"
+],
+[
+"SACRED_PLAZA",
+133,
+44,
+"Doppel Bonnets"
+],
+[
+"SACRED_PLAZA",
+112,
+67,
+"Vivichoke"
+],
+[
+"CELESTICA_TRAIL",
+67,
+53,
+"Crunchy Salt"
+],
+[
+"CELESTICA_TRAIL",
+54,
+52,
+"Crunchy Salt"
+],
+[
+"CELESTICA_TRAIL",
+36,
+44,
+"Plump Beans"
+],
+[
+"CELESTICA_TRAIL",
+26,
+40,
+"Caster Fern"
+],
+[
+"CELESTICA_TRAIL",
+1,
+45,
+"Plump Beans"
+],
+[
+"SACRED_PLAZA",
+140,
+53,
+"Plump Beans"
+],
+[
+"SACRED_PLAZA",
+98,
+81,
+"Bugwort"
+],
+[
+"CELESTICA_TRAIL",
+60,
+40,
+"Plump Beans"
+],
+[
+"CELESTICA_TRAIL",
+74,
+32,
+"Bugwort"
+],
+[
+"CELESTICA_TRAIL",
+94,
+14,
+"Bugwort"
+],
+[
+"CELESTICA_TRAIL",
+109,
+11,
+"Wood"
+],
+[
+"CELESTICA_TRAIL",
+106,
+1,
+"Wood"
+],
+[
+"CELESTICA_TRAIL",
+94,
+7,
+"Doppel Bonnets"
+],
+[
+"CELESTICA_TRAIL",
+93,
+5,
+"Doppel Bonnets"
+],
+[
+"CELESTICA_TRAIL",
+39,
+18,
+"Vivichoke"
+],
+[
+"SACRED_PLAZA",
+141,
+105,
+"Wood"
+],
+[
+"CELESTICA_TRAIL",
+76,
+8,
+"Bugwort"
+],
+[
+"CELESTICA_TRAIL",
+67,
+16,
+"Crunchy Salt"
+],
+[
+"FABLED_SPRING",
+144,
+1,
+"Iron Chunk"
+],
+[
+"CELESTICA_TRAIL",
+40,
+5,
+"Iron Chunk"
+],
+[
+"CELESTICA_RUINS",
+40,
+126,
+"Iron Chunk"
+],
+[
+"CELESTICA_TRAIL",
+5,
+94,
+"Iron Chunk"
+],
+[
+"CELESTICA_TRAIL",
+37,
+17,
+"Iron Chunk"
+],
+[
+"CELESTICA_TRAIL",
+16,
+73,
+"Caster Fern"
+],
+[
+"CELESTICA_TRAIL",
+32,
+53,
+"Vivichoke"
+],
+[
+"CELESTICA_TRAIL",
+50,
+62,
+"Crunchy Salt"
+],
+[
+"CELESTICA_TRAIL",
+24,
+56,
+"Plump Beans"
+],
+[
+"CELESTICA_TRAIL",
+113,
+3,
+"King's Leaf"
+],
+[
+"CELESTICA_TRAIL",
+45,
+51,
+"Plump Beans"
+],
+[
+"SACRED_PLAZA",
+135,
+94,
+"Vivichoke"
+],
+[
+"WAYWARD_CAVE",
+53,
+44,
+"Iron Chunk"
+],
+[
+"WAYWARD_CAVE",
+46,
+53,
+"Iron Chunk"
+],
+[
+"WAYWARD_CAVE",
+74,
+28,
+"Iron Chunk"
+],
+[
+"WAYWARD_CAVE",
+73,
+22,
+"Iron Chunk"
+],
+[
+"WAYWARD_CAVE",
+75,
+51,
+"Iron Chunk"
+],
+[
+"WAYWARD_CAVE",
+73,
+57,
+"Iron Chunk"
+],
+[
+"WAYWARD_CAVE",
+26,
+5,
+"Iron Chunk"
+],
+[
+"WAYWARD_CAVE",
+12,
+29,
+"Iron Chunk"
+],
+[
+"WAYWARD_CAVE",
+7,
+37,
+"Iron Chunk"
+],
+[
+"WAYWARD_CAVE",
+53,
+18,
+"Iron Chunk"
+],
+[
+"WAYWARD_CAVE",
+65,
+54,
+"Iron Chunk"
+],
+[
+"STONE_PORTAL",
+3,
+33,
+"Iron Chunk"
+],
+[
+"STONE_PORTAL",
+7,
+53,
+"Iron Chunk"
+],
+[
+"STONE_PORTAL",
+9,
+46,
+"Iron Chunk"
+],
+[
+"STONE_PORTAL",
+8,
+19,
+"Iron Chunk"
+],
+[
+"WHITEOUT_VALLEY",
+0,
+49,
+"Medicinal Leek"
+],
+[
+"WHITEOUT_VALLEY",
+55,
+58,
+"Vivichoke"
+],
+[
+"HEARTS_CRAG",
+47,
+105,
+"Doppel Bonnets"
+],
+[
+"HEARTS_CRAG",
+50,
+108,
+"Doppel Bonnets"
+],
+[
+"WHITEOUT_VALLEY",
+50,
+53,
+"Iron Chunk"
+],
+[
+"BONECHILL_WASTES",
+129,
+9,
+"Crunchy Salt"
+],
+[
+"WHITEOUT_VALLEY",
+54,
+54,
+"Crunchy Salt"
+],
+[
+"ICEBOUND_FALLS",
+113,
+65,
+"Crunchy Salt"
+],
+[
+"ICEBOUND_FALLS",
+99,
+48,
+"Crunchy Salt"
+],
+[
+"BONECHILL_WASTES",
+117,
+45,
+"Crunchy Salt"
+],
+[
+"ICEBOUND_FALLS",
+113,
+50,
+"Crunchy Salt"
+],
+[
+"ICEBOUND_FALLS",
+98,
+44,
+"Crunchy Salt"
+],
+[
+"ICEBOUND_FALLS",
+110,
+49,
+"Crunchy Salt"
+],
+[
+"WHITEOUT_VALLEY",
+59,
+36,
+"Iron Chunk"
+],
+[
+"WHITEOUT_VALLEY",
+61,
+7,
+"Caster Fern"
+],
+[
+"BONECHILL_WASTES",
+83,
+61,
+"Medicinal Leek"
+],
+[
+"ICE_ROCK",
+19,
+66,
+"Medicinal Leek"
+],
+[
+"BONECHILL_WASTES",
+77,
+79,
+"Sootfoot Root"
+],
+[
+"WHITEOUT_VALLEY",
+49,
+10,
+"Vivichoke"
+],
+[
+"BONECHILL_WASTES",
+78,
+98,
+"Iron Chunk"
+],
+[
+"BONECHILL_WASTES",
+89,
+113,
+"Iron Chunk"
+],
+[
+"BONECHILL_WASTES",
+23,
+28,
+"Sootfoot Root"
+],
+[
+"BONECHILL_WASTES",
+49,
+26,
+"Iron Chunk"
+],
+[
+"BONECHILL_WASTES",
+16,
+54,
+"Iron Chunk"
+],
+[
+"BONECHILL_WASTES",
+83,
+49,
+"Iron Chunk"
+],
+[
+"BONECHILL_WASTES",
+79,
+55,
+"Iron Chunk"
+],
+[
+"BONECHILL_WASTES",
+41,
+43,
+"Iron Chunk"
+],
+[
+"BONECHILL_WASTES",
+14,
+48,
+"Iron Chunk"
+],
+[
+"BONECHILL_WASTES",
+25,
+56,
+"Iron Chunk"
+],
+[
+"BONECHILL_WASTES",
+103,
+50,
+"Caster Fern"
+],
+[
+"BONECHILL_WASTES",
+120,
+46,
+"Iron Chunk"
+],
+[
+"BONECHILL_WASTES",
+129,
+38,
+"King's Leaf"
+],
+[
+"BONECHILL_WASTES",
+135,
+6,
+"Iron Chunk"
+],
+[
+"BONECHILL_WASTES",
+114,
+15,
+"Wood"
+],
+[
+"AVALUGGS_LEGACY",
+95,
+102,
+"Pep-Up Plant"
+],
+[
+"HEARTS_CRAG",
+1,
+97,
+"Pop Pod"
+],
+[
+"AVALUGGS_LEGACY",
+113,
+78,
+"Pop Pod"
+],
+[
+"BONECHILL_WASTES",
+138,
+9,
+"Vivichoke"
+],
+[
+"BONECHILL_WASTES",
+126,
+27,
+"Iron Chunk"
+],
+[
+"AVALUGGS_LEGACY",
+108,
+111,
+"Iron Chunk"
+],
+[
+"AVALUGGS_LEGACY",
+65,
+57,
+"Iron Chunk"
+],
+[
+"AVALUGGS_LEGACY",
+36,
+97,
+"Crunchy Salt"
+],
+[
+"AVALUGGS_LEGACY",
+63,
+76,
+"Crunchy Salt"
+],
+[
+"AVALUGGS_LEGACY",
+34,
+87,
+"Crunchy Salt"
+],
+[
+"AVALUGGS_LEGACY",
+33,
+91,
+"Crunchy Salt"
+],
+[
+"AVALUGGS_LEGACY",
+28,
+44,
+"Sootfoot Root"
+],
+[
+"AVALUGGS_LEGACY",
+41,
+73,
+"Crunchy Salt"
+],
+[
+"AVALUGGS_LEGACY",
+50,
+76,
+"Crunchy Salt"
+],
+[
+"AVALUGGS_LEGACY",
+49,
+35,
+"Sootfoot Root"
+],
+[
+"AVALUGGS_LEGACY",
+16,
+79,
+"Crunchy Salt"
+],
+[
+"AVALUGGS_LEGACY",
+19,
+74,
+"Crunchy Salt"
+],
+[
+"AVALUGGS_LEGACY",
+34,
+65,
+"Crunchy Salt"
+],
+[
+"HEARTS_CRAG",
+2,
+39,
+"Pop Pod"
+],
+[
+"HEARTS_CRAG",
+22,
+47,
+"Wood"
+],
+[
+"HEARTS_CRAG",
+53,
+56,
+"Wood"
+],
+[
+"HEARTS_CRAG",
+38,
+52,
+"Sand Radish"
+],
+[
+"HEARTS_CRAG",
+61,
+63,
+"Pop Pod"
+],
+[
+"HEARTS_CRAG",
+23,
+69,
+"Sand Radish"
+],
+[
+"HEARTS_CRAG",
+87,
+77,
+"King's Leaf"
+],
+[
+"HEARTS_CRAG",
+78,
+78,
+"Doppel Bonnets"
+],
+[
+"HEARTS_CRAG",
+76,
+74,
+"Doppel Bonnets"
+],
+[
+"HEARTS_CRAG",
+74,
+77,
+"Doppel Bonnets"
+],
+[
+"HEARTS_CRAG",
+55,
+101,
+"Vivichoke"
+],
+[
+"HEARTS_CRAG",
+30,
+93,
+"Wood"
+],
+[
+"HEARTS_CRAG",
+39,
+70,
+"Sand Radish"
+],
+[
+"HEARTS_CRAG",
+51,
+73,
+"Pop Pod"
+],
+[
+"ICE_ROCK",
+41,
+101,
+"King's Leaf"
+],
+[
+"HEARTS_CRAG",
+40,
+45,
+"Sootfoot Root"
+],
+[
+"HEARTS_CRAG",
+32,
+40,
+"Sootfoot Root"
+],
+[
+"HEARTS_CRAG",
+35,
+60,
+"Pep-Up Plant"
+],
+[
+"HEARTS_CRAG",
+42,
+87,
+"Pep-Up Plant"
+],
+[
+"HEARTS_CRAG",
+50,
+38,
+"Vivichoke"
+],
+[
+"ICEPEAK_CAMP",
+112,
+8,
+"Pop Pod"
+],
+[
+"LAKE_ACUITY",
+98,
+115,
+"Bugwort"
+],
+[
+"PEARL_SETTLEMENT",
+16,
+84,
+"Medicinal Leek"
+],
+[
+"PEARL_SETTLEMENT",
+31,
+106,
+"Medicinal Leek"
+],
+[
+"PEARL_SETTLEMENT",
+44,
+95,
+"Pep-Up Plant"
+],
+[
+"AVALUGGS_LEGACY",
+39,
+7,
+"Medicinal Leek"
+],
+[
+"AVALUGGS_LEGACY",
+13,
+16,
+"Pop Pod"
+],
+[
+"LAKE_ACUITY",
+68,
+117,
+"Doppel Bonnets"
+],
+[
+"LAKE_ACUITY",
+72,
+112,
+"Doppel Bonnets"
+],
+[
+"LAKE_ACUITY",
+50,
+114,
+"Doppel Bonnets"
+],
+[
+"LAKE_ACUITY",
+43,
+111,
+"Doppel Bonnets"
+],
+[
+"LAKE_ACUITY",
+48,
+109,
+"Doppel Bonnets"
+],
+[
+"LAKE_ACUITY",
+32,
+118,
+"King's Leaf"
+],
+[
+"PEARL_SETTLEMENT",
+60,
+75,
+"Crunchy Salt"
+],
+[
+"PEARL_SETTLEMENT",
+37,
+61,
+"Iron Chunk"
+],
+[
+"ICEPEAK_CAMP",
+70,
+93,
+"Sootfoot Root"
+],
+[
+"ICEPEAK_CAMP",
+57,
+90,
+"Bugwort"
+],
+[
+"ICEPEAK_CAMP",
+42,
+84,
+"Bugwort"
+],
+[
+"ICEPEAK_CAMP",
+65,
+83,
+"Bugwort"
+],
+[
+"ICEPEAK_CAMP",
+60,
+76,
+"Wood"
+],
+[
+"ICEPEAK_CAMP",
+101,
+22,
+"Pop Pod"
+],
+[
+"ICEPEAK_CAMP",
+73,
+11,
+"Pop Pod"
+],
+[
+"ICEPEAK_CAMP",
+80,
+11,
+"Pop Pod"
+],
+[
+"ICEPEAK_CAMP",
+114,
+35,
+"Medicinal Leek"
+],
+[
+"ICEPEAK_CAMP",
+115,
+58,
+"Sootfoot Root"
+],
+[
+"ICEPEAK_CAMP",
+48,
+58,
+"Vivichoke"
+],
+[
+"ICEPEAK_CAMP",
+42,
+47,
+"Iron Chunk"
+],
+[
+"ICEPEAK_CAMP",
+38,
+92,
+"Iron Chunk"
+],
+[
+"GLACIER_TERRACE",
+38,
+118,
+"Wood"
+],
+[
+"ICEPEAK_CAMP",
+43,
+36,
+"Caster Fern"
+],
+[
+"ICEPEAK_CAMP",
+33,
+13,
+"Doppel Bonnets"
+],
+[
+"ICEPEAK_CAMP",
+28,
+7,
+"Pep-Up Plant"
+],
+[
+"GLACIER_TERRACE",
+34,
+79,
+"Vivichoke"
+],
+[
+"GLACIER_TERRACE",
+46,
+97,
+"Bugwort"
+],
+[
+"ICEPEAK_CAMP",
+65,
+36,
+"Pep-Up Plant"
+],
+[
+"ICEPEAK_CAMP",
+64,
+21,
+"Iron Chunk"
+],
+[
+"GLACIER_TERRACE",
+62,
+115,
+"Sand Radish"
+],
+[
+"GLACIER_TERRACE",
+57,
+90,
+"Sand Radish"
+],
+[
+"GLACIER_TERRACE",
+41,
+90,
+"Bugwort"
+],
+[
+"ICEPEAK_CAMP",
+35,
+97,
+"Iron Chunk"
+],
+[
+"ICEPEAK_CAMP",
+37,
+28,
+"Iron Chunk"
+],
+[
+"GLACIER_TERRACE",
+106,
+95,
+"Pep-Up Plant"
+],
+[
+"PEARL_SETTLEMENT",
+21,
+16,
+"King's Leaf"
+],
+[
+"LAKE_ACUITY",
+32,
+25,
+"Pep-Up Plant"
+],
+[
+"LAKE_ACUITY",
+86,
+36,
+"Caster Fern"
+],
+[
+"GLACIER_TERRACE",
+73,
+109,
+"Iron Chunk"
+],
+[
+"PEARL_SETTLEMENT",
+1,
+90,
+"Vivichoke"
+],
+[
+"LAKE_ACUITY",
+44,
+95,
+"Iron Chunk"
+],
+[
+"ICEPEAK_CAMP",
+23,
+103,
+"Sand Radish"
+],
+[
+"ICEPEAK_ARENA",
+119,
+69,
+"Crunchy Salt"
+],
+[
+"ICEPEAK_ARENA",
+109,
+68,
+"Crunchy Salt"
+],
+[
+"ICEPEAK_CAMP",
+21,
+85,
+"Sand Radish"
+],
+[
+"ICEPEAK_ARENA",
+105,
+59,
+"Vivichoke"
+],
+[
+"ICE_ROCK",
+90,
+105,
+"Doppel Bonnets"
+],
+[
+"ICE_ROCK",
+86,
+108,
+"Doppel Bonnets"
+],
+[
+"ICEBOUND_FALLS",
+73,
+37,
+"Iron Chunk"
+],
+[
+"ICEBOUND_FALLS",
+51,
+33,
+"Iron Chunk"
+],
+[
+"ICEBOUND_FALLS",
+38,
+14,
+"Iron Chunk"
+],
+[
+"ICEBOUND_FALLS",
+19,
+2,
+"Pep-Up Plant"
+],
+[
+"ICE_ROCK",
+34,
+67,
+"Sand Radish"
+],
+[
+"ICE_ROCK",
+55,
+67,
+"Sand Radish"
+],
+[
+"ICE_ROCK",
+60,
+93,
+"Iron Chunk"
+],
+[
+"ICEBOUND_FALLS",
+33,
+53,
+"Crunchy Salt"
+],
+[
+"ICEBOUND_FALLS",
+45,
+25,
+"Iron Chunk"
+],
+[
+"ICEBOUND_FALLS",
+15,
+53,
+"Crunchy Salt"
+],
+[
+"ICEBOUND_FALLS",
+29,
+53,
+"Crunchy Salt"
+],
+[
+"ICEBOUND_FALLS",
+24,
+62,
+"Crunchy Salt"
+],
+[
+"ICEBOUND_FALLS",
+21,
+61,
+"Crunchy Salt"
+],
+[
+"ARENAS_APPROACH",
+118,
+110,
+"King's Leaf"
+],
+[
+"ICEBOUND_FALLS",
+6,
+31,
+"Crunchy Salt"
+],
+[
+"ICEBOUND_FALLS",
+78,
+52,
+"King's Leaf"
+],
+[
+"ICEBOUND_FALLS",
+1,
+32,
+"Crunchy Salt"
+],
+[
+"AVALANCHE_SLOPES",
+103,
+76,
+"Vivichoke"
+],
+[
+"ICEBOUND_FALLS",
+2,
+55,
+"Vivichoke"
+],
+[
+"ICEBOUND_FALLS",
+44,
+41,
+"Caster Fern"
+],
+[
+"ICE_ROCK",
+25,
+71,
+"Wood"
+],
+[
+"ICE_ROCK",
+5,
+53,
+"Wood"
+],
+[
+"ICE_ROCK",
+16,
+40,
+"Wood"
+],
+[
+"ICE_ROCK",
+13,
+90,
+"Bugwort"
+],
+[
+"ICE_ROCK",
+29,
+93,
+"Vivichoke"
+],
+[
+"ARENAS_APPROACH",
+41,
+108,
+"Doppel Bonnets"
+],
+[
+"ARENAS_APPROACH",
+47,
+60,
+"Vivichoke"
+],
+[
+"ARENAS_APPROACH",
+87,
+68,
+"Wood"
+],
+[
+"ARENAS_APPROACH",
+83,
+102,
+"Bugwort"
+],
+[
+"ARENAS_APPROACH",
+82,
+116,
+"Sootfoot Root"
+],
+[
+"AVALANCHE_SLOPES",
+77,
+20,
+"Bugwort"
+],
+[
+"ARENAS_APPROACH",
+38,
+117,
+"Doppel Bonnets"
+],
+[
+"AVALANCHE_SLOPES",
+28,
+63,
+"Iron Chunk"
+],
+[
+"AVALANCHE_SLOPES",
+54,
+74,
+"Iron Chunk"
+],
+[
+"AVALANCHE_SLOPES",
+84,
+32,
+"Vivichoke"
+],
+[
+"AVALANCHE_SLOPES",
+92,
+41,
+"Sootfoot Root"
+],
+[
+"AVALANCHE_SLOPES",
+75,
+76,
+"Sootfoot Root"
+],
+[
+"ARENAS_APPROACH",
+97,
+60,
+"Iron Chunk"
+],
+[
+"AVALANCHE_SLOPES",
+66,
+89,
+"King's Leaf"
+],
+[
+"AVALANCHE_SLOPES",
+55,
+90,
+"King's Leaf"
+],
+[
+"AVALANCHE_SLOPES",
+18,
+10,
+"Wood"
+],
+[
+"AVALANCHE_SLOPES",
+25,
+54,
+"Vivichoke"
+],
+[
+"AVALANCHE_SLOPES",
+95,
+28,
+"Wood"
+],
+[
+"ARENAS_APPROACH",
+92,
+94,
+"Iron Chunk"
+],
+[
+"AVALANCHE_SLOPES",
+98,
+54,
+"Iron Chunk"
+],
+[
+"AVALANCHE_SLOPES",
+30,
+48,
+"Wood"
+],
+[
+"AVALANCHE_SLOPES",
+93,
+28,
+"Iron Chunk"
+],
+[
+"AVALANCHE_SLOPES",
+96,
+47,
+"Iron Chunk"
+],
+[
+"AVALANCHE_SLOPES",
+91,
+56,
+"Iron Chunk"
+],
+[
+"WHITEOUT_VALLEY",
+26,
+10,
+"Sootfoot Root"
+],
+[
+"ICE_ROCK",
+82,
+77,
+"Wood"
+],
+[
+"LAKE_ACUITY",
+85,
+110,
+"Iron Chunk"
+]
+]
+}

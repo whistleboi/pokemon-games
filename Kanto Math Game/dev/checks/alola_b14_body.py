@@ -201,11 +201,16 @@ for _ in range(60 * 12):
     if mg.hole:
         break
 mg.draw(); pygame.image.save(pygame.display.get_surface(), f"{S}/alola_b14_06_ride.png")
-if mg.hole:
-    mg._answer([str(o) for o in mg.hole["q"][2]].index(str(mg.hole["q"][1])))
+if mg.hole:   # (12-14, gap G8: steered into)
+    mg.px, mg.py = mg.hole["x"], mg.hole["y"]
+    for _ in range(60 * 6):
+        if mg.phase != "PLAY":
+            break
+        mg.hole and (setattr(mg, "px", mg.hole["x"]), setattr(mg, "py", mg.hole["y"]))
+        mg.update()
 _land = story.story_flags.get(_uw.FLAG)
 check(mg.phase == "WON" and isinstance(_land, dict) and _land.get("area") in _worlds and _land.get("level") == 60,
-      f"a right answer dives into the hole: {_land}")
+      f"flying through the ring dives in: {_land}")
 if isinstance(_land, dict):
     _wm = _tm[_land["area"]]
     _ex = next((x, y) for y, r in enumerate(_wm["art"]) for x, c in enumerate(r) if c == "e")

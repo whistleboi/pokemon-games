@@ -90,7 +90,7 @@ def _ls_cls(key, name):
 
 _wrong, _n = ls_trainers(KEYS, town_maps, cls=_ls_cls)
 check(not _wrong, f"Kalos: every Swimmer in the water (beach walkers on the sand), every other trainer on land ({_n}) {_wrong[:6]}")
-_mw, _nm = ls_mons(KEYS, town_maps)
+_mw, _nm = ls_mons([k for k in KEYS if not k.startswith("HYPERSPACE_")], town_maps)   # (Hyperspace's legends float, Z-A: G12)
 check(not _mw, f"Kalos: no sea Pokemon on land, no land Pokemon out on the sea ({_nm}) {_mw[:6]}")
 
 for f_ in fails:

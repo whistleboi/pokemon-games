@@ -688,6 +688,34 @@ class WalkTownState(TownWalkUps, CityState):
         self.player = t
         self._remember()
 
+    def npc_glide(self, me, stops, g):
+        """A scene's glide (src/world/scene_glide.py): only in the live 3D view; the frames it takes, else 0."""
+        try:
+            if not self._live():
+                return 0
+        except Exception:
+            return 0
+        from src.world import scene_glide as _sg
+        self._glide = None
+        _sc = self._live()[0]
+        return _sg.start(self, me, stops, g, self._live_height, lambda x, y: max(_sc.surfaces(x, y), default=None))
+
+    def npc_glide_at(self, t):
+        if getattr(self, "_glide", None):
+            from src.world import scene_glide as _sg
+            self._glide["t"] = t
+            self.facing = _sg.way(self._glide)
+
+    def npc_glide_end(self):
+        gl = getattr(self, "_glide", None)
+        if not gl:
+            return
+        self._glide = None
+        t = (int(round(gl["pts"][-1][0])), int(round(gl["pts"][-1][1])))
+        self.player = self.anim_from = self.partner = self.partner_from = t
+        self.anim = 0
+        self._remember()
+
     def npc_lock(self, on):
         self._scene_lock = on
         if on:
@@ -1481,6 +1509,12 @@ class WalkTownState(TownWalkUps, CityState):
                 over = (to[0] + dx, to[1] + dy)
                 if self._open(over) and over not in self.doors and over not in self.signs:
                     to = over
+        _tmh = self.town_map if isinstance(getattr(self, "town_map", None), dict) else {}
+        _hops = (((_tmh.get("rooms") or {}).get(self.room) if getattr(self, "room", None) else _tmh) or {}).get("hops")
+        if _hops and "%d,%d" % tuple(self.player) in _hops and not self._open(to):
+            over = (to[0] + dx, to[1] + dy)   # (a map's "hops": stepping pillars - from one, over the gap onto the next two tiles
+            if "%d,%d" % over in _hops and self._open(over) and over not in self._people():   # on, both ways: Kalos's Route 8 / 19, 12-14)
+                to = over
         _lk = None
         if 0 <= to[0] < self.w and 0 <= to[1] < self.h and self.rows[to[1]][to[0]] == "/" and not getattr(self, "room", None):
             from src.world import paldea_rides as _prd   # (over a steep face on Paldea's ride - High Jump, Glide: 12-12)
@@ -2074,6 +2108,7 @@ class WalkTownState(TownWalkUps, CityState):
         mon = RouteActions._fish_bite(self)
         if mon is None:
             return self.flash("Not even a nibble...")
+        mon._hooked = True   # (on a rod: Galar's Fishing Mark, src/world/galar_marks.py)
         if self._wu_town_swarm(mon, spot, "fish", first=["Oh! A bite!"]):   # (today's swarm on the line: its friends come up too)
             return
         self._remember()
@@ -2805,6 +2840,9 @@ class WalkTownState(TownWalkUps, CityState):
         """The map in its frame: ground, people, buildings, tags, the guide (draw() adds the frame and the HUD)."""
         screen.fill((10, 14, 24), view)
         screen.set_clip(view)  # (the map stays in its frame)
+        if __import__("src.world.oras_stage", fromlist=["draw"]).draw(self, screen, view, fonts) is not None:   # (12-14, Hoenn:
+            screen.set_clip(None)   #  a story scene played on Omega Ruby's own 3D place - src/world/oras_stage.py)
+            return
         if self._live():   # (Black 2's own models from a moving camera: Castelia, 11-20)
             self._draw_world_live(screen, view, fonts)
             screen.set_clip(None)
@@ -3056,6 +3094,15 @@ class WalkTownState(TownWalkUps, CityState):
             _f = _prd.feet(self, _a) if _a else (None, None)
             if _a and abs(_f[0] - fx) < 1e-6 and abs(_f[1] - fy) < 1e-6:
                 return _prd.height(self, _a)
+        _gl = getattr(self, "_glide", None)
+        if _gl:   # (you, gliding in a scene: src/world/scene_glide.py)
+            from src.world import scene_glide as _sg
+            if _sg.is_you(_gl, fx, fy):
+                self._glide = None
+                try:
+                    return _sg.height(_gl)
+                finally:
+                    self._glide = _gl
         _r = getattr(self, "_dride", None)
         if _r and _r.get("n", 0) > 0:   # (you, on a dragon head mid-ride: its height, Drayden's Gym)
             from src.world import drayden_gym as _dg
@@ -3189,6 +3236,9 @@ class WalkTownState(TownWalkUps, CityState):
         if getattr(self, "_dride", None):   # (on a dragon head, gliding to the far pad: Drayden's Gym)
             from src.world import drayden_gym as _dg
             return _dg.feet(self._dride)
+        if getattr(self, "_glide", None):   # (a scene's glide: src/world/scene_glide.py)
+            from src.world import scene_glide as _sg
+            return _sg.feet(self._glide)
         if getattr(self, "_air", None):   # (in the air over a steep face, on Paldea's ride: 12-12)
             from src.world import paldea_rides as _prd
             _a = _prd.air(self)
@@ -3296,7 +3346,7 @@ class WalkTownState(TownWalkUps, CityState):
             self.facing = _face
         mfx, mfy = self._live_feet()
         pose = self._ride_pose() if getattr(self, "_ride", None) else None
-        lead = None if pose else self.follower()
+        lead = None if pose or getattr(self, "_glide", None) else self.follower()   # (gliding: your Pokemon rides in its Ball)
         if pose:
             if pose[3] or me is None:
                 me = None
@@ -3386,6 +3436,9 @@ class WalkTownState(TownWalkUps, CityState):
         if getattr(self, "teacup", None):   # (Stow-on-Side Gym's teacups, Shield's own model: src/world/galar_teacup.py)
             from src.world import galar_teacup as _tcup
             sc.props.extend(_tcup.props(self, sc, h))
+        if self.area_key in ("SHALOUR_CITY", "COUMARINE_CITY", "SNOWBELLE_CITY") and getattr(self, "room", None) == "gym":   # (Kalos's
+            from src.world import kalos_gym_parts as _kgp   #  Gym puzzles' moving parts, X's own models: rails rise, platforms turn - 12-14)
+            sc.props.extend(_kgp.props(self, sc, h))
         if self.area_key == "TURFFIELD" and getattr(self, "room", None) == "gym":   # (Turffield Gym's straw-bale walls, Shield's own models: src/world/galar_wooloo.py, 12-10)
             from src.world import galar_wooloo as _gw
             sc.props.extend(_gw.props(self, sc, h))

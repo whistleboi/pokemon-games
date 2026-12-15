@@ -295,13 +295,14 @@ def _ball(m, x, y, flag, gift, name):
                    "event": {"lines": ["You found %s!" % name], "gift_item": gift, "flag": flag}})
 
 
-def _trainers(m, spots, sight=3):
-    """Trainers standing where the route has them: [(x, y, name in the area's trainer_pool, facing)]."""
+def _trainers(m, spots, sight=3, water=()):
+    """Trainers standing where the route has them: [(x, y, name in the area's trainer_pool, facing)]. Names in water:
+    Swimmers out on the water ("o") where Shield has them, not moved to the shore (G2 12-14)."""
     rows = m["art"]
     moves = dict(m.get("moves") or {})
     placed = []
     for x, y, name, face in spots:
-        if rows[y][x] not in OPEN:
+        if rows[y][x] not in OPEN and not (name in water and rows[y][x] == "o"):
             x, y = min(_open(m), key=lambda t: abs(t[0] - x) + abs(t[1] - y))
         rows[y][x] = "X"
         placed.append((y, x, name))
@@ -781,8 +782,9 @@ _add(_mr["boutique"], 7, 5, _say("Boutique clerk", "Clerk: Welcome! Motostoke's 
                                  " catwalk.", _look=STAND_INS["tr0051_00_women"]))
 _add(_mr["salon"], 8, 6, _say("Stylist", "Stylist: A new look for the Gym Challenge? Come back when you've a badge or two"
                               " and we'll talk!", _look=STAND_INS["tr0051_00_women"]))
-_add(_mr["restaurant"], 8, 2, _say("Waiter", "Waiter: Welcome to the restaurant. The Chairman himself dines here"
-                                   " sometimes, you know.", _look=STAND_INS["tr0035_00_waiter"]))
+# The Battle Cafe (Yoshida's Coffee; Shield's cafe door): its Cafe Master battles once a day for a sweet prize (Galar G8,
+# 12-15 - src/world/galar_sweets.py; Motostoke, Hammerlocke and Wyndon, Bulbapedia's Battle Cafe).
+_add(_mr["restaurant"], 8, 2, {"text": "Cafe Master", "action": "EVENT", "_look": "sheet:gl_cafemaster.png", "event": {"world": "galar_sweets", "cafe": "motostoke"}})
 _add(_mr["restaurant"], 5, 6, _say("Gentleman", "Chairman Rose built half of Galar's power plants. Motostoke owes him a lot.",
                                    _look=STAND_INS["tr0153_00_oldM"]))
 # The stadium's front hall: sign-up (the receptionist), Bede on his way out; the morning after, the way to the pitch.
@@ -943,8 +945,9 @@ _add(GM, 9, 39, _say("Secretary", "Secretary: Chairman Rose's company owns this 
                      _look="sheet:gl_oleana.png"))
 for _x, _y, _f, _g, _nm in ((17, 53, "gl_gm_great", {"GREAT_BALL": 3}, "3 Great Balls"),
                             (7, 37, "gl_gm_tm26", {"TM006": 1}, "TM006 (Scary Face)"),
-                            (6, 17, "gl_gm_super", {"SUPER_POTION": 2}, "2 Super Potions")):
-    _ball(GM, _x, _y, _f, _g, _nm)   # (the ball at 20,19 is Heavy-Duty Boots in Shield: not in the game yet - left out)
+                            (6, 17, "gl_gm_super", {"SUPER_POTION": 2}, "2 Super Potions"),
+                            (20, 19, "gl_gm_boots", {"HEAVY_DUTY_BOOTS": 1}, "Heavy-Duty Boots")):   # (G1 12-14)
+    _ball(GM, _x, _y, _f, _g, _nm)
 GM["hidden"] = {"17,46": "REVIVE", "10,35": "STARDUST", "25,32": "HARD_STONE", "15,21": "ETHER", "16,18": "REVIVE",
                 "28,49": "STAR_PIECE", "3,8": "STARDUST"}
 _add(GM, 4, 8, _say("Bede", "Bede: The Chairman needs Wishing Pieces, and I'll be the one to find them.", _look=BEDE,
@@ -1256,7 +1259,7 @@ for _x, _y, _f, _g, _nm in ((25, 29, "gl_r5_shed", {"SHED_SHELL": 1}, "a Shed Sh
     _ball(R5, _x, _y, _f, _g, _nm)
 R5["hidden"] = {"%d,%d" % t: "PRETTY_WING" for t in ((113, 36), (109, 34), (100, 36), (92, 32), (84, 36), (71, 34),
                                                      (68, 36), (54, 32), (46, 35), (62, 34))}   # (Shield's wings on the viaduct)
-R5["hidden"]["22,42"] = "BIG_MUSHROOM"   # (the Absorb Bulb at 120,27 is not in the game yet: left out)
+R5["hidden"]["22,42"] = "BIG_MUSHROOM"
 
 # ============================================================================================================== Hulbury
 # The harbour town (Shield's a_0401). Chairman Rose in disguise with his secretary and fans, Bede and Hop when you
@@ -1407,6 +1410,17 @@ HU["scenes"] = [
               _cast("gl_hop.png", (24, 36), ["Hop: Was that really the Chairman? Brilliant! Right - I'm off to find"
                                              " Nessa!"], leave=[29, 37])]},
 ]
+HU["scenes"].append(   # (the end credits, G4 12-14: the Maximizers on the harbour - the band's cries as their song)
+    {"trigger": "enter", "condition": ["gl_credits_go", "not:gl_credits"], "then": "event:galar_credits_home",
+     "cast": [{"sheet": "mon:849", "from": [20, 44], "to": [24, 43], "face": "d", "stay": True, "cry": 849,
+               "lines": ["(Down on Hulbury's harbour, the Maximizers strike up!)", "POKEMON SHIELD - the Gym Challenge"]},
+              {"sheet": "mon:849", "from": [20, 45], "to": [26, 43], "face": "d", "stay": True, "cry": 849,
+               "lines": ["Milo, Nessa, Kabu, Allister, Opal, Gordie, Melony, Piers, Raihan - Galar's Gym Leaders"]},
+              {"sheet": "mon:862", "from": [21, 46], "to": [28, 43], "face": "d", "stay": True, "cry": 862,
+               "lines": ["Hop, Marnie, Bede - your rivals", "Sonia and Professor Magnolia, Chairman Rose and Oleana"]},
+              {"sheet": "mon:812", "from": [22, 46], "to": [30, 43], "face": "d", "stay": True, "cry": 812, "shake": True,
+               "lines": ["...and Leon, the unbeatable Champion - until now.",
+                         "Galar's Champion: {player_name}!", "(The band plays on as the lights of the harbour come up...)"]}]})
 _add(HU, 63, 23, [
     _ev("Nessa", NESSA, "galar_hu_nessa", ["not:gl_hu_nessa"]),
     _say("Nessa", "Nessa: See you in the stadium, Challenger. Don't keep me waiting!", _look=NESSA,
@@ -1583,6 +1597,35 @@ _add(_gp, 105, 73, [
     _say("Kabu", "Kabu: Your fire burns brighter than mine today. Hammerlocke lies north, past the Wild Area's bridge.",
          _look=KABU, condition=["has_fire_badge"]),
 ])
+# The send-off (G2 12-14; Bulbapedia's walkthrough, part 8): with three badges, Milo, Nessa and Kabu see you and Hop off
+# outside Kabu's stadium, back to the Wild Area and north - played on the street, the three coming out of its door.
+MO["scenes"].append(
+    {"trigger": {"zone": [26, 79, 37, 85]}, "condition": ["has_fire_badge", "not:gl_mo_sendoff", "not:gl_wn_bede"],
+     "flag": "gl_mo_sendoff",
+     "cast": [_cast(MILO[6:], _MGYM, ["Milo: There you are! We couldn't let you go without a proper send-off."], stay=True),
+              _cast(NESSA[6:], _MGYM, ["Nessa: Three badges already. Don't get comfy - the Gyms ahead bite back."],
+                    stay=True),
+              _cast(KABU[6:], _MGYM, ["Kabu: The Wild Area's north side is open to you now. Hammerlocke waits past the"
+                                      " bridge.", "Kabu: Keep your flame burning, Challenger."], stay=True),
+              _cast("gl_hop.png", (24, 84), ["Hop: Cheers, everyone! Right, mate - back to the Wild Area. Race you to"
+                                             " the bridge!"], leave=[24, 90])]})
+# Back down in the Wild Area (part 8): Bede stops Hop by the Motostoke steps and battles him; Hop loses badly.
+WA["scenes"] = WA.get("scenes") or []
+WA["scenes"].append(
+    {"trigger": {"zone": [146, 82, 162, 93]}, "condition": ["has_fire_badge", "not:gl_wa_bede_hop", "not:gl_wn_bede"],
+     "flag": "gl_wa_bede_hop",
+     "cast": [_cast("gl_hop.png", (150, 86), ["Hop: The north side of the Wild Area, finally! Hammerlocke's just past the"
+                                              " bridge."], stay=True),
+              _cast(BEDE[6:], (160, 84), ["Bede: The Champion's little brother. Battle me - I want to see what that"
+                                         " name is worth."], to=[155, 86], stay=True),
+              {"as": 0, "lines": ["Hop: You're on! Wooloo, let's go!"], "face": "r", "cry": 831},
+              {"as": 1, "lines": ["(Bede's Pokemon cut through Hop's team one after another...)"], "shake": True,
+               "cry": 856, "face": "l"},
+              {"as": 1, "lines": ["Bede: Pathetic. You're an embarrassment to your brother.",
+                                  "Bede: Give up the Gym Challenge. It's wasted on you."], "leave": [166, 82]},
+              {"as": 0, "lines": ["Hop: ...I lost. Properly lost.", "Hop: Go on ahead, mate. I need a bit of time to"
+                                  " think."], "leave": [146, 82]}]})
+
 # Into the town from the Outskirts' road: closed till you've come through the mine with Hop (Kabu sent Team Yell off).
 _link("MOTOSTOKE", MO, "MOTOSTOKE_OUTSKIRTS", MOO)
 
@@ -1714,8 +1757,8 @@ _add(_lr["boutique"], 7, 5, _say("Boutique clerk", "Clerk: Hammerlocke's own sty
                                  _look=STAND_INS["tr0051_00_women"]))
 _add(_lr["salon"], 8, 10, _say("Stylist", "Stylist: A new look for a new city? Sit down, sit down!",
                                _look=STAND_INS["tr0051_00_women"]))
-_add(_lr["store"], 8, 2, {"text": "Shop", "action": "SHOP", "_look": STAND_INS["tr0142_00_clerkM"]})
-_add(_lr["store"], 15, 5, _say("Student", "This shop's got everything. I spent all my pocket money!",
+_add(_lr["store"], 8, 2, {"text": "Cafe Master", "action": "EVENT", "_look": "sheet:gl_cafemaster.png", "event": {"world": "galar_sweets", "cafe": "hammerlocke"}})   # (the Battle Cafe: Shield's cafe door - G8)
+_add(_lr["store"], 15, 5, _say("Student", "I beat the Cafe Master and got a Love Sweet! My Milcery's going to love it!",
                                _look=STAND_INS["tr0147_00_childrenM"], no_tag=True))
 # The houses: Black Belt Brian (his Cottonee's Focus Sash), the Soothe Bell girl, the Heat Rock gentleman.
 _add(_lr["house_1"], 2, 8, [
@@ -1834,13 +1877,37 @@ for _p in GEO["HAMMERLOCKE"]["people"]:
     _used[_p["look"]] = _n + 1
     _add(HL, _p["x"], _p["y"], _say("Townsperson", _HL_CHAT[_p["look"]][_n % 2], _look=STAND_INS[_p["look"]],
                                     no_tag=True))
-# The item balls (Bulbapedia, part 10, matched to the spots it describes). Left out: the Strawberry Sweet (no Alcremie
-# sweets in the game yet), the Old Letter (Paula: its delivery comes later) and the boy's Applin lend (Shield's Sweet Apple).
+# The item balls (Bulbapedia, part 10, matched to the spots it describes); the Strawberry Sweet southwest of the Poke Ball
+# statue by the station (G8 12-15: Alcremie's sweets). G3 12-14: Paula's Old Letter by the vault (for Frank in Ballonlea; her Reaper Cloth is left where she stood
+# once it's delivered) and the boy who borrows an Applin (Shield's Sweet Apple, Sword's Tart Apple) - Shield's own spots.
+_add(HL, 16, 22, [
+    {"text": "Paula", "action": "EVENT", "_look": STAND_INS["tr0148_00_childrenF"], "condition": ["not:gl_hl_letter"],
+     "event": {"lines": ["Paula: Oh! Are you going on to Ballonlea? Could you take this letter to my great-grandad, Frank?",
+                         "Paula: He lives in the house at the south of the village. It's ever so old!"],
+               "gift_item": {"OLD_LETTER": 1}, "flag": "gl_hl_letter"}},
+    _say("Paula", "Paula: Did you find Grandad Frank yet? The south house in Ballonlea!",
+         _look=STAND_INS["tr0148_00_childrenF"], condition=["gl_hl_letter", "not:gl_bl_scarf"]),
+])
+_add(HL, 17, 22, {"text": "Item ball", "action": "EVENT", "no_tag": True, "_look": BALL, "flag_condition": "not gl_hl_reaper",
+                  "condition": ["gl_bl_scarf"],   # (only once the letter's been delivered, as Shield)
+                  "event": {"lines": ["You found a Reaper Cloth!"], "gift_item": {"REAPER_CLOTH": 1}, "flag": "gl_hl_reaper"}})
+_add(HL, 27, 25, _both(
+    [{"text": "Boy", "action": "EVENT", "_look": STAND_INS["tr0147_00_childrenM"], "condition": ["not:gl_hl_applin"],
+      "event": {"lines": ["Boy: Is that an Applin? Can I borrow it for a minute? I just want to see it up close!",
+                          "Boy: Wow... thanks! Here - I've got a spare apple. It's a sour one."],
+                "requires": ["party_has:840"], "gift_item": {"TART_APPLE": 1}, "flag": "gl_hl_applin",
+                "fail": ["Boy: I'd love to see an Applin up close. They live inside apples, you know!"]}}],
+    [{"text": "Boy", "action": "EVENT", "_look": STAND_INS["tr0147_00_childrenM"], "condition": ["not:gl_hl_applin"],
+      "event": {"lines": ["Boy: Is that an Applin? Can I borrow it for a minute? I just want to see it up close!",
+                          "Boy: Wow... thanks! Here - I've got a spare apple. It's a sweet one."],
+                "requires": ["party_has:840"], "gift_item": {"SWEET_APPLE": 1}, "flag": "gl_hl_applin",
+                "fail": ["Boy: I'd love to see an Applin up close. They live inside apples, you know!"]}}]))
 for _x, _y, _f, _g, _nm in ((58, 19, "gl_hl_hyper", {"HYPER_POTION": 2}, "2 Hyper Potions"),
                             (27, 18, "gl_hl_muscle", {"MUSCLE_BAND": 1}, "a Muscle Band"),
                             (29, 27, "gl_hl_tm29", {"TM002": 1}, "TM002 (Charm)"),
                             (121, 12, "gl_hl_wise", {"WISE_GLASSES": 1}, "Wise Glasses"),
-                            (108, 13, "gl_hl_great", {"GREAT_BALL": 2}, "2 Great Balls")):
+                            (108, 13, "gl_hl_great", {"GREAT_BALL": 2}, "2 Great Balls"),
+                            (113, 23, "gl_hl_sweet", {"STRAWBERRY_SWEET": 1}, "a Strawberry Sweet")):
     _ball(HL, _x, _y, _f, _g, _nm)
 HL["hidden"] = {"114,6": "RARE_CANDY", "89,35": "NUGGET", "31,20": "X_ATTACK", "60,23": "SUPER_REPEL", "101,37": "DIRE_HIT"}
 # The Hammerlocke Hills stairs and the city's south gate (a warp both ways in the file).
@@ -2077,13 +2144,21 @@ for _x, _y, _f, _g, _nm in ((49, 70, "gl_st_tm15", {"TM055": 1}, "TM055 (Dig)"),
                             (58, 77, "gl_st_tm30", {"TM239": 1}, "TM239 (Steel Wing)"),
                             (22, 61, "gl_st_helmet", {"ROCKY_HELMET": 1}, "a Rocky Helmet"),
                             (38, 52, "gl_st_dusk", {"DUSK_STONE": 1}, "a Dusk Stone"),
-                            (15, 52, "gl_st_tm74", {"TM045": 1}, "TM045 (Venoshock)")):
+                            (15, 52, "gl_st_tm74", {"TM045": 1}, "TM045 (Venoshock)"),
+                            (32, 52, "gl_st_pot", {"CRACKED_POT": 1}, "a Cracked Pot")):   # (the pot: G1 12-14)
     _ball(ST, _x, _y, _f, _g, _nm)
 # (The Rocky Helmet and TM30 sit by their spots - the lower tier and the clifftop are cut off in the walk grid.)
-# (The Cracked Pot at 32,52: the item exists now (the Tundra has one) - placed in ROADMAP_GALAR.md "Canon gaps" G1.)
 ST["hidden"] = {"44,74": "FOSSILIZED_FISH", "57,79": "RARE_CANDY", "51,75": "RARE_BONE", "25,64": "RARE_BONE",
                 "20,56": "X_SP_ATK", "3,32": "MAX_REVIVE", "22,52": "METAL_COAT"}
 ST["scenes"] = [
+    # (G2 12-14, part 10: leaving the stadium with the badge, Sonia and Yamper - then a loud crash from up the stairs)
+    {"trigger": {"zone": [21, 39, 31, 44]}, "condition": ["world:galar_story:badge_stow", "not:defeated_bede_stow",
+                                                          "not:gl_st_sonia"], "flag": "gl_st_sonia",
+     "cast": [_cast(SONIA[6:], (29, 42), ["Sonia: Nice battle! Yamper and I watched the whole thing from the stands.",
+                                         "Sonia: I've been reading up on the mural here - the old legend of the hero"
+                                         " and the two Pokemon..."], stay=True),
+              {"as": 0, "lines": ["(CRASH! A thunderous rumble from the stairs to the west!)"], "shake": True},
+              {"as": 0, "lines": ["Sonia: That came from the mural! Quick - up the stairs!"], "leave": [18, 41]}]},
     {"trigger": {"zone": [23, 45, 27, 50]}, "condition": ["not:defeated_hop_stow"], "flag": "gl_st_hop_s",
      "cast": [_cast("gl_hop.png", (25, 44), ["Hop: There you are! I've been training non-stop since Route 6.",
                                             "Hop: I've switched up my whole team. Let me show you!"],
@@ -2144,8 +2219,16 @@ _add(_br["center"], 5, 11, _say("Old lady", "Opal's been the Gym Leader here lon
                                 _look=STAND_INS["tr0154_00_oldF"], no_tag=True))
 _add(_br["center"], 7, 11, _say("Girl", "The mushrooms glow at night. And in the day. They always glow!",
                                 _look=STAND_INS["tr0146_00_infantF"], no_tag=True))
-_add(_br["house_1"], 7, 5, _say("Old man", "Opal's looking for someone to take over. She says it needs a certain pink"
-                                " something.", _look=STAND_INS["tr0153_00_oldM"]))
+_add(_br["house_1"], 7, 5, [   # (Frank: Paula's Old Letter from Hammerlocke -> his Choice Scarf; G3 12-14, as Shield)
+    {"text": "Frank", "action": "EVENT", "_look": STAND_INS["tr0153_00_oldM"], "condition": ["gl_hl_letter", "not:gl_bl_scarf"],
+     "event": {"lines": ["Frank: A letter? From my great-granddaughter Paula! Well, I never.",
+                         "Frank: She writes that you're a Challenger. Take this - I was quick as anything in my day."],
+               "take_item": {"OLD_LETTER": 1}, "gift_item": {"CHOICE_SCARF": 1}, "flag": "gl_bl_scarf"}},
+    _say("Old man", "Opal's looking for someone to take over. She says it needs a certain pink something.",
+         _look=STAND_INS["tr0153_00_oldM"], condition=["not:gl_hl_letter"]),
+    _say("Frank", "Frank: Paula's letter is going straight on the mantelpiece. Thank you, young one.",
+         _look=STAND_INS["tr0153_00_oldM"], condition=["gl_bl_scarf"]),
+])
 _add(_br["house_1"], 3, 2, _say("Girl", "Fairy types are cute AND strong. Like me!", _look=STAND_INS["tr0146_00_infantF"]))
 _add(_br["house_2"], 11, 5, [
     {"text": "Breeder Elena", "action": "EVENT", "_look": STAND_INS["tr0043_00_breederF"], "condition": ["not:gl_bl_elena"],
@@ -2318,8 +2401,17 @@ HL["barred"].append({"tiles": [list(_door_of("HAMMERLOCKE", "ROUTE_7"))], "look"
                      "lines": ["(League staff: Route 7 is for Challengers with five badges. Come back after Ballonlea!)"]})
 
 # ============================================================================================================== Route 8
-# The ruins: ladders and stairs up to the snow. Five trainers (the two colleagues battle together); Falinks patrols left out.
+# The ruins: ladders and stairs up to the snow. Five trainers (the two colleagues battle together); a Falinks troop on patrol.
 R8 = _base("ROUTE_8")
+# A Falinks troop on patrol in the ruins' east court (G2 12-14: Shield's Route 8 Falinks march in a line): the head
+# wanders, the other five trail it a step behind each; walk into any of them for a battle (Lv 40, the route's level).
+_FAL = ["Falinks"] + ["Falinks %d" % _i for _i in range(2, 7)]
+R8.setdefault("moves", {})
+for _i, (_x, _nm) in enumerate(zip(range(31, 25, -1), _FAL)):
+    _add(R8, _x, 9, {"text": _nm, "action": "EVENT", "no_tag": True, "_look": "mon:870",
+                     "event": {"lines": ["(The Falinks troop halts and turns to face you!)"], "world": "galar_story",
+                               "wild_fixed": [870, 40]}})
+    R8["moves"]["%d,9" % _x] = ({"m": "wander", "d": "lrud", "r": [2, 1]} if not _i else {"m": "trail", "who": _FAL[_i - 1]})
 _trainers(R8, [(16, 37, "Doctor Joanna", "l"), (4, 17, "Backpacker Barbara", "d"), (12, 16, "Musician Charles", "r"),
                (24, 10, "Colleagues Jordan and Alison", "l")])
 _add(R8, 24, 11, _say("Alison", "Alison: Our team-building trip! Jordan insisted on the ruins.",
@@ -2634,7 +2726,7 @@ CI["labels"] = {"gym": "CIRCHESTER STADIUM"}
 BY = _base("CIRCHESTER_BAY")
 _trainers(BY, [(39, 26, "Black Belt Carter", "l"), (40, 36, "Black Belt Reece", "r"), (9, 18, "Fisher Marina", "d"),
                (56, 20, "Swimmer Jacob", "l"), (61, 36, "Swimmer Logan", "l"), (64, 46, "Swimmer Scarlett", "l"),
-               (38, 53, "Swimmer Layla", "r")])
+               (38, 53, "Swimmer Layla", "r")], water=("Swimmer Jacob", "Swimmer Layla"))
 _add(BY, 7, 29, [
     {"text": "Swimmer", "action": "EVENT", "_look": "sheet:kx_swimmer_f.png", "condition": ["not:gl_by_tm45"],
      "event": {"lines": ["Swimmer: You came all this way on a bike? Over the sea? Respect!",
@@ -2717,6 +2809,16 @@ _add(SP, 17, 11, [
          condition=["gl_sp_marnie", "not:has_dark_badge"]),
 ])
 _add(SP, 10, 10, _say("Police officer", "Officer: Team Yell are mostly harmless. Loud, mind.", _look=STAFF))
+# Edmund in the booth by the stage (G3 12-14, Shield's trade): his Kantonian Mr. Mime, Mymo, for an Obstagoon.
+_add(SP, 100, 7, [
+    {"text": "Team Yell Grunt Edmund", "action": "EVENT", "_look": YELL, "condition": ["not:gl_sp_trade"],
+     "event": {"lines": ["Edmund: Mymo here keeps the street shut for us. ...But I've always wanted an Obstagoon. Trade?"],
+               "trade": {"want": 862, "give": 122, "nickname": "Mymo", "level": 40}, "flag": "gl_sp_trade",
+               "fail": ["Edmund: No Obstagoon? Linoone from round here evolve into one at night, if they're strong enough."],
+               "done": ["Edmund: An Obstagoon! Look at it! Piers'll be dead jealous. Look after Mymo, yeah?"]}},
+    _say("Team Yell Grunt Edmund", "Edmund: Obstagoon and me, we're gonna start a band.", _look=YELL,
+         condition=["gl_sp_trade"]),
+])
 SP["gym_here"] = True   # (the street is the Gym: Piers battles on his stage as a Leader in a Gym room, walk_town)
 SP["moves"], SP["scenes"], SP["barred"] = {}, [], []
 for _i, (_x, _y, _nm, _team, _lv, _intro, _won, _done, _bar) in enumerate((
@@ -2748,8 +2850,30 @@ _add(SP, 106, 8, [
     _say("Piers", "Piers: That's the gig over. Look after Marnie's dream for her, yeah? She'll be Champion one day.",
          _look=PIERS, condition=["has_dark_badge"]),
 ])
-_add(SP, 101, 9, _say("Marnie", "Marnie: You beat Piers. ...He'll be all right. Raihan's next - back through Route 9's"
-                      " tunnel.", _look=MARNIE, condition=["has_dark_badge"]))
+# Marnie, Spikemuth's Gym Leader after the Champion (G4 12-14, Bulbapedia's rematch): an exhibition match once a day; her
+# team at Lv 59-60, at 72-74 once the Galarian Star Tournament's been won (the Crown Tundra's level).
+_MARNIE_RE = {"name": "Gym Leader Marnie", "class": "LEADER", "sprite": "marnie.png", "is_boss_battle": True,
+              "team": [510, 454, 560, 877, 861], "rewards": {"balls": 5},
+              "movesets": {"510": ["FAKE-OUT", "TORMENT", "NASTY-PLOT", "SNARL"],
+                           "454": ["DRAIN-PUNCH", "GUNK-SHOT", "EARTHQUAKE", "POISON-JAB"],
+                           "560": ["ICE-PUNCH", "THUNDER-PUNCH", "DRAIN-PUNCH", "CRUNCH"],
+                           "877": ["AURA-WHEEL", "SEED-BOMB", "TORMENT", "QUICK-ATTACK"],
+                           "861": ["SPIRIT-BREAK", "DARKEST-LARIAT", "BULK-UP", "PLAY-ROUGH"]},
+              "dialogue": {"intro": ["Marnie: The new Gym Leader of Spikemuth. ...Still sounds weird. Let's battle."],
+                           "player_won": ["Marnie: Yeah... you're still the Champion. Come back tomorrow."],
+                           "player_lost": ["Marnie: Spikemuth's Gym is still tough. Come back tomorrow."]}}
+_add(SP, 101, 9, [
+    _say("Marnie", "Marnie: You beat Piers. ...He'll be all right. Raihan's next - back through Route 9's tunnel.",
+         _look=MARNIE, condition=["has_dark_badge", "not:beat_galar_champion"]),
+    {"text": "Gym Leader Marnie", "action": "EVENT", "_look": MARNIE, "condition": ["beat_galar_champion", "not:gl_gst_won"],
+     "event": {"flag": "gl_sp_marnie_daily", "daily": True, "heal": True,
+               "done": ["Marnie: One match a day. Come back tomorrow - me and Morpeko'll be here."],
+               "battle": dict(_MARNIE_RE, levels=[59, 59, 59, 60, 60])}},
+    {"text": "Gym Leader Marnie", "action": "EVENT", "_look": MARNIE, "condition": ["beat_galar_champion", "gl_gst_won"],
+     "event": {"flag": "gl_sp_marnie_daily", "daily": True, "heal": True,
+               "done": ["Marnie: One match a day. Come back tomorrow - me and Morpeko'll be here."],
+               "battle": dict(_MARNIE_RE, levels=[73, 72, 72, 73, 74])}},
+])
 _ball(SP, 54, 13, "gl_sp_revive", {"MAX_REVIVE": 1}, "a Max Revive")   # (the file's (54, 12), one down into the nook:
 #  on the street it shut the way on beside the beaten Scrafty grunt - 12-08, galar_playthrough m32)
 _ball(SP, 107, 11, "gl_sp_specs", {"CHOICE_SPECS": 1}, "Choice Specs")
@@ -2786,9 +2910,9 @@ OS["barred"] = [
 # (Zacian and Zamazenta, the Rusted Shield); Hammerlocke's Energy Plant (Rose), its roof (Eternatus, twice; the catch);
 # three days later, Leon. The stadium, the hotel, Rose Tower and its plaza are Wyndon's rooms; the Energy Plant and its
 # roof are Hammerlocke's (the file has no doors to them: the story takes you); the shrine is the Weald's.
-# Left out for now (with why): Team Yell's cheers in Eric's battles (stat boosts mid-battle: no hook yet), the Champion
-# Cup's opening ceremony walk-out, the Weald's second wild table (Lv 45-47: one table per map), Wyndon's Rotom Catalog
-# (no Rotom forms change yet) and the Frosmoth trade's nickname.
+# Built since (G2/G3 12-14): Team Yell's cheers in Eric's battles (src/world/galar_story.py cheer_battle), the Champion
+# Cup's walk-out (the pitch's scene), Isaac's Rotom Catalog (src/world/galar_rotom.py) and "Linear" the Duraludon. The
+# Weald's second table was never missing: GALAR_SLUMBERING_WEALD's early table gives way to Lv 47 after the Champion.
 RAIHAN = "sheet:gl_raihan.png"   # (Jordan's sheet 12-06)
 OLEANA = "sheet:gl_oleana.png"
 HOP_PARTNER = {"name": "{rival_name}", "class": "PKMN_TRAINER", "sprite": "{rival_character}", "team": [832, 823, 818],
@@ -2984,8 +3108,7 @@ _add(_wr["boutique"], 7, 5, _say("Boutique clerk", "Clerk: Wyndon's finest fashi
                                  _look=STAND_INS["tr0051_00_women"]))
 _add(_wr["salon"], 8, 10, _say("Stylist", "Stylist: Look your best for the cameras, Challenger!",
                                _look=STAND_INS["tr0051_00_women"]))
-_add(_wr["cafe"], 8, 3, _say("Waiter", "Waiter: The cafe's packed with fans this week. Champion Cup fever!",
-                             _look=STAND_INS["tr0035_00_waiter"]))
+_add(_wr["cafe"], 8, 3, {"text": "Cafe Master", "action": "EVENT", "_look": "sheet:gl_cafemaster.png", "event": {"world": "galar_sweets", "cafe": "wyndon"}})   # (the Battle Cafe - G8)
 _add(_wr["cafe"], 3, 4, _say("Old man", "I watched Leon's first final in this very cafe. Ten years ago now!",
                              _look=STAND_INS["tr0153_00_oldM"], no_tag=True))
 # The row houses: League Staff Isaac (his three Rotom), the Frosmoth trade.
@@ -2995,13 +3118,18 @@ _add(_wr["house_9"], 5, 5, [
                "battle": {"name": "League Staff Isaac", "class": "LEAGUE_STAFF", "sprite": "worker.png",
                           "team": [479, 479, 479], "levels": [34, 34, 34], "rewards": {"balls": 2},
                           "dialogue": {"player_won": ["Isaac: My washing machine's sulking now. Thanks a lot!"]}}}},
+    {"text": "League Staff Isaac", "action": "EVENT", "_look": STAFF, "condition": ["gl_wy_isaac", "not:gl_wy_catalog"],
+     "event": {"lines": ["Isaac: You've a way with Rotom. Here - this catalog's wasted on me.",   # (G3 12-14, as Shield)
+                         "Isaac: Show it to a Rotom and it'll pick an appliance to slip into."],
+               "gift_item": {"ROTOM_CATALOG": 1}, "flag": "gl_wy_catalog"}},
     _say("League Staff Isaac", "Isaac: A Rotom in every appliance. My electricity bill's a nightmare!", _look=STAFF,
-         condition=["gl_wy_isaac"]),
+         condition=["gl_wy_catalog"]),
 ])
 _add(_wr["house_5"], 5, 5, [
     {"text": "Man", "action": "EVENT", "_look": STAND_INS["tr0151_00_middleM"], "condition": ["not:gl_wy_trade"],
      "event": {"lines": ["Man: My Duraludon's too big for the flat. A Frosmoth would suit me better. Trade?"],
-               "trade": {"want": 873, "give": 884}, "flag": "gl_wy_trade",
+               "trade": {"want": 873, "give": 884, "nickname": "Linear", "level": 50},   # (Shield's Linear, Lv 50: G1 12-14)
+               "flag": "gl_wy_trade",
                "fail": ["Man: No Frosmoth? Snom evolve into them when they're very fond of you - at night."],
                "done": ["Man: Lovely! It fits on the sofa and everything."]}},
     _say("Man", "Man: Frosmoth's so peaceful. Duraludon kept knocking the lampshades off.",
@@ -3092,6 +3220,33 @@ _wp = _wr["pitch"]
 _py = next(y for y in range(len(_wp["art"]) - 1, 0, -1) if _wp["art"][y][104] in OPEN)
 _wp["art"][_py][104] = "v"
 _wp["exits"]["v"] = "OUT:%d,%d" % _WST
+# The Champion Cup's opening walk-out (G2 12-14, part 18): out of the locker room with the Gym Leaders onto the pitch,
+# the stands roaring, Chairman Rose at the centre circle.
+_wp["scenes"] = _wp.get("scenes") or []
+_wp["scenes"].append(
+    {"trigger": "enter", "condition": ["gl_wy_finals", "not:gl_wy_walkout"], "flag": "gl_wy_walkout",
+     "cast": [{"you": [[104, 146], [104, 136], [104, 126]], "face": "u",
+               "lines": ["(The stands roar as you walk out onto the pitch with the Gym Leaders.)"]},
+              {"sheet": NESSA[6:], "from": [101, 150], "path": [[101, 127]], "concurrent": True, "stay": True,
+               "lines": [], "face": "u"},
+              {"sheet": RAIHAN[6:], "from": [107, 150], "path": [[107, 127]], "concurrent": True, "stay": True,
+               "lines": [], "face": "u"},
+              {"sheet": BEDE[6:], "from": [99, 150], "path": [[99, 128]], "concurrent": True, "stay": True,
+               "lines": [], "face": "u"},
+              _cast(ROSE[6:], (104, 110), ["Chairman Rose: Welcome, one and all, to the Champion Cup!",
+                                           "Chairman Rose: Our Challengers and our Gym Leaders battle for one prize - the"
+                                           " right to face the unbeatable Champion, Leon!"], to=[104, 121], stay=True),
+              {"as": 2, "lines": ["Raihan: Hear that crowd? Don't let it get to you. ...Actually, do. Makes it more"
+                                  " fun."]},
+              {"as": 3, "lines": ["Bede: Try not to embarrass yourself in front of all these people."]}]})
+# The end credits (G4 12-14, as Shield): the pitch after Leon, then the Maximizers - Hulbury's band, two Toxtricity, an
+# Obstagoon and a Rillaboom - play the credits on the harbour (Hulbury's scene below), then home to Postwick. A save past
+# Magnolia's Master Ball has had its post-game already: no credits then.
+_wp["scenes"].append(
+    {"trigger": {"zone": [96, 100, 112, 151]}, "condition": ["beat_galar_champion", "not:gl_credits_go", "not:gl_pg_master"],
+     "flag": "gl_credits_go", "then": "event:galar_credits",
+     "cast": [_cast(LEON[6:], (103, 104), ["Leon: Listen to them! That's all for you, Champion.",
+                                           "Leon: Galar's got a new story now. Go on - take it all in."], stay=True)]})
 _add(_wp, 103, 104, [
     _ev("Marnie", MARNIE, "galar_wy_marnie", ["has_dragon_badge", "not:defeated_marnie_semis"]),
     _ev("Hop", HOP, "galar_wy_hop", ["defeated_marnie_semis", "not:defeated_hop_semis"]),
@@ -3171,8 +3326,9 @@ _add(WY, _HOTEL[0] + 3, _HOTEL[1] + 3, [
          condition=["gl_wy_oleana", "not:gl_wy_key"]),
 ])
 for _i, (_x, _y) in enumerate(((73, 73), (58, 84), (49, 82))):
-    _add(WY, _x, _y, _ev("Macro Cosmos's Eric", STAFF, "galar_wy_eric_%d" % (_i + 1),
-                         (["gl_wy_eric_%d" % _i] if _i else ["gl_wy_oleana"]) + ["not:gl_wy_eric_%d" % (_i + 1)]))
+    _add(WY, _x, _y, _ev("Macro Cosmos's Eric", STAFF, {"world": "galar_story", "cheer_battle": "galar_wy_eric_%d" % (_i + 1)},
+                         (["gl_wy_eric_%d" % _i] if _i else ["gl_wy_oleana"]) + ["not:gl_wy_eric_%d" % (_i + 1)],
+                         _from_event="galar_wy_eric_%d" % (_i + 1)))   # (Team Yell's cheer after the first turn: G2 12-14)
 _add(WY, 74, 74, _say("Team Yell Grunt", "Grunt: That staffer's been acting funny all day. Odd sunglasses an' all!",
                       _look=YELL, condition=["gl_wy_oleana", "not:gl_wy_key"]))
 _WY_CHAT = {"tr0148_00_childrenF": ["Wyndon Stadium's the biggest in Galar!", "I want Leon's autograph!"],
@@ -3345,19 +3501,22 @@ _wr["battle_tower"] = _room("BATTLE_TOWER", _WST, links=[("ROSE_TOWER_PLAZA", "p
 _bt = _wr["battle_tower"]
 _wr["rose_lobby"]["becomes"] = {"room": "battle_tower", "condition": ["gl_pg_hop_final"]}
 _wr["plaza"]["arrive_as"] = {"ROOM:battle_tower": "ROOM:rose_lobby"}
+# G4 12-14: Sword / Shield's own tower - ranks and tiers, Leon before each new tier, rank-up prizes, the rental teams
+# (src/world/galar_tower.py); the two BP counters (Mints on the left, battle items on the right, Bulbapedia's lists).
 _add(_bt, 16, 5, {"text": "Receptionist: singles", "action": "EVENT", "_look": STAFF,
-                  "event": {"world": "galar_story", "tower": "gtower"}})
+                  "event": {"world": "galar_tower", "desk": "singles"}})
 _add(_bt, 12, 8, {"text": "Receptionist: doubles", "action": "EVENT", "_look": STAFF,
-                  "event": {"world": "galar_story", "tower": "gtower2"}})
+                  "event": {"world": "galar_tower", "desk": "doubles"}})
 _add(_bt, 30, 8, {"text": "Battle Tower: items", "action": "BP_SHOP", "shop": "swsh_tower", "_look": STAFF})
+_add(_bt, 11, 10, {"text": "Battle Tower: Mints", "action": "BP_SHOP", "shop": "swsh_tower_mints", "_look": STAFF})
 _add(_bt, 13, 7, [
     _ev("Staff", STAFF, "galar_pg_type_null", ["not:gl_bt_type_null"]),
     _say("Staff", "Staff: Look after that Type: Null. It's been waiting a long time for a trainer.", _look=STAFF,
          condition=["gl_bt_type_null"]),
 ])
-_add(_bt, 29, 7, _say("Rental desk", "Staff: Rental teams aren't being lent out yet - bring your own Pokemon!", _look=STAFF))
+_add(_bt, 29, 7, {"text": "Rental desk", "action": "EVENT", "_look": STAFF, "event": {"world": "galar_tower", "rental": True}})
 for _x, _y, _look, _line in ((26, 19, "tr0153_00_oldM", "Leon runs the tower now. Win enough in a row and he battles you himself!"),
-                             (28, 19, "tr0152_00_middleF", "Every win earns Battle Points. The counter on the left takes them."),
+                             (28, 19, "tr0152_00_middleF", "Every win earns Battle Points. Mints on the left counter, battle items on the right."),
                              (13, 19, "tr0148_00_childrenF", "This used to be Rose Tower! Now it's all battles, all day.")):
     _add(_bt, _x, _y, _say("Visitor", _line, _look=STAND_INS[_look], no_tag=True))
 
@@ -3471,8 +3630,8 @@ SW.setdefault("scenes", []).append({"trigger": {"zone": [33, 0, 38, 4]}, "condit
 # Hidden items (12-07, galar_canon): Shield's own on every map - galar_hidden.json (kanto_handoff/galar_rom_tools
 # swcanon.py hidden: each the likeliest of its table, at the file's tile; two on one tile, the second beside it). A
 # hand-placed one is kept only where the file has nothing like it within a tile (Wedgehurst's second Revive).
-# Left out: HIDDEN_LEFT_OUT (not in the game yet).
-HIDDEN_LEFT_OUT = {"ABSORB_BULB"}
+# Left out: HIDDEN_LEFT_OUT (not in the game yet; the Absorb Bulb is in since G1 12-14).
+HIDDEN_LEFT_OUT = set()
 _CANON_HIDDEN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "galar_hidden.json"), encoding="utf-8"))
 _PLACE = {v: k for k, v in KEYS.items()}
 _PLACE.update({"ISLE_OF_ARMOR": "ISLE_OF_ARMOR_SOUTH", "CROWN_TUNDRA": "CROWN_TUNDRA_NORTH"})
@@ -3499,6 +3658,10 @@ def _canon_hidden(key, m):
 
 for _k, _m in MAPS.items():
     _canon_hidden(_k, _m)
+# (G6 12-14: Route 6's fossil spot holds one per version - the file lists Dino then Fish on the one tile, placed side by
+#  side above; Bulbapedia: Sword's Fossilized Dino, Shield's Fossilized Fish. Each only in its own game.)
+assert ST["hidden"].get("44,74") == "FOSSILIZED_DINO" and ST["hidden"].get("45,74") == "FOSSILIZED_FISH"
+ST["hidden_when"] = {"44,74": [SWORD], "45,74": [SHIELD]}
 
 
 # Trainer class portraits (12-07, Jordan: 2D Gen 8 sprites): every trainer of a class gets its class's picture, Showdown's

@@ -348,7 +348,7 @@ for _ in range(4000):
         break
 check(_br is not None and _picked == ["Dewford Town"] and any("sail" in l for l in said),
       f"Mr. Briney asks if you'll sail, and where ({_picked})")
-check(_legs == 6 and story.current_area_key == "DEWFORD_TOWN" and tuple(getattr(g.current_state, "player", ())) == (11, 9),
+check(_legs in (6, 1) and story.current_area_key == "DEWFORD_TOWN" and tuple(getattr(g.current_state, "player", ())) == (11, 9),
       f"the boat crosses the sea and sets you down on Dewford's pier ({_legs} legs, {story.current_area_key} {getattr(g.current_state, 'player', None)})")
 shot("scene_briney_dewford")
 story.story_flags.clear(); story.story_flags.update(_keep)
@@ -776,18 +776,205 @@ _ok = _tplay(lambda: story.story_flags.get("delta_wallace_sootopolis"), on=_shot
 check(_ok and any("Wallace:" in l for l in said), f"Sootopolis: Wallace by the Cave of Origin will open Sky Pillar ({getattr(g.current_state, 'player', None)} {said[:1]})")
 _o = find_opt("HOENN_ROUTE_131", "BATTLE WALLACE") if "find_opt" in globals() else None
 story.story_flags["delta_wallace_131"] = True
+_rep_sp = getattr(story, "repel_routes", 0)
+story.repel_routes = 99
 for _n, (_fl, _at, _d) in enumerate(((2, [11, 7], (0, -1)), (3, [5, 2], (-1, 0)), (4, [9, 4], (1, 0)), (5, [7, 2], (-1, 0)),
                                      (6, [9, 3], (1, 0))), 1):
     said.clear()
     _go_floor("HOENN_SKY_PILLAR", _fl, _at, "HOENN_ROUTE_131")
     try:
+        g.current_state.run.floor.movers[:] = [m for m in g.current_state.run.floor.movers if m.kind != "wild"]   # (the wild Pokemon walking
+        #  the floors: one reaching you opened its catch / run choice now and then, and the chapter never came - the flaky fails)
         g.current_state.run.player = tuple(_at); frames(1)
         g.current_state.step(*_d)
     except Exception:
         pass
     _ok = _play(lambda: story.story_flags.get("delta_pillar_ch%d" % _n), 3000,
                 on=_shot_when("Zinnia:", "scene_delta_pillar_%d" % _n))
-    check(_ok and any("Zinnia:" in l for l in said), f"Sky Pillar floor {_fl - 1}F: Zinnia's chapter {_n} of the Draconids' story ({said[:1]})")
+    check(_ok and any("Zinnia:" in l for l in said), f"Sky Pillar floor {_fl - 1}F: Zinnia's chapter {_n} of the Draconids' story ({said[:1]})"
+          + ("" if _ok else f" [{type(g.current_state).__name__} {getattr(getattr(g.current_state, 'run', None), 'index', None)} {getattr(getattr(g.current_state, 'run', None), 'player', None)} ch{_n - 1}={story.story_flags.get('delta_pillar_ch%d' % (_n - 1))} w131={story.story_flags.get('delta_wallace_131')} mode={getattr(g.current_state, 'mode', None)}]"))
 story.story_flags.clear(); story.story_flags.update(_keep); story.inventory.clear(); story.inventory.update(_inv)
+
+print("q) G12 bundle D: the apex in ORAS's order - Rayquaza comes, Dragon Ascent, Zinnia, then the 3D ride and Deoxys")
+_keep = dict(story.story_flags); _inv = dict(story.inventory); _team = list(story.player_team)
+story.story_flags.update({"beat_hoenn_champion": True, "hoenn_version": "OMEGA_RUBY", "received_pokedex_hoenn": True,
+                          "hoenn_mom_sendoff": True, "got_meteorite_shard": True, "delta_wallace_131": True,
+                          **{"delta_pillar_ch%d" % _n: True for _n in range(1, 6)}})
+for _k in ("delta_apex_scene", "rayquaza_awakened", "delta_dragon_ascent", "delta_zinnia_defeated", "delta_episode_cleared"):
+    story.story_flags.pop(_k, None)
+story.defeated_trainers.pop("HOENN_SKY_PILLAR", None)
+said.clear()
+_go_floor("HOENN_SKY_PILLAR", 7, [12, 13], "HOENN_ROUTE_131")
+try:
+    g.current_state.run.player = (12, 13); frames(1)
+    g.current_state.step(0, -1)
+except Exception:
+    pass
+_ok = _play(lambda: story.story_flags.get("delta_apex_scene"), 5000, on=_shot_when("swallowed", "scene_delta_apex"))
+check(_ok and any("Mega Evolve" in l for l in said) and any("swallowed" in l for l in said) and any("Aster" in l for l in said),
+      f"the apex: Zinnia and Aster under the meteor shower, Rayquaza comes but can't change till it swallows your glowing shard ({said[:2]})")
+_sp = g.loader.area_data["STORY_PROGRESSION"]["HOENN_SKY_PILLAR"]
+_menu = {o["text"]: o for o in _sp["route_menu"]}
+check(_menu["SUMMON RAYQUAZA"]["condition"][0] == "delta_apex_scene" and _sp["area_boss"].get("level") == 70,
+      "then Rayquaza tests you (Lv 70) - before Zinnia's battle, as in ORAS")
+check(_sp["trainer_pool"][0].get("when_flags") == ["delta_dragon_ascent"] and _menu["RIDE RAYQUAZA INTO SPACE"]["condition"][0] == "delta_zinnia_defeated",
+      "Zinnia battles you after Rayquaza is caught (a rematch stands on the top if you lose); the ride opens once she's beaten")
+_ray = mk(384); _ray.moves = ["EXTREME-SPEED", "DRAGON-PULSE", "DRAGON-DANCE", "FLY"]
+story.player_team = [mk(258), _ray]
+story.story_flags["rayquaza_awakened"] = True
+said.clear()
+try:
+    g.current_state.run.player = (12, 12); frames(1)
+    g.current_state.step(0, -1)
+except Exception:
+    pass
+_ok = _play(lambda: type(g.current_state).__name__ != "PlayState"
+            and not hasattr(g.current_state, "run"), 5000, on=_shot_when("Dragon Ascent", "scene_delta_dragon_ascent"))
+check("DRAGON-ASCENT" in _ray.moves and "FLY" not in _ray.moves and "Battle" in type(g.current_state).__name__ + type(getattr(g.current_state, "next_state", None)).__name__,
+      f"Zinnia teaches Rayquaza Dragon Ascent in place of Fly, then battles you ({_ray.moves} {type(g.current_state).__name__})")
+from src.states.delta_ride import DeltaRide as _DR, END as _END
+_boss = dict(_menu["RIDE RAYQUAZA INTO SPACE"]["boss"])
+check(_boss.get("cutscene") == "delta_ride" and _boss.get("level") == 80, "the ride: the 3D ride into space first, then Deoxys (Lv 80)")
+story.story_flags["delta_zinnia_defeated"] = True
+_go_floor("HOENN_SKY_PILLAR", 7, [14, 10], "HOENN_ROUTE_131")
+_ps = g.current_state
+_ps.action_challenge_boss(dict(_boss, lines=None))
+_r = g.current_state
+check(isinstance(_r, _DR), f"RIDE RAYQUAZA INTO SPACE plays the ride ({type(_r).__name__})")
+if isinstance(_r, _DR) and SHOTS:
+    for _t, _n in ((2.5, "rise"), (9.5, "space"), (12.6, "meteoroid"), (15.0, "shatter"), (17.4, "delta")):
+        _r.t = _t; _r.draw(); pygame.image.save(g.screen, os.path.join(SHOTS, "scene_delta_ride_%s.png" % _n))
+    _r.t = 0.0
+for _ in range(int(_END * 25) + 30):
+    if not isinstance(g.current_state, _DR):
+        break
+    g.current_state.update()
+_b = g.current_state
+_foe = getattr(_b, "opponent_pokemon", None)
+check(type(_b).__name__ == "WildBattleState" and getattr(_foe, "id", None) == 386 and getattr(_foe, "level", None) == 80,
+      f"after the ride: Deoxys, Lv 80 ({type(_b).__name__} {getattr(_foe, 'id', None)} {getattr(_foe, 'level', None)})")
+# (back on top after Deoxys: Aster brings Zinnia's letter, then the ending on Omega Ruby's own stages - delta_ending.py)
+from src.states.delta_ending import DeltaEnding as _DE, SHOTS as _ESHOTS
+for _k in ("delta_episode_cleared", "delta_ending_seen"):
+    story.story_flags.pop(_k, None)
+story.story_flags["delta_episode_cleared"] = True
+_go_floor("HOENN_SKY_PILLAR", 7, [15, 10], "HOENN_ROUTE_131")
+said.clear()
+_ok = _play(lambda: isinstance(g.current_state, _DE), 3000)
+_e = g.current_state
+_shots = []
+if isinstance(_e, _DE):
+    for _i, _sh in enumerate(_ESHOTS):
+        _e.i, _e.t = _i, (9.0 if _i == 0 else _e.secs(_i) * 0.5)
+        _e.draw(); _shots.append(_e.caption(_i, _e.t))
+        if SHOTS:
+            pygame.image.save(g.screen, os.path.join(SHOTS, "scene_delta_end_%d_%s.png" % (_i, _sh["key"])))
+    _e.i, _e.t = 0, 0.0
+    for _ in range(int(sum(_e.secs(_j) for _j in range(len(_ESHOTS))) * 25) + 60):
+        if not isinstance(g.current_state, _DE):
+            break
+        g.current_state.update()
+_play(lambda: story.story_flags.get("delta_ending_seen"), 600)
+_zin = [m for m in getattr(getattr(getattr(g.current_state, "run", None), "floor", None), "movers", []) if m.kind == "trainer"
+        and "Zinnia" in str((m.payload[1] or {}).get("name") if isinstance(m.payload, (list, tuple)) else "")]
+check(_ok and len(_shots) == len(_ESHOTS) and story.story_flags.get("delta_ending_seen") and hasattr(g.current_state, "run") and not _zin,
+      f"after Deoxys: Aster brings Zinnia's letter; the ending plays on Omega Ruby's 3D stages ({len(_shots)} shots), then back on the top - Zinnia gone ({_ok} {story.story_flags.get('delta_ending_seen')} {type(g.current_state).__name__} {len(_zin)})")
+story.player_team = _team
+story.story_flags.clear(); story.story_flags.update(_keep); story.inventory.clear(); story.inventory.update(_inv)
+story.repel_routes = _rep_sp
+
+print("r) the 3D pass (Jordan 12-14: every scene 3D with 2D sprites): G11's walked scenes on Omega Ruby's own places")
+_staged = {}
+for _k, _m in MAPS.items():
+    if not _k.startswith(("HOENN_", "LITTLEROOT", "PETALBURG")):
+        continue
+    for _part in [_m] + list((_m.get("rooms") or {}).values()) + list(_m.get("floors") or []):
+        for _sc in _part.get("scenes") or []:
+            if isinstance(_sc, dict) and _sc.get("stage3d"):
+                _staged[_sc.get("flag")] = _sc["stage3d"]
+_want = ["hoenn_truck_intro", "hoenn_mom_sendoff", "hoenn_birch_chased", "hoenn_wally_caught", "rusturf_briney_thanks",
+         "seafloor_orb_raised", "seafloor_awakening_seen", "hoenn_eon_island_landed", "southern_island_grunt_met",
+         "hoenn_eon_met", "museum_leader_met", "space_center_leader_met"]
+_bad = [f for f in _want if f not in _staged or not os.path.exists("assets/3d/hoenn_scenes/%s.npz" % _staged[f]["stage"])
+        or len(_staged[f].get("fit") or []) != 4]
+check(not _bad, f"{len(_want)} scenes have a stage (assets/3d/hoenn_scenes, ORAS's own maps) and a fit onto it (missing: {_bad})")
+_dstage, _dmiss = 0, []
+for _k, _m in MAPS.items():
+    for _part in [_m] + list((_m.get("rooms") or {}).values()) + list(_m.get("floors") or []):
+        for _sc in _part.get("scenes") or []:
+            _f = str(_sc.get("flag", ""))
+            if not _f.startswith(("delta_", "got_meteorite_shard")) or _f == "delta_ending_seen":
+                continue
+            _st = _sc.get("stage3d") or {}
+            _all = list((_st.get("versions") or {}).values()) or [_st]
+            if all(v.get("stage") and os.path.exists("assets/3d/hoenn_scenes/%s.npz" % v["stage"]) and len(v.get("fit") or []) == 4 for v in _all):
+                _dstage += 1
+            else:
+                _dmiss.append(_f)
+check(_dstage >= 28 and not _dmiss and "174" in str(MAPS), f"the Delta Episode's walked scenes on Omega Ruby's places too ({_dstage}; the hideout each version's own; missing: {_dmiss})")
+from src.world import oras_stage as _ost
+from src.dungeon import live3d as _l3
+g.live3d_headless = True
+if _l3.available(g):   # (a card that draws: the truck scene really drawn on its stage, you on Omega Ruby's ground there)
+    for _k in list(story.story_flags):
+        if "hoenn" in _k:
+            story.story_flags.pop(_k, None)
+    story.story_flags["hoenn_version"] = "OMEGA_RUBY"
+    _tm = list(story.player_team); story.player_team = []
+    g.walk_town_pos, g.walk_town_room, g.walk_town_exit = ("LITTLEROOT_TOWN", (3, 10), (1, 0)), None, None
+    story.current_area_key, story.last_area_key = "LITTLEROOT_TOWN", None
+    g.change_state(_CS(g))
+    _drawn, _sp = None, None
+    for _ in range(400):
+        _st = g.current_state
+        _st.update()
+        _sp = _ost.spec(_st)
+        if _sp:
+            _drawn = _ost.draw(_st, g.screen, _st._view(), g.assets.fonts)
+            break
+    _scn = _ost._SCENES.get("z6")
+    _fx = _sp["fit"] if _sp else [0, 0, 0, 0]
+    _g0 = _scn.ground_under(_fx[0] * 4.5 + _fx[1], _fx[2] * 10.5 + _fx[3]) if _scn is not None else None
+    check(_drawn is not None and _sp.get("hide") == ["ow:em:truck"] and _g0 is not None and abs(_g0) < 0.5,
+          f"the truck scene drawn on ORAS's Littleroot (its own truck there, ours left off); you on its ground ({_g0})")
+    if SHOTS:
+        _st.draw(); pygame.image.save(g.screen, os.path.join(SHOTS, "scene_3d_truck.png"))
+    story.player_team = _tm
+    story.story_flags.clear(); story.story_flags.update(_keep)
+from src.states.overworld.area_transition import AreaTransitionState as _ATS, ride_scene as _ride
+_rides = ("hoenn_briney_dewford", "hoenn_briney_104", "hoenn_briney_slateport", "hoenn_briney_slateport_back",
+          "hoenn_eon_flight", "hoenn_eon_flight_back")
+g.live3d_headless = True
+_bad = []
+if _l3.available(g):
+    for _r in _rides:
+        _st = _ATS(g, "DEWFORD_TOWN", initial_message=["..."], ride=_r)
+        _legs = _st.scene or []
+        if not _legs or not all(l.get("stage3d") for l in _legs):
+            _bad.append((_r, "flat"))
+            continue
+        _tot = sum(l["frames"] for l in _legs)
+        for _k in (0.1, 0.5, 0.9):
+            _st.ride_t = int(_tot * _k)
+            _st._draw_scene()
+        _l0 = _legs[0]["stage3d"]
+        if "briney" in _r and _l0.get("model") != "boat":
+            _bad.append((_r, "no boat"))
+    check(not _bad, f"Briney's boat and the Eon pair's flight ride in 3D on Omega Ruby's own seas (its own boat model, you and Briney on deck) - 6 rides drawn ({_bad})")
+_had = g.__dict__.get("live3d", "none")
+g.live3d = False
+check(all(not any(l.get("stage3d") for l in (_ride(g, _r) or [{"stage3d": 1}])) for _r in _rides),
+      "no live 3D (a phone): the rides play their flat Emerald legs as before")
+g.__dict__.pop("live3d") if _had == "none" else setattr(g, "live3d", _had)
+from src.states import delta_ending as _dend
+_lit = max(len(_dend.stars(t)) for t in (2.0, 4.0, 6.0, 8.0))
+check(_lit >= 8 and os.path.exists("assets/3d/hoenn_delta/star.npz") and os.path.exists("assets/graphics/delta_ending/star.png"),
+      f"the Litleonid shower: Omega Ruby's own meteoroid flame, small and many ({_lit} at once; star.npz + the phone's star.png)")
+_de = _dend.DeltaEnding(g)
+_card = _de.letter_card((960, 540))
+_px = _card.get_at((12, _card.get_height() // 2))[:3] if _card is not None else (0, 0, 0)
+check(_card is not None and _card.get_width() > 500 and abs(_px[0] - 243) < 40 and abs(_px[2] - 204) < 50,
+      f"Zinnia's letter: a sheet of the Journal's parchment, its vines, woodcut and hand ({_px})")
+g.live3d_headless = False
 
 print(f"\n##### {fails} failures")

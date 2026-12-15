@@ -405,7 +405,7 @@ class PokemonLoader:
             if mapping:
                 meta_id = mapping.get("id", p_id)
                 form = mapping.get("form", "normal")
-                name_override = mapping.get("name")
+                name_override = None if mapping.get("plain") else mapping.get("name")   # (a plain look: its species' name)
                 json_types = mapping.get("types")
 
             elif 10100 <= p_id <= 10105:
@@ -464,7 +464,8 @@ class PokemonLoader:
                 pkmn_names = self.assets.pokemon_names
                 base_name = pkmn_names.get(str(meta_id), f"POKEMON_{p_id}").upper()
 
-            if form in self.REGIONAL_FORMS:  # a regional form goes by the plain name everywhere
+            if form in self.REGIONAL_FORMS or (mapping or {}).get("plain"):  # a regional form goes by the plain name everywhere
+                #  (and a look that changes nothing else: Alcremie's creams and sweets, "plain" in FORM_MAP - Galar G8)
                 base_name = display_name = self.plain_name(base_name)
             elif (
                 form

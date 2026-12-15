@@ -75,10 +75,13 @@ def _pick(state, title, rows, chose, lines):
     _say_then(state, list(lines), lambda: game.change_state(PickListState(game, state, title, rows, chose)))
 
 
-def run(state, region, lines, show):
-    """The trainer's whole talk: which Pokemon, which stat, the cap traded."""
+def run(state, region, lines, show, who=None):
+    """The trainer's whole talk: which Pokemon, which stat, the cap traded. who: this one's own name, where a region has two
+    (Kalos: the Justice Dojo's attendee in Z-A, a Hyper Trainer in X's Battle Maison lobby)."""
     story = state.game.story_manager
     r = rule(region)
+    if who:
+        r["who"] = who
     who, level = r["who"], int(r["level"])
     fmt = lambda s: s.format(who=who, level=level)
     team = [p for p in story.player_team if p is not None and not getattr(p, "is_egg", False)]
@@ -112,7 +115,7 @@ def event(state, ev, lines, show):
     """The region hook: {"world": "hyper_training", "region": ...} (the story's region if none)."""
     region = ev.get("region") or getattr(state.game.story_manager, "current_region", None) \
         or getattr(state.game.story_manager, "starting_region", None)
-    return run(state, region, lines, show)
+    return run(state, region, lines, show, who=ev.get("who"))
 
 
 def condition(story, arg):

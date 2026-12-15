@@ -468,6 +468,17 @@ def sprite_map(game):
     return _sprite_map["all"]
 
 
+def player_sheet(game, char=None):
+    """Your walking sheet: an outfit you're wearing (story flag "player_look" {character: sheet} - Kalos's boutiques and
+    salon, gap G8; any region may set it), else yours in dungeon_sprites "players", else a boy's or a girl's."""
+    players = sprite_map(game).get("players") or {}
+    char = str(char if char is not None else (getattr(game, "player_character", "") or "red")).lower()
+    look = ((getattr(getattr(game, "story_manager", None), "story_flags", None) or {}).get("player_look") or {}).get(char)
+    if look and os.path.exists(char_sheet(game, look)):
+        return look
+    return players.get(char) or players.get("female" if char in players.get("girls", []) else "male")
+
+
 # ---------------------------------------------------------------- which areas, and their recipes
 def recipes(game):
     if "all" not in _recipes:
@@ -1955,8 +1966,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     def _scenes(self):
         from src.dungeon import npc
-        key = (id(self.run.floor), self.run.index)
-        if getattr(self, "_scene_key", None) != key:
+        key = (self.run.floor, self.run.index)   # (12-14, Hoenn: the floor itself, not its id() - a new floor could take a freed
+        old = getattr(self, "_scene_key", None)  #  floor's id and get its stale scene list: Sky Pillar's chapters, now and then)
+        if old is None or old[0] is not key[0] or old[1] != key[1]:
             here = self._here_art() if self.run.recipe.get("art") else {}
             self._scene_key, self._scene_run = key, npc.Scenes(here.get("scenes"), self)
         return self._scene_run
@@ -2070,6 +2082,35 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         self.partner_from, self.partner = self.partner, _follow_gap.next_partner(self, p)
         self.run.player = t
         self.run.reveal()   # (walked by a scene: you see where you go, 11-18)
+
+    def npc_glide(self, me, stops, g):
+        """A scene's glide (src/world/scene_glide.py): only in the live 3D view; the frames it takes, else 0."""
+        try:
+            if not (hasattr(self, "_dl_live") and self._dl_live()):
+                return 0
+        except Exception:
+            return 0
+        from src.world import scene_glide as _sg
+        self._glide = None
+        _sc = self._dl_live()[0]
+        return _sg.start(self, me, stops, g, self._dl_height, lambda x, y: max(_sc.surfaces(x, y), default=None))
+
+    def npc_glide_at(self, t):
+        if getattr(self, "_glide", None):
+            from src.world import scene_glide as _sg
+            self._glide["t"] = t
+            self.facing = _sg.way(self._glide)
+
+    def npc_glide_end(self):
+        gl = getattr(self, "_glide", None)
+        if not gl:
+            return
+        self._glide = None
+        t = (int(round(gl["pts"][-1][0])), int(round(gl["pts"][-1][1])))
+        self.run.player = t
+        self.anim_from, self.partner, self.partner_from = t, t, t
+        self.anim = 0
+        self.run.reveal()
 
     def npc_lock(self, on):
         self._scene_lock = on
@@ -2728,6 +2769,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """(landing, "jump" | "glide") over the steep face beside you that way on Koraidon / Miraidon, where it's clear to
         land, or None (src/world/paldea_rides.py)."""
         from src.world import paldea_rides as _pr
+        from src.world import hisui_rides as _hr   # (Hisui: off a high edge, Braviary's glide - canon gaps G6, 12-14)
+        if hasattr(self, "run") and _hr.can_glide(self.game.story_manager):
+            _gl = _hr.glide(self, at, dx, dy)
+            return (_gl, "glide") if _gl else None
         if not _pr.here(self.game.story_manager) or not hasattr(self, "run"):
             return None
         f = self.run.floor
@@ -2952,6 +2997,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             over = (to[0] + dx, to[1] + dy)
             if self.run.floor.walkable(*over) and self.run.floor.mover_at(*over) is None:
                 self.run.player = to
+                hopped = True
+        _hops = self._here_art().get("hops")   # (stepping pillars, a map's "hops": from one, over the gap onto the next two tiles
+        if _hops and not hopped and "%d,%d" % tuple(before) in _hops and not self.run.floor.walkable(*to):   # on, both ways - Kalos's
+            over = (to[0] + dx, to[1] + dy)                                                                   # pillar fields, 12-14)
+            if "%d,%d" % over in _hops and self.run.floor.walkable(*over) and self.run.floor.mover_at(*over) is None:
+                self.run.player = (over[0] - dx, over[1] - dy)
                 hopped = True
         ramp = self._ramp_landing(to, dx, dy)
         if ramp:   # (a bike ramp, ridden its way: you jump off it, one tile on in normal gear, three in top gear: Platinum)
@@ -3644,12 +3695,24 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             max_hp = p.get_max_hp()
             roll = catching.window_throw(self.game, p, ball, guaranteed=balance.is_legendary(p.id) or shiny_pass,
                                          hp=1 if quick else max(1, max_hp // 4), max_hp=max_hp,
-                                         terrain=self.area_data.get("battle_type", ""))
+                                         terrain=self.area_data.get("battle_type", ""), **self._throw_hooks())
             self.throw_result = "caught" if roll[0] else "broke"
         else:
             self.current_streak = 0
             self.throw_result = "wrong"
         self.mode, self.throw_timer = "THROW", int(FPS * 1.2)
+
+    def _throw_hooks(self):
+        """A region's own throw rules on the map (its area data's "wild_world" module, throw_hooks(state, mover) -> the
+        catching S11 hooks: flying / noticed / sneak; Hisui's sneaking up, canon gaps G5 12-14), else none."""
+        mod = self.area_data.get("wild_world")
+        if not mod or getattr(self, "encounter", None) is None:
+            return {}
+        try:
+            _wm = __import__("importlib").import_module("src.world." + mod)
+            return dict(_wm.throw_hooks(self, self.encounter)) if hasattr(_wm, "throw_hooks") else {}
+        except Exception:
+            return {}
 
     def _resolve_throw(self):
         mover, p = self.encounter, self.encounter.payload
@@ -5506,7 +5569,23 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 plant = sheet.subsurface((col * fw, row * fh, fw, fh))
         return soil, plant
 
+    def _next_ball(self):
+        """Throw a different ball (the ball on the bar, tapped - or B): the next one you own. Not in a contest or the
+        Safari, where the ball is theirs. (Hisui canon gaps G5, 12-14: the quick-catch choice of ball, any region.)"""
+        if self.contest or getattr(self, "safari", None):
+            return
+        story = self.game.story_manager
+        ball = catching.cycle(story)
+        self.flash(catching.BALLS.get(ball, (ball.replace("_", " "),))[0], 45)
+
     def _choice_event(self, e):
+        if e.type == pygame.MOUSEBUTTONDOWN and e.button == 1 and getattr(self, "_ball_rect", None) is not None \
+                and self._ball_rect.collidepoint(e.pos):
+            self._next_ball()
+            return
+        if e.type == pygame.KEYDOWN and e.key == pygame.K_b:
+            self._next_ball()
+            return
         if e.type == pygame.MOUSEBUTTONDOWN and e.button == 1:
             for i, rect in enumerate(self._choice_rects()):
                 if rect.collidepoint(e.pos):
@@ -6077,7 +6156,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             img = pygame.image.load(char_sheet(self.game, name)).convert_alpha()
             players = sprite_map(self.game).get("players") or {}
             char = str(getattr(self.game, "player_character", "") or "red").lower()
-            walk = players.get(char) or players.get("female" if char in players.get("girls", []) else "male")
+            walk = player_sheet(self.game, char)
             k = 2
             if walk:   # (the walking sheet's scale, as _sheet_frame works it out: the same size of pixel)
                 w_img = pygame.image.load(char_sheet(self.game, walk))
@@ -6134,7 +6213,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return vs
         players = sprite_map(self.game).get("players") or {}
         char = str(getattr(self.game, "player_character", "") or "red").lower()
-        sheet = players.get(char) or players.get("female" if char in players.get("girls", []) else "male")
+        sheet = player_sheet(self.game, char)
         if not sheet:
             return None
         frame = (1 + 2 * (self.steps % 2)) if self.anim > STEP_FRAMES // 2 else 0
@@ -6529,6 +6608,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     def _draw_world(self, screen, view, fonts):
         """The map in its frame (draw() adds the frame, the HUD, the encounter): its tile-to-screen function."""
+        _stage = __import__("src.world.oras_stage", fromlist=["draw"]).draw(self, screen, view, fonts)   # (12-14, Hoenn: a story
+        if _stage is not None:   #  scene played on Omega Ruby's own 3D place - src/world/oras_stage.py)
+            return _stage
         if self._dl_live():   # (Black 2's own models from a moving camera: dungeon_live.py, 11-21)
             return self._draw_world_live(screen, view, fonts)
         f = self.run.floor
@@ -8108,6 +8190,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         bimg = self._item_img(ball, 30) or self._ball_img(30)
         bx = bar.right - 380
         screen.blit(bimg, (bx, bar.centery - 15))
+        self._ball_rect = pygame.Rect(bx - 6, bar.centery - 21, 90, 42)   # (tap it: the next ball you own, G5 12-14)
         count = self.contest["balls"] if self.contest else sf["balls"] if sf else catching.owned(story, ball)
         if sf:  # (the Safari Game: the steps left)
             t = fonts["label"].render(f"STEPS {sf['steps']}", True, (255, 255, 255))
@@ -8213,6 +8296,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                           card.centerx, card.centery - 18, align="center")
         if self.mode == "CHOICE":
             sub = "Pick MATH to try a quick catch, or BATTLE." if self._can_catch() else "Pick BATTLE."
+            sub = getattr(self, "_choice_note", None) or sub   # (a region's own word on the meeting: Hisui's sneaking up, G5)
         elif self.mode == "MATH":
             sub = "Answer right to throw a ball!"
         else:

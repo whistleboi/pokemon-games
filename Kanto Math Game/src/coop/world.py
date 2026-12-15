@@ -240,6 +240,9 @@ def tick(game):
 
 def sheet_for(game, char):
     from src.states.overworld.dungeon import sprite_map
+    from src.states.overworld.dungeon import player_sheet
+    if str(char or "").lower() == str(getattr(game, "player_character", "") or "").lower():
+        return player_sheet(game, char)   # (yours: with the outfit you're wearing, G8)
     players = sprite_map(game).get("players") or {}
     char = str(char or "").lower()
     return players.get(char) or players.get("female" if char in players.get("girls", []) else "male")

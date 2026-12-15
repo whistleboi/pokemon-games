@@ -140,6 +140,7 @@ class Pokemon:
         self.condition = new_condition()
         self.sheen = 0
         self.ribbons = []
+        self.title = None   # (the mark or ribbon it wears by name in battle: src/world/galar_marks.py, G7 12-14)
         self.capsule = []   # (its Ball Capsule's Seals: src/world/seals.py, HGSS / DP; 12-14)
 
         self.current_hp = self.get_max_hp()

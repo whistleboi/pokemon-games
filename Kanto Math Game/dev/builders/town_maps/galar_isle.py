@@ -79,6 +79,22 @@ _add(_as, 10, 2, {"text": "Shop", "action": "SHOP", "_look": STAND_INS["tr0142_0
 _add(_as, 7, 2, {"text": "Nurse", "action": "HEAL", "_look": STAND_INS["tr0138_00_pc"]})
 _add(_as, 4, 4, _ev("Ticket man", RAILMAN, {"lines": ["Ticket man: Back to the mainland? All aboard for Wedgehurst!"],
                                              "travel": "WEDGEHURST", "land": ["station", 10, 5]}))
+# The Doctor who hands out the Isle of Armor Pokedex's reward: the Mark Charm, for every one of its Pokemon caught
+# (Zarude aside) - Bulbapedia's Mark Charm (Armor Station). Canon gap G7, 12-14.
+_add(_as, 12, 3, [
+    _ev("Doctor", "sheet:gl_doctor_m.png",
+        {"lines": ["Doctor: You've caught every Pokemon in the Isle of Armor Pokedex?! What a remarkable feat!",
+                   "Doctor: Here - take this Mark Charm. With it, you'll find wild Pokemon wearing marks far more often.",
+                   "You received the Mark Charm!"],
+         "gift_item": {"MARK_CHARM": 1}, "flag": "gl_ioa_markcharm"},
+        ["world:galar_marks:isle_dex", "not:gl_ioa_markcharm"]),
+    _say("Doctor", "Doctor: I study the island's Pokemon. Catch every one in the Isle of Armor Pokedex and I'll give"
+         " you something that turns up Pokemon wearing marks.", _look="sheet:gl_doctor_m.png",
+         condition=["not:world:galar_marks:isle_dex", "not:gl_ioa_markcharm"]),
+    _say("Doctor", "Doctor: Marks show where and when a Pokemon was met - the weather, the hour, even its mood."
+         " The Mark Charm makes them turn up far more often.", _look="sheet:gl_doctor_m.png",
+         condition=["gl_ioa_markcharm"]),
+])
 _add(_as, 2, 2, _say("Gentleman", "Gentleman: The whole island's a training ground. Even the Pokemon here look"
                      " like they've been doing push-ups!", _look=STAND_INS["tr0153_00_oldM"]))
 
@@ -250,6 +266,19 @@ _add(_dj, 13, 3, _say("Student", "Student: Every student trains hard here. And e
                       _look=STUDENT_F))
 _add(_dj, 26, 9, _say("Student", "Student: I failed the Slowpoke trial three times. They're SO fast!", _look=STUDENT_M))
 _add(_dj, 9, 15, {"text": "Rest", "action": "HEAL", "_look": STUDENT_F})
+# Hyde, Mustard and Honey's son (G3 12-14, Shield): his Porygon, with its Hidden Ability, once you've beaten his dad a
+# third time (the final trial). He never leaves the dojo.
+_add(_dj, 31, 11, [
+    _say("Hyde", "Hyde: I made the Exp. Charm, you know. Dad says I should go outside more. I disagree.",
+         _look=STAND_INS["tr0147_00_childrenM"], condition=["not:gl_ioa_final"]),
+    _ev("Hyde", STAND_INS["tr0147_00_childrenM"], {
+        "lines": ["Hyde: You beat Dad three times. Statistically, that's not luck.",
+                  "Hyde: Here. A Porygon - it's made of data, like my best work. It's got a rare Ability, too."],
+        "gift_pokemon": 137, "gift_level": 25, "gift_ability": "hidden", "flag": "gl_ioa_porygon"},
+        ["gl_ioa_final", "not:gl_ioa_porygon"]),
+    _say("Hyde", "Hyde: Look after that Porygon. I'll want a full report.",
+         _look=STAND_INS["tr0147_00_childrenM"], condition=["gl_ioa_porygon"]),
+])
 
 # Step 5 - Trial 1: three fast Galarian Slowpoke in the Soothing Wetlands (Lv 17, Bulbapedia part 2). A battle you
 # can't run from; beaten, it drops its piece of the uniform.
@@ -257,7 +286,9 @@ for _i, (_x, _y) in enumerate(((95, 186), (118, 192), (100, 203))):
     _add(IN, _x, _y, [
         _ev("Slowpoke", "mon:%d" % IOA_SLOWPOKE,
             {"lines": ["(A Galarian Slowpoke zips round in circles - it's holding a scrap of uniform!)"],
-             "world": "galar_story", "boss": {"id": IOA_SLOWPOKE, "level": lv, "flag": SLOW_FLAGS[_i]}},
+             "world": "galar_story", "boss": {"id": IOA_SLOWPOKE, "level": lv, "flag": SLOW_FLAGS[_i],
+                                              "stages": {"SPE": 6},   # (Shield's trial Slowpoke: Speed +6, G1 12-14)
+                                              "stages_line": "The Slowpoke is moving incredibly fast!"}},
             ["gl_ioa_mustard1", "not:" + SLOW_FLAGS[_i], c], no_tag=True)
         for lv, c in ((17, LOW), (60, HIGH))])
 _add(IN, 105, 180, [
@@ -698,3 +729,10 @@ ISLE_BALLS = (
 )
 for _m, _x, _y, _f, _g, _nm in ISLE_BALLS:
     _ball(_m, _x, _y, "gl_ioa_ball_" + _f, _g, _nm)
+# The Workout Sea islet's twig weaver (Shield's z_wr0221_WIFE_I): eight Galarica Twigs for a Galarica Cuff (G3 12-14).
+_add(ISSE, 53, 12, _ev("Woman", STAND_INS["tr0152_00_middleF"], {   # (workerF: no sheet yet)
+    "world": "galar_story", "lines": ["Woman: I weave Galarica Twigs into a cuff that Galarian Slowpoke just love."],
+    "twig_trade": {"need": 8, "give": "GALARICA_CUFF", "flag": "gl_ioa_cuff",
+                   "short": ["Woman: Bring me {need} Galarica Twigs and I'll make you one. (You have {have}.)"],
+                   "thanks": ["Woman: Snip, twist, weave... there! A Galarica Cuff."],
+                   "done": ["Woman: Put that Cuff on a Galarian Slowpoke's arm and see what happens!"]}}))

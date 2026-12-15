@@ -67,7 +67,10 @@ t = walked("GRANDTREE_ARENA", (nx, ny))
 st = g.current_state
 check(getattr(st, "_boss_spot", lambda: None)() == (bx, by), f"Kleavor waits by the middle of its arena ({bx}, {by})")
 go(bx - nx, by - ny)
-cur = until(("WildBattleState",), 300)
+cur = until(("WildBattleState", "DodgeState"), 300)
+if type(cur).__name__ == "DodgeState":   # (canon gaps G7: the Noble's opening dodge, on the arena - dodged)
+    cur.dodge.press(cur.dodge.way); cur.dodge.ended -= 10 ** 4; cur.update()
+    cur = until(("WildBattleState",), 300)
 check(type(cur).__name__ == "WildBattleState" and 900 in [getattr(p, "id", None) for p in vars(cur).values() if hasattr(p, "id") and hasattr(p, "level")],
       f"walking up to it: the Noble battle ({type(cur).__name__})")
 if type(cur).__name__ == "WildBattleState":
@@ -79,7 +82,11 @@ if type(cur).__name__ == "WildBattleState":
     labels = [b.text if hasattr(b, "text") else getattr(b, "label", "") for b in cur.action_menu.buttons]
     check(any("BALM" in str(l) for l in labels), f"a BALM button beside FIGHT / BAG / POKEMON / RUN ({labels})")
     _nb.throw(cur)
-    check(getattr(cur, "_balm_throw", False) and cur.phase == "BATTLE", "BALM: the math problem comes up")
+    _d = cur.__dict__.get("_noble_dodge")   # (canon gaps G7: Kleavor lunges first - dodged, then the throw)
+    if _d is not None:
+        _d.press(_d.way); _d.ended -= 10 ** 4
+        _nb.draw(cur, g.screen)
+    check(getattr(cur, "_balm_throw", False) and cur.phase == "BATTLE", "BALM: a dodge, then the math problem comes up")
     cur.resolve_turn(True)
     cur.turn_actions.pop(0)()
     check(nb["gauge"] == 3 and story.inventory["FOREST_BALM"] == 9, f"a right answer: a balm hits, a bar of frenzy gone ({nb['gauge']})")

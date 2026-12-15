@@ -21,20 +21,45 @@ def bind(story):
     _story = story
 
 
+def own_shift(story, region):
+    """Hours a save has moved a region's clock on itself (12-14, Jordan: Legends: Z-A's benches - resting moves Lumiose's
+    clock forward to nightfall or morning, and it stays that far ahead; story_flags["clock_shift_minutes"] {region: minutes})."""
+    return float(((getattr(story, "story_flags", None) or {}).get("clock_shift_minutes") or {}).get(region, 0)) / 60.0
+
+
+def rest_until(story, region, hour):
+    """Move the region's own clock forward to the next hour:00 (a bench's rest). The minutes moved."""
+    s = _story
+    try:
+        reg = s.get_current_region() if s is not None else region
+    except Exception:
+        reg = region
+    t = now() if reg == region else datetime.datetime.now() + datetime.timedelta(hours=own_shift(story, region))
+    target = t.replace(hour=int(hour), minute=0, second=0, microsecond=0)
+    if target <= t:
+        target += datetime.timedelta(days=1)
+    mins = (target - t).total_seconds() / 60.0
+    shifts = story.story_flags.setdefault("clock_shift_minutes", {})
+    shifts[region] = float(shifts.get(region, 0)) + mins
+    return mins
+
+
 def shift_hours():
     s = _story
     if s is None:
         return 0
     try:
-        if s.get_current_region() != "ALOLA":
-            return 0
+        reg = s.get_current_region()
+        own = own_shift(s, reg)
+        if reg != "ALOLA":
+            return own
         from src.world import alola_version
         v = alola_version.info(s)
         shift = int((v or {}).get("clock_shift") or 0)
         if v and REVERSE.get(getattr(s, "current_area_key", None)) == v.get("key"):
             other = alola_version.VERSIONS["MOON" if v["key"] == "SUN" else "SUN"]
             shift = int(other.get("clock_shift") or 0)
-        return shift
+        return shift + own
     except Exception:
         return 0
 

@@ -272,7 +272,11 @@ def reverie(data):
 EXTRA_STOCK = [{"item": k} for k in ("STEALTH_SPRAY", "SCATTER_BANG", "SMOKE_BOMB", "STICKY_GLOB", "BEAN_CAKE",
                                      "GRAIN_CAKE", "MUSHROOM_CAKE", "HONEY_CAKE")] + [
     {"item": "X_ATTACK", "condition": "hi_store_wares_1"}, {"item": "X_DEFENSE", "condition": "hi_store_wares_2"},
-    {"item": "X_SPEED", "condition": "hi_store_wares_3"}, {"item": "MAX_REVIVE", "condition": "hi_store_wares_4"}]
+    {"item": "X_SPEED", "condition": "hi_store_wares_3"}, {"item": "MAX_REVIVE", "condition": "hi_store_wares_4"},
+    # (G5, 12-14: PLA's General Store - Heavy and Feather Balls after request 23, Leaden and Wing after 61; Gigaton and Jet
+    #  are crafted only)
+    {"item": "HISUI_HEAVY_BALL", "condition": "hi_store_wares_1"}, {"item": "FEATHER_BALL", "condition": "hi_store_wares_1"},
+    {"item": "LEADEN_BALL", "condition": "hi_store_wares_3"}, {"item": "WING_BALL", "condition": "hi_store_wares_3"}]
 
 
 def main():
@@ -300,7 +304,8 @@ def main():
         if key not in TOWNS:
             routes.append((key, gk))
             e.update({"battle_type": "cave" if m.get("theme") == "cave" else "grass",
-                      "wild_pool_percentages": key + "_PERCENTAGES", "min_rounds": 1, "trainer_pool": []})
+                      "wild_pool_percentages": key + "_PERCENTAGES", "min_rounds": 1, "trainer_pool": [],
+                      "wild_world": "hisui_grit"})   # (a beaten wild Pokemon may drop Grit: src/world/hisui_grit.py, 12-14)
             e["route_menu"] = ([{"text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE"},
                                 {"text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "can_battle", "color": "GREEN"}]
                                + [{"text": t["text"], "action": "EXIT", "target_area": t["target_area"],
@@ -316,6 +321,8 @@ def main():
             e["route_menu"].insert(0, {"text": "FACE " + b["name"].upper(), "action": "BOSS", "color": "PURPLE",
                                        "condition": b["condition"], "flag_condition": "not " + b["victory_flag"]})
         _ar = (geo.get(gk) or {}).get("area", "")[:9]
+        if _ar and key not in TOWNS:
+            e["hisui_area"] = _ar   # (its PLA area: the outbreaks' and distortions' clock, src/world/hisui_field.py; 12-14)
         _w = {}
         if _ar == "ha_area03":   # (Jordan 12-02, #45: the Coastlands' Shellos are the East Sea's)
             _w.update({"422_east": 1.0, "423_east": 1.0})

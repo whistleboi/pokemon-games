@@ -1,6 +1,6 @@
 # A story night over outdoor maps (12-10, region-paldea: the Mochi Mayhem epilogue's one night in Kitakami): src/world/
 # night_tint.py + assets/data/night_tint.json. While a rule's flag is set its outdoor maps draw at night - live 3D through
-# cam["night"] (lamps and window panes kept lit), flat through a multiply overlay; flag clear, rooms, other maps unchanged.
+# cam["night"] (lamps kept lit; 12-14 window panes darken too), flat through a multiply overlay; flag clear, rooms, other maps unchanged.
 #   bash dev/checks/run.sh night_tint
 import json
 from src.states.overworld import CityState
@@ -18,6 +18,7 @@ def check(c, m):
 FLAG = "pd_mochi_night"
 g.dungeon_routes = True; g.walk_towns = True; g.live3d_headless = True
 story.starting_region = "PALDEA"; story.story_flags["paldea_version"] = "SCARLET"
+story.day_night = False   # (12-14: the hour's light off - this suite compares a story night with the day look, whatever the clock says)
 tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 
 # --- the data ---

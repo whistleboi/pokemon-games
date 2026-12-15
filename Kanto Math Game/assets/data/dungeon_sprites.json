@@ -76,6 +76,32 @@
     ]
   },
   "figures": {
+    "ASPIRATION_HILL:Crafting bench": {"item": "CRAFTING_KIT"},
+    "DEERTRACK_HEIGHTS:Crafting bench": {"item": "CRAFTING_KIT"},
+    "GOLDEN_LOWLANDS:Crafting bench": {"item": "CRAFTING_KIT"},
+    "SCARLET_BOG:Crafting bench": {"item": "CRAFTING_KIT"},
+    "GINKGO_LANDING:Crafting bench": {"item": "CRAFTING_KIT"},
+    "TOMBOLO_WALK:Crafting bench": {"item": "CRAFTING_KIT"},
+    "MOONVIEW_ARENA:Crafting bench": {"item": "CRAFTING_KIT"},
+    "SONOROUS_PATH:Crafting bench": {"item": "CRAFTING_KIT"},
+    "WAYWARD_WOOD:Crafting bench": {"item": "CRAFTING_KIT"},
+    "ICEPEAK_CAMP:Crafting bench": {"item": "CRAFTING_KIT"},
+    "WHITEOUT_VALLEY:Crafting bench": {"item": "CRAFTING_KIT"},
+    "ASPIRATION_HILL:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "DEERTRACK_HEIGHTS:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "DEERTRACK_PATH:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "FLOARO_GARDENS:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "GRANDTREE_ARENA:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "GRUELING_GROVE:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "HORSESHOE_PLAINS:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "NATURES_PANTRY:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "OBSIDIAN_FALLS:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "RAMANAS_ISLAND:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "SANDGEM_FLATS:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "SANDGEM_FLATS_SOUTH:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "THE_HEARTWOOD:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "THE_HEARTWOOD_NORTH:Lost Satchel": {"item": "LOST_SATCHEL"},
+    "WINDSWEPT_RUN:Lost Satchel": {"item": "LOST_SATCHEL"},
     "HOENN_TRAINER_HILL:Receptionist": {
       "sheet": "em_85.png"
     },
@@ -3116,9 +3142,7 @@
     "PALDEA_NORTH_TWO:Shop": {
       "sheet": "b2_c79.png"
     },
-    "PALDEA_PORTO_MARINADA:Auctioneer": {
-      "sheet": "b2_c18.png"
-    },
+    "PALDEA_PORTO_MARINADA:Auctioneer": {"sheet": "b2_c21.png", "own": true},
     "PALDEA_PORTO_MARINADA:Item ball": {
       "sheet": "b2_item_ball.png"
     },
@@ -40308,6 +40332,12 @@
     },
     "PYRITE_TOWN:Hyper Trainer": {
       "sheet": "orre_trainer_ace_trainer.png"
+    },
+    "HOENN_BATTLE_FRONTIER:Hyper Trainer": {
+      "sheet": "g5_hoenn_expert_m.png"
+    },
+    "WYNDON:League Staff": {
+      "sheet": "gl_league_staff.png"
     }
   },
   "townsperson": "NPC 17.png",
@@ -40328,7 +40358,13 @@
     "female": "trchar001.png",
     "leaf": "trchar001.png",
     "wes": "orre_wes.png",
+    "calem": "kx_calem.png",
+    "serena": "kx_serena.png",
+    "sd_urbain": "kxz_urbain.png",
+    "sd_taunie": "kxz_taunie.png",
     "girls": [
+      "serena",
+      "sd_taunie",
       "lyra",
       "may",
       "dawn",
