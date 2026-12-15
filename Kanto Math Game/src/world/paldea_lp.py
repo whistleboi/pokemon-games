@@ -88,9 +88,10 @@ def in_paldea(game):
     return game.story_manager.get_current_region() == REGION
 
 
-def wild_drop(game, mon, rng=random):
-    """A wild Pokemon knocked out or caught in Paldea: its materials. Returns (name, n) or None."""
-    if mon is None or not in_paldea(game) or getattr(mon, "raid_stage", None):
+def wild_drop(game, mon, rng=random, anywhere=False):
+    """A wild Pokemon knocked out or caught in Paldea (anywhere: Let's Go's, src/world/lets_go.py): its materials.
+    Returns (name, n) or None."""
+    if mon is None or not (anywhere or in_paldea(game)) or getattr(mon, "raid_stage", None):
         return None
     name = drop_of(game, mon)
     if not name:

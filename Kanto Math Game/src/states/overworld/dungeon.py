@@ -111,6 +111,11 @@ def camera_rect(game):
     return pygame.Rect(20, game.height - 74, 170, 60)
 
 
+def lets_go_rect(game):
+    """The LET'S GO button (12-15, src/world/lets_go.py): towards the bottom left, in the black beside the map."""
+    return pygame.Rect(20, game.height - 142, 170, 60)
+
+
 def mini_scale(w, h, room_w, room_h):
     """The mini-map's pixels a tile: 4, smaller for a big map so it fits the left band; under one pixel (a share of one)
     for a map too wide even at 1 (12-13: Paldea's West Province is 815 tiles across, and the panel covered half the screen)."""
@@ -4249,6 +4254,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if _tc.can_swing(self.game) and self._dl_live():   # (12-06, Jordan: turn the camera N / E / S / W - Hisui, Paldea)
             buttons.append((camera_rect(self.game), "CAMERA", (90, 110, 150), lambda: _tc.swing(self), True,
                             "looking " + _tc.swing_name(self)))
+        from src.world import lets_go as _lgo
+        if _lgo.can(self):   # (your Pokemon beats weaker wild ones nearby on its own - 12-15)
+            _ll, _lok, _ls = _lgo.button(self)
+            buttons.append((lets_go_rect(self.game), _ll, (214, 84, 60), self.lets_go, _lok, _ls))
         mega = self._map_mega_button() if hasattr(self, "run") and not self.contest else None
         if mega:  # (as in Legends: Z-A: Mega Evolve the Pokemon following you, right here)
             buttons.append(mega)
@@ -4269,6 +4278,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             buttons.append((side[4], "RADAR", (90, 170, 80), self.use_radar, n >= _radar.CHARGE,
                             "ready" if n >= _radar.CHARGE else f"{_radar.CHARGE - n} steps"))
         return buttons
+
+    def lets_go(self):
+        """The LET'S GO button, G, or R on a controller: out, or back."""
+        from src.world import lets_go
+        lets_go.press(self)
 
     def _vs_button(self):
         """The VS SEEKER button: you have it, here has trainers, and the Poke Radar doesn't want that spot."""
@@ -4545,6 +4559,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     act[1]()
             elif e.key == pygame.K_h:
                 self.use_scent()
+            elif e.key == pygame.K_g:
+                self.lets_go()
             elif e.key == pygame.K_p:
                 self._open_party()
             elif e.key == pygame.K_x:
@@ -5692,6 +5708,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return
         if hasattr(self, "run"):
             self._wu_leavers_tick()   # (wild ones running off: Honey's, a swarm's)
+            if getattr(self, "_lg", None):   # (your Pokemon out on Let's Go)
+                __import__("src.world.lets_go", fromlist=["tick"]).tick(self)
             if self.mode in ("WALKUP", "SWARM"):   # (walking up to you; the swarm's battle on the map)
                 self._npc_tick()
                 self._wu_tick() if self.mode == "WALKUP" else self._sw_tick()
@@ -6462,6 +6480,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         from src.pokemon import rowdy
         from src.world import rides, paldea_synchro
         if rides.on_partner(self) or paldea_synchro.on(self):   # (synced: it's you - Paldea G11, 12-15)
+            return None
+        if getattr(self, "_lg", None):   # (out on Let's Go: src/world/lets_go.py)
             return None
         return rowdy.in_party(self.game.story_manager) or self.lead()
 
