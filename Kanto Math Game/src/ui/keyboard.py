@@ -12,12 +12,24 @@ import pygame
 
 from src.ui.dialogue import ClassicDialogueBox
 from src.ui.widgets import Button, MathAnswerGrid, MathBattleUI
-from src.ui.panels import PartySlotUI
+from src.ui.panels import CityActionMenu, PartySlotUI
 
 ARROWS = {pygame.K_LEFT: (-1, 0), pygame.K_RIGHT: (1, 0), pygame.K_UP: (0, -1), pygame.K_DOWN: (0, 1)}
 SELECT = (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_SPACE)
 BACK_WORDS = ("BACK", "EXIT", "CANCEL", "NO", "CLOSE", "EXIT GYM", "LEAVE", "DONE")
 HIGHLIGHT = (255, 214, 64)
+
+# Screens that move their own cursor with the arrows: the arrows go to them (12-15 - till then the highlight took every
+# arrow, and the Pokedex's list, the Safari's commands, Pelago... never saw one). True: Enter is theirs too. A new screen
+# that reads the arrows itself goes here, or says own_arrows = True (or "enter"); dev/checks/controller_body.py looks.
+OWN_ARROWS = {"SafariState": True, "RingFlightState": True, "PracticeState": True, "DreamRadarState": True, "VoltorbFlipState": True,
+              "LaceyQuizState": True, "OgreOustinState": True, "Soaring3DState": True, "PelagoState": True, "PoketchState": True,
+              "SlidePuzzleState": False, "SuperContestState": False, "CraftState": True, "MiningState": True, "PickListState": True,
+              "PokedexState": True, "DexEntryState": True, "AthlonState": True, "IonoHuntState": True, "RibbonCaseState": False,
+              "HisuiResearchState": False, "LeagueCardState": True, "_Spin": False}
+# (these read arrows too, but their buttons need the highlight more: L / R on a controller still turn their pages)
+BUTTONS_FIRST = ("RegionMapState", "PokemonDetailState", "HomeMenuState", "ItemCountState", "YesNoQuizState", "SafariObjectsState",
+                 "BlackjackState")
 
 
 class KeyboardNav:
@@ -25,11 +37,14 @@ class KeyboardNav:
         self.game = game
         self.focus = None      # (key, rect) of the highlighted target
         self.active = False    # only show the highlight once the keyboard is being used
+        self.only = None       # a controller's: rects drawn on the screen that the highlight keeps to (src/core/pad.py)
 
     # ---------------------------------------------------------------- finding targets
     def _targets(self):
         """[(key, rect, text)] for everything on screen that can be pressed."""
         state = self.game.current_state
+        if self.only is not None:
+            return [(("only", i), pygame.Rect(r), "") for i, r in enumerate(self.only)]
         out, seen = [], set()
 
         def add_button(b):
@@ -59,6 +74,8 @@ class KeyboardNav:
                 seen.add(id(el))
                 if el.visible and el.pokemon:
                     out.append((id(el), pygame.Rect(el.rect), ""))
+            elif isinstance(el, CityActionMenu) and type(state).__name__ == "WalkTownState":
+                return   # (the old town screen's menu: a walked town never draws it)
             elif hasattr(el, "buttons") and isinstance(getattr(el, "buttons"), list):
                 seen.add(id(el))
                 if getattr(el, "visible", True):
@@ -97,6 +114,15 @@ class KeyboardNav:
         return None
 
     # ---------------------------------------------------------------- input
+    def _own(self):
+        """None: the arrows move the highlight. False: they are the screen's. True: Enter is too."""
+        state = self.game.current_state
+        name = type(state).__name__
+        if name == "WalkTownState":   # (walking: the MENU button beside the map is no reason to take the arrows)
+            return None if state._busy() else True
+        own = getattr(state, "own_arrows", None)
+        return True if own == "enter" else False if own else OWN_ARROWS.get(name)
+
     def handle(self, event):
         """Returns True when the key was used."""
         if event.type == pygame.MOUSEBUTTONDOWN:
@@ -105,12 +131,18 @@ class KeyboardNav:
         if event.type != pygame.KEYDOWN:
             return False
         state = self.game.current_state
-        if getattr(state, "uses_keyboard", False):
+        if getattr(event, "direct", False):
             return False
+        if self.only is None and getattr(state, "uses_keyboard", False):
+            return False
+        own = self._own() if self.only is None else None
         if event.key in ARROWS:
-            self._move(*ARROWS[event.key])
-            return True
+            if own is not None:
+                return False
+            return self._move(*ARROWS[event.key])
         if event.key in SELECT:
+            if own and self._dialogue() is None:
+                return False
             return self._select()
         if event.key == pygame.K_ESCAPE:
             return self._back()
@@ -130,7 +162,7 @@ class KeyboardNav:
     def _move(self, dx, dy):
         targets = self._targets()
         if not targets:
-            return
+            return False   # (nothing to highlight: the key is the screen's, a minigame's)
         cur = self._current(targets) if self.active else None
         if cur is None:
             pick = min(targets, key=lambda t: (t[1].top // 20, t[1].left))
@@ -151,6 +183,7 @@ class KeyboardNav:
             pick = best or cur
         self.focus = (pick[0], pick[1])
         self.active = True
+        return True
 
     def _tap(self, pos):
         """Press at pos exactly like a finger would (UI first, then the screen)."""

@@ -1,0 +1,31 @@
+# Playing with a controller
+
+A Switch Pro Controller or a pair of Joy-Cons works over USB or Bluetooth. Nothing to install: plug it in (or pair it in
+Windows' Bluetooth settings) before or while the game runs. Other pads work too, by the letters on their buttons.
+
+The buttons follow Pokemon Scarlet and Violet's default controls.
+
+| Button | Walking | Menus | Battle |
+|---|---|---|---|
+| Left stick, D-pad | Walk | Move the cursor (hold to go on) | Move the cursor |
+| Left stick pressed in | Dash, till you let the stick go | | |
+| Right stick | Turn the camera (Galar, Paldea, Hisui); elsewhere a pointer | Pointer (A taps) | Pointer |
+| A | Talk, look, pick up | Confirm | Confirm |
+| B | Turbo on the Rotom Bike | Back; moves text on | Back; moves text on |
+| X | Menu | Close the menu; letters, at a name box | The Bag; the next Ball when catching |
+| Y | Map | Closes the map | |
+| - | Pokedex | Closes the Pokedex | |
+| + | Run or ride till pressed again | | |
+| L | Camera back behind you | Page or tab back | |
+| R | Let's Go (being built) | Page or tab on | Tera, Mega, Z-Move or Dynamax |
+| ZL (hold) | The buttons beside the map, and a list of the controls | | |
+
+Minigames: A is the action, the stick steers, Y / X / A (and B) are the answers from left to right, + leaves.
+
+Typing: X opens the letters. A types, B deletes, Y is a space, L swaps big and small, + is done.
+
+Sources, read 12-15: gamepedia.jp/pokemon-sv/archives/7099 and shortcutposters.com/games/pokemon-scarlet-violet. R for
+Terastallizing is from guides found by search. Ours, as those games have nothing like it: the pointer, L / R for pages, the D-pad
+walking, ZL's buttons (there it locks on), the minigame answers. ZR throws a Ball there; here it is free.
+
+How it works: src/core/pad.py. A new screen that moves its own cursor with the arrows goes in OWN_ARROWS (src/ui/keyboard.py).
