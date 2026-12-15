@@ -160,13 +160,16 @@ MUSH_SPOTS = ("Courageous Cavern", "Brawlers' Cave", "Forest of Focus", "Warm-Up
 
 
 def raid_won(story):
-    """After a won Max Raid: count it; every third, a Max Mushroom cluster grows. Returns lines (or [])."""
+    """After a won Max Raid: count it; every third, a Max Mushroom cluster grows. Returns lines (or []). (In the Wild Area
+    a Gigantamix too, now and then: G15 - src/world/galar_curry.py.)"""
+    from src.world import galar_curry
+    mix = galar_curry.raid_gigantamix(story)
     if not story.story_flags.get("gl_ioa_mushrooms"):
-        return []
+        return mix
     n = int(story.story_flags.get(RAIDS_FLAG, 0) or 0) + 1
     story.story_flags[RAIDS_FLAG] = n % 3
     if n % 3:
-        return []
+        return mix
     import random as _r
     story.add_item(MUSHROOMS, 1)
-    return ["A Max Mushroom cluster has grown in the %s... you picked it on your way!" % _r.choice(MUSH_SPOTS)]
+    return mix + ["A Max Mushroom cluster has grown in the %s... you picked it on your way!" % _r.choice(MUSH_SPOTS)]

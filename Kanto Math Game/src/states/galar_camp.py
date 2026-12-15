@@ -3,10 +3,17 @@
 The menu-era camp (src/states/camp.py) keeps its tent and REST; in Galar its COOK CURRY takes a key ingredient (or
 none) and one to ten Berries, cooks in Shield's three stages - Fan the Flames!, Give It a Good Stirring!, Put Your Heart
 into It! - each a timed sum here (as the camp's stirs were), and the CURRY DEX lists every kind made.
+Batch 2 (12-15): opened from the MENU on a walked route (Shield's X-menu Camp: src/world/galar_curry.menu_camp); the camp
+is a 3D stage - the route's own live scene where you stand, Shield's tent, pot and firebase models stood in it
+(kanto_handoff/galar_rom_tools/swcampprop.py -> assets/3d/unova/prop_gl_camp_*.npz), your party's walking sprites round
+the fire, you by the pot (the flat camp where there's no 3D, the checks). The curry shows as Shield's own picture
+(assets/graphics/galar_curry/curry_NN.png, one a key ingredient); after it a Pokemon may bring you something, or a wild one
+join you (galar_curry.gift / joiner).
 """
+import math
 import pygame
 
-from src.states.camp import CampState
+from src.states.camp import CampState, STIR_TIME_MS
 from src.states.poffin import _button_row
 from src.config import RED, GRAY, GOLD
 from src.world import galar_curry as gc
@@ -28,6 +35,9 @@ class GalarCampState(CampState):
         self.picked = []
         self._began = False
         self.result = None
+        self.map = previous_state   # (the walked map behind the camp: its 3D scene - kept, the MENU re-points previous_state)
+        self.spot = None
+        self._pics = {}
 
     def start(self):
         if self._began:   # (back from a pick list)
@@ -117,6 +127,7 @@ class GalarCampState(CampState):
                 del inv[k]
         self.berries, self.selected = list(self.picked), []
         self._mark("curry")
+        self.result = None
         self.stir = self.good = self.quick = 0
         self.phase = "COOK"
         what = ("The %s and " % self._label(self.ingredient) if self.ingredient else "") + \
@@ -144,12 +155,142 @@ class GalarCampState(CampState):
         if cls == 4:
             self.story.story_flags["made_charizard_curry"] = True
         self.result = (no, name, cls)
+        got = gc.gift(self.story)
+        if got:
+            lines.append("%s brought you something... a %s!" % (got[0].upper(), gc.label(got[1])))
+        lines += gc.joiner(self.game, cls)
         self.game.data.save()
         self.say(lines, self.show_menu)
 
+    # -- the 3D stage
+    def _live(self):
+        m = self.map
+        try:
+            got = m._dl_live() if hasattr(m, "_dl_live") and hasattr(m, "run") else None
+        except Exception:
+            got = None
+        return got[0] if got else None
+
+    def _place(self, sc):
+        """The camp's spot: where you stand on the route, the tent two tiles north of you."""
+        if self.spot is None:
+            px, py = self.map.run.player
+            self.spot = (float(px), float(py))
+        return self.spot
+
+    def _h(self, x, y):
+        try:
+            return self.map._dl_height(x, y)
+        except Exception:
+            return 0.0
+
+    def _p3(self, sc, x, y, up=0.0):
+        return (x + 0.5, self._h(x, y) + up, sc.wz(x, y) + 0.5)
+
+    def draw_stage(self, screen):
+        """The live 3D camp, else False (no scene: the flat camp)."""
+        sc = self._live()
+        if sc is None:
+            return False
+        from src.dungeon import live3d
+        from src.states.overworld.dungeon import live_height, follower_height
+        W, H = self.game.width, self.game.height
+        t = pygame.time.get_ticks() / 1000.0
+        cx, cy = self._place(sc)
+        props = []
+        for name, (dx, dy), turn in (("tent01", (0.0, -2.6), 0.0), ("firebase", (0.0, 0.6), 0.0), ("pot", (0.0, 0.6), 0.0)):
+            p = live3d.prop(self.game, "gl_camp_" + name)
+            if p is not None:
+                props.append((p, self._p3(sc, cx + dx, cy + dy, 0.12 if name == "pot" else 0.0), False, (turn, 0.0, 1.0)))
+        sprites, shadows = [], []
+        team = [p for p in self.story.player_team if p and not getattr(p, "is_egg", False)]
+        for i, p in enumerate(team):   # (round the fire, each pottering about its own spot)
+            a = 2 * math.pi * i / max(1, len(team)) + 0.6
+            r = 2.2 + 0.25 * math.sin(t * 0.7 + i)
+            x, y = cx + r * math.cos(a + 0.15 * math.sin(t * 0.4 + i)), cy + 0.6 + r * math.sin(a)
+            face = (0, 1) if math.sin(a) < 0 else (0, -1)
+            try:
+                img = self.map._icon(p, 64, facing=face)
+            except Exception:
+                img = None
+            if img is not None:
+                q = self._p3(sc, x, y, 0.05 * abs(math.sin(t * 3 + i)))
+                sprites.append((img, q, follower_height(p, img, 1.5)))
+                shadows.append(q)
+        me = None
+        try:
+            was = self.map.facing
+            self.map.facing = (0, -1)
+            me = self.map._player_img()
+            self.map.facing = was
+        except Exception:
+            me = None
+        if me is not None:
+            q = self._p3(sc, cx, cy + 1.6)
+            sprites.append((me, q, live_height(me, 1.5)))
+            shadows.append(q)
+        old = getattr(sc, "props", None)
+        sc.props = props
+        mid = self._p3(sc, cx, cy - 0.4)
+        cam = live3d.follow(mid[0], mid[1], mid[2], 34.0, 9.5, 8.0 * math.sin(t * 0.08), 40.0)
+        try:
+            screen.blit(sc.render((W, H), cam, sprites, shadows=shadows, you=me), (0, 0))
+        finally:
+            sc.props = old
+        if self.phase in ("COOK", "STIR"):   # (the fire's glow under the pot)
+            q = sc.project((W, H), cam, self._p3(sc, cx, cy + 0.6, 0.2))
+            if q:
+                glow = pygame.Surface((160, 90), pygame.SRCALPHA)
+                pygame.draw.ellipse(glow, (255, 150, 40, 70 + int(30 * math.sin(t * 9))), glow.get_rect())
+                screen.blit(glow, glow.get_rect(center=(int(q[0]), int(q[1]))))
+        return True
+
+    def _curry_pic(self, no, size=300):
+        row = 0 if no == 151 else (no - 1) // 6
+        if (row, size) not in self._pics:
+            import os
+            path = os.path.join(self.game.assets.assets_dir or "assets", "graphics", "galar_curry", "curry_%02d.png" % row)
+            try:
+                img = pygame.image.load(path).convert_alpha()
+                self._pics[(row, size)] = pygame.transform.smoothscale(img, (size, size * img.get_height() // img.get_width()))
+            except (pygame.error, OSError, FileNotFoundError):
+                self._pics[(row, size)] = None
+        return self._pics[(row, size)]
+
     def draw(self):
-        super().draw()
+        screen = self.game.screen
+        if not self.draw_stage(screen):
+            return self._draw_flat()
+        cx = self.game.width // 2
+        fonts = self.game.assets.fonts
+        Utils.draw_text_outline(screen, "CAMP", fonts["big"], GOLD, cx, 50)
+        if self.phase == "STIR":
+            from src.config import BLACK, GREEN, RED as _R
+            ratio = max(0.0, min(1.0, self.time_left() / float(STIR_TIME_MS)))
+            bar = pygame.Rect(cx - 250, 95, 500, 22)
+            pygame.draw.rect(screen, BLACK, bar, border_radius=8)
+            fill = bar.copy()
+            fill.width = int(bar.width * ratio)
+            pygame.draw.rect(screen, GREEN if ratio > 0.5 else GOLD if ratio > 0.25 else _R, fill, border_radius=8)
         if self.phase == "STIR" and self.stir < len(STAGES):
-            screen = self.game.screen
+            Utils.draw_text_outline(screen, STAGES[self.stir], fonts["label"], GOLD, cx, 140)
+        if self.result and self.phase == "COOK":   # (the curry, served: Shield's picture of it)
+            pic = self._curry_pic(self.result[0])
+            if pic is not None:
+                screen.blit(pic, pic.get_rect(center=(cx, self.box_rect.top // 2 + 20)))
+        if self.story.story_flags.get(gc.GOLD):
+            Utils.draw_text_outline(screen, "GOLDEN POT", fonts["caption"] if "caption" in fonts else fonts["label"], GOLD, cx, 80)
+        if not self.dialogue_box.visible and self.phase != "STIR":
+            Utils.draw_textbox(screen, *self.box_rect)
+        self.game.ui_manager.draw(screen)
+
+    def _draw_flat(self):
+        super().draw()
+        screen = self.game.screen
+        if self.phase == "STIR" and self.stir < len(STAGES):
             Utils.draw_text_outline(screen, STAGES[self.stir], self.game.assets.fonts["label"], GOLD,
                                     self.game.width // 2, 180)
+        if self.result and self.phase == "COOK":
+            pic = self._curry_pic(self.result[0], 220)
+            if pic is not None:
+                screen.blit(pic, pic.get_rect(center=(self.game.width // 2, self.box_rect.top // 2 + 40)))

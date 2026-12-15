@@ -2701796,7 +2701796,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccccc...........N.N............................................................................................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".............\"........\"\"\"\"\"\"\"\"\"\"\"\"...........cccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\".........cccccccccccccccccccccc..................................m.........................................................................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"............\"\"\"\"\"......\"\"\"\"\"\"\"\"\"\"\"\"...........cccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\".........\"\"cccccccccccccccc...............................................................................................................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"............\"\"\"\"\"\".....\"\"\"\"\"\"\"\"\"\"\"\"...........cccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\".....\"\"\"\"\"\"\"\"\"..cccccc................................N.................................................................................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...........\"\"\"\"\"\"\"\".....\"\"\"\"\"\"\"\"\"\"\"\"...........cccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\".....\"\"\"\"\"\"\"\"\"..cccccc................................NN................................................................................\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...........\"\"\"\"\"\"\"\".....\"\"\"\"\"\"\"\"\"\"\"\"...........cccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".................................................N.........................................................................\"\"\"\"\"\"\"\"\"\"\"\"\".........\"\"\"\"\"\"\"\"\"\"\"\".....\"\"\"\"\"\"\"\"\"\"\"\"...........cccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".................................................................................................................................\"\"\"\"\"..........\"\"\"\"\"\"\"\"\"\"\"\"\".....\"\"\"\"\"\"\"\"\"\"\"\"...........cccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".............................................................................ccccccccc......................................\"\"\"\"\"\"\"............\"\"\"\"\"\"\"\"\"\"\"\"\".....\"\"\"\"\"\"\"\"\"\"\"\"...........cccccccccccccccc",
@@ -2702108,6 +2702108,15 @@
     },
     "_look": "sheet:gl_league_staff.png",
     "no_tag": true
+   },
+   {
+    "text": "Camping King",
+    "action": "EVENT",
+    "_look": "sheet:b2_c46.png",
+    "event": {
+     "world": "galar_curry",
+     "who": "king"
+    }
    },
    {
     "text": "Hop",
@@ -2702472,15 +2702481,13 @@
     "no_tag": true
    },
    {
-    "text": "Hiker",
+    "text": "Ingredients Seller",
     "action": "EVENT",
-    "event": {
-     "lines": [
-      "I've hiked every bit of the Wild Area. The Giant's Seat is the best view in Galar!"
-     ]
-    },
     "_look": "sheet:b2_c64.png",
-    "no_tag": true
+    "event": {
+     "world": "galar_curry",
+     "who": "rolling"
+    }
    },
    {
     "text": "Pokemon Breeder",
@@ -2707022,6 +2707029,7 @@
          "id": 324,
          "level": 62,
          "flag": "gl_pg_motostoke",
+         "partners": "pg_kabu",
          "win_lines": [
           "(The Dynamax Torkoal shrank back to its normal size.)",
           "Kabu: Thank you! Here - my rare League Card.",
@@ -2716616,6 +2716624,7 @@
          "id": 763,
          "level": 62,
          "flag": "gl_pg_turffield",
+         "partners": "pg_milo",
          "win_lines": [
           "(The Dynamax Tsareena shrank back to its normal size.)",
           "Milo: Thank you! Here - my rare League Card.",
@@ -2738489,6 +2738498,7 @@
          "id": 130,
          "level": 62,
          "flag": "gl_pg_hulbury",
+         "partners": "pg_nessa",
          "win_lines": [
           "(The Dynamax Gyarados shrank back to its normal size.)",
           "Nessa: Thank you! Here - my rare League Card.",
@@ -2743228,15 +2743238,13 @@
     "_look": "sheet:gl_league_staff.png"
    },
    {
-    "text": "Hiker",
+    "text": "Ingredients Seller",
     "action": "EVENT",
-    "event": {
-     "lines": [
-      "Mind the big ones roaming outside the grass. They're far stronger than they look."
-     ]
-    },
     "_look": "sheet:b2_c64.png",
-    "no_tag": true
+    "event": {
+     "world": "galar_curry",
+     "who": "hills"
+    }
    },
    {
     "text": "League staff",
@@ -2749557,7 +2749565,8 @@
         "boss": {
          "id": 8003,
          "level": 60,
-         "flag": "gl_eternatus_2"
+         "flag": "gl_eternatus_2",
+         "partners": "eternamax"
         }
        },
        "condition": [
@@ -2786519,7 +2786528,7 @@
    "ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccoooooooo.............cccccccccccccccoooooocc....ccccccccccccccccccccccccccccccccccccccc...............cc................................ccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooo",
    "koooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccooooooooo.............cccccccccccccccccooooo.......ccccccccccccccccccccccccccccccccccccccc...................c...........................cccccccccooooooooooooooooooooooooooooooooooooooooooooooooooog",
    "koooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocooooooooooc............ccccccccccccccccccooooo...c...ccccccccccccccccccccccccccccccccccccccc...................c...........................ccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooog",
-   "koooooooooooooooooooooooooooooccooooooooooooooooooooooooooooooooooooooooooooooo.............cccccccccccccccccccoooooocccccccccccccccccccccccccccccccccccccccccccccc.................c............................ccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooog",
+   "koooooooooooooooooooooooooooooccooooooooooooooooooooooooooooooooooooooooooooooo.............cccccccccccccccccccoooooocccccccccccccccccccccccccccccccccccccccccccccc.................c......N.....................ccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooog",
    "koooooooooooooooooooooooooooc.....cooooooooooooooooooooooooooooooooooooooooooo............ccccccccccccccccccccccooooooocccccccccccccccccccccccccccccccccccccccccccc................cc............................ccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooog",
    "oooooooooooooooooooooooooooo.......coooooooooooooooooooooooooooooooooooooooooc........ccccccccccccccccccccccccccooooooocccccccccccccccccccccccccccccccccccccccccccc.................................cc...........cccccccooooooooooooooooooooooooooooooooooooooooooooooooooooog",
    "oooooooooooooooooooooooooooc........ooooooooooooooooooooooooooooooooooooooooc......ccccccccccccccccccccccccccccccoooooooccccccccccccccccccccccccccccccccccccccccccc...............c...............cc..c..........ccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooog",
@@ -2786756,6 +2786765,15 @@
      "lines": [
       "Watt Trader: Wotcher! I'm your Watt Trader! You want to get something?"
      ]
+    }
+   },
+   {
+    "text": "Ingredients Seller",
+    "action": "EVENT",
+    "_look": "sheet:b2_c64.png",
+    "event": {
+     "world": "galar_curry",
+     "who": "honor"
     }
    },
    {
@@ -2789929,7 +2789947,7 @@
      "ccccc......c...c.........c..cccccccccccccccccccc",
      "ccccc..N...c...c....N........ccccccccccccccccccc",
      "ccccc.....................N..cccccc.ccccccc.cccc",
-     "ccccc..cc....................cccccc.........cccc",
+     "ccccc..cc....................cccccc........Ncccc",
      "ccccc..c.....................c.N.N.c..ccc...cccc",
      "ccccc..c........N...........cc......N.ccc...cccc",
      "ccccc..c...c................cc.........cc..ccccc",
@@ -2790292,6 +2790310,16 @@
        ]
       },
       "_look": "sheet:b2_c46.png"
+     },
+     {
+      "text": "Refrigerator",
+      "action": "EVENT",
+      "draw": "none",
+      "no_tag": true,
+      "event": {
+       "world": "galar_curry",
+       "who": "fridge"
+      }
      },
      [
       {
