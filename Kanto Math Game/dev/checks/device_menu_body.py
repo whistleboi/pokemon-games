@@ -184,7 +184,7 @@ HAND = {"HOENN": ("POKE_NAV", None), "SINNOH": (None, "got_poketch"), "UNOVA": (
 TOWNS = {"KANTO": "VIRIDIAN_CITY", "SEVII": "ONE_ISLAND", "ORANGE": "VALENCIA_ISLAND", "HOENN": "OLDALE_TOWN", "SINNOH": "SANDGEM_TOWN",
          "UNOVA": "ACCUMULA_TOWN", "KALOS": "AQUACORDE_TOWN", "ALOLA": "IKI_TOWN", "GALAR": "WEDGEHURST", "PALDEA": "LOS_PLATOS",
          "HISUI": "HISUI_JUBILIFE", "ORRE": "PHENAC_CITY"}
-EXTRA_OPENS = {"C-GEAR": "PickListState", "HOLO CASTER": "PickListState", "O-POWERS": None, "ROTOM PHONE": "PickListState", "MAIL": "JournalState",
+EXTRA_OPENS = {"C-GEAR": "PickListState", "PSS": "PssState", "HOLO CASTER": "PickListState", "O-POWERS": None, "ROTOM PHONE": "PickListState", "MAIL": "JournalState",
                "SNAG LIST": "JournalState"}
 prog = g.loader.area_data["STORY_PROGRESSION"]
 for region, town in TOWNS.items():

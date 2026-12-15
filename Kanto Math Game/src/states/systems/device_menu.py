@@ -48,9 +48,9 @@ DEVICES = {
               "tint": {"C-GEAR": (38, 190, 178), "MAP": (64, 140, 226), "JOURNAL": (226, 86, 62)},
               "grid": (418, 56, 646, 526), "cols": 3, "row": 68, **BLUE, "back": (20, 26, 38), "card": (36, 46, 64), "line": (88, 106, 136)},
     "KALOS": {"item": "HOLO_CASTER", "pic": "kalos.png", "title": "PSS", "screen": (180, 126, 920, 497), "keys": {"HOME": (1134, 340, 38, 38)},
-              "extra": ["HOLO CASTER", "O-POWERS"],
-              "cards": {"HOLO CASTER": (10, 52, 294, 214, "holo"), "AMIE": (313, 52, 294, 214), "TRAINING": (616, 52, 294, 214)},
-              "tint": {"HOLO CASTER": (58, 134, 214), "AMIE": (222, 92, 134), "TRAINING": (218, 152, 48)},
+              "extra": ["PSS", "HOLO CASTER", "O-POWERS"],   # (the three of X's lower screen)
+              "cards": {"PSS": (10, 52, 294, 214), "AMIE": (313, 52, 294, 214), "TRAINING": (616, 52, 294, 214)},
+              "tint": {"PSS": (58, 134, 214), "AMIE": (222, 92, 134), "TRAINING": (218, 152, 48)},
               "grid": (10, 276, 900, 212), "cols": 5, **BLUE, "back": (22, 28, 46), "card": (38, 48, 78), "line": (92, 112, 160)},
     "ALOLA": {"flag": "sm_rotom_dex", "pic": "rotom_dex.png", "title": "ROTOM DEX", "screen": (404, 238, 474, 474), "bar": 30, "keys": {},
               "cards": {"MAP": (8, 36, 280, 152), "JOURNAL": (296, 36, 170, 152, "goal")}, "grid": (8, 196, 458, 272), "cols": 3, "small": True, "foot": 16, **BLUE},
@@ -80,6 +80,11 @@ def _holo(menu):
     kalos_story.holo_caster(menu, menu._back_to_bag)
 
 
+def _pss(menu):
+    from src.states.kalos_pss import PssState
+    menu.game.change_state(PssState(menu.game, menu))
+
+
 def _opowers(menu):
     from src.world import kalos_opowers
     kalos_opowers.use_item(menu, menu._back_to_bag)
@@ -98,12 +103,12 @@ def _pda(tab):
 
 
 # label: (what it opens, the item it needs if not always yours, the colour of its stripe)
-EXTRA = {"C-GEAR": (_cgear, "C_GEAR", theme.RUN), "HOLO CASTER": (_holo, "HOLO_CASTER", theme.RUN), "O-POWERS": (_opowers, "O_POWERS", theme.MEGA),
+EXTRA = {"C-GEAR": (_cgear, "C_GEAR", theme.RUN), "PSS": (_pss, "HOLO_CASTER", theme.RUN), "HOLO CASTER": (_holo, "HOLO_CASTER", theme.RUN), "O-POWERS": (_opowers, "O_POWERS", theme.MEGA),
          "ROTOM PHONE": (_rotom_phone, "ROTOM_PHONE", theme.FIGHT), "MAIL": (_pda("mail"), "MAIL", theme.RUN), "SNAG LIST": (_pda("snag"), "SNAG_MACHINE", theme.MEGA)}
 
 
 # label: a Pokemon's number (its party icon), a device's picture or an item's
-ICONS = {"PHONE": "pokegear.png", "RADIO": "pokegear.png", "POKETCH": "poketch.png", "C-GEAR": "cgear.png", "HOLO CASTER": "kalos.png", "ROTOM PHONE": "rotom_phone.png",
+ICONS = {"PHONE": "pokegear.png", "RADIO": "pokegear.png", "POKETCH": "poketch.png", "C-GEAR": "cgear.png", "HOLO CASTER": "kalos.png", "PSS": "kalos.png", "ROTOM PHONE": "rotom_phone.png",
          "O-POWERS": "AUX_POWER", "ROTO LOTO": 479, "STOUTLAND": 508, "PELAGO": "PLUMP_BEANS", "PLAZA": 741, "CAMP": "TIN_OF_BEANS", "MAIL": "WAVE_MAIL"}
 
 
@@ -615,27 +620,23 @@ class DeviceMenuState(HomeMenuState):
         for i, ln in enumerate(lines[:4]):
             self._text(to, ln, f["label"] if i == 0 else f["caption"], r.x + 138, r.y + 34 + i * 25, d["ink"] if i == 0 else d["dim"], w=r.w - 150)
 
-    def _card_holo(self, to, r):
-        """The Holo Caster's newest clip."""
-        from src.world.kalos_story import HOLO_CLIPS
-        f, d, flags = self.game.assets.fonts, self.dev, self.game.story_manager.story_flags
-        have = [title for flag, title, _own in HOLO_CLIPS if flags.get(flag)]
-        if "holo" not in self._parts:   # (Professor Sycamore, in light)
-            sheet = pygame.image.load(os.path.join(self.game.assets.assets_dir, "graphics", "dungeon", "characters", "kalos", "kx_sycamore.png")).convert_alpha()
-            img = sheet.subsurface((0, 0, sheet.get_width() // 4, sheet.get_height() // 4))
-            img = pygame.transform.scale(img.subsurface(img.get_bounding_rect()), [2 * v for v in img.get_bounding_rect().size])
-            img.fill((90, 190, 255, 210), special_flags=pygame.BLEND_RGBA_MULT)
-            img.fill((30, 60, 80, 0), special_flags=pygame.BLEND_RGBA_ADD)
-            self._parts["holo"] = img
-        img, c = self._parts["holo"], (r.centerx, r.y + 92)
-        for k in range(3):   # (its light)
+    def _card_pss(self, to, r):
+        """Your friends, and the PSS's latest word."""
+        from src.states.kalos_pss import hologram
+        from src.world import kalos_pss as pss
+        f, d, tint = self.game.assets.fonts, self.dev, self.dev["tint"]["PSS"]
+        if "pss" not in self._parts:
+            news = pss.feed(self.game)
+            self._parts["pss"] = (hologram(self.game), news[0][1] if news else "Nobody's around yet")
+        img, line = self._parts["pss"]
+        c = (r.centerx, r.y + 92)
+        for k in range(3):   # (the Holo Caster's light)
             rad = 34 + k * 14 + (pygame.time.get_ticks() // 60) % 14
-            pygame.draw.circle(to, theme.shade(self.dev["tint"]["HOLO CASTER"], 1 - k * 0.2), c, rad, 2)
-        if have:
-            to.blit(img, img.get_rect(center=c))
-        self._tag(to, r, "HOLO CASTER")
-        self._text(to, f"{len(have)} Holo Clip{'' if len(have) == 1 else 's'}", f["caption"], r.x + 14, r.bottom - 48, d["ink"])
-        self._text(to, have[-1] if have else "Nobody has called yet", f["caption"], r.x + 14, r.bottom - 26, d["dim"], w=r.w - 28)
+            pygame.draw.circle(to, theme.shade(tint, 1 - k * 0.2), c, rad, 2)
+        to.blit(img, img.get_rect(center=c))
+        self._tag(to, r, "PSS")
+        self._text(to, "Friends, trades and news", f["caption"], r.x + 14, r.bottom - 48, d["ink"], w=r.w - 28)
+        self._text(to, line, f["caption"], r.x + 14, r.bottom - 26, d["dim"], w=r.w - 28)
 
     def _card_amie(self, to, r):
         """Your first Pokemon, and how much it likes you."""

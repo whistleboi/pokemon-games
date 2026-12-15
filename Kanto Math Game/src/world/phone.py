@@ -155,6 +155,9 @@ def ring(game, area_key, town=False):
     """Arriving somewhere: a story call that's due, else a registered trainer whose next team is ready calls (once a
     team). Lines, or []."""
     story = game.story_manager
+    if str(story.get_current_region()).upper() == "KALOS":   # (Kalos: a friend's challenge on the PSS, 12-15)
+        from src.world import kalos_pss
+        return kalos_pss.ring(game)
     if not has_phone(story):
         return []
     if town and is_match_call(story):   # (Emerald's Match Call rings as you walk the routes: a town's arrival scenes come first,
