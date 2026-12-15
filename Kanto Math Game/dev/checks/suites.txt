@@ -495,6 +495,7 @@ galar_g11              galar    story   # (12-15 canon gap G11 batch 1: Watts - 
 galar_g11b             galar    story   # (12-15 canon gap G11 batch 2: the Rotom Bike's turbo, upgrades, paint jobs)
 galar_g12              galar    story   # (12-15 canon gap G12 batch 1: Dynamax Level + Candy, trainers at 10, Honey's Max Soup)
 galar_g13              galar    story   # (12-15 canon gap G13: the Cram-o-matic, Armorite Ore + its uses; Restricted Sparring, the daily rematches, donations, Regina)
+galar_g14              galar    story   # (12-15 canon gap G14: Kabu's mission 2-on-1 with the Gym Trainers, src/states/battle_rival_wild.py)
 
 # paldea (12-06: step 0 - the Pokemon Scarlet file readers, lean: the pilot Cabo Poco to Los Platos; paldea_live3d after Jordan's OK on the cuts)
 paldea_tools           paldea   canon,report
