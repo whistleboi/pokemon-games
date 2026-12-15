@@ -502,6 +502,15 @@ Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule
 - [ ] G15. Camp and curry (two batches): a Camp button on walked Galar maps outside towns, the play scene, curry from
       berries and ingredients (151 curries, the Curry Dex), Exp. / friendship / healing, visitors' camps; replaces the
       menu-era src/states/camp.py for Galar.
+      Batch 1 DONE 12-15 (src/world/galar_curry.py, src/states/galar_camp.py; check galar_g15): Galar's camp cooks
+      Shield's curry - a key ingredient (24 + the Gigantamix, Shield's icons, all items now) and 1-10 Berries; the
+      151 kinds numbered as Bulbapedia's Curry Dex (the ingredient names it, the Berries' strongest flavour its taste; a
+      tie at the top is plain - ours); Bulbapedia's rarities: friendship = half the Berries' rarity, Exp. = 6 x the
+      ingredient's + the Berries' (max 50; as fiftieths of a level x the rating - ours); the three stages (Fan the
+      Flames! / Stirring / Put Your Heart into It!) as timed sums; Koffing..Charizard Class heal 1/4, 1/2, full + status,
+      + PP; the CURRY DEX button (each kind's best rating, where, when, with whom). Batch 2 left: a Camp button on walked
+      maps outside towns + the 3D play scene, curry joiners and item gifts, ingredient sellers, the Camping King's
+      golden utensils, the Dojo fridge (G13's 100,000 W).
 - Sprites lane: Galar's stand-ins (PEOPLE_SHEETS_NEEDED.md: Peony, Peonia, the Mayor, Mustard, Rail Staff, Team Yell);
       the Gym uniforms on the player's sheet (before G9).
 
