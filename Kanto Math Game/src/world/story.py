@@ -1663,6 +1663,9 @@ class StoryManager:
         if ("PALDEA" in self.store_regions() and self.story_flags.get("pd_homeroom")
                 and self.inventory.get("FLYING_TAXI", 0) <= 0):
             self.inventory["FLYING_TAXI"] = 1
+        if ("PALDEA" in self.store_regions() and self.story_flags.get("pd_homeroom")
+                and self.inventory.get("ROTOM_PHONE", 0) <= 0):   # (G11 12-15: your phone - its camera and League Card)
+            self.inventory["ROTOM_PHONE"] = 1
         if self.story_flags.get("pd_ace_won") and self.inventory.get("SPORTY_CAP", 0) <= 0:   # (won before the cap was in the game: 12-12)
             self.inventory["SPORTY_CAP"] = 1
 

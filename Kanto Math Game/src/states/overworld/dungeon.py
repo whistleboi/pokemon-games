@@ -6198,6 +6198,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def _player_img(self):
         """You on the map: your trainer's Journeys overworld sprite (yours, else a boy's or a girl's),
         facing the way you go, its feet moving while you step. On the round stones: your wheelie (still) and hop."""
+        from src.world import paldea_synchro as _syn   # (Paldea G11, 12-15: synced with your lead in the Terarium - you're it)
+        if _syn.on(self) and self.lead() is not None:
+            _me = self._follower_img(self.lead(), self.facing)
+            if _me is not None:
+                return _me
         on = getattr(self, "_on_stones", None) if hasattr(self, "run") else None   # (towns borrow this: no stones there)
         acro = self._acro_sheet() if on and (on() or (self.anim > 0 and on(self.anim_from))) else None
         if acro:
@@ -6438,8 +6443,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """The Pokemon walking behind you: the rowdy Pikachu whenever it's in the party (Yellow), else your lead; none while
         it carries you (Kanto: rides.on_partner, 12-12)."""
         from src.pokemon import rowdy
-        from src.world import rides
-        if rides.on_partner(self):
+        from src.world import rides, paldea_synchro
+        if rides.on_partner(self) or paldea_synchro.on(self):   # (synced: it's you - Paldea G11, 12-15)
             return None
         return rowdy.in_party(self.game.story_manager) or self.lead()
 

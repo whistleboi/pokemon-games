@@ -357,6 +357,9 @@ def pay(battle, then):
     st["paid"] = True
     from src.world import feats as _feats
     _feats.note(battle.game.story_manager, "tera_raids")   # (Tera Raids won: the bonus Blueberry Quest's count, G5 12-14)
+    from src.coop import raid as _craid
+    if _craid.humans(battle):   # (won with friends: a group quest - Snacksworth's group-only treats, G11 12-15)
+        _feats.note(battle.game.story_manager, "group_quests")
     from src.pokemon import forms
     from src.world import paldea_lp
     game, story = battle.game, battle.game.story_manager

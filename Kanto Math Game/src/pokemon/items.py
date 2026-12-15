@@ -1018,6 +1018,8 @@ STORY_TEXT = {
     "TIME_BALM": "A balm made for the frenzied Dialga. Throw it to calm the Pokemon of time.",
     "AZURE_BALM": "A balm for Arceus, given with the Azure Flute. Throw it while Arceus tests you.",
     "AZURE_FLUTE": "A flute as blue as the sky. Play it at the Temple of Sinnoh to call Arceus.",
+    "ROTOM_PHONE": "Your phone, with a Rotom inside. Use it in Paldea to take photos with your Pokemon or to edit your League Card.",
+    "SYNCHRO_MACHINE": "A device that synchronizes your mind and feelings with your Pokemon's so you can work as one. A prototype. Use it in the Terarium to walk as your lead Pokemon.",
     "CELESTICA_FLUTE": "A flute of the Celestica people. Play it to call the Pokemon you ride through Hisui.",
     "BASCULEGION_FOOD": "Food Basculegion loves: a treat for your ride on the water.",
     "ETERNAL_ICE": "Ice that never melts, from the Alabaster Icelands. Mysterious and very cold.",

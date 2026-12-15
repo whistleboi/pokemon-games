@@ -3922,6 +3922,7 @@
     "PALDEA_ZAPAPICO:Gimmighoul": {"pokemon": 999},
     "TERARIUM_CENTRAL_PLAZA:Crispin": {"sheet": "g5_crispin.png"},
     "TERARIUM_CENTRAL_PLAZA:Perrin": {"sheet": "pd_perrin.png"},
+    "TERARIUM_CENTRAL_PLAZA:Synclaire": {"sheet": "g5_student_blueberry_f2.png"},
     "AETHER_PARADISE:Aether Branch Chief Faba": {
       "sheet": "al_faba.png"
     },
