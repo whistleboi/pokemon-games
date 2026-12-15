@@ -3192,7 +3192,7 @@
     "PALDEA_NORTH_TWO:Shop": {
       "sheet": "b2_c79.png"
     },
-    "PALDEA_PORTO_MARINADA:Auctioneer": {"sheet": "b2_c21.png", "own": true},
+    "PALDEA_PORTO_MARINADA:Auctioneer": {"sheet": "b2_c18.png", "own": true},
     "PALDEA_PORTO_MARINADA:Item ball": {
       "sheet": "b2_item_ball.png"
     },
@@ -3989,6 +3989,8 @@
     "PALDEA_MEDALI:Deli Cioso": {"sheet": "b2_c79.png"},
     "PALDEA_MESAGOZA_WEST:Deli Cioso": {"sheet": "b2_c79.png"},
     "PALDEA_ZERO_LAB:Research note": {"draw": "none"},
+    "PALDEA_DALIZAPA:The Black Fog": {"pokemon": 93, "form": "black_fog"},
+    "PALDEA_PORTO_MARINADA:Atticus": {"sheet": "g5_atticus.png"},
     "AETHER_PARADISE:Aether Branch Chief Faba": {
       "sheet": "al_faba.png"
     },

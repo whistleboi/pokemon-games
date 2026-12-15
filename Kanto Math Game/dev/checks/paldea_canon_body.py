@@ -335,7 +335,7 @@ check(_ok5 and _bp5.bp(story) == 70 and story.money == _money5 and story.meal["d
 _cafe = [c for k, c in _ev4 if k == "TERARIUM_CENTRAL_PLAZA" and (c.get("event") or {}).get("meal") == "bb cafeteria"]
 _auc = sorted((c.get("event") or {}).get("venue") for k, c in _ev4 if k == "PALDEA_PORTO_MARINADA"
               and (c.get("event") or {}).get("world") == "paldea_auction")
-check(len(_cafe) == 1 and _auc == [1, 2, 3], f"the Cafeteria's cook serves it; Porto Marinada's three auctioneers {_auc}")
+check(len(_cafe) == 1 and _auc == [1, 2, 3, 4], f"the Cafeteria's cook serves it; Porto Marinada's four auctioneers {_auc}")
 _q5 = story.story_flags.pop("pd_bbq", None)
 story.story_flags["pd_bbq"] = {"active": [], "done": 0}
 _d5 = _bb5.quests(story)

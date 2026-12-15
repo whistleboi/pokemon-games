@@ -88,7 +88,7 @@ def _paldea_looks():   # (as dev/builders/unova_figures.py looks("paldea"), read
                     if look.startswith("sheet:"):
                         out[f"{key}:{o['text']}"] = {"sheet": look[6:]}
                     elif look.startswith(("pokemon:", "mon:")):
-                        out[f"{key}:{o['text']}"] = {"pokemon": int(look.split(":", 1)[1])}
+                        out[f"{key}:{o['text']}"] = dict({"pokemon": int(look.split(":")[1])}, **({"form": look.split(":")[2]} if look.count(":") > 1 else {}))
                     elif look == "none":
                         out[f"{key}:{o['text']}"] = {"draw": "none"}
     return out
