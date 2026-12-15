@@ -2526735,6 +2526735,9 @@
          "id": 656,
          "level": 30
         }
+       },
+       "battle_options": {
+        "many": true
        }
       }
      }
@@ -2531774,6 +2531777,9 @@
           "player_won": [
            "(The Totem Gumshoos backs down. The Z-Crystal is yours to take!)"
           ]
+         },
+         "battle_options": {
+          "many": true
          }
         }
        }
@@ -2531833,6 +2531839,9 @@
           "player_won": [
            "(The Totem Raticate backs down. The Z-Crystal is yours to take!)"
           ]
+         },
+         "battle_options": {
+          "many": true
          }
         }
        }
@@ -2531875,6 +2531884,9 @@
            "id": 734,
            "level": 10
           }
+         },
+         "battle_options": {
+          "many": true
          }
         }
        }
@@ -2531915,6 +2531927,9 @@
            "id": 2001,
            "level": 10
           }
+         },
+         "battle_options": {
+          "many": true
          }
         }
        }
@@ -2537345,6 +2537360,9 @@
            "id": 746,
            "level": 18
           }
+         },
+         "battle_options": {
+          "many": true
          }
         }
        }
@@ -2537489,6 +2537507,9 @@
           "player_won": [
            "(Totem Araquanid sinks back beneath the water.)"
           ]
+         },
+         "battle_options": {
+          "many": true
          }
         }
        }
@@ -2540412,6 +2540433,9 @@
            "player_won": [
             "(Totem Marowak drops its flaming bone and backs away into the smoke.)"
            ]
+          },
+          "battle_options": {
+           "many": true
           }
          }
         },
@@ -2540479,6 +2540503,9 @@
            "id": 757,
            "level": 20
           }
+         },
+         "battle_options": {
+          "many": true
          }
         }
        }
@@ -2549645,6 +2549672,9 @@
          "id": 732,
          "level": 22
         }
+       },
+       "battle_options": {
+        "many": true
        }
       }
      }
@@ -2549940,6 +2549970,9 @@
          "player_won": [
           "(Totem Lurantis folds its petals and slips back into the jungle.)"
          ]
+        },
+        "battle_options": {
+         "many": true
         }
        }
       },
@@ -2554650,6 +2554683,9 @@
             "player_won": [
              "(Totem Togedemaru rolls up in a huff - its aura fades.)"
             ]
+           },
+           "battle_options": {
+            "many": true
            }
           }
          },
@@ -2554719,6 +2554755,9 @@
            "id": 737,
            "level": 28
           }
+         },
+         "battle_options": {
+          "many": true
          }
         }
        }
@@ -2566794,6 +2566833,9 @@
            "id": 93,
            "level": 27
           }
+         },
+         "battle_options": {
+          "many": true
          }
         }
        }
@@ -2566886,6 +2566928,9 @@
           "player_won": [
            "(The Mimikyu slips away into the dark... and you find yourself outside.)"
           ]
+         },
+         "battle_options": {
+          "many": true
          }
         }
        }
@@ -2577791,6 +2577836,9 @@
           "player_won": [
            "(Totem Ribombee buzzes away, dusted in pollen.)"
           ]
+         },
+         "battle_options": {
+          "many": true
          }
         }
        }
@@ -2583121,6 +2583169,9 @@
           "player_won": [
            "(Totem Kommo-o lowers its head and climbs away up the cliffs.)"
           ]
+         },
+         "battle_options": {
+          "many": true
          }
         }
        }
@@ -2583185,6 +2583236,9 @@
            "id": 783,
            "level": 32
           }
+         },
+         "battle_options": {
+          "many": true
          }
         }
        }

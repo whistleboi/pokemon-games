@@ -403,6 +403,7 @@ alola_g2               alola    story
 alola_g3               alola    world
 alola_g4               alola    story
 alola_g6               alola    world
+alola_g9               alola    story
 alola_b17              alola    story
 alola_b18              alola    story
 gone alola_open folded into alola_b10/b14/b15/b16/b19_world/pilot (12-06, Checks' review)
