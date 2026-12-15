@@ -492,6 +492,16 @@ class BagState(GameState):
             self.game.change_state(PokeblockKitState(self.game, self))
             return
 
+        if item_key == "ROTOM_PHONE":   # (Paldea G11, 12-15: the camera and the League Card - src/world/paldea_phone.py)
+            from src.world import paldea_phone
+            paldea_phone.use(self)
+            return
+
+        if item_key == "SYNCHRO_MACHINE":   # (Paldea G11, 12-15: you as your lead in the Terarium - src/world/paldea_synchro.py)
+            from src.world import paldea_synchro
+            self._back_to_bag([paldea_synchro.toggle(self.game.story_manager)])
+            return
+
         if item_key == "CELESTICA_FLUTE":   # (Hisui's rides: pick one, or get down - src/world/hisui_rides.py, 12-02)
             from src.world import hisui_rides
             from src.states.systems.pick_list import PickListState

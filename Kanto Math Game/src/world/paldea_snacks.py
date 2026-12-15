@@ -100,9 +100,34 @@ def _caught(story, key):
     return bool(f.get(flag(key))) and not f.get("legend_rematch_" + flag(key))
 
 
+GROUP_EVERY = 3   # (G11 12-15: Tera Raids won with friends count as Scarlet's group quests; every three bring one of the
+                 #  group-only treats - Rayquaza, Kyurem, Necrozma - sooner. Solo, they still come once the rest are out.)
+
+
+def group_done(story):
+    return int(((getattr(story, "feat_counts", None) or {}).get("PALDEA") or {}).get("group_quests", 0) or 0)
+
+
+def _group_left(story):
+    has = set(treats(story))
+    return [r[0] for r in LEGENDS if r[4] == "" and r[0] not in has and not _caught(story, r[0])]
+
+
+def group_owed(story):
+    given = sum(1 for k in treats(story) if BY_KEY[k][4] == "")
+    return min(max(0, group_done(story) // GROUP_EVERY - given), len(_group_left(story)))
+
+
 def waiting(story):
     """How many treats he owes you."""
-    return min(max(0, quests_done(story) // TEN - len(treats(story))), len(left(story)))
+    solo = max(0, quests_done(story) // TEN - (len(treats(story)) - _group_given_early(story)))
+    return min(solo, len(left(story))) + group_owed(story)
+
+
+def _group_given_early(story):
+    """Group-only treats handed over for group quests (not counted against the solo ones)."""
+    data = story.story_flags.get("pd_snacks_group")
+    return int(data or 0)
 
 
 def condition(story, arg):
@@ -115,7 +140,11 @@ def give(story, rng=random):
     """Hand over the next treat -> its key, or None."""
     if waiting(story) <= 0:
         return None
-    key = rng.choice(left(story))
+    if group_owed(story) > 0:
+        key = rng.choice(_group_left(story))
+        story.story_flags["pd_snacks_group"] = _group_given_early(story) + 1
+    else:
+        key = rng.choice(left(story))
     story.story_flags[FLAG] = treats(story) + [key]
     return key
 
@@ -137,14 +166,16 @@ def event(state, ev, lines, show):
             break
         n += 1
         row = BY_KEY[key]
-        said += ["Snacksworth: %s quests done! Here - fresh out of the oven." % (TEN * len(treats(story))),
+        said += ["Snacksworth: Raids won with your friends - that's teamwork! Here - a treat for the whole group." if row[4] == ""
+                 and group_done(story) >= GROUP_EVERY else
+                 "Snacksworth: %s quests done! Here - fresh out of the oven." % (TEN * (len(treats(story)) - _group_given_early(story))),
                  "%s received the %s Treat!" % (state.game.player_name, row[2]),
                  "Snacksworth: Look for %s %s. It won't run off, so go when you're ready." % (row[2], row[7])]
     if not n:
         if not left(story):
             said.append("Snacksworth: That's every treat I know how to bake. What a collection of friends you've made!")
         else:
-            more = TEN * (len(treats(story)) + 1) - quests_done(story)
+            more = TEN * (len(treats(story)) - _group_given_early(story) + 1) - quests_done(story)
             said.append("Snacksworth: %d more Blueberry Quest%s and the next treat's yours. The League Club's board has plenty."
                         % (more, "" if more == 1 else "s"))
     _say_then(state, said, lambda: _where(state, show))

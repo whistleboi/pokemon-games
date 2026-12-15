@@ -4884,6 +4884,11 @@ _add(BB_CLUB, *_spot(BB_CLUB, 23, 10), [
 # Amarys's: the Canyon's flying course; Lacey's: her five questions (a wrong one, a student's battle); Drayton's: three
 # students who battle only Pokemon caught in the Terarium.
 CRISPIN, AMARYS = "sheet:g5_crispin.png", "sheet:g5_amarys.png"   # (12-13: their own, dev/builders/paldea_walkers.py)
+# Synclaire and the Synchro Machine (G11 12-15, Bulbapedia: from Synclaire in the Central Plaza after her trial test, once
+# The Indigo Disk is done - here once Terapagos is caught). Her spot is ours; her sheet a Blueberry student's stand-in (skip list).
+_add(TP, *_spot(TP, BB_DOOR[0] - 4, BB_DOOR[1] + 4), [
+    {"text": "Synclaire", "action": "EVENT", "_look": "sheet:g5_student_blueberry_f2.png", "condition": ["pd_ud_done"],
+     "event": {"world": "paldea_synchro"}}])
 # The League Club Room's rematches (G4 12-14, Bulbapedia's Lacey / Drayton / Crispin / Amarys / Carmine / Kieran pages):
 # once Terapagos is caught, the BB Elite Four battle you here once a day with their Elite Four teams; after Mochi Mayhem
 # Carmine and Kieran come too, with their Club Room teams (Lv 82-87; not in the file's table read, so built from the

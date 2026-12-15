@@ -2438,8 +2438,8 @@ class WalkTownState(TownWalkUps, CityState):
             from src.world import galar_teacup as _tcup
             if _tcup.course(self) is not None:
                 return None
-        from src.world import rides
-        if rides.on_partner(self):   # (it carries you: Kanto, 12-12)
+        from src.world import rides, paldea_synchro
+        if rides.on_partner(self) or paldea_synchro.on(self):   # (it carries you: Kanto, 12-12; synced, it's you: Paldea G11, 12-15)
             return None
         return rowdy.in_party(self.game.story_manager) or self.lead()
 

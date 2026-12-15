@@ -361,4 +361,69 @@ if _q5 is not None:
 else:
     story.story_flags.pop("pd_bbq", None)
 
+print("G11 (12-15): the Synchro Machine, the Rotom Phone's camera and League Card, group quests (Bulbapedia's Synchro"
+      " Machine page; ours for the rest)")
+from src.world import paldea_synchro as _sy11, paldea_phone as _ph11, paldea_snacks as _sn11
+_ar11 = story.current_area_key
+story.current_area_key = "PALDEA_MESAGOZA"
+_t11a = _sy11.toggle(story)
+story.current_area_key = "TERARIUM_CENTRAL_PLAZA"
+_t11b = _sy11.toggle(story)
+_on11 = bool(story.story_flags.get(_sy11.FLAG))
+class _S11:
+    game = g
+_in11 = _sy11.on(_S11)
+story.current_area_key = "PALDEA_MESAGOZA"
+_out11 = _sy11.on(_S11)
+story.current_area_key = _ar11
+check("only works inside the Terarium" in _t11a and _on11 and _in11 and not _out11 and not story.story_flags.get(_sy11.FLAG),
+      f"the Synchro Machine: only in the Terarium; out of it you're yourself again ({_t11b})")
+_syc = [c for k, c in _ev4 if k == "TERARIUM_CENTRAL_PLAZA" and (c.get("event") or {}).get("world") == "paldea_synchro"]
+check(len(_syc) == 1 and _syc[0]["condition"] == ["pd_ud_done"], "Synclaire in the Central Plaza once Terapagos is caught")
+story.story_flags["pd_homeroom"] = True
+story.inventory.pop("ROTOM_PHONE", None)
+story.sync_badges()
+check(story.inventory.get("ROTOM_PHONE") == 1, "the Rotom Phone from your first day at the Academy")
+_f11 = dict(story.story_flags)
+story.story_flags.pop("beat_paldea_champion", None)
+_tl0 = _ph11.titles(story)
+story.story_flags["beat_paldea_champion"] = True
+_tl1 = _ph11.titles(story)
+check("Champion" not in _tl0 and "Champion" in _tl1 and "Trainer" in _tl0, f"League Card titles as you earn them {_tl1[:4]}")
+story.story_flags[_ph11.CARD] = {"bg": "Uva Violet", "frame": "Gold", "title": "Champion", "photo": ""}
+from src.ui.trainer_card import TrainerCard as _TC11, facts_live as _fl11
+_reg11 = story.get_current_region
+story.get_current_region = lambda: "PALDEA"
+_card11 = _TC11(g, _fl11(g))
+story.get_current_region = _reg11
+check(_card11.league and tuple(_card11.accent) == (124, 66, 160) and ("TITLE", "Champion") in _card11.rows(),
+      "the League Card on the Trainer Card: its colour and title")
+_fc11 = story.__dict__.setdefault("feat_counts", {}).setdefault("PALDEA", {})
+_gq0 = _fc11.get("group_quests", 0)
+story.story_flags.pop(_sn11.FLAG, None); story.story_flags.pop("pd_snacks_group", None)
+_fc11["group_quests"] = 2
+_w0 = _sn11.group_owed(story)
+_fc11["group_quests"] = 3
+_w1 = _sn11.group_owed(story)
+_k11 = _sn11.give(story)
+check(_w0 == 0 and _w1 == 1 and _k11 in ("rayquaza", "kyurem", "necrozma") and _sn11.group_owed(story) == 0,
+      f"three raids won with friends: a group-only treat ({_k11})")
+_fc11["group_quests"] = _gq0
+story.story_flags.clear(); story.story_flags.update(_f11)
+
+print("12-15 (the hub): a set encounter keeps its own Tera Type - no shimmering wild Tera on a legend, a raid or a boss")
+from src.pokemon import zpower as _zp15
+class _R15:
+    def random(self): return 0.0
+    def choice(self, xs): return "FAIRY"
+_ar15 = story.current_area_key
+story.current_area_key = "PALDEA_MESAGOZA"
+_m15 = mk(244); _m15.tera_type = "FIRE"; _m15._set_tera = True
+_zp15.wild_tera(g, _m15, _R15())
+_n15 = mk(244); _n15.tera_type = "FIRE"
+_zp15.wild_tera(g, _n15, _R15())
+story.current_area_key = _ar15
+check(_m15.tera_type == "FIRE" and not getattr(_m15, "_wild_tera", False) and _n15.tera_type == "FAIRY",
+      f"Entei's set Tera stays Fire; a plain wild one still shimmers ({_m15.tera_type}, {_n15.tera_type})")
+
 print(f"\n##### {len(fails)} failures")

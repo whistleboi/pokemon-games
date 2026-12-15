@@ -1031,3 +1031,15 @@ Still to verify:
 - The Professor still speaks only as a voice (over the radio), as in Scarlet; no picture of the Professor before the Zero Lab.
 - Not done: the Fezandipiti sighting (still told in a hint line). Pecharunt's finale was already a cast scene.
 - The spots the people come from and stand at are ours.
+
+## Gaps G11 (12-15, paldea-2): Synchro Machine, camera, League Card, group quests
+- Synchro Machine (src/world/paldea_synchro.py): Synclaire in the Central Plaza gives it after Terapagos (Bulbapedia: after her trial test, post-Indigo Disk). Used from the Bag in the Terarium, you walk as your lead Pokemon (its follower sheet) with nobody behind you; leaving the Terarium ends it. Ours, to verify:
+  - Synclaire's sheet is a Blueberry student stand-in, and her spot is ours.
+  - Not built: synced Auto Battles, flight/gliding, swimming, the ball, sprinting. Synced, you battle as ever.
+  - Engine hooks (shared files): dungeon.py `_player_img` and `follower`, walk_town.py `follower`, bag.py.
+- Rotom Phone (src/world/paldea_phone.py): a Key Item from your first day at the Academy, given with the Flying Taxi (story.py).
+  - Camera: you and a Pokemon over the map where you stand, using the Photo Club's composer with the live view as the backdrop. Scarlet's free camera, stickers and filters aren't built.
+  - League Card: pick a background colour, frame, title and photo (your last photo or your trainer). The save screen's Trainer Card wears it in Paldea (trainer_card.py).
+  - Titles are ours, from story milestones; Scarlet's come from Title Power meals, which we don't have. The colour and frame lists are ours.
+- Perrin's photo requests: not built (still one talk).
+- Union Circle: Tera Raids won with co-op friends count as group quests (feats "group_quests"), and every 3 bring one of Snacksworth's group-only treats sooner (Rayquaza, Kyurem, Necrozma). Unverified: whether co-op guests can join a Paldea Tera Raid at all (coop/raid.py is Galar's Max Raids). If they can't, nothing counts yet; solo players still get these treats once the rest are out, as before. Group BBQ quests themselves aren't built.

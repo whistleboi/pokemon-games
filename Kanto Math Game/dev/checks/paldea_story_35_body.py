@@ -238,5 +238,21 @@ picks(2); settle(100)
 check(len(_rows5) == 4 and "BP" in _rows5[0] and flags.get("battle_points") == 150 and (story.meal or {}).get("dish") == "Academy Fries",
       f"the Blueberry Cafeteria's cook: Academy Fries for 50 BP {_rows5[2:3]}")
 lap("the auction and the cafeteria")
+
+# G11 (12-15): Synclaire's Synchro Machine - you walk the Terarium as your lead Pokemon
+from src.world import paldea_synchro as _syn
+st = town(PLAZA, open_tile(PLAZA)); settle(10)
+_sk = spot_of(st, "Synclaire")
+if _sk:
+    st = town(PLAZA, beside(st, _sk)); settle(30); said.clear(); st._talk(_sk); settle(150)
+check(_sk and story.inventory.get("SYNCHRO_MACHINE") == 1 and "Synchro Machine" in heard(), f"Synclaire's trial: the Synchro Machine {said[-1:]}")
+_me0 = st._player_img()
+_line = _syn.toggle(story); settle(10)
+_me1 = st._player_img()
+check(_syn.on(st) and st.follower() is None and _me1 is not None and _me1.get_size() != getattr(_me0, "get_size", lambda: None)(),
+      f"synced: you're your lead, nobody behind you ({_line})")
+_syn.toggle(story)
+check(not _syn.on(st) and st.follower() is not None, "and back to yourself")
+lap("the Synchro Machine")
 if not GS_MAKING:
     print(f"##### {len(fails)} failures")
