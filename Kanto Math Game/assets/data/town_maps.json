@@ -2456809,8 +2456809,8 @@
      "ccccccccccccccccccccccccccccccccccccc",
      "ccccccccc..........................cc",
      "ccccccccc...................cccc...cc",
-     "ccccccccc.......N...........c......cc",
-     "ccccccccccccccccccccccccc...c......cc",
+     "ccccccccc...................c......cc",
+     "ccccccccccccccccc.ccccccc...c......cc",
      "ccccccccccccccccccccccccc...c...ccccc",
      "ccccccccccccccccccccccccc...c.......c",
      "ccccccccccccccccccccccccc...c.......c",
@@ -2456829,8 +2456829,8 @@
      "c..........cccccccccccccc...ccccccccc",
      "c...........ccccccccccccc...ccccccccc",
      "c...........ccccccccccccc...ccccccccc",
-     "c...........ccccccccccccc...ccccccccc",
-     "ccccc...ccccccccccccccccc...ccccccccc",
+     "c.....N.....ccccccccccccc...ccccccccc",
+     "ccccc...ccccccccc.ccccccc...ccccccccc",
      "ccccc...cccccc........c........cccccc",
      "ccccc...ccccc.........c..........cccc",
      "ccccc...ccccc.........c..........vccc",
@@ -2456860,6 +2456860,22 @@
     },
     "people": [
      {
+      "text": "Poke Ball over the hill",
+      "action": "EVENT",
+      "no_tag": true,
+      "flag_condition": "not xy_ball_refl_8",
+      "event": {
+       "lines": [
+        "You found the Earth Plate!"
+       ],
+       "gift_item": {
+        "EARTH_PLATE": 1
+       },
+       "flag": "xy_ball_refl_8"
+      },
+      "_look": "sheet:b2_item_ball.png"
+     },
+     {
       "text": "Something sparkling",
       "action": "EVENT",
       "no_tag": true,
@@ -2456878,23 +2456894,194 @@
        },
        "flag": "xy_glint_1015"
       }
+     }
+    ],
+    "links": {
+     "17,4": [
+      "pocket",
+      7,
+      1
+     ],
+     "17,24": [
+      "pocket",
+      7,
+      16
+     ]
+    },
+    "landings": [
+     [
+      17,
+      25
+     ]
+    ],
+    "wild_tables": {
+     "ALL": {
+      "grass": [
+       [
+        122,
+        0,
+        10,
+        22,
+        22
+       ],
+       [
+        122,
+        0,
+        10,
+        23,
+        23
+       ],
+       [
+        577,
+        0,
+        10,
+        22,
+        22
+       ],
+       [
+        577,
+        0,
+        10,
+        23,
+        23
+       ],
+       [
+        524,
+        0,
+        10,
+        21,
+        21
+       ],
+       [
+        524,
+        0,
+        10,
+        22,
+        22
+       ],
+       [
+        703,
+        0,
+        10,
+        23,
+        23
+       ],
+       [
+        433,
+        0,
+        10,
+        21,
+        21
+       ],
+       [
+        202,
+        0,
+        10,
+        22,
+        22
+       ],
+       [
+        433,
+        0,
+        5,
+        22,
+        22
+       ],
+       [
+        302,
+        0,
+        4,
+        22,
+        22
+       ],
+       [
+        302,
+        0,
+        1,
+        23,
+        23
+       ]
+      ]
+     }
+    }
+   },
+   "pocket": {
+    "theme": "room",
+    "art": [
+     "ccccccc.cc",
+     "cccccc...c",
+     "cccccc...c",
+     "cccccc...c",
+     "cccccc...c",
+     "cccccc...c",
+     "cccccc...c",
+     "cc......cc",
+     "c.N.....cc",
+     "c.......cc",
+     "c.......cc",
+     "cccccc..cc",
+     "cccccc...c",
+     "cccccc...c",
+     "cccccc...c",
+     "cccccc...c",
+     "cccccc...c",
+     "ccccccc.cc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K308.png",
+      "at": [
+       13,
+       11
+      ],
+      "px": 32
      },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
      {
-      "text": "Poke Ball over the hill",
+      "text": "Poke Ball",
       "action": "EVENT",
       "no_tag": true,
-      "flag_condition": "not xy_ball_refl_8",
+      "flag_condition": "not xy_ball_x7059",
       "event": {
        "lines": [
-        "You found the Earth Plate!"
+        "You found TM180 (Gyro Ball)!"
        ],
        "gift_item": {
-        "EARTH_PLATE": 1
+        "TM180": 1
        },
-       "flag": "xy_ball_refl_8"
+       "flag": "xy_ball_x7059"
       },
       "_look": "sheet:b2_item_ball.png"
      }
+    ],
+    "title": "Reflection Cave B2F",
+    "links": {
+     "7,0": [
+      "b2f",
+      17,
+      3
+     ],
+     "7,17": [
+      "b2f",
+      17,
+      25
+     ]
+    },
+    "landings": [
+     [
+      7,
+      1
+     ],
+     [
+      7,
+      16
+     ]
     ],
     "wild_tables": {
      "ALL": {
@@ -2514808,6 +2514995,60 @@
        "_look": "sheet:kx_malva.png"
       }
      ]
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "not:beat_kalos_champion",
+       "not:xy_e4_malva"
+      ],
+      "shake": 500,
+      "cast": [
+       {
+        "person": "Malva",
+        "fade": 18,
+        "look": [
+         19,
+         7
+        ],
+        "zoom": 1.4,
+        "face": "d",
+        "wait": 20,
+        "lines": [
+         "(The lift rises into a chamber of fire. Flames roar up along the walls, one pillar after another...)",
+         "(Through the heat haze, Malva watches you arrive.)"
+        ]
+       }
+      ]
+     },
+     {
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "beat_kalos_champion",
+       "not:xy_e4r_malva"
+      ],
+      "shake": 500,
+      "cast": [
+       {
+        "person": "Malva  ",
+        "fade": 18,
+        "look": [
+         19,
+         7
+        ],
+        "zoom": 1.4,
+        "face": "d",
+        "wait": 20,
+        "lines": [
+         "(The lift rises into a chamber of fire. Flames roar up along the walls, one pillar after another...)",
+         "(Through the heat haze, Malva watches you arrive.)"
+        ]
+       }
+      ]
+     }
     ]
    },
    "malva_hall": {
@@ -2515181,6 +2515422,60 @@
        "_look": "sheet:kx_siebold.png"
       }
      ]
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "not:beat_kalos_champion",
+       "not:xy_e4_siebold"
+      ],
+      "shake": 500,
+      "cast": [
+       {
+        "person": "Siebold",
+        "fade": 18,
+        "look": [
+         19,
+         7
+        ],
+        "zoom": 1.4,
+        "face": "d",
+        "wait": 20,
+        "lines": [
+         "(The lift rises into a chamber of water. Falls pour down every wall, and the floor ripples like a still pond...)",
+         "(Siebold waits at the far side, calm as the water.)"
+        ]
+       }
+      ]
+     },
+     {
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "beat_kalos_champion",
+       "not:xy_e4r_siebold"
+      ],
+      "shake": 500,
+      "cast": [
+       {
+        "person": "Siebold  ",
+        "fade": 18,
+        "look": [
+         19,
+         7
+        ],
+        "zoom": 1.4,
+        "face": "d",
+        "wait": 20,
+        "lines": [
+         "(The lift rises into a chamber of water. Falls pour down every wall, and the floor ripples like a still pond...)",
+         "(Siebold waits at the far side, calm as the water.)"
+        ]
+       }
+      ]
+     }
     ]
    },
    "siebold_hall": {
@@ -2515554,6 +2515849,60 @@
        "_look": "sheet:kx_wikstrom.png"
       }
      ]
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "not:beat_kalos_champion",
+       "not:xy_e4_wikstrom"
+      ],
+      "shake": 500,
+      "cast": [
+       {
+        "person": "Wikstrom",
+        "fade": 18,
+        "look": [
+         19,
+         7
+        ],
+        "zoom": 1.4,
+        "face": "d",
+        "wait": 20,
+        "lines": [
+         "(The lift rises into a chamber of steel. Rows of blades and shields flash as the lights come up...)",
+         "(At its heart, Wikstrom stands in his armour like a knight of old.)"
+        ]
+       }
+      ]
+     },
+     {
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "beat_kalos_champion",
+       "not:xy_e4r_wikstrom"
+      ],
+      "shake": 500,
+      "cast": [
+       {
+        "person": "Wikstrom  ",
+        "fade": 18,
+        "look": [
+         19,
+         7
+        ],
+        "zoom": 1.4,
+        "face": "d",
+        "wait": 20,
+        "lines": [
+         "(The lift rises into a chamber of steel. Rows of blades and shields flash as the lights come up...)",
+         "(At its heart, Wikstrom stands in his armour like a knight of old.)"
+        ]
+       }
+      ]
+     }
     ]
    },
    "wikstrom_hall": {
@@ -2515926,6 +2516275,60 @@
        "_look": "sheet:kx_drasna.png"
       }
      ]
+    ],
+    "scenes": [
+     {
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "not:beat_kalos_champion",
+       "not:xy_e4_drasna"
+      ],
+      "shake": 500,
+      "cast": [
+       {
+        "person": "Drasna",
+        "fade": 18,
+        "look": [
+         19,
+         7
+        ],
+        "zoom": 1.4,
+        "face": "d",
+        "wait": 20,
+        "lines": [
+         "(The lift rises into a chamber of dragons. Great stone dragons loom from the walls, their eyes flaring...)",
+         "(Beneath them, Drasna gives you a cheerful wave.)"
+        ]
+       }
+      ]
+     },
+     {
+      "trigger": "enter",
+      "every": true,
+      "condition": [
+       "beat_kalos_champion",
+       "not:xy_e4r_drasna"
+      ],
+      "shake": 500,
+      "cast": [
+       {
+        "person": "Drasna  ",
+        "fade": 18,
+        "look": [
+         19,
+         7
+        ],
+        "zoom": 1.4,
+        "face": "d",
+        "wait": 20,
+        "lines": [
+         "(The lift rises into a chamber of dragons. Great stone dragons loom from the walls, their eyes flaring...)",
+         "(Beneath them, Drasna gives you a cheerful wave.)"
+        ]
+       }
+      ]
+     }
     ]
    },
    "drasna_hall": {

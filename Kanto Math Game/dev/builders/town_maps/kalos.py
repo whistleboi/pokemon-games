@@ -36,9 +36,9 @@ GLINT = {38: [("GYARADOSITE", None)], 200: [("MEDICHAMITE", None)], 316: [("SCIZ
 #  Route 2's way in after the League, as X; its ball #8 holds X's Potion again)
 
 
-# (Reflection Cave B2F's pool of light, X's (6, 23), is in the west pocket X reaches through zone 308 - not built: the
-#  Alakazite glints by the passage there instead, at the nearest tile our grid walks to)
-GLINT_AT = {307: (16, 3)}
+# (Reflection Cave B2F's pool of light, X's (6, 23), is in the west pocket X reaches through zone 308 - built 12-14 (gap
+#  G2): the Alakazite glints at X's own spot again)
+GLINT_AT = {}
 
 
 def _glint(zone, p):
@@ -1777,6 +1777,19 @@ REFLECTION = route(
                        {}, links={306: ("v", "ROOM:b1f")})},
     inside={"42,51": "b1f"})
 REFLECTION["art"][51] = REFLECTION["art"][51][:42] + "D" + REFLECTION["art"][51][43:]
+# B2F's west pocket (12-14 gap G2, as X): X's zone 308, a passage from B2F's top walkway (its door at 17,4) down to the
+# pocket's door (17,24), where the pool of light is. Two doors into one room: pads to each other's exact spots (the room
+# "links", as Alola's castle wings).
+REFLECTION["rooms"]["pocket"] = room(308, {}, {})
+REFLECTION["rooms"]["pocket"]["title"] = "Reflection Cave B2F"
+for _rm, _pads in (("b2f", {(17, 4): ("pocket", 7, 1), (17, 24): ("pocket", 7, 16)}),
+                   ("pocket", {(7, 0): ("b2f", 17, 3), (7, 17): ("b2f", 17, 25)})):
+    _r = REFLECTION["rooms"][_rm]
+    for (_x, _y), _to in _pads.items():
+        _r["art"][_y] = _r["art"][_y][:_x] + "." + _r["art"][_y][_x + 1:]
+        _r.setdefault("links", {})["%d,%d" % (_x, _y)] = list(_to)
+REFLECTION["rooms"]["pocket"]["landings"] = [[7, 1], [7, 16]]
+REFLECTION["rooms"]["b2f"]["landings"] = [[17, 25]]   # (the pocket's side of B2F, reached from the passage: the map check's start)
 
 # ----------------------------------------------------------------------------------------------------- Shalour City
 INTRIGUING = {"trigger": {"zone": [30, 109, 41, 113]}, "condition": ["not:xy_intriguing_stone"], "flag": "xy_intriguing_stone",
@@ -2293,7 +2306,7 @@ def _cave_floors(m, area, names):
 
 
 _cave_floors(GLITTERING, "GLITTERING_CAVE", ["b1f"])
-_cave_floors(REFLECTION, "REFLECTION_CAVE", ["b1f", "b2f"])
+_cave_floors(REFLECTION, "REFLECTION_CAVE", ["b1f", "b2f", "pocket"])
 
 MAPS = {"VANIVILLE_TOWN": VANIVILLE, "KALOS_ROUTE_1": ROUTE_1, "AQUACORDE_TOWN": AQUACORDE, "KALOS_ROUTE_2": ROUTE_2}
 MAPS.update({"SANTALUNE_FOREST": SANTALUNE_FOREST, "KALOS_ROUTE_3": ROUTE_3, "SANTALUNE_CITY": SANTALUNE,
@@ -4547,6 +4560,25 @@ OUTSIDE.update({244: 243, 245: 243})
 LEAGUE_ROOMS7 = {}
 for _e in E4:
     LEAGUE_ROOMS7[_e[0].lower()], LEAGUE_ROOMS7[_e[0].lower() + "_hall"] = _e4(*_e)
+# The four chambers' entrances (12-14 gap G2, as X): the lift carries you up from the hall and the chamber comes alive in
+# its keeper's type before they speak - a fade as you rise, a tremor, the view moving in on them. Each time you come in,
+# till they're beaten (X plays it on every challenge; after the title, the rematch round's flag).
+E4_ENTRANCE = {
+    "Malva": ["(The lift rises into a chamber of fire. Flames roar up along the walls, one pillar after another...)",
+              "(Through the heat haze, Malva watches you arrive.)"],
+    "Siebold": ["(The lift rises into a chamber of water. Falls pour down every wall, and the floor ripples like a still pond...)",
+                "(Siebold waits at the far side, calm as the water.)"],
+    "Wikstrom": ["(The lift rises into a chamber of steel. Rows of blades and shields flash as the lights come up...)",
+                 "(At its heart, Wikstrom stands in his armour like a knight of old.)"],
+    "Drasna": ["(The lift rises into a chamber of dragons. Great stone dragons loom from the walls, their eyes flaring...)",
+               "(Beneath them, Drasna gives you a cheerful wave.)"]}
+for _e in E4:
+    _n = _e[0]
+    for _cond in (["not:" + CHAMP, "not:xy_e4_" + _n.lower()], [CHAMP, "not:xy_e4r_" + _n.lower()]):
+        LEAGUE_ROOMS7[_n.lower()].setdefault("scenes", []).append(
+            {"trigger": "enter", "every": True, "condition": _cond, "shake": 500,
+             "cast": [{"person": _n if _cond[0] != CHAMP else _n + "  ", "fade": 18, "look": [19, 7], "zoom": 1.4, "face": "d",
+                       "wait": 20, "lines": list(E4_ENTRANCE[_n])}]})
 DIANTHA_FIRST = {"name": "Champion Diantha", "class": "CHAMPION", "sprite": "diantha.png", "team": [701, 697, 699, 711, 706, 282],
                  "levels": [64, 65, 65, 65, 66, 68], "mega": 282, "is_boss_battle": True, "rewards": {"balls": 10},
                  "movesets": {"701": ["FLYING-PRESS", "X-SCISSOR", "POISON-JAB", "SWORDS-DANCE"],
