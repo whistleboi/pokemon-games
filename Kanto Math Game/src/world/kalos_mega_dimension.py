@@ -32,6 +32,21 @@ FOR = {"cruller": "Darkrai's distortion over Prism Tower", "omega": "the Ruby Di
        "delta": "the Emerald Distortion above Hotel Z", "plasma": "the distortion outside the station"}
 
 
+RECIPE_LINES = {   # (Ansha's word on a recipe as you come to bake, while it's needed - the hub's ask, 12-15; a box page each)
+    "omega": ["Ansha: The Omega Old-Fashioned!", "Hot, sweet and dry, like baked earth.", "Pinap, Watmel and Nanab star berries."],
+    "alpha": ["Ansha: The Alpha Old-Fashioned!", "Sour, bitter and dry, like sea salt.", "Belue, Durin and Nanab star berries."],
+    "delta": ["Ansha: The Delta Old-Fashioned!", "Sweet, sour and dry, light as the sky.", "Watmel, Belue and Nanab star berries."],
+}
+
+
+def recipe_lines(story):
+    """What Ansha says as you come to bake: each of those recipes she has and still needs, unless that donut's ready."""
+    flags = story.story_flags or {}
+    ready = (flags.get("hyperspace_donut") or {}).get("special")
+    return [line for k, lines in RECIPE_LINES.items() for line in lines
+            if flags.get(SPECIALS[k][2]) and not flags.get(SPECIALS[k][3]) and ready != k]
+
+
 def za_level(lv):
     """Z-A's Mega Dimension level on our scale (ours stop at 100): 105 -> 86, 120 -> 88, 150 -> 92, 200 -> 100."""
     lv = int(lv)
