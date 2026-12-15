@@ -45,8 +45,12 @@ def entry(game, region):
     return e if isinstance(e, dict) and (e.get("keys") or e.get("seasons")) else None
 
 
-def keys_of(e, t=None):
-    """An entry's keys: its own, or (an entry by season) the season of t's date or today's."""
+def keys_of(e, t=None, area=None):
+    """An entry's keys: the area's set (an entry by area: "sets" by name, "maps" map key -> set name; Hisui's light by
+    Legends: Arceus area), else its own, or (an entry by season) the season of t's date or today's."""
+    s = (e.get("sets") or {}).get((e.get("maps") or {}).get(str(area or "")))
+    if s:
+        return s
     if e.get("seasons"):
         from src.world import seasons
         date = t.date() if hasattr(t, "date") and callable(t.date) else None
@@ -99,7 +103,7 @@ def light(game, region, area=None, t=None):
         return None
     if area is not None and not outdoors(game, area):
         return None
-    c = at(keys_of(e, t), _minute(t))
+    c = at(keys_of(e, t, area), _minute(t))
     return None if all(abs(k - 1.0) < 0.004 for k in c) else c
 
 

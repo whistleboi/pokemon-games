@@ -22,6 +22,11 @@
   "HULBURY": "or_fi_t04",
   "ISLE_OF_ARMOR": "ri_fi_wr01",
   "ISLE_OF_ARMOR_NORTH": "ri_fi_wr01",
+  "ISLE_SEA_NORTH": "ri_fi_wr01",
+  "ISLE_SEA_SOUTH": "ri_fi_wr01",
+  "ISLE_SEA_SOUTHEAST": "ri_fi_wr01",
+  "ISLE_SEA_SOUTHWEST": "ri_fi_wr01",
+  "ISLE_SEA_WEST": "ri_fi_wr01",
   "MOTOSTOKE": "or_fi_c01",
   "MOTOSTOKE_OUTSKIRTS": "or_fi_r03",
   "OUTER_SPIKEMUTH": "or_fi_r06",
@@ -180,15 +185,31 @@
   "Team Yell Grunt": "or_vs_vs06"
  },
  "legends": {
+  "2027": "ri_vs_vs34",
+  "2028": "ri_vs_vs34",
+  "2029": "ri_vs_vs34",
+  "377": "ri_vs_vs33",
+  "378": "ri_vs_vs33",
+  "379": "ri_vs_vs33",
+  "486": "ri_vs_vs33",
   "888": "or_vs_vs14",
   "889": "or_vs_vs14",
   "890": "or_vs_vs17",
+  "894": "ri_vs_vs33",
+  "895": "ri_vs_vs33",
   "896": "ri_vs_vs31",
   "897": "ri_vs_vs31",
   "898": "ri_vs_vs30"
  },
  "classes": {
+  "LairBattleState": "ri_vs_vs36",
   "MistBattle": "or_vs_vs20"
+ },
+ "flags": {
+  "defeated_hop_semis": "or_vs_vs21",
+  "defeated_marnie_semis": "or_vs_vs23",
+  "gl_ioa_final": "ri_vs_vs26",
+  "gl_pg_hop_final": "or_vs_vs21"
  },
  "battle_rooms": {
   "ISLE_OF_ARMOR_NORTH:darkness": "ri_vs_tower01",

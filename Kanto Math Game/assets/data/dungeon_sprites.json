@@ -40314,6 +40314,9 @@
     },
     "HOENN_BATTLE_FRONTIER:Hyper Trainer": {
       "sheet": "g5_hoenn_expert_m.png"
+    },
+    "WYNDON:League Staff": {
+      "sheet": "gl_league_staff.png"
     }
   },
   "townsperson": "NPC 17.png",
