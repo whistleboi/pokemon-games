@@ -134,7 +134,10 @@ FIELD = {
 }
 BALL_PRICES = {"POKE_BALLS": 1000, "GREAT_BALL": 600, "ULTRA_BALL": 800, "PREMIER_BALL": 20, "NET_BALL": 1000,
                "DIVE_BALL": 1000, "NEST_BALL": 1000, "REPEAT_BALL": 1000, "TIMER_BALL": 1000, "QUICK_BALL": 1000,
-               "DUSK_BALL": 1000, "HEAL_BALL": 300, "LUXURY_BALL": 3000}
+               "DUSK_BALL": 1000, "HEAL_BALL": 300, "LUXURY_BALL": 3000,
+               # (Hisui's own, S11: Jubilife's General Store prices - Bulbapedia; Jet / Gigaton aren't sold there: ours)
+               "HISUI_HEAVY_BALL": 120, "FEATHER_BALL": 140, "LEADEN_BALL": 320, "WING_BALL": 340,
+               "GIGATON_BALL": 640, "JET_BALL": 680}
 
 # Badges in the region -> what the Poke Mart counter adds (Gen 4 on).
 STANDARD_MART = [

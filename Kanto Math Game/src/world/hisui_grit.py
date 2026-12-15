@@ -101,7 +101,15 @@ def wild(game, area_key, rng):
 
 
 def wild_battle(state, battle):
-    """The area data's "wild_world" hook: after the battle, back on the map, the Grit it left."""
+    """The area data's "wild_world" hook: the sneak and flying throws (G5: catching.battle_hooks reads them), and after the
+    battle, back on the map, the Grit it left."""
+    mover = (getattr(state, "pending", None) or (None, None))[1] or getattr(state, "encounter", None)
+    if mover is not None:
+        got = throw_hooks(state, mover)
+        if got.get("sneak"):
+            battle.battle_options["sneak"] = got["sneak"]
+        if got.get("flying"):
+            battle.battle_options["flying"] = True
     back = battle._back_to_map
 
     def _back():
@@ -190,3 +198,41 @@ def event(state, ev, lines, show):
 
 def condition(story, arg):
     return False
+
+
+
+# ------------------------------------------------------------------------------- sneaking up (canon gaps G5, 12-14)
+# Legends: Arceus: a Pokemon that hasn't noticed you is easier to catch, from behind more so (Systems' S11 odds:
+# catching.SNEAK "unseen" x1.5, "behind" x1.75, and the Heavy / Leaden / Gigaton Balls' "unseen" boost); the Feather /
+# Wing / Jet Balls are better on a flying Pokemon (ours: a Flying type). On the walked map a wild Pokemon has noticed you
+# once it's "alert" (it chases you: src/dungeon/core.py); watch() keeps the frame before you met it, as the meeting
+# itself wakes it.
+SNEAK_LINES = {"behind": "It hasn't noticed you - you crept up behind it!", "unseen": "It hasn't noticed you yet!"}
+
+
+def watch(ds):
+    """Each frame on the map (src/world/hisui_field.py): what every wild Pokemon knew of you, till you meet one."""
+    enc = getattr(ds, "encounter", None)
+    if enc is not None or getattr(ds, "mode", "MAP") != "MAP":
+        if enc is not None and getattr(ds, "_hisui_met", None) is not enc:
+            ds._hisui_met = enc
+            sneak = throw_hooks(ds, enc).get("sneak")
+            ds._choice_note = SNEAK_LINES[sneak] if sneak else None
+        return
+    ds._hisui_met = None
+    ds._choice_note = None
+    for m in ds.run.floor.movers:
+        if m.kind == "wild":
+            m._hi_alert = bool(m.alert)
+            m._hi_back = tuple(getattr(ds, "facing", (0, 1))) == tuple(getattr(m, "facing", (0, 1)))   # (you, facing the way it faces: behind it)
+
+
+def flies(mon):
+    return "FLYING" in [str(t).upper() for t in (getattr(mon, "types", None) or [])]
+
+
+def throw_hooks(state, mover):
+    """catching's S11 throw hooks for this wild Pokemon: flying, noticed, sneak ("behind" / "unseen" / None)."""
+    noticed = bool(getattr(mover, "_hi_alert", getattr(mover, "alert", False)))
+    sneak = None if noticed else "behind" if getattr(mover, "_hi_back", False) else "unseen"
+    return {"flying": flies(getattr(mover, "payload", None)), "noticed": noticed, "sneak": sneak}

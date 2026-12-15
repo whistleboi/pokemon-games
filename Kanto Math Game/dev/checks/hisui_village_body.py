@@ -103,7 +103,7 @@ print("4) what hisui-2's requests lean on")
 _sp = g.loader.area_data["STORY_PROGRESSION"]
 ex = _sp["HISUI_JUBILIFE"].get("extra_stock") or []
 check({"MUSHROOM_CAKE", "BEAN_CAKE", "STICKY_GLOB", "STEALTH_SPRAY"} <= {e["item"] for e in ex}
-      and [e["condition"] for e in ex if e.get("condition")] == ["hi_store_wares_%d" % i for i in range(1, 5)],
+      and [e["condition"] for e in ex if e.get("condition") and not e["item"].endswith("_BALL")] == ["hi_store_wares_%d" % i for i in range(1, 5)],
       "PLA's crafted goods sold in Jubilife; Choy's new wares by hi_store_wares_1..4")
 from src.pokemon import items as _it
 check(all(0 < _it.price(k) < 1000 for k in ("MUSHROOM_CAKE", "BEAN_CAKE", "STICKY_GLOB")), "priced like the Mart's own")

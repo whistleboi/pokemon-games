@@ -3655,12 +3655,24 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             max_hp = p.get_max_hp()
             roll = catching.window_throw(self.game, p, ball, guaranteed=balance.is_legendary(p.id) or shiny_pass,
                                          hp=1 if quick else max(1, max_hp // 4), max_hp=max_hp,
-                                         terrain=self.area_data.get("battle_type", ""))
+                                         terrain=self.area_data.get("battle_type", ""), **self._throw_hooks())
             self.throw_result = "caught" if roll[0] else "broke"
         else:
             self.current_streak = 0
             self.throw_result = "wrong"
         self.mode, self.throw_timer = "THROW", int(FPS * 1.2)
+
+    def _throw_hooks(self):
+        """A region's own throw rules on the map (its area data's "wild_world" module, throw_hooks(state, mover) -> the
+        catching S11 hooks: flying / noticed / sneak; Hisui's sneaking up, canon gaps G5 12-14), else none."""
+        mod = self.area_data.get("wild_world")
+        if not mod or getattr(self, "encounter", None) is None:
+            return {}
+        try:
+            _wm = __import__("importlib").import_module("src.world." + mod)
+            return dict(_wm.throw_hooks(self, self.encounter)) if hasattr(_wm, "throw_hooks") else {}
+        except Exception:
+            return {}
 
     def _resolve_throw(self):
         mover, p = self.encounter, self.encounter.payload
@@ -5517,7 +5529,23 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 plant = sheet.subsurface((col * fw, row * fh, fw, fh))
         return soil, plant
 
+    def _next_ball(self):
+        """Throw a different ball (the ball on the bar, tapped - or B): the next one you own. Not in a contest or the
+        Safari, where the ball is theirs. (Hisui canon gaps G5, 12-14: the quick-catch choice of ball, any region.)"""
+        if self.contest or getattr(self, "safari", None):
+            return
+        story = self.game.story_manager
+        ball = catching.cycle(story)
+        self.flash(catching.BALLS.get(ball, (ball.replace("_", " "),))[0], 45)
+
     def _choice_event(self, e):
+        if e.type == pygame.MOUSEBUTTONDOWN and e.button == 1 and getattr(self, "_ball_rect", None) is not None \
+                and self._ball_rect.collidepoint(e.pos):
+            self._next_ball()
+            return
+        if e.type == pygame.KEYDOWN and e.key == pygame.K_b:
+            self._next_ball()
+            return
         if e.type == pygame.MOUSEBUTTONDOWN and e.button == 1:
             for i, rect in enumerate(self._choice_rects()):
                 if rect.collidepoint(e.pos):
@@ -8114,6 +8142,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         bimg = self._item_img(ball, 30) or self._ball_img(30)
         bx = bar.right - 380
         screen.blit(bimg, (bx, bar.centery - 15))
+        self._ball_rect = pygame.Rect(bx - 6, bar.centery - 21, 90, 42)   # (tap it: the next ball you own, G5 12-14)
         count = self.contest["balls"] if self.contest else sf["balls"] if sf else catching.owned(story, ball)
         if sf:  # (the Safari Game: the steps left)
             t = fonts["label"].render(f"STEPS {sf['steps']}", True, (255, 255, 255))
@@ -8219,6 +8248,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                           card.centerx, card.centery - 18, align="center")
         if self.mode == "CHOICE":
             sub = "Pick MATH to try a quick catch, or BATTLE." if self._can_catch() else "Pick BATTLE."
+            sub = getattr(self, "_choice_note", None) or sub   # (a region's own word on the meeting: Hisui's sneaking up, G5)
         elif self.mode == "MATH":
             sub = "Answer right to throw a ball!"
         else:

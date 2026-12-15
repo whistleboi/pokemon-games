@@ -1,7 +1,7 @@
 # Hisui canon gaps (12-14, kanto_handoff/ROADMAP_HISUI.md "Canon gaps: batch plan"): Tip A - G1 (lost satchels, Vessa's
 # prizes, Adaman's Sticky Glob materials), G3 (Grit: EVs, drops, Zisu's exchange and tutor) and the morning / late-night
 # field music. Tip B part 1 - G2 (mass outbreaks, timed distortions). Tip C - G4 (crafting: recipes, materials, drops,
-# benches, Anvin, Tuli) and G6 (Braviary's glide). Tip B part 2 - G7 (the Noble dodge and stun).
+# benches, Anvin, Tuli) and G6 (Braviary's glide). Tip B part 2 - G7 (the Noble dodge and stun). Tip D - G5 (ancient balls, sneaking up).
 # Glue after harness_head.py:  bash dev/checks/run.sh hisui_gaps
 import json
 import os
@@ -171,8 +171,8 @@ o_area, o = next(iter(on_days[-1].items()))
 check(o["species"] and o["map"] and MO.MO_TOTAL[0] <= o["left"] <= MO.MO_TOTAL[1]
       and str(o["species"]) in g.loader.area_data.get(o["map"] + "_PERCENTAGES", {}),
       f"one of the map's own Pokemon, 10-15 of them ({o['species']} on {o['map']}, {o['left']})")
+flags[MO.MO_STATE]["date"] = _dt.date.today().isoformat()   # (that day's outbreaks, as today's: not rerolled by the real date)
 check((o["species"], o["map"]) in MO.markers(story), "markers(): where they are, for a Town Map")
-flags[MO.MO_STATE]["date"] = _dt.date.today().isoformat()
 p_ = MO.mo_spawn(g, o_area, 30, random.Random(2))
 check(p_ is not None and p_._hisui_mo == o_area and int(p_.id) == int(o["species"]), "its Pokemon, tagged")
 left0 = o["left"]
@@ -429,4 +429,67 @@ check(nb["stunned"] == 0 and not cur.opponent_pokemon.stunned, "its turn while s
 story.inventory["FOREST_BALM"] = 0
 cur.opponent_hp = 0
 check(not cur._phase_next([]), "no balms left: knocked out, it faints (calmed) as before")
+
+print("12) Ancient balls and sneaking up (Tip D, G5)")
+from src.pokemon import catching as CT
+from src.world import hisui_grit as HGR
+from src.dungeon.core import Mover
+_sp2 = g.loader.area_data["STORY_PROGRESSION"]
+_xs = {(e["item"], e.get("condition")) for e in _sp2["HISUI_JUBILIFE"].get("extra_stock", [])} if "HISUI_JUBILIFE" in _sp2 else set()
+check({("HISUI_HEAVY_BALL", "hi_store_wares_1"), ("FEATHER_BALL", "hi_store_wares_1"), ("LEADEN_BALL", "hi_store_wares_3"),
+       ("WING_BALL", "hi_store_wares_3")} <= _xs and IL.price("FEATHER_BALL") == 140 and IL.price("LEADEN_BALL") == 320,
+      "Choy's store: Heavy + Feather Balls after request 23, Leaden + Wing after 61, PLA's prices")
+ds = walked("HORSESHOE_PLAINS", (51, 67))
+f = ds.run.floor
+px, py = ds.run.player
+spot = next((px + dx, py + dy) for dx, dy in ((0, -1), (1, 0), (-1, 0), (0, 1)) if f.walkable(px + dx, py + dy) and not f.mover_at(px + dx, py + dy))
+_mon = ds._make_wild(random.Random(3), spot)
+_mv = Mover("wild", spot[0], spot[1], _mon, facing=(spot[0] - px, spot[1] - py))
+_mv.temper = "wander"
+f.movers.append(_mv)
+ds.facing = (spot[0] - px, spot[1] - py)
+ds.mode, ds.encounter = "MAP", None
+HGR.watch(ds)
+check(HGR.throw_hooks(ds, _mv) == {"flying": HGR.flies(_mon), "noticed": False, "sneak": "behind"},
+      f"walking up behind a Pokemon that hasn't noticed you: a sneak from behind ({HGR.throw_hooks(ds, _mv)})")
+_mv.facing = (px - spot[0], py - spot[1]); HGR.watch(ds)
+check(HGR.throw_hooks(ds, _mv)["sneak"] == "unseen", "face to face, still unaware: unseen")
+_mv.alert = True; HGR.watch(ds)
+check(HGR.throw_hooks(ds, _mv)["sneak"] is None and HGR.throw_hooks(ds, _mv)["noticed"], "once it has noticed you (it chases): no sneak")
+_mv.alert = False; _mv.facing = tuple(ds.facing); HGR.watch(ds)
+_mv.alert = True   # (the meeting wakes it: watch() kept the frame before)
+ds._meet_wild(_mv)
+HGR.watch(ds)
+check(ds.mode == "CHOICE" and HGR.throw_hooks(ds, _mv)["sneak"] == "behind", "met: the sneak is what it knew the frame before")
+story.inventory["HISUI_HEAVY_BALL"] = 3
+_got = {}
+_wt = CT.window_throw
+CT.window_throw = lambda game, target, ball, **kw: (_got.update(kw, ball=ball), (False, 0, False))[1]
+story.selected_ball = "HISUI_HEAVY_BALL"
+ds._start_math()
+ds._answer(ds.options.index(ds.correct_ans))
+CT.window_throw = _wt
+check(_got.get("ball") == "HISUI_HEAVY_BALL" and _got.get("sneak") == "behind" and _got.get("noticed") is False,
+      f"the map's throw carries the sneak to the odds ({_got.get('ball')}, {_got.get('sneak')})")
+_pid = lambda i: g.loader.create_pokemon(i, 20) if hasattr(g.loader, "create_pokemon") else None
+_bird = ds._make_wild(random.Random(1), spot)
+_bird.types = ["NORMAL", "FLYING"]; _rock = ds._make_wild(random.Random(1), spot); _rock.types = ["ROCK"]
+c = lambda mon, ball, **kw: CT.chance(g, mon, ball, hp=mon.get_max_hp(), max_hp=mon.get_max_hp(), **kw)
+check(c(_bird, "FEATHER_BALL", flying=HGR.flies(_bird)) > c(_rock, "FEATHER_BALL", flying=HGR.flies(_rock)) and HGR.flies(_bird),
+      "a Feather Ball: better on a flying Pokemon")
+check(c(_rock, "HISUI_HEAVY_BALL", noticed=False) > c(_rock, "HISUI_HEAVY_BALL", noticed=True) and
+      c(_rock, "POKE_BALLS", sneak="behind") > c(_rock, "POKE_BALLS", sneak="unseen") > c(_rock, "POKE_BALLS"),
+      "a Heavy Ball on one that hasn't seen you; any ball from behind > unseen > seen")
+from src.states.battle import WildBattleState
+ds.pending = ("wild", _mv)
+_b = WildBattleState(g, _mon, ds.area_key)
+HGR.wild_battle(ds, _b)
+check(CT.battle_hooks(_b).get("sneak") == "behind", "a battle begun from behind: the sneak carries into its throws")
+ds.mode, ds.encounter = "CHOICE", _mv
+story.inventory.update({"FEATHER_BALL": 2, "GREAT_BALL": 2})
+_seen = set()
+for _ in range(6):
+    ds._next_ball(); _seen.add(CT.selected(story))
+check({"HISUI_HEAVY_BALL", "FEATHER_BALL", "GREAT_BALL"} <= _seen, f"tap the ball on the bar (or B): the next ball you own ({sorted(_seen)})")
+f.movers.remove(_mv); ds.mode, ds.encounter = "MAP", None
 print(f"##### {len(fails)} failures")

@@ -416,11 +416,14 @@ check(all(isinstance(t, dict) and t.get("NIGHT") == "ha_fi_cmn_night" and "EVE" 
 mm = g.music if hasattr(g, "music") and hasattr(g.music, "region_track") else _mu.MusicManager(g)
 story.current_area_key = "HORSESHOE_PLAINS"
 _tod0 = g.assets.__dict__.get("time_of_day")
+from src.world import game_clock as _gc9   # (the plain DAY / EVE / NIGHT keys: not the real hour's morning or late night)
+_part0, _gc9.part = _gc9.part, (lambda t=None: "day")
 for _tod, _want in (("", "ha_fi_area01_day"), ("eve", "ha_fi_area01_day"), ("night", "ha_fi_cmn_night")):
     g.assets.time_of_day = (lambda now=None, _t=_tod: _t)
     tr = mm.region_track("route", "HISUI")
     check(tr and tr.replace("\\", "/").endswith("hisui/%s.ogg" % _want), f"on the Horseshoe Plains at {_tod or 'day'}: {_want} ({tr})")
 (setattr(g.assets, "time_of_day", _tod0) if _tod0 else g.assets.__dict__.pop("time_of_day", None))
+_gc9.part = _part0
 check(MJ["rooms"].get("HISUI_JUBILIFE:hall_1f") == "ha_fi_area00_s01" and MJ["rooms"].get("PEARL_SETTLEMENT:tent") == "ha_fi_area02_r07",
       "the Galaxy Hall and the clans' tents their own themes")
 print("13) Pokemon on the right ground (Jordan 12-06: no land Pokemon out on the water, no sea Pokemon on land)")
