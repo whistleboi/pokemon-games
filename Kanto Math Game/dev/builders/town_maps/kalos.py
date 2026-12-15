@@ -8544,3 +8544,22 @@ _staff(LUMIOSE_PLAZAS_S["rooms"]["couture"], "Sales clerk", {"world": "kalos_out
 _staff(LUMIOSE_SOUTH_W["rooms"]["salon"], "Stylist", {"world": "kalos_outfits", "salon": True},
        ["Stylist: Welcome to Coiffure Clips! A new colour today?"])
 
+
+# 12-15 (the Sprites lane, 4324ffc88): Kalos's Maids walk as X's own Maid (Taiga's trMaid, kx_maid) and its Butlers as X's
+# Butler (kx_butler) - they stood on a woman's, a waitress's or a man's sheet till now.
+def _kalos_staff_looks(o):
+    if isinstance(o, list):
+        for v in o:
+            _kalos_staff_looks(v)
+    elif isinstance(o, dict):
+        t = str(o.get("text", "")).strip()
+        if "action" in o and t in ("Maid", "Butler"):
+            o["_look"] = "sheet:kx_maid.png" if t == "Maid" else "sheet:kx_butler.png"
+        for v in list(o.values()):
+            if isinstance(v, (dict, list)):
+                _kalos_staff_looks(v)
+
+
+for _k in MAPS:
+    _kalos_staff_looks(MAPS[_k])
+

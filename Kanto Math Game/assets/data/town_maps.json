@@ -2445770,7 +2445770,7 @@
         "Come back again, now!"
        ]
       },
-      "_look": "sheet:kx_beauty.png"
+      "_look": "sheet:kx_maid.png"
      },
      {
       "text": "Woman",
@@ -2446463,7 +2446463,7 @@
         "Welcome to Parfum Palace."
        ]
       },
-      "_look": "sheet:kx_man_1.png"
+      "_look": "sheet:kx_butler.png"
      },
      {
       "text": "Backpacker by the stairs",
@@ -2451474,7 +2451474,7 @@
    {
     "text": "Maid",
     "action": "EVENT",
-    "_look": "sheet:kx_woman.png",
+    "_look": "sheet:kx_maid.png",
     "condition": [
      "xy_chateau_baron"
     ],
@@ -2460640,7 +2460640,7 @@
         "It just seems wrong to throw away a gift, doesn't it?"
        ]
       },
-      "_look": "sheet:kx_beauty_t.png"
+      "_look": "sheet:kx_maid.png"
      }
     ]
    },
@@ -2475346,7 +2475346,7 @@
         "I'm searching for young Master Miles."
        ]
       },
-      "_look": "sheet:kx_waitress.png",
+      "_look": "sheet:kx_maid.png",
       "condition": [
        "not:world:kalos_story:za_mode"
       ]
@@ -2480026,7 +2480026,7 @@
         "I'd lose my own head if it weren't attached! I have to write down everything!"
        ]
       },
-      "_look": "sheet:kx_waitress.png"
+      "_look": "sheet:kx_maid.png"
      },
      {
       "text": "Hotel staff",
@@ -2480524,7 +2480524,7 @@
         "Aww, how sweet! Are you new around here?"
        ]
       },
-      "_look": "sheet:kx_waitress.png"
+      "_look": "sheet:kx_maid.png"
      },
      {
       "text": "Cleaner",
@@ -2480749,7 +2480749,7 @@
         "It's like the move Aromatherapy!"
        ]
       },
-      "_look": "sheet:kx_waitress.png"
+      "_look": "sheet:kx_maid.png"
      },
      {
       "text": "Maid in the hall",
@@ -2481194,7 +2481194,7 @@
         "It's just like Resort Gorgeous!"
        ]
       },
-      "_look": "sheet:kx_waitress.png"
+      "_look": "sheet:kx_maid.png"
      },
      {
       "text": "Beauty",
