@@ -122094,7 +122094,16 @@
        "{rival_name}: I'm going to take on the Gym. See you!"
       ]
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z16",
+     "fit": [
+      1.8824,
+      18.398,
+      1.5348,
+      -9.634
+     ]
+    }
    },
    {
     "trigger": "enter",
@@ -122137,6 +122146,15 @@
     ],
     "event": {
      "flag": "heard_devon_parts_stolen"
+    },
+    "stage3d": {
+     "stage": "z16",
+     "fit": [
+      1.8824,
+      18.398,
+      1.5348,
+      -9.634
+     ]
     }
    },
    {
@@ -122170,7 +122188,16 @@
        }
       }
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z16",
+     "fit": [
+      1.8824,
+      18.398,
+      1.5348,
+      -9.634
+     ]
+    }
    },
    {
     "trigger": {
@@ -124486,7 +124513,17 @@
      "Grunt: Argh! This bird's no use as a hostage at all! ...What, you followed me in here? Then let's go!"
     ],
     "then": "talk",
-    "after": "stay"
+    "after": "stay",
+    "stage3d": {
+     "stage": "z75",
+     "fit": [
+      1.7994,
+      6.344,
+      1.3816,
+      5.625
+     ],
+     "indoor": true
+    }
    },
    {
     "trigger": {
@@ -124737,7 +124774,17 @@
     "cast": [],
     "call": [
      "Grunt: Hey! Don't come any closer! These Devon Parts are mine now!"
-    ]
+    ],
+    "stage3d": {
+     "stage": "z75",
+     "fit": [
+      1.7994,
+      6.344,
+      1.3816,
+      5.625
+     ],
+     "indoor": true
+    }
    }
   ],
   "barred": [
@@ -127782,7 +127829,16 @@
        "flag": "contest_pass_received"
       }
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z14",
+     "fit": [
+      1.5714,
+      -5.143,
+      1.7895,
+      -10.395
+     ]
+    }
    },
    {
     "trigger": {
@@ -127904,7 +127960,16 @@
        }
       }
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z14",
+     "fit": [
+      1.5714,
+      -5.143,
+      1.7895,
+      -10.395
+     ]
+    }
    }
   ],
   "barred": [
@@ -128811,7 +128876,17 @@
       "lines": [
        "Dock: Captain Stern? He went over to the Oceanic Museum.",
        "Dock: There's a long line of strange-looking people outside it, though. Take care!"
-      ]
+      ],
+      "stage3d": {
+       "stage": "z276",
+       "fit": [
+        0.75,
+        2.125,
+        0.8462,
+        2.231
+       ],
+       "indoor": true
+      }
      }
     ]
    },
@@ -129813,7 +129888,16 @@
        "{rival_name}: Wow, you've really grown! Let me patch up your Pokémon.",
        "{rival_name}: I'll see you around, {player_name}!"
       ],
-      "after": "leave"
+      "after": "leave",
+      "stage3d": {
+       "stage": "z33",
+       "fit": [
+        1.0,
+        23.0,
+        1.0,
+        29.0
+       ]
+      }
      }
     ],
     "berry_soil": [
@@ -133990,7 +134074,16 @@
       }
      }
     },
-    "after": "stay"
+    "after": "stay",
+    "stage3d": {
+     "stage": "z37",
+     "fit": [
+      1.0,
+      9.0,
+      1.0,
+      -27.0
+     ]
+    }
    },
    {
     "trigger": {
@@ -134040,7 +134133,16 @@
        }
       }
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z37",
+     "fit": [
+      1.0,
+      9.0,
+      1.0,
+      -27.0
+     ]
+    }
    },
    {
     "trigger": {
@@ -134094,7 +134196,16 @@
        }
       }
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z37",
+     "fit": [
+      1.0,
+      9.0,
+      1.0,
+      -27.0
+     ]
+    }
    },
    {
     "trigger": {
@@ -134144,7 +134255,16 @@
        }
       }
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z37",
+     "fit": [
+      1.0,
+      9.0,
+      1.0,
+      -27.0
+     ]
+    }
    },
    {
     "trigger": {
@@ -134177,7 +134297,16 @@
        }
       }
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z37",
+     "fit": [
+      1.0,
+      9.0,
+      1.0,
+      -27.0
+     ]
+    }
    }
   ],
   "berry_soil": [
@@ -134619,7 +134748,16 @@
     "after": "leave",
     "after_lines": [
      "{rival_name}: I'm off to Fallarbor Town to meet Professor Cozmo, a friend of my dad's. See you!"
-    ]
+    ],
+    "stage3d": {
+     "stage": "z39",
+     "fit": [
+      2.0,
+      1.5,
+      1.7368,
+      -24.263
+     ]
+    }
    },
    {
     "trigger": {
@@ -134632,7 +134770,16 @@
     },
     "condition": "meteor_falls_cleared",
     "flag": "r112_cable_side",
-    "cast": []
+    "cast": [],
+    "stage3d": {
+     "stage": "z39",
+     "fit": [
+      2.0,
+      1.5,
+      1.7368,
+      -24.263
+     ]
+    }
    }
   ],
   "berry_soil": [
@@ -135055,7 +135202,16 @@
        "{rival_name}: Right, rest's over. See you in Fallarbor!"
       ]
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z40",
+     "fit": [
+      1.3395,
+      17.136,
+      2.3571,
+      -3.202
+     ]
+    }
    }
   ],
   "overheads": [
@@ -135372,7 +135528,16 @@
        "flag": "heard_cozmo"
       }
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z10",
+     "fit": [
+      1.9,
+      1.25,
+      1.7299,
+      2.749
+     ]
+    }
    }
   ],
   "barred": [
@@ -136469,7 +136634,16 @@
        "{rival_name}: Come on, we've got to catch up!"
       ]
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z41",
+     "fit": [
+      1.7619,
+      1.524,
+      2.0172,
+      2.405
+     ]
+    }
    }
   ],
   "berry_soil": [
@@ -136869,7 +137043,17 @@
          "{rival_name}: Here, let me heal your team first!"
         ]
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z71",
+       "fit": [
+        1.6795,
+        14.135,
+        1.3731,
+        10.231
+       ],
+       "indoor": true
+      }
      },
      {
       "trigger": "enter",
@@ -136907,7 +137091,17 @@
          "{rival_name}: The Meteorite's gone, but the Professor's safe. I'll take him home to Fallarbor!"
         ]
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z71",
+       "fit": [
+        1.6795,
+        14.135,
+        1.3731,
+        10.231
+       ],
+       "indoor": true
+      }
      }
     ],
     "barred": [
@@ -137982,7 +138176,16 @@
        "{other_leader}: If they've found out where the orbs are hidden... I have to move first."
       ]
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z83",
+     "fit": [
+      1.0,
+      14.0,
+      1.0,
+      25.0
+     ]
+    }
    }
   ],
   "overheads": [
@@ -139801,7 +140004,16 @@
      "not:got_mega_bracelet"
     ],
     "approach": true,
-    "then": "talk"
+    "then": "talk",
+    "stage3d": {
+     "stage": "z45",
+     "fit": [
+      2.0671,
+      0.069,
+      1.4175,
+      3.675
+     ]
+    }
    }
   ],
   "berry_soil": [
@@ -140050,7 +140262,16 @@
        "Steven: See you there!"
       ]
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z17",
+     "fit": [
+      1.7211,
+      3.097,
+      1.5355,
+      6.545
+     ]
+    }
    },
    {
     "trigger": {
@@ -140062,7 +140283,16 @@
      ]
     },
     "flag": "fortree_gym_side",
-    "cast": []
+    "cast": [],
+    "stage3d": {
+     "stage": "z17",
+     "fit": [
+      1.7211,
+      3.097,
+      1.5355,
+      6.545
+     ]
+    }
    },
    {
     "trigger": {
@@ -140074,7 +140304,16 @@
      ]
     },
     "flag": "fortree_east_side",
-    "cast": []
+    "cast": [],
+    "stage3d": {
+     "stage": "z17",
+     "fit": [
+      1.7211,
+      3.097,
+      1.5355,
+      6.545
+     ]
+    }
    }
   ],
   "barred": [
@@ -141285,7 +141524,16 @@
        }
       }
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z46",
+     "fit": [
+      1.9697,
+      -2.303,
+      1.3333,
+      8.167
+     ]
+    }
    }
   ],
   "berry_soil": [
@@ -142390,7 +142638,16 @@
      "not:got_starter_mega_stone"
     ],
     "approach": true,
-    "then": "talk"
+    "then": "talk",
+    "stage3d": {
+     "stage": "z48",
+     "fit": [
+      1.7066,
+      11.243,
+      1.8839,
+      7.263
+     ]
+    }
    }
   ],
   "berry_soil": [
@@ -143030,7 +143287,16 @@
       ],
       "concurrent": true
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z50",
+     "fit": [
+      1.6342,
+      -0.173,
+      1.6538,
+      1.981
+     ]
+    }
    }
   ],
   "berry_soil": [
@@ -143828,7 +144094,16 @@
        }
       }
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z18",
+     "fit": [
+      1.3562,
+      7.435,
+      1.9981,
+      -6.903
+     ]
+    }
    }
   ],
   "barred": [
@@ -147747,7 +148022,16 @@
          "{leader}: {admin_b}, deal with this child. Everyone else, to Slateport!"
         ]
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z91",
+       "fit": [
+        1.5385,
+        4.885,
+        1.7932,
+        5.336
+       ]
+      }
      }
     ],
     "parts": true
@@ -148749,7 +149033,16 @@
     "lines": [
      "Chomper: Arf! Arf!",
      "The Poochyena from 123 Go Fish bounded over! It's sniffing your pockets..."
-    ]
+    ],
+    "stage3d": {
+     "stage": "z52",
+     "fit": [
+      1.8796,
+      -7.783,
+      1.2747,
+      5.973
+     ]
+    }
    }
   ]
  },
@@ -150239,7 +150532,16 @@
        "Steven: I can't stop them alone. With the Mind Badge, your Pokémon can Dive. Go to Route 128 and dive down!"
       ]
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z19",
+     "fit": [
+      1.2653,
+      21.888,
+      1.5137,
+      25.921
+     ]
+    }
    },
    {
     "trigger": {
@@ -153979,7 +154281,16 @@
          "Steven: I'm going there. Please come as soon as you can!"
         ]
        }
-      ]
+      ],
+      "stage3d": {
+       "stage": "z57",
+       "fit": [
+        1.0,
+        7.0,
+        1.0,
+        -4.0
+       ]
+      }
      }
     ],
     "dive": 1,
@@ -158312,7 +158623,16 @@
        "Wallace: That Orb you carry... It will shield you and your Pokémon. Come, quickly."
       ]
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z20",
+     "fit": [
+      1.9272,
+      6.356,
+      1.733,
+      8.296
+     ]
+    }
    },
    {
     "trigger": {
@@ -158400,7 +158720,16 @@
        "Wallace: That Orb you carry... It will shield you and your Pokémon. Come, quickly."
       ]
      }
-    ]
+    ],
+    "stage3d": {
+     "stage": "z20",
+     "fit": [
+      1.9272,
+      6.356,
+      1.733,
+      8.296
+     ]
+    }
    },
    {
     "trigger": {
@@ -161456,7 +161785,17 @@
        "hall_of_fame",
        7,
        14
-      ]
+      ],
+      "stage3d": {
+       "stage": "z358",
+       "fit": [
+        1.0,
+        14.0,
+        3.1429,
+        -4.786
+       ],
+       "indoor": true
+      }
      }
     ]
    },
@@ -161555,7 +161894,17 @@
        ],
        "travel": "LITTLEROOT_TOWN"
       },
-      "after": "stay"
+      "after": "stay",
+      "stage3d": {
+       "stage": "z359",
+       "fit": [
+        1.05,
+        7.125,
+        3.7857,
+        -4.464
+       ],
+       "indoor": true
+      }
      }
     ]
    }
@@ -165504,7 +165853,31 @@
          }
         }
        }
-      ]
+      ],
+      "stage3d": {
+       "versions": {
+        "OMEGA_RUBY": {
+         "stage": "z171",
+         "fit": [
+          1.0,
+          23.0,
+          1.0,
+          58.0
+         ],
+         "indoor": true
+        },
+        "ALPHA_SAPPHIRE": {
+         "stage": "z94",
+         "fit": [
+          1.0,
+          23.0,
+          1.0,
+          58.0
+         ],
+         "indoor": true
+        }
+       }
+      }
      },
      {
       "trigger": {
