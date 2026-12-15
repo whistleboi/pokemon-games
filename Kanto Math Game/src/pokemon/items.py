@@ -712,6 +712,27 @@ MORE_ITEMS = {**{k: {"price": 20000, "text": (f"Its scent gives a Pokemon a {n.t
               "SAUSAGES": {"price": 400, "text": "Sausages for cooking curry at camp. (A Poke Job reward.)"},
               "PACKAGED_CURRY": {"price": 600, "text": "Ready-made curry for cooking at camp. (A Poke Job reward.)"},
               "MOOMOO_CHEESE": {"price": 900, "text": "Rich Moomoo cheese for cooking curry at camp. (A Poke Job reward.)"},   # (Galar G10: Poke Job rewards; camp: G15)
+              "BOBS_FOOD_TIN": {"price": 600, "text": "Bob's Food Tin for cooking curry at camp."},   # (Galar G15: a curry key ingredient)
+              "BACHS_FOOD_TIN": {"price": 600, "text": "Bach's Food Tin for cooking curry at camp."},   # (Galar G15: a curry key ingredient)
+              "TIN_OF_BEANS": {"price": 400, "text": "Tin of Beans for cooking curry at camp."},   # (Galar G15: a curry key ingredient)
+              "PASTA": {"price": 160, "text": "Pasta for cooking curry at camp."},   # (Galar G15: a curry key ingredient)
+              "MIXED_MUSHROOMS": {"price": 400, "text": "Mixed Mushrooms for cooking curry at camp."},   # (Galar G15: a curry key ingredient)
+              "SMOKE_POKE_TAIL": {"price": 900, "text": "Smoke-Poke Tail for cooking curry at camp."},   # (Galar G15: a curry key ingredient)
+              "LARGE_LEEK": {"price": 900, "text": "Large Leek for cooking curry at camp."},   # (Galar G15: a curry key ingredient)
+              "FANCY_APPLE": {"price": 900, "text": "Fancy Apple for cooking curry at camp."},   # (Galar G15: a curry key ingredient)
+              "BRITTLE_BONES": {"price": 600, "text": "Brittle Bones for cooking curry at camp."},   # (Galar G15: a curry key ingredient)
+              "PACK_OF_POTATOES": {"price": 400, "text": "Pack of Potatoes for cooking curry at camp."},   # (Galar G15: a curry key ingredient)
+              "PUNGENT_ROOT": {"price": 600, "text": "Pungent Root for cooking curry at camp."},   # (Galar G15: a curry key ingredient)
+              "SALAD_MIX": {"price": 400, "text": "Salad Mix for cooking curry at camp."},   # (Galar G15: a curry key ingredient)
+              "FRIED_FOOD": {"price": 160, "text": "Fried Food for cooking curry at camp."},   # (Galar G15: a curry key ingredient)
+              "BOILED_EGG": {"price": 900, "text": "Boiled Egg for cooking curry at camp."},   # (Galar G15: a curry key ingredient)
+              "FRUIT_BUNCH": {"price": 900, "text": "Fruit Bunch for cooking curry at camp."},   # (Galar G15: a curry key ingredient)
+              "SPICE_MIX": {"price": 400, "text": "Spice Mix for cooking curry at camp."},   # (Galar G15: a curry key ingredient)
+              "FRESH_CREAM": {"price": 600, "text": "Fresh Cream for cooking curry at camp."},   # (Galar G15: a curry key ingredient)
+              "COCONUT_MILK": {"price": 600, "text": "Coconut Milk for cooking curry at camp."},   # (Galar G15: a curry key ingredient)
+              "INSTANT_NOODLES": {"price": 160, "text": "Instant Noodles for cooking curry at camp."},   # (Galar G15: a curry key ingredient)
+              "PRECOOKED_BURGER": {"price": 160, "text": "Precooked Burger for cooking curry at camp."},   # (Galar G15: a curry key ingredient)
+              "GIGANTAMIX": {"price": 3000, "text": "A mysterious mix that makes the Gigantamax Curry."},   # (Galar G15: a curry key ingredient)
               "STRAWBERRY_SWEET": {"price": 500, "text": "A sweet shaped like a strawberry. Give it to Milcery, then spin - it evolves into Alcremie."},
               "BERRY_SWEET": {"price": 500, "text": "A sweet shaped like a berry. Give it to Milcery, then spin - it evolves into Alcremie."},
               "LOVE_SWEET": {"price": 500, "text": "A sweet shaped like a heart. Give it to Milcery, then spin - it evolves into Alcremie."},
