@@ -170,6 +170,6 @@ check(len({wz.today(story, 0, d0 + H8 * i) for i in range(4)}) == 4, "caught: th
 
 print("6) Zone 1's first Poke Balls")
 sc = next((s for s in _tm[wz.area(1)].get("scenes") or [] if s.get("flag") == "za_wz1_balls"), None)
-check(sc and (sc.get("event") or {}).get("gift_item") == {"POKE_BALL": 10}, "your partner's 10 Poke Balls in Zone 1")
+check(sc and (sc.get("event") or {}).get("gift_item") == {"balls": 10}, "your partner's 10 Poke Balls in Zone 1")
 
 print(f"##### {len(fails)} failures")

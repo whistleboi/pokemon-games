@@ -1658,6 +1658,11 @@ class StoryManager:
         if ("PALDEA" in self.store_regions() and len(self.badges.get("PALDEA", [])) >= 4
                 and self.inventory.get("LEGEND_FLIGHT", 0) <= 0):
             self.inventory["LEGEND_FLIGHT"] = 1
+        # (12-14, Paldea gap G3: Scarlet's Flying Taxi works from the start, to any fly point you've been to - here from your
+        #  first day at the Academy in Mesagoza; Koraidon / Miraidon still learns to fly at the 4th badge)
+        if ("PALDEA" in self.store_regions() and self.story_flags.get("pd_homeroom")
+                and self.inventory.get("FLYING_TAXI", 0) <= 0):
+            self.inventory["FLYING_TAXI"] = 1
         if self.story_flags.get("pd_ace_won") and self.inventory.get("SPORTY_CAP", 0) <= 0:   # (won before the cap was in the game: 12-12)
             self.inventory["SPORTY_CAP"] = 1
 

@@ -165,6 +165,11 @@ def _vignette(ds, size, t):
 
 
 def draw(ds, screen, at):
+    try:   # (the walked map's per-frame Hisui hook: outbreaks on the map, the distortions' clock - src/world/hisui_field.py)
+        from src.world import hisui_field
+        hisui_field.tick(ds)
+    except Exception:
+        pass
     try:
         _draw(ds, screen, at)
     except Exception:   # (a look only: never stops the game)

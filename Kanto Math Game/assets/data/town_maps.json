@@ -2435292,7 +2435292,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................ccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................cccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccHD.......................cccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................ccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN.......................ccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................cccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....N..................ccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....N...................cccccccccccccc",
@@ -2435300,12 +2435300,12 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......c...................ccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c.....ccc..................cccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccc..................ccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccl..........c..................cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccl..........c.........N........cccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................cccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................ccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................cccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN..............................cccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................ccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................................cccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............N................cccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................................cccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................ccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................N..............cccccccccccccccccccccccc",
@@ -2435314,7 +2435314,7 @@
    "<....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................cccccccccccccccccccccccccc",
    "<......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN...........................................ccccccccccccccccccccccccc",
    "<.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................................ccccccccccccccccccccccccc",
-   "<............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................................................cccccccccccccccccccccccc",
+   "<............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................N.............................Ncccccccccccccccccccccccc",
    "<...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................................................ccccccccccccccccccccccc",
    "<..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................................ccccccccccccccccccccccc",
    "<....................ccDcccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................................................cccccccccccccccccccccc",
@@ -2435376,6 +2435376,22 @@
   "signs": [],
   "people": [
    {
+    "text": "Artist Elise",
+    "action": "EVENT",
+    "_look": "sheet:kx_artist_f.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:0:4"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 0,
+      "k": 4
+     }
+    }
+   },
+   {
     "text": "Black Pokemon",
     "action": "EVENT",
     "_look": "mon:6001",
@@ -2435424,6 +2435440,54 @@
      ]
     },
     "_look": "sheet:kx_man_2.png"
+   },
+   {
+    "text": "Bird Keeper Bastien",
+    "action": "EVENT",
+    "_look": "sheet:b2_c71.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:0:1"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 0,
+      "k": 1
+     }
+    }
+   },
+   {
+    "text": "Hiker Alain",
+    "action": "EVENT",
+    "_look": "sheet:kx_hiker.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:0:0"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 0,
+      "k": 0
+     }
+    }
+   },
+   {
+    "text": "Royale staff",
+    "action": "EVENT",
+    "_look": "sheet:kx_clerk.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:zone:0"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_app": true,
+     "lines": [
+      "Staff: Tonight's Battle Zone is right here. Win, and the points are yours!"
+     ]
+    }
    },
    {
     "text": "Wild Zone gate",
@@ -2435519,6 +2435583,38 @@
      "done": [
       "Grisham: Go - Zygarde's waiting!"
      ]
+    }
+   },
+   {
+    "text": "School Kid Celeste",
+    "action": "EVENT",
+    "_look": "sheet:kx_schoolgirl.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:0:2"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 0,
+      "k": 2
+     }
+    }
+   },
+   {
+    "text": "Pokefan Damien",
+    "action": "EVENT",
+    "_look": "sheet:kx_woman.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:0:3"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 0,
+      "k": 3
+     }
     }
    },
    {
@@ -2435708,47 +2435804,66 @@
      }
     }
    },
-   {
-    "text": "Driver Zach",
-    "action": "EVENT",
-    "_look": "sheet:b2_c68.png",
-    "condition": [
-     "world:kalos_story:za_mode",
-     "za_mm03"
-    ],
-    "event": {
-     "lines": [
-      "Zach: You're the new one on Team MZ? I drive this city day and night. My promotion match - you're on!"
+   [
+    {
+     "text": "Driver Zach",
+     "action": "EVENT",
+     "_look": "sheet:b2_c68.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "za_mm03",
+      "world:kalos_royale:ticket:za_mm04"
      ],
-     "flag": "za_mm04",
-     "battle": {
-      "name": "Driver Zach",
-      "class": "DRIVER",
-      "sprite": "sd_cabbie.png",
-      "team": [
-       79,
-       16,
-       25
+     "event": {
+      "lines": [
+       "Zach: You're the new one on Team MZ? I drive this city day and night. My promotion match - you're on!"
       ],
-      "levels": [
-       8,
-       9,
-       9
-      ],
-      "rewards": {
-       "balls": 4
+      "flag": "za_mm04",
+      "battle": {
+       "name": "Driver Zach",
+       "class": "DRIVER",
+       "sprite": "sd_cabbie.png",
+       "team": [
+        79,
+        16,
+        25
+       ],
+       "levels": [
+        8,
+        9,
+        9
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Zach: Rank Y's yours. Mind the traffic!"
+        ]
+       }
       },
-      "dialogue": {
-       "player_won": [
-        "Zach: Rank Y's yours. Mind the traffic!"
-       ]
-      }
-     },
-     "done": [
-      "Zach: Need a lift? Ha - you'd rather walk and battle."
-     ]
+      "done": [
+       "Zach: Need a lift? Ha - you'd rather walk and battle."
+      ]
+     }
+    },
+    {
+     "text": "Driver Zach",
+     "action": "EVENT",
+     "_look": "sheet:b2_c68.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "za_mm03",
+      "not:world:kalos_royale:ticket:za_mm04"
+     ],
+     "event": {
+      "lines": [
+       "Driver Zach: Got a Challenger's Ticket for Rank Y? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
     }
-   },
+   ],
    {
     "text": "Feisty Chespin",
     "action": "EVENT",
@@ -2437427,67 +2437542,86 @@
       },
       "_look": "sheet:kx_gentleman.png"
      },
-     {
-      "text": "Waiter Rintaro",
-      "action": "EVENT",
-      "_look": "sheet:g5_rintaro.png",
-      "condition": [
-       "world:kalos_story:za_mode",
-       "za_lida"
-      ],
-      "event": {
-       "lines": [
-        "Rintaro: Your table is ready - and so is my trio. Rank V, served!"
+     [
+      {
+       "text": "Waiter Rintaro",
+       "action": "EVENT",
+       "_look": "sheet:g5_rintaro.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_lida",
+        "world:kalos_royale:ticket:za_mm08"
        ],
-       "flag": "za_mm08",
-       "battle": {
-        "name": "Waiter Rintaro",
-        "class": "WAITER",
-        "sprite": "exdy_waiter.png",
-        "team": [
-         512,
-         516,
-         514
+       "event": {
+        "lines": [
+         "Rintaro: Your table is ready - and so is my trio. Rank V, served!"
         ],
-        "levels": [
-         24,
-         24,
-         24
-        ],
-        "rewards": {
-         "balls": 4
-        },
-        "dialogue": {
-         "player_won": [
-          "Rintaro: Compliments to the Trainer."
-         ]
-        },
-        "movesets": {
-         "512": [
-          "PROTECT",
-          "SEED-BOMB",
-          "BITE",
-          "FURY-SWIPES"
+        "flag": "za_mm08",
+        "battle": {
+         "name": "Waiter Rintaro",
+         "class": "WAITER",
+         "sprite": "exdy_waiter.png",
+         "team": [
+          512,
+          516,
+          514
          ],
-         "516": [
-          "PROTECT",
-          "SCALD",
-          "BITE",
-          "FURY-SWIPES"
+         "levels": [
+          24,
+          24,
+          24
          ],
-         "514": [
-          "PROTECT",
-          "FLAME-BURST",
-          "BITE",
-          "FURY-SWIPES"
-         ]
-        }
-       },
-       "done": [
-        "Rintaro: Come back hungry."
-       ]
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Rintaro: Compliments to the Trainer."
+          ]
+         },
+         "movesets": {
+          "512": [
+           "PROTECT",
+           "SEED-BOMB",
+           "BITE",
+           "FURY-SWIPES"
+          ],
+          "516": [
+           "PROTECT",
+           "SCALD",
+           "BITE",
+           "FURY-SWIPES"
+          ],
+          "514": [
+           "PROTECT",
+           "FLAME-BURST",
+           "BITE",
+           "FURY-SWIPES"
+          ]
+         }
+        },
+        "done": [
+         "Rintaro: Come back hungry."
+        ]
+       }
+      },
+      {
+       "text": "Waiter Rintaro",
+       "action": "EVENT",
+       "_look": "sheet:g5_rintaro.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_lida",
+        "not:world:kalos_royale:ticket:za_mm08"
+       ],
+       "event": {
+        "lines": [
+         "Waiter Rintaro: Got a Challenger's Ticket for Rank V? No ticket, no match.",
+         "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+        ]
+       }
       }
-     },
+     ],
      {
       "text": "Full Course *",
       "action": "EVENT",
@@ -2438725,51 +2438859,71 @@
        ]
       }
      },
-     {
-      "text": "Corbeau",
-      "action": "EVENT",
-      "_look": "sheet:kxz_corbeau.png",
-      "condition": [
-       "world:kalos_story:za_mode",
-       "za_mm20",
-       "not:za_mm30_ivor"
-      ],
-      "event": {
-       "lines": [
-        "Corbeau: The Rust Syndicate's boss. Your Rank C match - and I don't hold back."
+     [
+      {
+       "text": "Corbeau",
+       "action": "EVENT",
+       "_look": "sheet:kxz_corbeau.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_mm20",
+        "not:za_mm30_ivor",
+        "world:kalos_royale:ticket:za_mm24"
        ],
-       "flag": "za_mm24",
-       "battle": {
-        "name": "Corbeau",
-        "class": "PKMN_TRAINER",
-        "sprite": "sd_corbeau.png",
-        "team": [
-         24,
-         130,
-         407,
-         545
+       "event": {
+        "lines": [
+         "Corbeau: The Rust Syndicate's boss. Your Rank C match - and I don't hold back."
         ],
-        "levels": [
-         50,
-         51,
-         51,
-         52
-        ],
-        "rewards": {
-         "balls": 4
+        "flag": "za_mm24",
+        "battle": {
+         "name": "Corbeau",
+         "class": "PKMN_TRAINER",
+         "sprite": "sd_corbeau.png",
+         "team": [
+          24,
+          130,
+          407,
+          545
+         ],
+         "levels": [
+          50,
+          51,
+          51,
+          52
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Corbeau: Ha! Rank C. You earned it."
+          ]
+         },
+         "mega": 545
         },
-        "dialogue": {
-         "player_won": [
-          "Corbeau: Ha! Rank C. You earned it."
-         ]
-        },
-        "mega": 545
-       },
-       "done": [
-        "Corbeau: Debts are debts. But you're all right."
-       ]
+        "done": [
+         "Corbeau: Debts are debts. But you're all right."
+        ]
+       }
+      },
+      {
+       "text": "Corbeau",
+       "action": "EVENT",
+       "_look": "sheet:kxz_corbeau.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_mm20",
+        "not:za_mm30_ivor",
+        "not:world:kalos_royale:ticket:za_mm24"
+       ],
+       "event": {
+        "lines": [
+         "Corbeau: Got a Challenger's Ticket for Rank C? No ticket, no match.",
+         "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+        ]
+       }
       }
-     }
+     ]
     ],
     "scenes": [
      {
@@ -2439191,7 +2439345,7 @@
    "cc................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.................Ncccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2439199,13 +2439353,13 @@
    "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "GD.........c........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc.............c....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cc............cc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc............cc..NNcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc............cc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc............cc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc............c.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cc.........c.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.........c........Nccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc...................lcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc...................Ncccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2439213,7 +2439367,7 @@
    "cc.....................lcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccc...........N........Ncccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccc......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2439351,6 +2439505,70 @@
     ]
    },
    {
+    "text": "Veteran Jules",
+    "action": "EVENT",
+    "_look": "sheet:kx_veteran_f.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:1:4"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 1,
+      "k": 4
+     }
+    }
+   },
+   {
+    "text": "Worker Fabien",
+    "action": "EVENT",
+    "_look": "sheet:kx_worker_1.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:1:0"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 1,
+      "k": 0
+     }
+    }
+   },
+   {
+    "text": "Backpacker Gisele",
+    "action": "EVENT",
+    "_look": "sheet:kx_backpacker.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:1:1"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 1,
+      "k": 1
+     }
+    }
+   },
+   {
+    "text": "Royale staff",
+    "action": "EVENT",
+    "_look": "sheet:kx_clerk.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:zone:1"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_app": true,
+     "lines": [
+      "Staff: Tonight's Battle Zone is right here. Win, and the points are yours!"
+     ]
+    }
+   },
+   {
     "text": "Wild Zone gate",
     "action": "EVENT",
     "_look": "sheet:kx_scientist_m.png",
@@ -2439360,6 +2439578,38 @@
     "event": {
      "world": "kalos_story",
      "wild_zone": 1
+    }
+   },
+   {
+    "text": "Fairy Tale Girl Hugo",
+    "action": "EVENT",
+    "_look": "sheet:kx_fairy_tale_girl.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:1:2"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 1,
+      "k": 2
+     }
+    }
+   },
+   {
+    "text": "Punk Ines",
+    "action": "EVENT",
+    "_look": "sheet:kx_punk_m.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:1:3"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 1,
+      "k": 3
+     }
     }
    },
    {
@@ -2440999,51 +2441249,71 @@
        ]
       }
      },
-     {
-      "text": "Canari",
-      "action": "EVENT",
-      "_look": "sheet:kxz_canari.png",
-      "condition": [
-       "world:kalos_story:za_mode",
-       "za_mm14_tarragon",
-       "not:za_mm19_josee"
-      ],
-      "event": {
-       "lines": [
-        "Canari: You beat my fan AND Tarragon? Okay, chat - stream's on. Rank E match, let's GO!"
+     [
+      {
+       "text": "Canari",
+       "action": "EVENT",
+       "_look": "sheet:kxz_canari.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_mm14_tarragon",
+        "not:za_mm19_josee",
+        "world:kalos_royale:ticket:za_mm14"
        ],
-       "flag": "za_mm14",
-       "battle": {
-        "name": "Canari",
-        "class": "PKMN_TRAINER",
-        "sprite": "sd_canari.png",
-        "team": [
-         695,
-         181,
-         618,
-         604
+       "event": {
+        "lines": [
+         "Canari: You beat my fan AND Tarragon? Okay, chat - stream's on. Rank E match, let's GO!"
         ],
-        "levels": [
-         37,
-         38,
-         38,
-         39
-        ],
-        "rewards": {
-         "balls": 4
+        "flag": "za_mm14",
+        "battle": {
+         "name": "Canari",
+         "class": "PKMN_TRAINER",
+         "sprite": "sd_canari.png",
+         "team": [
+          695,
+          181,
+          618,
+          604
+         ],
+         "levels": [
+          37,
+          38,
+          38,
+          39
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Canari: I forgot how fun battling is! Here - a signed plush for your Naveen."
+          ]
+         },
+         "mega": 604
         },
-        "dialogue": {
-         "player_won": [
-          "Canari: I forgot how fun battling is! Here - a signed plush for your Naveen."
-         ]
-        },
-        "mega": 604
-       },
-       "done": [
-        "Canari: Tell Naveen I said hi!"
-       ]
+        "done": [
+         "Canari: Tell Naveen I said hi!"
+        ]
+       }
+      },
+      {
+       "text": "Canari",
+       "action": "EVENT",
+       "_look": "sheet:kxz_canari.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_mm14_tarragon",
+        "not:za_mm19_josee",
+        "not:world:kalos_royale:ticket:za_mm14"
+       ],
+       "event": {
+        "lines": [
+         "Canari: Got a Challenger's Ticket for Rank E? No ticket, no match.",
+         "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+        ]
+       }
       }
-     },
+     ],
      {
       "text": "Canari ",
       "action": "EVENT",
@@ -2443538,7 +2443808,12 @@
         73,
         7
        ]
-      ]
+      ],
+      "glide": {
+       "rail": true,
+       "lift": 0.05,
+       "pace": 3
+      }
      }
     ]
    },
@@ -2443610,7 +2443885,12 @@
         109,
         6
        ]
-      ]
+      ],
+      "glide": {
+       "rail": true,
+       "lift": 0.05,
+       "pace": 3
+      }
      }
     ]
    },
@@ -2443682,7 +2443962,12 @@
         98,
         3
        ]
-      ]
+      ],
+      "glide": {
+       "rail": true,
+       "lift": 0.05,
+       "pace": 3
+      }
      }
     ]
    },
@@ -2443762,7 +2444047,12 @@
         29,
         12
        ]
-      ]
+      ],
+      "glide": {
+       "rail": true,
+       "lift": 0.05,
+       "pace": 3
+      }
      }
     ]
    },
@@ -2443842,7 +2444132,12 @@
         13,
         12
        ]
-      ]
+      ],
+      "glide": {
+       "rail": true,
+       "lift": 0.05,
+       "pace": 3
+      }
      }
     ]
    },
@@ -2443942,7 +2444237,12 @@
         17,
         30
        ]
-      ]
+      ],
+      "glide": {
+       "rail": true,
+       "lift": 0.05,
+       "pace": 3
+      }
      }
     ]
    },
@@ -2444042,7 +2444342,12 @@
         8,
         18
        ]
-      ]
+      ],
+      "glide": {
+       "rail": true,
+       "lift": 0.05,
+       "pace": 3
+      }
      }
     ]
    },
@@ -2444154,7 +2444459,12 @@
         61,
         44
        ]
-      ]
+      ],
+      "glide": {
+       "rail": true,
+       "lift": 0.05,
+       "pace": 3
+      }
      }
     ]
    }
@@ -2460583,7 +2460893,10 @@
         76,
         12
        ]
-      ]
+      ],
+      "glide": {
+       "pace": 3
+      }
      }
     ]
    },
@@ -2460619,7 +2460932,10 @@
         76,
         13
        ]
-      ]
+      ],
+      "glide": {
+       "pace": 3
+      }
      }
     ]
    },
@@ -2460655,7 +2460971,10 @@
         76,
         14
        ]
-      ]
+      ],
+      "glide": {
+       "pace": 3
+      }
      }
     ]
    },
@@ -2460691,7 +2461010,10 @@
         76,
         15
        ]
-      ]
+      ],
+      "glide": {
+       "pace": 3
+      }
      }
     ]
    },
@@ -2460739,7 +2461061,10 @@
         65,
         12
        ]
-      ]
+      ],
+      "glide": {
+       "pace": 3
+      }
      }
     ]
    },
@@ -2460787,7 +2461112,10 @@
         65,
         13
        ]
-      ]
+      ],
+      "glide": {
+       "pace": 3
+      }
      }
     ]
    },
@@ -2460835,7 +2461163,10 @@
         65,
         14
        ]
-      ]
+      ],
+      "glide": {
+       "pace": 3
+      }
      }
     ]
    },
@@ -2460883,7 +2461214,10 @@
         65,
         15
        ]
-      ]
+      ],
+      "glide": {
+       "pace": 3
+      }
      }
     ]
    }
@@ -2469205,7 +2469539,13 @@
           70,
           74
          ]
-        ]
+        ],
+        "glide": {
+         "span": true,
+         "arc": -1.5,
+         "pace": 5,
+         "vine": 0
+        }
        }
       ],
       "call": [
@@ -2469241,7 +2469581,13 @@
           62,
           81
          ]
-        ]
+        ],
+        "glide": {
+         "span": true,
+         "arc": -1.5,
+         "pace": 5,
+         "vine": 0
+        }
        }
       ],
       "call": [
@@ -2469269,7 +2469615,13 @@
           76,
           66
          ]
-        ]
+        ],
+        "glide": {
+         "span": true,
+         "arc": -1.5,
+         "pace": 5,
+         "vine": 1
+        }
        }
       ],
       "call": [
@@ -2469297,7 +2469649,13 @@
           75,
           68
          ]
-        ]
+        ],
+        "glide": {
+         "span": true,
+         "arc": -1.5,
+         "pace": 5,
+         "vine": 1
+        }
        }
       ],
       "call": [
@@ -2469329,7 +2469687,13 @@
           76,
           52
          ]
-        ]
+        ],
+        "glide": {
+         "span": true,
+         "arc": -1.5,
+         "pace": 5,
+         "vine": 2
+        }
        }
       ],
       "call": [
@@ -2469361,7 +2469725,13 @@
           78,
           63
          ]
-        ]
+        ],
+        "glide": {
+         "span": true,
+         "arc": -1.5,
+         "pace": 5,
+         "vine": 2
+        }
        }
       ],
       "call": [
@@ -2469401,7 +2469771,13 @@
           58,
           71
          ]
-        ]
+        ],
+        "glide": {
+         "span": true,
+         "arc": -1.5,
+         "pace": 5,
+         "vine": 3
+        }
        }
       ],
       "call": [
@@ -2469441,7 +2469817,13 @@
           71,
           46
          ]
-        ]
+        ],
+        "glide": {
+         "span": true,
+         "arc": -1.5,
+         "pace": 5,
+         "vine": 3
+        }
        }
       ],
       "call": [
@@ -2471142,7 +2471524,12 @@
         58,
         75
        ]
-      ]
+      ],
+      "glide": {
+       "rail": true,
+       "lift": 0.05,
+       "pace": 3
+      }
      }
     ]
    },
@@ -2471226,7 +2471613,12 @@
         52,
         24
        ]
-      ]
+      ],
+      "glide": {
+       "rail": true,
+       "lift": 0.05,
+       "pace": 3
+      }
      }
     ]
    },
@@ -2471310,7 +2471702,12 @@
         50,
         39
        ]
-      ]
+      ],
+      "glide": {
+       "rail": true,
+       "lift": 0.05,
+       "pace": 3
+      }
      }
     ]
    },
@@ -2471430,7 +2471827,12 @@
         72,
         28
        ]
-      ]
+      ],
+      "glide": {
+       "rail": true,
+       "lift": 0.05,
+       "pace": 3
+      }
      }
     ]
    },
@@ -2471614,7 +2472016,12 @@
         46,
         81
        ]
-      ]
+      ],
+      "glide": {
+       "rail": true,
+       "lift": 0.05,
+       "pace": 3
+      }
      }
     ]
    },
@@ -2471686,7 +2472093,12 @@
         65,
         67
        ]
-      ]
+      ],
+      "glide": {
+       "rail": true,
+       "lift": 0.05,
+       "pace": 3
+      }
      }
     ]
    },
@@ -2471758,7 +2472170,12 @@
         65,
         53
        ]
-      ]
+      ],
+      "glide": {
+       "rail": true,
+       "lift": 0.05,
+       "pace": 3
+      }
      }
     ]
    },
@@ -2471878,7 +2472295,12 @@
         55,
         37
        ]
-      ]
+      ],
+      "glide": {
+       "rail": true,
+       "lift": 0.05,
+       "pace": 3
+      }
      }
     ]
    },
@@ -2471942,7 +2472364,12 @@
         110,
         18
        ]
-      ]
+      ],
+      "glide": {
+       "rail": true,
+       "lift": 0.05,
+       "pace": 3
+      }
      }
     ]
    },
@@ -2472006,7 +2472433,12 @@
         98,
         18
        ]
-      ]
+      ],
+      "glide": {
+       "rail": true,
+       "lift": 0.05,
+       "pace": 3
+      }
      }
     ]
    },
@@ -2472070,7 +2472502,12 @@
         117,
         47
        ]
-      ]
+      ],
+      "glide": {
+       "rail": true,
+       "lift": 0.05,
+       "pace": 3
+      }
      }
     ]
    },
@@ -2472134,7 +2472571,12 @@
         117,
         35
        ]
-      ]
+      ],
+      "glide": {
+       "rail": true,
+       "lift": 0.05,
+       "pace": 3
+      }
      }
     ]
    }
@@ -2473149,13 +2473591,13 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccCD.............................................................................................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................................................................................................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........N...........................................................................................................>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............N..................................................N.......................N............................>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................................................................N...................................>",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccN..cccccc............................................................cccccccccc....ccccccccccccc..................................>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............N..................................................N................N......N............................>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................................................N...............NN..................................>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccN..cccccc............................................................cccccccccc...Nccccccccccccc..................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccc.........................................................N.ccccccccccccccccccccccccccccccccc...............................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccN..N..cc........................................................cccccccccccccccccccccccccccccccccccccccc............................>",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc........N..................................................ccccccccccccccccccccccccccccccccccccccccccccccc.........................>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccc......................>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc........N..................................................ccccccccccccccccccccccccccccccccccccccccccccccc.N.......................>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccc..N...................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................................N.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............>",
@@ -2473475,12 +2473917,44 @@
     "_look": "sheet:kx_gentleman.png"
    },
    {
+    "text": "Artist Oriane",
+    "action": "EVENT",
+    "_look": "sheet:kx_artist_f.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:2:4"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 2,
+      "k": 4
+     }
+    }
+   },
+   {
     "text": "Pyroar",
     "action": "EVENT",
     "event": {
      "lines": [
       "Bawarr!"
      ]
+    }
+   },
+   {
+    "text": "School Kid Maelle",
+    "action": "EVENT",
+    "_look": "sheet:kx_schoolgirl.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:2:2"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 2,
+      "k": 2
+     }
     }
    },
    {
@@ -2473493,6 +2473967,22 @@
     "event": {
      "world": "kalos_story",
      "wild_zone": 2
+    }
+   },
+   {
+    "text": "Royale staff",
+    "action": "EVENT",
+    "_look": "sheet:kx_clerk.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:zone:2"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_app": true,
+     "lines": [
+      "Staff: Tonight's Battle Zone is right here. Win, and the points are yours!"
+     ]
     }
    },
    {
@@ -2473528,6 +2474018,22 @@
       "lines": [
        "Woman: A Shiny Mareep, in Lumiose. Who'd believe it?"
       ]
+     }
+    }
+   },
+   {
+    "text": "Hiker Killian",
+    "action": "EVENT",
+    "_look": "sheet:kx_hiker.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:2:0"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 2,
+      "k": 0
      }
     }
    },
@@ -2473620,6 +2474126,38 @@
      ]
     },
     "_look": "sheet:kx_tourist_m.png"
+   },
+   {
+    "text": "Bird Keeper Lou",
+    "action": "EVENT",
+    "_look": "sheet:b2_c71.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:2:1"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 2,
+      "k": 1
+     }
+    }
+   },
+   {
+    "text": "Pokefan Noe",
+    "action": "EVENT",
+    "_look": "sheet:kx_woman.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:2:3"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 2,
+      "k": 3
+     }
+    }
    },
    {
     "text": "Ivor",
@@ -2474175,50 +2474713,69 @@
        "not:world:kalos_story:za_mode"
       ]
      },
-     {
-      "text": "Vinnie",
-      "action": "EVENT",
-      "_look": "sheet:kxz_vinnie.png",
-      "condition": [
-       "world:kalos_story:za_mode",
-       "za_dedenne"
-      ],
-      "event": {
-       "lines": [
-        "Vinnie: Jett's secretary. Rogue Megas are my department - so let's see if you can handle a Mega."
+     [
+      {
+       "text": "Vinnie",
+       "action": "EVENT",
+       "_look": "sheet:kxz_vinnie.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_dedenne",
+        "world:kalos_royale:ticket:za_vinnie"
        ],
-       "flag": "za_vinnie",
-       "battle": {
-        "name": "Vinnie",
-        "class": "PKMN_TRAINER",
-        "sprite": "px_vinnie.png",
-        "team": [
-         229,
-         319,
-         427,
-         780
+       "event": {
+        "lines": [
+         "Vinnie: Jett's secretary. Rogue Megas are my department - so let's see if you can handle a Mega."
         ],
-        "levels": [
-         30,
-         30,
-         30,
-         32
-        ],
-        "rewards": {
-         "balls": 4
+        "flag": "za_vinnie",
+        "battle": {
+         "name": "Vinnie",
+         "class": "PKMN_TRAINER",
+         "sprite": "px_vinnie.png",
+         "team": [
+          229,
+          319,
+          427,
+          780
+         ],
+         "levels": [
+          30,
+          30,
+          30,
+          32
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Vinnie: Impressive. AZ warned us about Mega Power two years ago. The Rogues began six months back."
+          ]
+         },
+         "mega": 780
         },
-        "dialogue": {
-         "player_won": [
-          "Vinnie: Impressive. AZ warned us about Mega Power two years ago. The Rogues began six months back."
-         ]
-        },
-        "mega": 780
-       },
-       "done": [
-        "Vinnie: Rogue Megas come through this office first. When one turns up, Team MZ will hear about it."
-       ]
+        "done": [
+         "Vinnie: Rogue Megas come through this office first. When one turns up, Team MZ will hear about it."
+        ]
+       }
+      },
+      {
+       "text": "Vinnie",
+       "action": "EVENT",
+       "_look": "sheet:kxz_vinnie.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_dedenne",
+        "not:world:kalos_royale:ticket:za_vinnie"
+       ],
+       "event": {
+        "lines": [
+         "Vinnie: Got a Challenger's Ticket for Vinnie's match? No ticket, no match.",
+         "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+        ]
+       }
       }
-     },
+     ],
      {
       "text": "Woman",
       "action": "EVENT",
@@ -2475127,49 +2475684,68 @@
       },
       "_look": "sheet:kx_schoolgirl.png"
      },
-     {
-      "text": "Xavi",
-      "action": "EVENT",
-      "_look": "sheet:kx_schoolboy.png",
-      "condition": [
-       "world:kalos_story:za_mode",
-       "za_naveen"
-      ],
-      "event": {
-       "lines": [
-        "Xavi: Academie Etoile's top student! My Rank W promotion - prepare to learn!"
+     [
+      {
+       "text": "Xavi",
+       "action": "EVENT",
+       "_look": "sheet:kx_schoolboy.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_naveen",
+        "world:kalos_royale:ticket:za_mm07"
        ],
-       "flag": "za_mm07",
-       "battle": {
-        "name": "Grade-Schooler Xavi",
-        "class": "SCHOOL_KID",
-        "sprite": "b2_school_kid_m.png",
-        "team": [
-         543,
-         315,
-         64,
-         676
+       "event": {
+        "lines": [
+         "Xavi: Academie Etoile's top student! My Rank W promotion - prepare to learn!"
         ],
-        "levels": [
-         20,
-         20,
-         21,
-         21
-        ],
-        "rewards": {
-         "balls": 4
+        "flag": "za_mm07",
+        "battle": {
+         "name": "Grade-Schooler Xavi",
+         "class": "SCHOOL_KID",
+         "sprite": "b2_school_kid_m.png",
+         "team": [
+          543,
+          315,
+          64,
+          676
+         ],
+         "levels": [
+          20,
+          20,
+          21,
+          21
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Xavi: I'll study harder..."
+          ]
+         }
         },
-        "dialogue": {
-         "player_won": [
-          "Xavi: I'll study harder..."
-         ]
-        }
-       },
-       "done": [
-        "Xavi: Rank W! You'd ace every class here."
-       ]
+        "done": [
+         "Xavi: Rank W! You'd ace every class here."
+        ]
+       }
+      },
+      {
+       "text": "Xavi",
+       "action": "EVENT",
+       "_look": "sheet:kx_schoolboy.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_naveen",
+        "not:world:kalos_royale:ticket:za_mm07"
+       ],
+       "event": {
+        "lines": [
+         "Xavi: Got a Challenger's Ticket for Rank W? No ticket, no match.",
+         "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+        ]
+       }
       }
-     },
+     ],
      {
       "text": "Teacher",
       "action": "EVENT",
@@ -2475490,7 +2476066,7 @@
    "cc<.....................................cccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccc.....................................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccN..................................cccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccJD.................................ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccJD................................Nccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccc...............................ccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccc.................................cccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccck................................ccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2475498,13 +2476074,13 @@
    "ccccccccccccccc...............................cccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccc..............................ccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccc.............................ccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccc............................cccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc...........................Ncccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc..........................Ncccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccc...........................ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccc..........................cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc.........................Ncccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccck.........................cccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccck.......................ccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc....................Ncccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc....................Nccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccccccc",
@@ -2475512,7 +2476088,7 @@
    "cccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc..................N.cccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccFD....................cccccccccccccccccccccccccccccccccc",
@@ -2475537,7 +2476113,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc.........N...........ccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccHD....................cccccccc.....ccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccHD....................cccccccc....Nccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc.....................ccc.........ccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc..................................cccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc..................................cccccc",
@@ -2475844,6 +2476420,38 @@
     }
    },
    {
+    "text": "Veteran Thibault",
+    "action": "EVENT",
+    "_look": "sheet:kx_veteran_f.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:3:4"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 3,
+      "k": 4
+     }
+    }
+   },
+   {
+    "text": "Worker Pascal",
+    "action": "EVENT",
+    "_look": "sheet:kx_worker_1.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:3:0"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 3,
+      "k": 0
+     }
+    }
+   },
+   {
     "text": "Girl in a kimono",
     "action": "EVENT",
     "event": {
@@ -2475852,6 +2476460,38 @@
      ]
     },
     "_look": "sheet:kx_furisode_3.png"
+   },
+   {
+    "text": "Backpacker Quitterie",
+    "action": "EVENT",
+    "_look": "sheet:kx_backpacker.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:3:1"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 3,
+      "k": 1
+     }
+    }
+   },
+   {
+    "text": "Royale staff",
+    "action": "EVENT",
+    "_look": "sheet:kx_clerk.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:zone:3"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_app": true,
+     "lines": [
+      "Staff: Tonight's Battle Zone is right here. Win, and the points are yours!"
+     ]
+    }
    },
    {
     "text": "Wild Zone gate",
@@ -2475863,6 +2476503,22 @@
     "event": {
      "world": "kalos_story",
      "wild_zone": 3
+    }
+   },
+   {
+    "text": "Fairy Tale Girl Remi",
+    "action": "EVENT",
+    "_look": "sheet:kx_fairy_tale_girl.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:3:2"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 3,
+      "k": 2
+     }
     }
    },
    {
@@ -2475976,6 +2476632,22 @@
     "condition": [
      "not:world:kalos_story:za_mode"
     ]
+   },
+   {
+    "text": "Punk Solene",
+    "action": "EVENT",
+    "_look": "sheet:kx_punk_m.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:3:3"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 3,
+      "k": 3
+     }
+    }
    },
    {
     "text": "Gogoat Shuttle",
@@ -2478807,51 +2479479,71 @@
       },
       "_look": "sheet:kx_waitress.png"
      },
-     {
-      "text": "Canari",
-      "action": "EVENT",
-      "_look": "sheet:kxz_canari.png",
-      "condition": [
-       "world:kalos_story:za_mode",
-       "za_mm26",
-       "not:za_mm37_2"
-      ],
-      "event": {
-       "lines": [
-        "Canari: Live from Hotel Richissime! DYN4MO's ace versus Team MZ - chat, are you ready?"
+     [
+      {
+       "text": "Canari",
+       "action": "EVENT",
+       "_look": "sheet:kxz_canari.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_mm26",
+        "not:za_mm37_2",
+        "world:kalos_royale:ticket:za_mm30_canari"
        ],
-       "flag": "za_mm30_canari",
-       "battle": {
-        "name": "Canari",
-        "class": "PKMN_TRAINER",
-        "sprite": "sd_canari.png",
-        "team": [
-         695,
-         181,
-         618,
-         604
+       "event": {
+        "lines": [
+         "Canari: Live from Hotel Richissime! DYN4MO's ace versus Team MZ - chat, are you ready?"
         ],
-        "levels": [
-         53,
-         54,
-         54,
-         55
-        ],
-        "rewards": {
-         "balls": 4
+        "flag": "za_mm30_canari",
+        "battle": {
+         "name": "Canari",
+         "class": "PKMN_TRAINER",
+         "sprite": "sd_canari.png",
+         "team": [
+          695,
+          181,
+          618,
+          604
+         ],
+         "levels": [
+          53,
+          54,
+          54,
+          55
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Canari: Aww, the stream's gonna love this anyway. Go get 'em!"
+          ]
+         },
+         "mega": 604
         },
-        "dialogue": {
-         "player_won": [
-          "Canari: Aww, the stream's gonna love this anyway. Go get 'em!"
-         ]
-        },
-        "mega": 604
-       },
-       "done": [
-        "Canari: Next round's the Fist of Justice. Ivor hits hard."
-       ]
+        "done": [
+         "Canari: Next round's the Fist of Justice. Ivor hits hard."
+        ]
+       }
+      },
+      {
+       "text": "Canari",
+       "action": "EVENT",
+       "_look": "sheet:kxz_canari.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_mm26",
+        "not:za_mm37_2",
+        "not:world:kalos_royale:ticket:za_mm30_canari"
+       ],
+       "event": {
+        "lines": [
+         "Canari: Got a Challenger's Ticket for Rank B (Jacinthe's tournament)? No ticket, no match.",
+         "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+        ]
+       }
       }
-     },
+     ],
      {
       "text": "Corbeau",
       "action": "EVENT",
@@ -2480151,51 +2480843,71 @@
        ]
       }
      },
-     {
-      "text": "Ivor",
-      "action": "EVENT",
-      "_look": "sheet:kxz_ivor.png",
-      "condition": [
-       "world:kalos_story:za_mode",
-       "za_mm19_gwynn",
-       "not:za_mm30_canari"
-      ],
-      "event": {
-       "lines": [
-        "Ivor: You found Gwynn! The Fist of Justice owes you - and now, our Rank D match!"
+     [
+      {
+       "text": "Ivor",
+       "action": "EVENT",
+       "_look": "sheet:kxz_ivor.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_mm19_gwynn",
+        "not:za_mm30_canari",
+        "world:kalos_royale:ticket:za_mm19"
        ],
-       "flag": "za_mm19",
-       "battle": {
-        "name": "Ivor",
-        "class": "BLACK_BELT",
-        "sprite": "sd_ivor.png",
-        "team": [
-         214,
-         308,
-         68,
-         870
+       "event": {
+        "lines": [
+         "Ivor: You found Gwynn! The Fist of Justice owes you - and now, our Rank D match!"
         ],
-        "levels": [
-         45,
-         46,
-         46,
-         47
-        ],
-        "rewards": {
-         "balls": 4
+        "flag": "za_mm19",
+        "battle": {
+         "name": "Ivor",
+         "class": "BLACK_BELT",
+         "sprite": "sd_ivor.png",
+         "team": [
+          214,
+          308,
+          68,
+          870
+         ],
+         "levels": [
+          45,
+          46,
+          46,
+          47
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Ivor: Justice... is yours."
+          ]
+         },
+         "mega": 870
         },
-        "dialogue": {
-         "player_won": [
-          "Ivor: Justice... is yours."
-         ]
-        },
-        "mega": 870
-       },
-       "done": [
-        "Ivor: The Wild Zones should set Pokemon free!"
-       ]
+        "done": [
+         "Ivor: The Wild Zones should set Pokemon free!"
+        ]
+       }
+      },
+      {
+       "text": "Ivor",
+       "action": "EVENT",
+       "_look": "sheet:kxz_ivor.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_mm19_gwynn",
+        "not:za_mm30_canari",
+        "not:world:kalos_royale:ticket:za_mm19"
+       ],
+       "event": {
+        "lines": [
+         "Ivor: Got a Challenger's Ticket for Rank D? No ticket, no match.",
+         "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+        ]
+       }
       }
-     },
+     ],
      {
       "text": "Josee",
       "action": "EVENT",
@@ -2481221,55 +2481933,75 @@
     ],
     "_look": "sheet:kx_worker_2.png"
    },
-   {
-    "text": "Grisham",
-    "action": "EVENT",
-    "_look": "sheet:kxz_grisham.png",
-    "condition": [
-     "world:kalos_story:za_mode",
-     "za_mm35_az",
-     "not:za_mm37_5"
-    ],
-    "event": {
-     "lines": [
-      "Grisham: Team MZ keeps Floette, then. So be it - but you'll earn Rank A from me. Six Pokemon. No mercy."
+   [
+    {
+     "text": "Grisham",
+     "action": "EVENT",
+     "_look": "sheet:kxz_grisham.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "za_mm35_az",
+      "not:za_mm37_5",
+      "world:kalos_royale:ticket:za_mm35"
      ],
-     "flag": "za_mm35",
-     "battle": {
-      "name": "Grisham",
-      "class": "PKMN_TRAINER",
-      "sprite": "sd_grisham.png",
-      "team": [
-       675,
-       687,
-       668,
-       248,
-       373,
-       6
+     "event": {
+      "lines": [
+       "Grisham: Team MZ keeps Floette, then. So be it - but you'll earn Rank A from me. Six Pokemon. No mercy."
       ],
-      "levels": [
-       61,
-       61,
-       61,
-       62,
-       62,
-       63
-      ],
-      "rewards": {
-       "balls": 4
+      "flag": "za_mm35",
+      "battle": {
+       "name": "Grisham",
+       "class": "PKMN_TRAINER",
+       "sprite": "sd_grisham.png",
+       "team": [
+        675,
+        687,
+        668,
+        248,
+        373,
+        6
+       ],
+       "levels": [
+        61,
+        61,
+        61,
+        62,
+        62,
+        63
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Grisham: Rank A. ...Then protect this city, Team MZ. Team Flare Nouveau will be watching."
+        ]
+       },
+       "mega": 6
       },
-      "dialogue": {
-       "player_won": [
-        "Grisham: Rank A. ...Then protect this city, Team MZ. Team Flare Nouveau will be watching."
-       ]
-      },
-      "mega": 6
-     },
-     "done": [
-      "Grisham: Coffee's still on the house."
-     ]
+      "done": [
+       "Grisham: Coffee's still on the house."
+      ]
+     }
+    },
+    {
+     "text": "Grisham",
+     "action": "EVENT",
+     "_look": "sheet:kxz_grisham.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "za_mm35_az",
+      "not:za_mm37_5",
+      "not:world:kalos_royale:ticket:za_mm35"
+     ],
+     "event": {
+      "lines": [
+       "Grisham: Got a Challenger's Ticket for Rank A? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
     }
-   },
+   ],
    [
     {
      "text": "Taunie",
@@ -2481280,7 +2482012,8 @@
       "world:kalos_story:za_partner:taunie",
       "world:kalos_story:za_starter:152",
       "za_royale_14",
-      "not:za_mm39_battle"
+      "not:za_mm39_battle",
+      "world:kalos_royale:ticket:za_mm39_battle"
      ],
      "event": {
       "lines": [
@@ -2481297,6 +2482030,77 @@
         160,
         310,
         500,
+        670
+       ],
+       "levels": [
+        70,
+        70,
+        71,
+        71,
+        71,
+        72
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Taunie: ...You really are the best. Hey - there's Emma."
+        ]
+       },
+       "mega": 670
+      },
+      "done": [
+       "..."
+      ]
+     }
+    },
+    {
+     "text": "Taunie",
+     "action": "EVENT",
+     "_look": "sheet:kxz_taunie.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "world:kalos_story:za_partner:taunie",
+      "world:kalos_story:za_starter:152",
+      "za_royale_14",
+      "not:za_mm39_battle",
+      "not:world:kalos_royale:ticket:za_mm39_battle"
+     ],
+     "event": {
+      "lines": [
+       "Taunie: Got a Challenger's Ticket for Reward match 15? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Taunie",
+     "action": "EVENT",
+     "_look": "sheet:kxz_taunie.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "world:kalos_story:za_partner:taunie",
+      "world:kalos_story:za_starter:498",
+      "za_royale_14",
+      "not:za_mm39_battle",
+      "world:kalos_royale:ticket:za_mm39_battle"
+     ],
+     "event": {
+      "lines": [
+       "Taunie: Reward match fifteen is me. Floette and me, at full power!"
+      ],
+      "flag": "za_mm39_battle",
+      "battle": {
+       "name": "Taunie",
+       "class": "PKMN_TRAINER",
+       "sprite": "sd_taunie.png",
+       "team": [
+        678,
+        706,
+        154,
+        310,
+        160,
         670
        ],
        "levels": [
@@ -2481331,7 +2482135,27 @@
       "world:kalos_story:za_partner:taunie",
       "world:kalos_story:za_starter:498",
       "za_royale_14",
-      "not:za_mm39_battle"
+      "not:za_mm39_battle",
+      "not:world:kalos_royale:ticket:za_mm39_battle"
+     ],
+     "event": {
+      "lines": [
+       "Taunie: Got a Challenger's Ticket for Reward match 15? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Taunie",
+     "action": "EVENT",
+     "_look": "sheet:kxz_taunie.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "world:kalos_story:za_partner:taunie",
+      "world:kalos_story:za_starter:158",
+      "za_royale_14",
+      "not:za_mm39_battle",
+      "world:kalos_royale:ticket:za_mm39_battle"
      ],
      "event": {
       "lines": [
@@ -2481345,9 +2482169,9 @@
        "team": [
         678,
         706,
-        154,
+        500,
         310,
-        160,
+        154,
         670
        ],
        "levels": [
@@ -2481382,23 +2482206,43 @@
       "world:kalos_story:za_partner:taunie",
       "world:kalos_story:za_starter:158",
       "za_royale_14",
-      "not:za_mm39_battle"
+      "not:za_mm39_battle",
+      "not:world:kalos_royale:ticket:za_mm39_battle"
      ],
      "event": {
       "lines": [
-       "Taunie: Reward match fifteen is me. Floette and me, at full power!"
+       "Taunie: Got a Challenger's Ticket for Reward match 15? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Urbain",
+     "action": "EVENT",
+     "_look": "sheet:kxz_urbain.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "world:kalos_story:za_partner:urbain",
+      "world:kalos_story:za_starter:152",
+      "za_royale_14",
+      "not:za_mm39_battle",
+      "world:kalos_royale:ticket:za_mm39_battle"
+     ],
+     "event": {
+      "lines": [
+       "Urbain: Reward match fifteen is me. Floette and me, at full power!"
       ],
       "flag": "za_mm39_battle",
       "battle": {
-       "name": "Taunie",
+       "name": "Urbain",
        "class": "PKMN_TRAINER",
-       "sprite": "sd_taunie.png",
+       "sprite": "sd_urbain.png",
        "team": [
         678,
         706,
-        500,
+        160,
         310,
-        154,
+        500,
         670
        ],
        "levels": [
@@ -2481414,7 +2482258,7 @@
        },
        "dialogue": {
         "player_won": [
-         "Taunie: ...You really are the best. Hey - there's Emma."
+         "Urbain: ...You really are the best. Hey - there's Emma."
         ]
        },
        "mega": 670
@@ -2481433,7 +2482277,27 @@
       "world:kalos_story:za_partner:urbain",
       "world:kalos_story:za_starter:152",
       "za_royale_14",
-      "not:za_mm39_battle"
+      "not:za_mm39_battle",
+      "not:world:kalos_royale:ticket:za_mm39_battle"
+     ],
+     "event": {
+      "lines": [
+       "Urbain: Got a Challenger's Ticket for Reward match 15? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Urbain",
+     "action": "EVENT",
+     "_look": "sheet:kxz_urbain.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "world:kalos_story:za_partner:urbain",
+      "world:kalos_story:za_starter:498",
+      "za_royale_14",
+      "not:za_mm39_battle",
+      "world:kalos_royale:ticket:za_mm39_battle"
      ],
      "event": {
       "lines": [
@@ -2481447,9 +2482311,9 @@
        "team": [
         678,
         706,
-        160,
+        154,
         310,
-        500,
+        160,
         670
        ],
        "levels": [
@@ -2481484,45 +2482348,13 @@
       "world:kalos_story:za_partner:urbain",
       "world:kalos_story:za_starter:498",
       "za_royale_14",
-      "not:za_mm39_battle"
+      "not:za_mm39_battle",
+      "not:world:kalos_royale:ticket:za_mm39_battle"
      ],
      "event": {
       "lines": [
-       "Urbain: Reward match fifteen is me. Floette and me, at full power!"
-      ],
-      "flag": "za_mm39_battle",
-      "battle": {
-       "name": "Urbain",
-       "class": "PKMN_TRAINER",
-       "sprite": "sd_urbain.png",
-       "team": [
-        678,
-        706,
-        154,
-        310,
-        160,
-        670
-       ],
-       "levels": [
-        70,
-        70,
-        71,
-        71,
-        71,
-        72
-       ],
-       "rewards": {
-        "balls": 4
-       },
-       "dialogue": {
-        "player_won": [
-         "Urbain: ...You really are the best. Hey - there's Emma."
-        ]
-       },
-       "mega": 670
-      },
-      "done": [
-       "..."
+       "Urbain: Got a Challenger's Ticket for Reward match 15? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
       ]
      }
     },
@@ -2481535,7 +2482367,8 @@
       "world:kalos_story:za_partner:urbain",
       "world:kalos_story:za_starter:158",
       "za_royale_14",
-      "not:za_mm39_battle"
+      "not:za_mm39_battle",
+      "world:kalos_royale:ticket:za_mm39_battle"
      ],
      "event": {
       "lines": [
@@ -2481574,6 +2482407,25 @@
       },
       "done": [
        "..."
+      ]
+     }
+    },
+    {
+     "text": "Urbain",
+     "action": "EVENT",
+     "_look": "sheet:kxz_urbain.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "world:kalos_story:za_partner:urbain",
+      "world:kalos_story:za_starter:158",
+      "za_royale_14",
+      "not:za_mm39_battle",
+      "not:world:kalos_royale:ticket:za_mm39_battle"
+     ],
+     "event": {
+      "lines": [
+       "Urbain: Got a Challenger's Ticket for Reward match 15? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
       ]
      }
     }
@@ -2486060,9 +2486912,9 @@
      "c........................cc",
      "c............N......N.....c",
      "c.........................c",
-     "c.........N...............c",
+     "c...N.....N...............c",
      "c...N...........N.........c",
-     "c.c.......................c",
+     "c.!.......................c",
      "cc.c..N...........N.......c",
      "c.c.......................c",
      "c.....c..cccvvvccc...c...cc",
@@ -2486148,6 +2487000,19 @@
        "done": [
         "L: Zygarde is waiting at Prism Tower."
        ]
+      }
+     },
+     {
+      "text": "Royale app",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm03"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "royale_app": true
       }
      },
      [
@@ -2487020,7 +2487885,25 @@
        "L: The one that gives, and the one that takes. Mable knows the first. Grisham, the second."
       ]
      }
-    ]
+    ],
+    "signs": [
+     [
+      "(A comfy lobby seat. Rest a while?)"
+     ]
+    ],
+    "sign_events": {
+     "2,10": {
+      "text": "Lobby seat",
+      "action": "EVENT",
+      "condition": [
+       "world:kalos_story:za_mode"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "bench": true
+      }
+     }
+    }
    },
    "hotel_z_2f": {
     "theme": "room",
@@ -2487790,16 +2488673,16 @@
    "ccccccccccccc.................ccccc...................ccc.................cccc.cccccccccccccc........cc.cccccccccccccccccccccccccccccccc.c........ccccccccccccccccccccccc.......c..........................................................cc",
    "ccccccccccc............cccc....ccc...................ccccc.............cccc.cccccccccccccccc........ccc.ccccccccccccccccccccccccccccccc.ccc........cccccccccccccccccccccc........c...........................................................",
    "cccccccc...............ccccc.........................ccccc..........cccc.cccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccc.....cccc...........................................................",
-   "ccccc..........hh......ccccc..................cccc....ccc............c.ccccccccccccccccccc........cccccccc.cc.....................cccccccccccc.......cccccccccccccccccccc.....cccccc.........................................................",
+   "ccccc..........hh......ccccc............N.....cccc....ccc............c.ccccccccccccccccccc........cccccccc.cc.....................cccccccccccc.......cccccccccccccccccccc.....cccccc.........................................................",
    "cc............h.........ccc...................ccccc.........cccc.....cccccccccccccccccccc........cccccccccccc.....................ccccccccccccc.......cccccccccccccccccc......ccccccccc......................................................",
    "c.............................................cccc.......ccccccc......cccccccccccccccccc.......cccccccccccccc.....................cccccccccccccc.......ccccccccccccccccc.....cccccccccccc....................................................",
    "...............................................cc.....ccccccccccc.....cccccccccccccccccc......ccccccccccccccc.q........qq.........ccccccccccccccc.......cccccccccccccccc.....ccccccccccccccc.................................................",
    "...................................ccc....c..........cccccccccccc.....ccccccccccccccccc......cccccccccccccccc.....................cccccccccccccccc.......cccccccccccccc......ccccccccccccccccc...............................................",
-   "..................................cccc...............ccccccccccccc.....ccccccccccccccc......ccccccccccccccccc.....................ccccccccccccccccc......cccccccccccccc.....ccccccccccccccccccccc............................................",
-   "..................................cccc............cccccccccccccccc.....ccccccccccccccc.....cccccccccccccccccc.....................cccccccccccccccccc......ccccccccccccc.....ccccccccccccccccccccc............................................",
+   "..................................cccc..............Nccccccccccccc.....ccccccccccccccc......ccccccccccccccccc.....................ccccccccccccccccc......cccccccccccccc.....ccccccccccccccccccccc............................................",
+   "............................N.....cccc............cccccccccccccccc.....ccccccccccccccc.....cccccccccccccccccc.....................cccccccccccccccccc......ccccccccccccc.....ccccccccccccccccccccc............................................",
    "...........................ccc....cccc.........cccccccccccccccccccc.....ccccccccccccc....X.cccccccccccccccccc.....................ccccccccccccccccccc.....ccccccccccccc.....cccccccccccccccccccccccc.........................................",
    "...........................cccc.....c.......ccccccccccccccccccccccc.....ccccccccccccc.....ccccccccccccccccccc.....................ccccccccccccccccccc......ccccccccccc......cccccccccccccccccccccccccccc.....................................",
-   "..........................ccccc...........cccccccccccccccccccccccccc.....cccccccccccc....cccccccccccccccccccc.....................cccccccccccccccccccc.....ccccccccccc.....ccccccccccccccccccccccccccccccc...................................",
+   "..........................ccccc.........N.cccccccccccccccccccccccccc.....cccccccccccc....cccccccccccccccccccc.....................cccccccccccccccccccc.....ccccccccccc.....ccccccccccccccccccccccccccccccc...................................",
    "...........................ccc..........cccccccccccccccccccccccccccc.....cccc.....ccc....cccccccccccccccccccc.....................cccccccccccccccccccc.....ccccccccccc.....cccccccccccccccccccccccccccccccccc................................",
    "....................................cccccccccccccccccccccccccccccccc.....cc..............cccccccccccccccccccc.....................cccccccccccccccccccc.............ccc.....ccccccccccccccccccccccccccccccccccccc.............................",
    "..................................cccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccc.....................cccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccccc..........................",
@@ -2487812,13 +2488695,13 @@
    "................ccccccccccccccc....cccccccccccccccccccccccccccccc.............................ccccccccccccccc.....................ccccccccccccccc.............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....",
    ".............ccccccccccccccccccc...cccccccccccccccccccccccccccccc.............................ccccccccccccccc.....c...............ccccccccccccccc..............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.",
    "........cccccccccccccccccccccccc...ccccccccccccccccccccccccccccc.............ccccc.c..........ccccccccccccccc....ccc..............ccccccccccccccc............ccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   ".ccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc............ccccccc............cccccccccccccc....ccc..............cccccccccccccc............ccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   ".ccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccN...........ccccccc............cccccccccccccc....ccc..............cccccccccccccc............ccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc...........ccccccccc.............................ccc.......................................ccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc...........ccccccccc..............................c............cc.........................cccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc...........ccccccccc.....................................................................c.ccccccccc.....N.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc..Nccccccccccccccccccccccccccccc...........ccccccccc.......................................................................ccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc...........ccccccccc.......................................................................ccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccc..................ccccccccccccccccccccccccccccc............ccccccc...........ccccccccccccccccc...................cccccccccccccc............ccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc.......N..........ccccccccccccccccccccccccccccc............ccccccc...........ccccccccccccccccc...................cccccccccccccc............ccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccc...X..............ccccccccccccccccccccccccccccc.............ccccc............ccccccccccccccccc...................cccccccccccccc.............ccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccc..................cccccccccccccccccccccccccccccc.............................ccccccccccccccccc...................ccccccccccccccc..............................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccc.............................ccccccccccccccAD...................cccccccccccccccc.............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2487910,6 +2488793,70 @@
   "signs": [],
   "people": [
    {
+    "text": "Artist Yanis",
+    "action": "EVENT",
+    "_look": "sheet:kx_artist_f.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:4:4"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 4,
+      "k": 4
+     }
+    }
+   },
+   {
+    "text": "Bird Keeper Victoire",
+    "action": "EVENT",
+    "_look": "sheet:b2_c71.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:4:1"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 4,
+      "k": 1
+     }
+    }
+   },
+   {
+    "text": "Hiker Ulysse",
+    "action": "EVENT",
+    "_look": "sheet:kx_hiker.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:4:0"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 4,
+      "k": 0
+     }
+    }
+   },
+   {
+    "text": "Royale staff",
+    "action": "EVENT",
+    "_look": "sheet:kx_clerk.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:zone:4"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_app": true,
+     "lines": [
+      "Staff: Tonight's Battle Zone is right here. Win, and the points are yours!"
+     ]
+    }
+   },
+   {
     "text": "Wild Zone gate",
     "action": "EVENT",
     "_look": "sheet:kx_scientist_m.png",
@@ -2487919,6 +2488866,22 @@
     "event": {
      "world": "kalos_story",
      "wild_zone": 4
+    }
+   },
+   {
+    "text": "Pokefan Xavier",
+    "action": "EVENT",
+    "_look": "sheet:kx_woman.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:4:3"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 4,
+      "k": 3
+     }
     }
    },
    {
@@ -2487973,6 +2488936,22 @@
       "lines": [
        "Woman: Take good care of Fennekin for me!"
       ]
+     }
+    }
+   },
+   {
+    "text": "School Kid Wendy",
+    "action": "EVENT",
+    "_look": "sheet:kx_schoolgirl.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:4:2"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 4,
+      "k": 2
      }
     }
    },
@@ -2488210,47 +2489189,66 @@
      }
     }
    },
-   {
-    "text": "Office Worker Yvon",
-    "action": "EVENT",
-    "_look": "sheet:b2_c52.png",
-    "condition": [
-     "world:kalos_story:za_mode",
-     "za_mm05"
-    ],
-    "event": {
-     "lines": [
-      "Yvon: Overtime all day, battles all night. Rank X is my match - let's go!"
+   [
+    {
+     "text": "Office Worker Yvon",
+     "action": "EVENT",
+     "_look": "sheet:b2_c52.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "za_mm05",
+      "world:kalos_royale:ticket:za_mm06"
      ],
-     "flag": "za_mm06",
-     "battle": {
-      "name": "Office Worker Yvon",
-      "class": "OFFICE_WORKER",
-      "sprite": "sd_officeworker.png",
-      "team": [
-       682,
-       684,
-       666
+     "event": {
+      "lines": [
+       "Yvon: Overtime all day, battles all night. Rank X is my match - let's go!"
       ],
-      "levels": [
-       15,
-       15,
-       16
-      ],
-      "rewards": {
-       "balls": 4
+      "flag": "za_mm06",
+      "battle": {
+       "name": "Office Worker Yvon",
+       "class": "OFFICE_WORKER",
+       "sprite": "sd_officeworker.png",
+       "team": [
+        682,
+        684,
+        666
+       ],
+       "levels": [
+        15,
+        15,
+        16
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Yvon: Back to the office for me..."
+        ]
+       }
       },
-      "dialogue": {
-       "player_won": [
-        "Yvon: Back to the office for me..."
-       ]
-      }
-     },
-     "done": [
-      "Yvon: Rank X suits you."
-     ]
+      "done": [
+       "Yvon: Rank X suits you."
+      ]
+     }
+    },
+    {
+     "text": "Office Worker Yvon",
+     "action": "EVENT",
+     "_look": "sheet:b2_c52.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "za_mm05",
+      "not:world:kalos_royale:ticket:za_mm06"
+     ],
+     "event": {
+      "lines": [
+       "Office Worker Yvon: Got a Challenger's Ticket for Rank X? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
     }
-   },
+   ],
    {
     "text": "Terri",
     "action": "EVENT",
@@ -2490898,7 +2491896,8 @@
      "condition": [
       "world:kalos_story:za_mode",
       "za_mm38",
-      "not:za_royale_1"
+      "not:za_royale_1",
+      "world:kalos_royale:ticket:za_royale_1"
      ],
      "event": {
       "lines": [
@@ -2490937,8 +2491936,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_mm38",
+      "not:za_royale_1",
+      "not:world:kalos_royale:ticket:za_royale_1"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 1? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_1",
-      "not:za_royale_2"
+      "not:za_royale_2",
+      "world:kalos_royale:ticket:za_royale_2"
      ],
      "event": {
       "lines": [
@@ -2490982,8 +2491999,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_1",
+      "not:za_royale_2",
+      "not:world:kalos_royale:ticket:za_royale_2"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 2? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_2",
-      "not:za_royale_3"
+      "not:za_royale_3",
+      "world:kalos_royale:ticket:za_royale_3"
      ],
      "event": {
       "lines": [
@@ -2491027,8 +2492062,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_2",
+      "not:za_royale_3",
+      "not:world:kalos_royale:ticket:za_royale_3"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 3? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_3",
-      "not:za_royale_4"
+      "not:za_royale_4",
+      "world:kalos_royale:ticket:za_royale_4"
      ],
      "event": {
       "lines": [
@@ -2491072,8 +2492125,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_3",
+      "not:za_royale_4",
+      "not:world:kalos_royale:ticket:za_royale_4"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 4? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_4",
-      "not:za_royale_5"
+      "not:za_royale_5",
+      "world:kalos_royale:ticket:za_royale_5"
      ],
      "event": {
       "lines": [
@@ -2491116,8 +2492187,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_4",
+      "not:za_royale_5",
+      "not:world:kalos_royale:ticket:za_royale_5"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 5? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_5",
-      "not:za_royale_6"
+      "not:za_royale_6",
+      "world:kalos_royale:ticket:za_royale_6"
      ],
      "event": {
       "lines": [
@@ -2491161,8 +2492250,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_5",
+      "not:za_royale_6",
+      "not:world:kalos_royale:ticket:za_royale_6"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 6? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_6",
-      "not:za_royale_7"
+      "not:za_royale_7",
+      "world:kalos_royale:ticket:za_royale_7"
      ],
      "event": {
       "lines": [
@@ -2491206,8 +2492313,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_6",
+      "not:za_royale_7",
+      "not:world:kalos_royale:ticket:za_royale_7"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 7? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_7",
-      "not:za_royale_8"
+      "not:za_royale_8",
+      "world:kalos_royale:ticket:za_royale_8"
      ],
      "event": {
       "lines": [
@@ -2491251,8 +2492376,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_7",
+      "not:za_royale_8",
+      "not:world:kalos_royale:ticket:za_royale_8"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 8? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_8",
-      "not:za_royale_9"
+      "not:za_royale_9",
+      "world:kalos_royale:ticket:za_royale_9"
      ],
      "event": {
       "lines": [
@@ -2491295,8 +2492438,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_8",
+      "not:za_royale_9",
+      "not:world:kalos_royale:ticket:za_royale_9"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 9? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_9",
-      "not:za_royale_10"
+      "not:za_royale_10",
+      "world:kalos_royale:ticket:za_royale_10"
      ],
      "event": {
       "lines": [
@@ -2491339,8 +2492500,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_9",
+      "not:za_royale_10",
+      "not:world:kalos_royale:ticket:za_royale_10"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 10? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_10",
-      "not:za_royale_11"
+      "not:za_royale_11",
+      "world:kalos_royale:ticket:za_royale_11"
      ],
      "event": {
       "lines": [
@@ -2491386,8 +2492565,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_10",
+      "not:za_royale_11",
+      "not:world:kalos_royale:ticket:za_royale_11"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 11? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_11",
-      "not:za_royale_12"
+      "not:za_royale_12",
+      "world:kalos_royale:ticket:za_royale_12"
      ],
      "event": {
       "lines": [
@@ -2491437,8 +2492634,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_11",
+      "not:za_royale_12",
+      "not:world:kalos_royale:ticket:za_royale_12"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 12? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_12",
-      "not:za_royale_13"
+      "not:za_royale_13",
+      "world:kalos_royale:ticket:za_royale_13"
      ],
      "event": {
       "lines": [
@@ -2491484,8 +2492699,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_12",
+      "not:za_royale_13",
+      "not:world:kalos_royale:ticket:za_royale_13"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 13? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_13",
-      "not:za_royale_14"
+      "not:za_royale_14",
+      "world:kalos_royale:ticket:za_royale_14"
      ],
      "event": {
       "lines": [
@@ -2491531,8 +2492764,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_13",
+      "not:za_royale_14",
+      "not:world:kalos_royale:ticket:za_royale_14"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 14? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_mm39",
-      "not:za_royale_16"
+      "not:za_royale_16",
+      "world:kalos_royale:ticket:za_royale_16"
      ],
      "event": {
       "lines": [
@@ -2491578,8 +2492829,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_mm39",
+      "not:za_royale_16",
+      "not:world:kalos_royale:ticket:za_royale_16"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 16? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_16",
-      "not:za_royale_17"
+      "not:za_royale_17",
+      "world:kalos_royale:ticket:za_royale_17"
      ],
      "event": {
       "lines": [
@@ -2491623,8 +2492892,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_16",
+      "not:za_royale_17",
+      "not:world:kalos_royale:ticket:za_royale_17"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 17? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_17",
-      "not:za_royale_18"
+      "not:za_royale_18",
+      "world:kalos_royale:ticket:za_royale_18"
      ],
      "event": {
       "lines": [
@@ -2491670,8 +2492957,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_17",
+      "not:za_royale_18",
+      "not:world:kalos_royale:ticket:za_royale_18"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 18? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_18",
-      "not:za_royale_19"
+      "not:za_royale_19",
+      "world:kalos_royale:ticket:za_royale_19"
      ],
      "event": {
       "lines": [
@@ -2491717,8 +2493022,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_18",
+      "not:za_royale_19",
+      "not:world:kalos_royale:ticket:za_royale_19"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 19? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_19",
-      "not:za_royale_20"
+      "not:za_royale_20",
+      "world:kalos_royale:ticket:za_royale_20"
      ],
      "event": {
       "lines": [
@@ -2491754,6 +2493077,23 @@
        "is_boss_battle": true,
        "mega": 780
       }
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "za_royale_19",
+      "not:za_royale_20",
+      "not:world:kalos_royale:ticket:za_royale_20"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 20? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
      }
     },
     {
@@ -2512105,7 +2513445,12 @@
         37,
         7
        ]
-      ]
+      ],
+      "glide": {
+       "rail": true,
+       "lift": 0.05,
+       "pace": 3
+      }
      }
     ]
    }
@@ -2516087,14 +2517432,22 @@
        {
         "you": [
          [
-          15,
-          74
+          14,
+          17
+         ],
+         [
+          14,
+          70
          ],
          [
           13,
           74
          ]
-        ]
+        ],
+        "glide": {
+         "span": true,
+         "pace": 2
+        }
        }
       ]
      }
@@ -2810455,7 +2811808,7 @@
    "ccc^................................................cccc......cc............c.........^c",
    "cccc^.............................c.....................cc..cccc...........ccN.......^cc",
    "ccccc^...................................cc.................ccc....c.......cc........^cc",
-   "cccccc^^.................................cc....cc....................................^cc",
+   "cccccc^^.................................cc....cc.........................N..........^cc",
    "cccccccc^........................................cccc...............c................^cc",
    "ccccccccc^^.........c..............................ccc..............................^ccc",
    "ccccccccccc^^^....................................c........cc.......................^ccc",
@@ -2810578,6 +2811931,24 @@
     "event": {
      "world": "paldea_lp",
      "machine": true
+    }
+   },
+   {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_1",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
     }
    },
    {
@@ -2814003,7 +2815374,7 @@
    "^....cccccccDcccccccccc.c.........c..cccDcccDcccccccccccccc",
    "^....cccccccccccccccccc.c....N....c..ccccccccccccccccc....<",
    "^....cccccccccccccccccc...........c..ccccccccccccccccc....<",
-   "^....cccccccccccccccccc...........c..ccccccccccccccccc....<",
+   "^....cccccccccccccccccc......N....c..ccccccccccccccccc....<",
    "^....cccccccccccccccccc............c.cccccccccccccccccccccc",
    "^....cccccc..........c.........................Dccccccccccc",
    "^....cccccD.....................................cccccccccc.",
@@ -2814377,6 +2815748,19 @@
      "shop": "Kanto Crepes",
      "lines": [
       "Vendor: Fresh crepes at Kanto Crepes! Something sweet for the road?"
+     ]
+    }
+   },
+   {
+    "text": "Chic Kebab",
+    "action": "EVENT",
+    "_look": "sheet:b2_c79.png",
+    "event": {
+     "world": "meals",
+     "meal": "kebab",
+     "shop": "Chic Kebab",
+     "lines": [
+      "Vendor: Chic Kebab! Hot off the grill - something tasty for the road?"
      ]
     }
    },
@@ -2816281,7 +2817665,7 @@
    "ccccccccccccccccccc................................................................ccN..^",
    "cccccccccccccccccc..................................................................NcN.^",
    "ccccccccccccccccc......cc.............................................................cc^",
-   "ccccccccccccccccc.....cccc............................................................cc^",
+   "ccccccccccccccccc.....cccc.........................................................N..cc^",
    "cccccccccccccccc.....ccccccc.....................ccc...................................N^",
    "ccccccccccccccc.....cccccccc..............cccccccc...cc.................................^",
    "ccccccccccccccc.....ccccccc..............ccccccccc...cc.................................^",
@@ -2816430,6 +2817814,24 @@
     "event": {
      "world": "paldea_lp",
      "machine": true
+    }
+   },
+   {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_2",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
     }
    },
    {
@@ -2818232,7 +2819634,7 @@
    ".......cccccccccccccccccccccccccccc......c................c..cc....................N.............<",
    ".......cccccccccccccccccccccccccccc.....c..................c..cc....................N.....c......<",
    ".......cccccccccccccccccccccccccccc.....c...................c..cc..................cc....ccccccccc",
-   ".......cccccc...........cccccccccc......c.c.................c....c....................N..........<",
+   ".......cccccc...........cccccccccc......c.c.................c....c...............N....N..........<",
    ".......ccccccc...............ccccc......c.c..................c....c..............................<",
    ".......ccccccc...............ccccc......c.c...................c...cc....................cccccccccc",
    ".......cccccD................ccccc......c.c....................c....c....................c....N..<",
@@ -2818461,6 +2819863,24 @@
     "event": {
      "world": "paldea_lp",
      "machine": true
+    }
+   },
+   {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_3",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
     }
    },
    {
@@ -2823924,7 +2825344,19 @@
      "lines": [
       "(A yellow stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_sw6"
+     "flag": "pd_stake_sw6",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_sw0",
+      "pd_stake_sw1",
+      "pd_stake_sw2",
+      "pd_stake_sw3",
+      "pd_stake_sw4",
+      "pd_stake_sw5",
+      "pd_stake_sw6",
+      "pd_stake_sw7"
+     ],
+     "colour": "yellow"
     }
    },
    {
@@ -2829299,7 +2830731,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)"
+     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ],
@@ -2830030,7 +2831463,19 @@
      "lines": [
       "(A purple stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_se7"
+     "flag": "pd_stake_se7",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_se0",
+      "pd_stake_se1",
+      "pd_stake_se2",
+      "pd_stake_se3",
+      "pd_stake_se4",
+      "pd_stake_se5",
+      "pd_stake_se6",
+      "pd_stake_se7"
+     ],
+     "colour": "purple"
     }
    },
    {
@@ -2832721,7 +2834166,19 @@
      "lines": [
       "(A purple stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_se5"
+     "flag": "pd_stake_se5",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_se0",
+      "pd_stake_se1",
+      "pd_stake_se2",
+      "pd_stake_se3",
+      "pd_stake_se4",
+      "pd_stake_se5",
+      "pd_stake_se6",
+      "pd_stake_se7"
+     ],
+     "colour": "purple"
     }
    },
    {
@@ -2833457,7 +2834914,19 @@
      "lines": [
       "(A purple stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_se4"
+     "flag": "pd_stake_se4",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_se0",
+      "pd_stake_se1",
+      "pd_stake_se2",
+      "pd_stake_se3",
+      "pd_stake_se4",
+      "pd_stake_se5",
+      "pd_stake_se6",
+      "pd_stake_se7"
+     ],
+     "colour": "purple"
     }
    },
    {
@@ -2834936,7 +2836405,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight purple stakes are out. The Grasswither Shrine's chains have fallen away!)"
+     "(All eight purple stakes are out. The Grasswither Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ],
@@ -2838106,7 +2839576,7 @@
    "c<........cc...................Dcccccc...c...................ccccccc............./cc...cccccc.........N..........c....N.N......^ccccc",
    "c<........cc...................cccccc..ccc../.............cc....cccccc.............cc..ccccDc....................c.....cN......^ccccc",
    "c<........cc....cc...............cccc.ccc...c............c........cc............c..ccc..cc.................c.....c....ccc......^ccccc",
-   "c<........cc....cc......................c..c............c...........c.........../...c......................c.....c.............^ccccc",
+   "c<........cc....cc......................c..c............c...........c.........../...c......................c.....c...N.........^ccccc",
    "c<........cccccccc......................c.cc...........c............c...........c.cc.......................ccccccc.............^ccccc",
    "c<.........cccccc.........................c.c........................c..........cccc........................ccccc..............^ccccc",
    "c<.......................................cc.c.........c..............c..........cccc...........................................^ccccc",
@@ -2838445,6 +2839915,24 @@
     "event": {
      "world": "paldea_lp",
      "machine": true
+    }
+   },
+   {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_4",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
     }
    },
    [
@@ -2838821,7 +2840309,19 @@
      "lines": [
       "(A purple stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_se3"
+     "flag": "pd_stake_se3",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_se0",
+      "pd_stake_se1",
+      "pd_stake_se2",
+      "pd_stake_se3",
+      "pd_stake_se4",
+      "pd_stake_se5",
+      "pd_stake_se6",
+      "pd_stake_se7"
+     ],
+     "colour": "purple"
     }
    },
    [
@@ -2841628,7 +2843128,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight purple stakes are out. The Grasswither Shrine's chains have fallen away!)"
+     "(All eight purple stakes are out. The Grasswither Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ]
@@ -2844983,7 +2846484,19 @@
      "lines": [
       "(A yellow stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_sw2"
+     "flag": "pd_stake_sw2",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_sw0",
+      "pd_stake_sw1",
+      "pd_stake_sw2",
+      "pd_stake_sw3",
+      "pd_stake_sw4",
+      "pd_stake_sw5",
+      "pd_stake_sw6",
+      "pd_stake_sw7"
+     ],
+     "colour": "yellow"
     }
    },
    {
@@ -2845365,7 +2846878,19 @@
      "lines": [
       "(A purple stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_se0"
+     "flag": "pd_stake_se0",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_se0",
+      "pd_stake_se1",
+      "pd_stake_se2",
+      "pd_stake_se3",
+      "pd_stake_se4",
+      "pd_stake_se5",
+      "pd_stake_se6",
+      "pd_stake_se7"
+     ],
+     "colour": "purple"
     }
    },
    {
@@ -2848081,7 +2849606,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight purple stakes are out. The Grasswither Shrine's chains have fallen away!)"
+     "(All eight purple stakes are out. The Grasswither Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    },
    {
@@ -2848108,7 +2849634,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)"
+     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ]
@@ -2850505,7 +2852032,19 @@
      "lines": [
       "(A purple stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_se2"
+     "flag": "pd_stake_se2",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_se0",
+      "pd_stake_se1",
+      "pd_stake_se2",
+      "pd_stake_se3",
+      "pd_stake_se4",
+      "pd_stake_se5",
+      "pd_stake_se6",
+      "pd_stake_se7"
+     ],
+     "colour": "purple"
     }
    },
    {
@@ -2850811,7 +2852350,19 @@
      "lines": [
       "(A purple stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_se6"
+     "flag": "pd_stake_se6",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_se0",
+      "pd_stake_se1",
+      "pd_stake_se2",
+      "pd_stake_se3",
+      "pd_stake_se4",
+      "pd_stake_se5",
+      "pd_stake_se6",
+      "pd_stake_se7"
+     ],
+     "colour": "purple"
     }
    },
    {
@@ -2851873,7 +2853424,19 @@
      "lines": [
       "(A purple stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_se1"
+     "flag": "pd_stake_se1",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_se0",
+      "pd_stake_se1",
+      "pd_stake_se2",
+      "pd_stake_se3",
+      "pd_stake_se4",
+      "pd_stake_se5",
+      "pd_stake_se6",
+      "pd_stake_se7"
+     ],
+     "colour": "purple"
     }
    },
    {
@@ -2853813,7 +2855376,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight purple stakes are out. The Grasswither Shrine's chains have fallen away!)"
+     "(All eight purple stakes are out. The Grasswither Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ]
@@ -2855916,7 +2857480,19 @@
      "lines": [
       "(A yellow stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_sw4"
+     "flag": "pd_stake_sw4",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_sw0",
+      "pd_stake_sw1",
+      "pd_stake_sw2",
+      "pd_stake_sw3",
+      "pd_stake_sw4",
+      "pd_stake_sw5",
+      "pd_stake_sw6",
+      "pd_stake_sw7"
+     ],
+     "colour": "yellow"
     }
    },
    {
@@ -2859183,7 +2860759,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)"
+     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ],
@@ -2860682,7 +2862259,19 @@
      "lines": [
       "(A yellow stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_sw3"
+     "flag": "pd_stake_sw3",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_sw0",
+      "pd_stake_sw1",
+      "pd_stake_sw2",
+      "pd_stake_sw3",
+      "pd_stake_sw4",
+      "pd_stake_sw5",
+      "pd_stake_sw6",
+      "pd_stake_sw7"
+     ],
+     "colour": "yellow"
     }
    },
    {
@@ -2861460,7 +2863049,19 @@
      "lines": [
       "(A yellow stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_sw5"
+     "flag": "pd_stake_sw5",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_sw0",
+      "pd_stake_sw1",
+      "pd_stake_sw2",
+      "pd_stake_sw3",
+      "pd_stake_sw4",
+      "pd_stake_sw5",
+      "pd_stake_sw6",
+      "pd_stake_sw7"
+     ],
+     "colour": "yellow"
     }
    },
    {
@@ -2862091,7 +2863692,19 @@
      "lines": [
       "(A yellow stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_sw1"
+     "flag": "pd_stake_sw1",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_sw0",
+      "pd_stake_sw1",
+      "pd_stake_sw2",
+      "pd_stake_sw3",
+      "pd_stake_sw4",
+      "pd_stake_sw5",
+      "pd_stake_sw6",
+      "pd_stake_sw7"
+     ],
+     "colour": "yellow"
     }
    },
    {
@@ -2864394,7 +2866007,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)"
+     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ]
@@ -2864457,7 +2866071,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccc.ccc.cc................................................ccc..c........Nc.c...cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.....ccc................................................cc...c.........c.c...cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc........................................................ccc..c....c.cc.c.....cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccc...........................................................c..c..c....c...cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc...........................................................c..c.Nc....c...cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc......c.......c.................................................cc.....c....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc...................cccDccc................................................c.cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc...N.....c.....c....ccc.ccccccccccN...N.......N........cccDcccD.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2864591,13 +2866205,13 @@
    "cccccccccccccccccccccc^............................cDccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc..........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccc^..........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccc...c......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc.N.c......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc^..c...............N.....c..c.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc^..............cc.Nc.c..ccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccc..c...........ccccccc...c.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc^..c............cNNNc.....c...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc^...........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccc^^^^........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc^^^^...........N............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc^c^^^.................^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccc.ccc^cc^^^^....^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
@@ -2865239,6 +2866853,19 @@
       "TM161": 1
      },
      "flag": "pd_levincia_32"
+    }
+   },
+   {
+    "text": "Chic Kebab",
+    "action": "EVENT",
+    "_look": "sheet:b2_c79.png",
+    "event": {
+     "world": "meals",
+     "meal": "kebab",
+     "shop": "Chic Kebab",
+     "lines": [
+      "Vendor: Chic Kebab! Hot off the grill - something tasty for the road?"
+     ]
     }
    },
    {
@@ -2866784,6 +2868411,19 @@
     }
    },
    {
+    "text": "Chic Kebab",
+    "action": "EVENT",
+    "_look": "sheet:b2_c79.png",
+    "event": {
+     "world": "meals",
+     "meal": "kebab",
+     "shop": "Chic Kebab",
+     "lines": [
+      "Vendor: Chic Kebab! Hot off the grill - something tasty for the road?"
+     ]
+    }
+   },
+   {
     "text": "Shop",
     "action": "SHOP",
     "_look": "sheet:b2_c79.png"
@@ -2866811,6 +2868451,24 @@
     "text": "Shop",
     "action": "SHOP",
     "_look": "sheet:b2_c79.png"
+   },
+   {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_5",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
+    }
    }
   ],
   "edge_to": {
@@ -2869268,7 +2870926,7 @@
    "c.........................c.c......../c.....c..................ccc.........../.ccc../..........ccc..........^ccccccc",
    "ccccc.....................c.c.....ccc.cc.....c..cc.c....c.....cccc...........cc....c............cN...........^cccccc",
    "ccc...ccccc..............cc..../cc.....c.......ccccccccccccccc.................cccc............ccc............^ccccc",
-   "cccc......c.ccccccc.....cc...cc....................c..................c.......................................^ccccc",
+   "cccc......c.ccccccc.....cc...cc....................c..................c.......................N...............^ccccc",
    "ccccc.c/c..cccccccc.ccccc....c........................................c........................................^cccc",
    "ccccccc...........c/c.................................................c................................N.......^cccc",
    "ccccccc.............c.........c...............................c......c..........................................^ccc",
@@ -2869276,7 +2870934,7 @@
    "ccccccccc............c..........................................cc...............................................^cc",
    "cccccccccc...........cc........c..................................................................................^c",
    "ccccccccccc..........//........ccc.................................................................................^",
-   "cccccccccccc..........c.........cc..................................................ccc............................^",
+   "cccccccccccc..........c.........ccN.................................................ccc............................^",
    "ccccccccccccc.........cc........ccc..............................................cccccc.......cc...........ccc.....^",
    "cccccccccccccc........cc.........ccN..............................................cc.cc.........c..........ccc.....^",
    "ccccccccccccccc........c.........cc...............................................cc.cc.cccDcc..cc.........ccc.cc..^",
@@ -2869421,6 +2871079,24 @@
     }
    },
    {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_8",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
+    }
+   },
+   {
     "text": "Armor Collector",
     "action": "EVENT",
     "_look": "sheet:b2_c79.png",
@@ -2869430,6 +2871106,19 @@
      "gives": [
       "AUSPICIOUS_ARMOR",
       "MALICIOUS_ARMOR"
+     ]
+    }
+   },
+   {
+    "text": "Chic Kebab",
+    "action": "EVENT",
+    "_look": "sheet:b2_c79.png",
+    "event": {
+     "world": "meals",
+     "meal": "kebab",
+     "shop": "Chic Kebab",
+     "lines": [
+      "Vendor: Chic Kebab! Hot off the grill - something tasty for the road?"
      ]
     }
    },
@@ -2880783,7 +2882472,19 @@
      "lines": [
       "(A light-blue stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_ne5"
+     "flag": "pd_stake_ne5",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_ne0",
+      "pd_stake_ne1",
+      "pd_stake_ne2",
+      "pd_stake_ne3",
+      "pd_stake_ne4",
+      "pd_stake_ne5",
+      "pd_stake_ne6",
+      "pd_stake_ne7"
+     ],
+     "colour": "light-blue"
     }
    },
    {
@@ -2886578,7 +2888279,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight light-blue stakes are out. The Firescourge Shrine's chains have fallen away!)"
+     "(All eight light-blue stakes are out. The Firescourge Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ]
@@ -2895163,7 +2896865,7 @@
    "cccccccc^...cc......ccc.........cN........................cccccccc.....cDccc.......ccccc..c....<cccccccccccccccccccccccccccc",
    "cccccccc^....c.....cc........NNNcc.........................ccccccc....ccccccc......ccccc...c....<ccccccccccccccccccccccccccc",
    "ccccccccc^...c..............cN..cc..........................cccccccc.ccccccc........ccccc..c.....ccccccccccccccccccccccccccc",
-   "ccccccccc^..../....cc......cc.N.................cc..........ccccc.c..cccccc..c.......ccccc..c.....cccccccccccccccccccccccccc",
+   "ccccccccc^..../....cc......ccNN.................cc..........ccccc.c..cccccc..c.......ccccc..c.....cccccccccccccccccccccccccc",
    "ccccccccc^....c.....c..c....cc..............................ccc......c.c.............cccccc.c.....cccccccccccccccccccccccccc",
    "cccccccccc^....c....c......................................N///.......................ccccc.Ncc....ccccccccccccccccccccccccc",
    "cccccccccc^....cc..../........................................c..../..................Dccccc.......ccccccccccccccccccccccccc",
@@ -2895227,7 +2896929,7 @@
    "cccccccc........ccccc.....ccccc.......cc.c..cc...............ccc................cc......c.....cccc............cccccc..cc...c",
    "ccccccc..........ccccc....cccccc......ccccc.cc..........................................cc.....cc.........../ccc...cccc....c",
    "ccccccc..........cccc......ccc.........cccc..cc.....................................c...cc......cc......cccc/.......c......>",
-   "ccccccc........c.ccccc.........c........cc.c.cc/........................................ccc.....//....ccccc.....ccc.........",
+   "ccccccc........c.ccccc.........c........cc.c.cc/......................N.................ccc.....//....ccccc.....ccc.........",
    "cccccc.........c.ccccc..................cc.c.../........................................ccc.....cc..c.c.......ccccc.........",
    "cccccc...........cccccc......c..........cc...../c........................................ccc..ccccccc........ccccccc........",
    "cccccc............ccccD....c.............cc.....cc.........................................cccccccc.......cc.cccccc.........",
@@ -2895413,6 +2897115,24 @@
     "text": "Shop",
     "action": "SHOP",
     "_look": "sheet:b2_c79.png"
+   },
+   {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_6",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
+    }
    },
    {
     "text": "Pokemon Center",
@@ -2895805,6 +2897525,19 @@
     }
    },
    {
+    "text": "Chic Kebab",
+    "action": "EVENT",
+    "_look": "sheet:b2_c79.png",
+    "event": {
+     "world": "meals",
+     "meal": "kebab",
+     "shop": "Chic Kebab",
+     "lines": [
+      "Vendor: Chic Kebab! Hot off the grill - something tasty for the road?"
+     ]
+    }
+   },
+   {
     "text": "Item ball",
     "action": "EVENT",
     "no_tag": true,
@@ -2895923,7 +2897656,19 @@
      "lines": [
       "(A yellow stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_sw7"
+     "flag": "pd_stake_sw7",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_sw0",
+      "pd_stake_sw1",
+      "pd_stake_sw2",
+      "pd_stake_sw3",
+      "pd_stake_sw4",
+      "pd_stake_sw5",
+      "pd_stake_sw6",
+      "pd_stake_sw7"
+     ],
+     "colour": "yellow"
     }
    },
    {
@@ -2898219,7 +2899964,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)"
+     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ]
@@ -2898242,7 +2899988,7 @@
    "^...............c....................................ccc/c.........ccc...ccc.............ccccc..................../.............N............^",
    "^.............../.....................................cc/ccccc/ccccc.....cc...............cccc....................c.......ccNNNcc............^",
    "^...............c......................................c/ccccc/cccccccccccc...............ccccc...................cc......ccNN.cc............^",
-   "^...............c..............................................cc.ccccccccc.......N........cccc...................cc.........................^",
+   "^...............c..............................................cc.ccccccccc.......N........cccc...................cc.......N.................^",
    "^...........cc..c...................................................ccccc...................cccc..................cc.........................^",
    "^.........cc....cc................................................c.........................cccc..................ccc........................^",
    "^................c..........................................c............N...................cccc..................//........................^",
@@ -2898504,6 +2900250,24 @@
       "CALM_MINT": 1
      },
      "flag": "pd_porto_marinada_1"
+    }
+   },
+   {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_7",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
     }
    },
    {
@@ -2905813,7 +2907577,19 @@
      "lines": [
       "(A green stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_nw2"
+     "flag": "pd_stake_nw2",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_nw0",
+      "pd_stake_nw1",
+      "pd_stake_nw2",
+      "pd_stake_nw3",
+      "pd_stake_nw4",
+      "pd_stake_nw5",
+      "pd_stake_nw6",
+      "pd_stake_nw7"
+     ],
+     "colour": "green"
     }
    },
    {
@@ -2906257,7 +2908033,19 @@
      "lines": [
       "(A green stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_nw6"
+     "flag": "pd_stake_nw6",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_nw0",
+      "pd_stake_nw1",
+      "pd_stake_nw2",
+      "pd_stake_nw3",
+      "pd_stake_nw4",
+      "pd_stake_nw5",
+      "pd_stake_nw6",
+      "pd_stake_nw7"
+     ],
+     "colour": "green"
     }
    },
    {
@@ -2909822,7 +2911610,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight green stakes are out. The Groundblight Shrine's chains have fallen away!)"
+     "(All eight green stakes are out. The Groundblight Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ]
@@ -2911707,8 +2913496,8 @@
    "ccc^....cc...........cccc......Dcc.ccc....ccc..c/..ccccccD..............cc............^ccccccccccccccccccc",
    "cccc^....NcN.......cDccN........ccccccc........c.c.cccccccc...........cccc..........^^cccccccccccccccccccc",
    "cccc^.....NN.......ccc...c........cccccc.....cccccccccccccc..........Dccccc........^cccccccccccccccccccccc",
-   "ccccc^....Ncc.....cc....cccD.....Dcccccc.....cccccccccccccc..........ccccccN......^ccccccccccccccccccccccc",
-   "cccccc^....cc.....ccc.Ncccccc.....ccccccc......ccccccccccc..........cccccccc.....^cccccccccccccccccccccccc",
+   "ccccc^N...Ncc.....cc....cccD.....Dcccccc.....cccccccccccccc..........ccccccN......^ccccccccccccccccccccccc",
+   "cccccc^....cc.....ccc.Ncccccc.....ccccccc....N.ccccccccccc..........cccccccc.....^cccccccccccccccccccccccc",
    "ccccccc^...........ccccccccccc.....ccccccc.c.ccccccccccc............ccccccccc..^^ccccccccccccccccccccccccc",
    "ccccccc^............c..ccccccc.......cccccc..cccccccccc...............cccccc..^ccccccccccccccccccccccccccc",
    "cccccccc^...........^...ccccccD......cccccc.N.ccccccc..................ccc...^cccccccccccccccccccccccccccc",
@@ -2912410,6 +2914199,24 @@
     "_look": "sheet:b2_c79.png"
    },
    {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_9",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
+    }
+   },
+   {
     "text": "Shop",
     "action": "SHOP",
     "_look": "sheet:b2_c79.png"
@@ -2912444,6 +2914251,19 @@
       "X_ATTACK": 1
      },
      "flag": "pd_medali_2"
+    }
+   },
+   {
+    "text": "Chic Kebab",
+    "action": "EVENT",
+    "_look": "sheet:b2_c79.png",
+    "event": {
+     "world": "meals",
+     "meal": "kebab",
+     "shop": "Chic Kebab",
+     "lines": [
+      "Vendor: Chic Kebab! Hot off the grill - something tasty for the road?"
+     ]
     }
    },
    {
@@ -2914973,7 +2916793,7 @@
      "cc.......cc................cc",
      "cc..cc...c.................cc",
      "cccccc.ccc.cccccccccccccccccc",
-     "cccccN......N...N..........cc",
+     "cccccN......N...N.....N....cc",
      "ccc...........c...c..c.....cc",
      "ccc......cccc.cc..cc.ccc..ccc",
      "ccc......ccccccc.cccccccccccc",
@@ -2915292,7 +2917112,15 @@
         "pd_larry"
        ]
       }
-     ]
+     ],
+     {
+      "text": "Chef",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "event": {
+       "world": "paldea_tera_chef"
+      }
+     }
     ],
     "edge_to": {},
     "theme": "room",
@@ -2915347,7 +2917175,7 @@
    "c^..........cc..c............cc.N............ccc.cccccccccccccccccccccccccc",
    "c/.........ccccc.............ccN.Ncc.........c..ccccccccccccccccccccccccccc",
    "^c........cccccc................NNcc........//.cccccccccccccccccccccccccccc",
-   "^.........ccccc................................cccccccccccccccccccccccccccc",
+   "^.........ccccc.............N..................cccccccccccccccccccccccccccc",
    "c^.......cccccc.........................c.....ccccccccccccccccccccccccccccc",
    "c.cc..c...cccc.........../c............cc....cccccccccccccccccccccccccccccc",
    "cc.cc.......cc................c/ccccc/cccc.c..ccccccccccccccccccccccccccccc",
@@ -2915363,7 +2917191,7 @@
    "ccccccccc......cc.....//..c.............ccccccccccccccccccccccccccccccccccc",
    "ccccccccc.ccc..cc.....c..................cccccccccccccccccccccccccccccccccc",
    "cccccccccccccc.cccc.ccccc................ccccccc..^cccccccccccccccccccccccc",
-   "ccccccccccccccccccc.ccc..c................cc.c.....^ccccccccccccccccccccccc",
+   "ccccccccccccccccccc.ccc..cN...............cc.c.....^ccccccccccccccccccccccc",
    "ccccccccccccccccc...ccc...cc...............c....c...^cccccccccccccccccccccc",
    "ccccccccccccccccc....cc..ccc............c......ccc...^ccccccccccccccccccccc",
    "cccccccccccccccccc..c.....c.............c.cc...cc.....^cccccccccccccccccccc",
@@ -2915537,6 +2917365,37 @@
     "text": "Shop",
     "action": "SHOP",
     "_look": "sheet:b2_c79.png"
+   },
+   {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_10",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
+    }
+   },
+   {
+    "text": "Chic Kebab",
+    "action": "EVENT",
+    "_look": "sheet:b2_c79.png",
+    "event": {
+     "world": "meals",
+     "meal": "kebab",
+     "shop": "Chic Kebab",
+     "lines": [
+      "Vendor: Chic Kebab! Hot off the grill - something tasty for the road?"
+     ]
+    }
    },
    {
     "text": "Item ball",
@@ -2917147,7 +2919006,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................cccccccccc.<ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccc..c.................cc...................c....cc........c..ccccc...........cccc............c./....cccccccccccccccccccccccccccccc...c.....c....cccccccccccccccc.....................cc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................ccccccccccc<cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccc...c.................N...................cc....cccc.......cccccc..N...........cc..........cc...c..ccccccccccccccccccccccccccccccc....c.....c....cccccccccccccc......................c...c..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................cccccccccccc..<ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c.......ccccccccccccccccccccccc...cc................NN.N................cc....ccccc......cccccccc.............ccN......ccc....cccccccccccccccccccccccccccccccccc....c.....cc...ccccccccccccc........................c..c....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN..............cccccccccc....<ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccc....c.................NN..................cc...ccccccc......ccccccccccccc........cc....cc......ccccccccccccccccccccccccccccccccccc.....c.....c....cccccccccc........./c..cc...........c..c....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN..............cccccccccc....<ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccc....c..............N..NN..................cc...ccccccc......ccccccccccccc........cc....cc......ccccccccccccccccccccccccccccccccccc.....c.....c....cccccccccc........./c..cc...........c..c....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc/ccccccccccc......<cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccc....c.................cc..................ccc..cccccccc......c.ccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccc....c......c..cccccccccc..c......./.ccccccccc......ccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccc.ccccccccc.......<ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccc...c.................cc..................ccc..ccccccccc.........ccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccc....c.......cccccccccccc........cc/cc..ccccccc.....ccc.c.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc........<ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccc...c....................................ccc..ccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....c......ccccccccccc......c.cc..cc..cccccccccc...cccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2918351,6 +2920210,24 @@
       "EXP_CANDY_M": 1
      },
      "flag": "pd_dalizapa_6"
+    }
+   },
+   {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_12",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
     }
    },
    {
@@ -2921644,7 +2923521,19 @@
      "lines": [
       "(A green stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_nw7"
+     "flag": "pd_stake_nw7",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_nw0",
+      "pd_stake_nw1",
+      "pd_stake_nw2",
+      "pd_stake_nw3",
+      "pd_stake_nw4",
+      "pd_stake_nw5",
+      "pd_stake_nw6",
+      "pd_stake_nw7"
+     ],
+     "colour": "green"
     }
    },
    {
@@ -2926171,7 +2928060,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight green stakes are out. The Groundblight Shrine's chains have fallen away!)"
+     "(All eight green stakes are out. The Groundblight Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ]
@@ -2926373,7 +2928263,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccc......................cccccc...c....ccc...cc........c........c.........ccc..ccc............ccccccc...c...c.....................................cccc................c.......ccN........cccccc...............c.................................cccccccccc.cccc.ccc...................................................c....ccccccccc..................................cccccccccccccccc..c......ccc....cccc.....c..........c....................ccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccc.....................cccccc....c....///............ccc.......c.........cccc..cc.............cccccccccc...c......................................ccc........................c..NN.N...ccccccc................c.............................../.ccccccccc.cccc.cc...................................................cc....ccccccccc................../.................ccccccccccccc..........ccc....cccc................c..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc.....................cccccc....c....cccc...........cccc......cc...cc...c.cc..c..............cccccccccc...........................................ccc.........................N.cc.....ccccccc.....cccc.......c.............................c.ccccccc..c.cccc......................................................c....cccccccccc.................cc................ccccccccccccc...c.......cc....ccccc................cc.........cc..cc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc.....................cccccc..........ccc...........cccc.......ccccccccc...cccc...............ccccccccc/..........................................ccc...........................cc......cccccc.....ccccc......c...........................cc..ccccc......cccc.c...................................................cc...ccccccccccc................cc.................ccccccccccccc...c......ccc....cccc.......c.........//...........c.c...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc.....................cccccc..........ccc...........cccc.......ccccccccc...cccc...............ccccccccc/..........................................ccc........................N..cc......cccccc.....ccccc......c...........................cc..ccccc......cccc.c...................................................cc...ccccccccccc................cc.................ccccccccccccc...c......ccc....cccc.......c.........//...........c.c...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccc..c..................cccccc...c...................cccccc...cc..cccc.........c................ccccccccc/cc..............cccc.................ccccccc.............c......................cccccc.....cccc........c.........................cc..ccccc....c..ccc..c...................................................c...ccccccccccc.................c...cc.............ccccccccccc.....c......ccc....cc........c..........cc.......ccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccc.....................cccccc...c...................ccccccccccc................................ccccccccc/cc..............cccccccc..ccc....cccc.....cc....................................cccccc.....cccc........c........................cc...ccccc...cc..ccc.cc..................................................cc...ccccccccccc..N..................cc.............ccccccccccc....c.......ccc...cc........cc..........cc.....ccccc..c..c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccc.ccccccccc.....................cccccc...cc...................ccccccccc.................................cccccc..c.cc..............cccccccc.ccccccc..........cc....................................ccccccccc..cccc........c........................c...ccccc...cc...ccccc...................................................c...ccccccccccc......................c..............cccccccccc.....c......ccc..............c............c...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2928096,6 +2929986,24 @@
     "text": "Pokemon Center",
     "action": "HEAL",
     "_look": "sheet:b2_c78.png"
+   },
+   {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_13",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
+    }
    },
    {
     "text": "Item ball",
@@ -2930041,7 +2931949,19 @@
      "lines": [
       "(A light-blue stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_ne7"
+     "flag": "pd_stake_ne7",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_ne0",
+      "pd_stake_ne1",
+      "pd_stake_ne2",
+      "pd_stake_ne3",
+      "pd_stake_ne4",
+      "pd_stake_ne5",
+      "pd_stake_ne6",
+      "pd_stake_ne7"
+     ],
+     "colour": "light-blue"
     }
    },
    {
@@ -2934529,7 +2936449,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight light-blue stakes are out. The Firescourge Shrine's chains have fallen away!)"
+     "(All eight light-blue stakes are out. The Firescourge Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ]
@@ -2934578,7 +2936499,7 @@
    "ccccccccccccc....................c.^^cccccccc^.................NN..Ncccccc........ccc...............ccc................c..........cccccccccc.......ccccc",
    "cccccccccccc.........................^^cccc^^...................N...cccccc........ccc..................cc............cc...........ccccccccccc.....cccccc",
    "ccccccccc/.............................^c^^....................cc...cccccc........ccc.......cccccccc.....ccccc....c.c............ccccccccccc.......ccccc",
-   "ccccccccc...............................^......................cc...cccccc........ccccccccc....cccccc.....ccccccccccc.............ccccNccccc........cccc",
+   "ccccccccc...............................^....................N.cc...cccccc........ccccccccc....cccccc.....ccccccccccc.............ccccNccccc........cccc",
    "ccccccccc...........................................................cccccc........ccccccccc....cccccc..c...c...c...cc..c..................c.........^ccc",
    "ccccccccc...........................................................ccc...........ccccccccc....cccccc......cc..c...cc...............................^ccc",
    "ccccccccc...........................................................cccccccc....cccccccccccccccccDccc...............................................^ccc",
@@ -2935251,6 +2937172,24 @@
     "event": {
      "world": "paldea_lp",
      "machine": true
+    }
+   },
+   {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_11",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
     }
    },
    [
@@ -2940863,7 +2942802,19 @@
      "lines": [
       "(A yellow stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_sw0"
+     "flag": "pd_stake_sw0",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_sw0",
+      "pd_stake_sw1",
+      "pd_stake_sw2",
+      "pd_stake_sw3",
+      "pd_stake_sw4",
+      "pd_stake_sw5",
+      "pd_stake_sw6",
+      "pd_stake_sw7"
+     ],
+     "colour": "yellow"
     }
    },
    {
@@ -2949512,7 +2951463,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)"
+     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ]
@@ -2952918,7 +2954870,19 @@
      "lines": [
       "(A light-blue stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_ne1"
+     "flag": "pd_stake_ne1",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_ne0",
+      "pd_stake_ne1",
+      "pd_stake_ne2",
+      "pd_stake_ne3",
+      "pd_stake_ne4",
+      "pd_stake_ne5",
+      "pd_stake_ne6",
+      "pd_stake_ne7"
+     ],
+     "colour": "light-blue"
     }
    },
    {
@@ -2954035,7 +2955999,19 @@
      "lines": [
       "(A light-blue stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_ne0"
+     "flag": "pd_stake_ne0",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_ne0",
+      "pd_stake_ne1",
+      "pd_stake_ne2",
+      "pd_stake_ne3",
+      "pd_stake_ne4",
+      "pd_stake_ne5",
+      "pd_stake_ne6",
+      "pd_stake_ne7"
+     ],
+     "colour": "light-blue"
     }
    },
    {
@@ -2954659,7 +2956635,19 @@
      "lines": [
       "(A light-blue stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_ne4"
+     "flag": "pd_stake_ne4",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_ne0",
+      "pd_stake_ne1",
+      "pd_stake_ne2",
+      "pd_stake_ne3",
+      "pd_stake_ne4",
+      "pd_stake_ne5",
+      "pd_stake_ne6",
+      "pd_stake_ne7"
+     ],
+     "colour": "light-blue"
     }
    },
    {
@@ -2956441,7 +2958429,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight light-blue stakes are out. The Firescourge Shrine's chains have fallen away!)"
+     "(All eight light-blue stakes are out. The Firescourge Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ],
@@ -2965226,7 +2967215,19 @@
      "lines": [
       "(A green stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_nw3"
+     "flag": "pd_stake_nw3",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_nw0",
+      "pd_stake_nw1",
+      "pd_stake_nw2",
+      "pd_stake_nw3",
+      "pd_stake_nw4",
+      "pd_stake_nw5",
+      "pd_stake_nw6",
+      "pd_stake_nw7"
+     ],
+     "colour": "green"
     }
    },
    {
@@ -2965654,7 +2967655,19 @@
      "lines": [
       "(A green stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_nw0"
+     "flag": "pd_stake_nw0",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_nw0",
+      "pd_stake_nw1",
+      "pd_stake_nw2",
+      "pd_stake_nw3",
+      "pd_stake_nw4",
+      "pd_stake_nw5",
+      "pd_stake_nw6",
+      "pd_stake_nw7"
+     ],
+     "colour": "green"
     }
    },
    {
@@ -2967066,7 +2969079,19 @@
      "lines": [
       "(A green stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_nw4"
+     "flag": "pd_stake_nw4",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_nw0",
+      "pd_stake_nw1",
+      "pd_stake_nw2",
+      "pd_stake_nw3",
+      "pd_stake_nw4",
+      "pd_stake_nw5",
+      "pd_stake_nw6",
+      "pd_stake_nw7"
+     ],
+     "colour": "green"
     }
    },
    {
@@ -2967676,7 +2969701,19 @@
      "lines": [
       "(A green stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_nw5"
+     "flag": "pd_stake_nw5",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_nw0",
+      "pd_stake_nw1",
+      "pd_stake_nw2",
+      "pd_stake_nw3",
+      "pd_stake_nw4",
+      "pd_stake_nw5",
+      "pd_stake_nw6",
+      "pd_stake_nw7"
+     ],
+     "colour": "green"
     }
    },
    {
@@ -2968237,7 +2970274,19 @@
      "lines": [
       "(A green stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_nw1"
+     "flag": "pd_stake_nw1",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_nw0",
+      "pd_stake_nw1",
+      "pd_stake_nw2",
+      "pd_stake_nw3",
+      "pd_stake_nw4",
+      "pd_stake_nw5",
+      "pd_stake_nw6",
+      "pd_stake_nw7"
+     ],
+     "colour": "green"
     }
    },
    {
@@ -2972091,7 +2974140,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight green stakes are out. The Groundblight Shrine's chains have fallen away!)"
+     "(All eight green stakes are out. The Groundblight Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ],
@@ -2973091,7 +2975141,19 @@
      "lines": [
       "(A light-blue stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_ne6"
+     "flag": "pd_stake_ne6",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_ne0",
+      "pd_stake_ne1",
+      "pd_stake_ne2",
+      "pd_stake_ne3",
+      "pd_stake_ne4",
+      "pd_stake_ne5",
+      "pd_stake_ne6",
+      "pd_stake_ne7"
+     ],
+     "colour": "light-blue"
     }
    },
    {
@@ -2973975,7 +2976037,19 @@
      "lines": [
       "(A light-blue stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_ne3"
+     "flag": "pd_stake_ne3",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_ne0",
+      "pd_stake_ne1",
+      "pd_stake_ne2",
+      "pd_stake_ne3",
+      "pd_stake_ne4",
+      "pd_stake_ne5",
+      "pd_stake_ne6",
+      "pd_stake_ne7"
+     ],
+     "colour": "light-blue"
     }
    },
    {
@@ -2975438,7 +2977512,19 @@
      "lines": [
       "(A light-blue stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_ne2"
+     "flag": "pd_stake_ne2",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_ne0",
+      "pd_stake_ne1",
+      "pd_stake_ne2",
+      "pd_stake_ne3",
+      "pd_stake_ne4",
+      "pd_stake_ne5",
+      "pd_stake_ne6",
+      "pd_stake_ne7"
+     ],
+     "colour": "light-blue"
     }
    },
    {
@@ -2977723,7 +2979809,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight light-blue stakes are out. The Firescourge Shrine's chains have fallen away!)"
+     "(All eight light-blue stakes are out. The Firescourge Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ]
@@ -3103717,7 +3105804,7 @@
     ],
     "event": {
      "gift_item": {
-      "POKE_BALL": 10
+      "balls": 10
      }
     }
    }

@@ -58,6 +58,53 @@ def _snowbelle(state, flags):
         if p is not None:
             yaw = _ease(state, name, home + (180.0 if flags.get("xy_snowbelle_turn_%d" % k) else 0.0), TURN)
             out.append((p, (x, 0.0, z), False, (yaw, 0.0, 1.0)))
+    if state.game.story_manager.has_badge("ICEBERG"):   # (Wulfric beaten: the icy slide across the pit, X's own (a/1/7/4
+        slide = live3d.prop(state.game, "xy_snowbelle_slide")   #  part 33, gym08_gc_hashi01), two of its 30-tile runs
+        if slide is not None:                                   #  end to end down the east lane, its top at the floors' 10)
+            for z0 in SLIDE_RUNS:
+                out.append((slide, (SLIDE_X, SLIDE_Y, z0), False))
+    return out
+
+
+# (the slide: X's run, 30 tiles at X's own size - a slab 2.4 wide, its top 8.7 up - laid twice down the east lane, col 14,
+#  from Wulfric's floor (row 17) to the entrance's (row 69) over the pit; its z 14.6..44.6 from the run's own origin)
+SLIDE_X, SLIDE_Y = 14.5, 10.0 - 8.7
+SLIDE_RUNS = [17.0 - 14.6, 39.5 - 14.6]
+
+
+# Coumarine: X's rope (a/1/4/7 part 6, gym04_gc_xrope, read by kalos_map_tools/xcgfx.py), posed at 12 steps of its own
+# sway (xrope_R, 60 frames): prop_xy_coumarine_rope_0..11. One hangs over each of batch 15's four vines (their two ends,
+# room tiles), its top ROPE above the higher end - you swing on it (the scenes' glide "vine": k), and it tips after you.
+VINES = [((63, 81), (71, 74)), ((76, 68), (77, 66)), ((78, 62), (77, 52)), ((70, 46), (57, 71))]
+ROPE = 99.93 / 18.0 + 1.2   # (the rope's length, its bones', in tiles; you hang a little below its end)
+ROPE_FRAMES = 12
+
+
+def _coumarine(state, h):
+    import math
+    import pygame
+    out = []
+    gl = getattr(state, "_glide", None)
+    k_on = gl["g"].get("vine") if gl else None
+    sway = (pygame.time.get_ticks() // 83) % ROPE_FRAMES
+    for k, (a, b) in enumerate(VINES):
+        ax, az = (a[0] + b[0]) / 2.0 + 0.5, (a[1] + b[1]) / 2.0 + 0.55
+        top = max(h(*a), h(*b)) + ROPE
+        if k == k_on:   # (swinging on it: the rope tipped toward you, held still)
+            from src.world import scene_glide as _sg
+            fx, fy = _sg.feet(gl)
+            dx, dz = fx + 0.5 - ax, fy + 0.55 - az
+            d = math.hypot(dx, dz)
+            drop = max(0.5, top - _sg.height(gl) - 1.0)
+            yaw = math.degrees(math.atan2(-dx, -dz)) if d > 1e-6 else 0.0
+            tilt = math.degrees(math.atan2(d, drop))
+            p = live3d.prop(state.game, "xy_coumarine_rope_0")
+            if p is not None:
+                out.append((p, (ax, top, az), False, (yaw, tilt, 1.0)))
+            continue
+        p = live3d.prop(state.game, "xy_coumarine_rope_%d" % ((sway + 3 * k) % ROPE_FRAMES))
+        if p is not None:
+            out.append((p, (ax, top, az), False))
     return out
 
 
@@ -65,6 +112,8 @@ def props(state, sc, h):
     if getattr(state, "room", None) != "gym":
         return []
     flags = state.game.story_manager.story_flags
+    if state.area_key == "COUMARINE_CITY":
+        return _coumarine(state, h)
     if state.area_key == "SHALOUR_CITY":
         return _shalour(state, flags)
     if state.area_key == "SNOWBELLE_CITY":

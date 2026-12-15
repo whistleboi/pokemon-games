@@ -688,6 +688,34 @@ class WalkTownState(TownWalkUps, CityState):
         self.player = t
         self._remember()
 
+    def npc_glide(self, me, stops, g):
+        """A scene's glide (src/world/scene_glide.py): only in the live 3D view; the frames it takes, else 0."""
+        try:
+            if not self._live():
+                return 0
+        except Exception:
+            return 0
+        from src.world import scene_glide as _sg
+        self._glide = None
+        _sc = self._live()[0]
+        return _sg.start(self, me, stops, g, self._live_height, lambda x, y: max(_sc.surfaces(x, y), default=None))
+
+    def npc_glide_at(self, t):
+        if getattr(self, "_glide", None):
+            from src.world import scene_glide as _sg
+            self._glide["t"] = t
+            self.facing = _sg.way(self._glide)
+
+    def npc_glide_end(self):
+        gl = getattr(self, "_glide", None)
+        if not gl:
+            return
+        self._glide = None
+        t = (int(round(gl["pts"][-1][0])), int(round(gl["pts"][-1][1])))
+        self.player = self.anim_from = self.partner = self.partner_from = t
+        self.anim = 0
+        self._remember()
+
     def npc_lock(self, on):
         self._scene_lock = on
         if on:
@@ -3066,6 +3094,15 @@ class WalkTownState(TownWalkUps, CityState):
             _f = _prd.feet(self, _a) if _a else (None, None)
             if _a and abs(_f[0] - fx) < 1e-6 and abs(_f[1] - fy) < 1e-6:
                 return _prd.height(self, _a)
+        _gl = getattr(self, "_glide", None)
+        if _gl:   # (you, gliding in a scene: src/world/scene_glide.py)
+            from src.world import scene_glide as _sg
+            if _sg.is_you(_gl, fx, fy):
+                self._glide = None
+                try:
+                    return _sg.height(_gl)
+                finally:
+                    self._glide = _gl
         _r = getattr(self, "_dride", None)
         if _r and _r.get("n", 0) > 0:   # (you, on a dragon head mid-ride: its height, Drayden's Gym)
             from src.world import drayden_gym as _dg
@@ -3199,6 +3236,9 @@ class WalkTownState(TownWalkUps, CityState):
         if getattr(self, "_dride", None):   # (on a dragon head, gliding to the far pad: Drayden's Gym)
             from src.world import drayden_gym as _dg
             return _dg.feet(self._dride)
+        if getattr(self, "_glide", None):   # (a scene's glide: src/world/scene_glide.py)
+            from src.world import scene_glide as _sg
+            return _sg.feet(self._glide)
         if getattr(self, "_air", None):   # (in the air over a steep face, on Paldea's ride: 12-12)
             from src.world import paldea_rides as _prd
             _a = _prd.air(self)
@@ -3306,7 +3346,7 @@ class WalkTownState(TownWalkUps, CityState):
             self.facing = _face
         mfx, mfy = self._live_feet()
         pose = self._ride_pose() if getattr(self, "_ride", None) else None
-        lead = None if pose else self.follower()
+        lead = None if pose or getattr(self, "_glide", None) else self.follower()   # (gliding: your Pokemon rides in its Ball)
         if pose:
             if pose[3] or me is None:
                 me = None

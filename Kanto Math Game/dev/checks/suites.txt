@@ -63,6 +63,7 @@ area_changes           systems  world
 battle_bg              systems  battle,look
 kitakami_games         systems  battle,world,quick   # (12-09: Ogerpon's one fight in four masks - battle.phases; Ogre Oustin' played, its fields and prizes)
 night_tint             systems  world,live3d,quick   # (12-10: a story night over outdoor maps - src/world/night_tint.py; Paldea's Mochi night in Kitakami)
+battle_on_faint        systems  battle,quick         # (12-14, Systems 2: a foe's on_faint(battle) keeps it standing - Hisui's Noble stun builds on it)
 cam_drag               systems  world,live3d,quick   # (12-10: middle mouse turns / tips the live 3D camera where it turns - third_cam.mouse; Hisui, Paldea, Galar)
 ds3d                   systems  world,live3d
 ds3d_b                 systems  world,live3d    # (12-14: ds3d's second half - every Unova place live in 3D, Unova's seasons)
@@ -315,9 +316,11 @@ kalos_g4               kalos    story   # (12-14 canon gaps Tip B: the Battle Ch
 kalos_g5               kalos    story   # (12-14 canon gaps Tip B: X's O-Powers - the gauge, the menu, levels, Mr. Bonding)
 kalos_g6               kalos    story   # (12-14 canon gaps Tip C: X's items walked as X - ledges, rails, pillars, rocks, falls, Route 22's boulders)
 kalos_g7               kalos    story   # (12-14 canon gaps Tip C: Gym moving parts in live 3D - Shalour's rails rise, Snowbelle's turntables turn)
+kalos_g7b              kalos    story   # (12-14 canon gap G7b: the four rides in 3D on X's models - vines, grind rails, bike drops, icy slide)
 kalos_g9               kalos    story   # (12-14 canon gaps Tip D: Z-A's gift-Pokemon side missions + the named Trainers)
 kalos_g13              kalos    story   # (12-14 canon gap G13: Hyper Training - X's Maison lobby, Z-A's Justice Dojo)
 kalos_g10              kalos    story   # (12-14 canon gap G10: Z-A's Wild Zones - five gates, a zone a day, Alphas, zone TMs)
+kalos_g11              kalos    story   # (12-14 canon gap G11: Z-A Royale nights - Battle Zone, points, Bonus Cards, tickets, Lumiose's clock)
 
 
 
@@ -416,6 +419,7 @@ alola_g2               alola    story
 alola_g3               alola    world
 alola_g4               alola    story
 alola_g6               alola    world
+alola_g8               alola    world
 alola_g9               alola    story
 alola_g10              alola    world
 alola_g11              alola    world

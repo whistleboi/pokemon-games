@@ -145,5 +145,7 @@ def wild_tables(n):
 
 def alpha_flag(n, k, day=None):
     """An Alpha met today (each comes back the next day, as Z-A's fixed Alphas do)."""
-    day = day or datetime.date.today()
+    if day is None:   # (the game clock's day: a bench's rest moves it too)
+        from src.world import game_clock
+        day = game_clock.now().date()
     return "za_wz%d_alpha%d@%s" % (int(n), int(k), day.isoformat())

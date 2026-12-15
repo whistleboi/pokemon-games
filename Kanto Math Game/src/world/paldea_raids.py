@@ -91,9 +91,10 @@ def dress(pokemon, star, area, rng=random, game=None):
 
 
 def visit(story, item):
-    """Touching a crystal for the first time today: its League Points (0 after)."""
+    """Touching a crystal for the first time today: its League Points (0 after). Any crystal charges the Tera Orb (G3 12-14)."""
     if not item or not item.get("crystal"):
         return 0
+    story.story_flags.pop("pd_tera_orb_empty", None)
     kept = _kept(story)
     if item["crystal"] in kept["seen"]:
         return 0

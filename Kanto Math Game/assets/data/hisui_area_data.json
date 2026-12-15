@@ -537,6 +537,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area01",
    "story_weather": [
     {
      "when": [
@@ -638,6 +639,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area01",
    "story_weather": [
     {
      "when": [
@@ -714,6 +716,7 @@
      "The flowers bloom again."
     ]
    },
+   "hisui_area": "ha_area01",
    "story_weather": [
     {
      "when": [
@@ -791,6 +794,7 @@
     ],
     "alpha": true
    },
+   "hisui_area": "ha_area01",
    "story_weather": [
     {
      "when": [
@@ -861,6 +865,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area01",
    "story_weather": [
     {
      "when": [
@@ -954,6 +959,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area01",
    "story_weather": [
     {
      "when": [
@@ -1024,6 +1030,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area01",
    "story_weather": [
     {
      "when": [
@@ -1147,6 +1154,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area01",
    "story_weather": [
     {
      "when": [
@@ -1218,6 +1226,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area01",
    "story_weather": [
     {
      "when": [
@@ -1299,6 +1308,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area01",
    "story_weather": [
     {
      "when": [
@@ -1370,6 +1380,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area01",
    "story_weather": [
     {
      "when": [
@@ -1440,6 +1451,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area01",
    "story_weather": [
     {
      "when": [
@@ -1500,6 +1512,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area01",
    "story_weather": [
     {
      "when": [
@@ -1588,6 +1601,7 @@
      "The ground stops shaking."
     ]
    },
+   "hisui_area": "ha_area01",
    "story_weather": [
     {
      "when": [
@@ -1659,6 +1673,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area01",
    "story_weather": [
     {
      "when": [
@@ -1741,6 +1756,7 @@
      "Lian: Lord Kleavor! You're yourself again!"
     ]
    },
+   "hisui_area": "ha_area01",
    "story_weather": [
     {
      "when": [
@@ -1818,6 +1834,7 @@
     ],
     "alpha": true
    },
+   "hisui_area": "ha_area01",
    "story_weather": [
     {
      "when": [
@@ -1877,6 +1894,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area02",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -1976,6 +1994,7 @@
      "Arezu: Lord Lilligant!"
     ]
    },
+   "hisui_area": "ha_area02",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -2052,6 +2071,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area02",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -2143,6 +2163,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area02",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -2272,6 +2293,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area02",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -2337,6 +2359,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area02",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -2414,6 +2437,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area02",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -2532,6 +2556,7 @@
      }
     ]
    },
+   "hisui_area": "ha_area02",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -2639,6 +2664,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area02",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -2705,6 +2731,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area02",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -2782,6 +2809,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area02",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -2869,6 +2897,7 @@
      "Ursaluna's growling stops. It sniffs the balm... and sits down with a happy huff."
     ]
    },
+   "hisui_area": "ha_area02",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -2924,6 +2953,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area02",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -3000,6 +3030,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area03",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -3078,6 +3109,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area03",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -3157,6 +3189,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area03",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -3270,6 +3303,7 @@
      "Palina: Lord Arcanine!"
     ]
    },
+   "hisui_area": "ha_area03",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -3349,6 +3383,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area03",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -3449,6 +3484,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area03",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -3550,6 +3586,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area03",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -3629,6 +3666,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area03",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -3722,6 +3760,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area03",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -3864,6 +3903,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area03",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -3965,6 +4005,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area03",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -4061,6 +4102,7 @@
      "The thunderclouds part."
     ]
    },
+   "hisui_area": "ha_area03",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -4140,6 +4182,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area03",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -4229,6 +4272,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area03",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -4308,6 +4352,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area03",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -4390,6 +4435,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area03",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -4520,6 +4566,7 @@
      }
     ]
    },
+   "hisui_area": "ha_area03",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -4641,6 +4688,7 @@
      }
     ]
    },
+   "hisui_area": "ha_area04",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -4770,6 +4818,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area04",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -4861,6 +4910,7 @@
      }
     ]
    },
+   "hisui_area": "ha_area04",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -4937,6 +4987,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area04",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -5025,6 +5076,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area04",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -5126,6 +5178,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area04",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -5233,6 +5286,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area04",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -5310,6 +5364,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area04",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -5400,6 +5455,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area04",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -5507,6 +5563,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -5606,6 +5663,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -5694,6 +5752,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -5782,6 +5841,7 @@
      "Gaeric: Lord Avalugg..."
     ]
    },
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -5916,6 +5976,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -6057,6 +6118,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -6123,6 +6185,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -6211,6 +6274,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -6309,6 +6373,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -6413,6 +6478,7 @@
      "The wind drops."
     ]
    },
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -6478,6 +6544,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -6554,6 +6621,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -6644,6 +6712,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -6740,6 +6809,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -6794,6 +6864,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -6859,6 +6930,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -6913,6 +6985,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -6967,6 +7040,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -7021,6 +7095,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -7097,6 +7172,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -7162,6 +7238,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -7245,6 +7322,7 @@
      "Braviary folds its wings and looks you over... and lowers its head."
     ]
    },
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -7286,7 +7364,8 @@
      "condition": "can_battle",
      "color": "GREEN"
     }
-   ]
+   ],
+   "hisui_area": "ha_area06"
   },
   "HISUI_VERITY_CAVERN": {
    "area_type": "wild_route",
@@ -7359,6 +7438,7 @@
     ],
     "alpha": true
    },
+   "hisui_area": "ha_area01",
    "story_weather": [
     {
      "when": [
@@ -7441,6 +7521,7 @@
     ],
     "alpha": true
    },
+   "hisui_area": "ha_area02",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -7529,6 +7610,7 @@
     ],
     "alpha": true
    },
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -7594,6 +7676,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area04",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -7648,6 +7731,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area04",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -7744,6 +7828,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area04",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -7824,6 +7909,7 @@
      }
     ]
    },
+   "hisui_area": "ha_area04",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -7951,6 +8037,7 @@
      }
     ]
    },
+   "hisui_area": "ha_area04",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -8022,6 +8109,7 @@
      "Heatran's glow dims. It's calm."
     ]
    },
+   "hisui_area": "ha_area03",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -8089,6 +8177,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -8160,6 +8249,7 @@
      "Regigigas goes still."
     ]
    },
+   "hisui_area": "ha_area05",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -8225,6 +8315,7 @@
      "color": "RED"
     }
    ],
+   "hisui_area": "ha_area04",
    "alt_forms": {
     "enabled": true,
     "weights": {
@@ -8297,6 +8388,7 @@
      "The cave falls silent."
     ]
    },
+   "hisui_area": "ha_area03",
    "alt_forms": {
     "enabled": true,
     "weights": {

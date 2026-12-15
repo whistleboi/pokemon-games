@@ -147,4 +147,125 @@ for _pid, _areas in _G1.items():
 check(_ad["PALDEA_ASADO_DESERT_PERCENTAGES"].get("953") == 80 and _ad["PALDEA_AREA_ONE_PERCENTAGES"].get("174") == 60,
       "...at the area pages' own weights (Rellor 80, Igglybuff 60)")
 
+print("G3 (12-14): the quick fixes - stake count, flight from Mesagoza, roaming Gimmighoul, the Tera Orb's charge and Medali's"
+      " chef, wild Tera Pokemon, Chic Kebab")
+import random as _r3
+from src.pokemon import zpower as _zp, variants as _var
+from src.world import paldea_stakes as _pst, paldea_others as _pot, paldea_tera_chef as _chef, paldea_lp as _plp, meals as _ml
+
+
+def _opts3(m):
+    for o in m.get("people") or []:
+        for c in (o if isinstance(o, list) else [o]):
+            if isinstance(c, dict):
+                yield c
+    for r in (m.get("rooms") or {}).values():
+        yield from _opts3(r)
+
+
+_ev3 = [(k, c.get("event") or {}) for k, m in T.items() if k.startswith("PALDEA") for c in _opts3(m)]
+_stk = [e for k, e in _ev3 if e.get("world") == "paldea_stakes"]
+check(len(_stk) == 32 and all(len(e["stakes"]) == 8 and e["flag"] in e["stakes"] for e in _stk),
+      f"the 32 Ruin stakes each count their colour's eight ({len(_stk)})")
+story.current_area_key = "PALDEA_MEDALI"
+_heard3 = []
+_st3 = type("S", (), {"game": g})()
+_e = _stk[0]
+for _f in _e["stakes"]:
+    story.story_flags.pop(_f, None)
+_pst.event(_st3, _e, ["(pulled)"], _heard3.extend)
+check(_heard3[-1] == "(7 %s stakes left.)" % _e["colour"] and story.story_flags.get(_e["flag"]), f"...one out: 7 left {_heard3}")
+for _f in _e["stakes"]:
+    story.story_flags[_f] = True
+_heard3.clear()
+_pst.event(_st3, _e, ["(pulled)"], _heard3.extend)
+check(_heard3 == ["(pulled)"], "...the last: no count (the map's cry and glowing seal take over)")
+_cry = [sc for m in T.values() for sc in m.get("scenes") or [] if "(Its seal is glowing now - the way inside is open.)" in (sc.get("call") or [])]
+check(len(_cry) >= 4, f"...and every shrine's last-stake scene says its seal glows ({len(_cry)})")
+for _f in _e["stakes"]:
+    story.story_flags.pop(_f, None)
+
+_inv3 = dict(story.inventory)
+story.inventory.pop("FLYING_TAXI", None)
+_hr = story.story_flags.pop("pd_homeroom", None)
+_rs = set(getattr(story, "region_stores", {}) or {})
+story.sync_badges()
+_no = story.inventory.get("FLYING_TAXI", 0)
+story.story_flags["pd_homeroom"] = True
+story.sync_badges()
+check(not _no and story.inventory.get("FLYING_TAXI") and story.can_fly(),
+      "the Flying Taxi from your first day at the Academy (Mesagoza), not the 4th badge")
+if not _hr:
+    story.story_flags.pop("pd_homeroom", None)
+
+_rm = [(k, e) for k, e in _ev3 if e.get("roamer")]
+check(len(_rm) >= 10 and all(e.get("daily") and e.get("flag") for k, e in _rm) and len({k for k, e in _rm}) == len(_rm),
+      f"Roaming Gimmighoul: one by each mainland town's Center, daily ({len(_rm)})")
+_c0 = _plp.materials(story).get(_pot.COIN, 0)
+_heard3.clear()
+_pot.event(_st3, _rm[0][1], [], _heard3.extend)
+_got = _plp.materials(story).get(_pot.COIN, 0) - _c0
+check(1 <= _got <= 3 and "Gimmighoul Coin" in _heard3[-1], f"...1-3 coins each ({_got}: {_heard3})")
+_plp.add_material(story, _pot.COIN, -_got)
+
+check(_zp.SHARDS_TO_CHANGE == 50 and not _zp.mart_stock(story), "Tera Shards: 50 for a change, and no Mart sells them")
+_p3 = mk(906)
+story.player_team = [_p3]
+for _t in _zp.TYPES:
+    story.inventory.pop(f"{_t}_TERA_SHARD", None)
+story.inventory["ICE_TERA_SHARD"] = 49
+check(not _chef.can_cook(story) and "49" in _chef.cook(story, _p3, "ICE")[0], "...Medali's chef: 49 isn't enough")
+story.inventory["ICE_TERA_SHARD"] = 60
+_ln = _chef.cook(story, _p3, "ICE")
+check(_zp.tera_type(_p3) == "ICE" and story.inventory.get("ICE_TERA_SHARD") == 10, f"...50 cook it a new Tera Type {_ln[-1]}")
+check(sum(1 for k, e in _ev3 if e.get("world") == "paldea_tera_chef" and k == "PALDEA_MEDALI") == 1, "...and he's in Medali")
+story.story_flags[_zp.ORB_EMPTY] = True
+from src.states.overworld.area_transition import heal_team as _ht
+_ht(g)
+_c1 = _zp.orb_charged(story)
+story.story_flags[_zp.ORB_EMPTY] = True
+from src.world import paldea_raids as _prd3
+_prd3.visit(story, {"crystal": "ZZ_G3"})
+check(_c1 and _zp.orb_charged(story), "the Tera Orb: a Center's heal and a Tera crystal both charge it")
+
+story.inventory["TERA_ORB"] = 1
+story.story_flags.pop(_zp.ORB_EMPTY, None)
+_b3 = battle("PALDEA_MEDALI", 906, 915)
+check(_b3.tera_option(), "...charged: the TERA button")
+_b3.terastallize(_b3.player_pokemon)
+_b4 = battle("PALDEA_MEDALI", 906, 915)
+check(story.story_flags.get(_zp.ORB_EMPTY) and not _b4.tera_option(), "...used: empty till you charge it")
+story.story_flags.pop(_zp.ORB_EMPTY, None)
+
+
+class _R:
+    def __init__(self, v):
+        self.v = v
+
+    def random(self):
+        return self.v
+
+    def choice(self, s):
+        return s[3]
+
+
+_w = mk(915)
+_zp.wild_tera(g, _w, _R(0.001))
+_w2 = mk(915)
+_zp.wild_tera(g, _w2, _R(0.5))
+check(getattr(_w, "_wild_tera", False) and _zp.tera_type(_w) == "ELECTRIC" and not getattr(_w2, "_wild_tera", False),
+      "wild Tera: now and then (1 in 50) a wild one shimmers, with any type")
+_b5 = WildBattleState(g, _w, "PALDEA_MEDALI")
+g.change_state(_b5)
+_seen5 = drive(_b5)   # (the foe's entry runs as the battle opens)
+_fo = _b5.opponent_pokemon
+check(_fo is _w and getattr(_w, "_tera_types", None) and list(_w.types) == ["ELECTRIC"] and _b5._gimmicks()["tera_used"].get("opponent"),
+      f"...and comes out Terastallized ({getattr(_fo, 'types', None)}, {[l for l in _seen5 if 'Tera' in l][:1]})")
+
+_kb = [(k, e) for k, e in _ev3 if e.get("meal") == "kebab"]
+check(len(_kb) == 7 and {d for d, *_x in _ml.MENUS["kebab"]} == {"Pinchitos", "Grilled Rice Balls"},
+      f"Chic Kebab: the file's seven carts, Bulbapedia's two dishes ({sorted(k for k, e in _kb)})")
+story.inventory.clear()
+story.inventory.update(_inv3)
+
 print(f"\n##### {len(fails)} failures")

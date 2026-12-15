@@ -144,16 +144,19 @@ check(MO.on(g, "ha_area01"), "Mai's investigation: the Fieldlands' outbreak is o
 story.current_area_key = "DEERTRACK_HEIGHTS"
 check(_se.story_weather(g, "DEERTRACK_HEIGHTS")["weather"] == "RAIN", "the story's rainstorm over the Fieldlands")
 spots = MO.today(g, "ha_area01")
-check(len(spots) == MO.SPOTS and all(MO.spot_on(g, f) for f in spots), f"today: {MO.SPOTS} spots with packs")
+check(MO.SPOTS_MIN <= len(spots) <= MO.SPOTS_MAX and all(MO.spot_on(g, f) for f in spots)
+      and all(MO.WAVE1[0] <= v["left"] <= MO.WAVE1[1] for v in spots.values()),
+      f"today: PLA's 11-15 spots with packs of 8-10 ({len(spots)})")
 shown = []
 class _St:   # (no map here: the event says what gathered)
     game = g
 for f in list(spots)[:MO.DONE]:
-    for _ in range(MO.PACK):
-        MO.event(_St(), {"world": "hisui_outbreaks", "spot": f}, [], shown.append)
+    for _ in range(40):   # (both waves, if it has a second)
+        if MO.spot_on(g, f):
+            MO.event(_St(), {"world": "hisui_outbreaks", "spot": f}, [], shown.append)
 check(not any(MO.spot_on(g, f) for f in list(spots)[:MO.DONE]) and flags.get("hi_mmo_done_ha_area01"),
       "three spots cleared -> hi_mmo_done_ha_area01 (Mai's report)")
-check(all(l[0].startswith("A pack of ") for l in shown), f"each walk-up meets one of the pack ({shown[0]})")
+check(all(l[-1].startswith("A pack of ") for l in shown), f"each walk-up meets one of the pack ({shown[0]})")
 flags["hi_db_mmo1"] = True
 check(not MO.on(g, "ha_area01"), "after the step: none on a clear day")
 _se.area_weather = lambda game, key, date=None: "RAIN"

@@ -1463,6 +1463,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
 
     def _phase_next(self, messages):
         """The foe is knocked out: with a phase left it is back in the next (True; its lines added to messages)."""
+        if self._foe_on_faint(messages):
+            return True
         ph = self.__dict__.get("phases")
         foe = self.opponent_pokemon
         if not ph or foe is None or self.opponent_hp > 0:
@@ -1478,6 +1480,26 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         self._phase_i = i + 1
         self.turn_actions.clear()   # (its queued move is gone with the old mask)
         messages.extend(self._phase_apply(foe, ph[i + 1]))
+        return True
+
+    def _foe_on_faint(self, messages):
+        """(12-14, Systems 2 for Hisui's Nobles; any region) A foe may carry on_faint(battle), set on the Pokemon itself:
+        when it is knocked out (by a move, or by poison, recoil...) the hook is called. True, or a list of lines, keeps it
+        standing - its HP back (to full if the hook left it at 0), no faint, no XP, no catch window, its queued move gone;
+        the lines are shown. False / None: it faints as usual. A foe with no on_faint is never touched."""
+        foe = self.opponent_pokemon
+        hook = foe.__dict__.get("on_faint") if foe is not None else None
+        if not callable(hook) or self.opponent_hp > 0:
+            return False
+        got = hook(self)
+        if not got:
+            return False
+        if foe.current_hp <= 0:
+            foe.current_hp = foe.get_max_hp()
+        self.opponent_hp = foe.current_hp
+        self.turn_actions.clear()
+        if isinstance(got, (list, tuple)):
+            messages.extend(str(x) for x in got)
         return True
 
     def _phase_apply(self, foe, p, first=False):

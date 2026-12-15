@@ -99,6 +99,11 @@ def wild_battle(state, battle):
 
     def _back():
         st = back()
+        try:   # (an ordinary mass outbreak's Pokemon counts off: src/world/hisui_outbreaks.py)
+            from src.world import hisui_outbreaks
+            hisui_outbreaks.battle_over(battle)
+        except Exception:
+            pass
         said = battle_over(battle)
         if said and hasattr(st, "flash"):
             st.flash(said, 150)

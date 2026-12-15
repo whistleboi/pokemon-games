@@ -6304,7 +6304,7 @@ for _n in sorted(_WZ.ZONES):
 _gift_scene(WILD_ZONE[1], "za_mm02", "za_wz1_balls",
             ["(Your Team MZ partner hands you 10 Poke Balls.)",
              "Partner: The Wild Zones are the only places in Lumiose where Pokemon roam free. Weaken one, then throw!"],
-            {"gift_item": {"POKE_BALL": 10}})
+            {"gift_item": {"balls": 10}})
 
 
 # ------------------------------------------------------------------------------ L at Hotel Z (after the Infinite Royale's first round)
@@ -7039,13 +7039,15 @@ def _b15_move(m, frm, to):
     _add_person(m, to[0], to[1], opt)
 
 
-def _b15_ride(a, a_off, b, b_off, via=(), lines=None, condition=None):
+def _b15_ride(a, a_off, b, b_off, via=(), lines=None, condition=None, glide=None):
     """Two "every" scenes, one at each end: step on a or b and you are carried (straight over the gap, through the stops
     in via) to the far end, stepping off onto its off tile - Nimbasa's coaster cars' way (unova.py _coaster_scenes)."""
     out = []
     for frm, to, off, path in ((a, b, b_off, list(via)), (b, a, a_off, list(via)[::-1])):
         sc = {"trigger": {"zone": [frm[0], frm[1], frm[0], frm[1]]}, "every": True,
               "cast": [{"you": [list(p) for p in path] + [list(to), list(off)]}]}
+        if glide:   # (G7b: carried smoothly in 3D - src/world/scene_glide.py)
+            sc["cast"][0]["glide"] = dict(glide)
         if lines:
             sc["call"] = list(lines)
         if condition:
@@ -7083,11 +7085,13 @@ _b15_set(_CG, [(65, y) for y in range(68, 78)], "c")          # (the top floor's
 _b15_set(_CG, [(x, 67) for x in range(73, 77)], "c")          # (between the low platform and the trunk's ledge)
 _b15_move(_CG, (74, 66), (74, 53))                            # (Maurice up to the high platform, "Ramos is just above")
 _VINE = ["{player_name} grabbed a vine and swung across!"]
+# (G7b: in 3D you swing on X's own rope - kalos_gym_parts.VINES hangs one over each, tipping after you as you go)
+_SWING = lambda k: {"span": True, "arc": -1.5, "pace": 5, "vine": k}
 _CG["scenes"] = (list(_CG.get("scenes") or [])
-                 + _b15_ride((63, 81), (62, 81), (71, 74), (70, 74), via=[(65, 79), (68, 76)], lines=_VINE)
-                 + _b15_ride((76, 68), (75, 68), (77, 66), (76, 66), lines=_VINE)
-                 + _b15_ride((78, 62), (78, 63), (77, 52), (76, 52), via=[(78, 57)], lines=_VINE)
-                 + _b15_ride((70, 46), (71, 46), (57, 71), (58, 71), via=[(66, 52), (61, 60), (58, 66)], lines=_VINE))
+                 + _b15_ride((63, 81), (62, 81), (71, 74), (70, 74), via=[(65, 79), (68, 76)], lines=_VINE, glide=_SWING(0))
+                 + _b15_ride((76, 68), (75, 68), (77, 66), (76, 66), lines=_VINE, glide=_SWING(1))
+                 + _b15_ride((78, 62), (78, 63), (77, 52), (76, 52), via=[(78, 57)], lines=_VINE, glide=_SWING(2))
+                 + _b15_ride((70, 46), (71, 46), (57, 71), (58, 71), via=[(66, 52), (61, 60), (58, 66)], lines=_VINE, glide=_SWING(3)))
 _CG["scenes"].append({"trigger": {"zone": [64, 73, 64, 73]}, "every": True, "condition": ["has_plant_badge"],
                       "call": ["The gate by Ramos is open. {player_name} rode the slide down!"],
                       "cast": [{"you": [[64, 78], [60, 81]]}]})
@@ -7119,7 +7123,7 @@ for _k, ((_cx, _cy), _home, _sw) in enumerate((((3, 49), "S", (1, 49)), ((19, 49
                           "then": "event:xy_snowbelle_switch_%d" % _k})
 _SB["scenes"].append({"trigger": {"zone": [15, 15, 15, 15]}, "every": True, "condition": ["has_iceberg_badge"],
                       "call": ["An icy slide has formed! {player_name} slid back to the entrance!"],
-                      "cast": [{"you": [[15, 74], [13, 74]]}]})
+                      "cast": [{"you": [[14, 17], [14, 70], [13, 74]], "glide": {"span": True, "pace": 2}}]})   # (G7b: down X's slide in 3D)
 _SB["landings"] = [[13, 74]]
 
 
@@ -7421,6 +7425,7 @@ def _b15r_beyond(t, frm):
 
 
 _SKATES = "world:kalos_story:item:ROLLER_SKATES"
+_GRIND = {"rail": True, "lift": 0.05, "pace": 3}   # (G7b: in 3D, along the rail's own top - src/world/scene_glide.py)
 _R5 = ROUTE_5
 for _rail in _RIDES["route5_rails"]:
     _path, _ends = [tuple(t) for t in _rail["path"]], [tuple(t) for t in _rail["ends"]]
@@ -7432,7 +7437,7 @@ for _rail in _RIDES["route5_rails"]:
     for _on, _via, _off in _rides:
         assert _R5["art"][_off[1]][_off[0]] in '."', ("Route 5 rail lands on", _off)
         _R5["scenes"].append({"trigger": {"zone": [_on[0], _on[1], _on[0], _on[1]]}, "every": True, "condition": [_SKATES],
-                              "cast": [{"you": [list(t) for t in _b15r_steps([_on] + _via + [_off])[1:]]}]})
+                              "cast": [{"you": [list(t) for t in _b15r_steps([_on] + _via + [_off])[1:]], "glide": _GRIND}]})
 
 # ---------------------------------------------------------------------------------------- 6. The Lost Hotel's flip
 # X (walkthrough part 9): "Head to the northwest corner, and a Punk Guy stops you. Impress him with your Roller Skate
@@ -8032,7 +8037,7 @@ def _g6_rails(m, zone):
         if art[off[1]][off[0]] not in '."':
             continue   # (nowhere open past its end: not a ride)
         m.setdefault("scenes", []).append({"trigger": {"zone": [e[0], e[1], e[0], e[1]]}, "every": True, "condition": [_SKATES],
-                            "cast": [{"you": [list(t) for t in _b15r_steps([e] + via + [off])[1:]]}]})
+                            "cast": [{"you": [list(t) for t in _b15r_steps([e] + via + [off])[1:]], "glide": _GRIND}]})
         rides += 1
     return rides
 
@@ -8047,7 +8052,7 @@ for _top, _foot in ((80, 76), (72, 65)):
     for _y in range(12, 16):
         CYLLAGE.setdefault("scenes", []).append({"trigger": {"zone": [_top, _y, _top, _y]}, "every": True,
                                   "condition": ["world:kalos_story:item:BICYCLE"],
-                                  "cast": [{"you": [[_x, _y] for _x in range(_top - 1, _foot - 1, -1)]}]})
+                                  "cast": [{"you": [[_x, _y] for _x in range(_top - 1, _foot - 1, -1)], "glide": {"pace": 3}}]})   # (G7b: rolled down in 3D)
 
 # X's stepping pillars (tag 0x92, the tiles you hop from and land on 0x93): two tiles apart over a gap - "hops", hopped
 # both ways (src/states/overworld/walk_town.py). Route 8's field by the beach, Route 19's pit (the Max Revive), Route 13's
@@ -8065,3 +8070,80 @@ for _k, _v in MAPS.items():
         if isinstance(_p, dict) and "0" in "".join(_p.get("art") or []):
             _p["smash_wild"] = True
 
+# ------------------------------------------------------- Legends: Z-A's Royale nights (12-14 canon gap G11, Jordan's picks)
+# src/world/kalos_royale.py: a night's Battle Zone on one boulevard (the Wild Zone gates' five, by turns), five Trainers
+# for points; the Royale's staff there; the Royale app at Hotel Z; and every promotion match - and each reward match -
+# needs its Challenger's Ticket.
+from src.world import kalos_royale as _KR   # noqa: E402
+_BZ_AT = [(-6, -4), (6, -4), (-8, 3), (8, 3), (0, -8)]
+for _g, (_key, _side) in enumerate(_WZ.GATES):
+    _m = _WZ_MAPS[_key]
+    _gx, _gy = _WZ_AT[_key]
+    for _k in range(_KR.SPOTS):
+        _title, _sheet, _cls, _spr, _name = _KR.trainer(_g, _k)
+        _x, _y = _street(_m, _gx + _BZ_AT[_k][0] * 2, _gy + _BZ_AT[_k][1] * 2)
+        _add_person(_m, _x, _y, {"text": _name, "action": "EVENT", "_look": "sheet:" + _sheet,
+                                 "condition": [ZA_GO, "world:kalos_royale:bz:%d:%d" % (_g, _k)],
+                                 "event": {"world": "kalos_story", "royale_zone": {"gate": _g, "k": _k}}})
+    _x, _y = _street(_m, _gx, _gy - 3)
+    _add_person(_m, _x, _y, {"text": "Royale staff", "action": "EVENT", "_look": "sheet:kx_clerk.png",
+                             "condition": [ZA_GO, "world:kalos_royale:zone:%d" % _g],
+                             "event": {"world": "kalos_story", "royale_app": True,
+                                       "lines": ["Staff: Tonight's Battle Zone is right here. Win, and the points are yours!"]}})
+def _add_sign_event(m, x, y, lines, opt):
+    """A readable spot on a map's own drawn furniture (a "!" on its tile): its lines, and reading it runs opt's event."""
+    rows = [list(r) for r in m["art"]]
+    ss = sorted((b2, a2) for b2, r in enumerate(m["art"]) for a2, c in enumerate(r) if c == "!")
+    i = sum(1 for t in ss if t < (y, x))
+    rows[y][x] = "!"
+    m["art"] = ["".join(r) for r in rows]
+    m.setdefault("signs", []).insert(i, list(lines))
+    m.setdefault("sign_events", {})["%d,%d" % (x, y)] = opt
+
+
+# (a rest, as Z-A's benches give one: Hotel Z's lobby seats - X's Lumiose has its benches only in the 3D scenery, not in
+#  the map's data; Lumiose's own clock moves on to nightfall or morning, src/world/game_clock.rest_until)
+_add_sign_event(HOTEL_Z, 2, 10, ["(A comfy lobby seat. Rest a while?)"],
+                {"text": "Lobby seat", "action": "EVENT", "condition": [ZA_GO], "event": {"world": "kalos_story", "bench": True}})
+_add_person(HOTEL_Z, *_near_open(HOTEL_Z, 4, 8), {"text": "Royale app", "action": "EVENT", "_look": "sheet:kx_clerk.png",
+                                                  "condition": [ZA_GO, _KR.STARTS],
+                                                  "event": {"world": "kalos_story", "royale_app": True}})
+
+
+def _ticket_pass():
+    """Every promotion match - and each reward match - needs its Challenger's Ticket: the fight once the ticket's held,
+    before that a word about the Battle Zone."""
+    want = set(_KR.FLAGS)
+    rows = {r[0]: r for r in _KR.TICKETS}
+    seen = set()
+
+    def fix(m):
+        for i, o in enumerate(m.get("people") or []):
+            opts = o if isinstance(o, list) else [o]
+            out = []
+            for c in opts:
+                ev = c.get("event") if isinstance(c, dict) else None
+                f = (ev or {}).get("flag")
+                if f in want and (ev.get("battle") or ev.get("course")):
+                    seen.add(f)
+                    cond = list(c.get("condition") or [])
+                    out.append(dict(c, condition=cond + ["world:kalos_royale:ticket:" + f]))
+                    out.append({"text": c["text"], "action": "EVENT", "_look": c.get("_look"),
+                                "condition": cond + ["not:world:kalos_royale:ticket:" + f],
+                                "event": {"lines": ["%s: Got a Challenger's Ticket for %s? No ticket, no match." % (
+                                    str(c["text"]).strip(), rows[f][1]),
+                                    "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"]}})
+                else:
+                    out.append(c)
+            if len(out) != len(opts):
+                m["people"][i] = out
+        for r in (m.get("rooms") or {}).values():
+            fix(r)
+    for _k2, _m2 in MAPS.items():
+        if _k2.startswith("LUMIOSE"):
+            fix(_m2)
+    missing = want - seen
+    assert not missing, ("no ticket gate for", sorted(missing))
+
+
+_ticket_pass()

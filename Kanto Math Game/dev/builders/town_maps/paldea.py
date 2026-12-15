@@ -2272,7 +2272,8 @@ for _c in _SHOPS["counters"]:
         continue
     _key, _tx, _ty = _hit
     _add(_BY_GEO[_key], _tx, _ty, _meal_clerk(_c["name"], _c["kind"], "Vendor: Fresh %s at %s! Something sweet for the road?"
-                                                % (_c["kind"], _c["name"])))
+                                                % (_c["kind"], _c["name"]) if _c["kind"] != "kebab" else
+                                                "Vendor: Chic Kebab! Hot off the grill - something tasty for the road?"))
     SHOPS_OPENED.append((_key, "counter", _c["name"]))
 
 # ---- Final pass F2 (12-10): the Academy's School Store had no one at its counter, and Nemona's house stood empty.
@@ -2363,6 +2364,8 @@ _add(EATERY, 16, 30, [
     _say("Waiter", "Waiter: Larry's at the back table. Bon appetit!", _look=CLERK, condition=["pd_larry_menu", "not:pd_larry"]),
     _say("Waiter", "Waiter: Come back anytime!", _look=CLERK, condition=["not:pd_larry_signup"]),
     _say("Waiter", "Waiter: Come back anytime!", _look=CLERK, condition=["pd_larry"])])
+_add(EATERY, 22, 30, {"text": "Chef", "action": "EVENT", "_look": CLERK,   # (G3 12-14: Scarlet's Tera Shard chef - 50 of
+                      "event": {"world": "paldea_tera_chef"}})              #  a type cook a Pokemon a new Tera Type)
 LARRY_TABLE = (14, 20)
 _add(EATERY, *LARRY_TABLE, [
     _say("Larry", "Larry: ...I'm just a regular guy eating lunch.", _look=LARRY, condition=["not:pd_larry_menu"]),
@@ -3398,14 +3401,15 @@ for _sk, _mk, _shrine, _leg, _pid, _col, (_sx, _sn) in RUIN:
         _add(_m, _tx, _ty, {"text": "Stake", "action": "EVENT", "no_tag": True, "_look": _pic,
                             "flag_condition": "not " + _flags[_i],
                             "event": {"lines": ["(A %s stake is driven deep into the ground. You pulled it out!)" % _col],
-                                      "flag": _flags[_i]}})
+                                      "flag": _flags[_i], "world": "paldea_stakes", "stakes": _flags, "colour": _col}})   # (G3: the count left)
     for _k in sorted(_on):   # (the last stake out: a cry from far off, on whichever map it was)
         _m = _BY_KEY[_k]
         _m.setdefault("scenes", []).append({
             "trigger": {"zone": [0, 0, len(_m["art"][0]) - 1, len(_m["art"]) - 1]}, "condition": _flags + ["not:" + _open],
             "flag": _open, "cast": [],
             "call": ["(Somewhere far off, something let out a terrible cry...)",
-                     "(All eight %s stakes are out. The %s's chains have fallen away!)" % (_col, _shrine)]})
+                     "(All eight %s stakes are out. The %s's chains have fallen away!)" % (_col, _shrine),
+                     "(Its seal is glowing now - the way inside is open.)"]})   # (G3 12-14: Scarlet's seal lights up)
     # the shrine: a door in the cliff by Scarlet's shrine object, onto its cave room
     _best = None   # (the map whose cliff face lies nearest Scarlet's shrine object: the shrines stand on map seams)
     for _k2, _g2 in GEO.items():
@@ -5756,6 +5760,22 @@ for _g, _pts in _SPOTS["towers"].items():
                                     "legend": {"id": 999, "name": "Gimmighoul", "level": 5 + 5 * (len(CHESTS) % 9),
                                                "victory_flag": _fl}}})
         CHESTS.append((_g, _x, _y))
+# (G3 12-14: Scarlet's Roaming Form Gimmighoul - 1-3 coins each, once a day by the real clock; Scarlet's wander every town and
+#  sight, ours sit by each mainland town's Center, and the Ten Sights' two each come on top in Scarlet.)
+ROAMERS = []
+for _g in ("CABO_POCO", "LOS_PLATOS", "MESAGOZA_WEST", "MESAGOZA_EAST", "MESAGOZA_PLAZA", "ARTAZON", "LEVINCIA", "CORTONDO",
+           "CASCARRAFA", "PORTO_MARINADA", "ZAPAPICO", "MEDALI", "MONTENEVERA", "ALFORNADA", "DALIZAPA", "GLASEADO"):
+    _hit = [(x, y) for g, x, y in TM_MACHINES if g == _g]
+    if not _hit or _g in [r[0] for r in ROAMERS]:
+        continue
+    _m = _BY_ANY[_g]
+    _x, _y = _spot(_m, _hit[0][0] - 3, _hit[0][1] + 2)
+    _fl = "pd_roamer_%d" % (len(ROAMERS) + 1)
+    _add(_m, _x, _y, {"text": "Gimmighoul", "action": "EVENT", "_look": "mon:999", "no_tag": True,
+                      "event": {"world": "paldea_others", "roamer": True, "daily": True, "flag": _fl,
+                                "lines": ["(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"],
+                                "done": ["(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"]}})
+    ROAMERS.append((_g, _x, _y))
 _x, _y = next((x, y) for g, x, y in TM_MACHINES if g == "ZAPAPICO")
 _add(ZP, *_spot(ZP, _x + 6, _y + 4), {"text": "Armor Collector", "action": "EVENT", "_look": "sheet:kx_clerk.png",
                                       "event": {"world": "paldea_others", "swap": True, "gives": ["AUSPICIOUS_ARMOR", "MALICIOUS_ARMOR"]}})
