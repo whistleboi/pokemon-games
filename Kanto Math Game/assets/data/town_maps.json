@@ -2825876,11 +2825876,11 @@
      "ccccc..........cc..........................................................cc..........ccccc",
      "cccccc..........cc........................................................cc..........cccccc",
      "cccccc...........c........................................................c...........cccccc",
-     "ccccccc..........cc......................................................cc..........ccccccc",
+     "ccccccc..........cc.....................N...........N....................cc..........ccccccc",
      "cccccccc..........cc....................................................cc..........cccccccc",
      "ccccccccc..cc.....cc....................................................cc.....cc..ccccccccc",
      "cccccccccccccc...cc......................................................cc...cccccccccccccc",
-     "ccccccccccccccc..c........................................................c..ccccccccccccccc",
+     "ccccccccccccccc..c....................N...............N...................c..ccccccccccccccc",
      "ccccccccccccccc...c......................................................c...ccccccccccccccc",
      "cccccccccccccccc..c.........................N.......N.......N............c..cccccccccccccccc",
      "cccccccccccccccc...c....................................................c...cccccccccccccccc",
@@ -2825930,6 +2825930,58 @@
        }
       }
      ],
+     {
+      "text": "Ms. Tyme",
+      "action": "EVENT",
+      "_look": "sheet:pd_tyme.png",
+      "condition": [
+       "world:paldea_teachers:tyme:entrance"
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_teachers",
+       "teacher": "tyme"
+      }
+     },
+     {
+      "text": "Ms. Raifort",
+      "action": "EVENT",
+      "_look": "sheet:pd_raifort.png",
+      "condition": [
+       "world:paldea_teachers:raifort:entrance"
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_teachers",
+       "teacher": "raifort"
+      }
+     },
+     {
+      "text": "Mr. Hassel",
+      "action": "EVENT",
+      "_look": "sheet:pd_hassel.png",
+      "condition": [
+       "world:paldea_teachers:hassel:entrance"
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_teachers",
+       "teacher": "hassel"
+      }
+     },
+     {
+      "text": "Nurse Miriam",
+      "action": "EVENT",
+      "_look": "sheet:g5_miriam.png",
+      "condition": [
+       "world:paldea_teachers:miriam:entrance"
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_teachers",
+       "teacher": "miriam"
+      }
+     },
      [
       {
        "text": "Director Cyrano",
@@ -2826157,6 +2826209,30 @@
          "schoolyard",
          59,
          54
+        ],
+        [
+         "Infirmary",
+         "infirmary",
+         8,
+         11
+        ],
+        [
+         "Art Room",
+         "art",
+         9,
+         14
+        ],
+        [
+         "Home Ec Room",
+         "home_ec",
+         9,
+         14
+        ],
+        [
+         "Biology Lab",
+         "lab",
+         9,
+         14
         ]
        ],
        "ask": "WHERE TO?"
@@ -2826391,6 +2826467,30 @@
          "schoolyard",
          59,
          54
+        ],
+        [
+         "Infirmary",
+         "infirmary",
+         8,
+         11
+        ],
+        [
+         "Art Room",
+         "art",
+         9,
+         14
+        ],
+        [
+         "Home Ec Room",
+         "home_ec",
+         9,
+         14
+        ],
+        [
+         "Biology Lab",
+         "lab",
+         9,
+         14
         ]
        ],
        "ask": "WHERE TO?"
@@ -2826687,8 +2826787,8 @@
      "ccccccc.cccccc",
      "ccccccc.cccccc",
      "ccccccN.cccccc",
-     "ccccccc..c.ccc",
-     "cccccc.....ccc",
+     "ccccccc.NcNccc",
+     "ccccccN...Nccc",
      "cccccc..cccccc",
      "ccccccc.cccccc",
      "ccccccc!cccccc"
@@ -2827104,7 +2827204,59 @@
         "not:pd_professor"
        ]
       }
-     ]
+     ],
+     {
+      "text": "Ms. Tyme",
+      "action": "EVENT",
+      "_look": "sheet:pd_tyme.png",
+      "condition": [
+       "world:paldea_teachers:tyme:director"
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_teachers",
+       "teacher": "tyme"
+      }
+     },
+     {
+      "text": "Ms. Raifort",
+      "action": "EVENT",
+      "_look": "sheet:pd_raifort.png",
+      "condition": [
+       "world:paldea_teachers:raifort:director"
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_teachers",
+       "teacher": "raifort"
+      }
+     },
+     {
+      "text": "Mr. Salvatore",
+      "action": "EVENT",
+      "_look": "sheet:pd_salvatore.png",
+      "condition": [
+       "world:paldea_teachers:salvatore:director"
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_teachers",
+       "teacher": "salvatore"
+      }
+     },
+     {
+      "text": "Mr. Saguaro",
+      "action": "EVENT",
+      "_look": "sheet:pd_saguaro.png",
+      "condition": [
+       "world:paldea_teachers:saguaro:director"
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_teachers",
+       "teacher": "saguaro"
+      }
+     }
     ],
     "edge_to": {},
     "theme": "room",
@@ -2827155,6 +2827307,30 @@
          "schoolyard",
          59,
          54
+        ],
+        [
+         "Infirmary",
+         "infirmary",
+         8,
+         11
+        ],
+        [
+         "Art Room",
+         "art",
+         9,
+         14
+        ],
+        [
+         "Home Ec Room",
+         "home_ec",
+         9,
+         14
+        ],
+        [
+         "Biology Lab",
+         "lab",
+         9,
+         14
         ]
        ],
        "ask": "WHERE TO?"
@@ -2827419,6 +2827595,30 @@
          "schoolyard",
          59,
          54
+        ],
+        [
+         "Infirmary",
+         "infirmary",
+         8,
+         11
+        ],
+        [
+         "Art Room",
+         "art",
+         9,
+         14
+        ],
+        [
+         "Home Ec Room",
+         "home_ec",
+         9,
+         14
+        ],
+        [
+         "Biology Lab",
+         "lab",
+         9,
+         14
         ]
        ],
        "ask": "WHERE TO?"
@@ -2827532,7 +2827732,7 @@
      "cccccccccc.........ccc",
      "cccccccc..ccccccc..ccc",
      "cccccccc...cccccc..ccc",
-     "ccccccc.N...........cc",
+     "ccccccc.N...N...N...cc",
      "c.......c..cc..c.c..cc",
      "c.cccc.ccc..c..c..c.cc",
      "c.cccc.ccc..c..c..c.cc",
@@ -2827634,7 +2827834,33 @@
         }
        ]
       }
-     ]
+     ],
+     {
+      "text": "Ms. Tyme",
+      "action": "EVENT",
+      "_look": "sheet:pd_tyme.png",
+      "condition": [
+       "world:paldea_teachers:tyme:cafeteria"
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_teachers",
+       "teacher": "tyme"
+      }
+     },
+     {
+      "text": "Mr. Saguaro",
+      "action": "EVENT",
+      "_look": "sheet:pd_saguaro.png",
+      "condition": [
+       "world:paldea_teachers:saguaro:cafeteria"
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_teachers",
+       "teacher": "saguaro"
+      }
+     }
     ],
     "edge_to": {},
     "theme": "room",
@@ -2827685,6 +2827911,30 @@
          "schoolyard",
          59,
          54
+        ],
+        [
+         "Infirmary",
+         "infirmary",
+         8,
+         11
+        ],
+        [
+         "Art Room",
+         "art",
+         9,
+         14
+        ],
+        [
+         "Home Ec Room",
+         "home_ec",
+         9,
+         14
+        ],
+        [
+         "Biology Lab",
+         "lab",
+         9,
+         14
         ]
        ],
        "ask": "WHERE TO?"
@@ -2827736,7 +2827986,7 @@
      "ccc.cccccc.....c",
      "ccc......c.....c",
      "ccc..cc..ccccc.c",
-     "ccc..cc........c",
+     "ccc..cc.....N..c",
      "ccc..cc......c.c",
      "cc...cc......c.c",
      "cc...cc......c.c",
@@ -2827806,6 +2828056,19 @@
         "POKE_DOLL"
        ]
       }
+     },
+     {
+      "text": "Ms. Dendra",
+      "action": "EVENT",
+      "_look": "sheet:g5_dendra.png",
+      "condition": [
+       "world:paldea_teachers:dendra:store"
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_teachers",
+       "teacher": "dendra"
+      }
      }
     ],
     "edge_to": {},
@@ -2827857,6 +2828120,30 @@
          "schoolyard",
          59,
          54
+        ],
+        [
+         "Infirmary",
+         "infirmary",
+         8,
+         11
+        ],
+        [
+         "Art Room",
+         "art",
+         9,
+         14
+        ],
+        [
+         "Home Ec Room",
+         "home_ec",
+         9,
+         14
+        ],
+        [
+         "Biology Lab",
+         "lab",
+         9,
+         14
         ]
        ],
        "ask": "WHERE TO?"
@@ -2827934,10 +2828221,10 @@
      "cc..................................................................................................................cc",
      "cc..................................................................................................................cc",
      "cc..................................................................................................................cc",
-     "cc..................................................................................................................cc",
+     "cc....................................................N.........N...................................................cc",
      "cc..................................................................................................................cc",
      "cccc..............................................................................................................cccc",
-     "c....................................................................................................................c",
+     "c.......................................................N.....N......................................................c",
      "c..c..............................................................................................................c..c",
      "c..c..............................................................................................................c..c",
      "c..c..............................................................................................................c..c",
@@ -2828018,6 +2828305,58 @@
      ]
     ],
     "people": [
+     {
+      "text": "Mr. Hassel",
+      "action": "EVENT",
+      "_look": "sheet:pd_hassel.png",
+      "condition": [
+       "world:paldea_teachers:hassel:schoolyard"
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_teachers",
+       "teacher": "hassel"
+      }
+     },
+     {
+      "text": "Ms. Dendra",
+      "action": "EVENT",
+      "_look": "sheet:g5_dendra.png",
+      "condition": [
+       "world:paldea_teachers:dendra:schoolyard"
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_teachers",
+       "teacher": "dendra"
+      }
+     },
+     {
+      "text": "Ms. Tyme",
+      "action": "EVENT",
+      "_look": "sheet:pd_tyme.png",
+      "condition": [
+       "world:paldea_teachers:tyme:schoolyard"
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_teachers",
+       "teacher": "tyme"
+      }
+     },
+     {
+      "text": "Mr. Salvatore",
+      "action": "EVENT",
+      "_look": "sheet:pd_salvatore.png",
+      "condition": [
+       "world:paldea_teachers:salvatore:schoolyard"
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_teachers",
+       "teacher": "salvatore"
+      }
+     },
      [
       {
        "text": "Penny",
@@ -2828145,6 +2828484,30 @@
          "schoolyard",
          59,
          54
+        ],
+        [
+         "Infirmary",
+         "infirmary",
+         8,
+         11
+        ],
+        [
+         "Art Room",
+         "art",
+         9,
+         14
+        ],
+        [
+         "Home Ec Room",
+         "home_ec",
+         9,
+         14
+        ],
+        [
+         "Biology Lab",
+         "lab",
+         9,
+         14
         ]
        ],
        "ask": "WHERE TO?"
@@ -2828685,6 +2829048,593 @@
       ],
       "then": "event:paldea_star_dorm"
      }
+    ]
+   },
+   "infirmary": {
+    "art": [
+     "cccccccccccccccc",
+     "c..............c",
+     "c........ccc...c",
+     "c.cccccccc.....c",
+     "c.c........cc..c",
+     "c.cc.......cc..c",
+     "c..cc......c...c",
+     "c..ccN.cc.Ncc..c",
+     "c.cc........c..c",
+     "c.c.........c..c",
+     "c.ccccc..cccc..c",
+     "c........c.....c",
+     "cccccccc!ccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sv_ground/P_ACADEMY_INFIRMARY.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [
+     [
+      "THE ACADEMY'S MAP",
+      "Pick a room to go to."
+     ]
+    ],
+    "people": [
+     {
+      "text": "Ms. Dendra",
+      "action": "EVENT",
+      "_look": "sheet:g5_dendra.png",
+      "condition": [
+       "world:paldea_teachers:dendra:infirmary"
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_teachers",
+       "teacher": "dendra"
+      }
+     },
+     {
+      "text": "Nurse Miriam",
+      "action": "EVENT",
+      "_look": "sheet:g5_miriam.png",
+      "condition": [
+       "world:paldea_teachers:miriam:infirmary"
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_teachers",
+       "teacher": "miriam"
+      }
+     }
+    ],
+    "edge_to": {},
+    "theme": "room",
+    "sign_events": {
+     "8,12": {
+      "text": "Academy map",
+      "action": "EVENT",
+      "event": {
+       "lift": [
+        [
+         "Entrance Hall",
+         "entrance",
+         46,
+         56
+        ],
+        [
+         "Homeroom (Class 1-A)",
+         "homeroom",
+         9,
+         14
+        ],
+        [
+         "Director's Office",
+         "director",
+         7,
+         19
+        ],
+        [
+         "Your Dorm Room",
+         "dorm",
+         11,
+         10
+        ],
+        [
+         "Cafeteria",
+         "cafeteria",
+         14,
+         14
+        ],
+        [
+         "School Store",
+         "store",
+         8,
+         10
+        ],
+        [
+         "Schoolyard",
+         "schoolyard",
+         59,
+         54
+        ],
+        [
+         "Infirmary",
+         "infirmary",
+         8,
+         11
+        ],
+        [
+         "Art Room",
+         "art",
+         9,
+         14
+        ],
+        [
+         "Home Ec Room",
+         "home_ec",
+         9,
+         14
+        ],
+        [
+         "Biology Lab",
+         "lab",
+         9,
+         14
+        ]
+       ],
+       "ask": "WHERE TO?"
+      }
+     }
+    },
+    "landings": [
+     [
+      8,
+      11
+     ]
+    ]
+   },
+   "art": {
+    "art": [
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "c.cccccccccccccccc",
+     "c.............cccc",
+     "c.c.cccc..cccc.ccc",
+     "c.c.cccc..cccc.ccc",
+     "c.c.cccc..cccc.ccc",
+     "c.c.......cccc.ccc",
+     "c.c.cccc.......ccc",
+     "c.c.cccc..cc...ccc",
+     "c.c.ccccN..cc..ccc",
+     "c.c.cccc...c...ccc",
+     "c.c.............cc",
+     "c.c..cccc.cccc.ccc",
+     "c.ccc........ccccc",
+     "ccccccccc!cccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sv_ground/P_ACADEMY_ART.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [
+     [
+      "THE ACADEMY'S MAP",
+      "Pick a room to go to."
+     ]
+    ],
+    "people": [
+     {
+      "text": "Mr. Hassel",
+      "action": "EVENT",
+      "_look": "sheet:pd_hassel.png",
+      "condition": [
+       "world:paldea_teachers:hassel:art"
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_teachers",
+       "teacher": "hassel"
+      }
+     }
+    ],
+    "edge_to": {},
+    "theme": "room",
+    "sign_events": {
+     "9,15": {
+      "text": "Academy map",
+      "action": "EVENT",
+      "event": {
+       "lift": [
+        [
+         "Entrance Hall",
+         "entrance",
+         46,
+         56
+        ],
+        [
+         "Homeroom (Class 1-A)",
+         "homeroom",
+         9,
+         14
+        ],
+        [
+         "Director's Office",
+         "director",
+         7,
+         19
+        ],
+        [
+         "Your Dorm Room",
+         "dorm",
+         11,
+         10
+        ],
+        [
+         "Cafeteria",
+         "cafeteria",
+         14,
+         14
+        ],
+        [
+         "School Store",
+         "store",
+         8,
+         10
+        ],
+        [
+         "Schoolyard",
+         "schoolyard",
+         59,
+         54
+        ],
+        [
+         "Infirmary",
+         "infirmary",
+         8,
+         11
+        ],
+        [
+         "Art Room",
+         "art",
+         9,
+         14
+        ],
+        [
+         "Home Ec Room",
+         "home_ec",
+         9,
+         14
+        ],
+        [
+         "Biology Lab",
+         "lab",
+         9,
+         14
+        ]
+       ],
+       "ask": "WHERE TO?"
+      }
+     }
+    },
+    "landings": [
+     [
+      9,
+      14
+     ]
+    ]
+   },
+   "home_ec": {
+    "art": [
+     "cccccccccccccccccc",
+     "cccccccccccccccccc",
+     "c.cccccccccccccccc",
+     "c...............cc",
+     "c.c...cc..cc....cc",
+     "c.c..cccccccc...cc",
+     "c.c..cccccccc...cc",
+     "c.c...........cccc",
+     "c.c...N.......cccc",
+     "c.c..cccccccc...cc",
+     "c.c..ccccccccN..cc",
+     "c.c...cc..cc....cc",
+     "c.c.............cc",
+     "c.c..cccc.cccc.ccc",
+     "c.ccc........ccccc",
+     "ccccccccc!cccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sv_ground/P_ACADEMY_HOME_EC.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [
+     [
+      "THE ACADEMY'S MAP",
+      "Pick a room to go to."
+     ]
+    ],
+    "people": [
+     {
+      "text": "Mr. Saguaro",
+      "action": "EVENT",
+      "_look": "sheet:pd_saguaro.png",
+      "condition": [
+       "world:paldea_teachers:saguaro:home_ec"
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_teachers",
+       "teacher": "saguaro"
+      }
+     },
+     {
+      "text": "Ms. Dendra",
+      "action": "EVENT",
+      "_look": "sheet:g5_dendra.png",
+      "condition": [
+       "world:paldea_teachers:dendra:home_ec"
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_teachers",
+       "teacher": "dendra"
+      }
+     }
+    ],
+    "edge_to": {},
+    "theme": "room",
+    "sign_events": {
+     "9,15": {
+      "text": "Academy map",
+      "action": "EVENT",
+      "event": {
+       "lift": [
+        [
+         "Entrance Hall",
+         "entrance",
+         46,
+         56
+        ],
+        [
+         "Homeroom (Class 1-A)",
+         "homeroom",
+         9,
+         14
+        ],
+        [
+         "Director's Office",
+         "director",
+         7,
+         19
+        ],
+        [
+         "Your Dorm Room",
+         "dorm",
+         11,
+         10
+        ],
+        [
+         "Cafeteria",
+         "cafeteria",
+         14,
+         14
+        ],
+        [
+         "School Store",
+         "store",
+         8,
+         10
+        ],
+        [
+         "Schoolyard",
+         "schoolyard",
+         59,
+         54
+        ],
+        [
+         "Infirmary",
+         "infirmary",
+         8,
+         11
+        ],
+        [
+         "Art Room",
+         "art",
+         9,
+         14
+        ],
+        [
+         "Home Ec Room",
+         "home_ec",
+         9,
+         14
+        ],
+        [
+         "Biology Lab",
+         "lab",
+         9,
+         14
+        ]
+       ],
+       "ask": "WHERE TO?"
+      }
+     }
+    },
+    "landings": [
+     [
+      9,
+      14
+     ]
+    ]
+   },
+   "lab": {
+    "art": [
+     "cccccccccccccccccc",
+     "c................c",
+     "c.c.cccccccccccc.c",
+     "c.c............c.c",
+     "c.c..cc..ccc....cc",
+     "c.c.cc.....cc...cc",
+     "c.c.c..c.c..c.cccc",
+     "c.c.c..c.c..c.cccc",
+     "c.c.c..c.c..c.cccc",
+     "c.c.c..c.c..c.cccc",
+     "c.c.ccNc.c.cc...cc",
+     "c.c..cc..ccc....cc",
+     "cc..............cc",
+     "cc..............cc",
+     "ccccccccc.cccccccc",
+     "ccccccccc!cccccccc"
+    ],
+    "exits": {},
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sv_ground/P_ACADEMY_LAB.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [
+     [
+      "THE ACADEMY'S MAP",
+      "Pick a room to go to."
+     ]
+    ],
+    "people": [
+     {
+      "text": "Mr. Salvatore",
+      "action": "EVENT",
+      "_look": "sheet:pd_salvatore.png",
+      "condition": [
+       "world:paldea_teachers:salvatore:lab"
+      ],
+      "event": {
+       "lines": [],
+       "world": "paldea_teachers",
+       "teacher": "salvatore"
+      }
+     }
+    ],
+    "edge_to": {},
+    "theme": "room",
+    "sign_events": {
+     "9,15": {
+      "text": "Academy map",
+      "action": "EVENT",
+      "event": {
+       "lift": [
+        [
+         "Entrance Hall",
+         "entrance",
+         46,
+         56
+        ],
+        [
+         "Homeroom (Class 1-A)",
+         "homeroom",
+         9,
+         14
+        ],
+        [
+         "Director's Office",
+         "director",
+         7,
+         19
+        ],
+        [
+         "Your Dorm Room",
+         "dorm",
+         11,
+         10
+        ],
+        [
+         "Cafeteria",
+         "cafeteria",
+         14,
+         14
+        ],
+        [
+         "School Store",
+         "store",
+         8,
+         10
+        ],
+        [
+         "Schoolyard",
+         "schoolyard",
+         59,
+         54
+        ],
+        [
+         "Infirmary",
+         "infirmary",
+         8,
+         11
+        ],
+        [
+         "Art Room",
+         "art",
+         9,
+         14
+        ],
+        [
+         "Home Ec Room",
+         "home_ec",
+         9,
+         14
+        ],
+        [
+         "Biology Lab",
+         "lab",
+         9,
+         14
+        ]
+       ],
+       "ask": "WHERE TO?"
+      }
+     }
+    },
+    "landings": [
+     [
+      9,
+      14
+     ]
     ]
    },
    "shop_1": {
