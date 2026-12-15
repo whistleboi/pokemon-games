@@ -178,4 +178,25 @@ by_day = mean(g.screen)
 check(sum(at_night) < sum(by_day) * 0.75, f"Iki Town walked: darker at 23:00 than at 13:00 ({tuple(round(c) for c in at_night)} vs {tuple(round(c) for c in by_day)})")
 DL._minute = real
 
+print("8) Galar: Shield's field sun lights")
+gk = (data.get("GALAR") or {}).get("keys") or []
+check(len(gk) >= 8 and "lightpreset" in data["GALAR"].get("from", ""), f"Shield's light presets: {len(gk)} keys")
+check(DL.light(g, "GALAR", "POSTWICK", H(14)) is None and DL.light(g, "GALAR", "POSTWICK", H(8)) is None, "8:00 and 14:00: as drawn (Shield's morning is its day)")
+ge = DL.light(g, "GALAR", "POSTWICK", H(19, 30))
+check(ge and ge[0] > ge[1] > 0.5 and ge[0] > ge[2], f"19:30: the warm evening {ge}")
+gn = DL.light(g, "GALAR", "POSTWICK", H(23))
+check(gn and gn[2] > gn[1] > gn[0] and gn[0] < 0.5, f"23:00: the blue night {gn}")
+check(DL.light(g, "GALAR", None, H(5, 50)) == gn and DL.light(g, "GALAR", None, H(20, 20)) == gn, "night 20:00-6:00 (Sword and Shield's hours)")
+story.starting_region = "GALAR"; story.story_flags["galar_version"] = "SHIELD"
+story.current_area_key = "POSTWICK"; story.story_flags["visited_POSTWICK"] = True
+g.walk_town_pos = None; g.walk_town_room = None
+DL._minute = lambda t=None: float(H(23)) if t is None else real(t)
+g.change_state(CityState(g)); settle()
+at_night = mean(g.screen)
+DL._minute = lambda t=None: float(H(14)) if t is None else real(t)
+settle(4)
+by_day = mean(g.screen)
+check(sum(at_night) < sum(by_day) * 0.8, f"Postwick walked: darker at 23:00 than at 14:00 ({tuple(round(c) for c in at_night)} vs {tuple(round(c) for c in by_day)})")
+DL._minute = real
+
 print(f"##### {len(fails)} failures")
