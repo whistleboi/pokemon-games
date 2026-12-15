@@ -31,6 +31,20 @@
     "schoolyard"
    ],
    "_why": "Paldea, Starfall Street's end: from Clive's 'the schoolyard, after dark' till Team Star's gathering ends (pd_star_dorm) - Penny's battle at night, as in Scarlet (12-14)"
+  },
+  {
+   "flag": "pd_kt_survey",
+   "maps": [
+    "KITAKAMI_TIMELESS_WOODS"
+   ],
+   "_why": "Paldea, Perrin's photo survey: a foggy night in the woods (G14 12-15, src/world/paldea_photos.py)"
+  },
+  {
+   "flag": "pd_kt_hunt",
+   "maps": [
+    "KITAKAMI_TIMELESS_WOODS"
+   ],
+   "_why": "Paldea, the night the Bloodmoon Beast is out, till it's beaten (G14)"
   }
  ]
 }

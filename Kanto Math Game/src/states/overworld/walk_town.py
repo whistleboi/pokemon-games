@@ -2139,7 +2139,10 @@ class WalkTownState(TownWalkUps, CityState):
         if self._fish_spot():   # (beside the water with a rod, as on the routes)
             out.append((side[1], "FISH", (232, 132, 40), self.fish_here))
         from src.world import paldea_picnic as _pic   # (Paldea's fields: a picnic, Scarlet's own set - G8 12-15)
-        if _pic.can(self):
+        from src.world import paldea_photos as _pho   # (Perrin's photo survey in the Timeless Woods: G14 12-15)
+        if _pho.on(self):
+            out.append((side[0], "PHOTO", (70, 120, 190), lambda: _pho.snap(self)))
+        elif _pic.can(self):
             out.append((side[0], "PICNIC", (90, 160, 90), lambda: _pic.start(self)))
         from src.world import third_cam as _tc
         if _tc.can_swing(self.game) and self._live():   # (12-06, Jordan: turn the camera N / E / S / W - Hisui, Paldea)
@@ -3280,7 +3283,7 @@ class WalkTownState(TownWalkUps, CityState):
             fx, fy = self._live_feet()
         px, pz = fx + 0.5, sc.wz(fx, fy) + 0.5   # (wz: a Johto room's moved grid put back on the real room, 11-21)
         py = self._live_height(fx, fy)
-        if getattr(self, "_cam_focus", None) and len(self._cam_focus) > 2:   # (a scene's "look": [x, y, height] - up at someone
+        if getattr(self, "_cam_focus", None) and len(self._cam_focus) > 2 and self._cam_focus[2] is not None:   # (a scene's "look": [x, y, height] - up at someone
             py = float(self._cam_focus[2])                                   #  on a roof: Mina on Seafolk's Wailord ship, 12-06)
         from src.world import third_cam   # (12-06: behind your back, turned with you - src/world/third_cam.py)
         focus = getattr(self, "_cam_focus", None)
@@ -3288,6 +3291,8 @@ class WalkTownState(TownWalkUps, CityState):
             yaw = self._tp_yaw = 0.0
         else:
             yaw = third_cam.yaw(self, third_cam.face8(self)) if not focus else (getattr(self, "_tp_yaw", None) or 0.0)
+        if focus and len(focus) > 3 and not self._tp_fixed():   # (a scene's own way to look, degrees: "look": [x, y, height or None,
+            yaw = float(focus[3])                               #  yaw] - Perrin's scenes, framed however you came in, 12-15)
         if not focus:   # (turned N / E / S / W by the CAMERA button: Hisui, Paldea - 12-06)
             yaw += third_cam.swung(self, self.game)
         tm = getattr(self, "town_map", None) or {}
@@ -3301,7 +3306,7 @@ class WalkTownState(TownWalkUps, CityState):
         if _zc and _zc[1] and third_cam.locked(self):   # (a forced view - Stow-on-Side Gym's cup ride, Jordan 12-09: "the player
             sc = None                                  #  cannot change the camera"; it holds its place, never pulled in by a wall)
         from src.world import night_tint   # (12-10: a story night - cam["night"], live3d tints all but lamps and windows)
-        return night_tint.dress(self, live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=_fog_here(m.get("fog3d") or (None if getattr(self, "room", None) else tm.get("fog3d")), m, fx, fy), indoor=bool(getattr(self, "room", None)), state=self, room=rc, zone=_zc))   # (a map's fog; a room indoors; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        return night_tint.dress(self, live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=__import__("src.world.paldea_photos", fromlist=["fog"]).fog(self, _fog_here(m.get("fog3d") or (None if getattr(self, "room", None) else tm.get("fog3d")), m, fx, fy)), indoor=bool(getattr(self, "room", None)), state=self, room=rc, zone=_zc))   # (a map's fog; a room indoors; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
         # the scene's own game camera below, its rails, strips and zoom, kept for reference)
         _z = None if getattr(self, "_cam_focus", None) else self._cam_zone(fx, fy)
         if _z:   # (a moving strip from the game file: the view slides as you cross it, Aspertia's Outlook, 11-21)
@@ -3374,6 +3379,7 @@ class WalkTownState(TownWalkUps, CityState):
                 mfx, mfy = mfx + pose[0], mfy + pose[1]
         put(me, mfx, mfy)
         __import__("src.world.paldea_picnic", fromlist=["sprites"]).sprites(self, put)   # (your team out round a picnic, G8)
+        __import__("src.world.paldea_photos", fromlist=["live_sprites"]).live_sprites(self, sprites, sc)   # (Perrin's photo survey: the Pokemon out in the fog, G14)
         __import__("src.world.scenery", fromlist=["live_sprites"]).live_sprites(self, sprites, h, sc, cam)   # (leaves flying up from the grass, 12-14)
         for (_bx, _by), _soil_img, _plant in self._town_soil_imgs():   # (a town's Berry plants on Platinum's own soil)
             if _plant is not None:   # (its height: the open ground beside it - a patch is in the way, so it has no road height of its own)
@@ -3461,6 +3467,7 @@ class WalkTownState(TownWalkUps, CityState):
                 flat_bars.append((_t, _look))
         sc.props = [(_p, _at, False) for _n, _p, _at in bar_props]
         sc.props.extend(__import__("src.world.paldea_picnic", fromlist=["props"]).props(self, sc, h))   # (a picnic's table, chairs, basket: G8)
+        sc.props.extend(__import__("src.world.paldea_photos", fromlist=["props"]).props(self, sc))   # (Perrin's tent: G14)
         from src.world import drayden_gym as _dg   # (Drayden's Gym: the black dragon heads under the lift pads)
         sc.props.extend(_dg.props(self, sc, h))
         if getattr(self, "teacup", None):   # (Stow-on-Side Gym's teacups, Shield's own model: src/world/galar_teacup.py)

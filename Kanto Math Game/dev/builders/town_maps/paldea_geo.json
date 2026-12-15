@@ -9450,7 +9450,18 @@
    0,
    0
   ],
-  "doors": [],
+  "doors": [
+   {
+    "x": 465,
+    "y": 60,
+    "id": "a_w08_nushi_door",
+    "to": "KLAWF_DEN",
+    "arrive": [
+     13,
+     28
+    ]
+   }
+  ],
   "warps": [],
   "people": [
    {
@@ -23917,7 +23928,18 @@
    0,
    0
   ],
-  "doors": [],
+  "doors": [
+   {
+    "x": 99,
+    "y": 219,
+    "id": "a_w10_nushi_door",
+    "to": "QUAKING_DEN",
+    "arrive": [
+     13,
+     28
+    ]
+   }
+  ],
   "warps": [],
   "people": [
    {
@@ -36119,7 +36141,18 @@
    0,
    0
   ],
-  "doors": [],
+  "doors": [
+   {
+    "x": 479,
+    "y": 369,
+    "id": "a_w18_nushi_door",
+    "to": "FALSE_DRAGON_DEN",
+    "arrive": [
+     13,
+     28
+    ]
+   }
+  ],
   "warps": [],
   "people": [
    {
@@ -59790,6 +59823,255 @@
   "entry": [
    9,
    14
+  ]
+ },
+ "KLAWF_DEN": {
+  "name": "KLAWF_DEN",
+  "area": "a_w08_nushi",
+  "zone": "a_w08_nushi",
+  "origin": [
+   -13.0,
+   -16.0
+  ],
+  "w": 27,
+  "h": 32,
+  "tile_m": 1.0,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc",
+   "cccccccccccc..ccccccccccccc",
+   "cccccccccc.......cccccccccc",
+   "ccccccccc.....c.....ccccccc",
+   "cccccccc.......cc.ccccccccc",
+   "cccccc...........c.cccccccc",
+   "ccc..................cccccc",
+   "ccc...................ccccc",
+   "cc.................c..ccccc",
+   "cc.....................cccc",
+   "cc......................ccc",
+   "cc......................ccc",
+   "ccc.....................ccc",
+   "ccc.....................ccc",
+   "ccc....................cccc",
+   "ccc...................ccccc",
+   "cccc..................ccccc",
+   "ccccc................cccccc",
+   "ccccc...............ccccccc",
+   "ccccccc............cccccccc",
+   "cccccccccc......ccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc"
+  ],
+  "scene": "P_TITAN_DEN",
+  "scene_at": [
+   0,
+   0
+  ],
+  "doors": [
+   {
+    "x": 13,
+    "y": 29,
+    "id": "a_w08_nushi_entrance",
+    "to": "AREA_THREE",
+    "arrive": [
+     465,
+     61
+    ]
+   }
+  ],
+  "warps": [],
+  "people": [],
+  "trainers": [],
+  "points": [],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "file_gates": [],
+  "edges": {},
+  "patches": {},
+  "gates": [],
+  "grid_stats": {
+   "open": 336
+  },
+  "bgm": "SET_STATE_SOUTH_NORMAL",
+  "entry": [
+   13,
+   29
+  ]
+ },
+ "QUAKING_DEN": {
+  "name": "QUAKING_DEN",
+  "area": "a_w10_nushi",
+  "zone": "a_w10_nushi",
+  "origin": [
+   -13.0,
+   -16.0
+  ],
+  "w": 27,
+  "h": 32,
+  "tile_m": 1.0,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc",
+   "cccccccccccc..ccccccccccccc",
+   "cccccccccc.......cccccccccc",
+   "ccccccccc.....c.....ccccccc",
+   "cccccccc.......cc.ccccccccc",
+   "cccccc...........c.cccccccc",
+   "ccc..................cccccc",
+   "ccc...................ccccc",
+   "cc.................c..ccccc",
+   "cc.....................cccc",
+   "cc......................ccc",
+   "cc......................ccc",
+   "ccc.....................ccc",
+   "ccc.....................ccc",
+   "ccc....................cccc",
+   "ccc...................ccccc",
+   "cccc..................ccccc",
+   "ccccc................cccccc",
+   "ccccc...............ccccccc",
+   "ccccccc............cccccccc",
+   "cccccccccc......ccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc"
+  ],
+  "scene": "P_TITAN_DEN",
+  "scene_at": [
+   0,
+   0
+  ],
+  "doors": [
+   {
+    "x": 13,
+    "y": 29,
+    "id": "a_w10_nushi_entrance",
+    "to": "ASADO_DESERT",
+    "arrive": [
+     98,
+     220
+    ]
+   }
+  ],
+  "warps": [],
+  "people": [],
+  "trainers": [],
+  "points": [],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "file_gates": [],
+  "edges": {},
+  "patches": {},
+  "gates": [],
+  "grid_stats": {
+   "open": 336
+  },
+  "bgm": "SET_STATE_WEST_DESERT",
+  "entry": [
+   13,
+   29
+  ]
+ },
+ "FALSE_DRAGON_DEN": {
+  "name": "FALSE_DRAGON_DEN",
+  "area": "a_w18_nushi",
+  "zone": "a_w18_nushi",
+  "origin": [
+   -13.0,
+   -16.0
+  ],
+  "w": 27,
+  "h": 32,
+  "tile_m": 1.0,
+  "outdoor": false,
+  "rows": [
+   "ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc",
+   "cccccccccccc..ccccccccccccc",
+   "cccccccccc.......cccccccccc",
+   "ccccccccc.....c.....ccccccc",
+   "cccccccc.......cc.ccccccccc",
+   "cccccc...........c.cccccccc",
+   "ccc..................cccccc",
+   "ccc...................ccccc",
+   "cc.................c..ccccc",
+   "cc.....................cccc",
+   "cc......................ccc",
+   "cc......................ccc",
+   "ccc.....................ccc",
+   "ccc.....................ccc",
+   "ccc....................cccc",
+   "ccc...................ccccc",
+   "cccc..................ccccc",
+   "ccccc................cccccc",
+   "ccccc...............ccccccc",
+   "ccccccc............cccccccc",
+   "cccccccccc......ccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccc....cccccccccccc",
+   "ccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc"
+  ],
+  "scene": "P_TITAN_DEN",
+  "scene_at": [
+   0,
+   0
+  ],
+  "doors": [
+   {
+    "x": 13,
+    "y": 29,
+    "id": "a_w18_nushi_entrance",
+    "to": "CASSEROYA",
+    "arrive": [
+     478,
+     369
+    ]
+   }
+  ],
+  "warps": [],
+  "people": [],
+  "trainers": [],
+  "points": [],
+  "items": [],
+  "signs": [],
+  "triggers": [],
+  "file_gates": [],
+  "edges": {},
+  "patches": {},
+  "gates": [],
+  "grid_stats": {
+   "open": 336
+  },
+  "bgm": "SET_STATE_NORTH_LAKE",
+  "entry": [
+   13,
+   29
   ]
  }
 }

@@ -3939,6 +3939,10 @@
     "PALDEA_MEDALI:Deli Cioso": {"sheet": "b2_c79.png"},
     "PALDEA_MESAGOZA_WEST:Deli Cioso": {"sheet": "b2_c79.png"},
     "PALDEA_ZERO_LAB:Research note": {"draw": "none"},
+    "KITAKAMI_TIMELESS_WOODS:Growlithe": {"pokemon": 2039},
+    "PALDEA_AREA_THREE:Mabosstiff": {"pokemon": 943},
+    "PALDEA_ASADO_DESERT:Mabosstiff": {"pokemon": 943},
+    "PALDEA_CASSEROYA:Mabosstiff": {"pokemon": 943},
     "AETHER_PARADISE:Aether Branch Chief Faba": {
       "sheet": "al_faba.png"
     },

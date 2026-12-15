@@ -43,14 +43,30 @@ check(_pdx.condition(story, "kitakami:150"), "150 Kitakami catches: Perrin will 
 check(talk_event(MT, "kitakami_perrin"), "Perrin, the photographer from Sinnoh, in Mossui")
 fight([(164, 68), (470, 70)], "Perrin (Noctowl Lv 68, Leafeon Lv 70)")
 check(flags.get("pd_kt_perrin"), "Perrin: meet her in the Timeless Woods")
-check(talk_event(KW, "kitakami_ariados"), "Perrin in the Timeless Woods")
-cur = until(BATTLES, 900)
+said.clear()
+st = town(KW, (425, 245)); settle(20)   # (G14 12-15: the meeting, played: Perrin and Growlithe, then Ariados out of the trees)
+cur = until(BATTLES, 3000)
+check(any("cutie" in str(s) for s in said), f"Perrin in the Timeless Woods, Growlithe her model {said[:2]}")
 b = getattr(cur, "next_state", None) or cur
 _o = (getattr(b, "opponent_team", None) or [None])[0]
 check(_o is not None and int(_o.id) == 168 and int(_o.level) == 65, f"an Ariados ambush, Lv 65 ({type(b).__name__} {_o and (_o.id, _o.level)})")
 win(cur); no_evolve(); settle(300)
 check(flags.get("pd_kt_ariados"), "the Ariados driven off")
-check(talk_to(KW, "Perrin") and flags.get("pd_kt_photos"), f"photos in the fog: the Beast comes {said[-1:]}")
+from src.world import paldea_photos as _pho
+check(talk_to(KW, "Perrin") and flags.get("pd_kt_camp"), f"her camp: the photo survey explained {said[-1:]}")
+flags[_pho.SHOTS] = [e for e in _pho.SAID][:_pho.NEED]   # (the survey itself, photo by photo: paldea_canon's G14 block)
+_pho.finish(town(KW, _pho.CAMP_YOU)); settle(400)
+check(flags.get("pd_kt_photos") and any("Pokemon Searcher" in str(s) for s in said), f"ten kinds photographed: one sign left, up north {said[-1:]}")
+said.clear()
+st = town(KW, (418, 178)); settle(30)
+for _ in range(60):   # (the Beast's entrance, played to its battle)
+    if flags.get("pd_kt_beast_seen") or type(g.current_state).__name__ in BATTLES + ("WildBattleState",):
+        break
+    settle(40)
+check(any("red moon" in str(s) for s in said), f"the Bloodmoon Beast steps out of the fog {said[-2:]}")
+cur = until(BATTLES + ("WildBattleState",), 900)
+check(flags.get("pd_kt_beast_seen") and type(getattr(cur, "next_state", None) or cur).__name__ == "WildBattleState", f"...and straight into its battle ({type(cur).__name__})")
+flags["pd_kt_beast_seen"] = True
 st = town(KW, open_tile(KW)); settle(20)
 k = next((k for k, o in st.people.items() for c in _opts(o) if isinstance(c, dict)
           and ((c.get("event") or {}).get("legend") or {}).get("id") == 9001 and st._shown(c)), None)

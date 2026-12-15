@@ -2827183,7 +2827183,7 @@
      "ccc...NNc...cc",
      "ccc...ccc...cc",
      "ccc..ccccN..cc",
-     "ccc..ccccN..cc",
+     "ccc..ccccNN.cc",
      "ccc....N....cc",
      "ccc........ccc",
      "ccc.........cc",
@@ -2827237,7 +2827237,8 @@
         "pd_insp_ryme",
         "pd_insp_tulip",
         "pd_insp_grusha",
-        "world:paldea_story:scarlet"
+        "world:paldea_story:scarlet",
+        "not:world:paldea_teachers:clavell:director"
        ],
        "event": {
         "world": "paldea_others",
@@ -2827264,7 +2827265,8 @@
         "pd_insp_ryme",
         "pd_insp_tulip",
         "pd_insp_grusha",
-        "world:paldea_story:violet"
+        "world:paldea_story:violet",
+        "not:world:paldea_teachers:clavell:director"
        ],
        "event": {
         "world": "paldea_others",
@@ -2827527,6 +2827529,36 @@
       {
        "text": "Director Clavell",
        "action": "EVENT",
+       "_look": "sheet:pd_clavell_scarlet.png",
+       "condition": [
+        "world:paldea_teachers:clavell:director",
+        "world:paldea_story:scarlet"
+       ],
+       "event": {
+        "lines": [],
+        "world": "paldea_teachers",
+        "teacher": "clavell"
+       }
+      },
+      {
+       "text": "Director Clavell",
+       "action": "EVENT",
+       "_look": "sheet:pd_clavell_violet.png",
+       "condition": [
+        "world:paldea_teachers:clavell:director",
+        "world:paldea_story:violet"
+       ],
+       "event": {
+        "lines": [],
+        "world": "paldea_teachers",
+        "teacher": "clavell"
+       }
+      }
+     ],
+     [
+      {
+       "text": "Director Clavell",
+       "action": "EVENT",
        "event": {
         "lines": [
          "Clavell: Geeta's Gym inspections - battle each of the eight Leaders again, at their own Gyms. Nemona's planning something for when you're done!"
@@ -2827547,7 +2827579,8 @@
           "not:pd_insp_grusha"
          ]
         },
-        "world:paldea_story:scarlet"
+        "world:paldea_story:scarlet",
+        "not:world:paldea_teachers:clavell:director"
        ]
       },
       {
@@ -2827573,7 +2827606,8 @@
           "not:pd_insp_grusha"
          ]
         },
-        "world:paldea_story:violet"
+        "world:paldea_story:violet",
+        "not:world:paldea_teachers:clavell:director"
        ]
       }
      ],
@@ -2836822,7 +2836856,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................................cc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......c.................cc.......ccccccccccc..ccc......................................ccc...................c.......c.............c...................cccccccccccccccccccccccccc.ccccccccccccccccccccc....cccccccc.................ccccccc.cccccc........cc.....c...cc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......c..................c......cccccccccccccccc......................................cccc...................cN......cc............c..................ccccccccc.....cc..ccccccccccccccccccccccccccccccN..cccccccccccc................ccccc.............cccc.......c.c.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......c...................c....cccccccccccccccc.......................................ccc.....................cc......c.....N......c.................ccccccc...............ccccccccccc.ccccccccccccccccccccccccccccccc................cccc............cccc........cc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......c...................c....cccccccccccccccc......................................cccc......................c......cc...........c.....cccc.......cccccc.....................ccccc....cccccccccccccccccccccccccccccc................Nc............c..c..........cc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......c...................c....cccccccccccccccc......................................cccc......................c......cc...........c.....cccc.......cccccc.....................ccccc....cccccccccccccccccccccccccccccc................NZD...........c..c..........cc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......c...................c....cccccccccccccccc..cc.cc...............................cccc.........N............cc.....c...........cc.....cccc.......ccccc...............................cccccccccccccccccccc...cccccccc.........................cc.cccccc..........c.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......c.........................ccccccccccccccc.ccc.cc................................ccc.......................cc...............ccc......ccc......cccc.................................cccccccccccccccccc......cccccccc.....................ccc...cccccccccc...N..c........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........................cc......ccccccccccccccc..cccc.................c..............ccc.................Ncc.....cc...c........cccc.......cc......cccc..................................cccccccccccc.......cc....c.ccccc.cc..................cccccccccc...cccc...ccc.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2837212,7 +2837246,9 @@
    ">": "PALDEA_AREA_ONE_NORTH",
    "i": "PALDEA_AREA_ONE_ROAD"
   },
-  "buildings": {},
+  "buildings": {
+   "Z": "den"
+  },
   "roofs": {
    "_picture": {
     "f": "sv_ground/P_AREA_THREE.png",
@@ -2838064,6 +2838100,20 @@
      "condition": [
       "pd_klawf_1",
       "not:pd_klawf"
+     ]
+    },
+    {
+     "text": "Arven",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Arven: The den's right behind me. Come on in - I'm making sandwiches!"
+      ]
+     },
+     "_look": "sheet:pd_arven.png",
+     "condition": [
+      "pd_klawf",
+      "not:pd_klawf_den"
      ]
     },
     {
@@ -2842230,6 +2842280,164 @@
      "(Somewhere far off, something let out a terrible cry...)",
      "(All eight purple stakes are out. The Grasswither Shrine's chains have fallen away!)",
      "(Its seal is glowing now - the way inside is open.)"
+    ]
+   }
+  ],
+  "inside": {
+   "465,60": "den"
+  },
+  "rooms": {
+   "den": {
+    "art": [
+     "ccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc",
+     "cccccccccccc..ccccccccccccc",
+     "cccccccccc.......cccccccccc",
+     "ccccccccc.....c.....ccccccc",
+     "cccccccc.......cc.ccccccccc",
+     "cccccc...........c.cccccccc",
+     "ccc..................cccccc",
+     "ccc...................ccccc",
+     "cc.................c..ccccc",
+     "cc.....................cccc",
+     "cc......................ccc",
+     "cc......................ccc",
+     "ccc..........N..........ccc",
+     "ccc.............N.......ccc",
+     "ccc....................cccc",
+     "ccc...................ccccc",
+     "cccc..................ccccc",
+     "ccccc................cccccc",
+     "ccccc...............ccccccc",
+     "ccccccc............cccccccc",
+     "cccccccccc......ccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc..v.cccccccccccc",
+     "ccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:465,60"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sv_ground/P_TITAN_DEN.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Arven",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Arven: First time it's finished a meal in ages. Thanks to you."
+       ]
+      },
+      "_look": "sheet:pd_arven.png",
+      "condition": [
+       "pd_klawf_den"
+      ]
+     },
+     {
+      "text": "Mabosstiff",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "(Mabosstiff wags its tail.)"
+       ]
+      },
+      "_look": "mon:943",
+      "no_tag": true,
+      "condition": [
+       "pd_klawf"
+      ]
+     }
+    ],
+    "edge_to": {},
+    "theme": "room",
+    "land": {
+     "465,60": [
+      465,
+      60
+     ]
+    },
+    "title": "Klawf's den",
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        11,
+        25,
+        15,
+        29
+       ]
+      },
+      "condition": [
+       "pd_klawf",
+       "not:pd_klawf_den"
+      ],
+      "flag": "pd_klawf_den",
+      "cast": [
+       {
+        "sheet": "pd_arven.png",
+        "from": [
+         13,
+         14
+        ],
+        "to": [
+         13,
+         14
+        ],
+        "lines": [
+         "Arven: So this is Klawf's hideout. And there's plenty of Sweet Herba Mystica left!",
+         "Arven: Sit down, sit down. You did the fighting, so I'll do the cooking.",
+         "(Arven slices bread, piles on the Herba Mystica and passes the first sandwich to Mabosstiff.)",
+         "Arven: Come on, bud... just one bite. Please.",
+         "(Mabosstiff sniffs at it, then eats it, very slowly. One ear twitches.)",
+         "Arven: Did you see that?! It ate the whole thing! ...The book was right. We have to find the rest!"
+        ],
+        "stay": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "labels": {
+   "den": "Titan's den"
+  },
+  "barred": [
+   {
+    "tiles": [
+     [
+      465,
+      60
+     ]
+    ],
+    "until": {
+     "condition": [
+      "pd_klawf"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "(A cave mouth. Klawf is still about - deal with the Titan first.)"
     ]
    }
   ],
@@ -2867034,6 +2867242,10 @@
     ]
    }
   },
+  "labels": {
+   "den": "Titan's den",
+   "shrine": "ICEREND SHRINE"
+  },
   "barred": [
    {
     "tiles": [
@@ -2867244,9 +2867456,6 @@
    "87,336": "ENERGY_ROOT"
   },
   "rock_climb": true,
-  "labels": {
-   "shrine": "ICEREND SHRINE"
-  },
   "picnic": true
  },
  "PALDEA_WEST_ONE_SOUTH": {
@@ -2902799,6 +2903008,9 @@
     ]
    }
   },
+  "labels": {
+   "den": "Titan's den"
+  },
   "barred": [
    {
     "tiles": [
@@ -2909547,7 +2909759,7 @@
    "ccccccccccccccccccccc............................................................................................................................................N........................................................................................................................................................................................................................................................................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc....................................................................................................................................................................................................................................................................................................................................................................................................................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc...................................................N..............................N......................................................................................................................................................N.........................................................................................................................................................................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccc...................................................................................................................................................................................................................................................................................................................................................................................................................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc..............................................................................D....................................................................................................................................................................................................................................................................................................................................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccc...............................................................................c...................................................................................................................................................................................................................................................................................................................................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccc...............................................................................c..................................................................................................................................................................................................................................................................................................................................................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccc...............................................N............................N................N....................................................................................................................................................................................................................................................................................................................................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2909659,7 +2909871,9 @@
    "<": "PALDEA_WEST_ONE_NORTH",
    "w": "PALDEA_WEST_SEA_1"
   },
-  "buildings": {},
+  "buildings": {
+   "Z": "den"
+  },
   "roofs": {
    "_picture": {
     "f": "sv_ground/P_ASADO_DESERT.png",
@@ -2911129,6 +2911343,20 @@
       "pd_tusk_1",
       "not:pd_tusk",
       "world:paldea_story:violet"
+     ]
+    },
+    {
+     "text": "Arven",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Arven: The den's just over there, in the rock. Come in out of the sun - picnic time!"
+      ]
+     },
+     "_look": "sheet:pd_arven.png",
+     "condition": [
+      "pd_tusk",
+      "not:pd_tusk_den"
      ]
     },
     {
@@ -2913329,6 +2913557,164 @@
       ],
       "leave": "back"
      }
+    ]
+   }
+  ],
+  "inside": {
+   "99,219": "den"
+  },
+  "rooms": {
+   "den": {
+    "art": [
+     "ccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc",
+     "cccccccccccc..ccccccccccccc",
+     "cccccccccc.......cccccccccc",
+     "ccccccccc.....c.....ccccccc",
+     "cccccccc.......cc.ccccccccc",
+     "cccccc...........c.cccccccc",
+     "ccc..................cccccc",
+     "ccc...................ccccc",
+     "cc.................c..ccccc",
+     "cc.....................cccc",
+     "cc......................ccc",
+     "cc......................ccc",
+     "ccc..........N..........ccc",
+     "ccc.............N.......ccc",
+     "ccc....................cccc",
+     "ccc...................ccccc",
+     "cccc..................ccccc",
+     "ccccc................cccccc",
+     "ccccc...............ccccccc",
+     "ccccccc............cccccccc",
+     "cccccccccc......ccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc..v.cccccccccccc",
+     "ccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:99,219"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sv_ground/P_TITAN_DEN.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Arven",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Arven: It stood up all by itself! One more herb to go."
+       ]
+      },
+      "_look": "sheet:pd_arven.png",
+      "condition": [
+       "pd_tusk_den"
+      ]
+     },
+     {
+      "text": "Mabosstiff",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "(Mabosstiff wags its tail.)"
+       ]
+      },
+      "_look": "mon:943",
+      "no_tag": true,
+      "condition": [
+       "pd_tusk"
+      ]
+     }
+    ],
+    "edge_to": {},
+    "theme": "room",
+    "land": {
+     "99,219": [
+      98,
+      219
+     ]
+    },
+    "title": "The Titan's den",
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        11,
+        25,
+        15,
+        29
+       ]
+      },
+      "condition": [
+       "pd_tusk",
+       "not:pd_tusk_den"
+      ],
+      "flag": "pd_tusk_den",
+      "cast": [
+       {
+        "sheet": "pd_arven.png",
+        "from": [
+         13,
+         14
+        ],
+        "to": [
+         13,
+         14
+        ],
+        "lines": [
+         "Arven: Phew. Out of the sun at last! And here it is - Sour Herba Mystica.",
+         "Arven: I've been saving some good ham for this. Give me two minutes!",
+         "(Arven slices bread, piles on the Herba Mystica and passes the sandwich to Mabosstiff.)",
+         "(Mabosstiff gulps it down, then gets up on its own four feet and gives a hoarse bark!)",
+         "Arven: You... you barked! I haven't heard that since - ha! Good dog. GOOD dog!",
+         "Arven: One more. Just one more herb, and it'll be its old self again."
+        ],
+        "stay": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "labels": {
+   "den": "Titan's den"
+  },
+  "barred": [
+   {
+    "tiles": [
+     [
+      99,
+      219
+     ]
+    ],
+    "until": {
+     "condition": [
+      "pd_tusk"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "(A cave mouth. The Titan is still about - deal with the Titan first.)"
     ]
    }
   ],
@@ -2973715,7 +2974101,7 @@
    "ccccccccccccccccccccccccccccccccccccccuoooooooooooooooooooooocccccccccccccccc....c...........................ccccc.......N..cc..cccc.................................................ccccc.ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccc..c.............N............ccccc........c....ccccc..c..cccccccc...c...................................ccccccccccccccccccccoccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo...............cc.........................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo...................cccccccccc......c.....c................cc..............ccc........cc...............ccc....ccccc.....c..cccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooccccccccccccc....c.............c..........N.ccccc................ccc................................................ccccc.ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccc.............................cccc.........ccc.....cc...c..ccccccc...cc..................................cccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..............ccc............cc...........................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.....................cccccccccc.....cc..cc..............................cccc...........cc..............cccc..cccccc.....c..cccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccuoooooooooooooooooooooooooccccccccccccc....c.........................cccc.................c.c................................................cccc.ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccc.c.........................ccccc.........cccc.....c....c...cccccccc.....ccc...........................cccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..........................................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo.......................ccccccccc......cc...c.........................N..c...cc.....c.....cc............Ncccccccccccc.....c..cccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooocccccccccccccc...c.........................cccc..................c.....c.........................................ccccc.ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccc.c..........................cccc....c....cccccc...c.....cc..ccccccccccccccccc.........................ccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo................c.........................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo........................cccccccc........cc..............................c...c....cccc....ccc............ccccccccccc..c...c..cccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooocccccccccccccc...c.........................cccc..................c.....c.........................................ccccc.ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccc.c..........................cccc....c....cccccc...c.....cc..ccccccccccccccccc...D.....................ccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo................c.........................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo........................cccccccc........cc..............................c...c....cccc....ccc............ccccccccccc..c...c..cccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccuooooooooooooooooooooooooccccccccccccccc..c.........................cccc................c.c..............................................cccccc.ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccc..........................ccccc...cc..Ncc...cccccc......ccccccccccccccccccccccccccc.....N........cccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..........................................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..........................cccccccc........ccc............................c..c...ccc...cc....c............ccccccccccc.cc...c..cccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccuoooooooooooooooooooooooooccccccccccccccc..c.........................ccc................ccc..............................................ccccc.ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooccccccc.........................cccccccc.............cccc...cccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo...........................................................oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo...........................ccccccccc.........cccc.........................c.c............c....c.........ccccccccccccccc....c..cccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccoooooooooooooooooooooooooocccccccccccccc..c.........................ccccc...........cccccc.............................................cccccc.oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo......oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooocccccccc.......................ccccccccc..............ccc....ccccccccccccccccccccccccccccccccccccccccccccccccccc.ccccccccccccccccccccccccccccccooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo..........................................................ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo............................ccccccccc...........ccc.........................c.................c.........cccccccccccccc....c...cccccccccccccccccccccc",
@@ -2974054,7 +2974440,9 @@
    "u": "PALDEA_NORTH_SEA_4",
    "a": "PALDEA_WEST_SEA_1"
   },
-  "buildings": {},
+  "buildings": {
+   "Z": "den"
+  },
   "roofs": {
    "_picture": {
     "f": "sv_ground/P_CASSEROYA.png",
@@ -2975741,6 +2976129,20 @@
      "condition": [
       "pd_dondozo_2",
       "not:pd_dondozo"
+     ]
+    },
+    {
+     "text": "Arven",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Arven: The den's this way. Mabosstiff's waiting - come on!"
+      ]
+     },
+     "_look": "sheet:pd_arven.png",
+     "condition": [
+      "pd_dondozo",
+      "not:pd_dondozo_den"
      ]
     },
     {
@@ -2980925,8 +2981327,8 @@
       ],
       "to": "player",
       "lines": [
-       "Arven: The last Herba Mystica... Mabosstiff, this one's for you.",
-       "Arven: Look at him go - he's all better! Thank you. Really."
+       "Arven: We did it... The last Herba Mystica! That's all five!",
+       "Arven: Mabosstiff's waiting in the den. Come on in - I want to make this one count."
       ],
       "stay": true
      }
@@ -2981007,6 +2981409,165 @@
      "(Somewhere far off, something let out a terrible cry...)",
      "(All eight green stakes are out. The Groundblight Shrine's chains have fallen away!)",
      "(Its seal is glowing now - the way inside is open.)"
+    ]
+   }
+  ],
+  "inside": {
+   "479,369": "den"
+  },
+  "rooms": {
+   "den": {
+    "art": [
+     "ccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc",
+     "cccccccccccc..ccccccccccccc",
+     "cccccccccc.......cccccccccc",
+     "ccccccccc.....c.....ccccccc",
+     "cccccccc.......cc.ccccccccc",
+     "cccccc...........c.cccccccc",
+     "ccc..................cccccc",
+     "ccc...................ccccc",
+     "cc.................c..ccccc",
+     "cc.....................cccc",
+     "cc......................ccc",
+     "cc......................ccc",
+     "ccc..........N..........ccc",
+     "ccc.............N.......ccc",
+     "ccc....................cccc",
+     "ccc...................ccccc",
+     "cccc..................ccccc",
+     "ccccc................cccccc",
+     "ccccc...............ccccccc",
+     "ccccccc............cccccccc",
+     "cccccccccc......ccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc....cccccccccccc",
+     "ccccccccccc..v.cccccccccccc",
+     "ccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:479,369"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sv_ground/P_TITAN_DEN.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     {
+      "text": "Arven",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Arven: Look at it run! I'd forgotten how fast it was."
+       ]
+      },
+      "_look": "sheet:pd_arven.png",
+      "condition": [
+       "pd_dondozo_den"
+      ]
+     },
+     {
+      "text": "Mabosstiff",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "(Mabosstiff wags its tail.)"
+       ]
+      },
+      "_look": "mon:943",
+      "no_tag": true,
+      "condition": [
+       "pd_dondozo"
+      ]
+     }
+    ],
+    "edge_to": {},
+    "theme": "room",
+    "land": {
+     "479,369": [
+      478,
+      368
+     ]
+    },
+    "title": "Dondozo's den",
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        11,
+        25,
+        15,
+        29
+       ]
+      },
+      "condition": [
+       "pd_dondozo",
+       "not:pd_dondozo_den"
+      ],
+      "flag": "pd_dondozo_den",
+      "cast": [
+       {
+        "sheet": "pd_arven.png",
+        "from": [
+         13,
+         14
+        ],
+        "to": [
+         13,
+         14
+        ],
+        "lines": [
+         "Arven: The Spicy Herba Mystica. The last of the five.",
+         "Arven: I've made this sandwich a hundred times in my head. Okay. Here goes.",
+         "(Arven slices bread, piles on the Herba Mystica, and holds it out with both hands.)",
+         "Arven: Mabosstiff, this one's for you.",
+         "(Mabosstiff eats it all up - then leaps to its feet, bounds round the cave and bowls Arven over, barking!)",
+         "Arven: Ha - hey! Stop it, that tickles! Look at you... You're all better!",
+         "Arven: ...Thank you. I mean it. I used to think I had to do everything alone."
+        ],
+        "stay": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "labels": {
+   "den": "Titan's den"
+  },
+  "barred": [
+   {
+    "tiles": [
+     [
+      479,
+      369
+     ]
+    ],
+    "until": {
+     "condition": [
+      "pd_dondozo"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "(A cave mouth. Dondozo is still about - deal with the Titan first.)"
     ]
    }
   ],
@@ -3061000,7 +3061561,7 @@
    "cc.cccccccccccccccccccccccccccc......................cc.ccccccccccccccccc...................oooooooooo.......cccccccc................ccccccc..c...cc........cc..................cc....................................cccccccccccccc....///................................................cc.....cc............................................ccc..........ccc.cccccccccccc........................................ccc............................................................................cc.cccc..........c............c.....................cc..........c..........................................................................",
    "cc...ccccccccccccccccccccccccc...........................ccccccccccccccc....................ooooooooooo......ccccc.................cccccccccccccccccc............................cc..................................cccccccccccccc....ccc............................................c.....c......c.......................c...........cc.....ccc..........cccccccccc.ccccc..........................................cc..............................................................................c.ccccc........c.c.................................cc..........c..........................................................................",
    "cc...cccccccccccccccccccccc................................ccc......ccc......................ooooooooooo......ccccc...............ccccccccccccccccccccc...........................cc..............ccc................ccccccccccccccccccc..............................................c......c......c..................................cc...ccc.........cccccccc..............cc.....................................c...............................................................................c..ccccc.......c.c............c....................cc..........c..........................................................................",
-   "cc...c.....cccccccccccccccc...................................................................ooooooooooo......ccccccccc.....cccccccc....cccccccccccccccc..........................ccc..........cccccccccccc.......cccccccccccccccc..........................................................c.......c..............................ccc...ccc......cccccccccccc...............cccc...................................c..............................................................................ccc...ccc.........cc..............................cccc......c..c...........................................................................",
+   "cc...c.....cccccccccccccccc...................................................................ooooooooooo......ccccccccc.....cccccccc....cccccccccccccccc..........................ccc..........cccccccccccc.......cccccccccccccccc..........................................................c.......c..............................ccc...ccc......cccccccccccc...............cccc...................................c..........N...................................................................ccc...ccc.........cc..............................cccc......c..c...........................................................................",
    "cc...c......cccccccc.ccccc....................................................................oooooooooooo.....cccccccccc...ccccccc........cccccccccccccccc................cc.....ccccccccccccccccccccccccccc...cccccccccccccccc...........................................................N.cc...c..cc...........................ccc...ccc.......cccccccc..ccc...............ccccc..........................ccc.........N...................c.......................................................cc...ccc..........c.c............................ccc..........c...........................................................................",
    "cc...c........................................................................................ccooooooooooo......cc...ccccccccc.............cccccccccccccccc..........c.ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.N....................................N.......................ccc..c...c.........................ccc.....c........cccccc.........................ccc...........................c.............................ccc.......................................................c...ccc...cc.....c...............c.............ccc...........c...........................................................................",
    "cc...c.........................................................................................ccoooooooooo......N...c....cccc......................ccccccccc.......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................................................ccc.cc...c.......................cc....cc.c....cccccccccc..............N.............................................c.......................ccccc.................c.............c.....................cc...c.c.....c.....c.............ccc.c..........ccc............c..........................................................................",
@@ -3061034,7 +3061595,7 @@
    "cccccccccc.....cc..........................................................................................................N...oooooooooooooooooooooooooooooooooooooo.....................................ooooooooooooooooooooooooooooooooooooo........................c.......ccccccc...cc...............ccc...............................................................cc....................cc............................cc....................................................................cc...c..........ccccccc..............................cc........c.........................................................................",
    "ccccccccccc.....c.................................................................................................................ooooooooooooooooooooooooooooooooooooo.................................oooooooooooooooooooooooooooooooooooooo........................cc.....ccccccc....ccc.cc.............................................................................ccc....................cc...........................cccc...................................................................cc...c..........cccccc................................cccccc...c.........................................................................",
    "cccccccccccccc..c.............................................................................c.........................................ooooooooooooooooooooooooooooooooo...........................oooooooooooooooooooooooooooooooooooooooooo.......................c.......cccc......ccc........................................................N.........................cc..................................................cc.....................................................................c...c...........cccc...c...................................ccc..........................................................................",
-   "cccccccccccccc...c.....ccccc...................................................................................................................ooooooooooooooooooooooooooooo...../.................oooooooooooooooooooooooooooooooooooooooooo.......................c.......ccc........cc............................NcN..N.........................................................................cc..........................cc.....................................................................cc...c..........cccc.cc.................................................................................................................",
+   "cccccccccccccc...c.....ccccc...................................................................................................................ooooooooooooooooooooooooooooo...../.................oooooooooooooooooooooooooooooooooooooooooo.......................c.......ccc........cc.............................c.............................................................................cc..........................cc.....................................................................cc...c..........cccc.cc.................................................................................................................",
    "ccccccccccccccc..cccccc.....cc...............................................................................................................N...oooooooooooooooooooooooooooooooo.................oooooooooooooooooooooooooooooooooooooooooo......................ccc......cccc......ccc..................................................................................................c.....cc..cc...............................cc.................................................................c...cc........cc....c........c.........................................................................................................",
    "cccccccccccccccc..........ccccc....................................................................N...............................................ooooooooooooooooooooooooooooooo..............ooooooooooooooooooooooooooooooooooooooooooo......................cc.......cccc......ccc.........................................................................................................cc.c................................cccc......c.......................................................c.cc...c........c.....c..................................................................................................................",
    "ccccccccccccccccccccc..cccccc.......................................N...............................................................................ooooooooooooooooooooooooooooooo............ooooooooooooooooooooooooooooooooooooooooooo......................cc.c.......ccc....cccc.......................ccc...................................................................................cc..............................cccccc.....cc..........................................N.............cc...cc.......c.....c..................................................................................................................",
@@ -3061069,11 +3061630,11 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccc.....................................ccccccc................cc.c............cccccccc.cc.cc.......ccccccccccc.............................oo..cccc.ccooooooooooooooooooooooooooooooooooooooooooooooccooooocccccc.cccccccc.cccooooooooooooooooooooooooooocc...c.......................................................N...c..............................................................................ccc.........................ccc...cccccccc...........cccc...............................................................................................................................",
    "cccccccccccccccccccccccccccccccccccccccccccccccc......c.............................cccccccc................cc.cc......cccccccc......ccccc........cccccccccc..................................c....Ncoooooooooooooooooooooooooooooooooooooooooooooccccccccccccc..ccccccc..cccooooooooooooooooooooooocccc...cccc..........................cccc.c.c.......................c...........................................................................c...c..................c......cc....ccccccccc....ccccccccccc...............................................................................................................................",
    "cccccccccccccccccccccccccccccccccccccccccccccccc......c.............................ccc.................c...c.........cc..cccc........ccc...........cccccccc...................................c.N..cooooooooooooooooooooooooooooooooooooooooooccccccccccccccccc...........cccoooooooooooooooooooooc.c.....cccc..........................cccccccc.......................cc......c........................................................................................cccccc.cc......ccccccccc..cccccccccccc.......c........................................................................................................................",
-   "cccccccccccccccccccccccccccccccccccccccccccccccc......c............................cc...............................c.c.................c............ccccccc....................c.............../....ooooooooooooooooooooooooooooooooooooooocccccccccccccccccccc............ccccoooooooooooooooooccc.c......ccc...........................ccccccc.................cc....cc......c.................................................................c........N.............cccccc.c.......ccccccccccccccccccccc.........c........................................................................................................................",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc......c............................cc...............................c.c.................c............ccccccc....................c.............../....ooooooooooooooooooooooooooooooooooooooocccccccccccccccccccc............ccccoooooooooooooooooccc.c......ccc...........................ccccccc.................cc....cc......c............................................................N....c........N.............cccccc.c.......ccccccccccccccccccccc.........c........................................................................................................................",
    "cccccccccccccccccccccccccccccccccccccccccccccccc......c...........................cc...........................ccccccc...................c..cccccccc..ccccccccc.....c.........N..................c..coooooooooooooooooooooooooooooooooooooccccccccccccccccccccccc.............cccooooooooooccccccc...........................cc...........cc......................cc...ccc..............................................................................c................ccccc..........ccccccccccccccccccc...........................cc.......................................................................................................",
-   "cccccccccccccccccccccccccccccccccccccccccccccccc..................................ccccccc.................c...c.ccccc.............................ccccccccccccccccccccc..........................cccooooooooooooooooooooooooooooooooc.......cccccc....ccccccccccc..c..........ccccccoooocc......c...........................cccc.......................................cc..............................................................................ccc..............c.ccc...........cccccccccccccc............c.................ccc........................................................................................................",
-   "cccccccccccccccccccccccccccccccccccccccccccccccc.......c.........................cccccc...................c..cc.....c............................ccccccccccccccccccccccc.........................ccooooooooooooooooooooooooooooooooc....N..cccccc......ccccccccc...cN..c........ccccccc....ccccc.............................ccc.......................................c.................................ccc...............ccccccc....................cccc.............c...cc..........cccccccc.ccccc.............c..................ccc.......................................................................................................",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccc....cc..........................cccc.....................c..cc....ccc......................ccccc.cccccccccccccccccccccc........c.................ooooooooooooooooooooooooooooooooc......ccccc....c.....cccccccc..................ccccc...cc.............................................................cc............c................................cccc.............ccccccccccc..................cccc......cc....cc............ccccccccccc...cc......................c..........ccc.......................................................................................................",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc..................................ccccccc.................c...c.ccccc.............................ccccccccccccccccccccc..........................cccooooooooooooooooooooooooooooooooc.......cccccc....ccccccccccc..c..........ccccccoooocc......c...........................cccc.......................................cc....................................................................N.........ccc..............c.ccc...........cccccccccccccc............c.................ccc........................................................................................................",
+   "cccccccccccccccccccccccccccccccccccccccccccccccc.......c.........................cccccc...................c..cc.....c............................ccccccccccccccccccccccc.........................ccooooooooooooooooooooooooooooooooc....N..cccccc......ccccccccc...cN..c........ccccccc....ccccc.............................ccc.......................................c.................................ccc...............ccccccc.....N..............cccc.............c...cc..........cccccccc.ccccc.............c..................ccc.......................................................................................................",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccc....cc..........................cccc.....................c..cc....ccc......................ccccc.cccccccccccccccccccccc........c.................ooooooooooooooooooooooooooooooooc......ccccc....c.....cccccccc..................ccccc...cc.............................................................cc............c................................cccc.............ccccccccccc.....N.N..........cccc......cc....cc............ccccccccccc...cc......................c..........ccc.......................................................................................................",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc.ccccc........................cccc.............cc......ccccc.....ccc.cccc............ccccc.......ccccccccccccccccccccc..........................oooooooooooooooocccooooooooooooc......cccc............cccccccc........................................................................................ccc............c.........................c......cccc............ccccccccccccc............cc....ccc......cccc.cccccccc.....cccccccc.c.....cc....................c.............c.........................................................................................................",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................ccc.............cccccccc.ccccc......cc...........ccccc..............ccccccccccccccccccccccc......................ooooooooooooooooccccoooooooooooc.......ccc............ccccccccc...............................................N........................................cccc...........c..........N..............c......cccc.........Nccccccccccccccccc..........cccc..ccccc....cccccccccc.cccc.ccccccccc.......cc...................................c.........................................................................................................",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................ccc...........cccc....ccccccc................cccc....................ccccccccccccccccccccccc.....................oooooooooooooooocccccoooooooooocc..cc..cc............cccccccccc........................................................................................ccc...........c..............................................cccccccccccccccccc..........c.....ccccccc.ccccccccccc...ccccccccccc.......cc....................................cc........................................................................................................",
@@ -3061365,6 +3061926,49 @@
      "flag": "pd_kt_kitakami_wilds_114"
     }
    },
+   [
+    {
+     "text": "Ursaluna",
+     "action": "EVENT",
+     "color": "RED",
+     "_look": "mon:901:bloodmoon",
+     "condition": [
+      {
+       "any": [
+        "pd_kt_beast_seen",
+        "pd_kt_ursaluna"
+       ]
+      },
+      {
+       "any": [
+        "not:pd_kt_ursaluna",
+        "legend_back:pd_kt_ursaluna"
+       ]
+      }
+     ],
+     "event": {
+      "world": "walked_legend",
+      "lines": [
+       "(Under a blood-red moon, the huge Ursaluna bears down on you!)"
+      ],
+      "legend": {
+       "id": 9001,
+       "name": "Ursaluna",
+       "level": 70,
+       "victory_flag": "pd_kt_ursaluna",
+       "rematch": true,
+       "hp_mult": 5,
+       "title": "The Bloodmoon Beast",
+       "moves": [
+        "BLOOD-MOON",
+        "EARTH-POWER",
+        "SLASH",
+        "CALM-MIND"
+       ]
+      }
+     }
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -3061807,148 +3062411,6 @@
      "flag": "pd_kt_kitakami_wilds_88"
     }
    },
-   [
-    {
-     "text": "Ariados",
-     "action": "EVENT",
-     "_look": "mon:168",
-     "event": {
-      "flag": "pd_kt_ariados",
-      "heal": true,
-      "lines": [
-       "(An Ariados drops out of the fog, right in front of you!)"
-      ],
-      "battle": {
-       "name": "Ariados",
-       "class": "POKEMON",
-       "sprite": "mon:168",
-       "team": [
-        168
-       ],
-       "levels": [
-        65
-       ],
-       "is_boss_battle": true,
-       "no_catch": true,
-       "rewards": {
-        "balls": 3
-       },
-       "dialogue": {
-        "player_won": [
-         "Ariados scuttled back into the fog."
-        ],
-        "player_lost": [
-         "The Ariados has you tangled... Heal up and try again."
-        ]
-       }
-      }
-     },
-     "_from_event": "kitakami_ariados",
-     "condition": [
-      "pd_kt_perrin",
-      "not:pd_kt_ariados"
-     ],
-     "color": "RED"
-    }
-   ],
-   [
-    {
-     "text": "Perrin",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Perrin: Here we are, the Timeless Woods... Wait - something's in the trees!"
-      ]
-     },
-     "_look": "sheet:pd_perrin.png",
-     "condition": [
-      "pd_kt_perrin",
-      "not:pd_kt_ariados"
-     ]
-    },
-    {
-     "text": "Perrin",
-     "action": "EVENT",
-     "_look": "sheet:pd_perrin.png",
-     "condition": [
-      "pd_kt_ariados",
-      "not:pd_kt_photos"
-     ],
-     "event": {
-      "lines": [
-       "Perrin: The fog's thick... Let's photograph what lives here - it'll draw the Beast out.",
-       "(You and Perrin snap ten different Pokemon in the fog. A heavy growl rolls through the trees...)",
-       "Perrin: That's it! The Bloodmoon Beast - right behind us!"
-      ],
-      "flag": "pd_kt_photos"
-     }
-    },
-    {
-     "text": "Perrin",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Perrin: Go on - I'll get the photo. You just get it to calm down!"
-      ]
-     },
-     "_look": "sheet:pd_perrin.png",
-     "condition": [
-      "pd_kt_photos",
-      "not:pd_kt_ursaluna"
-     ]
-    },
-    {
-     "text": "Perrin",
-     "action": "EVENT",
-     "event": {
-      "lines": [
-       "Perrin: Let's head back to Mossui. I need to look at these photos!"
-      ]
-     },
-     "_look": "sheet:pd_perrin.png",
-     "condition": [
-      "pd_kt_ursaluna"
-     ]
-    }
-   ],
-   [
-    {
-     "text": "Ursaluna",
-     "action": "EVENT",
-     "color": "RED",
-     "_look": "mon:901:bloodmoon",
-     "condition": [
-      "pd_kt_photos",
-      {
-       "any": [
-        "not:pd_kt_ursaluna",
-        "legend_back:pd_kt_ursaluna"
-       ]
-      }
-     ],
-     "event": {
-      "world": "walked_legend",
-      "lines": [
-       "(Under a blood-red moon, a huge Ursaluna rears up out of the fog!)"
-      ],
-      "legend": {
-       "id": 9001,
-       "name": "Ursaluna",
-       "level": 70,
-       "victory_flag": "pd_kt_ursaluna",
-       "rematch": true,
-       "hp_mult": 5,
-       "title": "The Bloodmoon Beast",
-       "moves": [
-        "BLOOD-MOON",
-        "EARTH-POWER",
-        "SLASH",
-        "CALM-MIND"
-       ]
-      }
-     }
-    }
-   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -3062349,6 +3062811,23 @@
      "flag": "pd_kt_kitakami_wilds_107"
     }
    },
+   [
+    {
+     "text": "Growlithe",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Growlithe: Wow-ow!"
+      ]
+     },
+     "_look": "mon:2039",
+     "no_tag": true,
+     "condition": [
+      "pd_kt_ariados",
+      "not:pd_kt_perrin_done"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -3062381,6 +3062860,65 @@
      "flag": "pd_kt_kitakami_wilds_108"
     }
    },
+   [
+    {
+     "text": "Perrin",
+     "action": "EVENT",
+     "_look": "sheet:pd_perrin.png",
+     "condition": [
+      "pd_kt_ariados",
+      "not:pd_kt_photos"
+     ],
+     "event": {
+      "world": "paldea_photos",
+      "step": "camp",
+      "lines": []
+     }
+    },
+    {
+     "text": "Perrin",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Perrin: The sign's to the north, partner. Lead on - Growlithe and I are right behind you!"
+      ]
+     },
+     "_look": "sheet:pd_perrin.png",
+     "condition": [
+      "pd_kt_photos",
+      "not:pd_kt_beast_seen",
+      "not:pd_kt_ursaluna"
+     ]
+    },
+    {
+     "text": "Perrin",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Perrin: You're going back for the Beast? My camera's ready if you are!"
+      ]
+     },
+     "_look": "sheet:pd_perrin.png",
+     "condition": [
+      "pd_kt_beast_seen",
+      "not:pd_kt_ursaluna"
+     ]
+    },
+    {
+     "text": "Perrin",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Perrin: I'm heading to Mossui this instant to get these developed. Time wasted is lost! Meet me there!"
+      ]
+     },
+     "_look": "sheet:pd_perrin.png",
+     "condition": [
+      "pd_kt_ursaluna",
+      "not:pd_kt_perrin_done"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -3062413,6 +3062951,83 @@
      "flag": "pd_kt_kitakami_wilds_16"
     }
    },
+   [
+    {
+     "text": "Ariados",
+     "action": "EVENT",
+     "_look": "mon:168",
+     "event": {
+      "flag": "pd_kt_ariados",
+      "heal": true,
+      "lines": [
+       "(An Ariados drops out of the fog, right in front of you!)"
+      ],
+      "battle": {
+       "name": "Ariados",
+       "class": "POKEMON",
+       "sprite": "mon:168",
+       "team": [
+        168
+       ],
+       "levels": [
+        65
+       ],
+       "is_boss_battle": true,
+       "no_catch": true,
+       "rewards": {
+        "balls": 3
+       },
+       "dialogue": {
+        "player_won": [
+         "Ariados scuttled back into the fog."
+        ],
+        "player_lost": [
+         "The Ariados has you tangled... Heal up and try again."
+        ]
+       }
+      }
+     },
+     "_from_event": "kitakami_ariados",
+     "condition": [
+      "pd_kt_meet",
+      "not:pd_kt_ariados"
+     ],
+     "color": "RED"
+    }
+   ],
+   [
+    {
+     "text": "Perrin",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Perrin: Watch yourself, partner! That Ariados is still up there!"
+      ]
+     },
+     "_look": "sheet:pd_perrin.png",
+     "condition": [
+      "pd_kt_perrin",
+      "not:pd_kt_ariados"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Growlithe",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Growlithe: Growawan!"
+      ]
+     },
+     "_look": "mon:2039",
+     "no_tag": true,
+     "condition": [
+      "pd_kt_perrin",
+      "not:pd_kt_ariados"
+     ]
+    }
+   ],
    {
     "text": "Item ball",
     "action": "EVENT",
@@ -3064773,6 +3065388,179 @@
    ]
   },
   "split": true,
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      419,
+      234,
+      432,
+      248
+     ]
+    },
+    "condition": [
+     "pd_kt_perrin",
+     "not:pd_kt_meet",
+     "not:pd_kt_ariados"
+    ],
+    "flag": "pd_kt_meet",
+    "cast": [
+     {
+      "you": [],
+      "look": [
+       426,
+       244,
+       null,
+       0
+      ],
+      "wait": 30,
+      "lines": [
+       "Perrin: Yes... just like that! And now give me cute!",
+       "Perrin: Who's my little star? You are! Oh, I need more film...",
+       "Growlithe: Growawan!"
+      ]
+     },
+     {
+      "you": [],
+      "look": "you",
+      "lines": [
+       "Perrin: Oh! Partner! You made it! How long were you - no. Don't tell me.",
+       "Perrin: So! This is the part of the woods where people say they've seen the Bloodmoon Beast.",
+       "Perrin: Always at night, and always in heavy fog. All sorts of rare Pokemon come out then.",
+       "(Rustle, rustle, rustle...)",
+       "Perrin: Back for another photo, cutie pie?"
+      ]
+     },
+     {
+      "sheet": "mon:168",
+      "from": [
+       423,
+       241
+      ],
+      "to": [
+       423,
+       241
+      ],
+      "fly": true,
+      "air": 83.0,
+      "look": [
+       424,
+       244,
+       null,
+       0
+      ],
+      "wait": 40
+     },
+     {
+      "as": 2,
+      "path": [
+       [
+        422,
+        241
+       ],
+       [
+        423,
+        241
+       ]
+      ],
+      "fly": true,
+      "air": [
+       83.0,
+       80.1
+      ],
+      "cry": 168,
+      "shake": 500,
+      "lines": [
+       "Ariados: Shaaa!",
+       "Perrin: Gyah?! Ow, ow...",
+       "(Growlithe stands between Perrin and the Ariados. It needs a hand!)"
+      ],
+      "stay": true,
+      "then": "event:kitakami_ariados"
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      409,
+      167,
+      425,
+      181
+     ]
+    },
+    "condition": [
+     "pd_kt_photos",
+     "not:pd_kt_beast_seen",
+     "not:pd_kt_ursaluna"
+    ],
+    "flag": "pd_kt_beast_seen",
+    "cast": [
+     {
+      "sheet": "pd_perrin.png",
+      "from": [
+       421,
+       181
+      ],
+      "to": "player",
+      "lines": [
+       "Perrin: The Searcher says it's somewhere around here... It's awfully quiet."
+      ],
+      "stay": true
+     },
+     {
+      "you": [],
+      "shake": 900,
+      "lines": [
+       "(STOMP... STOMP...)",
+       "Perrin: Footsteps? Whatever that is, it's enormous..."
+      ]
+     },
+     {
+      "sheet": "mon:901:bloodmoon",
+      "from": [
+       420,
+       169
+      ],
+      "path": [
+       [
+        416,
+        169
+       ]
+      ],
+      "fly": true,
+      "cry": 901,
+      "look": [
+       418,
+       167,
+       null,
+       135
+      ],
+      "shake": 900,
+      "stay": true,
+      "lines": [
+       "Ursaluna: Wa-gaaaaah!",
+       "Perrin: A red moon on its forehead! It's real! It's the Bloodmoon Beast!",
+       "Perrin: Hold still, big fella... just one photo...",
+       "(FLASH!)",
+       "Perrin: The auto flash! S-sorry!"
+      ]
+     },
+     {
+      "as": 2,
+      "cry": 901,
+      "shake": 1200,
+      "stay": true,
+      "set_flag": "pd_kt_beast_seen",
+      "lines": [
+       "Ursaluna: GRRRAAAH!",
+       "Perrin: Growlithe, are you... no? No. Partner! HELP!"
+      ]
+     }
+    ],
+    "run": "Ursaluna"
+   }
+  ],
   "hidden": {
    "281,251": "LEPPA_BERRY",
    "131,182": "LEPPA_BERRY",
