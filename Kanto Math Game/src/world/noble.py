@@ -51,6 +51,8 @@ def _arm(battle):
     if foe is None:
         return
     battle._noble_armed = True
+    from src.world import hisui_styles
+    hisui_styles.prepare(battle)   # (Legends: Arceus's battle styles: G8)
     foe.on_faint = _stun
     attack = battle.opponent_attack
     battle.opponent_attack = lambda: _noble_turn(battle, attack)

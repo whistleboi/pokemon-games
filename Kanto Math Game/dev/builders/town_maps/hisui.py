@@ -269,10 +269,13 @@ _add(JUB, "JUBILIFE_VILLAGE", 19, 18, [
          _look=ZISU, condition=["not:" + W + "rank:1"]),
     _ev("Zisu", ZISU, {"flag": "hi_zisu_lesson", "lines": [
         "Zisu: So you're the one with the star already! I'm Zisu, captain of the Security Corps.",
+        "Zisu: First, a lesson. A move your Pokemon has mastered can be used two ways.",   # (styles: G8, 12-15)
+        "Zisu: Agile Style - weaker, but your Pokemon's next turn comes sooner. Strong Style - harder, but it waits longer.",
+        "Zisu: Your Pokemon master moves as they grow. A Seed of Mastery can teach one early - bring me one any time.",
         "Zisu: Out in the wilds, a battle can come at you any time. Your senior's here - show me what you've learned!"]},
         [W + "rank:1", "not:hi_zisu_lesson"]),
     _ev("Zisu", ZISU, {"world": "hisui_grit", "zisu": True, "lines": [   # (her services, PLA's: moves, Grit; canon gaps G3)
-        "Zisu: Good form! What'll it be - a new move, or trading up your Grit?"]}, ["hi_zisu_lesson"]),
+        "Zisu: Good form! What'll it be - a new move, mastering one, or trading up your Grit?"]}, ["hi_zisu_lesson"]),
 ])
 _TG = _senior(["hi_zisu_lesson", "not:hi_senior_battled"],
               "{senior}: All right, let's do this properly! My Pikachu's been itching for a battle.",

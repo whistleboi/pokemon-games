@@ -103,6 +103,8 @@ def wild(game, area_key, rng):
 def wild_battle(state, battle):
     """The area data's "wild_world" hook: the sneak and flying throws (G5: catching.battle_hooks reads them), and after the
     battle, back on the map, the Grit it left."""
+    from src.world import hisui_styles
+    hisui_styles.prepare(battle)   # (Legends: Arceus's battles: styles, the action order, Frostbite / Drowsy - G8)
     mover = (getattr(state, "pending", None) or (None, None))[1] or getattr(state, "encounter", None)
     if mover is not None:
         got = throw_hooks(state, mover)
@@ -187,12 +189,16 @@ def event(state, ev, lines, show):
             event(state, {v: True}, [], show)
         say = getattr(state, "show_message", None) or getattr(state, "show_dialogue", None)
         go = lambda: game.change_state(PickListState(game, state, "ZISU", [("Learn a move", "tutor"),
+                                                                            ("Master a move", "seed"),
                                                                             ("Trade up Grit", "exchange")], chose))
         return say(out, callback=go) if (out and say) else go()
     if ev.get("exchange"):
         return _exchange(state, game, story, out, show)
     if ev.get("tutor"):
         return _tutor(state, game, story, show)
+    if ev.get("seed"):   # (a Seed of Mastery on a move: G8)
+        from src.world import hisui_styles
+        return hisui_styles.seed_menu(state, game, story, show)
     show(out or ["..."])
 
 

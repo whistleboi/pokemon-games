@@ -1,7 +1,7 @@
 # Hisui canon gaps (12-14, kanto_handoff/ROADMAP_HISUI.md "Canon gaps: batch plan"): Tip A - G1 (lost satchels, Vessa's
 # prizes, Adaman's Sticky Glob materials), G3 (Grit: EVs, drops, Zisu's exchange and tutor) and the morning / late-night
 # field music. Tip B part 1 - G2 (mass outbreaks, timed distortions). Tip C - G4 (crafting: recipes, materials, drops,
-# benches, Anvin, Tuli) and G6 (Braviary's glide). Tip B part 2 - G7 (the Noble dodge and stun). Tip D - G5 (ancient balls, sneaking up).
+# benches, Anvin, Tuli) and G6 (Braviary's glide). Tip B part 2 - G7 (the Noble dodge and stun). Tip D - G5 (ancient balls, sneaking up). Tip E - G8 (battle styles, mastery).
 # Glue after harness_head.py:  bash dev/checks/run.sh hisui_gaps
 import json
 import os
@@ -492,4 +492,49 @@ for _ in range(6):
     ds._next_ball(); _seen.add(CT.selected(story))
 check({"HISUI_HEAVY_BALL", "FEATHER_BALL", "GREAT_BALL"} <= _seen, f"tap the ball on the bar (or B): the next ball you own ({sorted(_seen)})")
 f.movers.remove(_mv); ds.mode, ds.encounter = "MAP", None
+
+print("13) Battle styles in Hisui: mastered moves, Agile / Strong, Zisu's seeds (Tip E, G8)")
+from src.world import hisui_styles as HSY
+from src.states import battle_styles as BS
+from src.states.battle_double import battle_options as _bopts
+check(HSY.level_of(type("M", (), {"id": 25})(), "Thunder Shock") == 9 and HSY.level_of(type("M", (), {"id": 900})(), "stone-axe") == 40,
+      "the game's own mastery levels (Pikachu's Thunder Shock at 9, Kleavor's Stone Axe at 40)")
+_pk = ds._make_wild(random.Random(5), spot)
+_pk.id, _pk.level = 25, 10
+_pk.moves = ["thunder-shock", "quick-attack", "tail-whip", "thunderbolt"]
+_pk.counters = {}
+check(HSY.mastered_list(_pk) == ["thunder-shock"], f"Lv 10: Thunder Shock mastered, the others not yet ({HSY.mastered_list(_pk)})")
+_pk.level = 40
+check(HSY.mastered_list(_pk) == ["thunder-shock", "quick-attack", "thunderbolt"], "Lv 40: Quick Attack and Thunderbolt too (Tail Whip never by level)")
+check(HSY.level_of(type("M", (), {"id": 258})(), "surf") == HSY.OUTSIDER_LEVEL, f"a species from outside Hisui (Mudkip): any move at Lv {HSY.OUTSIDER_LEVEL}")
+flags.pop(HSY.LESSON, None)
+story.current_area_key = "HORSESHOE_PLAINS"
+_o = _bopts({})
+check(_o.get("styles") == {"choose": False, "foe": False, "order": True, "statuses": True, "mastered": "all"},
+      "a trainer in Hisui: the action order and Frostbite / Drowsy - no styles before Zisu's lesson")
+flags[HSY.LESSON] = True
+check(_bopts({}).get("styles", {}).get("choose") is True, "after Zisu's lesson: Agile / Strong too")
+_was = story.current_area_key
+story.current_area_key = "PALLET_TOWN"
+check("styles" not in _bopts({}), "outside Hisui: no styles")
+story.current_area_key = _was
+story.player_team[0] = _pk
+_wb = WildBattleState(g, ds._make_wild(random.Random(6), spot), ds.area_key)
+HGR.wild_battle(ds, _wb)
+check(BS.on(_wb, "choose") and BS.on(_wb, "order") and BS.mastered(_wb, _pk, "THUNDERBOLT") and not BS.mastered(_wb, _pk, "TAIL-WHIP")
+      and BS.mastered(_wb, _wb.opponent_pokemon, "TACKLE"), "a wild battle: styles on mastered moves only (yours); the foe's all")
+_said = []
+story.inventory["SEED_OF_MASTERY"] = 1
+_orig = g.change_state
+_stack = []
+g.change_state = lambda st: _stack.append(st)
+HSY.seed_menu(ds, g, story, _said.extend)
+_stack[-1].done(0)
+_stack[-1].done("tail-whip")
+g.change_state = _orig
+check(HSY.is_mastered(_pk, "tail-whip") and "hi_mastered" in _pk.counters and not story.inventory.get("SEED_OF_MASTERY")
+      and any("mastered TAIL WHIP" in l for l in _said), f"Zisu: a Seed of Mastery masters Tail Whip ({_said[-1:]})")
+_zisu = [c for o in _tm["HISUI_JUBILIFE"]["people"] for c in (o if isinstance(o, list) else [o]) if c.get("text") == "Zisu"]
+check(any("Agile Style" in " ".join((c.get("event") or {}).get("lines") or []) for c in _zisu),
+      "Zisu's first lesson: Agile and Strong Style")
 print(f"##### {len(fails)} failures")
