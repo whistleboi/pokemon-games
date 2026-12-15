@@ -152,6 +152,11 @@ story.player_team = [mon(9, 60, ["SURF", "TACKLE", "PROTECT"])]
 intro = _common._start_event_battle(g, "VERDANT_CAVERN", dict(info), "al_g9_test")
 tb = intro.next_state
 check(type(tb).__name__ == "ManyTrainerBattleState" and tb.totem, f"the Totem battle is the many-foe one ({type(tb).__name__})")
+from src.pokemon.data import Pokemon as _P
+_tot0, _plain = tb.opponent_team[0], _P(g.loader.fetch_specific(735), g.assets, size_mult=3.125)
+check(getattr(_tot0, "totem", False) is True and _tot0.image.get_width() > _plain.image.get_width(),
+      f"drawn Totem-sized ({_tot0.image.get_width()} px wide, a plain one {_plain.image.get_width()})")
+check(all(t.get("totem_size") == [True] for t in totems if str(t.get("name", "")).startswith("Totem ")), "every trial Totem: Totem-sized")
 g.change_state(intro)
 LOG.clear()
 run(tb)
