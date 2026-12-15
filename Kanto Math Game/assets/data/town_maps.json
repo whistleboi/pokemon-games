@@ -2811741,7 +2811741,7 @@
    "ccc^................................................cccc......cc............c.........^c",
    "cccc^.............................c.....................cc..cccc...........ccN.......^cc",
    "ccccc^...................................cc.................ccc....c.......cc........^cc",
-   "cccccc^^.................................cc....cc....................................^cc",
+   "cccccc^^.................................cc....cc.........................N..........^cc",
    "cccccccc^........................................cccc...............c................^cc",
    "ccccccccc^^.........c..............................ccc..............................^ccc",
    "ccccccccccc^^^....................................c........cc.......................^ccc",
@@ -2811864,6 +2811864,24 @@
     "event": {
      "world": "paldea_lp",
      "machine": true
+    }
+   },
+   {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_1",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
     }
    },
    {
@@ -2815289,7 +2815307,7 @@
    "^....cccccccDcccccccccc.c.........c..cccDcccDcccccccccccccc",
    "^....cccccccccccccccccc.c....N....c..ccccccccccccccccc....<",
    "^....cccccccccccccccccc...........c..ccccccccccccccccc....<",
-   "^....cccccccccccccccccc...........c..ccccccccccccccccc....<",
+   "^....cccccccccccccccccc......N....c..ccccccccccccccccc....<",
    "^....cccccccccccccccccc............c.cccccccccccccccccccccc",
    "^....cccccc..........c.........................Dccccccccccc",
    "^....cccccD.....................................cccccccccc.",
@@ -2815663,6 +2815681,19 @@
      "shop": "Kanto Crepes",
      "lines": [
       "Vendor: Fresh crepes at Kanto Crepes! Something sweet for the road?"
+     ]
+    }
+   },
+   {
+    "text": "Chic Kebab",
+    "action": "EVENT",
+    "_look": "sheet:b2_c79.png",
+    "event": {
+     "world": "meals",
+     "meal": "kebab",
+     "shop": "Chic Kebab",
+     "lines": [
+      "Vendor: Chic Kebab! Hot off the grill - something tasty for the road?"
      ]
     }
    },
@@ -2817567,7 +2817598,7 @@
    "ccccccccccccccccccc................................................................ccN..^",
    "cccccccccccccccccc..................................................................NcN.^",
    "ccccccccccccccccc......cc.............................................................cc^",
-   "ccccccccccccccccc.....cccc............................................................cc^",
+   "ccccccccccccccccc.....cccc.........................................................N..cc^",
    "cccccccccccccccc.....ccccccc.....................ccc...................................N^",
    "ccccccccccccccc.....cccccccc..............cccccccc...cc.................................^",
    "ccccccccccccccc.....ccccccc..............ccccccccc...cc.................................^",
@@ -2817716,6 +2817747,24 @@
     "event": {
      "world": "paldea_lp",
      "machine": true
+    }
+   },
+   {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_2",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
     }
    },
    {
@@ -2819518,7 +2819567,7 @@
    ".......cccccccccccccccccccccccccccc......c................c..cc....................N.............<",
    ".......cccccccccccccccccccccccccccc.....c..................c..cc....................N.....c......<",
    ".......cccccccccccccccccccccccccccc.....c...................c..cc..................cc....ccccccccc",
-   ".......cccccc...........cccccccccc......c.c.................c....c....................N..........<",
+   ".......cccccc...........cccccccccc......c.c.................c....c...............N....N..........<",
    ".......ccccccc...............ccccc......c.c..................c....c..............................<",
    ".......ccccccc...............ccccc......c.c...................c...cc....................cccccccccc",
    ".......cccccD................ccccc......c.c....................c....c....................c....N..<",
@@ -2819747,6 +2819796,24 @@
     "event": {
      "world": "paldea_lp",
      "machine": true
+    }
+   },
+   {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_3",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
     }
    },
    {
@@ -2825210,7 +2825277,19 @@
      "lines": [
       "(A yellow stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_sw6"
+     "flag": "pd_stake_sw6",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_sw0",
+      "pd_stake_sw1",
+      "pd_stake_sw2",
+      "pd_stake_sw3",
+      "pd_stake_sw4",
+      "pd_stake_sw5",
+      "pd_stake_sw6",
+      "pd_stake_sw7"
+     ],
+     "colour": "yellow"
     }
    },
    {
@@ -2830585,7 +2830664,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)"
+     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ],
@@ -2831316,7 +2831396,19 @@
      "lines": [
       "(A purple stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_se7"
+     "flag": "pd_stake_se7",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_se0",
+      "pd_stake_se1",
+      "pd_stake_se2",
+      "pd_stake_se3",
+      "pd_stake_se4",
+      "pd_stake_se5",
+      "pd_stake_se6",
+      "pd_stake_se7"
+     ],
+     "colour": "purple"
     }
    },
    {
@@ -2834007,7 +2834099,19 @@
      "lines": [
       "(A purple stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_se5"
+     "flag": "pd_stake_se5",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_se0",
+      "pd_stake_se1",
+      "pd_stake_se2",
+      "pd_stake_se3",
+      "pd_stake_se4",
+      "pd_stake_se5",
+      "pd_stake_se6",
+      "pd_stake_se7"
+     ],
+     "colour": "purple"
     }
    },
    {
@@ -2834743,7 +2834847,19 @@
      "lines": [
       "(A purple stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_se4"
+     "flag": "pd_stake_se4",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_se0",
+      "pd_stake_se1",
+      "pd_stake_se2",
+      "pd_stake_se3",
+      "pd_stake_se4",
+      "pd_stake_se5",
+      "pd_stake_se6",
+      "pd_stake_se7"
+     ],
+     "colour": "purple"
     }
    },
    {
@@ -2836222,7 +2836338,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight purple stakes are out. The Grasswither Shrine's chains have fallen away!)"
+     "(All eight purple stakes are out. The Grasswither Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ],
@@ -2839392,7 +2839509,7 @@
    "c<........cc...................Dcccccc...c...................ccccccc............./cc...cccccc.........N..........c....N.N......^ccccc",
    "c<........cc...................cccccc..ccc../.............cc....cccccc.............cc..ccccDc....................c.....cN......^ccccc",
    "c<........cc....cc...............cccc.ccc...c............c........cc............c..ccc..cc.................c.....c....ccc......^ccccc",
-   "c<........cc....cc......................c..c............c...........c.........../...c......................c.....c.............^ccccc",
+   "c<........cc....cc......................c..c............c...........c.........../...c......................c.....c...N.........^ccccc",
    "c<........cccccccc......................c.cc...........c............c...........c.cc.......................ccccccc.............^ccccc",
    "c<.........cccccc.........................c.c........................c..........cccc........................ccccc..............^ccccc",
    "c<.......................................cc.c.........c..............c..........cccc...........................................^ccccc",
@@ -2839731,6 +2839848,24 @@
     "event": {
      "world": "paldea_lp",
      "machine": true
+    }
+   },
+   {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_4",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
     }
    },
    [
@@ -2840107,7 +2840242,19 @@
      "lines": [
       "(A purple stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_se3"
+     "flag": "pd_stake_se3",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_se0",
+      "pd_stake_se1",
+      "pd_stake_se2",
+      "pd_stake_se3",
+      "pd_stake_se4",
+      "pd_stake_se5",
+      "pd_stake_se6",
+      "pd_stake_se7"
+     ],
+     "colour": "purple"
     }
    },
    [
@@ -2842914,7 +2843061,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight purple stakes are out. The Grasswither Shrine's chains have fallen away!)"
+     "(All eight purple stakes are out. The Grasswither Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ]
@@ -2846269,7 +2846417,19 @@
      "lines": [
       "(A yellow stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_sw2"
+     "flag": "pd_stake_sw2",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_sw0",
+      "pd_stake_sw1",
+      "pd_stake_sw2",
+      "pd_stake_sw3",
+      "pd_stake_sw4",
+      "pd_stake_sw5",
+      "pd_stake_sw6",
+      "pd_stake_sw7"
+     ],
+     "colour": "yellow"
     }
    },
    {
@@ -2846651,7 +2846811,19 @@
      "lines": [
       "(A purple stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_se0"
+     "flag": "pd_stake_se0",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_se0",
+      "pd_stake_se1",
+      "pd_stake_se2",
+      "pd_stake_se3",
+      "pd_stake_se4",
+      "pd_stake_se5",
+      "pd_stake_se6",
+      "pd_stake_se7"
+     ],
+     "colour": "purple"
     }
    },
    {
@@ -2849367,7 +2849539,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight purple stakes are out. The Grasswither Shrine's chains have fallen away!)"
+     "(All eight purple stakes are out. The Grasswither Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    },
    {
@@ -2849394,7 +2849567,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)"
+     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ]
@@ -2851791,7 +2851965,19 @@
      "lines": [
       "(A purple stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_se2"
+     "flag": "pd_stake_se2",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_se0",
+      "pd_stake_se1",
+      "pd_stake_se2",
+      "pd_stake_se3",
+      "pd_stake_se4",
+      "pd_stake_se5",
+      "pd_stake_se6",
+      "pd_stake_se7"
+     ],
+     "colour": "purple"
     }
    },
    {
@@ -2852097,7 +2852283,19 @@
      "lines": [
       "(A purple stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_se6"
+     "flag": "pd_stake_se6",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_se0",
+      "pd_stake_se1",
+      "pd_stake_se2",
+      "pd_stake_se3",
+      "pd_stake_se4",
+      "pd_stake_se5",
+      "pd_stake_se6",
+      "pd_stake_se7"
+     ],
+     "colour": "purple"
     }
    },
    {
@@ -2853159,7 +2853357,19 @@
      "lines": [
       "(A purple stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_se1"
+     "flag": "pd_stake_se1",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_se0",
+      "pd_stake_se1",
+      "pd_stake_se2",
+      "pd_stake_se3",
+      "pd_stake_se4",
+      "pd_stake_se5",
+      "pd_stake_se6",
+      "pd_stake_se7"
+     ],
+     "colour": "purple"
     }
    },
    {
@@ -2855099,7 +2855309,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight purple stakes are out. The Grasswither Shrine's chains have fallen away!)"
+     "(All eight purple stakes are out. The Grasswither Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ]
@@ -2857202,7 +2857413,19 @@
      "lines": [
       "(A yellow stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_sw4"
+     "flag": "pd_stake_sw4",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_sw0",
+      "pd_stake_sw1",
+      "pd_stake_sw2",
+      "pd_stake_sw3",
+      "pd_stake_sw4",
+      "pd_stake_sw5",
+      "pd_stake_sw6",
+      "pd_stake_sw7"
+     ],
+     "colour": "yellow"
     }
    },
    {
@@ -2860469,7 +2860692,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)"
+     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ],
@@ -2861968,7 +2862192,19 @@
      "lines": [
       "(A yellow stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_sw3"
+     "flag": "pd_stake_sw3",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_sw0",
+      "pd_stake_sw1",
+      "pd_stake_sw2",
+      "pd_stake_sw3",
+      "pd_stake_sw4",
+      "pd_stake_sw5",
+      "pd_stake_sw6",
+      "pd_stake_sw7"
+     ],
+     "colour": "yellow"
     }
    },
    {
@@ -2862746,7 +2862982,19 @@
      "lines": [
       "(A yellow stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_sw5"
+     "flag": "pd_stake_sw5",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_sw0",
+      "pd_stake_sw1",
+      "pd_stake_sw2",
+      "pd_stake_sw3",
+      "pd_stake_sw4",
+      "pd_stake_sw5",
+      "pd_stake_sw6",
+      "pd_stake_sw7"
+     ],
+     "colour": "yellow"
     }
    },
    {
@@ -2863377,7 +2863625,19 @@
      "lines": [
       "(A yellow stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_sw1"
+     "flag": "pd_stake_sw1",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_sw0",
+      "pd_stake_sw1",
+      "pd_stake_sw2",
+      "pd_stake_sw3",
+      "pd_stake_sw4",
+      "pd_stake_sw5",
+      "pd_stake_sw6",
+      "pd_stake_sw7"
+     ],
+     "colour": "yellow"
     }
    },
    {
@@ -2865680,7 +2865940,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)"
+     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ]
@@ -2865743,7 +2866004,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccc.ccc.cc................................................ccc..c........Nc.c...cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc.....ccc................................................cc...c.........c.c...cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc........................................................ccc..c....c.cc.c.....cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccc...........................................................c..c..c....c...cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccc...........................................................c..c.Nc....c...cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc......c.......c.................................................cc.....c....ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccc...................cccDccc................................................c.cccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccc...N.....c.....c....ccc.ccccccccccN...N.......N........cccDcccD.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2865877,13 +2866138,13 @@
    "cccccccccccccccccccccc^............................cDccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc..........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccc^..........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccc...c......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc.N.c......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc^..c...............N.....c..c.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc^..............cc.Nc.c..ccc...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccc..c...........ccccccc...c.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc^..c............cNNNc.....c...ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc^...........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccc^^^^........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc^^^^...........N............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccc^c^^^.................^ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccc.ccc^cc^^^^....^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccc^cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
@@ -2866525,6 +2866786,19 @@
       "TM161": 1
      },
      "flag": "pd_levincia_32"
+    }
+   },
+   {
+    "text": "Chic Kebab",
+    "action": "EVENT",
+    "_look": "sheet:b2_c79.png",
+    "event": {
+     "world": "meals",
+     "meal": "kebab",
+     "shop": "Chic Kebab",
+     "lines": [
+      "Vendor: Chic Kebab! Hot off the grill - something tasty for the road?"
+     ]
     }
    },
    {
@@ -2868070,6 +2868344,19 @@
     }
    },
    {
+    "text": "Chic Kebab",
+    "action": "EVENT",
+    "_look": "sheet:b2_c79.png",
+    "event": {
+     "world": "meals",
+     "meal": "kebab",
+     "shop": "Chic Kebab",
+     "lines": [
+      "Vendor: Chic Kebab! Hot off the grill - something tasty for the road?"
+     ]
+    }
+   },
+   {
     "text": "Shop",
     "action": "SHOP",
     "_look": "sheet:b2_c79.png"
@@ -2868097,6 +2868384,24 @@
     "text": "Shop",
     "action": "SHOP",
     "_look": "sheet:b2_c79.png"
+   },
+   {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_5",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
+    }
    }
   ],
   "edge_to": {
@@ -2870554,7 +2870859,7 @@
    "c.........................c.c......../c.....c..................ccc.........../.ccc../..........ccc..........^ccccccc",
    "ccccc.....................c.c.....ccc.cc.....c..cc.c....c.....cccc...........cc....c............cN...........^cccccc",
    "ccc...ccccc..............cc..../cc.....c.......ccccccccccccccc.................cccc............ccc............^ccccc",
-   "cccc......c.ccccccc.....cc...cc....................c..................c.......................................^ccccc",
+   "cccc......c.ccccccc.....cc...cc....................c..................c.......................N...............^ccccc",
    "ccccc.c/c..cccccccc.ccccc....c........................................c........................................^cccc",
    "ccccccc...........c/c.................................................c................................N.......^cccc",
    "ccccccc.............c.........c...............................c......c..........................................^ccc",
@@ -2870562,7 +2870867,7 @@
    "ccccccccc............c..........................................cc...............................................^cc",
    "cccccccccc...........cc........c..................................................................................^c",
    "ccccccccccc..........//........ccc.................................................................................^",
-   "cccccccccccc..........c.........cc..................................................ccc............................^",
+   "cccccccccccc..........c.........ccN.................................................ccc............................^",
    "ccccccccccccc.........cc........ccc..............................................cccccc.......cc...........ccc.....^",
    "cccccccccccccc........cc.........ccN..............................................cc.cc.........c..........ccc.....^",
    "ccccccccccccccc........c.........cc...............................................cc.cc.cccDcc..cc.........ccc.cc..^",
@@ -2870707,6 +2871012,24 @@
     }
    },
    {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_8",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
+    }
+   },
+   {
     "text": "Armor Collector",
     "action": "EVENT",
     "_look": "sheet:b2_c79.png",
@@ -2870716,6 +2871039,19 @@
      "gives": [
       "AUSPICIOUS_ARMOR",
       "MALICIOUS_ARMOR"
+     ]
+    }
+   },
+   {
+    "text": "Chic Kebab",
+    "action": "EVENT",
+    "_look": "sheet:b2_c79.png",
+    "event": {
+     "world": "meals",
+     "meal": "kebab",
+     "shop": "Chic Kebab",
+     "lines": [
+      "Vendor: Chic Kebab! Hot off the grill - something tasty for the road?"
      ]
     }
    },
@@ -2882069,7 +2882405,19 @@
      "lines": [
       "(A light-blue stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_ne5"
+     "flag": "pd_stake_ne5",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_ne0",
+      "pd_stake_ne1",
+      "pd_stake_ne2",
+      "pd_stake_ne3",
+      "pd_stake_ne4",
+      "pd_stake_ne5",
+      "pd_stake_ne6",
+      "pd_stake_ne7"
+     ],
+     "colour": "light-blue"
     }
    },
    {
@@ -2887864,7 +2888212,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight light-blue stakes are out. The Firescourge Shrine's chains have fallen away!)"
+     "(All eight light-blue stakes are out. The Firescourge Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ]
@@ -2896449,7 +2896798,7 @@
    "cccccccc^...cc......ccc.........cN........................cccccccc.....cDccc.......ccccc..c....<cccccccccccccccccccccccccccc",
    "cccccccc^....c.....cc........NNNcc.........................ccccccc....ccccccc......ccccc...c....<ccccccccccccccccccccccccccc",
    "ccccccccc^...c..............cN..cc..........................cccccccc.ccccccc........ccccc..c.....ccccccccccccccccccccccccccc",
-   "ccccccccc^..../....cc......cc.N.................cc..........ccccc.c..cccccc..c.......ccccc..c.....cccccccccccccccccccccccccc",
+   "ccccccccc^..../....cc......ccNN.................cc..........ccccc.c..cccccc..c.......ccccc..c.....cccccccccccccccccccccccccc",
    "ccccccccc^....c.....c..c....cc..............................ccc......c.c.............cccccc.c.....cccccccccccccccccccccccccc",
    "cccccccccc^....c....c......................................N///.......................ccccc.Ncc....ccccccccccccccccccccccccc",
    "cccccccccc^....cc..../........................................c..../..................Dccccc.......ccccccccccccccccccccccccc",
@@ -2896513,7 +2896862,7 @@
    "cccccccc........ccccc.....ccccc.......cc.c..cc...............ccc................cc......c.....cccc............cccccc..cc...c",
    "ccccccc..........ccccc....cccccc......ccccc.cc..........................................cc.....cc.........../ccc...cccc....c",
    "ccccccc..........cccc......ccc.........cccc..cc.....................................c...cc......cc......cccc/.......c......>",
-   "ccccccc........c.ccccc.........c........cc.c.cc/........................................ccc.....//....ccccc.....ccc.........",
+   "ccccccc........c.ccccc.........c........cc.c.cc/......................N.................ccc.....//....ccccc.....ccc.........",
    "cccccc.........c.ccccc..................cc.c.../........................................ccc.....cc..c.c.......ccccc.........",
    "cccccc...........cccccc......c..........cc...../c........................................ccc..ccccccc........ccccccc........",
    "cccccc............ccccD....c.............cc.....cc.........................................cccccccc.......cc.cccccc.........",
@@ -2896699,6 +2897048,24 @@
     "text": "Shop",
     "action": "SHOP",
     "_look": "sheet:b2_c79.png"
+   },
+   {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_6",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
+    }
    },
    {
     "text": "Pokemon Center",
@@ -2897091,6 +2897458,19 @@
     }
    },
    {
+    "text": "Chic Kebab",
+    "action": "EVENT",
+    "_look": "sheet:b2_c79.png",
+    "event": {
+     "world": "meals",
+     "meal": "kebab",
+     "shop": "Chic Kebab",
+     "lines": [
+      "Vendor: Chic Kebab! Hot off the grill - something tasty for the road?"
+     ]
+    }
+   },
+   {
     "text": "Item ball",
     "action": "EVENT",
     "no_tag": true,
@@ -2897209,7 +2897589,19 @@
      "lines": [
       "(A yellow stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_sw7"
+     "flag": "pd_stake_sw7",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_sw0",
+      "pd_stake_sw1",
+      "pd_stake_sw2",
+      "pd_stake_sw3",
+      "pd_stake_sw4",
+      "pd_stake_sw5",
+      "pd_stake_sw6",
+      "pd_stake_sw7"
+     ],
+     "colour": "yellow"
     }
    },
    {
@@ -2899505,7 +2899897,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)"
+     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ]
@@ -2899528,7 +2899921,7 @@
    "^...............c....................................ccc/c.........ccc...ccc.............ccccc..................../.............N............^",
    "^.............../.....................................cc/ccccc/ccccc.....cc...............cccc....................c.......ccNNNcc............^",
    "^...............c......................................c/ccccc/cccccccccccc...............ccccc...................cc......ccNN.cc............^",
-   "^...............c..............................................cc.ccccccccc.......N........cccc...................cc.........................^",
+   "^...............c..............................................cc.ccccccccc.......N........cccc...................cc.......N.................^",
    "^...........cc..c...................................................ccccc...................cccc..................cc.........................^",
    "^.........cc....cc................................................c.........................cccc..................ccc........................^",
    "^................c..........................................c............N...................cccc..................//........................^",
@@ -2899790,6 +2900183,24 @@
       "CALM_MINT": 1
      },
      "flag": "pd_porto_marinada_1"
+    }
+   },
+   {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_7",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
     }
    },
    {
@@ -2907099,7 +2907510,19 @@
      "lines": [
       "(A green stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_nw2"
+     "flag": "pd_stake_nw2",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_nw0",
+      "pd_stake_nw1",
+      "pd_stake_nw2",
+      "pd_stake_nw3",
+      "pd_stake_nw4",
+      "pd_stake_nw5",
+      "pd_stake_nw6",
+      "pd_stake_nw7"
+     ],
+     "colour": "green"
     }
    },
    {
@@ -2907543,7 +2907966,19 @@
      "lines": [
       "(A green stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_nw6"
+     "flag": "pd_stake_nw6",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_nw0",
+      "pd_stake_nw1",
+      "pd_stake_nw2",
+      "pd_stake_nw3",
+      "pd_stake_nw4",
+      "pd_stake_nw5",
+      "pd_stake_nw6",
+      "pd_stake_nw7"
+     ],
+     "colour": "green"
     }
    },
    {
@@ -2911108,7 +2911543,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight green stakes are out. The Groundblight Shrine's chains have fallen away!)"
+     "(All eight green stakes are out. The Groundblight Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ]
@@ -2912993,8 +2913429,8 @@
    "ccc^....cc...........cccc......Dcc.ccc....ccc..c/..ccccccD..............cc............^ccccccccccccccccccc",
    "cccc^....NcN.......cDccN........ccccccc........c.c.cccccccc...........cccc..........^^cccccccccccccccccccc",
    "cccc^.....NN.......ccc...c........cccccc.....cccccccccccccc..........Dccccc........^cccccccccccccccccccccc",
-   "ccccc^....Ncc.....cc....cccD.....Dcccccc.....cccccccccccccc..........ccccccN......^ccccccccccccccccccccccc",
-   "cccccc^....cc.....ccc.Ncccccc.....ccccccc......ccccccccccc..........cccccccc.....^cccccccccccccccccccccccc",
+   "ccccc^N...Ncc.....cc....cccD.....Dcccccc.....cccccccccccccc..........ccccccN......^ccccccccccccccccccccccc",
+   "cccccc^....cc.....ccc.Ncccccc.....ccccccc....N.ccccccccccc..........cccccccc.....^cccccccccccccccccccccccc",
    "ccccccc^...........ccccccccccc.....ccccccc.c.ccccccccccc............ccccccccc..^^ccccccccccccccccccccccccc",
    "ccccccc^............c..ccccccc.......cccccc..cccccccccc...............cccccc..^ccccccccccccccccccccccccccc",
    "cccccccc^...........^...ccccccD......cccccc.N.ccccccc..................ccc...^cccccccccccccccccccccccccccc",
@@ -2913696,6 +2914132,24 @@
     "_look": "sheet:b2_c79.png"
    },
    {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_9",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
+    }
+   },
+   {
     "text": "Shop",
     "action": "SHOP",
     "_look": "sheet:b2_c79.png"
@@ -2913730,6 +2914184,19 @@
       "X_ATTACK": 1
      },
      "flag": "pd_medali_2"
+    }
+   },
+   {
+    "text": "Chic Kebab",
+    "action": "EVENT",
+    "_look": "sheet:b2_c79.png",
+    "event": {
+     "world": "meals",
+     "meal": "kebab",
+     "shop": "Chic Kebab",
+     "lines": [
+      "Vendor: Chic Kebab! Hot off the grill - something tasty for the road?"
+     ]
     }
    },
    {
@@ -2916259,7 +2916726,7 @@
      "cc.......cc................cc",
      "cc..cc...c.................cc",
      "cccccc.ccc.cccccccccccccccccc",
-     "cccccN......N...N..........cc",
+     "cccccN......N...N.....N....cc",
      "ccc...........c...c..c.....cc",
      "ccc......cccc.cc..cc.ccc..ccc",
      "ccc......ccccccc.cccccccccccc",
@@ -2916578,7 +2917045,15 @@
         "pd_larry"
        ]
       }
-     ]
+     ],
+     {
+      "text": "Chef",
+      "action": "EVENT",
+      "_look": "sheet:b2_c79.png",
+      "event": {
+       "world": "paldea_tera_chef"
+      }
+     }
     ],
     "edge_to": {},
     "theme": "room",
@@ -2916633,7 +2917108,7 @@
    "c^..........cc..c............cc.N............ccc.cccccccccccccccccccccccccc",
    "c/.........ccccc.............ccN.Ncc.........c..ccccccccccccccccccccccccccc",
    "^c........cccccc................NNcc........//.cccccccccccccccccccccccccccc",
-   "^.........ccccc................................cccccccccccccccccccccccccccc",
+   "^.........ccccc.............N..................cccccccccccccccccccccccccccc",
    "c^.......cccccc.........................c.....ccccccccccccccccccccccccccccc",
    "c.cc..c...cccc.........../c............cc....cccccccccccccccccccccccccccccc",
    "cc.cc.......cc................c/ccccc/cccc.c..ccccccccccccccccccccccccccccc",
@@ -2916649,7 +2917124,7 @@
    "ccccccccc......cc.....//..c.............ccccccccccccccccccccccccccccccccccc",
    "ccccccccc.ccc..cc.....c..................cccccccccccccccccccccccccccccccccc",
    "cccccccccccccc.cccc.ccccc................ccccccc..^cccccccccccccccccccccccc",
-   "ccccccccccccccccccc.ccc..c................cc.c.....^ccccccccccccccccccccccc",
+   "ccccccccccccccccccc.ccc..cN...............cc.c.....^ccccccccccccccccccccccc",
    "ccccccccccccccccc...ccc...cc...............c....c...^cccccccccccccccccccccc",
    "ccccccccccccccccc....cc..ccc............c......ccc...^ccccccccccccccccccccc",
    "cccccccccccccccccc..c.....c.............c.cc...cc.....^cccccccccccccccccccc",
@@ -2916823,6 +2917298,37 @@
     "text": "Shop",
     "action": "SHOP",
     "_look": "sheet:b2_c79.png"
+   },
+   {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_10",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
+    }
+   },
+   {
+    "text": "Chic Kebab",
+    "action": "EVENT",
+    "_look": "sheet:b2_c79.png",
+    "event": {
+     "world": "meals",
+     "meal": "kebab",
+     "shop": "Chic Kebab",
+     "lines": [
+      "Vendor: Chic Kebab! Hot off the grill - something tasty for the road?"
+     ]
+    }
    },
    {
     "text": "Item ball",
@@ -2918433,7 +2918939,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................cccccccccc.<ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccc..c.................cc...................c....cc........c..ccccc...........cccc............c./....cccccccccccccccccccccccccccccc...c.....c....cccccccccccccccc.....................cc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................ccccccccccc<cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccc...c.................N...................cc....cccc.......cccccc..N...........cc..........cc...c..ccccccccccccccccccccccccccccccc....c.....c....cccccccccccccc......................c...c..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................cccccccccccc..<ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c.......ccccccccccccccccccccccc...cc................NN.N................cc....ccccc......cccccccc.............ccN......ccc....cccccccccccccccccccccccccccccccccc....c.....cc...ccccccccccccc........................c..c....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN..............cccccccccc....<ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccc....c.................NN..................cc...ccccccc......ccccccccccccc........cc....cc......ccccccccccccccccccccccccccccccccccc.....c.....c....cccccccccc........./c..cc...........c..c....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN..............cccccccccc....<ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccc....c..............N..NN..................cc...ccccccc......ccccccccccccc........cc....cc......ccccccccccccccccccccccccccccccccccc.....c.....c....cccccccccc........./c..cc...........c..c....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......cc/ccccccccccc......<cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccc....c.................cc..................ccc..cccccccc......c.ccccccccccccccccccccccc.....cccccccccccccccccccccccccccccccccccccccc....c......c..cccccccccc..c......./.ccccccccc......ccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....ccccc.ccccccccc.......<ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccc...c.................cc..................ccc..ccccccccc.........ccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccccccccc....c.......cccccccccccc........cc/cc..ccccccc.....ccc.c.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccc........<ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccccccccccccccccccccc...c....................................ccc..ccccccccccc......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....c......ccccccccccc......c.cc..cc..cccccccccc...cccc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2919637,6 +2920143,24 @@
       "EXP_CANDY_M": 1
      },
      "flag": "pd_dalizapa_6"
+    }
+   },
+   {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_12",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
     }
    },
    {
@@ -2922930,7 +2923454,19 @@
      "lines": [
       "(A green stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_nw7"
+     "flag": "pd_stake_nw7",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_nw0",
+      "pd_stake_nw1",
+      "pd_stake_nw2",
+      "pd_stake_nw3",
+      "pd_stake_nw4",
+      "pd_stake_nw5",
+      "pd_stake_nw6",
+      "pd_stake_nw7"
+     ],
+     "colour": "green"
     }
    },
    {
@@ -2927457,7 +2927993,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight green stakes are out. The Groundblight Shrine's chains have fallen away!)"
+     "(All eight green stakes are out. The Groundblight Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ]
@@ -2927659,7 +2928196,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccc......................cccccc...c....ccc...cc........c........c.........ccc..ccc............ccccccc...c...c.....................................cccc................c.......ccN........cccccc...............c.................................cccccccccc.cccc.ccc...................................................c....ccccccccc..................................cccccccccccccccc..c......ccc....cccc.....c..........c....................ccccc.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccc.....................cccccc....c....///............ccc.......c.........cccc..cc.............cccccccccc...c......................................ccc........................c..NN.N...ccccccc................c.............................../.ccccccccc.cccc.cc...................................................cc....ccccccccc................../.................ccccccccccccc..........ccc....cccc................c..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc.....................cccccc....c....cccc...........cccc......cc...cc...c.cc..c..............cccccccccc...........................................ccc.........................N.cc.....ccccccc.....cccc.......c.............................c.ccccccc..c.cccc......................................................c....cccccccccc.................cc................ccccccccccccc...c.......cc....ccccc................cc.........cc..cc..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc.....................cccccc..........ccc...........cccc.......ccccccccc...cccc...............ccccccccc/..........................................ccc...........................cc......cccccc.....ccccc......c...........................cc..ccccc......cccc.c...................................................cc...ccccccccccc................cc.................ccccccccccccc...c......ccc....cccc.......c.........//...........c.c...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccc.....................cccccc..........ccc...........cccc.......ccccccccc...cccc...............ccccccccc/..........................................ccc........................N..cc......cccccc.....ccccc......c...........................cc..ccccc......cccc.c...................................................cc...ccccccccccc................cc.................ccccccccccccc...c......ccc....cccc.......c.........//...........c.c...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccc..c..................cccccc...c...................cccccc...cc..cccc.........c................ccccccccc/cc..............cccc.................ccccccc.............c......................cccccc.....cccc........c.........................cc..ccccc....c..ccc..c...................................................c...ccccccccccc.................c...cc.............ccccccccccc.....c......ccc....cc........c..........cc.......ccc.......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccc.....................cccccc...c...................ccccccccccc................................ccccccccc/cc..............cccccccc..ccc....cccc.....cc....................................cccccc.....cccc........c........................cc...ccccc...cc..ccc.cc..................................................cc...ccccccccccc..N..................cc.............ccccccccccc....c.......ccc...cc........cc..........cc.....ccccc..c..c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccc.ccccccccc.....................cccccc...cc...................ccccccccc.................................cccccc..c.cc..............cccccccc.ccccccc..........cc....................................ccccccccc..cccc........c........................c...ccccc...cc...ccccc...................................................c...ccccccccccc......................c..............cccccccccc.....c......ccc..............c............c...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2929382,6 +2929919,24 @@
     "text": "Pokemon Center",
     "action": "HEAL",
     "_look": "sheet:b2_c78.png"
+   },
+   {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_13",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
+    }
    },
    {
     "text": "Item ball",
@@ -2931327,7 +2931882,19 @@
      "lines": [
       "(A light-blue stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_ne7"
+     "flag": "pd_stake_ne7",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_ne0",
+      "pd_stake_ne1",
+      "pd_stake_ne2",
+      "pd_stake_ne3",
+      "pd_stake_ne4",
+      "pd_stake_ne5",
+      "pd_stake_ne6",
+      "pd_stake_ne7"
+     ],
+     "colour": "light-blue"
     }
    },
    {
@@ -2935815,7 +2936382,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight light-blue stakes are out. The Firescourge Shrine's chains have fallen away!)"
+     "(All eight light-blue stakes are out. The Firescourge Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ]
@@ -2935864,7 +2936432,7 @@
    "ccccccccccccc....................c.^^cccccccc^.................NN..Ncccccc........ccc...............ccc................c..........cccccccccc.......ccccc",
    "cccccccccccc.........................^^cccc^^...................N...cccccc........ccc..................cc............cc...........ccccccccccc.....cccccc",
    "ccccccccc/.............................^c^^....................cc...cccccc........ccc.......cccccccc.....ccccc....c.c............ccccccccccc.......ccccc",
-   "ccccccccc...............................^......................cc...cccccc........ccccccccc....cccccc.....ccccccccccc.............ccccNccccc........cccc",
+   "ccccccccc...............................^....................N.cc...cccccc........ccccccccc....cccccc.....ccccccccccc.............ccccNccccc........cccc",
    "ccccccccc...........................................................cccccc........ccccccccc....cccccc..c...c...c...cc..c..................c.........^ccc",
    "ccccccccc...........................................................ccc...........ccccccccc....cccccc......cc..c...cc...............................^ccc",
    "ccccccccc...........................................................cccccccc....cccccccccccccccccDccc...............................................^ccc",
@@ -2936537,6 +2937105,24 @@
     "event": {
      "world": "paldea_lp",
      "machine": true
+    }
+   },
+   {
+    "text": "Gimmighoul",
+    "action": "EVENT",
+    "_look": "mon:999",
+    "no_tag": true,
+    "event": {
+     "world": "paldea_others",
+     "roamer": true,
+     "daily": true,
+     "flag": "pd_roamer_11",
+     "lines": [
+      "(A little Gimmighoul with a coin on its back! It dropped its coins and scurried off!)"
+     ],
+     "done": [
+      "(The Gimmighoul isn't here. It'll be back tomorrow, coin and all.)"
+     ]
     }
    },
    [
@@ -2942149,7 +2942735,19 @@
      "lines": [
       "(A yellow stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_sw0"
+     "flag": "pd_stake_sw0",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_sw0",
+      "pd_stake_sw1",
+      "pd_stake_sw2",
+      "pd_stake_sw3",
+      "pd_stake_sw4",
+      "pd_stake_sw5",
+      "pd_stake_sw6",
+      "pd_stake_sw7"
+     ],
+     "colour": "yellow"
     }
    },
    {
@@ -2950798,7 +2951396,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)"
+     "(All eight yellow stakes are out. The Icerend Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ]
@@ -2954204,7 +2954803,19 @@
      "lines": [
       "(A light-blue stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_ne1"
+     "flag": "pd_stake_ne1",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_ne0",
+      "pd_stake_ne1",
+      "pd_stake_ne2",
+      "pd_stake_ne3",
+      "pd_stake_ne4",
+      "pd_stake_ne5",
+      "pd_stake_ne6",
+      "pd_stake_ne7"
+     ],
+     "colour": "light-blue"
     }
    },
    {
@@ -2955321,7 +2955932,19 @@
      "lines": [
       "(A light-blue stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_ne0"
+     "flag": "pd_stake_ne0",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_ne0",
+      "pd_stake_ne1",
+      "pd_stake_ne2",
+      "pd_stake_ne3",
+      "pd_stake_ne4",
+      "pd_stake_ne5",
+      "pd_stake_ne6",
+      "pd_stake_ne7"
+     ],
+     "colour": "light-blue"
     }
    },
    {
@@ -2955945,7 +2956568,19 @@
      "lines": [
       "(A light-blue stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_ne4"
+     "flag": "pd_stake_ne4",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_ne0",
+      "pd_stake_ne1",
+      "pd_stake_ne2",
+      "pd_stake_ne3",
+      "pd_stake_ne4",
+      "pd_stake_ne5",
+      "pd_stake_ne6",
+      "pd_stake_ne7"
+     ],
+     "colour": "light-blue"
     }
    },
    {
@@ -2957727,7 +2958362,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight light-blue stakes are out. The Firescourge Shrine's chains have fallen away!)"
+     "(All eight light-blue stakes are out. The Firescourge Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ],
@@ -2966512,7 +2967148,19 @@
      "lines": [
       "(A green stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_nw3"
+     "flag": "pd_stake_nw3",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_nw0",
+      "pd_stake_nw1",
+      "pd_stake_nw2",
+      "pd_stake_nw3",
+      "pd_stake_nw4",
+      "pd_stake_nw5",
+      "pd_stake_nw6",
+      "pd_stake_nw7"
+     ],
+     "colour": "green"
     }
    },
    {
@@ -2966940,7 +2967588,19 @@
      "lines": [
       "(A green stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_nw0"
+     "flag": "pd_stake_nw0",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_nw0",
+      "pd_stake_nw1",
+      "pd_stake_nw2",
+      "pd_stake_nw3",
+      "pd_stake_nw4",
+      "pd_stake_nw5",
+      "pd_stake_nw6",
+      "pd_stake_nw7"
+     ],
+     "colour": "green"
     }
    },
    {
@@ -2968352,7 +2969012,19 @@
      "lines": [
       "(A green stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_nw4"
+     "flag": "pd_stake_nw4",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_nw0",
+      "pd_stake_nw1",
+      "pd_stake_nw2",
+      "pd_stake_nw3",
+      "pd_stake_nw4",
+      "pd_stake_nw5",
+      "pd_stake_nw6",
+      "pd_stake_nw7"
+     ],
+     "colour": "green"
     }
    },
    {
@@ -2968962,7 +2969634,19 @@
      "lines": [
       "(A green stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_nw5"
+     "flag": "pd_stake_nw5",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_nw0",
+      "pd_stake_nw1",
+      "pd_stake_nw2",
+      "pd_stake_nw3",
+      "pd_stake_nw4",
+      "pd_stake_nw5",
+      "pd_stake_nw6",
+      "pd_stake_nw7"
+     ],
+     "colour": "green"
     }
    },
    {
@@ -2969523,7 +2970207,19 @@
      "lines": [
       "(A green stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_nw1"
+     "flag": "pd_stake_nw1",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_nw0",
+      "pd_stake_nw1",
+      "pd_stake_nw2",
+      "pd_stake_nw3",
+      "pd_stake_nw4",
+      "pd_stake_nw5",
+      "pd_stake_nw6",
+      "pd_stake_nw7"
+     ],
+     "colour": "green"
     }
    },
    {
@@ -2973377,7 +2974073,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight green stakes are out. The Groundblight Shrine's chains have fallen away!)"
+     "(All eight green stakes are out. The Groundblight Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ],
@@ -2974377,7 +2975074,19 @@
      "lines": [
       "(A light-blue stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_ne6"
+     "flag": "pd_stake_ne6",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_ne0",
+      "pd_stake_ne1",
+      "pd_stake_ne2",
+      "pd_stake_ne3",
+      "pd_stake_ne4",
+      "pd_stake_ne5",
+      "pd_stake_ne6",
+      "pd_stake_ne7"
+     ],
+     "colour": "light-blue"
     }
    },
    {
@@ -2975261,7 +2975970,19 @@
      "lines": [
       "(A light-blue stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_ne3"
+     "flag": "pd_stake_ne3",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_ne0",
+      "pd_stake_ne1",
+      "pd_stake_ne2",
+      "pd_stake_ne3",
+      "pd_stake_ne4",
+      "pd_stake_ne5",
+      "pd_stake_ne6",
+      "pd_stake_ne7"
+     ],
+     "colour": "light-blue"
     }
    },
    {
@@ -2976724,7 +2977445,19 @@
      "lines": [
       "(A light-blue stake is driven deep into the ground. You pulled it out!)"
      ],
-     "flag": "pd_stake_ne2"
+     "flag": "pd_stake_ne2",
+     "world": "paldea_stakes",
+     "stakes": [
+      "pd_stake_ne0",
+      "pd_stake_ne1",
+      "pd_stake_ne2",
+      "pd_stake_ne3",
+      "pd_stake_ne4",
+      "pd_stake_ne5",
+      "pd_stake_ne6",
+      "pd_stake_ne7"
+     ],
+     "colour": "light-blue"
     }
    },
    {
@@ -2979009,7 +2979742,8 @@
     "cast": [],
     "call": [
      "(Somewhere far off, something let out a terrible cry...)",
-     "(All eight light-blue stakes are out. The Firescourge Shrine's chains have fallen away!)"
+     "(All eight light-blue stakes are out. The Firescourge Shrine's chains have fallen away!)",
+     "(Its seal is glowing now - the way inside is open.)"
     ]
    }
   ]
