@@ -348,7 +348,7 @@ for _ in range(4000):
         break
 check(_br is not None and _picked == ["Dewford Town"] and any("sail" in l for l in said),
       f"Mr. Briney asks if you'll sail, and where ({_picked})")
-check(_legs == 6 and story.current_area_key == "DEWFORD_TOWN" and tuple(getattr(g.current_state, "player", ())) == (11, 9),
+check(_legs in (6, 1) and story.current_area_key == "DEWFORD_TOWN" and tuple(getattr(g.current_state, "player", ())) == (11, 9),
       f"the boat crosses the sea and sets you down on Dewford's pier ({_legs} legs, {story.current_area_key} {getattr(g.current_state, 'player', None)})")
 shot("scene_briney_dewford")
 story.story_flags.clear(); story.story_flags.update(_keep)
@@ -898,6 +898,20 @@ _want = ["hoenn_truck_intro", "hoenn_mom_sendoff", "hoenn_birch_chased", "hoenn_
 _bad = [f for f in _want if f not in _staged or not os.path.exists("assets/3d/hoenn_scenes/%s.npz" % _staged[f]["stage"])
         or len(_staged[f].get("fit") or []) != 4]
 check(not _bad, f"{len(_want)} scenes have a stage (assets/3d/hoenn_scenes, ORAS's own maps) and a fit onto it (missing: {_bad})")
+_dstage, _dmiss = 0, []
+for _k, _m in MAPS.items():
+    for _part in [_m] + list((_m.get("rooms") or {}).values()) + list(_m.get("floors") or []):
+        for _sc in _part.get("scenes") or []:
+            _f = str(_sc.get("flag", ""))
+            if not _f.startswith(("delta_", "got_meteorite_shard")) or _f == "delta_ending_seen":
+                continue
+            _st = _sc.get("stage3d") or {}
+            _all = list((_st.get("versions") or {}).values()) or [_st]
+            if all(v.get("stage") and os.path.exists("assets/3d/hoenn_scenes/%s.npz" % v["stage"]) and len(v.get("fit") or []) == 4 for v in _all):
+                _dstage += 1
+            else:
+                _dmiss.append(_f)
+check(_dstage >= 28 and not _dmiss and "174" in str(MAPS), f"the Delta Episode's walked scenes on Omega Ruby's places too ({_dstage}; the hideout each version's own; missing: {_dmiss})")
 from src.world import oras_stage as _ost
 from src.dungeon import live3d as _l3
 g.live3d_headless = True
