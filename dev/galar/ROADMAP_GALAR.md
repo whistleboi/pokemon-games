@@ -344,10 +344,10 @@ catch hooks); D = G8 + G9 + G10; then G11, G12, G13, G14 and G15 each their own 
 Waits on Systems: C on S11 (catch hooks: marks on catch, the cap); G12's crystal raids and G14 on S10 (N-against-one,
 4-on-1 raids on the Max Lair's partner engine); G2's Team Yell cheers use S9's timed boosts if they land first (else the
 Opal quiz hook). S12 (Agile/Strong, Frostbite/Drowsy) is Hisui's, nothing of Galar's waits on it.
-3D scenes (Jordan 12-14, standing rule): before building any scene, ride or event that could be an animated 3D scene
-on Shield's own models / stages with 2D sprites for people and Pokemon, send the hub the question (what it is, OURS vs
-CANON) for Jordan's card; never default to a flat 2D scene or text. Galar's candidates: G2's Champion Cup walk-out,
-Sonia's crash, Bede vs Hop, the send-off; G14's Eternamax raid; G15's camp. Ask when the batch comes up.
+3D scenes (Jordan 12-14, standing rule, replaces "ask first"): "everything always 3d with 2d sprites. if in doubt,
+ask." Every scene, ride, cutscene or event is an animated 3D stage from Shield's own models with 2D sprites for people
+and Pokemon by default (G2's walk-out, Sonia's crash, Bede vs Hop, the send-off; G14's Eternamax raid; G15's camp...);
+ask the hub only when it's unclear.
 Kept as is (Jordan 12-14): the Diglett hunt at 30 (canon 151), the Swords of Justice footprints at 20 (canon 50). Where
 Jordan ticked both full and light (marks, Dynamax, Alcremie) the full one is built. Still out: online raids, trades and
 Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule).
