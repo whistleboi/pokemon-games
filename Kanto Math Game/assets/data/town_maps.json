@@ -2533797,7 +2533797,7 @@
      "cccccccccc.N.......cc",
      "cccccccccc.........cc",
      "cccccccccc..c.cc..ccc",
-     "cccccccccc..c.c...ccc",
+     "ccccccccccN.c.c...ccc",
      "cccccccccccccN....ccc",
      "ccccccccccc......cccc",
      "cccccccccc.......cccc",
@@ -2533870,6 +2533870,20 @@
        ]
       }
      ],
+     {
+      "text": "Sophocles",
+      "action": "EVENT",
+      "_look": "sheet:al_sophocles.png",
+      "condition": [
+       "beat_alola_champion",
+       "not:al_rr_plaza",
+       "not:al_plaza_rr"
+      ],
+      "event": {
+       "world": "festival_plaza",
+       "rr_start": true
+      }
+     },
      [
       {
        "text": "Lillie",
@@ -2533877,7 +2533891,8 @@
        "_look": "sheet:al_lillie.png",
        "condition": [
         "beat_alola_champion",
-        "not:al_rr_start"
+        "not:al_rr_start",
+        "al_rr_plaza"
        ],
        "event": {
         "lines": [
@@ -2547950,7 +2547965,7 @@
    "cccc................................N..................................cc",
    "cccc..................................................................ccc",
    "cccc..................................................................ccc",
-   "cccc.......N............................N............................Nccc",
+   "cccc.......N.........................................................Nccc",
    "cccc.....ccccccccccccccccc.......ccccccccccccccccccccccccccccccc.....cccc",
    "cccc.....ccccccccccccccccc.......ccccccccccccccccccccccccccccccc...cccccc",
    "cccc.....ccccccccccccccccc.......ccccccccccccccccccccccccccccccc.cccccccc",
@@ -2548147,12 +2548162,6 @@
      "ROYAL_AVENUE",
      21
     ]
-   },
-   {
-    "text": "Battle Agency",
-    "action": "FRONTIER",
-    "facility": "agency",
-    "_look": "sheet:b2_c79.png"
    },
    {
     "text": "Girl",
@@ -3100207,12 +3100216,12 @@
    "cccccccccc....................cccccccccc",
    "ccccccccc........cccc.c........ccccccccc",
    "cccccccc.......cccccccccc.......cccccccc",
-   "ccccccc...N...ccccccccccccc..N...ccccccc",
-   "cccccc..N...cccccccccccccccc...N..cccccc",
-   "cccccc.....cccccccccccccccccc.....cccccc",
-   "ccccc......cccccccccccccccccc......ccccc",
-   "ccccc.....cccccccccccccccccccc.....ccccc",
-   "ccccc....cccccccccccccccccccccc....ccccc",
+   "ccccccc........cccccccccccc..N...ccccccc",
+   "cccccc..N.......cccccccccccc...N..cccccc",
+   "cccccc..........ccccccccccccc.....cccccc",
+   "ccccc...........ccccccccccccc......ccccc",
+   "ccccc.........cccccccccccccccc.....ccccc",
+   "ccccc....cc...ccccccccccccccccc....ccccc",
    "cccc.....cccccccccccccccccccccc.....cccc",
    "cccc.....ccccccccccccccccccccccc....cccc",
    "cccc.....ccccccccccccccccccccccc....cccc",
@@ -3100223,13 +3100232,13 @@
    "cccc.....cccccccccccccccccccccc.....cccc",
    "ccccc....cccccccccccccccccccccc....ccccc",
    "ccccc.....cccccccccccccccccccc.....ccccc",
-   "ccccc......cccccccc.Nccccccccc.....ccccc",
+   "ccccc......ccccccccNNccccccccc.....ccccc",
    "cccccc.....cccccccc..cccccccc.....cccccc",
    "cccccc..N...ccccccc..ccccccc...N..cccccc",
    "ccccccc...N...ccccc..cccccc..N...ccccccc",
    "cccccccc........ccc..ccc........cccccccc",
    "ccccccccc.......ccc..ccc.......ccccccccc",
-   "cccccccccc....................cccccccccc",
+   "cccccccccc......N.......N.....cccccccccc",
    "ccccccccccc....N........N....ccccccccccc",
    "ccccccccccccc..............ccccccccccccc",
    "cccccccccccccccc........cccccccccccccccc",
@@ -3100247,7 +3100256,13 @@
      0,
      0
     ],
-    "px": 32
+    "px": 32,
+    "when": [
+     {
+      "flag": "al_plaza_rr_look",
+      "f": "sm_ground/FESTIVAL_PLAZA_RR.png"
+     }
+    ]
    },
    "_buildings_in_picture": true,
    "_signs_in_picture": true,
@@ -3100265,7 +3100280,8 @@
      "name": "Nalu"
     },
     "condition": [
-     "al_plaza_met"
+     "al_plaza_met",
+     "not:al_plaza_rr"
     ]
    },
    {
@@ -3100275,7 +3100291,10 @@
     "event": {
      "world": "festival_plaza",
      "shop": "bouncy"
-    }
+    },
+    "condition": [
+     "not:al_plaza_rr"
+    ]
    },
    {
     "text": "Kai",
@@ -3100287,17 +3100306,9 @@
      "name": "Kai"
     },
     "condition": [
-     "al_plaza_met"
+     "al_plaza_met",
+     "not:al_plaza_rr"
     ]
-   },
-   {
-    "text": "Shopkeeper",
-    "action": "EVENT",
-    "_look": "sheet:kx_rising_star_f.png",
-    "event": {
-     "world": "festival_plaza",
-     "shop": "dye"
-    }
    },
    {
     "text": "Shopkeeper",
@@ -3100306,7 +3100317,10 @@
     "event": {
      "world": "festival_plaza",
      "shop": "food"
-    }
+    },
+    "condition": [
+     "not:al_plaza_rr"
+    ]
    },
    {
     "text": "Iolana",
@@ -3100318,7 +3100332,8 @@
      "name": "Iolana"
     },
     "condition": [
-     "al_plaza_met"
+     "al_plaza_met",
+     "not:al_plaza_rr"
     ]
    },
    {
@@ -3100331,7 +3100346,8 @@
      "name": "Malia"
     },
     "condition": [
-     "al_plaza_met"
+     "al_plaza_met",
+     "not:al_plaza_rr"
     ]
    },
    {
@@ -3100344,7 +3100360,8 @@
      "name": "Makoa"
     },
     "condition": [
-     "al_plaza_met"
+     "al_plaza_met",
+     "not:al_plaza_rr"
     ]
    },
    {
@@ -3100354,7 +3100371,10 @@
     "event": {
      "world": "festival_plaza",
      "shop": "haunted"
-    }
+    },
+    "condition": [
+     "not:al_plaza_rr"
+    ]
    },
    {
     "text": "Shopkeeper",
@@ -3100363,7 +3100383,10 @@
     "event": {
      "world": "festival_plaza",
      "shop": "fortune"
-    }
+    },
+    "condition": [
+     "not:al_plaza_rr"
+    ]
    },
    {
     "text": "Keoni",
@@ -3100375,9 +3100398,36 @@
      "name": "Keoni"
     },
     "condition": [
-     "al_plaza_met"
+     "al_plaza_met",
+     "not:al_plaza_rr"
     ]
    },
+   [
+    {
+     "text": "Battle Agency",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "not:al_plaza_rr"
+     ],
+     "event": {
+      "world": "festival_plaza",
+      "agency": true
+     }
+    },
+    {
+     "text": "Team Rainbow Rocket Grunt",
+     "action": "EVENT",
+     "_look": "sheet:g5_rr_grunt_m.png",
+     "condition": [
+      "al_plaza_rr"
+     ],
+     "event": {
+      "world": "festival_plaza",
+      "rr_grunt": true
+     }
+    }
+   ],
    {
     "text": "Sophocles",
     "action": "EVENT",
@@ -3100397,7 +3100447,8 @@
      "name": "Pua"
     },
     "condition": [
-     "al_plaza_met"
+     "al_plaza_met",
+     "not:al_plaza_rr"
     ]
    },
    {
@@ -3100410,7 +3100461,8 @@
      "name": "Leilani"
     },
     "condition": [
-     "al_plaza_met"
+     "al_plaza_met",
+     "not:al_plaza_rr"
     ]
    },
    {
@@ -3100420,7 +3100472,10 @@
     "event": {
      "world": "festival_plaza",
      "shop": "lottery"
-    }
+    },
+    "condition": [
+     "not:al_plaza_rr"
+    ]
    },
    {
     "text": "Shopkeeper",
@@ -3100429,7 +3100484,36 @@
     "event": {
      "world": "festival_plaza",
      "shop": "goody"
-    }
+    },
+    "condition": [
+     "not:al_plaza_rr"
+    ]
+   },
+   {
+    "text": "Team Rainbow Rocket Grunt",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Grunt: This castle belongs to Team Rainbow Rocket now!"
+     ]
+    },
+    "_look": "sheet:g5_rr_grunt_f.png",
+    "condition": [
+     "al_plaza_rr"
+    ]
+   },
+   {
+    "text": "Team Rainbow Rocket Grunt",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Grunt: Your Pokemon won't listen to you in here. Ha!"
+     ]
+    },
+    "_look": "sheet:g5_rr_grunt_m.png",
+    "condition": [
+     "al_plaza_rr"
+    ]
    },
    {
     "text": "Ikaika",
@@ -3100441,7 +3100525,8 @@
      "name": "Ikaika"
     },
     "condition": [
-     "al_plaza_met"
+     "al_plaza_met",
+     "not:al_plaza_rr"
     ]
    },
    {
@@ -3100454,7 +3100539,8 @@
      "name": "Tourist Alana"
     },
     "condition": [
-     "al_plaza_met"
+     "al_plaza_met",
+     "not:al_plaza_rr"
     ]
    }
   ],
@@ -3100471,7 +3100557,8 @@
    {
     "trigger": "enter",
     "condition": [
-     "not:al_plaza_met"
+     "not:al_plaza_met",
+     "not:al_plaza_rr"
     ],
     "flag": "al_plaza_met",
     "cast": [],
@@ -3100480,6 +3100567,22 @@
      "Sophocles: People come from all over to visit. Help them out, and they'll pay you in Festival Coins!",
      "Sophocles: Spend your FC at the shops round the ring. Earn enough, and your Plaza Rank goes up.",
      "Sophocles: Each new rank, come see me at the castle steps - I'll have something for you!"
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "al_plaza_rr",
+     "not:al_rr_plaza_seen"
+    ],
+    "flag": "al_rr_plaza_seen",
+    "cast": [],
+    "call": [
+     "Sophocles: The castle... it's covered in screens! Every one has a big rainbow R on it!",
+     "Grunt: This plaza's ours now - Team Rainbow Rocket's! And nobody can use their own Pokemon here any more.",
+     "Sophocles: They've patched my plaza! Even my admin account's been downgraded...",
+     "Grunt: Not that rental Pokemon would help you. The Battle Agency's only good for... oops.",
+     "Sophocles: The Agency! I can still switch that on. Battle them with rentals while I take my plaza back!"
     ]
    }
   ]

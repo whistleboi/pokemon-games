@@ -118,10 +118,9 @@ check(any((c.get("event") or {}).get("gift_pokemon") == 142 for c in _sv) and an
 _sb = _find(_tm["ALOLA_ROUTE_15"]["people"], lambda c: (c.get("event") or {}).get("flag") == "al_r15_sandygast")
 _sg = _find(_tm["ALOLA_ROUTE_14"]["people"], lambda c: (c.get("event") or {}).get("flag") == "al_r14_sand")
 check(_sb and "not:world:alola_story:version_sun" in _sb[0]["condition"] and _sg, "Route 15's Sandygast boy (Moon side), Route 14's sand girl")
-from src.world import frontier as _fr
-_ag = _find(_tm["ROYAL_AVENUE"]["people"], lambda c: c.get("facility") == "agency")
-_t = _fr.next_trainer(g, "agency")
-check(_ag and len(_t["team"]) == 3 and _t.get("levels") == [50, 50, 50], f"the Battle Agency: three a side at Lv. 50 ({_t.get('levels')})")
+_ag = _find(_tm["FESTIVAL_PLAZA"]["people"], lambda c: (c.get("event") or {}).get("agency"))   # (12-14, Tip G2: moved to
+check(_ag and not _find(_tm["ROYAL_AVENUE"]["people"], lambda c: c.get("facility") == "agency"),   #  Festival Plaza - alola_g11)
+      "the Battle Agency: at Festival Plaza's castle gate, no longer Royal Avenue's counter")
 
 print("3) 16b: the SM Totems' rematches, Totem Stickers, Zygarde Cells")
 _parts = [(k, None, m) for k, m in _tm.items()] + [(k, r, v) for k, m in _tm.items() for r, v in (m.get("rooms") or {}).items()]

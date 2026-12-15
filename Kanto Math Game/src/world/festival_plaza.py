@@ -12,15 +12,20 @@ own file, 2D people and stall keepers). Offline, as the game plays with no one c
   Lottery Shop (one free draw a day: ten prizes, better with stars; sometimes a bonus draw), Haunted House (10 FC: your
   Pokemon finds an item, sometimes two), Bouncy House (six courses, once a day each: effort points in one stat),
   Food Stall (Rare Kitchen meals: a level, once a day each, no evolving or new moves), Goody Shop (Ball Sets, once a day
-  each), Fortune-Teller Tent (10 FC, once a day: luck at the lottery, the haunted house or the plaza's requests),
-  Dye House (no clothes to dye in this game: the keeper explains - a question for the hub).
-Left out: missions and Festival Tickets (they need other players), VIPs, the castle's inside, Battle Agency (next tip).
+  each), Fortune-Teller Tent (10 FC, once a day: luck at the lottery, the haunted house or the plaza's requests).
+  The Dye House is left out (12-14, Jordan: no clothes to dye in this game) - its pad stands empty.
+- The Battle Agency's desk at the castle gate (src/world/battle_agency.py; it replaced Royal Avenue's counter).
+- Episode RR's prologue (USUM): after the title Sophocles runs into your house - the plaza's been hacked. Team Rainbow
+  Rocket's castle (Ultra Moon's own jf_shiro_rr, FESTIVAL_PLAZA_RR.npz), its Grunts, one beaten at the Agency with
+  rentals; Sophocles throws them out and gives you an Eject Button. The castle keeps their look till you ask him to change it.
+Left out: missions and Festival Tickets (they need other players), VIPs, the castle's inside.
 Everything is kept in the story flag "al_plaza"."""
 import datetime
 import random
 
 FLAG = "al_plaza"
 UNLOCK = "sm_center_tour"   # (Lillie's Route 1 Pokemon Center tour: the game opens the plaza there)
+RR_LOOK = "al_plaza_rr_look"   # (the castle in Team Rainbow Rocket's look: the map's picture "when" - alola_gaps.py G11)
 AREA = "FESTIVAL_PLAZA"
 START = (20, 33)            # (the foot of the castle's front steps: alola_geo.json FESTIVAL_PLAZA "start")
 RNG = random
@@ -33,7 +38,6 @@ SHOPS = {   # kind: (name, keeper's welcome)
     "food": ("Food Stall", "Welcome to the Rare Kitchen! A meal here and a Pokemon grows a level."),
     "goody": ("Goody Shop", "Ball Sets, fresh every day!"),
     "fortune": ("Fortune-Teller Tent", "I'll read where your luck lies today... for 10 FC."),
-    "dye": ("Dye House", "We dye clothes any colour you like!"),
 }
 STAR = "*"
 
@@ -67,8 +71,8 @@ FORTUNE_FC = HAUNTED_FC = 10
 RECOMMEND = [("I'm hungry!", "We're hungry. Take us somewhere yummy!", {"food"}),
              ("I want to shop!", "Do you know a good place to shop?", {"goody"}),
              ("I want to make my Pokemon happy!", "Where could my Pokemon have a good time?", {"bouncy", "food", "haunted"}),
-             ("I want to see great skills!", "Where can I see someone really good at their work?", {"dye", "food", "fortune"}),
-             ("I want to treat myself!", "Where can I spoil myself a little?", {"dye", "fortune", "goody", "lottery"}),
+             ("I want to see great skills!", "Where can I see someone really good at their work?", {"food", "fortune"}),
+             ("I want to treat myself!", "Where can I spoil myself a little?", {"fortune", "goody", "lottery"}),
              ("I want to be excited!", "Take me somewhere thrilling!", {"fortune", "haunted", "lottery"}),
              ("I want my Pokemon to play!", "Where can my Pokemon play?", {"bouncy", "haunted"})]
 QUESTIONS = [("Which do you like better, sunrise or sunset?", ["Sunrise", "Sunset", "Both!"]),
@@ -316,6 +320,25 @@ def event(state_, ev, lines, show):
     def pick(title, rows, done):
         game.change_state(PickListState(game, state_, title, rows, done))
 
+    from src.world import battle_agency as ba
+    if ev.get("rr_start"):   # (Episode RR's prologue: Sophocles at your door)
+        def off():
+            story.story_flags[ba.RR_ON] = True
+            story.story_flags[RR_LOOK] = True
+            go(game, state_)
+        _say_then(state_, ["Sophocles: %s! Somebody's taken over Festival Plaza - my plaza!" % getattr(game, "player_name", "Hey"),
+                           "Sophocles: Come with me, quick!"], off)
+        return True
+    if ev.get("agency"):
+        ba.desk(state_, show)
+        return True
+    if ev.get("rr_grunt"):
+        ba.rr_fight(state_, show)
+        return True
+    if ev.get("sophocles") and story.story_flags.get(ba.RR_ON):
+        show(["Sophocles: They've locked everyone's Pokemon - but not the Battle Agency's rentals!",
+              "Sophocles: Beat that Grunt at the gate while I get my admin access back!"])
+        return True
     if ev.get("sophocles"):
         got = reward(story)
         head = got or ["Sophocles: Festival Plaza Rank %d - %d FC to go to the next. You have %d FC." % (
@@ -326,8 +349,14 @@ def event(state_, ev, lines, show):
                 leave(game, state_)
             elif v == "shops":
                 show(["%s: %s" % (SHOPS[k][0], STAR * s["shops"].get(k, 1)) for k in SHOPS])
-        _say_then(state_, head, lambda: pick("SOPHOCLES", [("How are the shops?", "shops"), ("Leave the plaza", "leave"),
-                                                             ("Nothing", None)], chose))
+            elif v == "look":
+                story.story_flags[RR_LOOK] = not story.story_flags.get(RR_LOOK)
+                show(["Sophocles: There! The castle has %s now." % ("Team Rainbow Rocket's look" if story.story_flags[RR_LOOK]
+                                                                  else "its own look back")])
+        rows = [("How are the shops?", "shops")]
+        if story.story_flags.get(ba.RR_DONE):
+            rows.append(("Change the castle's look", "look"))
+        _say_then(state_, head, lambda: pick("SOPHOCLES", rows + [("Leave the plaza", "leave"), ("Nothing", None)], chose))
         return True
 
     if ev.get("guest") is not None:
@@ -501,7 +530,7 @@ def event(state_, ev, lines, show):
         _say_then(state_, ["%s: %s" % (keeper, hello)], lambda: pick("YOUR FORTUNE?", [("Yes (%d FC)" % FORTUNE_FC, True), ("No", False)], told))
         return True
 
-    show(["%s: %s" % (keeper, hello), "%s: ...but you don't have any clothes for us to dye. Come back when you do!" % keeper])
+    show(["%s: %s" % (keeper, hello)])
     return True
 
 

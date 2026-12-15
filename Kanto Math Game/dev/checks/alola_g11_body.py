@@ -30,6 +30,7 @@ from src.states.systems import home_menu
 fp.NOW = datetime.datetime(2026, 12, 14, 10, 30)
 fp.RNG = random.Random(7)
 TM = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
+GEOK = json.load(open("dev/builders/town_maps/alola_geo.json", encoding="utf-8"))["FESTIVAL_PLAZA"]["keepers"]
 
 
 def shot(name):
@@ -48,7 +49,7 @@ check((m.get("roofs") or {}).get("_picture", {}).get("f") == "sm_ground/FESTIVAL
       and os.path.exists("assets/3d/alola/FESTIVAL_PLAZA.npz"), "its scene: Ultra Moon's castle, ring and shops")
 ppl = flat(m)
 shops = sorted(c["event"]["shop"] for c in ppl if (c.get("event") or {}).get("shop"))
-check(shops == sorted(fp.SHOPS), "a keeper for each of the seven shops (%s)" % shops)
+check(shops == sorted(fp.SHOPS), "a keeper for each of the six shops (%s)" % shops)
 check(sum(1 for c in ppl if (c.get("event") or {}).get("guest") is not None) == fp.GUESTS, "ten visitors round the ring")
 check(any(c.get("text") == "Sophocles" for c in ppl), "Sophocles at the castle steps")
 check(m["art"][fp.START[1]][fp.START[0]] in '."', "you arrive on open ground at the foot of the steps")
@@ -126,8 +127,7 @@ check(int(story.balls_left) == balls + 12, "the goody shop: twelve Poke Balls")
 fp.event(st, {"shop": "fortune"}, [], show); settle(40)
 g.current_state.pick(True); settle(5)
 check((s.get("luck") or {}).get("day") == "2026-12-14" and "luck" in heard(), "the fortune teller: today's luck")
-said.clear(); fp.event(st, {"shop": "dye"}, [], show)
-check("clothes" in heard(), "the dye house: no clothes to dye")
+check("dye" not in fp.SHOPS and "dye" not in GEOK, "no Dye House (Jordan 12-14): its pad stands empty")
 
 print("5) Visitors' requests")
 have = [i for i in range(fp.GUESTS) if fp.request(story, i)]
@@ -159,6 +159,85 @@ next(c for t, c, _b in home_menu.entries_for(st) if t == "PLAZA")()
 st = until(("CityState",), 400); settle(40)
 check(story.current_area_key == "HAUOLI_CITY" and tuple(st.player) == WAS, "the MENU takes you back to where you were in Hau'oli (%s %s)" % (
     story.current_area_key, tuple(getattr(st, "player", ()))))
+
+print("7) The Battle Agency (Tip G2)")
+from src.world import battle_agency as ba
+BATTLES = ("TrainerIntroState", "TrainerBattleState")
+flags.pop(ba.TRIAL, None)
+st = town(fp.AREA, fp.START); said.clear()
+fp.event(st, {"agency": True}, [], show)
+check("trial" in heard(), "the desk at the castle gate: shut till Sophocles's trial")
+flags[ba.TRIAL] = True
+a = ba.state(story)
+check([ba.needed(x) for x in (0, 9, 10, 25, 45, 50)] == [1, 1, 2, 3, 5, 5], "challenges a grade: 1 to grade 9 ... 5 from 40")
+check([ba.coins(0, w) for w in range(4)] == [5, 20, 65, 200] and ba.coins(49, 3) == 935 and ba.coins(50, 1) == 270,
+      "Festival Coins by the game's table")
+scr = ba.screen(g)
+check(len(set(scr)) == 3 and scr == ba.screen(g), "three Pokemon on the screen, the same all day")
+own = [(p.id, p.level) for p in story.player_team]
+candy = story.inventory.get("RARE_CANDY", 0)
+fp.event(st, {"agency": True}, [], show); settle(40)
+g.current_state.pick("start"); settle(5)
+g.current_state.pick(scr[0]); settle(5)
+check(len(g.current_state.choices) == 11, "invite a visitor (ten, each borrowing one today) or a Festival Fan")
+g.current_state.pick(g.current_state.choices[0][1]); settle(5)
+g.current_state.pick(g.current_state.choices[-1][1]); settle(60)
+cur = until(BATTLES, 400)
+b = getattr(cur, "next_state", None) or cur
+r0 = ba.rental(g, scr[0])
+check(type(cur).__name__ in BATTLES and story.player_team[0].id == r0["id"] and story.player_team[0].held_item == r0["held"]
+      and all(p.level == 50 for p in story.player_team) and all(p.level == 50 for p in b.opponent_team),
+      "battle 1: three rentals (with their own items) at Lv. 50, against a Tree Trainer at Lv. 50")
+shot("05_agency_battle.png")
+fc = fp.state(story)["fc"]
+for _n in range(3):
+    win(until(BATTLES, 400))
+settle(80)
+check(a["grade"] == 1 and fp.state(story)["fc"] >= fc + 200 and story.inventory.get("RARE_CANDY", 0) == candy + 1,
+      "three wins: 200 FC, grade 1, a Rare Candy (grade %d)" % a["grade"])
+check([(p.id, p.level) for p in story.player_team] == own, "your own team back after the challenge")
+check(a["rental"] is None, "a new grade: the rentals go back")
+a["grade"], a["cleared"] = 9, 0
+boss = ba.foe(g, 2)
+check(ba.is_boss(story, 2) and not ba.is_boss(story, 1) and boss["name"] == "Sophocles"
+      and set(boss["team"]) <= {738, 777, 466, 76, 462}, "grade 9's last battle: the boss, Sophocles (%s)" % boss["team"])
+check(ba.foe(g, 0)["team"] == ba.foe(g, 0)["team"], "the same opponents all day")
+a["grade"], a["cleared"] = 1, 0
+
+print("8) Episode RR's prologue (Tip G2)")
+HOME = TM["HAUOLI_OUTSKIRTS"]["rooms"]["home"]
+hp = flat(HOME)
+check(any((c.get("event") or {}).get("rr_start") for c in hp)
+      and all("al_rr_plaza" in c["condition"] for c in hp if (c.get("event") or {}).get("flag") == "al_rr_start"),
+      "Sophocles at your door after the title, Lillie's call to Aether after the plaza")
+check(not any(c.get("facility") == "agency" for c in flat(TM["ROYAL_AVENUE"])), "Royal Avenue's old Agency counter is gone")
+for k in (ba.RR_DONE, ba.RR_ON, fp.RR_LOOK, "al_rr_plaza_seen"):
+    flags.pop(k, None)
+st = town("HAUOLI_CITY", WAS); said.clear()
+fp.event(st, {"rr_start": True}, [], show); settle(40)
+st = until(("CityState",), 400); settle(80)
+from src.dungeon import art as _art
+pic = _art._version_file((st.town_map.get("roofs") or {}).get("_picture") or {})
+check(story.current_area_key == fp.AREA and flags.get(ba.RR_ON) and "rainbow R" in heard() and str(pic).endswith("FESTIVAL_PLAZA_RR.png"),
+      "Sophocles takes you to the plaza in Team Rainbow Rocket's castle (%s)" % pic)
+check(st._live() is not None, "Rainbow Rocket's castle drawn live in 3D")
+shot("06_rr.png")
+eject = story.inventory.get("EJECT_BUTTON", 0)
+fp.event(st, {"rr_grunt": True}, [], show); settle(40)
+g.current_state.pick(g.current_state.choices[0][1]); settle(60)
+cur = until(BATTLES, 400)
+b = getattr(cur, "next_state", None) or cur
+check(sorted(p.id for p in b.opponent_team) == [20, 24, 42] and all(p.level == 50 for p in story.player_team + b.opponent_team),
+      "the Grunt's Raticate, Arbok and Golbat against your rentals, all Lv. 50")
+win(cur); settle(80)
+check(flags.get(ba.RR_DONE) and not flags.get(ba.RR_ON) and story.inventory.get("EJECT_BUTTON", 0) == eject + 1
+      and [(p.id, p.level) for p in story.player_team] == own, "the Rockets thrown out, an Eject Button, your team back")
+settle(200); st = g.current_state
+said.clear(); fp.event(st, {"sophocles": True}, [], show); settle(40)
+g.current_state.pick("look"); settle(20)
+check(not flags.get(fp.RR_LOOK), "Sophocles changes the castle back on request")
+g.walk_town_pos = (fp.AREA, (20, 33), (0, -1)); g.change_state(CityState(g)); settle(30)
+shot("07_after.png")
 
 print("\n##### %d failures" % len(fails))
 for f in fails:

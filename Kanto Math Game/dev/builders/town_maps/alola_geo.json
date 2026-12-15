@@ -58360,12 +58360,12 @@
 "cccccccccc....................cccccccccc",
 "ccccccccc........cccc.c........ccccccccc",
 "cccccccc.......cccccccccc.......cccccccc",
-"ccccccc.......ccccccccccccc......ccccccc",
-"cccccc......cccccccccccccccc......cccccc",
-"cccccc.....cccccccccccccccccc.....cccccc",
-"ccccc......cccccccccccccccccc......ccccc",
-"ccccc.....cccccccccccccccccccc.....ccccc",
-"ccccc....cccccccccccccccccccccc....ccccc",
+"ccccccc........cccccccccccc......ccccccc",
+"cccccc..........cccccccccccc......cccccc",
+"cccccc..........ccccccccccccc.....cccccc",
+"ccccc...........ccccccccccccc......ccccc",
+"ccccc.........cccccccccccccccc.....ccccc",
+"ccccc....cc...ccccccccccccccccc....ccccc",
 "cccc.....cccccccccccccccccccccc.....cccc",
 "cccc.....ccccccccccccccccccccccc....cccc",
 "cccc.....ccccccccccccccccccccccc....cccc",
@@ -58415,10 +58415,6 @@
 "haunted": [
 6,
 19
-],
-"dye": [
-10,
-10
 ],
 "goody": [
 29,
