@@ -364,6 +364,9 @@ def _story_team(game, area_key, t_info):
     for p, al in zip(team, t_info.get("alpha") or []):   # (opt-in: a team's alphas - Ingo's, Hisui 12-02)
         if al:
             p.make_alpha()
+    for p, big in zip(team, t_info.get("totem_size") or []):   # (opt-in: drawn Totem-sized, bigger - Alola's trial Totems,
+        if big:                                                #  12-14; Pokemon.make_totem)
+            p.make_totem()
     tera = (t_info.get("tera_choice") or {}).get(str(_region_starter_id(game))) or t_info.get("tera") or []   # (by your
     for p, tt in zip(team, tera):   # starter, like team_choice: Nemona's own starter Terastallizes; Paldea 12-08)   # (a story trainer's own Terastal: Nemona's Pawmi at Mesagoza's
         if tt:                                           #  south gate, Electric; Paldea 12-07 - battle_gimmicks.foe_tera_on_entry)
@@ -1431,7 +1434,8 @@ def _run_story_event(state, key, check, show):
                 return
             if to in lands:
                 to, _land = lands[to]
-                game.arrive_floor = (to, int(_land[0]), [int(_land[1]), int(_land[2])])
+                game.arrive_floor = (to, _land[0] if isinstance(_land[0], str) else int(_land[0]), [int(_land[1]), int(_land[2])])   # (or a
+                #  room by its name: Area Zero's warp panels, station to station, F12 12-14)
             if to in _lands_at:
                 _room, _lx, _ly = _lands_at[to]
                 game.walk_town_pos = (to, (int(_lx), int(_ly)), (0, -1))

@@ -124,7 +124,12 @@ for _ in range(12):   # (F12 12-14, as in Scarlet: then back to your dorm room)
     settle(150)
     if flags.get("pd_nemona_dorm") and not _busy(g.current_state):
         break
-check(flags.get("pd_nemona_dorm") and (getattr(g, "walk_town_room", None) or (None, None))[1] == "dorm" and "dorm" in heard().lower(),
+for _ in range(8):   # (then Nemona at your door: the dorm's own scene)
+    settle(150)
+    if flags.get("pd_nemona_dorm_talk") and not _busy(g.current_state):
+        break
+check(flags.get("pd_nemona_dorm") and (getattr(g, "walk_town_room", None) or (None, None))[1] == "dorm"
+      and flags.get("pd_nemona_dorm_talk") and "rivals for real" in heard().lower() and "flop onto the bed" in heard().lower(),
       f"after Nemona's battle: back to your dorm room {getattr(g, 'walk_town_room', None)} {said[-1:]}")
 shot("p43_champion")
 lap("the Champion")
@@ -161,6 +166,10 @@ check(flags.get("pd_clive_met") and flags.get("pd_clive") and "after dark" in he
       f"Clive at the doors: you stop under him, Cassiopeia waits in the schoolyard, no battle {getattr(st, 'player', None)} {said[-2:]}")
 st = town(AC, beside(town(AC, (47, 62)), spot_of(g.current_state, "Clive") or (47, 60)))
 check(talk(st, "Clive") and "schoolyard" in heard().lower(), f"Clive again: the schoolyard {said[-1:]}")
+from src.world import night_tint as _nt   # (12-14: night falls with Clive's "after dark", in the schoolyard as in Scarlet)
+_yd = town(AC, (59, 60), room="schoolyard"); settle(5)
+check(flags.get("pd_star_night") and _nt.of_state(_yd) and not _nt.tint_for(g, AC, _tm[AC], "cafeteria"),
+      f"night in the schoolyard (not the Cafeteria): {_nt.of_state(_yd)}")
 heal()
 said.clear()   # (fight() plays on through the schoolyard scene after Penny: her memory, the gather)
 k = talk_event(AC, "paldea_penny", room="schoolyard", at=(59, 58))
@@ -176,6 +185,7 @@ check(flags.get("pd_star_gather") and "director clavell" in _h and "hello, penny
       f"Clive is Clavell; the five bosses; the Star Training Centers {said[-4:]}")
 check(flags.get("pd_star_dorm") and (getattr(g, "walk_town_room", None) or (None, None))[1] == "dorm" and "director's office" in _h,
       f"then back to your dorm room, and the Director's call {getattr(g, 'walk_town_room', None)} {said[-1:]}")
+check(not flags.get("pd_star_night") and not _nt.tint_for(g, AC, _tm[AC], "schoolyard"), "morning again after the gathering")
 k = talk_event(AC, "paldea_star_office", room="director", at=(7, 14))
 settle(100)
 cur = until(BATTLES, 900)

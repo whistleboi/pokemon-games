@@ -1211,7 +1211,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             recipe = dict(recipe, wild=[max(1, w * 2 // 3) for w in (recipe.get("wild") or [4, 6])])
         _drop = getattr(game, "arrive_floor", None)   # (an elevator ride: (area, floor, [x, y]) - Goldenrod Dept. Store's lift down to B1F)
         if _drop and _drop[0] == self.area_key:
-            start = int(_drop[1])
+            start = int(((recipe.get("art") or {}).get("room_floors") or {}).get(_drop[1], 0)) if isinstance(_drop[1], str) else int(_drop[1])
+            #  (or a room by its name, become a floor: Area Zero's warp panels, F12 12-14)
         _sf = (recipe.get("art") or {}).get("start_floor_flag")   # (a map of alternatives, the floor a story flag picks: the Johto Safari
         if _sf:                                                     #  Zone's ten layouts, chosen at its Area Setup desk; 11-16)
             start = max(0, min(n - 1, int(story.story_flags.get(_sf) or 0)))
@@ -6464,6 +6465,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         else:
             self._cam_tick()
             at = self._draw_world(screen, view, fonts)
+        if not self._dl_live():   # (12-14: the light of the hour on the flat route - src/world/day_light.py; the live view tints in 3D)
+            from src.world import night_tint
+            night_tint.overlay(screen, view, night_tint.of_state(self))
         if self._backdrop:  # (only the map: an OVERWORLD-style battle is drawn over it)
             return
         if getattr(self, "_under_catch", False):   # (the map in its frame: the catch screen is drawn over it)

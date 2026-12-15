@@ -56,3 +56,55 @@ for (_x, _y), (_shop, _name) in {(15, 3): ("usum_royal_1", "Exchange: stat items
                                  (19, 3): ("usum_royal_4", "Exchange: held items")}.items():
     _add_person(_dome, *_art_near(_dome, _x, _y), {"text": _name, "action": "BP_SHOP", "shop": _shop,
                                                    "_look": "sheet:kx_lady.png", "condition": [B5_ROYAL]})
+
+# ---------------------------------------------------------------- G9 b: Totems fight beside their allies (USUM)
+# Every Totem battle with an ally (the trials, the SM rematches, the Totem Stickers' ones) is two-on-one: battle option
+# "many" (S10, src/states/battle_many.py) - the Totem calls its ally onto the field beside it on turn one, knocking out
+# the Totem wins and its allies leave. A "totem" with no ally (an aura alone: Ultra Necrozma, the Island Kahunas'
+# Z-powered partners) stays a one-on-one battle.
+def _g9_totems(node):
+    n = 0
+    if isinstance(node, dict):
+        t = node.get("totem")
+        if isinstance(t, dict) and (t.get("ally") or t.get("ally2")) and "team" in node:
+            node["battle_options"] = dict(node.get("battle_options") or {}, many=True)
+            n += 1
+        if isinstance(t, dict) and "team" in node and str(node.get("name", "")).startswith("Totem "):
+            node["totem_size"] = [True]   # (Jordan 12-14: the Totem drawn Totem-sized, as Samson Oak's prizes are)
+        for v in node.values():
+            n += _g9_totems(v)
+    elif isinstance(node, list):
+        for v in node:
+            n += _g9_totems(v)
+    return n
+
+
+_G9_TOTEMS = _g9_totems(MAPS)
+
+# ---------------------------------------------------------------- G10: Poke Pelago, and Mohn (USUM)
+# Mohn meets you on Route 7 once Kiawe's trial is done and tells you about Poke Pelago: the MENU's POKE PELAGO opens
+# (src/world/pelago.py, the screen src/states/pelago.py). After you beat Gladion in a title defense (al_title_won_1),
+# Mohn visits Aether Paradise and meets Lusamine, who sees he remembers nothing of her, nor of his past - and lets him go.
+# Mohn walks as a stand-in sheet till his own is drawn (asked of the sprites lane).
+_MOHN = "sheet:kx_man_2.png"
+_add_person(ALOLA_ROUTE_7, *_art_near(ALOLA_ROUTE_7, 9, 20), [
+    {"text": "Mohn", "action": "EVENT", "_look": _MOHN, "condition": [KIAWE_DONE, "not:al_pelago_open"],
+     "event": {"world": "pelago", "open": True,
+               "lines": ["???: Ho there! You're the one doing the island challenge, eh? The name's Mohn.",
+                         "Mohn: I look after a few islands out at sea - Poke Pelago. Pokemon from your Boxes can go there to play.",
+                         "Mohn: Come visit any time, from your MENU. Here, some beans to get you started!"]}},
+    _say("Mohn", "Mohn: Your Pokemon are having a fine time out at Poke Pelago!", _look=_MOHN,
+         condition=["al_pelago_open", "not:al_title_won_1"])])
+_ent = AETHER_PARADISE["rooms"]["entrance"]
+_add_person(_ent, *_art_near(_ent, 60, 15), [
+    {"text": "Mohn", "action": "EVENT", "_look": _MOHN, "condition": ["al_title_won_1", "not:al_mohn_aether"],
+     "event": {"flag": "al_mohn_aether",
+               "lines": ["Mohn: So this is Aether Paradise! Pokemon living free and safe - it's a lot like my Poke Pelago.",
+                         "Lusamine: ...Have you been here before?",
+                         "Mohn: Me? No, never! I'd remember a place like this. ...Well, maybe. I don't remember much, to tell the truth.",
+                         "Mohn: Even so, I'm happy. Pokemon left alone in a Box deserve somewhere to rest, don't you think?",
+                         "Lusamine: ...Yes. I believe they do. Take care of them - and of yourself.",
+                         "(Lusamine watches him go, and says nothing more.)"]}},
+    ])
+_add_person(_ent, *_art_near(_ent, 62, 15), _say("Lusamine", "Lusamine: ...", _look="sheet:al_lusamine.png",
+                                                 condition=["al_title_won_1", "not:al_mohn_aether"]))
