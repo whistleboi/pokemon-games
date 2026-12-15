@@ -63,6 +63,7 @@ if not hasattr(st, "load_starters"):  # Hoenn starts at home (Route 101's starte
     st = StarterSelectionState(g, starter_ids=g.story_manager.get_region_start("HOENN")["starters"], region="HOENN")
 st.load_starters(); st.selected_idx = 2; st.complete_selection()
 story = g.story_manager
+type(story).day_night = False   # (Checks 12-14: every suite sees the outdoor maps as drawn, whatever the hour - Systems 2's day_light darkens them by the real clock; on the class so a new game or a loaded save keeps it. A suite that tests the light sets story.day_night = True, as day_light does)
 story._migrate_hoenn_start()  # the suites start past the opening (Pokedex in hand), like older saves
 story.story_flags["received_pokedex_kanto"] = story.story_flags["received_pokedex_sinnoh"] = True  # (and past Kanto's, Oak's Parcel)
 for _r in story.RIVAL_CHOICES:  # every region's rival already picked (no rival screen in the suites)
