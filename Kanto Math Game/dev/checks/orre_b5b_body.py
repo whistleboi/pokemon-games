@@ -114,7 +114,9 @@ spot = miror_radar.where(g)
 check(spot in miror_radar.SPOTS and any("beeping" in ln for ln in miror_radar.radar_lines(g)), f"the radar says where he is today ({spot})")
 p = route("XD_ONBS", "PYRITE_TOWN")
 check(p._next_shadow() is None or p._next_shadow()["flag"] != vul["flag"], "it's no longer in ONBS's Snag list")
-(town(spot, "PHENAC_CITY") if spot == "PYRITE_TOWN" else route(spot, "PYRITE_TOWN"))   # (a town by day: walked, not a route - 12-13)
+_tmb = __import__("json").load(open("assets/data/town_maps.json", encoding="utf-8"))
+(town(spot, "PHENAC_CITY") if spot in _tmb and not _tmb[spot].get("floors") else route(spot, "PYRITE_TOWN"))   # (a walked town - Pyrite,
+#   Realgam Tower - opens as a town, not a route: 12-13/12-14; which place is by the day's date)
 meet(g.current_state, "WANDERER MIROR B.")
 check(F.get(vul["flag"]) and not miror_radar.missed(g), "battled at the Poke Spot: snagged back, the radar goes quiet")
 

@@ -579,6 +579,11 @@ _rec = _ber.record(story, "SOLACEON_TOWN", (21, 23), "FIGY_BERRY")
 story.story_flags.clear(); story.story_flags.update(_sv); story.inventory.clear(); story.inventory.update(_iv)
 check(all(v == 4 for v in _soil.values()) and _first and any("berr" in l.lower() for l in _first),
       f"Berry soil in the towns, Platinum's patches: walk into one in Solaceon and it's a Berry patch ({_soil}, {_first[:2]})")
+_pics = _t._town_soil_imgs()
+_cells = [(_t.grid[y][x], _t.rows[y][x]) for (x, y), _s, _p in _pics]
+check(len(_pics) == 4 and all(_s is not None for _xy, _s, _p in _pics) and sum(_p is not None for _xy, _s, _p in _pics) >= 3   # (one just picked)
+      and all(c == (".", "#") for c in _cells),
+      f"12-14: town soil is drawn as soil with its Berry plant, not as trees - still in the way ({_cells})")
 _shopped = []
 from src.states import systems as _sys
 _orig = _sys.PokeMartState
@@ -663,6 +668,14 @@ for _K, (_came, (_dx, _dy), _pid) in _REGI.items():
     _ruin = next(k for k, v in _rr.RUINS.items() if v["species"] == _pid)
     _woke = "Something changed in the air..." in _said and r._regi_visit.get(_ruin + "!")
     del r.say
+    _shown, _dd = [], _rr.draw_dots
+    _rr.draw_dots = lambda st_, sc_, at_: (_shown.extend(t for t in _dots if at_(*t) is not None), _dd(st_, sc_, at_))
+    try:
+        r.mode = "MAP"; r.draw()
+    finally:
+        _rr.draw_dots = _dd
+    pygame.image.save(pygame.display.get_surface(), f"{S}/sinnoh_g4_{_K.lower()}_dots.png")
+    check(len(_shown) == 7, f"12-14: {_rm['title']}'s seven dots are drawn in the flat view, lit once stepped on ({len(_shown)})")
     _st = next((m for m in r.run.floor.movers if m.kind == "figure" and isinstance(m.payload, dict) and m.payload.get("text") == "Ancient statue"), None)
     _lines = []
     _sh = lambda lines: _lines.extend(lines)

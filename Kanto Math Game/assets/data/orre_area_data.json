@@ -657,6 +657,22 @@
       }
     },
     "ORRE_POKE_SPOTS": {
+      "wild_levels": {
+        "species": {
+          "27": [
+            10,
+            23
+          ],
+          "207": [
+            10,
+            20
+          ],
+          "328": [
+            10,
+            20
+          ]
+        }
+      },
       "area_type": "wild_route",
       "route_name": "Rock Poke Spot",
       "region": "ORRE",
@@ -2545,6 +2561,22 @@
       "next_area": "PYRITE_TOWN"
     },
     "OASIS_POKE_SPOT": {
+      "wild_levels": {
+        "species": {
+          "187": [
+            10,
+            20
+          ],
+          "231": [
+            10,
+            20
+          ],
+          "283": [
+            10,
+            20
+          ]
+        }
+      },
       "area_type": "wild_route",
       "route_name": "Oasis Poke Spot",
       "region": "ORRE",
@@ -6305,6 +6337,23 @@
               "...and some of the Balls began to move on their own. The tests were stopped."
             ]
           }
+        },
+        {
+          "text": "SEABED CANDIES",
+          "action": "EVENT",
+          "color": "GOLD",
+          "flag_condition": "not orre_safari_seabed_candies",
+          "event": {
+            "lines": [
+              "Something is half-buried in the sand of the seabed...",
+              "You found 5 RARE CANDIES!"
+            ],
+            "flag": "orre_safari_seabed_candies",
+            "gift_item": {
+              "RARE_CANDY": 5
+            }
+          },
+          "found": true
         }
       ],
       "travel_options": [],
@@ -6760,6 +6809,22 @@
       }
     },
     "CAVE_POKE_SPOT": {
+      "wild_levels": {
+        "species": {
+          "41": [
+            10,
+            21
+          ],
+          "304": [
+            10,
+            21
+          ],
+          "194": [
+            10,
+            21
+          ]
+        }
+      },
       "area_type": "wild_route",
       "route_name": "Cave Poke Spot",
       "region": "ORRE",
@@ -12996,7 +13061,7 @@
               },
               {
                 "requires": [
-                  "orre_part2",
+                  "xd_greevil_beaten",
                   "not:col_post_nett"
                 ],
                 "flag": "col_post_nett",

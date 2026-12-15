@@ -82,3 +82,22 @@ def event(state_, ev, lines, show):
             "boss": {"id": ruin["species"], "level": LEVEL, "name": ruin["name"].title(), "victory_flag": f"regi_ruins_{key.lower()}_battled",
                      "lines": [f"The statue's eyes lit up! {ruin['name']} awoke!"]}}
     state_._get_route_callback(item)()
+
+
+def draw_dots(state_, screen, at):
+    """The flat 2D view's seven dots (the 3D scene has Platinum's own floor): a dark ring on the floor, filled gold once stepped
+    on this visit; all lit while the statue is awake. at(x, y): the tile's screen rect, or None when it isn't shown."""
+    import pygame
+    v = _visit(state_)
+    for k, ev in ((state_._here_art().get("step_events") or {}).items()):
+        if not (isinstance(ev, dict) and ev.get("world") == "regi_ruins"):
+            continue
+        x, y = (int(n) for n in str(k).split(","))
+        r = at(x, y)
+        if r is None:
+            continue
+        key = str(ev.get("ruin"))
+        lit = bool(v.get(key + "!")) or int(ev.get("dot", 0)) in v.get(key, ())
+        rad = max(4, r.w * 3 // 10)
+        pygame.draw.circle(screen, (60, 52, 44), r.center, rad + 2)
+        pygame.draw.circle(screen, (250, 214, 96) if lit else (112, 98, 82), r.center, rad)

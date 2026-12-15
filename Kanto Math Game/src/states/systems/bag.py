@@ -8,7 +8,7 @@ from src.ui.panels import CommandButton
 from src.ui import theme
 from src.utils import Utils
 from src.config import WHITE, GREEN, RED
-from src.pokemon.contest import feed_pokeblock, POKEBLOCKS, MAX_CONDITION
+from src.pokemon.contest import feed_pokeblock, POKEBLOCKS, ALL_POKEBLOCKS, MAX_CONDITION
 from src.pokemon import items as itemlib
 from src.pokemon import pp as pplib
 from src.pokemon import forms
@@ -148,7 +148,7 @@ class BagState(GameState):
                 or key in itemlib.EV_BERRIES or itemlib.holdable(key) or key in itemlib.VITAMINS or key in itemlib.ABILITY_ITEMS or key == "MAX_MUSHROOMS" or key in ("GRACIDEA", "REVEAL_GLASS") or key in self.NECTARS
                 or key in itemlib.EXP_CANDY or key in itemlib.ORIGIN_ITEMS or key in itemlib.MORE_ITEMS
                 or key in ("N_SOLARIZER", "N_LUNARIZER")
-                or key == "EVERSTONE" or key in self.evo_keys or key in POKEBLOCKS or tms.is_tm(key)
+                or key == "EVERSTONE" or key in self.evo_keys or key in ALL_POKEBLOCKS or tms.is_tm(key)
                 or bool(zpower.shard_type(key)) or zpower.is_crystal(key) or key in itemlib.HELD)
 
     def open_case(self, case):
@@ -471,7 +471,7 @@ class BagState(GameState):
                 battle.show_message([battle.summon_weather(item_key)], callback=battle.on_item_used)
             return
 
-        if item_key in POKEBLOCKS:
+        if item_key in ALL_POKEBLOCKS:
             self.game.change_state(PokemonPartyMenuState(
                 self.game, previous_state=self, context="use_item",
                 on_select=self.on_pokemon_select_pokeblock
@@ -760,7 +760,7 @@ class BagState(GameState):
             self._back_to_bag(["It won't have any effect."])
             return
         sky = str(getattr(p, "form", "normal")) != "sky"
-        if sky and not 6 <= __import__("src.world.game_clock", fromlist=["now"]).now().hour < 20:
+        if sky and __import__("src.world.game_clock", fromlist=["is_night"]).is_night():
             self._back_to_bag(["Nothing happened... Shaymin changes in the daytime."])
             return
         rec = story._pokemon_record(p)
@@ -948,9 +948,9 @@ class BagState(GameState):
             return p.current_hp <= 0
         if item == "EVERSTONE":
             return True  # (given, or taken back)
-        if item in POKEBLOCKS:
-            from src.pokemon.contest import MAX_SHEEN, MAX_CONDITION
-            return p.sheen < MAX_SHEEN and p.condition.get(POKEBLOCKS[item], 0) < MAX_CONDITION
+        if item in ALL_POKEBLOCKS:   # (Hoenn: Omega Ruby / Alpha Sapphire's rules, no sheen - G9 part 4)
+            from src.pokemon.contest import can_eat
+            return can_eat(p, item, self.game.story_manager.get_current_region() == "HOENN")
         from src.pokemon import evolution
         if evolution.item_evolution(self.game, p, item):
             return True
@@ -1258,7 +1258,7 @@ class BagState(GameState):
             return
         p = party[slot_index]
         block = self.selected_item
-        ate, lines = feed_pokeblock(p, block)
+        ate, lines = feed_pokeblock(p, block, self.game.story_manager.get_current_region() == "HOENN")
         if ate:
             inv = self.game.story_manager.inventory
             inv[block] -= 1

@@ -16,9 +16,10 @@ from src.pokemon import catching
 
 class WildDoubleBattleState(DoubleBattleState):
     def __init__(self, game, wild_pair, area_name, partner=None, background_image=None):
-        opts = {"double": True, "heal_after": True}
-        if partner:
+        opts = {"double": True}
+        if partner:   # (a walking partner heals your team after, as Platinum's do; a dark-grass double or a horde doesn't - 12-14)
             opts["partner"] = dict(partner)
+            opts["heal_after"] = True
         super().__init__(game, [p for p in wild_pair if p is not None], trainer_class="WILD", battle_type="field",
                          area_name=area_name, background_image=background_image, options=opts)
         self.rewards = {"balls": 0}
@@ -35,19 +36,30 @@ class WildDoubleBattleState(DoubleBattleState):
             self.show_message(lines, callback=self.return_to_menu)
 
     # ---- catching
-    def throw_from_bag(self):
+    PICK_TO_THROW = False   # (True: with two out, you pick which one - an S.O.S. battle's, battle_many.py)
+
+    def throw_from_bag(self, target=None):
         story = self.game.story_manager
         standing = self.battlers("opponent")
+        if target is None and len(standing) > 1 and self.PICK_TO_THROW:
+            self._snag_choosing = True   # (the double battle's target buttons; BACK keeps the ball)
+            self._open_target_select(standing)
+            return
+        if target is not None:
+            standing = [target]
         if len(standing) != 1:
             self.show_message(["It's no good! You can't aim a ball when there are two wild Pokemon!"],
                               callback=self.return_to_menu)
             return
         foe = standing[0]
+        if catching.blocked(self.game, foe):   # (a region's catch-level cap, S11: the ball stays in the Bag)
+            self.show_message([catching.blocked(self.game, foe)], callback=self.return_to_menu)
+            return
         ball = catching.selected(story)
         catching.use(story, ball)
         terrain = self.game.loader.area_data.get("STORY_PROGRESSION", {}).get(story.current_area_key, {}).get("battle_type", "")
         success, shakes, critical = catching.throw(self.game, foe, ball, hp=max(1, foe.current_hp), max_hp=foe.get_max_hp(),
-                                                   turn=max(1, self.turn_count), terrain=terrain)
+                                                   turn=max(1, self.turn_count), terrain=terrain, **catching.battle_hooks(self))
         lines = [f"{self.game.player_name} threw a {catching.label(ball)}!"]
         if not success:
             self.show_message(lines + [self.BREAK_FREE[min(shakes, 3)]], callback=self.on_item_used)   # (the turn goes on)
@@ -92,11 +104,11 @@ class WildDoubleBattleState(DoubleBattleState):
 
     def _partner_heal_lines(self):
         """Your partner patches your team up after the battle (Platinum's partners do, every time)."""
+        if not self.partner_team:   # (no partner, no heal: a dark-grass double or a horde is any wild battle)
+            return []
         from src.states.overworld.area_transition import heal_team
         heal_team(self.game)
-        if self.partner_team:
-            return [f"{self.partner_name} healed your Pokemon."]
-        return []
+        return [f"{self.partner_name} healed your Pokemon."]
 
     def handle_run(self):
         if self.run_blocked():   # (Shadow Tag, Arena Trap: as in any wild battle)

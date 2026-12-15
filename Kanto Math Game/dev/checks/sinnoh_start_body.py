@@ -177,7 +177,7 @@ under = opt("VEILSTONE_CITY", "Warehouse Underpass")
 check(vs._check_menu_condition(under["condition"]), "the warehouse underpass opens")
 check((under["event"]["battle"].get("rewards") or {}).get("GALACTIC_KEY") == 1, "its grunt has the Galactic Key")
 for lake in ("LAKE_VERITY", "LAKE_VALOR", "LAKE_ACUITY"):
-    boss = next(o for o in prog[lake]["route_menu"] if o.get("action") == "BOSS")
+    boss = next(o for o in prog[lake]["route_menu"] if "Lair" in str(o.get("text")))  # G4: Mesprit's Lair is an EVENT (it starts roaming)
     check("spear_pillar_resolved" in boss["condition"], f"{lake}: its guardian comes home after Dialga/Palkia")
 flags["galactic_hq_cleared"] = True
 sp_ = route("SPEAR_PILLAR")

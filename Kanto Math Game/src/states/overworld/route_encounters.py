@@ -72,6 +72,8 @@ class RouteEncounters:
         region = story.get_current_region()
         if not ev or story.starter_on_route(region) != story.current_area_key:
             return False
+        if ev.get("scene_flag") and not story.story_flags.get(ev["scene_flag"]) and hasattr(self, "run"):
+            return False   # (the map's own scene plays first - ORAS's Birch chased round the grass, G11 - then this)
         if not story.story_flags.get(f"received_starter_{region.lower()}"):
             from src.states.menus import StarterSelectionState
             cfg = story.get_region_start(region)
@@ -240,6 +242,11 @@ class RouteEncounters:
             trainer_idx = available[0]
 
         trainer_info = _cast_trainer(self.game, trainer_pool[trainer_idx])
+        _fw = (trainer_info.get("facility") or {}).get("world") if isinstance(trainer_info.get("facility"), dict) else None
+        if _fw:   # (a facility Trainer whose team its module makes when you meet them: trainer_info - the Battle Pyramid's)
+            _fm = __import__("importlib").import_module("src.world." + str(_fw))
+            if hasattr(_fm, "trainer_info"):
+                trainer_info = _fm.trainer_info(self.game, trainer_info)
         if not info:   # (a registered phone trainer met again: its stronger team from the games; src/world/phone.py)
             from src.world import phone as _phone
             trainer_info = _phone.rematch_info(self.game, self.game.story_manager.current_area_key, trainer_idx, trainer_info)
@@ -382,6 +389,8 @@ class RouteEncounters:
             if key == "GREAT_MARSH" and area_data is self.area_data:   # (the area's Pokemon of the day: src/world/great_marsh.py, Sinnoh G3 12-13)
                 from src.world import great_marsh as _gm
                 pool = _gm.adjust(self.game, pool, key, (self._zone() or {}).get("key"))
+            if key == "JOHTO_SAFARI_ZONE" and area_data is self.area_data:   # (the area's objects and days: src/world/johto_safari.py, 12-14)
+                pool = __import__("src.world.johto_safari", fromlist=["pool"]).pool(self.game, "grass") or pool
         return seasons.adjust_pool(self.game, pool, key)
 
     def _base_wild_pool(self, area_data):
@@ -394,21 +403,9 @@ class RouteEncounters:
         zone_key = zone and (area_data.get("zone_pools") or {}).get(zone.get("key"))
         if zone_key and pools.get(named(zone_key)):
             return pools[named(zone_key)]
-        hour = __import__("src.world.game_clock", fromlist=["now"]).now().hour   # (the game's clock: Ultra Moon's side 12 hours off)
-        is_night = hour < 6 or hour >= 20
-        morning_key = area_data.get("morning_pool_percentages")   # (HGSS's morning, 4:00 to 9:59: Johto, 11-15)
-        if morning_key and 4 <= hour < 10:
-            pool = pools.get(named(morning_key), {})
-            if pool:
-                return pool
-        night_key = area_data.get("night_pool_percentages")
-        day_key = area_data.get("day_pool_percentages")
-        if is_night and night_key:
-            pool = pools.get(named(night_key), {})
-            if pool:
-                return pool
-        if not is_night and day_key:
-            pool = pools.get(named(day_key), {})
+        from src.world import game_clock   # (the game's clock: Ultra Moon's side 12 hours off; HGSS's morning 4:00-9:59, Johto 11-15)
+        for key in game_clock.wild_pool_keys(area_data):
+            pool = pools.get(named(key), {})
             if pool:
                 return pool
         base_key = area_data.get("wild_pool_percentages")
@@ -837,11 +834,14 @@ class RouteEncounters:
         """A Battle Frontier facility's attendant: the streak's next battle (src/world/frontier.py)."""
         from src.world import frontier
         fac = item.get("facility")
+        if fac == "pyramid":   # (Emerald's Battle Pyramid: walked, its own module - Hoenn G8c)
+            from src.world import battle_pyramid
+            return battle_pyramid.start(self)
         problem = frontier.rule_problem(self.game, fac)   # (a facility's entry rule: Orre's 2-on-2, Little Cup)
         if problem:
             (self.say if hasattr(self, "say") else self.show_dialogue)(problem, lambda: None)
             return
-        if frontier.RULE_OF.get(fac, fac) == "factory" and not getattr(self, "_factory_asked", False):   # (the Factory's rentals:
+        if frontier.RULE_OF.get(fac, fac) in ("factory", "hall", "castle", "arcade", "stower") and not getattr(self, "_factory_asked", False):   # (the Factory's rentals:
             from src.world import frontier_rules                                                          #  chosen, or one swapped)
             def _on():
                 self._factory_asked = True
@@ -851,7 +851,15 @@ class RouteEncounters:
                     self._factory_asked = False
             if frontier_rules.counter(self, self.game, fac, _on):
                 return
-        frontier.heal(self.game)
+        if frontier._is_pike(fac):   # (the Battle Pike: three paths, a room's event; no healing in between - frontier_rules.py)
+            from src.world import frontier_rules
+            say = self.say if hasattr(self, "say") else self.show_dialogue
+            fight = lambda info: (self.hide_menu_buttons(), self.trigger_trainer_battle(info=info, frontier=fac))
+            room = lambda: frontier_rules.pike_counter(self, self.game, fac, fight, lambda mon: frontier_rules.pike_wild_battle(self, fac, mon))
+            intro = frontier.intro_lines(self.game, fac)
+            return say(intro, room) if intro else room()
+        if frontier.RULE_OF.get(fac, fac) != "castle":   # (the Battle Castle heals only for Castle Points)
+            frontier.heal(self.game)
         info = frontier.next_trainer(self.game, fac)
 
         def go():

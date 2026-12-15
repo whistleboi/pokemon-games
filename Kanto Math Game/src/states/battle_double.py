@@ -868,6 +868,7 @@ class DoubleBattleState(TrainerBattleState):
         lines = self._weather_end_of_turn() + self.effects_end_of_turn()
         lines += [ln for ln in extra if ln not in lines]
         lines += self.dynamax_end_of_turn()   # (three turns up: back to normal; G-Max fire and vines)
+        lines += __import__("src.states.battle_hp_forms", fromlist=["end_of_turn"]).end_of_turn(self, self.battlers("opponent"))   # (a form change at set HP points, 12-14)
         for m in self.battlers("player") + self.battlers("opponent"):
             self.vol(m).pop("helping_hand", None)
             self.vol(m).pop("center_of_attention", None)

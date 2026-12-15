@@ -373,14 +373,11 @@ STEP_WAIT = 12
 _saved = dict(story.story_flags)
 
 # Route 101: Birch chased by a Poochyena; after the battle he walks up and you go to the lab
-for k in ("received_starter_hoenn", "hoenn_birch_rescued", "hoenn_birch_walked_up", "hoenn_birch_thanked"):
+for k in ("received_starter_hoenn", "hoenn_birch_rescued", "hoenn_birch_walked_up", "hoenn_birch_thanked", "hoenn_birch_chased"):
     story.story_flags.pop(k, None)
 _team = list(story.player_team); story.player_team = []
 story.current_area_key, story.last_area_key = "HOENN_ROUTE_101", "LITTLEROOT_TOWN"
 p = PlayState(g); g.states["play"] = p; g.change_state(p); frames(2)   # (not tapped through: the opening's lines are still up)
-_bars = {t: b.get("look") for t, b in getattr(p, "_bars", {}).items()}
-check(_bars.get((9, 13)) == "sheet:em_64.png" and _bars.get((10, 13)) == "mon:261" and _bars.get((7, 14)) == "ow:em:bag",
-      f"Route 101: Birch, the Poochyena and his bag stand where Emerald has them {_bars}")
 
 
 def adv(n, stop):
@@ -394,7 +391,10 @@ def adv(n, stop):
     return False
 
 
-_s1 = adv(400, lambda s: isinstance(s, _SSS))
+_s1 = adv(3000, lambda s: isinstance(s, _SSS))   # (ORAS's chase round the grass first: G11 part 1, hoenn_scenes)
+_bars = {t: b.get("look") for t, b in getattr(p, "_bars", {}).items()}
+check(_bars.get((9, 13)) == "sheet:em_64.png" and _bars.get((10, 13)) == "mon:261" and _bars.get((7, 14)) == "ow:em:bag",
+      f"Route 101: after the chase, Birch, the Poochyena and his bag stand where Emerald has them {_bars}")
 if _s1:
     g.current_state.load_starters(); g.current_state.selected_idx = 0; g.current_state.complete_selection()
 _s2 = adv(400, lambda s: "Battle" in type(s).__name__)
@@ -880,7 +880,7 @@ from src.world import ash as _ash113
 check("glass" in _tm2["HOENN_ROUTE_113"]["buildings"].values() and (_r113.get("event") or {}).get("world") == "ash" and len(_ash113.PRICES) == 5,
       "Route 113: the Glass Workshop blows the five flutes for ash (G5: the Soot Sack, src/world/ash.py)")
 from src.states.berry_patch import blocks_from as _blocks
-check(_blocks(["SPELON_BERRY", "PECHA_BERRY"]) == {"RED_POKEBLOCK": 2, "PINK_POKEBLOCK": 1}, "Pokeblock Kit: a Spelon makes two red Pokeblocks, a Pecha one pink")
+check(sum(v for k, v in _blocks(["SPELON_BERRY", "PECHA_BERRY"]).items() if k.startswith("PINK_POKEBLOCK")) == 2, "Pokeblock Kit (ORAS): Spelon and Pecha, both pink Berries, make two pink Pokeblocks")
 story.inventory.clear(); story.inventory.update(_inv0)
 if _saved_bp is not None:
     story.story_flags["berry_patches"] = _saved_bp
@@ -1153,8 +1153,8 @@ from src.pokemon import items as _it
 _vp = Pokemon(g.loader.fetch_specific(258), g.assets); _vp.level = 50
 _a0 = _vp.stat_value("ATTACK")
 _r = [_it.use_vitamin(_vp, "PROTEIN")[0] for _ in range(11)]
-check(_r[:10] == [True] * 10 and not _r[10] and _vp.ev("ATTACK") == 100 and _vp.stat_value("ATTACK") - _a0 in (11, 12, 13, 14),
-      f"Vitamins: each adds effort to its stat, ten at most; a Lv 50 Pokemon's Attack up 11-14, its nature's 10% either way ({_a0} -> {_vp.stat_value('ATTACK')})")
+check(_r[:10] == [True] * 10 and not _r[10] and _vp.ev("ATTACK") == 100 and _vp.stat_value("ATTACK") - _a0 in (11, 12, 13, 14, 15),
+      f"Vitamins: each adds effort to its stat, ten at most; a Lv 50 Pokemon's Attack up 11-15 (12-13 from effort, rounded after), its nature's 10% either way ({_a0} -> {_vp.stat_value('ATTACK')})")
 from src.states.systems.mart import PokeMartState as _PM
 _m = _PM.__new__(_PM); _m.game = g
 story.inventory.update({"BIG_PEARL": 1, "NUGGET": 1})
@@ -1237,7 +1237,7 @@ check(any("memories" in x for x in said) and any(story.player_team[0].display_na
       f"Lilycove: the Memory Girl outside the Center reads your first Pokemon's memories ({said[:2]})")
 _lin = _tm2["LILYCOVE_CITY"].get("inside", {})
 _nod = sorted("%d,%d" % t for t in st.doors if "%d,%d" % t not in _lin)
-_inroom = {q.get("text") if isinstance(q, dict) else q for r in _tm2["LILYCOVE_CITY"]["rooms"].values() for q in r.get("people", [])}
+_inroom = {q.get("text") if isinstance(q, dict) else q for r in _tm2["LILYCOVE_CITY"]["rooms"].values() for q0 in r.get("people", []) for q in (q0 if isinstance(q0, list) else [q0])}
 _kept = all(o.get("text") in _inroom or "door:" + k in _inroom for t, k in st.doors.items() if "%d,%d" % t in _lin for o in st._door_options(k))
 check(not _nod and _kept, f"Lilycove: every door leads inside, and whoever ran its menu is in there (nurse, Contest counter, harbour sailor) ({_nod})")
 st.player, st.anim = (36, 7), 0
@@ -1397,7 +1397,7 @@ check(story.inventory.get("FIRE_STONE") == 1 and story.inventory.get("RED_SHARD"
 st = open_map("MOSSDEEP_CITY", "HOENN_ROUTE_124")
 st.scenes.entered = True
 _m = _tm13["MOSSDEEP_CITY"]
-_inroom = {q.get("text") if isinstance(q, dict) else q for r in _m["rooms"].values() for q in r.get("people", [])}
+_inroom = {q.get("text") if isinstance(q, dict) else q for r in _m["rooms"].values() for q0 in r.get("people", []) for q in (q0 if isinstance(q0, list) else [q0])}
 _nod = sorted(k for k, v in st.doors.items() if "%d,%d" % k not in (_m.get("inside") or {}) and v != "gym")
 check(not _nod and {"Heal", "Shop", "Steven's House"} <= _inroom,
       f"Mossdeep: every door but the Gym's leads inside; the nurse, the clerk and Steven's note are in there ({_nod})")
@@ -1556,8 +1556,10 @@ _calm(st)
 st.run.player, st.anim = (10, 43), 0
 st.step(1, 0)
 said = _play(st, 2000)
+if not story.story_flags.get("seafloor_awakening_seen"):   # (G11 bundle 3: two scenes - the Orb raised, then the awakening)
+    said += _play(st, 3000)
 check(str(_sleep).startswith("barrier:") and {b.get("look") for b in _sf[9].get("barred", [])} == {"sheet:em_206.png", "sheet:em_205.png"}
-      and os.path.exists(char_sheet("assets", "em_206.png")) and story.story_flags.get("seafloor_awakening_seen") and any("awoke" in x for x in said),
+      and os.path.exists(char_sheet("assets", "em_206.png")) and story.story_flags.get("seafloor_awakening_seen") and any("awoke" in x for x in said) and story.story_flags.get("seafloor_orb_raised"),
       f"Seafloor Cavern: the legend sleeps in the deepest room (Emerald's greyed sleeping sprite); after the leader's battle it awakens and bursts out ({said[:1]})")
 st = open_map("HOENN_ROUTE_128", "HOENN_ROUTE_127")
 _calm(st)
@@ -2842,6 +2844,7 @@ for _f in _fr.BRAINS:
     story.story_flags[f"frontier_{_f}_silver"] = True
 story.story_flags.pop("frontier_pike_silver")
 story.story_flags["frontier_pike_wins"] = 5
+story.story_flags["frontier_pike_room"] = 6; story.story_flags["frontier_pike_pending"] = "brain"   # (G8b: Lucy waits in the last room)
 check(_fr.after_battle(g, "pike", True) and story.story_flags.get("hoenn_battle_frontier_cleared"),
       "all seven Silver Symbols: the Battle Frontier mission is done")
 story.story_flags.clear(); story.story_flags.update(_saved_bf)

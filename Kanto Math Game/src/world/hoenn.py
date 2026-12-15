@@ -57,6 +57,26 @@ HOENN_MEGA_STONES = ["SCEPTILITE", "BLAZIKENITE", "SWAMPERTITE", "GENGARITE", "G
 # (Hoenn keeps to Omega Ruby / Alpha Sapphire's stones: Legends: Z-A's are only in Lumiose, Jordan 11-06)
 
 
+def event(state, ev, lines, show):
+    """Hoenn's own story steps, as story events {"world": "hoenn", ...} (G11 bundle 3):
+    "eon_gift": the Eon Pokemon of this story joins you on Southern Island (Lv 30, ORAS's), with its Mega Stone, and
+    Steven's Mega Bracelet - as the menu's MEET STEVEN gave them."""
+    game = state.game
+    story = game.story_manager
+    v = info(story) or VERSIONS["OMEGA_RUBY"]
+    if ev.get("eon_gift"):
+        from src.world import story_events as _se
+        from src.pokemon.forms import item_label
+        lines.append(_se.gift_pokemon(game, v["eon_id"], 30))
+        for item in (v["eon_stone"], "MEGA_BRACELET"):
+            story.inventory[item] = story.inventory.get(item, 0) + 1
+            lines.append(f"{game.player_name} received the {item_label(item).upper()}!")
+        lines += ["Steven: With the Mega Bracelet, a Pokemon can Mega Evolve when its Mega Stone is in your Bag!",
+                  "Press MEGA in battle - once per battle."]
+        story.story_flags["got_mega_bracelet"] = True
+    show(lines or ["..."])
+
+
 def shop_stones(game):
     """The collector's stones: all but your own starter's (Steven gives you that one)."""
     own = starter_stone(game)

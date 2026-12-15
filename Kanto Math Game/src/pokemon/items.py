@@ -142,7 +142,8 @@ HELD_BOOSTS = {"SILK_SCARF": "NORMAL", "METAL_COAT": "STEEL", "SPELL_TAG": "GHOS
 FEWER_WILD = {"CLEANSE_TAG", "PURE_INCENSE"}
 DEFENCE_HELD = {"EVIOLITE"}  # (held by a Pokemon that can still evolve: its defences up by half. Route 123, 11-12)  # (held by your lead: fewer wild Pokemon on a map. Mt. Pyre's old woman, 11-12)
 HELD_BOOST = 1.2
-HELD = {"RUSTED_SWORD": {"text": "A worn old sword from the forest. Held by Zacian, it takes its Crowned Sword form in battle."},   # (Galar 12-07: CROWNED)
+HELD = {"BOOSTER_ENERGY": {"text": "Held by a Paradox Pokemon: turns on its Protosynthesis or Quark Drive once, without sun or Electric Terrain. Used up."},   # (12-14: battle_paradox.py; Paldea places them)
+        "RUSTED_SWORD": {"text": "A worn old sword from the forest. Held by Zacian, it takes its Crowned Sword form in battle."},   # (Galar 12-07: CROWNED)
         "RUSTED_SHIELD": {"text": "A worn old shield from the forest. Held by Zamazenta, it takes its Crowned Shield form in battle."},
         "MYSTIC_WATER": {"price": 1000, "text": "Give it to a Pokemon to hold: its Water-type moves hit harder."},
         "CHARCOAL": {"price": 1000, "text": "Give it to a Pokemon to hold: its Fire-type moves hit harder."},
@@ -310,7 +311,7 @@ HELD = {"RUSTED_SWORD": {"text": "A worn old sword from the forest. Held by Zaci
         "UTILITY_UMBRELLA": {"price": 15000, "text": "Held: rain and sun don't change its holder's moves, or the moves that hit it."},
         "MIRROR_HERB": {"price": 30000, "text": "Held: when a foe's stats rise, its holder copies them once. Used up."}}
 # Items that are used up when their effect happens (berries too): the holder's copy leaves the Bag.
-CONSUMED = {"POWER_HERB", "WHITE_HERB", "MENTAL_HERB", "WEAKNESS_POLICY", "BLUNDER_POLICY", "EJECT_PACK", "ROOM_SERVICE", "THROAT_SPRAY", "CELL_BATTERY", "ABSORB_BULB", "LUMINOUS_MOSS", "SNOWBALL", "MIRROR_HERB"}
+CONSUMED = {"BOOSTER_ENERGY", "POWER_HERB", "WHITE_HERB", "MENTAL_HERB", "WEAKNESS_POLICY", "BLUNDER_POLICY", "EJECT_PACK", "ROOM_SERVICE", "THROAT_SPRAY", "CELL_BATTERY", "ABSORB_BULB", "LUMINOUS_MOSS", "SNOWBALL", "MIRROR_HERB"}
 # Held berries (Gen 4 on): eaten in battle when their moment comes.
 PINCH_BERRIES = {"LIECHI_BERRY": "ATTACK", "GANLON_BERRY": "DEFENSE", "SALAC_BERRY": "SPEED", "PETAYA_BERRY": "SPATK",
                  "APICOT_BERRY": "SPDEF", "LANSAT_BERRY": "focus", "STARF_BERRY": "random"}
@@ -734,6 +735,7 @@ def describe(item):
 
 # (11-22: items the games give that no table above covered; the items_pp suite's "no item without a description")
 OTHER_TEXT = {
+    "RIBBON_LEGEND": "The Legend Ribbon: beat Red on Mt. Silver and every Pokemon on the team wears it (a reward, not a Bag item).",
     "MAX_MUSHROOMS": "Rare mushrooms from the Max Raid dens. Cook three into Max Soup and a Pokemon that can Gigantamax gains the Gigantamax Factor.",
     "DYNITE_ORE": "A glowing ore from the Max Lair. The scientist there trades items for it.",
     "WOODEN_CROWN": "An old wooden crown, worn and weathered. It belongs on the statue in Freezington.",
@@ -1132,6 +1134,9 @@ def describe_extra(game, item):
     from src.pokemon import poffin, contest
     if item in contest.POKEBLOCKS:
         return f"A Pokeblock: feed it to a Pokemon to raise its {str(contest.POKEBLOCKS[item]).title()} condition for Contests."
+    if item in contest.ALL_POKEBLOCKS:   # (ORAS's "+" and Rainbow blocks - Hoenn G9 part 4)
+        which = "all five conditions" if contest.ALL_POKEBLOCKS[item] == "ALL" else f"its {contest.ALL_POKEBLOCKS[item].title()} condition"
+        return f"A {'fine ' if item.endswith('_PLUS') else ''}Pokeblock: feed it to a Pokemon to raise {which} for Contests."
     if item in poffin.BERRIES:
         return f"A Berry ({poffin.berry_label(item)}). Plant it, or make it into Pokeblocks and Poffins."
     return ""

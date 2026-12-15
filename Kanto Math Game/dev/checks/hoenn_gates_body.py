@@ -668,19 +668,19 @@ def g01():
     team = list(story.player_team); story.player_team = []
     story.current_area_key, story.last_area_key = "HOENN_ROUTE_101", "LITTLEROOT_TOWN"
     p = PlayState(g); g.states["play"] = p; g.change_state(p); frames(2)
-    bars = {t: b.get("look") for t, b in getattr(p, "_bars", {}).items()}
-    shut = [t for t in ((9, 13), (10, 13), (7, 14)) if not p.run.floor.walkable(*t)]
-    side(gid, "before", len(shut) == 3 and {(9, 13), (10, 13), (7, 14)} <= set(bars),
-         f"no Pokemon yet: Birch, the Poochyena and the bag stand on Emerald's tiles and can't be walked through (shut: {shut})")
-    got = False
-    for _ in range(600):
+    got, bars, shut = False, {}, []
+    for _ in range(3000):   # (ORAS's chase round the grass plays first: G11, hoenn_scenes f)
         s = g.current_state
         if isinstance(s, _SSS):
+            bars = {t: b.get("look") for t, b in getattr(p, "_bars", {}).items()}
+            shut = [t for t in ((9, 13), (10, 13), (7, 14)) if not p.run.floor.walkable(*t)]
             s.load_starters(); s.selected_idx = 0; s.complete_selection(); got = True
             break
         if getattr(s, "dialogue_box", None) is not None and s.dialogue_box.visible:
             s.dialogue_box.advance()
         s.update(); s.draw()
+    side(gid, "before", len(shut) == 3 and {(9, 13), (10, 13), (7, 14)} <= set(bars),
+         f"no Pokemon yet: after the chase, Birch, the Poochyena and the bag stand on Emerald's tiles and can't be walked through (shut: {shut})")
     play(lambda: _is_battle(g.current_state), 600)
     if _is_battle(g.current_state):
         _win(g.current_state)
@@ -1173,10 +1173,10 @@ def g31():
 
 def g32():
     gid = "route118_steven_southern"
-    title(gid, "Route 118: Steven meets you with the Balance Badge and gives the Mega Bracelet; no Eon Flute here now (DECISIONS #11)")
+    title(gid, "Route 118: Steven meets you with the Balance Badge and flies you to Southern Island, where the Mega Bracelet waits (G11: hoenn_scenes k); no Eon Flute here now (DECISIONS #11)")
     at("bracelet")
-    ok = scene_flag("HOENN_ROUTE_118", "MAUVILLE_CITY", "got_mega_bracelet", at_=(43, 9), step="u")
-    side(gid, "event", ok and not story.inventory.get("EON_FLUTE"), f"with the Balance Badge: Steven's meeting gives the Mega Bracelet ({ok}), and no Eon Flute (flute: {story.inventory.get('EON_FLUTE', 0)}) {said[:1]}", "event")
+    ok = scene_flag("HOENN_ROUTE_118", "MAUVILLE_CITY", "hoenn_eon_flight", at_=(43, 9), step="u")
+    side(gid, "event", ok and not story.inventory.get("EON_FLUTE"), f"with the Balance Badge: Steven's meeting takes you to Southern Island ({ok}), and no Eon Flute (flute: {story.inventory.get('EON_FLUTE', 0)}) {said[:1]}", "event")
     at("heat", also=True)
     r = route("HOENN_ROUTE_118", "MAUVILLE_CITY")
     opt = find_opt("HOENN_ROUTE_118", "MEET STEVEN")
