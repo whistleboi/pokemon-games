@@ -98,6 +98,11 @@ def _carried(story, item):
     _flag, _areas = RIDE_PLACES.get(region, {}).get(item, (None, ()))
     if _flag and getattr(story, "current_area_key", None) in _areas and (getattr(story, "story_flags", None) or {}).get(_flag):
         return True
+    if region == "PALDEA" and item in ("HM_SURF", "HM_ROCK_CLIMB"):
+        from src.world import paldea_synchro   # (synced with your lead in the Terarium: what it can do - 12-15)
+        me = paldea_synchro.lead(story)
+        if me is not None:
+            return paldea_synchro.skill(me, "swim" if item == "HM_SURF" else "climb")
     ride = RIDE_ITEMS.get(region, {}).get(item)
     flag = RIDE_FLAGS.get(region, {}).get(item)
     flags = getattr(story, "story_flags", None) or {}

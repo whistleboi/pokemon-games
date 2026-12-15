@@ -235,6 +235,7 @@ if _ck:
     st = town(PLAZA, beside(st, _ck), room="cafe"); settle(30); said.clear(); st._talk(_ck); settle(150)
 _rows5 = [l for l, _v in getattr(g.current_state, "choices", [])]
 picks(2); settle(100)
+picks(True); settle(100)   # (its powers shown first: yes, that one - the menus of 12-15)
 check(len(_rows5) == 4 and "BP" in _rows5[0] and flags.get("battle_points") == 150 and (story.meal or {}).get("dish") == "Academy Fries",
       f"the Blueberry Cafeteria's cook: Academy Fries for 50 BP {_rows5[2:3]}")
 lap("the auction and the cafeteria")
