@@ -152,12 +152,15 @@ class GimmickEffects:
                 return False
         return bool(mon and not getattr(self, "starter_battle", False) and story.inventory.get(zpower.TERA_ORB)
                     and story.get_current_region() == "PALDEA"  # (Paldea only, for now: Jordan 11-03)
+                    and (zpower.orb_charged(story) or self.__dict__.get("boss_rules"))   # (G3 12-14: an empty Orb; Terapagos's fight runs its own)
                     and not self._gimmicks()["tera_used"].get("player") and not getattr(mon, "_tera_types", None)
                     and (not getattr(mon, "_form_state", None) or int(getattr(mon, "id", 0) or 0) == itemlib.TERAPAGOS))   # (Terapagos: Terastal Form, then Stellar)
 
     def terastallize(self, mon):
         """Turn into its Tera Type for the rest of the battle. Returns the lines."""
         self._gimmicks()["tera_used"][self.side_of(mon)] = True
+        if self.side_of(mon) == "player" and not self.__dict__.get("boss_rules"):   # (the Orb empties: a Center or crystal
+            self.game.story_manager.story_flags[zpower.ORB_EMPTY] = True          #  charges it - Scarlet's; G3 12-14)
         if int(getattr(mon, "id", 0) or 0) == 1024 or str(getattr(mon, "tera_type", "") or "").upper() == "STELLAR":
             # (Terapagos: always Stellar, keeping its own types; 11-17. And a story Pokemon set to Stellar - the Indigo Disk's
             #  Underdepths: Glimmora, Noivern... 12-10 - the same: its types kept, Terapagos's boost on its moves)
@@ -192,9 +195,10 @@ class GimmickEffects:
         (its team's "tera", common._story_team): that Pokemon in its own Tera Type as it comes out (Nemona's Pawmi)."""
         if self.game.story_manager.get_current_region() != "PALDEA":
             return []
-        if getattr(foe, "_story_tera", False):
+        if getattr(foe, "_story_tera", False) or (getattr(foe, "_wild_tera", False) and self.trainer_class in (None, "", "WILD")):
             if self._gimmicks()["tera_used"].get("opponent") or getattr(foe, "_tera_types", None):
                 return []
+            foe._wild_tera = False   # (a shimmering wild one: once - G3 12-14; caught, it keeps its Tera Type, not this)
             return self.terastallize(foe)
         if self.trainer_class not in LEADERS:
             return []

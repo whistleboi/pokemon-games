@@ -4,12 +4,13 @@
 - {"world": "paldea_others", "starters": true}: Director Clavell's two other partners once you're Champion, as Elm's are in Johto.
 - Gimmighoul's chests on the old watchtowers (map source paldea.py: kalos_story's legend battle) hold CHEST_COINS each; with
   999 coins it evolves (evolution.py "material") and the coins are spent. Scarlet's chests hold 50 and the loose ones walking
-  about a few more: we have the chests alone, so each holds more.
+  about a few more: our roamers sit one by each mainland town's Center (1-3 coins a day), so each chest holds a little more.
 - The other version's Paradox Pokemon: Area Zero's own Tera crystals (paldea_raids.py "raid"), as Scarlet's event raids were."""
 SWAPS = (("AUSPICIOUS_ARMOR", "Bronzor Fragment", 10), ("MALICIOUS_ARMOR", "Sinistea Chip", 10))
 STARTERS = (906, 909, 912)
 CHEST_COINS = 65          # (16 chests: a little over 999)
 COIN = "Gimmighoul Coin"
+ROAMER_COINS = (1, 3)     # (a Roaming Form Gimmighoul's coins, Scarlet's: by each mainland town's Center, once a day)
 
 
 def event(state, ev, lines, show):
@@ -17,6 +18,12 @@ def event(state, ev, lines, show):
         return show(swap(state.game))
     if ev.get("starters"):
         return show(starters(state.game))
+    if ev.get("roamer"):   # (a Roaming Form Gimmighoul: 1-3 coins, once a day - the map's "daily" flag; G3 12-14)
+        from src.world import paldea_lp
+        import random
+        n = random.randint(*ROAMER_COINS)
+        paldea_lp.add_material(state.game.story_manager, COIN, n)
+        return show(list(lines or []) + ["You picked up %d %s%s!" % (n, COIN, "" if n == 1 else "s")])
 
 
 def swap(game):
