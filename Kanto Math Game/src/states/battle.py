@@ -4393,6 +4393,8 @@ class WildBattleState(TrainerBattleState):
                             if getattr(caught, "crystal_raid", False):
                                 _gdx.crystal_done(self.game.story_manager)
                             _dcandy_more = _gdx.raid_won(self.game.story_manager)
+                            from src.world import galar_armorite as _gao   # (an Isle raid's Armorite Ore: G13)
+                            _dcandy_more = _gao.raid_ore(self.game.story_manager) + _dcandy_more
                         if getattr(caught, "raid_stage", None):
                             caught = self._raid_catch_to_party_pokemon(caught)
                             from src.world import feats as _feats

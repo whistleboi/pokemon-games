@@ -281,6 +281,18 @@ _add(_dj, 31, 11, [
     _say("Hyde", "Hyde: Look after that Porygon. I'll want a full report.",
          _look=STAND_INS["tr0147_00_childrenM"], condition=["gl_ioa_porygon"]),
 ])
+# G13 batch 1 (12-15): Hyde's Cram-o-matic beside him (src/world/galar_cram.py: 500 W to start it, then four items in),
+# the Dojo student who teaches the Isle's new moves for Armorite Ore, Digging Pa and Ma on the Training Lowlands, and the
+# Workout Sea woman who resets EVs (src/world/galar_armorite.py; places ours - by Hyde, by the trial student, by the
+# Lowlands' item spots, beside the twig weaver).
+_add(_dj, 33, 11, {"text": "Cram-o-matic", "action": "EVENT", "_look": "mon:845", "no_tag": True,
+                   "event": {"world": "galar_cram"}})
+_add(_dj, 36, 12, {"text": "Student", "action": "EVENT", "_look": STUDENT_M,
+                   "event": {"world": "galar_armorite", "who": "tutor"}})
+_add(IN, 226, 104, {"text": "Digging Pa", "action": "EVENT", "_look": STAND_INS["tr0151_00_middleM"],
+                    "event": {"world": "galar_armorite", "who": "pa"}})
+_add(IN, 228, 104, {"text": "Digging Ma", "action": "EVENT", "_look": STAND_INS["tr0152_00_middleF"],
+                    "event": {"world": "galar_armorite", "who": "ma"}})
 
 # Step 5 - Trial 1: three fast Galarian Slowpoke in the Soothing Wetlands (Lv 17, Bulbapedia part 2). A battle you
 # can't run from; beaten, it drops its piece of the uniform.
@@ -741,3 +753,23 @@ _add(ISSE, 53, 12, _ev("Woman", STAND_INS["tr0152_00_middleF"], {   # (workerF: 
                    "short": ["Woman: Bring me {need} Galarica Twigs and I'll make you one. (You have {have}.)"],
                    "thanks": ["Woman: Snip, twist, weave... there! A Galarica Cuff."],
                    "done": ["Woman: Put that Cuff on a Galarian Slowpoke's arm and see what happens!"]}}))
+_add(ISSE, 56, 12, {"text": "Woman", "action": "EVENT", "_look": STAND_INS["tr0152_00_middleF"],   # (G13: ten ore, EVs reset)
+                    "event": {"world": "galar_armorite", "who": "evs"}})
+
+# G13 batch 2 (12-15, src/world/galar_dojo.py): Restricted Sparring's student on the Battle Court, the rival's and Honey's
+# daily rematches there (Honey also takes the Dojo's Watt donations), the vending machine the donations fill, and Regina
+# the wandering trader - the Workout Sea, then the Training Lowlands by the Challenge Road steps, then the Soothing
+# Wetlands by the Dojo's path, moving on after each trade (places ours).
+_add(_ct, 83, 89, {"text": "Student", "action": "EVENT", "_look": STUDENT_F, "condition": ["gl_ioa_final"],
+                   "event": {"world": "galar_dojo", "who": "spar"}})
+for _side, _nm in ((SWORD, "Klara"), (SHIELD, "Avery")):
+    _add(_ct, 84, 42, {"text": _nm, "action": "EVENT", "_look": _RIVAL[_side][1], "condition": ["gl_ioa_final", _side],
+                       "event": {"world": "galar_dojo", "who": "rival"}})
+_add(_ct, 77, 76, {"text": "Honey", "action": "EVENT", "_look": HONEY, "condition": ["gl_ioa_final"],
+                   "event": {"world": "galar_dojo", "who": "honey"}})
+_add(_dj, 34, 14, {"text": "Student", "action": "EVENT", "_look": STUDENT_M,   # (minds the vending machines)
+                   "condition": ["gl_ioa_final"], "event": {"world": "galar_dojo", "who": "vending"}})
+for _m, _x, _y, _c in ((ISSE, 59, 12, ["not:gl_regina_1", "not:gl_regina_2"]), (IN, 232, 106, ["gl_regina_1"]),
+                       (IN, 150, 207, ["gl_regina_2"])):
+    _add(_m, _x, _y, {"text": "Regina", "action": "EVENT", "_look": STAND_INS["tr0150_00_youngF"],
+                      "condition": list(_c), "event": {"world": "galar_dojo", "who": "regina"}})

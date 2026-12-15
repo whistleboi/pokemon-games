@@ -426,6 +426,7 @@ VITAMIN_EV, VITAMIN_CAP, EV_TOTAL = 10, 100, 510
 # Hisui's crafting materials (G4, 12-14): bought at PLA's prices (Anvin's Craftworks, Tuli's cart; the rest ours), sold for
 # half; found lying in the field, dropped by wild Pokemon, bought (src/world/hisui_craft.py)
 _MAT = {"APRICORN": (40, "A wild Apricorn. Crafted into Poke Balls."),
+        "ARMORITE_ORE": (20, "Rare ore from the Isle of Armor. Collectors there will do something good for it."),   # (Galar G13: src/world/galar_armorite.py)
         "TUMBLESTONE": (60, "A hard stone. Crafted into Poke Balls."),
         "BLACK_TUMBLESTONE": (80, "A heavy black stone. Crafted into Heavy, Leaden and Gigaton Balls."),
         "SKY_TUMBLESTONE": (100, "A light blue stone. Crafted into Feather, Wing and Jet Balls."),

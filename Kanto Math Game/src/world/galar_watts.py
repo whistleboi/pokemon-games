@@ -56,14 +56,14 @@ TRADERS = {"meetup": "Meetup Spot", "axewell": "East Lake Axewell", "dappled": "
 HONOR = [("POKE_BALLS", 10), ("GREAT_BALL", 30), ("ULTRA_BALL", 40), ("POTION", 10), ("SUPER_POTION", 40),
          ("HYPER_POTION", 80), ("POKE_DOLL", 20), WISHING]
 TUNDRA_BALLS = BALLS + [("BEAST_BALL", 39980), ("DREAM_BALL", 39980)]
-HIGHLIGHTS = [("GALARICA_TWIG", 1980), ("DYNITE_ORE", 1980), ("STRAWBERRY_SWEET", 7980),
+HIGHLIGHTS = [("GALARICA_TWIG", 1980), ("ARMORITE_ORE", 1980), ("DYNITE_ORE", 1980), ("STRAWBERRY_SWEET", 7980),
               ("LOVE_SWEET", 7980), ("BERRY_SWEET", 7980), ("CLOVER_SWEET", 7980), ("FLOWER_SWEET", 7980),
               ("STAR_SWEET", 7980), ("RIBBON_SWEET", 7980), ("RARE_CANDY", 4980), ("PP_UP", 6980), ("MAX_ELIXIR", 980),
               ("BOTTLE_CAP", 8000), ("RED_APRICORN", 1980), ("BLU_APRICORN", 1980),
               ("YLW_APRICORN", 1980), ("GRN_APRICORN", 1980), ("PNK_APRICORN", 1980), ("WHT_APRICORN", 1980),
               ("BLK_APRICORN", 1980), ("MAGMARIZER", 4980), ("LUCKY_EGG", 5980), ("KINGS_ROCK", 2980),
               ("LANSAT_BERRY", 1980), ("STARF_BERRY", 4980), ("ELECTIRIZER", 4980)]
-# (Bulbapedia's list also has the Armorite Ore and Gigantamix: not in the game yet - G13 / G12 add them here.)
+# (Bulbapedia's list also has the Gigantamix: not in the game.)
 
 
 # ------------------------------------------------------------------ the wallet
