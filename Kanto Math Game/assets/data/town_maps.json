@@ -2435176,7 +2435176,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................ccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................cccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccHD.......................cccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................ccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN.......................ccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................cccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....N..................ccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....N...................cccccccccccccc",
@@ -2435184,12 +2435184,12 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......c...................ccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c.....ccc..................cccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccc..................ccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccl..........c..................cccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccl..........c.........N........cccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................cccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................ccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................cccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN..............................cccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................ccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................................cccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............N................cccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................................cccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................ccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................N..............cccccccccccccccccccccccc",
@@ -2435198,7 +2435198,7 @@
    "<....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................cccccccccccccccccccccccccc",
    "<......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN...........................................ccccccccccccccccccccccccc",
    "<.........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............................................ccccccccccccccccccccccccc",
-   "<............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................................................cccccccccccccccccccccccc",
+   "<............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................N.............................Ncccccccccccccccccccccccc",
    "<...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................................................ccccccccccccccccccccccc",
    "<..................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................................................ccccccccccccccccccccccc",
    "<....................ccDcccccccccccccccccccccccccccccccccccccccccccccccccccccc...........................................................cccccccccccccccccccccc",
@@ -2435260,6 +2435260,22 @@
   "signs": [],
   "people": [
    {
+    "text": "Artist Elise",
+    "action": "EVENT",
+    "_look": "sheet:kx_artist_f.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:0:4"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 0,
+      "k": 4
+     }
+    }
+   },
+   {
     "text": "Black Pokemon",
     "action": "EVENT",
     "_look": "mon:6001",
@@ -2435308,6 +2435324,54 @@
      ]
     },
     "_look": "sheet:kx_man_2.png"
+   },
+   {
+    "text": "Bird Keeper Bastien",
+    "action": "EVENT",
+    "_look": "sheet:b2_c71.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:0:1"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 0,
+      "k": 1
+     }
+    }
+   },
+   {
+    "text": "Hiker Alain",
+    "action": "EVENT",
+    "_look": "sheet:kx_hiker.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:0:0"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 0,
+      "k": 0
+     }
+    }
+   },
+   {
+    "text": "Royale staff",
+    "action": "EVENT",
+    "_look": "sheet:kx_clerk.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:zone:0"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_app": true,
+     "lines": [
+      "Staff: Tonight's Battle Zone is right here. Win, and the points are yours!"
+     ]
+    }
    },
    {
     "text": "Wild Zone gate",
@@ -2435403,6 +2435467,38 @@
      "done": [
       "Grisham: Go - Zygarde's waiting!"
      ]
+    }
+   },
+   {
+    "text": "School Kid Celeste",
+    "action": "EVENT",
+    "_look": "sheet:kx_schoolgirl.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:0:2"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 0,
+      "k": 2
+     }
+    }
+   },
+   {
+    "text": "Pokefan Damien",
+    "action": "EVENT",
+    "_look": "sheet:kx_woman.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:0:3"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 0,
+      "k": 3
+     }
     }
    },
    {
@@ -2435592,47 +2435688,66 @@
      }
     }
    },
-   {
-    "text": "Driver Zach",
-    "action": "EVENT",
-    "_look": "sheet:b2_c68.png",
-    "condition": [
-     "world:kalos_story:za_mode",
-     "za_mm03"
-    ],
-    "event": {
-     "lines": [
-      "Zach: You're the new one on Team MZ? I drive this city day and night. My promotion match - you're on!"
+   [
+    {
+     "text": "Driver Zach",
+     "action": "EVENT",
+     "_look": "sheet:b2_c68.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "za_mm03",
+      "world:kalos_royale:ticket:za_mm04"
      ],
-     "flag": "za_mm04",
-     "battle": {
-      "name": "Driver Zach",
-      "class": "DRIVER",
-      "sprite": "sd_cabbie.png",
-      "team": [
-       79,
-       16,
-       25
+     "event": {
+      "lines": [
+       "Zach: You're the new one on Team MZ? I drive this city day and night. My promotion match - you're on!"
       ],
-      "levels": [
-       8,
-       9,
-       9
-      ],
-      "rewards": {
-       "balls": 4
+      "flag": "za_mm04",
+      "battle": {
+       "name": "Driver Zach",
+       "class": "DRIVER",
+       "sprite": "sd_cabbie.png",
+       "team": [
+        79,
+        16,
+        25
+       ],
+       "levels": [
+        8,
+        9,
+        9
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Zach: Rank Y's yours. Mind the traffic!"
+        ]
+       }
       },
-      "dialogue": {
-       "player_won": [
-        "Zach: Rank Y's yours. Mind the traffic!"
-       ]
-      }
-     },
-     "done": [
-      "Zach: Need a lift? Ha - you'd rather walk and battle."
-     ]
+      "done": [
+       "Zach: Need a lift? Ha - you'd rather walk and battle."
+      ]
+     }
+    },
+    {
+     "text": "Driver Zach",
+     "action": "EVENT",
+     "_look": "sheet:b2_c68.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "za_mm03",
+      "not:world:kalos_royale:ticket:za_mm04"
+     ],
+     "event": {
+      "lines": [
+       "Driver Zach: Got a Challenger's Ticket for Rank Y? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
     }
-   },
+   ],
    {
     "text": "Feisty Chespin",
     "action": "EVENT",
@@ -2437311,67 +2437426,86 @@
       },
       "_look": "sheet:kx_gentleman.png"
      },
-     {
-      "text": "Waiter Rintaro",
-      "action": "EVENT",
-      "_look": "sheet:g5_rintaro.png",
-      "condition": [
-       "world:kalos_story:za_mode",
-       "za_lida"
-      ],
-      "event": {
-       "lines": [
-        "Rintaro: Your table is ready - and so is my trio. Rank V, served!"
+     [
+      {
+       "text": "Waiter Rintaro",
+       "action": "EVENT",
+       "_look": "sheet:g5_rintaro.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_lida",
+        "world:kalos_royale:ticket:za_mm08"
        ],
-       "flag": "za_mm08",
-       "battle": {
-        "name": "Waiter Rintaro",
-        "class": "WAITER",
-        "sprite": "exdy_waiter.png",
-        "team": [
-         512,
-         516,
-         514
+       "event": {
+        "lines": [
+         "Rintaro: Your table is ready - and so is my trio. Rank V, served!"
         ],
-        "levels": [
-         24,
-         24,
-         24
-        ],
-        "rewards": {
-         "balls": 4
-        },
-        "dialogue": {
-         "player_won": [
-          "Rintaro: Compliments to the Trainer."
-         ]
-        },
-        "movesets": {
-         "512": [
-          "PROTECT",
-          "SEED-BOMB",
-          "BITE",
-          "FURY-SWIPES"
+        "flag": "za_mm08",
+        "battle": {
+         "name": "Waiter Rintaro",
+         "class": "WAITER",
+         "sprite": "exdy_waiter.png",
+         "team": [
+          512,
+          516,
+          514
          ],
-         "516": [
-          "PROTECT",
-          "SCALD",
-          "BITE",
-          "FURY-SWIPES"
+         "levels": [
+          24,
+          24,
+          24
          ],
-         "514": [
-          "PROTECT",
-          "FLAME-BURST",
-          "BITE",
-          "FURY-SWIPES"
-         ]
-        }
-       },
-       "done": [
-        "Rintaro: Come back hungry."
-       ]
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Rintaro: Compliments to the Trainer."
+          ]
+         },
+         "movesets": {
+          "512": [
+           "PROTECT",
+           "SEED-BOMB",
+           "BITE",
+           "FURY-SWIPES"
+          ],
+          "516": [
+           "PROTECT",
+           "SCALD",
+           "BITE",
+           "FURY-SWIPES"
+          ],
+          "514": [
+           "PROTECT",
+           "FLAME-BURST",
+           "BITE",
+           "FURY-SWIPES"
+          ]
+         }
+        },
+        "done": [
+         "Rintaro: Come back hungry."
+        ]
+       }
+      },
+      {
+       "text": "Waiter Rintaro",
+       "action": "EVENT",
+       "_look": "sheet:g5_rintaro.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_lida",
+        "not:world:kalos_royale:ticket:za_mm08"
+       ],
+       "event": {
+        "lines": [
+         "Waiter Rintaro: Got a Challenger's Ticket for Rank V? No ticket, no match.",
+         "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+        ]
+       }
       }
-     },
+     ],
      {
       "text": "Full Course *",
       "action": "EVENT",
@@ -2438609,51 +2438743,71 @@
        ]
       }
      },
-     {
-      "text": "Corbeau",
-      "action": "EVENT",
-      "_look": "sheet:kxz_corbeau.png",
-      "condition": [
-       "world:kalos_story:za_mode",
-       "za_mm20",
-       "not:za_mm30_ivor"
-      ],
-      "event": {
-       "lines": [
-        "Corbeau: The Rust Syndicate's boss. Your Rank C match - and I don't hold back."
+     [
+      {
+       "text": "Corbeau",
+       "action": "EVENT",
+       "_look": "sheet:kxz_corbeau.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_mm20",
+        "not:za_mm30_ivor",
+        "world:kalos_royale:ticket:za_mm24"
        ],
-       "flag": "za_mm24",
-       "battle": {
-        "name": "Corbeau",
-        "class": "PKMN_TRAINER",
-        "sprite": "sd_corbeau.png",
-        "team": [
-         24,
-         130,
-         407,
-         545
+       "event": {
+        "lines": [
+         "Corbeau: The Rust Syndicate's boss. Your Rank C match - and I don't hold back."
         ],
-        "levels": [
-         50,
-         51,
-         51,
-         52
-        ],
-        "rewards": {
-         "balls": 4
+        "flag": "za_mm24",
+        "battle": {
+         "name": "Corbeau",
+         "class": "PKMN_TRAINER",
+         "sprite": "sd_corbeau.png",
+         "team": [
+          24,
+          130,
+          407,
+          545
+         ],
+         "levels": [
+          50,
+          51,
+          51,
+          52
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Corbeau: Ha! Rank C. You earned it."
+          ]
+         },
+         "mega": 545
         },
-        "dialogue": {
-         "player_won": [
-          "Corbeau: Ha! Rank C. You earned it."
-         ]
-        },
-        "mega": 545
-       },
-       "done": [
-        "Corbeau: Debts are debts. But you're all right."
-       ]
+        "done": [
+         "Corbeau: Debts are debts. But you're all right."
+        ]
+       }
+      },
+      {
+       "text": "Corbeau",
+       "action": "EVENT",
+       "_look": "sheet:kxz_corbeau.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_mm20",
+        "not:za_mm30_ivor",
+        "not:world:kalos_royale:ticket:za_mm24"
+       ],
+       "event": {
+        "lines": [
+         "Corbeau: Got a Challenger's Ticket for Rank C? No ticket, no match.",
+         "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+        ]
+       }
       }
-     }
+     ]
     ],
     "scenes": [
      {
@@ -2439075,7 +2439229,7 @@
    "cc................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.................Ncccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2439083,13 +2439237,13 @@
    "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "GD.........c........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc.............c....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cc............cc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc............cc..NNcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc............cc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc............cc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc............c.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cc.........c.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cc.........c........Nccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc...................lcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc...................Ncccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2439097,7 +2439251,7 @@
    "cc.....................lcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccc.....................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccc...........N........Ncccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccc......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccc.....................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2439235,6 +2439389,70 @@
     ]
    },
    {
+    "text": "Veteran Jules",
+    "action": "EVENT",
+    "_look": "sheet:kx_veteran_f.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:1:4"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 1,
+      "k": 4
+     }
+    }
+   },
+   {
+    "text": "Worker Fabien",
+    "action": "EVENT",
+    "_look": "sheet:kx_worker_1.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:1:0"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 1,
+      "k": 0
+     }
+    }
+   },
+   {
+    "text": "Backpacker Gisele",
+    "action": "EVENT",
+    "_look": "sheet:kx_backpacker.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:1:1"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 1,
+      "k": 1
+     }
+    }
+   },
+   {
+    "text": "Royale staff",
+    "action": "EVENT",
+    "_look": "sheet:kx_clerk.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:zone:1"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_app": true,
+     "lines": [
+      "Staff: Tonight's Battle Zone is right here. Win, and the points are yours!"
+     ]
+    }
+   },
+   {
     "text": "Wild Zone gate",
     "action": "EVENT",
     "_look": "sheet:kx_scientist_m.png",
@@ -2439244,6 +2439462,38 @@
     "event": {
      "world": "kalos_story",
      "wild_zone": 1
+    }
+   },
+   {
+    "text": "Fairy Tale Girl Hugo",
+    "action": "EVENT",
+    "_look": "sheet:kx_fairy_tale_girl.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:1:2"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 1,
+      "k": 2
+     }
+    }
+   },
+   {
+    "text": "Punk Ines",
+    "action": "EVENT",
+    "_look": "sheet:kx_punk_m.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:1:3"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 1,
+      "k": 3
+     }
     }
    },
    {
@@ -2440883,51 +2441133,71 @@
        ]
       }
      },
-     {
-      "text": "Canari",
-      "action": "EVENT",
-      "_look": "sheet:kxz_canari.png",
-      "condition": [
-       "world:kalos_story:za_mode",
-       "za_mm14_tarragon",
-       "not:za_mm19_josee"
-      ],
-      "event": {
-       "lines": [
-        "Canari: You beat my fan AND Tarragon? Okay, chat - stream's on. Rank E match, let's GO!"
+     [
+      {
+       "text": "Canari",
+       "action": "EVENT",
+       "_look": "sheet:kxz_canari.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_mm14_tarragon",
+        "not:za_mm19_josee",
+        "world:kalos_royale:ticket:za_mm14"
        ],
-       "flag": "za_mm14",
-       "battle": {
-        "name": "Canari",
-        "class": "PKMN_TRAINER",
-        "sprite": "sd_canari.png",
-        "team": [
-         695,
-         181,
-         618,
-         604
+       "event": {
+        "lines": [
+         "Canari: You beat my fan AND Tarragon? Okay, chat - stream's on. Rank E match, let's GO!"
         ],
-        "levels": [
-         37,
-         38,
-         38,
-         39
-        ],
-        "rewards": {
-         "balls": 4
+        "flag": "za_mm14",
+        "battle": {
+         "name": "Canari",
+         "class": "PKMN_TRAINER",
+         "sprite": "sd_canari.png",
+         "team": [
+          695,
+          181,
+          618,
+          604
+         ],
+         "levels": [
+          37,
+          38,
+          38,
+          39
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Canari: I forgot how fun battling is! Here - a signed plush for your Naveen."
+          ]
+         },
+         "mega": 604
         },
-        "dialogue": {
-         "player_won": [
-          "Canari: I forgot how fun battling is! Here - a signed plush for your Naveen."
-         ]
-        },
-        "mega": 604
-       },
-       "done": [
-        "Canari: Tell Naveen I said hi!"
-       ]
+        "done": [
+         "Canari: Tell Naveen I said hi!"
+        ]
+       }
+      },
+      {
+       "text": "Canari",
+       "action": "EVENT",
+       "_look": "sheet:kxz_canari.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_mm14_tarragon",
+        "not:za_mm19_josee",
+        "not:world:kalos_royale:ticket:za_mm14"
+       ],
+       "event": {
+        "lines": [
+         "Canari: Got a Challenger's Ticket for Rank E? No ticket, no match.",
+         "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+        ]
+       }
       }
-     },
+     ],
      {
       "text": "Canari ",
       "action": "EVENT",
@@ -2473033,13 +2473303,13 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccCD.............................................................................................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................................................................................................................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........N...........................................................................................................>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............N..................................................N.......................N............................>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................................................................N...................................>",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccN..cccccc............................................................cccccccccc....ccccccccccccc..................................>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............N..................................................N................N......N............................>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................................................................N...............NN..................................>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccN..cccccc............................................................cccccccccc...Nccccccccccccc..................................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccc.........................................................N.ccccccccccccccccccccccccccccccccc...............................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccN..N..cc........................................................cccccccccccccccccccccccccccccccccccccccc............................>",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc........N..................................................ccccccccccccccccccccccccccccccccccccccccccccccc.........................>",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccc......................>",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc........N..................................................ccccccccccccccccccccccccccccccccccccccccccccccc.N.......................>",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc......................................................cccccccccccccccccccccccccccccccccccccccccccccccccccccc..N...................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc................................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................>",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............................................N.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............>",
@@ -2473359,12 +2473629,44 @@
     "_look": "sheet:kx_gentleman.png"
    },
    {
+    "text": "Artist Oriane",
+    "action": "EVENT",
+    "_look": "sheet:kx_artist_f.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:2:4"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 2,
+      "k": 4
+     }
+    }
+   },
+   {
     "text": "Pyroar",
     "action": "EVENT",
     "event": {
      "lines": [
       "Bawarr!"
      ]
+    }
+   },
+   {
+    "text": "School Kid Maelle",
+    "action": "EVENT",
+    "_look": "sheet:kx_schoolgirl.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:2:2"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 2,
+      "k": 2
+     }
     }
    },
    {
@@ -2473377,6 +2473679,22 @@
     "event": {
      "world": "kalos_story",
      "wild_zone": 2
+    }
+   },
+   {
+    "text": "Royale staff",
+    "action": "EVENT",
+    "_look": "sheet:kx_clerk.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:zone:2"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_app": true,
+     "lines": [
+      "Staff: Tonight's Battle Zone is right here. Win, and the points are yours!"
+     ]
     }
    },
    {
@@ -2473412,6 +2473730,22 @@
       "lines": [
        "Woman: A Shiny Mareep, in Lumiose. Who'd believe it?"
       ]
+     }
+    }
+   },
+   {
+    "text": "Hiker Killian",
+    "action": "EVENT",
+    "_look": "sheet:kx_hiker.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:2:0"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 2,
+      "k": 0
      }
     }
    },
@@ -2473504,6 +2473838,38 @@
      ]
     },
     "_look": "sheet:kx_tourist_m.png"
+   },
+   {
+    "text": "Bird Keeper Lou",
+    "action": "EVENT",
+    "_look": "sheet:b2_c71.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:2:1"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 2,
+      "k": 1
+     }
+    }
+   },
+   {
+    "text": "Pokefan Noe",
+    "action": "EVENT",
+    "_look": "sheet:kx_woman.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:2:3"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 2,
+      "k": 3
+     }
+    }
    },
    {
     "text": "Ivor",
@@ -2474059,50 +2474425,69 @@
        "not:world:kalos_story:za_mode"
       ]
      },
-     {
-      "text": "Vinnie",
-      "action": "EVENT",
-      "_look": "sheet:kxz_vinnie.png",
-      "condition": [
-       "world:kalos_story:za_mode",
-       "za_dedenne"
-      ],
-      "event": {
-       "lines": [
-        "Vinnie: Jett's secretary. Rogue Megas are my department - so let's see if you can handle a Mega."
+     [
+      {
+       "text": "Vinnie",
+       "action": "EVENT",
+       "_look": "sheet:kxz_vinnie.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_dedenne",
+        "world:kalos_royale:ticket:za_vinnie"
        ],
-       "flag": "za_vinnie",
-       "battle": {
-        "name": "Vinnie",
-        "class": "PKMN_TRAINER",
-        "sprite": "px_vinnie.png",
-        "team": [
-         229,
-         319,
-         427,
-         780
+       "event": {
+        "lines": [
+         "Vinnie: Jett's secretary. Rogue Megas are my department - so let's see if you can handle a Mega."
         ],
-        "levels": [
-         30,
-         30,
-         30,
-         32
-        ],
-        "rewards": {
-         "balls": 4
+        "flag": "za_vinnie",
+        "battle": {
+         "name": "Vinnie",
+         "class": "PKMN_TRAINER",
+         "sprite": "px_vinnie.png",
+         "team": [
+          229,
+          319,
+          427,
+          780
+         ],
+         "levels": [
+          30,
+          30,
+          30,
+          32
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Vinnie: Impressive. AZ warned us about Mega Power two years ago. The Rogues began six months back."
+          ]
+         },
+         "mega": 780
         },
-        "dialogue": {
-         "player_won": [
-          "Vinnie: Impressive. AZ warned us about Mega Power two years ago. The Rogues began six months back."
-         ]
-        },
-        "mega": 780
-       },
-       "done": [
-        "Vinnie: Rogue Megas come through this office first. When one turns up, Team MZ will hear about it."
-       ]
+        "done": [
+         "Vinnie: Rogue Megas come through this office first. When one turns up, Team MZ will hear about it."
+        ]
+       }
+      },
+      {
+       "text": "Vinnie",
+       "action": "EVENT",
+       "_look": "sheet:kxz_vinnie.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_dedenne",
+        "not:world:kalos_royale:ticket:za_vinnie"
+       ],
+       "event": {
+        "lines": [
+         "Vinnie: Got a Challenger's Ticket for Vinnie's match? No ticket, no match.",
+         "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+        ]
+       }
       }
-     },
+     ],
      {
       "text": "Woman",
       "action": "EVENT",
@@ -2475011,49 +2475396,68 @@
       },
       "_look": "sheet:kx_schoolgirl.png"
      },
-     {
-      "text": "Xavi",
-      "action": "EVENT",
-      "_look": "sheet:kx_schoolboy.png",
-      "condition": [
-       "world:kalos_story:za_mode",
-       "za_naveen"
-      ],
-      "event": {
-       "lines": [
-        "Xavi: Academie Etoile's top student! My Rank W promotion - prepare to learn!"
+     [
+      {
+       "text": "Xavi",
+       "action": "EVENT",
+       "_look": "sheet:kx_schoolboy.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_naveen",
+        "world:kalos_royale:ticket:za_mm07"
        ],
-       "flag": "za_mm07",
-       "battle": {
-        "name": "Grade-Schooler Xavi",
-        "class": "SCHOOL_KID",
-        "sprite": "b2_school_kid_m.png",
-        "team": [
-         543,
-         315,
-         64,
-         676
+       "event": {
+        "lines": [
+         "Xavi: Academie Etoile's top student! My Rank W promotion - prepare to learn!"
         ],
-        "levels": [
-         20,
-         20,
-         21,
-         21
-        ],
-        "rewards": {
-         "balls": 4
+        "flag": "za_mm07",
+        "battle": {
+         "name": "Grade-Schooler Xavi",
+         "class": "SCHOOL_KID",
+         "sprite": "b2_school_kid_m.png",
+         "team": [
+          543,
+          315,
+          64,
+          676
+         ],
+         "levels": [
+          20,
+          20,
+          21,
+          21
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Xavi: I'll study harder..."
+          ]
+         }
         },
-        "dialogue": {
-         "player_won": [
-          "Xavi: I'll study harder..."
-         ]
-        }
-       },
-       "done": [
-        "Xavi: Rank W! You'd ace every class here."
-       ]
+        "done": [
+         "Xavi: Rank W! You'd ace every class here."
+        ]
+       }
+      },
+      {
+       "text": "Xavi",
+       "action": "EVENT",
+       "_look": "sheet:kx_schoolboy.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_naveen",
+        "not:world:kalos_royale:ticket:za_mm07"
+       ],
+       "event": {
+        "lines": [
+         "Xavi: Got a Challenger's Ticket for Rank W? No ticket, no match.",
+         "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+        ]
+       }
       }
-     },
+     ],
      {
       "text": "Teacher",
       "action": "EVENT",
@@ -2475374,7 +2475778,7 @@
    "cc<.....................................cccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccc.....................................ccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccN..................................cccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccJD.................................ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccJD................................Nccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccc...............................ccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccc.................................cccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccck................................ccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2475382,13 +2475786,13 @@
    "ccccccccccccccc...............................cccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccc..............................ccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccc.............................ccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccc............................cccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccc...........................Ncccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccc..........................Ncccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccc...........................ccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccc..........................cccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc.........................Ncccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccck.........................cccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccck.......................ccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc....................Ncccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc....................Nccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccccccc",
@@ -2475396,7 +2475800,7 @@
    "cccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccc....................cccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccc..................N.cccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc....................ccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccFD....................cccccccccccccccccccccccccccccccccc",
@@ -2475421,7 +2475825,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc.........N...........ccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccc.....................ccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccHD....................cccccccc.....ccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccHD....................cccccccc....Nccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc.....................ccc.........ccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc..................................cccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccc..................................cccccc",
@@ -2475728,6 +2476132,38 @@
     }
    },
    {
+    "text": "Veteran Thibault",
+    "action": "EVENT",
+    "_look": "sheet:kx_veteran_f.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:3:4"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 3,
+      "k": 4
+     }
+    }
+   },
+   {
+    "text": "Worker Pascal",
+    "action": "EVENT",
+    "_look": "sheet:kx_worker_1.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:3:0"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 3,
+      "k": 0
+     }
+    }
+   },
+   {
     "text": "Girl in a kimono",
     "action": "EVENT",
     "event": {
@@ -2475736,6 +2476172,38 @@
      ]
     },
     "_look": "sheet:kx_furisode_3.png"
+   },
+   {
+    "text": "Backpacker Quitterie",
+    "action": "EVENT",
+    "_look": "sheet:kx_backpacker.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:3:1"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 3,
+      "k": 1
+     }
+    }
+   },
+   {
+    "text": "Royale staff",
+    "action": "EVENT",
+    "_look": "sheet:kx_clerk.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:zone:3"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_app": true,
+     "lines": [
+      "Staff: Tonight's Battle Zone is right here. Win, and the points are yours!"
+     ]
+    }
    },
    {
     "text": "Wild Zone gate",
@@ -2475747,6 +2476215,22 @@
     "event": {
      "world": "kalos_story",
      "wild_zone": 3
+    }
+   },
+   {
+    "text": "Fairy Tale Girl Remi",
+    "action": "EVENT",
+    "_look": "sheet:kx_fairy_tale_girl.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:3:2"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 3,
+      "k": 2
+     }
     }
    },
    {
@@ -2475860,6 +2476344,22 @@
     "condition": [
      "not:world:kalos_story:za_mode"
     ]
+   },
+   {
+    "text": "Punk Solene",
+    "action": "EVENT",
+    "_look": "sheet:kx_punk_m.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:3:3"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 3,
+      "k": 3
+     }
+    }
    },
    {
     "text": "Gogoat Shuttle",
@@ -2478691,51 +2479191,71 @@
       },
       "_look": "sheet:kx_waitress.png"
      },
-     {
-      "text": "Canari",
-      "action": "EVENT",
-      "_look": "sheet:kxz_canari.png",
-      "condition": [
-       "world:kalos_story:za_mode",
-       "za_mm26",
-       "not:za_mm37_2"
-      ],
-      "event": {
-       "lines": [
-        "Canari: Live from Hotel Richissime! DYN4MO's ace versus Team MZ - chat, are you ready?"
+     [
+      {
+       "text": "Canari",
+       "action": "EVENT",
+       "_look": "sheet:kxz_canari.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_mm26",
+        "not:za_mm37_2",
+        "world:kalos_royale:ticket:za_mm30_canari"
        ],
-       "flag": "za_mm30_canari",
-       "battle": {
-        "name": "Canari",
-        "class": "PKMN_TRAINER",
-        "sprite": "sd_canari.png",
-        "team": [
-         695,
-         181,
-         618,
-         604
+       "event": {
+        "lines": [
+         "Canari: Live from Hotel Richissime! DYN4MO's ace versus Team MZ - chat, are you ready?"
         ],
-        "levels": [
-         53,
-         54,
-         54,
-         55
-        ],
-        "rewards": {
-         "balls": 4
+        "flag": "za_mm30_canari",
+        "battle": {
+         "name": "Canari",
+         "class": "PKMN_TRAINER",
+         "sprite": "sd_canari.png",
+         "team": [
+          695,
+          181,
+          618,
+          604
+         ],
+         "levels": [
+          53,
+          54,
+          54,
+          55
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Canari: Aww, the stream's gonna love this anyway. Go get 'em!"
+          ]
+         },
+         "mega": 604
         },
-        "dialogue": {
-         "player_won": [
-          "Canari: Aww, the stream's gonna love this anyway. Go get 'em!"
-         ]
-        },
-        "mega": 604
-       },
-       "done": [
-        "Canari: Next round's the Fist of Justice. Ivor hits hard."
-       ]
+        "done": [
+         "Canari: Next round's the Fist of Justice. Ivor hits hard."
+        ]
+       }
+      },
+      {
+       "text": "Canari",
+       "action": "EVENT",
+       "_look": "sheet:kxz_canari.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_mm26",
+        "not:za_mm37_2",
+        "not:world:kalos_royale:ticket:za_mm30_canari"
+       ],
+       "event": {
+        "lines": [
+         "Canari: Got a Challenger's Ticket for Rank B (Jacinthe's tournament)? No ticket, no match.",
+         "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+        ]
+       }
       }
-     },
+     ],
      {
       "text": "Corbeau",
       "action": "EVENT",
@@ -2480035,51 +2480555,71 @@
        ]
       }
      },
-     {
-      "text": "Ivor",
-      "action": "EVENT",
-      "_look": "sheet:kxz_ivor.png",
-      "condition": [
-       "world:kalos_story:za_mode",
-       "za_mm19_gwynn",
-       "not:za_mm30_canari"
-      ],
-      "event": {
-       "lines": [
-        "Ivor: You found Gwynn! The Fist of Justice owes you - and now, our Rank D match!"
+     [
+      {
+       "text": "Ivor",
+       "action": "EVENT",
+       "_look": "sheet:kxz_ivor.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_mm19_gwynn",
+        "not:za_mm30_canari",
+        "world:kalos_royale:ticket:za_mm19"
        ],
-       "flag": "za_mm19",
-       "battle": {
-        "name": "Ivor",
-        "class": "BLACK_BELT",
-        "sprite": "sd_ivor.png",
-        "team": [
-         214,
-         308,
-         68,
-         870
+       "event": {
+        "lines": [
+         "Ivor: You found Gwynn! The Fist of Justice owes you - and now, our Rank D match!"
         ],
-        "levels": [
-         45,
-         46,
-         46,
-         47
-        ],
-        "rewards": {
-         "balls": 4
+        "flag": "za_mm19",
+        "battle": {
+         "name": "Ivor",
+         "class": "BLACK_BELT",
+         "sprite": "sd_ivor.png",
+         "team": [
+          214,
+          308,
+          68,
+          870
+         ],
+         "levels": [
+          45,
+          46,
+          46,
+          47
+         ],
+         "rewards": {
+          "balls": 4
+         },
+         "dialogue": {
+          "player_won": [
+           "Ivor: Justice... is yours."
+          ]
+         },
+         "mega": 870
         },
-        "dialogue": {
-         "player_won": [
-          "Ivor: Justice... is yours."
-         ]
-        },
-        "mega": 870
-       },
-       "done": [
-        "Ivor: The Wild Zones should set Pokemon free!"
-       ]
+        "done": [
+         "Ivor: The Wild Zones should set Pokemon free!"
+        ]
+       }
+      },
+      {
+       "text": "Ivor",
+       "action": "EVENT",
+       "_look": "sheet:kxz_ivor.png",
+       "condition": [
+        "world:kalos_story:za_mode",
+        "za_mm19_gwynn",
+        "not:za_mm30_canari",
+        "not:world:kalos_royale:ticket:za_mm19"
+       ],
+       "event": {
+        "lines": [
+         "Ivor: Got a Challenger's Ticket for Rank D? No ticket, no match.",
+         "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+        ]
+       }
       }
-     },
+     ],
      {
       "text": "Josee",
       "action": "EVENT",
@@ -2481105,55 +2481645,75 @@
     ],
     "_look": "sheet:kx_worker_2.png"
    },
-   {
-    "text": "Grisham",
-    "action": "EVENT",
-    "_look": "sheet:kxz_grisham.png",
-    "condition": [
-     "world:kalos_story:za_mode",
-     "za_mm35_az",
-     "not:za_mm37_5"
-    ],
-    "event": {
-     "lines": [
-      "Grisham: Team MZ keeps Floette, then. So be it - but you'll earn Rank A from me. Six Pokemon. No mercy."
+   [
+    {
+     "text": "Grisham",
+     "action": "EVENT",
+     "_look": "sheet:kxz_grisham.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "za_mm35_az",
+      "not:za_mm37_5",
+      "world:kalos_royale:ticket:za_mm35"
      ],
-     "flag": "za_mm35",
-     "battle": {
-      "name": "Grisham",
-      "class": "PKMN_TRAINER",
-      "sprite": "sd_grisham.png",
-      "team": [
-       675,
-       687,
-       668,
-       248,
-       373,
-       6
+     "event": {
+      "lines": [
+       "Grisham: Team MZ keeps Floette, then. So be it - but you'll earn Rank A from me. Six Pokemon. No mercy."
       ],
-      "levels": [
-       61,
-       61,
-       61,
-       62,
-       62,
-       63
-      ],
-      "rewards": {
-       "balls": 4
+      "flag": "za_mm35",
+      "battle": {
+       "name": "Grisham",
+       "class": "PKMN_TRAINER",
+       "sprite": "sd_grisham.png",
+       "team": [
+        675,
+        687,
+        668,
+        248,
+        373,
+        6
+       ],
+       "levels": [
+        61,
+        61,
+        61,
+        62,
+        62,
+        63
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Grisham: Rank A. ...Then protect this city, Team MZ. Team Flare Nouveau will be watching."
+        ]
+       },
+       "mega": 6
       },
-      "dialogue": {
-       "player_won": [
-        "Grisham: Rank A. ...Then protect this city, Team MZ. Team Flare Nouveau will be watching."
-       ]
-      },
-      "mega": 6
-     },
-     "done": [
-      "Grisham: Coffee's still on the house."
-     ]
+      "done": [
+       "Grisham: Coffee's still on the house."
+      ]
+     }
+    },
+    {
+     "text": "Grisham",
+     "action": "EVENT",
+     "_look": "sheet:kxz_grisham.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "za_mm35_az",
+      "not:za_mm37_5",
+      "not:world:kalos_royale:ticket:za_mm35"
+     ],
+     "event": {
+      "lines": [
+       "Grisham: Got a Challenger's Ticket for Rank A? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
     }
-   },
+   ],
    [
     {
      "text": "Taunie",
@@ -2481164,7 +2481724,8 @@
       "world:kalos_story:za_partner:taunie",
       "world:kalos_story:za_starter:152",
       "za_royale_14",
-      "not:za_mm39_battle"
+      "not:za_mm39_battle",
+      "world:kalos_royale:ticket:za_mm39_battle"
      ],
      "event": {
       "lines": [
@@ -2481181,6 +2481742,77 @@
         160,
         310,
         500,
+        670
+       ],
+       "levels": [
+        70,
+        70,
+        71,
+        71,
+        71,
+        72
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Taunie: ...You really are the best. Hey - there's Emma."
+        ]
+       },
+       "mega": 670
+      },
+      "done": [
+       "..."
+      ]
+     }
+    },
+    {
+     "text": "Taunie",
+     "action": "EVENT",
+     "_look": "sheet:kxz_taunie.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "world:kalos_story:za_partner:taunie",
+      "world:kalos_story:za_starter:152",
+      "za_royale_14",
+      "not:za_mm39_battle",
+      "not:world:kalos_royale:ticket:za_mm39_battle"
+     ],
+     "event": {
+      "lines": [
+       "Taunie: Got a Challenger's Ticket for Reward match 15? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Taunie",
+     "action": "EVENT",
+     "_look": "sheet:kxz_taunie.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "world:kalos_story:za_partner:taunie",
+      "world:kalos_story:za_starter:498",
+      "za_royale_14",
+      "not:za_mm39_battle",
+      "world:kalos_royale:ticket:za_mm39_battle"
+     ],
+     "event": {
+      "lines": [
+       "Taunie: Reward match fifteen is me. Floette and me, at full power!"
+      ],
+      "flag": "za_mm39_battle",
+      "battle": {
+       "name": "Taunie",
+       "class": "PKMN_TRAINER",
+       "sprite": "sd_taunie.png",
+       "team": [
+        678,
+        706,
+        154,
+        310,
+        160,
         670
        ],
        "levels": [
@@ -2481215,7 +2481847,27 @@
       "world:kalos_story:za_partner:taunie",
       "world:kalos_story:za_starter:498",
       "za_royale_14",
-      "not:za_mm39_battle"
+      "not:za_mm39_battle",
+      "not:world:kalos_royale:ticket:za_mm39_battle"
+     ],
+     "event": {
+      "lines": [
+       "Taunie: Got a Challenger's Ticket for Reward match 15? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Taunie",
+     "action": "EVENT",
+     "_look": "sheet:kxz_taunie.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "world:kalos_story:za_partner:taunie",
+      "world:kalos_story:za_starter:158",
+      "za_royale_14",
+      "not:za_mm39_battle",
+      "world:kalos_royale:ticket:za_mm39_battle"
      ],
      "event": {
       "lines": [
@@ -2481229,9 +2481881,9 @@
        "team": [
         678,
         706,
-        154,
+        500,
         310,
-        160,
+        154,
         670
        ],
        "levels": [
@@ -2481266,23 +2481918,43 @@
       "world:kalos_story:za_partner:taunie",
       "world:kalos_story:za_starter:158",
       "za_royale_14",
-      "not:za_mm39_battle"
+      "not:za_mm39_battle",
+      "not:world:kalos_royale:ticket:za_mm39_battle"
      ],
      "event": {
       "lines": [
-       "Taunie: Reward match fifteen is me. Floette and me, at full power!"
+       "Taunie: Got a Challenger's Ticket for Reward match 15? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Urbain",
+     "action": "EVENT",
+     "_look": "sheet:kxz_urbain.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "world:kalos_story:za_partner:urbain",
+      "world:kalos_story:za_starter:152",
+      "za_royale_14",
+      "not:za_mm39_battle",
+      "world:kalos_royale:ticket:za_mm39_battle"
+     ],
+     "event": {
+      "lines": [
+       "Urbain: Reward match fifteen is me. Floette and me, at full power!"
       ],
       "flag": "za_mm39_battle",
       "battle": {
-       "name": "Taunie",
+       "name": "Urbain",
        "class": "PKMN_TRAINER",
-       "sprite": "sd_taunie.png",
+       "sprite": "sd_urbain.png",
        "team": [
         678,
         706,
-        500,
+        160,
         310,
-        154,
+        500,
         670
        ],
        "levels": [
@@ -2481298,7 +2481970,7 @@
        },
        "dialogue": {
         "player_won": [
-         "Taunie: ...You really are the best. Hey - there's Emma."
+         "Urbain: ...You really are the best. Hey - there's Emma."
         ]
        },
        "mega": 670
@@ -2481317,7 +2481989,27 @@
       "world:kalos_story:za_partner:urbain",
       "world:kalos_story:za_starter:152",
       "za_royale_14",
-      "not:za_mm39_battle"
+      "not:za_mm39_battle",
+      "not:world:kalos_royale:ticket:za_mm39_battle"
+     ],
+     "event": {
+      "lines": [
+       "Urbain: Got a Challenger's Ticket for Reward match 15? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Urbain",
+     "action": "EVENT",
+     "_look": "sheet:kxz_urbain.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "world:kalos_story:za_partner:urbain",
+      "world:kalos_story:za_starter:498",
+      "za_royale_14",
+      "not:za_mm39_battle",
+      "world:kalos_royale:ticket:za_mm39_battle"
      ],
      "event": {
       "lines": [
@@ -2481331,9 +2482023,9 @@
        "team": [
         678,
         706,
-        160,
+        154,
         310,
-        500,
+        160,
         670
        ],
        "levels": [
@@ -2481368,45 +2482060,13 @@
       "world:kalos_story:za_partner:urbain",
       "world:kalos_story:za_starter:498",
       "za_royale_14",
-      "not:za_mm39_battle"
+      "not:za_mm39_battle",
+      "not:world:kalos_royale:ticket:za_mm39_battle"
      ],
      "event": {
       "lines": [
-       "Urbain: Reward match fifteen is me. Floette and me, at full power!"
-      ],
-      "flag": "za_mm39_battle",
-      "battle": {
-       "name": "Urbain",
-       "class": "PKMN_TRAINER",
-       "sprite": "sd_urbain.png",
-       "team": [
-        678,
-        706,
-        154,
-        310,
-        160,
-        670
-       ],
-       "levels": [
-        70,
-        70,
-        71,
-        71,
-        71,
-        72
-       ],
-       "rewards": {
-        "balls": 4
-       },
-       "dialogue": {
-        "player_won": [
-         "Urbain: ...You really are the best. Hey - there's Emma."
-        ]
-       },
-       "mega": 670
-      },
-      "done": [
-       "..."
+       "Urbain: Got a Challenger's Ticket for Reward match 15? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
       ]
      }
     },
@@ -2481419,7 +2482079,8 @@
       "world:kalos_story:za_partner:urbain",
       "world:kalos_story:za_starter:158",
       "za_royale_14",
-      "not:za_mm39_battle"
+      "not:za_mm39_battle",
+      "world:kalos_royale:ticket:za_mm39_battle"
      ],
      "event": {
       "lines": [
@@ -2481458,6 +2482119,25 @@
       },
       "done": [
        "..."
+      ]
+     }
+    },
+    {
+     "text": "Urbain",
+     "action": "EVENT",
+     "_look": "sheet:kxz_urbain.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "world:kalos_story:za_partner:urbain",
+      "world:kalos_story:za_starter:158",
+      "za_royale_14",
+      "not:za_mm39_battle",
+      "not:world:kalos_royale:ticket:za_mm39_battle"
+     ],
+     "event": {
+      "lines": [
+       "Urbain: Got a Challenger's Ticket for Reward match 15? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
       ]
      }
     }
@@ -2485944,9 +2486624,9 @@
      "c........................cc",
      "c............N......N.....c",
      "c.........................c",
-     "c.........N...............c",
+     "c...N.....N...............c",
      "c...N...........N.........c",
-     "c.c.......................c",
+     "c.!.......................c",
      "cc.c..N...........N.......c",
      "c.c.......................c",
      "c.....c..cccvvvccc...c...cc",
@@ -2486032,6 +2486712,19 @@
        "done": [
         "L: Zygarde is waiting at Prism Tower."
        ]
+      }
+     },
+     {
+      "text": "Royale app",
+      "action": "EVENT",
+      "_look": "sheet:kx_clerk.png",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm03"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "royale_app": true
       }
      },
      [
@@ -2486904,7 +2487597,25 @@
        "L: The one that gives, and the one that takes. Mable knows the first. Grisham, the second."
       ]
      }
-    ]
+    ],
+    "signs": [
+     [
+      "(A comfy lobby seat. Rest a while?)"
+     ]
+    ],
+    "sign_events": {
+     "2,10": {
+      "text": "Lobby seat",
+      "action": "EVENT",
+      "condition": [
+       "world:kalos_story:za_mode"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "bench": true
+      }
+     }
+    }
    },
    "hotel_z_2f": {
     "theme": "room",
@@ -2487674,16 +2488385,16 @@
    "ccccccccccccc.................ccccc...................ccc.................cccc.cccccccccccccc........cc.cccccccccccccccccccccccccccccccc.c........ccccccccccccccccccccccc.......c..........................................................cc",
    "ccccccccccc............cccc....ccc...................ccccc.............cccc.cccccccccccccccc........ccc.ccccccccccccccccccccccccccccccc.ccc........cccccccccccccccccccccc........c...........................................................",
    "cccccccc...............ccccc.........................ccccc..........cccc.cccccccccccccccccc........ccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccc.....cccc...........................................................",
-   "ccccc..........hh......ccccc..................cccc....ccc............c.ccccccccccccccccccc........cccccccc.cc.....................cccccccccccc.......cccccccccccccccccccc.....cccccc.........................................................",
+   "ccccc..........hh......ccccc............N.....cccc....ccc............c.ccccccccccccccccccc........cccccccc.cc.....................cccccccccccc.......cccccccccccccccccccc.....cccccc.........................................................",
    "cc............h.........ccc...................ccccc.........cccc.....cccccccccccccccccccc........cccccccccccc.....................ccccccccccccc.......cccccccccccccccccc......ccccccccc......................................................",
    "c.............................................cccc.......ccccccc......cccccccccccccccccc.......cccccccccccccc.....................cccccccccccccc.......ccccccccccccccccc.....cccccccccccc....................................................",
    "...............................................cc.....ccccccccccc.....cccccccccccccccccc......ccccccccccccccc.q........qq.........ccccccccccccccc.......cccccccccccccccc.....ccccccccccccccc.................................................",
    "...................................ccc....c..........cccccccccccc.....ccccccccccccccccc......cccccccccccccccc.....................cccccccccccccccc.......cccccccccccccc......ccccccccccccccccc...............................................",
-   "..................................cccc...............ccccccccccccc.....ccccccccccccccc......ccccccccccccccccc.....................ccccccccccccccccc......cccccccccccccc.....ccccccccccccccccccccc............................................",
-   "..................................cccc............cccccccccccccccc.....ccccccccccccccc.....cccccccccccccccccc.....................cccccccccccccccccc......ccccccccccccc.....ccccccccccccccccccccc............................................",
+   "..................................cccc..............Nccccccccccccc.....ccccccccccccccc......ccccccccccccccccc.....................ccccccccccccccccc......cccccccccccccc.....ccccccccccccccccccccc............................................",
+   "............................N.....cccc............cccccccccccccccc.....ccccccccccccccc.....cccccccccccccccccc.....................cccccccccccccccccc......ccccccccccccc.....ccccccccccccccccccccc............................................",
    "...........................ccc....cccc.........cccccccccccccccccccc.....ccccccccccccc....X.cccccccccccccccccc.....................ccccccccccccccccccc.....ccccccccccccc.....cccccccccccccccccccccccc.........................................",
    "...........................cccc.....c.......ccccccccccccccccccccccc.....ccccccccccccc.....ccccccccccccccccccc.....................ccccccccccccccccccc......ccccccccccc......cccccccccccccccccccccccccccc.....................................",
-   "..........................ccccc...........cccccccccccccccccccccccccc.....cccccccccccc....cccccccccccccccccccc.....................cccccccccccccccccccc.....ccccccccccc.....ccccccccccccccccccccccccccccccc...................................",
+   "..........................ccccc.........N.cccccccccccccccccccccccccc.....cccccccccccc....cccccccccccccccccccc.....................cccccccccccccccccccc.....ccccccccccc.....ccccccccccccccccccccccccccccccc...................................",
    "...........................ccc..........cccccccccccccccccccccccccccc.....cccc.....ccc....cccccccccccccccccccc.....................cccccccccccccccccccc.....ccccccccccc.....cccccccccccccccccccccccccccccccccc................................",
    "....................................cccccccccccccccccccccccccccccccc.....cc..............cccccccccccccccccccc.....................cccccccccccccccccccc.............ccc.....ccccccccccccccccccccccccccccccccccccc.............................",
    "..................................cccccccccccccccccccccccccccccccccc.....................cccccccccccccccccccc.....................cccccccccccccccccccc.....................cccccccccccccccccccccccccccccccccccccccc..........................",
@@ -2487696,13 +2488407,13 @@
    "................ccccccccccccccc....cccccccccccccccccccccccccccccc.............................ccccccccccccccc.....................ccccccccccccccc.............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....",
    ".............ccccccccccccccccccc...cccccccccccccccccccccccccccccc.............................ccccccccccccccc.....c...............ccccccccccccccc..............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.",
    "........cccccccccccccccccccccccc...ccccccccccccccccccccccccccccc.............ccccc.c..........ccccccccccccccc....ccc..............ccccccccccccccc............ccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   ".ccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc............ccccccc............cccccccccccccc....ccc..............cccccccccccccc............ccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   ".ccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccN...........ccccccc............cccccccccccccc....ccc..............cccccccccccccc............ccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc...........ccccccccc.............................ccc.......................................ccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc...........ccccccccc..............................c............cc.........................cccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc...........ccccccccc.....................................................................c.ccccccccc.....N.....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc..Nccccccccccccccccccccccccccccc...........ccccccccc.......................................................................ccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc...........ccccccccc.......................................................................ccccccccc...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccc..................ccccccccccccccccccccccccccccc............ccccccc...........ccccccccccccccccc...................cccccccccccccc............ccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccc.......N..........ccccccccccccccccccccccccccccc............ccccccc...........ccccccccccccccccc...................cccccccccccccc............ccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccc...X..............ccccccccccccccccccccccccccccc.............ccccc............ccccccccccccccccc...................cccccccccccccc.............ccccc.............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccc..................cccccccccccccccccccccccccccccc.............................ccccccccccccccccc...................ccccccccccccccc..............................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccc.............................ccccccccccccccAD...................cccccccccccccccc.............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2487794,6 +2488505,70 @@
   "signs": [],
   "people": [
    {
+    "text": "Artist Yanis",
+    "action": "EVENT",
+    "_look": "sheet:kx_artist_f.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:4:4"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 4,
+      "k": 4
+     }
+    }
+   },
+   {
+    "text": "Bird Keeper Victoire",
+    "action": "EVENT",
+    "_look": "sheet:b2_c71.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:4:1"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 4,
+      "k": 1
+     }
+    }
+   },
+   {
+    "text": "Hiker Ulysse",
+    "action": "EVENT",
+    "_look": "sheet:kx_hiker.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:4:0"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 4,
+      "k": 0
+     }
+    }
+   },
+   {
+    "text": "Royale staff",
+    "action": "EVENT",
+    "_look": "sheet:kx_clerk.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:zone:4"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_app": true,
+     "lines": [
+      "Staff: Tonight's Battle Zone is right here. Win, and the points are yours!"
+     ]
+    }
+   },
+   {
     "text": "Wild Zone gate",
     "action": "EVENT",
     "_look": "sheet:kx_scientist_m.png",
@@ -2487803,6 +2488578,22 @@
     "event": {
      "world": "kalos_story",
      "wild_zone": 4
+    }
+   },
+   {
+    "text": "Pokefan Xavier",
+    "action": "EVENT",
+    "_look": "sheet:kx_woman.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:4:3"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 4,
+      "k": 3
+     }
     }
    },
    {
@@ -2487857,6 +2488648,22 @@
       "lines": [
        "Woman: Take good care of Fennekin for me!"
       ]
+     }
+    }
+   },
+   {
+    "text": "School Kid Wendy",
+    "action": "EVENT",
+    "_look": "sheet:kx_schoolgirl.png",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "world:kalos_royale:bz:4:2"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "royale_zone": {
+      "gate": 4,
+      "k": 2
      }
     }
    },
@@ -2488094,47 +2488901,66 @@
      }
     }
    },
-   {
-    "text": "Office Worker Yvon",
-    "action": "EVENT",
-    "_look": "sheet:b2_c52.png",
-    "condition": [
-     "world:kalos_story:za_mode",
-     "za_mm05"
-    ],
-    "event": {
-     "lines": [
-      "Yvon: Overtime all day, battles all night. Rank X is my match - let's go!"
+   [
+    {
+     "text": "Office Worker Yvon",
+     "action": "EVENT",
+     "_look": "sheet:b2_c52.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "za_mm05",
+      "world:kalos_royale:ticket:za_mm06"
      ],
-     "flag": "za_mm06",
-     "battle": {
-      "name": "Office Worker Yvon",
-      "class": "OFFICE_WORKER",
-      "sprite": "sd_officeworker.png",
-      "team": [
-       682,
-       684,
-       666
+     "event": {
+      "lines": [
+       "Yvon: Overtime all day, battles all night. Rank X is my match - let's go!"
       ],
-      "levels": [
-       15,
-       15,
-       16
-      ],
-      "rewards": {
-       "balls": 4
+      "flag": "za_mm06",
+      "battle": {
+       "name": "Office Worker Yvon",
+       "class": "OFFICE_WORKER",
+       "sprite": "sd_officeworker.png",
+       "team": [
+        682,
+        684,
+        666
+       ],
+       "levels": [
+        15,
+        15,
+        16
+       ],
+       "rewards": {
+        "balls": 4
+       },
+       "dialogue": {
+        "player_won": [
+         "Yvon: Back to the office for me..."
+        ]
+       }
       },
-      "dialogue": {
-       "player_won": [
-        "Yvon: Back to the office for me..."
-       ]
-      }
-     },
-     "done": [
-      "Yvon: Rank X suits you."
-     ]
+      "done": [
+       "Yvon: Rank X suits you."
+      ]
+     }
+    },
+    {
+     "text": "Office Worker Yvon",
+     "action": "EVENT",
+     "_look": "sheet:b2_c52.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "za_mm05",
+      "not:world:kalos_royale:ticket:za_mm06"
+     ],
+     "event": {
+      "lines": [
+       "Office Worker Yvon: Got a Challenger's Ticket for Rank X? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
     }
-   },
+   ],
    {
     "text": "Terri",
     "action": "EVENT",
@@ -2490782,7 +2491608,8 @@
      "condition": [
       "world:kalos_story:za_mode",
       "za_mm38",
-      "not:za_royale_1"
+      "not:za_royale_1",
+      "world:kalos_royale:ticket:za_royale_1"
      ],
      "event": {
       "lines": [
@@ -2490821,8 +2491648,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_mm38",
+      "not:za_royale_1",
+      "not:world:kalos_royale:ticket:za_royale_1"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 1? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_1",
-      "not:za_royale_2"
+      "not:za_royale_2",
+      "world:kalos_royale:ticket:za_royale_2"
      ],
      "event": {
       "lines": [
@@ -2490866,8 +2491711,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_1",
+      "not:za_royale_2",
+      "not:world:kalos_royale:ticket:za_royale_2"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 2? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_2",
-      "not:za_royale_3"
+      "not:za_royale_3",
+      "world:kalos_royale:ticket:za_royale_3"
      ],
      "event": {
       "lines": [
@@ -2490911,8 +2491774,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_2",
+      "not:za_royale_3",
+      "not:world:kalos_royale:ticket:za_royale_3"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 3? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_3",
-      "not:za_royale_4"
+      "not:za_royale_4",
+      "world:kalos_royale:ticket:za_royale_4"
      ],
      "event": {
       "lines": [
@@ -2490956,8 +2491837,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_3",
+      "not:za_royale_4",
+      "not:world:kalos_royale:ticket:za_royale_4"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 4? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_4",
-      "not:za_royale_5"
+      "not:za_royale_5",
+      "world:kalos_royale:ticket:za_royale_5"
      ],
      "event": {
       "lines": [
@@ -2491000,8 +2491899,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_4",
+      "not:za_royale_5",
+      "not:world:kalos_royale:ticket:za_royale_5"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 5? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_5",
-      "not:za_royale_6"
+      "not:za_royale_6",
+      "world:kalos_royale:ticket:za_royale_6"
      ],
      "event": {
       "lines": [
@@ -2491045,8 +2491962,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_5",
+      "not:za_royale_6",
+      "not:world:kalos_royale:ticket:za_royale_6"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 6? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_6",
-      "not:za_royale_7"
+      "not:za_royale_7",
+      "world:kalos_royale:ticket:za_royale_7"
      ],
      "event": {
       "lines": [
@@ -2491090,8 +2492025,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_6",
+      "not:za_royale_7",
+      "not:world:kalos_royale:ticket:za_royale_7"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 7? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_7",
-      "not:za_royale_8"
+      "not:za_royale_8",
+      "world:kalos_royale:ticket:za_royale_8"
      ],
      "event": {
       "lines": [
@@ -2491135,8 +2492088,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_7",
+      "not:za_royale_8",
+      "not:world:kalos_royale:ticket:za_royale_8"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 8? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_8",
-      "not:za_royale_9"
+      "not:za_royale_9",
+      "world:kalos_royale:ticket:za_royale_9"
      ],
      "event": {
       "lines": [
@@ -2491179,8 +2492150,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_8",
+      "not:za_royale_9",
+      "not:world:kalos_royale:ticket:za_royale_9"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 9? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_9",
-      "not:za_royale_10"
+      "not:za_royale_10",
+      "world:kalos_royale:ticket:za_royale_10"
      ],
      "event": {
       "lines": [
@@ -2491223,8 +2492212,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_9",
+      "not:za_royale_10",
+      "not:world:kalos_royale:ticket:za_royale_10"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 10? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_10",
-      "not:za_royale_11"
+      "not:za_royale_11",
+      "world:kalos_royale:ticket:za_royale_11"
      ],
      "event": {
       "lines": [
@@ -2491270,8 +2492277,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_10",
+      "not:za_royale_11",
+      "not:world:kalos_royale:ticket:za_royale_11"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 11? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_11",
-      "not:za_royale_12"
+      "not:za_royale_12",
+      "world:kalos_royale:ticket:za_royale_12"
      ],
      "event": {
       "lines": [
@@ -2491321,8 +2492346,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_11",
+      "not:za_royale_12",
+      "not:world:kalos_royale:ticket:za_royale_12"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 12? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_12",
-      "not:za_royale_13"
+      "not:za_royale_13",
+      "world:kalos_royale:ticket:za_royale_13"
      ],
      "event": {
       "lines": [
@@ -2491368,8 +2492411,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_12",
+      "not:za_royale_13",
+      "not:world:kalos_royale:ticket:za_royale_13"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 13? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_13",
-      "not:za_royale_14"
+      "not:za_royale_14",
+      "world:kalos_royale:ticket:za_royale_14"
      ],
      "event": {
       "lines": [
@@ -2491415,8 +2492476,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_13",
+      "not:za_royale_14",
+      "not:world:kalos_royale:ticket:za_royale_14"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 14? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_mm39",
-      "not:za_royale_16"
+      "not:za_royale_16",
+      "world:kalos_royale:ticket:za_royale_16"
      ],
      "event": {
       "lines": [
@@ -2491462,8 +2492541,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_mm39",
+      "not:za_royale_16",
+      "not:world:kalos_royale:ticket:za_royale_16"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 16? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_16",
-      "not:za_royale_17"
+      "not:za_royale_17",
+      "world:kalos_royale:ticket:za_royale_17"
      ],
      "event": {
       "lines": [
@@ -2491507,8 +2492604,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_16",
+      "not:za_royale_17",
+      "not:world:kalos_royale:ticket:za_royale_17"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 17? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_17",
-      "not:za_royale_18"
+      "not:za_royale_18",
+      "world:kalos_royale:ticket:za_royale_18"
      ],
      "event": {
       "lines": [
@@ -2491554,8 +2492669,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_17",
+      "not:za_royale_18",
+      "not:world:kalos_royale:ticket:za_royale_18"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 18? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_18",
-      "not:za_royale_19"
+      "not:za_royale_19",
+      "world:kalos_royale:ticket:za_royale_19"
      ],
      "event": {
       "lines": [
@@ -2491601,8 +2492734,26 @@
      "_look": "sheet:kx_clerk.png",
      "condition": [
       "world:kalos_story:za_mode",
+      "za_royale_18",
+      "not:za_royale_19",
+      "not:world:kalos_royale:ticket:za_royale_19"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 19? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
       "za_royale_19",
-      "not:za_royale_20"
+      "not:za_royale_20",
+      "world:kalos_royale:ticket:za_royale_20"
      ],
      "event": {
       "lines": [
@@ -2491638,6 +2492789,23 @@
        "is_boss_battle": true,
        "mega": 780
       }
+     }
+    },
+    {
+     "text": "Royale desk",
+     "action": "EVENT",
+     "_look": "sheet:kx_clerk.png",
+     "condition": [
+      "world:kalos_story:za_mode",
+      "za_royale_19",
+      "not:za_royale_20",
+      "not:world:kalos_royale:ticket:za_royale_20"
+     ],
+     "event": {
+      "lines": [
+       "Royale desk: Got a Challenger's Ticket for Reward match 20? No ticket, no match.",
+       "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"
+      ]
      }
     },
     {

@@ -120,6 +120,13 @@ def event(state, ev, lines, show):
         return _safari(state, show)
     if ev.get("wild_zone") is not None:
         return _wild_zone(state, int(ev["wild_zone"]), show)
+    if ev.get("royale_zone"):
+        return _royale_zone(state, ev["royale_zone"], show)
+    if ev.get("royale_app"):
+        from src.world import kalos_royale
+        return show(kalos_royale.status_lines(state.game.story_manager)) or True
+    if ev.get("bench"):
+        return _bench(state, show)
     if ev.get("battle_test"):
         return _battle_test(state, show)
     if ev.get("plot") is not None:
@@ -550,8 +557,54 @@ def _course(state, ev, lines, show):
     return True
 
 
+def _royale_zone(state, rz, show):
+    """{"world": "kalos_story", "royale_zone": {"gate", "k"}}: a night Battle Zone Trainer (Z-A Royale; gap G11,
+    src/world/kalos_royale.py) - a battle for points."""
+    from src.world import kalos_royale
+    from src.states.overworld.common import _start_event_battle
+    game = state.game
+    story = game.story_manager
+    g, k = int(rz["gate"]), int(rz["k"])
+    if not kalos_royale.stands(story, g, k):
+        return show(["(The Battle Zone's quiet here now.)"]) or True
+    lead = next((p for p in story.player_team or [] if p and p.current_hp > 0), None)
+    lead_types = [str(t).upper() for t in (getattr(lead, "types", None) or [])]
+    intro = _start_event_battle(game, story.current_area_key, kalos_royale.battle_info(story, g, k), None)
+    battle = getattr(intro, "next_state", None) or intro
+    battle.facility = {"world": "kalos_story", "royale": {"gate": g, "k": k, "lead_types": lead_types}}
+    game.change_state(intro)
+    return True
+
+
+def _bench(state, show):
+    """{"world": "kalos_story", "bench": true}: rest on a Lumiose bench (Z-A) - on to nightfall by day, to morning by night;
+    Lumiose's own clock moves (src/world/game_clock.rest_until; Jordan 12-14)."""
+    from src.world import kalos_royale
+    from src.states.systems.pick_list import PickListState
+    game = state.game
+    story = game.story_manager
+    to_night = kalos_royale.night_id() is None
+    rows = [("REST UNTIL " + ("NIGHTFALL" if to_night else "MORNING"), True), ("NOT NOW", False)]
+
+    def picked(v):
+        if not v:
+            return show(["(You get up again.)"])
+        return show(kalos_royale.rest(story, to_night))
+    game.change_state(PickListState(game, state, "A BENCH", rows, picked))
+    return True
+
+
 def after_battle(game, info, won):
-    """A facility battle of Kalos's own (battle.facility {"world": "kalos_story"}): the Full Course's courses."""
+    """A facility battle of Kalos's own (battle.facility {"world": "kalos_story"}): the Full Course's courses, the Battle
+    Zone's Trainers."""
+    rz = info.get("royale")
+    if rz:
+        from src.world import kalos_royale
+        if not won:
+            return ["(Your team's been looked after. The Battle Zone's still open - try again!)"]
+        story = game.story_manager
+        fainted = any(p and p.current_hp <= 0 for p in story.player_team or [])
+        return kalos_royale.win(story, rz["gate"], rz["k"], rz.get("lead_types") or [], fainted)
     course = info.get("course")
     if not course:
         return []

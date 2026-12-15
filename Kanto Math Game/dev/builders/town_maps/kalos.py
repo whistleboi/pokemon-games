@@ -8065,3 +8065,80 @@ for _k, _v in MAPS.items():
         if isinstance(_p, dict) and "0" in "".join(_p.get("art") or []):
             _p["smash_wild"] = True
 
+# ------------------------------------------------------- Legends: Z-A's Royale nights (12-14 canon gap G11, Jordan's picks)
+# src/world/kalos_royale.py: a night's Battle Zone on one boulevard (the Wild Zone gates' five, by turns), five Trainers
+# for points; the Royale's staff there; the Royale app at Hotel Z; and every promotion match - and each reward match -
+# needs its Challenger's Ticket.
+from src.world import kalos_royale as _KR   # noqa: E402
+_BZ_AT = [(-6, -4), (6, -4), (-8, 3), (8, 3), (0, -8)]
+for _g, (_key, _side) in enumerate(_WZ.GATES):
+    _m = _WZ_MAPS[_key]
+    _gx, _gy = _WZ_AT[_key]
+    for _k in range(_KR.SPOTS):
+        _title, _sheet, _cls, _spr, _name = _KR.trainer(_g, _k)
+        _x, _y = _street(_m, _gx + _BZ_AT[_k][0] * 2, _gy + _BZ_AT[_k][1] * 2)
+        _add_person(_m, _x, _y, {"text": _name, "action": "EVENT", "_look": "sheet:" + _sheet,
+                                 "condition": [ZA_GO, "world:kalos_royale:bz:%d:%d" % (_g, _k)],
+                                 "event": {"world": "kalos_story", "royale_zone": {"gate": _g, "k": _k}}})
+    _x, _y = _street(_m, _gx, _gy - 3)
+    _add_person(_m, _x, _y, {"text": "Royale staff", "action": "EVENT", "_look": "sheet:kx_clerk.png",
+                             "condition": [ZA_GO, "world:kalos_royale:zone:%d" % _g],
+                             "event": {"world": "kalos_story", "royale_app": True,
+                                       "lines": ["Staff: Tonight's Battle Zone is right here. Win, and the points are yours!"]}})
+def _add_sign_event(m, x, y, lines, opt):
+    """A readable spot on a map's own drawn furniture (a "!" on its tile): its lines, and reading it runs opt's event."""
+    rows = [list(r) for r in m["art"]]
+    ss = sorted((b2, a2) for b2, r in enumerate(m["art"]) for a2, c in enumerate(r) if c == "!")
+    i = sum(1 for t in ss if t < (y, x))
+    rows[y][x] = "!"
+    m["art"] = ["".join(r) for r in rows]
+    m.setdefault("signs", []).insert(i, list(lines))
+    m.setdefault("sign_events", {})["%d,%d" % (x, y)] = opt
+
+
+# (a rest, as Z-A's benches give one: Hotel Z's lobby seats - X's Lumiose has its benches only in the 3D scenery, not in
+#  the map's data; Lumiose's own clock moves on to nightfall or morning, src/world/game_clock.rest_until)
+_add_sign_event(HOTEL_Z, 2, 10, ["(A comfy lobby seat. Rest a while?)"],
+                {"text": "Lobby seat", "action": "EVENT", "condition": [ZA_GO], "event": {"world": "kalos_story", "bench": True}})
+_add_person(HOTEL_Z, *_near_open(HOTEL_Z, 4, 8), {"text": "Royale app", "action": "EVENT", "_look": "sheet:kx_clerk.png",
+                                                  "condition": [ZA_GO, _KR.STARTS],
+                                                  "event": {"world": "kalos_story", "royale_app": True}})
+
+
+def _ticket_pass():
+    """Every promotion match - and each reward match - needs its Challenger's Ticket: the fight once the ticket's held,
+    before that a word about the Battle Zone."""
+    want = set(_KR.FLAGS)
+    rows = {r[0]: r for r in _KR.TICKETS}
+    seen = set()
+
+    def fix(m):
+        for i, o in enumerate(m.get("people") or []):
+            opts = o if isinstance(o, list) else [o]
+            out = []
+            for c in opts:
+                ev = c.get("event") if isinstance(c, dict) else None
+                f = (ev or {}).get("flag")
+                if f in want and (ev.get("battle") or ev.get("course")):
+                    seen.add(f)
+                    cond = list(c.get("condition") or [])
+                    out.append(dict(c, condition=cond + ["world:kalos_royale:ticket:" + f]))
+                    out.append({"text": c["text"], "action": "EVENT", "_look": c.get("_look"),
+                                "condition": cond + ["not:world:kalos_royale:ticket:" + f],
+                                "event": {"lines": ["%s: Got a Challenger's Ticket for %s? No ticket, no match." % (
+                                    str(c["text"]).strip(), rows[f][1]),
+                                    "(Win points in the night's Battle Zone - the Royale app at Hotel Z keeps count.)"]}})
+                else:
+                    out.append(c)
+            if len(out) != len(opts):
+                m["people"][i] = out
+        for r in (m.get("rooms") or {}).values():
+            fix(r)
+    for _k2, _m2 in MAPS.items():
+        if _k2.startswith("LUMIOSE"):
+            fix(_m2)
+    missing = want - seen
+    assert not missing, ("no ticket gate for", sorted(missing))
+
+
+_ticket_pass()
