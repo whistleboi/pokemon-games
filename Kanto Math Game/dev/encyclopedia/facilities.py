@@ -231,9 +231,9 @@ def pwt(o):
              f'{t["bp"][0]} / {t["bp"][1]}', roster(t), o.esc(opens(t))] for t in d["tournaments"]]
     body = ['<p>Each tournament draws three opponents from its list of entrants, one per round. A Leader or Champion '
             'brings six Pokémon: in a Single tournament they use their first two and one of the other four, in a Double '
-            'tournament their first four. Every opponent\'s Pokémon are at the tournament\'s level.</p>', BACK,
+            'or Rotation tournament their first four, and in a Triple tournament all six. Every opponent\'s Pokémon are at the tournament\'s level.</p>', BACK,
             "<h2>Tournaments</h2>",
-            o.table("Tournaments", ["Tournament", "Desk", "Level", "BP (Single / Double)", "Entrants", "Opens after you"], rows)]
+            o.table("Tournaments", ["Tournament", "Desk", "Level", "BP (Single / other styles)", "Entrants", "Opens after you"], rows)]
 
     types = {}
     for n, e in d["trainers"].items():
