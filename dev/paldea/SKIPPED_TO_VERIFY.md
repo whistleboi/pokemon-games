@@ -974,3 +974,8 @@ Still to verify:
 
 ## Hyper Training (12-14, paldea-2; Jordan's rule via the hub: Bottle Caps only through a Hyper Training vendor)
 - Montenevera's Hyper Trainer: Bulbapedia's "next to the Pokemon Center, a man with an Abomasnow" (Exp. Candy M x2 on the snow heap near him). Placed on the file's own pair, tr0860_hunkm (39,23) and the Pokemon at his side (39,22), north-east of the Center's counters. {"world": "hyper_training", "region": "PALDEA"}, Lv. 50. Ours: the Hiker sheet for him and Abomasnow's line. Part 9 checks the Bag does nothing and a Lv. 50 trades a cap for a 31.
+
+## Gaps G1 (12-14, paldea-2): the mainland species with no wild source
+- Why they were missing: the pools took Scarlet's biome-wide rows only on the biome numbers we had named, inside a -2..+1 level band. Squawkabilly, Igglybuff, Klefki (biome 3), Drowzee, Tinkatink (21) and Cetitan (6) are on unnamed biomes; Rellor and Larvesta sat above the desert's band.
+- Fixed from Bulbapedia's saved area pages, at each page's weight (dev/builders/paldea_missing_wild.py): Igglybuff and Drowzee in South One/Two (Drowzee also Three); Tinkatink in South Two-Five, West One, East Two; Squawkabilly in South Three and East One-Three; Rellor and Larvesta in the desert; Klefki at Glaseado and South Six; Cetitan at Casseroya, North One and North Three.
+- Ours: Squawkabilly's four plumages are one species (no plumage forms in our game; their weights added, 50). Spiritomb has no wild row in Scarlet, only fixed Lv 49 spawns; here it's a weight-1 row in Glaseado, Casseroya, North One and Socarrat Trail. Igglybuff's Pokemon League rows aren't used (no wild pool there).

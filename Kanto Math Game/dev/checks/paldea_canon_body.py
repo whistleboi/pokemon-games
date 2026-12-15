@@ -136,4 +136,15 @@ for _c in ("Raifort", "Saguaro", "Salvatore", "Tyme"):
     check(_coach.get(_c) == {"sheet:pd_%s.png" % _c.lower()}, f"Club Room: {_c} on their own sheet {sorted(_coach.get(_c, ()))}")
 check(_coach.get("Clavell") == {"sheet:pd_clavell_scarlet.png", "sheet:pd_clavell_violet.png"}, f"Club Room: Clavell on his own sheets {sorted(_coach.get('Clavell', ()))}")
 
+print("G1 (12-14): the mainland species that had no wild source, in Bulbapedia's areas at their weights")
+_ad = json.load(open("assets/data/paldea_area_data.json", encoding="utf-8"))
+_G1 = {931: ("AREA_THREE", "EAST_ONE", "EAST_TWO", "EAST_THREE"), 957: ("AREA_TWO", "AREA_FIVE", "WEST_ONE", "EAST_TWO"),
+       174: ("AREA_ONE", "AREA_TWO"), 96: ("AREA_ONE", "AREA_THREE"), 636: ("ASADO_DESERT",), 953: ("ASADO_DESERT",),
+       975: ("CASSEROYA", "NORTH_ONE", "NORTH_THREE"), 707: ("GLASEADO", "SOUTH_SIX"), 442: ("GLASEADO", "SOCARRAT_TRAIL")}
+for _pid, _areas in _G1.items():
+    _miss = [a for a in _areas if str(_pid) not in _ad.get("PALDEA_%s_PERCENTAGES" % a, {})]
+    check(not _miss, f"#{_pid} is wild in {', '.join(_areas)} {_miss}")
+check(_ad["PALDEA_ASADO_DESERT_PERCENTAGES"].get("953") == 80 and _ad["PALDEA_AREA_ONE_PERCENTAGES"].get("174") == 60,
+      "...at the area pages' own weights (Rellor 80, Igglybuff 60)")
+
 print(f"\n##### {len(fails)} failures")
