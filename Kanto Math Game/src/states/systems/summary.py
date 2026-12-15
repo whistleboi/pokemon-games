@@ -413,7 +413,7 @@ class PokemonDetailState(GameState):
         from src.ui.dialogue import wrap_text
         f, screen = self.game.assets.fonts, self.game.screen
         theme.card(screen, rect)
-        normal, hidden = ablib.choices(self.game, self.pokemon.id)
+        normal, hidden = ablib.choices(self.game, self.pokemon.id, getattr(self.pokemon, "form", None))
         theme.shadow_text(screen, "ABILITIES", f["label"], rect.x + 20, rect.y + 18, color=(110, 116, 136))
         y = rect.y + 58
         for key, tag in [(k, "") for k in normal] + ([(hidden, "  (Hidden)")] if hidden else []):
