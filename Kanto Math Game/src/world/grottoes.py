@@ -79,7 +79,7 @@ def refresh(story, gid):
         periods = max(0, (now - last) // PERIOD)
         if periods:
             rng = random.Random()
-            _gp = __import__("src.world.funfest", fromlist=["power"]).power(story, "grotto") or 0   # (a Grotto Pass Power, 12-13)
+            _gp = __import__("src.world.boosts", fromlist=["add"]).add(story, "grotto")   # (a Grotto boost: src/world/boosts.py)
             if any(rng.random() < CHANCE + _gp for _ in range(min(periods, 200))):
                 cur = st[key] = _fill(story, g, rng)
             else:

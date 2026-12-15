@@ -1,0 +1,58 @@
+# Alola's gap batches (the 12-14 audit: kanto_handoff/ALOLA_GAPS_12-14.md, Jordan's answers in GAP_DECISIONS_1213.md; plan
+# in ROADMAP_ALOLA.md "Gap batches"). Run by alola.py at its end, in its own namespace (MAPS, GEO and every helper there),
+# after the batch 19 parts. The rules live in src/world/alola_gaps.py. Facts from Bulbapedia; game text in our words.
+
+_GAPS = "alola_gaps"
+
+# ---------------------------------------------------------------- G1: Mr. Hyper (USUM: Hau'oli's Shopping Mall, after the title)
+_add_person(HAUOLI_CITY["rooms"]["mall"], *_art_near(HAUOLI_CITY["rooms"]["mall"], 14, 23), [
+    {"text": "Mr. Hyper", "action": "EVENT", "_look": "sheet:kx_man_1.png", "condition": [ALOLA_CHAMP],
+     "event": {"world": _GAPS, "hyper": True}},
+    _say("Mr. Hyper", "Mr. Hyper: I am Mr. Hyper! Become Champion, then come back for some HYPER training!",
+         _look="sheet:kx_man_1.png", condition=["not:" + ALOLA_CHAMP])])
+
+# ---------------------------------------------------------------- G1: Samson Oak's prizes are Totem-sized (USUM)
+for _o in HEAHEA_BEACH["people"]:
+    for _c in (_o if isinstance(_o, list) else [_o]):
+        _e = _c.get("event") if isinstance(_c, dict) else None
+        if _c.get("text") == "Samson Oak" and _e and _e.get("gift_pokemon"):
+            _c["event"] = {"lines": _e["lines"], "world": _GAPS, "flag": _e["flag"],
+                           "totem_gift": {"id": _e["gift_pokemon"], "level": _e.get("gift_level", 30)}}
+
+# ---------------------------------------------------------------- G1: Looker's reward, $1,000,000 (Sun / Moon part 30)
+for _o in AETHER_PARADISE["rooms"]["lab_b"]["people"]:
+    for _c in (_o if isinstance(_o, list) else [_o]):
+        _e = _c.get("event") if isinstance(_c, dict) else None
+        if _c.get("text") == "Wicke" and _e and _e.get("flag") == "al_ub_done":
+            _e["lines"] = [ln for ln in _e["lines"] if "received" not in ln] + ["Anabel: Looker said to say... thanks for everything."]
+            _e["gift_item"] = {"money": 1000000, "BEAST_BALL": 10}
+
+# ---------------------------------------------------------------- G1: the Alola Photo Club (Hau'oli City, zones 75 / 76)
+# Door 305 opens on the club's lobby (Ultra Moon zone 75: its receptionist, person 1, and a member, person 2); the lobby's
+# back door (302) leads to the studio (zone 76), where the photographer takes your photo (src/states/photo_club.py).
+HAUOLI_CITY["rooms"].update({
+    "photo": _room("HAUOLI_ROOM_75", {
+        1: _say("Receptionist", "Receptionist: Welcome to the Alola Photo Club! The studio's through the back - say cheese!"),
+        2: _say("Member", "Member: A photo with your Pokemon on a beach backdrop... that's the Alola way!")}, 13,
+        {302: "photo_studio"}),
+    "photo_studio": _room("HAUOLI_ROOM_76", {}, None, {301: "photo"}),
+})
+_px, _py = _open_door(HAUOLI_CITY, "HAUOLI_CITY", 305, "house", "photo")
+_rooms_out(HAUOLI_CITY, {"photo": (_px, _py)})
+_st = HAUOLI_CITY["rooms"]["photo_studio"]
+_add_person(_st, *_art_near(_st, 8, 6), {"text": "Photographer", "action": "EVENT", "_look": "sheet:kx_tourist_m.png",
+                                         "event": {"world": _GAPS, "photo": True}})
+
+# ---------------------------------------------------------------- G2: the Battle Royal Dome's ranks (USUM)
+# The lobby's counter (Ultra Moon's): the third receptionist from the left enters you (src/world/alola_gaps.py
+# royal_rank) once the story's practice round is done; the first, second and fourth trade BP (battle_points usum_royal_*).
+_dome = ROYAL_AVENUE["rooms"]["dome"]
+for _i, _o in enumerate(_dome["people"]):
+    if isinstance(_o, dict) and _o.get("text") == "Clerk":
+        _dome["people"][_i] = [dict(_o, text="Receptionist", condition=[B5_ROYAL], event={"world": _GAPS, "royal_rank": True}),
+                               dict(_o, condition=["not:" + B5_ROYAL])]
+for (_x, _y), (_shop, _name) in {(15, 3): ("usum_royal_1", "Exchange: stat items"),
+                                 (16, 3): ("usum_royal_2", "Exchange: Power items"),
+                                 (19, 3): ("usum_royal_4", "Exchange: held items")}.items():
+    _add_person(_dome, *_art_near(_dome, _x, _y), {"text": _name, "action": "BP_SHOP", "shop": _shop,
+                                                   "_look": "sheet:kx_lady.png", "condition": [B5_ROYAL]})

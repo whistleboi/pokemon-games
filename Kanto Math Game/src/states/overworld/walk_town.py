@@ -214,7 +214,8 @@ def _pp_enc(town):
     """An Encounter Pass Power working (Black 2's C-Gear, src/world/funfest.py): more or fewer wild Pokemon."""
     from src.world import funfest
     from src.pokemon import field_abilities   # (the lead's Stench / Arena Trap and the like, 12-13)
-    return funfest.encounter_mult(town.game.story_manager) * field_abilities.rate_mult(town.game, getattr(town, "area_key", None))
+    from src.world import boosts   # (an Encounter / Stealth boost from any source: src/world/boosts.py)
+    return boosts.encounter_mult(town.game.story_manager) * field_abilities.rate_mult(town.game, getattr(town, "area_key", None))
 
 
 class WalkTownState(TownWalkUps, CityState):

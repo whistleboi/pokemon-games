@@ -95,7 +95,7 @@ SPECIAL_RIBBONS = {"GORGEOUS": "Gorgeous Ribbon", "ROYAL": "Royal Ribbon", "GORG
                    "LEGEND": "Legend Ribbon",   # (HGSS: every Pokemon on the team that beats Red on Mt. Silver; Johto 12-14)
                    # (Alola batch 19, Ultra Sun / Ultra Moon's: src/world/alola_ribbons.py)
                    "BEST_FRIENDS": "Best Friends Ribbon", "ALOLA_CHAMPION": "Alola Champion Ribbon",
-                   "BATTLE_TREE_GREAT": "Battle Tree Great Ribbon", "BATTLE_TREE_MASTER": "Battle Tree Master Ribbon",
+                   "BATTLE_TREE_GREAT": "Battle Tree Great Ribbon", "BATTLE_TREE_MASTER": "Battle Tree Master Ribbon", "BATTLE_ROYAL_MASTER": "Battle Royal Master Ribbon",   # (a Master Rank Battle Royal won: Alola gap G2)
                    # (Kalos 12-11, X's Battle Maison: a Chatelaine beaten - Normal, then Super: frontier.after_battle)
                    "PALDEA_CHAMPION": "Paldea Champion Ribbon",   # (12-12: Scarlet / Violet - the League's register, the Ace Tournament)
                    "SKILLFUL_BATTLER": "Skillful Battler Ribbon", "EXPERT_BATTLER": "Expert Battler Ribbon"}   # (given, Platinum's Julia and Dr. Footstep: Sinnoh 11-25; the line below:

@@ -2526014,7 +2526014,7 @@
    "cccc.................c........cccccccccccccccccc.......cccccccccc....ccccccc......ccccccc..cccccccccccccccccccccccc",
    "cccc..........................cccccccccccccccccc...c...cccccccccc....ccccccc......ccccccc..cccccccccccccccccccccccc",
    "cccc...........D..............ccccccccccccccc.....cc...cccccccccc....ccccccc.......cccccc..cccccccccccccccccccccccc",
-   "cccc..........................ccccccccc.D..c......cc...cccccccccc....ccccc.c........ccccc..cccccccccccccccccccccccc",
+   "cccc..........................ccccccccc.D..c......cc...cccccccccc....ccccLDL........ccccc..cccccccccccccccccccccccc",
    "cccc..........................ccccccccc....c......cc...cccccccHDH.......c..c........cIDIc..cccccccccccccccccccccccc",
    "cccc..........................ccccccccc....c....cccc.......................................cccccccccccccccccccccccc",
    "cccc..........................ccccccccc....ccccccccc...............................N.......cccccccccccccccccccccccc",
@@ -2526086,7 +2526086,8 @@
    "H": "house",
    "I": "house",
    "J": "house",
-   "K": "house"
+   "K": "house",
+   "L": "house"
   },
   "roofs": {
    "_picture": {
@@ -2527816,7 +2527817,7 @@
      "cc......ccccc................<.......ccc",
      "cc.........N.........................ccc",
      "cc........N.................N........ccc",
-     "cc..N..............................N.ccc",
+     "cc..N.........N....................N.ccc",
      "cc...................................ccc",
      "ccccccccccccccccc.....cccccccccccccccccc",
      "cccccccccccccccccc...ccccccccccccccccccc",
@@ -2528148,6 +2528149,33 @@
        "flag": "al_mall_trash_3"
       }
      },
+     [
+      {
+       "text": "Mr. Hyper",
+       "action": "EVENT",
+       "_look": "sheet:kx_man_1.png",
+       "condition": [
+        "beat_alola_champion"
+       ],
+       "event": {
+        "world": "alola_gaps",
+        "hyper": true
+       }
+      },
+      {
+       "text": "Mr. Hyper",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Mr. Hyper: I am Mr. Hyper! Become Champion, then come back for some HYPER training!"
+        ]
+       },
+       "_look": "sheet:kx_man_1.png",
+       "condition": [
+        "not:beat_alola_champion"
+       ]
+      }
+     ],
      {
       "text": "Trash",
       "action": "EVENT",
@@ -2528342,6 +2528370,112 @@
      }
     ],
     "signs": []
+   },
+   "photo": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccc",
+     "cccccccccccccccc",
+     "cccccccccccccccc",
+     "cccc.^.Ncccccccc",
+     "cc.......cNcc.cc",
+     "cc............cc",
+     "ccc...........cc",
+     "ccc...........cc",
+     "cccccccc......cc",
+     "cccccccccccvcccc",
+     "cccccccccccccccc",
+     "cccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:74,48",
+     "^": "ROOM:photo_studio"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HAUOLI_ROOM_75.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Member",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Member: A photo with your Pokemon on a beach backdrop... that's the Alola way!"
+       ]
+      }
+     },
+     {
+      "text": "Receptionist",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Receptionist: Welcome to the Alola Photo Club! The studio's through the back - say cheese!"
+       ]
+      }
+     }
+    ],
+    "signs": []
+   },
+   "photo_studio": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccc",
+     "ccccccccccccccccc",
+     "ccccccccccccccccc",
+     "cccccc.....cccccc",
+     "ccccc.......ccccc",
+     "ccccc........cccc",
+     "cccc....N....cccc",
+     "cccc....c....cccc",
+     "cccc.........cccc",
+     "ccccc........cccc",
+     "ccccc.......ccccc",
+     "ccccccc...ccccccc",
+     "cccccccc.cccccccc",
+     "cccccccc^cccccccc",
+     "ccccccccccccccccc",
+     "ccccccccccccccccc"
+    ],
+    "exits": {
+     "^": "ROOM:photo"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_HAUOLI_ROOM_76.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Photographer",
+      "action": "EVENT",
+      "_look": "sheet:kx_tourist_m.png",
+      "event": {
+       "world": "alola_gaps",
+       "photo": true
+      }
+     }
+    ],
+    "signs": []
    }
   },
   "inside": {
@@ -2528354,7 +2528488,8 @@
    "63,49": "malasada",
    "86,49": "police",
    "15,47": "ilima",
-   "54,22": "mall"
+   "54,22": "mall",
+   "74,48": "photo"
   },
   "edge_to": {
    "114,38": [
@@ -2538213,7 +2538348,7 @@
      "cccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccc",
-     "ccccccccccccccc..N...ccccccccccccccc",
+     "cccccccccccccccNNN.N.ccccccccccccccc",
      "cccccccccccccc........cccccccccccccc",
      "ccccccccccccc..........ccccccccccccc",
      "ccccccccccc.............cccccccccccc",
@@ -2538258,17 +2538393,65 @@
     },
     "people": [
      {
-      "text": "Clerk",
-      "action": "EVENT",
-      "event": {
-       "lines": [
-        "Clerk: Step up to the Battle Royal Dome - who'll be left standing?"
+      "text": "Exchange: stat items",
+      "action": "BP_SHOP",
+      "shop": "usum_royal_1",
+      "_look": "sheet:kx_lady.png",
+      "condition": [
+       "al_battle_royal"
+      ]
+     },
+     {
+      "text": "Exchange: Power items",
+      "action": "BP_SHOP",
+      "shop": "usum_royal_2",
+      "_look": "sheet:kx_lady.png",
+      "condition": [
+       "al_battle_royal"
+      ]
+     },
+     [
+      {
+       "text": "Receptionist",
+       "action": "EVENT",
+       "event": {
+        "world": "alola_gaps",
+        "royal_rank": true
+       },
+       "_look": "sheet:b2_c79.png",
+       "_file_person": [
+        "BATTLE_ROYAL_DOME",
+        7
+       ],
+       "condition": [
+        "al_battle_royal"
        ]
       },
-      "_look": "sheet:b2_c79.png",
-      "_file_person": [
-       "BATTLE_ROYAL_DOME",
-       7
+      {
+       "text": "Clerk",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Clerk: Step up to the Battle Royal Dome - who'll be left standing?"
+        ]
+       },
+       "_look": "sheet:b2_c79.png",
+       "_file_person": [
+        "BATTLE_ROYAL_DOME",
+        7
+       ],
+       "condition": [
+        "not:al_battle_royal"
+       ]
+      }
+     ],
+     {
+      "text": "Exchange: held items",
+      "action": "BP_SHOP",
+      "shop": "usum_royal_4",
+      "_look": "sheet:kx_lady.png",
+      "condition": [
+       "al_battle_royal"
       ]
      },
      {
@@ -2544398,9 +2544581,12 @@
       "lines": [
        "Samson Oak: 20 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
       ],
-      "gift_pokemon": 735,
-      "gift_level": 30,
-      "flag": "al_samson20"
+      "world": "alola_gaps",
+      "flag": "al_samson20",
+      "totem_gift": {
+       "id": 735,
+       "level": 30
+      }
      }
     },
     {
@@ -2544416,9 +2544602,12 @@
       "lines": [
        "Samson Oak: 20 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
       ],
-      "gift_pokemon": 2002,
-      "gift_level": 30,
-      "flag": "al_samson20"
+      "world": "alola_gaps",
+      "flag": "al_samson20",
+      "totem_gift": {
+       "id": 2002,
+       "level": 30
+      }
      }
     },
     {
@@ -2544433,9 +2544622,12 @@
       "lines": [
        "Samson Oak: 40 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
       ],
-      "gift_pokemon": 2018,
-      "gift_level": 30,
-      "flag": "al_samson40_0"
+      "world": "alola_gaps",
+      "flag": "al_samson40_0",
+      "totem_gift": {
+       "id": 2018,
+       "level": 30
+      }
      }
     },
     {
@@ -2544450,9 +2544642,12 @@
       "lines": [
        "Samson Oak: 40 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
       ],
-      "gift_pokemon": 752,
-      "gift_level": 30,
-      "flag": "al_samson40_1"
+      "world": "alola_gaps",
+      "flag": "al_samson40_1",
+      "totem_gift": {
+       "id": 752,
+       "level": 30
+      }
      }
     },
     {
@@ -2544467,9 +2544662,12 @@
       "lines": [
        "Samson Oak: 50 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
       ],
-      "gift_pokemon": 754,
-      "gift_level": 30,
-      "flag": "al_samson50_0"
+      "world": "alola_gaps",
+      "flag": "al_samson50_0",
+      "totem_gift": {
+       "id": 754,
+       "level": 30
+      }
      }
     },
     {
@@ -2544484,9 +2544682,12 @@
       "lines": [
        "Samson Oak: 50 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
       ],
-      "gift_pokemon": 758,
-      "gift_level": 30,
-      "flag": "al_samson50_1"
+      "world": "alola_gaps",
+      "flag": "al_samson50_1",
+      "totem_gift": {
+       "id": 758,
+       "level": 30
+      }
      }
     },
     {
@@ -2544501,9 +2544702,12 @@
       "lines": [
        "Samson Oak: 70 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
       ],
-      "gift_pokemon": 738,
-      "gift_level": 30,
-      "flag": "al_samson70_0"
+      "world": "alola_gaps",
+      "flag": "al_samson70_0",
+      "totem_gift": {
+       "id": 738,
+       "level": 30
+      }
      }
     },
     {
@@ -2544518,9 +2544722,12 @@
       "lines": [
        "Samson Oak: 70 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
       ],
-      "gift_pokemon": 777,
-      "gift_level": 30,
-      "flag": "al_samson70_1"
+      "world": "alola_gaps",
+      "flag": "al_samson70_1",
+      "totem_gift": {
+       "id": 777,
+       "level": 30
+      }
      }
     },
     {
@@ -2544535,9 +2544742,12 @@
       "lines": [
        "Samson Oak: 80 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
       ],
-      "gift_pokemon": 778,
-      "gift_level": 30,
-      "flag": "al_samson80"
+      "world": "alola_gaps",
+      "flag": "al_samson80",
+      "totem_gift": {
+       "id": 778,
+       "level": 30
+      }
      }
     },
     {
@@ -2544552,9 +2544762,12 @@
       "lines": [
        "Samson Oak: 93 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
       ],
-      "gift_pokemon": 743,
-      "gift_level": 30,
-      "flag": "al_samson100_0"
+      "world": "alola_gaps",
+      "flag": "al_samson100_0",
+      "totem_gift": {
+       "id": 743,
+       "level": 30
+      }
      }
     },
     {
@@ -2544569,9 +2544782,12 @@
       "lines": [
        "Samson Oak: 93 Totem Stickers! Alola-la! This Totem-sized Pokemon is yours!"
       ],
-      "gift_pokemon": 784,
-      "gift_level": 30,
-      "flag": "al_samson100_1"
+      "world": "alola_gaps",
+      "flag": "al_samson100_1",
+      "totem_gift": {
+       "id": 784,
+       "level": 30
+      }
      }
     },
     {
@@ -2547374,11 +2547590,11 @@
         "lines": [
          "Wicke: Every Ultra Beast safe and sound - on behalf of the Aether Foundation, thank you!",
          "Anabel: Looker and I are off on our paid leave. HQ asked me to pass this on.",
-         "{player_name} received a Big Nugget and ten Beast Balls!"
+         "Anabel: Looker said to say... thanks for everything."
         ],
         "flag": "al_ub_done",
         "gift_item": {
-         "BIG_NUGGET": 1,
+         "money": 1000000,
          "BEAST_BALL": 10
         }
        }

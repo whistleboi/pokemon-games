@@ -304,11 +304,23 @@ def next_trainer(game, fac):
             info["held"] = list(BRAIN_HELD[fac][1 if is_gold else 0])
         if fac in DOUBLES:   # (Blue's Double Battle)
             info["double"] = True
-        return info
+        return super_cap(fac, info)
     if fac in TREE:   # (the Tree's own Trainers and sets, Ultra Moon's: src/world/battle_tree.py, Alola batch 20)
         from src.world import battle_tree
-        return battle_tree.tree_trainer(game, fac)
+        return super_cap(fac, battle_tree.tree_trainer(game, fac))
     return next_plain(game, fac)
+
+
+SUPER_LEVEL = 50
+
+
+def super_cap(fac, info):
+    """The Tree's Super courses are fought at Lv. 50 (Alola gap G1, 12-14, as USUM): every foe Lv. 50, yours above it battle
+    at 50 for that battle (main's "level_cap": no Exp.)."""
+    if fac in SUPER_OF:
+        info["levels"] = [SUPER_LEVEL] * len(info.get("team") or [])
+        info["battle_options"] = dict(info.get("battle_options") or {}, level_cap=SUPER_LEVEL)
+    return info
 
 
 def next_plain(game, fac):
