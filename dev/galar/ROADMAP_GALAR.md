@@ -473,8 +473,18 @@ Battle Stadium, Rotom Rally's board, the Boutique and the Hairdresser (shop rule
       six TM-less TRs + Cracked Pot -> a Star Piece - ours). Armorite Ore (Shield's icon, item 1588): 1-3 from an Isle
       raid, Digging Ma 500 W a dig, Snowslide's highlight; the Dojo student tutor (5 ore a move's TM, 14 of the 19 - 5
       have no TM), Digging Pa (7 ore -> 1,000-3,000 W), the Workout Sea woman (10 ore: EVs reset). Places, Pa's Watts,
-      Ma's haul: ours. Batch 2 left: Restricted Sparring, the daily Dojo rematches, Lady Clear / Regina (the Diglett
-      gifts were already in, 12-07).
+      Ma's haul: ours. (The Diglett gifts were already in, 12-07; Lady Clear is the Workout Sea EV woman.)
+      Batch 2 DONE 12-15 (src/world/galar_dojo.py; check galar_g13 parts 4-6): Restricted Sparring on the Battle Court
+      (after Mustard's last battle; a type, three of it - no specials, species or held items twice; Lv 50; two rests a
+      challenge; 3 BP a win, 20 every fifth, +30 the first five in a type; all 18: the Casual Tee as a flag - no clothes
+      but uniforms; the students' teams are the Battle Tower's trainers by streak - ours, the page has none). The rival's
+      daily rematch (Bulbapedia's teams, the Star Tournament's stronger one once won; the Slowbro / Slowking Dynamaxes)
+      and Honey's (once 1,000,000 W are donated; G-Max Blastoise if you took Bulbasaur, else Venusaur - ours). Honey takes
+      Watt donations (Bulbapedia's tiers): the vending machine (drinks 30-50k, vitamins 200-400k at the page's prices, a
+      student minds it - no machine prop), her battle at 1M; the stylist, Rotomi, card art and stroll only thanked for;
+      the fridge (100k) waits for G15's curry. Regina: a Galar-native Pokemon for its other form at Lv 15, any number of
+      times, by version; she moves Workout Sea -> Training Lowlands -> Soothing Wetlands after each trade (spots ours).
+      G13 complete.
 - [ ] G14. Battle forms (two batches): a raid-style 2-v-1 / 4-v-1 form on the Max Lair's partner engine - Motostoke's
       wild-plus-trainer battles (galar.py's Motostoke mission), the post-game stadium battles as 4-player Max Raids, the
       Eternamax raid with Zacian and Zamazenta beside you.
