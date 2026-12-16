@@ -23,9 +23,9 @@ def load(site, name):
     return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
 
 
-def main(site):
-    page = open(os.path.join(site, "index.html"), encoding="utf-8").read()
-    live = json.loads(re.search(r"const SITE = (\{.*?\});", page).group(1))["live"]
+def pages(site, live):
+    """Every page the built site has (its hash), and the hand-made or built HTML to check in them: (pages, [(page, html)]).
+    build_site.py counts them for the front page."""
     sp = load(site, "species.json")
     mech = load(site, "mechanics.json")
     jour = load(site, "journal.json")
@@ -48,6 +48,13 @@ def main(site):
         texts += [(f"place-{slug(k)}", p.get("html", "")) for k, p in d.get("places", {}).items()]
         texts += [(f"building-{k}", b.get("html", "")) for k, b in d.get("buildings", {}).items()]
         texts += [(f"trainer-{k}", "".join(x.get("html", "") for x in t.get("battles", []))) for k, t in d.get("trainers", {}).items()]
+    return ok, texts
+
+
+def main(site):
+    page = open(os.path.join(site, "index.html"), encoding="utf-8").read()
+    live = json.loads(re.search(r"const SITE = (\{.*?\});", page).group(1))["live"]
+    ok, texts = pages(site, live)
     broken, leftovers = [], []
     for where, html in texts:
         for m in re.finditer(r'<a\b[^>]*href="#([^"]*)"[^>]*>', html):
