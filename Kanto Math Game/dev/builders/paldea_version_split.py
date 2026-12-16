@@ -3,6 +3,8 @@ outbreaks and raids"). Who is whose, and each one's weight: Scarlet's own table 
 kanto_handoff/paldea_rom_tools/svcontent.py wild). Where: the file's twins stand in the same places (Larvitar and Bagon,
 Skrelp and Clauncher...); the rest from each one's Bulbapedia page. Each pool with an exclusive gets a _SCARLET_ and a _VIOLET_
 pool, named in its areas' "version_pools" (src/world/version_pools.py); the shared one stays for a save with no side.
+The coasts' and rivers' Surf tables hold the file's own rows for both, at their levels, so there the sides only part (no twin put in);
+paldea_surf.py writes those.
 Area Zero, Kitakami and the Terarium have theirs already. Re-run safe.
     python -I -X utf8 dev/builders/paldea_version_split.py
 """
@@ -39,7 +41,7 @@ def split(name, pool):
     out = {}
     for side in ("SCARLET", "VIOLET"):
         got = {k: v for k, v in pool.items() if OWN.get(k, (side,))[0] == side}
-        if side == "VIOLET":
+        if side == "VIOLET" and "_SURF_" not in name:
             for a, b in TWINS.items():
                 if a in pool and b not in got:
                     got[b] = pool[a]

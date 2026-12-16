@@ -1240,7 +1240,8 @@ Every line above was sorted against main 0b53e902d; the sorted list and Jordan's
 - Moved off the file's own spot because it's under water or on no ground of ours (nearest dry tile): an Area Two ball, 112 m up under a pool (269,169 to 275,169); a Tagtree ball (4 tiles); Arven at the False Dragon (6 tiles); a chest on Casseroya (14 tiles); four treasure spots off Casseroya's and Glaseado's coasts; a few beach balls by 1 to 5. Lugia, Kyogre, Latias, one South Six ball and six wild Tera Pokemon float at the file's own spots.
 - Ours: the river ford west of Levincia is waded (its bed is up to 1.6 m under; the only way on foot to East Two's table land). Casseroya's hanging log bridges are walked as one line of tiles. Paths up six islets that hold items.
 - Cascarrafa and West Province (Area Two) meet only at a stream under the city's wall, 2.5 m deep: swum now, walked before.
-- Surf tables: the file's swimmers for each area, sea or fresh by how much of each the map holds (dev/builders/paldea_surf.py). One map has one Surf table, so a map with both mixes them. To verify: the Violet-only rows.
+- Surf tables: the file's swimmers for each area, sea or fresh by how much of each the map holds (dev/builders/paldea_surf.py). One map has one Surf table, so a map with both mixes them. By version like the seas (12-15): Skrelp and Dragalge Scarlet's, Clauncher and Clawitzer Violet's, the only split swimmers in the file; the other version's come in Tera Raids and the Version Trade.
 - East Sea 2 and North Sea 1 no longer join: our hop between them (12-09) crossed the mountain border. Each is swum to from its own coast.
 - A save on ground that is water now wakes on the nearest land.
+- To fix: across the open sea some far-off cliffs end in jagged, cut-off edges (several sea maps; the hub's notes, paldea_sea_level_places.png).
 - Battle pictures re-shot, 14 maps with a new water one.

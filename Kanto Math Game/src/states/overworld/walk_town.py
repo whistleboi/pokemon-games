@@ -1937,14 +1937,17 @@ class WalkTownState(TownWalkUps, CityState):
         nearest place its ways out lead to with one (a sea route's whole table, out by the water); else Tentacool."""
         data = self.game.loader.area_data
         places = data.get("STORY_PROGRESSION", {})
+        from src.world import version_pools as _vp   # (the save's version's own: Levincia's Clauncher is Violet's, 12-15)
 
         def own(key, by_sea=False):
             entry = places.get(key) or {}
-            for name in (entry.get("surf_pool_percentages"), f"{key}_SURF_PERCENTAGES"):
+            named = lambda k: _vp.pool_name(self.game.story_manager, entry, k)   # noqa: E731
+            for name in (named(entry.get("surf_pool_percentages")), named(f"{key}_SURF_PERCENTAGES")):
                 if name and isinstance(data.get(name), dict) and data[name]:
                     return data[name]
-            if by_sea and isinstance(data.get(entry.get("wild_pool_percentages")), dict):
-                return data[entry["wild_pool_percentages"]] or None
+            sea = named(entry.get("wild_pool_percentages"))
+            if by_sea and isinstance(data.get(sea), dict):
+                return data[sea] or None
             return None
         pool = own(self.area_key)
         if pool:
