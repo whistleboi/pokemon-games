@@ -229,4 +229,13 @@ for region, town in TOWNS.items():
     m.close(); frame(dm.SINK + 2)
     check(g.current_state is b, f"   away again ({name()})")
 
+print("7) Unova's C-Gear, for a save already past Bianca")
+story.current_area_key = "ACCUMULA_TOWN"
+for k in ("b2_bianca_tm274", "b2_cgear_given", "beat_unova_champion"):
+    story.story_flags.pop(k, None)
+story.inventory.pop("C_GEAR", None)
+check(dm.device_for(g) is None, "before her: the pop-up list")
+story.story_flags["b2_bianca_tm274"] = True
+check((dm.device_for(g) or {}).get("title") == "C-GEAR" and story.inventory.get("C_GEAR") == 1, "past her without one: the MENU opens on it, and it's in the Bag")
+
 print(f"##### {fails} failures")

@@ -277,6 +277,8 @@ g.walk_town_pos, g.walk_town_room = (7, 35), None
 g.change_state(CityState(g))
 play(lambda: flags.get("b2_bianca_return") and idle(), 3000)
 check(flags.get("b2_bianca_return") and story.inventory.get("TM274", 0) >= 1, "Bianca's present outside: TM274 Return")
+from src.states.systems import device_menu as _dm
+check(story.inventory.get("C_GEAR", 0) == 1 and (_dm.device_for(g) or {}).get("title") == "C-GEAR", "and the C-Gear: the MENU opens on it")
 said.clear()
 story.current_area_key, story.last_area_key = "UNOVA_ROUTE_20", "FLOCCESY_TOWN"
 g.change_state(PlayState(g))

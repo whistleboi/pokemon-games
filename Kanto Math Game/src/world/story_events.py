@@ -898,7 +898,7 @@ EVENTS = {
     "b2_pecha": {"gift_item": {"PECHA_BERRY": 3}, "flag": "b2_cheren_pecha"},
     "b2_medal_box": {"gift_item": {"MEDAL_BOX": 1}, "flag": "b2_medal_box"},   # (Floccesy: Mr. Medal; the Medal Rally starter set)
     "b2_alder_oran": {"gift_item": {"ORAN_BERRY": 5}, "flag": "b2_alder_oran_berries"},   # (Route 19, Alder's second meeting)
-    "b2_bianca_return": {"gift_item": {"TM274": 1}, "flag": "b2_bianca_tm274"},   # (B2W2's TM27 Return; the C-Gear: online, left out)
+    "b2_bianca_return": {"gift_item": {"TM274": 1, "C_GEAR": 1}, "flag": "b2_bianca_tm274"},   # (B2W2's TM27 Return and the C-Gear, Unova's MENU: 12-15)
     # (batch 2, 11-20: Virbank City, the Complex, Roxie's Gym, Pokestar Studios, Team Plasma at the docks)
     "b2_mom_call": {"scene": "xtransceiver", "caller": "Mom", "pic": "sheet:b2_mom.png", "flag": "b2_mom_called", "call": [
         "Mom: Hi, {player_name}! Can you see me? I wanted to try this Xtransceiver out!",

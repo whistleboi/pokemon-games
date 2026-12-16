@@ -395,7 +395,6 @@ _aide = [c for c in opts(tmaps["NUVEMA_TOWN"]["rooms"]["lab"]) if (c.get("event"
 check(_aide and any((c.get("event") or {}).get("travel") == "NUVEMA_TOWN" for c in opts(_el)), "Nuvema's lab aide links the C-Gear to the Entralink; its guide sends you back")
 check(SP["ENTRALINK"]["area_type"] == "dungeon" and not SP["ENTRALINK"].get("explore_options") and len(opts(_el)) == 7,
       "the Entralink walked, its six people with Black 2's lines and the visiting adventurer (12-13), no menu")
-flags["b2_cgear_given"] = True   # (the aide's C-Gear first: the Funfest batch, 12-13)
 _st = town("NUVEMA_TOWN", (2, 9), "lab", face=(0, -1))
 talk(_st, _aide[0]["text"]); _st = until(("DungeonState",), 300)
 check(story.current_area_key == "ENTRALINK" and tuple(_st.run.player) == (32, 42), f"the C-Gear takes you there ({story.current_area_key}, {tuple(getattr(getattr(_st, 'run', None), 'player', ()) or ())})")
@@ -720,7 +719,7 @@ _eo = {o["text"]: o for o in opts(el)}
 check(_eo.get("Guide by the Entree", {}).get("event", {}).get("funfest") == "entree"
       and _eo.get("Visiting adventurer", {}).get("event", {}).get("funfest") == "visitor",
       "the Entralink: the guide by the Entree opens the Entree, a visiting adventurer hosts missions")
-check(any(o.get("event", {}).get("gift_item") == {"C_GEAR": 1} for o in opts(lab)), "Nuvema's lab aide gives the C-Gear")
+check(not any("C_GEAR" in (o.get("event", {}).get("gift_item") or {}) for o in opts(lab)), "Nuvema's lab aide only links the C-Gear: it's Bianca's gift (unova_b1)")
 from src.pokemon import items as _it
 check(_it.known("C_GEAR") and _it.known("PASS_ORB") and "cgear" in _it.FIELD["C_GEAR"], "the C-Gear (a Bag key item) and Pass Orbs")
 ds = walked("UNOVA_ROUTE_6", (14, 11))
