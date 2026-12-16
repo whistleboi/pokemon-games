@@ -252,7 +252,7 @@ for k, m in T.items():   # (baked heights are used only where the water tiles ag
     sea = "o~x" + "".join(m.get("surf_exits") or ())
     if any(bool(low[y, x]) != (c in sea or (x, y) in wet) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c != "#"):
         off.append(k)
-check(not off and sum(len(m.get("wet") or ()) for m in T.values() if isinstance(m, dict)) == 9, f"the nine on the water keep it water ({off or 'all agree'})")
+check(not off and sum(len(m.get("wet") or ()) for m in T.values() if isinstance(m, dict)) == 17, f"those on the water keep it water ({off or 'all agree'})")
 flags.pop(pt.FLAG, None)
 check([pt.points(n) for n in (14, 18, 24, 41, 49, 72, 86)] == [1900, 2000, 2200, 2600, 2800, 3000, 3200], "League Points by level")
 sp = next(t["key"] for _k, t in tera if t["key"].startswith("stellar_"))

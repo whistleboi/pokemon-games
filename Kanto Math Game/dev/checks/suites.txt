@@ -568,6 +568,7 @@ paldea_leaders         paldea   battle   # (12-12, F14: the eight Gym Leaders fo
 paldea_live3d          paldea   live3d   # (12-12, F14: every walked map has its scene; one map per camera kind drawn four ways)
 paldea_picnic          paldea   live3d   # (12-15: the live picnic - the team on its own, petting, the ball game, the washing game)
 paldea_synchro         paldea   quick   # (12-15: Stellar for your own Pokemon - the chef, Tera Blast, the boost; the Synchro Machine - run, swim, glide, LET'S GO as your lead)
+paldea_sea             paldea   maps,quick   # (12-15: Scarlet's real water over the mainland - nobody under it or cut off, the story on foot before the swimming ride, old saves woken ashore, river crossings, the Surf tables)
 paldea_centers         paldea   look   # (12-12, F14: every Center stand Scarlet's file places has its nurse and shop; the shops' own shelves)
 paldea_lp              paldea   quick   # (12-12, F9: League Points, materials, the TM Machine; hidden items new each day; mass outbreaks)
 paldea_raids           paldea   quick   # (12-12, F9: Tera Raid rules - a crystal's raid of the day, own moves, shield, cheers, time, rewards)
