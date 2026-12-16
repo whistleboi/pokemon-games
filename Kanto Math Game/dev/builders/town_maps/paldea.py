@@ -514,52 +514,57 @@ SEAMS = _seams({"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POC
                **B7, **B8, **B9, **B11})
 
 SEA_LETTERS = "wuapedfmnr"   # (Batch 11: a map's own surf ways out - dungeon.py art_recipe's "surf_exits", Hisui's way)
-SEA_TOWNS = ("PORTO_MARINADA",)   # (a walked town's ways out are its EXIT_CHARS only: the port's 9 tiles of harbour mouth
-#  stay shut - West Sea 1 meets it on land and over West Two's water beside it; SKIPPED_TO_VERIFY)
 
 
 def _sea_joins(maps):
-    """Where water runs on from a sea map into another map's water: a surf way out each side, a letter of its own per
-    neighbour in the map's "surf_exits" (you swim across it). Only pairs with a sea map in them; the coast's own maps
-    met nothing by water before Batch 11."""
-    wet = {}
+    """Where water runs on from one map into another's: a surf way out each side, a letter of its own per neighbour in the
+    map's "surf_exits" (you swim across it). 12-15 (Scarlet's real sea level): the rivers and lakes cross between the land's
+    own maps too, so every pair is joined, the walked towns with them (walk_town reads "surf_exits"); a fall on the line
+    (more than 1.5 units, 3 m, from one side's water to the other's) isn't swum over."""
+    wet, hts = {}, {}
     for key in maps:
+        if key in CAVE_MAPS:
+            continue
         for y, r in enumerate(GEO[key]["rows"]):
             for x, c in enumerate(r):
                 if c == "o":
                     wet[_cell(key, x, y)] = (key, x, y)
+    rank = {k: i for i, k in enumerate(list(SEA_KEYS) + [k for k in maps if k not in SEA_KEYS])}
+
+    def _h(k, x, y):
+        if k not in hts:
+            hts[k] = _walk_h(k)
+        return float(hts[k][y, x])
     count = {}
-    for a in SEA_KEYS:
+    for (cx, cz), (a, x, y) in sorted(wet.items(), key=lambda q: (rank[q[1][0]], q[1][2], q[1][1])):
         A = maps[a]
-        for y, r in enumerate(GEO[a]["rows"]):
-            for x, c in enumerate(r):
-                if c != "o" or A["art"][y][x] != "o":
-                    continue
-                cx, cz = _cell(a, x, y)
-                for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                    o = wet.get((cx + dx, cz + dz))
-                    if not o or o[0] == a or o[0] in SEA_TOWNS:
-                        continue
-                    b, x2, y2 = o
-                    B = maps[b]
-                    if B["art"][y2][x2] != "o" or (b in SEA_KEYS and b < a):   # (each sea-sea pair once: from its first key)
-                        continue
-                    for m, k_to, (px, py), (qx, qy) in ((A, b, (x, y), (x2, y2)), (B, a, (x2, y2), (x, y))):
-                        tgt = KEYS.get(k_to, k_to)
-                        ch = next(c_ for c_ in SEA_LETTERS if m["exits"].get(c_) in (None, tgt))
-                        m["exits"][ch] = tgt
-                        m["art"][py][px] = ch
-                        m["edge_to"]["%d,%d" % (px, py)] = [qx, qy]
-                        if ch not in m.setdefault("surf_exits", []):
-                            m["surf_exits"].append(ch)
-                    count[(a, b)] = count.get((a, b), 0) + 1
-                    break
+        for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            o = wet.get((cx + dx, cz + dz))
+            if not o or o[0] == a or rank[o[0]] < rank[a] or A["art"][y][x] != "o":   # (each pair once: from its first map)
+                continue
+            b, x2, y2 = o
+            B = maps[b]
+            if B["art"][y2][x2] != "o" or a not in SEA_KEYS and abs(_h(a, x, y) - _h(b, x2, y2)) > 1.5:
+                continue
+            for m, k_to, (px, py), (qx, qy) in ((A, b, (x, y), (x2, y2)), (B, a, (x2, y2), (x, y))):
+                tgt = KEYS.get(k_to, k_to)
+                ch = next(c_ for c_ in SEA_LETTERS if m["exits"].get(c_) in (None, tgt))
+                m["exits"][ch] = tgt
+                m["art"][py][px] = ch
+                m["edge_to"]["%d,%d" % (px, py)] = [qx, qy]
+                if ch not in m.setdefault("surf_exits", []):
+                    m["surf_exits"].append(ch)
+            count[(a, b)] = count.get((a, b), 0) + 1
+            break
     return count
 
 
-SEA_JOINS = _sea_joins({"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POCO": CP, "AREA_FOUR": A4, "AREA_FIVE": A5,
-                        "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS, "EAST_ONE": E1, "EAST_TWO": E2, "EAST_THREE": E3,
-                        "PORTO_MARINADA": PM, "ASADO_DESERT": AD, "WEST_TWO": W2, **B7, **B8, **B11})
+SEA_JOINS = _sea_joins({"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "CABO_POCO": CP, "POCO_PATH": PP, "INLET_GROTTO": IG, "AREA_ONE_ROAD": AR, "LOS_PLATOS": LP,
+                        "AREA_ONE_NORTH": AN, "MESAGOZA_PLAZA": MZ, "MESAGOZA_WEST": MW, "MESAGOZA_EAST": ME, "ARTAZON": AZ, "SEGIN_BASE": SB,
+                        "AREA_FOUR": A4, "AREA_FIVE": A5, "WEST_ONE_NORTH": WN, "WEST_ONE_SOUTH": WS, "LEVINCIA": LV, "ZAPAPICO": ZP, "SCHEDAR_BASE": SC,
+                        "EAST_ONE": E1, "EAST_TWO": E2, "EAST_THREE": E3, "CASCARRAFA": CA, "PORTO_MARINADA": PM, "NAVI_BASE": NB,
+                        "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT, "MEDALI": MD, "MONTENEVERA": MV, "WEST_THREE": W3, "GLASEADO": GL,
+                        **B7, **B8, **B9, **B11})
 # East Sea 2 and North Sea 1 meet only corner to corner off North Province (Area Two) - two cells apart, no tile touching - so
 # _sea_joins leaves the ring open there (the encyclopedia, 12-09): one surf way each side at the nearest two water tiles.
 for (_ka, _ta), (_kb, _tb) in ((("EAST_SEA_2", (2463, 1952)), ("NORTH_SEA_1", (2461, 1954))),):
@@ -924,7 +929,10 @@ for _to, _lines in ((KEYS.get("POCO_PATH", "POCO_PATH"), ["Nemona: Hey, wait up!
                     (KEYS.get("AREA_ONE_EAST", "AREA_ONE_EAST"), ["Nemona's mum: Oh, not that way, dear! The wild Pokemon out there are no joke.",
                                                                   "Nemona's mum: Come by our house first. Nemona has something for you."])):
     _ts = [list(map(int, q.split(","))) for q in CP.get("edge_to", {})
-           if CP["exits"].get(CP["art"][int(q.split(",")[1])][int(q.split(",")[0])]) == _to]
+           if CP["exits"].get(CP["art"][int(q.split(",")[1])][int(q.split(",")[0])]) == _to
+           and CP["art"][int(q.split(",")[1])][int(q.split(",")[0])] not in (CP.get("surf_exits") or ())]
+    if not _ts and _to == "PALDEA_AREA_ONE_EAST":   # (12-15: the beach runs into the sea there, as in Scarlet - nothing to walk
+        continue                                     #  round; the swimming ride comes later)
     assert _ts, _to
     CP.setdefault("barred", []).append({"tiles": _ts, "until": {"condition": [STARTED]}, "look": "unseen", "lines": _lines})
 
@@ -991,6 +999,12 @@ def _at_desk(m, x, y, opts):
     ns = sorted((b, a) for b, r in enumerate(m["art"]) for a, c in enumerate(r) if c == "N")
     m["art"][y][x] = "N"
     m["people"].insert(sum(1 for t in ns if t < (y, x)), opts)
+
+
+def _wet(m, x, y):
+    """Someone to stand here in the water: the tile stays water under them (the map's "wet")."""
+    if m["art"][y][x] == "o":
+        m.setdefault("wet", []).append([x, y])
 
 
 def _say(text, *lines, **kw):
@@ -2219,6 +2233,12 @@ _add(AN, 82, 27, {"text": "League Rep", "action": "EVENT", "_look": "sheet:kx_cl
 for _b in _CONTENT["balls"]:
     _gift = {"balls": _b["num"]} if _b["item"] == "POKE_BALLS" else {_b["item"]: _b["num"]}
     _nm = _b["name"] if _b["num"] == 1 else "%s x%d" % (_b["name"], _b["num"])
+    if _b["src"] in ("itemball_area24_3",):   # (12-15: the file's on the water's own face, no land within 50 tiles: surfed to)
+        _wet(_BY_GEO[_b["map"]], _b["x"], _b["y"])
+        _at_desk(_BY_GEO[_b["map"]], _b["x"], _b["y"], {
+            "text": "Item ball", "action": "EVENT", "no_tag": True, "_look": BALL, "flag_condition": "not " + _b["flag"],
+            "event": {"lines": ["You found %s!" % _nm.replace("é", "e")], "gift_item": _gift, "flag": _b["flag"]}})
+        continue
     _ball(_BY_GEO[_b["map"]], _b["x"], _b["y"], _b["flag"], _gift, _nm.replace("é", "e"))
 # The file's three balls of materials (the reader skips them: no item of ours has these names; sign-off 12-15), into the
 # materials case (src/world/paldea_lp.py) the way a roaming Gimmighoul's coins go.
@@ -6217,12 +6237,17 @@ _add(BB_HALL, *_spot(BB_HALL, 62, 37), {"text": "Snacksworth", "action": "EVENT"
 SNACK_AT = {}
 for _key, _pid, _nm, _lv, _who, _g, (_x, _y), _where, _tera, _moves in _snk.LEGENDS:
     _m = RF if _g == "LEAGUE_ROOF" else _BY_ANY[_g]
-    SNACK_AT[_key] = _at = _spot(_m, _x, _y)
+    _sea = 0 <= _y < len(_m["art"]) and 0 <= _x < len(_m["art"][0]) and _m["art"][_y][_x] == "o"   # (12-15, Scarlet's sea level:
+    SNACK_AT[_key] = _at = (_x, _y) if _sea else _spot(_m, _x, _y)   #  Lugia, Kyogre and Latias wait out on the water, surfed to)
     assert abs(_at[0] - _x) + abs(_at[1] - _y) <= 6, (_key, _at)
     _o = _legend(_nm, _pid, _lv, _snk.flag(_key), ["(%s came for the treat! It turns to face you...)" % _nm],
                  cond=["pd_ud_done", "world:paldea_snacks:" + _key], moves=_moves)
     _o["event"]["legend"].update({"tera": _tera, "no_shiny": True})
-    _add(_m, *_at, _o)
+    if _sea:
+        _wet(_m, *_at)
+        _at_desk(_m, *_at, _o)
+    else:
+        _add(_m, *_at, _o)
 
 
 _KITAKAMI = set(K1_KEYS.values())
@@ -6290,12 +6315,6 @@ def _tera_one(key, e, cond, spot=None):
         t["moves"] = e["moves"]
     return {"text": "Tera Pokemon", "action": "EVENT", "_look": "mon:%d" % t["id"], "no_tag": True, "condition": cond,
             "event": {"world": "paldea_tera", "tera": t}}
-
-
-def _wet(m, x, y):
-    """Someone to stand here in the water: the tile stays water under them (the map's "wet")."""
-    if m["art"][y][x] == "o":
-        m.setdefault("wet", []).append([x, y])
 
 
 for _key, _e in _TERA["spots"].items():
