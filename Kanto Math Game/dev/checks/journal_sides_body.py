@@ -213,7 +213,7 @@ def play(region, i):
 print("Each page, from closed to done")
 for region, (start, ids) in PAGES.items():
     print(" ", region)
-    check(start in tmaps and all(i in missions for i in ids), f"{len(ids)} pages")
+    check(start in tmaps and all(i in missions and missions[i].get("region") == region for i in ids), f"{len(ids)} pages, listed under their region")
     for i in ids:
         _met = teachers.met
         if i == "paldea_s2":   # (every lesson had: each teacher's next step open)
