@@ -276,7 +276,37 @@ if type(_ask).__name__ == "PickListState":   # (HGSS: then she offers to save yo
     _ask.pick("yes")
     play2(lambda: not getattr(g.current_state, "npc_active", True) and not getattr(getattr(g.current_state, "dialogue_box", None), "visible", False), 400)
 check(story.inventory.get("POKEGEAR") == 1, "Mom gives you the Pokegear")
+check(story.story_flags.get("johto_pokegear"), "...and won't run after you with another")
 check(type(_ask).__name__ == "PickListState" and story.story_flags.get("mom_saving"), "...and offers to save some of your prize money (yes)")
+# (12-15, Jordan) If you don't stop at home: Mom catches you at the edge of town, before Elm
+story.inventory.pop("POKEGEAR", None)
+for f in ("johto_pokegear", "johto_elm_number", "johto_elm_number_scene"):
+    story.story_flags.pop(f, None)
+t = g.current_state
+if getattr(t, "room", None):
+    t._leave("OUT:23,12")
+play2(lambda: not g.current_state._busy(), 300)
+t = g.current_state
+check(t.area_key == "NEW_BARK_TOWN" and t.room is None and not story.inventory.get("POKEGEAR"), "leaving New Bark without going home...")
+said.clear()
+t.player = (5, 13); t.anim = 0
+walk(t, "l")
+play2(lambda: any("so proud of you" in x for x in said), 4000)
+pygame.image.save(g.screen, os.path.join(S, "johto_mom_pokegear.png"))
+play2(lambda: story.story_flags.get("johto_pokegear") and not g.current_state._busy(), 4000)
+check(story.inventory.get("POKEGEAR") == 1 and any("leave without saying goodbye" in x for x in said), f"...Mom runs after you with the Pokegear ({said[:2]})")
+t = g.current_state
+said.clear()
+for _ in range(3):
+    if not story.story_flags.get("johto_elm_number_scene"):
+        walk(t, "l"); play2(lambda: not g.current_state._busy(), 200)
+play2(lambda: story.story_flags.get("johto_elm_number") and not g.current_state._busy(), 4000)
+check(story.story_flags.get("johto_elm_number") and story.inventory.get("POKEGEAR") == 1 and not any("goodbye" in x for x in said),
+      f"...then Elm with his number; Mom only once ({said[:1]})")
+from src.world import phone as _ph
+story.inventory.pop("POKEGEAR", None); story.story_flags.pop("johto_pokegear", None)
+_ph.give_pokegear(story)
+check(story.inventory.get("POKEGEAR") == 1, "a save that had already left without it: it's in the Bag")
 # Route 29: Lyra's catching lesson
 _b = story.balls_left
 r29 = open_map("JOHTO_ROUTE_29", "NEW_BARK_TOWN")

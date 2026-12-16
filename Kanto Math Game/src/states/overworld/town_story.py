@@ -126,6 +126,7 @@ class TownStory:
         if (not is_silver_mom and not is_neighbor and "NEW_BARK" in self.area_key and _st.story_flags.get("received_starter_johto")
                 and not _st.inventory.get("POKEGEAR")):
             _st.inventory["POKEGEAR"] = 1
+            _st.story_flags["johto_pokegear"] = True   # (so she doesn't run after you with another)
             dialogue = list(_resolve_lines(self.game, dialogue)) + [
                 "Oh, and take this! It's a Pokegear. It has a phone, so trainers you meet can call you, and so can I!",
                 "You received the POKEGEAR!"]
