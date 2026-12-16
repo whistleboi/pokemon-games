@@ -205,7 +205,98 @@ for region in TOWN:
     key(pygame.K_ESCAPE)
     check(g.current_state is (menu or field), "   ESC goes back")
 
-print("5) Trading on it")
+print("5) Lumiose City, its own region on Kalos's maps")
+g.change_state(field)
+for k in list(story.story_flags):
+    if k.startswith(("visited_", "hyperspace_")):
+        del story.story_flags[k]
+story.starting_region = "LUMIOSE"; story.current_area_key = "LUMIOSE_NORTH_EAST"
+story.story_flags.pop(tr.KEY, None); story.story_flags["lumiose_active"] = True; champ("LUMIOSE", False)
+check(tr.region_of(story) == "LUMIOSE" and tr.NAMES["LUMIOSE"][0] == "LINK PLAY", "Lumiose, not Kanto")
+check(tr.waiting(g, "LUMIOSE") and tr.wonder_species(g, "LUMIOSE", 30) is None, "nothing before you've been to a Wild Zone")
+
+
+def brings(lv, n=1500):
+    rng = random.Random(lv)
+    return {tr.wonder_species(g, "LUMIOSE", lv, rng) for _ in range(n)}
+
+
+def lives(name):
+    return {int(x) for x in g.loader.area_data[name]}
+
+
+dex = set(story.get_region_start("LUMIOSE")["dex_list"])
+story.story_flags["visited_WILD_ZONE_1"] = True
+one = brings(5)
+check(one and one <= lives("WILD_ZONE_1_PERCENTAGES"), "Wild Zone 1 visited, for a Lv. 5: only what lives there %s" % sorted(one))
+check(181 in brings(60) and 181 not in one and brings(60) <= dex, "for a Lv. 60, what they grow into too (Ampharos)")
+check(120 not in brings(60), "nothing from a zone you haven't been to (Staryu, Wild Zone 2)")
+from src.world import donuts
+check(682 not in brings(60) and not donuts.opened(g, "HYPERSPACE_VERDANT"), "nor from a rift you haven't opened (Spritzee, the Verdant Rift)")
+donuts.start_run(g, "HYPERSPACE_VERDANT", {"taste": "SWEET", "stars": 0})
+check(donuts.opened(g, "HYPERSPACE_VERDANT") and 682 in brings(60) and not donuts.opened(g, "HYPERSPACE_EMBER"), "the rift opened: Spritzee comes")
+story.story_flags.pop(donuts.RUN, None)
+check(not [p for p in brings(60) if tr.legendary(g, p)] and 142 not in brings(60), "before its last mission: no Legendary, no fossil")
+champ("LUMIOSE", True)
+rng = random.Random(9)
+many = [tr.wonder_species(g, "LUMIOSE", 60, rng) for _ in range(4000)]
+n = sum(1 for p in many if tr.legendary(g, p))
+check(0.004 * 4000 < n < 0.02 * 4000 and 142 in many and 120 not in many, "after it: %d Legendaries in 4000, fossils, still no Staryu" % n)
+champ("LUMIOSE", False)
+story.player_team = [mon(25), mon(16)]
+menu = dm.menu_for(g, field, entries_for(field)); g.change_state(menu); pause(); frame(dm.RISE + 2); pause()
+shot("LUMIOSE_1_menu")
+next(t for t in menu.tiles if t.label == "TRADE").callback(); pause(); frame(3); pause(); shot("LUMIOSE_2_trade")
+st = g.current_state
+check(name() == "TradeState" and st.region == "LUMIOSE", "the MENU's TRADE opens Lumiose's")
+press("SEND A POKEMON"); frame(2); g.current_state.rows[0].callback(); pause(); frame(2); press("YES"); frame(110); press("OK")
+check(not tr.wonder_ready(g, "LUMIOSE") and tr.wonder_ready(g, "KANTO") and tr.wonder_ready(g, "KALOS"), "its own day: Kanto's and Kalos's are still to come")
+story.story_flags["lumiose_active"] = False
+check(tr.region_of(story) == "KALOS" and not tr.open_here(story), "the same streets in Kalos's game: Kalos, the PSS")
+
+print("6) Every place's answer, on purpose")
+SIDE = {"ONE_ISLAND": "KANTO", "RESORT_GORGEOUS": "KANTO", "DECOLORE_FERRY": "UNOVA", "HONEY_ISLAND": "UNOVA", "SINJOH_CABIN": "SINNOH",
+        "ISLE_OF_ARMOR": "GALAR", "CROWN_TUNDRA": "GALAR", "KITAKAMI": "PALDEA", "TERARIUM_CENTRAL_PLAZA": "PALDEA", "ULTRA_RUIN": "ALOLA",
+        "WILD_ZONE_1": "KALOS", "HYPERSPACE_LUMIOSE": "KALOS", "HYPERSPACE_LUMIOSE_CITY": "KALOS", "GIANT_VOLCANO": "KANTO", "VIRIDIAN_CITY": "KANTO"}
+for k, want in SIDE.items():
+    if k not in prog:
+        check(False, "%s isn't a place" % k); continue
+    story.current_area_key = k
+    check(tr.region_of(story) == want, "%s: %s" % (k, tr.region_of(story)))
+story.story_flags["lumiose_active"] = True
+shares = story.get_region_start("LUMIOSE")["shares_areas"]["areas"]
+bad = []
+for k in shares:
+    story.current_area_key = k
+    if tr.region_of(story) != "LUMIOSE":
+        bad.append(k)
+check(not bad, "Lumiose's game: its %d places are all its own %s" % (len(shares), bad))
+story.story_flags["lumiose_active"] = False
+bad, seen = [], set()
+for k, a in prog.items():
+    story.current_area_key = k
+    got = tr.region_of(story)
+    seen.add(got)
+    if got not in tr.NAMES or (a.get("region") and not a.get("border") and got != a["region"]) or (not a.get("region") and got != "KANTO"):
+        bad.append((k, got))
+check(not bad, "all %d places: their own region's, each with a line in NAMES %s" % (len(prog), sorted(seen)))
+check({r for r in story.game.loader.area_data["REGION_START"]} == set(tr.NAMES), "NAMES has every region that can be played, and no other")
+gate = next((k for k, a in prog.items() if a.get("border")), None)
+if gate:
+    story.current_area_key = gate
+    for come in ("KANTO", "JOHTO"):
+        story.story_flags["border_region"] = come
+        check(tr.region_of(story) == come, "%s from %s: %s" % (gate, come, tr.region_of(story)))
+    story.story_flags.pop("border_region", None)
+real = story.get_current_region
+story.get_current_region = lambda: "NOWHERE"
+check(not tr.open_here(story), "a region nobody has named: no TRADE, not Kanto's")
+del story.get_current_region
+check(len(tr._areas(g, "KANTO")) > 80 and "VIRIDIAN_FOREST" in tr._areas(g, "KANTO"), "Kanto's own routes count (%d places)" % len(tr._areas(g, "KANTO")))
+check(not [k for k in tr._areas(g, "KALOS") if k.startswith(("WILD_ZONE", "HYPERSPACE"))], "Kalos's PSS brings nothing from the Wild Zones or Hyperspace")
+story.story_flags.update({"visited_" + k: True for k in prog})
+
+print("7) Trading on it")
 go("PALDEA"); story.story_flags.pop(tr.KEY, None)
 g.change_state(field)
 from src.states.trading import TradeState
@@ -221,7 +312,7 @@ g.current_state.rows[0].callback(); pause(); frame(2); pause()
 check(g.current_state is st and st.ask.get("yes"), "and asks first"); press("YES"); frame(40); shot("6_trade"); frame(70); shot("7_got"); press("OK"); shot("8_done")
 check(not tr.wonder_ready(g) and [b.text for b in st.buttons] == ["BACK", "HELP"], "both done for today")
 
-print("6) Hisui's notice board")
+print("8) Hisui's notice board")
 g.change_state(field)
 go("HISUI"); story.story_flags.update({"hi_joined": True}); story.story_flags.pop(tr.KEY, None)
 story.player_team = [mon(25), mon(722)]
