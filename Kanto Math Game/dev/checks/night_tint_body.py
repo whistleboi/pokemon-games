@@ -103,6 +103,8 @@ st._guide_spot = lambda *a, **k: None   # (the Journal marker bobs: not in a pic
 if not st._live():
     print("   (no live 3D here - moderngl / OpenGL 3.3 missing: the 3D checks skipped)")
 else:
+    _cam0 = st._live_cam
+    st._live_cam = lambda *a, **k: dict(_cam0(*a, **k), t=1.0)   # (one moment for every picture: Paldea's water moves since 12-15)
     view = st._view()
     check("night" not in st._live_cam(), "3D by day: no night on the camera")
     st.draw(); day = g.screen.copy()

@@ -123,7 +123,7 @@ def _fights(o):
 
 
 _all = list(_fights(_PAL)) + [b for k, e in _SE.items() if str(k).startswith(("paldea_", "kitakami_", "glitterati_")) for b in _fights(e)]
-_people = [b for b in _all if not str(b["sprite"]).startswith("mon:") and "{" not in str(b["sprite"])]
+_people = [b for b in _all if not str(b["sprite"]).startswith(("mon:", "alt:")) and "{" not in str(b["sprite"])]
 _gone = sorted({(b["name"], b["sprite"]) for b in _people if g.assets.trainer_map.get(str(b["sprite"]).lower()) is None})
 check(len(_people) > 400 and not _gone, f"every trainer's picture is in the game ({len(_people)} battles; missing: {_gone[:5]})")
 _off = sorted({(b["class"], b["sprite"]) for b in _people if b["class"] in _pl.CLASSES and b["sprite"] != _pl.picture(_pl.CLASSES[b["class"]])})

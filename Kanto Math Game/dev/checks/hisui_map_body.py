@@ -58,6 +58,7 @@ def town_map(back, fly=False):
     m = rm.RegionMapState(g, back, fly=fly); g.change_state(m)
     for _ in range(30):
         frame()
+    g.state_changed_at = -10**6   # (30 headless frames can pass inside the 150 ms a new screen ignores taps)
     return m
 
 
