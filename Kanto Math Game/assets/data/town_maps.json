@@ -454763,6 +454763,8 @@
        "Bianca: {player_name}! You got the Basic Badge? Congratulations!",
        "Bianca: Here's a present! It's a move that gets stronger the more your Pokemon likes you.",
        "{player_name} received TM274 Return!",
+       "Bianca: And this is from me too: a C-Gear! Your MENU opens on it, with your map and your Journal. It even tells you the season!",
+       "{player_name} received the C-GEAR!",
        "Bianca: The next Gym's in Virbank City. Through Floccesy, then east along Route 20!"
       ],
       "then": "event:b2_bianca_return",
@@ -1344611,28 +1344613,6 @@
       {
        "text": "Lab aide at the C-Gear terminal",
        "action": "EVENT",
-       "event": {
-        "lines": [
-         "You came from Aspertia? Then take this C-Gear! It links you to the Entralink, a mysterious island where adventurers are linked."
-        ],
-        "gift_item": {
-         "C_GEAR": 1
-        },
-        "flag": "b2_cgear_given",
-        "done": [
-         "Use the C-Gear in your Bag on a route or in a town of Unova, and you'll be on the Entralink in no time!"
-        ]
-       },
-       "condition": [
-        "not:b2_cgear_given"
-       ]
-      },
-      {
-       "text": "Lab aide at the C-Gear terminal",
-       "action": "EVENT",
-       "condition": [
-        "b2_cgear_given"
-       ],
        "event": {
         "lines": [
          "Your C-Gear can link you to the Entralink, a mysterious island where adventurers are linked. Want to go?",

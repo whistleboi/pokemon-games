@@ -341,6 +341,9 @@ TOWN_SCENES.append(
                "lines": ["Bianca: {player_name}! You got the Basic Badge? Congratulations!",
                          "Bianca: Here's a present! It's a move that gets stronger the more your Pokemon likes you.",
                          "{player_name} received TM274 Return!",
+                         "Bianca: And this is from me too: a C-Gear! Your MENU opens on it, with your map and your Journal. "
+                         "It even tells you the season!",
+                         "{player_name} received the C-GEAR!",
                          "Bianca: The next Gym's in Virbank City. Through Floccesy, then east along Route 20!"],
                "then": "event:b2_bianca_return", "leave": [20, 7]}]})
 
@@ -13474,11 +13477,8 @@ _add_person(ENTRALINK, 36, 37, {"text": "Visiting adventurer", "action": "EVENT"
     "world": "funfest", "funfest": "visitor", "lines": ["Hi! I'm visiting from another Unova. Want to join one of my missions?"]}})
 MAPS["ENTRALINK"] = ENTRALINK
 _add_person(NUVEMA["rooms"]["lab"], 2, 8, [
-    _gift("Lab aide at the C-Gear terminal", ["You came from Aspertia? Then take this C-Gear! It links you to the Entralink, a "
-          "mysterious island where adventurers are linked."], "C_GEAR", "b2_cgear_given",
-          ["Use the C-Gear in your Bag on a route or in a town of Unova, and you'll be on the Entralink in no time!"],
-          condition=["not:b2_cgear_given"]),
-    {"text": "Lab aide at the C-Gear terminal", "action": "EVENT", "condition": ["b2_cgear_given"], "event": {
+    # (12-15, Jordan: the C-Gear is Bianca's gift after Cheren, as in Black 2 - Unova's MENU opens on it; the aide links it)
+    {"text": "Lab aide at the C-Gear terminal", "action": "EVENT", "event": {
         "lines": ["Your C-Gear can link you to the Entralink, a mysterious island where adventurers are linked. Want to go?",
                   "Your C-Gear hums... The Entralink unfolds around you!"],
         "travel": "ENTRALINK", "land_floor": [0, 32, 42]}}])

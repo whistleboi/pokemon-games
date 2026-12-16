@@ -1024,6 +1024,14 @@ def powers_menu(state, show):
     _pick(state, f"PASS POWERS (C-Gear {len(held)}/3, {story.inventory.get(ORB, 0)} Orbs)", opts, chose)
 
 
+def give_cgear(story):
+    """The C-Gear for a save that met Bianca (or the lab aide) before it was her gift (12-15): into Unova's Bag."""
+    flags = story.story_flags
+    if (str(story.get_current_region() or "").upper() == "UNOVA" and story.inventory.get("C_GEAR", 0) <= 0
+            and any(flags.get(k) for k in ("b2_bianca_tm274", "b2_cgear_given", "beat_unova_champion"))):
+        story.inventory["C_GEAR"] = 1
+
+
 def cgear(bag, back_to_bag):
     """The C-Gear from the Bag: go to the Entralink, use a Pass Power, a mission's state / give it up."""
     game = bag.game
