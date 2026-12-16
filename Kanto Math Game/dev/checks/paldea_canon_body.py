@@ -326,13 +326,13 @@ story.story_flags["pd_bbq"] = {"active": [], "done": 0}
 _d5 = _bb5.quests(story)
 check(all(_bb5.TIER_OF[(q["kind"], q["goal"])] == 0 for q in _d5["active"]) and _bb5.tier(story) == 0, "beginner quests to start")
 _d5["done"] = 9
-_d5["active"][0]["from"] = -1000
+_d5["active"][0]["from"] = -10000   # (past the biggest goal: 4,000 steps)
 _said5 = _bb5.claim(story)
 _d5 = _bb5.quests(story)
 check(_d5["done"] == 10 and _d5.get("bonus") and len(_bb5.board_quests(_d5)) == 4 and _d5["bonus"]["bp"] >= 1300,
       f"ten done: a bonus quest joins the board ({(_d5.get('bonus') or {}).get('text')})")
 _d5["done"] = 14
-_d5["active"][0]["from"] = -1000
+_d5["active"][0]["from"] = -10000   # (past the biggest goal: 4,000 steps)
 _said5 = _bb5.claim(story)
 check(_bb5.tier(story) == 1 and any("Cyrano" in x for x in _said5), "fifteen done: Cyrano calls with the intermediate quests")
 story.story_flags[_bp5.BP_FLAG] = 99
