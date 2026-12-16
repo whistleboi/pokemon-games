@@ -48,6 +48,7 @@ def event(state, ev, lines, show):
         if not galar_watts.spend(story, PRICE):
             show([f"{who}: That's {PRICE} W a dig, mate. Come back when you've got the Watts."])
             return
+        story.story_flags["gl_dug"] = True   # (the Journal's page: J14)
         got = haul(brother)
         out = [f"{getattr(game, 'player_name', 'You')} paid {PRICE} W.", f"{who}: Here goes... *dig dig dig*"]
         for item in sorted(set(got), key=got.index):

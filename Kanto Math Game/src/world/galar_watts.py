@@ -205,6 +205,7 @@ def buy(game, item, cost):
     if not spend(story, cost):
         return "You haven't enough Watts for that."
     story.add_item(item, 1)
+    story.story_flags["gl_watt_bought"] = True   # (the Journal's page: J14)
     return "Here you are! (%s)" % (tms.label(game, item) if tms.is_tm(item) else forms.item_label(item))
 
 

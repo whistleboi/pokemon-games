@@ -637,6 +637,11 @@ def _ok(story, cond, area=None):
     if c.startswith("here:"):   # (a way-point only while you're in that place - "here:HYPERSPACE_LUMIOSE_*": any of them; 12-15)
         at = str(story.current_area_key or "")
         return at.startswith(c[5:-1]) if c.endswith("*") else at == c[5:]
+    if c.startswith("num:"):   # (a flag that keeps a count or a list - "num:gl_bike_up:3", "num:gl_spar.five:1" - is at least that; 12-15)
+        v, (path, n) = story.story_flags, c[4:].rsplit(":", 1)
+        for k in path.split("."):
+            v = v.get(k) if isinstance(v, dict) else None
+        return (v if isinstance(v, (int, float)) else len(v) if isinstance(v, (dict, list, tuple, set, str)) else 0) >= int(n)
     if c == "boss_defeated" and area:  # (the route's own Pokemon asleep across the way: Route 12's Snorlax)
         return bool(story.story_flags.get(f"{area}_boss_defeated"))
     if c == "no_trainers" and area:  # (every trainer of the route beaten: Nugget Bridge)

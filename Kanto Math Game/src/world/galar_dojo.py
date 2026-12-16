@@ -321,6 +321,7 @@ def regina_trade(game, rng=random):
     story.player_team[i] = new
     game.data.mark_seen(new.id)
     game.data.add_pokemon(new)
+    story.story_flags["gl_regina_met"] = True   # (the Journal's page: J14)
     story.story_flags[REGINA_AT] = (int(story.story_flags.get(REGINA_AT, 0) or 0) + 1) % 3
     story.story_flags["gl_regina_1"] = story.story_flags[REGINA_AT] == 1
     story.story_flags["gl_regina_2"] = story.story_flags[REGINA_AT] == 2
