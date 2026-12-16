@@ -5,8 +5,9 @@
   next Leader's ace (after the title: X's rival in Kiloude City, Lv. 70). A friend may call to challenge you as you arrive.
 - Passersby: Kalos Trainers you've beaten (no Team Flare, no story-only villains). Three of the near ones want a rematch each
   day, with the stronger teams the VS Seeker makes (vs_seeker.made_team), never past the next Leader's ace.
-- Trades: every other day or so someone offers a Pokemon for one of yours. Wonder Trade: once a day, a surprise.
-  Never an Egg, a Legendary, a Shadow or a special Pokemon, nor the only Pokemon in your party.
+- Trades: every other day or so someone offers a Pokemon for one of yours. Wonder Trade: once a day, a surprise
+  (src/world/trading.py's odds, as in every region). You never send an Egg, a Legendary, a Shadow or a special Pokemon, nor the
+  only Pokemon in your party.
 Saved in story_flags: "kalos_pss", the day's record (rolled when the PSS opens or rings on a new day); "kalos_pss_on", opened once. Screen: src/states/kalos_pss.py."""
 import datetime
 import random
@@ -400,41 +401,9 @@ def wonder_ready(game):
 
 
 def wonder_species(game, level, rng=random):
-    """What the Wonder Trade brings: Kalos's own Pokedex, nothing Legendary, no higher a stage than its level allows. Mostly
-    what people catch on the routes; now and then anything; seldom a starter."""
-    from src.world import levels
-    story = game.story_manager
-    start = story.get_region_start("KALOS")
-    lo, hi = start.get("dex_range") or [650, 721]
-    starters = {s for fam in STARTER.values() for s in fam} | set(range(1, 10))
-    dex = [s for s in list(range(lo, hi + 1)) + [int(x) for x in start.get("dex_extra") or []] if not levels.is_legendary(s)]
-    prog = _prog(game)
-    wild = sorted({s for k, a in prog.items() if str(a.get("region") or "").upper() == "KALOS" and not k.startswith(NOT_PLACES)
-                   for s in wild_here(game, k)})
-    r = rng.random()
-    if r < 0.05:
-        pid = rng.choice([1, 4, 7, 650, 653, 656])
-    elif r < 0.7:
-        pid = rng.choice(wild)
-    else:
-        pid = rng.choice([s for s in dex if s not in starters])
-    return _grown(game, pid, level, rng)
-
-
-def _grown(game, pid, level, rng):
-    """The first stage of its family, grown as far as the level allows (never a Lv. 5 Florges, nor a kind Kalos never saw)."""
-    from src.pokemon import evolution
-    data = evolution._data(game)
-    pairs = [tuple(int(x) for x in k.split(">")) for k in data.get("pairs", {}) if all(x.isdigit() for x in k.split(">"))]
-    pairs = [(a, b) for a, b in pairs if a <= 721 and b <= 721]
-    for _ in range(3):
-        pid = next((a for a, b in pairs if b == pid), pid)
-    for _ in range(3):
-        nxt = sorted(b for a, b in pairs if a == pid and int(data.get("min_level", {}).get(str(b), 999)) <= level)
-        if not nxt:
-            break
-        pid = rng.choice(nxt)
-    return pid
+    """What the Wonder Trade brings: src/world/trading.py's odds, as in every region (12-15: the stronger, the rarer)."""
+    from src.world import trading
+    return trading.wonder_species(game, "KALOS", level, rng)
 
 
 def wonder(game, where, i, rng=random):

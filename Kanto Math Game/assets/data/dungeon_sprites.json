@@ -40816,6 +40816,9 @@
     "WISTFUL_FIELDS:Tera Pokemon": {
       "pokemon": 193,
       "own": true
+    },
+    "HISUI_JUBILIFE:Trade notices": {
+      "sheet": "hi_trade_board.png"
     }
   },
   "townsperson": "NPC 17.png",
