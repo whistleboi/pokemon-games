@@ -117,6 +117,7 @@ uniform vec3 uvr0 = vec3(1.0, 0.0, 0.0);   // (12-14, Johto: a picture slid, tur
 uniform vec3 uvr1 = vec3(0.0, 1.0, 0.0);   //  animation - waterfalls, whirlpools, flags; the plain picture for every other part)
 uniform mat3 jr = mat3(1.0);   // (12-14, Johto: a part its joints move - windmills, the yacht, the S.S. Aqua's engine - turned
 uniform vec3 jt = vec3(0.0);   //  and moved by its own frame of the game's animation; still for every other part)
+uniform float w_lift;   // (12-15, Paldea: the sea drawn this much over 0, so it covers the ragged edge the beaches end in; 0 for the rest)
 in vec3 pos;
 in vec2 uv;
 in vec3 dark;   // (a corner's own shading, as darkening: 0 where a scene has none - Kalos's 3d/kalos has it, 11-29)
@@ -125,7 +126,7 @@ out vec3 v_dark;
 out float v_y;
 out vec2 v_wp;   // (where on the ground, tiles: a terrain part's layers repeat by it)
 out float v_dist;   // (how far from the camera, tiles: the fog, 12-06)
-void main() { vec3 p = jr * pos + jt; gl_Position = mvp * vec4(p, 1.0); v_uv = vec2(dot(uvr0, vec3(uv, 1.0)), dot(uvr1, vec3(uv, 1.0))) + uvflow; v_y = p.y; v_dark = dark; v_wp = p.xz; v_dist = gl_Position.w; }
+void main() { vec3 p = jr * pos + jt; if (abs(p.y) < 0.02) p.y += w_lift; gl_Position = mvp * vec4(p, 1.0); v_uv = vec2(dot(uvr0, vec3(uv, 1.0)), dot(uvr1, vec3(uv, 1.0))) + uvflow; v_y = p.y; v_dark = dark; v_wp = p.xz; v_dist = gl_Position.w; }
 """
 FRAG = """
 #version 330
@@ -157,6 +158,9 @@ uniform int cshade_on;   // (12-07, Kalos: the cloud shadows drifting over the g
 uniform sampler2D cshade;
 uniform vec3 cshade_m;   // (its drift x, z (pictures) and how many tiles one picture covers)
 uniform float cshade_k;  // (how dark: 1 = the picture's own grey)
+uniform int leaf_on;     // (12-15, Paldea: leaves between the camera and you thin out around you - Scene's _leaf parts)
+uniform vec3 leaf_eye;
+uniform vec3 leaf_at;    // (you)
 uniform int water;       // (12-15, Paldea: the sea, lakes and rivers as Scarlet's water shader draws them - Scene._load_water)
 uniform sampler2D w_rip;   // (its two ripple maps: rg, ba)
 uniform sampler2D w_foam;  // (the shore's foam, the crests: 1 = none)
@@ -192,7 +196,7 @@ void sea() {
     float lace = 1.0 - texture(w_foam, m / 9.0 + vec2(0.0, 0.012) * w_t + s * 0.06).r;
     float edge = 1.0 - smoothstep(lap * 0.35, lap, d);
     float wash = 1.0 - smoothstep(lap, lap + 1.1, d);
-    col = mix(col, vec3(0.97, 0.99, 1.0), clamp((edge * 0.75 + wash * lace * 1.3) * (1.0 - fall), 0.0, 0.9));
+    col = mix(col, vec3(0.97, 0.99, 1.0), clamp((edge * (0.18 + lace) + wash * lace * 1.3) * (1.0 - fall), 0.0, 0.9));
     float streak = 1.0 - texture(w_foam, vec2((v_wp.x + v_wp.y) * 0.9, v_y * 0.16 + w_t * 0.5)).r;
     col = mix(col, vec3(0.95, 0.98, 1.0), fall * clamp(0.30 + streak * 1.4, 0.0, 0.92));
     color = vec4(col * tint, 1.0);
@@ -242,6 +246,15 @@ void base() {
     color = vec4(c.rgb * (1.0 - v_dark) * tint, alpha);
 }
 void main() {
+    if (leaf_on == 1) {
+        vec3 to = leaf_at - leaf_eye, q = vec3(v_wp.x, v_y, v_wp.y) - leaf_eye;
+        float far = length(to), along = dot(q, to) / max(far * far, 0.001);   // (0 the camera, 1 you)
+        float off = length(q - along * to) / max(along * far, 0.3);             // (how far from the middle of the view)
+        float keep = max(smoothstep(0.80, 0.95, along), smoothstep(0.30, 0.50, off));
+        keep = min(keep, smoothstep(0.8, 2.6, length(q)));                      // (and leaves right in the camera's face)
+        float dots = fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(0.06711056, 0.00583715))));
+        if (keep < 0.99 && keep <= dots) discard;
+    }
     if (cut_on == 1) {
         vec2 d = v_wp - cut_cn.xy;
         if (length(d) < cut_rl.x && dot(d, cut_cn.zw) > 0.25 && v_y > cut_rl.y) discard;
@@ -465,6 +478,8 @@ class Scene:
             self.parts.append((kind, tex, vao))
             if kind in (0, 1, 5) and is_water_sheet(rgba):
                 self.__dict__.setdefault("_wet", set()).add(id(vao))
+            if kind in (1, 5) and os.path.basename(os.path.dirname(os.path.abspath(path))) == "paldea" and (rgba[..., 3] < 100).mean() > 0.05:
+                self.__dict__.setdefault("_leaf", set()).add(id(vao))   # (cut-out pictures: leaves, grass, rails)
             if "f" + i in data.files:   # (12-11: a part whose picture slides, pictures a second - a waterfall's sheet)
                 self.__dict__.setdefault("_flow", {})[id(vao)] = tuple(float(v) for v in data["f" + i])
             if "ta" + i in data.files or "tp" + i in data.files or "tm" + i in data.files:   # (12-14, Johto: a prop moving by itself, frame by frame at the
@@ -520,7 +535,7 @@ class Scene:
         dep = picture(io.BytesIO(data["depth"].tobytes()), 1, repeat=False, mip=False)
         box = [float(v) for v in data["box"]]
         self._sea = {"dep": dep, "pics": _WATER_PIC[folder], "box": (box[0] - ox, box[1] - oz, box[2], box[3]),
-                     "deep": tuple(float(v) / 255 for v in data["deep"]), "shal": tuple(float(v) / 255 for v in data["shallow"])}
+                     "lift": float(data["lift"]) if "lift" in data.files else 0.0, "deep": tuple(float(v) / 255 for v in data["deep"]), "shal": tuple(float(v) / 255 for v in data["shallow"])}
         self.__dict__.setdefault("_gl", []).append(dep)
         self._wet_h = {(int(x), int(y)): float(h) for x, y, h in data["wet"]} if "wet" in data.files else {}   # (a river's top, tiles)
         q, own = data["quads"], data["tris"] if "tris" in data.files else np.zeros((0, 3, 3), "f4")
@@ -1289,6 +1304,10 @@ class Scene:
         self._anim_use(prog, None, 0)   # (every part's picture as it is, unless a moving prop's frame says otherwise)
         _an = self.__dict__.get("_anim")
         _af = int((float(cam["t"]) if "t" in cam else pygame.time.get_ticks() / 1000.0) * 30) if _an else 0
+        _leaf = self.__dict__.get("_leaf") or ()
+        if _leaf:
+            _uset(prog, "leaf_eye", tuple(float(v) for v in cam["eye"]))
+            _uset(prog, "leaf_at", tuple(float(v) for v in cam["target"]))
         _wet = self.__dict__.get("_wet") or ()
         if _wet:
             self._water_on(prog, cam)
@@ -1313,9 +1332,15 @@ class Scene:
                 prog["wofs"].value = terr["wofs"]
             if id(vao) in _wet:
                 _uset(prog, "water", 1)
+                _uset(prog, "w_lift", self._sea["lift"])
+            if id(vao) in _leaf:
+                _uset(prog, "leaf_on", 1)
             vao.render()
+            if id(vao) in _leaf:
+                _uset(prog, "leaf_on", 0)
             if id(vao) in _wet:
                 _uset(prog, "water", 0)
+                _uset(prog, "w_lift", 0.0)
             if _an and id(vao) in _an:
                 self._anim_use(prog, None, 0)
             if terr is not None:

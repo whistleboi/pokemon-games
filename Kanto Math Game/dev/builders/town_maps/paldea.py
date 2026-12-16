@@ -700,9 +700,9 @@ def _shut_holes(key, m, water=False):
     return len(at)
 
 
-def _shut_air(key, m):
+def _shut_air(key, m, keep=()):
     """12-15 looks: shut the walked tiles whose middle has no drawn ground within a tile of its height - the floor heights run
-    a little past Area Zero's ledges, and you stood on the cloud. Doors' and crossings' tiles are kept."""
+    a little past Area Zero's ledges, and you stood on the cloud. Doors' and crossings' tiles are kept, and those in keep."""
     import numpy as np
     from src.dungeon import live3d as _l3
     d = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "3d", "paldea", GEO[key]["scene"] + ".npz"))
@@ -726,7 +726,7 @@ def _shut_air(key, m):
             v = ((c[2] - a[2]) * (xs + 0.5 - c[0]) + (a[0] - c[0]) * (ys + 0.5 - c[2])) / den
             ok = (u > -0.01) & (v > -0.01) & (u + v < 1.01) & (np.abs(u * a[1] + v * b[1] + (1 - u - v) * c[1] - wh[ys, xs]) < 1.0)
             got[ys[ok], xs[ok]] = True
-    out = [(x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c in OPEN and not got[y, x] and "%d,%d" % (x, y) not in m["edge_to"]]
+    out = [(x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c in OPEN and not got[y, x] and (x, y) not in keep and "%d,%d" % (x, y) not in m["edge_to"]]
     todo, shut = set(out), 0
     while todo:   # (a group at a time, and only where the ground round it still joins up without it within 25 tiles)
         grp, st = set(), [todo.pop()]
@@ -3082,7 +3082,8 @@ B10_KEYS = {"AREA_ZERO_UPPER": "PALDEA_AREA_ZERO_UPPER", "AREA_ZERO_LOWER": "PAL
 KEYS.update(B10_KEYS)
 OUTSIDE += tuple(B10_KEYS)
 ZU, ZL, ZD = _base("AREA_ZERO_UPPER"), _base("AREA_ZERO_LOWER"), _base("AREA_ZERO_DEPTHS")
-ZERO_AIR = {_k: _shut_air(_k, _m) for _k, _m in (("AREA_ZERO_UPPER", ZU), ("AREA_ZERO_LOWER", ZL), ("AREA_ZERO_DEPTHS", ZD))}
+ZERO_AIR = {_k: _shut_air(_k, _m, {"AREA_ZERO_LOWER": ((272, 284),)}.get(_k, ())) for _k, _m in (("AREA_ZERO_UPPER", ZU), ("AREA_ZERO_LOWER", ZL), ("AREA_ZERO_DEPTHS", ZD))}
+#  ((272, 284): the lip of the ledge by Research Station No. 3, the one way down onto it from the Upper Field without climbing)
 ZD["fog3d"] = dict(CAVE_FOG)
 SADA = "sheet:pd_sada.png"
 TURO = "sheet:pd_turo.png"   # (Violet's AI Professor, 12-09; the battle picture a stand-in - skip list)
@@ -4264,8 +4265,10 @@ _add(IP, K_POOL[0] + 2, K_POOL[1], [_ev("Milotic", "mon:350", "kitakami_milotic"
 K_MONUMENT = _tile_at("APPLE_HILLS", 938.36, 593.48)
 K_KIERAN_4 = _spot(AH, *_tile_at("APPLE_HILLS", 934.0, 594.2))
 K_PLAZA = _spot(AH, K_KIERAN_4[0] - 4, K_KIERAN_4[1])   # (where you stop, facing him and the monument behind him)
-K_VIEW = _spot(AH, K_MONUMENT[0], K_MONUMENT[1] + 4)   # (the monument's scenes: you just south of it, looking up at it, the camera's
-#  way - the monument, the Three on it, Kieran and Carmine beside you all in view; 12. Paldea's look at batch 4)
+K_VIEW_S = _spot(AH, K_MONUMENT[0], K_MONUMENT[1] + 4)   # (just south of it: Mochi Mayhem's crowd is placed from here)
+K_VIEW = _spot(AH, K_MONUMENT[0] - 5, K_MONUMENT[1])   # (the monument's scenes: you before its steps on the west, facing east, the camera's
+#  way - its front, the three small statues under the roof, Kieran and Carmine beside you all in view; 12-15 looks: it was the
+#  south, where only the roof's side shows)
 # The monument itself: Scarlet's own model (kanto_handoff/paldea_rom_tools, scratch monument_props.py ->
 # assets/3d/unova/prop_sv_loyal_monument.npz, the model's whole parts; prop_sv_loyal_rubble.npz, the parts its demo d620
 # leaves once it breaks). Whole till the Loyal Three wake, rubble till the "We Love Loyalty Plaza" drive rebuilds it
@@ -4291,22 +4294,22 @@ _add(AH, *K_KIERAN_4, [_ev("Kieran", KIERAN, "kitakami_kieran_4" + _sfx, ["pd_kt
 # strikes a fencepost, hands back the mask and runs home; the monument rumbles, shakes, and a pillar of purple light takes
 # it (pd_kt_monument_broken: the rubble from then on); the Loyal Three stand on its rubble, Carmine runs up, and they
 # race off towards Kitakami Hall. You stand facing it from the west, so the camera has all of them in view.
-_L3 = ((1014, "Okidogi", (-2, 0)), (1015, "Munkidori", (0, -1)), (1016, "Fezandipiti", (2, 0)))   # (spread across the
-#  rubble side to side, as the camera looks at it from the south)
+_L3 = ((1014, "Okidogi", (0, -2)), (1015, "Munkidori", (1, 0)), (1016, "Fezandipiti", (0, 2)))   # (spread across the
+#  rubble side to side, as the camera looks at it from the west)
 AH["scenes"].append({
     "trigger": {"zone": _zone(AH, *K_PLAZA, 9)}, "condition": ["pd_kt_kieran4", "not:pd_kt_loyal_wake"], "flag": "pd_kt_loyal_wake",
-    "cast": [{"you": [list(K_VIEW)], "face": "u"},
-             {"sheet": KIERAN, "from": list(K_KIERAN_4), "to": [K_VIEW[0] + 1, K_VIEW[1]], "face": "l", "lines": [
+    "cast": [{"you": [list(K_VIEW)], "face": "r"},
+             {"sheet": KIERAN, "from": list(K_KIERAN_4), "to": [K_VIEW[0], K_VIEW[1] + 1], "face": "u", "lines": [
                  "(Kieran slams his fist into one of the monument's stone fenceposts. A faint purple mist seeps out of it...)",
                  "Kieran: ...Here. Take the stupid mask. I don't want it anymore."], "leave": [K_VIEW[0] - 14, K_VIEW[1]]},
-             {"you": [], "face": "u", "shake": 1600, "lines": [
+             {"you": [], "face": "r", "shake": 1600, "lines": [
                  "(A low rumble comes from the Loyal Three Monument...)", "(The ground shakes harder and harder -)",
                  "(- and a pillar of purple light bursts from the monument, straight up into the sky!)"],
               "set_flag": "pd_kt_monument_broken"}] +
             [{"sheet": "mon:%d" % _pid, "from": [K_MONUMENT[0] + _dx, K_MONUMENT[1] + _dy], "path": [[K_MONUMENT[0] + _dx, K_MONUMENT[1] + _dy]],
-              "face": "d", "stay": True, "cry": _pid, "lines": ["(%s stands on the broken stones!)" % _nm], **({"concurrent": True} if _k else {})}
+              "face": "l", "stay": True, "cry": _pid, "lines": ["(%s stands on the broken stones!)" % _nm], **({"concurrent": True} if _k else {})}
              for _k, (_pid, _nm, (_dx, _dy)) in enumerate(_L3)] +
-            [{"sheet": CARMINE, "from": [K_VIEW[0] - 10, K_VIEW[1]], "to": [K_VIEW[0] - 1, K_VIEW[1]], "face": "u", "stay": True,
+            [{"sheet": CARMINE, "from": [K_VIEW[0] - 10, K_VIEW[1]], "to": [K_VIEW[0], K_VIEW[1] - 1], "face": "r", "stay": True,
               "lines": ["Carmine: What was that light?! ...No way. The Loyal Three? They're ALIVE?!",
                         "Carmine: H-hey! What do you want?"]},
              {"as": 3, "lines": ["(The Loyal Three mutter among themselves... then turn and race off towards Kitakami Hall!)"],
@@ -4319,13 +4322,13 @@ AH["scenes"].append({
 # plaza to show you. (Scarlet's Hurray! emote and Flashy Festival Jinbei: no emotes or clothes here - skip list.)
 AH["scenes"].append({
     "trigger": {"zone": _zone(AH, *K_PLAZA, 6)}, "condition": ["pd_kt_monument_fixed", "not:pd_kt_monument_seen"], "flag": "pd_kt_monument_seen",
-    "cast": [{"you": [list(K_VIEW)], "face": "u"},
-             {"sheet": "sheet:b2_c79.png", "from": [K_VIEW[0] + 3, K_VIEW[1]], "to": [K_VIEW[0] + 1, K_VIEW[1]], "face": "u",
+    "cast": [{"you": [list(K_VIEW)], "face": "r"},
+             {"sheet": "sheet:b2_c79.png", "from": [K_VIEW[0], K_VIEW[1] + 4], "to": [K_VIEW[0], K_VIEW[1] + 1], "face": "r",
               "lines": ["Caretaker: Ohhh... would you just look! Thanks to the \"We Love Loyalty Plaza\" drive, the old monument's reborn!",
                         "Caretaker: They copied every scratch and mark - you'd never know it isn't the very same stone!",
                         "Caretaker: Just what the village needed... to bring in more tourists for their photos! Hurray! Hurray!",
                         "Caretaker: Hmm... perhaps my next goal should be a stylish cafe at Loyalty Plaza..."],
-              "leave": [K_VIEW[0] + 14, K_VIEW[1]]}]})
+              "leave": [K_VIEW[0] - 14, K_VIEW[1] + 1]}]})
 # Kitakami Hall: the caretaker at the big shrine - the Loyal Three are after Ogerpon, at the Dreaded Den
 K_CARETAKER = _spot(KH, K_SIGN_2[0] - 6, K_SIGN_2[1] - 6)
 _add(KH, *K_CARETAKER, [{"text": "Caretaker", "action": "EVENT", "_look": "sheet:b2_c79.png", "condition": ["pd_kt_kieran4", "not:pd_kt_caretaker"], "event": {
@@ -6021,7 +6024,7 @@ for _nm, _sh, _pt, _at, _tm, _lv in MOCHI_VILLAGERS:
 # battle (a legend battle: knocked out uncaught, it's back the next day). The morning: everyone themselves again,
 # pd_mochi_night cleared (the night tint off), pd_mochi_done - Mochi Mayhem complete; Nemona, Arven and Penny can be invited
 # to the League Club from now (src/world/blueberry_club.py AFTER_MOCHI).
-M_PLAZA = (K_VIEW[0], K_VIEW[1] + 5)   # (sign-off 12-15: before the monument, as in Scarlet; it was the signpost, 40 tiles west.
+M_PLAZA = (K_VIEW_S[0], K_VIEW_S[1] + 5)   # (sign-off 12-15: before the monument, as in Scarlet; it was the signpost, 40 tiles west.
 #  Pecharunt floats at the shrine's foot, Nemona guards it three tiles south, you come from the south: the shrine's own tiles are shut)
 M_NEMONA = _spot(AH, M_PLAZA[0], M_PLAZA[1] - 3)
 M_PECHA = _spot(AH, M_PLAZA[0], M_PLAZA[1] - 6)

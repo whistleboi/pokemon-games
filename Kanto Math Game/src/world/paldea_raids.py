@@ -92,17 +92,16 @@ def rows(star, part=""):
 
 
 def den(game, area, den_):
-    """The tables {star: {id: weight}} an area's crystals draw from: Paldea's as given, else its own land's."""
+    """The tables {star: {id: weight}} an area's crystals draw from: Paldea's as given, else its own land's. Both versions'
+    rows (Jordan 12-15: the other version's own come in raids too - in Scarlet you join its players' raids)."""
     part = part_of(area)
     if not part:
-        return den_
-    from src.world import version_pools
-    mine = {"SCARLET": 1, "VIOLET": 2}.get(version_pools.side(game.story_manager), 1)
+        both = (game.loader.area_data.get("MAX_RAID") or {}).get("version_dens") or {}
+        return {s: {k: w for t in (den_.get(s) or {}, *((v.get(s) or {}) for v in both.values())) for k, w in t.items()} for s in den_}
     out = {}
     for s in range(1, 7):
         for r in rows(s, part):
-            if r["v"] in (0, mine):
-                out.setdefault(str(s), {})[str(r["id"])] = r["w"]
+            out.setdefault(str(s), {})[str(r["id"])] = r["w"]
     return out
 
 

@@ -328,6 +328,22 @@ for side, theirs in (("SCARLET", V_ - S_), ("VIOLET", S_ - V_)):
     n = [sum(str(s) in theirs for a, s in t.items() if a in main_) for t in days]
     seen = {s for t in days for s in t.values() if str(s) in theirs}
     check(min(n) == max(n) == 1 and len(seen) >= 8, f"{side.title()}: one outbreak a day of the other version's own ({len(seen)} kinds in 30 days)")
+from src.world import paldea_raids as _rd2
+from src.states.overworld.walk_town import custom
+_cr = {str(o["raid"][1]) for a, m in custom(g).items() if isinstance(m, dict) for p in m.get("people") or ()
+       for o in (p if isinstance(p, list) else [p]) if isinstance(o, dict) and o.get("raid")}   # (Area Zero's event crystals)
+_own = {}
+for a, r in sp_.items():
+    if isinstance(r, dict) and r.get("version_pools"):
+        for s in ("SCARLET", "VIOLET"):
+            for _b, _n in (r["version_pools"].get(s) or {}).items():
+                _own.setdefault(s, set()).update(g.loader.area_data.get(_n) or {})
+for side, other in (("SCARLET", "VIOLET"), ("VIOLET", "SCARLET")):
+    flags["paldea_version"] = side
+    den_ = dict(g.loader.area_data["MAX_RAID"]["dens"], **g.loader.area_data["MAX_RAID"]["version_dens"][side])
+    raids = {k for a in ("PALDEA_AREA_TWO", "APPLE_HILLS", "SAVANNA_BIOME") for t in _rd2.den(g, a, den_).values() for k in t}
+    need = _own[other] - _own[side]
+    check(len(need) >= 20 and not need - raids - _cr, f"{side.title()}: every one of the other version's own ({len(need)}), Kitakami's and the sea's too, is in a raid crystal (missing {sorted(need - raids - _cr, key=int)})")
 flags["paldea_version"] = "SCARLET"
 
 print("11) the Club Room's visitors: first gifts, trades after three visits, who waits for how many trades")

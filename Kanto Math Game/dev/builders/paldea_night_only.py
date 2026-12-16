@@ -28,7 +28,7 @@ def main():
             continue
         day = {s: n.replace("_PERCENTAGES", "_DAY_PERCENTAGES") for s, n in sides.items() if n}
         for s, n in sides.items():
-            if not n or (s == "" and s not in hit):   # (no side picked and neither in it: the plain table stands)
+            if not n:
                 continue
             line = '  "%s": %s' % (day[s], json.dumps({k: v for k, v in data[n].items() if k not in NIGHT_ONLY}))
             old = re.search(r'  "%s": \{[^{}]*\}' % re.escape(day[s]), raw)
