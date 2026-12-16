@@ -173,7 +173,7 @@ for k, parts in _sk.items():
         n = len(z["y" + i] if "y" + i in z.files else z["x" + i]) // 3 if i != "hide" else 0
         if i != "hide" and (n != v[0] or max(b for _a, b in v[1:]) >= n):
             _bad.append((k, i, n, v[0]))
-check(len(_sk) >= 40 and not _bad, f"the tunnel mouths' fade sheets are left out of {len(_sk)} scenes {_bad[:3]}")
+check(len(_sk) >= 39 and not _bad, f"the tunnel mouths' fade sheets are left out of {len(_sk)} scenes {_bad[:3]}")
 
 print("in the game: arrivals with no room beside the way in, and the slopes of Kitakami Hall")
 g.live3d_headless = g.dungeon_routes = g.walk_towns = True

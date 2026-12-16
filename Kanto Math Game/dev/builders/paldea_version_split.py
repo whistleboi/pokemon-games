@@ -30,7 +30,7 @@ OWN = {
     "2056": ("SCARLET", 10, ""), "2055": ("VIOLET", 10, ""), "690": ("SCARLET", 4, ""), "691": ("SCARLET", 5, ""),
     "692": ("VIOLET", 4, ""), "693": ("VIOLET", 5, ""),
 }
-SKIP = ("_ZERO_", "_SCARLET_", "_VIOLET_")
+SKIP = ("_ZERO_", "_SCARLET_", "_VIOLET_", "_DAY_")   # (the day tables: paldea_night_only.py, run after this)
 
 
 def split(name, pool):

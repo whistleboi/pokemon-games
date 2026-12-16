@@ -967,7 +967,7 @@ Still to verify:
 ## F12 batch 6 (12-14, paldea-2): the Zero Gate's warp, Booster Energy, picture polish
 - The Zero Gate has its own warp panel (just north of where the stations' panels set you down): to any station you've unlocked, as in Scarlet. walk:paldea passes (the Depths and the Lower Field had no way back to West Province).
 - Booster Energy: closed. Systems 2 made the item and Protosynthesis / Quark Drive in battle (main cc73e0230). Now one lies on the Zero Lab hall's floor as an item ball (the hall's east side is our pick), and a wild Paradox Pokemon holds it 5% of the time (src/pokemon/wild_items.py PARADOX: 984-995, 1005, 1006, 1009, 1010, 1020-1023; those species had no list of their own).
-- The Loyal Three Monument's statues: Scarlet's model has them - three small stone figures (about 0.6 m) set within its red-framed shrine, whose dark stone face fills the front. From our camera they don't show (we checked: without the shrine's curtain the picture is the same). The props now use the full-detail model, without its untextured shadow parts. To verify against Scarlet: whether the statues should be seen from the plaza.
+- The Loyal Three Monument's statues: Scarlet's model has them - three small stone figures (about 0.6 m) set within its red-framed shrine, whose dark stone face fills the front. From our camera they don't show (we checked: without the shrine's curtain the picture is the same). The props now use the full-detail model, without its untextured shadow parts. To verify against Scarlet: whether the statues should be seen from the plaza. (12-15: they do show from the west, its front; the scenes are played there now.)
 - The Loyal Three stand spread across the rubble, side to side (they were in a north-south line, one behind another from the camera), facing you.
 - The stations' terminal, bed, journals and warp panels, and the Zero Gate's panel, draw nothing now ("none": a route map's room). A stand-in person was standing on each. The yellow tag over the station's pad is the Journal's route guide: the current mission's way to West Province now goes by the warp.
 - The schoolyard at night: closed. Clive's "after dark" sets pd_star_night; the Academy, Mesagoza and the schoolyard (a room, main 8018a28c7's room tint) draw at night till the gathering ends and you wake in your dorm (assets/data/night_tint.json). Other Academy rooms stay lit. Part 17 checks both ends.
@@ -1193,7 +1193,7 @@ Every line above was sorted against main 0b53e902d; the sorted list and Jordan's
   - Director Cyrano now waits for ten trades, as in Scarlet, not ten coaches.
 - Wild Tera Pokemon: the 110 spots of Scarlet's file and the 12 Stellar crystals, back every midnight (Scarlet: half the days). The jewel breaks at 20% of its HP and no Ball can be thrown before. Scarlet also shows them glowing and puts a crystal on their head: ours show the file's Tera Type icon over the head.
 - Tera Raids: one black 6-star crystal a day in each land (Paldea, Kitakami, the Terarium) after ten 4- or 5-star wins past the Ace Tournament; Jacq's phone call in our words. 7-star raids came over the internet in Scarlet: ours stay the weekly crystal.
-- The mainland by version: who is whose and the weights are the file's; the places are the file's twins' and Bulbapedia's pages. Times of day (Drifloon and Misdreavus at night only) aren't used, as for the rest of our pools. One outbreak a day is of the other version's own land Pokemon; its sea ones (Skrelp, Clauncher) come in raids.
+- The mainland by version: who is whose and the weights are the file's; the places are the file's twins' and Bulbapedia's pages. Drifloon and Misdreavus come out at night only, as in Scarlet (paldea_night_only.py); by day they're met in 2-star Tera Raids and outbreaks. No other Pokemon's time of day is used. One outbreak a day is of the other version's own land Pokemon; its sea ones (Skrelp, Clauncher) come in raids.
 
 ### Found taking the sign-off pictures (12-15)
 - Fixed: Mesagoza West's and East's streets and the Academy's east ground weren't drawn (white where you walk). svblockout.placed_in picks models by where they're placed, and the city's street, steps and terraces are whole-city models placed in its middle. kanto_handoff big_models.placed adds the models that reach into a map; paldea_import uses it for Mesagoza only.
@@ -1201,6 +1201,30 @@ Every line above was sorted against main 0b53e902d; the sorted list and Jordan's
 - Fixed: a solid model in the way ("prop:") wasn't drawn on routes, only in towns: the Loyal Three Monument and Alola Route 15's sea rocks.
 - Fixed before it went out: a Pokemon standing on water made its whole map work out its heights again (Casseroya: minutes). A map's "wet" list keeps the tile water.
 - To look at: no falling water seen at Cascarrafa from the channel (77,69); white gaps where the sea meets South Province (Area Six); the Dreaded Den's black surroundings and flat ground; Area Zero's hard white cloud edge. Jordan has the pictures (PALDEA_LOOKS_12-15.md in the hub's notes).
+### The looks tip (12-15): what is ours, to check
+- The sea: Scarlet's own water pictures, moving; how deep it looks goes by the distance to the shore, not the file's depth. The mainland's rivers still draw as before (only Cascarrafa's canals have the new water). The sea is drawn 0.36 tiles (0.7 m) higher than the file's 0 so it covers the ragged edge of the beach; nothing you walk or swim on moved.
+- Cascarrafa's canals: you wade through them (0.45 tiles deep at most) instead of swimming: real water tiles would cut the town in five.
+- Area Zero: the hard cloud sheet is now 24 see-through haze layers filling the bowl (our number), and Scarlet's far crater walls stand behind it. Faint bands can still be seen at (183,294) in the lower field.
+- Leaves, grass and rails between the camera and you thin out around you (live3d.py leaf_on; Paldea, Kitakami and the Terarium only). Branches and trunks still cross the view, with you showing through.
+- Tera Raid crystals draw from both versions' rows at Scarlet's own weights (you'd join the other version's raids online in Scarlet). It's how the other side's sea and Kitakami Pokemon are met; outbreaks still skip the seas.
+- The haze under the horizon in Paldea's sky picture is ours (it was plain white).
+- Area Zero's walked tiles with no drawn ground under them are shut (297 upper, 105 lower, 97 depths); ones that are the only way through stay.
+- The Dreaded Den: only its real floor is walked now (14 tiles; the rest was the rim outside it). Its scene is the den's own model alone, drawn as a cutaway: its walls show from inside only, so the camera looks in from the south. Scarlet closes it with a black cap: ours wears the den's own rock, with a ring and floor of the same rock 16 tiles out.
+- The Loyal Three Monument's scenes (it breaks, it is rebuilt) are played from its west side now, where its statues show; the spots are ours. Mochi Mayhem still gathers south of it.
+- The Navi base's second way in (a bare cliff to Glaseado Mountain) is gone: the file has one gate, onto Tagtree.
+- The edge cliffs: big_models' list is drawn (edge_models.py, parts 700-799) on every outdoor map; water sheets, plants, Pokemon Center machines and people's models on that list are still left out.
+- Plants' cut-out leaves: put back by comparing each picture with the game's; one savanna tree at (151,150) shows leaves and no trunk.
+
+## Gap G14 (12-15, paldea-2): Perrin's photo survey, three Titan dens, Director Clavell's talks
+- Salandit: Scarlet puts three families in caves under the Timeless Woods, which our map has no floor for. One stands on the ground right above its cave; the other two (npc_kuma_fieldwork_poke_002a, 002c) are left out.
+- The shy Pokemon run at 3 tiles (6 m), a clear photo needs 8-13 tiles by the Pokemon's size, and Duskull show 5 seconds in 8: our numbers, Scarlet's are in its scripts.
+- Photos are taken with a PHOTO button, aimed for you at the nearest Pokemon you face; Scarlet's free camera isn't built. Ending the survey early keeps your photos (Scarlet's rule not checked).
+- Two Pokemon in one photo (Scarlet has a line for Volbeat with Illumise) count one at a time.
+- Perrin's search for the Beast is one walk north from her camp: you go alone and she catches up at its spot; in Scarlet you walk there together after another wait in the tent.
+- The den doors stand in front of the file's mouths; the Asado Desert and Casseroya ones face north, away from the usual camera, so each den has a name tag.
+- The sandwich in each den is told in lines, as in the first two dens: Arven's cooking isn't animated.
+- Clavell's second and third talks start after two and four of Team Star's bosses (Gamer Journalist's guide: every couple of bosses); Scarlet's own triggers not read from the file.
+- Skwovet's photo is half hidden by a branch at Scarlet's own spot; the other 14 kinds frame well.
 
 ## Sign-off 6 and 8 (12-15): Stellar, the Synchro Machine
 - Stellar: Medali's chef cooks 50 Stellar Tera Shards (the crystals give 10 each; the Item Printer's Master Ball tier prints them). Ogerpon and Terapagos keep their own Tera Types. Tera Blast is 100 power then and lowers the user's Attack and Sp. Atk. The 19 Tera Shards and the Synchro Machine have Scarlet's own Bag icons.

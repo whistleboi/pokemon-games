@@ -328,6 +328,22 @@ for side, theirs in (("SCARLET", V_ - S_), ("VIOLET", S_ - V_)):
     n = [sum(str(s) in theirs for a, s in t.items() if a in main_) for t in days]
     seen = {s for t in days for s in t.values() if str(s) in theirs}
     check(min(n) == max(n) == 1 and len(seen) >= 8, f"{side.title()}: one outbreak a day of the other version's own ({len(seen)} kinds in 30 days)")
+from src.world import paldea_raids as _rd2
+from src.states.overworld.walk_town import custom
+_cr = {str(o["raid"][1]) for a, m in custom(g).items() if isinstance(m, dict) for p in m.get("people") or ()
+       for o in (p if isinstance(p, list) else [p]) if isinstance(o, dict) and o.get("raid")}   # (Area Zero's event crystals)
+_own = {}
+for a, r in sp_.items():
+    if isinstance(r, dict) and r.get("version_pools"):
+        for s in ("SCARLET", "VIOLET"):
+            for _b, _n in (r["version_pools"].get(s) or {}).items():
+                _own.setdefault(s, set()).update(g.loader.area_data.get(_n) or {})
+for side, other in (("SCARLET", "VIOLET"), ("VIOLET", "SCARLET")):
+    flags["paldea_version"] = side
+    den_ = dict(g.loader.area_data["MAX_RAID"]["dens"], **g.loader.area_data["MAX_RAID"]["version_dens"][side])
+    raids = {k for a in ("PALDEA_AREA_TWO", "APPLE_HILLS", "SAVANNA_BIOME") for t in _rd2.den(g, a, den_).values() for k in t}
+    need = _own[other] - _own[side]
+    check(len(need) >= 20 and not need - raids - _cr, f"{side.title()}: every one of the other version's own ({len(need)}), Kitakami's and the sea's too, is in a raid crystal (missing {sorted(need - raids - _cr, key=int)})")
 flags["paldea_version"] = "SCARLET"
 
 print("11) the Club Room's visitors: first gifts, trades after three visits, who waits for how many trades")
@@ -431,6 +447,27 @@ check(now_("Director Cyrano")["event"].get("battle"), "ten: Director Cyrano")
 flags["pd_bb_cyrano"] = True
 check(now_("Director Cyrano")["event"].get("who") == "cyrano", "and his trade after that one battle")
 pc.today = _day
+
+print("12) the looks: night-only Pokemon, the Dreaded Den's own floor, the Navi base's one gate, the moving sea")
+from src.world import game_clock as _gc
+for area in ("PALDEA_AREA_ONE_ROAD", "PALDEA_AREA_FOUR", "PALDEA_GLASEADO"):
+    _a = sp_[area]
+    for hour in (12, 22):
+        _n = (_gc.wild_pool_keys(_a, hour) or [None])[0] or _a["wild_pool_percentages"]
+        for side, sp in (("SCARLET", "425"), ("VIOLET", "200")):
+            got = g.loader.area_data[_a["version_pools"][side].get(_n, _n)]
+            check((sp in got) == (hour == 22) and len(got) > 15, f"{area} {side} at {hour}:00: {sp} {'out' if hour == 22 else 'away'}")
+_raid = __import__("json").load(open("assets/data/paldea_systems.json", encoding="utf-8"))["raids"]["2"]
+check({425, 200} <= {r["id"] for r in _raid}, "by day both are still met in 2-star Tera Raids")
+_tm = g.loader.area_data.get("TOWN_MAPS") or __import__("json").load(open("assets/data/town_maps.json", encoding="utf-8"))
+_dd = _tm["DREADED_DEN"]
+_wh = __import__("numpy").load("assets/3d/paldea/P_DREADED_DEN.npz")["pre_wh"]
+_fl = [(x, y) for y, r in enumerate(_dd["art"]) for x, c in enumerate(r) if c != "c"]
+check(12 <= len(_fl) <= 30 and all(166 < _wh[y, x] < 169 for x, y in _fl) and "ONI_MOUNTAIN" in _dd["exits"].values(), f"the Dreaded Den: {len(_fl)} tiles, all its own floor, the way out there")
+check(not any("PALDEA_GLASEADO" in str(v) for v in _tm["PALDEA_NAVI_BASE"]["exits"].values()) and "PALDEA_TAGTREE" in _tm["PALDEA_NAVI_BASE"]["exits"].values()
+      and "PALDEA_NAVI_BASE" not in _tm["PALDEA_GLASEADO"]["exits"].values(), "the Navi base: in by Tagtree only")
+import os as _os
+check(sum(f.endswith(".npz") for f in _os.listdir("assets/3d/paldea/water")) > 20 and all(_os.path.exists(f"assets/3d/paldea/water/P_AREA_ZERO_{k}.mist.npz") for k in ("UPPER", "LOWER")), "the moving sea's and Area Zero's haze files are there")
 
 print(f"##### {len(fails)} failures")
 for f in fails:

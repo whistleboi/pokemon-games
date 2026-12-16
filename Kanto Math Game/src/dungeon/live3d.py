@@ -117,6 +117,7 @@ uniform vec3 uvr0 = vec3(1.0, 0.0, 0.0);   // (12-14, Johto: a picture slid, tur
 uniform vec3 uvr1 = vec3(0.0, 1.0, 0.0);   //  animation - waterfalls, whirlpools, flags; the plain picture for every other part)
 uniform mat3 jr = mat3(1.0);   // (12-14, Johto: a part its joints move - windmills, the yacht, the S.S. Aqua's engine - turned
 uniform vec3 jt = vec3(0.0);   //  and moved by its own frame of the game's animation; still for every other part)
+uniform float w_lift;   // (12-15, Paldea: the sea drawn this much over 0, so it covers the ragged edge the beaches end in; 0 for the rest)
 in vec3 pos;
 in vec2 uv;
 in vec3 dark;   // (a corner's own shading, as darkening: 0 where a scene has none - Kalos's 3d/kalos has it, 11-29)
@@ -125,7 +126,7 @@ out vec3 v_dark;
 out float v_y;
 out vec2 v_wp;   // (where on the ground, tiles: a terrain part's layers repeat by it)
 out float v_dist;   // (how far from the camera, tiles: the fog, 12-06)
-void main() { vec3 p = jr * pos + jt; gl_Position = mvp * vec4(p, 1.0); v_uv = vec2(dot(uvr0, vec3(uv, 1.0)), dot(uvr1, vec3(uv, 1.0))) + uvflow; v_y = p.y; v_dark = dark; v_wp = p.xz; v_dist = gl_Position.w; }
+void main() { vec3 p = jr * pos + jt; if (abs(p.y) < 0.02) p.y += w_lift; gl_Position = mvp * vec4(p, 1.0); v_uv = vec2(dot(uvr0, vec3(uv, 1.0)), dot(uvr1, vec3(uv, 1.0))) + uvflow; v_y = p.y; v_dark = dark; v_wp = p.xz; v_dist = gl_Position.w; }
 """
 FRAG = """
 #version 330
@@ -157,9 +158,63 @@ uniform int cshade_on;   // (12-07, Kalos: the cloud shadows drifting over the g
 uniform sampler2D cshade;
 uniform vec3 cshade_m;   // (its drift x, z (pictures) and how many tiles one picture covers)
 uniform float cshade_k;  // (how dark: 1 = the picture's own grey)
+uniform int leaf_on;     // (12-15, Paldea: leaves between the camera and you thin out around you - Scene's _leaf parts)
+uniform vec3 leaf_eye;
+uniform vec3 leaf_at;    // (you)
+uniform int water;       // (12-15, Paldea: the sea, lakes and rivers as Scarlet's water shader draws them - Scene._load_water)
+uniform sampler2D w_rip;   // (its two ripple maps: rg, ba)
+uniform sampler2D w_foam;  // (the shore's foam, the crests: 1 = none)
+uniform sampler2D w_dep;   // (metres of water x 16)
+uniform vec4 w_box;        // (the tiles the depth picture spans: x, z, w, d)
+uniform vec3 w_deep;
+uniform vec3 w_shal;
+uniform vec3 w_eye;
+uniform float w_t;         // (seconds)
 out vec4 frag_out;
 vec4 color;
+void sea() {
+    vec3 p = vec3(v_wp.x, v_y, v_wp.y);
+    float fall = smoothstep(0.35, 0.8, 1.0 - abs(normalize(cross(dFdx(p), dFdy(p))).y));   // (a waterfall's face: the ripples run down it)
+    vec2 m = v_wp * 2.0 + vec2(0.0, v_y * 2.0 + fall * w_t * 2.2);   // (metres)
+    float d = texture(w_dep, (v_wp - w_box.xy) / w_box.zw).r * 15.94;
+    vec2 a = texture(w_rip, m / 11.0 + vec2(0.012, 0.021) * w_t).rg - 0.498;
+    vec2 b = texture(w_rip, vec2(m.y, -m.x) / 6.3 + vec2(0.026, -0.015) * w_t).ba - 0.502;
+    vec2 c = texture(w_rip, m / 47.0 + vec2(-0.004, 0.005) * w_t).rg - 0.498;
+    float near = 1.0 / (1.0 + v_dist * 0.035);
+    vec2 s = (a * 3.0 + b * 2.0) * near + c * 3.0;
+    vec3 N = normalize(vec3(s.x, 1.0, s.y));
+    vec3 V = normalize(w_eye - p);
+    vec3 L = normalize(vec3(-0.35, 0.85, 0.4));
+    vec3 body = mix(w_shal, w_deep, 1.0 - exp(-d / 2.2));
+    body *= clamp(1.0 + (dot(N, L) - L.y) * 1.5, 0.6, 1.45);
+    float fres = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 4.0);
+    vec3 col = mix(body, vec3(0.80, 0.90, 0.97), fres * 0.6);
+    col += vec3(1.0, 0.98, 0.90) * pow(max(dot(reflect(-V, N), L), 0.0), 70.0) * 0.45;
+    float crest = 1.0 - texture(w_foam, m / 21.0 + vec2(0.006, 0.010) * w_t + s * 0.05).g;
+    col = mix(col, vec3(1.0), crest * 0.35 * near);
+    float lap = 0.28 + 0.16 * sin(w_t * 0.9 + (m.x + m.y) * 0.13 + c.x * 20.0);   // (the wave running up the shore, in metres of depth)
+    float lace = 1.0 - texture(w_foam, m / 9.0 + vec2(0.0, 0.012) * w_t + s * 0.06).r;
+    float edge = 1.0 - smoothstep(lap * 0.35, lap, d);
+    float wash = 1.0 - smoothstep(lap, lap + 1.1, d);
+    col = mix(col, vec3(0.97, 0.99, 1.0), clamp((edge * (0.18 + lace) + wash * lace * 1.3) * (1.0 - fall), 0.0, 0.9));
+    float streak = 1.0 - texture(w_foam, vec2((v_wp.x + v_wp.y) * 0.9, v_y * 0.16 + w_t * 0.5)).r;
+    col = mix(col, vec3(0.95, 0.98, 1.0), fall * clamp(0.30 + streak * 1.4, 0.0, 0.92));
+    color = vec4(col * tint, 1.0);
+}
+void haze() {   // (one thin layer of a cloud bank: v_uv.x its height in the bank, -1 to 1 - Scene._load_mist)
+    float thick = texture(w_dep, (v_wp - w_box.xy) / w_box.zw).r;
+    vec2 m = v_wp * 2.0;
+    float n = texture(w_rip, m / 97.0 + vec2(0.004, 0.002) * w_t).r * 0.6 + texture(w_rip, vec2(m.y, -m.x) / 41.0 + vec2(-0.006, 0.003) * w_t).r * 0.4;
+    float top = thick * (0.15 + 1.5 * n) - 0.5 * (v_uv.x + 1.0);   // (billows: the bank stands higher where the puffs are)
+    float a = clamp(top * 1.6, 0.0, 1.0) * 0.30 * smoothstep(1.0, 9.0, v_dist);
+    a *= smoothstep(0.5, 6.0, abs(w_eye.y - v_y));   // (a layer seen edge-on showed as a line)
+    if (a < 0.004) discard;
+    vec3 col = mix(vec3(0.66, 0.74, 0.86), vec3(0.97, 0.98, 1.0), clamp(0.5 * (v_uv.x + 1.0) + 0.35 * n, 0.0, 1.0));
+    color = vec4(col * tint, a);
+}
 void base() {
+    if (water == 1) { sea(); return; }
+    if (water == 2) { haze(); return; }
     if (terrain == 1) {   // (each layer's weight from the splat pictures, its picture repeating every reps[i] metres)
         vec4 a = texture(splat_a, v_uv);
         vec4 b = texture(splat_b, v_uv);
@@ -191,6 +246,15 @@ void base() {
     color = vec4(c.rgb * (1.0 - v_dark) * tint, alpha);
 }
 void main() {
+    if (leaf_on == 1) {
+        vec3 to = leaf_at - leaf_eye, q = vec3(v_wp.x, v_y, v_wp.y) - leaf_eye;
+        float far = length(to), along = dot(q, to) / max(far * far, 0.001);   // (0 the camera, 1 you)
+        float off = length(q - along * to) / max(along * far, 0.3);             // (how far from the middle of the view)
+        float keep = max(smoothstep(0.80, 0.95, along), smoothstep(0.30, 0.50, off));
+        keep = min(keep, smoothstep(0.8, 2.6, length(q)));                      // (and leaves right in the camera's face)
+        float dots = fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(0.06711056, 0.00583715))));
+        if (keep < 0.99 && keep <= dots) discard;
+    }
     if (cut_on == 1) {
         vec2 d = v_wp - cut_cn.xy;
         if (length(d) < cut_rl.x && dot(d, cut_cn.zw) > 0.25 && v_y > cut_rl.y) discard;
@@ -291,6 +355,20 @@ def _water(rgba, verts):
     return b > r + 40 and b > g + 10
 
 
+def is_water_sheet(rgba):
+    """A part drawn in the Paldea export's water blue (64, 120, 160), plain or with its drawn ripples (svexport3d): shader
+    water in Scarlet, so it takes the water pass where its scene folder has one (Scene._load_water, 12-15)."""
+    if rgba.shape[0] > 64 or rgba.shape[1] > 64 or (rgba[..., 3] < 255).any():
+        return False
+    r, g, b = (float(rgba[..., k].mean()) for k in range(3))
+    return abs(r - 66) < 10 and abs(g - 124) < 11 and abs(b - 165) < 12
+
+
+MIST = 24     # (a cloud bank's layers)
+WADE = 0.45   # (tiles: how deep you stand in a canal you can walk through - Cascarrafa's)
+_WATER_PIC = {}   # (a scene folder's water pictures on the card, shared by its scenes)
+
+
 class Scene:
     """One zone's models on the card."""
 
@@ -327,6 +405,10 @@ class Scene:
         #  scene - a panorama baked from the game's sky dome, wrapped round the camera: Alola's 3d/alola (alola_rom_tools/smsky.py))
         self.parts = []
         _skips = _skip_index(os.path.join(os.path.dirname(os.path.abspath(path)), "_skip.json")).get(os.path.splitext(os.path.basename(path))[0]) or {}
+        _wp = os.path.join(os.path.dirname(os.path.abspath(path)), "water", os.path.basename(path))
+        _wd = np.load(_wp) if os.path.exists(_wp) else None   # (12-15, Paldea: its water - _load_water)
+        _mp = _wp[:-4] + ".mist.npz"
+        _md = np.load(_mp) if os.path.exists(_mp) else None   # (Area Zero's cloud layer as haze: _load_mist, for its flat sheet)
         solid, cam_solid = [], []
         lo, hi = np.full(3, 1e9, np.float32), np.full(3, -1e9, np.float32)
         for i in sorted({k[1:] for k in data.files if k[:1] in ("v", "q") and k[1:].isdigit()}):
@@ -366,6 +448,22 @@ class Scene:
                     continue
                 corner = corner[_keep_] if corner is not None and len(corner) == len(verts) else corner
                 verts = np.ascontiguousarray(verts[_keep_])
+            if _wd is not None and "drop" + i in _wd.files:   # (beige plates where the water's own model is drawn)
+                _keep_ = np.ones(len(verts) // 3, bool)
+                if _cut and _cut[0] != len(_keep_):   # (numbered before _skip.json took its faces out)
+                    _all = np.zeros(_cut[0], bool)
+                    _all[_wd["drop" + i]] = True
+                    _left = np.ones(_cut[0], bool)
+                    for _a, _b in _cut[1:]:
+                        _left[_a:_b + 1] = False
+                    _keep_ = ~_all[_left]
+                else:
+                    _keep_[_wd["drop" + i]] = False
+                if not _keep_.any():
+                    continue
+                _keep_ = np.repeat(_keep_, 3)
+                corner = corner[_keep_] if corner is not None and len(corner) == len(verts) else corner
+                verts = np.ascontiguousarray(verts[_keep_])
             tex = ctx.texture((rgba.shape[1], rgba.shape[0]), 4, np.ascontiguousarray(rgba).tobytes())
             tex.filter = (mgl.NEAREST, mgl.NEAREST)
             tex.repeat_x = tex.repeat_y = True
@@ -378,12 +476,19 @@ class Scene:
             if terr is not None:
                 self.__dict__.setdefault("_terr", {})[id(vao)] = terr
             self.parts.append((kind, tex, vao))
+            if kind in (0, 1, 5) and is_water_sheet(rgba):
+                self.__dict__.setdefault("_wet", set()).add(id(vao))
+            if kind in (1, 5) and os.path.basename(os.path.dirname(os.path.abspath(path))) == "paldea" and (rgba[..., 3] < 100).mean() > 0.05:
+                self.__dict__.setdefault("_leaf", set()).add(id(vao))   # (cut-out pictures: leaves, grass, rails)
             if "f" + i in data.files:   # (12-11: a part whose picture slides, pictures a second - a waterfall's sheet)
                 self.__dict__.setdefault("_flow", {})[id(vao)] = tuple(float(v) for v in data["f" + i])
             if "ta" + i in data.files or "tp" + i in data.files or "tm" + i in data.files:   # (12-14, Johto: a prop moving by itself, frame by frame at the
                 self._anim_part(ctx, mgl, data, i, vao)          #  game's 30 a second - jexport3d / j_anims)
             if kind in (0, 1, 5) and (rgba[..., 3] == GLASS[3]).any():
                 self.__dict__.setdefault("_glass", []).append((tex, vao))
+        self._load_water(ctx, mgl, prog, ox, oz, _wd)
+        if _md is not None:
+            self._load_mist(ctx, mgl, prog, ox, oz, _md)
         self.parts.sort(key=lambda p: (p[0] == 2) + 2 * (p[0] == 3))   # (shadow sheets after the solid, light sheets last)
         self._flat = np.concatenate(solid)[:, :, [0, 2]] if solid else np.zeros((0, 3, 2), "f4")
         self._solid3 = np.concatenate(cam_solid).astype("f8") if cam_solid else np.zeros((0, 3, 3))   # (clip_eye: the camera kept out of walls)
@@ -394,6 +499,7 @@ class Scene:
         self.lo, self.hi = lo, hi
         self.cam = np.array(data["cam"], "f4") if "cam" in data.files else None   # (export3d.camera: Black 2's camera here)
         self.raised = data["raise"] if "raise" in data.files else None   # (jexport3d.raise_grid)
+        self.far_walls = "far_from" in data.files   # (scenery far past the map: Area Zero's crater, paldea_rom_tools/crater_far.py)
         self.clip = [float(v) for v in data["clip"]] if "clip" in data.files else None   # (the game's own near and far cut, tiles)
         self.indoor = bool(int(data["indoor"])) if "indoor" in data.files else False   # (a room: black round it, 11-21)
         self.third = THIRD_SS if self.gap and not self.indoor and os.path.basename(os.path.dirname(os.path.abspath(path))) == "johto" else None
@@ -402,6 +508,107 @@ class Scene:
         self.glow_col = int(data["glow_col"]) if "glow_col" in data.files else 0   # (12-06: its glows tinted by their corners - Kalos)
         self.fbo = None
         self._sprites = {}
+
+    def _load_water(self, ctx, mgl, prog, ox, oz, data):
+        """(12-15, Paldea's looks) The scene's water drawn as Scarlet's shader draws it: its ripple and foam pictures sliding
+        by, coloured by the depth under it, foam where it meets the shore - from <folder>/water/ (kanto_handoff
+        paldea_rom_tools/water_dress.py). Its "quads" carry the sheet on under the shore and out to the horizon: drawn only,
+        never walked on or looked up. A folder with none keeps its plain water."""
+        folder = os.path.join(os.path.dirname(os.path.abspath(self.path)), "water")
+        if data is None:
+            self._wet = None
+            return
+        import io
+
+        def picture(src, n, linear=True, repeat=True, mip=True):
+            im = pygame.image.load(src, "x.png")
+            raw = pygame.image.tobytes(im, "RGBA")
+            raw = raw if n == 4 else np.frombuffer(raw, np.uint8)[::4].tobytes()
+            t = ctx.texture(im.get_size(), n, raw, alignment=1)
+            if mip:
+                t.build_mipmaps()
+            t.filter = (mgl.LINEAR_MIPMAP_LINEAR, mgl.LINEAR) if mip else (mgl.LINEAR, mgl.LINEAR)
+            t.repeat_x = t.repeat_y = repeat
+            return t
+        if folder not in _WATER_PIC:
+            _WATER_PIC[folder] = tuple(picture(open(os.path.join(folder, f), "rb"), 4) for f in ("_ripple.png", "_foam.png"))
+        dep = picture(io.BytesIO(data["depth"].tobytes()), 1, repeat=False, mip=False)
+        box = [float(v) for v in data["box"]]
+        self._sea = {"dep": dep, "pics": _WATER_PIC[folder], "box": (box[0] - ox, box[1] - oz, box[2], box[3]),
+                     "lift": float(data["lift"]) if "lift" in data.files else 0.0, "deep": tuple(float(v) / 255 for v in data["deep"]), "shal": tuple(float(v) / 255 for v in data["shallow"])}
+        self.__dict__.setdefault("_gl", []).append(dep)
+        self._wet_h = {(int(x), int(y)): float(h) for x, y, h in data["wet"]} if "wet" in data.files else {}   # (a river's top, tiles)
+        q, own = data["quads"], data["tris"] if "tris" in data.files else np.zeros((0, 3, 3), "f4")
+        if len(q) or len(own):   # (tris: Kitakami's and the Terarium's rivers and falls, models of their own)
+            xa, za, xb, zb, y = (q[:, k] for k in range(5))
+            xa, xb, za, zb = xa - ox, xb - ox, za - oz, zb - oz
+            o = np.zeros_like(y)
+            v = np.stack([np.stack(c, -1) for c in ((xa, y, za, o, o), (xa, y, zb, o, o), (xb, y, za, o, o),
+                                                    (xb, y, za, o, o), (xa, y, zb, o, o), (xb, y, zb, o, o))], 1).reshape(-1, 5)
+            v = np.concatenate([v, np.concatenate([own.reshape(-1, 3) - (ox, 0, oz), np.zeros((len(own) * 3, 2))], 1)])
+            vbo = ctx.buffer(np.ascontiguousarray(v, "f4").tobytes())
+            vao = ctx.vertex_array(prog, [(vbo, "3f 2f", "pos", "uv")])
+            tex = ctx.texture((1, 1), 4, bytes((64, 120, 160, 255)))
+            self._gl.extend([vao, tex, vbo])
+            self.parts.append((0, tex, vao))
+            self.__dict__.setdefault("_wet", set()).add(id(vao))
+
+    def _load_mist(self, ctx, mgl, prog, ox, oz, data):
+        """(12-15, Area Zero) A cloud bank drawn as MIST thin layers of Scarlet's cloud puff, so a cliff fades into it and you
+        never see a hard white sheet: paldea_rom_tools/zero_mist.py. The scene's light parts (the flat sheet) are left out."""
+        import io
+        self.parts = [p for p in self.parts if p[0] != 3]
+        pics = []
+        for k in ("mist", "puff"):
+            im = pygame.image.load(io.BytesIO(data[k].tobytes()), "x.png")
+            t = ctx.texture(im.get_size(), 1, np.frombuffer(pygame.image.tobytes(im, "RGBA"), np.uint8)[::4].tobytes(), alignment=1)
+            if k == "puff":
+                t.build_mipmaps()
+                t.filter = (mgl.LINEAR_MIPMAP_LINEAR, mgl.LINEAR)
+            t.repeat_x = t.repeat_y = k == "puff"
+            pics.append(t)
+        x, z, w, d = (float(v) for v in data["box"])
+        x, z, y, half = x - ox, z - oz, float(data["y"]), float(data["half"])
+        hs = np.linspace(-1.0, 1.0, MIST)
+
+        def vao(order):
+            v = [c for h in order for c in ((x, y + h * half, z, h, 0), (x, y + h * half, z + d, h, 0), (x + w, y + h * half, z, h, 0),
+                                            (x + w, y + h * half, z, h, 0), (x, y + h * half, z + d, h, 0), (x + w, y + h * half, z + d, h, 0))]
+            b = ctx.buffer(np.array(v, "f4").tobytes())
+            self.__dict__.setdefault("_gl", []).append(b)
+            return ctx.vertex_array(prog, [(b, "3f 2f", "pos", "uv")])
+        self._mist = {"pics": pics, "box": (x, z, w, d), "y": y, "up": vao(hs), "down": vao(hs[::-1])}
+        self._gl.extend(pics + [self._mist["up"], self._mist["down"]])
+
+    def _draw_mist(self, ctx, prog, cam, night):
+        m = self._mist
+        m["pics"][0].use(7)
+        m["pics"][1].use(5)
+        _uset(prog, "w_dep", 7)
+        _uset(prog, "w_rip", 5)
+        _uset(prog, "w_box", m["box"])
+        _uset(prog, "w_eye", tuple(float(v) for v in cam["eye"]))
+        _uset(prog, "w_t", (float(cam["t"]) if "t" in cam else pygame.time.get_ticks() / 1000.0) % 3600.0)
+        prog["tint"].value = tuple(float(k) for k in night) if night else (1.0, 1.0, 1.0)
+        prog["kind"].value = 1
+        _uset(prog, "water", 2)
+        ctx.depth_mask = False
+        m["up" if float(cam["eye"][1]) >= m["y"] else "down"].render()   # (the furthest layer first)
+        ctx.depth_mask = True
+        _uset(prog, "water", 0)
+
+    def _water_on(self, prog, cam):
+        s = self._sea
+        for unit, t in ((5, s["pics"][0]), (6, s["pics"][1]), (7, s["dep"])):
+            t.use(unit)
+        _uset(prog, "w_rip", 5)
+        _uset(prog, "w_foam", 6)
+        _uset(prog, "w_dep", 7)
+        _uset(prog, "w_box", s["box"])
+        _uset(prog, "w_deep", s["deep"])
+        _uset(prog, "w_shal", s["shal"])
+        _uset(prog, "w_eye", tuple(float(v) for v in cam["eye"]))
+        _uset(prog, "w_t", (float(cam["t"]) if "t" in cam else pygame.time.get_ticks() / 1000.0) % 3600.0)
 
     CELL = 4.0
 
@@ -698,7 +905,7 @@ class Scene:
             if ys and (t in high or t in low):
                 H[t] = ys[-1] if t in high else ys[0]
                 if t in low:   # (12-02, Hisui: a lake or sea with its bed under it - its floor heights give the bed; the water's
-                    w = self._top(t[0], t[1], "_water", max)   # own sheet, where it lies over the bed: you surf on top, and
+                    w = (self.__dict__.get("_wet_h") or {}).get(t) or self._top(t[0], t[1], "_water", max)   # own sheet, where it lies over the bed: you surf on top, and
                     if w is not None and w > H[t]:              # the Pokemon carrying you shows)
                         H[t] = w
                 heapq.heappush(todo, (H[t], t))
@@ -761,12 +968,12 @@ class Scene:
         if not all(0 <= x < W and 0 <= y < H for x, y in tiles):
             return None
         pl = self._pre["pre_low"]
-        low = set(low)
-        if any(bool(pl[y, x]) != ((x, y) in low) for x, y in tiles):
+        low, wet = set(low), self.__dict__.get("_wet_h") or {}   # (wet: a canal's bed, 12-15: you wade through it, or swim on top)
+        if any(bool(pl[y, x]) != ((x, y) in low) and (x, y) not in wet for x, y in tiles):
             return None
         if hint and any(hint(x, y) is not None for x, y in tiles):
             return None
-        return {(x, y): float(wh[y, x]) for x, y in tiles if wh[y, x] == wh[y, x]}
+        return {(x, y): wet[(x, y)] - (0 if (x, y) in low else WADE) if (x, y) in wet else float(wh[y, x]) for x, y in tiles if wh[y, x] == wh[y, x]}
 
     def covers(self, tiles):
         """True when every tile (x, y) given has the scene's ground (or a building's floor) under its middle: a scene
@@ -1097,6 +1304,13 @@ class Scene:
         self._anim_use(prog, None, 0)   # (every part's picture as it is, unless a moving prop's frame says otherwise)
         _an = self.__dict__.get("_anim")
         _af = int((float(cam["t"]) if "t" in cam else pygame.time.get_ticks() / 1000.0) * 30) if _an else 0
+        _leaf = self.__dict__.get("_leaf") or ()
+        if _leaf:
+            _uset(prog, "leaf_eye", tuple(float(v) for v in cam["eye"]))
+            _uset(prog, "leaf_at", tuple(float(v) for v in cam["target"]))
+        _wet = self.__dict__.get("_wet") or ()
+        if _wet:
+            self._water_on(prog, cam)
         for kind, tex, vao in self.parts:
             if kind == 3:
                 light.append((tex, vao))
@@ -1116,7 +1330,17 @@ class Scene:
                 prog["terrain"].value, prog["nlayers"].value = 1, terr["n"]
                 prog["reps"].write(terr["reps"])
                 prog["wofs"].value = terr["wofs"]
+            if id(vao) in _wet:
+                _uset(prog, "water", 1)
+                _uset(prog, "w_lift", self._sea["lift"])
+            if id(vao) in _leaf:
+                _uset(prog, "leaf_on", 1)
             vao.render()
+            if id(vao) in _leaf:
+                _uset(prog, "leaf_on", 0)
+            if id(vao) in _wet:
+                _uset(prog, "water", 0)
+                _uset(prog, "w_lift", 0.0)
             if _an and id(vao) in _an:
                 self._anim_use(prog, None, 0)
             if terr is not None:
@@ -1180,6 +1404,8 @@ class Scene:
             prog["alpha"].value = 1.0
             self._draw_sprites(ctx, prog, cam, see, kind=3)
             ctx.depth_mask = True
+        if self.__dict__.get("_mist"):
+            self._draw_mist(ctx, prog, cam, night)
         if light or prop_light:   # (after people too: a lamp's glow over whoever stands by it)
             ctx.depth_mask = False
             prog["kind"].value, prog["alpha"].value = 3, LIGHT_ALPHA
@@ -1634,7 +1860,7 @@ def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, z
     cam["sky"] = not indoor
     if indoor:
         cam["indoor"] = True
-    cam["clip"] = (0.25, THIRD["far"])
+    cam["clip"] = (0.25, max(THIRD["far"], sc.clip[1] if getattr(sc, "far_walls", False) and sc.clip else 0.0))   # (12-15: Area Zero's crater walls)
     if fog:   # (a map's "fog3d" {"color": [r, g, b], "near", "far"}: nothing drawn past its far - 12-06, Galar's Weald)
         try:
             col = tuple(int(c) for c in fog.get("color", (200, 200, 205)))[:3]

@@ -700,6 +700,61 @@ def _shut_holes(key, m, water=False):
     return len(at)
 
 
+def _shut_air(key, m, keep=()):
+    """12-15 looks: shut the walked tiles whose middle has no drawn ground within a tile of its height - the floor heights run
+    a little past Area Zero's ledges, and you stood on the cloud. Doors' and crossings' tiles are kept, and those in keep."""
+    import numpy as np
+    from src.dungeon import live3d as _l3
+    d = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "3d", "paldea", GEO[key]["scene"] + ".npz"))
+    wh, H, W = d["pre_wh"], len(m["art"]), len(m["art"][0])
+    got = np.zeros((H, W), bool)
+    for i in sorted({k[1:] for k in d.files if k[0] == "k" and k[1:].isdigit()}):
+        if int(d["k" + i]) not in (0, 1, 5):
+            continue
+        T = np.asarray(_l3._part(d, i)[0], np.float64)[:, :3].reshape(-1, 3, 3)
+        n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
+        T = T[np.abs(n[:, 1]) / (np.linalg.norm(n, axis=1) + 1e-12) > 0.2]
+        lo, hi = T[:, :, [0, 2]].min(1) - 0.5, T[:, :, [0, 2]].max(1) - 0.5
+        lo, hi = np.maximum(np.ceil(lo - 0.02), 0).astype(int), np.minimum(np.floor(hi + 0.02), (W - 1, H - 1)).astype(int)
+        for j in np.nonzero((hi >= lo).all(1))[0]:
+            a, b, c = T[j]
+            den = (b[2] - c[2]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[2] - c[2])
+            if abs(den) < 1e-9:
+                continue
+            ys, xs = np.mgrid[lo[j, 1]:hi[j, 1] + 1, lo[j, 0]:hi[j, 0] + 1]
+            u = ((b[2] - c[2]) * (xs + 0.5 - c[0]) + (c[0] - b[0]) * (ys + 0.5 - c[2])) / den
+            v = ((c[2] - a[2]) * (xs + 0.5 - c[0]) + (a[0] - c[0]) * (ys + 0.5 - c[2])) / den
+            ok = (u > -0.01) & (v > -0.01) & (u + v < 1.01) & (np.abs(u * a[1] + v * b[1] + (1 - u - v) * c[1] - wh[ys, xs]) < 1.0)
+            got[ys[ok], xs[ok]] = True
+    out = [(x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c in OPEN and not got[y, x] and (x, y) not in keep and "%d,%d" % (x, y) not in m["edge_to"]]
+    todo, shut = set(out), 0
+    while todo:   # (a group at a time, and only where the ground round it still joins up without it within 25 tiles)
+        grp, st = set(), [todo.pop()]
+        while st:
+            x, y = st.pop()
+            grp.add((x, y))
+            for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if q in todo:
+                    todo.discard(q)
+                    st.append(q)
+        xs, ys = [x for x, _ in grp], [y for _, y in grp]
+        bx = (max(0, min(xs) - 25), max(0, min(ys) - 25), min(W, max(xs) + 26), min(H, max(ys) + 26))
+        free = lambda q: bx[0] <= q[0] < bx[2] and bx[1] <= q[1] < bx[3] and q not in grp and m["art"][q[1]][q[0]] != "c"
+        rim = {q for x, y in grp for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)) if free(q)}
+        seen, st = set(), list(rim)[:1]
+        while st:
+            q = st.pop()
+            if q in seen:
+                continue
+            seen.add(q)
+            st += [n_ for n_ in ((q[0] + 1, q[1]), (q[0] - 1, q[1]), (q[0], q[1] + 1), (q[0], q[1] - 1)) if n_ not in seen and free(n_)]
+        if rim <= seen:
+            shut += len(grp)
+            for x, y in grp:
+                m["art"][y][x] = "c"
+    return len(out), shut
+
+
 _shut_holes("ALFORNADA_CAVERN", AV, water=True)   # (G6 12-11: water and edge crossings too - one edge tile of its way out had no floor)
 # (12-11, F5 plan 2 LOOK_PASS G3-2: South Six's low mouth (17,154) leads into a passage at 163-187 m that climbs east
 #  UNDER the cavern's 228-290 m upper floor and comes out at the foot of the wall onto its 207 m floor, x=104 y 159-165
@@ -3027,6 +3082,8 @@ B10_KEYS = {"AREA_ZERO_UPPER": "PALDEA_AREA_ZERO_UPPER", "AREA_ZERO_LOWER": "PAL
 KEYS.update(B10_KEYS)
 OUTSIDE += tuple(B10_KEYS)
 ZU, ZL, ZD = _base("AREA_ZERO_UPPER"), _base("AREA_ZERO_LOWER"), _base("AREA_ZERO_DEPTHS")
+ZERO_AIR = {_k: _shut_air(_k, _m, {"AREA_ZERO_LOWER": ((272, 284),)}.get(_k, ())) for _k, _m in (("AREA_ZERO_UPPER", ZU), ("AREA_ZERO_LOWER", ZL), ("AREA_ZERO_DEPTHS", ZD))}
+#  ((272, 284): the lip of the ledge by Research Station No. 3, the one way down onto it from the Upper Field without climbing)
 ZD["fog3d"] = dict(CAVE_FOG)
 SADA = "sheet:pd_sada.png"
 TURO = "sheet:pd_turo.png"   # (Violet's AI Professor, 12-09; the battle picture a stand-in - skip list)
@@ -3487,6 +3544,12 @@ def _zero_reach():
 
 
 ZERO_SHUT = _zero_reach()
+# (12-15 looks: the Navi base's edge with Glaseado Mountain too, a bare cliff we left open in Batch 7 - the file has one way
+#  in, the gate onto Tagtree, as Batch 5 says)
+NAVI_SHUT += _gates_only("NAVI_BASE", NB, "GLASEADO", GL, ())
+for _m, _to in ((NB, "PALDEA_GLASEADO"), (GL, "PALDEA_NAVI_BASE")):
+    for _ch in [c for c, v in _m["exits"].items() if v == _to and not any(c in r for r in _m["art"])]:
+        del _m["exits"][_ch]
 
 for _m in (CP, PP, IG, AR, LP, AN, AT, A3, AE, AZ, SB, A4, A5, WN, WS, LV, ZP, SC, E1, E2, E3, CA, PM, NB, AD, W2, TT, MD, MV, DZ, W3, GL) + tuple(B7.values()) + tuple(B8.values()) + tuple(B9.values()) + tuple(B11.values()):   # (the steep faces, "/": climbed on the ride once it can - hms.RIDE_FLAGS PALDEA)
     _m["rock_climb"] = True
@@ -3795,8 +3858,9 @@ def _cave_mouths(caves, outs, most=6, maps=None):
 _DDh = _walk_h("DREADED_DEN")   # (12-09: the den's floor model is flat, 165-167 m - its two "/" tiles are a 1 m lip the grid read
 for _y, _r in enumerate(K1["DREADED_DEN"]["art"]):   #  as a climbing wall, cutting the den in two: walked)
     for _x, _c in enumerate(_r):
-        if _c == "/" and abs(float(_DDh[_y, _x]) - 166.0) <= 2.0:
-            _r[_x] = "."
+        # (12-15 looks: the den's floor is 166.9-168.2 tiles up, under its cap; the 165-166 ones walked till now were the
+        #  rim outside it, looking down the mountain, and half its real floor was shut)
+        _r[_x] = "." if 166.85 <= float(_DDh[_y, _x]) <= 168.3 else "c"
 K_MOUTHS = _cave_mouths(K_CAVES, [k for k in K1 if k not in K_CAVES])
 for _cv in [c for c in K_CAVES if not K_MOUTHS.get(c)]:   # (12-09: a cave no mouth reached within 4 m - the Dreaded Den,
     _h, _best = _walk_h(_cv), None                       #  its floor 166 m and the stone bridge by its arch 10-12 m off:
@@ -4201,8 +4265,10 @@ _add(IP, K_POOL[0] + 2, K_POOL[1], [_ev("Milotic", "mon:350", "kitakami_milotic"
 K_MONUMENT = _tile_at("APPLE_HILLS", 938.36, 593.48)
 K_KIERAN_4 = _spot(AH, *_tile_at("APPLE_HILLS", 934.0, 594.2))
 K_PLAZA = _spot(AH, K_KIERAN_4[0] - 4, K_KIERAN_4[1])   # (where you stop, facing him and the monument behind him)
-K_VIEW = _spot(AH, K_MONUMENT[0], K_MONUMENT[1] + 4)   # (the monument's scenes: you just south of it, looking up at it, the camera's
-#  way - the monument, the Three on it, Kieran and Carmine beside you all in view; 12. Paldea's look at batch 4)
+K_VIEW_S = _spot(AH, K_MONUMENT[0], K_MONUMENT[1] + 4)   # (just south of it: Mochi Mayhem's crowd is placed from here)
+K_VIEW = _spot(AH, K_MONUMENT[0] - 5, K_MONUMENT[1])   # (the monument's scenes: you before its steps on the west, facing east, the camera's
+#  way - its front, the three small statues under the roof, Kieran and Carmine beside you all in view; 12-15 looks: it was the
+#  south, where only the roof's side shows)
 # The monument itself: Scarlet's own model (kanto_handoff/paldea_rom_tools, scratch monument_props.py ->
 # assets/3d/unova/prop_sv_loyal_monument.npz, the model's whole parts; prop_sv_loyal_rubble.npz, the parts its demo d620
 # leaves once it breaks). Whole till the Loyal Three wake, rubble till the "We Love Loyalty Plaza" drive rebuilds it
@@ -4228,22 +4294,22 @@ _add(AH, *K_KIERAN_4, [_ev("Kieran", KIERAN, "kitakami_kieran_4" + _sfx, ["pd_kt
 # strikes a fencepost, hands back the mask and runs home; the monument rumbles, shakes, and a pillar of purple light takes
 # it (pd_kt_monument_broken: the rubble from then on); the Loyal Three stand on its rubble, Carmine runs up, and they
 # race off towards Kitakami Hall. You stand facing it from the west, so the camera has all of them in view.
-_L3 = ((1014, "Okidogi", (-2, 0)), (1015, "Munkidori", (0, -1)), (1016, "Fezandipiti", (2, 0)))   # (spread across the
-#  rubble side to side, as the camera looks at it from the south)
+_L3 = ((1014, "Okidogi", (0, -2)), (1015, "Munkidori", (1, 0)), (1016, "Fezandipiti", (0, 2)))   # (spread across the
+#  rubble side to side, as the camera looks at it from the west)
 AH["scenes"].append({
     "trigger": {"zone": _zone(AH, *K_PLAZA, 9)}, "condition": ["pd_kt_kieran4", "not:pd_kt_loyal_wake"], "flag": "pd_kt_loyal_wake",
-    "cast": [{"you": [list(K_VIEW)], "face": "u"},
-             {"sheet": KIERAN, "from": list(K_KIERAN_4), "to": [K_VIEW[0] + 1, K_VIEW[1]], "face": "l", "lines": [
+    "cast": [{"you": [list(K_VIEW)], "face": "r"},
+             {"sheet": KIERAN, "from": list(K_KIERAN_4), "to": [K_VIEW[0], K_VIEW[1] + 1], "face": "u", "lines": [
                  "(Kieran slams his fist into one of the monument's stone fenceposts. A faint purple mist seeps out of it...)",
                  "Kieran: ...Here. Take the stupid mask. I don't want it anymore."], "leave": [K_VIEW[0] - 14, K_VIEW[1]]},
-             {"you": [], "face": "u", "shake": 1600, "lines": [
+             {"you": [], "face": "r", "shake": 1600, "lines": [
                  "(A low rumble comes from the Loyal Three Monument...)", "(The ground shakes harder and harder -)",
                  "(- and a pillar of purple light bursts from the monument, straight up into the sky!)"],
               "set_flag": "pd_kt_monument_broken"}] +
             [{"sheet": "mon:%d" % _pid, "from": [K_MONUMENT[0] + _dx, K_MONUMENT[1] + _dy], "path": [[K_MONUMENT[0] + _dx, K_MONUMENT[1] + _dy]],
-              "face": "d", "stay": True, "cry": _pid, "lines": ["(%s stands on the broken stones!)" % _nm], **({"concurrent": True} if _k else {})}
+              "face": "l", "stay": True, "cry": _pid, "lines": ["(%s stands on the broken stones!)" % _nm], **({"concurrent": True} if _k else {})}
              for _k, (_pid, _nm, (_dx, _dy)) in enumerate(_L3)] +
-            [{"sheet": CARMINE, "from": [K_VIEW[0] - 10, K_VIEW[1]], "to": [K_VIEW[0] - 1, K_VIEW[1]], "face": "u", "stay": True,
+            [{"sheet": CARMINE, "from": [K_VIEW[0] - 10, K_VIEW[1]], "to": [K_VIEW[0], K_VIEW[1] - 1], "face": "r", "stay": True,
               "lines": ["Carmine: What was that light?! ...No way. The Loyal Three? They're ALIVE?!",
                         "Carmine: H-hey! What do you want?"]},
              {"as": 3, "lines": ["(The Loyal Three mutter among themselves... then turn and race off towards Kitakami Hall!)"],
@@ -4256,13 +4322,13 @@ AH["scenes"].append({
 # plaza to show you. (Scarlet's Hurray! emote and Flashy Festival Jinbei: no emotes or clothes here - skip list.)
 AH["scenes"].append({
     "trigger": {"zone": _zone(AH, *K_PLAZA, 6)}, "condition": ["pd_kt_monument_fixed", "not:pd_kt_monument_seen"], "flag": "pd_kt_monument_seen",
-    "cast": [{"you": [list(K_VIEW)], "face": "u"},
-             {"sheet": "sheet:b2_c79.png", "from": [K_VIEW[0] + 3, K_VIEW[1]], "to": [K_VIEW[0] + 1, K_VIEW[1]], "face": "u",
+    "cast": [{"you": [list(K_VIEW)], "face": "r"},
+             {"sheet": "sheet:b2_c79.png", "from": [K_VIEW[0], K_VIEW[1] + 4], "to": [K_VIEW[0], K_VIEW[1] + 1], "face": "r",
               "lines": ["Caretaker: Ohhh... would you just look! Thanks to the \"We Love Loyalty Plaza\" drive, the old monument's reborn!",
                         "Caretaker: They copied every scratch and mark - you'd never know it isn't the very same stone!",
                         "Caretaker: Just what the village needed... to bring in more tourists for their photos! Hurray! Hurray!",
                         "Caretaker: Hmm... perhaps my next goal should be a stylish cafe at Loyalty Plaza..."],
-              "leave": [K_VIEW[0] + 14, K_VIEW[1]]}]})
+              "leave": [K_VIEW[0] - 14, K_VIEW[1] + 1]}]})
 # Kitakami Hall: the caretaker at the big shrine - the Loyal Three are after Ogerpon, at the Dreaded Den
 K_CARETAKER = _spot(KH, K_SIGN_2[0] - 6, K_SIGN_2[1] - 6)
 _add(KH, *K_CARETAKER, [{"text": "Caretaker", "action": "EVENT", "_look": "sheet:b2_c79.png", "condition": ["pd_kt_kieran4", "not:pd_kt_caretaker"], "event": {
@@ -5958,7 +6024,7 @@ for _nm, _sh, _pt, _at, _tm, _lv in MOCHI_VILLAGERS:
 # battle (a legend battle: knocked out uncaught, it's back the next day). The morning: everyone themselves again,
 # pd_mochi_night cleared (the night tint off), pd_mochi_done - Mochi Mayhem complete; Nemona, Arven and Penny can be invited
 # to the League Club from now (src/world/blueberry_club.py AFTER_MOCHI).
-M_PLAZA = (K_VIEW[0], K_VIEW[1] + 5)   # (sign-off 12-15: before the monument, as in Scarlet; it was the signpost, 40 tiles west.
+M_PLAZA = (K_VIEW_S[0], K_VIEW_S[1] + 5)   # (sign-off 12-15: before the monument, as in Scarlet; it was the signpost, 40 tiles west.
 #  Pecharunt floats at the shrine's foot, Nemona guards it three tiles south, you come from the south: the shrine's own tiles are shut)
 M_NEMONA = _spot(AH, M_PLAZA[0], M_PLAZA[1] - 3)
 M_PECHA = _spot(AH, M_PLAZA[0], M_PLAZA[1] - 6)
