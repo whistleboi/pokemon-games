@@ -95,6 +95,7 @@ def event(state_, ev, lines, show):
             if not _take(story, TUTOR_ORE):
                 return say(["Student: Five Armorite Ore a move, I'm afraid. (You have %d.)" % have(story)])
             story.add_item(k, 1)
+            story.story_flags["gl_armorite_tm"] = True   # (the Journal's page: J14)
             say(["Student: Here - %s! Teach it to whoever you like." % hms.item_name(k)])
         galar_jobs._pick(state_, "ARMORITE ORE: %d" % have(story), rows, chose,
                          list(lines or []) or ["Student: Bring me Armorite Ore and I'll teach you the Dojo's newest moves!"])
