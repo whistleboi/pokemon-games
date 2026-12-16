@@ -115,8 +115,9 @@ ICONS = {"PHONE": "pokegear.png", "RADIO": "pokegear.png", "POKETCH": "poketch.p
 def device_for(game):
     """The device you open the MENU on here, or None (the pop-up list)."""
     story = game.story_manager
-    from src.world import funfest
-    funfest.give_cgear(story)   # (a save already past Bianca's gift)
+    from src.world import funfest, phone
+    funfest.give_cgear(story)   # (a save already past Bianca's gift, or Mom's)
+    phone.give_pokegear(story)
     d = DEVICES.get(str(story.get_current_region() or "").upper())
     if not d or (d.get("item") and story.inventory.get(d["item"], 0) <= 0) or (d.get("flag") and not story.story_flags.get(d["flag"])):
         return None

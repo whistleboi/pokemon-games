@@ -966,6 +966,10 @@ EVENTS = {
                   "Guide Gent: Now you'll always know where you are. Off you go!"],
         "gift_item": {"MAP_CARD": 1}, "flag": "got_map_card_johto",
         "done": ["Guide Gent: Your Pokegear's Town Map shows all of Johto. Enjoy the trip!"]},
+    "johto_pokegear": {   # (12-15, Jordan: Mom catches you at the edge of town if you didn't stop at home for it)
+        "lines": ["Mom: Here, take this! It's a Pokegear. It has a phone, so trainers you meet can call you, and so can I!"],
+        "gift_item": {"POKEGEAR": 1}, "flag": "johto_pokegear",
+        "done": ["Mom: Call home now and then!"]},
     "johto_elm_number": {
         "lines": ["Professor Elm: Phew, caught you! I forgot to give you my phone number.",
                   "Professor Elm: Call me if anything comes up. Good luck!",

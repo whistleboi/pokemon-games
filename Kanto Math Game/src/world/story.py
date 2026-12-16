@@ -1564,6 +1564,8 @@ class StoryManager:
         hms.give_for_badges(self)  # HMs from badges already won
         from src.world import soaring3d
         soaring3d.give_flute(self)  # the Eon Flute, for a save that met its Eon before the flute was in the game
+        from src.world import phone
+        phone.give_pokegear(self)  # Mom's Pokegear, for a save that left New Bark without it
         self._migrate_tm_numbers()
         for item, qty in list(self.inventory.items()):  # an HM is never used up: one of each
             if str(item).startswith("HM_") and qty > 1:

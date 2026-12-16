@@ -53888,6 +53888,45 @@
      "zone": [
       0,
       12,
+      4,
+      18
+     ]
+    },
+    "condition": [
+     "start_region:JOHTO",
+     "received_starter_johto",
+     "not:johto_pokegear",
+     "not:johto_elm_number"
+    ],
+    "flag": "johto_mom_pokegear_scene",
+    "call": [
+     "Mom: {player_name}! Hold on!"
+    ],
+    "cast": [
+     {
+      "sheet": "b2_mom.png",
+      "from": [
+       23,
+       13
+      ],
+      "to": "player",
+      "lines": [
+       "Mom: Were you going to leave without saying goodbye?",
+       "Mom: You're off on an errand for Professor Elm, with your very own Pokemon? I'm so proud of you!"
+      ],
+      "then": "event:johto_pokegear",
+      "leave": [
+       23,
+       13
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": {
+     "zone": [
+      0,
+      12,
       2,
       18
      ]
