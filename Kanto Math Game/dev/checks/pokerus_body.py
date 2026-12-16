@@ -19,6 +19,7 @@ check(random.random() == want, "its own roller: nothing drawn from the game's ra
 class _Always(random.Random):
     def random(self):
         return 0.0
+story.player_team = [mk(25), mk(1), mk(4), mk(7)]   # (a fresh party: the 1000 real rolls above infect one about 1 run in 20)
 mon = pokerus.maybe_catch(g, _Always(2))
 check(mon is not None and pokerus.state(mon) == "INFECTED" and 1 <= mon.pokerus["days"] <= 4, f"infected for 1-4 days ({getattr(mon, 'pokerus', None)})")
 mon.pokerus = pokerus.CURED
