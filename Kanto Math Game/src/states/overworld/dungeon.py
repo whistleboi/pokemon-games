@@ -4780,6 +4780,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         f = self.run.floor
         flags = self.game.story_manager.story_flags
         self._place_boxes()
+        if f.__dict__.get("_scaled") and __import__("src.world.paldea_synchro", fromlist=["on"]).on(self):
+            for t in [t for t in f._scaled if t != tuple(self.run.player)]:   # (synced with a Pokemon: the steep faces your ride
+                f.decor[t] = f._scaled.pop(t)                                 #  climbed are in the way again, 12-15)
+                f.tiles[t[1]][t[0]] = core.WALL
         for sw in self._switches():   # (a boulder sitting on its switch)
             t = tuple(sw["on"])
             if flags.get(sw["flag"]) and t not in f.decor:
@@ -4848,6 +4852,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 f.tiles[t[1]][t[0]] = core.FLOOR  # (your Pokemon breaks it)
             elif str(what).startswith("climb:") and (__import__("src.world.hms", fromlist=["field"]).field(self.game.story_manager, "HM_ROCK_CLIMB")
                                                      or self.game.story_manager.inventory.get("CLIMB_KIT", 0) > 0):   # (field(): Hisui's Sneasler too)   # (Orange 5.7's Climb Kit: the same walls, 11-17)
+                f.__dict__.setdefault("_scaled", {})[t] = what
                 del f.decor[t]
                 f.tiles[t[1]][t[0]] = core.FLOOR  # (you scale it)
             elif str(what).startswith("whirl:") and flags.get(self._boulder_flag(t)):
