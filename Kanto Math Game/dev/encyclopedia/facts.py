@@ -266,7 +266,8 @@ def item_name(key):
     named = {"POKE_BALL": "Poké Ball", "POKE_BALLS": "Poké Ball", "POKE_DOLL": "Poké Doll", "PP_UP": "PP Up",
              "PP_MAX": "PP Max", "HP_UP": "HP Up", "X_SP_ATK": "X Sp. Atk", "OAKS_PARCEL": "Oak's Parcel",
              "KINGS_ROCK": "King's Rock", "UPGRADE": "Up-Grade", "GUARD_SPEC": "Guard Spec.", "TM_CASE": "TM Case",
-             "DNA_SPLICERS": "DNA Splicers", "XY_ELEVATOR_KEY": "Elevator Key", "lp": "League Points"}
+             "DNA_SPLICERS": "DNA Splicers", "XY_ELEVATOR_KEY": "Elevator Key", "lp": "League Points",
+             "C_GEAR": "C-Gear", "POKEGEAR": "Pokégear", "POKE_FLUTE": "Poké Flute", "VS_RECORDER": "VS Recorder"}
     if re.match(r"^BATTLE_CD_\d+$", key):
         return "Battle CD " + key.rsplit("_", 1)[1]   # (Orre's Battle CDs)
     return named.get(key, key.replace("_", " ").title())
@@ -1016,6 +1017,29 @@ def scene_battles(o, where, out):
 GAME_TEXT = AREA.get("GAME_TEXT", {})
 
 
+def scene_gifts(o, where, out, seen):
+    """What people hand you inside a scene: its "then": "event:X", with the gift in story_events.EVENTS (Bianca's C-Gear, 12-15)."""
+    if isinstance(o, dict):
+        then = o.get("then")
+        for x in then if isinstance(then, list) else [then]:
+            if not (isinstance(x, str) and x.startswith("event:")) or x in seen:
+                continue
+            seen.add(x)
+            if ROOT not in sys.path:
+                sys.path.insert(0, ROOT)
+            from src.world.story_events import EVENTS
+            ev = EVENTS.get(x[6:])
+            for k, q in ((ev.get("gift_item") or {}) if isinstance(ev, dict) else {}).items():
+                if k != "money" and not any(i["item"] == k and i["where"] == where for i in out):   # (not twice: Area Zero's terminals)
+                    out.append({"item": k, "name": item_name(k), "sprite": item_sprite(k), "qty": q, "where": where, "found": False,
+                                "who": None, "story": True, "needs": None, "flag": ev.get("flag")})
+        for v in o.values():
+            scene_gifts(v, where, out, seen)
+    elif isinstance(o, list):
+        for v in o:
+            scene_gifts(v, where, out, seen)
+
+
 def scan_map(m, by, where, facts):
     people = [deep_fix(resolve(e, by)) for e in (m.get("people") or [])]
     for pr in people:
@@ -1024,6 +1048,7 @@ def scan_map(m, by, where, facts):
         if pr.get("action") == "NPC" and pr.get("target") in GAME_TEXT:
             pr["script_text"] = deep_fix(GAME_TEXT[pr["target"]])
     scene_battles(m.get("scenes") or [], where + " (scene)", facts["battles"])
+    scene_gifts(m.get("scenes") or [], where, facts["items"], set())
     for xy, it in (m.get("hidden") or {}).items():
         if str(it).startswith("DIG:"):   # (Hisui: a dig spot, its find rolled as Ursaluna digs - hisui_rides.py)
             facts["digs"] = facts.get("digs", 0) + 1
@@ -1100,7 +1125,7 @@ def place(key):
                                             "signs": deep_fix(fl.get("signs") or []), "scenes": deep_fix(fl.get("scenes") or []),
                                             "barred": deep_fix(fl.get("barred") or [])}
     for rk, r in (m.get("rooms") or {}).items():
-        title = fix(r.get("title") or rk.replace("_", " ").title())
+        title = fix(r.get("title") or re.sub(r"(?<=[a-z])(?=\d+$)", " ", rk.replace("_", " ").title()))   # ("station2": Station 2)
         n_items = len(facts["items"])
         rf = {"title": title, "people": scan_map(r, by, title, facts), "signs": deep_fix(r.get("signs") or []),
               "scenes": deep_fix(r.get("scenes") or []), "barred": deep_fix(r.get("barred") or [])}
