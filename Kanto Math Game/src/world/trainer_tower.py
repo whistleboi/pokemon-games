@@ -285,6 +285,7 @@ def _owner(state, show):
         story.add_item(prize, 1)
         from src.pokemon import forms
         out += ["This is for you.", f"{getattr(game, 'player_name', 'You')} received the {forms.item_label(prize).upper()}!"]
+    story.story_flags["tt_cleared"] = True   # (the Journal's page: J14 12-15)
     best = story.story_flags.get(f"tt_best_{c}")
     if best is None or t < float(best):
         story.story_flags[f"tt_best_{c}"] = round(t, 2)

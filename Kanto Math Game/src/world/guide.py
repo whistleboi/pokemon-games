@@ -642,6 +642,11 @@ def _ok(story, cond, area=None):
         for k in path.split("."):
             v = v.get(k) if isinstance(v, dict) else None
         return (v if isinstance(v, (int, float)) else len(v) if isinstance(v, (dict, list, tuple, set, str)) else 0) >= int(n)
+    if c.startswith("in:"):   # (a flag that keeps a list has this in it - "in:xy_opower.have:exp"; J14 12-15)
+        v, (path, what) = story.story_flags, c[3:].rsplit(":", 1)
+        for k in path.split("."):
+            v = v.get(k) if isinstance(v, dict) else None
+        return isinstance(v, (dict, list, tuple, set)) and what in v
     if c == "boss_defeated" and area:  # (the route's own Pokemon asleep across the way: Route 12's Snorlax)
         return bool(story.story_flags.get(f"{area}_boss_defeated"))
     if c == "no_trainers" and area:  # (every trainer of the route beaten: Nugget Bridge)
@@ -697,6 +702,8 @@ def travel_targets(game, ev, area_key=None, open_only=True):
         from src.world import kalos_wild_zones as _wz                           #  a mission's own zone is held open; 12-15)
         _n = _wz.today(game.story_manager, int(ev["wild_zone"]))
         out += [_wz.area(_n)] if _n else []
+    if _GOAL_NOW.get("boats"):   # (Kiloude City's train: a cab's rows, [name, area, x, y])
+        out += [c[1] for c in ev.get("cab") or [] if c[1] not in out]
     for c in ev.get("travel_choices") or []:
         if isinstance(c, dict) and isinstance(c.get("to"), str) and c["to"] not in out \
                 and (not open_only or _ok(game.story_manager, c.get("requires"), area_key)):
@@ -730,7 +737,9 @@ def neighbours(game, area_key, open_only=True, came=None):
         if target and (ways is None or target in ways or opt.get("door") or opt.get("action") == "GAMECORNER") \
                 and (not open_only or (_ok(story, opt.get("condition"), area_key) and _flag_ok(story, opt.get("flag_condition")))):
             out.append(target)
-    if ways is not None and str(story.area_region(area_key)).upper() in PEOPLE_LINKS:
+        elif _GOAL_NOW.get("boats") and (not open_only or _ok(story, opt.get("condition"), area_key)):   # (the S.S. Tidal's sailor)
+            out += [t for t in travel_targets(game, opt.get("event"), area_key) if t not in out]
+    if ways is not None and (_GOAL_NOW.get("boats") or str(story.area_region(area_key)).upper() in PEOPLE_LINKS):
         # (a walked map's people who take you somewhere - Virbank's ship to Castelia, Black 2: "travel" in their event - as
         #  ways on, when they show; 11-25, the Journal led nowhere from Aspertia after the title)
         try:
@@ -784,6 +793,17 @@ _GOAL_NOW = {}   # (the goal path_to is looking for, read by neighbours: see its
 def path_to(game, start, goal, avoid=None, came=None):
     """Shortest list of areas from start to goal (both included), or None. (avoid: areas not to pass through, the
     tracked mission's own by default; ignored if there is no other way.)"""
+    path = _path_to(game, start, goal, avoid, came)
+    if path is None and map_ways(game, goal) is not None and not _GOAL_NOW.get("boats"):
+        _GOAL_NOW["boats"] = True   # (no road at all: the people who take you there count too - Hoenn's ferry to the Battle
+        try:                        #  Frontier, Kalos's train to Kiloude City: their pages had no marker; J14 12-15)
+            path = _path_to(game, start, goal, avoid, came)
+        finally:
+            _GOAL_NOW.pop("boats", None)
+    return path
+
+
+def _path_to(game, start, goal, avoid=None, came=None):
     _GOAL_NOW["goal"] = goal
     avoid = _avoided(game) if avoid is None else set(avoid)
     avoid -= {start, goal}

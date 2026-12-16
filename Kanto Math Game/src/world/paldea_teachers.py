@@ -299,7 +299,12 @@ def rooms_of(who):
 
 
 def condition(story, arg):
-    """"world:paldea_teachers:<who>:<room>": that teacher stands in that room now."""
+    """"world:paldea_teachers:<who>:<room>": that teacher stands in that room now ("ready:<who>:<room>": with something new
+    to say - the Journal's way-points; J14 12-15)."""
+    if str(arg).startswith("ready:"):
+        arg = str(arg)[6:]
+        if not step_now(story, arg.partition(":")[0]):
+            return False
     who, _, room = str(arg).partition(":")
     return who in STORIES and where(story, who) == room
 

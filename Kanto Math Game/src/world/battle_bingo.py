@@ -177,7 +177,7 @@ def payout(game, r):
         pay += rate * (sum(m[2] for m in r["mons"]) + 2 * r["balls"])
         out.append("Every panel cleared! A bonus for the EP and Master Balls left.")
         if not _cleared_card(story, r["card"]):
-            story.story_flags[f"bingo_card_{r['card'] + 1}"] = True
+            story.story_flags[f"bingo_card_{r['card'] + 1}"] = story.story_flags["bingo_any"] = True   # (the Journal's page: J14 12-15)
             story.add_item(item, n)
             from src.pokemon import forms
             out.append(f"{getattr(game, 'player_name', 'You')} received {n} {forms.item_label(item).upper()}{'S' if n > 1 else ''}!")

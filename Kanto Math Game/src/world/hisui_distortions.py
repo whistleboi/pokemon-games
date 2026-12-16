@@ -177,6 +177,7 @@ def _inside(ds, d, now):
                 ds.__dict__.setdefault("_hi_dist_items", set()).add(at)
     if _near(ds, d) and now >= d.get("next_wave", 0.0):
         d["next_wave"] = now + WAVE_EVERY
+        ds.game.story_manager.story_flags["hi_distortion_met"] = True   # (the Journal's page: J14 12-15)
         from src.dungeon.core import Mover
         for _ in range(rng.randint(*WAVE)):
             at = _free(ds, d["at"][0], d["at"][1], rng, RADIUS - 2)

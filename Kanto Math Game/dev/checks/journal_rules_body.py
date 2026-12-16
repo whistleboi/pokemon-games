@@ -156,7 +156,7 @@ for i, m in missions.items():
         _bad_t.append(i)
     fl = m.get("completed_flag")
     fl = fl if isinstance(fl, list) else ([fl] if fl else [])
-    unset = [x for x in fl if not (x.startswith(("visited_", "beat_", "received_", "feat_", "forms_complete_", "num:")) or x.endswith("_boss_defeated"))
+    unset = [x for x in fl if not (x.startswith(("visited_", "beat_", "received_", "feat_", "forms_complete_", "num:", "in:", "has_item:")) or x.endswith("_boss_defeated"))
              and _blob.count('"%s"' % x) + _blob.count("'%s'" % x) < 2]
     ends = fl or m.get("completed_badge") or m.get("unown_forms") or any(k.endswith("_not") or k == "item" for k in (m.get("condition") or {}))   # (an item asked for is used up: fossils)
     if unset or not ends:
