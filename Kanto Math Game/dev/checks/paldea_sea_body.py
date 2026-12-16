@@ -23,6 +23,13 @@ AD = g.loader.area_data
 SP = AD["STORY_PROGRESSION"]
 OUT = {k: m for k, m in T.items() if (k.startswith("PALDEA_") or k in ("CABO_POCO", "LOS_PLATOS", "INLET_GROTTO")) and "edge_to" in m}
 SEAS = [k for k in OUT if "_SEA_" in k]
+
+
+def _vp_name(k):
+    from src.world import version_pools
+    return version_pools.pool_name(story, SP[k], SP[k]["surf_pool_percentages"])
+
+
 LAND = set('.",s_()$027?\'')
 
 
@@ -99,6 +106,38 @@ no = [k for k, m in OUT.items() if sum(r.count("o") for r in m["art"]) >= 200 an
       and "MESAGOZA" not in k and k not in ("PALDEA_LEAGUE", "PALDEA_CAPH_BASE") and not AD.get((SP.get(k) or {}).get("surf_pool_percentages") or "")]
 check(not no, "every map with a river, a lake or a coast has its own Surf table (%s)" % no)
 check({"147", "977", "978"} <= set(AD["PALDEA_CASSEROYA_SURF_PERCENTAGES"]), "Dratini, Dondozo and Tatsugiri swim in Casseroya Lake")
+
+print("by version, as the seas:")
+from src.world import trading, paldea_raids
+OWNS = {"SCARLET": {690, 691}, "VIOLET": {692, 693}}   # (Skrelp and Dragalge; Clauncher and Clawitzer)
+OWN_ALL = {"SCARLET": {246, 247, 425, 426, 434, 435, 633, 634, 690, 691, 765, 874}, "VIOLET": {200, 316, 317, 371, 372, 429, 692, 693, 766, 875, 885, 886}}
+fl = story.story_flags
+story.current_region = "PALDEA"
+fl["received_starter_paldea"] = fl["pd_treasure_hunt"] = True
+for k in OUT:
+    fl["visited_" + k] = True
+for side, other in (("SCARLET", "VIOLET"), ("VIOLET", "SCARLET")):
+    fl["paldea_version"] = side
+    met, wrong, states = set(), [], []
+    for k in ("PALDEA_SOUTH_SIX", "PALDEA_NORTH_TWO", "PALDEA_EAST_THREE", "PALDEA_WEST_SEA_1", "PALDEA_LEVINCIA", "PALDEA_PORTO_MARINADA"):
+        if SP[k].get("area_type") == "town":   # (a town's water: walk_town's own way to it)
+            spot = next((x, y) for y, r in enumerate(T[k]["art"]) for x, c in enumerate(r) if c == ".")
+            got = town(k, spot)._surf_table()[0]
+        else:
+            story.current_area_key = k
+            st = PlayState(g, classic=True)
+            got = st._get_wild_pool(dict(SP[k], wild_pool_percentages=SP[k]["surf_pool_percentages"], day_pool_percentages=None, night_pool_percentages=None, morning_pool_percentages=None))
+        met |= {int(s) for s in got}
+        wrong += [(k, s) for s in got if int(s) in OWN_ALL[other]]
+    check(OWNS[side] <= met and not wrong, "%s's water: its own two met, none of the other's (%s)" % (side.title(), wrong))
+    every = [(k, s) for k in OUT if SP.get(k, {}).get("surf_pool_percentages")
+             for s in AD[_vp_name(k)] if int(s) in OWN_ALL[other]]
+    check(not every, "nor on any other map's Surf table (%s)" % every[:4])
+    den = dict(AD["MAX_RAID"]["dens"], **AD["MAX_RAID"]["version_dens"][side])
+    raids = {int(s) for t in paldea_raids.den(g, "PALDEA_AREA_TWO", den).values() for s in t}
+    check(OWNS[other] <= raids, "but in %s's Tera Raids (%s)" % (side.title(), sorted(OWNS[other] & raids)))
+    ex = trading.exclusives(g, "PALDEA", other)
+    check(OWNS[other] <= set(ex), "and the Version Trade offers them: %d of the other version's" % len(ex))
 
 print("from map to map by water:")
 rivers = [(k, v) for k, m in OUT.items() if k not in SEAS for c, v in m["exits"].items() if c in (m.get("surf_exits") or ()) and v not in SEAS]

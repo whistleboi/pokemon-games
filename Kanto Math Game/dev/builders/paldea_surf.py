@@ -6,7 +6,8 @@ A map's table is Scarlet's own wild rows (wild_paldea.json, svcontent.wild) for 
 open sea - the swimmers only (the birds, bugs and beasts by the water stay on land), the rows of its area number, or of any
 area, whose levels reach the map's; weight = the row's biome weight, fresh water and sea by how much of each the map has.
 South Province (Area Six) and Casseroya Lake keep the tables they had, with the file's other swimmers added.
-Both versions' Pokemon are in (Skrelp and Clauncher): the Surf tables have no version swap.
+The shared table has both versions' (Skrelp and Clauncher); each version swaps in its own ("version_pools", as the seas do, by
+paldea_version_split.py's rule): _SURF_SCARLET_ without Violet's, _SURF_VIOLET_ without Scarlet's.
     python dev/builders/paldea_surf.py <wild_paldea.json>     (kanto_handoff/paldea_rom_tools/cache)
 """
 import json
@@ -17,6 +18,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 PATH = os.path.join(HERE, "..", "..", "assets", "data", "paldea_area_data.json")
 GEO = os.path.join(HERE, "town_maps", "paldea_geo.json")
+sys.path.insert(0, HERE)
+from paldea_version_split import split  # noqa: E402
 SWIM = {54, 55, 79, 80, 90, 91, 129, 130, 134, 147, 148, 183, 184, 211, 283, 298, 339, 340, 370, 418, 419, 456, 457, 550, 594, 602,
         603, 690, 691, 692, 693, 747, 748, 779, 833, 834, 846, 847, 938, 939, 963, 976, 977, 978}
 # map -> (its place, Scarlet's area number, the level met there: the place's; a town's is its area's)
@@ -80,14 +83,24 @@ def main():
             anchor = '\n  "PALDEA_CASSEROYA_SURF_PERCENTAGES":'
             assert s.count(anchor) == 1, "the Casseroya Surf table moved"
             s = s.replace(anchor, "\n" + line + anchor)
+        sides = {v: (key.replace("_PERCENTAGES", "_%s_PERCENTAGES" % v), p) for v, p in split(key, t).items()}
+        s = re.sub(r'\n  "%s_SURF_(?:SCARLET|VIOLET)_PERCENTAGES": \{[^\n]*\},' % place, "", s)
+        s = s.replace("\n" + line, "\n" + line + "".join('\n  "%s": %s,' % (k, json.dumps(p)) for k, p in sides.values()), 1)
         m = re.search(r'\n    "%s": \{[^\n]*' % place, s)
         assert m, place
         if m.group(0).endswith("{"):   # (an entry written over many lines: Cabo Poco, Inlet Grotto)
+            assert not sides, (place, "a version's own in a many-line entry")
             s = re.sub(r'(\n    "%s": \{)(?:\n      "surf_pool_percentages": "[A-Z_0-9]*",)?' % place,
                        lambda q: q.group(1) + '\n      "surf_pool_percentages": "%s",' % key, s, count=1)
             continue
         e = re.sub(r'"surf_pool_percentages": "[A-Z_0-9]*", ', "", m.group(0))
         e = e.replace('": {', '": {"surf_pool_percentages": "%s", ' % key, 1)
+        vp = {v: {k: n for k, n in q.items() if k != key} for v, q in (had["STORY_PROGRESSION"][place].get("version_pools") or {}).items()}
+        for v, (k, _p) in sides.items():
+            vp.setdefault(v, {})[key] = k
+        e = re.sub(r'"version_pools": \{(?:[^{}]|\{[^{}]*\})*\}, ', "", e)
+        if any(vp.values()):
+            e = e.replace(', ', ', "version_pools": %s, ' % json.dumps(vp), 1)
         s = s[:m.start()] + e + s[m.end():]
         print("%-16s sea %3d%%  %s" % (name, sea * 100, t))
     json.loads(s)
