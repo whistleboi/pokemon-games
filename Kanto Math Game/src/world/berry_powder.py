@@ -65,6 +65,7 @@ def event(state, ev, lines, show):
             _say_then(state, ["Hm? You don't have enough Berry Powder."], None)
             return
         add(story, -cost)
+        story.story_flags["berry_powder_traded"] = True   # (the Journal's page: J14 12-15)
         story.add_item(item)
         _say_then(state, ["This is fine Berry Powder indeed. It will make excellent medicine.",
                           f"{getattr(game, 'player_name', None) or 'You'} received {_label(item).upper()}!",

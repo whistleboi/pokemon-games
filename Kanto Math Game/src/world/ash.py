@@ -83,5 +83,6 @@ def trade(game, item, cost):
     if ash(story) < cost:
         return f"You need {cost:,} ash for that. You have {ash(story):,}."
     add(story, -cost)
+    story.story_flags["ash_glass"] = True   # (the Journal's page: J14 12-15)
     story.add_item(item, 1)
     return f"The owner blew you a {item.replace('_', ' ').title()}! ({ash(story):,} ash left)"

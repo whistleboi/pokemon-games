@@ -441,7 +441,7 @@ class SuperContestState(GameState):
             lines.append(f"{self.player.mon_name()} received the {sc.ribbon_name(self.category, self.rank)}!")
         key = sc.won_flag(self.category, self.rank)
         first = not flags.get(key)
-        flags[key] = True
+        flags[key] = flags["sc_won_any"] = True   # (the Journal's page: J14 12-15)
         if first:   # (Platinum's first-win prize: an Accessory)
             name = sc.prize(self.category, self.rank)
             acc.give(self.story, name)
