@@ -5,6 +5,9 @@ import pygame  # noqa: F401
 import sys
 import os
 from src.core import android
+# (Work from the game's own folder wherever it was started from - VS Code starts it one folder up: the files some places
+# open as "assets/..." weren't found, 12-15.)
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 for _stream in (sys.stdout, sys.stderr):  # a console that can't show "✓" or "→" must not stop the game
     if hasattr(_stream, "reconfigure"):
         _stream.reconfigure(errors="replace")
