@@ -300,3 +300,22 @@ def book(game):
             line = johto_phone.book_line(name, where, t is not None) or line
         out.append((name, where, line))
     return out
+
+
+PAST_MOM = ("johto_elm_number", "johto_lyra_lesson", "defeated_rival_cherrygrove", "received_pokedex_johto", "beat_johto_champion")
+
+
+def give_pokegear(story):
+    """Mom's Pokegear (12-15): she hands it over before you leave New Bark (story_events johto_pokegear). A save that had left
+    without it finds it in Johto's Bag; one that has it never sees her run after you."""
+    flags = story.story_flags
+    try:
+        if "JOHTO" not in story.store_regions():
+            return
+    except Exception:
+        return
+    if story.inventory.get("POKEGEAR", 0) > 0:
+        flags["johto_pokegear"] = True
+    elif flags.get("received_starter_johto") and (any(flags.get(k) for k in PAST_MOM) or story.badges.get("JOHTO")):
+        story.inventory["POKEGEAR"] = 1
+        flags["johto_pokegear"] = True
