@@ -104,6 +104,13 @@ CODE = {
 }
 
 
+def _in_code(f):   # (J14 12-15: the side features' own flags and counts, set by their modules - played for real below)
+    name = f[4:].rsplit(":", 1)[0].split(".")[0] if f.startswith("num:") else f
+    mods = "".join(open("src/world/galar_%s.py" % m, encoding="utf-8").read() for m in
+                   ("watts", "bike", "dig", "jobs", "curry", "camps", "sweets", "cram", "armorite", "dojo", "dynamax")) + open("src/world/story_events.py", encoding="utf-8").read()
+    return '"%s"' % name in mods or name.startswith(("gl_visit_play_", "gl_cafe_"))
+
+
 def _world(arg):
     """A world:galar_story condition a page waits on, and that what it counts is on the maps."""
     if arg.startswith("count:"):
@@ -139,6 +146,8 @@ for m in side:
             _how["world"] += 1
         elif f in CODE and CODE[f]():
             _how["code"] += 1
+        elif f.startswith("has_item:DYNAMAX_CRYSTAL_") or _in_code(f):
+            _how["module"] += 1
         elif f.startswith(("beat_", "defeated_")) and any(f in json.dumps(tmaps[k]) for k in GK):
             _how["battle"] += 1
         else:
@@ -148,6 +157,281 @@ _trades = [m for m in side if m["id"] == "galar_s8"]
 check(bool(_trades) and all(any((o.get("event") or {}).get("trade") and (o.get("event") or {}).get("flag") == f
                                 for k in GK for o in _people(k, lambda o: True)) for f in _flat(_trades[0]["completed_flag"])),
       "Trades Round Galar: each of its flags is a trader's")
+
+# (J14, 12-15: Watts, the Cram-o-matic, Poke Jobs, camps and curry and the rest of Galar's newer side features. Each page
+#  opened as the game opens it, led from way-point to way-point, the right person really standing there for this save, the
+#  thing done with the game's own module, and the page closed by it.)
+print("The newer side features, played from page to page")
+import random
+from src.pokemon.data import Pokemon
+from src.world import (galar_armorite, galar_bike, galar_camps, galar_cram, galar_curry, galar_dig, galar_dojo, galar_dynamax,
+                       galar_jobs, galar_sweets, galar_watts)
+_G = {m["id"]: m for m in gm}
+NEW = ["galar_s%d" % n for n in range(11, 22)] + ["galar_ioa%d" % n for n in range(5, 12)]
+check(all(i in _G for i in NEW), f"{len(NEW)} pages ({[i for i in NEW if i not in _G]})")
+
+
+class _Pick:
+    """A map screen for the modules' events: what they say is heard, a list answered by PICK (a row's value, or a function)."""
+    npc_active = False
+
+    def __init__(self):
+        self.game, self.said = g, []
+
+    def show_message(self, lines, callback=None):
+        self.said += lines
+        if callback:
+            callback()
+    show_dialogue = show_message
+
+
+def _do(ev, picks):
+    """Run a person's event, answering its lists with picks in turn."""
+    from src.states.systems import pick_list as _pl
+    st, left, real, change = _Pick(), list(picks), _pl.PickListState, g.change_state
+
+    class P:
+        def __init__(self, game, back, title, rows, chose):
+            self.rows, self.chose = rows, chose
+    _pl.PickListState = P
+
+    def to(s):
+        if isinstance(s, P) and left:
+            w = left.pop(0)
+            s.chose(w(s.rows) if callable(w) else w)
+    g.change_state = to
+    try:
+        import importlib
+        importlib.import_module("src.world." + ev["world"]).event(st, ev, ev.get("lines") or [], lambda ls: st.said.extend(ls) or True)
+    finally:
+        _pl.PickListState, g.change_state = real, change
+    return st.said
+
+
+def _who(step):
+    """The people on a way-point's tile, as this save sees them."""
+    m = tmaps[step["area"]]
+    m = m["rooms"][step["room"]] if step.get("room") else m
+    ns = [(x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c == "N"]
+    for spot, o in zip(ns, m.get("people") or []):
+        if spot == tuple(step["at"]):
+            return [c for c in (o if isinstance(o, list) else [o]) if isinstance(c, dict) and guide._ok(story, c.get("condition"), step["area"])]
+    return []
+
+
+def _mon(pid, lv=60):
+    p = Pokemon(g.loader.fetch_specific(pid), g.assets, size_mult=1.0)
+    p.level = lv
+    p.current_hp = p.get_max_hp()
+    return p
+
+
+def _fresh(*on):
+    for k in [k for k in flags if str(k).startswith(("gl_", "visited_"))]:
+        flags.pop(k)
+    story.inventory.clear()
+    story.starting_region = story.active_store = "GALAR"
+    flags.update({f: True for f in ("gl_registered", "gl_moto_center", "gl_wa_met", "galar_version") + on})
+    flags["galar_version"] = "SHIELD"
+    story.current_area_key = "MOTOSTOKE"
+    guide._CACHE.clear()
+
+
+def _at_den(step, n):
+    story.current_area_key = step["area"]
+    flags.pop("gl_watts_dens", None)
+    for _ in range(40):   # (a den a day)
+        if galar_watts.watts(story) >= n:
+            break
+        galar_watts.at_den(story)
+        flags.pop("gl_watts_dens", None)
+    return galar_watts.watts(story) >= n
+
+
+def _play(mid, act, on=()):
+    """From its opening to its end: [what went wrong]. act(step, its person's event) does what the way-point is for."""
+    m = _G[mid]
+    _fresh()
+    if story.check_requirements(m["condition"], region="GALAR"):
+        early = set((m["condition"].get("flag") if isinstance(m["condition"].get("flag"), list) else [m["condition"].get("flag")])) - {None}
+        if not early <= {"gl_registered", "gl_moto_center", "gl_wa_met"}:
+            return ["open before its time"]
+    _fresh(*on)
+    if "item" in m["condition"]:
+        story.inventory[m["condition"]["item"]] = 1
+    if "when" in m["condition"] and "curry" in m["condition"]["when"]:
+        galar_curry.record(story, 1, 2)
+    if not story.check_requirements(m["condition"], region="GALAR"):
+        return ["its page doesn't open"]
+    for turn in range(80):
+        if story.mission_flag_done(m):
+            return []
+        s = guide.current_step(g, m)
+        if not s:
+            return ["no way-point and not done"]
+        if s["area"] != story.current_area_key and not guide.path_to(g, story.current_area_key, s["area"]):
+            return ["no way to " + s["area"]]
+        story.current_area_key = s["area"]
+        den = "den" in s["label"].lower() or "Lair" in s["label"]
+        ppl = _who(s)
+        if not den and not ppl:
+            return ["%s: nobody at %s %s" % (s["label"], s["area"], s["at"])]
+        before = json.dumps([flags, story.inventory], default=str, sort_keys=True)
+        act(s, (ppl[0].get("event") or {}) if ppl else {})
+        if json.dumps([flags, story.inventory], default=str, sort_keys=True) == before:
+            return ["%s: nothing happens there" % s["label"]]
+    return ["still open after 80 way-points"]
+
+
+def _set(s, ev):
+    """An ordinary map event: its flags (a battle won), its item."""
+    for f in [ev.get("flag")] + [(ev.get("battle") or {}).get("victory_flag")]:
+        if f:
+            flags[f] = True
+    for k, n in (ev.get("gift_item") or {}).items():
+        story.inventory[k] = story.inventory.get(k, 0) + n
+
+
+def _report(mid, act, on=()):
+    bad = _play(mid, act, on)
+    check(not bad, f"{mid} {_G[mid]['title']} ({bad or 'opened, led and closed'})")
+
+
+_team, _pc = list(story.player_team), list(story.pc_pokemon)
+_first = lambda rows: rows[0][1]
+_report("galar_s11", lambda s, ev: _at_den(s, 50) if not ev else galar_watts.buy(g, *galar_watts.stock(g, ev["trader"])[0]))
+_report("galar_s12", lambda s, ev: _at_den(s, next(n for k, n in ((0, 1000), (1, 3000), (2, 5000)) if flags.get("gl_bike_up", 0) == k)) if not ev else
+        [galar_watts.buy(g, *r[:2]) for r in galar_watts.stock(g, ev["trader"]) if r[0] == "ROTOM_BIKE_UPGRADE"])
+check(not story.check_requirements(dict(_G["galar_s12"]["condition"]), region="GALAR") if flags.update(gl_bike_paint="white") is None else False,
+      "the Bike Lady's paint job comes fully upgraded: the upgrades' page is put away")
+_report("galar_s13", lambda s, ev: _at_den(s, 500) if not ev else _do(ev, [True]), ("visited_WILD_AREA_NORTH",))
+
+
+def _jobs(s, ev):
+    if galar_jobs.state(story)["out"]:
+        _now = galar_jobs.NOW
+        galar_jobs.NOW = lambda: _now() + 90000
+        _do(ev, [])
+        galar_jobs.NOW = _now
+        return
+    n = next(k for k in galar_jobs.board(story, g) if k not in galar_jobs.SEMINARS)
+    want_ = galar_jobs.jobs(g)[n]["type"]
+    pid = next(i for i in range(1, 800) if want_ is None or want_ in [str(t).upper() for t in (g.loader.fetch_specific(i).get("types") or [])])
+    most = galar_jobs.MOST[galar_jobs.jobs(g)[n]["tier"]]
+    story.pc_pokemon[:] = [_mon(pid, 20) for _ in range(most)]
+    galar_jobs.send(story, n, 24, range(most), g)
+
+
+_report("galar_s14", _jobs)
+story.pc_pokemon[:] = _pc
+
+
+def _curry(s, ev):
+    from src.states.galar_camp import CampVisitState
+    c = galar_camps.camp(g, ev)
+    check(c is not None and "curry" in open("src/states/galar_camp.py", encoding="utf-8").read(), f"{ev.get('who')}'s camp is there to cook at")
+    galar_curry.record(story, galar_curry.kind(c["key"], ["ORAN_BERRY"]), 2)
+
+
+_report("galar_s15", _curry, ("visited_GALAR_ROUTE_3",))
+
+
+def _king(s, ev):
+    if ev["who"] == "king":
+        return _do(ev, [])
+    story.money = 9999999
+    _do(ev, [_first])
+    have = len(galar_curry.dex(story))
+    for no in range(1, have + (10 if ev["who"] == "rolling" else 60)):
+        galar_curry.record(story, min(no, 151), 2)
+
+
+_fire = list(story.badges.get("GALAR") or [])
+story.badges["GALAR"] = ["FIRE"]
+_report("galar_s16", _king)
+story.badges["GALAR"] = _fire
+
+
+def _tent(s, ev):
+    galar_camps.mark(story, galar_camps.camp(g, ev), "play")
+
+
+_report("galar_s17", _tent, ("visited_GALAR_ROUTE_3",))
+_report("galar_s18", lambda s, ev: galar_sweets.after_battle(g, {"cafe": ev["cafe"]}, True))
+_report("galar_s19", _set, ("visited_HAMMERLOCKE",))
+_report("galar_s20", _set, ("visited_WYNDON",))
+
+
+def _gift(s, ev):
+    if ev:
+        galar_dynamax.TODAY = lambda d=galar_dynamax.TODAY(): d + __import__("datetime").timedelta(days=1)
+        return galar_dynamax.gift(story)
+    k = next((k for k in story.inventory if k.startswith("DYNAMAX_CRYSTAL_")), None)
+    if k and not galar_dynamax.crystal_raid(story):
+        ok_, _l = galar_dynamax.use_crystal(g, k[len("DYNAMAX_CRYSTAL_"):])
+        story.inventory.pop(k)
+    galar_dynamax.crystal_done(story)
+
+
+_today = galar_dynamax.TODAY
+_report("galar_s21", _gift, ("beat_galar_champion",))
+galar_dynamax.TODAY = _today
+_IOA = ("gl_ioa_arrived", "gl_ioa_door", "gl_ioa_mustard1")
+
+
+def _dojo(s, ev):
+    galar_watts.add(story, 500)
+    if ev["world"] == "galar_cram":
+        return _do(ev, ["pay"])
+    _do(ev, ["dig"] if ev["who"] == "ma" else [_first])
+
+
+_report("galar_ioa5", _dojo, _IOA)
+_report("galar_ioa6", _dojo, _IOA)
+
+
+def _regina(s, ev):
+    story.player_team[:] = [_mon(galar_dojo.regina_ask(story)[0], 20)]
+    _do(ev, ["yes"])
+
+
+_report("galar_ioa7", _regina, _IOA + ("gl_bike_water",))
+
+
+def _doctor(s, ev):
+    from src.world import galar_marks
+    _d = galar_marks.isle_dex_done
+    galar_marks.isle_dex_done = lambda st: True
+    for c in _who(s):
+        _set(s, c.get("event") or {})
+    galar_marks.isle_dex_done = _d
+
+
+_report("galar_ioa8", _doctor, _IOA)
+_LATE = _IOA + ("gl_ioa_trial1", "gl_ioa_soup", "gl_ioa_final")
+_report("galar_ioa9", _set, _LATE)
+
+
+def _spar(s, ev):
+    if not galar_dojo.spar(story)["run"]:
+        story.player_team[:] = [_mon(p) for p in (4, 37, 58)]
+        galar_dojo.start(story, "FIRE", [0, 1, 2])
+    galar_dojo.won(story)
+
+
+_report("galar_ioa10", _spar, _LATE)
+
+
+def _honey(s, ev):
+    galar_watts.add(story, 10000)
+    _do(ev, [10000])
+
+
+_report("galar_ioa11", _honey, _LATE)
+check([k for k, _p in galar_dojo.drinks(story)] == ["FRESH_WATER"], "and Honey's 30,000 W really is the vending machine")
+story.player_team[:] = _team
+_fresh()
+check(guide._ok(story, "num:gl_none:1") is False and not guide._ok(story, "num:gl_none.x:1"), "a count nothing has kept yet is none")
 
 print("Galar's Feats")
 _gf = {f["id"]: f for f in ft["GALAR"]}

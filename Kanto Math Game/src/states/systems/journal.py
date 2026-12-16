@@ -731,12 +731,16 @@ class JournalState(GameState):
             book.text(screen, "Where", book.caps(g, 15), box.x + 48, box.y + 6, book.MUTED)
             book.text(screen, where, book.hand(g, 24), box.x + 48, box.y + 24)
 
+    SIDE_LINES = 7   # (an errand's card: its page's lines at most)
+
     def _book_side(self, screen, d, row, tracked):
         from src.ui import book
         from src.ui.dialogue import wrap_text
         g = self.game
         m = row["mission"]
-        c = pygame.Rect(d.x + 44, d.y + 40, d.w - 88, 236)
+        bf = book.hand(g, 22)
+        said = wrap_text(m.get("desc", ""), bf, d.w - 136)[:self.SIDE_LINES]
+        c = pygame.Rect(d.x + 44, d.y + 40, d.w - 88, 124 + 28 * max(4, len(said)))   # (the card as long as its words: J14 12-15)
         book.card(screen, c, book.TABS["SIDE"])
         cf = book.caps(g, 16)
         chip = pygame.Rect(c.x + 24, c.y + 22, cf.size("Side")[0] + 22, 26)
@@ -750,8 +754,7 @@ class JournalState(GameState):
         for line in wrap_text(row["title"], hf, c.w - 48)[:1]:
             book.text(screen, line, hf, c.x + 24, y)
         y += 46
-        bf = book.hand(g, 22)
-        for line in wrap_text(m.get("desc", ""), bf, c.w - 48)[:4]:
+        for line in said:
             book.text(screen, line, bf, c.x + 24, y)
             y += 28
         y = c.bottom + 24
@@ -765,7 +768,7 @@ class JournalState(GameState):
         if reward and reward != "None":
             from src.ui.slot_list import fit
             f = book.hand(g, 23)
-            words = fit(f, str(reward).replace("_", " ").title() if str(reward).isupper() else str(reward), 260)
+            words = fit(f, str(reward).replace("_", " ").title() if str(reward).isupper() else str(reward), 260 if len(said) < 6 else 190)
             book.tag(screen, pygame.Rect(d.x + 44, y, max(150, f.size(words)[0] + 50), 54), "Reward", words, g)
 
     def _book_fame(self, screen, d, row):

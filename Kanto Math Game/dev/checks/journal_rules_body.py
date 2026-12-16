@@ -156,13 +156,22 @@ for i, m in missions.items():
         _bad_t.append(i)
     fl = m.get("completed_flag")
     fl = fl if isinstance(fl, list) else ([fl] if fl else [])
-    unset = [x for x in fl if not (x.startswith(("visited_", "beat_", "received_", "feat_", "forms_complete_")) or x.endswith("_boss_defeated"))
+    unset = [x for x in fl if not (x.startswith(("visited_", "beat_", "received_", "feat_", "forms_complete_", "num:")) or x.endswith("_boss_defeated"))
              and _blob.count('"%s"' % x) + _blob.count("'%s'" % x) < 2]
     ends = fl or m.get("completed_badge") or m.get("unown_forms") or any(k.endswith("_not") or k == "item" for k in (m.get("condition") or {}))   # (an item asked for is used up: fossils)
     if unset or not ends:
         _bad_f.append(i)
 check(not _bad_t, f"every SIDE mission's target is a real place ({_bad_t})")
 check(not _bad_f, f"every SIDE mission can finish: its done flag is set somewhere, or it stops showing ({_bad_f})")
+
+print("An errand's whole page fits its card (J14, 12-15: four lines were drawn, 25 pages ran longer)")
+from src.states.systems import JournalState
+from src.ui import book as _book
+from src.ui.dialogue import wrap_text as _wrap
+_j = JournalState(g, g.current_state, tab="SIDE")
+_long = [i for i, m in missions.items() if str(m.get("type", "")).upper() != "MAIN" and len(_wrap(
+    str(m.get("description") or m.get("desc") or ""), _book.hand(g, 22), _j.detail_rect.w - 136)) > JournalState.SIDE_LINES]
+check(not _long, f"every SIDE page is drawn to its last line ({_long})")
 
 print("A step's when / done can name a version (Unova's card, 11-24)")
 _st = g.story_manager

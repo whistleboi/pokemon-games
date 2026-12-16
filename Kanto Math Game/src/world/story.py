@@ -610,7 +610,10 @@ class StoryManager:
 
     def mission_flag_met(self, mission, f):
         """One of a mission's flags set. ("caught": its flags are legends' - one beaten but not caught, its flag set till it's
-        back the next day, isn't done yet: Snacksworth's, Paldea 12-12.)"""
+        back the next day, isn't done yet: Snacksworth's, Paldea 12-12. "num:<flag>:<n>": a count reached - guide._ok, 12-15.)"""
+        if str(f).startswith("num:"):
+            from src.world.guide import _ok
+            return _ok(self, f)
         return bool(self.story_flags.get(f)) and not (mission.get("caught") and self.story_flags.get(f"legend_rematch_{f}"))
 
     def kanto_caught_count(self):
