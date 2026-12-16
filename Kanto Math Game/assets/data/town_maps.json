@@ -2615285,7 +2615285,7 @@
    "cccccccc.N.ccccccc....N.....c...c..N.cccccN.cccccc...ccccc.ccc.\".....c.ccc....ccccccccccccccccccccccccccc",
    "cccccccc.....cc....N.......c.........ccccc...ccccc.N.cccccccccccccc.......c....cccccccccccccccccccccccccc",
    "ccccccccc..............N..cc...N.cc..ccccc...ccccc...ccccccccccccccccccc.......cccccccccccccccccccccccccc",
-   "ccccccccccc.........NN....c......cN.....cc....sD.....ccc..cccccccccccccc..N....cccccccccccccccccccccccccc",
+   "ccccccccccc.........NN....c....N.cN.....cc....sD.....ccc..cccccccccccccc..N....cccccccccccccccccccccccccc",
    "cccccccccccc.......cc....cc.........N................cccc.ccccccccccccccc......cccccccccccccccccccccccccc",
    "cccccccccccccc..N..cc...c........................N.N.......cBDBccccccccc..cc.cccccccccccccccccccccccccccc",
    "ccccccccccccccc.........c.c...N..............N.........................c......cc>cccccccccccccccccccccccc",
@@ -2616695,6 +2616695,20 @@
     "condition": [
      "hi_cyllene_ingo",
      "not:hi_electrode_calmed"
+    ]
+   },
+   {
+    "text": "Trade notices",
+    "action": "EVENT",
+    "_look": "sheet:hi_trade_board.png",
+    "_trade_board": true,
+    "no_tag": true,
+    "event": {
+     "world": "trading",
+     "lines": []
+    },
+    "condition": [
+     "hi_joined"
     ]
    },
    [

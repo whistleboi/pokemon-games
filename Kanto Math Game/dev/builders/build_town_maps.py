@@ -232,6 +232,7 @@ def main():
             print(f"  {name}: {len(part['art'][0])} x {len(part['art'])}")
     __import__("place_hyper_trainers").apply(MAPS)   # (12-14: Hyper Training in the closed regions' battle lobbies - their looks are
     #  in dungeon_sprites.json already; dev/builders/place_hyper_trainers.py)
+    __import__("place_trade_board").apply(MAPS)   # (12-15: Hisui's trade notices, by the Trading Post)
     safe_write(os.path.join("assets", "data", "town_maps.json"), json.dumps(MAPS, ensure_ascii=False, indent=1) + "\n")
 
 
