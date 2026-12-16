@@ -592,8 +592,8 @@ def _shore_join(land, sea, A, B):
 # (the stream under Cascarrafa's wall was walked in on until 12-15; Scarlet's is 2.5 m deep: swum to the city's bank)
 SEA_JOINS[("CASCARRAFA", "WEST_TWO")] = _shore_join("CASCARRAFA", "WEST_TWO", CA, W2)
 assert SEA_JOINS[("CASCARRAFA", "WEST_TWO")]
-# (East Sea 2 and North Sea 1, joined by hand at a corner on 12-09, run into each other through North Province (Area Two)'s own sea
-# since 12-15.)
+# (East Sea 2 and North Sea 1 were joined by hand on 12-09. Between them stands Paldea's mountain border, hundreds of metres high:
+# at Scarlet's own sea level they don't meet, so since 12-15 the ring of seas is open there, as in the game.)
 
 
 

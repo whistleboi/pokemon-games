@@ -332,8 +332,8 @@ Each line says what was skipped, where, and why. paldea-2 adds lines with every 
 ## Batch 11 (paldea-2, 12-09): the post-game
 - The seas (Jordan's coastal ring, 300 m out from the coast and the islands, in twelve 30-degree pieces):
   - Three specks of sea beyond the band are left off.
-  - Porto Marinada's 9 tiles of harbour mouth stay shut. West Sea 1 meets the port on land and over West Two's water beside it.
-  - Sea levels come from each sea's biggest coastal neighbour. The file's own sea levels were not read.
+  - (Done 12-15, the sea-level tip: the harbour mouth is swum.) Porto Marinada's 9 tiles of harbour mouth stay shut. West Sea 1 meets the port on land and over West Two's water beside it.
+  - (Done 12-15: 27 m, the file's own.) Sea levels come from each sea's biggest coastal neighbour. The file's own sea levels were not read.
   - The seas have no trainers or hidden items yet, and none of the DLC people (Kitakami and the Terarium share coordinates).
 - Gym Inspections and the Academy Ace Tournament (as in Scarlet):
   - Scarlet's trainer table has no moves or Tera types. Every team uses level-up moves.
@@ -1202,7 +1202,7 @@ Every line above was sorted against main 0b53e902d; the sorted list and Jordan's
 - Fixed before it went out: a Pokemon standing on water made its whole map work out its heights again (Casseroya: minutes). A map's "wet" list keeps the tile water.
 - To look at: no falling water seen at Cascarrafa from the channel (77,69); white gaps where the sea meets South Province (Area Six); the Dreaded Den's black surroundings and flat ground; Area Zero's hard white cloud edge. Jordan has the pictures (PALDEA_LOOKS_12-15.md in the hub's notes).
 ### The looks tip (12-15): what is ours, to check
-- The sea: Scarlet's own water pictures, moving; how deep it looks goes by the distance to the shore, not the file's depth. The mainland's rivers still draw as before (only Cascarrafa's canals have the new water). The sea is drawn 0.36 tiles (0.7 m) higher than the file's 0 so it covers the ragged edge of the beach; nothing you walk or swim on moved.
+- The sea: Scarlet's own water pictures, moving; how deep it looks goes by the distance to the shore, not the file's depth. (The mainland's rivers and the sea's height: done in the sea-level tip below.)
 - Cascarrafa's canals: you wade through them (0.45 tiles deep at most) instead of swimming: real water tiles would cut the town in five.
 - Area Zero: the hard cloud sheet is now 24 see-through haze layers filling the bowl (our number), and Scarlet's far crater walls stand behind it. Faint bands can still be seen at (183,294) in the lower field.
 - Leaves, grass and rails between the camera and you thin out around you (live3d.py leaf_on; Paldea, Kitakami and the Terarium only). Branches and trunks still cross the view, with you showing through.
@@ -1233,3 +1233,14 @@ Every line above was sorted against main 0b53e902d; the sorted list and Jordan's
 - Synced jumps and glides off steep faces work in the four biomes and two caves since 12-15 (their lines were missing from paldea_rides.json); a face your ride climbed is in the way again while synced. After the sea-level tip's rebuild, paldea_rides.py must run again, as for every Paldea map.
 - Synced battles: LET'S GO sends you at the nearest wild Pokemon you can beat, one round, then back where you stood. Touching a wild one is still a normal battle (to verify: Scarlet's synced Pokemon only auto battles).
 - To verify: the Coastal Biome's far north-west corner draws sand on water tiles and sea on land tiles.
+
+## The sea-level tip (12-15): Scarlet's own water heights on the mainland
+- The sea stands at 27 m, Casseroya Lake at 49.2 m, and the rivers, lakes and falls where their own models have them (kanto_handoff/paldea_rom_tools/sea_level.py). Our coasts had been Scarlet's sea floor walked dry. Kitakami's and the Terarium's water was right already.
+- Everything stays reachable with the rides. On foot, before the swimming ride, every mainland map, town door, Gym, Titan and Star base is still reached, except Casseroya's island den (the False Dragon Titan, as before). 178 optional things now need a ride: items and raid crystals on islands, stakes SW 2, SE 4, NE 4 and NW 7, Ho-Oh, Latias and Raikou, four wild Tera Pokemon, and four trainers.
+- Moved off the file's own spot because it's under water or on no ground of ours (nearest dry tile): an Area Two ball, 112 m up under a pool (269,169 to 275,169); a Tagtree ball (4 tiles); Arven at the False Dragon (6 tiles); a chest on Casseroya (14 tiles); four treasure spots off Casseroya's and Glaseado's coasts; a few beach balls by 1 to 5. Lugia, Kyogre, Latias, one South Six ball and six wild Tera Pokemon float at the file's own spots.
+- Ours: the river ford west of Levincia is waded (its bed is up to 1.6 m under; the only way on foot to East Two's table land). Casseroya's hanging log bridges are walked as one line of tiles. Paths up six islets that hold items.
+- Cascarrafa and West Province (Area Two) meet only at a stream under the city's wall, 2.5 m deep: swum now, walked before.
+- Surf tables: the file's swimmers for each area, sea or fresh by how much of each the map holds (dev/builders/paldea_surf.py). One map has one Surf table, so a map with both mixes them. To verify: the Violet-only rows.
+- East Sea 2 and North Sea 1 no longer join: our hop between them (12-09) crossed the mountain border. Each is swum to from its own coast.
+- A save on ground that is water now wakes on the nearest land.
+- Battle pictures re-shot, 14 maps with a new water one.
