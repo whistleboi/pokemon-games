@@ -16,6 +16,8 @@ def check(c, m):
 
 
 exec(open("dev/checks/unova_lib.py", encoding="utf-8").read())
+g.dungeon_routes = g.walk_towns = g.live3d_headless = True
+story = g.story_manager
 T = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 AD = g.loader.area_data
 SP = AD["STORY_PROGRESSION"]
@@ -56,7 +58,7 @@ seen, by = spread("CABO_POCO")
 shut = {k for k in OUT if not seen[k]}
 check(shut <= set(SEAS) | {"PALDEA_LEAGUE_ROOF"} | {k for k in OUT if "ZERO" in k or "UNDERDEPTHS" in k}, "every map of the mainland is walked to (not %s)" % sorted(shut))
 doors = {(k, w) for k, m in OUT.items() for w in (m.get("inside") or {}) if k not in shut and tuple(map(int, w.split(","))) not in by[k]}
-check({k for k, _w in doors} <= {"PALDEA_CASSEROYA"}, "and to every door on it (but the Titan's den on its island: %s)" % sorted(doors))
+check({k for k, _w in doors} <= {"PALDEA_CASSEROYA", "PALDEA_ACADEMY"}, "and to every door on it (but the Titan's den on its island, and the Academy's, past whoever stands on its steps for the story: %s)" % sorted(doors))
 need = []   # (whoever holds a story flag: anyone with a battle of class LEADER / a Titan / a Star boss, by their event)
 for k in set(OUT) - shut:
     m = OUT[k]
@@ -102,11 +104,27 @@ print("from map to map by water:")
 rivers = [(k, v) for k, m in OUT.items() if k not in SEAS for c, v in m["exits"].items() if c in (m.get("surf_exits") or ()) and v not in SEAS]
 check(all((b, a) in rivers for a, b in rivers) and len(rivers) >= 10, "%d river crossings between land maps, each both ways" % len(rivers))
 
+SHOPS = {o["shop"]["name"] for m in OUT.values() for o in (m.get("rooms") or {}).values() if o.get("shop")}
+check(len(T["PALDEA_LEVINCIA"]["inside"]) >= 21 and "Aquiesta Supermarket" in SHOPS, "Levincia's buildings stand: its %d doors" % len(T["PALDEA_LEVINCIA"]["inside"]))
+check("PALDEA_WEST_TWO" in T["PALDEA_CASCARRAFA"]["exits"].values(), "out of the stream under Cascarrafa's wall onto its bank")
+
 print("a save on ground that is water now:")
 fl = story.story_flags
 fl.update({"paldea_version": "SCARLET", "received_starter_paldea": True, "pd_treasure_hunt": True})
 story.current_region = "PALDEA"
 story.player_team = [mk(906)]
+
+
+def woken():
+    """The save goes on: where you stand."""
+    town = AD["STORY_PROGRESSION"][story.current_area_key].get("area_type") == "town"   # (as game.load_game_data)
+    g.change_state(CityState(g) if town else PlayState(g))
+    st = until(("WalkTownState", "DungeonState"), 900)
+    settle(10)
+    print("   ", type(st).__name__)
+    return tuple(st.run.player if hasattr(st, "run") else st.player)
+
+
 SEA_AT = {"PALDEA_AREA_ONE_EAST": "map", "CABO_POCO": "town"}
 for k, kind in SEA_AT.items():
     art = T[k]["art"]
@@ -116,10 +134,7 @@ for k, kind in SEA_AT.items():
                 and not any(q in LAND for b in range(y - 2, y + 3) for q in art[b][x - 2:x + 3]))
     story.current_area_key, story.last_area_key = k, None
     g._restore_spot({"area": k, "kind": kind, "x": x, "y": y, "face": [0, 1], "floor": 0}, k)
-    g.change_state(CityState(g) if kind == "town" else PlayState(g))
-    settle(20)
-    st = g.current_state
-    at = tuple(st.run.player if hasattr(st, "run") else st.player)
+    at = woken()
     check(art[at[1]][at[0]] in LAND and abs(at[0] - x) + abs(at[1] - y) <= 14, "%s: saved at %s, now sea: ashore at %s" % (k, (x, y), at))
 # ... and one standing where the ground is shut now
 k = "PALDEA_AREA_ONE_EAST"
@@ -128,9 +143,7 @@ x, y = next((x, y) for y, r in enumerate(art) for x, c in enumerate(r) if c == "
             and sum(q in LAND for b in range(y - 4, y + 5) for q in art[b][x - 4:x + 5]) > 20)
 story.current_area_key, story.last_area_key = k, None
 g._restore_spot({"area": k, "kind": "map", "x": x, "y": y, "floor": 0}, k)
-g.change_state(PlayState(g))
-settle(20)
-at = tuple(g.current_state.run.player)
+at = woken()
 check(art[at[1]][at[0]] in LAND and abs(at[0] - x) + abs(at[1] - y) <= 8, "saved on a rock %s: beside it at %s" % ((x, y), at))
 
 print("##### %d failures" % len(fails))

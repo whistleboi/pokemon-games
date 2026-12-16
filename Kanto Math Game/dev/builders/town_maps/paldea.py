@@ -565,22 +565,35 @@ SEA_JOINS = _sea_joins({"AREA_TWO": AT, "AREA_THREE": A3, "AREA_ONE_EAST": AE, "
                         "EAST_ONE": E1, "EAST_TWO": E2, "EAST_THREE": E3, "CASCARRAFA": CA, "PORTO_MARINADA": PM, "NAVI_BASE": NB,
                         "ASADO_DESERT": AD, "WEST_TWO": W2, "TAGTREE": TT, "MEDALI": MD, "MONTENEVERA": MV, "WEST_THREE": W3, "GLASEADO": GL,
                         **B7, **B8, **B9, **B11})
-# East Sea 2 and North Sea 1 meet only corner to corner off North Province (Area Two) - two cells apart, no tile touching - so
-# _sea_joins leaves the ring open there (the encyclopedia, 12-09): one surf way each side at the nearest two water tiles.
-for (_ka, _ta), (_kb, _tb) in ((("EAST_SEA_2", (2463, 1952)), ("NORTH_SEA_1", (2461, 1954))),):
-    _A, _B = B11[_ka], B11[_kb]
-    _pa = (_ta[0] - round(GEO[_ka]["origin"][0] / 2), round(GEO[_ka]["origin"][1] / 2) - _ta[1])
-    _pb = (_tb[0] - round(GEO[_kb]["origin"][0] / 2), round(GEO[_kb]["origin"][1] / 2) - _tb[1])
-    assert _A["art"][_pa[1]][_pa[0]] == "o" and _B["art"][_pb[1]][_pb[0]] == "o", (_pa, _pb)
-    for _m, _to, (_px, _py), _q in ((_A, _kb, _pa, _pb), (_B, _ka, _pb, _pa)):
-        _tgt = B11_KEYS[_to]
-        _ch = next(c_ for c_ in SEA_LETTERS if _m["exits"].get(c_) in (None, _tgt))
-        _m["exits"][_ch] = _tgt
-        _m["art"][_py][_px] = _ch
-        _m["edge_to"]["%d,%d" % (_px, _py)] = list(_q)
-        if _ch not in _m.setdefault("surf_exits", []):
-            _m["surf_exits"].append(_ch)
-    SEA_JOINS[(_ka, _kb)] = 1
+
+
+def _shore_join(land, sea, A, B):
+    """Two maps that meet only where one's shore ends at the other's water: out of the water onto the bank, and back in."""
+    n = 0
+    wet = {_cell(sea, x, y): (x, y) for y, r in enumerate(GEO[sea]["rows"]) for x, c in enumerate(r) if c == "o" and B["art"][y][x] == "o"}
+    for y, r in enumerate(GEO[land]["rows"]):
+        for x, c in enumerate(r):
+            if c not in OPEN or A["art"][y][x] not in OPEN:
+                continue
+            cx, cz = _cell(land, x, y)
+            o = next((wet[q] for q in ((cx + 1, cz), (cx - 1, cz), (cx, cz + 1), (cx, cz - 1)) if q in wet), None)
+            if not o or B["art"][o[1]][o[0]] != "o":
+                continue
+            for m, k_to, (px, py), q in ((A, sea, (x, y), o), (B, land, o, (x, y))):
+                tgt = KEYS.get(k_to, k_to)
+                ch = next(c_ for c_ in SEA_LETTERS if m["exits"].get(c_) in (None, tgt))
+                m["exits"][ch], m["art"][py][px], m["edge_to"]["%d,%d" % (px, py)] = tgt, ch, list(q)
+                if ch not in m.setdefault("surf_exits", []):
+                    m["surf_exits"].append(ch)
+            n += 1
+    return n
+
+
+# (the stream under Cascarrafa's wall was walked in on until 12-15; Scarlet's is 2.5 m deep: swum to the city's bank)
+SEA_JOINS[("CASCARRAFA", "WEST_TWO")] = _shore_join("CASCARRAFA", "WEST_TWO", CA, W2)
+assert SEA_JOINS[("CASCARRAFA", "WEST_TWO")]
+# (East Sea 2 and North Sea 1, joined by hand at a corner on 12-09, run into each other through North Province (Area Two)'s own sea
+# since 12-15.)
 
 
 
@@ -3781,7 +3794,7 @@ def _crystal_spots(m, k, ride="/o$2"):
 for _key in RAID_AREAS:
     _m = MAPS[KEYS[_key]]   # (geo key -> its map: POCO_PATH is PALDEA_ROUTE_1)
     _n = sum(r.count(".") for r in _m["art"])
-    _k = 2 if _n < 6000 else 3 if _n < 20000 else 4
+    _k = 2 if _n < 6000 and _key != "POCO_PATH" else 3 if _n < 20000 else 4   # (Poco Path: three still, its beach now sea)
     RAID_CRYSTALS[_key] = []
     for _x, _y in _crystal_spots(_m, _k):
         _cr = "%s_%d" % (_key, len(RAID_CRYSTALS[_key]) + 1)   # (its own raid each day: src/world/paldea_raids.py, F9 12-12)
