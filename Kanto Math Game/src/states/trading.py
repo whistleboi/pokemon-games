@@ -75,6 +75,8 @@ class TradeState(PssState):
     # ---------------------------------------------------------------- trades
     def wonder(self):
         name = trading.wonder_name(self.region)
+        if trading.waiting(self.game, self.region):
+            return self.say(["Nobody's trading yet.", trading.waiting(self.game, self.region)])
         if not trading.wonder_ready(self.game, self.region):
             return self.say(["You've had today's. Come back tomorrow!"])
         have = pss.yours(self.game)

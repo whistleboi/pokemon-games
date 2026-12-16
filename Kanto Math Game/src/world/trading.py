@@ -10,6 +10,11 @@ Kalos's PSS is (src/world/kalos_pss.py: its rules for what may leave you, and it
 - Paradox Pokemon come by neither: the other time's wait for a story of their own (Paldea, after the game; its crystals stay).
 - Hisui has no device for it (Jordan: "some sort of bulletin board... since it is in the past"): the notice board by Simona's
   Trading Post in Jubilife Village, {"world": "trading"} (dev/builders/place_trade_board.py).
+- Lumiose City (Legends Z-A: its own region on Kalos's maps while it's played) has its own, from where you've been: the Wild
+  Zones you've visited and the Hyperspace rifts you've opened, with what those grow into; its gifts and fossils from the title on.
+- Side places are their own region's: story.get_current_region() already says so (Sevii KANTO, Decolore UNOVA, Sinjoh SINNOH, the
+  Isle of Armor and the Crown Tundra GALAR, Kitakami and the Terarium PALDEA, Hyperspace KALOS or LUMIOSE by the game under way;
+  a border gate the region you came from). A region with no line in NAMES has no TRADE, never another region's.
 Saved in story_flags["trades"][region]: the day's record. Screen: src/states/trading.py. Check: dev/checks/trading_body.py."""
 import datetime
 import random
@@ -27,7 +32,8 @@ NAMES = {
     "SINNOH": ("GLOBAL TERMINAL", "Jubilife's GTS, by Poketch"), "UNOVA": ("GLOBAL TRADE STATION", "The C-Gear's wireless"),
     "ALOLA": ("FESTIVAL TRADES", "Festival Plaza, by Rotom Dex"), "GALAR": ("Y-COMM TRADES", "The Y-Comm, by Rotom Phone"),
     "PALDEA": ("POKE PORTAL", "The Poke Portal, by Rotom Phone"), "ORRE": ("P*DA TRADES", "The P*DA's mail network"),
-    "HISUI": ("TRADE NOTICES", "The board by the Trading Post"),
+    "HISUI": ("TRADE NOTICES", "The board by the Trading Post"), "LUMIOSE": ("LINK PLAY", "Lumiose City's trades"),
+    "KALOS": ("PSS", "The Player Search System"),
 }
 SURPRISE = {"GALAR": "SURPRISE TRADE", "PALDEA": "SURPRISE TRADE", "HISUI": "MYSTERY SWAP"}   # (Galar's and Paldea's own name for it)
 OWN_SCREEN = ("KALOS", "HISUI")   # (the PSS does it; the board does it)
@@ -42,8 +48,8 @@ def today():
 
 
 def region_of(story):
-    r = str(story.get_current_region() or "KANTO").upper()
-    return r if r in NAMES or r == "KALOS" else "KANTO"
+    """The region whose trades you're on: exactly where the story says you are."""
+    return str(story.get_current_region()).upper()
 
 
 def wonder_name(region):
@@ -52,7 +58,8 @@ def wonder_name(region):
 
 def open_here(story):
     """The MENU's TRADE: you may catch Pokemon here, and the region hasn't a place of its own for it."""
-    return region_of(story) not in OWN_SCREEN and story.catch_unlocked()
+    region = region_of(story)
+    return region in NAMES and region not in OWN_SCREEN and story.catch_unlocked()
 
 
 def day(game, region=None):
@@ -90,7 +97,41 @@ def _names(node):
 
 
 def _areas(game, region):
-    return {k: a for k, a in game.loader.area_data.get("STORY_PROGRESSION", {}).items() if str(a.get("region") or "").upper() == region}
+    """The region's areas (Kanto's own carry no "region"). The Wild Zones are Lumiose's, not Kalos's; Hyperspace's districts wear
+    whichever rift was last open, so they're left to _lumiose."""
+    out = {}
+    for k, a in game.loader.area_data.get("STORY_PROGRESSION", {}).items():
+        home = "LUMIOSE" if k.startswith("WILD_ZONE_") else str(a.get("region") or "KANTO").upper()
+        if home == region and not k.startswith("HYPERSPACE"):
+            out[k] = a
+    return out
+
+
+def _lives(game, area):
+    return set().union(*(_pool(game, n) for n in _names(area)))
+
+
+def _lumiose(game):
+    """What Lumiose's Wonder Trade can bring by now: what lives where you've been, and what it grows into."""
+    from src.pokemon import evolution
+    from src.world import donuts
+    story = game.story_manager
+    places = {k: _lives(game, a) for k, a in _areas(game, "LUMIOSE").items()}
+    rifts = {k: _lives(game, a) for k, a in donuts.themes(game).items()}
+    here = set().union(*(v for k, v in places.items() if _been(story, [k])), *(v for k, v in rifts.items() if donuts.opened(game, k)))
+    if not here:
+        return here
+    pairs = [tuple(int(x) for x in k.split(">")) for k in evolution._data(game).get("pairs", {}) if all(x.isdigit() for x in k.split(">"))]
+    dex = species(game, "LUMIOSE")
+
+    def families(some):
+        some = set(some)
+        for _ in range(2):
+            some |= {b for a, b in pairs if a in some}
+        return some
+    if story.is_region_champion("LUMIOSE"):   # (what lives in no zone or rift at all: gifts, fossils, Legendaries)
+        here |= dex - families(set().union(*places.values(), *rifts.values()))
+    return families(here) & dex
 
 
 _SPECIES, _SIDE = {}, {}
@@ -142,17 +183,25 @@ def _grown_enough(game, pid, level):
 
 def wonder_species(game, region, level, rng=random):
     """What the Wonder Trade brings, for a Pokemon of that level."""
-    everything = sorted(species(game, region))
+    everything = sorted(_lumiose(game) if region == "LUMIOSE" else species(game, region))
+    if not everything:
+        return None
     legends = [p for p in everything if legendary(game, p)]
     if legends and game.story_manager.is_region_champion(region) and rng.random() < LEGEND:
         pool = legends
     else:
         rare = set(legends)
-        pool = [p for p in everything if p not in rare and _grown_enough(game, p, level)]
+        plain = [p for p in everything if p not in rare]
+        pool = [p for p in plain if _grown_enough(game, p, level)] or plain
     return rng.choices(pool, [weight(game, p) for p in pool])[0]
 
 
 # ------------------------------------------------------------------ the Wonder Trade
+def waiting(game, region):
+    """Why there's no Wonder Trade yet, or "": in Lumiose, till you've been to a Wild Zone."""
+    return "Visit a Wild Zone first!" if region == "LUMIOSE" and not _lumiose(game) else ""
+
+
 def wonder_ready(game, region=None):
     return not day(game, region).get("wonder")
 
@@ -172,7 +221,8 @@ def wonder(game, where, i, rng=random):
     if rec["wonder"] or not any(w == where and k == i for w, k, _p in pss.yours(game)):
         return None
     box = game.story_manager.player_team if where == "party" else game.story_manager.pc_pokemon
-    got = pss.swap(game, where, i, wonder_species(game, region, box[i].level, rng))
+    new = wonder_species(game, region, box[i].level, rng)
+    got = pss.swap(game, where, i, new) if new else None
     if not got:
         return None
     who = partner(region, rng)
