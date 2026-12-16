@@ -364172,8 +364172,8 @@
          [
           "HYDRO-PUMP",
           "EARTHQUAKE",
-          "ROAR",
-          "HYPER-BEAM"
+          "STRENGTH",
+          "ROAR"
          ]
         ],
         "double": true,
@@ -368763,8 +368763,8 @@
         "team_moves": [
          [
           "RAZOR-LEAF",
-          "LEECH-SEED",
-          "MEGA-DRAIN"
+          "CUT",
+          "LEECH-SEED"
          ],
          [
           "SLEEP-POWDER",
@@ -369197,9 +369197,9 @@
          ],
          [
           "TAIL-WHIP",
+          "CUT",
           "ROCK-SMASH",
-          "FURY-SWIPES",
-          "HEADBUTT"
+          "FURY-SWIPES"
          ]
         ],
         "double": true,
@@ -372123,8 +372123,8 @@
           "GROWTH"
          ],
          [
-          "SECRET-POWER",
-          "FOLLOW-ME"
+          "CUT",
+          "SECRET-POWER"
          ]
         ],
         "double": true,
@@ -376273,7 +376273,7 @@
             "ANCIENT-POWER",
             "BRICK-BREAK",
             "IRON-DEFENSE",
-            "SWEET-SCENT"
+            "STRENGTH"
            ],
            [
             "METAL-CLAW",
@@ -376555,7 +376555,7 @@
              "DEFENSE-CURL",
              "ROLLOUT",
              "IRON-TAIL",
-             "EARTHQUAKE"
+             "STRENGTH"
             ],
             [
              "DEFENSE-CURL",
@@ -377043,8 +377043,8 @@
             [
              "FLY",
              "FLASH",
-             "SWEET-SCENT",
-             "OUTRAGE"
+             "STRENGTH",
+             "SWEET-SCENT"
             ],
             [
              "WATERFALL",
@@ -377054,9 +377054,9 @@
             ],
             [
              "ROCK-SMASH",
+             "CUT",
              "SURF",
-             "BELLY-DRUM",
-             "FLAIL"
+             "STRENGTH"
             ],
             [
              "DIVE",
@@ -385787,9 +385787,9 @@
           ],
           [
            "SLUDGE-BOMB",
+           "STRENGTH",
            "DIG",
-           "ACID-ARMOR",
-           "SCREECH"
+           "ACID-ARMOR"
           ],
           [
            "SHADOW-BALL",
@@ -385842,9 +385842,9 @@
           ],
           [
            "SLUDGE-BOMB",
+           "STRENGTH",
            "DIG",
-           "ACID-ARMOR",
-           "SCREECH"
+           "ACID-ARMOR"
           ],
           [
            "SHADOW-BALL",
@@ -385897,9 +385897,9 @@
           ],
           [
            "SLUDGE-BOMB",
+           "STRENGTH",
            "DIG",
-           "ACID-ARMOR",
-           "SCREECH"
+           "ACID-ARMOR"
           ],
           [
            "SHADOW-BALL",
@@ -386683,7 +386683,7 @@
             "SWAGGER",
             "SCREECH",
             "BRICK-BREAK",
-            "UPROAR"
+            "STRENGTH"
            ]
           ],
           "double": true,
@@ -393945,10 +393945,10 @@
             "HORN-DRILL"
            ],
            [
+            "METEOR-MASH",
             "PSYCHIC",
             "EARTHQUAKE",
-            "SHADOW-BALL",
-            "SCARY-FACE"
+            "SHADOW-BALL"
            ]
           ],
           "double": true,
@@ -396530,8 +396530,8 @@
               [
                "ROCK-SLIDE",
                "METAL-CLAW",
-               "AERIAL-ACE",
-               "PROTECT"
+               "STRENGTH",
+               "AERIAL-ACE"
               ],
               [
                "HYDRO-PUMP",
@@ -397359,10 +397359,10 @@
              "HYDRO-PUMP"
             ],
             [
+             "CUT",
              "MUD-SLAP",
              "LEECH-LIFE",
-             "SAND-ATTACK",
-             "DIG"
+             "SAND-ATTACK"
             ],
             [
              "ASTONISH",
