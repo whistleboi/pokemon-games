@@ -1314,6 +1314,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             game.arrive_floor = None
             if self.run.floor.walkable(*_drop[2]):
                 self.run.player = tuple(_drop[2])
+            elif getattr(game, "spot_loaded", None) == self.area_key:   # (saved where the map has no ground any more: the nearest
+                _f, _p = self.run.floor, _drop[2]                        #  dry ground, not back at the way in; Paldea's sea level 12-15)
+                self.run.player = min(((x, y) for y in range(max(0, _p[1] - 60), min(_f.h, _p[1] + 61)) for x in range(max(0, _p[0] - 60), min(_f.w, _p[0] + 61))
+                                       if _f.walkable(x, y) and (x, y) not in _f.exits and _f.tile(x, y) != core.SURF),
+                                      key=lambda q: abs(q[0] - _p[0]) + abs(q[1] - _p[1]), default=self.run.player)
+        game.spot_loaded = None
         if came not in exits and not at_edge and not _arr and self._on_surf() and not self._can_surf():
             # (no known way in - a load, a skip, the fallback arrival - put you on a water way in without Surf: ashore, or you'd
             #  swim without it: Valley Windworks from Route 205's river, 11-23. Walking or surfing in keeps its own tile.)

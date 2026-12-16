@@ -391,11 +391,12 @@ class WalkTownState(TownWalkUps, CityState):
         self.deck = True
         names = list(m.get("people", []))
         options = {o.get("text"): o for o in self.area_data.get("explore_options", [])}
+        by_sea = set(m.get("surf_exits") or ())   # (a town's own sea letters, as a route's: Paldea's harbours, 12-15)
         for y, row in enumerate(grid):
             for x, c in enumerate(row):
-                if (c in art.EXIT_CHARS or c in MORE_EXIT_CHARS) and c in m.get("exits", {}):   # (MORE: Castelia's many ways out, 11-21)
+                if (c in art.EXIT_CHARS or c in MORE_EXIT_CHARS or c in by_sea) and c in m.get("exits", {}):   # (MORE: Castelia's many ways out, 11-21)
                     self.exits[(x, y)] = m["exits"][c]
-                    if c in "wu" or art.at_sea(grid, x, y):
+                    if c in "wu" or c in by_sea or art.at_sea(grid, x, y):
                         self.water_exits.add((x, y))
                 elif c == "N" and names:
                     who = names.pop(0)  # (a town option by its text, or an option of its own: Oak at the gap)
@@ -1011,6 +1012,8 @@ class WalkTownState(TownWalkUps, CityState):
         in by, else outside the Pokemon Center (or in the middle)."""
         story = self.game.story_manager
         was = getattr(self.game, "walk_town_pos", None)
+        if was and was[0] != self.area_key:
+            self.game.spot_loaded = None
         landing, self.game.fly_landing = getattr(self.game, "fly_landing", None), None   # (Fly, Orange 11-17: down outside the Center's door)
         fly_door = next((t for t, k in self.doors.items() if k == "center"), None) if landing == self.area_key else None
         if fly_door:   # (every region, 11-18: Fly lands you outside the Center)
@@ -1023,6 +1026,8 @@ class WalkTownState(TownWalkUps, CityState):
             self.player = next(((t[0] + dx, t[1] + dy) for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0))   # just inside its way out
                                 if self._open((t[0] + dx, t[1] + dy)) and (t[0] + dx, t[1] + dy) not in self.exits), t)
             self.facing = (0, -1)
+        elif was and was[0] == self.area_key and not self.room and getattr(self.game, "spot_loaded", None) == self.area_key:
+            self.player, self.facing = self._nearest_open(was[1]), tuple(was[2])   # (a save on a tile that is sea now: the nearest ground; 12-15)
         else:
             came = getattr(story, "last_area_key", None)  # (a loaded save hasn't come from anywhere)
             edge = [t for t, target in self.exits.items() if target == came]

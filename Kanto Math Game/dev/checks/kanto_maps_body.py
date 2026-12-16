@@ -1821,7 +1821,7 @@ ma = open_map("POKEMON_MANSION", "CINNABAR_ISLAND"); ma._guide_key = ma._step_ke
 _g1 = ma._guide_spot()
 _floor(ma, 3); ma.run.player = (4, 9); ma._guide_key = ma._step_key = ma._fig_key = None   # (11-17: the Secret Key is FireRed's item ball in the basement; the marker finds it by the mission's flag, over every floor)
 _g3 = ma._guide_spot()
-check(_g1 is not None and _g3 == ((5, 7), "SECRET KEY"), f"...in the Mansion the marker leads on (1F: {_g1}), and in the basement onto the Secret Key ({_g3})")
+check(_g1 is not None and _g3 is not None and (_g3[0], str(_g3[1]).upper()) == ((5, 7), "SECRET KEY"), f"...in the Mansion the marker leads on (1F: {_g1}), and in the basement onto the Secret Key ({_g3})")
 story.story_flags.pop("mansion_switch", None)
 if _ms is not None:
     story.story_flags["mansion_switch"] = _ms

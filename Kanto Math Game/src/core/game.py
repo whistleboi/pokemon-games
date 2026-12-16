@@ -343,6 +343,7 @@ class Game:
             self.walk_town_room = (area_key, spot["room"]) if spot.get("room") else None
         elif spot.get("kind") == "map":
             self.arrive_floor = (area_key, int(spot.get("floor", 0)), [x, y])
+        self.spot_loaded = area_key   # (a loaded save's spot: where the map has changed under it, the nearest ground; 12-15)
         self.last_spot = dict(spot)
 
     FADE_FRAMES = 6  # ~0.25 s crossfade between screens
