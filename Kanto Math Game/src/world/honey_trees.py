@@ -68,6 +68,7 @@ def slather(state, tree):
     if not story.inventory.get("HONEY"):
         _say(state, ["It's a sweet-smelling tree.", "Pokemon might come if you slathered some Honey on it."])
         return
+    story.story_flags["honey_tree_used"] = True   # (the Journal's page: J14 12-15)
     story.inventory["HONEY"] -= 1
     if story.inventory["HONEY"] <= 0:
         story.inventory.pop("HONEY", None)

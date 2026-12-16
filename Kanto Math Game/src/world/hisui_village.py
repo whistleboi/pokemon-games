@@ -125,6 +125,7 @@ def _shop(state, game, story, out, show):
             show(["Simona: That's %d Merit Points, dear - you have %d." % (cost, points(story))])
             return
         story.story_flags[MP] = points(story) - cost
+        story.story_flags["hi_post_traded"] = True   # (the Journal's page: J14 12-15)
         story.add_item(k, 1)
         show(["You traded %d Merit Points for a %s. (%d left)" % (cost, forms.item_label(k).upper(), points(story))])
     _say_then(state, out or ["Simona: You have %d Merit Points. What catches your eye?" % points(story)],

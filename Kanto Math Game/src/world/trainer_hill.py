@@ -186,5 +186,5 @@ def _owner(state, show):
         out.append(f"Hm... your record is {challenge_clock.text(best)}. Come back and beat it!")
     out.append("The lift will take you back down to the lobby.")
     _clear_run(story)
-    story.story_flags[f"th_beaten_{m}"] = True
+    story.story_flags[f"th_beaten_{m}"] = story.story_flags["th_cleared"] = True   # (the Journal's page: J14 12-15)
     show(out)

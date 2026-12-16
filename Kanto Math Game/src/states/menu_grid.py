@@ -52,6 +52,11 @@ def _glyph(label, size, game):
         for x, col in ((c - 10, WHITE), (c + 10, (255, 214, 110))):
             pygame.draw.circle(s, col, (x, c - 8), 9)
             box((x - 11, c + 3, 22, 16), fill=col, radius=6)
+    elif label == "TRADE":   # (there and back)
+        for y, k, col in ((c - 11, 1, (255, 214, 110)), (c + 11, -1, (130, 200, 255))):
+            pts = [(c - k * 20, y - 4), (c + k * 4, y - 4), (c + k * 4, y - 12), (c + k * 22, y), (c + k * 4, y + 12), (c + k * 4, y + 4), (c - k * 20, y + 4)]
+            pygame.draw.polygon(s, col, pts)
+            pygame.draw.polygon(s, INK, pts, max(2, w - 1))
     elif label == "QUIT":
         box((12, 8, size // 2 - 4, size - 16), fill=(120, 80, 50), radius=3)
         pygame.draw.polygon(s, WHITE, [(c + 2, c - 5), (size - 20, c - 5), (size - 20, c - 13), (size - 7, c), (size - 20, c + 13), (size - 20, c + 5), (c + 2, c + 5)])

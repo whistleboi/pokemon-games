@@ -69,6 +69,16 @@ def zones(game):
     return sorted(out, key=lambda kv: (kv[1]["hyperspace"].get("stars", 0), kv[1].get("level", 0)))
 
 
+OPENED = "hyperspace_opened"   # (story flag: the rifts you've been in - 12-15, for Lumiose's Wonder Trade)
+
+
+def opened(game, key):
+    """You've been in that rift (a save from before it was kept: you hold one of the Mega Stones its core gives)."""
+    story = game.story_manager
+    stones = ((themes(game).get(key) or {}).get("hyperspace") or {}).get("stones", [])
+    return key in (story.story_flags.get(OPENED) or []) or any(story.inventory.get(s, 0) > 0 for s in stones)
+
+
 RUN = "hyperspace_run"   # (story flag: the visit under way - its theme, the clock left, where the core waits)
 BONUS_X = 3              # (a Rainbow donut's bonus, scaled to the core's longer clock)
 
@@ -84,6 +94,8 @@ def start_run(game, key, donut):
     theme = themes(game)[key]
     hs = theme["hyperspace"]
     story.story_flags.pop(FLAG, None)
+    if key not in (story.story_flags.get(OPENED) or []):
+        story.story_flags[OPENED] = list(story.story_flags.get(OPENED) or []) + [key]
     bonus = int(donut.get("bonus_seconds", 0)) * BONUS_X if donut.get("taste") == hs.get("taste") else 0
     maps = custom(game)
     start = hs.get("start")

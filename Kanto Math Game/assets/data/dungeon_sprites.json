@@ -23274,7 +23274,7 @@
     "PHENAC_CITY:WATER STONE": {
       "item": "WATER_STONE"
     },
-    "PHENAC_CITY:TM WATER PULSE": {
+    "PHENAC_CITY:TM ICE BEAM": {
       "item": "TM135"
     },
     "PHENAC_CITY:PP UP": {
@@ -40816,6 +40816,9 @@
     "WISTFUL_FIELDS:Tera Pokemon": {
       "pokemon": 193,
       "own": true
+    },
+    "HISUI_JUBILIFE:Trade notices": {
+      "sheet": "hi_trade_board.png"
     }
   },
   "townsperson": "NPC 17.png",

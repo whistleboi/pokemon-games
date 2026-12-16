@@ -54,6 +54,7 @@ def event(state_, ev, lines, show, rng=None):
     story.add_item(ball, 3)
     story.add_item("HEART_SCALE", 1)
     st.update(want=None, paid=today)
+    story.story_flags["news_press_done"] = True   # (the Journal's page: J14 12-15)
     from src.world import hms
     show([f"Editor: That's the {_name(game, want)}! Perfect for the front page!", "Editor: Here's your pay.",
           f"You received 3 {hms.item_name(ball)}s!", "You received a HEART SCALE!", "Editor: Help us again tomorrow!"])

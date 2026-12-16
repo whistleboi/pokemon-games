@@ -29,6 +29,7 @@ def cook(story, p, t):
     if story.inventory[item] <= 0:
         story.inventory.pop(item)
     p.tera_type = t
+    story.story_flags["pd_tera_meal"] = True   # (the Journal's page: J14 12-15)
     return ["Chef: One special, coming right up!", f"(The chef cooked {zpower.SHARDS_TO_CHANGE} {t.title()} Tera Shards "
             f"into a sparkling meal. {name} ate it all up!)", f"{name}'s Tera Type became {t.title()}!"]
 

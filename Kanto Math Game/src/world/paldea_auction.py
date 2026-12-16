@@ -198,6 +198,7 @@ def event(state, ev, lines, show):
         purse = int(getattr(story, "money", 0) or 0)
         if leader == "you" and not inn:
             story.money = purse - top
+            story.story_flags["pd_auction_won"] = True   # (the Journal's page: J14 12-15)
             give(story, au["item"], au["qty"])
             if row is not None:
                 story.story_flags[GOT_FLAG] = list(story.story_flags.get(GOT_FLAG) or []) + [row]
