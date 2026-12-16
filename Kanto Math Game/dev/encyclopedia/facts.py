@@ -470,6 +470,32 @@ SIDE_WORDS = {"SUN": "Sun", "MOON": "Moon", "X": "X", "Y": "Y"}
 def wild(key):
     """The area's wild Pokemon; an area with "version_pools" (src/world/version_pools.py: Alola's Sun / Moon side) is read
     once per side with that side's pools in place, and a row only one side has is marked with it."""
+    out = _wild_sides(key)
+    if str((PLACES.get(key) or {}).get("region", "")).upper() == "PALDEA":
+        for f in ("land", "water"):
+            out[f] = _night_rows(out.get(f) or [])
+    return out
+
+
+def _night_rows(rows):
+    """Paldea's day and night tables differ by a Pokemon or two (Drifloon and Misdreavus, at night only: 12-15), which nudges every
+    other rate a little: those rows get one rate, and the one met only by night (or day) says so. Any bigger change: kept."""
+    res = []
+    for r in rows:
+        ts = r.get("times") or {}
+        if not ts or set(ts) - {"Morning", "Day", "Night"}:
+            return rows
+        when = "" if "Night" in ts and len(ts) > 1 else ", at night" if "Night" in ts else ", by day"
+        if min(ts.values()) < 0.7 * max(ts.values()):
+            return rows
+        how = r.get("how", "")
+        at = how.find(" (")
+        how = how + when if at < 0 else how[:at] + when + how[at:]
+        res.append({**{k: v for k, v in r.items() if k != "times"}, "how": how, "rate": sum(ts.values()) / len(ts)})
+    return res
+
+
+def _wild_sides(key):
     vp = (PLACES.get(key) or {}).get("version_pools")
     if not vp:
         return _wild(key)
