@@ -17,7 +17,7 @@ def check(c, m):
 
 
 FM = g.loader.area_data.get("FORM_MAP", {})
-SHADOW = {int(v["id"]): int(k) for k, v in FM.items() if v.get("form") == "shadow" and int(v["id"]) <= 386}
+SHADOW = {int(v["id"]): int(k) for k, v in sorted(FM.items(), key=lambda kv: -int(kv[0])) if v.get("form") == "shadow" and int(v["id"]) <= 386}   # (Makuhita has two since 12-13, Colosseum's 9406 and XD's 9441: an Egg is the first)
 mk = lambda pid: Pokemon(g.loader.fetch_specific(pid), g.assets, size_mult=2.5)
 
 print("1) Every stage of every Shadow line")
