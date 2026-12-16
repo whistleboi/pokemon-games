@@ -123,6 +123,7 @@ def connections(k, f):
     m = F.MAPS.get(k) or {}
     out = {"N": [], "S": [], "W": [], "E": [], "other": []}
     seen = {k}
+    sea = set(m.get("surf_exits") or ())   # (exits you swim to: Paldea's rivers and coasts, 12-15)
     for ex in [m.get("exits") or {}] + [fl.get("exits") or {} for fl in m.get("floors") or [] if isinstance(fl, dict)]:
         for sym, v in ex.items():
             if not isinstance(v, str) or v not in B.FACTS or v in seen:
@@ -131,7 +132,7 @@ def connections(k, f):
             if sym in EDGES:
                 out[EDGES[sym]].append(v)
             else:
-                out["other"].append([OTHER.get(sym, "Door"), v])
+                out["other"].append(["By water" if sym in sea else OTHER.get(sym, "Door"), v])
     for t in f.get("travel") or []:
         v = t.get("target_area") if isinstance(t, dict) else None
         if isinstance(v, str) and v in B.FACTS and v not in seen:
