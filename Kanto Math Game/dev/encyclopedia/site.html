@@ -42,7 +42,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin: 12px 0 20px; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
 .card h3 { margin: 0 0 4px; } .card p { margin: 0 0 8px; font-size: 15px; color: var(--muted); }
-.card.later { opacity: .7; }
+.nb { white-space: nowrap; }
+.card.later { opacity: .7; } .card.wide { grid-column: 1 / -1; } .card.wide .chips { margin-bottom: 0; }
 .grid3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 16px; padding: 0; list-style: none; }
 .grid3 li a { display: flex; align-items: center; gap: 8px; padding: 3px 0; text-decoration: none; color: var(--fg); }
 .grid3 li a:hover { color: var(--accent); }
@@ -134,13 +135,15 @@ function setTitle(t) { document.title = t ? `${t} · Pokémath Encyclopedia` : "
 function home() {
   setTitle("");
   const live = SITE.live.map(r => `<div class="card"><h3>${esc(r.title)}</h3><p>${esc(r.src)}. ${r.parts} parts, ${r.places} places.</p>
-    <div class="chips"><a href="#part-${r.key}-1">Start the walkthrough</a><a href="#places-${slug(r.title.split(" + ")[0])}">Its places</a><a href="#dex-${r.key}">Its Pokédex</a></div></div>`).join("");
+    <div class="chips"><a href="#part-${r.key}-1">Start the walkthrough</a><a href="#places-${slug(r.title.split(" + ")[0])}">Its places</a>${(D.regions[r.key].dex || []).length ? `<a href="#dex-${r.key}">Its Pokédex</a>` : ""}</div></div>`).join("");
+  const national = `<div class="card wide"><h3>National Pokédex</h3><p>All ${Object.keys(D.sp.species).length.toLocaleString("en-US")} Pokémon in one list, from Bulbasaur to Pecharunt, with their numbers in each region's Pokédex.</p>
+    <div class="chips"><a href="#dex-national">Open the National Pokédex</a></div></div>`;
   const later = SITE.later.map(n => `<div class="card later"><h3>${esc(n)}</h3><p>Not written yet.</p></div>`).join("");
   const walks = walksHTML();
   return `<div class="crumb">Kanto Math Game</div><h1>Pokémath Encyclopedia</h1>
     <p class="lede">The game's own guide, written from its data: the story in order, and a page for every place, Pokémon, item and important trainer. Names in the tables and text link to their pages. An <span class="ours">ours</span> tag marks something none of that region's source games have.</p>
     <p class="count"><b>${SITE.pages.toLocaleString("en-US")}</b> pages so far</p>
-    <div class="cards">${live}${later}</div>${walks}`;
+    <div class="cards">${national}${live}${later}</div>${walks}`;
 }
 
 function walksHTML() {
@@ -291,7 +294,28 @@ function moveView(s) {
   return `<div class="crumb"><a href="#list-moves">Moves</a> · ${esc(t)}</div><h1>${esc(n)}</h1><div id="more-move" data-key="${esc(k)}"><p class="loading">Loading…</p></div>`;
 }
 
+const GENS = [["Generation 1", "Kanto", 1, 151], ["Generation 2", "Johto", 152, 251], ["Generation 3", "Hoenn", 252, 386], ["Generation 4", "Sinnoh", 387, 493],
+  ["Generation 5", "Unova", 494, 649], ["Generation 6", "Kalos", 650, 721], ["Generation 7", "Alola", 722, 809], ["Generation 8", "Galar and Hisui", 810, 905], ["Generation 9", "Paldea", 906, 1025]];
+
+// every Pokemon in National order, with its number in each region's own Pokedex
+function nationalView() {
+  setTitle("National Pokédex");
+  const nums = {};
+  for (const r of dexRegions()) r.dex.forEach((id, i) => (nums[id] ||= []).push(`<span class="nb"><a href="#dex-${r.key}">${esc(r.title.split(" + ")[0])}</a> ${String(i + 1).padStart(3, "0")}</span>`));
+  const ids = Object.keys(D.sp.species).map(Number).sort((a, b) => a - b);
+  const part = ([g, where, lo, hi], i) => `<h2 id="gen-${i + 1}">${g} <span class="small">(${where})</span></h2>` +
+    frame(`#${String(lo).padStart(3, "0")} to #${hi}`, ["No.", "Pokémon", "Type", "In the regional Pokédexes"], ids.filter(n => n >= lo && n <= hi).map(id =>
+      `<tr><td>${String(id).padStart(3, "0")}</td><td>${ic(id)}${monLink(id)}</td><td>${D.sp.species[id].t.map(esc).join(", ")}</td><td>${nums[id] ? nums[id].join(" · ") : `<span class="small">None</span>`}</td></tr>`));
+  return `<div class="crumb"><a href="#list-pokemon">Pokémon</a> · Pokédex</div><h1>National Pokédex</h1>
+    <p class="lede">All ${ids.length.toLocaleString("en-US")} Pokémon in National order, with their numbers in each region's own Pokédex. Tap a name for its page.</p>
+    <p>In the game, your Pokédex gets its National list once you have two regions' Pokédexes. In Kanto you can get it sooner: become the Champion and see 60 kinds of Pokémon, and Professor Oak upgrades your Pokédex.</p>
+    <div class="chips">${GENS.map(([g, where], i) => `<a href="#" data-scroll="gen-${i + 1}">${g}: ${where}</a>`).join("")}</div>${GENS.map(part).join("")}`;
+}
+
+function dexRegions() { return Object.values(D.regions).filter(r => (r.dex || []).length); }
+
 function dexView(key) {
+  if (key === "national") return nationalView();
   const r = D.regions[key]; if (!r || !r.dex || !r.dex.length) return notFound();
   setTitle(`${r.title} Pokédex`);
   const rows = r.dex.map((id, i) => {
@@ -364,7 +388,7 @@ function listView(kind) {
     const seen = new Set(); Object.values(D.regions).forEach(r => Object.keys(r.mons).forEach(k => seen.add(+k)));
     const ids = Object.keys(D.sp.species).map(Number).filter(i => seen.has(i)).sort((a, b) => a - b);
     return `<div class="crumb">Lists</div><h1>Pokémon</h1><p class="lede">${ids.length} Pokémon you can meet in the regions written so far. Every other Pokémon has a page too: search for it.</p>
-      <p><b>Each region's own Pokédex:</b> ${Object.values(D.regions).filter(r => (r.dex || []).length).map(r => `<a href="#dex-${r.key}">${esc(r.title)}</a>`).join(" · ")} · <a href="#list-tms">TM list</a></p>
+      <p><b><a href="#dex-national">National Pokédex</a></b> (every Pokémon). <b>Each region's own Pokédex:</b> ${dexRegions().map(r => `<a href="#dex-${r.key}">${esc(r.title)}</a>`).join(" · ")} · <a href="#list-tms">TM list</a></p>
       <ul class="grid3">${ids.map(i => `<li><a href="#pokemon-${i}"><span class="no">#${String(i).padStart(3, "0")}</span>${ic(i)}${esc(monName(i))}</a></li>`).join("")}</ul>`;
   }
   if (kind === "moves") {
@@ -489,6 +513,8 @@ function searchIndex() {
   }
   for (const [k, m] of Object.entries(D.mech)) out.push([m.title, `#mechanic-${k}`, "Mechanic", ""]);
   for (const [k, j] of Object.entries(D.jour)) out.push([j.title, `#journal-${k}`, "Journal", ""]);
+  out.push(["National Pokédex", "#dex-national", "Pokédex", ""]);
+  for (const r of dexRegions()) out.push([`${r.title} Pokédex`, `#dex-${r.key}`, "Pokédex", ""]);
   for (const [k, [n]] of Object.entries(D.sp.mv)) out.push([n, `#move-${slug(k)}`, "Move", ""]);
   return out;
 }
