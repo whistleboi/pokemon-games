@@ -2562283,16 +2562283,16 @@
      "ccccccccccccccccccccccccccccccccccccccccscccccc",
      "cccccccccccccccccccccccccccccccccccccccssccsscc",
      "ccccccccccccccccccccccccccccccccccccccssscssscc",
-     "ccccccccccccccccccccccccccccccccccsssssoooooocc",
+     "ccccccccccccccccccccccccccccccccccsssssooNooocc",
      "cccccccccccccccccccccccccccccccc.ssssN......ccc",
      "ccccccccccccccccccccccccccccccccsssN........ccc",
      "ccccccccccccccccccccccccccccccccsss.........ccc",
-     "ccccccccccccccccccccccccccccccccsso...N.....ccc",
+     "ccccccccccccccccccccccccccccccccsso.........ccc",
      "cccccccccccccccccccccccccccccccsss..........ccc",
      "cccccccccccccccccccccccccccccccsso..........ccc",
      "ccccccccccccccccccccccccccccccsss..........cccc",
-     "ccccccccccccccccccccccccccccccsso..ccc.v.cccccc",
-     "cccccccccccccccccccccccccccccssoN..ccc...cccccc",
+     "ccccccccccccccccccccccccccccccss...ccc.v.cccccc",
+     "cccccccccccccccccccccccccccccss.N..ccc...cccccc",
      "cccccccccccccccccccccccccccccccc..ccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2562379,59 +2562379,6 @@
      ],
      [
       {
-       "text": "Captain Lana",
-       "action": "EVENT",
-       "event": {
-        "lines": [
-         "Lana: The Totem waits out there. It rains in every battle here - Water moves hit harder."
-        ]
-       },
-       "_look": "sheet:al_lana.png",
-       "condition": [
-        "not:al_lana_trial"
-       ]
-      },
-      {
-       "text": "Captain Lana",
-       "action": "EVENT",
-       "_look": "sheet:al_lana.png",
-       "condition": [
-        "al_lana_trial",
-        "not:al_waterium"
-       ],
-       "event": {
-        "lines": [
-         "Lana: You did it. My trial is complete. Take the Waterium Z - and this pose: Hydro Vortex.",
-         "{player_name} received the Waterium Z!",
-         "Lana: And a Fishing Rod I made, with ten Dive Balls. Cast it at the rock piles under the water.",
-         "{player_name} received the Fishing Rod and 10 Dive Balls!",
-         "Lana: Kiawe's trial is next - at Wela Volcano Park."
-        ],
-        "gift_item": {
-         "WATERIUM_Z": 1,
-         "SUPER_ROD": 1,
-         "DIVE_BALL": 10
-        },
-        "flag": "al_waterium",
-        "heal": true
-       }
-      },
-      {
-       "text": "Captain Lana",
-       "action": "EVENT",
-       "event": {
-        "lines": [
-         "Lana: Kiawe's waiting at Wela Volcano Park. Route 6 is open now - the road south from Paniola."
-        ]
-       },
-       "_look": "sheet:al_lana.png",
-       "condition": [
-        "al_waterium"
-       ]
-      }
-     ],
-     [
-      {
        "text": "Totem",
        "action": "EVENT",
        "_look": "unseen",
@@ -2562512,6 +2562459,59 @@
          ]
         }
        }
+      }
+     ],
+     [
+      {
+       "text": "Captain Lana",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Lana: The Totem waits out there. It rains in every battle here - Water moves hit harder."
+        ]
+       },
+       "_look": "sheet:al_lana.png",
+       "condition": [
+        "not:al_lana_trial"
+       ]
+      },
+      {
+       "text": "Captain Lana",
+       "action": "EVENT",
+       "_look": "sheet:al_lana.png",
+       "condition": [
+        "al_lana_trial",
+        "not:al_waterium"
+       ],
+       "event": {
+        "lines": [
+         "Lana: You did it. My trial is complete. Take the Waterium Z - and this pose: Hydro Vortex.",
+         "{player_name} received the Waterium Z!",
+         "Lana: And a Fishing Rod I made, with ten Dive Balls. Cast it at the rock piles under the water.",
+         "{player_name} received the Fishing Rod and 10 Dive Balls!",
+         "Lana: Kiawe's trial is next - at Wela Volcano Park."
+        ],
+        "gift_item": {
+         "WATERIUM_Z": 1,
+         "SUPER_ROD": 1,
+         "DIVE_BALL": 10
+        },
+        "flag": "al_waterium",
+        "heal": true
+       }
+      },
+      {
+       "text": "Captain Lana",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Lana: Kiawe's waiting at Wela Volcano Park. Route 6 is open now - the road south from Paniola."
+        ]
+       },
+       "_look": "sheet:al_lana.png",
+       "condition": [
+        "al_waterium"
+       ]
       }
      ],
      {
@@ -2590381,7 +2590381,7 @@
    "oooooooooooooooccoooooooooooooooooooooooooooooooooooccccccc\"\"\"\"..cccooooooooooooss..........cc\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "oooooooooooooooooccoooooooooooooooooooooooooooooooooccccccc\"\"\"\"..cccooooooooooosss..........c\"\"\"\"\"\"\"\"\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "oooooooooooooooooccooooooooooooooooooooooooooooooooooccccccc\"\"\"...ccoooooooooooss...........c\"\"\"\"\"\"\"\"\"ccccccccccccc.DAcccccccccccccccccccccccccccccccccccccccccc",
-   "oooooooooooooooooccooooooooooooooooooooooooooooooooooooccccc\"\"....ccoooooooooocsN..........cc\"\"\"\"\"\"\"\"\"ccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccc",
+   "oooooooooooooooooccooooooooooooooooooooooooooooooooooooccccc\"\"....ccoooooooooocss.N........cc\"\"\"\"\"\"\"\"\"ccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooooooooooooooooooccccoooooooooooooooooooooocccc......ccooooooooooss...........cc\"\"\"\"\"\"\"\"\".cccccccccccc..ccccccccccccccccccccccccccccccccccccccccccc",
    "oooooooooooooooooccooooooooooccccccccccooooooooooooooooocccc.......cooooooooooss..........ccc.\"X\"\"\"\"\"..ccccccccccccNNccccccccccccccccccccccccccccccccccccccccccc",
    "ooooooooooooooooocccooooooooocccccccccccoooooooccccooooooccc.......ccoooooooooss...........ccc.c\"\"\".....ccccccccccc..ccccccccccccccccccccccccccccccccccccccccccc",
@@ -2591175,7 +2591175,7 @@
    },
    "95,66": {
     "m": "face",
-    "d": "u",
+    "d": "r",
     "s": 3
    },
    "101,74": {
@@ -2591429,10 +2591429,10 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccss.....c....cccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccs.....c.....ccccccccccccc...............cccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccNo....cc....Xccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccso....cc.......cccccc.X...c............ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccsX....cc.......cccccc.....c............ccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccso....cc.......N..cc.........c...ccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccss.....cc..........c.........c...ccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccs.....Xcc...................c...ccccccccccN.scccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccss.....cc..........c..X......c...ccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccs......cc...................c...ccccccccccN.scccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccso.....cccc.................c...cccccccccc..scccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccso......cccccc...c.........ccX..cccccccccc..scccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccso......cccccccccc....cccccc...ccccccccc...scccccccccccccccccccccccccccccccccccc",
@@ -2591624,8 +2591624,8 @@
   ],
   "trainer_spots": [
    "Fisherman Hisato",
-   "Collector Kawika",
    "Swimmer Keoni",
+   "Collector Kawika",
    "Veteran Brone"
   ],
   "moves": {
@@ -2591634,14 +2591634,14 @@
     "d": "d",
     "s": 3
    },
-   "65,24": {
+   "59,21": {
     "m": "face",
-    "d": "d",
+    "d": "u",
     "s": 3
    },
-   "80,21": {
+   "80,23": {
     "m": "face",
-    "d": "d",
+    "d": "u",
     "s": 3
    },
    "88,26": {
@@ -2591658,7 +2591658,7 @@
   },
   "boss_spot": [
    70,
-   23
+   30
   ]
  },
  "THRIFTY_MEGAMART": {
@@ -2592139,13 +2592139,13 @@
    "ccccooocc\"\"\"\"\"\"\"........c.X..........ccccNccccccccc........ccccccccccc",
    "ccooooocc\"\"\"\"\"\"\"\".......ccccc...cN.........cccccccc........ccccccccccc",
    "ooooooccc.\"\"\"\"\"\"\"..........................cccccc..........ccccccccccc",
-   "oooooosocc\"\"\"\"\"\"\"\".........................DBc.c............cccccccccc",
-   "oooooss.occ\"\"\"\"\"\"............................................ccccccccc",
+   "oooooos.cc\"\"\"\"\"\"\"\".........................DBc.c............cccccccccc",
+   "oooooss..cc\"\"\"\"\"\"............................................ccccccccc",
    "oooooso...c.\"\"\"\"\".c.................................X..\"\".....cccccccc",
    "ooooss....cc\"\"\"\"\".c...........................N.......\"\"\"\"....cccccccc",
    "ooooss.....cc....c....c.....ccc..............N.......\"\"\"\"\"...Ncccccccc",
    "ooooss.....cccccc.....c....cccccc...................\"\"\"\"\"\"\"...cccccccc",
-   "ooooss.......occ......c...cc...cccc................\"\"\"\"\"\"\"\"...cccccccc",
+   "ooooss........cc......c...cc...cccc................\"\"\"\"\"\"\"\"...cccccccc",
    "oooosso................ccc.......ccc..............\"\"\"\"\"\"\"\"\"\"..cccccccc",
    "oooocss............................ccccc..........\"\"\"\"\"\"\"\"\"\"..cccccccc",
    "ooooosso...........................cccccccc........\"\"\"\"\"\"\"\"...cccccccc",
@@ -2603170,13 +2603170,13 @@
    "ccccso.......c.......ccccc...............ccccccccccccccccccccccccccc",
    "ccccso.cc............cccc..........ccc...cccc..N.ccccccccccccccccccc",
    "ccccso..c.....c......cccc.........ccccc............ccccccccccccccccc",
-   "ccccso...............cccc.........ccccc..\"\"\"\".......cccccccccccccccc",
-   "ccccso....cc..c......ccccc.......cccccc..\"\"\"ccc.....Nccccccccccccccc",
-   "ccccso....cc..c......ccccc.......cccccc.\"\"\"cccccc...\"ccccccccccccccc",
-   "ccccso....c...c......cccccc\"\"\"\"\"\"\"ccccc.\"\"\"\"ccccc.\"\"\"\"cc....cccccccc",
-   "ccccso...ccc........ccccccc\"\"\"\"\"\"\"\"cccc\"\"\"\"\"ccccc\"\"\"\"c.X.....ccccccc",
-   "ccccso....c.........ccccccc\"\"\"\"\"\"\"\"\"cc\"\"\"\"\"cccccc\"\"\"\".........cccccc",
-   "ccccso..............cccccc\"\"\"\"\"\"\"\"\".\"\"\"\"\"\"\".cccc\"\"\"\"\".........cccccc",
+   "ccccs................cccc.........ccccc..\"\"\"\".......cccccccccccccccc",
+   "ccccs.....cc..c......ccccc.......cccccc..\"\"\"ccc.....Nccccccccccccccc",
+   "ccccs.....cc..c......ccccc.......cccccc.\"\"\"cccccc...\"ccccccccccccccc",
+   "ccccs.....c...c......cccccc\"\"\"\"\"\"\"ccccc.\"\"\"\"ccccc.\"\"\"\"cc....cccccccc",
+   "ccccs....ccc........ccccccc\"\"\"\"\"\"\"\"cccc\"\"\"\"\"ccccc\"\"\"\"c.X.....ccccccc",
+   "ccccs.....c.........ccccccc\"\"\"\"\"\"\"\"\"cc\"\"\"\"\"cccccc\"\"\"\".........cccccc",
+   "ccccs...............cccccc\"\"\"\"\"\"\"\"\".\"\"\"\"\"\"\".cccc\"\"\"\"\".........cccccc",
    "ccccso..............ccccc\"\"\"\"\"\"\"\"\"..\"\"\"\"\"\"......\"\"\"\"c.........cccccc",
    "cccccso.......c......ccc\"\"\".\"\"\"cccc\"\"\"\"\"\"\"........\"\"cc........cccccc",
    "cccccso.......c......cc.\"\"..\"\"\"ccccc\"\"\"\"cccc.......ccc........cccccc",
@@ -2606490,9 +2606490,9 @@
    "ccccccccccccccc....................ccccc",
    "ccccccccccccccc....................ccccc",
    "ccccccccccccccc....................ccccc",
-   "ccccccccccccccc....................ccccc",
-   "ccccccccccccccc....................ccccc",
    "ccccccccccccccc............e.......ccccc",
+   "ccccccccccccccc....................ccccc",
+   "ccccccccccccccc....................ccccc",
    "ccccccccccccccc....................ccccc",
    "ccccccccccccccc....................ccccc",
    "ccccccccccccccc....................ccccc",
@@ -2606541,20 +2606541,20 @@
    "cccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccc.........ccccccccccccc",
    "ccccccccccccccccc...........cccccccccccc",
-   "ccccccccccccccccc.....oo....cccccccccccc",
-   "cccccccccccccccc...oooooooo..ccccccccccc",
-   "cccccccccccccccc..oooooooooo..cccccccccc",
-   "ccccccccccccccc..oooooooooooo..ccccccccc",
-   "ccccccccccccccc..oooooooooooo..ccccccccc",
-   "ccccccccccccccc.ooooooooooooo..ccccccccc",
-   "ccccccccccccccc.ooooooooooooo..ccccccccc",
-   "ccccccccccccccc.ooooooooooooo..ccccccccc",
-   "ccccccccccccccc.ooooooooooooo..ccccccccc",
-   "ccccccccccccccc..oooooooooooo..ccccccccc",
-   "ccccccccccccccc..oooooooooooo..ccccccccc",
-   "ccccccccccccccc...oooooooooo...ccccccccc",
-   "ccccccccccccccc....oooooooo...cccccccccc",
-   "ccccccccccccccc.......oo......cccccccccc",
+   "ccccccccccccccccc...........cccccccccccc",
+   "cccccccccccccccc.............ccccccccccc",
+   "cccccccccccccccc..............cccccccccc",
+   "ccccccccccccccc................ccccccccc",
+   "ccccccccccccccc................ccccccccc",
+   "ccccccccccccccc................ccccccccc",
+   "ccccccccccccccc................ccccccccc",
+   "ccccccccccccccc................ccccccccc",
+   "ccccccccccccccc................ccccccccc",
+   "ccccccccccccccc................ccccccccc",
+   "ccccccccccccccc................ccccccccc",
+   "ccccccccccccccc................ccccccccc",
+   "ccccccccccccccc...............cccccccccc",
+   "ccccccccccccccc...............cccccccccc",
    "cccccccccccccccc..............cccccccccc",
    "cccccccccccccccc..............cccccccccc",
    "cccccccccccccccc..............cccccccccc",
@@ -2606573,7 +2606573,7 @@
    "ccccccccccc................ccccccccccccc",
    "ccccccccccc...............cccccccccccccc",
    "ccccccccccc...............cccccccccccccc",
-   "ccccccccccc.....oo........cccccccccccccc",
+   "ccccccccccc...............cccccccccccccc",
    "cccccccccc................cccccccccccccc",
    "cccccccccc................cccccccccccccc",
    "cccccccccc.................ccccccccccccc",
@@ -2606593,10 +2606593,10 @@
    "ccccccccccccc...................cccccccc",
    "cccccccccccc....................cccccccc",
    "ccccccccccc.....................cccccccc",
-   "ccccccccccc.........oo..........cccccccc",
    "ccccccccccc.....................cccccccc",
    "ccccccccccc.....................cccccccc",
-   "ccccccccccc................e....cccccccc",
+   "ccccccccccc.....................cccccccc",
+   "ccccccccccc............e........cccccccc",
    "ccccccccccc....................ccccccccc",
    "ccccccccccc....................ccccccccc",
    "cccccccccccc..................cccccccccc",

@@ -519,7 +519,7 @@ _move_spots(HANO_BEACH, "HANO_BEACH", [((14, 53), "Swimmer Chelsea", "u"), ((30,
 # opened the same way, its sand islands walked; the Prism Scale on the south-west beach's pool (7, 111) out on the water.
 _open_sea(KALAE_BAY, "KALAE_BAY", -12.5, "kalae_bay", islands=-11.3)
 _kp = next(it for it in GEO["KALAE_BAY"]["items"] if it["name"] == "Prism Scale")
-_add_person(KALAE_BAY, _kp["x"], _kp["y"], {
+("_%d\"" % _kp["flag"]) in json.dumps(KALAE_BAY["people"]) or _add_person(KALAE_BAY, _kp["x"], _kp["y"], {   # (on the beach: _items has it, 12-17)
     "text": "Poke Ball", "action": "EVENT", "no_tag": True, "flag_condition": "not al_item_kalae_bay_%d" % _kp["flag"],
     "event": {"lines": ["You found Prism Scale!"], "gift_item": {"PRISM_SCALE": 1}, "flag": "al_item_kalae_bay_%d" % _kp["flag"]}})
 

@@ -73,6 +73,20 @@ for area, tile in (("ALOLA_ROUTE_14", (89, 29)), ("LUMIOSE_PLAZAS", tuple(int(v)
     check(art[me[1]][me[0]] not in "c#", "a save standing on %s %s loads on a floor: %s" % (area, tile, tuple(me)))
     drop()
 
+print("3b) who belongs in the water stands in it (WORLD BRAIN 12-17: Route 14's swimmer and the den's Totems were on the sand)")
+import json as _js
+_maps, _dry = _js.load(open("assets/data/town_maps.json", encoding="utf-8")), _js.load(open("dev/builders/undrawn_tiles.json", encoding="utf-8"))
+_bad, _seen = [], 0
+for _n in (q[5:] for q in _dry if q.startswith("sand ")):
+    _k, _, _r = _n.partition(":")
+    _m = _maps[_k]["rooms"][_r] if _r else _maps[_k]
+    _sand = {tuple(map(int, t.split(","))) for t in _dry["sand " + _n].split()}
+    _at = lambda ch: [(x, y) for y, r in enumerate(_m["art"]) for x, c in enumerate(r) if c == ch]   # noqa: E731
+    _who = [(t, n) for t, n in zip(_at("X"), _m.get("trainer_spots") or []) if "Swimmer" in n]
+    _who += [(t, "Totem") for t, p in zip(_at("N"), _m["people"]) if "Totem's den" in str(p) or "'text': 'Totem'" in str(p)]
+    _seen += len(_who)
+    _bad += [(_n, w) for w in _who if w[0] in _sand]
+check(_seen >= 5 and not _bad, "%d swimmers and Totems, none on dry sand %s" % (_seen, _bad))
 print("4) the camera: up over a crest that hides your feet, never against your own tilt")
 class Hill:   # (flat where you stand, the ground behind you climbing from half a tile on: to a crest 1.2 high, or a cliff)
     indoor = False; clip = None
