@@ -9,9 +9,9 @@ Saguaro, Salvatore, Tyme, Miriam and Raifort, the final from Nemona, Geeta, Hass
 whiting out). Prizes: the first win the Sporty Cap (the Bag's, SPORTY_CAP) and, for each Pokemon that won it with you, the
 Paldea Champion Ribbon (src/pokemon/contest.py; on its Summary) - later winners' too; each later win one item from Bulbapedia's list. Teams: Scarlet's own (assets/data/paldea_postgame.json;
 dev/builders/paldea_postgame.py). Flags: pd_ace_run (the run now), pd_ace_won (the first tournament won), pd_ace_wins."""
-import json
-import os
 import random
+
+from src.world import bracket
 
 OPEN = ("pd_insp_katy", "pd_insp_brassius", "pd_insp_iono", "pd_insp_kofu", "pd_insp_larry", "pd_insp_ryme",
         "pd_insp_tulip", "pd_insp_grusha")
@@ -23,16 +23,10 @@ PRIZES = [("FAST_BALL", 1), ("LEVEL_BALL", 1), ("LURE_BALL", 1), ("HEAVY_BALL", 
           ("PP_MAX", 1), ("BOTTLE_CAP", 1), ("GOLD_BOTTLE_CAP", 1), ("ADAMANT_MINT", 1), ("MODEST_MINT", 1),
           ("JOLLY_MINT", 1), ("TIMID_MINT", 1), ("TERA_SHARD", 5)]   # (Bulbapedia's list; 12-10: the Tera Shards too -
 #  "TERA_SHARD" draws one of the 18 types, zpower's <TYPE>_TERA_SHARD; how many Scarlet gives is our guess, SKIPPED)
-_DATA = None
 
 
 def data(game=None):
-    global _DATA
-    if _DATA is None:
-        base = getattr(getattr(game, "assets", None), "assets_dir", None) or os.path.join(os.path.dirname(__file__), "..", "..", "assets")
-        with open(os.path.join(base, "data", "paldea_postgame.json"), encoding="utf-8") as f:
-            _DATA = json.load(f)
-    return _DATA
+    return bracket.load(game, "paldea_postgame.json")
 
 
 def _flags(game):
@@ -63,31 +57,16 @@ def battle_info(game, run):
             "levels": list(t["levels"]), "tera": list(t["tera"]), "rewards": {"balls": 3}, "is_boss_battle": True}
 
 
-def start_battle(game, run, said=()):
-    from src.states.overworld.common import _start_event_battle
-    info = battle_info(game, run)
-    rnd = ROUNDS[run["round"] - 1]
-    intro_lines = list(said) + ["Announcer: The Academy Ace Tournament, %s! %s versus %s!" % (rnd, game.player_name, info["name"]),
-                                "%s: %s" % (info["name"].split()[-1], random.choice(["Let's give the whole Academy a show!",
-                                                                                    "No holding back now!", "I've been looking forward to this!"]))]
-    intro = _start_event_battle(game, game.story_manager.current_area_key, dict(info, _intro_lines=intro_lines), None)
-    battle = getattr(intro, "next_state", None) or intro
-    battle.facility = {"world": "paldea_ace"}
-    battle.back_to_town = True
-    game.change_state(intro)
-
-
-def _heal(game):
-    from src.states.overworld.area_transition import heal_team
-    heal_team(game)
+def _opening(game, run, info, said):
+    return said + ["Announcer: The Academy Ace Tournament, %s! %s versus %s!" % (ROUNDS[run["round"] - 1], game.player_name, info["name"]),
+                   "%s: %s" % (info["name"].split()[-1], random.choice(["Let's give the whole Academy a show!", "No holding back now!",
+                                                                       "I've been looking forward to this!"]))]
 
 
 def begin(game, said=(), first=False):
-    run = {"round": 1, "opponents": list(data(game)["first"]) if first else draw(game), "first": bool(first)}
-    _flags(game)["pd_ace_run"] = run
-    _heal(game)
-    start_battle(game, run, list(said) + ["Announcer: Welcome to the Academy Ace Tournament! Students and teachers alike -"
-                                          " win four battles in a row to take the title!"])
+    CUP.begin(game, list(data(game)["first"]) if first else draw(game),
+              list(said) + ["Announcer: Welcome to the Academy Ace Tournament! Students and teachers alike -"
+                            " win four battles in a row to take the title!"], first=bool(first))
 
 
 def event(state, ev, lines, show):
@@ -112,38 +91,14 @@ def event(state, ev, lines, show):
     show(lines or ["..."])
 
 
-def _back(game, lines):
-    """Back where you entered (the walked town), the lines said there."""
-    def go():
-        from src.states.overworld import CityState
-        st = CityState(game)
-        game.states["city"] = st
-        game.change_state(st)
-        if hasattr(st, "npc_say"):
-            st.npc_say(list(lines), lambda: None)
-        else:
-            st.show_message(list(lines))
-    return go
+def _lost(game):
+    return ["Announcer: What a battle! But that's the end of the road this time.",
+            "Nemona: Aww, so close! Come back and try again any time - the front desk will sign you up."
+            if not _flags(game).get(WON) else "Receptionist: Thank you for taking part! Come back any time."]
 
 
-def after_battle(game, info, won):
-    """battle.py at a tournament battle's end: lines to say, or a function that goes on itself."""
+def _won(game, run):
     f = _flags(game)
-    run = dict(f.get("pd_ace_run") or {})
-    _heal(game)
-    if not run:
-        return ["..."]
-    if not won:
-        f.pop("pd_ace_run", None)
-        return _back(game, ["Announcer: What a battle! But that's the end of the road this time.",
-                            "Nemona: Aww, so close! Come back and try again any time - the front desk will sign you up."
-                            if not f.get(WON) else "Receptionist: Thank you for taking part! Come back any time."])
-    if run["round"] < len(ROUNDS):
-        run["round"] += 1
-        f["pd_ace_run"] = run
-        return lambda: start_battle(game, run, ["Announcer: What a win! On to %s!" % ROUNDS[run["round"] - 1],
-                                                "Your Pokemon were healed."])
-    f.pop("pd_ace_run", None)
     f["pd_ace_wins"] = int(f.get("pd_ace_wins", 0) or 0) + 1
     from src.world import alola_ribbons
     new = alola_ribbons.give(alola_ribbons.team(game.story_manager), "PALDEA_CHAMPION")
@@ -151,18 +106,26 @@ def after_battle(game, info, won):
     if run.get("first") and not f.get(WON):
         f[WON] = True
         game.story_manager.inventory["SPORTY_CAP"] = 1
-        return _back(game, ["Announcer: And the winner of the Academy Ace Tournament is... %s!" % game.player_name,
-                            "Geeta: Splendid. Paldea's Champion, through and through.",
-                            "Nemona: You won the whole thing! The Academy's greatest! Here - a Sporty Cap and the Paldea"
-                            " Champion Ribbon, for the winner!",
-                            "%s received the Sporty Cap!" % game.player_name] + ribbon + [
-                            "Nemona: And the front desk will sign you up whenever you want a rematch. Every time - I'll be there!"])
+        return ["Announcer: And the winner of the Academy Ace Tournament is... %s!" % game.player_name,
+                "Geeta: Splendid. Paldea's Champion, through and through.",
+                "Nemona: You won the whole thing! The Academy's greatest! Here - a Sporty Cap and the Paldea"
+                " Champion Ribbon, for the winner!",
+                "%s received the Sporty Cap!" % game.player_name] + ribbon + [
+                "Nemona: And the front desk will sign you up whenever you want a rematch. Every time - I'll be there!"]
     story = game.story_manager
     item, n = random.choice(PRIZES)
     if item == "TERA_SHARD":
         from src.pokemon import zpower
         item = random.choice(sorted(zpower.CRYSTAL)) + "_TERA_SHARD"
     story.inventory[item] = story.inventory.get(item, 0) + n
-    return _back(game, ["Announcer: And the winner of the Academy Ace Tournament is... %s!" % game.player_name,
-                        "Receptionist: Congratulations! Here's your prize!",
-                        "%s received %s%s!" % (game.player_name, "" if n == 1 else "%d " % n, item.replace("_", " ").title())] + ribbon)
+    return ["Announcer: And the winner of the Academy Ace Tournament is... %s!" % game.player_name,
+            "Receptionist: Congratulations! Here's your prize!",
+            "%s received %s%s!" % (game.player_name, "" if n == 1 else "%d " % n, item.replace("_", " ").title())] + ribbon
+
+
+CUP = bracket.Bracket("paldea_ace", "pd_ace_run", ROUNDS, battle_info, _opening, _lost, _won)
+
+
+def after_battle(game, info, won):
+    """battle.py at a tournament battle's end: lines to say, or a function that goes on itself."""
+    return CUP.after_battle(game, won)

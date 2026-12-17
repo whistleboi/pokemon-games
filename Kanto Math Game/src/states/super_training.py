@@ -4,7 +4,6 @@ import math
 import pygame
 
 from src.states.poffin import _MenuState, _button_row
-from src.ui.widgets import MathBattleUI
 from src.utils import Utils
 from src.config import WHITE, BLACK, GOLD, RED, GREEN
 from src.pokemon import super_training as st
@@ -18,7 +17,6 @@ class SuperTrainingState(_MenuState):
         super().__init__(game, previous_state)
         self.mon = None
         self.phase = "PICK"
-        self.math_ui = None
         self.pending = None
         flags = self.story.story_flags
         if not flags.get("st_explained"):
@@ -71,15 +69,7 @@ class SuperTrainingState(_MenuState):
                  self.ask)
 
     def ask(self):
-        self.dialogue_box.set_visibility(False)
-        self.set_buttons([])
-        self.problem, self.answer, self.options = self.game.math.generate(self.story.get_math_level(), num_options=4)
-        if self.math_ui and self.math_ui in self.game.ui_manager.elements:
-            self.game.ui_manager.elements.remove(self.math_ui)
-        self.math_ui = MathBattleUI(self.game, self.problem, self.options, self.on_answer)
-        self.game.ui_manager.add_element(self.math_ui)
-        self.asked_at = pygame.time.get_ticks()
-        self.phase = "PLAY"
+        self.put_problem(self.game.math.generate(self.story.get_math_level(), num_options=4), "PLAY")
 
     def time_left(self):
         return max(0, st.LEVELS[self.level]["ms"] - (pygame.time.get_ticks() - self.asked_at))
@@ -132,8 +122,7 @@ class SuperTrainingState(_MenuState):
     # -- the rest -------------------------------------------------------------
     def leave(self):
         self.set_buttons([])
-        if self.math_ui and self.math_ui in self.game.ui_manager.elements:
-            self.game.ui_manager.elements.remove(self.math_ui)
+        self.drop_problem()
         self.game.change_state(self.previous_state)
 
     def update(self):
