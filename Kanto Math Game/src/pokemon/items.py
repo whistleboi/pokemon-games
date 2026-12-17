@@ -189,9 +189,9 @@ HELD = {"BOOSTER_ENERGY": {"text": "Held by a Paradox Pokemon: turns on its Prot
         "POISON_BARB": {"price": 1000, "text": "Give it to a Pokemon to hold: its Poison-type moves hit harder."},
         "TWISTED_SPOON": {"price": 1000, "text": "Give it to a Pokemon to hold: its Psychic-type moves hit harder."},
         "WAVE_INCENSE": {"price": 9600, "text": "Give it to a Pokemon to hold: its Water-type moves hit harder."},   # (HGSS: Route 47)
-        "LAGGING_TAIL": {"price": 200, "text": "Held: its holder always moves last."},   # (HGSS: Route 47; effect not built yet)
-        "IRON_BALL": {"price": 200, "text": "Held: its holder's Speed is halved, and Ground moves can hit it even if it flies."},   # (HGSS: Mt. Mortar; effect not built yet)
-        "FULL_INCENSE": {"price": 9600, "text": "Held: its holder always moves last."},   # (HGSS: Mt. Mortar; effect not built yet)
+        "LAGGING_TAIL": {"price": 200, "text": "Held: its holder always moves last."},   # (HGSS: Route 47)
+        "IRON_BALL": {"price": 200, "text": "Held: its holder's Speed is halved, and Ground moves can hit it even if it flies."},   # (HGSS: Mt. Mortar)
+        "FULL_INCENSE": {"price": 9600, "text": "Held: its holder always moves last."},   # (HGSS: Mt. Mortar)
         "PURE_INCENSE": {"price": 9600, "text": "Give it to your lead Pokemon to hold: fewer wild Pokemon come near."},   # (HGSS: Mt. Silver, N16)
         "EXPERT_BELT": {"price": 4000, "text": "Held: its holder's super-effective moves hit harder."},   # (HGSS: Mt. Silver; effect not built yet)
         "SACHET": {"price": 3000, "text": "A sachet filled with fragrant perfumes. (Traded holding it, a Spritzee evolves.)"},   # (Galar G8: a Battle Cafe prize)

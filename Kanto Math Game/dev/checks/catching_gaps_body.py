@@ -190,4 +190,20 @@ t._town_smash(rock)
 b = g.current_state
 check(isinstance(b, WildBattleState) and b.opponent_pokemon.id == 557 and 41 <= b.opponent_pokemon.level <= 43, "the map's own slots come first, level and all")
 type(t).SMASH_WILD = was
+print("Luck Incense: twice the prize money, once its holder has fought; not four times with the Amulet Coin")
+from src.states.battle import TrainerBattleState
+_lead = next(p for p in story.player_team if p is not None and p.current_hp > 0)
+_coin, _held = story.inventory.pop("AMULET_COIN", 0), getattr(_lead, "held_item", None)
+
+
+def _prize(held, coin):
+    _lead.held_item = held
+    story.inventory["AMULET_COIN"] = coin
+    tb = TrainerBattleState(g, [Pokemon(g.loader.fetch_specific(19), g.assets)], trainer_class="YOUNGSTER", trainer_name="Ingo")
+    tb._note_participant()
+    return tb._double_prize()
+
+
+check([_prize(None, 0), _prize("LUCK_INCENSE", 0), _prize(None, 1), _prize("LUCK_INCENSE", 1)] == [False, True, True, True], "held, it doubles; nothing held, it doesn't")
+_lead.held_item = _held; story.inventory["AMULET_COIN"] = _coin
 print(f"##### {len(fails)} failures")
