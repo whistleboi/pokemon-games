@@ -64,6 +64,9 @@ def event(state, ev, lines, show):
         if amount(story) < cost:
             _say_then(state, ["Hm? You don't have enough Berry Powder."], None)
             return
+        if not story.has_room(item):
+            _say_then(state, [f"Hm? Your Bag can't hold any more {_label(item)}."], None)
+            return
         add(story, -cost)
         story.story_flags["berry_powder_traded"] = True   # (the Journal's page: J14 12-15)
         story.add_item(item)

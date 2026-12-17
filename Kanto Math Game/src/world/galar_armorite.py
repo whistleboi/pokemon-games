@@ -114,6 +114,8 @@ def event(state_, ev, lines, show):
         def chose(v):
             if v != "dig":
                 return
+            if not story.has_room(ORE):
+                return say(["Digging Ma: Your Bag can't hold any more Armorite Ore, love! Go and use some first."])
             n = ma_dig(story)
             say(["Digging Ma: 500 W, love. You've only got %s W." % format(galar_watts.watts(story), ",")] if n is None else
                 ["Digging Ma: *dig dig*... There we are - %d Armorite Ore!" % n])

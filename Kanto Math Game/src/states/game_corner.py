@@ -1135,6 +1135,9 @@ class PrizeCounterState(GameState):
         if coins(self.story) < cost:
             self.message = f"You need {cost:,} coins for {self._name(prize)}."
             return
+        if kind != "POKEMON" and not self.story.has_room(what):
+            self.message = f"Your Bag can't hold any more {self._name(prize)}."
+            return
         add_coins(self.story, -cost)
         if kind == "POKEMON":
             from src.world import story_events

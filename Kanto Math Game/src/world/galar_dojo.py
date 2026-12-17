@@ -421,6 +421,8 @@ def event(state_, ev, lines, show):
         def buy(k, n, price):
             if story.money < price:
                 return say(["(Not enough money.)"])
+            if not story.has_room(k):
+                return say(["(Your Bag can't hold any more %s.)" % forms.item_label(k)])
             story.money -= price
             story.add_item(k, n)
             say(["(Clunk! %s x%d.)" % (forms.item_label(k), n)])
