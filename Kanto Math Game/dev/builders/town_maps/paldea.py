@@ -700,6 +700,26 @@ _mouth("SOUTH_SIX", S6, (89, 102), "ALFORNADA_CAVERN", AV, (29, 110))   # (12-12
 _mouth("WEST_ONE_SOUTH", WS, (356, 391), "ALFORNADA_CAVERN", AV, (143, 11))
 
 
+def _shut_outside(key, m, keep=()):
+    """12-17: a house whose walk grid runs on round its walls (Cabo Poco's two: a lawn the room's model hasn't got, black):
+    what isn't drawn is shut, then whatever the door no longer leads to."""
+    _shut_air(key, m, keep, cut=True)
+    art = m["art"]
+    st = [(x, y) for y, r in enumerate(art) for x, c in enumerate(r) if c in m["exits"]]
+    seen = set(st)
+    while st:
+        x, y = st.pop()
+        for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if q not in seen and 0 <= q[1] < len(art) and 0 <= q[0] < len(art[0]) and art[q[1]][q[0]] in OPEN:
+                seen.add(q)
+                st.append(q)
+    for y, r in enumerate(art):
+        for x, c in enumerate(r):
+            if c in OPEN and (x, y) not in seen:
+                art[y][x] = "c"
+    return len(seen)
+
+
 def _shut_holes(key, m, water=False):
     """Batch 7: shut every walked tile the map's live scene has no floor under (the game shows a scene only when it
     covers every walked tile, else the flat picture). Alfornada Cavern's cave-mode export leaves 258 such tiles at its
@@ -718,9 +738,11 @@ def _shut_holes(key, m, water=False):
     return len(at)
 
 
-def _shut_air(key, m, keep=()):
+def _shut_air(key, m, keep=(), cut=False, bare=False):
     """12-15 looks: shut the walked tiles whose middle has no drawn ground within a tile of its height - the floor heights run
-    a little past Area Zero's ledges, and you stood on the cloud. Doors' and crossings' tiles are kept, and those in keep."""
+    a little past Area Zero's ledges, and you stood on the cloud. Doors' and crossings' tiles are kept, and those in keep.
+    cut (12-17): whether or not the ground still joins up without them (the caller joins it, or shuts what's left over).
+    bare: only tiles with nothing drawn at all, at any height (a room's steps and beds stay)."""
     import numpy as np
     from src.dungeon import live3d as _l3
     d = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "3d", "paldea", GEO[key]["scene"] + ".npz"))
@@ -742,7 +764,7 @@ def _shut_air(key, m, keep=()):
             ys, xs = np.mgrid[lo[j, 1]:hi[j, 1] + 1, lo[j, 0]:hi[j, 0] + 1]
             u = ((b[2] - c[2]) * (xs + 0.5 - c[0]) + (c[0] - b[0]) * (ys + 0.5 - c[2])) / den
             v = ((c[2] - a[2]) * (xs + 0.5 - c[0]) + (a[0] - c[0]) * (ys + 0.5 - c[2])) / den
-            ok = (u > -0.01) & (v > -0.01) & (u + v < 1.01) & (np.abs(u * a[1] + v * b[1] + (1 - u - v) * c[1] - wh[ys, xs]) < 1.0)
+            ok = (u > -0.01) & (v > -0.01) & (u + v < 1.01) & (np.abs(u * a[1] + v * b[1] + (1 - u - v) * c[1] - wh[ys, xs]) < (99.0 if bare else 1.0))
             got[ys[ok], xs[ok]] = True
     out = [(x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c in OPEN and not got[y, x] and (x, y) not in keep and "%d,%d" % (x, y) not in m["edge_to"]]
     todo, shut = set(out), 0
@@ -766,7 +788,7 @@ def _shut_air(key, m, keep=()):
                 continue
             seen.add(q)
             st += [n_ for n_ in ((q[0] + 1, q[1]), (q[0] - 1, q[1]), (q[0], q[1] + 1), (q[0], q[1] - 1)) if n_ not in seen and free(n_)]
-        if rim <= seen:
+        if cut or rim <= seen:
             shut += len(grp)
             for x, y in grp:
                 m["art"][y][x] = "c"
@@ -2263,6 +2285,7 @@ for _mk, _x, _y, _mat, _n in (("MESAGOZA_EAST", 94, 184, "Gimmighoul Coin", 15),
 # Nemona's house drew flat: four floor tiles by the side walls (row 2) have no floor triangles under their middles,
 # so the live scene's "covers" test failed. Shut them and the whole house is drawn in Scarlet's 3D.
 _NH = CP["rooms"]["nemona_house"]
+HOUSE_IN = {_k: _shut_outside(_k, CP["rooms"][_r]) for _k, _r in (("CABO_POCO_HOUSE", "home"), ("NEMONA_HOUSE", "nemona_house"))}   # (12-17)
 for _x, _y in ((1, 2), (2, 2), (3, 2), (28, 2)):
     if _NH["art"][_y][_x] == ".":
         _NH["art"][_y][_x] = "c"
@@ -2476,7 +2499,7 @@ _SS = AC["rooms"]["store"]
 _add(_SS, *_spot(_SS, 6, 1), {"text": "School Store", "action": "EVENT", "_look": CLERK,
                               "event": {"lines": ["Clerk: Welcome to the School Store! Supplies for your adventure, and the bread's fresh."],
                                         "stock": _stock(_SCHOOL_STORE)}})
-_add(_NH, *_spot(_NH, 14, 22), _say("Housekeeper", "Housekeeper: Welcome! Nemona's always out battling - she'll be thrilled you came by.",
+_add(_NH, *_spot(_NH, 17, 14), _say("Housekeeper", "Housekeeper: Welcome! Nemona's always out battling - she'll be thrilled you came by.",
                                     "Housekeeper: That painting? Nemona's parents bought it on a trip. Some say it's a Greninja.",
                                     _look=CLERK))
 
@@ -2944,6 +2967,8 @@ LOBBY["exits"]["^"] = "ROOM:elite"
 LOBBY.setdefault("barred", []).append({"tiles": [[6, 1]], "until": {"condition": ["pd_interview"]}, "look": "unseen",
                                        "lines": ["(The way to the Elite Test is shut. Talk to the interviewer at the desk first.)"]})
 ELITE = _base("LEAGUE_ELITE", room=True)
+# (12-17: the hall's north doorway, drawn open, was shut by its sill: the way to the roof led round the hall's walls through the black)
+ELITE["art"][30][23] = ELITE["art"][30][24] = "."
 _ROOF_STAIRS = []
 for _x in range(len(ELITE["art"][0])):
     if ELITE["art"][96][_x] in OPEN:   # (the hall's south end: back to the interview room)
@@ -5436,6 +5461,10 @@ for _k, _m in UD.items():
     _m["theme"] = "cave"
     _m["rock_climb"] = True
 UU, UL, UC = UD["UNDERDEPTHS_UPPER"], UD["UNDERDEPTHS_LOWER"], UD["CRYSTAL_CHAMBER"]
+# (12-17: Scarlet's pits have an unseen floor some 4 m under their fall triggers (cave01_04 at -48.7 m, cave01_01 at -28.2 m): the
+#  game sends you back to a landing before you touch it. Read as ground, it was half the lower map, walked on in the dark.
+#  What isn't drawn is shut; the rocks and crystals left standing in it get their climb spots below, _ud_join.)
+UD_DARK = _shut_air("UNDERDEPTHS_LOWER", UL, cut=True)
 _UCON = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "underdepths_content.json"), encoding="utf-8"))
 
 
@@ -6350,6 +6379,37 @@ for _m in MAPS.values():
     _gz = str((GEO.get(_pn) or {}).get("zone") or "")
     if _gz.startswith(("a_w", "a_r", "a_su")) and not _pn.endswith("_BASE") and _pn not in _NO_PICNIC and (GEO.get(_pn) or {}).get("outdoor"):
         _m["picnic"] = True
+# 12-17: the rooms' and the Dalizapa Passage's walk grids ran on a little past the floor the game draws (behind a shelf, under
+# a wall, off a cave ledge's rim: you stood on black). Those tiles are shut where the ground still joins up without them.
+
+
+def _named_tiles(v, got):
+    """Every [x, y] and "x,y" written anywhere in a map (crossings, scenes, people): never shut."""
+    if isinstance(v, dict):
+        for k, q in v.items():
+            if isinstance(k, str) and k.count(",") == 1 and k.replace(",", "").isdigit():
+                got.add(tuple(int(n) for n in k.split(",")))
+            _named_tiles(q, got)
+    elif isinstance(v, (list, tuple)):
+        if len(v) >= 2 and all(isinstance(q, int) for q in v[:3]):
+            got.add(tuple(v[:2]))
+            got.add(tuple(v[-2:]))
+        else:
+            for q in v:
+                _named_tiles(q, got)
+    return got
+
+
+_SHUT_AIR = {}
+_to_dz = {tuple(_t) for _m in MAPS.values() for _s, _t in (_m.get("edge_to") or {}).items()}   # (wherever another map sets you down)
+for _m in MAPS.values():
+    for _rm in [*(_m.get("rooms") or {}).values()] + ([_m] if _m is DZ else []):
+        _pn = os.path.basename(str(((_rm.get("roofs") or {}).get("_picture") or {}).get("f") or ""))[2:-4]
+        if _pn not in GEO or not isinstance(_rm["art"][0], list) or len(_rm["art"]) != len(GEO[_pn]["rows"]):
+            continue
+        if _pn == "LEAGUE_ELITE":   # (the hall's corners past its walls)
+            _shut_outside(_pn, _rm, [(_x, _y) for _y in range(98) for _x in range(21, 27)])   # (the doorways' sills stay)
+        _SHUT_AIR[_pn] = _shut_air(_pn, _rm, _named_tiles({k: v for k, v in _rm.items() if k != "art"}, set()) | (_to_dz if _rm is DZ else set()), bare=_rm is not DZ)
 for _m in MAPS.values():
     _m["art"] = ["".join(r) for r in _m["art"]]
     for _rm in (_m.get("rooms") or {}).values():
@@ -6360,6 +6420,7 @@ if __name__ == "__main__":
     print("gates opened", GATES_OPENED)
     print("Underdepths: levels", UD_LEVELS, "joins", UD_JOINED, "pits", len(UD_PITS), "gated", UD_GATED)
     print("Stellar Pokemon:", UD_STELLAR_AT)
+    print("shut, nothing drawn there (found, shut):", {k: v for k, v in sorted(_SHUT_AIR.items()) if v[0]}, "houses", HOUSE_IN, "Underdepths", UD_DARK)
     print("wild Tera over 8 tiles from the file's spot:", {k: v for k, v in TERA_AT.items() if v[3] > 8})
     print("wild Tera by map:", sorted((v[0], k) for k, v in TERA_AT.items()))
     for (a, b), n in sorted(SEAMS.items()):

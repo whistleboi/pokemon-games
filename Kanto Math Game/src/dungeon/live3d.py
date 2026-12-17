@@ -955,7 +955,7 @@ class Scene:
         if len(levels) == 1 and None not in levels:   # (one height for the whole floor: a level of a stacked room, the Gym's)
             lv = levels.pop()
             return self._game_heights({t: min(ys, key=lambda v: abs(v - lv)) for t, ys in S.items() if ys}, S, (), False)
-        H, todo = {}, []
+        H, todo, rim = {}, [], {}
         up = 1
         # (11-22, SoulSilver's floors: where two share a tile, our walk grid's own letter says which it means: `high`, a
         # bridge's tiles, take the deck; `low`, water, the water under it. Routes 26, 47, 48: lowest-first alone put you
@@ -974,6 +974,11 @@ class Scene:
                         near = [q for q in over if q < H[t] + 3]   # (deep water: the first sheet over the bed, Obsidian Falls' sea 11 up)
                         H[t] = max(near) if near else min(over)
                 heapq.heappush(todo, (H[t], t))
+            elif t in low and not ys:   # (12-17: water where the game gives no floor - Galar's rivers, out past the bank: its own sheet;
+                over = []               #  as the tile beside it, you swam on the river bed)
+                self._top(t[0], int(round(self.wz(*t))), "_swim", lambda v: over.extend(float(q) for q in v) or 0.0)
+                if over and max(over) - min(over) < 3:
+                    rim[t] = max(over)
             elif ys and self.bdhc is not None and ys[-1] - ys[0] >= 1.0:
                 # (two floors on a plain tile: the one the ground you SEE there lies on. The Safari Zone's raised grass has
                 # a second floor under it, and lowest-first sank you to your cap, 11-22)
@@ -985,6 +990,12 @@ class Scene:
                 h = hint(*t) if hint else None
                 H[t] = min(ys, key=lambda v: abs(v - h)) if h is not None else ys[-1]
                 heapq.heappush(todo, (up * H[t], t))
+        calm = {t: H[t] for t in low if t in H}
+        for t, y in rim.items():   # (never the blue ice of a cliff over the sea, Crown Tundra: it meets the water beside it)
+            beside = [abs(calm[q] - y) for q in ((t[0] + 1, t[1]), (t[0] - 1, t[1]), (t[0], t[1] + 1), (t[0], t[1] - 1)) if q in calm]
+            if not beside or min(beside) <= 3:
+                H[t] = y
+                heapq.heappush(todo, (y, t))
         seeds = list(todo)
         if hint:   # (Black 2's heights are followed only where they line up with the model: on tiles with one surface they
             # agree, give or take a fixed offset, at least 80% of the time; Pokestar's theater's and some rooms' don't, 11-21)
@@ -1075,6 +1086,7 @@ class Scene:
             for w in which:
                 self._top(t[0], int(round(self.wz(*t))), w, lambda v: ys.extend(float(q) for q in v) or 0.0)
             return ys
+        drops = {}
         for t in S:
             if t in low:
                 continue
@@ -1086,7 +1098,19 @@ class Scene:
                 off = lambda v: v - h > 0.45 or h - v > 0.9
                 if not off(near) or not all(off(v) for v in seen(t, "_kind1", "_water")):
                     continue   # (a stair or a deck, a model over the ground; Sunyshore's blue walkways, which pass for water)
+                if near < h - 3:
+                    drops[t] = h
             H[t] = round(near, 3)
+        for t, h in drops.items():   # (but a hole in the drawn ground, with the game's own level ground on three sides of it, is no
+            #  ledge: Ultra Desert's sand has gaps down to a plate 43 below, Iki Town's and Route 12's edges too)
+            def level(dx, dy):
+                for k in range(1, 5):
+                    q = (t[0] + dx * k, t[1] + dy * k)
+                    if q not in drops:
+                        return q in H and H[q] is not None and abs(H[q] - h) <= 1.3
+                return False
+            if sum(level(*d) for d in ((1, 0), (-1, 0), (0, 1), (0, -1))) >= 3:
+                H[t] = h
         return H
 
     def _pre_heights(self, tiles, hint, high, low):
@@ -1880,6 +1904,8 @@ CAM_RISE = 44.0   #  the lowest angle that keeps CAM_KEEP of the camera's distan
 CAM_NEAR = 4.0    #  that it comes in closer, low behind you, CAM_NEAR tiles at least - rising further only where it must, so
                   #  you stay in sight; eased - see play_cam)
 CAM_EASE = 0.18
+CAM_CREST = 14.0  # (a crest behind you hiding your feet: up by this much at most, and only if that shows them; never against your own tilt)
+CREST_AT = (0.6, 1.0, 1.5, 2.2, 3.2)   # (where the ground behind you is looked at, tiles)
 CAM_LOW = ((18.0, 9.5), (12.0, 10.5), (7.0, 11.5))   # (blocked: lower and further back first - (pitch, distance), 12-06)
 THIRD_SS = (18.0, 6.5)   # (12-07, Jordan: Johto's camera "more like Kalos and Alola" - SoulSilver's buildings are DS-sized, so
 #  at THIRD's 24 degrees and 8.5 tiles Johto looked far off and top-down; picked "B": 18 degrees down, 6.5 tiles back,
@@ -1913,6 +1939,27 @@ def zone_cam(cam, x, z):
             best = (zn.get("pri", 0), p, zn.get("dist"))
             break
     return ((best[1] if best else None) or cam.get("pitch"), (best[2] if best else None) or cam.get("dist"))
+
+
+def _over_crest(sc, px, py, pz, a, pitch, eye):
+    """(12-17, Paldea's hills: past a crest the slope behind you hid your legs.) The angle, up to CAM_CREST more than pitch,
+    from which the ground behind you leaves your feet in sight; pitch itself where it does already, or where no angle that
+    near would. a: the camera's turn (radians); eye(pitch) -> its height over your feet and its distance back (tiles)."""
+    need = 0.0   # (the steepest line from your feet over the ground between you and the eye: rise over run)
+    for r in CREST_AT:
+        try:
+            g = sc.ground_under(px + math.sin(a) * r, pz + math.cos(a) * r, below=py + 1.3)
+        except Exception:
+            g = None
+        if g is not None:
+            need = max(need, (g - py - 0.15) / r)
+    p = pitch
+    while need > 0 and p <= pitch + CAM_CREST + 0.01:
+        h, back = eye(p)
+        if back > 0.5 and h / back >= need:
+            return p
+        p += 2.0
+    return pitch
 
 
 def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, zone=None, room=None):
@@ -1993,6 +2040,12 @@ def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, z
         else:
             q = max(tries, key=lambda q: (q[2], -q[0]))
             pitch, keep = q[0], q[2]
+    if sc is not None and not indoor and not getattr(sc, "gap", False) and (state is None or not tip):   # (a tip of yours wins: no rise)
+        up = _over_crest(sc, px, py, pz, a, pitch, lambda p: (lift + dist * math.sin(math.radians(p)), dist * math.cos(math.radians(p)) - ahead))
+        if up > pitch:
+            c, got = _try(up, dist)
+            if got >= dist * CAM_KEEP:
+                pitch, keep = up, got
     if state is not None:   # (eased: up and out a little at a time, in at once so it never sees through a wall)
         was = getattr(state, "_cam_pd", None)
         if was and abs((was[2] - yaw + 540) % 360 - 180) < 90 and was[3] == indoor:

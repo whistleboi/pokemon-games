@@ -216,9 +216,32 @@ def safe_write(target, text, tries=8):
             time.sleep(0.5 * (i + 1))
 
 
+def shut_undrawn(maps):
+    """Shut the tiles with nothing drawn under them (dev/builders/undrawn_tiles.json, written by dev/tools/undrawn_tiles.py from
+    the ground sweep: past a room's wall, off a ledge's rim). Returns the maps it changed."""
+    with open(os.path.join("dev", "builders", "undrawn_tiles.json"), encoding="utf-8") as f:
+        todo, got = json.load(f), set()
+    for name, tiles in sorted(todo.items(), key=lambda q: not q[0].startswith("sand ")):
+        sand = name.startswith("sand ")   # (12-17, Alola: dry beach the import took for water - you surfed over the sand)
+        key, _, room = name.replace("sand ", "").partition(":")
+        m = maps.get(key)
+        m = m and ((m.get("rooms") or {}).get(room) if room else m)
+        if not m or "art" not in m:
+            print(f"  (undrawn_tiles: no map {name})")
+            continue
+        art = [list(r) for r in m["art"]]
+        for x, y in (map(int, t.split(",")) for t in tiles.split()):
+            if y < len(art) and x < len(art[y]) and art[y][x] in ("o" if sand else '.",s'):
+                art[y][x] = "." if sand else "c"
+                got.add(key)
+        m["art"] = ["".join(r) for r in art]
+    return got
+
+
 def main():
+    shut = shut_undrawn(MAPS)
     for key, m in MAPS.items():
-        if CHECKED is not None and key not in CHECKED:
+        if CHECKED is not None and key not in CHECKED | shut:
             continue
         parts = [(f"{key}_{i + 1}", dict(m, floors=None, **f)) for i, f in enumerate(m["floors"])] if m.get("floors")             else [(key, m)]
         parts += [(f"{key}__{r}", room) for r, room in (m.get("rooms") or {}).items()]  # (the rooms inside a town's buildings: each a map of its own)
