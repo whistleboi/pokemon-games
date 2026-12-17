@@ -309,7 +309,8 @@ check(_ad.get("VAST_PONI_CANYON_NIGHT_PERCENTAGES", {}).get("7044") and '"7006"'
 
 from src.pokemon import fusion
 from src.world import hms as _hms
-check({"N_SOLARIZER", "N_LUNARIZER"} <= zpower.KEY_ITEMS and all(k in zpower.ITEM_TEXT for k in fusion.FUSERS)
+from src.pokemon.items import OTHER_TEXT as _OTXT   # (Galar's Reins of Unity)
+check({"N_SOLARIZER", "N_LUNARIZER"} <= zpower.KEY_ITEMS and all(k in zpower.ITEM_TEXT or k in _OTXT for k in fusion.FUSERS)
       and _hms.item_name("N_SOLARIZER") == "N-Solarizer", "the N-Solarizer / N-Lunarizer: key items with their Bag text")
 _col = [c for c in opts(TM["MOUNT_LANAKILA"]["people"]) if ((c.get("event") or {}).get("gift_item") or {}).get("N_SOLARIZER")]
 check(len(_col) == 2 and any(c["event"]["gift_item"].get("ULTRANECROZIUM_Z") and "MOUNT_LANAKILA_boss_defeated" in c["condition"]
