@@ -43,8 +43,10 @@ def _init(self, *a, **k):
     CAP.clear(); _init0(self, *a, **k); self.cap = list(CAP); CAP.clear()
 live3d._fix, live3d.Scene.__init__ = _fix, _init
 
+PALDEA_SCENE = [False]
 def hits(sc, tiles):
-    """per tile: [(height, kind, part)] of every opaque, fairly level face drawn under its middle"""
+    """per tile: [(height, kind, part, solid, water)] of every opaque, fairly level face drawn under its middle"""
+    PALDEA_SCENE[0] = os.path.basename(sc.path).startswith("P_")
     P = np.array([(x + .5, sc.wz(x, y) + .5) for x, y in tiles], "f8")
     out = [[] for _ in tiles]
     x0, z0 = np.floor(P.min(0)).astype(int); x1, z1 = np.floor(P.max(0)).astype(int)
@@ -55,6 +57,8 @@ def hits(sc, tiles):
     for pi, (kind, rgba, v) in enumerate(sc.cap):
         if not len(v): continue
         solid = kind not in (2, 3) and (rgba.shape[-1] < 4 or (rgba[..., 3] >= 100).mean() > .9)
+        wet = bool(live3d.is_water_sheet(rgba) if PALDEA_SCENE[0] else live3d._water(rgba, v, flat=False))   # (12-17: a sea, lake or river sheet - lift_sweep never
+        #  stands you on it. Paldea: its export's own water colour only, the blue test takes the Polar Biome's ice for water)
         T = v[:, :3].reshape(-1, 3, 3).astype("f8"); UV = v[:, 3:5].reshape(-1, 3, 2)
         n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); L = np.linalg.norm(n, axis=1)
         ok = np.abs(n[:, 1]) > np.maximum(1e-9, .5 * L)
@@ -89,7 +93,7 @@ def hits(sc, tiles):
                 th, tw = rgba.shape[:2]
                 al = rgba[np.floor(np.nan_to_num(q[:, 1]) * th).astype(int) % th, np.floor(np.nan_to_num(q[:, 0]) * tw).astype(int) % tw, 3] if rgba.shape[-1] > 3 else np.full(len(ys), 255)
                 for i, y, al_ in zip(ii[h], ys, al):
-                    if al_ >= 100 or kind in (2, 3): out[i].append((round(float(y), 2), kind, pi, solid))
+                    if al_ >= 100 or kind in (2, 3): out[i].append((round(float(y), 2), kind, pi, solid, wet))
     return out
 
 DUMP = {} if os.environ.get('DUMP') else None
