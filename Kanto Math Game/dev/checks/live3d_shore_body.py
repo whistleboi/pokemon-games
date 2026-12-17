@@ -74,11 +74,11 @@ for area, tile in (("ALOLA_ROUTE_14", (89, 29)), ("LUMIOSE_PLAZAS", tuple(int(v)
     drop()
 
 print("4) the camera: up over a crest that hides your feet, never against your own tilt")
-class Hill:   # (flat where you stand, the ground behind you climbing from half a tile on)
+class Hill:   # (flat where you stand, the ground behind you climbing from half a tile on: to a crest 1.2 high, or a cliff)
     indoor = False; clip = None
     def __init__(self, slope): self.slope = slope
     def ground_under(self, x, z, below=None):
-        y = max(0.0, (z - 0.5) * self.slope); return y if below is None or y <= below else None
+        y = min(1.2 if self.slope < 2 else 99, max(0.0, (z - 0.5) * self.slope)); return y if below is None or y <= below else None
     def clip_eye(self, me, eye, margin=0.35): return eye
 pitch = lambda cam: np.degrees(np.arctan2(cam["eye"][1] - cam["target"][1], cam["eye"][2] - cam["target"][2]))
 flat, hill, cliff = (pitch(live3d.play_cam(0, 0, 0, Hill(s))) for s in (0.0, 1.15, 3.0))

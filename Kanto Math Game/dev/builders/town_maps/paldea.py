@@ -779,7 +779,7 @@ def _shut_air(key, m, keep=(), cut=False, bare=False):
                     st.append(q)
         xs, ys = [x for x, _ in grp], [y for _, y in grp]
         bx = (max(0, min(xs) - 25), max(0, min(ys) - 25), min(W, max(xs) + 26), min(H, max(ys) + 26))
-        free = lambda q: bx[0] <= q[0] < bx[2] and bx[1] <= q[1] < bx[3] and q not in grp and m["art"][q[1]][q[0]] != "c"
+        free = lambda q: bx[0] <= q[0] < bx[2] and bx[1] <= q[1] < bx[3] and q not in grp and m["art"][q[1]][q[0]] not in "c/"   # (on foot: no Rock Climb)
         rim = {q for x, y in grp for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)) if free(q)}
         seen, st = set(), list(rim)[:1]
         while st:

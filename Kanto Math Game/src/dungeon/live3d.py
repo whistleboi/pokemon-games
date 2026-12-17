@@ -1951,7 +1951,7 @@ def _over_crest(sc, px, py, pz, a, pitch, eye):
     need = 0.0   # (the steepest line from your feet over the ground between you and the eye: rise over run)
     for r in CREST_AT:
         try:
-            g = sc.ground_under(px + math.sin(a) * r, pz + math.cos(a) * r, below=py + 4)
+            g = sc.ground_under(px + math.sin(a) * r, pz + math.cos(a) * r, below=py + 1.3)
         except Exception:
             g = None
         if g is not None:

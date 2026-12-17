@@ -71,7 +71,7 @@ def near(t):
 def shut(art, bad, keep):
     """The bad tiles that can go: a group at a time, where what's left still joins up (scraps of SMALL tiles or fewer with
     nothing on them go too)."""
-    free = {(x, y) for y, r in enumerate(art) for x, c in enumerate(r) if c != "c" and c != "#"}
+    free = {(x, y) for y, r in enumerate(art) for x, c in enumerate(r) if c not in "c#/"}   # (on foot: no Rock Climb)
     special = keep | {t for t in free if art[t[1]][t[0]] not in OPEN}
     got, st = set(special & free), list(special & free)   # (what you can get to at all; the rest needs nothing)
     while st:
