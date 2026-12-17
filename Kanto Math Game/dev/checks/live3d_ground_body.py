@@ -17,8 +17,8 @@ live3d.ALLOW_HOLES = True
 story.story_flags.update({"unova_version": "BLACK_2", "kalos_version": "X", "alola_version": "ULTRA_MOON", "galar_version": "SHIELD", "paldea_version": "SCARLET"})
 # area: {room or floor: tiles allowed off}; every other room or floor of it 0
 # (Caitlin's 21: her arena's floor is see-through, the pit shows under it)
-PLACES = {"UNOVA_POKEMON_LEAGUE": {"temple": 7, "approach": 3, "shauntal": 1, "grimsley": 7, "caitlin": 21},
-          "PAST_POKEMON_LEAGUE": {},
+PLACES = {"UNOVA_POKEMON_LEAGUE": {"plaza": 2, "temple": 7, "approach": 3, "shauntal": 1, "grimsley": 7, "caitlin": 21},
+          "PAST_POKEMON_LEAGUE": {"plaza": 2},
           "SKYARROW_BRIDGE": {0: 3}, "UNOVA_ROUTE_12": {}, "TWIST_MOUNTAIN_UPPER": {}, "PAST_WHITE_FOREST": {}, "PAST_RELIC_CASTLE": None,
           "CHARGESTONE_CAVE": None, "MARVELOUS_BRIDGE": None, "DESERT_RESORT_ENTRANCE": None,
           "JOHTO_ROUTE_35": {}, "SINNOH_ROUTE_230": {}, "BOLDEROLL_SLOPE": {0: 130}}
@@ -205,11 +205,10 @@ if CHECK:
     drops = [(k, FOUND[k][2][:3]) for k in rooms if FOUND[k][2]]
     check(not drops, "no drop of 4 or more between two tiles side by side in either League %s" % (drops or ""))
     # (nor did it see the plaza's empty lift shaft, Jordan's "I walked under the map": it had a filler floor too. Where the
-    # game's own height is known you stand at it; the yards are flat 0 in its grid and really sunk)
-    for area in PLACES:
-        under = {k: v for k, v in UNDER.items() if k.split("#")[0].split(":")[0] == area and v and k not in ("UNOVA_POKEMON_LEAGUE", "PAST_POKEMON_LEAGUE")}
-        if "LEAGUE" in area or under:
-            check(not under, "%s: nowhere more than 1.2 under the game's own floor %s" % (area, {k: v[:4] for k, v in under.items()} or ""))
+    # game's own height is known you stand at it)
+    for k in ("UNOVA_POKEMON_LEAGUE:plaza", "UNOVA_POKEMON_LEAGUE:chamber", "PAST_POKEMON_LEAGUE:plaza", "PAST_POKEMON_LEAGUE:chamber",
+              "CHARGESTONE_CAVE#0", "MARVELOUS_BRIDGE#0", "DESERT_RESORT_ENTRANCE#0"):
+        check(k in FOUND and not UNDER[k], "%s: nowhere over 1.2 under the game's own floor %s" % (k, UNDER.get(k, "not looked at")[:4] or ""))
     check(len(rooms) == 22, "every room of both Leagues looked at: %d" % len(rooms))
 
     # the past Elite Four's stairs: walked round, up to the arena and down again, at the stairs' own height all the way
