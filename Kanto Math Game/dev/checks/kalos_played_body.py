@@ -183,10 +183,10 @@ for _slot in (5, 11):
         story = g.story_manager
         settle(300)
         st = g.current_state
-        if type(st).__name__ == "KalosVersionState":   # (a save from before the X / Y pick: Continue asks for it first)
+        if type(st).__name__ == "VersionState":   # (a save from before the X / Y pick: Continue asks for it first)
             st.choose("X")
             for _ in range(400):
-                if type(g.current_state).__name__ != "KalosVersionState":
+                if type(g.current_state).__name__ != "VersionState":
                     break
                 cur = g.current_state
                 if getattr(getattr(cur, "dialogue_box", None), "visible", False):

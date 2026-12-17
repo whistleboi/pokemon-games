@@ -43,7 +43,7 @@ story.starting_region = "GALAR"
 g.rival_name = "Hop"; g.rival_character = "hop"
 st = region_opening_state(g, "GALAR")
 g.change_state(st)
-check(type(st).__name__ == "GalarVersionState", f"a new Galar game asks Sword or Shield first ({type(st).__name__})")
+check(type(st).__name__ == "VersionState", f"a new Galar game asks Sword or Shield first ({type(st).__name__})")
 settle(60)
 if hasattr(st, "choose"):   # (Shield: the story these parts walk; Sword's Gyms are galar_version's)
     st.choose("SHIELD")

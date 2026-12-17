@@ -732,26 +732,10 @@ def region_opening_state(game, region):
     if _sv.needs_choice(story):  # Platinum's story, shown (Jordan 12-13: the three covers, Platinum lit, OK)
         from src.states.sinnoh import SinnohVersionState
         return SinnohVersionState(game, arrive)
-    from src.world import unova_version as _uv
-    if _uv.needs_choice(story):  # Black 2 or White 2 comes first (Jordan 11-20: "like in Hoenn")
-        from src.states.unova import UnovaVersionState
-        return UnovaVersionState(game, arrive)
-    from src.world import kalos_version as _kv
-    if _kv.needs_choice(story):  # Pokemon X or Pokemon Y comes first (Jordan 11-29: "like Hoenn is Ruby or Sapphire")
-        from src.states.kalos import KalosVersionState
-        return KalosVersionState(game, arrive)
-    from src.world import alola_version as _av
-    if _av.needs_choice(story):  # the Sun side or the Moon side comes first (Jordan 11-30, questions/ALOLA.md 1)
-        from src.states.alola import AlolaVersionState
-        return AlolaVersionState(game, arrive)
-    from src.world import galar_version as _gv
-    if _gv.needs_choice(story):  # Pokemon Sword or Pokemon Shield comes first (Jordan 12-06: "like the other regions")
-        from src.states.galar import GalarVersionState
-        return GalarVersionState(game, arrive)
-    from src.world import paldea_version as _pv
-    if _pv.needs_choice(story):  # Scarlet or Violet comes first (Jordan 12-06, questions/PALDEA.md 7)
-        from src.states.paldea import PaldeaVersionState
-        return PaldeaVersionState(game, arrive)
+    from src.states import version_pick as _vp
+    _pick = _vp.needed(story)
+    if _pick:  # Black 2 / White 2, X / Y, Sun / Moon, Sword / Shield, Scarlet / Violet comes first
+        return _vp.VersionState(game, _pick, arrive)
     return arrive()
 
 

@@ -86,9 +86,9 @@ print("2) the opening, from the title screen's new game")
 flags.pop("unova_version", None)
 st = region_opening_state(g, "UNOVA")
 g.change_state(st)
-from src.states.unova import UnovaVersionState
-check(isinstance(st, UnovaVersionState), f"first: Black 2 or White 2, like Hoenn's version pick ({type(st).__name__})")
-if isinstance(st, UnovaVersionState):
+from src.states.version_pick import VersionState
+check(isinstance(st, VersionState) and st.region == "UNOVA", f"first: Black 2 or White 2, like Hoenn's version pick ({type(st).__name__})")
+if isinstance(st, VersionState):
     st.choose("WHITE_2")
 from src.world import unova_version as _uv
 check(flags.get("unova_version") == "WHITE_2" and _uv.words(story)["legend"] == "Reshiram", "White 2 picked: Reshiram's story")
