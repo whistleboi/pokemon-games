@@ -216,7 +216,8 @@ def distance(state, indoor=False):
     """How far back the camera is drawn, times the place's own distance; eased after the wheel."""
     if state is None or not free(state):
         return 1.0
-    want = float(state.game.__dict__.get("_cam_far", 1.0))
+    scene = getattr(state, "_cam_focus", None)   # (a scene's own view: its own distance)
+    want = 1.0 if scene else float(state.game.__dict__.get("_cam_far", 1.0))
     if indoor:
         want = min(want, FAR_ROOM[1])
     cur = getattr(state, "_cam_far_shown", None)
@@ -304,6 +305,8 @@ def mouse(state, game, e, live=True):
 def tilt(state):
     """Degrees the dragged camera is tipped by (added to its pitch), 0 where it can't turn."""
     if state is None or not can_swing(getattr(state, "game", None)) or locked(state):
+        return 0.0
+    if getattr(state, "_cam_focus", None):   # (a scene's own view)
         return 0.0
     return float(getattr(state, "_cam_tilt", 0.0) or 0.0)
 

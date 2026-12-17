@@ -241,12 +241,15 @@ for region, key in (("ALOLA", "ALOLA_ROUTE_1"), ("KALOS", "LUMIOSE_CITY"), ("HIS
         st.draw()
     a = make()
     st.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=2, pos=(600, 400)),
-                      pygame.event.Event(pygame.MOUSEMOTION, rel=(90, 0), pos=(690, 400), buttons=(0, 1, 0)),
-                      pygame.event.Event(pygame.MOUSEBUTTONUP, button=2, pos=(690, 400))])
+                      pygame.event.Event(pygame.MOUSEMOTION, rel=(90, 40), pos=(690, 440), buttons=(0, 1, 0)),
+                      pygame.event.Event(pygame.MOUSEBUTTONUP, button=2, pos=(690, 440)),
+                      pygame.event.Event(pygame.MOUSEWHEEL, x=0, y=-3)])
+    for _ in range(40):
+        st.draw()
     b = make()
     turned = math.dist([a["eye"][i] - a["target"][i] for i in range(3)], [b["eye"][i] - b["target"][i] for i in range(3)])
-    st._cam_focus = None
-    check(turned < 0.2, f"{key}: a scene's own view stays put while you drag ({turned:.2f})")
+    st._cam_focus = None; g._cam_far = 1.0
+    check(turned < 0.2, f"{key}: a scene's own view stays put while you drag and wheel ({turned:.2f})")
 _reg = story.get_current_region
 for name, walks in (("KANTO", False), ("HOENN", False), ("SINNOH", False), ("UNOVA", False)):
     story.get_current_region = lambda: name

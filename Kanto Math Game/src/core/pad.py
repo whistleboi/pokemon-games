@@ -9,8 +9,9 @@ pygame.mouse.get_pressed() / get_pos() answer for the pad too, so the places tha
 The buttons follow Scarlet and Violet's default controls, by their names (A is the right one on a Switch pad):
   left stick walk / move the cursor      stick pressed in: dash      right stick: the camera
   A talk, confirm    B back    X the menu (in battle: a Ball, the Bag)    Y the map    - the Pokedex    + ride
-  L the camera back behind you, R3 its distance (where it is free)   R Let's Go (in battle: Terastallize, and our other once-a-battle buttons)
-  ZL lock on, here: held on the map it goes to the buttons beside it
+  L the camera back behind you    R Let's Go (in battle: Terastallize, and our other once-a-battle buttons)
+  right stick pressed in, ours: the camera's distance, where the camera is yours (third_cam.SWING_REGIONS)
+  ZL lock on, here: held on the map it goes to the buttons beside it    ZR ours: the guide arrow (a Ball there)
 Read 12-15 at gamepedia.jp/pokemon-sv/archives/7099 (field, battle, map screen) and
 shortcutposters.com/games/pokemon-scarlet-violet (L, R, and the same for the rest). Ours, as those games have no such
 thing: the D-pad does what the stick does, L / R turn pages, the right stick moves a pointer where there's no camera
@@ -298,7 +299,7 @@ class Pad:
         if self.letters is not None and self.letters.button(name):
             return
         fn = {"A": self._a, "B": self._b, "X": self._x, "Y": self._y, "+": self._plus, "-": self._minus, "L": self._l, "R": self._r,
-              "L3": self._l3, "R3": self._r3}.get(name)
+              "L3": self._l3, "R3": self._r3, "ZR": self._zr}.get(name)
         if fn:
             fn()
 
@@ -399,6 +400,10 @@ class Pad:
         from src.world import third_cam
         if self._camera() and third_cam.free(self.state):
             third_cam.next_distance(self.state)
+
+    def _zr(self):
+        if self.walking():   # (the guide arrow: the way to the Journal's next stop, 12-16)
+            self._press("ZR", pygame.K_q, True)
 
     def _l3(self):
         self.dash = bool(self._stick())
@@ -610,7 +615,7 @@ class Pad:
         f = self.game.assets.fonts["label"]
         theme.shadow_text(screen, name, f, at[0], at[1], color=(255, 255, 255), shadow=(0, 0, 0), align="center")
 
-    LEGEND = (("A", "Talk"), ("X", "Menu"), ("Y", "Map"), ("-", "Pokedex"), ("+", "Run, ride"), ("L", "Camera"))
+    LEGEND = (("A", "Talk"), ("X", "Menu"), ("Y", "Map"), ("-", "Pokedex"), ("+", "Run, ride"), ("L", "Camera"), ("ZR", "Guide"))
 
     def _legend(self, screen):
         f = self.game.assets.fonts["label"]

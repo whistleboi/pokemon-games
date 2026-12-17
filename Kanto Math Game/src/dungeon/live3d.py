@@ -427,6 +427,7 @@ class Scene:
         _mp = _wp[:-4] + ".mist.npz"
         _md = np.load(_mp) if os.path.exists(_mp) else None   # (Area Zero's cloud layer as haze: _load_mist, for its flat sheet)
         solid, cam_solid = [], []
+        _room_ = "indoor" in data.files and int(data["indoor"]) and os.path.basename(os.path.dirname(os.path.abspath(path))) == "hisui"
         _bare = [0.0, None, 0.25] if os.path.splitext(os.path.basename(path))[0] in BARE_FLOORS and self.bdhc is not None else None
         lo, hi = np.full(3, 1e9, np.float32), np.full(3, -1e9, np.float32)
         for i in sorted({k[1:] for k in data.files if k[:1] in ("v", "q") and k[1:].isdigit()}):
@@ -446,7 +447,7 @@ class Scene:
                 verts[:, 0] -= ox
                 verts[:, 2] -= oz
             lo, hi = np.minimum(lo, verts[:, :3].min(0)), np.maximum(hi, verts[:, :3].max(0))
-            kind, rgba, verts = _fix(int(data["k" + i]), rgba0, verts)
+            kind, rgba, verts = _fix(int(data["k" + i]), rgba0, verts, glaze=not _room_)
             if kind in (0, 1):
                 solid.append(verts[:, :3].reshape(-1, 3, 3))
             if kind in (0, 1, 5):   # (what the camera behind you keeps out of and stays above: ground, buildings, scenery -
@@ -1663,7 +1664,7 @@ def _panes(rgba, reach=12):
     return rgba
 
 
-def _fix(kind, rgba, verts):
+def _fix(kind, rgba, verts, glaze=True):
     """(kind, picture, corners) with what the export left out put back (see the top)."""
     rgba = np.array(rgba, dtype=np.uint8)
     rgba[np.all(rgba[..., :3] == KEY, axis=-1), 3] = 0
@@ -1672,7 +1673,7 @@ def _fix(kind, rgba, verts):
     a = rgba[..., 3]
     seen = rgba[a > 0][:, :3]
     if not len(seen) or not (a == 0).any() or seen.min() < 190 or len(np.unique(seen, axis=0)) > 2:
-        if kind in (0, 1, 5) and len(verts) and float(verts[:, 1].max()) > 6.0:   # (a light sheet is tested first: the piers'
+        if glaze and kind in (0, 1, 5) and len(verts) and float(verts[:, 1].max()) > 6.0:   # (not Galaxy Hall, all of it 10 up: the crest on its carpet; a light sheet is tested first: the piers'
             rgba = _panes(rgba)   # cloud layer, 8 tiles up, had its gaps glazed into one solid white sheet, 11-21)
         return kind, rgba, verts
     verts = verts.copy()

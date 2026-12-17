@@ -2331,6 +2331,8 @@ class WalkTownState(TownWalkUps, CityState):
                     elif __import__("src.world.honey_trees", fromlist=["ahead"]).ahead(self):   # (a Honey Tree: Route 205's north one, on Eterna's map)
                         from src.world import honey_trees as _ht
                         _ht.slather(self, _ht.ahead(self))
+                elif e.key == pygame.K_q:
+                    __import__("src.world.guide_arrow", fromlist=["send"]).send(self)   # (the way to go: Jordan 12-16)
                 elif e.key == pygame.K_p:
                     self._open_party()
                 elif e.key == pygame.K_c and self._live():   # (the camera a quarter round: Hisui, Paldea - third_cam.swing)
@@ -2342,6 +2344,8 @@ class WalkTownState(TownWalkUps, CityState):
                     self.hud_buttons[0].callback()  # MENU
             elif e.type == pygame.MOUSEBUTTONDOWN and e.button == 1:
                 if any(b.rect.collidepoint(e.pos) for b in self.hud_buttons):
+                    continue
+                if __import__("src.world.guide_arrow", fromlist=["event"]).event(self, e):
                     continue
                 jr = self._journal_rect()
                 if jr is not None and jr.collidepoint(e.pos):  # (a tap on the mission: the Journal)
@@ -3531,6 +3535,7 @@ class WalkTownState(TownWalkUps, CityState):
             if p is None:
                 return pygame.Rect(-999, -999, TILE, TILE)
             return pygame.Rect(int(view.x + p[0] - TILE / 2), int(view.y + p[1] - TILE), TILE, TILE)
+        at.ground = __import__("src.world.guide_arrow", fromlist=["live_ground"]).live_ground(sc, size, cam, h, view)
         if self.walk_goal:
             theme.tap_marker(screen, at(self.walk_goal))
         if self.tap_mark and self.tap_mark[2] > 0 and self.tap_mark[0] != self.walk_goal:
@@ -4250,6 +4255,14 @@ class WalkTownState(TownWalkUps, CityState):
             _path.append((node, via))
             if via is not None:
                 first = via
+        if not tog and frm is None:   # (the guide arrow runs along it: this room's part, to the first way out of it)
+            _tr = []
+            for _k in range(len(_path) - 1, -1, -1):
+                _tr.append(_path[_k][0][1])
+                if _path[_k][1] is not None:
+                    _tr.append(_path[_k][1][0])
+                    break
+            self._trail, self._trail_at = _tr, (self.area_key, here)
         if _big:   # (start first: each node, then the via that leads out of it toward the goal)
             _fw = [(_path[k][0], _path[k][1]) for k in range(len(_path) - 1, -1, -1)]
             self._guide_memo = (_mkey, {nd: k for k, (nd, _v) in enumerate(_fw)}, _fw, found)
@@ -4444,22 +4457,11 @@ class WalkTownState(TownWalkUps, CityState):
                 return (min((cans[i] for i in left), key=near), "Search")
         return None
 
-    def _guide_lift(self, t):
-        """How high the Journal's arrow sits over a tile that already has a name tag (None: no tag there, so the arrow
-        brings its own)."""
-        if t in self._people():
-            return 70 if important_person(self._people()[t]) else None  # (over the person's name)
-        if t in self.doors:
-            kind = self.doors[t]
-            named = kind not in ("house", "home") and (LABELS.get(kind) or any(o.get("door") == kind and o.get("action") not in (None, "EVENT")
-                                                                             for o in self.area_data.get("explore_options", [])))
-            return 44 if named else None  # (over the building's name)
-        if t in self.exits and not str(self.exits[t]).startswith(("OUT:", "ROOM:")):
-            return 44  # (a way out's name sits low on its tile)
-        return None
-
     def _draw_guide(self, screen, at):
-        dn.DungeonState._draw_guide(self, screen, lambda x, y: at((x, y)))
+        """The guide arrow you asked for (src/world/guide_arrow.py; the way itself kept looked up, as on the routes)."""
+        from src.world import guide_arrow
+        self._guide_spot()
+        guide_arrow.draw(self, screen, at)
 
     def _draw_minimap(self, screen):
         mm, s = self._minimap_rect(), self._mini_scale()

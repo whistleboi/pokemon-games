@@ -4597,6 +4597,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 act = self._act_here()
                 if act:
                     act[1]()
+            elif e.key == pygame.K_q:
+                __import__("src.world.guide_arrow", fromlist=["send"]).send(self)   # (the way to go: Jordan 12-16)
             elif e.key == pygame.K_h:
                 self.use_scent()
             elif e.key == pygame.K_g:
@@ -4617,6 +4619,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     action()
                     return
             if self._minimap_rect().collidepoint(e.pos):
+                return
+            if __import__("src.world.guide_arrow", fromlist=["event"]).event(self, e):
                 return
             jr = self._journal_rect()
             if jr is not None and jr.collidepoint(e.pos):  # (a tap on the mission: the Journal)
@@ -7997,6 +8001,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             c = prev[c]
         path.reverse()
         self._route_tiles = frozenset(n[:3] for n in path)   # (the last way found: _big_kept)
+        _off = next((i for i, n in enumerate(path) if n[0] != self.run.index), len(path))   # (the guide arrow runs along it: this floor's part)
+        self._trail, self._trail_at = [(n[1], n[2]) for n in path[:_off]], (self.area_key, self.run.index)
         if loose:   # (who or what stands across the way: the way to the first of them)
             for node in path[1:]:
                 kind = None if node[:3] in goals else hard(*node)
@@ -8112,61 +8118,13 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         return theme.pokemon_word((prog.get(key) or {}).get("route_name") or key.replace("_", " ").title())
 
     def _draw_guide(self, screen, at):
-        """A gold marker on the tile to go to (bobbing, once you've seen it), or an arrow at the edge of
-        the screen pointing to it, with where it leads."""
-        hit = self._guide_spot()
-        if not hit:
-            return
-        (gx, gy), label = hit
-        v = self._view()
-        fonts = self.game.assets.fonts
-        t = pygame.time.get_ticks()
-        r = at(gx, gy)
-        gold, dark = (255, 214, 64), (60, 40, 10)
-        on_screen = r.right > v.x and r.left < v.right and r.bottom > v.y + 2 and r.top < v.bottom - 20
-        if on_screen:
-            pulse = 4 + int(3 * (1 + math.sin(t / 160)))
-            pygame.draw.rect(screen, gold, r.inflate(pulse, pulse), 4, border_radius=10)
-            bob = int(6 * math.sin(t / 180))
-            lift = self._guide_lift((gx, gy))  # (a tile already named: the arrow goes above its name)
-            is_exit = lift is not None
-            tip = (r.centerx, r.top - (lift if is_exit else 10) + bob)
-            pts = [tip, (tip[0] - 14, tip[1] - 20), (tip[0] + 14, tip[1] - 20)]
-            pygame.draw.polygon(screen, dark, [(x + 2, y + 2) for x, y in pts])
-            pygame.draw.polygon(screen, gold, pts)
-            if is_exit:
-                return
-            tag = fonts["caption"].render(label, True, (255, 255, 255))
-            pill = tag.get_rect(midbottom=(r.centerx, tip[1] - 24)).inflate(14, 6)
-            pygame.draw.rect(screen, (30, 36, 58), pill, border_radius=8)
-            pygame.draw.rect(screen, gold, pill, 2, border_radius=8)
-            screen.blit(tag, tag.get_rect(center=pill.center))
-            return
-        # off screen: an arrow on the edge, toward it
-        cx, cy = v.center
-        dx, dy = r.centerx - cx, r.centery - cy
-        n = math.hypot(dx, dy) or 1
-        ux, uy = dx / n, dy / n
-        room_x, room_y = v.w / 2 - 50, v.h / 2 - 50
-        k = min(room_x / abs(ux) if ux else 1e9, room_y / abs(uy) if uy else 1e9)
-        ax, ay = cx + ux * k, cy + uy * k + 10
-        size = 26 + 4 * math.sin(t / 160)
-        px, py = -uy, ux
-        pts = [(ax + ux * size, ay + uy * size), (ax - ux * size * 0.6 + px * size * 0.8, ay - uy * size * 0.6 + py * size * 0.8),
-               (ax - ux * size * 0.6 - px * size * 0.8, ay - uy * size * 0.6 - py * size * 0.8)]
-        pygame.draw.polygon(screen, dark, [(x + 3, y + 3) for x, y in pts])
-        pygame.draw.polygon(screen, gold, pts)
-        pygame.draw.polygon(screen, (255, 255, 255), pts, 2)
-        tag = fonts["caption"].render(label, True, (255, 255, 255))
-        pill = tag.get_rect(center=(ax - ux * (size + 30), ay - uy * (size + 22))).inflate(14, 6)
-        pill.clamp_ip(v.inflate(-8, -8))
-        pygame.draw.rect(screen, (30, 36, 58), pill, border_radius=8)
-        pygame.draw.rect(screen, gold, pill, 2, border_radius=8)
-        screen.blit(tag, tag.get_rect(center=pill.center))
-
-    def _guide_lift(self, t):
-        """How far above a tile the guide's arrow sits when the tile has its own name (None: it doesn't)."""
-        return 44 if t in self.run.floor.exits else None
+        """The guide arrow you asked for, running the way to go (src/world/guide_arrow.py, Jordan 12-16: no marker on the
+        tile itself). The way is kept looked up all the while: what _guide_left reads as you go out by a door."""
+        from src.world import guide_arrow
+        self._guide_spot()
+        there = lambda t: at(*t)
+        there.ground = getattr(at, "ground", None)
+        guide_arrow.draw(self, screen, there)
 
     def _journal_mission(self):
         """The Journal's tracked mission (looked up once a second), or None."""
@@ -8233,7 +8191,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         pygame.draw.rect(screen, (250, 210, 60) if main else (120, 200, 255), r, 2, border_radius=8)
         title = theme.pokemon_word(str(m.get("text") or m.get("title") or "Journal"))
         font = fonts["caption"]
-        while font.size(title)[0] > r.w - 24 and len(title) > 4:
+        from src.world import guide_arrow
+        _btn = guide_arrow.button(self)
+        while font.size(title)[0] > r.w - (64 if _btn else 24) and len(title) > 4:
             title = title[:-2].rstrip() + "."
         theme.shadow_text(screen, title, font, r.x + 12, r.y + 6, color=(250, 220, 110) if main else (170, 220, 255))
         words, lines, line = theme.pokemon_word(str(m.get("desc") or m.get("description") or "")).split(), [], ""
@@ -8256,6 +8216,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             lines[2] = last.rstrip() + "..."
         for k, text in enumerate(lines):
             screen.blit(small.render(text, True, (235, 235, 245)), (r.x + 12, r.y + 34 + k * 22))
+        guide_arrow.draw_button(self, screen)
 
     def _draw_hud(self, screen):
         W, H = self.game.width, self.game.height
