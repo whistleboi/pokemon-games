@@ -359,7 +359,64 @@ def path(floor, start, goal, blocked=()):
     return steps[::-1]
 
 
+_GROUND = {}   # (a floor's walkable tiles and grass, row by row: {id(floor): (floor, [[the row as it was, xs, grass xs], ...])})
+
+
+def _ground_rows(floor):
+    """The floor's rows as (walkable xs, grass xs), each read again only when it has changed (12-17: a whole-area map's
+    600,000 tiles were looked through for every wild Pokemon that came, a third of a second)."""
+    kept = _GROUND.get(id(floor))
+    if not kept or kept[0] is not floor or len(kept[1]) != floor.h:
+        if len(_GROUND) >= 4:
+            _GROUND.pop(next(iter(_GROUND)))
+        kept = _GROUND[id(floor)] = (floor, [[None, (), ()] for _ in range(floor.h)])
+    for row, k in zip(floor.tiles, kept[1]):
+        if row != k[0]:
+            k[:] = [list(row), [x for x, c in enumerate(row) if c not in (WALL, WATER)], [x for x, c in enumerate(row) if c == GRASS]]
+    return kept[1]
+
+
+class _Spots:
+    """Tiles in reading order, as a list would have them, kept as rows: what rng.choice asks of it."""
+
+    def __init__(self, rows):
+        self.rows, self.n = rows, sum(len(xs) for _y, xs in rows)
+
+    def __len__(self):
+        return self.n
+
+    def __getitem__(self, i):
+        for y, xs in self.rows:
+            if i < len(xs):
+                return (xs[i], y)
+            i -= len(xs)
+        raise IndexError(i)
+
+
+def _far_spots(floor, rng, start, min_dist):
+    """_free_tile(prefer_grass=True, far_from=start) on a big floor: the same tile from the same rng."""
+    taken = set(floor.exits) | set(floor.items) | set(floor.tm_spots) | {tuple(floor.start)}
+    for m in floor.movers:
+        k = getattr(m, "size", 1)
+        taken.update((m.x + dx, m.y + dy) for dx in range(k) for dy in range(k))
+    for dy in range(-min_dist + 1, min_dist):
+        r = min_dist - 1 - abs(dy)
+        taken.update((start[0] + dx, start[1] + dy) for dx in range(-r, r + 1))
+    off = {}
+    for x, y in taken:
+        off.setdefault(y, set()).add(x)
+    ground = _ground_rows(floor)
+    left = lambda part: _Spots([(y, [x for x in k[part] if x not in off[y]] if y in off else k[part]) for y, k in enumerate(ground) if k[part]])
+    ok = left(1)
+    grass = left(2)
+    if len(grass) and rng.random() < 0.75:
+        ok = grass
+    return rng.choice(ok) if len(ok) else None
+
+
 def _free_tile(floor, rng, room=None, avoid=(), prefer_grass=False, far_from=None, min_dist=0):
+    if prefer_grass and far_from is not None and not room and not avoid and floor.w * floor.h >= 4000:
+        return _far_spots(floor, rng, far_from, min_dist)
     tiles = room.tiles() if room else [(x, y) for y in range(floor.h) for x in range(floor.w)]
     # (what floor.occupied asks, gathered once: it looked through every mover for every tile - millions of checks on a
     #  big route, 11-24; the same tiles come out, in the same order, so the same rng picks the same one)

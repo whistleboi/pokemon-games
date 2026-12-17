@@ -475,6 +475,8 @@ class Game:
 
     def _frame(self):
         """One frame: input, update, draw (run() wraps it in the safety net)."""
+        from src.world import think
+        think.frame_begun()
         events = self.pad.filter(self.android.filter(pygame.event.get()))  # a controller's presses as keys and taps; on a phone: typing, Back, leaving the app
         wipe = getattr(self, "area_wipe", None)   # (a door's or an area's wipe: no one moves till the new place shows)
         if wipe is not None:
@@ -526,6 +528,7 @@ class Game:
         if hasattr(self, "music"):
             self.music.update()  # a fanfare that ended lets the music carry on
         self.current_state.draw()
+        think.frame_over()   # (no search at work: its hold on the garbage collector ends)
         from src.ui import challenge_clock   # (a facility's clock on the map: FireRed's Trainer Tower, 11-23)
         challenge_clock.draw(self)
         if getattr(self, "coop_host", None):

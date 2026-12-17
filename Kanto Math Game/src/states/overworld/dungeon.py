@@ -3440,7 +3440,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                      or [f"A {name} is sound asleep, right in the way!", "It won't budge. Maybe a sound would wake it..."])
             return
         same = [t for t, v in self.run.floor.exits.items() if v == target]
-        _hit = getattr(self, "_guide_hit", None)   # (did the Journal's marker point this way? None: there was no marker; 11-21)
+        _hit = __import__("src.world.guide_look", fromlist=["spot"]).spot(self) if self.__dict__.get("_look_job") else getattr(self, "_guide_hit", None)   # (did the Journal's marker point this way? None: there was no marker; 11-21)
         self.game.story_manager._guide_left = (self.area_key, target, None if not _hit else tuple(_hit[0]) in same)
         _to = (self._here_art() or {}).get("edge_to", {}).get("%d,%d" % tuple(self.run.player))
         self.game.arrive_edge = (self.area_key, target, tuple(_to)) if _to else None  # (out by an edge tile: in at its partner there)
@@ -4598,7 +4598,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 if act:
                     act[1]()
             elif e.key == pygame.K_q:
-                __import__("src.world.guide_arrow", fromlist=["send"]).send(self)   # (the way to go: Jordan 12-16)
+                __import__("src.world.guide_look", fromlist=["ask"]).ask(self)   # (the way to go: Jordan 12-16)
             elif e.key == pygame.K_h:
                 self.use_scent()
             elif e.key == pygame.K_g:
@@ -4990,7 +4990,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         f = self.run.floor
         spots = {t for i, t in enumerate(self._box_spots()) if self._box_shown(i)}
         into = {tuple(sw["on"]) for sw in (self._here_art().get("box_switches") or []) if sw.get("into")}   # (a pit: void again once empty)
-        for t, what in list(f.decor.items()):
+        for t, what in core.marked_decor(f.decor):   # (not a whole-area map's every wall: 12-17)
             if str(what).startswith("box:") and t not in spots:
                 del f.decor[t]
                 f.tiles[t[1]][t[0]] = core.WALL if t in into else core.FLOOR
@@ -5032,7 +5032,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
         def inside(t):
             return 0 <= t[0] < f.w and 0 <= t[1] < f.h
-        for t, what in list(f.decor.items()):
+        for t, what in core.marked_decor(f.decor):
             if str(what).startswith("stone:") and t not in cover:
                 del f.decor[t]
                 f.tiles[t[1]][t[0]] = core.FLOOR
@@ -7290,7 +7290,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """(tile, label) on this floor for the Journal's tracked mission: a story figure or boss here that
         does what it needs, else the way out toward its next stop, else the stairs toward the floor with
         that way out. None when there's nowhere to point."""
-        from src.world import guide
+        from src.world import guide, guide_look
+        guide_look.finish(self)   # (asked outright: whatever was being worked out first, 12-17)
         key = (self.run.index, self.run.turn, len(self.run.floor.movers), pygame.time.get_ticks() // 1000)
         if getattr(self, "_guide_key", None) == key:
             return self._guide_hit
@@ -7382,7 +7383,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         when it has another: Viridian Forest's two gates both lead to Route 2); else, of the ways out you could get
         to, the one with the shortest trip on from there (Route 2's south half: through the Forest). When someone or
         something stands in the way, the marker goes on that first (see _guide_route)."""
-        from src.world import guide
+        from src.world import guide, think
         story, run = self.game.story_manager, self.run
         prog = self.game.loader.area_data.get("STORY_PROGRESSION", {})
         mid = (mission or {}).get("id")
@@ -7400,12 +7401,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 run._guide_entry = first.get((self.area_key, mid), run._guide_entry)
         reach = self._step_route(start, frozenset(), None, reach=True, loose=True)
         outs = {}
-        for i, x, y in reach:
+        for i, x, y in think.each(reach):
             t = run.made(i).exits.get((x, y))
             if isinstance(t, str) and t in prog and (i, x, y) != start:
                 outs.setdefault(t, []).append((i, x, y))
         if str(story.area_region(self.area_key)).upper() in guide.PEOPLE_LINKS:   # (someone who takes you there - Aether
-            for i in {n[0] for n in reach}:                                       #  Paradise's dock, Gladion's boat to Poni:
+            for i in {n[0] for n in think.each(reach)}:                                       #  Paradise's dock, Gladion's boat to Poni:
                 for m in run.made(i).movers:                                      #  the guide's way on, so the marker's too;
                     ev = m.payload.get("event") if m.kind == "figure" and isinstance(m.payload, dict) else None   # Alola 12-01)
                     for t in guide.travel_targets(self.game, ev, self.area_key):   # (a lift, or a pick of places - Volo's lakes; Hisui 12-03)
@@ -7489,7 +7490,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         nxt = path[1] if path and len(path) > 1 else None
         _best = None
         if groups and guide.place_from(self.game, hop) is not None and goal and goal != hop and len(tiles) > 1:   # (part by part: the ways whose landing is the fewest places
-            _near = self._step_route(start, frozenset(), None, reach=True, loose=True) or ()   #  from the goal, of those you can
+            _near = reach   #  from the goal, of those you can
             _trip = {t: guide.part_trip(self.game, self.area_key, (t[1], t[2]), hop, goal) for t in tiles if t[0] == 0 and t in _near}   # get to -
             _best = min((v for v in _trip.values() if v is not None), default=None)   #  past Twist Mountain's middle
             if _best is not None:                                                     #  pocket, its two ways down; 11-29)
@@ -7559,23 +7560,23 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def _guide_round(self, start, goal):
         """(tile, label): the way out of this place toward a way back in that reaches goal ((floor, x, y)), when goal can't be
         reached from where you stand (a place in parts: Team Galactic HQ's warehouse side and its front door). None: no such way."""
-        from src.world import guide
+        from src.world import guide, think
         prog = self.game.loader.area_data.get("STORY_PROGRESSION", {})
         run = self.run
         there = self._step_route(goal, frozenset(), None, reach=True, loose=True)
-        ins = {run.made(i).exits.get((x, y)) for i, x, y in there}
+        ins = {run.made(i).exits.get((x, y)) for i, x, y in think.each(there)}
         ins = {t for t in ins if isinstance(t, str) and t in prog and t != self.area_key}
         if not ins:
             return None
         reach = self._step_route(start, frozenset(), None, reach=True, loose=True)
         outs = {}
-        for i, x, y in reach:
+        for i, x, y in think.each(reach):
             t = run.made(i).exits.get((x, y))
             if isinstance(t, str) and t in prog and t != self.area_key and (i, x, y) != start:
                 outs.setdefault(t, set()).add((i, x, y))
         _whole = str(self.game.story_manager.area_region(self.area_key)).upper() in guide.MAP_LINKS   # (Paldea's table: whole parts, no "from")
         if guide.place_from(self.game, self.area_key) is not None or (_whole and guide.place_groups(self.game, self.area_key)):   # (a place in the parts table: part by part, out and
-            gt = frozenset((i, x, y) for i, x, y in there        #  back in where the way-point's part can be walked to - Hisui's
+            gt = frozenset((i, x, y) for i, x, y in think.each(there)        #  back in where the way-point's part can be walked to - Hisui's
                            if isinstance(run.made(i).exits.get((x, y)), str))   # Diamond Settlement: out to Cloudpool Ridge led back
             self.game.story_manager._guide_part_goal = (self.area_key, tuple(goal), gt)   # into the part you'd left, round and
             trips = {}                                                           # round; the next place's marker reads it; 12-03)
@@ -7624,6 +7625,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         no such table (small, or a Gen 3 floor with levels). Kept while those stand."""
         if max(fl.w, fl.h) < 100:
             return None
+        from src.world import think
         live = self._dl_live() if i == self.run.index else None
         key = (surf, frozenset(shut), frozenset(warps), len(fl.decor), len(fl.exits), live is not None)
         kept = self.__dict__.setdefault("_open_kept", {}).get(i)
@@ -7636,7 +7638,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if not plan.get("heights"):
             from src.states.overworld.dungeon_live import LEVEL_STEP
             W, H = fl.w, fl.h
-            odd = set(shut) | set(warps) | set(fl.decor) | set(fl.exits) | set(getattr(fl, "current", None) or ()) | set(getattr(fl, "ice", None) or ())
+            odd = set(shut) | set(warps) | set(fl.exits) | set(getattr(fl, "current", None) or ()) | set(getattr(fl, "ice", None) or ())
             no = (core.WALL, core.WATER) if surf else (core.WALL, core.WATER, core.SURF)
             plain = bytearray(W * H)
             grid = None
@@ -7644,22 +7646,25 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 self._dl_height(*self.run.player)
                 grid = self._dl_ground.get((id(live[0]), self.area_key, self.run.index))
             for y in range(H):
+                think.tick()
                 for x in range(W):
-                    if fl.tile(x, y) not in no and (x, y) not in odd:
+                    if fl.tile(x, y) not in no and (x, y) not in odd and (x, y) not in fl.decor:
                         plain[y * W + x] = 1
             if live:   # (where the ground may drop between two tiles _level_edge is asked, as before)
-                hs = {}
+                hs = think.spent({})
                 for y in range(H):
+                    think.tick()
                     for j in range(y * W, y * W + W):
                         if plain[j]:
                             v = grid.get((j - y * W, y)) if grid else None
                             hs[j] = self._dl_height(j - y * W, y) if v is None else v
-                for j, v in hs.items():
+                for j, v in think.each(hs.items()):
                     for o in (j + 1, j + W):
                         if o in hs and abs(v - hs[o]) > LEVEL_STEP:
                             plain[j] = plain[o] = 0
             table = bytearray(W * H)
             for y in range(1, H - 1):
+                think.tick()
                 for j in range(y * W + 1, y * W + W - 1):
                     if plain[j] and plain[j - 1] and plain[j + 1] and plain[j - W] and plain[j + W]:
                         table[j] = 1
@@ -7917,11 +7922,16 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                  for i in range(len(floors))]   # (a floor's tunnels and drops, walked onto: Wela Volcano Park's; Alola 12-01)
         warped = {}
         first = (*start, frozenset())
-        prev, q, passed = {first: None}, deque([first]), set()
+        from src.world import think   # (12-17: worked out a few ms a frame as you walk - src/world/guide_look.py)
+        prev, q, passed = think.spent({first: None}), deque([first]), set()
         _open = [None if press[i] or secrets[i] or panels[i] or thin[i][1] or cracks[i][1] or pulls[i] or swing[i]
                  or (_diver and (getattr(fl, "deep", None) or lay(i).get("surface") is not None))
                  else self._open_ground(i, fl, surf, bars[i], warps[i]) for i, fl in enumerate(floors)]   # (a big floor's open ground: 12-12)
+        _n = 0
         while q:
+            _n += 1
+            if not _n & 31:
+                think.tick()
             cur = q.popleft()
             if cur[:3] in goals:
                 goal = cur
@@ -7938,6 +7948,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                         prev[n] = cur
                         q.append(n)
                 continue
+            think.tick()   # (each of these takes its time)
             through = cur != first and (x, y) in floors[i].exits and not (loose and floors[i].exits[(x, y)] == "BOSS")   # (stairs or a pad: on through it)
             nxt = onward(i, x, y, tog) if through else [slide(i, x, y, tog, dx, dy) for dx, dy in core.DIRS] + ramp_lands(i, x, y, tog)
             if not through and thin[i][1]:   # (onto a thin-ice tile beside you, once more: down to the floor below, the same spot)
@@ -7992,7 +8003,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                         passed.add(cur)
                     q.append(n)
         if reach:   # (asked only how far you can get: every tile, over every floor)
-            return {n[:3] for n in prev}
+            return think.spent({n[:3] for n in think.each(prev)})
         if goal is None:
             return None
         path, c = [], goal
@@ -8120,8 +8131,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def _draw_guide(self, screen, at):
         """The guide arrow you asked for, running the way to go (src/world/guide_arrow.py, Jordan 12-16: no marker on the
         tile itself). The way is kept looked up all the while: what _guide_left reads as you go out by a door."""
-        from src.world import guide_arrow
-        self._guide_spot()
+        from src.world import guide_arrow, guide_look
+        guide_look.frame(self)
         there = lambda t: at(*t)
         there.ground = getattr(at, "ground", None)
         guide_arrow.draw(self, screen, there)
@@ -8298,7 +8309,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             if self.run.visible(m.x, m.y) or (m.kind == "figure" and (m.x, m.y) in f.seen):
                 color = {"wild": (230, 80, 70), "figure": (250, 210, 60)}.get(m.kind, (170, 110, 230))
                 screen.fill(color, mark(m.x, m.y))
-        hit = self._guide_spot() if self.mode == "MAP" else None
+        hit = __import__("src.world.guide_look", fromlist=["spot"]).spot(self) if self.mode == "MAP" else None
         if hit and (pygame.time.get_ticks() // 300) % 2:
             gx, gy = hit[0]
             pygame.draw.rect(screen, (255, 214, 64), mark(gx, gy, 2))
