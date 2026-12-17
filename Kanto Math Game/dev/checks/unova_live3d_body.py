@@ -552,7 +552,7 @@ for _kind, _z in (("b2", 427), ("w1", 389)):   # (Aspertia City; the past's Nuve
     _flat = _s.render((96, 64), _cam, backdrop=False)
     _fl = [tuple(_flat.get_at((x, y)))[:3] for x in range(0, 96, 2) for y in range(0, 16, 2)]
     _skys[_kind] = _s.sky_pic
-    check(_s.sky_pic and _oss.path.basename(_oss.path.dirname(_s.sky_pic)) == live3d.REGION_3D[_kind] and len(_blue) > 20
+    check(_s.sky_pic and _oss.path.basename(_oss.path.dirname(_s.sky_pic)) == live3d.REGION_3D[_kind] and len(_blue) > 10   # (10, not 20: Aspertia's own skyline stands 2 higher since its model's joint counts, 12-17)
           and (150, 190, 235) not in _px and (150, 190, 235) in _fl,
           f"{_kind}: the game's own sky picture behind the live view ({len(_blue)} / {len(_px)} sky blue), the flat colour with backdrop=False")
 from PIL import Image as _PI
