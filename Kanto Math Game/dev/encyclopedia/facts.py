@@ -432,7 +432,8 @@ def fishable(key):
 
 SLOT_KINDS = {"grass": None, "dark": "Dark grass", "rustle": "Rustling grass", "surf": "Surfing", "ripple": "Rippling water",
               "fish": "Fishing", "fish_ripple": "Fishing (ripples)",
-              "yellow": "Yellow flowers", "purple": "Purple flowers", "red": "Red flowers", "rough": "Rough terrain"}   # (X / Y's flower patches and rough ground: Kalos, src/world/wild_tables.py KINDS)
+              "yellow": "Yellow flowers", "purple": "Purple flowers", "red": "Red flowers", "rough": "Rough terrain",
+              "rock_smash": "Rock Smash"}   # (X / Y's flower patches and rough ground: Kalos, src/world/wild_tables.py KINDS)
 SEASON_WORDS = {"SPRING": "Spring", "SUMMER": "Summer", "AUTUMN": "Autumn", "WINTER": "Winter"}
 
 

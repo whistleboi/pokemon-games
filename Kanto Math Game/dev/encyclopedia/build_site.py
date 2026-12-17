@@ -440,7 +440,7 @@ def how_to_get(key, data, kalos):
                 + [e for e in w.got.get(int(i), []) if e["k"] != "starter"]
     data["ways"] = {i: [{k: v for k, v in e.items() if v is not None} for e in lst] for i, lst in sorted(w.got.items())}
     missing = [i for i in data["dex"] if i not in wild and not w.got.get(i)]
-    data["need"] = {i: [next(a for a, b, h in O.pairs() if b == i and h.get("item")), F.item_name(w.need[i])] for i in missing if i in w.need}
+    data["need"] = {i: [next((a for a, b, h in O.pairs() if b == i and h.get("item")), next((r for r, (b, _i) in O.INCENSE.items() if b == i), None)), F.item_name(w.need[i])] for i in missing if i in w.need}
     if key == "lumiose":   # (the rest of Kalos has them)
         data["else"] = {i: list(dict.fromkeys(x["p"] for x in kalos["mons"][i]["wild"])) for i in missing if kalos["mons"].get(i, {}).get("wild")}
     if missing:
