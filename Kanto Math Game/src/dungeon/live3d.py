@@ -149,7 +149,7 @@ in vec3 v_dark;
 in float v_y;
 in vec2 v_wp;
 in float v_dist;
-uniform int fog_on;      // (12-06, Galar's Slumbering Weald: a map's fog - "fog3d" {"color", "near", "far"})
+uniform int fog_on;      // (12-06, Galar's Slumbering Weald: a map's fog - "fog3d" {"color", "near", "far"}; 2: far_land.py's haze)
 uniform vec3 fog_col;
 uniform vec2 fog_range;
 uniform int cut_on;      // (12-06, a building's near side cut away: Poco Path's lighthouse ladder - src/world/ladder_climb.py)
@@ -197,10 +197,12 @@ void sea() {
     float crest = 1.0 - texture(w_foam, m / 21.0 + vec2(0.006, 0.010) * w_t + s * 0.05).g;
     col = mix(col, vec3(1.0), crest * 0.35 * near);
     float lap = 0.28 + 0.16 * sin(w_t * 0.9 + (m.x + m.y) * 0.13 + c.x * 20.0);   // (the wave running up the shore, in metres of depth)
-    float lace = 1.0 - texture(w_foam, m / 9.0 + vec2(0.0, 0.012) * w_t + s * 0.06).r;
+    float lace = 1.0 - 0.5 * (texture(w_foam, m / 9.0 + vec2(0.0, 0.012) * w_t + s * 0.06).r + texture(w_foam, vec2(m.x * 0.8 + m.y * 0.6, m.y * 0.8 - m.x * 0.6) / 14.3 + vec2(0.009, 0.0) * w_t + s * 0.06).r);   // (12-17: two sizes, turned: one alone repeats in rows)
+    float off = smoothstep(8.0, 60.0, v_dist);
+    lace = mix(lace, 1.0 - textureLod(w_foam, m / 9.0, 20.0).r, off);   // (12-17: far off its repeats line up in stripes: one even, thinner wash there)
     float edge = 1.0 - smoothstep(lap * 0.35, lap, d);
     float wash = 1.0 - smoothstep(lap, lap + 1.1, d);
-    col = mix(col, vec3(0.97, 0.99, 1.0), clamp((edge * (0.18 + lace) + wash * lace * 1.3) * (1.0 - fall), 0.0, 0.9));
+    col = mix(col, vec3(0.97, 0.99, 1.0), clamp((edge * (0.18 + lace) * (1.0 - 0.65 * off) + wash * lace * (1.3 - 0.9 * off)) * (1.0 - fall), 0.0, 0.9));
     float streak = 1.0 - texture(w_foam, vec2((v_wp.x + v_wp.y) * 0.9, v_y * 0.16 + w_t * 0.5)).r;
     col = mix(col, vec3(0.95, 0.98, 1.0), fall * clamp(0.30 + streak * 1.4, 0.0, 0.92));
     color = vec4(col * tint, 1.0);
@@ -274,8 +276,9 @@ void main() {
         color = vec4(color.rgb * mix(1.0, s, cshade_k), color.a);
     }
     if (kind == 3) color.a *= smoothstep(2.0, 7.0, v_dist);   // (a lamp's glow right by the camera fades: 12-06, Seafolk)
-    if (fog_on == 1) {
+    if (fog_on > 0) {
         float f = smoothstep(fog_range.x, fog_range.y, v_dist);
+        if (fog_on == 2 && water == 0) f = 0.4 * (1.0 - exp(-f / 0.4));   // (12-17, the long view's haze: land keeps its shape against the sky, only the sea melts into it)
         color = vec4(mix(color.rgb, fog_col, f), color.a);
     }
     frag_out = color;
@@ -1311,7 +1314,7 @@ class Scene:
         far_ = self.far is not None and backdrop and not fog and not cam.get("indoor")
         if far_:   # (12-16: a long view fades into the sky's colour at the horizon)
             from src.dungeon import far_land
-            prog["fog_on"].value = 1
+            prog["fog_on"].value = 2
             prog["fog_col"].value, prog["fog_range"].value = far_land.haze(self, night)
         cut = cam.get("cut")
         _uset(prog, "cut_on", 1 if cut else 0)
