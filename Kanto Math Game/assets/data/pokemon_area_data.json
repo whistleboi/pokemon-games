@@ -3122,6 +3122,7 @@
       "min_rounds": 2,
       "trainer_pool": [],
       "route_menu": [
+        {"text": "ROCK INCENSE", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_rockincense_diglett", "event": {"lines": ["Rock Incense, half buried by the Diglett!"], "gift_item": {"ROCK_INCENSE": 1}, "flag": "got_rockincense_diglett"}},
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
         { "text": "BATTLE TRAINER", "action": "TRAINER", "condition": "has_trainers", "color": "GREEN" },
         { "text": "BATTLE WILD PKMN", "action": "BATTLE", "condition": "has_balls", "color": "GREEN" },
@@ -3219,7 +3220,7 @@
         { "rematch": {"source": "FireRed", "tiers": [{"team": [109, 109, 110, 109, 88], "levels": [25, 25, 25, 25, 25], "team_moves": [["SMOKESCREEN", "SLUDGE", "SMOG", "TACKLE"], ["SMOKESCREEN", "SLUDGE", "SMOG", "TACKLE"], ["SMOKESCREEN", "SLUDGE", "SMOG", "TACKLE"], ["SMOKESCREEN", "SLUDGE", "SMOG", "TACKLE"], ["MINIMIZE", "SLUDGE", "DISABLE", "POUND"]]}]}, "sprite": "fr_biker.png", "name": "Ernest", "class": "BIKER", "team": [109, 109, 110, 109, 88], "levels": [25, 25, 25, 25, 25], "rewards": { "balls": 3 } },
         { "rematch": {"source": "FireRed", "tiers": [null, null, {"team": [85, 85, 84], "levels": [30, 30, 30], "unlock": "visited_FUCHSIA_CITY"}, {"team": [85, 85, 85], "levels": [48, 48, 48], "unlock": "beat_champion"}]}, "sprite": "fr_bird_keeper.png", "name": "Chester", "class": "BIRD_KEEPER", "team": [85, 84, 84], "levels": [28, 28, 28], "rewards": { "balls": 3 } }
       ],
-      "route_menu": [{"text": "TM050", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_tm33_route15", "event": {"lines": ["A TM, lying in the grass! It's Rain Dance."], "gift_item": {"TM050": 1}, "flag": "got_tm33_route15"}},
+      "route_menu": [{"text": "ROSE INCENSE", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_roseincense_route15", "event": {"lines": ["Rose Incense, sweet as a garden!"], "gift_item": {"ROSE_INCENSE": 1}, "flag": "got_roseincense_route15"}}, {"text": "TM050", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_tm33_route15", "event": {"lines": ["A TM, lying in the grass! It's Rain Dance."], "gift_item": {"TM050": 1}, "flag": "got_tm33_route15"}},
         {"text": "GATE GUARD", "action": "EVENT", "event": {"lines": ["Guard: Fuchsia City is west. Don't miss the Safari Zone!"]}}, 
         {"text": "OAK'S AIDE", "action": "EVENT", "door": "gate_2", "color": "GOLD", "event": {"requires": ["caught_kanto:50"], "fail": ["Aide: Hi again! I'm one of Professor Oak's aides.", "Aide: Catch fifty kinds of Pokémon and the Professor has a rare gift for you. Keep going!"], "lines": ["Aide: Hi again! I'm one of Professor Oak's aides.", "Aide: Fifty kinds of Pokémon! Amazing! This is from the Professor: a Lucky Egg.", "Give it to a Pokémon to hold, and it earns more XP from every battle!"], "gift_item": {"LUCKY_EGG": 1}, "flag": "got_lucky_egg_kanto", "done": ["Aide: A Pokémon holding the Lucky Egg grows up faster. Keep filling that Pokédex!"]}},
         { "text": "CATCH WILD PKMN", "action": "CATCH", "condition": "has_balls", "color": "BLUE" },
@@ -3670,6 +3671,8 @@
       "min_rounds": 3,
       "trainer_pool": [],
       "route_menu": [
+        {"text": "SEA INCENSE", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_seaincense_ccave", "event": {"lines": ["Sea Incense, with a breath of salt air."], "gift_item": {"SEA_INCENSE": 1}, "flag": "got_seaincense_ccave"}},
+        {"text": "ODD INCENSE", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_oddincense_ccave", "event": {"lines": ["Odd Incense! It smells like nothing else."], "gift_item": {"ODD_INCENSE": 1}, "flag": "got_oddincense_ccave"}},
         {"text": "NUGGET", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_nugget_ccave", "event": {"lines": ["A Nugget, glinting in the dark!"], "gift_item": {"NUGGET": 1}, "flag": "got_nugget_ccave"}},
         {"text": "FULL RESTORE", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_fullrestore_ccave", "event": {"lines": ["A Full Restore!"], "gift_item": {"FULL_RESTORE": 1}, "flag": "got_fullrestore_ccave"}},
         {"text": "MAX ELIXIR", "action": "EVENT", "color": "GOLD", "found": true, "flag_condition": "not got_maxelixir_ccave", "event": {"lines": ["A Max Elixir!"], "gift_item": {"MAX_ELIXIR": 1}, "flag": "got_maxelixir_ccave"}},

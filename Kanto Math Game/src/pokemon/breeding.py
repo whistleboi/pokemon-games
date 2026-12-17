@@ -8,7 +8,9 @@
   EGG_TRAVELS trips (a "trip" = travelling to another area). Compatible: one male and one female that
   share an Egg Group, or any breedable Pokemon with Ditto; never two Ditto, a Pokemon from the
   Undiscovered group, or an Egg.
-- The Egg: the bottom of the mother's line (or the non-Ditto parent's), in her regional form; a Pinkan
+- The Egg: the bottom of the mother's line (or the non-Ditto parent's), in her regional form; the incense
+  babies (Azurill, Munchlax...) only while either parent holds their incense, as in the games (12-17) - in
+  Paldea always, as Scarlet and Violet dropped the incenses; Manaphy's Eggs are Phione; a Pinkan
   or Valencia colour comes from either parent (Jordan, 11-24), on the line's lowest stage that has it; 3 IVs
   passed down from the parents; her hidden ability 60% of the time if she has it. It hatches after
   HATCH_TRAVELS trips in the party; Flame Body, Magma Armor or Steam Engine in the party makes each trip
@@ -27,6 +29,12 @@ REGIONAL_ONLY = {862: "galarian", 863: "galarian", 864: "galarian", 865: "galari
                  867: "galarian", 903: "hisuian", 904: "hisuian", 980: "paldean"}
 # The Orange Islands' colour variants: an Egg keeps the colour if either parent has it (Jordan, 11-24).
 COLOUR_FORMS = ("pinkan", "valencia")
+# The babies that need an incense held by either parent (Gens 3-8): {what the line's Egg is without it: (the baby, the incense)}.
+INCENSE_BABIES = {183: (298, "SEA_INCENSE"), 202: (360, "LAX_INCENSE"), 315: (406, "ROSE_INCENSE"), 358: (433, "PURE_INCENSE"),
+                  185: (438, "ROCK_INCENSE"), 122: (439, "ODD_INCENSE"), 113: (440, "LUCK_INCENSE"), 143: (446, "FULL_INCENSE"),
+                  226: (458, "WAVE_INCENSE")}
+NO_INCENSE_REGIONS = {"PALDEA"}   # (Gen 9: always the baby)
+MANAPHY, PHIONE = 490, 489
 # Day Cares where the Pokemon left there grow (Gen 4: 1 Exp. a step; here a quarter of a level a trip), and the fee to
 # take one back is $100 plus $100 a level it gained (Sinnoh G1, 12-13: Jordan's canon-gap answers; other regions can join).
 EXP_REGIONS = {"SINNOH"}
@@ -110,7 +118,16 @@ def egg_species(game, mother, father=None):
     has no such form (Valencia Gyarados: no Valencia Magikarp), the Egg is the lowest stage that has it."""
     base = species_id(game, mother)
     root = int(ablib.species(game, base).get("egg") or base)
+    if base == MANAPHY:
+        return PHIONE
     form = _form(mother)
+    baby, incense = INCENSE_BABIES.get(root, (None, None))
+    if baby and REGIONAL_ONLY.get(base, form) in ("normal", "") and (
+            str(game.story_manager.get_current_region() or "").upper() in NO_INCENSE_REGIONS
+            or any(getattr(p, "held_item", None) == incense for p in (mother, father))):
+        from src.pokemon import evolution   # (Kanto keeps later regions' Pokemon till one is played, as for evolutions)
+        if evolution.evolution_allowed(game, baby):
+            return baby   # (Galarian Mr. Mime's Eggs are Galarian Mr. Mime, incense or not)
     if form not in COLOUR_FORMS and father is not None and _form(father) in COLOUR_FORMS:
         form = _form(father)
     if base in REGIONAL_ONLY:

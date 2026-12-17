@@ -4,7 +4,7 @@ kanto_handoff/unova_map_tools/uwild.py into the area's "wild_tables").
     "wild_tables": {season or "ALL": {kind: [[species, form, chance, lo, hi], ...]}}
 
 kinds: "grass" (tall grass), "dark" (dark grass: stronger), "rustle" (rustling grass, a phenomenon), "surf", "ripple"
-(rippling water, a phenomenon), "fish", "fish_ripple" (fishing in rippling water). Seasons follow src/world/seasons.py
+(rippling water, a phenomenon), "fish", "fish_ripple" (fishing in rippling water), "rock_smash" (a cracked rock broken). Seasons follow src/world/seasons.py
 (Unova's month-by-month calendar). Each slot keeps its own level range, as the games do; the chances are Gen 5's.
 A slot's form is our form id where the game has one (FORM_IDS: Blue-Striped Basculin, 11-30), else the usual form. Both
 versions' Pokemon are in one table
@@ -25,7 +25,7 @@ def _our_id(sp, form):
     return FORM_IDS.get((int(sp), int(form or 0)), int(sp))
 
 
-KINDS = ("grass", "dark", "rustle", "surf", "ripple", "fish", "fish_ripple", "yellow", "purple", "red", "rough")   # (X / Y's flower
+KINDS = ("grass", "dark", "rustle", "surf", "ripple", "fish", "fish_ripple", "yellow", "purple", "red", "rough", "rock_smash")   # (X / Y's flower
 #  patches and rough terrain: Kalos, 11-29 - a map's "wild_patches" says which tiles)
 
 

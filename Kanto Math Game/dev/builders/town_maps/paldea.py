@@ -2356,7 +2356,7 @@ def _shelf(spec):
 
 _DELIBIRD_ALL = _shelf("Poke Ball; Great Ball@1; Ultra Ball@5; Heal Ball; Net Ball@3; Repeat Ball@3; Nest Ball@3; Luxury Ball@4; "
                        "Dive Ball@5; Quick Ball@6; Dusk Ball@7; Timer Ball@8; Bottle Cap@6; Fire Stone@3; Thunder Stone@3; "
-                       "Leaf Stone@3; Water Stone@3; Sweet Apple@3; Tart Apple@3; Red Nectar@3; Yellow Nectar@3; Pink Nectar@3; "
+                       "Leaf Stone@3; Water Stone@3; Linking Cord@3; Sweet Apple@3; Tart Apple@3; Red Nectar@3; Yellow Nectar@3; Pink Nectar@3; "
                        "Purple Nectar@3; Smoke Ball; Soothe Bell; Everstone; Power Weight; Power Bracer; Power Belt; Power Lens; "
                        "Power Band; Power Anklet")
 _DELIBIRD_CITY = {
@@ -2390,7 +2390,9 @@ def _stock(shelf):
     out = []
     for name, need in shelf:
         key = _RENAME.get(_item_key(name), _item_key(name))
-        if not _it.known(key) and _it.price(key) is None:   # (the evolution stones: priced, in the stone case)
+        # (the Linking Cord isn't Scarlet's: our stand-in for trading, on every region's shelf with the stones - without it
+        #  Paldea had no Golem or Conkeldurr, 12-17)
+        if key != "LINKING_CORD" and not _it.known(key) and _it.price(key) is None:   # (the evolution stones: priced, in the stone case)
             STOCK_LEFT_OFF.add(name)
             continue
         cost = 20000 if name.endswith(" Mint") else _PRICE.get(name)
