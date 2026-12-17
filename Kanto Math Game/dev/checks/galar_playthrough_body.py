@@ -104,7 +104,7 @@ for _i in range(6):   # (Johto: the rival's name, then whatever naming screens c
 for _i in range(4):   # (the math level: confirmed, so the game's own opening runs - Kukui's talk, the side, your bedroom.
     if type(g.current_state).__name__ == "DifficultySelectionState":   #  Left as it was, the harness backed out to the start
         g.current_state.on_confirm()                                  #  area's map, outside, with no opening; Alola 12-01)
-from src.states.galar import GalarVersionState as _UVS
+from src.states.version_pick import VersionState as _UVS
 for _i in range(4):   # (Unova: Black 2 or White 2 first, as Hoenn's version pick: Black 2)
     if isinstance(g.current_state, _UVS):
         g.current_state.choose(os.environ.get("GPT_SIDE", "SHIELD").upper())

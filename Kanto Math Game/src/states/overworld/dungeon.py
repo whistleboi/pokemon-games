@@ -2494,6 +2494,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             got = self._from_wild_tables(rng)
             if got is not None:
                 return got
+        if kind == "smash":   # (the place's own game's Rock Smash slots, levels and all: X / Y's "rock_smash", 12-17)
+            got = self._from_wild_tables(rng, "rock_smash")
+            if got is not None:
+                return got
         area = self.area_data
         own_kind = {"smash": "rock_smash_pool_percentages", "surf": "surf_pool_percentages"}.get(
             kind or ("surf" if core.CURRENT_TILE in (core.SURF, core.WATER) else None))
@@ -2574,9 +2578,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         from src.world import weather_fx
         return {"ALL": own.get(weather_fx.today(self.game, self.area_key) or "NONE") or own.get("NONE") or {}}
 
-    def _from_wild_tables(self, rng):
+    def _from_wild_tables(self, rng, only=None):
         """A wild Pokemon from the area's "wild_tables" (src/world/wild_tables.py): on the water its surfing slots, in dark
-        grass its dark grass slots, at a phenomenon its own (rustling grass, rippling water), else the tall grass's."""
+        grass its dark grass slots, at a phenomenon its own (rustling grass, rippling water), else the tall grass's.
+        only: that kind's slots or nothing (a broken rock's "rock_smash")."""
         from src.world import wild_tables as _wt
         if self.area_data.get("friend_safari"):   # (Kiloude's Friend Safari: today's picked friend's three - friend_safari.py)
             from src.world import friend_safari as _fs
@@ -2584,9 +2589,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         on_water = core.CURRENT_TILE in (core.SURF, getattr(core, "WATER", None))
         kind = getattr(self, "_phenom_kind", None) or ("surf" if on_water else self._patch_kind() or
                                                        ("dark" if getattr(self, "_wild_spot", None) in self._dark_tiles() else "grass"))
+        kind = only or kind
         place = {"wild_tables": self._floor_tables()} if self._floor_tables() else self.area_data   # (a room's own: Relic Castle's Baltoy rooms)
         from src.world import swarms as _swarms   # (today's mass outbreak, in the grass: B2W2's, 11-29)
-        sw = None if self._floor_tables() else _swarms.pick_wild(self.game, self.area_key, kind, rng)
+        sw = None if only or self._floor_tables() else _swarms.pick_wild(self.game, self.area_key, kind, rng)
         got = (sw if sw and sw[1] else (sw[0], (_wt.pick(place, "grass", rng) or (0, 5))[1]) if sw else None)             or _wt.pick(place, kind, rng) or (_wt.pick(place, "grass", rng) if kind in ("dark", "rustle", "yellow", "purple", "red", "rough") else None)
         if got is None:
             return None

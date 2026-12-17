@@ -187,9 +187,9 @@ story.current_area_key = None
 g.walk_town_pos = None; g.walk_town_room = None
 st = region_opening_state(g, "ALOLA")
 g.change_state(st)
-from src.states.alola import AlolaVersionState
-check(isinstance(st, AlolaVersionState), f"first: the Sun side or the Moon side ({type(st).__name__})")
-if isinstance(st, AlolaVersionState):
+from src.states.version_pick import VersionState
+check(isinstance(st, VersionState) and st.region == "ALOLA", f"first: the Sun side or the Moon side ({type(st).__name__})")
+if isinstance(st, VersionState):
     st.choose("SUN")
 from src.world import alola_version as _av
 check(flags.get("alola_version") == "SUN" and _av.words(story)["legend"] == "Solgaleo", "the Sun side picked: Solgaleo's story")

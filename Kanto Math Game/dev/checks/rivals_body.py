@@ -27,10 +27,10 @@ check(story.region_rivals["UNOVA"]["name"] == "HUGH" and story.region_rivals["UN
 story.region_rivals.pop("ALOLA", None)
 story.current_area_key = "IKI_TOWN"
 c = CityState(g); g.change_state(c)
-# (12-01: a player moved here from another region picks the Sun or Moon side first, then the rival - src/states/alola.py)
-from src.states.alola import AlolaVersionState
-check(isinstance(g.current_state, AlolaVersionState), "arriving in Alola asks Sun or Moon first")
-if isinstance(g.current_state, AlolaVersionState):
+# (12-01: a player moved here from another region picks the Sun or Moon side first, then the rival - src/states/version_pick.py)
+from src.states.version_pick import VersionState
+check(isinstance(g.current_state, VersionState) and g.current_state.region == "ALOLA", "arriving in Alola asks Sun or Moon first")
+if isinstance(g.current_state, VersionState):
     story.story_flags["alola_version"] = "MOON"; g.current_state.finish()
 check(isinstance(g.current_state, RivalSelectionState) and g.current_state.region == "ALOLA", "then the rival screen")
 g.current_state.input_name = "KEO"; g.current_state.confirm_selection(); g.current_state.input_name = "SILVY"; g.current_state.confirm_selection()

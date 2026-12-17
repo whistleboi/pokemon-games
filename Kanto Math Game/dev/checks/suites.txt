@@ -108,6 +108,7 @@ battle_many            systems  battle,quick    # (12-14 S10: N against one - a 
 battle_styles          systems  battle,quick    # (12-14 S12: Agile / Strong on mastered moves, Legends: Arceus's action order, Frostbite / Drowsy - battle option "styles", src/states/battle_styles.py)
 battle_paradox         systems  battle,quick    # (12-14: Protosynthesis / Quark Drive and Booster Energy - src/states/battle_paradox.py; Paldea places the item)
 catch_hooks            systems  items,quick     # (12-14, S11: Hisui's flying / heavy balls, BALL_HOOKS, the sneak bonus, a region's catch-level cap - src/pokemon/catching.py)
+catching_gaps          systems  items,world   # (12-17: Kalos rock_smash slots, incense babies and Phione, the incenses' canon spots, Sinnoh's version four, Paldea's Linking Cord, Lumiose's street Pokemon)
 coop_map               main     maps,quick   # (12-12: the co-op guest's map and mini-map, an ordinary map and Paldea's West Province, 815 tiles wide; no second device)
 partners               systems  world
 walkup                 systems  world,wild

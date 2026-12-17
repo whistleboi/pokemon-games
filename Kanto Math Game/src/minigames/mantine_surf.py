@@ -18,7 +18,7 @@ import os
 import pygame
 
 from src.config import FPS
-from src.minigames.base import Minigame
+from src.minigames.question import QuestionGame
 from src.ui import theme
 
 # course -> (from, to, length in percent units a frame base, obstacles (species), obstacle gap seconds)
@@ -45,7 +45,7 @@ def bp_for(score):
     return max(0, min(BP_MAX, int(score) // BP_PER))
 
 
-class MantineSurf(Minigame):
+class MantineSurf(QuestionGame):
     key = "mantine_surf"
     title = "Mantine Surf"
     how = ("Lean down the wave to build speed and up to its crest, then JUMP! In the air, answer the question to land a "
@@ -87,12 +87,6 @@ class MantineSurf(Minigame):
         self.got_bp = 0
 
     # ---- input
-    def _answer_rects(self):
-        n = len(self.question[2]) if self.question else 0
-        w, gap = 200, 24
-        x0 = self.W // 2 - (n * w + (n - 1) * gap) // 2
-        return [pygame.Rect(x0 + i * (w + gap), self.area.top + 86, w, 70) for i in range(n)]
-
     def _jump_rect(self):
         return pygame.Rect(self.W - 230, self.area.bottom - 150, 200, 110)
 
@@ -112,9 +106,8 @@ class MantineSurf(Minigame):
         return True
 
     def on_tap(self, pos):
-        for i, r in enumerate(self._answer_rects()):
-            if r.collidepoint(pos):
-                return self._answer(i)
+        if self._tap_answer(pos):
+            return
         if self._jump_rect().collidepoint(pos):
             return self.jump()
         self.lean = 1 if pos[1] < self.area.centery else -1
@@ -129,12 +122,8 @@ class MantineSurf(Minigame):
             self.lean = -1
         elif key in (pygame.K_SPACE, pygame.K_RETURN):
             self.jump()
-        elif key in (pygame.K_1, pygame.K_KP1):
-            self._answer(0)
-        elif key in (pygame.K_2, pygame.K_KP2):
-            self._answer(1)
-        elif key in (pygame.K_3, pygame.K_KP3):
-            self._answer(2)
+        else:
+            self._key_answer(key)
 
     def handle_events(self, events):
         for e in events:   # (a key let go stops the lean)
@@ -143,16 +132,6 @@ class MantineSurf(Minigame):
         return super().handle_events(events)
 
     # ---- play
-    def _ask(self):
-        story = self.game.story_manager
-        try:
-            text, ans, opts = self.game.math.generate(story.get_math_level(), num_options=3)
-        except Exception:   # (no math engine: a plain sum)
-            a, b = self.rng.randint(1, 9), self.rng.randint(1, 9)
-            text, ans = f"{a} + {b} = ?", a + b
-            opts = sorted({ans, ans + 1, max(0, ans - 2)})
-        self.question = [text, ans, list(opts), None]
-
     def _land(self):
         q = self.question
         if q and q[3]:
@@ -304,17 +283,7 @@ class MantineSurf(Minigame):
         img = pygame.transform.rotate(img, rot)
         screen.blit(img, img.get_rect(center=(self._px(), self._py())))
         f = self.fonts
-        if self.question:
-            q = self.question
-            box = pygame.Rect(0, 0, 560, 64)
-            box.midtop = (self.W // 2, a.top + 14)
-            theme.draw_textbox(screen, box)
-            theme.shadow_text(screen, q[0], f["button"], box.centerx, box.centery - f["button"].get_height() // 2 + 14, align="center")
-            for i, r in enumerate(self._answer_rects()):
-                col = theme.POKEMON
-                if q[3] is not None:
-                    col = (70, 170, 90) if str(q[2][i]) == str(q[1]) else theme.BACK
-                theme.command_button(screen, r, f"{i + 1}:  {q[2][i]}", f["label"], col)
+        self._draw_question(screen)
         jr = self._jump_rect()
         theme.command_button(screen, jr, "JUMP", f["button"],
                              theme.POKEMON if (self.y >= CREST and not self.air and not self.wipe) else theme.BACK)

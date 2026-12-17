@@ -17,7 +17,7 @@ import os
 import pygame
 
 from src.config import FPS
-from src.minigames.base import Minigame
+from src.minigames.question import QuestionGame
 from src.ui import theme
 
 HP_START = 6000
@@ -43,7 +43,7 @@ def radness(flips):
     return POINTS[(min(n, 3), same)]
 
 
-class PikachuBeach(Minigame):
+class PikachuBeach(QuestionGame):
     key = "beach"
     title = "Pikachu's Beach"
     how = ("Waves throw Pikachu into the air. Flip left or right while it's up, and land the right way up for Radness! "
@@ -51,6 +51,7 @@ class PikachuBeach(Minigame):
     controls = (("Tap left / right side", "Flip that way"), ("Tap an answer", "Answer the sum"),
                 ("Left / Right", "Flip"), ("1 / 2 / 3", "Answer"))
     accent = (60, 150, 230)
+    question_drop = 0
     in_pool = False   # (only at the Summer Beach House)
     win_line = "Pikachu rode the waves all the way to the shore!"
 
@@ -78,19 +79,6 @@ class PikachuBeach(Minigame):
         self.scroll = 0.0
 
     # ---- input
-    def _answer_rects(self):
-        n = len(self.question[2]) if self.question else 0
-        w, gap = 200, 24
-        x0 = self.W // 2 - (n * w + (n - 1) * gap) // 2
-        y = self.area.top + 86
-        return [pygame.Rect(x0 + i * (w + gap), y, w, 70) for i in range(n)]
-
-    def _answer(self, i):
-        q = self.question
-        if not q or q[3] is not None or i >= len(q[2]):
-            return
-        q[3] = str(q[2][i]) == str(q[1])
-
     def _flip(self, way):
         if self.air <= 0 or self.turning:
             return
@@ -98,9 +86,8 @@ class PikachuBeach(Minigame):
         self.flips.append(way)
 
     def on_tap(self, pos):
-        for i, r in enumerate(self._answer_rects()):
-            if r.collidepoint(pos):
-                return self._answer(i)
+        if self._tap_answer(pos):
+            return
         self._flip("L" if pos[0] < self.W // 2 else "R")
 
     def on_key(self, key):
@@ -108,24 +95,10 @@ class PikachuBeach(Minigame):
             self._flip("L")
         elif key in (pygame.K_RIGHT, pygame.K_d):
             self._flip("R")
-        elif key in (pygame.K_1, pygame.K_KP1):
-            self._answer(0)
-        elif key in (pygame.K_2, pygame.K_KP2):
-            self._answer(1)
-        elif key in (pygame.K_3, pygame.K_KP3):
-            self._answer(2)
+        else:
+            self._key_answer(key)
 
     # ---- play
-    def _ask(self):
-        story = self.game.story_manager
-        try:
-            text, ans, opts = self.game.math.generate(story.get_math_level(), num_options=3)
-        except Exception:   # (no math engine: a plain sum)
-            a, b = self.rng.randint(1, 9), self.rng.randint(1, 9)
-            text, ans = f"{a} + {b} = ?", a + b
-            opts = sorted({ans, ans + 1, max(0, ans - 2)})
-        self.question = [text, ans, list(opts), None]
-
     def _land(self):
         clean = self.turning == 0
         if clean and self.flips:
@@ -266,21 +239,12 @@ class PikachuBeach(Minigame):
             pygame.draw.circle(screen, (230, 245, 255), (self._px(), sea), 30 + (self.slow % 6), 3)
         # the sum
         f = self.fonts
-        if self.question:
-            q = self.question
-            box = pygame.Rect(0, 0, 560, 64)
-            box.midtop = (self.W // 2, a.top + 14)
-            theme.draw_textbox(screen, box)
-            theme.shadow_text(screen, q[0], f["button"], box.centerx, box.centery - f["button"].get_height() // 2, align="center")
-            for i, r in enumerate(self._answer_rects()):
-                col = theme.POKEMON
-                if q[3] is not None:
-                    col = (70, 170, 90) if str(q[2][i]) == str(q[1]) else theme.BACK
-                theme.command_button(screen, r, f"{i + 1}:  {q[2][i]}", f["label"], col)
-            if q[3] is not None:
-                theme.shadow_text(screen, "x2 if you land it!" if q[3] else "Not this time!", f["label"],
-                                  self.W // 2, a.top + 168, align="center",
-                                  color=(255, 236, 120) if q[3] else (255, 200, 200))
+        self._draw_question(screen)
+        q = self.question
+        if q and q[3] is not None:
+            theme.shadow_text(screen, "x2 if you land it!" if q[3] else "Not this time!", f["label"],
+                              self.W // 2, a.top + 168, align="center",
+                              color=(255, 236, 120) if q[3] else (255, 200, 200))
         # HP and Radness
         theme.shadow_text(screen, f"HP {int(self.hp)}", f["button"], self.W - 30, a.bottom - 60, align="right",
                           color=(255, 255, 255))

@@ -12,7 +12,6 @@ import random
 import pygame
 
 from src.states.poffin import _MenuState, _button_row
-from src.ui.widgets import MathBattleUI
 from src.utils import Utils
 from src.config import WHITE, BLACK, GOLD, RED, GREEN, GRAY
 from src.pokemon.poffin import BERRIES, berry_name
@@ -36,7 +35,6 @@ class CampState(_MenuState):
         super().__init__(game, previous_state)
         self.area = self.story.current_area_key
         self.phase = "MENU"
-        self.math_ui = None
         self.berries = []
         self.selected = []
 
@@ -116,16 +114,7 @@ class CampState(_MenuState):
         self.say([added, "Fan the flames and stir! Answer fast for a better curry."], self.ask)
 
     def ask(self):
-        self.dialogue_box.set_visibility(False)
-        self.set_buttons([])
-        play = self.game.states["play"]
-        self.problem, self.answer, self.options = play.generate_math_set(0, num_options=4)
-        if self.math_ui and self.math_ui in self.game.ui_manager.elements:
-            self.game.ui_manager.elements.remove(self.math_ui)
-        self.math_ui = MathBattleUI(self.game, self.problem, self.options, self.on_answer)
-        self.game.ui_manager.add_element(self.math_ui)
-        self.asked_at = pygame.time.get_ticks()
-        self.phase = "STIR"
+        self.put_problem(self.game.states["play"].generate_math_set(0, num_options=4), "STIR")
 
     def time_left(self):
         return max(0, STIR_TIME_MS - (pygame.time.get_ticks() - self.asked_at))
@@ -183,8 +172,7 @@ class CampState(_MenuState):
 
     def leave(self):
         self.set_buttons([])
-        if self.math_ui and self.math_ui in self.game.ui_manager.elements:
-            self.game.ui_manager.elements.remove(self.math_ui)
+        self.drop_problem()
         if hasattr(self.previous_state, "is_resuming"):
             self.previous_state.is_resuming = True
         self.game.change_state(self.previous_state)

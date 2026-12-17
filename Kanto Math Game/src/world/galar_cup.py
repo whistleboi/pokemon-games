@@ -16,9 +16,9 @@ match, Leon after you beat him at the Battle Tower (CARDS: the story flag each c
 one of them: they're in the bracket and win their side, so you meet them in the final. Each Trainer Gigantamaxes the
 Pokemon Shield marks (its trainer file's byte 9: the last one, but Hop's Corviknight; Piers none)."""
 import datetime
-import json
-import os
 import random
+
+from src.world import bracket
 
 OPEN = "gl_pg_hop_final"   # (the post-game story's last battle: Hop's in the Slumbering Weald, batch 9)
 LATE = "gl_gst_won"        # (the Galarian Star Tournament won once: the *_TN_2 teams)
@@ -27,7 +27,6 @@ BALL_GUY = [("NUGGET", 1, 5), ("NUGGET", 2, 5), ("NUGGET", 3, 5), ("POKE_BALL", 
             ("ULTRA_BALL", 5, 5), ("RARE_CANDY", 1, 5), ("BIG_NUGGET", 1, 5), ("NET_BALL", 3, 5), ("NEST_BALL", 3, 5),
             ("REPEAT_BALL", 3, 5), ("TIMER_BALL", 3, 5), ("LUXURY_BALL", 3, 5), ("DIVE_BALL", 3, 5), ("DUSK_BALL", 3, 5),
             ("HEAL_BALL", 3, 5), ("QUICK_BALL", 3, 5), ("RARE_CANDY", 3, 2)]   # (Bulbapedia's chances, roughly)
-_DATA = None
 # The rare League Card each special Trainer gives, and the story flag it comes with.
 CARDS = {"Milo": ("gl_pg_turffield",), "Nessa": ("gl_pg_hulbury",), "Kabu": ("gl_pg_motostoke",),
          "Allister": ("gl_pg_stow",), "Bea": ("gl_pg_stow",), "Melony": ("gl_pg_circhester",), "Gordie": ("gl_pg_circhester",),
@@ -36,12 +35,7 @@ CARDS = {"Milo": ("gl_pg_turffield",), "Nessa": ("gl_pg_hulbury",), "Kabu": ("gl
 
 
 def data(game=None):
-    global _DATA
-    if _DATA is None:
-        base = getattr(getattr(game, "assets", None), "assets_dir", None) or os.path.join(os.path.dirname(__file__), "..", "..", "assets")
-        with open(os.path.join(base, "data", "galar_cup.json"), encoding="utf-8") as f:
-            _DATA = json.load(f)
-    return _DATA
+    return bracket.load(game, "galar_cup.json")
 
 
 def _flags(game):
@@ -107,14 +101,13 @@ def draw(game, invite=None):
     else:
         picks.append(random.choice([n for n in special + rest if n not in picks]))
         random.shuffle(picks)
-    bracket = [None] + picks   # (you first: you meet picks[0], then the winner of 1-2's pair, then of 3-6's)
+    seats = [None] + picks   # (you first: you meet picks[0], then the winner of 1-2's pair, then of 3-6's)
 
     def win(a, b):
-        pa, pb = _power(game, a), _power(game, b)
-        return a if pa > pb or (pa == pb and random.random() < 0.5) else b
-    r2 = win(bracket[2], bracket[3])
-    r3 = invite or win(win(bracket[4], bracket[5]), win(bracket[6], bracket[7]))
-    return [bracket[1], r2, r3]
+        return bracket.stronger(lambda n: _power(game, n), a, b)
+    r2 = win(seats[2], seats[3])
+    r3 = invite or win(win(seats[4], seats[5]), win(seats[6], seats[7]))
+    return [seats[1], r2, r3]
 
 
 def battle_info(game, run):
@@ -131,31 +124,15 @@ def battle_info(game, run):
     return info
 
 
-def start_battle(game, run, said=()):
-    from src.states.overworld.common import _start_event_battle
-    info = battle_info(game, run)
-    rnd = ROUNDS[run["round"] - 1]
-    intro_lines = list(said) + ["Announcer: The Champion tournament, %s! %s versus %s!" % (rnd, game.player_name, info["name"]),
-                                "%s: %s" % (info["name"], random.choice(["Let's give the crowd a show!", "I won't hold back!",
-                                                                         "I've been waiting for this one!"]))]
-    intro = _start_event_battle(game, game.story_manager.current_area_key, dict(info, _intro_lines=intro_lines), None)
-    battle = getattr(intro, "next_state", None) or intro
-    battle.facility = {"world": "galar_cup"}
-    battle.back_to_town = True
-    game.change_state(intro)
-
-
-def _heal(game):
-    from src.states.overworld.area_transition import heal_team
-    heal_team(game)
+def _opening(game, run, info, said):
+    return said + ["Announcer: The Champion tournament, %s! %s versus %s!" % (ROUNDS[run["round"] - 1], game.player_name, info["name"]),
+                   "%s: %s" % (info["name"], random.choice(["Let's give the crowd a show!", "I won't hold back!",
+                                                            "I've been waiting for this one!"]))]
 
 
 def begin(game, said=(), invite=None):
-    run = {"round": 1, "opponents": draw(game, invite)}
-    _flags(game)["gl_cup_run"] = run
-    _heal(game)
-    start_battle(game, run, list(said) + ["Announcer: Welcome to the Champion tournament! Eight Trainers, three rounds - "
-                                          "win all three to take the trophy!"])
+    CUP.begin(game, draw(game, invite), list(said) + ["Announcer: Welcome to the Champion tournament! Eight Trainers, three rounds - "
+                                                      "win all three to take the trophy!"])
 
 
 def event(state, ev, lines, show):
@@ -195,44 +172,29 @@ def _prize(game):
     return i, n
 
 
-def _back(game, lines):
-    """Back in the stadium (the walked town), the lines said there."""
-    def go():
-        from src.states.overworld import CityState
-        st = CityState(game)
-        game.states["city"] = st
-        game.change_state(st)
-        if hasattr(st, "npc_say"):
-            st.npc_say(list(lines), lambda: None)
-        else:   # (as the PWT's: the town's own message box)
-            st.show_message(list(lines))
-    return go
+def _lost(game):
+    return ["Announcer: What a battle! But that's the end of the road this time.",
+            "Receptionist: Thank you for taking part! Come back any time."]
 
 
-def after_battle(game, info, won):
-    """battle.py at a tournament battle's end: lines to say, or a function that goes on itself."""
+def _won(game, run):
     f = _flags(game)
-    run = dict(f.get("gl_cup_run") or {})
-    _heal(game)
-    if not run:
-        return ["..."]
-    if not won:
-        f.pop("gl_cup_run", None)
-        return _back(game, ["Announcer: What a battle! But that's the end of the road this time.",
-                            "Receptionist: Thank you for taking part! Come back any time."])
-    if run["round"] < 3:
-        run["round"] += 1
-        f["gl_cup_run"] = run
-        return lambda: start_battle(game, run, ["Announcer: What a win! On to %s!" % ROUNDS[run["round"] - 1],
-                                                "Your Pokemon were healed."])
-    f.pop("gl_cup_run", None)
     f["gl_cup_wins"] = int(f.get("gl_cup_wins", 0) or 0) + 1
     story = game.story_manager
     money = random.choice(range(50000, 100001, 10000))
     story.money += money
     item, n = _prize(game)
     story.inventory[item] = story.inventory.get(item, 0) + n
-    return _back(game, ["Announcer: And the winner of the Champion tournament is... %s!" % game.player_name,
+    return ["Announcer: And the winner of the Champion tournament is... %s!" % game.player_name,
             "Receptionist: Congratulations! Your prize money: $%s!" % format(money, ","),
             "Ball Guy: Ball Guy is so proud! Take this!",
-            "%s received %s%s!" % (game.player_name, "" if n == 1 else "%d " % n, item.replace("_", " ").title())])
+            "%s received %s%s!" % (game.player_name, "" if n == 1 else "%d " % n, item.replace("_", " ").title())]
+
+
+CUP = bracket.Bracket("galar_cup", "gl_cup_run", ROUNDS, battle_info, _opening, _lost, _won)
+start_battle = CUP.battle
+
+
+def after_battle(game, info, won):
+    """battle.py at a tournament battle's end: lines to say, or a function that goes on itself."""
+    return CUP.after_battle(game, won)

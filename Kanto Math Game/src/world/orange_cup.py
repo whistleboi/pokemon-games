@@ -11,9 +11,9 @@ Your first win opens Drake's arena (orange_cup_won: Pummelo's gym "requirements"
 prize money, and Pummelo Pete (our Ball Guy) gives a Star Piece and a Rare Candy for the day's first win, else a draw from
 his list. Flags: orange_cup_run (the run now), orange_cup_won, orange_cup_wins, orange_cup_day."""
 import datetime
-import json
-import os
 import random
+
+from src.world import bracket
 
 OPEN = "orange_drake_met"
 WON = "orange_cup_won"
@@ -23,16 +23,10 @@ PETE = [("NUGGET", 1, 5), ("NUGGET", 2, 5), ("NUGGET", 3, 5), ("PEARL", 1, 10), 
         ("ULTRA_BALL", 5, 5), ("DIVE_BALL", 3, 5), ("NET_BALL", 3, 5), ("RARE_CANDY", 1, 5), ("RARE_CANDY", 3, 2),
         ("BIG_NUGGET", 1, 5)]
 DAILY = [("STAR_PIECE", 1), ("RARE_CANDY", 1)]
-_DATA = None
 
 
 def data(game=None):
-    global _DATA
-    if _DATA is None:
-        base = getattr(getattr(game, "assets", None), "assets_dir", None) or os.path.join(os.path.dirname(__file__), "..", "..", "assets")
-        with open(os.path.join(base, "data", "orange_cup.json"), encoding="utf-8") as f:
-            _DATA = json.load(f)
-    return _DATA
+    return bracket.load(game, "orange_cup.json")
 
 
 def _flags(game):
@@ -57,8 +51,7 @@ def draw(game):
     random.shuffle(picks)
 
     def win(a, b):
-        pa, pb = _power(game, a), _power(game, b)
-        return a if pa > pb or (pa == pb and random.random() < 0.5) else b
+        return bracket.stronger(lambda n: _power(game, n), a, b)
     return [picks[0], win(picks[1], picks[2]), win(win(picks[3], picks[4]), win(picks[5], picks[6]))]
 
 
@@ -73,31 +66,17 @@ def battle_info(game, run):
             "is_boss_battle": bool(t["special"]), "dialogue": {"player_won": [t["lost"]]}}
 
 
-def start_battle(game, run, said=()):
-    from src.states.overworld.common import _start_event_battle, _fill_names
-    info = battle_info(game, run)
+def _opening(game, run, info, said):
+    from src.states.overworld.common import _fill_names
     t = entry(game, run["opponents"][run["round"] - 1])
     who = _fill_names(game, info["name"])
-    intro_lines = [_fill_names(game, x) for x in list(said) + [
+    return [_fill_names(game, x) for x in said + [
         "Announcer: The Orange League, %s! %s versus %s!" % (ROUNDS[run["round"] - 1], game.player_name, who), t["hello"]]]
-    intro = _start_event_battle(game, game.story_manager.current_area_key, dict(info, _intro_lines=intro_lines), None)
-    battle = getattr(intro, "next_state", None) or intro
-    battle.facility = {"world": "orange_cup"}
-    battle.back_to_town = True
-    game.change_state(intro)
-
-
-def _heal(game):
-    from src.states.overworld.area_transition import heal_team
-    heal_team(game)
 
 
 def begin(game, said=()):
-    run = {"round": 1, "opponents": draw(game)}
-    _flags(game)["orange_cup_run"] = run
-    _heal(game)
-    start_battle(game, run, list(said) + ["Announcer: Welcome to the Orange League! Eight Trainers, three rounds - "
-                                          "win all three and the Champion's arena opens!"])
+    CUP.begin(game, draw(game), list(said) + ["Announcer: Welcome to the Orange League! Eight Trainers, three rounds - "
+                                              "win all three and the Champion's arena opens!"])
 
 
 def event(state, ev, lines, show):
@@ -136,20 +115,6 @@ def _prize(game):
     return [(i, n)]
 
 
-def _back(game, lines):
-    """Back in the stadium (the walked room), the lines said there."""
-    def go():
-        from src.states.overworld import CityState
-        st = CityState(game)
-        game.states["city"] = st
-        game.change_state(st)
-        if hasattr(st, "npc_say"):
-            st.npc_say(list(lines), lambda: None)
-        else:
-            st.show_message(list(lines))
-    return go
-
-
 def _name(item):
     from src.pokemon import items as _items
     try:
@@ -158,23 +123,13 @@ def _name(item):
         return item.replace("_", " ").title()
 
 
-def after_battle(game, info, won):
-    """battle.py at a bracket battle's end: lines to say, or a function that goes on itself."""
+def _lost(game):
+    return ["Announcer: What a battle! But that's the end of the road this time.",
+            "Receptionist: Thank you for taking part! Your Pokémon were healed. Come back any time."]
+
+
+def _won(game, run):
     f = _flags(game)
-    run = dict(f.get("orange_cup_run") or {})
-    _heal(game)
-    if not run:
-        return ["..."]
-    if not won:
-        f.pop("orange_cup_run", None)
-        return _back(game, ["Announcer: What a battle! But that's the end of the road this time.",
-                            "Receptionist: Thank you for taking part! Your Pokémon were healed. Come back any time."])
-    if run["round"] < 3:
-        run["round"] += 1
-        f["orange_cup_run"] = run
-        return lambda: start_battle(game, run, ["Announcer: What a win! On to %s!" % ROUNDS[run["round"] - 1],
-                                                "Your Pokémon were healed."])
-    f.pop("orange_cup_run", None)
     first = not f.get(WON)
     f[WON] = True
     f["orange_cup_wins"] = int(f.get("orange_cup_wins", 0) or 0) + 1
@@ -190,4 +145,12 @@ def after_battle(game, info, won):
     out += ["%s received %s%s!" % (game.player_name, "" if n == 1 else "%d " % n, _name(item)) for item, n in got]
     if first:
         out += ["Announcer: The Champion's arena is open! Champion Drake awaits the winner up ahead!"]
-    return _back(game, out)
+    return out
+
+
+CUP = bracket.Bracket("orange_cup", "orange_cup_run", ROUNDS, battle_info, _opening, _lost, _won, healed="Your Pokémon were healed.")
+
+
+def after_battle(game, info, won):
+    """battle.py at a bracket battle's end: lines to say, or a function that goes on itself."""
+    return CUP.after_battle(game, won)
