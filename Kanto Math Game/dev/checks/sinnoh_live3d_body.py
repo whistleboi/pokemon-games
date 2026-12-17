@@ -52,7 +52,8 @@ PILOT["VEILSTONE_CITY"] = tuple(_TM["VEILSTONE_CITY"].get("rooms") or {})
    # (Pastoria's Gym: live since 11-29, one scene per water level - s_clean_pastoria_3d.py, pexport3d C06GYM0101_w0-w2)
 for _k in ("PASTORIA_CITY", "CELESTIC_TOWN"):
     PILOT[_k] = tuple(n for n in (_TM[_k].get("rooms") or {}) if (_k, n) not in FLAT)
-KNOWN_JUMPS[("VALOR_LAKEFRONT", 0)] = ({((20, 34), (21, 34))}, "the little pond's two water tiles read at two heights from Platinum's plates; surfing")
+KNOWN_JUMPS[("VALOR_LAKEFRONT", 0)] = ({((20, 34), (21, 34))} | {((x, y), (x, y + 1)) for x in range(15, 21) for y in (33, 34)},   # (12-17: you stand on the ground you see)
+                                        "the little pond shut in the forest, no way in: its tiles read at two heights from Platinum's plates")
 ROUTES += tuple(k for k in ("SINNOH_ROUTE_211", "SINNOH_ROUTE_212", "SINNOH_ROUTE_213", "SINNOH_ROUTE_214", "SINNOH_ROUTE_215", "VALOR_LAKEFRONT",
                             "MANIAC_TUNNEL", "GALACTIC_WAREHOUSE") if k not in ROUTES)
 
@@ -147,8 +148,10 @@ for key, rooms in PILOT.items():
         for (x, y), h in H.items():
             zx, zy = int(x + sc.origin[0]), int(y + sc.origin[1])
             vs = [float(v) for v in sc.bdhc[zy, zx] if v == v] if 0 <= zy < sc.bdhc.shape[0] and 0 <= zx < sc.bdhc.shape[1] else []
+            if not vs or min(abs(v - h) for v in vs) >= 0.01:   # (12-17: or on the ground you see, where Platinum only has a filler height under a ledge)
+                sc._top(x, int(round(sc.wz(x, y))), "_kind0", lambda v: vs.extend(float(q) for q in v) or 0.0)
             own += bool(vs) and min(abs(v - h) for v in vs) < 0.01
-        check(own >= 0.98 * len(H), f"{key}: you stand on Platinum's own floor heights ({own} of {len(H)} tiles)")
+        check(own >= 0.98 * len(H), f"{key}: you stand on Platinum's own floor heights, or the ground you see ({own} of {len(H)} tiles)")
     settle(2)
     pygame.image.save(pygame.display.get_surface(), f"{S}/sinnoh_live3d_{key}.png")
     v = t._view()

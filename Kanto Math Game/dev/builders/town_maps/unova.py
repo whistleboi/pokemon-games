@@ -11224,15 +11224,16 @@ _PAST_E4 = [("Shauntal", 140, 228, 15, "w1_c93.png",
 _PAST_E4_FLAGS = ["w1_e4_" + n.lower() for n, *_r in _PAST_E4]
 
 
-def _climb(r, col, top, bottom):
-    """An Elite Four room's stairway (its rails don't come through): one tile wide along col, from the top platform down to
-    the floor by the door, every tile of it a deck ("|", the highest surface under it, as Black 2's rooms' _high_walk)."""
-    rows = [list(x) for x in r["art"]]
-    for y in range(top, bottom + 1):
-        if rows[y][col] == "c":
-            rows[y][col] = "."
-    r["art"] = ["".join(x) for x in rows]
-    return _high_walk(r, bottom)
+def _wind_up(r, name):
+    """An Elite Four room's stair (12-17): it winds round the room in the game, so you are walked along it
+    (src/world/spiral_stairs.py); nothing to walk on between the door's floor and the arena. The line from
+    kanto_handoff/unova_map_tools/w1_spirals.py. The arena's tiles are a deck ("|"), far above the floor."""
+    w = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "w1_spirals.json"), encoding="utf-8"))[name]
+    _high_walk(r, w["keep"])
+    r["art"] = [row if y <= w["keep"] or y >= w["foot"][1] else "c" * len(row) for y, row in enumerate(r["art"])]
+    r["cocoons"] = {"%d,%d,u" % tuple(w["up"]): [name] + w["top"] + ["u", None, w["path"]],
+                    "%d,%d,d" % tuple(w["down"]): [name] + w["foot"] + ["d", None, w["path"][::-1]]}
+    return r
 
 
 def _past_league():
@@ -11245,8 +11246,7 @@ def _past_league():
                          _say(name + " ", "%s: You've beaten me. Go on: the statue in the plaza will carry you onward." % name,
                               condition=[flag], _look="sheet:" + sheet)]},
                  {}, (0, 0), stairs={137: ("v", "ROOM:plaza")})
-        tr = sorted(GEO[str(z)]["triggers"], key=lambda t: t["y"])
-        _climb(r, col, tr[0]["y"], tr[-1]["y"])
+        _wind_up(r, name.lower())
         r["title"] = "%s's room" % name
         rooms[name.lower()] = r
     plaza = room(137, {}, {}, (31, 45), stairs={140: ("1", "ROOM:shauntal"), 141: ("g", "ROOM:grimsley"),

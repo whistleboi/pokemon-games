@@ -350,17 +350,34 @@ def scene_dir(root, kind):
     return os.path.join(root or "assets", "3d", REGION_3D[kind])
 
 
+_FLOORS = {}   # folder -> its _floors.npz, unpacked
+
+
+def _floors(path):
+    """(rail heights, walk grid heights) for a scene file: arrays [y, x] in tiles, nan = none; (None, None) where its region has
+    no such file (only Unova's two do)."""
+    d, name = os.path.split(path or "")
+    if d not in _FLOORS:
+        p = os.path.join(d, "_floors.npz")
+        try:
+            _FLOORS[d] = dict(np.load(p)) if os.path.isfile(p) else {}
+        except Exception:
+            _FLOORS[d] = {}
+    z = name.split(".")[0].split("_")[0]
+    return _FLOORS[d].get("r" + z), _FLOORS[d].get("f" + z)
+
+
 def has_scene(game, zone, kind="b2"):
     """kind: "b2" Black 2's scenes (assets/3d/unova), "w1" Pokemon White's - Unova two years ago, the Memory Link (assets/3d/unova_past, 11-25)."""
     return os.path.exists(os.path.join(scene_dir(game.assets.assets_dir, kind), "%d.npz" % int(zone)))
 
 
-def _water(rgba, verts):
+def _water(rgba, verts, flat=True):
     """A ground piece that is the sea: every triangle flat, with a blue texture (11-21: Liberty Garden's sea sheet runs
     on under the whole island, 1.5 tiles below its grass, and the lowest-first height spread stood people on it, under
     the dock)."""
     ys = verts[:, 1].reshape(-1, 3)
-    if len(ys) == 0 or float((ys.max(1) - ys.min(1)).max()) > 0.05:
+    if len(ys) == 0 or flat and float((ys.max(1) - ys.min(1)).max()) > 0.05:   # (flat=False: a river running downhill too)
         return False
     px = rgba.reshape(-1, rgba.shape[-1])
     px = px[px[:, 3] > 0] if px.shape[1] > 3 else px
@@ -425,6 +442,7 @@ class Scene:
         _mp = _wp[:-4] + ".mist.npz"
         _md = np.load(_mp) if os.path.exists(_mp) else None   # (Area Zero's cloud layer as haze: _load_mist, for its flat sheet)
         solid, cam_solid = [], []
+        _leaves = os.path.basename(os.path.dirname(os.path.abspath(path))) in ("unova", "unova_past")
         _room_ = "indoor" in data.files and int(data["indoor"]) and os.path.basename(os.path.dirname(os.path.abspath(path))) == "hisui"
         lo, hi = np.full(3, 1e9, np.float32), np.full(3, -1e9, np.float32)
         for i in sorted({k[1:] for k in data.files if k[:1] in ("v", "q") and k[1:].isdigit()}):
@@ -449,12 +467,14 @@ class Scene:
                 solid.append(verts[:, :3].reshape(-1, 3, 3))
             if kind in (0, 1, 5):   # (what the camera behind you keeps out of and stays above: ground, buildings, scenery -
                 cam_solid.append(verts[:, :3].reshape(-1, 3, 3))   # Galar's hills are scenery, 12-06)
+            if kind in (0, 5) and _water(rgba, verts, False):   # (12-17: any blue sheet, sloping or not - what you surf on: walk_heights)
+                self.__dict__.setdefault("_swim", []).append(verts[:, :3].reshape(-1, 3, 3))
             if kind in (0, 5) and _water(rgba, verts):   # (the sea, a flat blue sheet: stood on only where there's nothing above it,
                 self.__dict__.setdefault("_water", []).append(verts[:, :3].reshape(-1, 3, 3))   # Liberty Garden's runs under the island)
                 # (kind 5 too, 12-02: Hisui's seas and lakes - a water mesh whose origin is off the map's crop was exported as
                 #  scenery, yet it lies under the map: you surf on its top, not on the bed under it)
-            elif kind == 0:
-                self.__dict__.setdefault("_kind0", []).append(verts[:, :3].reshape(-1, 3, 3))
+            elif kind == 0 and not (_leaves and (rgba[..., 3] > 100).mean() < 0.05):   # (12-17: nearly all air, no floor: White
+                self.__dict__.setdefault("_kind0", []).append(verts[:, :3].reshape(-1, 3, 3))   # Forest's leaves in the light, 17 over its path)
             elif kind == 1:   # (stairs, pier ramps: walked on where there's no ground of the block's own)
                 self.__dict__.setdefault("_kind1", []).append(verts[:, :3].reshape(-1, 3, 3))
             _hide = next((h for h in _skips.get("hide") or () if i == (h[0] if isinstance(h, list) else h)), None)
@@ -921,7 +941,7 @@ class Scene:
         levels = {hint(*t) for t in tiles} if hint else set()
         if len(levels) == 1 and None not in levels:   # (one height for the whole floor: a level of a stacked room, the Gym's)
             lv = levels.pop()
-            return {t: min(ys, key=lambda v: abs(v - lv)) for t, ys in S.items() if ys}
+            return self._game_heights({t: min(ys, key=lambda v: abs(v - lv)) for t, ys in S.items() if ys}, S, (), False)
         H, todo = {}, []
         up = 1
         # (11-22, SoulSilver's floors: where two share a tile, our walk grid's own letter says which it means: `high`, a
@@ -935,6 +955,11 @@ class Scene:
                     w = (self.__dict__.get("_wet_h") or {}).get(t) or self._top(t[0], t[1], "_water", max)   # own sheet, where it lies over the bed: you surf on top, and
                     if w is not None and w > H[t]:              # the Pokemon carrying you shows)
                         H[t] = w
+                    over = []   # (12-17: a river's sheet slopes, so it isn't "the sea": Obsidian Falls, Bolderoll Slope, Gapejaw
+                    self._top(t[0], int(round(self.wz(*t))), "_swim", lambda v: over.extend(float(q) for q in v if H[t] < q < H[t] + 20) or 0.0)   # Bog had you ride on the bed)
+                    if over:
+                        near = [q for q in over if q < H[t] + 3]   # (deep water: the first sheet over the bed, Obsidian Falls' sea 11 up)
+                        H[t] = max(near) if near else min(over)
                 heapq.heappush(todo, (H[t], t))
             elif ys and self.bdhc is not None and ys[-1] - ys[0] >= 1.0:
                 # (two floors on a plain tile: the one the ground you SEE there lies on. The Safari Zone's raised grass has
@@ -983,6 +1008,72 @@ class Scene:
         for t, ys in S.items():
             if t not in H and ys:   # (cut off, as a seller boxed in by her stall: the lowest ground, not the awning)
                 H[t] = max(v for v in ys if v - ys[0] < 1.0)
+        return self._game_heights(H, S, low)
+
+    def _game_heights(self, H, S, low=(), grid=True):
+        """The heights Black 2 and White stand you at (12-17, <folder>/_floors.npz: kanto_handoff/unova_map_tools/floors.py),
+        where `H`, worked out from the model, is wrong. "r<zone>", a place walked along curves (the Elite Four's bridges,
+        Skyarrow, Victory Road): the floor nearest the game's height, or that height where the model has none. "f<zone>",
+        the walk grid's own: only where a floor lies just over your head, or none is near your feet, or you would stand well under
+        a floor drawn at the game's own height (Chargestone Cave's trenches, Marvelous Bridge's edge, Virbank's pier)."""
+        rail, flat = _floors(self.path)
+        if self.bdhc is not None and (not self.indoor or os.path.basename(self.path or "").split(".")[0] in ("D32", "D11R0101")):   # (both open air, marked as rooms for the black round them)
+            return self._seen_floor(H, S, low)
+        ox, oy = int(self.origin[0]), int(self.origin[1])
+        at = lambda A, x, y: float(A[y + oy, x + ox]) if A is not None and 0 <= y + oy < A.shape[0] and 0 <= x + ox < A.shape[1] else float("nan")
+        if rail is None and flat is None:
+            return H
+        flat = flat if grid else None   # (one level of a stacked room: the grid is the bottom one's)
+        snow = os.path.basename(self.path) == "113_winter.npz"
+        for t, ys in S.items():
+            blue = []   # (a blue floor passes for the sea, which surfaces() leaves out: Marvelous Bridge's, the PWT gate's carpet)
+            self._top(t[0], t[1], "_swim", lambda v: blue.extend(float(q) for q in v) or 0.0)
+            ys, h = ys + blue, H.get(t)
+            g = at(rail, *t)
+            if g == g:
+                if h is None or abs(h - g) > 1.3 or not ys or min(abs(v - h) for v in ys) > 0.3:
+                    near = min(ys, key=lambda v: abs(v - g)) if ys else g
+                    H[t] = near if abs(near - g) <= 1.3 else g
+                continue
+            if not ys:
+                continue
+            if h is not None and t in low:   # (the water you ride on, not the bed or the fall's foot under it: Routes 14, 20)
+                g = at(flat, *t)   # (or a deeper pool's top, where the grid says so)
+                H[t] = max([v for v in ys if h < v <= h + 1.3] or [v for v in ys if v > h and abs(v - g) <= 0.3] or [h])
+                continue
+            g = at(flat, *t)
+            if g == g and (h is None or (abs(g) > 0.3 and h < g or h < g - 1.2) and min(abs(v - g) for v in ys) <= (0.1 if h >= g - 1.2 else 0.35) or any(0.3 < v - h <= 1.7 for v in ys) or min(abs(v - h) for v in ys) > 0.45):
+                near = min(ys, key=lambda v: abs(v - g))
+                if abs(near - g) <= 0.6 and (h is None or abs(near - g) < abs(h - g) - 0.3):   # (else the street, not the ledge over it)
+                    H[t] = h = near
+            near = min(ys, key=lambda v: abs(v - h)) if h is not None else None
+            if h is not None and abs(near - h) > 1.3 and not abs(g - h) <= 1.3:
+                H[t] = near   # (neither the model nor the game has a floor there: White Forest, up among the treetops)
+            elif snow and h is not None and any(0.45 < v - h <= 1.2 for v in ys):
+                H[t] = max(v for v in ys if v - h <= 1.2)   # (deep snow: you walk on top, Icirrus City)
+        return H
+
+    def _seen_floor(self, H, S, low):
+        """Outdoors, where a game's own floor height lies nowhere near the ground you see (12-17: it gives a filler height under
+        ledges and corners it never lets you onto and our map does - Routes 35, 216, 221, 224, 230, the Frontier's lawns - so you
+        sank into them or stood in the air): the seen ground nearest it. Over 0.45 under it or 0.9 off; water keeps its own."""
+        def seen(t, *which):
+            ys = []
+            for w in which:
+                self._top(t[0], int(round(self.wz(*t))), w, lambda v: ys.extend(float(q) for q in v) or 0.0)
+            return ys
+        for t in S:
+            if t in low:
+                continue
+            h, ys = H.get(t), seen(t, "_kind0")
+            if not ys:
+                continue
+            near = min(ys) if h is None else min(ys, key=lambda v: abs(v - h))   # (None: a corner with no floor of the game's at all)
+            if h is not None:
+                off = lambda v: v - h > 0.45 or h - v > 0.9
+                if not off(near) or not all(off(v) for v in seen(t, "_kind1", "_water")):
+                    continue   # (a stair or a deck, a model over the ground; Sunyshore's blue walkways, which pass for water)
+            H[t] = round(near, 3)
         return H
 
     def _pre_heights(self, tiles, hint, high, low):

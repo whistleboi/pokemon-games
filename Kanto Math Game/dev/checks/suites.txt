@@ -215,6 +215,7 @@ unova_gusts            unova    world
 unova_liberty          unova    live3d
 unova_live3d           unova    long,live3d
 unova_live3d_quick     unova    live3d
+live3d_ground          unova    live3d   # (12-17: you stand on the floor you see - both Leagues, the past Elite Four's stairs, one place of each kind that was wrong; SWEEP=<kind>_ lists a whole region)
 unova_royal            unova    world
 unova_music            unova    sound
 unova_playthrough      unova    long,playthrough
