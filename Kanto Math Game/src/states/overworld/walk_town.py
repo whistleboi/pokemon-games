@@ -2002,7 +2002,8 @@ class WalkTownState(TownWalkUps, CityState):
 
     def _town_smash(self, t):
         """Walked into a cracked rock with Rock Smash: it breaks; now and then a wild Pokemon from the area's Rock Smash
-        table jumps out ("rock_smash_pool_percentages"). True if a battle starts."""
+        table jumps out (its game's slots, the room's or the area's "wild_tables" "rock_smash", levels and all - X / Y's, 12-17 -
+        else "rock_smash_pool_percentages"). True if a battle starts."""
         import random
         from src.utils import Utils
         from src.world import levels, feats as _feats
@@ -2011,17 +2012,24 @@ class WalkTownState(TownWalkUps, CityState):
         m = self.town_map["rooms"][self.room] if getattr(self, "room", None) else self.town_map
         self._from_art(m)
         data = self.game.loader.area_data
-        name = (data.get("STORY_PROGRESSION", {}).get(self.area_key) or {}).get("rock_smash_pool_percentages")
-        pool = data.get(name) if name else None
-        if not isinstance(pool, dict) or not pool or random.random() >= self.SMASH_WILD:
+        area = data.get("STORY_PROGRESSION", {}).get(self.area_key) or {}
+        from src.world import wild_tables as _wt
+        slots = next((p for p in (m, area) if _wt.has(p, "rock_smash")), None)
+        pool = data.get(area.get("rock_smash_pool_percentages") or "")
+        if not (slots or (isinstance(pool, dict) and pool)) or random.random() >= self.SMASH_WILD:
             self.flash("Your Pokemon used Rock Smash! The rock crumbled away.", 90)
             return False
-        raw = self.game.loader.fetch_specific(int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, pool)))
+        pid, level = (_wt.pick(slots, "rock_smash") if slots else
+                      (int(__import__("src.pokemon.field_abilities", fromlist=["pick"]).pick(self.game, pool)), None))
+        raw = self.game.loader.fetch_specific(pid)
         if not raw:
             self.flash("Your Pokemon used Rock Smash! The rock crumbled away.", 90)
             return False
         mon = Pokemon(raw, self.game.assets, size_mult=3.125)
         levels.set_wild(self.game, mon, self.area_key, kind="smash")
+        if level:
+            mon.level = level
+            mon.current_hp = mon.get_max_hp()
         self.game.data.mark_seen(mon.id)
         _feats.note(self.game.story_manager, "finds")
         _feats.note(self.game.story_manager, "smash")

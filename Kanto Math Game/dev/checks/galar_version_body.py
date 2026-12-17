@@ -1,5 +1,5 @@
 # Galar's Sword / Shield pick (12-06, Jordan: "a Sword/Shield choice at the start of a new Galar game, like the other
-# regions"): src/world/galar_version.py, the pick screen src/states/galar.py (a new game's pick: galar_story part 1).
+# regions"): src/world/galar_version.py, the pick screen src/states/version_pick.py (a new game's pick: galar_story part 1).
 # Both picks reach their own Gym Leaders - Sword: Bea at Stow-on-Side, Gordie at Circhester, in their own halls (the rooms
 # "become" theirs), their Gym Trainers, teams, badges and TMs; Shield: Allister (galar_story_2) and Melony. Old saves stay
 # Shield; each side's own wild Pokemon (pools, the Wild Area's parts); the Weald's altar and the finals by version.
@@ -59,7 +59,7 @@ def gym_run(area, leader_room, signup_room, trainers, want_team, badge, tm):
 
 
 print("40) the pick: a new game asks (part 1); old saves stay Shield; the screen")
-from src.states.galar import GalarVersionState
+from src.states.version_pick import VersionState
 fl = {}
 
 
@@ -71,7 +71,7 @@ class _S:   # (a story without Galar progress / with it)
 check(_gv.needs_choice(_S()) and _gv.version(_S()) == "SHIELD", "a new Galar game: asked (and Shield till it picks)")
 fl["gl_woke"] = True
 check(not _gv.needs_choice(_S()) and fl.get("galar_version") == "SHIELD", "a Galar save from before the pick: Shield, no question")
-st = GalarVersionState(g, lambda: g.current_state)
+st = VersionState(g, "GALAR", lambda: g.current_state)
 check(set(st.art) == {"SWORD", "SHIELD"} and all(v is not None for v in st.art.values()), "the screen: Zacian and Zamazenta")
 check(_gv.VERSIONS["SWORD"]["legend_id"] == 888 and _gv.VERSIONS["SHIELD"]["legend_id"] == 889, "Sword's Zacian, Shield's Zamazenta")
 

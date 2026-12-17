@@ -2155,7 +2155,11 @@ COUMARINE = town(
           1: _gift("Fisherman", ["A wandering young Trainer! I bet you want to fish for every Pokemon in the water.",
                                  "Then how about a rod? Here you are - one Good Rod!"],
                    "GOOD_ROD", "xy_good_rod", ["Take that Good Rod for a spin, all right?"]),
-          2: _say("Incense vendor", "I've travelled all over the world collecting incenses! Each one helps a baby Pokemon hatch."),
+          2: {"text": "Incense vendor", "action": "EVENT",   # (X's stall: all nine incenses, $9600 each; 12-17)
+              "event": {"lines": ["I've travelled all over the world collecting incenses! Each one helps a baby Pokemon hatch.",
+                                  "Have the right parent hold one at the Day Care, and see what its Egg holds!"],
+                        "stock": ["SEA_INCENSE$9600", "LAX_INCENSE$9600", "ROSE_INCENSE$9600", "PURE_INCENSE$9600", "ROCK_INCENSE$9600",
+                                  "ODD_INCENSE$9600", "LUCK_INCENSE$9600", "FULL_INCENSE$9600", "WAVE_INCENSE$9600"]}},
           3: _gift("Ace Trainer", ["Totally random TM quiz! Which move makes the target lose focus and lowers its Sp. Atk?",
                                    "Confide! Correct, correct, CORRECT! As promised, a TM!"],
                    "TM288", "xy_tm_quiz", ["That was my only question - and you aced it!"]),
@@ -8569,3 +8573,26 @@ def _kalos_staff_looks(o):
 for _k in MAPS:
     _kalos_staff_looks(MAPS[_k])
 
+
+# 12-17: Z-A's Pokemon met outside its Wild Zones, where Bulbapedia's "Game locations" put them - Trubbish by the alleys'
+# bins, Ralts in the courtyards, Swirlix by the stalls, the elemental monkeys in the avenues' trees, Dedenne and Dratini up
+# on the roofs (here: the street below), the sewers' own from MM19, Beldum and Metang in Lysandre Labs (MM35). Each stands
+# in plain sight and, battled or caught, is back the next day, as the Wild Zones' Alphas are (their flag, as "zone 0").
+# No page gives these levels: they're those of the Wild Zones open by then. The number is the spot's own: add at the end.
+_ZA_STREET = [
+    (LUMIOSE_NORTH["rooms"]["alley_1"], 8, 6, 568, 9, 11, "za_mm04"), (LUMIOSE_NORTH_E["rooms"]["alley_3"], 8, 6, 568, 11, 13, "za_mm05"),
+    (LUMIOSE_PLAZAS_S, 112, 40, 280, 12, 14, "za_mm05"), (LUMIOSE_NORTH, 60, 60, 280, 18, 20, "za_mm06"),
+    (LUMIOSE_PLAZAS, 80, 66, 684, 18, 20, "za_mm06"),
+    (LUMIOSE_SOUTH_W, 40, 88, 511, 20, 22, "za_mm07"), (LUMIOSE_NORTH_E, 60, 100, 513, 20, 22, "za_mm07"),
+    (LUMIOSE_SOUTH, 70, 60, 515, 20, 22, "za_mm07"),
+    (LUMIOSE_PLAZAS, 150, 70, 702, 30, 32, "za_mm14"), (LUMIOSE_SOUTH, 120, 27, 147, 41, 43, "za_mm24"),
+    (SEWERS, 18, 19, 607, 40, 42, "za_mm19"), (SEWERS, 12, 24, 704, 40, 42, "za_mm19"), (SEWERS, 5, 12, 690, 40, 42, "za_mm19"),
+    (SEWERS, 21, 23, 714, 40, 42, "za_mm19"), (SEWERS, 8, 9, 559, 40, 42, "za_mm19"), (SEWERS, 14, 19, 686, 40, 42, "za_mm19"),
+    (LABS["rooms"]["lab_ne"], 7, 12, 374, 57, 58, "za_mm35_griselle"), (LABS["rooms"]["rest"], 10, 10, 375, 58, 59, "za_mm35_griselle"),
+]
+for _k, (_m, _x, _y, _pid, _lo, _hi, _flag) in enumerate(_ZA_STREET):
+    _add_person(_m, *(_street if id(_m) in _SEEDS else _near_open)(_m, _x, _y), {
+        "text": "Wild " + _wzname(_pid), "action": "EVENT", "_look": "mon:%d" % _pid, "color": "RED",
+        "condition": [ZA_GO, _flag, "world:kalos_story:wz_alpha:0:%d" % _k],
+        "event": {"world": "kalos_story", "wild": [[_pid, 1, _lo, _hi]], "wz_alpha": [0, _k],
+                  "lines": ["(A wild %s! It's seen you, too...)" % _wzname(_pid)]}})

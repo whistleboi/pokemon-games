@@ -42,7 +42,9 @@ def _button_row(game, specs, top, width=230, height=60, per_row=4):
 
 
 class _MenuState(GameState):
-    """Shared plumbing: a dialogue box plus a set of menu buttons."""
+    """Shared plumbing: a dialogue box plus a set of menu buttons, and a problem to answer in their place."""
+
+    math_ui = None
 
     def __init__(self, game, previous_state):
         super().__init__(game)
@@ -64,6 +66,21 @@ class _MenuState(GameState):
         self.set_buttons([])
         self.dialogue_box.reset(lines)
         self.dialogue_box.callback = then
+
+    def put_problem(self, problem, phase):
+        """Asks a problem (the text, its answer, the options) with the battle's answer buttons, which call on_answer(index)."""
+        self.dialogue_box.set_visibility(False)
+        self.set_buttons([])
+        self.problem, self.answer, self.options = problem
+        self.drop_problem()
+        self.math_ui = MathBattleUI(self.game, self.problem, self.options, self.on_answer)
+        self.game.ui_manager.add_element(self.math_ui)
+        self.asked_at = pygame.time.get_ticks()
+        self.phase = phase
+
+    def drop_problem(self):
+        if self.math_ui and self.math_ui in self.game.ui_manager.elements:
+            self.game.ui_manager.elements.remove(self.math_ui)
 
     def icon(self, item):
         img = self.game.assets.get_item_image(item)

@@ -8496,7 +8496,7 @@
    "cc~~oooo===cEccc==cFcc=....ccGc..........ccccccc",
    "ccc~~ooo==!cDccc==cDcc.....ccDccccccccccccccc!cc",
    "ccc~~ooo====......................!............>",
-   "cc~~oooo==..................N..................>",
+   "cc~~oooo==N.................N..................>",
    "cc~~oooo==.....................................>",
    "cc~~oooo==..........=====......ooo.....oooooooo>",
    "cc~~oooo==.ccccccc.=======.ccccooo.....oooooooo>",
@@ -8589,6 +8589,23 @@
       "Machop: Maaa-chop! (It's stomping the ground flat for a new building.)"
      ]
     }
+   },
+   {
+    "text": "LUCK INCENSE",
+    "action": "EVENT",
+    "no_tag": true,
+    "found": true,
+    "flag_condition": "not got_luckincense_vermilion",
+    "event": {
+     "lines": [
+      "A Luck Incense, blown in on the sea wind!"
+     ],
+     "gift_item": {
+      "LUCK_INCENSE": 1
+     },
+     "flag": "got_luckincense_vermilion"
+    },
+    "_look": "sheet:b2_item_ball.png"
    },
    {
     "text": "Officer Jenny",
@@ -12130,7 +12147,7 @@
      "cccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccc.........N.cccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccccccccc",
      "ccccccccccccccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccc..........c.ccccccccccccccccccccccccccccccc",
@@ -12198,7 +12215,10 @@
       4
      ]
     },
-    "parts": true
+    "parts": true,
+    "people": [
+     "ROCK INCENSE"
+    ]
    },
    {
     "art": [
@@ -12258,7 +12278,10 @@
    "Route 2 end",
    "Tunnel",
    "Route 11 end"
-  ]
+  ],
+  "figure_floors": {
+   "ROCK INCENSE": 1
+  }
  },
  "KANTO_ROUTE_9": {
   "art": [
@@ -22266,7 +22289,7 @@
    "<........DAccccBD...\"\"\"\"\"\"......\"\"\"\"\"\"...!.........\"\"\"\"....\"\"\"\"\"\"\".....>",
    "<.........cccccc...............X..................X...X....X...........>",
    "ccccccccccccccccc.....X.....................X..................X.......>",
-   "ccccccccccccccccc....................X.................................>",
+   "ccccccccccccccccc....................X.......N.........................>",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccc........................................................",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -22293,7 +22316,8 @@
    "_buildings_in_picture": true
   },
   "people": [
-   "TM050"
+   "TM050",
+   "ROSE INCENSE"
   ],
   "signs": [
    [
@@ -33166,7 +33190,7 @@
      "c1.c....cc...coooc..........cooooooooooc",
      "c..c....cc...coooc.................coooc",
      "cccc....cc.cccoooc...cccccc...c....coooc",
-     "cc.c....coooccoooc...cc.cccc..1....coooc",
+     "cc.c....coooccoooc...cc.cccc..1..N.coooc",
      "cc......coooccooocc.ccc.1.cc.......coooc",
      "cc......cooooooooc....c...cc...cccccoooc",
      "cc......cooooooooc..c.cc.ccc...ccc.....c",
@@ -33198,6 +33222,7 @@
     "people": [
      "NUGGET",
      "MAX ELIXIR",
+     "SEA INCENSE",
      "FULL RESTORE"
     ],
     "links": {
@@ -33300,7 +33325,7 @@
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccc",
-     "cccc....cccc..cc.....c............cccccc",
+     "cccc....cccc..cc.....c........N...cccccc",
      "ccccccc......1c..ccc.c.ccccccccc.1cccccc",
      "cccc..cccc.cccc.cc.c.c.........ccccccccc",
      "cccc.1...c...0.....ccccccccccc....cccccc",
@@ -33335,6 +33360,7 @@
      "_buildings_in_picture": true
     },
     "people": [
+     "ODD INCENSE",
      "FULL RESTORE ",
      "ULTRA BALL",
      "PP UP"
@@ -33524,7 +33550,9 @@
    "ULTRA BALL": 1,
    "PP UP": 1,
    "MAX REVIVE": 2,
-   "ULTRA BALL ": 2
+   "ULTRA BALL ": 2,
+   "SEA INCENSE": 0,
+   "ODD INCENSE": 1
   }
  },
  "POKEMON_MANSION": {
@@ -2445173,7 +2445201,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN.......................ccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................cccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....N..................ccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....N...................cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN...N...................cccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........................ccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......c...................ccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.c.....ccc..................cccccccccccccccc",
@@ -2445206,7 +2445234,7 @@
    "<..........................................................................................................ccccccccccccc.......................cccccccccccccccc",
    "<................N......................................................................................ccccccccccccccccc......................cccccccccccccccc",
    "<.....................................................................................................EDEccccccccccccccccc...................cccccccccccccccccc",
-   "<..................................................................................................ccccccccccccccccccccccc..................ccccccccccccccccccc",
+   "<.....................................................................N............................ccccccccccccccccccccccc..................ccccccccccccccccccc",
    ".................................................................................................cccccccccccccccccccccccccc...............ccccccccccccccccccccc",
    "cc............................................................................................cccccccccccccccccccccccccccccc.............cccccccccccccccccccccc",
    "ccccc.......................................................................................cccccccccccccccccccccccccccccccc...........cccccccccccccccccccccccc",
@@ -2445307,6 +2445335,35 @@
       "mega": 359,
       "is_boss_battle": true
      }
+    }
+   },
+   {
+    "text": "Wild Dratini",
+    "action": "EVENT",
+    "_look": "mon:147",
+    "color": "RED",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm24",
+     "world:kalos_story:wz_alpha:0:9"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "wild": [
+      [
+       147,
+       1,
+       41,
+       43
+      ]
+     ],
+     "wz_alpha": [
+      0,
+      9
+     ],
+     "lines": [
+      "(A wild Dratini! It's seen you, too...)"
+     ]
     }
    },
    {
@@ -2445929,6 +2445986,35 @@
      ],
      "done": [
       "Remy: Pikachu, Thunder Stone... the evolution I've waited for!"
+     ]
+    }
+   },
+   {
+    "text": "Wild Panpour",
+    "action": "EVENT",
+    "_look": "mon:515",
+    "color": "RED",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm07",
+     "world:kalos_story:wz_alpha:0:7"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "wild": [
+      [
+       515,
+       1,
+       20,
+       22
+      ]
+     ],
+     "wz_alpha": [
+      0,
+      7
+     ],
+     "lines": [
+      "(A wild Panpour! It's seen you, too...)"
      ]
     }
    },
@@ -2449653,7 +2449739,7 @@
    "cccccccccccccccccccccc...........................ccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccc........................N.NNcccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccc..........................Ncccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccc..........................cccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc................N.........cccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccc..........................ccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccc...........................cccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...........................ccccccccccccccccccccccccccccccc",
@@ -2450269,6 +2450355,35 @@
       "mega": 3,
       "is_boss_battle": true
      }
+    }
+   },
+   {
+    "text": "Wild Pansage",
+    "action": "EVENT",
+    "_look": "mon:511",
+    "color": "RED",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm07",
+     "world:kalos_story:wz_alpha:0:5"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "wild": [
+      [
+       511,
+       1,
+       20,
+       22
+      ]
+     ],
+     "wz_alpha": [
+      0,
+      5
+     ],
+     "lines": [
+      "(A wild Pansage! It's seen you, too...)"
+     ]
     }
    },
    [
@@ -2478904,7 +2479019,19 @@
     "action": "EVENT",
     "event": {
      "lines": [
-      "I've travelled all over the world collecting incenses! Each one helps a baby Pokemon hatch."
+      "I've travelled all over the world collecting incenses! Each one helps a baby Pokemon hatch.",
+      "Have the right parent hold one at the Day Care, and see what its Egg holds!"
+     ],
+     "stock": [
+      "SEA_INCENSE$9600",
+      "LAX_INCENSE$9600",
+      "ROSE_INCENSE$9600",
+      "PURE_INCENSE$9600",
+      "ROCK_INCENSE$9600",
+      "ODD_INCENSE$9600",
+      "LUCK_INCENSE$9600",
+      "FULL_INCENSE$9600",
+      "WAVE_INCENSE$9600"
      ]
     },
     "_look": "sheet:kx_waitress.png"
@@ -2484020,7 +2484147,7 @@
    "ccccccccccccccccccccccccccccccccccccccccc..............................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccc..............................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccc.............................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccc................c...........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccc................c....N......cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccc................ccc.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccc................ccc........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccc..................c......c.kccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2484778,6 +2484905,35 @@
      ]
     },
     "_look": "sheet:kx_woman_1.png"
+   },
+   {
+    "text": "Wild Ralts",
+    "action": "EVENT",
+    "_look": "mon:280",
+    "color": "RED",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm06",
+     "world:kalos_story:wz_alpha:0:3"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "wild": [
+      [
+       280,
+       1,
+       18,
+       20
+      ]
+     ],
+     "wz_alpha": [
+      0,
+      3
+     ],
+     "lines": [
+      "(A wild Ralts! It's seen you, too...)"
+     ]
+    }
    },
    {
     "text": "Beauty",
@@ -2485830,7 +2485986,7 @@
      "c..................c",
      "cN.................c",
      "c.........N........c",
-     "c..................c",
+     "c.......N..........c",
      "c..................c",
      "c..................c",
      "ccccccc......ccccccc",
@@ -2485955,6 +2486111,35 @@
        ]
       },
       "_look": "sheet:kx_fairy_tale_girl.png"
+     },
+     {
+      "text": "Wild Trubbish",
+      "action": "EVENT",
+      "_look": "mon:568",
+      "color": "RED",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm04",
+       "world:kalos_story:wz_alpha:0:0"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "wild": [
+        [
+         568,
+         1,
+         9,
+         11
+        ]
+       ],
+       "wz_alpha": [
+        0,
+        0
+       ],
+       "lines": [
+        "(A wild Trubbish! It's seen you, too...)"
+       ]
+      }
      }
     ]
    },
@@ -2486586,7 +2486771,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................ccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................ccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................ccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................Nccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccN.................Nccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................ccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................ccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................ccccccccccccc",
@@ -2487377,6 +2487562,35 @@
      },
      "done": [
       "Lebanne: Go - Zygarde's waiting!"
+     ]
+    }
+   },
+   {
+    "text": "Wild Pansear",
+    "action": "EVENT",
+    "_look": "mon:513",
+    "color": "RED",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm07",
+     "world:kalos_story:wz_alpha:0:6"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "wild": [
+      [
+       513,
+       1,
+       20,
+       22
+      ]
+     ],
+     "wz_alpha": [
+      0,
+      6
+     ],
+     "lines": [
+      "(A wild Pansear! It's seen you, too...)"
      ]
     }
    },
@@ -2491350,7 +2491564,7 @@
      "c..................c",
      "c..................c",
      "c..................c",
-     "c..................c",
+     "c.......N..........c",
      "c..................c",
      "c..................c",
      "ccccccc......ccccccc",
@@ -2491412,6 +2491626,35 @@
        "not:xy_looker_sting_3"
       ],
       "_look": "sheet:kx_blackbelt.png"
+     },
+     {
+      "text": "Wild Trubbish",
+      "action": "EVENT",
+      "_look": "mon:568",
+      "color": "RED",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm05",
+       "world:kalos_story:wz_alpha:0:1"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "wild": [
+        [
+         568,
+         1,
+         11,
+         13
+        ]
+       ],
+       "wz_alpha": [
+        0,
+        1
+       ],
+       "lines": [
+        "(A wild Trubbish! It's seen you, too...)"
+       ]
+      }
      }
     ]
    },
@@ -2492160,12 +2492403,12 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............ccccc....ccccccccccccccccc...........ccccccccc............c..cc.ccccccccccc.....cccc....................cccccccccccc...ccccccccccccc...cccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............cccc......cccccccccccccccc............ccccccc............cc..cc.cccccccccJD.....ccc..............c.......ccccccccccc...ccccccccccccc...cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............cccc......cccccccccccccccc.............ccccc.............cc..cc.cccccccccc......................cccc.......ccccccccc...ccccccccccccc...cccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................cccccccccccccccc.............................cccccc..ccccccccc......................cccccc..............c...ccccccccccccc...cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....................N..cccccccccccccccc.............................cccccc..ccccccccc......................cccccc..............c...ccccccccccccc...cccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......................cccccccccc.ccccc............................cccccccc.cccccccc................cccc...cccccccc................ccccccccccccc...ccccccccccccccccccccccccccccccc.",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccc..........cc...ccccccccc.cc.....................................cccccccccccc....c...........cccc...DMccccccc...............ccccccccccccc...ccccccccccccccccccccccccccccccc.",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccc.........cccc...DEccccccc........................................cccccccccc..ccccc..........cccc.cccccccccccccc............ccccccccccccc...ccccccccccccccccccccccccccccccc.",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccc.........cccc...cccccccc...........................................cccccccc.c.ccccc.........ccc..ccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccc.",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccc.........cccc....ccccc...............................................ccccc.....ccc..............cccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccc..",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....cccc.........cccc....ccccc...............................................ccccc.....cccN.............cccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccc..",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc................ccc......ccc..................................................c.......cc..............ccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccc..",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................cc..............ccccccc....................cccccccc................................ccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccc..",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccc........ccc............ccc..ccccc.................cccccc.ccc.......................ccc....cccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccccc...",
@@ -2492592,6 +2492835,64 @@
       "(Froakie looks you over... not impressed yet. Off it bounds, toward Rouge Plaza's Pokemon Center!)"
      ],
      "flag": "za_sm009_2"
+    }
+   },
+   {
+    "text": "Wild Swirlix",
+    "action": "EVENT",
+    "_look": "mon:684",
+    "color": "RED",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm06",
+     "world:kalos_story:wz_alpha:0:4"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "wild": [
+      [
+       684,
+       1,
+       18,
+       20
+      ]
+     ],
+     "wz_alpha": [
+      0,
+      4
+     ],
+     "lines": [
+      "(A wild Swirlix! It's seen you, too...)"
+     ]
+    }
+   },
+   {
+    "text": "Wild Dedenne",
+    "action": "EVENT",
+    "_look": "mon:702",
+    "color": "RED",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm14",
+     "world:kalos_story:wz_alpha:0:8"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "wild": [
+      [
+       702,
+       1,
+       30,
+       32
+      ]
+     ],
+     "wz_alpha": [
+      0,
+      8
+     ],
+     "lines": [
+      "(A wild Dedenne! It's seen you, too...)"
+     ]
     }
    },
    {
@@ -2500307,7 +2500608,7 @@
    "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccc...........................cccccccccccccccccc...................cccccccccccccccc...........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccc.........................ccccccccccccccccccc..................ccccccccccccccccc..........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccN.......................cccccccccccccccccccc..................DCcccccccccccccccc........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccc......................ccccccccccccccccccccc..ccc.......ccc...ccccccccccccccccccc......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccc......................ccccccccccccccccccccc.Nccc.......ccc...ccccccccccccccccccc......................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccc...................cccccccccccccccccccccc..cccc......cccc..cccccccccccccccccccc.N...................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccc..................ccccccccccccccccccccccc.ccccc.....ccccc..cccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccc...ccccccccccccccccccccccccccccccccccccccccc................ccccccccccccccccccccccccc..ccc.......ccc...cccccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2500589,6 +2500890,35 @@
      },
      "done": [
       "(Side Mission 075 complete.)"
+     ]
+    }
+   },
+   {
+    "text": "Wild Ralts",
+    "action": "EVENT",
+    "_look": "mon:280",
+    "color": "RED",
+    "condition": [
+     "world:kalos_story:za_mode",
+     "za_mm05",
+     "world:kalos_story:wz_alpha:0:2"
+    ],
+    "event": {
+     "world": "kalos_story",
+     "wild": [
+      [
+       280,
+       1,
+       12,
+       14
+      ]
+     ],
+     "wz_alpha": [
+      0,
+      2
+     ],
+     "lines": [
+      "(A wild Ralts! It's seen you, too...)"
      ]
     }
    },
@@ -2502011,22 +2502341,22 @@
      "cccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccc....N......ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccc........N..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccc...........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccc.N.........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc..N..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccc..........N..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc....N...N.N..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc..N..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccc..N..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-     "cccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc...........N.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccc..N..........ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "ccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccvvvcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
      "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -2502141,6 +2502471,35 @@
       }
      },
      {
+      "text": "Wild Scraggy",
+      "action": "EVENT",
+      "_look": "mon:559",
+      "color": "RED",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm19",
+       "world:kalos_story:wz_alpha:0:14"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "wild": [
+        [
+         559,
+         1,
+         40,
+         42
+        ]
+       ],
+       "wz_alpha": [
+        0,
+        14
+       ],
+       "lines": [
+        "(A wild Scraggy! It's seen you, too...)"
+       ]
+      }
+     },
+     {
       "text": "Mega Crystal  ",
       "action": "EVENT",
       "no_tag": true,
@@ -2502158,6 +2502517,35 @@
         "money": 500
        },
        "flag": "za_sewer_crystal_2"
+      }
+     },
+     {
+      "text": "Wild Skrelp",
+      "action": "EVENT",
+      "_look": "mon:690",
+      "color": "RED",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm19",
+       "world:kalos_story:wz_alpha:0:12"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "wild": [
+        [
+         690,
+         1,
+         40,
+         42
+        ]
+       ],
+       "wz_alpha": [
+        0,
+        12
+       ],
+       "lines": [
+        "(A wild Skrelp! It's seen you, too...)"
+       ]
       }
      },
      {
@@ -2502182,6 +2502570,64 @@
         "level": 43,
         "victory_flag": "za_klefki"
        }
+      }
+     },
+     {
+      "text": "Wild Inkay",
+      "action": "EVENT",
+      "_look": "mon:686",
+      "color": "RED",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm19",
+       "world:kalos_story:wz_alpha:0:15"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "wild": [
+        [
+         686,
+         1,
+         40,
+         42
+        ]
+       ],
+       "wz_alpha": [
+        0,
+        15
+       ],
+       "lines": [
+        "(A wild Inkay! It's seen you, too...)"
+       ]
+      }
+     },
+     {
+      "text": "Wild Litwick",
+      "action": "EVENT",
+      "_look": "mon:607",
+      "color": "RED",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm19",
+       "world:kalos_story:wz_alpha:0:10"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "wild": [
+        [
+         607,
+         1,
+         40,
+         42
+        ]
+       ],
+       "wz_alpha": [
+        0,
+        10
+       ],
+       "lines": [
+        "(A wild Litwick! It's seen you, too...)"
+       ]
       }
      },
      {
@@ -2502266,6 +2502712,64 @@
         "money": 500
        },
        "flag": "za_sewer_crystal_0"
+      }
+     },
+     {
+      "text": "Wild Noibat",
+      "action": "EVENT",
+      "_look": "mon:714",
+      "color": "RED",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm19",
+       "world:kalos_story:wz_alpha:0:13"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "wild": [
+        [
+         714,
+         1,
+         40,
+         42
+        ]
+       ],
+       "wz_alpha": [
+        0,
+        13
+       ],
+       "lines": [
+        "(A wild Noibat! It's seen you, too...)"
+       ]
+      }
+     },
+     {
+      "text": "Wild Goomy",
+      "action": "EVENT",
+      "_look": "mon:704",
+      "color": "RED",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm19",
+       "world:kalos_story:wz_alpha:0:11"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "wild": [
+        [
+         704,
+         1,
+         40,
+         42
+        ]
+       ],
+       "wz_alpha": [
+        0,
+        11
+       ],
+       "lines": [
+        "(A wild Goomy! It's seen you, too...)"
+       ]
       }
      }
     ],
@@ -2522163,7 +2522667,7 @@
      "ccc.N.N.ccc",
      "cc.......cc",
      "cc.......cc",
-     "ccc.....ccc",
+     "ccc....Nccc",
      "cc.......cc",
      "cc.......cc",
      "ccc.....ccc",
@@ -2522309,7 +2522813,36 @@
        ],
        "_look": "sheet:kx_bryony.png"
       }
-     ]
+     ],
+     {
+      "text": "Wild Beldum",
+      "action": "EVENT",
+      "_look": "mon:374",
+      "color": "RED",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm35_griselle",
+       "world:kalos_story:wz_alpha:0:16"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "wild": [
+        [
+         374,
+         1,
+         57,
+         58
+        ]
+       ],
+       "wz_alpha": [
+        0,
+        16
+       ],
+       "lines": [
+        "(A wild Beldum! It's seen you, too...)"
+       ]
+      }
+     }
     ]
    },
    "mable": {
@@ -2522415,7 +2522948,7 @@
      "ccc...cc.cc.cc.ccc",
      "c...........N..ccc",
      "c.c.............vc",
-     "c...N............c",
+     "c...N.....N......c",
      "cc...............c",
      "cccccccccccccccccc"
     ],
@@ -2522505,6 +2523038,35 @@
        "heal": true
       },
       "_look": "sheet:kx_flare_f.png"
+     },
+     {
+      "text": "Wild Metang",
+      "action": "EVENT",
+      "_look": "mon:375",
+      "color": "RED",
+      "condition": [
+       "world:kalos_story:za_mode",
+       "za_mm35_griselle",
+       "world:kalos_story:wz_alpha:0:17"
+      ],
+      "event": {
+       "world": "kalos_story",
+       "wild": [
+        [
+         375,
+         1,
+         58,
+         59
+        ]
+       ],
+       "wz_alpha": [
+        0,
+        17
+       ],
+       "lines": [
+        "(A wild Metang! It's seen you, too...)"
+       ]
+      }
      }
     ]
    },
@@ -2832378,6 +2832940,7 @@
         "THUNDER_STONE@3$3000",
         "LEAF_STONE@3$3000",
         "WATER_STONE@3$3000",
+        "LINKING_CORD@3",
         "SWEET_APPLE@3$2200",
         "TART_APPLE@3$2200",
         "RED_NECTAR@3$300",
@@ -2889750,6 +2890313,7 @@
         "THUNDER_STONE@3$3000",
         "LEAF_STONE@3$3000",
         "WATER_STONE@3$3000",
+        "LINKING_CORD@3",
         "SWEET_APPLE@3$2200",
         "TART_APPLE@3$2200",
         "RED_NECTAR@3$300",
@@ -2889867,6 +2890431,7 @@
         "THUNDER_STONE@3$3000",
         "LEAF_STONE@3$3000",
         "WATER_STONE@3$3000",
+        "LINKING_CORD@3",
         "SWEET_APPLE@3$2200",
         "TART_APPLE@3$2200",
         "RED_NECTAR@3$300",
@@ -2916232,6 +2916797,7 @@
         "THUNDER_STONE@3$3000",
         "LEAF_STONE@3$3000",
         "WATER_STONE@3$3000",
+        "LINKING_CORD@3",
         "SWEET_APPLE@3$2200",
         "TART_APPLE@3$2200",
         "RED_NECTAR@3$300",
@@ -2916733,6 +2917299,7 @@
         "THUNDER_STONE@3$3000",
         "LEAF_STONE@3$3000",
         "WATER_STONE@3$3000",
+        "LINKING_CORD@3",
         "SWEET_APPLE@3$2200",
         "TART_APPLE@3$2200",
         "RED_NECTAR@3$300",

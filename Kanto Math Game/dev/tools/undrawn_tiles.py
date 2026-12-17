@@ -3,7 +3,7 @@ The games' own walk data runs on there; Scarlet, Sword and X never let you reach
 (dev/checks/live3d_ground_body.py: SWEEP=xy_ DUMP=1 ...) and writes dev/builders/undrawn_tiles.json, which
 dev/builders/build_town_maps.py shuts ("sand <map>": opens, beach the import took for water). A tile stays open if shutting it would cut the map in two, or if anything is on it
 (a way out, a person, a scene). Paldea's are shut by its own builder (_shut_air).
-    python dev/tools/undrawn_tiles.py dev/checks/out/dump_xy_.pkl [...]        (places in those dumps are written afresh)"""
+    python dev/tools/undrawn_tiles.py dev/checks/out/dump_xy_.pkl [...]        (adds to the list: the dumps are of maps built with it)"""
 import json
 import os
 import pickle
@@ -141,8 +141,6 @@ def main(files):
             own = [q for q in own if q[0] == place] or own
             if ":" in place and place.split(":")[0] in maps and place.split(":")[1] in (maps[place.split(":")[0]].get("rooms") or {}):
                 own = [(place, maps[place.split(":")[0]]["rooms"][place.split(":")[1]])]
-            for n in {q[0] for q in own} or {place}:
-                out.pop(n, None)
             if not bad or place in LEAVE or place.split("#")[0] in LEAVE:
                 continue
             if not own:
@@ -155,6 +153,7 @@ def main(files):
             if go:
                 print("%s (%s): %d with nothing drawn, %d shut" % (n, place, len(bad), len(go)))
             if go:
+                go |= {tuple(int(v) for v in t.split(",")) for t in out.get(n, "").split()}
                 out[n] = " ".join("%d,%d" % t for t in sorted(go, key=lambda t: (t[1], t[0])))
     for place, (scene, sand, T) in sands.items():
         n = place[:-2] if place.endswith("#0") else next((n for n, r in pic.get(scene[:-4], []) + pic.get(scene[2:-4], [])), None)
@@ -163,6 +162,7 @@ def main(files):
             print("sand, no map of its own:", place, scene, len(sand))
             continue
         print("%s (%s): %d of sand read as water" % (n, place, len(sand)))
+        sand |= {tuple(int(v) for v in t.split(",")) for t in out.get("sand " + n, "").split()}
         out["sand " + n] = " ".join("%d,%d" % t for t in sorted(sand, key=lambda t: (t[1], t[0])))
     with open(OUT, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(dict(sorted(out.items())), indent=1) + "\n")

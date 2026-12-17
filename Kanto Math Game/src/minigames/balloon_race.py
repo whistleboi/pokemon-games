@@ -15,7 +15,7 @@ import os
 import pygame
 
 from src.config import FPS
-from src.minigames.base import Minigame
+from src.minigames.question import QuestionGame
 from src.ui import theme
 
 # course -> (area name, balloons to pop, seconds, balloon gap seconds, wind speed (screen widths a second))
@@ -33,7 +33,7 @@ REACH = 0.06                      # (how near counts as reaching one: screen wid
 COLOURS = ((230, 70, 70), (250, 200, 60), (80, 150, 235), (120, 200, 90), (220, 120, 220))
 
 
-class BalloonRace(Minigame):
+class BalloonRace(QuestionGame):
     key = "balloon_race"
     title = "Balloon Race"
     how = ("Steer Braviary up and down into the balloons. Reach one and answer its question to pop it - quickly, before"
@@ -73,23 +73,9 @@ class BalloonRace(Minigame):
         self.final = 0
 
     # ---- input
-    def _answer_rects(self):
-        n = len(self.question[2]) if self.question else 0
-        w, gap = 200, 24
-        x0 = self.W // 2 - (n * w + (n - 1) * gap) // 2
-        return [pygame.Rect(x0 + i * (w + gap), self.area.top + 86, w, 70) for i in range(n)]
-
-    def _answer(self, i):
-        q = self.question
-        if not q or q[3] is not None or i >= len(q[2]):
-            return
-        q[3] = str(q[2][i]) == str(q[1])
-        self._settle()
-
     def on_tap(self, pos):
-        for i, r in enumerate(self._answer_rects()):
-            if r.collidepoint(pos):
-                return self._answer(i)
+        if self._tap_answer(pos):
+            return
         self.climb = 1 if pos[1] < self._sky_y(0.5) else -1
 
     def on_release(self, pos):
@@ -100,12 +86,8 @@ class BalloonRace(Minigame):
             self.climb = 1
         elif key in (pygame.K_DOWN, pygame.K_s):
             self.climb = -1
-        elif key in (pygame.K_1, pygame.K_KP1):
-            self._answer(0)
-        elif key in (pygame.K_2, pygame.K_KP2):
-            self._answer(1)
-        elif key in (pygame.K_3, pygame.K_KP3):
-            self._answer(2)
+        else:
+            self._key_answer(key)
 
     def handle_events(self, events):
         for e in events:   # (a key let go: Braviary glides level)
@@ -114,21 +96,14 @@ class BalloonRace(Minigame):
         return super().handle_events(events)
 
     # ---- play
-    def _ask(self):
-        story = self.game.story_manager
-        try:
-            text, ans, opts = self.game.math.generate(story.get_math_level(), num_options=3)
-        except Exception:   # (no math engine: a plain sum)
-            a, b = self.rng.randint(1, 9), self.rng.randint(1, 9)
-            text, ans = f"{a} + {b} = ?", a + b
-            opts = sorted({ans, ans + 1, max(0, ans - 2)})
-        self.question = [text, ans, list(opts), None]
-
     def grab(self, balloon):
         """Braviary reaches a balloon: hold it, and its question comes up."""
         self.balloons.remove(balloon)
         self.held = [balloon, HOLD]
         self._ask()
+
+    def _answered(self):
+        self._settle()
 
     def _settle(self):
         """The held balloon's answer is in (or its time is up): popped, or away on the wind."""
@@ -246,17 +221,10 @@ class BalloonRace(Minigame):
         if self.held is not None:
             self._balloon(screen, self._px() + 60, py - 70, self.held[0][2], held=True)
         f = self.fonts
-        if self.question:
-            q = self.question
-            box = pygame.Rect(0, 0, 560, 64)
-            box.midtop = (self.W // 2, a.top + 14)
-            theme.draw_textbox(screen, box)
-            theme.shadow_text(screen, q[0], f["button"], box.centerx, box.centery - f["button"].get_height() // 2 + 14, align="center")
-            for i, r in enumerate(self._answer_rects()):
-                theme.command_button(screen, r, f"{i + 1}:  {q[2][i]}", f["label"], theme.POKEMON)
-            if self.held is not None:   # (the time left to answer)
-                w = int(560 * self.held[1] / HOLD)
-                pygame.draw.rect(screen, (255, 220, 90), (box.x, box.bottom + 4, w, 6))
+        box = self._draw_question(screen)
+        if box and self.held is not None:   # (the time left to answer)
+            w = int(560 * self.held[1] / HOLD)
+            pygame.draw.rect(screen, (255, 220, 90), (box.x, box.bottom + 4, w, 6))
         theme.shadow_text(screen, f"POPPED {self.popped} / {self.target()}", f["button"], 30, a.bottom - 60, color=(255, 255, 255))
         theme.shadow_text(screen, f"TIME {max(0, self.left) // FPS}", f["button"], self.W - 220, a.bottom - 60, color=(255, 255, 255))
         for x, y, text, _t in self.popups:

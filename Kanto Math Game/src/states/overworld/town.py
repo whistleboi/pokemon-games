@@ -371,32 +371,11 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
             from src.states.sinnoh import SinnohVersionState
             self.game.change_state(SinnohVersionState(self.game, lambda: CityState(self.game)))
             return
-        from src.world import unova_version as _uv
-        if _uv.needs_choice(self.game.story_manager):   # (Black 2 or White 2, the first time you're in Unova: Jordan 11-20)
-            from src.states.unova import UnovaVersionState
-            self.game.change_state(UnovaVersionState(self.game, lambda: CityState(self.game)))
-            return
-        from src.world import kalos_version as _kv
-        if _kv.needs_choice(self.game.story_manager):   # (X or Y, the first time you're in Kalos - moved here from another
-            from src.states.kalos import KalosVersionState   #  region too, not only a new game; the encyclopedia's card 11-30)
-            self.game.change_state(KalosVersionState(self.game, lambda: CityState(self.game)))
-            return
-        from src.world import alola_version as _av
-        if _av.needs_choice(self.game.story_manager) and self.game.story_manager.starting_region != "ALOLA":   # (Sun or Moon,
-            #  for a player moved here from another region: a new Alola game picks it in its opening)
-            from src.states.alola import AlolaVersionState   # (the first time you're in Alola; the encyclopedia's card 12-01)
-            self.game.change_state(AlolaVersionState(self.game, lambda: CityState(self.game)))
-            return
-        from src.world import galar_version as _gv
-        if _gv.needs_choice(self.game.story_manager):   # (Sword or Shield, the first time you're in Galar: Jordan 12-06;
-            from src.states.galar import GalarVersionState   #  an old Shield save is marked Shield and skips it)
-            self.game.change_state(GalarVersionState(self.game, lambda: CityState(self.game)))
-            return
-        from src.world import paldea_version as _pv
-        if _pv.needs_choice(self.game.story_manager):   # (Scarlet or Violet, the first time you're in Paldea; questions/PALDEA.md 7)
-            from src.states.paldea import PaldeaVersionState
-            self.game.change_state(PaldeaVersionState(self.game, lambda: CityState(self.game)))
-            return
+        from src.states import version_pick as _vp
+        _pick = _vp.needed(self.game.story_manager)   # (Black 2 / White 2, X / Y..., the first time you're in the region - moved here
+        if _pick and not (_pick == "ALOLA" and self.game.story_manager.starting_region == "ALOLA"):   #  from another region too;
+            self.game.change_state(_vp.VersionState(self.game, _pick, lambda: CityState(self.game)))   #  a new Alola game picks it
+            return                                                                                     #  in its opening)
         if self.game.story_manager.needs_rival_choice():  # this region's rival, picked and named
             from src.states.menus import RivalSelectionState
             self.game.change_state(RivalSelectionState(
