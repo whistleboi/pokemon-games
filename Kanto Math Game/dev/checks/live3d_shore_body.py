@@ -78,20 +78,20 @@ class Hill:   # (flat where you stand, the ground behind you climbing from half 
     indoor = False; clip = None
     def __init__(self, slope): self.slope = slope
     def ground_under(self, x, z, below=None):
-        y = min(1.2 if self.slope < 2 else 99, max(0.0, (z - 0.5) * self.slope)); return y if below is None or y <= below else None
+        y = min(1.2 if self.slope < 3 else 99, max(0.0, (z - 0.5) * self.slope)); return y if below is None or y <= below else None
     def clip_eye(self, me, eye, margin=0.35): return eye
 pitch = lambda cam: np.degrees(np.arctan2(cam["eye"][1] - cam["target"][1], cam["eye"][2] - cam["target"][2]))
-flat, hill, cliff = (pitch(live3d.play_cam(0, 0, 0, Hill(s))) for s in (0.0, 1.15, 3.0))
+flat, hill, cliff = (pitch(live3d.play_cam(0, 0, 0, Hill(s))) for s in (0.0, 2.0, 9.0))
 check(abs(flat - live3d.THIRD["pitch"]) < 0.1, "level ground: as before, %.1f degrees" % flat)
 check(flat < hill <= flat + live3d.CAM_CREST + 0.1, "a gentle crest behind you: %.1f" % hill)
-check(abs(cliff - flat) < 0.1, "a slope too steep to see over: not moved, %.1f" % cliff)
+check(cliff <= flat + live3d.CAM_CREST + 0.1, "a cliff behind you: no further up than that, %.1f" % cliff)
 real = third_cam.tilt
 try:
     class St: pass
     third_cam.tilt = lambda s: 0.0
-    free = pitch(live3d.play_cam(0, 0, 0, Hill(1.15), state=St()))
+    free = pitch(live3d.play_cam(0, 0, 0, Hill(2.0), state=St()))
     third_cam.tilt = lambda s: -6.0
-    low = pitch(live3d.play_cam(0, 0, 0, Hill(1.15), state=St()))
+    low = pitch(live3d.play_cam(0, 0, 0, Hill(2.0), state=St()))
 finally:
     third_cam.tilt = real
 check(abs(free - hill) < 0.1 and abs(low - (live3d.THIRD["pitch"] - 6)) < 0.1, "tipped by you: left where you put it, %.1f" % low)

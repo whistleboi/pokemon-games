@@ -5582,6 +5582,7 @@ def _ud_join(least=40):
     _mouth). Smaller scraps no spot reaches are shut. -> spots added."""
     import numpy as _np
     added = 0
+    gem = {(k, *q) for k, tl in UD_GEMS.values() for q in tl}   # (12-17: never on a cluster's own tiles)
     while True:
         seen, lab = _ud_reach()
         got, out = [], {}
@@ -5593,10 +5594,12 @@ def _ud_join(least=40):
                         continue
                     cx, cz = _cell(k, x, y)
                     if (k, p) in seen:
+                        if k == "CRYSTAL_CHAMBER" or (k, x, y) in gem:
+                            continue
                         got.append((cx, cz, k, x, y))
                     else:
-                        out.setdefault((k, p), []).append((cx, cz, k, x, y))
-        big = {q: v for q, v in out.items() if len(v) >= least}
+                        out.setdefault((k, p), []).append((cx if (k, x, y) not in gem else 1e6, cz, k, x, y))
+        big = {q: v for q, v in out.items() if len(v) >= least and q[0] != "CRYSTAL_CHAMBER"}   # (12-17: only by its own passage)
         if not big:
             for (k, p), v in out.items():   # (the scraps: shut)
                 for _cx, _cz, _k, x, y in v:
@@ -5640,6 +5643,7 @@ for _k, _m in UD.items():
         for _x, _c in enumerate(_r):
             if _c in OPEN and _lab[_k][_y][_x]:
                 assert (_k, _lab[_k][_y][_x]) in _seen, "%s: %d,%d out of reach" % (_k, _x, _y)
+assert not any(KEYS["CRYSTAL_CHAMBER"] in _m["exits"].values() for _k, _m in UD.items() if _k == "UNDERDEPTHS_UPPER"), "a climb into the crystal chamber"
 _seen0, _lab0 = _ud_reach(gems_open=False)   # (with the clusters standing, the chamber is out of reach: they bar the way)
 UD_GATED = {_k: sum(1 for _y, _r in enumerate(_m["art"]) for _x, _c in enumerate(_r)   # (open tiles reached with the clusters
                    if _c in OPEN and _lab0[_k][_y][_x] and (_k, _lab0[_k][_y][_x]) in _seen0)   #  standing, per map)
