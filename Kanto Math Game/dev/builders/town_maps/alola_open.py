@@ -530,7 +530,7 @@ _shore = [(x, y) for y, r in enumerate(_hb["art"]) for x, c in enumerate(r) if c
                   for u, v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))]
 _move_person(_hb, _ln, min(_shore, key=lambda t: (abs(t[0] - _ln[0]) + abs(t[1] - _ln[1]), t[1], t[0])), {})
 # Brooklet Hill's den: Sun and Moon's Totem Wishiwashi (a fish) waits in its pool, not on the sand beside it.
-_move_person(MAPS["BROOKLET_HILL"]["rooms"]["den"], (32, 25), (37, 25), {})
+_move_person(MAPS["BROOKLET_HILL"]["rooms"]["den"], (32, 25), (39, 24), {})
 
 # ---------------------------------------------------------------------------- route trainers stood sensibly (12-07)
 # Jordan 12-07: the exact spots from the file can wait (A1), but trainers should stand in sensible places, not

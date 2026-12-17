@@ -10,6 +10,16 @@ import json
 import os
 
 GEO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "alola_geo.json"), encoding="utf-8"))
+# (12-17: dry beach the file's grid calls water - undrawn_tiles.json's "sand" lists - is sand before anyone is placed, so
+#  swimmers, splashes and Totems asked for "in the water" stand in what is)
+for _n, _t in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "undrawn_tiles.json"), encoding="utf-8")).items():
+    if _n.startswith("sand "):
+        _gr = GEO[_n[5:].replace(":", "_").upper()]
+        _rs = [list(r) for r in _gr["rows"]]
+        for _x, _y in (map(int, q.split(",")) for q in _t.split()):
+            if _rs[_y][_x] == "o":
+                _rs[_y][_x] = "."
+        _gr["rows"] = ["".join(r) for r in _rs]
 LETTERS = "ABCEFGHIJKLMOPQRSTUVWYZ"          # (building letters: not D, N or X)
 FACE = {0: "u", 1: "d", 2: "l", 3: "r"}
 LOOK = {}   # (Ultra Moon's person model -> its sheet: filled place by place as each is identified)
