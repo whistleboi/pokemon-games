@@ -61,7 +61,7 @@ def main(args):
         new, at = {}, {}
         for place, (scene, off, T) in pickle.load(open(dump, "rb")).items():
             key = os.path.splitext(scene)[0]
-            if key in have and key not in REDO:
+            if (key in have or REDO) and key not in REDO:   # (with REDO: only those scenes, so a lane touches its own keys)
                 continue
             redo = key in REDO
             got, want = lift(T, covered=redo, indoor=redo and is_indoor(region, scene))

@@ -73,13 +73,15 @@ with tempfile.TemporaryDirectory() as d:
         os.chdir(d)
         os.makedirs("assets/3d/test")
         json.dump({"P_A": [[[0, 0], 12.0]], "P_B": [[[1, 1], 12.0]]}, open("assets/3d/test/_lifted.json", "w"))
-        pickle.dump({"A#0": ("P_A.npz", (0, 0), place(rock)), "B#0": ("P_B.npz", (0, 0), place(rock))}, open("d.pkl", "wb"))
+        pickle.dump({"A#0": ("P_A.npz", (0, 0), place(rock)), "B#0": ("P_B.npz", (0, 0), place(rock)),
+                     "C#0": ("P_C.npz", (0, 0), place(rock))}, open("d.pkl", "wb"))
         ls.REDO[:] = ["P_A"]
         ls.main(["test=d.pkl"])
         out = json.load(open("assets/3d/test/_lifted.json"))
         a = {tuple(t): h for t, h in out.get("P_A", [])}
         check(len(a) == len(rock) + 1 and a.get((0, 0)) == 12.0, f"REDO: the rock lifted, the earlier lift kept ({len(a)})")
         check(out.get("P_B") == [[[1, 1], 12.0]], "a scene not in REDO keeps its own lifts as they were")
+        check("P_C" not in out, "with REDO, a scene not named gets nothing, even one with no lifts yet (a lane touches its own keys)")
     finally:
         ls.REDO[:] = []
         os.chdir(here)
