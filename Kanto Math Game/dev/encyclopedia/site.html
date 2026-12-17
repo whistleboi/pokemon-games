@@ -142,7 +142,7 @@ function home() {
   const walks = walksHTML();
   return `<div class="crumb">Kanto Math Game</div><h1>Pokémath Encyclopedia</h1>
     <p class="lede">The game's own guide, written from its data: the story in order, and a page for every place, Pokémon, item and important trainer. Names in the tables and text link to their pages. An <span class="ours">ours</span> tag marks something none of that region's source games have.</p>
-    <p class="count"><b>${SITE.pages.toLocaleString("en-US")}</b> pages so far</p>
+    <p class="count"><b>${SITE.pages.toLocaleString("en-US")}</b> pages so far · <a href="#mechanic-credits">Who drew the Pokémon icons</a></p>
     <div class="cards">${national}${live}${later}</div>${walks}`;
 }
 
