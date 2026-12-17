@@ -40,6 +40,23 @@ def _who(text):
 
 SPECIES = json.load(open(os.path.join(F.A, "data", "species_data.json"), encoding="utf-8"))
 SPECIES = SPECIES.get("species", SPECIES)
+_B = _src("pokemon", "breeding.py")
+INCENSE = eval(re.search(r"^INCENSE_BABIES = (\{.*?\})", _B, re.M | re.S).group(1))
+NO_INCENSE = eval(re.search(r"^NO_INCENSE_REGIONS = (\{.*?\})", _B, re.M).group(1))
+
+
+def _street(o, quests={}):
+    """Lumiose's own wild Pokemon (za_mode people with "wz_alpha": [0, n]): out once a main mission is done, met once a day."""
+    if not quests:
+        def walk(x):
+            for v in x.values() if isinstance(x, dict) else x:
+                if isinstance(v, dict) and v.get("type") == "MAIN" and v.get("completed_flag"):
+                    quests.setdefault(v["completed_flag"], v["title"])
+                if isinstance(v, (dict, list)):
+                    walk(v)
+        walk(json.load(open(os.path.join(F.A, "data", "kalos_area_data.json"), encoding="utf-8")))
+    after = next((quests[c] for c in o.get("condition") or [] if c in quests), None)
+    return "Waits there to battle you, once a day" + (f", after the mission \u201c{F.fix(after)}\u201d" if after else "")
 
 
 class Ways:
@@ -69,11 +86,11 @@ def _events():
     return EVENTS
 
 
-def scan(o, place, who, out, seen):
+def scan(o, place, who, out, seen, up=None):
     """Every Pokemon handed over or standing somewhere in this map's data."""
     if isinstance(o, list):
         for v in o:
-            scan(v, place, who, out, seen)
+            scan(v, place, who, out, seen, up)
         return
     if not isinstance(o, dict):
         return
@@ -117,9 +134,9 @@ def scan(o, place, who, out, seen):
         elif k == "wild_fixed" and isinstance(v, list) and v:
             out.add(v[0], "meet", place, "Jumps out at you" + lv(v[1] if len(v) > 1 else None))
         elif k == "wild" and isinstance(v, list):
-            for r in v:
+            for r in v if (o.get("wz_alpha") or [0])[0] == 0 else []:   # (a Wild Zone's Alphas: listed with their zone, below)
                 if isinstance(r, list) and r:
-                    out.add(r[0], "meet", place, "Jumps out at you")
+                    out.add(r[0], "meet", place, _street(up) if o.get("wz_alpha") else "Jumps out at you")
         elif k == "beast_hunt" and isinstance(v, list):
             for r in v:
                 if isinstance(r, dict):
@@ -138,7 +155,7 @@ def scan(o, place, who, out, seen):
                 seen.add((place, v))
                 scan(_events()[v], place, who, out, seen)
         elif isinstance(v, (dict, list)):
-            scan(v, place, who, out, seen)
+            scan(v, place, who, out, seen, o)
 
 
 def _dens(v, place, out, side=""):
@@ -200,6 +217,7 @@ def ways(region, items, wild, dex, words):
     family = pairs()
     nursery = None if region in ("lumiose", "hisui") else DAY_CARE.get(region) or ("the Day Care" if any('"DAYCARE"' in json.dumps(F.PLACES.get(k) or {}) + json.dumps(F.MAPS.get(k) or {}) for k in keys) else None)
     out.need = {}
+    laid = set()   # (the incense babies whose Egg row is in: shown beside any other way)
     changed = True
     while changed:
         changed = False
@@ -213,6 +231,18 @@ def ways(region, items, wild, dex, words):
                 if b not in have:
                     have.add(b)
                     changed = True
+            if nursery and b in have:   # (breeding.INCENSE_BABIES: either parent holds the incense; Paldea's picnics don't ask for one)
+                baby, inc = INCENSE.get(int((SPECIES.get(str(b)) or {}).get("egg") or b), (None, None))
+                if baby and baby not in laid and not (region == "galar" and baby == 439):   # (Galar's Mr. Mime is Galarian: its Eggs are too)
+                    free = region.upper() in NO_INCENSE
+                    if free or inc in items:
+                        laid.add(baby)
+                        have.add(baby)
+                        out.need.pop(baby, None)
+                        out.got.setdefault(baby, []).append({"k": "hatch", "p": None, "w": nursery, "m": b, **({} if free else {"i": F.item_name(inc)})})
+                        changed = True
+                    elif baby not in have:
+                        out.need[baby] = inc
             if nursery and b in have and a not in have:   # (src/pokemon/breeding.py egg_species: the bottom of its line)
                 sp = SPECIES.get(str(b)) or {}
                 a = int(sp.get("egg") or b)
@@ -221,6 +251,9 @@ def ways(region, items, wild, dex, words):
                 have.add(a)
                 out.got.setdefault(a, []).append({"k": "hatch", "p": None, "w": nursery, "m": b})
                 changed = True
+    if nursery and 490 in have:   # (breeding.PHIONE)
+        have.add(489)
+        out.got.setdefault(489, []).append({"k": "hatch", "p": None, "w": nursery, "m": 490})
     if 290 in have and 292 not in have:   # (evolution.py "shed")
         have.add(292)
         out.got.setdefault(292, []).append({"k": "evolve", "p": None, "w": "appears beside Ninjask, with a free spot in your party", "m": 290})
@@ -306,11 +339,6 @@ def extra(region, out, keys, items):
                     days.setdefault(x, []).append(t.title())
         for x, ts in days.items():
             out.add(x, "meet", "FRIEND_SAFARI", f"On days the {' or '.join(ts)} Safari is open")
-        for k in keys:   # (dungeon._wild_for_pool "smash": a broken rock here draws on the place's whole table)
-            if (F.MAPS.get(k) or {}).get("smash_wild"):
-                for t in ((P.get(k) or {}).get("wild_tables") or {}).values():
-                    for sl in t.get("rock_smash") or []:
-                        out.add(sl[0], "meet", k, "Rock Smash")
     if region == "lumiose":
         for th in (A.get("HYPERSPACE_THEMES") or {}).values():
             for x in A.get(th.get("wild_pool_percentages") or "") or {}:   # (src/states/overworld/hyperspace.py)
@@ -364,14 +392,14 @@ EVO_ALIAS = {"UP_GRADE": "UPGRADE"}
 def region_items(region, known):
     """The evolution items this region gives or sells: its item pages', any its maps' data names, a department store's shelf
     (src/states/systems/mart.py: every evolution item), and the shops written in the code."""
-    ev = {EVO_ALIAS.get(h["item"], h["item"]) for h in F.EVO.get("pairs", {}).values() if h.get("item")} | set(FOSSILS)
+    ev = {EVO_ALIAS.get(h["item"], h["item"]) for h in F.EVO.get("pairs", {}).values() if h.get("item")} | set(FOSSILS) | {i for _b, i in INCENSE.values()}
     keys = _keys(region)
     text = " ".join(json.dumps(F.MAPS.get(k) or {}) + json.dumps(F.PLACES.get(k) or {}) for k in keys)
     from src.world.story_events import EVENTS
     text += " ".join(json.dumps(v) for n, v in EVENTS.items() if f'"{n}"' in text)
     have = {EVO_ALIAS.get(i, i) for i in known} | {i for i in ev if f'"{i}' in text} | ({"UPGRADE"} if '"UP_GRADE' in text else set())
     if any((F.PLACES.get(k) or {}).get("department_store") or k in ("CELADON_CITY", "GOLDENROD_CITY") for k in keys):
-        have |= ev - {"UPGRADE", "CRYSTAL_STONE"} - set(FOSSILS)
+        have |= ev - {"UPGRADE", "CRYSTAL_STONE"} - set(FOSSILS) - {i for _b, i in INCENSE.values()}
     mod = lambda n: __import__("src.world." + n, fromlist=["x"])
     more = []
     if region == "hisui":
