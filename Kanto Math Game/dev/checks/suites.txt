@@ -71,7 +71,7 @@ device_menu            systems  ui                 # (12-15, Systems 2: the MENU
 hisui_map              systems  ui                 # (12-15, Systems 2: Hisui's own maps from Legends: Arceus on the Town Map and the Arc Phone: you, goal, outbreaks, clouds)
 kalos_pss              systems  ui                 # (12-15, Systems 2: Kalos's PSS played alone - friends' battles, rematches, a trade, Wonder Trade, calls, the screen)
 trading                systems  world,ui           # (12-15: every region's Wonder Trade by base stats, the Version Trade, Hisui's notice board)
-free_cam               systems  world,live3d   # (12-16: Hisui, Galar, Paldea - the camera left where you put it, the wheel's distance, walking by the screen off the grid)
+free_cam               systems  world,live3d   # (12-16: Kalos, Alola, Hisui, Galar, Paldea - the camera left where you put it, the wheel's distance, walking by the screen off the grid)
 cam_drag               systems  world,live3d,quick   # (12-10: middle mouse turns / tips the live 3D camera where it turns - third_cam.mouse; Hisui, Paldea, Galar)
 ds3d                   systems  world,live3d
 ds3d_b                 systems  world,live3d    # (12-14: ds3d's second half - every Unova place live in 3D, Unova's seasons)
