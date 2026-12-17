@@ -19,14 +19,14 @@ ls = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ls)
 
 
-def place(cover, w=15, h=15, solid=True, ch="."):
+def place(cover, w=15, h=15, solid=True, ch=".", wet=False):
     """A flat place at height 10, land drawn at your feet everywhere, and over some tiles something more: cover {tile: height over}."""
     T = {}
     for y in range(h):
         for x in range(w):
-            ys = [(10.0, 1, 0, True)]
+            ys = [(10.0, 1, 0, True, False)]
             if (x, y) in cover:
-                ys.append((10.0 + cover[(x, y)], 1, 1, solid))
+                ys.append((10.0 + cover[(x, y)], 1, 1, solid, wet))
             T[(x, y)] = (10.0, ch, ys)
     return T
 
@@ -66,8 +66,17 @@ check(len(got) == 49 and not any(t[1] <= 2 for t in got), f"a rock beside an awn
 step = {(6, 6): 0.3, (7, 6): 0.3, (6, 7): 0.5}   # (a little stall counter / building step, rising 0.3 then 0.5: three tiles)
 got, _ = ls.lift(place(step), covered=True)
 check(not got, f"a model only three tiles would stand on (a stall's step): left alone ({len(got)})")
+shallows = {**ring(7, 7, [0.6, 0.5, 0.4, 0.3])}   # (12-17, Systems: a sea sheet over a sloping beach, rising gently like a rock)
+got, _ = ls.lift(place(shallows, wet=True), covered=True)
+check(not got, f"never onto water drawn over shallows: you wade in it ({len(got)})")
 got, _ = ls.lift(place(rock, ch="o"), covered=True)
 check(not got, f"never in water ({len(got)})")
+
+try:
+    ls.lift({(0, 0): (10.0, ".", [(10.0, 1, 0, True)])}, covered=True)
+    check(False, "an old sweep that doesn't mark water: refused")
+except SystemExit:
+    check(True, "an old sweep that doesn't mark water: refused (sweep again)")
 
 # the whole tool: REDO keeps a scene's earlier lifts where the new rule doesn't reach, and an indoor scene gets none
 with tempfile.TemporaryDirectory() as d:
