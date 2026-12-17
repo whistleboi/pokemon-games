@@ -1243,5 +1243,5 @@ Every line above was sorted against main 0b53e902d; the sorted list and Jordan's
 - Surf tables: the file's swimmers for each area, sea or fresh by how much of each the map holds (dev/builders/paldea_surf.py). One map has one Surf table, so a map with both mixes them. By version like the seas (12-15): Skrelp and Dragalge Scarlet's, Clauncher and Clawitzer Violet's, the only split swimmers in the file; the other version's come in Tera Raids and the Version Trade.
 - East Sea 2 and North Sea 1 no longer join: our hop between them (12-09) crossed the mountain border. Each is swum to from its own coast.
 - A save on ground that is water now wakes on the nearest land.
-- To fix: across the open sea some far-off cliffs end in jagged, cut-off edges (several sea maps; the hub's notes, paldea_sea_level_places.png).
+- Done 12-16: the far-off cliffs with cut-off edges. The whole mainland now stands behind every outdoor map at the file's far detail, out to a hazy horizon, from any camera angle or distance (src/dungeon/far_land.py, assets/3d/paldea/far; kanto_handoff/paldea_rom_tools/far_land.py). Trees aren't in the far copy: past a map's own scene the hills are bare. Kitakami, the Terarium and the crater keep their own edges.
 - Battle pictures re-shot, 14 maps with a new water one.
