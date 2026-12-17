@@ -9,7 +9,8 @@ The buttons follow Pokemon Scarlet and Violet's default controls.
 |---|---|---|---|
 | Left stick, D-pad | Walk | Move the cursor (hold to go on) | Move the cursor |
 | Left stick pressed in | Dash, till you let the stick go | | |
-| Right stick | Turn the camera (Galar, Paldea, Hisui); elsewhere a pointer | Pointer (A taps) | Pointer |
+| Right stick | Turn the camera (Kalos, Alola, Galar, Hisui, Paldea); elsewhere a pointer | Pointer (A taps) | Pointer |
+| Right stick pressed in | The camera's distance, in the same regions (the mouse wheel on a computer) | | |
 | A | Talk, look, pick up | Confirm | Confirm |
 | B | Turbo on the Rotom Bike | Back; moves text on | Back; moves text on |
 | X | Menu | Close the menu; letters, at a name box | The Bag; the next Ball when catching |

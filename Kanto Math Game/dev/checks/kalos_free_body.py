@@ -1,7 +1,8 @@
-# Free movement (12-07, Jordan: "add free movement to kalos"; routes turn smoothly, every region later - src/world/free_move.py).
+# Free movement (12-07, Jordan: "add free movement to kalos" - src/world/free_move.py; 12-16 "Yes kalos free camera": the camera
+# is yours on routes too, as in the other open regions - the smooth turning gone; the angles themselves are free_cam's).
 # Holds the arrows down (state._fm_way) in a Kalos town, a room and on a route, and checks you walk off the grid: in between
-# tiles, at an even speed, over plain ground through the walker's own steps, up to walls and no further, a turn on a route
-# swinging the camera; and that another region (Kanto) still steps tile by tile. Glue after harness_head.py:
+# tiles, at an even speed, over plain ground through the walker's own steps, up to walls and no further, a route
+# the same with the camera left alone; and that another region (Kanto) still steps tile by tile. Glue after harness_head.py:
 #   bash dev/checks/run.sh kalos_free
 import math
 from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib's town() / walked() use them)
@@ -52,8 +53,8 @@ def tile(st):
 
 print("1) a town (Santalune City): the camera north, the arrows by the screen")
 st = town("SANTALUNE_CITY", (30, 24))
-check(type(st).__name__ == "WalkTownState" and free_move.on(st), "Santalune City: walked freely (KALOS in FREE_REGIONS, live 3D)")
-check(st._fm_fixed(), "a town keeps the camera north (third_cam.fixed)")
+check(type(st).__name__ == "WalkTownState" and free_move.on(st), "Santalune City: walked freely (third_cam.SWING_REGIONS, live 3D)")
+check(third_cam.free(st) and st._cam_swing == 0, "a town starts with the camera north, yours to turn")
 x0, y0 = spot(st); t0 = tile(st)
 held(st, (1, 0), 2)
 x1, y1 = spot(st)
@@ -97,51 +98,39 @@ if found:
 
 print("3) a room (Santalune's school): by the screen too")
 st = town("SANTALUNE_CITY", (5, 12), room="school")
-check(free_move.on(st) and st._fm_fixed(), "inside: free, the camera north")
+check(free_move.on(st) and st._cam_swing == 0, "inside: free, the camera north")
 x0, y0 = spot(st)
 held(st, (0, -1), 3)
 x1, y1 = spot(st)
 check(y1 < y0 and abs(x1 - x0) < 1e-6, f"up walks north ({y1 - y0:.2f})")
 
-print("4) a route (Route 3): smooth turning, the camera behind you")
+print("4) a route (Route 3): by the screen, the camera left alone")
 st = walked("KALOS_ROUTE_3", (24, 33))
-check(type(st).__name__ == "DungeonState" and free_move.on(st), "Route 3: walked freely")
-check(not st._fm_fixed(), "a route: the camera behind you")
+check(type(st).__name__ == "DungeonState" and free_move.on(st) and third_cam.free(st), "Route 3: walked freely, the camera yours")
 for _ in range(40):   # (Route 3's scene as you arrive, played out first)
     if not getattr(st, "_scene_lock", False):
         break
     settle(30)
-st._fm_way = (0, -1); st.update(); st._fm_way = None
-st._fm_way = (0, -1); st.update(); st._fm_way = None
-h0 = st._fh
-check(h0 is not None, f"a heading kept ({h0})")
-held(st, (-1, 0), 10)
-h1 = st._fh
-turned = (h1 - h0 + 540) % 360 - 180
-check(abs(turned - 10 * free_move.TURN_RATE) < 1e-6, f"left held 10 frames: turned {turned:.1f} degrees, a little at a time")
-yaws = []
-for _ in range(30):
-    st.draw(); yaws.append(getattr(st, "_tp_yaw", None))
-check(yaws[-1] is not None and abs((yaws[-1] - h1 + 540) % 360 - 180) < 2, f"the camera swung round behind you ({yaws[-1]:.1f} vs {h1:.1f})")
-st._fh = third_cam.goal((0, -1))
-x0, y0 = spot(st); t0 = tile(st)
-held(st, (0, -1), 3)
+st._cam_swing = 0.0; st._cam_swing_shown = None; st.draw()
+x0, y0 = spot(st)
+held(st, (-1, 0), 4); st.draw()
 x1, y1 = spot(st)
-check(y1 < y0, f"up walks on the way you head ({y1 - y0:.2f})")
+check(x1 < x0 - 0.5 and abs(y1 - y0) < 1e-6, f"left walks left, at once ({x1 - x0:.2f}, {y1 - y0:.2f})")
+check(abs(third_cam.view_yaw(st)) < 0.1 and third_cam.face8(st) == (-1, 0), f"you face that way; the camera stays north ({third_cam.view_yaw(st):.1f})")
 held(st, (0, 1), 3)
 x2, y2 = spot(st)
-check(y2 > y1, "down backs up")
-st._fh = third_cam.goal((0, -1)) + 30.0
+check(y2 > y1 + 0.4 and third_cam.face8(st) == (0, 1), f"down turns you round and walks, as fast ({y2 - y1:.2f})")
+st._cam_swing = 30.0; st._cam_swing_shown = None; st.draw()
 x0, y0 = spot(st)
 held(st, (0, -1), 3)
 x1, y1 = spot(st)
 shot("route_turned")
-check(x1 < x0 - 0.05 and y1 < y0 - 0.05, f"heading 30 degrees left of north: off at that angle ({x1 - x0:.2f}, {y1 - y0:.2f})")
+check(x1 < x0 - 0.05 and y1 < y0 - 0.05, f"the camera 30 degrees left of north: up goes off at that angle ({x1 - x0:.2f}, {y1 - y0:.2f})")
 
 print("5) other regions still step tile by tile")
 _reg = story.get_current_region
 story.get_current_region = lambda: "KANTO"
-check(not free_move.on(st), "Kanto: not free (FREE_REGIONS)")
+check(not free_move.on(st), "Kanto: not free (SWING_REGIONS)")
 story.get_current_region = _reg
 
 print(f"##### {len(fails)} failures")

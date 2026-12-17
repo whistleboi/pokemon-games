@@ -157,10 +157,14 @@ class RouteLive:
         from src.world import third_cam   # (12-06: behind your back, turned with you - src/world/third_cam.py)
         if getattr(sc, "indoor", False):   # (indoors: looking north, never turned - third_cam.fixed, 12-06)
             yaw = self._tp_yaw = 0.0
+        elif third_cam.free(self) and not focus:   # (the open-world regions: where you left it - swung() below, 12-16)
+            yaw = 0.0
         else:
             yaw = third_cam.yaw(self, third_cam.face8(self)) if not focus else (getattr(self, "_tp_yaw", None) or 0.0)
         if not focus:   # (turned N / E / S / W by the CAMERA button: Hisui, Paldea - 12-06)
             yaw += third_cam.swung(self, self.game)
+            if third_cam.free(self) and not getattr(sc, "indoor", False):
+                self._tp_yaw = yaw   # (a scene looking elsewhere keeps your angle)
         m = getattr(self, "_live_map", None) or {}
         fl = (m.get("floors") or [])[self.run.index] if m.get("floors") and self.run.index < len(m["floors"]) else {}
         rc = (fl or {}).get("cam3d") if getattr(sc, "indoor", False) else None   # (a room's own camera: Paldea's lighthouse - 12-06)

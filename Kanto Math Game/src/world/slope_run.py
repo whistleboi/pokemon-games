@@ -126,6 +126,7 @@ def tick(state):
     face = state.game.__dict__.pop("_slope_face", None)
     if face:
         state.facing, state._tp_yaw = face, None
+        __import__("src.world.third_cam", fromlist=["look"]).look(state, face)   # (the camera down the slope; yours to turn from there)
         state.banner, state.sign, state._sign_due = 0, None, False   # (no place name over the start)
     if getattr(state, "mode", "MAP") != "MAP" or state.dialogue_box.visible:
         state._slope_at = None
@@ -308,7 +309,7 @@ def draw(state, screen, fonts, view):
     if late:
         screen.blit(late, late.get_rect(midright=(box.right - 14, box.centery)))
     to = c["gates"][r["next"]] if r["next"] < n else c["goal"]
-    a = math.atan2(to[1] - state.run.player[1], to[0] - state.run.player[0]) + math.radians(getattr(state, "_tp_yaw", None) or 0)
+    a = math.atan2(to[1] - state.run.player[1], to[0] - state.run.player[0]) + math.radians(getattr(state, "_dl_yaw", None) or 0)
     cx, cy = box.x + 25, box.centery
     pts = [(cx + 13 * math.cos(a), cy + 13 * math.sin(a))] + [(cx + 11 * math.cos(a + s), cy + 11 * math.sin(a + s)) for s in (2.5, math.pi * 2 - 2.5)]
     pygame.draw.polygon(screen, (255, 214, 64), pts)

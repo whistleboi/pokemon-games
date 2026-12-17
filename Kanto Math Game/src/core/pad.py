@@ -10,6 +10,7 @@ The buttons follow Scarlet and Violet's default controls, by their names (A is t
   left stick walk / move the cursor      stick pressed in: dash      right stick: the camera
   A talk, confirm    B back    X the menu (in battle: a Ball, the Bag)    Y the map    - the Pokedex    + ride
   L the camera back behind you    R Let's Go (in battle: Terastallize, and our other once-a-battle buttons)
+  right stick pressed in, ours: the camera's distance, where the camera is yours (third_cam.SWING_REGIONS)
   ZL lock on, here: held on the map it goes to the buttons beside it    ZR ours: the guide arrow (a Ball there)
 Read 12-15 at gamepedia.jp/pokemon-sv/archives/7099 (field, battle, map screen) and
 shortcutposters.com/games/pokemon-scarlet-violet (L, R, and the same for the rest). Ours, as those games have no such
@@ -298,7 +299,7 @@ class Pad:
         if self.letters is not None and self.letters.button(name):
             return
         fn = {"A": self._a, "B": self._b, "X": self._x, "Y": self._y, "+": self._plus, "-": self._minus, "L": self._l, "R": self._r,
-              "L3": self._l3, "ZR": self._zr}.get(name)
+              "L3": self._l3, "R3": self._r3, "ZR": self._zr}.get(name)
         if fn:
             fn()
 
@@ -394,6 +395,12 @@ class Pad:
         if self.walking() or self._name() == "Soaring3DState":
             self.ride = not self.ride
 
+    def _r3(self):
+        """The right stick pressed in: the camera further back, further still, close, then its own distance (12-16)."""
+        from src.world import third_cam
+        if self._camera() and third_cam.free(self.state):
+            third_cam.next_distance(self.state)
+
     def _zr(self):
         if self.walking():   # (the guide arrow: the way to the Journal's next stop, 12-16)
             self._press("ZR", pygame.K_q, True)
@@ -410,7 +417,8 @@ class Pad:
 
     def _l(self):
         if self.walking():
-            self.state._cam_swing = self.state._cam_tilt = 0.0
+            from src.world import third_cam
+            third_cam.reset(self.state)
             return
         self._page(-1)
 
