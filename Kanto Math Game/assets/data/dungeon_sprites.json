@@ -2326,10 +2326,7 @@
     "PALDEA_OTHER_ZERO_LAB:Note": {
       "draw": "none"
     },
-    "PALDEA_OTHER_ZERO_LAB:The guard": {
-      "sheet": "pd_turo.png",
-      "own": true
-    },
+    "PALDEA_OTHER_ZERO_LAB:The guard": {"sheet": "pd_sada.png", "own": true},
     "PALDEA_AREA_ZERO_UPPER:Arven": {
       "sheet": "pd_arven.png"
     },
