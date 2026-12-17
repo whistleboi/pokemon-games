@@ -16,6 +16,14 @@ too: only while both hold). No region's rules use it yet; each region chooses it
 
 Rooms (12-14, Paldea: Penny's schoolyard battle at night): a rule or map entry may list rooms of its maps that take the
 tint too - "rooms": ["schoolyard"] (room keys of the map's "rooms"). Every room not listed stays as it is.
+
+Another air (12-17, Paldea's rift: the other timeline's Area Zero, the mist at the Crystal Pool): a rule may hold by
+"when": [conditions] (flags, "not:flag", "world:..." - all of them) instead of a flag, and may carry, in the live view,
+  "haze": {"color": [r, g, b], "near": t, "far": t, "land": 0-1, "sky": 0-1}   the air's colour, over the land from near
+          to far (tiles) up to "land" of it, and over the sky by "sky"
+  "fog": {"color", "near", "far"}                     in place of the map's own "fog3d" (a cave's dark in another colour)
+  "around": [x, y, full, out]                         the haze only round this spot: whole within full tiles, none past out.
+A rule with a haze or a fog and no "tint" leaves the light of the hour alone.
 """
 import json
 import os
@@ -48,10 +56,12 @@ def _colour(rule):
     return tuple(float(k) for k in t[:3]) if t and len(t) >= 3 else NIGHT
 
 
-def _holds(rule, flags):
+def _holds(rule, flags, story=None):
     """The rule is on now: its flag set and / or the clock in one of its parts (it needs at least one of the two)."""
-    flag, parts = rule.get("flag"), rule.get("parts")
-    if not flag and not parts:
+    flag, parts, when = rule.get("flag"), rule.get("parts"), rule.get("when")
+    if not flag and not parts and not when:
+        return False
+    if when and (story is None or not story._boss_variant_met(when)):
         return False
     if flag and not flags.get(flag):
         return False
@@ -63,14 +73,26 @@ def _holds(rule, flags):
 
 def tint_for(game, area, town_map=None, room=None):
     """(r, g, b) multipliers if this map (or, when listed in the rule's "rooms", this room of it) is at night now, else None."""
-    flags = _flags(game)
+    r = rule_for(game, area, town_map, room, lambda r: r.get("tint") or not (r.get("haze") or r.get("fog")))
+    return _colour(r) if r else None
+
+
+def rule_for(game, area, town_map=None, room=None, want=lambda r: True):
+    """The rule on now for this map (or room) that want() takes, else None."""
+    flags, story = _flags(game), getattr(game, "story_manager", None)
     own = (town_map or {}).get("night_tint") if isinstance(town_map, dict) else None
-    if isinstance(own, dict) and _here(own, room) and _holds(own, flags):
-        return _colour(own)
+    if isinstance(own, dict) and _here(own, room) and _holds(own, flags, story) and want(own):
+        return own
     for r in rules(game):
-        if area in (r.get("maps") or ()) and _here(r, room) and _holds(r, flags):
-            return _colour(r)
+        if area in (r.get("maps") or ()) and _here(r, room) and _holds(r, flags, story) and want(r):
+            return r
     return None
+
+
+def _room_of(state):
+    """The room you are in (a town's, or a route map's: its later floors), or None outdoors."""
+    floor = getattr(getattr(state, "run", None), "index", 0)
+    return getattr(state, "room", None) or ("floor %s" % floor if floor else None)
 
 
 def _here(rule, room):
@@ -81,8 +103,7 @@ def _here(rule, room):
 def of_state(state):
     """tint_for a walked state (its area, map and room); with no story night, the light of the hour (12-14,
     src/world/day_light.py: each region's own game's day / night)."""
-    t = tint_for(state.game, getattr(state, "area_key", None), getattr(state, "town_map", None),
-                 getattr(state, "room", None))
+    t = tint_for(state.game, getattr(state, "area_key", None), getattr(state, "town_map", None), _room_of(state))
     if t:
         return t
     from src.world import day_light
@@ -94,7 +115,31 @@ def dress(state, cam):
     t = of_state(state)
     if t and isinstance(cam, dict):
         cam["night"] = t
+    if isinstance(cam, dict):
+        _air(state, cam)
     return cam
+
+
+def _air(state, cam):
+    """A rule's haze or fog on the camera."""
+    r = rule_for(state.game, getattr(state, "area_key", None), getattr(state, "town_map", None), _room_of(state),
+                 lambda r: r.get("haze") or r.get("fog"))
+    if not r:
+        return
+    f, h = r.get("fog"), r.get("haze")
+    if f:
+        cam["fog"] = (tuple(f["color"]), float(f["near"]), float(f["far"]))
+        if "clip" in cam:
+            cam["clip"] = (cam["clip"][0], float(f["far"]) + 1.0)
+    if h:
+        k = 1.0
+        if r.get("around"):
+            x, y, full, out = r["around"]
+            at = cam.get("target") or (x, 0, y)
+            k = max(0.0, min(1.0, (out - ((at[0] - x) ** 2 + (at[2] - y) ** 2) ** 0.5) / max(0.1, out - full)))
+            k = k * k * (3 - 2 * k)
+        if k > 0:
+            cam["haze"] = (tuple(h["color"]), float(h["near"]), float(h["far"]), float(h.get("land", 0.6)) * k, float(h.get("sky", 0.6)) * k)
 
 
 _OVER = {}   # {size: the overlay surface} (one per frame size, refilled when the colour moves)

@@ -155,7 +155,8 @@ finally:
 
 print("6) the battle backgrounds")
 ix = _bg.index(g, "PALDEA")
-flat = [f for e in ix["areas"].values() for f in (e.values() if isinstance(e, dict) else [e])] + list(ix["terrain"].values())
+flat = [f for e in ix["areas"].values() for f in (e.values() if isinstance(e, dict) else [e])
+        for f in (f.values() if isinstance(f, dict) else [f])] + list(ix["terrain"].values())
 lost = [f for f in flat if not os.path.isfile("assets/graphics/battle_bg/PALDEA/" + f)]
 check(not lost and len(flat) > 110, f"every picture the index names is there ({len(flat)}; missing {lost})")
 check(not [k for k in PALDEA if k not in ix["areas"]], f"every walked map has one ({[k for k in PALDEA if k not in ix['areas']] or 'all'})")

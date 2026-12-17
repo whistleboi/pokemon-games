@@ -89,17 +89,17 @@ st = town(PLAZA, tuple(_tm[PLAZA]["rooms"]["class_1"]["landings"][0]), room="cla
 check(flags.get("pd_ud_done") and "book" in heard() and "front gate" in heard(), f"Briar's book; Stellar Pokemon in the Terarium; a man at the front gate {said[-2:]}")
 lap("Blueberry")
 
-print("123b) the second book (F12 12-14, as in Scarlet): Briar's book to the Professor by the pool; Arven; the hall's shelf")
+print("123b) the second book (F12 12-14, as in Scarlet): Briar's book to the Professor at Kitakami's Crystal Pool (12-17); Arven; the hall's shelf")
 _bk = "VIOLET_BOOK" if flags.get("paldea_version") == "VIOLET" else "SCARLET_BOOK"
 _had = story.inventory.get(_bk, 0)
 story.inventory[_bk] = 0   # (the first copy went into the time machine)
 check(story.inventory.get("BRIARS_BOOK", 0) == 1, f"Briar's book in your Bag {story.inventory.get('BRIARS_BOOK')}")
-st = town(UL, open_tile(UL)); settle(10)
-_pk = spot_of(st, "Professor")
-if _pk:
-    st = town(UL, beside(st, _pk)); settle(30); said.clear(); st._talk(_pk); settle(150)
-check(_pk and flags.get("pd_ud_book_swap") and story.inventory.get(_bk, 0) == 1 and not story.inventory.get("BRIARS_BOOK"),
-      f"the Professor by the pool trades the {_bk} for Briar's book {said[:1]}")
+flags["pd_rift_met"] = True   # (the rift's own scene right after it: paldea_rift)
+check(spot_of(town(UL, open_tile(UL)), "Professor") is None, "nobody by the Underdepths' pool any more")
+said.clear(); st = town("INFERNAL_PASS", (193, 139)); settle(700)
+flags.pop("pd_rift_met", None)
+check(flags.get("pd_ud_book_swap") and story.inventory.get(_bk, 0) == 1 and not story.inventory.get("BRIARS_BOOK"),
+      f"the Professor in the mist trades the {_bk} for Briar's book {said[:1]}")
 _cafe = tiles_of("PALDEA_ACADEMY", ".", "cafeteria")[0]
 st = town("PALDEA_ACADEMY", _cafe, room="cafeteria"); settle(10)
 _ak = spot_of(st, "Arven")

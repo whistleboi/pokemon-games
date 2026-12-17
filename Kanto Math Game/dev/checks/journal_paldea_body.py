@@ -12,7 +12,7 @@ pm = [m for m in g.loader.area_data["JOURNAL_MISSIONS"] if (m.get("condition") o
 byid = {m["id"]: m for m in pm}
 main = [m["id"] for m in pm if str(m["type"]).upper() == "MAIN"]
 DLC = ["kitakami_m1", "kitakami_m2", "kitakami_m3", "kitakami_m4", "kitakami_m5", "kitakami_m6", "kitakami_m7",
-       "indigo_m0", "indigo_m1", "indigo_m2", "indigo_m3"]
+       "indigo_m0", "indigo_m1", "indigo_m2", "indigo_m3", "rift_m1"]
 tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 print("Paldea: the pages")
 check("PALDEA" in guide.WALKED_REGIONS and "PALDEA" in guide.PEOPLE_LINKS, "Paldea is on the walked marker, its flights and buses count as ways")

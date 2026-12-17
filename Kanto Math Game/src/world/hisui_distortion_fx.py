@@ -25,6 +25,7 @@ except ImportError:   # (no numpy: the distortion isn't drawn)
     np = None
 
 RADIUS = 7.0         # (tiles: the dome's reach on the ground)
+RIFT_RADIUS = 2.6    # (a story's rift: a doorway)
 MOTES = 26
 FORCE_SPARK = False   # (checks / screenshots: always one spark showing)
 _FX = {}             # spot -> its motes and sparks
@@ -35,13 +36,14 @@ N, K = 64, 28        # (the dome: steps round, bands foot to crown)
 
 
 def _spots(ds):
-    """The open distortions standing on this floor: their tiles."""
+    """The open distortions standing on this floor: (x, y, reach). A story's own rift too, in any region (an event's
+    "rift": true - the mist between Paldea's two timelines, 12-17), smaller."""
     out = []
     for m in getattr(ds.run.floor, "movers", ()):
         p = m.payload if m.kind == "figure" and isinstance(m.payload, dict) else None
         ev = (p or {}).get("event")
-        if isinstance(ev, dict) and ev.get("world") == "hisui_distortions" and not getattr(m, "gone", False):
-            out.append((m.x, m.y))
+        if isinstance(ev, dict) and (ev.get("world") == "hisui_distortions" or ev.get("rift")) and not getattr(m, "gone", False):
+            out.append((m.x, m.y, RIFT_RADIUS if ev.get("rift") else RADIUS))
     return out
 
 
@@ -120,7 +122,7 @@ def _sprite(ds, part, size, col, alpha):
     return s
 
 
-def _fx(key):
+def _fx(key, RADIUS=RADIUS):
     st = _FX.get(key)
     if st is None:
         rng = random.Random(repr(key))
@@ -188,8 +190,6 @@ def _draw(ds, screen, at):
     if np is None:
         return
     try:
-        if str(ds.game.story_manager.get_current_region() or "").upper() != "HISUI":
-            return
         spots = _spots(ds)
     except Exception:
         return
@@ -228,8 +228,8 @@ def _draw(ds, screen, at):
     cols = cols + (255 - cols) * (0.1 + 0.25 * shell)[..., None]   # (a little pale: a soap bubble's colours)
     line = _at(_tex(ds, "line"), U * 6 - t * 0.25, np.full_like(U, 0.5))
     lcol = _ramp(ds, 0.93 + 0.42 * ((U * 2 + t * 0.05) % 1.0))
-    for cx, cy in spots:
-        st = _fx((ds.area_key, cx, cy))
+    for cx, cy, RADIUS in spots:
+        st = _fx((ds.area_key, cx, cy), RADIUS)
         ppt = _ppt(at, cx, cy)
         here = math.hypot(px - cx, py - cy) <= RADIUS
         inside = inside or here

@@ -164,7 +164,8 @@ in vec3 v_dark;
 in float v_y;
 in vec2 v_wp;
 in float v_dist;
-uniform int fog_on;      // (12-06, Galar's Slumbering Weald: a map's fog - "fog3d" {"color", "near", "far"}; 2: far_land.py's haze)
+uniform int fog_on;      // (12-06, Galar's Slumbering Weald: a map's fog - "fog3d" {"color", "near", "far"}; 2: far_land.py's haze;
+uniform float fog_k;     //  3: a story's mist, cam["haze"], up to fog_k of it - night_tint.py, 12-17)
 uniform vec3 fog_col;
 uniform vec2 fog_range;
 uniform int cut_on;      // (12-06, a building's near side cut away: Poco Path's lighthouse ladder - src/world/ladder_climb.py)
@@ -293,6 +294,7 @@ void main() {
     if (kind == 3) color.a *= smoothstep(2.0, 7.0, v_dist);   // (a lamp's glow right by the camera fades: 12-06, Seafolk)
     if (fog_on > 0) {
         float f = smoothstep(fog_range.x, fog_range.y, v_dist);
+        if (fog_on == 3) f *= fog_k;
         if (fog_on == 2 && water == 0) f = 0.4 * (1.0 - exp(-f / 0.4));   // (12-17, the long view's haze: land keeps its shape against the sky, only the sea melts into it)
         color = vec4(mix(color.rgb, fog_col, f), color.a);
     }
@@ -1412,6 +1414,9 @@ class Scene:
         elif self.gap and not (self.indoor or cam.get("indoor")):   # (SoulSilver's places, 11-22: where two world-map blocks meet at different heights
             sky = GAP                 # the game has no cliff face between them; a dark gap reads as shadow, sky-blue as a hole)
         nk = tuple(float(k) for k in night) if night and not fog else (1.0, 1.0, 1.0)   # (fog already took the night)
+        hz = cam.get("haze") if not fog else None   # (12-17, night_tint.py: a story's mist or air - (colour, near, far, how much over land, over the sky))
+        if hz:
+            hz = (tuple(c * k for c, k in zip(hz[0], night or (1, 1, 1))),) + tuple(hz[1:])
         fbo.clear(sky[0] * nk[0] / 255, sky[1] * nk[1] / 255, sky[2] * nk[2] / 255, 1.0, depth=1.0)
         if self.clip and self.cam is not None and "clip" not in cam:   # (the game's own near and far cut, kept in step with a
             k = float(np.linalg.norm(np.array(cam["eye"], "f8") - np.array(cam["target"], "f8"))) / max(1e-6, float(self.cam[1]))   # zoom)
@@ -1425,6 +1430,9 @@ class Scene:
             # gap scene too when its folder has a sky picture (12-07, Johto: jsky.py bakes SoulSilver's sky above the horizon
             # and the gap colour below it, so past the blocks' edge and their seams still read as the dark gap)
             prog["fog_on"].value = 0
+            if hz and hz[4] > 0:   # (the mist over the sky too)
+                prog["fog_on"].value, prog["fog_k"].value = 3, float(hz[4])
+                prog["fog_col"].value, prog["fog_range"].value = tuple(c / 255 for c in hz[0]), (-2.0, -1.0)
             _uset(prog, "cut_on", 0)
             self._draw_sky(ctx, prog, cam, mvp)
         elif backdrop and self.gap_pic and not fog:   # (12-07: the place's own flat backdrop, in place of the plain clear)
@@ -1442,6 +1450,9 @@ class Scene:
             from src.dungeon import far_land
             prog["fog_on"].value = 2
             prog["fog_col"].value, prog["fog_range"].value = far_land.haze(self, night)
+        if hz:
+            prog["fog_on"].value, prog["fog_k"].value = 3, float(hz[3])
+            prog["fog_col"].value, prog["fog_range"].value = tuple(c / 255 for c in hz[0]), (float(hz[1]), float(hz[2]))
         cut = cam.get("cut")
         _uset(prog, "cut_on", 1 if cut else 0)
         if cut:

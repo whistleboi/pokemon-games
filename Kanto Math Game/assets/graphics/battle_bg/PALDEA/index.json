@@ -252,7 +252,25 @@
   "PALDEA_CASCARRAFA/gym": "PALDEA_CASCARRAFA__gym.jpg",
   "PALDEA_MONTENEVERA/gym": "PALDEA_MONTENEVERA__gym.jpg",
   "PALDEA_GLASEADO/gym": "PALDEA_GLASEADO__gym.jpg",
-  "PALDEA_ALFORNADA/gym": "PALDEA_ALFORNADA__gym.jpg"
+  "PALDEA_ALFORNADA/gym": "PALDEA_ALFORNADA__gym.jpg",
+  "PALDEA_OTHER_AREA_ZERO_UPPER": {
+   "side": {
+    "SCARLET": "PALDEA_OTHER_AREA_ZERO_UPPER_scarlet.jpg",
+    "VIOLET": "PALDEA_OTHER_AREA_ZERO_UPPER_violet.jpg"
+   }
+  },
+  "PALDEA_OTHER_AREA_ZERO_LOWER": {
+   "side": {
+    "SCARLET": "PALDEA_OTHER_AREA_ZERO_LOWER_scarlet.jpg",
+    "VIOLET": "PALDEA_OTHER_AREA_ZERO_LOWER_violet.jpg"
+   }
+  },
+  "PALDEA_OTHER_AREA_ZERO_DEPTHS": {
+   "side": {
+    "SCARLET": "PALDEA_OTHER_AREA_ZERO_DEPTHS_scarlet.jpg",
+    "VIOLET": "PALDEA_OTHER_AREA_ZERO_DEPTHS_violet.jpg"
+   }
+  }
  },
  "platforms": true,
  "terrain": {

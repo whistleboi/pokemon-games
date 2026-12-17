@@ -19,6 +19,8 @@ How a battle's background is found (pick):
   - a map whose game names a stage per zone: the index's "parts" {AREA: {"rows", "pics"}} gives the one for the tile you
     stand on (wild and trainer battles on the ground, not on the water: Galar's Isle of Armor, 12-07);
   - else the region's "terrain" by how the area looks (its battle_type: grass, cave, water, sand, inside, snow...);
+  - an entry that differs by the save's version ("side": {"SCARLET": entry, "VIOLET": entry}: Paldea's other Area Zero, whose
+    light is the other version's, 12-17): that side's;
   - time of day as the games do: a picture "<name>_eve.png" / "<name>_night.png" beside the chosen one is used in the
     evening / at night (assets.time_of_day: eve 5-8pm, night 8pm-6am); the season too: "<name>_summer.png" / _autumn /
     _winter (seasons.current_season; spring is the plain picture), and "<name>_<season>_<time>.png" for both;
@@ -125,6 +127,9 @@ def pick(game, area_key, *, trainer=False, gym=False, leader=False, elite_index=
         return None
     water = _on_water() if water is None else water
     entry = (ix.get("areas") or {}).get(area_key)
+    if isinstance(entry, dict) and isinstance(entry.get("side"), dict):
+        from src.world import version_pools
+        entry = entry["side"].get(version_pools.side(story)) or next(iter(entry["side"].values()), None)
     name = None
     room, spot = _place(game, area_key)   # (a room of a walked town or a route's room floor with a picture of its own,
     own = (ix.get("areas") or {}).get("%s/%s" % (area_key, room)) if room else None   # "AREA/room": every battle there,

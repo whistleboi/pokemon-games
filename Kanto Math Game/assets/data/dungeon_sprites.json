@@ -1411,6 +1411,12 @@
     "INFERNAL_PASS:Item ball": {
       "sheet": "b2_item_ball.png"
     },
+    "INFERNAL_PASS:The mist": {
+      "draw": "none"
+    },
+    "PALDEA_OTHER_AREA_ZERO_UPPER:The mist": {
+      "draw": "none"
+    },
     "INFERNAL_PASS:Milotic": {
       "pokemon": 350
     },
@@ -2229,6 +2235,15 @@
     },
     "PALDEA_AREA_ZERO_LOWER:Scream Tail": {
       "pokemon": 985
+    },
+    "PALDEA_OTHER_AREA_ZERO_UPPER:Arven": {
+      "sheet": "pd_arven.png"
+    },
+    "PALDEA_OTHER_AREA_ZERO_UPPER:Professor Sada": {
+      "sheet": "pd_sada.png"
+    },
+    "PALDEA_OTHER_AREA_ZERO_UPPER:Professor Turo": {
+      "sheet": "pd_turo.png"
     },
     "PALDEA_AREA_ZERO_UPPER:Arven": {
       "sheet": "pd_arven.png"

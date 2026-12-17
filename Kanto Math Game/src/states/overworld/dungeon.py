@@ -4368,7 +4368,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """The pixel the screen is centred on (the player, mid-step)."""
         px, py = self.run.player
         if getattr(self, "_cam_focus", None):   # (a scene looking somewhere else: 5.7's camera pans)
-            px, py = self._cam_focus
+            px, py = self._cam_focus[:2]
         elif self.anim > 0:
             k = 1 - self.anim / STEP_FRAMES
             fx, fy = self.anim_from

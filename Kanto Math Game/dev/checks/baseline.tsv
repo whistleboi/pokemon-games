@@ -345,7 +345,7 @@ sinnoh_maps_b	93	2026-12-12
 triples	21	2026-12-11
 rotations	21	2026-12-11
 kalos_maison_b	40	2026-12-11
-paldea_music	53	2026-12-15
+paldea_music	53	2026-12-17
 paldea_gates	123	2026-12-12
 paldea_canon	183	2026-12-15
 paldea_leaders	58	2026-12-12
@@ -356,7 +356,7 @@ paldea_centers	2	2026-12-12
 paldea_lp	37	2026-12-12
 paldea_raids	33	2026-12-12
 canon_species_paldea	2	2026-12-12
-journal_paldea	43	2026-12-15
+journal_paldea	43	2026-12-17
 paldea_bosses	56	2026-12-12
 paldea_ways	34	2026-12-15
 paldea_rides	41	2026-12-12
@@ -422,3 +422,4 @@ free_cam	60	2026-12-17
 kalos_free	17	2026-12-17
 smooth_walk	22	2026-12-17
 live3d_ground	40	2026-12-17
+paldea_rift	35	2026-12-17

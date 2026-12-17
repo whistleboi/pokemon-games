@@ -45,6 +45,131 @@
     "KITAKAMI_TIMELESS_WOODS"
    ],
    "_why": "Paldea, the night the Bloodmoon Beast is out, till it's beaten (G14)"
+  },
+  {
+   "when": [
+    "world:paldea_story:scarlet"
+   ],
+   "maps": [
+    "PALDEA_OTHER_AREA_ZERO_UPPER",
+    "PALDEA_OTHER_AREA_ZERO_LOWER"
+   ],
+   "tint": [
+    0.84,
+    0.74,
+    1.08
+   ],
+   "haze": {
+    "color": [
+     190,
+     205,
+     255
+    ],
+    "near": 15,
+    "far": 260,
+    "land": 0.42,
+    "sky": 0.35
+   },
+   "_why": "Paldea's rift: the other timeline's Area Zero, the future's light (12-17)"
+  },
+  {
+   "when": [
+    "world:paldea_story:scarlet"
+   ],
+   "maps": [
+    "PALDEA_OTHER_AREA_ZERO_DEPTHS"
+   ],
+   "tint": [
+    0.84,
+    0.74,
+    1.08
+   ],
+   "fog": {
+    "color": [
+     36,
+     40,
+     60
+    ],
+    "near": 22,
+    "far": 60
+   },
+   "_why": "Paldea's rift: its Depths"
+  },
+  {
+   "when": [
+    "world:paldea_story:violet"
+   ],
+   "maps": [
+    "PALDEA_OTHER_AREA_ZERO_UPPER",
+    "PALDEA_OTHER_AREA_ZERO_LOWER"
+   ],
+   "tint": [
+    1.22,
+    0.88,
+    0.58
+   ],
+   "haze": {
+    "color": [
+     245,
+     225,
+     190
+    ],
+    "near": 15,
+    "far": 260,
+    "land": 0.42,
+    "sky": 0.35
+   },
+   "_why": "Paldea's rift: the other timeline's Area Zero, the past's light (12-17)"
+  },
+  {
+   "when": [
+    "world:paldea_story:violet"
+   ],
+   "maps": [
+    "PALDEA_OTHER_AREA_ZERO_DEPTHS"
+   ],
+   "tint": [
+    1.22,
+    0.88,
+    0.58
+   ],
+   "fog": {
+    "color": [
+     66,
+     52,
+     38
+    ],
+    "near": 22,
+    "far": 60
+   },
+   "_why": "Paldea's rift: its Depths"
+  },
+  {
+   "when": [
+    "pd_ud_done",
+    "not:pd_mochi_night"
+   ],
+   "maps": [
+    "INFERNAL_PASS"
+   ],
+   "haze": {
+    "color": [
+     238,
+     242,
+     248
+    ],
+    "near": 1,
+    "far": 34,
+    "land": 0.82,
+    "sky": 0.6
+   },
+   "around": [
+    190,
+    138,
+    14,
+    44
+   ],
+   "_why": "Paldea's rift: the mist on the Crystal Pool after The Indigo Disk (12-17)"
   }
  ]
 }
