@@ -89,6 +89,8 @@ def buy_prize(story, k, date=None):
         return ["That one's sold out today. Please come back tomorrow for a whole new set of prizes!"]
     if _points(story) < price:
         return ["Not enough points..."]
+    if not story.has_room(item):
+        return [f"Your Bag can't hold any more {_name(item)}."]
     story.story_flags["athlon_points"] = _points(story) - price
     story.add_item(item)
     bought.append(k)
@@ -114,6 +116,8 @@ def shop(state, show):
 # ---------------------------------------------------------------- the vending machine
 def buy_drink(story, k, with_points):
     item, money, pts = data()["vending"][k]
+    if not story.has_room(item):
+        return [f"Your Bag can't hold any more {_name(item)}."]
     if with_points:
         if _points(story) < pts:
             return ["Not enough points..."]

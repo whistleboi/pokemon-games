@@ -124,6 +124,9 @@ def _shop(state, game, story, out, show):
         if points(story) < cost:
             show(["Simona: That's %d Merit Points, dear - you have %d." % (cost, points(story))])
             return
+        if not story.has_room(k):
+            show(["Simona: Your satchel can't hold any more of those, dear."])
+            return
         story.story_flags[MP] = points(story) - cost
         story.story_flags["hi_post_traded"] = True   # (the Journal's page: J14 12-15)
         story.add_item(k, 1)

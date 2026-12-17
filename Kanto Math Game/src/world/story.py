@@ -658,6 +658,10 @@ class StoryManager:
 
     MAX_ITEMS = 999  # the most of one item the Bag holds, as in the games
 
+    def has_room(self, key):
+        """Does the Bag still take one of this item? (A shop asks before it takes your money, 12-17.)"""
+        return self.inventory.get(key, 0) < (1 if _TM_KEY.match(str(key)) else self.MAX_ITEMS)
+
     def add_item(self, key, qty=1):
         """Put items in the Bag (never past 999; one of each TM). Returns how many actually went in."""
         have = self.inventory.get(key, 0)

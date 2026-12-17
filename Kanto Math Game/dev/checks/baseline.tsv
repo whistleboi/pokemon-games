@@ -29,7 +29,7 @@ area_changes	143	2026-12-13
 battle2	14	2026-11-24
 battle_bg	61	2026-12-09
 battle_intros	81	2026-11-24
-battle_points	71	2026-12-10
+battle_points	82	2026-12-17
 canon_species	9	2026-11-24
 canon_species_alola	1	2026-12-06
 canon_species_galar	8	2026-12-08
@@ -63,7 +63,7 @@ galar_cup	37	2026-12-07
 galar_gates	160	2026-12-08
 galar_leaders	62	2026-12-07
 galar_live3d	227	2026-12-09
-galar_max_lair	108	2026-12-09
+galar_max_lair	108	2026-12-17
 galar_old_saves	8	2026-12-07
 galar_story	83	2026-12-09
 galar_story_2	58	2026-12-09
@@ -395,7 +395,7 @@ form_abilities	17	2026-12-15
 galar_g8	23	2026-12-15
 galar_g9	26	2026-12-15
 galar_g10	22	2026-12-15
-galar_g11	22	2026-12-15
+galar_g11	23	2026-12-17
 galar_g11b	21	2026-12-15
 galar_g12	34	2026-12-15
 galar_g13	45	2026-12-15

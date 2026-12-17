@@ -220,6 +220,9 @@ check(flags.get("max_lair_poipole") and n_before + 2 == len([p for p in story.pl
 story.inventory["DYNITE_ORE"] = 3
 check("PREMIER BALL" in ml.buy(g, "PREMIER_BALL", 1).upper() and story.inventory["DYNITE_ORE"] == 2, "the ore trade")
 check("need" in ml.buy(g, "ABILITY_PATCH", 200), "...not without the ore")
+_had = story.inventory["PREMIER_BALL"]; story.inventory["PREMIER_BALL"] = story.MAX_ITEMS
+check("can't hold" in ml.buy(g, "PREMIER_BALL", 1) and story.inventory["DYNITE_ORE"] == 2, "...a full Bag: the ore stays yours")
+story.inventory["PREMIER_BALL"] = _had
 
 print("7) Peony's daily battle")
 said = []
