@@ -270,7 +270,9 @@
     "SCARLET": "PALDEA_OTHER_AREA_ZERO_DEPTHS_scarlet.jpg",
     "VIOLET": "PALDEA_OTHER_AREA_ZERO_DEPTHS_violet.jpg"
    }
-  }
+  },
+  "PALDEA_OTHER_ZERO_LAB": "PALDEA_ZERO_LAB.jpg",
+  "PALDEA_OTHER_ZERO_LAB/deep": "PALDEA_ZERO_LAB__deep.jpg"
  },
  "platforms": true,
  "terrain": {

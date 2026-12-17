@@ -2317,6 +2317,19 @@
     "PALDEA_OTHER_AREA_ZERO_DEPTHS:Raging Bolt": {
       "pokemon": 1021
     },
+    "PALDEA_OTHER_ZERO_LAB:Professor Sada": {
+      "sheet": "pd_sada.png"
+    },
+    "PALDEA_OTHER_ZERO_LAB:Professor Turo": {
+      "sheet": "pd_turo.png"
+    },
+    "PALDEA_OTHER_ZERO_LAB:Note": {
+      "draw": "none"
+    },
+    "PALDEA_OTHER_ZERO_LAB:The guard": {
+      "sheet": "pd_turo.png",
+      "own": true
+    },
     "PALDEA_AREA_ZERO_UPPER:Arven": {
       "sheet": "pd_arven.png"
     },

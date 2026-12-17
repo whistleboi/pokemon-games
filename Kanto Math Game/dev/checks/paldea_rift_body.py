@@ -104,7 +104,7 @@ for _sw, _hb in ((True, 0), (False, 0)):
 print("6) the three levels join up; stations and lab shut")
 for a in (OU, OL, OD):
     m, o = _tm[a], _tm[a.replace("OTHER_", "")]
-    check(set(m["exits"].values()) <= {OU, OL, OD} and (not m.get("scenes") or m["scenes"] != o.get("scenes")), f"{a}: its ways stay in its own crater {m['exits']}")
+    check(set(m["exits"].values()) <= {OU, OL, OD, "PALDEA_OTHER_ZERO_LAB"} and (not m.get("scenes") or m["scenes"] != o.get("scenes")), f"{a}: its ways stay in its own crater {m['exits']}")
     for t, to in m["edge_to"].items():
         x, y = map(int, t.split(","))
         b = _tm[m["exits"][m["art"][y][x]]]
@@ -175,6 +175,62 @@ for _v in ("SCARLET", "VIOLET"):
     check("rift_m2" not in [m["id"] for m in story.get_active_missions()], "the Journal's Four Locks done")
 _w = [o for o in _tm[OD]["rooms"]["station4"]["people"] for c in _opts(o) if c.get("text") == "Warp panel" for o in [c]][0]["event"]["travel_choices"]
 check([c["text"] for c in _w] == ["The mist", "Research Station No. 1", "Research Station No. 2", "Research Station No. 3"], "the warp panel: the mist and the other stations")
+
+print("8) the other Zero Lab: the hall, the guard, the machine, their dragon, the goodbye")
+OLB = "PALDEA_OTHER_ZERO_LAB"
+B3 = ["pd_rift_" + k for k in ("lab", "face", "guard", "quiet", "done")]
+check(_tm[OD]["exits"].get("l") == OLB and set(_tm[OLB]["exits"].values()) == {OD, "ROOM:deep"}, f"the lab's door and back {_tm[OLB]['exits']}")
+_door = next(b for b in _tm[OD]["barred"] if "Zero Lab" in str(b["lines"]))
+
+
+def _has(pid):
+    return any(p and int(p.id) == pid for p in story.player_team) or f'"{pid}"' in json.dumps(sorted({str(getattr(p, "id", p.get("id") if isinstance(p, dict) else "")) for p in _boxed()}))
+
+
+def _boxed():
+    out = []
+    def go(o, d=0):
+        if d > 5:
+            return
+        if isinstance(o, dict) and "id" in o and "level" in o:
+            out.append(o)
+        elif isinstance(o, dict):
+            [go(v, d + 1) for v in o.values()]
+        elif isinstance(o, (list, tuple)):
+            [go(v, d + 1) for v in o]
+        elif hasattr(o, "id") and hasattr(o, "level"):
+            out.append(o)
+    go(getattr(story, "pc_storage", None)); go(getattr(story, "storage", None)); go(g.data.data)
+    return out
+
+
+for _v in ("SCARLET", "VIOLET"):
+    flags["paldea_version"] = _v
+    _oth, _tid = PRO[_v][1], {"SCARLET": 1008, "VIOLET": 1007}[_v]
+    for _f in B3 + ["pd_rift_lock4"]:
+        flags.pop(_f, None)
+    check(not story._boss_variant_met(_door["until"]["condition"]), f"{_v}: the lab shut until the last lock")
+    flags["pd_rift_lock4"] = True
+    check("rift_m3" in [m["id"] for m in story.get_active_missions()], f"{_v}: the Journal's The Quiet Machine")
+    said.clear(); st = town(OLB, (15, 34)); settle(1000)
+    check(flags.get("pd_rift_lab") and f"Professor {_oth}:" in heard() and "Arven:" in heard(), f"{_v}: the two of them in the hall {said[-1:]}")
+    said.clear(); st = town(OLB, (50, 24), room="deep"); settle(1200)
+    check(flags.get("pd_rift_face") and "YOU BUILT ME TO KEEP YOU OUT" in heard(), f"{_v}: the guard {said[-1:]}")
+    st = town(OLB, (50, 32), room="deep"); settle(20)
+    k = spot_of(st, "The guard"); said.clear(); st._talk(k)
+    _team = {"SCARLET": [990, 992, 993, 995, 994, 1006], "VIOLET": [984, 986, 988, 989, 987, 1005]}[_v]
+    heal(); fight(list(zip(_team, (86, 86, 86, 87, 87, 88))), f"{_v}: the Protection System, that time's own")
+    settle(2600)
+    check(flags.get("pd_rift_quiet") and "NAME: ARVEN" in heard() and "Big button pressed" in heard(), f"{_v}: Arven's hand stops it {said[-1:]}")
+    check(_has(_tid), f"{_v}: {_tid} came away with you")
+    for _ in range(40):
+        if flags.get("pd_rift_done"):
+            break
+        settle(60)
+    check(getattr(g.current_state, "area_key", None) == IP and flags.get("pd_rift_done") and "all in the pickles" in heard(), f"{_v}: goodbye at the pool {said[-1:]}")
+    check("rift_m3" not in [m["id"] for m in story.get_active_missions()], f"{_v}: the Journal's page done")
+    check(mist(IP, NEAR) and shown(town(OU, (188, 88)), "Professor " + _oth) and shown(town(OLB, (16, 14)), "Professor " + _oth),
+          f"{_v}: the mist stays, and the Professor is about")
 flags["paldea_version"] = _ver0
 if not GS_MAKING:
     print(f"##### {len(fails)} failures")

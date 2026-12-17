@@ -170,6 +170,36 @@
     44
    ],
    "_why": "Paldea's rift: the mist on the Crystal Pool after The Indigo Disk (12-17)"
+  },
+  {
+   "when": [
+    "world:paldea_story:scarlet",
+    "not:pd_rift_quiet"
+   ],
+   "maps": [
+    "PALDEA_OTHER_ZERO_LAB"
+   ],
+   "tint": [
+    0.84,
+    0.74,
+    1.08
+   ],
+   "_why": "Paldea's rift: the other Zero Lab, till its machine is quiet (12-17)"
+  },
+  {
+   "when": [
+    "world:paldea_story:violet",
+    "not:pd_rift_quiet"
+   ],
+   "maps": [
+    "PALDEA_OTHER_ZERO_LAB"
+   ],
+   "tint": [
+    1.22,
+    0.88,
+    0.58
+   ],
+   "_why": "Paldea's rift: the other Zero Lab, till its machine is quiet (12-17)"
   }
  ]
 }

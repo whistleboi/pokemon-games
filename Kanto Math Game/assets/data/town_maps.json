@@ -3057301,6 +3057301,208 @@
       ]
      }
     ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_rift_quiet",
+     "not:pd_rift_done",
+     "world:paldea_story:scarlet"
+    ],
+    "flag": "pd_rift_done",
+    "cast": [
+     {
+      "you": [
+       [
+        199,
+        139
+       ]
+      ],
+      "face": "l",
+      "look": [
+       200.2,
+       139.6,
+       null,
+       75.0
+      ]
+     },
+     {
+      "sheet": "sheet:pd_turo.png",
+      "from": [
+       193,
+       139
+      ],
+      "to": [
+       197,
+       139
+      ],
+      "lines": [
+       "Professor Turo: The machine's asleep, and the mist is still here. I suppose our two times have got used to each other."
+      ],
+      "face": "r",
+      "stay": true
+     },
+     {
+      "sheet": "sheet:pd_arven.png",
+      "from": [
+       194,
+       141
+      ],
+      "to": [
+       197,
+       141
+      ],
+      "lines": [
+       "Arven: So you could come back."
+      ],
+      "face": "r",
+      "stay": true
+     },
+     {
+      "as": 1,
+      "stay": true,
+      "lines": [
+       "Professor Turo: So could you."
+      ]
+     },
+     {
+      "as": 2,
+      "stay": true,
+      "lines": [
+       "(Arven digs about in that big backpack and holds out a sandwich in paper.)",
+       "Arven: For the other me. Tell him it's all in the pickles. And tell him... no, just the pickles."
+      ]
+     },
+     {
+      "as": 1,
+      "lines": [
+       "Professor Turo: I'll tell him who made it. Then I'm going to sit down at that table and eat my dinner while it's hot.",
+       "Professor Turo: Thank you. Both of you. And take these, for the road."
+      ],
+      "event": {
+       "gift_item": {
+        "BOOSTER_ENERGY": 5
+       },
+       "flag": "pd_rift_done"
+      },
+      "leave": [
+       190,
+       138
+      ]
+     },
+     {
+      "as": 2,
+      "lines": [
+       "Arven: ...Dad's face, and he said sorry. Funny old day.",
+       "Arven: I'm starving. Come round the Academy kitchen later, yeah? I'll make you one too."
+      ],
+      "leave": [
+       209,
+       139
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_rift_quiet",
+     "not:pd_rift_done",
+     "world:paldea_story:violet"
+    ],
+    "flag": "pd_rift_done",
+    "cast": [
+     {
+      "you": [
+       [
+        199,
+        139
+       ]
+      ],
+      "face": "l",
+      "look": [
+       200.2,
+       139.6,
+       null,
+       75.0
+      ]
+     },
+     {
+      "sheet": "sheet:pd_sada.png",
+      "from": [
+       193,
+       139
+      ],
+      "to": [
+       197,
+       139
+      ],
+      "lines": [
+       "Professor Sada: The machine's asleep, and the mist is still here. I suppose our two times have got used to each other."
+      ],
+      "face": "r",
+      "stay": true
+     },
+     {
+      "sheet": "sheet:pd_arven.png",
+      "from": [
+       194,
+       141
+      ],
+      "to": [
+       197,
+       141
+      ],
+      "lines": [
+       "Arven: So you could come back."
+      ],
+      "face": "r",
+      "stay": true
+     },
+     {
+      "as": 1,
+      "stay": true,
+      "lines": [
+       "Professor Sada: So could you."
+      ]
+     },
+     {
+      "as": 2,
+      "stay": true,
+      "lines": [
+       "(Arven digs about in that big backpack and holds out a sandwich in paper.)",
+       "Arven: For the other me. Tell him it's all in the pickles. And tell him... no, just the pickles."
+      ]
+     },
+     {
+      "as": 1,
+      "lines": [
+       "Professor Sada: I'll tell him who made it. Then I'm going to sit down at that table and eat my dinner while it's hot.",
+       "Professor Sada: Thank you. Both of you. And take these, for the road."
+      ],
+      "event": {
+       "gift_item": {
+        "BOOSTER_ENERGY": 5
+       },
+       "flag": "pd_rift_done"
+      },
+      "leave": [
+       190,
+       138
+      ]
+     },
+     {
+      "as": 2,
+      "lines": [
+       "Arven: ...Mum's face, and she said sorry. Funny old day.",
+       "Arven: I'm starving. Come round the Academy kitchen later, yeah? I'll make you one too."
+      ],
+      "leave": [
+       209,
+       139
+      ]
+     }
+    ]
    }
   ],
   "picnic": true
@@ -3133461,6 +3133663,36 @@
       ],
       "flag": "pd_rift_codes"
      }
+    },
+    {
+     "text": "Professor Turo",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Professor Turo: Just taking the air. Home by six, these days. Arven says it was four minutes past yesterday. He's counting.",
+       "Professor Turo: Walk wherever you like. They still live here, every one of them, and they seem calmer now it's quiet."
+      ]
+     },
+     "_look": "sheet:pd_turo.png",
+     "condition": [
+      "pd_rift_done",
+      "world:paldea_story:scarlet"
+     ]
+    },
+    {
+     "text": "Professor Sada",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Professor Sada: Just taking the air. Home by six, these days. Arven says it was four minutes past yesterday. He's counting.",
+       "Professor Sada: Walk wherever you like. They still live here, every one of them, and they seem calmer now it's quiet."
+      ]
+     },
+     "_look": "sheet:pd_sada.png",
+     "condition": [
+      "pd_rift_done",
+      "world:paldea_story:violet"
+     ]
     }
    ]
   ],
@@ -3136181,7 +3136413,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.h......cccccccccccccccccccccccccc..........ccccccccccccccccccccccccccccc.//.....ccccccccccccccccccccccccccccccccccc.....ccccccccccccccccc..........................cccccccccccccccccccccccccccccccccccccccccccc...............ccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..c......ccccccccccccccccccccccccc.........ccccccccccccccccccccccccccccccc.cc.....cccccccccccccccccccccccccccccccccc....cccccccccccccccccccc........................cccccccccccccccccccccccccccccccccccccccccc................c..ccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc/cc..ccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccc..c......ccccccccccccccccccccccccccccccc......cccccccccccccccccccc......................ccccccccccccccccccccccccccccccccccccccccccc................c..cccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....c.ccccccccccccccccccccccccccccc..c......cccccccccccccccccccccccccccccc..c......ccccccccccccccccccccccccc.cc........cccccccccccccccccccc...................ccccccccccccccccccccccccccccccccccccccccccccc................c...cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....c.ccccccccccccccccccccccccccccc..c......cccccccccccccccccccccccccccccc..c.....lccccccccccccccccccccccccc.cc........cccccccccccccccccccc...................ccccccccccccccccccccccccccccccccccccccccccccc................c...cccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccccc.cc......h.cccccccccccccccccccccccccccc..cc......ccccccccccccccccccccccc...........ccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccccccc...............c...ccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccc..cc......ccccccccccccccccc................ccccccccccccccccccccc..................cccccccccccccccccccccccccccccccccccccccccccccc...............c...ccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccc.............ccccccccccccccccccccccccccc...//.....ccccccccccccc.c..................cccccccccccccccccccccc................cccccccccccccccccccccccccccccccccccccccccccccc...............c...cccccccccccccccc",
@@ -3136285,7 +3136517,8 @@
   ],
   "exits": {
    "<": "PALDEA_OTHER_AREA_ZERO_LOWER",
-   "h": "PALDEA_OTHER_AREA_ZERO_UPPER"
+   "h": "PALDEA_OTHER_AREA_ZERO_UPPER",
+   "l": "PALDEA_OTHER_ZERO_LAB"
   },
   "buildings": {
    "A": "station"
@@ -3137108,6 +3137341,11 @@
       169
      ]
     ],
+    "until": {
+     "condition": [
+      "pd_rift_lock4"
+     ]
+    },
     "look": "unseen",
     "lines": [
      "(The Zero Lab's door is sealed. Behind it, something hums.)"
@@ -3137115,5 +3137353,914 @@
    }
   ],
   "picnic": true
+ },
+ "PALDEA_OTHER_ZERO_LAB": {
+  "art": [
+   "cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc",
+   "cccccccccc............cccccccccc",
+   "cccccccc................cccccccc",
+   "ccccccc..................ccccccc",
+   "ccccccc...................cccccc",
+   "ccccccc...................cccccc",
+   "cccccc.....................ccccc",
+   "cccccc^....................ccccc",
+   "ccccc.......................cccc",
+   "ccccc........N....c.........cccc",
+   "ccc.............N.cc.........ccc",
+   "ccc........c.......cc........ccc",
+   "ccc........c........cc.......ccc",
+   "ccc........c........cc.......ccc",
+   "ccc........c.c......c........ccc",
+   "ccc..........c.....c.....c...ccc",
+   "cccc........c......c....c...cccc",
+   "cccc.........cccccc.....c...cccc",
+   "cccccc.......cc........c...ccccc",
+   "ccccccc......cc..c.....c...ccccc",
+   "cccccccc.....cc..c........cccccc",
+   "cccccccc.....cc..ccccc.c..cccccc",
+   "ccccccccc....cc..cccc....ccccccc",
+   "ccccccccc....cc..c....c.cccccccc",
+   "cccccccccc...cc..c....cccccccccc",
+   "ccccccccccccccc..ccccccccccccccc",
+   "ccccccccccccccc..ccccccccccccccc",
+   "ccccccccccccccc..ccccccccccccccc",
+   "ccccccccccccccc..ccccccccccccccc",
+   "ccccccccccccccc..ccccccccccccccc",
+   "ccccccccccccccc..ccccccccccccccc",
+   "ccccccccccccccc..ccccccccccccccc",
+   "ccccccccccccccc..ccccccccccccccc",
+   "ccccccccccccccc..ccccccccccccccc",
+   "ccccccccccccccc..ccccccccccccccc",
+   "ccccccccccccccc.vccccccccccccccc",
+   "ccccccccccccccc..ccccccccccccccc",
+   "ccccccccccccccc..ccccccccccccccc",
+   "ccccccccccccccc..ccccccccccccccc",
+   "ccccccccccccccc..ccccccccccccccc",
+   "ccccccccccccccc..ccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc"
+  ],
+  "exits": {
+   "v": "PALDEA_OTHER_AREA_ZERO_DEPTHS",
+   "^": "ROOM:deep"
+  },
+  "buildings": {},
+  "roofs": {
+   "_picture": {
+    "f": "sv_ground/P_ZERO_LAB.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "signs": [],
+  "people": [
+   [
+    {
+     "text": "Note",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(The Professor's note.) Scanner set up. Registered to stop the machine: myself.",
+       "(Underneath:) And Arven. He's five. He wanted to press the big button, so I let it read his hand."
+      ]
+     },
+     "_look": "none",
+     "no_tag": true
+    }
+   ],
+   [
+    {
+     "text": "Professor Turo",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Professor Turo: The lift's over there. We're right behind you."
+      ]
+     },
+     "_look": "sheet:pd_turo.png",
+     "condition": [
+      "pd_rift_lab",
+      "not:pd_rift_quiet",
+      "world:paldea_story:scarlet"
+     ]
+    },
+    {
+     "text": "Professor Turo",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Professor Turo: Nothing hums. Isn't it wonderful?"
+      ]
+     },
+     "_look": "sheet:pd_turo.png",
+     "condition": [
+      "pd_rift_done",
+      "world:paldea_story:scarlet"
+     ]
+    },
+    {
+     "text": "Professor Sada",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Professor Sada: The lift's over there. We're right behind you."
+      ]
+     },
+     "_look": "sheet:pd_sada.png",
+     "condition": [
+      "pd_rift_lab",
+      "not:pd_rift_quiet",
+      "world:paldea_story:violet"
+     ]
+    },
+    {
+     "text": "Professor Sada",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Professor Sada: Nothing hums. Isn't it wonderful?"
+      ]
+     },
+     "_look": "sheet:pd_sada.png",
+     "condition": [
+      "pd_rift_done",
+      "world:paldea_story:violet"
+     ]
+    }
+   ]
+  ],
+  "edge_to": {},
+  "rooms": {
+   "deep": {
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc...cccccccccccccccccccccvcccccccccccccccccccccc.cccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccc...cccccccccccccccccccc.cccccccccccccccccccccc..ccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccc....cccccccccccccccccc.ccccccccccccccccccccc...ccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccc......cccccccccccccccc.cccccccccccccccccccc....ccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc......ccccccccccccccc.cccccccccccccccccccc...cccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccc........ccccccccccccc.ccccccccccccccccccc.....ccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc.....c...ccccccccccc.ccccccccccccccccccc........cccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccc....c......ccccccccc.cccccccccccccccccc......cc.cccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccc...c........ccccccc.ccccccccccccccccc.......cc.cccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccc..c..........cccccc.ccccccccccccccccc.......cc.cccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccc............ccccc.ccccccccccccccccc.......cc.cccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccc..............ccc.ccccccccccccccccc.......cc.cccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccc................c.ccccccccccccccc..c......cc.cccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccc.................cccccccccccccc...c......cc.cccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccc...................cccccccccccc....c.....cc.cccccccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccc....................ccccccccc.....c.....cc.cccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccc....................cccccccc.....c....ccc.cccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccc......................ccccc......c.....cc.....cccccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc.......................ccc.....c......cc.ccc....ccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccccc........................c......c......cc.ccc.cc.ccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccc...............................c.......cc.ccc.cc.ccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccccc................................c.......cc.ccc.cc.ccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccc................................c........cc.ccc.cc.ccccccccccccccc",
+     "ccccccccccccccccccccccccccccccc............................................cc.ccc.cc.ccccccccccccccc",
+     "cccccccccccccccccccccccccccccc....c..............................c.........cc.ccc.cc.ccccccccccccccc",
+     "cccccccccccccccccccccccccccc.......c............................c..........cc.ccc.cc.ccccccccccccccc",
+     "cccccccccccccccccccccccccc.........c............................c..........cc.ccc.cc.ccccccccccccccc",
+     "ccccccccccccccccccccccccc...........c..........................c...........cc.ccc.cc.ccccccccccccccc",
+     "ccccccccccccccccccccccc.............c.............N............c..........ccc.ccc.cc.ccccccccccccccc",
+     "cccccccccccccccccccccc...............c........................c............cc.ccc.cc.......ccccccccc",
+     "cccccccccccccccccccc..................c......................c.............cc.ccc.cc.cc.cc.ccccccccc",
+     "ccccccccccccccccc.....................c......................c.............cc.ccc.cc.cc.cc.ccccccccc",
+     "cccccccccccccccc.....................c........................c............cc.ccc.cc.cc.cc.ccccccccc",
+     "cccccccccccccc......................c..........................c...........cc.ccc.cc.cc.cc.ccccccccc",
+     "ccccccccccccc.......................c..........................c...........cc.ccc.cc.cc.cc.ccccccccc",
+     "ccccccccccc........................c............................c..........cc.ccc.cc.cc.cc.ccccccccc",
+     "ccccccccc..........................c............................c..........cc.ccc.cc.cc.cc.ccccccccc",
+     "cccccccc............................c..........................c...........cc.ccc.cc.cc.cc.ccccccccc",
+     "cccccc..............................c..........................c...........cc.ccc.cc.cc.cc.ccccccccc",
+     "ccc..................................c........................c............cc.ccc.cc.cc.cc.ccccccccc",
+     "cc....................................c......................c............cccccccccccccccccccccccccc",
+     "ccccccccc.cc.cc.cc.ccc.cc............cc......................c....................................cc",
+     "ccccccccc.cc.cc.cc.ccc.cc............c........................c..................................ccc",
+     "ccccccccc.cc.cc.cc.ccc.cc...........c..........................c..............................cccccc",
+     "ccccccccc.cc.cc.cc.ccc.cc...........c..........................c............................cccccccc",
+     "ccccccccc.cc.cc.cc.ccc.cc..........c............................c..........................ccccccccc",
+     "ccccccccc.cc.cc.cc.ccc.cc..........c............................c........................ccccccccccc",
+     "ccccccccc.cc.cc.cc.ccc.cc...........c..........................c.......................ccccccccccccc",
+     "ccccccccc.cc.cc.cc.ccc.cc...........c..........................c......................cccccccccccccc",
+     "ccccccccc.cc.cc.cc.ccc.cc............c........................c.....................cccccccccccccccc",
+     "ccccccccc.cc.cc.cc.ccc.cc.............c......................c.....................ccccccccccccccccc",
+     "ccccccccc.cc.cc.cc.ccc.cc.............ccccccc..........ccccccc..................cccccccccccccccccccc",
+     "ccccccccc.cc.cc.cc.ccc.cc....................c........c.......................cccccccccccccccccccccc",
+     "ccccccccccccccc.cc.ccc.ccc...................c........c......................ccccccccccccccccccccccc",
+     "ccccccccccccccc.cc.ccc.cc.....................c......c.....................ccccccccccccccccccccccccc",
+     "ccccccccccccccc.cc.ccc.cc.....................c......c....................cccccccccccccccccccccccccc",
+     "ccccccccccccccc.cc.ccc.cc......................cccccc...................cccccccccccccccccccccccccccc",
+     "ccccccccccccccc.cc.ccc.cc.............................................cccccccccccccccccccccccccccccc",
+     "ccccccccccccccc.cc.ccc.cc............................................ccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc.cc.ccc.cc.........................................cccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc.cc.ccc.cc........................................ccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc.cc.ccc.cc.......................................cccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc.cc.ccc.cc.............c........................ccccccccccccccccccccccccccccccccccccc",
+     "ccccccccccccccc.cc.ccc.cc............ccc.......................ccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccc.ccc.cc............ccccc......................cccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccc.ccc..........cccccccc....................cccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccc.cc...........ccccccccc....................ccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccc.cc..........cccccccccccc...................cccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccc.cc..........cccccccccccccc.................cccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccc.cc.........ccccccccccccccccc................ccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccc.cc........cccccccccccccccccccc...............cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccc.cc.......ccccccccccccccccccccccc.............cccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccc.cc.......cccccccccccccccccccccccc.............ccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccc.cc.......ccccccccccccccccccccccccc............ccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccc.cc......cccccccccccccccccccccccccccc...........cccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccc.cc.....ccccccccccccccccccccccccccccccc.........cccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc.....ccccccccccccccccccccccccccccccccc........ccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccc......ccccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc....ccccccccccccccccccccccccccccccccccccc......cccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccc....cccccccccccccccccccccccccccc",
+     "ccccccccccccccccccccccccc..ccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccc.cccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:MAIN"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sv_ground/P_ZERO_LAB_DEEP.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "signs": [],
+    "people": [
+     [
+      {
+       "text": "The guard",
+       "no_partner": true,
+       "action": "EVENT",
+       "_look": "sheet:pd_turo.png",
+       "condition": [
+        "pd_rift_lab",
+        "not:pd_rift_guard",
+        "world:paldea_story:scarlet"
+       ],
+       "event": {
+        "heal": true,
+        "lines": [
+         "The guard: LAST WARNING. STEP BACK FROM THE MACHINE."
+        ],
+        "flag": "pd_rift_guard",
+        "battle": {
+         "name": "Protection System",
+         "class": "BOSS",
+         "sprite": "sd_turo-ai.png",
+         "team": [
+          990,
+          992,
+          993,
+          995,
+          994,
+          1006
+         ],
+         "levels": [
+          86,
+          86,
+          86,
+          87,
+          87,
+          88
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 10
+         },
+         "dialogue": {
+          "player_won": [
+           "The guard: PROTECTION... FAILED."
+          ],
+          "player_lost": [
+           "The guard: MACHINE SECURE.",
+           "Arven: Not yet! Get your breath back, and we'll go again!"
+          ]
+         }
+        }
+       }
+      },
+      {
+       "text": "The guard",
+       "no_partner": true,
+       "action": "EVENT",
+       "_look": "sheet:pd_sada.png",
+       "condition": [
+        "pd_rift_lab",
+        "not:pd_rift_guard",
+        "world:paldea_story:violet"
+       ],
+       "event": {
+        "heal": true,
+        "lines": [
+         "The guard: LAST WARNING. STEP BACK FROM THE MACHINE."
+        ],
+        "flag": "pd_rift_guard",
+        "battle": {
+         "name": "Protection System",
+         "class": "BOSS",
+         "sprite": "sd_sada-ai.png",
+         "team": [
+          984,
+          986,
+          988,
+          989,
+          987,
+          1005
+         ],
+         "levels": [
+          86,
+          86,
+          86,
+          87,
+          87,
+          88
+         ],
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 10
+         },
+         "dialogue": {
+          "player_won": [
+           "The guard: PROTECTION... FAILED."
+          ],
+          "player_lost": [
+           "The guard: MACHINE SECURE.",
+           "Arven: Not yet! Get your breath back, and we'll go again!"
+          ]
+         }
+        }
+       }
+      }
+     ]
+    ],
+    "edge_to": {},
+    "theme": "room",
+    "scenes": [
+     {
+      "trigger": {
+       "zone": [
+        34,
+        22,
+        66,
+        50
+       ]
+      },
+      "condition": [
+       "pd_rift_lab",
+       "not:pd_rift_face",
+       "world:paldea_story:scarlet"
+      ],
+      "flag": "pd_rift_face",
+      "cast": [
+       {
+        "you": [
+         [
+          50,
+          33
+         ]
+        ],
+        "face": "u",
+        "look": [
+         50,
+         35
+        ]
+       },
+       {
+        "sheet": "sheet:pd_turo.png",
+        "from": [
+         49,
+         25
+        ],
+        "to": [
+         48,
+         33
+        ],
+        "lines": [
+         "Professor Turo: There it is. ...It's wearing my face. I never taught it that."
+        ],
+        "face": "u",
+        "stay": true
+       },
+       {
+        "sheet": "sheet:pd_arven.png",
+        "from": [
+         51,
+         25
+        ],
+        "to": [
+         52,
+         33
+        ],
+        "lines": [
+         "Arven: Don't look at me. I've done this once already."
+        ],
+        "face": "u",
+        "stay": true
+       },
+       {
+        "as": 1,
+        "stay": true,
+        "lines": [
+         "The guard: THIS MACHINE IS PROTECTED. STEP BACK, ALL OF YOU.",
+         "Professor Turo: It's me! I built you!",
+         "The guard: YOU BUILT ME TO KEEP YOU OUT."
+        ]
+       }
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "pd_rift_guard",
+       "not:pd_rift_quiet",
+       "world:paldea_story:scarlet"
+      ],
+      "flag": "pd_rift_quiet",
+      "cast": [
+       {
+        "you": [
+         [
+          50,
+          33
+         ]
+        ],
+        "face": "u",
+        "look": [
+         50,
+         35
+        ]
+       },
+       {
+        "sheet": "sheet:pd_turo.png",
+        "from": [
+         48,
+         35
+        ],
+        "to": [
+         48,
+         33
+        ],
+        "lines": [
+         "The guard: ...DEFEATED. THE MACHINE MAY BE STOPPED BY A REGISTERED HAND ONLY.",
+         "Professor Turo: Mine! Here... No. It's struck me off the list."
+        ],
+        "face": "u",
+        "stay": true
+       },
+       {
+        "sheet": "sheet:pd_arven.png",
+        "from": [
+         52,
+         35
+        ],
+        "to": [
+         52,
+         33
+        ],
+        "lines": [
+         "The guard: ONE USER REMAINS. NAME: ARVEN."
+        ],
+        "face": "u",
+        "stay": true
+       },
+       {
+        "as": 1,
+        "stay": true,
+        "lines": [
+         "Professor Turo: ...He was five. He wanted to press the big button, so I let it read his hand. I never took him off."
+        ]
+       },
+       {
+        "as": 2,
+        "stay": true,
+        "lines": [
+         "Arven: Move over, then.",
+         "(Arven puts a hand on the panel. The hum drops, and drops, and stops.)",
+         "Arven: ...There. Big button pressed."
+        ]
+       },
+       {
+        "sheet": "mon:1008",
+        "from": [
+         50,
+         20
+        ],
+        "to": [
+         50,
+         30
+        ],
+        "face": "d",
+        "stay": true,
+        "cry": 1008,
+        "lines": [
+         "(Out of the dark behind the machine comes a Miraidon: this time's own.)"
+        ]
+       },
+       {
+        "as": 1,
+        "stay": true,
+        "lines": [
+         "Professor Turo: You stayed down here with it all this while? ...Waiting for somebody to leave with, I think.",
+         "(Miraidon looks at your Koraidon's Ball, and then at you. It has made up its mind.)"
+        ],
+        "event": {
+         "gift_pokemon": 1008,
+         "gift_level": 80,
+         "flag": "pd_rift_quiet"
+        }
+       },
+       {
+        "as": 1,
+        "stay": true,
+        "lines": [
+         "Professor Turo: Look after each other. Now come on, you two. I'll walk you back to the mist."
+        ]
+       }
+      ],
+      "event": {
+       "travel": "INFERNAL_PASS",
+       "land_floor": [
+        0,
+        199,
+        139
+       ]
+      }
+     },
+     {
+      "trigger": {
+       "zone": [
+        34,
+        22,
+        66,
+        50
+       ]
+      },
+      "condition": [
+       "pd_rift_lab",
+       "not:pd_rift_face",
+       "world:paldea_story:violet"
+      ],
+      "flag": "pd_rift_face",
+      "cast": [
+       {
+        "you": [
+         [
+          50,
+          33
+         ]
+        ],
+        "face": "u",
+        "look": [
+         50,
+         35
+        ]
+       },
+       {
+        "sheet": "sheet:pd_sada.png",
+        "from": [
+         49,
+         25
+        ],
+        "to": [
+         48,
+         33
+        ],
+        "lines": [
+         "Professor Sada: There it is. ...It's wearing my face. I never taught it that."
+        ],
+        "face": "u",
+        "stay": true
+       },
+       {
+        "sheet": "sheet:pd_arven.png",
+        "from": [
+         51,
+         25
+        ],
+        "to": [
+         52,
+         33
+        ],
+        "lines": [
+         "Arven: Don't look at me. I've done this once already."
+        ],
+        "face": "u",
+        "stay": true
+       },
+       {
+        "as": 1,
+        "stay": true,
+        "lines": [
+         "The guard: THIS MACHINE IS PROTECTED. STEP BACK, ALL OF YOU.",
+         "Professor Sada: It's me! I built you!",
+         "The guard: YOU BUILT ME TO KEEP YOU OUT."
+        ]
+       }
+      ]
+     },
+     {
+      "trigger": "enter",
+      "condition": [
+       "pd_rift_guard",
+       "not:pd_rift_quiet",
+       "world:paldea_story:violet"
+      ],
+      "flag": "pd_rift_quiet",
+      "cast": [
+       {
+        "you": [
+         [
+          50,
+          33
+         ]
+        ],
+        "face": "u",
+        "look": [
+         50,
+         35
+        ]
+       },
+       {
+        "sheet": "sheet:pd_sada.png",
+        "from": [
+         48,
+         35
+        ],
+        "to": [
+         48,
+         33
+        ],
+        "lines": [
+         "The guard: ...DEFEATED. THE MACHINE MAY BE STOPPED BY A REGISTERED HAND ONLY.",
+         "Professor Sada: Mine! Here... No. It's struck me off the list."
+        ],
+        "face": "u",
+        "stay": true
+       },
+       {
+        "sheet": "sheet:pd_arven.png",
+        "from": [
+         52,
+         35
+        ],
+        "to": [
+         52,
+         33
+        ],
+        "lines": [
+         "The guard: ONE USER REMAINS. NAME: ARVEN."
+        ],
+        "face": "u",
+        "stay": true
+       },
+       {
+        "as": 1,
+        "stay": true,
+        "lines": [
+         "Professor Sada: ...He was five. He wanted to press the big button, so I let it read his hand. I never took him off."
+        ]
+       },
+       {
+        "as": 2,
+        "stay": true,
+        "lines": [
+         "Arven: Move over, then.",
+         "(Arven puts a hand on the panel. The hum drops, and drops, and stops.)",
+         "Arven: ...There. Big button pressed."
+        ]
+       },
+       {
+        "sheet": "mon:1007",
+        "from": [
+         50,
+         20
+        ],
+        "to": [
+         50,
+         30
+        ],
+        "face": "d",
+        "stay": true,
+        "cry": 1007,
+        "lines": [
+         "(Out of the dark behind the machine comes a Koraidon: this time's own.)"
+        ]
+       },
+       {
+        "as": 1,
+        "stay": true,
+        "lines": [
+         "Professor Sada: You stayed down here with it all this while? ...Waiting for somebody to leave with, I think.",
+         "(Koraidon looks at your Miraidon's Ball, and then at you. It has made up its mind.)"
+        ],
+        "event": {
+         "gift_pokemon": 1007,
+         "gift_level": 80,
+         "flag": "pd_rift_quiet"
+        }
+       },
+       {
+        "as": 1,
+        "stay": true,
+        "lines": [
+         "Professor Sada: Look after each other. Now come on, you two. I'll walk you back to the mist."
+        ]
+       }
+      ],
+      "event": {
+       "travel": "INFERNAL_PASS",
+       "land_floor": [
+        0,
+        199,
+        139
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "labels": {},
+  "barred": [
+   {
+    "tiles": [
+     [
+      6,
+      9
+     ]
+    ],
+    "until": {
+     "condition": [
+      "pd_rift_lab"
+     ]
+    },
+    "look": "unseen",
+    "lines": [
+     "(The lift won't move yet.)"
+    ]
+   }
+  ],
+  "scenes": [
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_rift_lock4",
+     "not:pd_rift_lab",
+     "world:paldea_story:scarlet"
+    ],
+    "flag": "pd_rift_lab",
+    "cast": [
+     {
+      "you": [
+       [
+        15,
+        33
+       ]
+      ],
+      "face": "u",
+      "look": [
+       15,
+       35
+      ]
+     },
+     {
+      "sheet": "sheet:pd_turo.png",
+      "from": [
+       16,
+       36
+      ],
+      "to": [
+       16,
+       31
+      ],
+      "lines": [
+       "Professor Turo: My lab. I've slept here more nights than I've slept at home."
+      ],
+      "face": "d",
+      "stay": true
+     },
+     {
+      "sheet": "sheet:pd_arven.png",
+      "from": [
+       15,
+       37
+      ],
+      "to": [
+       16,
+       33
+      ],
+      "lines": [
+       "Arven: It's the same as ours. Even the hum."
+      ],
+      "face": "l",
+      "stay": true
+     },
+     {
+      "as": 1,
+      "stay": true,
+      "lines": [
+       "Professor Turo: The guard is by the machine, down the lift. It won't listen to me. I told it to trust nobody, and it took me at my word."
+      ]
+     },
+     {
+      "as": 2,
+      "stay": true,
+      "lines": [
+       "Arven: Then it can not trust three of us at once. Lead on, buddy."
+      ]
+     }
+    ]
+   },
+   {
+    "trigger": "enter",
+    "condition": [
+     "pd_rift_lock4",
+     "not:pd_rift_lab",
+     "world:paldea_story:violet"
+    ],
+    "flag": "pd_rift_lab",
+    "cast": [
+     {
+      "you": [
+       [
+        15,
+        33
+       ]
+      ],
+      "face": "u",
+      "look": [
+       15,
+       35
+      ]
+     },
+     {
+      "sheet": "sheet:pd_sada.png",
+      "from": [
+       16,
+       36
+      ],
+      "to": [
+       16,
+       31
+      ],
+      "lines": [
+       "Professor Sada: My lab. I've slept here more nights than I've slept at home."
+      ],
+      "face": "d",
+      "stay": true
+     },
+     {
+      "sheet": "sheet:pd_arven.png",
+      "from": [
+       15,
+       37
+      ],
+      "to": [
+       16,
+       33
+      ],
+      "lines": [
+       "Arven: It's the same as ours. Even the hum."
+      ],
+      "face": "l",
+      "stay": true
+     },
+     {
+      "as": 1,
+      "stay": true,
+      "lines": [
+       "Professor Sada: The guard is by the machine, down the lift. It won't listen to me. I told it to trust nobody, and it took me at my word."
+      ]
+     },
+     {
+      "as": 2,
+      "stay": true,
+      "lines": [
+       "Arven: Then it can not trust three of us at once. Lead on, buddy."
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

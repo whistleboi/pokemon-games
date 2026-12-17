@@ -83,6 +83,8 @@ def partner_name(game, pid):
 
 def partner_for(game, area, opt):
     """(the partner's map text, the trainer's name) for an important person's option, or None."""
+    if any(o.get("no_partner") for o in opt.get("any") or [opt] if isinstance(o, dict)):   # (a machine has none: the other Zero Lab's guard, Paldea 12-17)
+        return None
     got = trainer_of(area, opt)
     if not got:
         return None

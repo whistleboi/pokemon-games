@@ -129,7 +129,8 @@
   "ONI_MOUNTAIN_CAVE_TOP": "kitakami",
   "PALDEA_OTHER_AREA_ZERO_UPPER": "area_zero",
   "PALDEA_OTHER_AREA_ZERO_LOWER": "area_zero",
-  "PALDEA_OTHER_AREA_ZERO_DEPTHS": "area_zero"
+  "PALDEA_OTHER_AREA_ZERO_DEPTHS": "area_zero",
+  "PALDEA_OTHER_ZERO_LAB": "(silence)"
  },
  "rooms": {
   "CABO_POCO:home": "south_t01_indoor",
@@ -262,7 +263,8 @@
   "ONI_MOUNTAIN_CAVE_TOP": "wild_kitakami",
   "PALDEA_OTHER_AREA_ZERO_UPPER": "wild_zero",
   "PALDEA_OTHER_AREA_ZERO_LOWER": "wild_zero",
-  "PALDEA_OTHER_AREA_ZERO_DEPTHS": "wild_zero"
+  "PALDEA_OTHER_AREA_ZERO_DEPTHS": "wild_zero",
+  "PALDEA_OTHER_ZERO_LAB": "wild_zero"
  },
  "boss_is_wild": true,
  "flags": {
@@ -321,6 +323,7 @@
   "Tatsugiri": "vs_titan",
   "AI Professor Sada": "vs_professor",
   "AI Professor Turo": "vs_professor",
+  "Protection System": "vs_professor",
   "POKEMON/Koraidon": "vs_paradise",
   "POKEMON/Miraidon": "vs_paradise",
   "POKEMON/Glimmora": "wild_zero",

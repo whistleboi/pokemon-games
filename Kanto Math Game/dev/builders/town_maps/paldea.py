@@ -5879,7 +5879,7 @@ for _n, _m in ((1, OU), (2, OL), (3, OL), (4, OD)):
     _m.setdefault("barred", []).append({"tiles": [list(ZS[_n][1])], "until": {"condition": RIFT_DOORS[_n]}, "look": "unseen",
                                         "lines": ["(Research Station No. %d. The door's shut, and its panel wants a code.)" % _n if _n == 1 else
                                                   "(Research Station No. %d. The door's shut - and something has left tracks all round it.)" % _n]})
-OD.setdefault("barred", []).append({"tiles": [list(LAB_DOOR)], "look": "unseen",
+OD.setdefault("barred", []).append({"tiles": [list(LAB_DOOR)], "until": {"condition": ["pd_rift_lock4"]}, "look": "unseen",
                                     "lines": ["(The Zero Lab's door is sealed. Behind it, something hums.)"]})
 RIFT_IN = _spot(OU, 187, 82)   # (where the mist lets you out: the top shelf, the rim and the clouds in view)
 _rift_out = _spot(OU, RIFT_IN[0] - 3, RIFT_IN[1] - 3)
@@ -6043,6 +6043,91 @@ for _c, _own, _olk, _bk, _oth, _look, _their, _mine, _when, _names in RIFT_SIDES
                  3: "No. 4 is down in the Depths, through the caves.", 4: "Rest a while. The lab's the last of it."}[_n]
         _after = (["pd_rift_lock%d" % _n] + (["not:pd_rift_lock%d" % (_n + 1)] if _n < 4 else ["not:pd_rift_guard"]))
         _either(_r, RIFT_MARKS[_n][3], _say(_o, "%s: %s" % (_o, _next), _look=_look, condition=_after + [_c]))
+# The other Zero Lab (batch 3): the hall, the lift down, and the machine with its guard. The guard has taken the Professor's face
+# and battles with that time's Paradox Pokemon; only a registered hand may stop the machine, and the one name left on its list is
+# Arven's. The machine goes quiet, that time's own dragon comes away with you, and the goodbye is at the Crystal Pool. The mist
+# stays, and the Professor is home for dinner.
+import copy as _copy   # noqa: E402
+OLAB = _copy.deepcopy(LAB)
+for _r in (OLAB, OLAB["rooms"]["deep"]):
+    _r["art"] = [["." if c == "N" else c for c in row] for row in _r["art"]]
+    _r["people"] = []
+    for _q in ("scenes", "barred", "wet"):
+        _r.pop(_q, None)
+for _ch in [c for c, to in OLAB["exits"].items() if to not in ("ROOM:deep", "PALDEA_AREA_ZERO_DEPTHS")]:   # (no way down to the Underdepths)
+    OLAB["exits"].pop(_ch)
+    OLAB["art"] = [["." if c == _ch else c for c in row] for row in OLAB["art"]]
+OLAB["exits"]["v"], OLAB["edge_to"], OLAB["labels"] = ZO_KEYS["AREA_ZERO_DEPTHS"], {}, {}
+MAPS["PALDEA_OTHER_ZERO_LAB"] = OLAB
+OD["art"][LAB_DOOR[1]][LAB_DOOR[0]] = "l"
+OD["exits"]["l"] = "PALDEA_OTHER_ZERO_LAB"
+OLAB.setdefault("barred", []).append({"tiles": [list(_ld)], "until": {"condition": ["pd_rift_lab"]}, "look": "unseen",
+                                      "lines": ["(The lift won't move yet.)"]})
+ODEEP = OLAB["rooms"]["deep"]
+_at_desk(OLAB, 13, 11, [_say("Note", "(The Professor's note.) Scanner set up. Registered to stop the machine: myself.",
+                             "(Underneath:) And Arven. He's five. He wanted to press the big button, so I let it read his hand.", _look="none", no_tag=True)])
+RIFT_TEAMS = {"Turo": ([990, 992, 993, 995, 994, 1006], "sd_turo-ai.png"), "Sada": ([984, 986, 988, 989, 987, 1005], "sd_sada-ai.png")}
+for _c, _own, _olk, _bk, _oth, _look, _their, _mine, _when, _names in RIFT_SIDES:
+    _o, _tid = "Professor " + _oth, 1008 if _their == "Miraidon" else 1007
+    _dad = "Dad" if _oth == "Turo" else "Mum"
+    _team, _face = RIFT_TEAMS[_oth]
+    OLAB.setdefault("scenes", []).append({
+        "trigger": "enter", "condition": ["pd_rift_lock4", "not:pd_rift_lab", _c], "flag": "pd_rift_lab",
+        "cast": [{"you": [[15, 33]], "face": "u", "look": [15, 35]},
+                 _cast(OLAB, _look, (16, 37), ["%s: My lab. I've slept here more nights than I've slept at home." % _o], to=[16, 31], face="d", stay=True),
+                 _cast(OLAB, ARVEN, (15, 37), ["Arven: It's the same as ours. Even the hum."], to=[16, 33], face="l", stay=True),
+                 {"as": 1, "stay": True, "lines": ["%s: The guard is by the machine, down the lift. It won't listen to me. I told it to trust nobody, and it took me at my word." % _o]},
+                 {"as": 2, "stay": True, "lines": ["Arven: Then it can not trust three of us at once. Lead on, buddy."]}]})
+    _either(OLAB, (16, 12), _say(_o, "%s: The lift's over there. We're right behind you." % _o, _look=_look, condition=["pd_rift_lab", "not:pd_rift_quiet", _c]))
+    ODEEP.setdefault("scenes", []).extend([
+        {"trigger": {"zone": [34, 22, 66, 50]}, "condition": ["pd_rift_lab", "not:pd_rift_face", _c], "flag": "pd_rift_face",
+         "cast": [{"you": [[50, 33]], "face": "u", "look": [50, 35]},
+                  _cast(ODEEP, _look, (49, 25), ["%s: There it is. ...It's wearing my face. I never taught it that." % _o], to=[48, 33], face="u", stay=True),
+                  _cast(ODEEP, ARVEN, (51, 25), ["Arven: Don't look at me. I've done this once already."], to=[52, 33], face="u", stay=True),
+                  {"as": 1, "stay": True, "lines": ["The guard: THIS MACHINE IS PROTECTED. STEP BACK, ALL OF YOU.", "%s: It's me! I built you!" % _o,
+                                      "The guard: YOU BUILT ME TO KEEP YOU OUT."]}]},
+        {"trigger": "enter", "condition": ["pd_rift_guard", "not:pd_rift_quiet", _c], "flag": "pd_rift_quiet",
+         "cast": [{"you": [[50, 33]], "face": "u", "look": [50, 35]},
+                  _cast(ODEEP, _look, (48, 35), ["The guard: ...DEFEATED. THE MACHINE MAY BE STOPPED BY A REGISTERED HAND ONLY.",
+                                                 "%s: Mine! Here... No. It's struck me off the list." % _o], to=[48, 33], face="u", stay=True),
+                  _cast(ODEEP, ARVEN, (52, 35), ["The guard: ONE USER REMAINS. NAME: ARVEN."], to=[52, 33], face="u", stay=True),
+                  {"as": 1, "stay": True, "lines": ["%s: ...He was five. He wanted to press the big button, so I let it read his hand. I never took him off." % _o]},
+                  {"as": 2, "stay": True, "lines": ["Arven: Move over, then.", "(Arven puts a hand on the panel. The hum drops, and drops, and stops.)",
+                                      "Arven: ...There. Big button pressed."]},
+                  {"sheet": "mon:%d" % _tid, "from": [50, 20], "to": [50, 30], "face": "d", "stay": True, "cry": _tid, "lines": [
+                      "(Out of the dark behind the machine comes a %s: this time's own.)" % _their]},
+                  {"as": 1, "stay": True, "lines": ["%s: You stayed down here with it all this while? ...Waiting for somebody to leave with, I think." % _o,
+                                      "(%s looks at your %s's Ball, and then at you. It has made up its mind.)" % (_their, _mine)],
+                   "event": {"gift_pokemon": _tid, "gift_level": 80, "flag": "pd_rift_quiet"}},
+                  {"as": 1, "stay": True, "lines": ["%s: Look after each other. Now come on, you two. I'll walk you back to the mist." % _o]}],
+         "event": {"travel": "INFERNAL_PASS", "land_floor": [0, *RIFT_YOU]}}])
+    _either(ODEEP, (50, 30), {
+        "text": "The guard", "no_partner": True, "action": "EVENT", "_look": _look, "condition": ["pd_rift_lab", "not:pd_rift_guard", _c], "event": {
+            "heal": True, "lines": ["The guard: LAST WARNING. STEP BACK FROM THE MACHINE."], "flag": "pd_rift_guard", "battle": {
+                "name": "Protection System", "class": "BOSS", "sprite": _face, "team": _team, "levels": [86, 86, 86, 87, 87, 88],
+                "is_boss_battle": True, "rewards": {"balls": 10},
+                "dialogue": {"player_won": ["The guard: PROTECTION... FAILED."],
+                             "player_lost": ["The guard: MACHINE SECURE.", "Arven: Not yet! Get your breath back, and we'll go again!"]}}}})
+    IP["scenes"].append({
+        "trigger": "enter", "condition": ["pd_rift_quiet", "not:pd_rift_done", _c], "flag": "pd_rift_done",
+        "cast": [_before(*RIFT_YOU, _RIFT_LOOK),
+                 _cast(IP, _look, (RIFT[0] + 3, RIFT[1] + 1), [
+                     "%s: The machine's asleep, and the mist is still here. I suppose our two times have got used to each other." % _o],
+                     to=[RIFT_YOU[0] - 2, RIFT_YOU[1]], face="r", stay=True),
+                 _cast(IP, ARVEN, (RIFT[0] + 4, RIFT[1] + 3), ["Arven: So you could come back."], to=[RIFT_YOU[0] - 2, RIFT_YOU[1] + 2], face="r", stay=True),
+                 {"as": 1, "stay": True, "lines": ["%s: So could you." % _o]},
+                 {"as": 2, "stay": True, "lines": ["(Arven digs about in that big backpack and holds out a sandwich in paper.)",
+                                     "Arven: For the other me. Tell him it's all in the pickles. And tell him... no, just the pickles."]},
+                 {"as": 1, "lines": ["%s: I'll tell him who made it. Then I'm going to sit down at that table and eat my dinner while it's hot." % _o,
+                                     "%s: Thank you. Both of you. And take these, for the road." % _o],
+                  "event": {"gift_item": {"BOOSTER_ENERGY": 5}, "flag": "pd_rift_done"}, "leave": list(RIFT)},
+                 {"as": 2, "lines": ["Arven: ...%s's face, and %s said sorry. Funny old day." % (_dad, "he" if _oth == "Turo" else "she"),
+                                     "Arven: I'm starving. Come round the Academy kitchen later, yeah? I'll make you one too."], "leave": [RIFT_YOU[0] + 10, RIFT_YOU[1]]}]})
+    _either(OU, (RIFT_IN[0] + 1, RIFT_IN[1] + 4), _say(
+        _o, "%s: Just taking the air. Home by six, these days. Arven says it was four minutes past yesterday. He's counting." % _o,
+        "%s: Walk wherever you like. They still live here, every one of them, and they seem calmer now it's quiet." % _o,
+        _look=_look, condition=["pd_rift_done", _c]))
+    _either(OLAB, (16, 12), _say(_o, "%s: Nothing hums. Isn't it wonderful?" % _o, _look=_look, condition=["pd_rift_done", _c]))
 for _n, _r in RIFT_ROOMS.items():
     _add(_r, 15 if _n == 4 else 14 + _ZX[_n], 6, {"text": "Terminal", "action": "EVENT", "_look": "none", "no_tag": True, "condition": ["not:pd_rift_lock%d" % _n],
                      "event": {"lines": ["(The lock's terminal hums.)"]}})

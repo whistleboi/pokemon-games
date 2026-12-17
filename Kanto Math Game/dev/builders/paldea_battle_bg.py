@@ -48,7 +48,8 @@ class _Game:
 
 LEAD = ("GYM_LEADER", "ELITE_FOUR", "CHAMPION")
 WATER = "o"
-SAME = {"DREADED_DEN": "ONIS_MAW"}   # (a nook of a few tiles: the cave next door's picture)
+SAME = {"DREADED_DEN": "ONIS_MAW",   # (a nook of a few tiles: the cave next door's picture)
+        "PALDEA_OTHER_ZERO_LAB": "PALDEA_ZERO_LAB"}   # (the same lab, in the other time: its rooms' pictures too)
 CAVES = ("DREADED_DEN", "ONIS_MAW")
 VIEWS = {"PALDEA_DALIZAPA": (350, 113, 45), "CHILLING_WATERHEAD": (50, 67, 135), "TORCHLIT_LABYRINTH": (68, 111, 0), "ONIS_MAW": (52, 93, 135), "PALDEA_ALFORNADA_CAVERN": (107, 164, 0),   # (picked by eye from the best
          "CHARGESTONE_CAVERN": (159, 261, 270)}   #  dozen, 12-12, again after F13 rebuilt the caves: x, y, yaw - few gaps)
@@ -336,7 +337,8 @@ def main(only=()):
     for key in keys:
         if only and key not in only:
             continue
-        got = {key: SAME[key] + EXT} if key in SAME else render(key, tm[key])
+        got = {key: SAME[key] + EXT, **{key + k[len(SAME[key]):]: v for k, v in (idx.get("areas") or {}).items() if k.startswith(SAME[key] + "/")}} \
+            if key in SAME else render(key, tm[key])
         idx.setdefault("areas", {}).update(got)
         print(key, list(got.values()), flush=True)
     idx["platforms"] = True   # (no platform of their own: the round ones Kalos, Alola and Hisui have)
