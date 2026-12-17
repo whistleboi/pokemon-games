@@ -17,14 +17,15 @@ live3d.ALLOW_HOLES = True
 story.story_flags.update({"unova_version": "BLACK_2", "kalos_version": "X", "alola_version": "ULTRA_MOON", "galar_version": "SHIELD", "paldea_version": "SCARLET"})
 # area: {room or floor: tiles allowed off}; every other room or floor of it 0
 # (Caitlin's 21: her arena's floor is see-through, the pit shows under it)
-PLACES = {"UNOVA_POKEMON_LEAGUE": {"plaza": 2, "temple": 7, "approach": 3, "shauntal": 1, "grimsley": 7, "caitlin": 21},
-          "PAST_POKEMON_LEAGUE": {"plaza": 2},
+PLACES = {"UNOVA_POKEMON_LEAGUE": {"temple": 7, "approach": 3, "shauntal": 1, "grimsley": 7, "caitlin": 21},
+          "PAST_POKEMON_LEAGUE": {},
           "SKYARROW_BRIDGE": {0: 3}, "UNOVA_ROUTE_12": {}, "TWIST_MOUNTAIN_UPPER": {}, "PAST_WHITE_FOREST": {}, "PAST_RELIC_CASTLE": None,
+          "CHARGESTONE_CAVE": None, "MARVELOUS_BRIDGE": None, "DESERT_RESORT_ENTRANCE": None,
           "JOHTO_ROUTE_35": {}, "SINNOH_ROUTE_230": {}, "BOLDEROLL_SLOPE": {0: 130}}
 CHECK = "SWEEP" not in os.environ
 KIND = os.environ.get("SWEEP", "b2_,w1_,ss_,pt_,la_,L_").split(",")
 ONLY = [x for x in os.environ.get("ONLY", "").split(",") if x] or (list(PLACES) if CHECK else [])
-fails, FOUND = [], {}
+fails, FOUND, UNDER = [], {}, {}
 
 
 def check(c, m):
@@ -92,6 +93,17 @@ def hits(sc, tiles):
 
 DUMP = {} if os.environ.get('DUMP') else None
 OUT = open(os.path.join(S, "sweep_%s.jsonl" % ("check" if CHECK else "_".join(k.strip("_") for k in KIND))), "w", encoding="utf-8")
+def own(sc, HS, ch):
+    """Unova: the tiles where you stand well under the height the game's own grid or rails give [(tile, ours, the game's)]"""
+    rail, flat = live3d._floors(sc.path); ox, oy = int(sc.origin[0]), int(sc.origin[1]); out = []
+    for (x, y), h in HS.items():
+        for A in (rail, flat):
+            v = float(A[y + oy, x + ox]) if A is not None and 0 <= y + oy < A.shape[0] and 0 <= x + ox < A.shape[1] else float("nan")
+            if v == v:
+                if h < v - 1.2 and ch((x, y)) not in "o~xw": out.append(((x, y), round(h, 2), round(v, 2)))
+                break
+    return out
+
 def look(name, sc, tiles, H, ch, start):
     hh = hits(sc, tiles); bad = {"buried": [], "float": [], "nofloor": [], "far": []}; over = 0; cov = {}
     for t, ys in zip(tiles, hh):
@@ -108,7 +120,7 @@ def look(name, sc, tiles, H, ch, start):
     if DUMP is not None: DUMP[name] = (os.path.basename(sc.path), sc.origin, {t: (round(HS[t], 3), ch(t), ys) for t, ys in zip(tiles, hh)})
     hop = [(p, q, round(HS[p], 1), round(HS[q], 1)) for p in HS for q in ((p[0] + 1, p[1]), (p[0], p[1] + 1)) if q in HS and abs(HS[p] - HS[q]) > 4]
     n = {k: len(v) for k, v in bad.items()}
-    FOUND[name] = (len(tiles), n, hop)
+    FOUND[name] = (len(tiles), n, hop); UNDER[name] = own(sc, HS, ch)
     if CHECK:
         return
     OUT.write(json.dumps({"place": name, "scene": os.path.basename(sc.path), "tiles": len(tiles), "over": over, "cov": {k: [len(v), [[list(a), b] for a, b in v.items()][:400]] for k, v in cov.items()}, "hops": len(hop), "hop": hop[:8], **{"n_" + k: v for k, v in n.items()}, **{k: v[:400] for k, v in bad.items()}}, default=float) + "\n"); OUT.flush()
@@ -192,6 +204,12 @@ if CHECK:
     # (a filler floor down in the pit fooled the count above: Iris and Caitlin stood 13 and 36 under their arenas)
     drops = [(k, FOUND[k][2][:3]) for k in rooms if FOUND[k][2]]
     check(not drops, "no drop of 4 or more between two tiles side by side in either League %s" % (drops or ""))
+    # (nor did it see the plaza's empty lift shaft, Jordan's "I walked under the map": it had a filler floor too. Where the
+    # game's own height is known you stand at it; the yards are flat 0 in its grid and really sunk)
+    for area in PLACES:
+        under = {k: v for k, v in UNDER.items() if k.split("#")[0].split(":")[0] == area and v and k not in ("UNOVA_POKEMON_LEAGUE", "PAST_POKEMON_LEAGUE")}
+        if "LEAGUE" in area or under:
+            check(not under, "%s: nowhere more than 1.2 under the game's own floor %s" % (area, {k: v[:4] for k, v in under.items()} or ""))
     check(len(rooms) == 22, "every room of both Leagues looked at: %d" % len(rooms))
 
     # the past Elite Four's stairs: walked round, up to the arena and down again, at the stairs' own height all the way

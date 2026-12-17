@@ -1014,7 +1014,8 @@ class Scene:
         """The heights Black 2 and White stand you at (12-17, <folder>/_floors.npz: kanto_handoff/unova_map_tools/floors.py),
         where `H`, worked out from the model, is wrong. "r<zone>", a place walked along curves (the Elite Four's bridges,
         Skyarrow, Victory Road): the floor nearest the game's height, or that height where the model has none. "f<zone>",
-        the walk grid's own: only where a floor lies just over your head, or none is near your feet."""
+        the walk grid's own: only where a floor lies just over your head, or none is near your feet, or you would stand well under
+        a floor drawn at the game's own height (Chargestone Cave's trenches, Marvelous Bridge's edge, Virbank's pier)."""
         rail, flat = _floors(self.path)
         if self.bdhc is not None and (not self.indoor or os.path.basename(self.path or "").split(".")[0] in ("D32", "D11R0101")):   # (both open air, marked as rooms for the black round them)
             return self._seen_floor(H, S, low)
@@ -1041,7 +1042,7 @@ class Scene:
                 H[t] = max([v for v in ys if h < v <= h + 1.3] or [v for v in ys if v > h and abs(v - g) <= 0.3] or [h])
                 continue
             g = at(flat, *t)
-            if g == g and (h is None or abs(g) > 0.3 and h < g and min(abs(v - g) for v in ys) <= 0.1 or any(0.3 < v - h <= 1.7 for v in ys) or min(abs(v - h) for v in ys) > 0.45):
+            if g == g and (h is None or (abs(g) > 0.3 and h < g or h < g - 1.2) and min(abs(v - g) for v in ys) <= (0.1 if h >= g - 1.2 else 0.35) or any(0.3 < v - h <= 1.7 for v in ys) or min(abs(v - h) for v in ys) > 0.45):
                 near = min(ys, key=lambda v: abs(v - g))
                 if abs(near - g) <= 0.6 and (h is None or abs(near - g) < abs(h - g) - 0.3):   # (else the street, not the ledge over it)
                     H[t] = h = near
