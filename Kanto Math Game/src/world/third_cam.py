@@ -13,11 +13,12 @@ back, that is ok"; Legends Z-A's and Legends: Arceus's over-the-shoulder views a
 - You face 8 ways (12-06, Jordan: "could the character also turn along those 8 directions with the arrow keys?"; picked:
   face 8 ways, side sprite): a diagonal step turns you to it - the camera on a route swings behind it, the tile ahead is the
   diagonal one (face8) - while the map's facing, and the sprite, is the side view of it (turn8).
+- The open-world regions (Hisui, Galar, Paldea, Alola, Kalos: free() below, 12-16) are different: the camera is yours everywhere, turned,
+  tipped and drawn back by you and by nothing else, and the arrows go by the screen at whatever angle it stands.
 Used by walk_town (towns, Hisui's and Kalos's areas) and dungeon_live (routes and caves)."""
 import math
 
 TURN = 0.16   # (how far the camera swings toward behind you each frame)
-FREE_TURN = 0.3   # (free movement's smooth turning: the camera keeps up closer behind the way you head - free_move, 12-07)
 
 
 def fixed(game, area_key, indoor=False):
@@ -56,12 +57,9 @@ def goal(face):
 
 def yaw(state, face, snap=False):
     """The camera's yaw now, swung a step from where it was toward behind face (kept on state._tp_yaw)."""
-    fh = getattr(state, "_fh", None)   # (free movement on a route: the way you head, any angle - src/world/free_move.py;
-    if fh is not None and tuple(face or ()) != getattr(state, "_fh_face", None):   #  turned since by a tile step: that way)
-        fh = None
-    g = fh if fh is not None else goal(face)
+    g = goal(face)
     cur = getattr(state, "_tp_yaw", None)
-    cur = g if cur is None or snap else cur + ((g - cur + 540) % 360 - 180) * (FREE_TURN if fh is not None else TURN)
+    cur = g if cur is None or snap else cur + ((g - cur + 540) % 360 - 180) * TURN
     state._tp_yaw = cur
     return cur
 
@@ -120,7 +118,8 @@ def facing(face, yaw_deg):
 # stick (Scarlet's field_camera: RotationTurn 90 degrees a second, kanto_handoff/paldea_rom_tools/svbfbs.py cameras); here a
 # button (or C) turns it a quarter at a time, clockwise. In a town or a room (fixed()) the camera looks that way and the
 # arrows go by the screen, up away from the camera; on a route it stays behind you, turned by that much more.
-SWING_REGIONS = {"HISUI", "PALDEA", "GALAR"}   # (Galar added 12-10, Jordan: "add the same camera function to galar")
+SWING_REGIONS = {"HISUI", "PALDEA", "GALAR", "ALOLA", "KALOS"}   # (THE switch: free camera + off-grid walking, a region at a time.
+#  Galar 12-10, Jordan: "add the same camera function to galar"; 12-16: "Do that camera for alola too", "Yes kalos free camera")
 SWING_EASE = 0.22   # (how far the shown turn moves toward the chosen one each frame)
 SWING_NAMES = {0: "N", 270: "E", 180: "S", 90: "W"}   # (a yaw of -90 looks east: goal((1, 0)))
 
@@ -131,6 +130,113 @@ def can_swing(game):
         return str(game.story_manager.get_current_region()).upper() in SWING_REGIONS
     except AttributeError:
         return False
+
+
+# 12-16, Jordan: "moving on routes is almost impossible on open world game routes ... have free camera control in all
+# locations, add mouse scroll to control distance. is there a way to free the movement from the tile grid? so moving doesn't
+# feel like a game of snake?" In SWING_REGIONS the camera no longer swings round behind you: its angle (_cam_swing, now the
+# whole yaw: 0 looks north), its tip (_cam_tilt) and its distance (_cam_far, times the place's own) are where you left them,
+# kept from place to place on game._cam_mem while you play. A room starts from its own view, looking in as it was framed, and
+# outside again the camera is as it was out there.
+WHEEL = 1.12             # (one notch of the mouse wheel: this much nearer or further)
+FAR_RANGE = (0.45, 2.2)  # (nearest and furthest outdoors, times the place's own distance)
+DISTANCES = (1.0, 1.5, 2.2, 0.6)   # (a controller's, one press of R3 to the next)
+FAR_ROOM = (0.45, 1.5)   # (in a room: further back it stands outside the walls)
+
+
+def free(state, game=None):
+    """The camera is the player's own here: an open-world region, on a map without a forced view."""
+    return can_swing(game or getattr(state, "game", None)) and not locked(state)
+
+
+def _place(state):
+    """"out", or the room you're in: the camera's angle is kept apart for each."""
+    if getattr(state, "room", None):
+        return (getattr(state, "area_key", None), state.room)
+    live = getattr(state, "_dl_live", None) if hasattr(state, "run") else None
+    got = live() if callable(live) else None
+    m = getattr(state, "_live_map", None) or {}
+    if got and getattr(got[0], "indoor", False) and m.get("floors"):
+        return (getattr(state, "area_key", None), state.run.index)
+    return "out"
+
+
+def recall(state, game):
+    """The camera as you left it (or a new place's start), put on the state; kept on the game from then on."""
+    mem = game.__dict__.setdefault("_cam_mem", {})
+    here = _place(state)
+    if getattr(state, "_cam_place", None) != here:
+        state._cam_place = here
+        kind = "out" if here == "out" else "in"
+        was = mem.get(kind)
+        if was and was[0] == here:
+            state._cam_swing, state._cam_tilt = was[1], was[2]
+        elif not hasattr(state, "_cam_swing") or kind == "in" or "out" in mem:
+            state._cam_swing, state._cam_tilt = home(state), 0.0
+        state._cam_swing_shown = None
+    mem["out" if here == "out" else "in"] = (here, getattr(state, "_cam_swing", 0.0), getattr(state, "_cam_tilt", 0.0) or 0.0)
+
+
+def home(state):
+    """Where the camera starts, and goes back to (the pad's L): behind you out of doors, a room's own view in one."""
+    return goal(face8(state)) % 360 if _place(state) == "out" and not fixed(state.game, getattr(state, "area_key", None)) else 0.0
+
+
+def reset(state):
+    """The camera put back: behind you, its own tip and distance."""
+    if free(state):
+        state._cam_swing, state._cam_tilt = home(state), 0.0
+        state.game.__dict__["_cam_far"] = 1.0
+    else:
+        state._cam_swing = state._cam_tilt = 0.0
+
+
+def look(state, face):
+    """The camera turned at once to look along face (a run's start line)."""
+    if free(state):
+        recall(state, state.game)
+        state._cam_swing, state._cam_swing_shown = goal(face) % 360, None
+
+
+def wheel(state, notches):
+    """The wheel turned: up (notches > 0) comes nearer, down goes back."""
+    g = state.game.__dict__
+    lo, hi = FAR_RANGE
+    g["_cam_far"] = max(lo, min(hi, float(g.get("_cam_far", 1.0)) * WHEEL ** -notches))
+
+
+def next_distance(state):
+    """The pad's R3: the next of DISTANCES, from whichever is nearest now."""
+    g = state.game.__dict__
+    at = min(range(len(DISTANCES)), key=lambda i: abs(DISTANCES[i] - float(g.get("_cam_far", 1.0))))
+    g["_cam_far"] = DISTANCES[(at + 1) % len(DISTANCES)]
+
+
+def distance(state, indoor=False):
+    """How far back the camera is drawn, times the place's own distance; eased after the wheel."""
+    if state is None or not free(state):
+        return 1.0
+    scene = getattr(state, "_cam_focus", None)   # (a scene's own view: its own distance)
+    want = 1.0 if scene else float(state.game.__dict__.get("_cam_far", 1.0))
+    if indoor:
+        want = min(want, FAR_ROOM[1])
+    cur = getattr(state, "_cam_far_shown", None)
+    cur = want if cur is None or abs(want - cur) < 0.004 else cur + (want - cur) * 0.3
+    state._cam_far_shown = cur
+    return cur
+
+
+def view_yaw(state):
+    """The yaw of the view on screen now, everything in it (a room's own turn too)."""
+    y = getattr(state, "_dl_yaw", None) if hasattr(state, "run") else getattr(state, "_live_yaw", None)
+    return float(y if y is not None else getattr(state, "_cam_swing", 0) or 0)
+
+
+def by_screen(way, yaw_deg):
+    """A way on screen (sx, sy) -> (x, z) on the map, as long: up goes away from a camera looking along yaw_deg."""
+    a = math.radians(yaw_deg)
+    sx, sy = way
+    return sx * math.cos(a) + sy * math.sin(a), -sx * math.sin(a) + sy * math.cos(a)
 
 
 def locked(state):
@@ -170,6 +276,11 @@ TILT_RANGE = (-20.0, 35.0)   # (how far below / above the camera's own angle)
 def mouse(state, game, e, live=True):
     """A mouse event for the middle-button camera drag: True when it was used (the caller skips it)."""
     import pygame
+    if e.type == pygame.MOUSEWHEEL:   # (12-16: the camera nearer or further; a pad's made-up wheel is for lists)
+        if not live or getattr(e, "pad", False) or not free(state, game):
+            return False
+        wheel(state, float(getattr(e, "precise_y", 0) or e.y))
+        return True
     if e.type == pygame.MOUSEBUTTONDOWN and getattr(e, "button", 0) == 2:
         if live and can_swing(game) and not locked(state):
             state._cam_drag = True
@@ -195,11 +306,15 @@ def tilt(state):
     """Degrees the dragged camera is tipped by (added to its pitch), 0 where it can't turn."""
     if state is None or not can_swing(getattr(state, "game", None)) or locked(state):
         return 0.0
+    if getattr(state, "_cam_focus", None):   # (a scene's own view)
+        return 0.0
     return float(getattr(state, "_cam_tilt", 0.0) or 0.0)
 
 
 def swung(state, game):
     """The yaw (degrees) the camera is turned by now, eased toward the chosen quarter; 0 where it can't turn."""
+    if free(state, game):
+        recall(state, game)
     goal_deg = getattr(state, "_cam_swing", 0) if can_swing(game) and not locked(state) else 0
     cur = getattr(state, "_cam_swing_shown", None)
     cur = goal_deg if cur is None else cur + ((goal_deg - cur + 540) % 360 - 180) * SWING_EASE
@@ -220,4 +335,8 @@ def look_face(state, game):
 
 def fixed_way(state, game, way):
     """An arrow (a way on screen) in a town or a room -> the map way: up is away from the camera, as it is turned."""
+    if way and any(way) and free(state, game):   # (any angle: the nearest of the 8 ways)
+        vx, vz = by_screen(way, view_yaw(state))
+        k = int(round(math.atan2(vz, vx) / (math.pi / 4))) % 8
+        return [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)][k]
     return key_way(look_face(state, game), way) if way and any(way) else way

@@ -1315,11 +1315,14 @@ class WalkTownState(TownWalkUps, CityState):
     def _fm_here(self):
         return tuple(self.player)
 
-    def _fm_fixed(self):
-        return self._tp_fixed()
-
     def _fm_fast(self):
         return self._may_run() or self._may_skate()
+
+    def _fm_pace(self):
+        return dn._run_pace(self, self._fm_fast())
+
+    def _fm_busy(self):
+        return bool(self._busy()) or self.game.current_state is not self
 
     def _fm_keys(self):
         return KEYS
@@ -2289,7 +2292,13 @@ class WalkTownState(TownWalkUps, CityState):
     def _facing_tile(self):
         from src.world import third_cam   # (facing a diagonal: the tile that way, 12-06)
         f = third_cam.face8(self)
-        return (self.player[0] + f[0], self.player[1] + f[1])
+        ahead = (self.player[0] + f[0], self.player[1] + f[1])
+        if self._live() and third_cam.free(self):   # (off the grid, at any angle: someone or something a little to one side will do)
+            there = lambda t: t in self._people() or t in self.signs or t in self.doors
+            if not there(ahead):
+                side = [(f[0], 0), (0, f[1])] if f[0] and f[1] else [(f[0] or i, f[1] or i) for i in (-1, 1)]
+                ahead = next((t for t in ((self.player[0] + a, self.player[1] + b) for a, b in side) if there(t)), ahead)
+        return ahead
 
     def handle_events(self, events):
         if self.mode in ("WALKUP", "SWARM") and not self.npc_active:   # (a swarm walking up, or battling you on the map)
@@ -2332,6 +2341,8 @@ class WalkTownState(TownWalkUps, CityState):
                     elif __import__("src.world.honey_trees", fromlist=["ahead"]).ahead(self):   # (a Honey Tree: Route 205's north one, on Eterna's map)
                         from src.world import honey_trees as _ht
                         _ht.slather(self, _ht.ahead(self))
+                elif e.key == pygame.K_q:
+                    __import__("src.world.guide_arrow", fromlist=["send"]).send(self)   # (the way to go: Jordan 12-16)
                 elif e.key == pygame.K_p:
                     self._open_party()
                 elif e.key == pygame.K_c and self._live():   # (the camera a quarter round: Hisui, Paldea - third_cam.swing)
@@ -2343,6 +2354,8 @@ class WalkTownState(TownWalkUps, CityState):
                     self.hud_buttons[0].callback()  # MENU
             elif e.type == pygame.MOUSEBUTTONDOWN and e.button == 1:
                 if any(b.rect.collidepoint(e.pos) for b in self.hud_buttons):
+                    continue
+                if __import__("src.world.guide_arrow", fromlist=["event"]).event(self, e):
                     continue
                 jr = self._journal_rect()
                 if jr is not None and jr.collidepoint(e.pos):  # (a tap on the mission: the Journal)
@@ -3323,12 +3336,16 @@ class WalkTownState(TownWalkUps, CityState):
         focus = getattr(self, "_cam_focus", None)
         if self._tp_fixed():   # (a town or a room: looking north, never turned - 12-06)
             yaw = self._tp_yaw = 0.0
+        elif third_cam.free(self) and not focus:   # (the open-world regions: where you left it - swung() below, 12-16)
+            yaw = 0.0
         else:
             yaw = third_cam.yaw(self, third_cam.face8(self)) if not focus else (getattr(self, "_tp_yaw", None) or 0.0)
         if focus and len(focus) > 3 and not self._tp_fixed():   # (a scene's own way to look, degrees: "look": [x, y, height or None,
             yaw = float(focus[3])                               #  yaw] - Perrin's scenes, framed however you came in, 12-15)
         if not focus:   # (turned N / E / S / W by the CAMERA button: Hisui, Paldea - 12-06)
             yaw += third_cam.swung(self, self.game)
+            if third_cam.free(self) and not self._tp_fixed():
+                self._tp_yaw = yaw   # (a scene looking elsewhere keeps your angle)
         tm = getattr(self, "town_map", None) or {}
         m = ((tm.get("rooms") or {}).get(self.room) if getattr(self, "room", None) else tm) or {}
         rc = m.get("cam3d") if getattr(self, "room", None) else None   # (a room's own camera: Paldea's, from Scarlet - 12-06)
@@ -3531,6 +3548,7 @@ class WalkTownState(TownWalkUps, CityState):
             if p is None:
                 return pygame.Rect(-999, -999, TILE, TILE)
             return pygame.Rect(int(view.x + p[0] - TILE / 2), int(view.y + p[1] - TILE), TILE, TILE)
+        at.ground = __import__("src.world.guide_arrow", fromlist=["live_ground"]).live_ground(sc, size, cam, h, view)
         if self.walk_goal:
             theme.tap_marker(screen, at(self.walk_goal))
         if self.tap_mark and self.tap_mark[2] > 0 and self.tap_mark[0] != self.walk_goal:
@@ -4250,6 +4268,14 @@ class WalkTownState(TownWalkUps, CityState):
             _path.append((node, via))
             if via is not None:
                 first = via
+        if not tog and frm is None:   # (the guide arrow runs along it: this room's part, to the first way out of it)
+            _tr = []
+            for _k in range(len(_path) - 1, -1, -1):
+                _tr.append(_path[_k][0][1])
+                if _path[_k][1] is not None:
+                    _tr.append(_path[_k][1][0])
+                    break
+            self._trail, self._trail_at = _tr, (self.area_key, here)
         if _big:   # (start first: each node, then the via that leads out of it toward the goal)
             _fw = [(_path[k][0], _path[k][1]) for k in range(len(_path) - 1, -1, -1)]
             self._guide_memo = (_mkey, {nd: k for k, (nd, _v) in enumerate(_fw)}, _fw, found)
@@ -4444,22 +4470,11 @@ class WalkTownState(TownWalkUps, CityState):
                 return (min((cans[i] for i in left), key=near), "Search")
         return None
 
-    def _guide_lift(self, t):
-        """How high the Journal's arrow sits over a tile that already has a name tag (None: no tag there, so the arrow
-        brings its own)."""
-        if t in self._people():
-            return 70 if important_person(self._people()[t]) else None  # (over the person's name)
-        if t in self.doors:
-            kind = self.doors[t]
-            named = kind not in ("house", "home") and (LABELS.get(kind) or any(o.get("door") == kind and o.get("action") not in (None, "EVENT")
-                                                                             for o in self.area_data.get("explore_options", [])))
-            return 44 if named else None  # (over the building's name)
-        if t in self.exits and not str(self.exits[t]).startswith(("OUT:", "ROOM:")):
-            return 44  # (a way out's name sits low on its tile)
-        return None
-
     def _draw_guide(self, screen, at):
-        dn.DungeonState._draw_guide(self, screen, lambda x, y: at((x, y)))
+        """The guide arrow you asked for (src/world/guide_arrow.py; the way itself kept looked up, as on the routes)."""
+        from src.world import guide_arrow
+        self._guide_spot()
+        guide_arrow.draw(self, screen, at)
 
     def _draw_minimap(self, screen):
         mm, s = self._minimap_rect(), self._mini_scale()

@@ -1,5 +1,5 @@
 """Free movement: walking off the grid, as X and Y's circle pad does (12-07, Jordan: "add free movement to kalos"; "I will
-eventually do all areas free movement" - so a shared system, switched on a region at a time in FREE_REGIONS, no toggle).
+eventually do all areas free movement" - so a shared system, switched on a region at a time: third_cam.SWING_REGIONS).
 
 - You stand anywhere in your tile: state._fo = (tile, ox, oy), your feet's offset from the tile's middle (tiles, each
   within half a tile). It counts only while you are still on that tile - a warp, a door, a script moving you, any step
@@ -9,32 +9,29 @@ eventually do all areas free movement" - so a shared system, switched on a regio
   ice, bridge, water's edge or level edge) takes the walker's own tile step - everything a step does still happens - and
   you carry on smoothly from where you were. Toward anything else you walk up close, then the normal step is taken (a
   door opens, a ledge is hopped, a person talked to), your offset easing away over that step (feet()).
-- Towns and rooms (the camera looking north, third_cam.fixed): the arrows go by the screen, two together the diagonal,
-  at an even speed whichever way.
-- Routes and caves (the camera behind you): smooth turning (Jordan's pick) - left / right turn you a little at a time to
-  any angle, the camera swinging round behind you (third_cam.yaw follows state._fh); up walks on the way you face, down
-  backs up.
+- The camera stands where the player put it (third_cam.free, 12-16), and the arrows go by the screen at that angle, any
+  angle: up away from the camera, left / right across it, two together the diagonal, at an even speed whichever way. (Kalos's
+  routes turned you smoothly with left / right till then, the camera swinging round behind: "a game of snake".)
+- You slide along what's in the way: a door, a person or a ledge is only taken when you walk at it, not when you brush past
+  (AT_IT).
 - Shift (running) and the Roller Skates go twice as fast; deep snow and marsh mud half (as their tile steps do).
 
 The walkers give it their own ways (walk_town.WalkTownState and dungeon.DungeonState, the _fm_* methods): _fm_here() the
 tile you're on, _fm_plain(dx, dy) the neighbour that way walked over freely, _fm_step(dx, dy) their tile step,
-_fm_fixed() the camera stays north, _fm_fast() running, _fm_keys() the arrows' map, _fm_step_frames() a step's frames. A check can hold "keys" down with
+_fm_fast() running, _fm_pace() how many of a step's frames go by in one, _fm_busy() a
+battle, a talk or a menu has begun, _fm_keys() the arrows' map, _fm_step_frames() a step's frames. A check can hold "keys" down with
 state._fm_way = (sx, sy) (a way on screen, as the arrows give)."""
 import math
 
-FREE_REGIONS = {"KALOS"}
 REACH = 0.22      # (tiles: how near your middle walks to a wall or anything not walked over freely; then the normal step)
-TURN_RATE = 3.5   # (degrees a frame you turn while left / right is held: about 210 a second)
-BACK = 0.6        # (backing up: this much of the walking speed)
+AT_IT = 0.6       # (the share of your way that must point at a door, a person, a ledge to take it)
 
 
 def on(state):
-    """Free movement here: a region in FREE_REGIONS, on a map shown in live 3D."""
-    try:
-        region = str(state.game.story_manager.get_current_region()).upper()
-    except AttributeError:
-        return False
-    if region not in FREE_REGIONS:
+    """Free movement here: where the camera is the player's (a region in third_cam.SWING_REGIONS, no forced view - Stow-on-Side
+    Gym's cups take their own steps), on a map shown in live 3D."""
+    from src.world import third_cam
+    if not third_cam.free(state):
         return False
     live = getattr(state, "_live", None) if not hasattr(state, "run") else getattr(state, "_dl_live", None)
     try:
@@ -70,21 +67,14 @@ def feet(state, x, y, tile, anim, anim_from, step_frames):
 
 def off(state):
     """Not free here (another region, a flat map): nothing left over from it."""
-    if getattr(state, "_fh", None) is not None or getattr(state, "_fo", None):
-        state._fh = state._fo = None
+    if getattr(state, "_fo", None):
+        state._fo = None
 
 
 def gliding(state):
     """True while you're on a tile you walked onto freely (its step's frames still running for your Pokemon behind you)."""
     fo = getattr(state, "_fo", None)
     return bool(fo) and tuple(fo[0]) == tuple(state._fm_here())
-
-
-def heading_face(deg):
-    """A heading (degrees, third_cam's yaw: 0 north, 90 west) -> the nearest of the 8 map ways."""
-    a = math.radians(deg)
-    vx, vy = -math.sin(a), -math.cos(a)
-    return round8(vx, vy)
 
 
 def round8(vx, vy):
@@ -115,78 +105,60 @@ def tick(state):
     """One frame of free movement (call once a frame while you're free to walk). True if the arrows were held - the
     walker's own held-key stepping then stays out of it."""
     from src.world import third_cam
-    fixed = state._fm_fixed()
-    if fixed:
-        state._fh = None
-    elif getattr(state, "_fh", None) is None or tuple(third_cam.face8(state)) != getattr(state, "_fh_face", None):
-        state._fh = third_cam.goal(third_cam.face8(state))   # (turned some other way - a tile step, a tap, a scene: head that way)
-        state._fh_face = tuple(third_cam.face8(state))
     way = keys_way(state)
     if not way:
         return False
     sx, sy = way
-    speed = (2.0 if state._fm_fast() else 1.0) / float(state._fm_step_frames()) * getattr(state, "_fm_slow", 1.0)
-    if fixed:   # (a town, a room: by the screen, up away from the camera)
-        mx, my = third_cam.fixed_way(state, state.game, (sx, 0)) if sx else (0, 0)
-        nx, ny = third_cam.fixed_way(state, state.game, (0, sy)) if sy else (0, 0)
-        vx, vy = mx + nx, my + ny
-        n = math.hypot(vx, vy)
-        if not n:
-            return True
-        vx, vy = vx / n * speed, vy / n * speed
-        _face(state, round8(vx, vy))
-    else:   # (a route: smooth turning - left / right turn you, up walks on, down backs up)
-        state._fh = (state._fh - sx * TURN_RATE + 180.0) % 360.0 - 180.0
-        a = math.radians(state._fh)
-        fx, fy = -math.sin(a), -math.cos(a)
-        _face(state, heading_face(state._fh))
-        state._fh_face = tuple(third_cam.face8(state))
-        go = -sy * (1.0 if sy < 0 else BACK)
-        if not go:
-            return True
-        vx, vy = fx * speed * go, fy * speed * go
-    move(state, vx, vy)
+    n = math.hypot(sx, sy)
+    speed = state._fm_pace() / float(state._fm_step_frames()) * getattr(state, "_fm_slow", 1.0)
+    vx, vy = (v / n * speed for v in third_cam.by_screen((sx, sy), third_cam.view_yaw(state)))
+    _face(state, round8(vx, vy))
+    turned = (state.facing, getattr(state, "_face8", None))
+    if slide(state, vx, vy):
+        state.facing, state._face8 = turned   # (along a wall you face the way you walk, not the wall)
     return True
 
 
-def move(state, vx, vy):
-    """Your feet moved by (vx, vy) tiles: over into the next tile where it's plain ground, up to anything else and then
-    its normal step."""
+def slide(state, vx, vy):
+    """Your feet moved by (vx, vy) tiles: over into the next tile where it's plain ground, along whatever is in the way,
+    stepping at it (a door, a person, a ledge) only when most of your way points there. True when nothing but walking
+    happened."""
     here = tuple(state._fm_here())
-    ox, oy = offset(state, here)
+    speed = math.hypot(vx, vy)
+    at = list(offset(state, here))
+    for axis in (0, 1):   # (onto a tile from the side with a wall close by: eased off it as you walk, not all at once)
+        s = 1 if at[axis] > 0 else -1
+        if abs(at[axis]) > REACH and not state._fm_plain(*((s, 0) if axis == 0 else (0, s))):
+            at[axis] = s * max(REACH, abs(at[axis]) - speed)
     for axis in ((0, 1) if abs(vx) >= abs(vy) else (1, 0)):
         v = (vx, vy)[axis]
         if not v:
             continue
         s = 1 if v > 0 else -1
         d = (s, 0) if axis == 0 else (0, s)
-        o = (ox, oy)[axis] + v
-        if s * o > REACH:
-            if state._fm_plain(*d):
-                if s * o >= 0.5:
-                    moved = _take(state, here, d)
-                    if moved is None:   # (somewhere else now: a warp, a battle - nothing more this frame)
-                        return
-                    if moved:
-                        here = tuple(state._fm_here())
-                        o -= s
-                    else:
-                        o = s * REACH
+        was, o = at[axis], at[axis] + v
+        if s * o > REACH and not state._fm_plain(*d):
+            o = s * max(REACH, s * was)   # (no nearer)
+            if abs(v) >= AT_IT * speed:
+                at[axis] = o
+                state._fo = (here, at[0], at[1])
+                if _take(state, here, d, free=False) is not False or state._fm_busy():
+                    return False   # (stepped the normal way, gone in at a door, or talking to them)
+        elif s * o >= 0.5:
+            moved = _take(state, here, d)
+            if moved is None:
+                return False
+            if moved:
+                here = tuple(state._fm_here())
+                o -= s
             else:
-                if axis == 0:
-                    ox = s * REACH
-                else:
-                    oy = s * REACH
-                state._fo = (here, ox, oy)
-                moved = _take(state, here, d, free=False)
-                if moved is not False:   # (stepped the normal way - a door, a ledge, a way out: the offset eases off)
-                    return
-                o = s * REACH
-        if axis == 0:
-            ox = o
-        else:
-            oy = o
-    state._fo = (here, ox, oy)
+                o = was
+                if state._fm_busy():
+                    return False
+        at[axis] = o
+        state._fo = (here, at[0], at[1])
+    state._fo = (here, at[0], at[1])
+    return not state._fm_busy()
 
 
 def _take(state, here, d, free=True):
