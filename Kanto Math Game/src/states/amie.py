@@ -9,7 +9,6 @@ import random
 import pygame
 
 from src.states.poffin import _MenuState, _button_row
-from src.ui.widgets import MathBattleUI
 from src.utils import Utils
 from src.config import WHITE, BLACK, GOLD, RED, GREEN
 from src.pokemon import affection
@@ -29,7 +28,6 @@ class AmieState(_MenuState):
         super().__init__(game, previous_state)
         self.mon = None
         self.phase = "PICK"
-        self.math_ui = None
         self.pending = None
         flags = self.story.story_flags
         if not flags.get("amie_explained"):
@@ -98,16 +96,7 @@ class AmieState(_MenuState):
                   "Answer quickly. The faster you are, the happier it gets!"], self.ask)
 
     def ask(self):
-        self.dialogue_box.set_visibility(False)
-        self.set_buttons([])
-        play = self.game.states["play"]
-        self.problem, self.answer, self.options = play.generate_math_set(0, num_options=4)
-        if self.math_ui and self.math_ui in self.game.ui_manager.elements:
-            self.game.ui_manager.elements.remove(self.math_ui)
-        self.math_ui = MathBattleUI(self.game, self.problem, self.options, self.on_answer)
-        self.game.ui_manager.add_element(self.math_ui)
-        self.asked_at = pygame.time.get_ticks()
-        self.phase = "PLAY"
+        self.put_problem(self.game.states["play"].generate_math_set(0, num_options=4), "PLAY")
 
     def time_left(self):
         return max(0, PLAY_TIME_MS - (pygame.time.get_ticks() - self.asked_at))
@@ -141,8 +130,7 @@ class AmieState(_MenuState):
 
     def leave(self):
         self.set_buttons([])
-        if self.math_ui and self.math_ui in self.game.ui_manager.elements:
-            self.game.ui_manager.elements.remove(self.math_ui)
+        self.drop_problem()
         self.game.data.save()
         self.game.change_state(self.previous_state)
 
