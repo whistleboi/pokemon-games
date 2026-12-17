@@ -83,11 +83,29 @@ def evo_words(how):
         w = "friendship"
     elif how.get("trade"):
         w = "trade"
+    elif how.get("move"):
+        w = f"knowing {str(how['move']).replace('-', ' ').title()}"
+    elif how.get("counter"):   # (src/pokemon/evolution.py condition_hint)
+        (name, n), = how["counter"].items()
+        w = {"crits": f"{n} critical hits", "damage_battle": f"win a battle after losing {n}+ HP", "damage_total": f"take {n} damage in all",
+             "attacks": f"attack {n} times", "wins": f"win {n} battles", "bisharp": f"beat {n} Bisharp",
+             "catches": f"catch {n} Pokémon with it in your party"}[name]
+    elif how.get("material"):
+        w = f"{how['material'][1]} {how['material'][0]}s"
+    elif how.get("beauty"):
+        w = "high Beauty, from Pokéblocks"
     else:
         w = ", ".join(f"{k.replace('_', ' ')}" for k in how) or "special"
-    for k in ("time", "held", "move", "location", "gender"):
-        if how.get(k) and k not in ("level", "item"):
-            w += f" ({k}: {str(how[k]).replace('_', ' ').lower()})"
+    if how.get("time"):
+        w += {"night": " at night", "day": " by day", "dusk": " at dusk"}.get(how["time"], f" ({how['time']})")
+    if how.get("move_type"):
+        w += f", knowing a {how['move_type'].title()} move"
+    if how.get("party_species"):
+        w += f", with {how['party_species'].title()} in your party"
+    if how.get("party_type"):
+        w += f", with a {how['party_type'].title()}-type in your party"
+    if how.get("weather"):
+        w += ", in the rain"
     return w
 
 
@@ -268,13 +286,16 @@ def build_region(region, title):
             {"p": rs.get("starter_area") or starter_place(region) or rs.get("start_area"), "how": how, "lv": str(lv)})
     for k, f in OWN.items():
         w = f["wild"]
-        for r in w["land"] + w["water"] + w["trees"] + [dict(r, zone=z["zone"]) for z in w["zones"] for r in z["rows"]]:
+        special = [dict(r, id=i, how="Horde of five") for r in w.get("hordes") or [] for i in dict.fromkeys(r["ids"])]
+        special += [dict(r, how={"radar": "Poké Radar, after the National Pokédex", "origin": r["how"] + ", after the Cave of Origin",
+                                 "title": r["how"] + ", once you're Champion"}[r["dex_when"]]) for r in w.get("dexnav") or []]
+        for r in w["land"] + w["water"] + w["trees"] + [dict(r, zone=z["zone"]) for z in w["zones"] for r in z["rows"]] + special:
             b = F.base_id(r["id"])
             if not 0 < b <= 1025:
                 continue
             mons.setdefault(b, {"wild": [], "used": []})["wild"].append(
                 {"p": k, "how": r["how"] + (f" ({r['zone']})" if r.get("zone") else ""), "lv": B.lv(r), "rate": (" / ".join(f"{t[0]} {B.rate(v)}" for t, v in r["times"].items()) if r.get("times") else B.rate(r["rate"])),
-                 "form": r["name"] if r["name"] != F.mon_name(b) else "", "after": (r.get("after") or "").title(),
+                 "form": r["name"] if r["name"] != F.mon_name(b) and "ids" not in r else "", "after": (r.get("after") or "").title(),
                  "ours": bool(r.get("ours") or r.get("after"))})
         for r in w.get("tera") or []:   # (Paldea's wild Tera Pokemon: facts.tera_of)
             for m in r["mons"]:
@@ -401,9 +422,34 @@ def mechanics(folder="mechanics"):
     return dict(sorted(out.items(), key=lambda kv: (kv[1]["group"], kv[1]["title"])))
 
 
+def how_to_get(key, data, kalos):
+    """data["ways"]: every way but the wild to get each Pokemon here (obtain.py); Lumiose City's own Pokedex also takes the wild
+    Pokemon of its places, which are Kalos's (data["near"]: {species: [places]})."""
+    import obtain as O
+    known = {v["key"] for v in data["items"].values()}
+    wild = {int(i) for i, m in data["mons"].items() if m["wild"]}
+    if key == "lumiose":
+        mine = set(O._keys(key))
+        known |= {v["key"] for v in kalos["items"].values() if any(w["p"] in mine for w in v["where"])}
+        data["near"] = {i: pl for i, m in kalos["mons"].items() for pl in [list(dict.fromkeys(w["p"] for w in m["wild"] if w["p"] in mine))] if pl}
+        wild |= {int(i) for i in data["near"]}
+    w = O.ways(key, O.region_items(key, known), wild, data["dex"], evo_words)
+    for i, m in data["mons"].items():   # (the starters' own rows say where, with the others: one row, not two)
+        if m.get("gift"):
+            w.got[int(i)] = [{"k": "starter", "p": g["p"], "w": f"{g['how']} (Lv. {g['lv']})"} for g in m.pop("gift")] \
+                + [e for e in w.got.get(int(i), []) if e["k"] != "starter"]
+    data["ways"] = {i: [{k: v for k, v in e.items() if v is not None} for e in lst] for i, lst in sorted(w.got.items())}
+    missing = [i for i in data["dex"] if i not in wild and not w.got.get(i)]
+    data["need"] = {i: [next(a for a, b, h in O.pairs() if b == i and h.get("item")), F.item_name(w.need[i])] for i in missing if i in w.need}
+    if key == "lumiose":   # (the rest of Kalos has them)
+        data["else"] = {i: list(dict.fromkeys(x["p"] for x in kalos["mons"][i]["wild"])) for i in missing if kalos["mons"].get(i, {}).get("wild")}
+    if missing:
+        print(f"{key}: no way found to get", ", ".join(f"#{i} {F.mon_name(i)}" + (f" (needs {w.need[i]})" if i in w.need else "") for i in missing))
+
+
 def main(out):
     os.makedirs(os.path.join(out, "data"), exist_ok=True)
-    regions = []
+    regions, built = [], {}
     for key, title, src in REGIONS:
         data = build_region(key, title)
         for k, p in data["places"].items():
@@ -418,6 +464,8 @@ def main(out):
         import more_data as M   # (the region's own Pokedex, in its own order: src/states/systems/pokedex.py region_dex)
         dexes = M.region_dexes()
         data["dex"] = dexes.get(key.upper()) or []
+        built[key] = data if key == "kalos" else None
+        how_to_get(key, data, built.get("kalos"))
         with open(os.path.join(out, "data", f"{key}.json"), "w", encoding="utf-8", newline="\n") as fh:
             json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
         regions.append({"key": key, "title": title, "src": src, "parts": len(data["parts"]), "places": len(data["places"])})

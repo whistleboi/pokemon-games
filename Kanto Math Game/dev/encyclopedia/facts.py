@@ -419,7 +419,7 @@ def surf_pool(key, town):
 def fish_pool(key, rod):
     rods = ["SUPER_ROD", "GOOD_ROD", "OLD_ROD"]
     tried = rods[rods.index(rod):]
-    for n in [f"{key}_{r}_PERCENTAGES" for r in tried] + [f"KANTO_{r}_POOL_PERCENTAGES" for r in tried] + [f"{rod}_POOL_PERCENTAGES"]:
+    for n in [f"{key}_{r}_PERCENTAGES" for r in tried] + [f"{region_of(key)}_{r}_POOL_PERCENTAGES" for r in tried] + [f"{rod}_POOL_PERCENTAGES"]:
         if DATA.get(n):
             return n, DATA[n]
     return None, {}
@@ -798,7 +798,10 @@ def _wild(key):
                 out["trees"].append(r)
         out["tree_pool"] = tp
     if p.get("wild_tables"):
+        rods = [r for r in out["water"] if r["how"] in ("Old Rod", "Good Rod", "Super Rod")]
         slot_tables(p, key, out)
+        if not any(t.get("fish") for t in p["wild_tables"].values()):   # (route_actions._fish_bite: no fishing slots, so the rods' tables)
+            out["water"] += rods
     out["shadows"] = []
     for e in p.get("shadow_pool") or []:   # (Orre: Shadow Pokemon snagged from a trainer's team, src/world/shadow.py)
         if isinstance(e, dict) and e.get("id"):
