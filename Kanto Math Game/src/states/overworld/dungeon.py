@@ -2958,12 +2958,14 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def _fm_here(self):
         return tuple(self.run.player)
 
-    def _fm_fixed(self):
-        live = self._dl_live()
-        return bool(live and getattr(live[0], "indoor", False))
-
     def _fm_fast(self):
         return self._may_run() or (skating(self.game) and self._may_skate())
+
+    def _fm_pace(self):
+        return _run_pace(self, self._fm_fast())
+
+    def _fm_busy(self):
+        return self.mode != "MAP" or self.dialogue_box.visible or self.game.current_state is not self
 
     def _fm_keys(self):
         return self.KEYS
@@ -4494,6 +4496,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 from src.world import third_cam
                 return third_cam.fixed_way(self, self.game, way)
             from src.world import third_cam
+            if third_cam.free(self):
+                return third_cam.fixed_way(self, self.game, way)
             return third_cam.key_way(third_cam.face8(self), way)
         if not q or not way:
             return way

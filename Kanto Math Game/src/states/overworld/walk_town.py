@@ -1305,11 +1305,14 @@ class WalkTownState(TownWalkUps, CityState):
     def _fm_here(self):
         return tuple(self.player)
 
-    def _fm_fixed(self):
-        return self._tp_fixed()
-
     def _fm_fast(self):
         return self._may_run() or self._may_skate()
+
+    def _fm_pace(self):
+        return dn._run_pace(self, self._fm_fast())
+
+    def _fm_busy(self):
+        return bool(self._busy()) or self.game.current_state is not self
 
     def _fm_keys(self):
         return KEYS
@@ -2279,7 +2282,13 @@ class WalkTownState(TownWalkUps, CityState):
     def _facing_tile(self):
         from src.world import third_cam   # (facing a diagonal: the tile that way, 12-06)
         f = third_cam.face8(self)
-        return (self.player[0] + f[0], self.player[1] + f[1])
+        ahead = (self.player[0] + f[0], self.player[1] + f[1])
+        if self._live() and third_cam.free(self):   # (off the grid, at any angle: someone or something a little to one side will do)
+            there = lambda t: t in self._people() or t in self.signs or t in self.doors
+            if not there(ahead):
+                side = [(f[0], 0), (0, f[1])] if f[0] and f[1] else [(f[0] or i, f[1] or i) for i in (-1, 1)]
+                ahead = next((t for t in ((self.player[0] + a, self.player[1] + b) for a, b in side) if there(t)), ahead)
+        return ahead
 
     def handle_events(self, events):
         if self.mode in ("WALKUP", "SWARM") and not self.npc_active:   # (a swarm walking up, or battling you on the map)
@@ -3313,12 +3322,16 @@ class WalkTownState(TownWalkUps, CityState):
         focus = getattr(self, "_cam_focus", None)
         if self._tp_fixed():   # (a town or a room: looking north, never turned - 12-06)
             yaw = self._tp_yaw = 0.0
+        elif third_cam.free(self) and not focus:   # (the open-world regions: where you left it - swung() below, 12-16)
+            yaw = 0.0
         else:
             yaw = third_cam.yaw(self, third_cam.face8(self)) if not focus else (getattr(self, "_tp_yaw", None) or 0.0)
         if focus and len(focus) > 3 and not self._tp_fixed():   # (a scene's own way to look, degrees: "look": [x, y, height or None,
             yaw = float(focus[3])                               #  yaw] - Perrin's scenes, framed however you came in, 12-15)
         if not focus:   # (turned N / E / S / W by the CAMERA button: Hisui, Paldea - 12-06)
             yaw += third_cam.swung(self, self.game)
+            if third_cam.free(self) and not self._tp_fixed():
+                self._tp_yaw = yaw   # (a scene looking elsewhere keeps your angle)
         tm = getattr(self, "town_map", None) or {}
         m = ((tm.get("rooms") or {}).get(self.room) if getattr(self, "room", None) else tm) or {}
         rc = m.get("cam3d") if getattr(self, "room", None) else None   # (a room's own camera: Paldea's, from Scarlet - 12-06)
