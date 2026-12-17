@@ -2562283,7 +2562283,7 @@
      "ccccccccccccccccccccccccccccccccccccccccscccccc",
      "cccccccccccccccccccccccccccccccccccccccssccsscc",
      "ccccccccccccccccccccccccccccccccccccccssscssscc",
-     "ccccccccccccccccccccccccccccccccccsssssNooooocc",
+     "ccccccccccccccccccccccccccccccccccsssssooNooocc",
      "cccccccccccccccccccccccccccccccc.ssssN......ccc",
      "ccccccccccccccccccccccccccccccccsssN........ccc",
      "ccccccccccccccccccccccccccccccccsss.........ccc",
@@ -2591429,11 +2591429,11 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccss.....c....cccccccccccccccc.............cccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccs.....c.....ccccccccccccc...............cccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccNo....cc....Xccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccso....cc.......cccccc.....c............ccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccsX....cc.......cccccc.....c............ccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccso....cc.......N..cc.........c...ccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccss.....cc..........c..X......c...ccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccs......cc...................c...ccccccccccN.scccccccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccsX.....cccc.................c...cccccccccc..scccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccso.....cccc.................c...cccccccccc..scccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccso......cccccc...c.........ccX..cccccccccc..scccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccso......cccccccccc....cccccc...ccccccccc...scccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccss........cccccccc....cccccc...ccccccccc...scccccccccccccccccccccccccccccccccccc",
@@ -2591624,8 +2591624,8 @@
   ],
   "trainer_spots": [
    "Fisherman Hisato",
-   "Collector Kawika",
    "Swimmer Keoni",
+   "Collector Kawika",
    "Veteran Brone"
   ],
   "moves": {
@@ -2591634,7 +2591634,7 @@
     "d": "d",
     "s": 3
    },
-   "60,25": {
+   "59,21": {
     "m": "face",
     "d": "u",
     "s": 3

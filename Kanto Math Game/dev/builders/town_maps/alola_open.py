@@ -484,12 +484,16 @@ def _move_spot(m, name, to, gk):
     m["moves"] = moves
 
 
-def _nearest(m, at, ok):
-    return min(((x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c in ok),
+def _nearest(m, at, ok, sea=0):
+    """sea: with water on at least that many sides (Route 14's narrow strip: the beach beside it is sand, 12-17)."""
+    art = m["art"]
+    wet = lambda x, y: sum(0 <= y + b < len(art) and 0 <= x + a < len(art[y + b]) and art[y + b][x + a] == "o"   # noqa: E731
+                           for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+    return min(((x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c in ok and (not sea or wet(x, y) >= sea)),
                key=lambda t: (abs(t[0] - at[0]) + abs(t[1] - at[1]), t[1], t[0]))
 
 
-_move_spot(MAPS["ALOLA_ROUTE_14"], "Swimmer Keoni", _nearest(MAPS["ALOLA_ROUTE_14"], (68, 24), "o"), "ALOLA_ROUTE_14")
+_move_spot(MAPS["ALOLA_ROUTE_14"], "Swimmer Keoni", _nearest(MAPS["ALOLA_ROUTE_14"], (68, 24), "o", sea=2), "ALOLA_ROUTE_14")
 _move_spot(MAPS["ALOLA_ROUTE_12"], "Swimmer Sara", _nearest(MAPS["ALOLA_ROUTE_12"], (75, 85), "o"), "ALOLA_ROUTE_12")
 _move_spot(MAPS["HANO_BEACH"], "Black Belt Ross", _nearest(MAPS["HANO_BEACH"], (50, 41), '."s'), "HANO_BEACH")
 _move_spot(MAPS["MELEMELE_SEA"], "Black Belt Francis", (70, 41), "MELEMELE_SEA")   # (the islet's rock, sea all round)
@@ -530,7 +534,7 @@ _shore = [(x, y) for y, r in enumerate(_hb["art"]) for x, c in enumerate(r) if c
                   for u, v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))]
 _move_person(_hb, _ln, min(_shore, key=lambda t: (abs(t[0] - _ln[0]) + abs(t[1] - _ln[1]), t[1], t[0])), {})
 # Brooklet Hill's den: Sun and Moon's Totem Wishiwashi (a fish) waits in its pool, not on the sand beside it.
-_move_person(MAPS["BROOKLET_HILL"]["rooms"]["den"], (32, 25), (39, 24), {})
+_move_person(MAPS["BROOKLET_HILL"]["rooms"]["den"], (32, 25), (41, 24), {})
 
 # ---------------------------------------------------------------------------- route trainers stood sensibly (12-07)
 # Jordan 12-07: the exact spots from the file can wait (A1), but trainers should stand in sensible places, not
