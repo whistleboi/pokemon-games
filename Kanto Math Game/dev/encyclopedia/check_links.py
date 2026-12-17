@@ -29,7 +29,7 @@ def pages(site, live):
     sp = load(site, "species.json")
     mech = load(site, "mechanics.json")
     jour = load(site, "journal.json")
-    ok = {"home", "journal"} | {f"list-{k}" for k in LISTS}
+    ok = {"home", "journal", "dex-national"} | {f"list-{k}" for k in LISTS}
     ok |= {f"pokemon-{i}" for i in sp.get("species", {})}
     ok |= {f"move-{slug(k)}" for k in sp.get("mv", {})}
     ok |= {f"map-{r.lower()}" for r in sp.get("maps", [])}
