@@ -1193,6 +1193,9 @@ class WalkTownState(TownWalkUps, CityState):
 
     def _cocoon_ride(self, c):
         """Into a cocoon: its silk thread pulls you up or down to another floor (Castelia Gym, Black 2's gym_insect overlay)."""
+        if len(c) > 5 and c[5]:   # (a stair winding round the room: the past Elite Four's, src/world/spiral_stairs.py)
+            from src.world import spiral_stairs as _ss
+            return _ss.start(self, c)
         room, x, y = c[0], int(c[1]), int(c[2])
         face = {"u": (0, -1), "d": (0, 1), "l": (-1, 0), "r": (1, 0)}.get(c[3] if len(c) > 3 else "d", (0, 1))
         self.walk_goal = None
@@ -1203,6 +1206,9 @@ class WalkTownState(TownWalkUps, CityState):
 
     def _ride_tick(self):
         r = self._ride
+        if r.get("stairs"):
+            from src.world import spiral_stairs as _ss
+            return _ss.tick(self)
         r["n"] += 1
         if r["n"] == self.RIDE_IN + self.RIDE_GO // 2 and not r["moved"]:   # (halfway along the thread: the other floor)
             r["moved"] = True
@@ -1218,6 +1224,8 @@ class WalkTownState(TownWalkUps, CityState):
     def _ride_pose(self):
         """(dx, dy tiles from your tile, scale, hidden) for the cocoon ride now."""
         r = self._ride
+        if r.get("stairs"):   # (walked, not carried: drawn at your feet on the stair)
+            return None
         n = r["n"]
         if n < self.RIDE_IN:   # (pulled in: toward the cocoon, shrinking into it)
             t = n / self.RIDE_IN
@@ -1234,6 +1242,8 @@ class WalkTownState(TownWalkUps, CityState):
         centre(tile): the cocoon's middle on screen, from the live 3D camera (11-21); else the flat map's ox, oy."""
         import math
         r = self._ride
+        if r.get("stairs"):
+            return
         n = r["n"]
         view = self._view()
         if self.RIDE_IN <= n < self.RIDE_IN + self.RIDE_GO:
@@ -3325,6 +3335,9 @@ class WalkTownState(TownWalkUps, CityState):
         yaw += float(m.get("cam_turn") or 0.0)   # (a map turned for good, the arrows with it: Stow-on-Side Gym's hall looks south, 12-09)
         if rc:
             yaw += float(rc.get("yaw", 0.0))
+        if getattr(self, "_ride", None):   # (round a winding stair with you: the past Elite Four's rooms)
+            from src.world import spiral_stairs as _ss
+            yaw += _ss.yaw(self)
         self._live_yaw = yaw   # (everyone drawn facing as this camera sees them: _live_face)
         _zc = live3d.zone_cam(m.get("cam"), px, pz)
         if _zc and _zc[1] and third_cam.locked(self):   # (a forced view - Stow-on-Side Gym's cup ride, Jordan 12-09: "the player
