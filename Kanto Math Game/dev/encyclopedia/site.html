@@ -203,15 +203,15 @@ function monView(id) {
   }
   let where = "", used = "";
   for (const r of Object.values(D.regions)) {
-    const m = r.mons[id]; if (!m) continue;
-    if (m.gift && m.gift.length) where += frame(`Starter: ${esc(r.title)}`, ["Place", "How", "Level"], m.gift.map(g =>
-      `<tr><td>${g.p ? placeLink(g.p) : "—"}</td><td>${esc(g.how)}</td><td>${esc(g.lv)}</td></tr>`));
+    const m = r.mons[id] || { wild: [], used: [] }, ways = (r.ways || {})[id] || [];
     if (m.wild.length) where += frame(`In the wild: ${esc(r.title)}`, ["Place", "How", "Levels", "Rate"], m.wild.map(w =>
       `<tr><td>${placeLink(w.p)}${w.form ? ` <span class="small">(${esc(w.form)})</span>` : ""}${w.after ? ` <span class="when">after ${esc(w.after)}</span>` : ""}${w.ours ? ' <span class="ours">ours</span>' : ""}</td><td><span class="how">${esc(w.how)}</span></td><td>${esc(w.lv)}</td><td class="rate">${w.rate}</td></tr>`));
+    if (ways.length) where += frame(`${m.wild.length ? "Other ways to get it" : "How to get it"}: ${esc(r.title)}`, ["Place", "How"], ways.map(e =>
+      `<tr><td>${e.p ? placeLink(e.p) : "—"}</td><td>${wayText({ ...e, p: null })}</td></tr>`));
     if (m.used.length) used += frame(`Trainers who use it: ${esc(r.title)}`, ["Trainer", "Where", "Level"], m.used.map(u =>
       `<tr><td>${esc(u.who)}</td><td>${placeLink(u.p)}</td><td>${u.lv ?? "—"}</td></tr>`));
   }
-  if (!where) where = `<p class="small">Not found in the wild in the regions written so far.</p>`;
+  if (!where) where = `<p class="small">No way to get it in the regions written so far.</p>`;
   return `<div class="crumb"><a href="#list-pokemon">Pokémon</a> · #${String(id).padStart(3, "0")}</div>
     <div class="hero">${ic(id, "big")}<div><h1>${esc(s.n)}</h1><div class="types">${types}</div></div></div>
     <div class="facts">${facts}</div>${evo}${stats}<div id="more-mon" data-id="${id}"></div><h3>Where to find it</h3><div class="grid">${where}</div>${used ? `<h3>Used by</h3><div class="grid">${used}</div>` : ""}`;
@@ -314,19 +314,37 @@ function nationalView() {
 
 function dexRegions() { return Object.values(D.regions).filter(r => (r.dex || []).length); }
 
+// every way but the wild to get a Pokemon in a region (obtain.py): {k kind, p place, w words, m the Pokemon it comes from}
+function wayText(e) {
+  if (e.k === "evolve") return `Evolves from ${monLink(e.m)}: ${esc(e.w)}`;
+  if (e.k === "hatch") return `Hatches from an Egg left by ${monLink(e.m)} at ${esc(e.w)}`;
+  return `${e.p ? placeLink(e.p) + ": " : ""}${esc(e.w)}`;
+}
+const FIRST = ["starter", "evolve", "gift", "egg", "trade", "fossil", "hatch"];   // (shown first in a Pokedex row)
+function howHere(r, id) {
+  const m = r.mons[id];
+  const places = [...new Set([...(m ? m.wild.map(w => w.p) : []), ...((r.near || {})[id] || [])])];
+  const named = new Set(), one = places.filter(p => { const n = placeLink(p).replace(/<[^>]*>/g, ""); return !named.has(n) && named.add(n); });   // (two halves of a place share a name)
+  if (one.length) return one.slice(0, 4).map(placeLink).join(", ") + (one.length > 4 ? ` and ${one.length - 4} more` : "");
+  const rank = e => (FIRST.indexOf(e.k) + 1) || 99;
+  const ways = [...((r.ways || {})[id] || [])].sort((a, b) => rank(a) - rank(b));
+  if (ways.length) return ways.slice(0, 2).map(e => `<div>${wayText(e)}</div>`).join("") + (ways.length > 2 ? `<div class="small">and ${ways.length - 2} more way${ways.length > 3 ? "s" : ""}: see <a href="#pokemon-${id}">its page</a></div>` : "");
+  const need = (r.need || {})[id], other = (r.else || {})[id];
+  if (need) return `Evolves from ${monLink(need[0])} with the ${esc(need[1])}, which this region doesn't have yet`;
+  if (other) return `Not in the city. Elsewhere in Kalos: ${other.slice(0, 4).map(placeLink).join(", ")}`;
+  return `<span class="small">No way to get it in this region yet</span>`;
+}
+
 function dexView(key) {
   if (key === "national") return nationalView();
   const r = D.regions[key]; if (!r || !r.dex || !r.dex.length) return notFound();
   setTitle(`${r.title} Pokédex`);
   const rows = r.dex.map((id, i) => {
-    const m = r.mons[id];
-    const places = m ? [...new Set(m.wild.map(w => w.p))] : [];
-    const where = places.length ? places.slice(0, 4).map(placeLink).join(", ") + (places.length > 4 ? ` and ${places.length - 4} more` : "") : `<span class="small">not in the wild here</span>`;
-    return `<tr><td>${String(i + 1).padStart(3, "0")}</td><td>${ic(id)}${monLink(id)}</td><td>${where}</td></tr>`;
+    return `<tr><td>${String(i + 1).padStart(3, "0")}</td><td>${ic(id)}${monLink(id)}</td><td>${howHere(r, id)}</td></tr>`;
   });
   return `<div class="crumb"><a href="#list-pokemon">Pokémon</a> · Pokédex</div><h1>${esc(r.title)} Pokédex</h1>
-    <p class="lede">The ${rows.length} Pokémon of ${esc(r.title)}'s own Pokédex, in its order, with where to catch each one there. Pokémon "not in the wild here" come by evolving, from people, or from a story event: their pages say how.</p>` +
-    frame(`${r.title} Pokédex`, ["No.", "Pokémon", "Where to catch it here"], rows);
+    <p class="lede">The ${rows.length} Pokémon of ${esc(r.title)}'s own Pokédex, in its order, with how to get each one there: the places it lives in the wild, or else how it comes to you (by evolving, as a gift, in a trade, from an Egg, in a raid or in the story). Its own page has every way.</p>` +
+    frame(`${r.title} Pokédex`, ["No.", "Pokémon", "How to get it here"], rows);
 }
 
 function mapView(rk) {
