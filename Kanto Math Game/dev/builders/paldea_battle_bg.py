@@ -48,7 +48,8 @@ class _Game:
 
 LEAD = ("GYM_LEADER", "ELITE_FOUR", "CHAMPION")
 WATER = "o"
-SAME = {"DREADED_DEN": "ONIS_MAW"}   # (a nook of a few tiles: the cave next door's picture)
+SAME = {"DREADED_DEN": "ONIS_MAW",   # (a nook of a few tiles: the cave next door's picture)
+        "PALDEA_OTHER_ZERO_LAB": "PALDEA_ZERO_LAB"}   # (the same lab, in the other time: its rooms' pictures too)
 CAVES = ("DREADED_DEN", "ONIS_MAW")
 VIEWS = {"PALDEA_DALIZAPA": (350, 113, 45), "CHILLING_WATERHEAD": (50, 67, 135), "TORCHLIT_LABYRINTH": (68, 111, 0), "ONIS_MAW": (52, 93, 135), "PALDEA_ALFORNADA_CAVERN": (107, 164, 0),   # (picked by eye from the best
          "CHARGESTONE_CAVERN": (159, 261, 270)}   #  dozen, 12-12, again after F13 rebuilt the caves: x, y, yaw - few gaps)
@@ -200,7 +201,37 @@ def _view(surf, cave, fog=None):
     return min(things, 1.0) - 4.0 * low - 1.5 * max(0.0, 0.25 - top) - 1.2 * max(0.0, top - 0.75)
 
 
-def shot(sc, m, name, spot=None, chars=OPEN, cave=False, fog=None):
+def _airs(key):
+    """{side: {"night", "haze", "fog"}} for a map whose light is a version's own (night_tint.json's "when" rules), else {}."""
+    with open(os.path.join("assets", "data", "night_tint.json"), encoding="utf-8") as f:
+        rules = json.load(f)["rules"]
+    out = {}
+    for r in rules:
+        for side in ("SCARLET", "VIOLET"):
+            if key in r["maps"] and r.get("when") == ["world:paldea_story:" + side.lower()]:
+                out[side] = r
+    return out
+
+
+def _with_air(sc, cam, air):
+    """The picture under a map's own light: its tint, its haze over the land and the sky, or its cave's dark."""
+    t, hz, fg = tuple(air["tint"]), air.get("haze"), air.get("fog")
+    if fg:
+        c2 = dict(cam, night=t, fog=(tuple(fg["color"]), fg["near"], fg["far"]))
+        return _sky(sc.render(BIG, c2, sky=(0, 0, 0)), cave=True, fog=(tuple(a * b for a, b in zip(fg["color"], t)), fg["near"], fg["far"]))
+    m = _gap(sc.render(BIG, cam, sky=SKY))
+    surf = sc.render(BIG, dict(cam, night=t, haze=(tuple(hz["color"]), hz["near"], hz["far"], hz["land"], hz["sky"])), sky=SKY).copy()
+    arr = pygame.surfarray.pixels3d(surf)
+    for y in range(arr.shape[1]):
+        col = [a + (b - a) * min(1.0, y / (arr.shape[1] * 0.6)) for a, b in zip((92, 150, 225), (196, 222, 245))]
+        col = [min(255, int((c * (1 - hz["sky"]) + h * hz["sky"]) * k)) for c, h, k in zip(col, hz["color"], t)]
+        if m[:, y].any():
+            arr[m[:, y], y] = col
+    del arr
+    return surf
+
+
+def shot(sc, m, name, spot=None, chars=OPEN, cave=False, fog=None, airs=None):
     """One picture of the scene sc, saved as <name>.jpg: at spot (a Leader's), else the best view of many places on the
     tiles in chars, spread over the map, each looked at eight ways."""
     import random
@@ -242,6 +273,10 @@ def shot(sc, m, name, spot=None, chars=OPEN, cave=False, fog=None):
     if best is None:
         print("no view", name)
         return None
+    if airs:
+        for side, air in airs.items():
+            _save(_with_air(sc, best[1], air), os.path.join(OUT, "%s_%s%s" % (name, side.lower(), EXT)))
+        return {"side": {side: "%s_%s%s" % (name, side.lower(), EXT) for side in airs}}
     surf = _sky(sc.render(BIG, best[1], sky=(0, 0, 0) if cave else SKY), cave=cave, fog=fog)
     os.makedirs(OUT, exist_ok=True)
     _save(surf, os.path.join(OUT, name + EXT))
@@ -262,7 +297,10 @@ def render(key, m):
         cave = m.get("theme") == "cave" or key in CAVES or getattr(sc, "indoor", False)
         art = "".join(m["art"])
         sea = "_SEA_" in key
-        entry = {"wild": shot(sc, m, key, chars=WATER if sea else OPEN, cave=cave or bool(m.get("fog3d")), fog=m.get("fog3d"))}
+        entry = {"wild": shot(sc, m, key, chars=WATER if sea else OPEN, cave=cave or bool(m.get("fog3d")), fog=m.get("fog3d"), airs=_airs(key))}
+        if isinstance(entry["wild"], dict):
+            out[key] = entry["wild"]
+            return out
         if not sea and not cave and not m.get("fog3d") and art.count(WATER) >= 400:
             entry["water"] = shot(sc, m, key + "_water", chars=WATER)
         lead = _leader_spot(m)
@@ -299,7 +337,8 @@ def main(only=()):
     for key in keys:
         if only and key not in only:
             continue
-        got = {key: SAME[key] + EXT} if key in SAME else render(key, tm[key])
+        got = {key: SAME[key] + EXT, **{key + k[len(SAME[key]):]: v for k, v in (idx.get("areas") or {}).items() if k.startswith(SAME[key] + "/")}} \
+            if key in SAME else render(key, tm[key])
         idx.setdefault("areas", {}).update(got)
         print(key, list(got.values()), flush=True)
     idx["platforms"] = True   # (no platform of their own: the round ones Kalos, Alola and Hisui have)

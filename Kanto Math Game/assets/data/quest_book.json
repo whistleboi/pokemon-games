@@ -1074,6 +1074,11 @@
       {"mission": "indigo_m3", "title": "A Berry with No Name", "say": "A parcel nobody signed, a call from Arven, and the whole crew off to Kitakami.", "steps": [0, 1, 2, 3]},
       {"mission": "indigo_m3", "title": "Something in the Mochi", "say": "Purple eyes all over Mossui, and only one word on anyone's lips. Keep Kieran close.", "steps": [4, 5, 6, 7, 8]},
       {"mission": "indigo_m3", "title": "Loyalty Plaza", "say": "Nemona's at the shrine, and she isn't herself. Behind her, the one who sent the berry.", "steps": [9, 10, 11]}
+    ]},
+    {"title": "The Other Professor", "side": true, "own": true, "chapters": [
+      {"mission": "rift_m1", "title": "Mist on the Pool", "say": "White mist on the Crystal Pool, and somebody in it who shouldn't be there. Ring Arven."},
+      {"mission": "rift_m2", "title": "Four Locks", "say": "Four stations, four locks, and things at the doors that no Professor ever wrote down. Read the notes on the desks as you go."},
+      {"mission": "rift_m3", "title": "The Quiet Machine", "say": "The last lock is open. Somebody has to switch off a machine that was built never to be switched off, and then somebody has to go home for dinner."}
     ]}
   ]
 }

@@ -334,7 +334,7 @@ _cr = {str(o["raid"][1]) for a, m in custom(g).items() if isinstance(m, dict) fo
        for o in (p if isinstance(p, list) else [p]) if isinstance(o, dict) and o.get("raid")}   # (Area Zero's event crystals)
 _own = {}
 for a, r in sp_.items():
-    if isinstance(r, dict) and r.get("version_pools"):
+    if isinstance(r, dict) and r.get("version_pools") and not r.get("other_side"):   # (the rift's: the other side's own on purpose - paldea_rift)
         for s in ("SCARLET", "VIOLET"):
             for _b, _n in (r["version_pools"].get(s) or {}).items():
                 _own.setdefault(s, set()).update(g.loader.area_data.get(_n) or {})

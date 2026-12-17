@@ -246,7 +246,8 @@ def _sides(game, region):
     """({side: {species: the areas it lives in}}, what both sides have), from the areas' "version_pools"."""
     if region not in _SIDE:
         by, both, split = {s: {} for s in SIDES[region]}, set(), set()
-        areas = _areas(game, region)
+        areas = {k: a for k, a in _areas(game, region).items() if not a.get("other_side")}   # (Paldea's rift: the other version's
+        #  Pokemon met there on purpose - they stay that version's own for a trade; 12-17)
         for k, a in areas.items():
             for s, swaps in (a.get("version_pools") or {}).items():
                 for base, own in swaps.items():

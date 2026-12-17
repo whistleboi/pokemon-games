@@ -151,7 +151,7 @@ class RouteLive:
             from src.world import ladder_climb as _lc
             return _lc.cam(self, sc, live3d)
         focus = getattr(self, "_cam_focus", None)
-        fx, fy = focus if focus else self._dl_feet()
+        fx, fy = focus[:2] if focus else self._dl_feet()
         px, pz = fx + 0.5, sc.wz(fx, fy) + 0.5
         py = self._dl_height(fx, fy)
         from src.world import third_cam   # (12-06: behind your back, turned with you - src/world/third_cam.py)
@@ -170,10 +170,15 @@ class RouteLive:
         rc = (fl or {}).get("cam3d") if getattr(sc, "indoor", False) else None   # (a room's own camera: Paldea's lighthouse - 12-06)
         if rc:
             yaw += float(rc.get("yaw", 0.0))
+        if focus and len(focus) > 3 and not getattr(sc, "indoor", False):   # (a scene's own way to look, degrees: "look": [x, y, None, yaw], as walk_town's - 12-17)
+            yaw = float(focus[3])
         self._dl_yaw = yaw
         from src.world import night_tint   # (12-14: the light of the hour, or a story night - cam["night"], live3d keeps lamps and windows lit)
-        return night_tint.dress(self, live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=(fl or {}).get("fog3d") or m.get("fog3d"), state=self, room=rc, zone=live3d.zone_cam((fl or {}).get("cam") or m.get("cam"), px, pz)))   # (a map's fog; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        _c = live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=(fl or {}).get("fog3d") or m.get("fog3d"), state=self, room=rc, zone=live3d.zone_cam((fl or {}).get("cam") or m.get("cam"), px, pz))   # (a map's fog; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
         # the scene's own game camera below, its rails, strips and zoom, kept for reference)
+        if focus and getattr(sc, "far_walls", False) and sc.clip and "fog" not in _c:   # (a scene's view sees Area Zero's far walls too, 12-17)
+            _c["clip"] = (_c["clip"][0], max(_c["clip"][1], sc.clip[1]))
+        return night_tint.dress(self, _c)
         zone = None if focus else self._cam_zone(fx, fy)
         if zone:   # (a moving strip from the game file: Route 4's, the view slides as you cross it)
             px, pz = px + zone[1][0], pz + zone[1][1]

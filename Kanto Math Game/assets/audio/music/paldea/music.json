@@ -1,9 +1,37 @@
 {
  "_about": "Paldea's soundtrack: Scarlet's own tracks (Wwise streams in the sound packs), converted by kanto_handoff/paldea_rom_tools/svmusic.py; each place's track is the bgm its field area names in the file (paldea_geo). Converted per batch. Poco Path's lighthouse has no bgm in Scarlet (it falls back to the path's). (src/core/music.py region_track reads this.) 12-10 final pass: svmusic skips silent variants - Cascarrafa (WEST_C02) and Levincia (EAST_C03) have their own tracks; Artazon's EAST_T04 plays the East towns' (Zapapico's), Medali's WEST_T06 Porto Marinada's, Dalizapa its North field's (CAVE_M_IN only muffles it), Cortondo South town's (its zone in AREA_TWO, 12-15).",
  "zones": {
-  "PALDEA_AREA_TWO": [{"track": "south_town", "rect": [94, 298, 182, 362]}],
-  "INFERNAL_PASS": [{"track": "crystal_pool", "rect": [170, 130, 232, 174]}],
-  "KITAKAMI_HALL": [{"track": "mask_festival", "flags": ["pd_kt_fest_on", "not:pd_kt_festival"]}]
+  "PALDEA_AREA_TWO": [
+   {
+    "track": "south_town",
+    "rect": [
+     94,
+     298,
+     182,
+     362
+    ]
+   }
+  ],
+  "INFERNAL_PASS": [
+   {
+    "track": "crystal_pool",
+    "rect": [
+     170,
+     130,
+     232,
+     174
+    ]
+   }
+  ],
+  "KITAKAMI_HALL": [
+   {
+    "track": "mask_festival",
+    "flags": [
+     "pd_kt_fest_on",
+     "not:pd_kt_festival"
+    ]
+   }
+  ]
  },
  "areas": {
   "CABO_POCO": "south_t01_outdoor",
@@ -98,7 +126,11 @@
   "PALDEA_SOUTH_SEA_3": "south_normal",
   "PALDEA_SOUTH_SEA_4": "south_normal",
   "ONI_MOUNTAIN_CAVE_MIDDLE": "kitakami",
-  "ONI_MOUNTAIN_CAVE_TOP": "kitakami"
+  "ONI_MOUNTAIN_CAVE_TOP": "kitakami",
+  "PALDEA_OTHER_AREA_ZERO_UPPER": "area_zero",
+  "PALDEA_OTHER_AREA_ZERO_LOWER": "area_zero",
+  "PALDEA_OTHER_AREA_ZERO_DEPTHS": "area_zero",
+  "PALDEA_OTHER_ZERO_LAB": "(silence)"
  },
  "rooms": {
   "CABO_POCO:home": "south_t01_indoor",
@@ -140,7 +172,8 @@
   "TERARIUM_CENTRAL_PLAZA:club": "blueberry",
   "TERARIUM_CENTRAL_PLAZA:dorm_1": "blueberry_dorm",
   "TERARIUM_CENTRAL_PLAZA:dorm_2": "blueberry_dorm",
-  "TERARIUM_CENTRAL_PLAZA:dorm_3": "blueberry_dorm"
+  "TERARIUM_CENTRAL_PLAZA:dorm_3": "blueberry_dorm",
+  "PALDEA_OTHER_AREA_ZERO_DEPTHS:station4": "(silence)"
  },
  "kinds": {
   "wild": "wild_south",
@@ -227,7 +260,11 @@
   "PALDEA_WEST_SEA_1": "wild_west",
   "PALDEA_WEST_SEA_2": "wild_west",
   "ONI_MOUNTAIN_CAVE_MIDDLE": "wild_kitakami",
-  "ONI_MOUNTAIN_CAVE_TOP": "wild_kitakami"
+  "ONI_MOUNTAIN_CAVE_TOP": "wild_kitakami",
+  "PALDEA_OTHER_AREA_ZERO_UPPER": "wild_zero",
+  "PALDEA_OTHER_AREA_ZERO_LOWER": "wild_zero",
+  "PALDEA_OTHER_AREA_ZERO_DEPTHS": "wild_zero",
+  "PALDEA_OTHER_ZERO_LAB": "wild_zero"
  },
  "boss_is_wild": true,
  "flags": {
@@ -286,6 +323,7 @@
   "Tatsugiri": "vs_titan",
   "AI Professor Sada": "vs_professor",
   "AI Professor Turo": "vs_professor",
+  "Protection System": "vs_professor",
   "POKEMON/Koraidon": "vs_paradise",
   "POKEMON/Miraidon": "vs_paradise",
   "POKEMON/Glimmora": "wild_zero",

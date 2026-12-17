@@ -86,13 +86,14 @@ TERARIUM = {"TERARIUM_CENTRAL_PLAZA": "terarium", "SAVANNA_BIOME": "savanna", "C
 AREAS = {**KITAKAMI, **TERARIUM,
          "PALDEA_LEAGUE": SILENCE, "PALDEA_LEAGUE_ROOF": SILENCE,   # (A_W03: SOUTH_NO_BGM)
          "PALDEA_AREA_ZERO_UPPER": "area_zero", "PALDEA_AREA_ZERO_LOWER": "area_zero", "PALDEA_AREA_ZERO_DEPTHS": "area_zero",
-         "PALDEA_ZERO_LAB": SILENCE,   # (A_W23_I21..I23: NO_BGM_B)
+         **{"PALDEA_OTHER_AREA_ZERO_" + p: "area_zero" for p in ("UPPER", "LOWER", "DEPTHS")},   # (the rift, 12-17)
+         "PALDEA_ZERO_LAB": SILENCE, "PALDEA_OTHER_ZERO_LAB": SILENCE,   # (A_W23_I21..I23: NO_BGM_B)
          "UNDERDEPTHS_UPPER": "underdepths", "UNDERDEPTHS_LOWER": "underdepths", "UNDERDEPTHS_CHAMBER": "underdepths",
          **{"PALDEA_EAST_SEA_%d" % i: "east_normal" for i in (1, 2)}, **{"PALDEA_NORTH_SEA_%d" % i: "north_normal" for i in (1, 2, 3, 4)},
          **{"PALDEA_WEST_SEA_%d" % i: "west_mountain" for i in (1, 2)}, **{"PALDEA_SOUTH_SEA_%d" % i: "south_normal" for i in (1, 2, 3, 4)}}
 ROOMS = {"PALDEA_ROUTE_1:lighthouse": SILENCE, "PALDEA_LEAGUE:lobby": "league_hall", "PALDEA_LEAGUE:elite": "league_rooms",
          "PALDEA_WEST_THREE:zero_gate": SILENCE, "PALDEA_WEST_THREE:zero_lift": SILENCE,   # (A_W23_I01 / I02: NO_BGM_A)
-         "PALDEA_AREA_ZERO_DEPTHS:station4": SILENCE,   # (A_W23_I14: NO_BGM_B)
+         "PALDEA_AREA_ZERO_DEPTHS:station4": SILENCE, "PALDEA_OTHER_AREA_ZERO_DEPTHS:station4": SILENCE,   # (A_W23_I14: NO_BGM_B)
          **{"TERARIUM_CENTRAL_PLAZA:" + r: "blueberry" for r in ("entrance", "class_1", "class_2", "cafe", "shop", "club")},
          **{"TERARIUM_CENTRAL_PLAZA:dorm_%d" % i: "blueberry_dorm" for i in (1, 2, 3)}}
 # Who plays what: each Trainer's class in trtype (VS_TRAINER_TYPE_*), under the name they battle as here.
@@ -106,7 +107,7 @@ TRAINERS = {
     **{n: "vs_gym_late" if n in ("Iono", "Tulip", "Grusha") else "vs_gym" for n in LEADERS}, **{n: "vs_elite" for n in ("Rika", "Poppy", *("Elite Four " + e for e in ("Rika", "Poppy", "Larry", "Hassel")))},
     **{n: "vs_trainer" for n in ("Hassel", "Jacq", "Dendra", "Miriam", "Raifort", "Saguaro", "Salvatore", "Tyme")},   # (CLUB_CMN)
     **{n: "vs_titan" for n in ("Klawf", "Bombirdier", "Orthworm", "Great Tusk", "Iron Treads", "Dondozo", "Tatsugiri")},
-    "AI Professor Sada": "vs_professor", "AI Professor Turo": "vs_professor", "POKEMON/Koraidon": "vs_paradise",
+    "AI Professor Sada": "vs_professor", "AI Professor Turo": "vs_professor", "Protection System": "vs_professor", "POKEMON/Koraidon": "vs_paradise",
     "POKEMON/Miraidon": "vs_paradise", **{"POKEMON/" + n: "wild_zero" for n in (
         "Glimmora", "Scream Tail", "Iron Bundle", "Paradox Pokemon", "Stellar Sandy Shocks", "Stellar Iron Thorns", "Stellar Garchomp",
         "Stellar Noivern", "Stellar Glimmora", "Stellar Garganacl")},
@@ -136,7 +137,7 @@ def wild_areas(areas):
             out[k] = "wild_kitakami"
         elif k in TERARIUM:
             out[k] = "wild_terarium"
-        elif k.startswith(("PALDEA_AREA_ZERO", "UNDERDEPTHS", "PALDEA_ZERO_LAB")):
+        elif k.startswith(("PALDEA_AREA_ZERO", "PALDEA_OTHER_AREA_ZERO", "UNDERDEPTHS", "PALDEA_ZERO_LAB", "PALDEA_OTHER_ZERO_LAB")):
             out[k] = "wild_zero"
         elif t in start:
             out[k] = "wild_start"

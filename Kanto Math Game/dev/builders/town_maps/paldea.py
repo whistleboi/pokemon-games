@@ -3204,6 +3204,8 @@ for (_x, _y), (_who, _look) in zip(sorted(_tr), (("Penny", PENNY), ("Nemona", NE
 _mon = next(p for p in GEO["AREA_ZERO_UPPER"]["points"] if p["name"] == "npc_poke_base" and p["h"] < -90)
 _add(ZU, _mon["x"], _mon["y"], _ev("Glimmora", "mon:970", "paldea_zero_glimmora", ["pd_zero_landing", "not:pd_zero_st1_mon"], no_tag=True))
 ZS = {}
+_ZX = {1: 0, 2: 9, 3: 9, 4: 0}   # (Stations 2 and 3's file is wider: the same room nine tiles further east. Their terminal, bed, books
+#                                   and panel had stood along its west wall - 12-17)
 _ZLET = {id(ZU): iter(LETTERS), id(ZL): iter(LETTERS), id(ZD): iter(LETTERS)}   # (one run of building letters per level)
 for _n, _key, _m in ((1, "ZERO_STATION_1", ZU), (2, "ZERO_STATION_2", ZL), (3, "ZERO_STATION_3", ZL), (4, "ZERO_STATION_4", ZD)):
     _d = _door_of(_key.replace("ZERO_STATION_%d" % _n, {1: "AREA_ZERO_UPPER", 2: "AREA_ZERO_LOWER", 3: "AREA_ZERO_LOWER",
@@ -3218,7 +3220,7 @@ for _n, _key, _m in ((1, "ZERO_STATION_1", ZU), (2, "ZERO_STATION_2", ZL), (3, "
     _m.setdefault("barred", []).append({"tiles": [list(_d)], "until": {"condition": [_need]}, "look": "unseen",
                                         "lines": ["(Something's prowling round the station. Deal with it first!)" if _n < 4
                                                   else "(The station's shut. Open the other three locks first.)"]})
-    _add(_r, 14, 6, [_ev("Terminal", "none", "paldea_zero_lock%d%s" % (_n, _sfx), [_need, "not:pd_zero_lock%d" % _n] + _c,
+    _add(_r, 14 + _ZX[_n], 6, [_ev("Terminal", "none", "paldea_zero_lock%d%s" % (_n, _sfx), [_need, "not:pd_zero_lock%d" % _n] + _c,
                          no_tag=True) for _sfx, _c in ((("", ["world:paldea_story:scarlet"]), ("_v", ["world:paldea_story:violet"]))
                                                        if _n == 2 else (("", []),))])
     # (G12 12-14: the Professor's messages played - a friend comes in with you and over to the terminal, then the button
@@ -3229,9 +3231,9 @@ for _n, _key, _m in ((1, "ZERO_STATION_1", ZU), (2, "ZERO_STATION_2", ZL), (3, "
     for _sfx, _c in ((("", ["world:paldea_story:scarlet"]), ("_v", ["world:paldea_story:violet"])) if _n == 2 else (("", []),)):
         _r.setdefault("scenes", []).append({
             "trigger": "talk", "who": "Terminal", "condition": [_need, "not:pd_zero_lock%d" % _n] + _c, "flag": "pd_zero_lock%d" % _n,
-            "cast": [_cast(_r, _fr[0], (14, 12), [_fr[1]], to=list(_spot(_r, 15, 7)), face="u")],
+            "cast": [_cast(_r, _fr[0], (14 + _ZX[_n], 12), [_fr[1]], to=list(_spot(_r, 15 + _ZX[_n], 7)), face="u")],
             "then": "event:paldea_zero_lock%d%s" % (_n, _sfx)})
-    _add(_r, 19, 5, {"text": "Bed", "action": "HEAL", "_look": "none", "no_tag": True})   # ("none": nothing drawn on
+    _add(_r, 19 + _ZX[_n], 5, {"text": "Bed", "action": "HEAL", "_look": "none", "no_tag": True})   # ("none": nothing drawn on
     #  a route map's room - "unseen" is a town's; a stand-in person stood on them, 12. Paldea's look at batch 5)
 # Each station's warp panel and journals (F12 12-14, as in Scarlet - Bulbapedia's Area Zero and Area Zero journals pages; the
 # words our own). The panel is the hex pad in the middle of the floor: to the Zero Gate, or any station whose lock you've
@@ -3266,29 +3268,30 @@ _JOURNALS = {
 
 for _n, (_m, _d, _r) in ZS.items():
     _go = [{"text": "Zero Gate", "to": "PALDEA_WEST_THREE", "land_floor": ["zero_gate", 20, 16], "requires": ["pd_zero_gate"]}] + \
-          [{"text": "Research Station No. %d" % _k, "to": _ZKEY[id(ZS[_k][0])], "land_floor": ["station%d" % _k, _PAD_LAND[0], _PAD_LAND[1]],
+          [{"text": "Research Station No. %d" % _k, "to": _ZKEY[id(ZS[_k][0])], "land_floor": ["station%d" % _k, _PAD_LAND[0] + _ZX[_k], _PAD_LAND[1]],
             "requires": ["pd_zero_lock%d" % _k]} for _k in sorted(ZS) if _k != _n]
-    _add(_r, *_PAD, {"text": "Warp panel", "action": "EVENT", "_look": "none", "no_tag": True, "event": {
+    _add(_r, _PAD[0] + _ZX[_n], _PAD[1], {"text": "Warp panel", "action": "EVENT", "_look": "none", "no_tag": True, "event": {
         "lines": ["(A warp panel. Where to?)"], "ask": "WARP TO?", "travel_choices": _go,
         "cancel": ["(You step off the panel.)"]}})
     _js = _JOURNALS[_n]
     _half = len(_js) // 2
     for (_jx, _jy), _part in (((12, 5), _js[:_half]), ((16, 5), _js[_half:])):
-        _at_desk(_r, _jx, _jy, [_say("Journal", _ln, _look="none", no_tag=True, **({"condition": [_c]} if _c else {}))
+        _at_desk(_r, _jx + _ZX[_n], _jy, [_say("Journal", _ln, _look="none", no_tag=True, **({"condition": [_c]} if _c else {}))
                                 for _c, _ln in _part])
 # ...and the Zero Gate's own panel (as in Scarlet: the gate's warp to any station you've unlocked), just up from where the
 # stations' panels set you down - the way back down to the stations by warp.
 _add(ZGATE, 20, 14, {"text": "Warp panel", "action": "EVENT", "_look": "none", "no_tag": True, "event": {
     "lines": ["(A warp panel. Where to?)"], "ask": "WARP TO?", "cancel": ["(You step off the panel.)"],
     "travel_choices": [{"text": "Research Station No. %d" % _k, "to": _ZKEY[id(ZS[_k][0])],
-                        "land_floor": ["station%d" % _k, _PAD_LAND[0], _PAD_LAND[1]], "requires": ["pd_zero_lock%d" % _k]}
+                        "land_floor": ["station%d" % _k, _PAD_LAND[0] + _ZX[_k], _PAD_LAND[1]], "requires": ["pd_zero_lock%d" % _k]}
                        for _k in sorted(ZS)]}})
 # Research Stations No. 2 and 3 (Lower Field): Scream Tail, Great Tusk
 _pk = sorted(((p["x"], p["y"]) for p in GEO["AREA_ZERO_LOWER"]["points"] if p["name"] == "npc_poke_base"), key=lambda t: t[0])
 _add(ZL, *_pk[0], [_ev(_nm, _lk, _key, ["pd_zero_lock1", "not:pd_zero_st2_mon", _c], no_tag=True)   # (Violet: Iron Bundle)
                    for _nm, _lk, _key, _c in (("Scream Tail", "mon:985", "paldea_zero_screamtail", "world:paldea_story:scarlet"),
                                               ("Iron Bundle", "mon:991", "paldea_zero_ironbundle", "world:paldea_story:violet"))])
-_add(ZL, *_pk[-1], [_ev(_nm, _lk, _key, ["pd_zero_lock2", "not:pd_zero_st3_mon", _c], no_tag=True)   # (Violet: Iron Treads)
+_ST3 = _spot(ZL, 288, 284)   # (out in front of No. 3's door in the cliff, in view; it had stood inside the rock - 12-17)
+_add(ZL, *_ST3, [_ev(_nm, _lk, _key, ["pd_zero_lock2", "not:pd_zero_st3_mon", _c], no_tag=True)   # (Violet: Iron Treads)
                     for _nm, _lk, _key, _c in (("Great Tusk", "mon:984", "paldea_zero_greattusk", "world:paldea_story:scarlet"),
                                                ("Iron Treads", "mon:990", "paldea_zero_irontreads", "world:paldea_story:violet"))])
 # the Zero Lab's door (Depths): the Paradox Pokemon swarm, your friends hold them off; the lab its own map
@@ -5858,18 +5861,319 @@ _C14.setdefault("scenes", []).append({
                                          "Briar: Oh, and someone was asking for you at the front gate. A man in a coat... I didn't catch his name."]),
              _here(_C14, CARMINE, (4, 5), ["Carmine: Kieran's sleeping it off. He said to say... thanks. Sort of."],
                    event={"gift_item": {"BRIARS_BOOK": 1}})]})   # (F12 12-14: Briar's book in your Bag - for the Professor, below)
-# The Professor's swap (F12 12-14, as in Scarlet - Bulbapedia's Scarlet Book page): back in the Underdepths with Briar's
-# book, the AI Professor waits by the pool and trades you the second copy of the Scarlet Book (Violet: Violet Book) for it.
-UD_POOL_PROF = _spot(UL, 163, 119)   # (open floor on the big pool's east shore, near the way to the crystal chamber)
-_add(UL, *UD_POOL_PROF, [
-    {"text": "Professor", "action": "EVENT", "_look": _lk, "condition": ["pd_ud_done", "has_item:BRIARS_BOOK", "not:pd_ud_book_swap", _c],
-     "event": {"lines": ["Professor: ...You came back. That book - Briar's? May I read it? I'd like to know what she found down here.",
-                         "Professor: In return, take this. Another copy of the book that started it all - the one my double treasured.",
-                         "(You handed over BRIAR'S BOOK.)"],
-               "take_item": {"BRIARS_BOOK": 1}, "gift_item": {_bk: 1}, "flag": "pd_ud_book_swap"}}
-    for (_lk, _c), _bk in zip(PROF, ("SCARLET_BOOK", "VIOLET_BOOK"))] +
-    [_say("Professor", "Professor: Briar writes the way the old explorers did... with wonder. Thank you.", _look=_lk,
-          condition=["pd_ud_book_swap", _c]) for _lk, _c in PROF])
+# ---- The rift (12-17, Jordan's pick of kanto_handoff/questions/PALDEA_RIFT.md: 1, "The Other Professor"). After The Indigo
+# Disk a white mist lies on the Crystal Pool. First the games' own scene (Bulbapedia's Crystal Pool page; the book's trade had
+# stood in the Underdepths): your version's Professor, from a time when the machine isn't built yet, trades their book for
+# Briar's. Then ours: the OTHER version's Professor walks out of it. In their timeline they built the machine, and it won't
+# shut down: it pulls the two times together. Arven comes to meet them, and the mist stays, a way into their Area Zero - the
+# same crater under another light (night_tint.json), with the other version's Paradox Pokemon living there (area data).
+#   batch 1: the pool, the way through, the three levels   batch 2: the stations, three battles   batch 3: the lab, the ending
+RIFT = _spot(IP, 190, 138)   # (the pool's north-west bank, open ground all round)
+_RIFT_OK = ["pd_ud_done", "not:pd_mochi_night"]
+_NO_BOOK = {"any": ["pd_ud_book_swap", "not:has_item:BRIARS_BOOK"]}   # (traded - in the Underdepths before 12-17 too - or never had it)
+RIFT_YOU = _spot(IP, 199, 139)   # (where you stand for both scenes; the view west past you, the rift behind whoever is speaking)
+_RIFT_LOOK = [200.2, 139.6, None, 75.0]
+
+
+def _before(x, y, look, face="l"):
+    """The scene's first step: you to your mark, the view set."""
+    return {"you": [[x, y]], "face": face, "look": look}
+
+
+RIFT_SIDES = (   # (condition, your Professor, their look, your book; the other Professor, their look, their dragon, your dragon)
+    (_SC, "Sada", SADA, "SCARLET_BOOK", "Turo", TURO, "Miraidon", "Koraidon", "future", "Iron Treads, Iron Bundle, Iron Valiant"),
+    (_VI, "Turo", TURO, "VIOLET_BOOK", "Sada", SADA, "Koraidon", "Miraidon", "past", "Great Tusk, Scream Tail, Roaring Moon"))
+ZO_KEYS = {"AREA_ZERO_UPPER": "PALDEA_OTHER_AREA_ZERO_UPPER", "AREA_ZERO_LOWER": "PALDEA_OTHER_AREA_ZERO_LOWER",
+           "AREA_ZERO_DEPTHS": "PALDEA_OTHER_AREA_ZERO_DEPTHS"}
+
+
+def _other_level(k):
+    """A level of the other Area Zero: ours as built (its ground, drops, climbs, stations), with nobody on it yet."""
+    import copy
+    m = copy.deepcopy(B10[k])
+    for r in [m] + list((m.get("rooms") or {}).values()):
+        r["art"] = [["." if c == "N" else c for c in row] for row in r["art"]]
+        r["people"] = []
+        for q in ("scenes", "barred", "wet"):
+            r.pop(q, None)
+    m["exits"] = {ch: ZO_KEYS[next(g for g, v in B10_KEYS.items() if v == to)] for ch, to in m["exits"].items() if to in B10_KEYS.values()}
+    for y, row in enumerate(m["art"]):   # (no lift up to a Zero Gate, no way into the lab yet)
+        for x, c in enumerate(row):
+            if c in "^l" and c not in m["exits"]:
+                row[x] = "."
+    return m
+
+
+OU, OL, OD = (_other_level(k) for k in ("AREA_ZERO_UPPER", "AREA_ZERO_LOWER", "AREA_ZERO_DEPTHS"))
+ZO = {"AREA_ZERO_UPPER": OU, "AREA_ZERO_LOWER": OL, "AREA_ZERO_DEPTHS": OD}
+MAPS.update({ZO_KEYS[_k]: _v for _k, _v in ZO.items()})
+# (batch 2: a station opens once you have its code - the lock before it - and, from the second on, whatever prowls round it is beaten)
+RIFT_DOORS = {1: ["pd_rift_codes"], 2: ["pd_rift_lock1", "pd_rift_guard2"], 3: ["pd_rift_lock2", "pd_rift_guard3"],
+              4: ["pd_rift_lock3", "pd_rift_guard4"]}
+for _n, _m in ((1, OU), (2, OL), (3, OL), (4, OD)):
+    _m.setdefault("barred", []).append({"tiles": [list(ZS[_n][1])], "until": {"condition": RIFT_DOORS[_n]}, "look": "unseen",
+                                        "lines": ["(Research Station No. %d. The door's shut, and its panel wants a code.)" % _n if _n == 1 else
+                                                  "(Research Station No. %d. The door's shut - and something has left tracks all round it.)" % _n]})
+OD.setdefault("barred", []).append({"tiles": [list(LAB_DOOR)], "until": {"condition": ["pd_rift_lock4"]}, "look": "unseen",
+                                    "lines": ["(The Zero Lab's door is sealed. Behind it, something hums.)"]})
+RIFT_IN = _spot(OU, 187, 82)   # (where the mist lets you out: the top shelf, the rim and the clouds in view)
+_rift_out = _spot(OU, RIFT_IN[0] - 3, RIFT_IN[1] - 3)
+
+
+def _either(m, at, opt):
+    """A person of one side on the tile the other side's already has (two versions, one spot)."""
+    ns = sorted((y, x) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c == "N")
+    i = next((i for i, t in enumerate(ns) if t == (at[1], at[0])), None)
+    if i is None:
+        _add(m, *at, [opt])
+    else:
+        m["people"][i].append(opt)
+
+
+def _mist(lines, **kw):
+    return dict({"text": "The mist", "action": "EVENT", "_look": "none", "no_tag": True, "event": dict({"lines": lines, "rift": True}, **kw)})
+
+
+_add(IP, *RIFT, [
+    dict(_mist(["(White mist, and lights moving in it. It's cool on your hand.)"]), condition=_RIFT_OK + ["not:pd_rift_met"]),
+    dict(_mist(["(You step into the mist...)"], travel=ZO_KEYS["AREA_ZERO_UPPER"], land_floor=[0, *RIFT_IN]), condition=_RIFT_OK + ["pd_rift_met"])])
+_add(OU, *_rift_out, _mist(["(You step back into the mist...)"], travel="INFERNAL_PASS", land_floor=[0, RIFT[0] + 3, RIFT[1] + 1]))
+for _c, _own, _olk, _bk, _oth, _look, _their, _mine, _when, _names in RIFT_SIDES:
+    _p, _o = "Professor " + _own, "Professor " + _oth
+    _gone = "He" if _oth == "Turo" else "She"
+    IP.setdefault("scenes", []).extend([
+        {"trigger": {"zone": _zone(IP, *RIFT, 9)}, "condition": _RIFT_OK + ["has_item:BRIARS_BOOK", "not:pd_ud_book_swap", _c],
+         "flag": "pd_ud_book_swap", "call": ["(A white mist is lying over the Crystal Pool. Somebody is walking in it.)"],
+         "cast": [_before(*RIFT_YOU, _RIFT_LOOK), _cast(IP, _olk, RIFT, [
+             "???: Oh! I beg your pardon. I was sure I was alone out here.",
+             "%s: I'm %s. I study the crystals in Area Zero... or I will, once someone pays for it." % (_p, _p.split()[-1]),
+             "%s: One day I'd like to build a time machine there. Don't laugh! It's only drawings so far." % _p,
+             "%s: That book you're carrying - who's Briar? I know every book on Area Zero, and I've never seen that one." % _p,
+             "%s: Trade with me! Mine for yours. I've read mine until the cover came loose." % _p,
+             "(You handed over BRIAR'S BOOK.)"], to=[RIFT_YOU[0] - 2, RIFT_YOU[1]], face="r", emote=True, leave=list(RIFT),
+             event={"take_item": {"BRIARS_BOOK": 1}, "gift_item": {_bk: 1}, "flag": "pd_ud_book_swap",
+                    "lines": ["%s: Not built yet, where I'm from. Already built, where you are... How many of us are there, I wonder?" % _p]})]},
+        {"trigger": {"zone": _zone(IP, *RIFT, 9)}, "condition": _RIFT_OK + [_NO_BOOK, "not:pd_rift_met", _c], "flag": "pd_rift_met",
+         "call": ["(The mist isn't lifting. It's getting thicker - and there's somebody else in it.)"],
+         "cast": [
+             _before(*RIFT_YOU, _RIFT_LOOK),
+             _cast(IP, _look, RIFT, [
+                 "???: Hello? Is someone there? I was at my desk a minute ago, and now there's a lake.",
+                 "%s: I'm %s. This is... Kitakami? That's the far side of the world from my lab!" % (_o, _oth),
+                 "%s: And that's a %s you travel with. Not a %s. Then this isn't my time at all." % (_o, _mine, _their),
+                 "(You tell the Professor about the Zero Lab, about %s's machine, and about Arven.)" % _own,
+                 "%s: ...So here it was %s who stayed and built it. In my time %s left, and I'm the one who never came up from the lab."
+                 % (_o, _own, "she" if _own == "Sada" else "he"),
+                 "%s: My Arven is at home. He'll have dinner on. Yours... would he want to see me? Ask him. Please." % _o,
+                 "(You rang Arven. It was quiet for a long while. Then: \"Don't move. I'm coming.\")"], to=[RIFT_YOU[0] - 2, RIFT_YOU[1]], face="r", emote=True, stay=True),
+             _cast(IP, ARVEN, (RIFT[0] + 18, RIFT[1] + 1), [
+                 "Arven: ...You look just like the photo at home. The one from before I can remember."],
+                   to=[RIFT_YOU[0] - 1, RIFT_YOU[1] + 2], face="l", stay=True, fade=30),
+             {"as": 1, "lines": [
+                 "%s: You're taller than mine. ...I'm not the one who left you, Arven. I can't say sorry for %s." % (_o, "him" if _oth == "Turo" else "her"),
+                 "%s: But mine cooks for two every night, and half the time I don't come up to eat it. That one I can be sorry for." % _o], "stay": True},
+             {"as": 2, "lines": ["Arven: ...Then go home and eat it. What's stopping you?"], "stay": True},
+             {"as": 1, "lines": [
+                 "%s: The machine. It won't shut down, and every day it drags your time and mine closer together. That's what this mist is." % _o,
+                 "%s: There's a lock in each of my four stations, and a guard on the machine that I built too well. I can't get past it alone." % _o],
+              "stay": True},
+             {"as": 2, "lines": ["Arven: Four locks and a machine that won't quit. We've done that before, haven't we, buddy?",
+                                 "Arven: Come on. I'm not losing both of them to that thing."], "leave": list(RIFT)},
+             {"as": 1, "lines": ["%s: The mist will hold. Walk into it when you're ready - it comes out at the top of my Area Zero." % _o],
+              "leave": list(RIFT)}]}])
+    OU.setdefault("scenes", []).append({
+        "trigger": "enter", "condition": ["pd_rift_met", "not:pd_rift_in", _c], "flag": "pd_rift_in",
+        "cast": [
+            _before(*RIFT_IN, [RIFT_IN[0] + 1.6, RIFT_IN[1] - 0.6, None, 190.0], "d"),
+            _cast(OU, _look, _rift_out, [
+                "%s: Here we are. My Area Zero. The same crater as yours, but the light has been like this since the machine ran wild." % _o,
+                "%s: What lives here came through it from the %s - %s... I named every one of them." % (_o, _when, _names),
+                "%s: They aren't wicked, only lost. If one of them wants to go with you, let it. It will be safer." % _o],
+                to=[RIFT_IN[0] + 1, RIFT_IN[1] + 3], stay=True),
+            _cast(OU, ARVEN, _rift_out, [
+                "Arven: No Zero Gate up there, and no lift. The mist's the only way home, then. Good thing it stays put."],
+                to=[RIFT_IN[0] + 3, RIFT_IN[1] + 1], stay=True),
+            {"as": 1, "lines": ["%s: My stations need codes, and I changed them all when the trouble began. The first one I do remember." % _o,
+                                "%s: Station No. 1, down the slope. Arven and I will go ahead - and go carefully. It's rougher the deeper you get." % _o],
+             "event": {"lines": ["(You got the code for Station No. 1.)"], "flag": "pd_rift_codes"}}]})
+    _either(OU, (RIFT_IN[0] + 1, RIFT_IN[1] + 4), {   # (a save that came through before the codes were ready)
+        "text": _o, "action": "EVENT", "_look": _look, "condition": ["pd_rift_in", "not:pd_rift_codes", _c], "event": {
+            "lines": ["%s: I have it! The code for Station No. 1, down the slope. Arven and I will go ahead." % _o,
+                      "(You got the code for Station No. 1.)"], "flag": "pd_rift_codes"}})
+_add(OU, RIFT_IN[0] + 4, RIFT_IN[1] + 1, _say("Arven", "Arven: It's all the same as ours. Same grass, same rocks... and then that light. Gives me the creeps.",
+                                              _look=ARVEN, condition=["pd_rift_in", "not:pd_rift_codes"]))
+# The four stations (batch 2). In each: the Professor's own notes on the desk, a bed, the warp panel (the mist and the stations
+# you've opened) and the lock, where the Professor and Arven come up beside you. At the doors of the second, third and fourth
+# stands one of that time's later Paradox Pokemon: met once, back after a rest till caught (_zero_legend), and the door opens
+# once it's beaten. Levels climb on from the crater's 74-78.
+RIFT_ROOMS = {1: OU["rooms"]["station1"], 2: OL["rooms"]["station2"], 3: OL["rooms"]["station3"], 4: OD["rooms"]["station4"]}
+#   (you at the terminal, the Professor, Arven; then where the two of them wait)
+RIFT_MARKS = {1: ((14, 7), (16, 7), (12, 7), (11, 10), (17, 10)), 4: ((15, 7), (17, 7), (13, 7), (11, 10), (16, 10))}
+RIFT_MARKS[2] = RIFT_MARKS[3] = tuple((x + 9, y) for x, y in RIFT_MARKS[1])
+RIFT_GUARD_AT = {2: _spot(OL, *_pk[0]), 3: _spot(OL, *_ST3), 4: _spot(OD, ZS[4][1][0], ZS[4][1][1] + 6)}
+RIFT_GUARDS = ((2, 82, "Iron Leaves", 1010, "Walking Wake", 1009), (3, 83, "Iron Boulder", 1022, "Gouging Fire", 1020),
+               (4, 84, "Iron Crown", 1023, "Raging Bolt", 1021))
+for _n, _lv, _fut, _fid, _pst, _pid in RIFT_GUARDS:
+    for _c, _nm, _id in ((_SC, _fut, _fid), (_VI, _pst, _pid)):
+        _either({2: OL, 3: OL, 4: OD}[_n], RIFT_GUARD_AT[_n], _zero_legend(
+            _nm, _id, "pd_rift_guard%d" % _n, _lv, ["pd_rift_lock%d" % (_n - 1), _c],
+            "(%s stands at the station's door. It has seen you, and it isn't moving aside!)" % _nm))
+for _n, _r in RIFT_ROOMS.items():
+    _go = [{"text": "The mist", "to": ZO_KEYS["AREA_ZERO_UPPER"], "land_floor": [0, *RIFT_IN]}] + \
+          [{"text": "Research Station No. %d" % _k, "to": ZO_KEYS[{1: "AREA_ZERO_UPPER", 4: "AREA_ZERO_DEPTHS"}.get(_k, "AREA_ZERO_LOWER")],
+            "land_floor": ["station%d" % _k, _PAD_LAND[0] + _ZX[_k], _PAD_LAND[1]], "requires": ["pd_rift_lock%d" % _k]} for _k in RIFT_ROOMS if _k != _n]
+    _add(_r, _PAD[0] + _ZX[_n], _PAD[1], {"text": "Warp panel", "action": "EVENT", "_look": "none", "no_tag": True, "event": {
+        "lines": ["(A warp panel. Where to?)"], "ask": "WARP TO?", "travel_choices": _go, "cancel": ["(You step off the panel.)"]}})
+    _add(_r, 19 + _ZX[_n], 5, {"text": "Bed", "action": "HEAL", "_look": "none", "no_tag": True})
+for _c, _own, _olk, _bk, _oth, _look, _their, _mine, _when, _names in RIFT_SIDES:
+    _o, _she, _her = "Professor " + _oth, "she" if _own == "Sada" else "he", "her" if _own == "Sada" else "his"
+    _notes = {
+        1: ("The light has changed over the whole crater. The machine did that. I sent the team home today. I should have gone with them.",
+            "%s has left. We argued about the hours I keep, and %s was right. Arven asks when %s's coming back. I say I don't know." % (_own, _she, _she)),
+        2: ("Missed dinner again. Arven left me a plate by the station door - he'd carried it all the way down here! I told him never to do that again. "
+            "It was very good.",
+            "I've built a guard for the machine: Pokemon from the %s, on watch day and night. Now I can sleep. (Underneath: I can't sleep.)" % _when),
+        3: ("Two skies over the crater tonight. Under the other one somebody was working at my desk, and I could swear it was %s." % _own,
+            "The shutdown needs four locks open and the guard beaten. I made very sure I could never do it alone. What was I so afraid of?"),
+        4: ("The guard has stopped answering me. It keeps everyone from the machine, and that means me. It's only doing what I asked.",
+            "Changed the last code. I won't forget this one.")}
+    _locks = {
+        1: (["%s: Lock one. I built these so that nobody could switch the machine off in a temper. Not even me." % _o],
+            ["Arven: Did you have a lot of tempers?"],
+            ["%s: I had a lot of deadlines. ...It comes to the same thing, I think." % _o,
+             "%s: Here's the code for No. 2, one level down. But watch the door. Something has moved in there, and it isn't in any of my notes." % _o]),
+        2: (["%s: You beat it! I never saw one like that come through. The machine is reaching further than it should." % _o],
+            ["Arven: That note. Your Arven carried a plate down here? Past all of THAT?"],
+            ["%s: Every week, until I changed the codes. I told him it was for his own good." % _o,
+             "%s: No. 3 next, at the far end of this level. ...He found another way in twice, you know. I never told him I was impressed." % _o]),
+        3: (["%s: One more after this. I can hear the machine from here." % _o],
+            ["Arven: That desk you saw, under the other sky. I think that was ours. I think that was %s." % ("Mum" if _own == "Sada" else "Dad")],
+            ["%s: There was a photo on it. A small boy, and a smaller Maschiff. I took it for mine." % _o,
+             "Arven: ...There was a photo?",
+             "%s: There was. Right where %s'd see it. ...Come. No. 4 is down in the Depths." % (_o, _she)]),
+        4: (["%s: The last lock, and I've forgotten the code. I've tried my birthday. I've tried the day the machine first ran." % _o],
+            ["Arven: ...Try the day he was born."],
+            ["(The last lock slides open.)",
+             "%s: How did you know that?" % _o,
+             "Arven: It's my birthday too. I'd have noticed.",
+             "%s: Four locks. Only the guard is left now, in the lab. Rest here first, both of you." % _o])}
+    for _n, _r in RIFT_ROOMS.items():
+        _half = _notes[_n]
+        for (_jx, _jy), _ln in zip(((12, 5), (16, 5)), _half):
+            _hit = [o for o in _r["people"] if isinstance(o, list) and o and o[0].get("text") == "Note" and o[0].get("_at") == [_jx, _jy]]
+            _one = _say("Note", "(The Professor's note.) " + _ln, _look="none", no_tag=True, condition=[_c])
+            _one["_at"] = [_jx, _jy]
+            if _hit:
+                _hit[0].append(_one)
+            else:
+                _at_desk(_r, _jx + _ZX[_n], _jy, [_one])
+        _a, _b, _d = _locks[_n]
+        _r.setdefault("scenes", []).append({
+            "trigger": "talk", "who": "Terminal", "condition": ["not:pd_rift_lock%d" % _n, _c], "flag": "pd_rift_lock%d" % _n,
+            "cast": [{"you": [list(RIFT_MARKS[_n][0])], "face": "u", "look": [RIFT_MARKS[_n][0][0], 10]},   # (the view down a little: they stand clear of the words)
+                     _cast(_r, _look, (14 + _ZX[_n], 12), _a, to=list(RIFT_MARKS[_n][1]), face="l", stay=True),
+                     _cast(_r, ARVEN, (14 + _ZX[_n], 12), _b, to=list(RIFT_MARKS[_n][2]), face="r", stay=True),
+                     {"as": 1, "lines": _d, "event": {"flag": "pd_rift_lock%d" % _n, "lines": ["(Lock %d of 4 is open.)" % _n]}}]})
+        _next = {1: "No. 2 is one level down. Mind what's at the door.", 2: "No. 3 is at the far end of this level.",
+                 3: "No. 4 is down in the Depths, through the caves.", 4: "Rest a while. The lab's the last of it."}[_n]
+        _after = (["pd_rift_lock%d" % _n] + (["not:pd_rift_lock%d" % (_n + 1)] if _n < 4 else ["not:pd_rift_guard"]))
+        _either(_r, RIFT_MARKS[_n][3], _say(_o, "%s: %s" % (_o, _next), _look=_look, condition=_after + [_c]))
+# The other Zero Lab (batch 3): the hall, the lift down, and the machine with its guard. The guard has taken the Professor's face
+# and battles with that time's Paradox Pokemon; only a registered hand may stop the machine, and the one name left on its list is
+# Arven's. The machine goes quiet, that time's own dragon comes away with you, and the goodbye is at the Crystal Pool. The mist
+# stays, and the Professor is home for dinner.
+import copy as _copy   # noqa: E402
+OLAB = _copy.deepcopy(LAB)
+for _r in (OLAB, OLAB["rooms"]["deep"]):
+    _r["art"] = [["." if c == "N" else c for c in row] for row in _r["art"]]
+    _r["people"] = []
+    for _q in ("scenes", "barred", "wet"):
+        _r.pop(_q, None)
+for _ch in [c for c, to in OLAB["exits"].items() if to not in ("ROOM:deep", "PALDEA_AREA_ZERO_DEPTHS")]:   # (no way down to the Underdepths)
+    OLAB["exits"].pop(_ch)
+    OLAB["art"] = [["." if c == _ch else c for c in row] for row in OLAB["art"]]
+OLAB["exits"]["v"], OLAB["edge_to"], OLAB["labels"] = ZO_KEYS["AREA_ZERO_DEPTHS"], {}, {}
+MAPS["PALDEA_OTHER_ZERO_LAB"] = OLAB
+OD["art"][LAB_DOOR[1]][LAB_DOOR[0]] = "l"
+OD["exits"]["l"] = "PALDEA_OTHER_ZERO_LAB"
+OLAB.setdefault("barred", []).append({"tiles": [list(_ld)], "until": {"condition": ["pd_rift_lab"]}, "look": "unseen",
+                                      "lines": ["(The lift won't move yet.)"]})
+ODEEP = OLAB["rooms"]["deep"]
+_at_desk(OLAB, 13, 11, [_say("Note", "(The Professor's note.) Scanner set up. Registered to stop the machine: myself.",
+                             "(Underneath:) And Arven. He's five. He wanted to press the big button, so I let it read his hand.", _look="none", no_tag=True)])
+RIFT_TEAMS = {"Turo": ([990, 992, 993, 995, 994, 1006], "sd_turo-ai.png"), "Sada": ([984, 986, 988, 989, 987, 1005], "sd_sada-ai.png")}
+for _c, _own, _olk, _bk, _oth, _look, _their, _mine, _when, _names in RIFT_SIDES:
+    _o, _tid = "Professor " + _oth, 1008 if _their == "Miraidon" else 1007
+    _dad = "Dad" if _oth == "Turo" else "Mum"
+    _team, _face = RIFT_TEAMS[_oth]
+    OLAB.setdefault("scenes", []).append({
+        "trigger": "enter", "condition": ["pd_rift_lock4", "not:pd_rift_lab", _c], "flag": "pd_rift_lab",
+        "cast": [{"you": [[15, 33]], "face": "u", "look": [15, 35]},
+                 _cast(OLAB, _look, (16, 37), ["%s: My lab. I've slept here more nights than I've slept at home." % _o], to=[16, 31], face="d", stay=True),
+                 _cast(OLAB, ARVEN, (15, 37), ["Arven: It's the same as ours. Even the hum."], to=[16, 33], face="l", stay=True),
+                 {"as": 1, "stay": True, "lines": ["%s: The guard is by the machine, down the lift. It won't listen to me. I told it to trust nobody, and it took me at my word." % _o]},
+                 {"as": 2, "stay": True, "lines": ["Arven: Then it can not trust three of us at once. Lead on, buddy."]}]})
+    _either(OLAB, (16, 12), _say(_o, "%s: The lift's over there. We're right behind you." % _o, _look=_look, condition=["pd_rift_lab", "not:pd_rift_quiet", _c]))
+    ODEEP.setdefault("scenes", []).extend([
+        {"trigger": {"zone": [34, 22, 66, 50]}, "condition": ["pd_rift_lab", "not:pd_rift_face", _c], "flag": "pd_rift_face",
+         "cast": [{"you": [[50, 33]], "face": "u", "look": [50, 35]},
+                  _cast(ODEEP, _look, (49, 25), ["%s: There it is. ...It's wearing my face. I never taught it that." % _o], to=[48, 33], face="u", stay=True),
+                  _cast(ODEEP, ARVEN, (51, 25), ["Arven: Don't look at me. I've done this once already."], to=[52, 33], face="u", stay=True),
+                  {"as": 1, "stay": True, "lines": ["The guard: THIS MACHINE IS PROTECTED. STEP BACK, ALL OF YOU.", "%s: It's me! I built you!" % _o,
+                                      "The guard: YOU BUILT ME TO KEEP YOU OUT."]}]},
+        {"trigger": "enter", "condition": ["pd_rift_guard", "not:pd_rift_quiet", _c], "flag": "pd_rift_quiet",
+         "cast": [{"you": [[50, 33]], "face": "u", "look": [50, 35]},
+                  _cast(ODEEP, _look, (48, 35), ["The guard: ...DEFEATED. THE MACHINE MAY BE STOPPED BY A REGISTERED HAND ONLY.",
+                                                 "%s: Mine! Here... No. It's struck me off the list." % _o], to=[48, 33], face="u", stay=True),
+                  _cast(ODEEP, ARVEN, (52, 35), ["The guard: ONE USER REMAINS. NAME: ARVEN."], to=[52, 33], face="u", stay=True),
+                  {"as": 1, "stay": True, "lines": ["%s: ...He was five. He wanted to press the big button, so I let it read his hand. I never took him off." % _o]},
+                  {"as": 2, "stay": True, "lines": ["Arven: Move over, then.", "(Arven puts a hand on the panel. The hum drops, and drops, and stops.)",
+                                      "Arven: ...There. Big button pressed."]},
+                  {"sheet": "mon:%d" % _tid, "from": [50, 20], "to": [50, 30], "face": "d", "stay": True, "cry": _tid, "lines": [
+                      "(Out of the dark behind the machine comes a %s: this time's own.)" % _their]},
+                  {"as": 1, "stay": True, "lines": ["%s: You stayed down here with it all this while? ...Waiting for somebody to leave with, I think." % _o,
+                                      "(%s looks at your %s's Ball, and then at you. It has made up its mind.)" % (_their, _mine)],
+                   "event": {"gift_pokemon": _tid, "gift_level": 80, "flag": "pd_rift_quiet"}},
+                  {"as": 1, "stay": True, "lines": ["%s: Look after each other. Now come on, you two. I'll walk you back to the mist." % _o]}],
+         "event": {"travel": "INFERNAL_PASS", "land_floor": [0, *RIFT_YOU]}}])
+    _either(ODEEP, (50, 30), {
+        "text": "The guard", "no_partner": True, "action": "EVENT", "_look": _look, "condition": ["pd_rift_lab", "not:pd_rift_guard", _c], "event": {
+            "heal": True, "lines": ["The guard: LAST WARNING. STEP BACK FROM THE MACHINE."], "flag": "pd_rift_guard", "battle": {
+                "name": "Protection System", "class": "BOSS", "sprite": _face, "team": _team, "levels": [86, 86, 86, 87, 87, 88],
+                "is_boss_battle": True, "rewards": {"balls": 10},
+                "dialogue": {"player_won": ["The guard: PROTECTION... FAILED."],
+                             "player_lost": ["The guard: MACHINE SECURE.", "Arven: Not yet! Get your breath back, and we'll go again!"]}}}})
+    IP["scenes"].append({
+        "trigger": "enter", "condition": ["pd_rift_quiet", "not:pd_rift_done", _c], "flag": "pd_rift_done",
+        "cast": [_before(*RIFT_YOU, _RIFT_LOOK),
+                 _cast(IP, _look, (RIFT[0] + 3, RIFT[1] + 1), [
+                     "%s: The machine's asleep, and the mist is still here. I suppose our two times have got used to each other." % _o],
+                     to=[RIFT_YOU[0] - 2, RIFT_YOU[1]], face="r", stay=True),
+                 _cast(IP, ARVEN, (RIFT[0] + 4, RIFT[1] + 3), ["Arven: So you could come back."], to=[RIFT_YOU[0] - 2, RIFT_YOU[1] + 2], face="r", stay=True),
+                 {"as": 1, "stay": True, "lines": ["%s: So could you." % _o]},
+                 {"as": 2, "stay": True, "lines": ["(Arven digs about in that big backpack and holds out a sandwich in paper.)",
+                                     "Arven: For the other me. Tell him it's all in the pickles. And tell him... no, just the pickles."]},
+                 {"as": 1, "lines": ["%s: I'll tell him who made it. Then I'm going to sit down at that table and eat my dinner while it's hot." % _o,
+                                     "%s: Thank you. Both of you. And take these, for the road." % _o],
+                  "event": {"gift_item": {"BOOSTER_ENERGY": 5}, "flag": "pd_rift_done"}, "leave": list(RIFT)},
+                 {"as": 2, "lines": ["Arven: ...%s's face, and %s said sorry. Funny old day." % (_dad, "he" if _oth == "Turo" else "she"),
+                                     "Arven: I'm starving. Come round the Academy kitchen later, yeah? I'll make you one too."], "leave": [RIFT_YOU[0] + 10, RIFT_YOU[1]]}]})
+    _either(OU, (RIFT_IN[0] + 1, RIFT_IN[1] + 4), _say(
+        _o, "%s: Just taking the air. Home by six, these days. Arven says it was four minutes past yesterday. He's counting." % _o,
+        "%s: Walk wherever you like. They still live here, every one of them, and they seem calmer now it's quiet." % _o,
+        _look=_look, condition=["pd_rift_done", _c]))
+    _either(OLAB, (16, 12), _say(_o, "%s: Nothing hums. Isn't it wonderful?" % _o, _look=_look, condition=["pd_rift_done", _c]))
+for _n, _r in RIFT_ROOMS.items():
+    _add(_r, 15 if _n == 4 else 14 + _ZX[_n], 6, {"text": "Terminal", "action": "EVENT", "_look": "none", "no_tag": True, "condition": ["not:pd_rift_lock%d" % _n],
+                     "event": {"lines": ["(The lock's terminal hums.)"]}})
+    _add(_r, *RIFT_MARKS[_n][4], _say("Arven", {1: "Arven: Same beds, same desks. It's like walking round in somebody's dream.",
+                                    2: "Arven: He's a braver cook than I am, this other me. Those stairs, with a hot plate?",
+                                    3: "Arven: ...There was a photo. Huh.",
+                                    4: "Arven: One more. Then that Professor's going home for dinner, if I have to carry them up myself."}[_n],
+                          _look=ARVEN, condition=["pd_rift_lock%d" % _n] + (["not:pd_rift_lock%d" % (_n + 1)] if _n < 4 else ["not:pd_rift_guard"])))
+    for o in _r["people"]:
+        for c in (o if isinstance(o, list) else []):
+            c.pop("_at", None)
 _add(_C14, 9, 4, _say("Briar", "Briar: Stellar Pokemon in the Terarium! I'll be out there taking notes all week.",
                       _look=BRIAR, condition=["pd_ud_done"]))
 # ---- D5 part A (paldea-2 12-10; IGN's "Pokemon Scarlet and Violet Epilogue", Mochi Mayhem): getting together. Jordan's
