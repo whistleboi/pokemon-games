@@ -119,10 +119,10 @@ def path(state, goal):
     return _straighten(step, way, REACH)
 
 
-def send(state):
-    """The button: off it goes (or a line saying why not). -> the arrow, or None."""
+def send(state, *found):
+    """Off it goes (or a line saying why not) -> the arrow, or None. (found: where to, if it's been looked up already)"""
     from src.world import guide
-    hit = state._guide_spot()
+    hit = found[0] if found else state._guide_spot()
     if not hit:
         if hasattr(state, "flash"):
             state.flash("There's no way to point from here." if guide.tracked_mission(state.game) else "No Journal page is tracked.")
@@ -280,12 +280,13 @@ def draw_button(state, screen):
 
 def event(state, e):
     """Q, or a tap on the button. True: used."""
+    from src.world import guide_look   # (the way worked out as you walk: no wait at the press, 12-17)
     if e.type == pygame.KEYDOWN and e.key == KEY:
-        send(state)
+        guide_look.ask(state)
         return True
     if e.type == pygame.MOUSEBUTTONDOWN and e.button == 1:
         r = button(state)
         if r is not None and r.collidepoint(e.pos):
-            send(state)
+            guide_look.ask(state)
             return True
     return False

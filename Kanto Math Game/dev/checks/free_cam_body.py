@@ -87,6 +87,8 @@ for region, key in PLACES:
     for yaw in (0.0, 37.0, 200.0):
         for name, (sx, sy) in WAYS.items():
             st = area(region, key, at); cam(st, yaw)
+            if hasattr(st, "run"):   # (a wild Pokemon right beside you stops you: not what this asks; 12-17)
+                st.run.floor.movers[:] = [m for m in st.run.floor.movers if m.kind != "wild"]
             x0, y0 = feet(st); hold(st, (sx, sy), 3); x1, y1 = feet(st)
             a = math.radians(yaw); n = math.hypot(sx, sy)
             # (written out here from the camera's own forward (-sin, -cos) and right (cos, -sin), not by third_cam.by_screen)
@@ -264,4 +266,28 @@ for key, room in [("HISUI_JUBILIFE", r) for r in ("hall_1f", "hall_b1", "hall_2f
     at = min((abs(x - len(a[0]) / 2) + abs(y - len(a) / 2), (x, y)) for y in range(1, len(a) - 1) for x in range(1, len(a[y]) - 1) if a[y][x] in '.=,')[1]
     st = area("GALAR" if key.startswith("GALAR") else "HISUI", key, at, room=room)
     check(free_move.on(st) and third_cam.free(st), f"{key}{' ' + room if room else ''}: live 3D, the camera yours")
+# (12-17: the caves' own floors, exported whole - a tile's middle may lie past the floor's edge, as the game has it)
+import numpy as np
+from src.dungeon.live3d import _part
+_geo = json.load(open("dev/builders/town_maps/hisui_geo.json", encoding="utf8"))
+_few = {}
+for _k, _most in (("OREBURROW_TUNNEL", 30), ("ICEPEAK_CAVERN", 2), ("SECRET_HOLLOW", 1), ("ICE_COLUMN_CHAMBER", 3), ("BONECHILL_CAVE", 8),
+                  ("HIBERNAL_CAVE", 0), ("CREVASSE_PASSAGE", 8), ("TEMPLE_STAIRWAY", 102), ("TEMPLE_STAIRWAY_TOP", 116)):
+    _d = np.load("assets/3d/hisui/L_%s.npz" % _k)
+    _t = np.concatenate([np.asarray(_part(_d, i)[0], "f8")[:, [0, 2]].reshape(-1, 3, 2)
+                         for i in sorted({n[1:] for n in _d.files if n[:1] in "vq" and n[1:].isdigit()}) if int(_d["k" + i]) in (0, 1, 5)])
+    _lo, _hi, _n = _t.min(1), _t.max(1), 0
+    for _y, _r in enumerate(_geo[_k]["rows"]):
+        for _x, _c in enumerate(_r):
+            if _c != ".":
+                continue
+            _p = np.array([_x + 0.5, _y + 0.5])
+            _q = _t[((_lo <= _p) & (_hi >= _p)).all(1)]
+            _s = [(_q[:, (j + 1) % 3, 0] - _q[:, j, 0]) * (_p[1] - _q[:, j, 1]) - (_q[:, (j + 1) % 3, 1] - _q[:, j, 1]) * (_p[0] - _q[:, j, 0]) for j in range(3)]
+            _w = np.stack(_s, 1)
+            _n += not (((_w >= -1e-4).all(1) | (_w <= 1e-4).all(1)) & (np.abs(_w).sum(1) > 1e-6)).any()
+    if _n > _most:
+        _few[_k] = _n
+check(not _few, f"Hisui's nine caves: their own floor under what you walk ({_few or 'all'})")
+
 print(f"##### {len(fails)} failures")

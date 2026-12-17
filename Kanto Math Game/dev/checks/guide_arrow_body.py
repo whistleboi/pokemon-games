@@ -50,6 +50,15 @@ def far_exit(st):
     return max(found)[1] if found else None
 
 
+def until(st, most=600):
+    """Frames drawn till the arrow goes (12-17: the way is worked out a few ms a frame)."""
+    for n in range(most):
+        if getattr(st, "_guide_arrow", None):
+            break
+        st.draw()
+    return n
+
+
 def look(name, area, region, **kw):
     """Sent with Q: it runs from your feet along open ground, drawn part way, then gone; pictures of it."""
     st = go(area, region, **kw)
@@ -58,6 +67,8 @@ def look(name, area, region, **kw):
     if goal is None:
         check(False, f"{name}: no way out to point at from {me}"); return st
     st._guide_spot = lambda: (goal, "Route 1")
+    for k in [k for k in st.__dict__ if k.startswith("_look_")]:   # (the real way, maybe still being looked for: 12-17, guide_look)
+        st.__dict__.pop(k)
     st._guide_arrow = None
     for _ in range(400):   # (someone speaking as you come in)
         if not (st._busy() if hasattr(st, "_busy") else st.dialogue_box.visible):
@@ -69,6 +80,7 @@ def look(name, area, region, **kw):
     st.draw(); bare = g.screen.copy()
     st.draw()
     key(st, pygame.K_q)
+    until(st)
     a = getattr(st, "_guide_arrow", None)
     check(a is not None and a["pts"][0] == me, f"{name}: Q sends it from your feet ({me} toward {goal}: {a and a['pts'][:4]})")
     if not a:
@@ -121,7 +133,8 @@ n = [0]
 real = st._step_route
 st._step_route = lambda *a, **k: (n.__setitem__(0, n[0] + 1), real(*a, **k))[1]
 key(st, pygame.K_q)
-check(getattr(st, "_guide_arrow", None) and n[0] == 0, f"   asked: no new search on a big map ({n[0]})")
+took = until(st)
+check(getattr(st, "_guide_arrow", None) and n[0] == 0 and took < 60, f"   asked: no new search on a big map ({n[0]}), there {took} frames on")
 st = go("VIRIDIAN_CITY", "KANTO")
 hit = st._guide_spot()
 check(hit is not None, f"Viridian City's way on a new game ({hit})")
@@ -150,7 +163,8 @@ g.pad._down("ZR"); g.pad._up("ZR")
 check(any(getattr(e, "key", None) == pygame.K_q for e in g.pad.out), "ZR on a controller asks too")
 st._guide_arrow = None
 st._guide_spot = lambda: None
-key(st, pygame.K_q)
+clock[0] += 5000; st.draw()
+key(st, pygame.K_q); st.draw()
 check(not st._guide_arrow and st.toast, f"nowhere to point: a line says so ({st.toast!r})")
 
 print(f"##### {len(fails)} failures")

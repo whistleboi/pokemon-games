@@ -12,6 +12,8 @@ the goal."""
 import re
 from collections import deque
 
+from src.world import think
+
 _NAMES = {}
 
 
@@ -387,6 +389,7 @@ def part_trip(game, here, tile, hop, goal, limit=40, goal_tiles=None):
         if k not in _SIGS:
             ids, by = {}, {}
             for fk, reach in (PF(n) or {}).items():
+                _rest()
                 ids[fk] = by.setdefault(tuple(tuple(e) for e in reach), len(by))
             _SIGS[k] = (ids, {i: [list(r) for r in rs] for rs, i in by.items()})
         return _SIGS[k][0].get("%d,%d,%d" % tuple(at))
@@ -413,6 +416,7 @@ def part_trip(game, here, tile, hop, goal, limit=40, goal_tiles=None):
         ways = (_SIGS[(area, kit)][1].get(at[1], []) if at[0] == "x" else PG(area)[at[1]])
         got, seen = [], set()
         for e in ways:
+            _rest()
             for st in node(area, (e[1], e[2]) if e[0] == 0 else None, e[3]):
                 if st not in seen:
                     seen.add(st)
@@ -436,6 +440,7 @@ def part_trip(game, here, tile, hop, goal, limit=40, goal_tiles=None):
         out = float("inf")   # (no way on from that landing: a dead end, told apart from None - can't be told)
         prev, q = {s: 0 for s in start}, deque(start)
         while q:
+            _rest()
             cur = q.popleft()
             area, at = cur
             if area == goal and (gt is None or arrived(area, at)):
@@ -751,6 +756,7 @@ def neighbours(game, area_key, open_only=True, came=None):
         _past = lambda k: str(k).startswith("PAST_")   # (11-29: a ride between today and two years ago - the C-Gear trainer in
         _g = _GOAL_NOW.get("goal")                       #  past Icirrus's Center - isn't a way while the goal is in the era
         for part in [sm] + list((sm.get("rooms") or {}).values()):   #  you're in: the marker sent you home and back)
+            _rest()
             for who in (part.get("people") or []) if isinstance(part, dict) else []:
                 for o in (who if isinstance(who, list) else [who]):
                     _ev = (o.get("event") or {}) if isinstance(o, dict) else {}
@@ -787,6 +793,19 @@ def _avoided(game, mission=None):
     return out
 
 
+def _rest():
+    """A pause in a long search (src/world/think.py), the goal it's looking for kept for it meanwhile."""
+    if not think.due():
+        return
+    mine = dict(_GOAL_NOW)
+    _GOAL_NOW.pop("boats", None)
+    try:
+        think.tick()
+    finally:
+        _GOAL_NOW.clear()
+        _GOAL_NOW.update(mine)
+
+
 _GOAL_NOW = {}   # (the goal path_to is looking for, read by neighbours: see its era rule)
 
 
@@ -813,6 +832,7 @@ def _path_to(game, start, goal, avoid=None, came=None):
             first = (start, came if parts and came and map_parts(game, start) else None)   # (an area, and the one you came into it from)
             prev, q = {first: None}, deque([first])
             while q:
+                _rest()
                 cur = q.popleft()
                 if cur[0] == goal:
                     path = []

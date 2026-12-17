@@ -2343,7 +2343,7 @@ class WalkTownState(TownWalkUps, CityState):
                         from src.world import honey_trees as _ht
                         _ht.slather(self, _ht.ahead(self))
                 elif e.key == pygame.K_q:
-                    __import__("src.world.guide_arrow", fromlist=["send"]).send(self)   # (the way to go: Jordan 12-16)
+                    __import__("src.world.guide_look", fromlist=["ask"]).ask(self)   # (the way to go: Jordan 12-16)
                 elif e.key == pygame.K_p:
                     self._open_party()
                 elif e.key == pygame.K_c and self._live():   # (the camera a quarter round: Hisui, Paldea - third_cam.swing)
@@ -3649,6 +3649,7 @@ class WalkTownState(TownWalkUps, CityState):
     def _guide_spot(self):
         """(tile, label) for the Journal's tracked mission: a door or person here that does what it needs,
         else the nearest way out toward its next stop. None when there's nowhere to point."""
+        __import__("src.world.guide_look", fromlist=["finish"]).finish(self)   # (asked outright: whatever was being worked out first, 12-17)
         hit = self._guide_spot_now()
         hits = self.__dict__.setdefault("_guide_hits", {})   # (G6 12-11: the last few answers by key - on a big map the on-path key
         hits[getattr(self, "_guide_key", None)] = hit         #  and the off-path one took turns, and each turn threw the other's away:
@@ -4041,6 +4042,7 @@ class WalkTownState(TownWalkUps, CityState):
         """The shortest walk from where you stand to one of goals ({(room, tile)}), over this place's rooms: through
         doors, mats, stairs and pads, round whoever and whatever stands in the way now. -> (the goal reached, the first
         door / mat / stairs / pad on the way and its kind, or None when the goal is in this room), or None: no way."""
+        from src.world import think   # (12-17: worked out a few ms a frame as you walk - src/world/guide_look.py)
         here = getattr(self, "room", None)
         # (F3b/F4 12-10, Paldea's whole-area maps: the search covers 100,000+ tiles, a third of a second. On a big map the
         #  last path found is kept: standing on it, with the way ahead still clear and no flag changed since, the answer
@@ -4157,6 +4159,7 @@ class WalkTownState(TownWalkUps, CityState):
             _ok = "." + ("o" if surf else "") + ("2" if cut else "") + ("$" if fall else "") + ("/" if climb else "")   # ledge, counter
             _spc, _pl = special(here), bytearray(W_ * H_)   # or spin tile - kept while those stand; who stands where is looked at each step)
             for _y in range(H_):
+                think.tick()
                 _r, _g = rows[_y], (_ph[_y] if _y < len(_ph) else "")
                 for _x in range(W_):
                     _gc = _g[_x] if _x < len(_g) else ""
@@ -4164,9 +4167,12 @@ class WalkTownState(TownWalkUps, CityState):
                         _pl[_y * W_ + _x] = 1
             _pm = self._guide_plain = (_pk, _pl)
         plain = _pm[1]
-        prev, q = {start: None}, deque([start])
-        found = None
+        prev, q = think.spent({start: None}), deque([start])
+        found, _n = None, 0
         while q and found is None:
+            _n += 1
+            if not _n & 31:
+                think.tick()
             cur = q.popleft()
             room, (x, y) = cur
             part = P(room)
@@ -4473,8 +4479,8 @@ class WalkTownState(TownWalkUps, CityState):
 
     def _draw_guide(self, screen, at):
         """The guide arrow you asked for (src/world/guide_arrow.py; the way itself kept looked up, as on the routes)."""
-        from src.world import guide_arrow
-        self._guide_spot()
+        from src.world import guide_arrow, guide_look
+        guide_look.frame(self)
         guide_arrow.draw(self, screen, at)
 
     def _draw_minimap(self, screen):

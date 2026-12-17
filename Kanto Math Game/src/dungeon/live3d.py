@@ -61,8 +61,6 @@ YOU_ALPHA = 0.45       # (you, where something in front hides you: Scene.render'
 GAP = (26, 30, 38)     # (behind a SoulSilver scene outdoors: see Scene.render)
 FEET_LEAD = 0.5        # (a figure's feet drawn this many tiles nearer than they stand, in SoulSilver's scenes: over the chair it sits on, 11-23)
 GLASS = (118, 146, 176, 190)   # (a tower's window pane: Black 2 leaves it open, an inner model behind; 11-21)
-BARE_FLOORS = {"L_OREBURROW_TUNNEL", "L_ICEPEAK_CAVERN", "L_SECRET_HOLLOW", "L_ICE_COLUMN_CHAMBER",
-               "L_BONECHILL_CAVE", "L_HIBERNAL_CAVE", "L_CREVASSE_PASSAGE", "L_TEMPLE_STAIRWAY", "L_TEMPLE_STAIRWAY_TOP"}   # (Scene._bare_floor)
 ALLOW_HOLES = False    # (the checks: draw a scene with holes anyway, to try its camera)
 
 
@@ -446,7 +444,6 @@ class Scene:
         solid, cam_solid = [], []
         _leaves = os.path.basename(os.path.dirname(os.path.abspath(path))) in ("unova", "unova_past")
         _room_ = "indoor" in data.files and int(data["indoor"]) and os.path.basename(os.path.dirname(os.path.abspath(path))) == "hisui"
-        _bare = [0.0, None, 0.25] if os.path.splitext(os.path.basename(path))[0] in BARE_FLOORS and self.bdhc is not None else None
         lo, hi = np.full(3, 1e9, np.float32), np.full(3, -1e9, np.float32)
         for i in sorted({k[1:] for k in data.files if k[:1] in ("v", "q") and k[1:].isdigit()}):
             verts, corner, rgba0 = _part(data, i)
@@ -515,15 +512,6 @@ class Scene:
             if terr is not None:
                 self.__dict__.setdefault("_terr", {})[id(vao)] = terr
             self.parts.append((kind, tex, vao))
-            if _bare and kind in (0, 1, 5):   # (the cave's own floor picture: the one over the most level ground)
-                _t3, _uv = verts[:, :3].reshape(-1, 3, 3).astype("f8"), verts[:, 3:5].reshape(-1, 3, 2).astype("f8")
-                _n = np.cross(_t3[:, 1] - _t3[:, 0], _t3[:, 2] - _t3[:, 0])
-                _lv = np.abs(_n[:, 1]) > 0.8 * np.maximum(1e-9, np.linalg.norm(_n, axis=1))
-                _area = float(np.abs(_n[_lv, 1]).sum())
-                if _area > _bare[0]:
-                    _e, _f = _uv[_lv, 1] - _uv[_lv, 0], _uv[_lv, 2] - _uv[_lv, 0]
-                    _uva = float(np.abs(_e[:, 0] * _f[:, 1] - _e[:, 1] * _f[:, 0]).sum())
-                    _bare[:] = [_area, tex, math.sqrt(_uva / _area) if _uva > 0 else 0.25]
             if kind in (0, 1, 5) and is_water_sheet(rgba):
                 self.__dict__.setdefault("_wet", set()).add(id(vao))
             if kind in (1, 5) and os.path.basename(os.path.dirname(os.path.abspath(path))) == "paldea" and (rgba[..., 3] < 100).mean() > 0.05:
@@ -534,7 +522,6 @@ class Scene:
                 self._anim_part(ctx, mgl, data, i, vao)          #  game's 30 a second - jexport3d / j_anims)
             if kind in (0, 1, 5) and (rgba[..., 3] == GLASS[3]).any():
                 self.__dict__.setdefault("_glass", []).append((tex, vao))
-        _patch = self._bare_floor(ctx, prog, _bare, solid + cam_solid, data) if _bare and _bare[1] is not None else None
         self._load_water(ctx, mgl, prog, ox, oz, _wd)
         if _md is not None:
             self._load_mist(ctx, mgl, prog, ox, oz, _md)
@@ -1114,32 +1101,6 @@ class Scene:
         if key not in self._covers:
             self._covers[key] = all(self._own_floor(*t) for t in self.holes(tiles))
         return self._covers[key]
-
-    def _bare_floor(self, ctx, prog, best, tris, data):
-        """BARE_FLOORS: the floor drawn where the game has one and the export has no model over it, at the game's own heights,
-        in the cave's own floor picture (12-16: you walked on black there, so these caves were shown flat)."""
-        B = np.asarray(data["bdhc"], "f4")
-        B = B[..., None] if B.ndim == 2 else B
-        ok = B == B
-        top = np.where(ok.any(-1), np.where(ok, B, -1e9).max(-1), np.nan)
-        H, W = top.shape
-        tiles = [(x, y) for y in range(H) for x in range(W) if top[y, x] == top[y, x]]
-        self._pre, self._flat = {}, np.concatenate(tris)[:, :, [0, 2]].astype("f4")
-        bare = self.holes(tiles)
-        k, rows = best[2], []
-        for x, y in bare:
-            me, q = float(top[y, x]), []
-            for i, j in ((x, y), (x + 1, y), (x + 1, y + 1), (x, y + 1)):   # (a corner: its tiles' middle height, steps left as steps)
-                near = [float(top[b, a]) for b in (j - 1, j) for a in (i - 1, i) if 0 <= a < W and 0 <= b < H
-                        and top[b, a] == top[b, a] and abs(top[b, a] - me) < 1.0]
-                q.append((i, sum(near) / len(near) if near else me, j, i * k, j * k))
-            rows += [q[0], q[1], q[2], q[0], q[2], q[3]]
-        if rows:
-            buf = ctx.buffer(np.array(rows, "f4").tobytes())
-            vao = ctx.vertex_array(prog, [(buf, "3f 2f", "pos", "uv")])
-            self.__dict__.setdefault("_gl", []).extend([vao, buf])
-            self.parts.append((0, best[1], vao))
-        return len(bare)
 
     def _own_floor(self, x, y):
         """Hisui and Galar: the game's own floor lies under tile (x, y), though the model drawn there was exported as scenery
