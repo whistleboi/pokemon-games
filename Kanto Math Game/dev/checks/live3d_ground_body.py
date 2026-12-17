@@ -1,4 +1,12 @@
-# SWEEP tool (working copy)
+# The ground under your feet in the live 3D places: you are drawn on the floor you see there, not under it, over it or off it
+# (Jordan 12-16: "at the pokemon league the sprite location did not match up to the map on screen. i also walked under the map").
+#   bash dev/checks/run.sh live3d_ground                     the check: the League of both eras, its stairs, loading there, and one
+#                                                            place of each kind that was wrong (PLACES: tiles allowed to be off)
+#   SWEEP=sv_ DUMP=1 bash dev/checks/run.sh live3d_ground    the tool: every place whose scenes start so (ss_ pt_ em_,fr_ xy_ sm_ la_
+#                                                            sw_ sv_ b2_ w1_; ONLY=AREA,AREA for some), listed, and kept in
+#                                                            dev/checks/out/sweep_<kind>.jsonl. Needs an OpenGL 3.3 card.
+# Counts a tile as: buried, a solid floor lies 0.3 to 1.7 over your feet; float, the nearest floor is under them; far, over
+# them; nofloor, nothing is drawn there. Sloping ground, shallow water, counters and bridges give small honest numbers.
 import json, os, time, gc, traceback
 import numpy as np
 from src.states.overworld import PlayState as _PS
@@ -7,12 +15,28 @@ from src.dungeon import live3d
 g.dungeon_routes = True; g.walk_towns = True; g.live3d_headless = True
 live3d.ALLOW_HOLES = True
 story.story_flags.update({"unova_version": "BLACK_2", "kalos_version": "X", "alola_version": "ULTRA_MOON", "galar_version": "SHIELD", "paldea_version": "SCARLET"})
-KIND = os.environ.get("SWEEP", "b2_").split(",")
-ONLY = [x for x in os.environ.get("ONLY", "").split(",") if x]
+# area: {room or floor: tiles allowed off}; every other room or floor of it 0
+# (Caitlin's 21: her arena's floor is see-through, the pit shows under it)
+PLACES = {"UNOVA_POKEMON_LEAGUE": {"plaza": 2, "temple": 7, "approach": 3, "shauntal": 1, "grimsley": 7, "caitlin": 21},
+          "PAST_POKEMON_LEAGUE": {"plaza": 2},
+          "SKYARROW_BRIDGE": {0: 3}, "UNOVA_ROUTE_12": {}, "TWIST_MOUNTAIN_UPPER": {}, "PAST_WHITE_FOREST": {}, "PAST_RELIC_CASTLE": None,
+          "JOHTO_ROUTE_35": {}, "SINNOH_ROUTE_230": {}, "BOLDEROLL_SLOPE": {0: 130}}
+CHECK = "SWEEP" not in os.environ
+KIND = os.environ.get("SWEEP", "b2_,w1_,ss_,pt_,la_,L_").split(",")
+ONLY = [x for x in os.environ.get("ONLY", "").split(",") if x] or (list(PLACES) if CHECK else [])
+fails, FOUND = [], {}
+
+
+def check(c, m):
+    print(("   ok  " if c else "   FAIL ") + m)
+    if not c:
+        fails.append(m)
+
+
 CAP = []
 _fix0, _init0 = live3d._fix, live3d.Scene.__init__
-def _fix(kind, rgba, verts):
-    out = _fix0(kind, rgba, verts); CAP.append((out[0], out[1], np.asarray(out[2]))); return out
+def _fix(kind, rgba, verts, **k):
+    out = _fix0(kind, rgba, verts, **k); CAP.append((out[0], out[1], np.asarray(out[2]))); return out
 def _init(self, *a, **k):
     CAP.clear(); _init0(self, *a, **k); self.cap = list(CAP); CAP.clear()
 live3d._fix, live3d.Scene.__init__ = _fix, _init
@@ -67,7 +91,7 @@ def hits(sc, tiles):
     return out
 
 DUMP = {} if os.environ.get('DUMP') else None
-OUT = open(os.path.join(S, "sweep_%s.jsonl" % "_".join(k.strip("_") for k in KIND)), "w", encoding="utf-8")
+OUT = open(os.path.join(S, "sweep_%s.jsonl" % ("check" if CHECK else "_".join(k.strip("_") for k in KIND))), "w", encoding="utf-8")
 def look(name, sc, tiles, H, ch, start):
     hh = hits(sc, tiles); bad = {"buried": [], "float": [], "nofloor": [], "far": []}; over = 0; cov = {}
     for t, ys in zip(tiles, hh):
@@ -84,6 +108,9 @@ def look(name, sc, tiles, H, ch, start):
     if DUMP is not None: DUMP[name] = (os.path.basename(sc.path), sc.origin, {t: (round(HS[t], 3), ch(t), ys) for t, ys in zip(tiles, hh)})
     hop = [(p, q, round(HS[p], 1), round(HS[q], 1)) for p in HS for q in ((p[0] + 1, p[1]), (p[0], p[1] + 1)) if q in HS and abs(HS[p] - HS[q]) > 4]
     n = {k: len(v) for k, v in bad.items()}
+    FOUND[name] = (len(tiles), n, hop)
+    if CHECK:
+        return
     OUT.write(json.dumps({"place": name, "scene": os.path.basename(sc.path), "tiles": len(tiles), "over": over, "cov": {k: [len(v), [[list(a), b] for a, b in v.items()][:400]] for k, v in cov.items()}, "hops": len(hop), "hop": hop[:8], **{"n_" + k: v for k, v in n.items()}, **{k: v[:400] for k, v in bad.items()}}, default=float) + "\n"); OUT.flush()
     if any(n.values()) or hop: print("##", name, os.path.basename(sc.path), len(tiles), n, "cov", {k: len(v) for k, v in cov.items()}, "hops", len(hop))
 
@@ -150,4 +177,61 @@ for area, m in TM.items():
 if DUMP is not None:
     import pickle; pickle.dump(DUMP, open(os.path.join(S, "dump_%s.pkl" % "_".join(k.strip("_") for k in KIND)), "wb"))
 print("places", seen, "seconds", round(time.time() - t0))
-print("##### 0 failures")
+
+if CHECK:
+    for area, allow in PLACES.items():
+        got = {k: v for k, v in FOUND.items() if k.split("#")[0].split(":")[0] == area}
+        off = []
+        for k, (tiles, n, _h) in got.items():
+            part = int(k.split("#")[1]) if "#" in k else k.split(":")[1] if ":" in k else None
+            most = tiles // 12 if allow is None else allow.get(part, 0)   # (None: a step here and there on a rough cave floor)
+            if sum(n.values()) > most:
+                off.append((k, tiles, n, most))
+        check(bool(got) and not off, "%s: you stand on the floor you see in all %d places, %d tiles %s" % (area, len(got), sum(v[0] for v in got.values()), off or ""))
+    rooms = [k for k in FOUND if "POKEMON_LEAGUE" in k]
+    # (a filler floor down in the pit fooled the count above: Iris and Caitlin stood 13 and 36 under their arenas)
+    drops = [(k, FOUND[k][2][:3]) for k in rooms if FOUND[k][2]]
+    check(not drops, "no drop of 4 or more between two tiles side by side in either League %s" % (drops or ""))
+    check(len(rooms) == 22, "every room of both Leagues looked at: %d" % len(rooms))
+
+    # the past Elite Four's stairs: walked round, up to the arena and down again, at the stairs' own height all the way
+    for room, foot, top in (("shauntal", (15, 25), (15, 13)), ("grimsley", (15, 25), (15, 13)), ("caitlin", (11, 24), (11, 17)), ("marshal", (15, 25), (15, 13))):
+        story.current_area_key = "PAST_POKEMON_LEAGUE"; g.walk_town_pos = None; g.walk_town_room = ("PAST_POKEMON_LEAGUE", room)
+        t = WalkTownState(g); g.current_state = t
+        t.start(); t._go(room, foot) if t.room != room else None; t = g.current_state
+        t.player = t.anim_from = t.partner = t.partner_from = foot; t.anim = 0; t.facing = (0, -1)
+        t._step_tile(0, -1); hs = []
+        for _ in range(900):
+            if not t._ride:
+                break
+            t._ride_tick(); t._live_cam(); hs.append(t._live_height(*t._live_feet()))
+        jump = max([abs(a - b) for a, b in zip(hs, hs[1:])] or [99])
+        check(not t._ride and t.player == top and jump < 1.0 and max(hs) - min(hs) > 8, "%s's stairs: up to %s in %d frames, %.1f to %.1f high, no jump (%.2f)"
+              % (room, t.player, len(hs), min(hs or [0]), max(hs or [0]), jump))
+        t._step_tile(0, 1)
+        for _ in range(900):
+            if not t._ride:
+                break
+            t._ride_tick()
+        check(not t._ride and t.player[1] >= foot[1] - 1, "  and down again: %s" % (t.player,))
+        up = (top[0], top[1] - 1)
+        g.walk_town_pos = ("PAST_POKEMON_LEAGUE", up, (0, -1)); g.walk_town_room = ("PAST_POKEMON_LEAGUE", room)
+        t = WalkTownState(g); g.current_state = t
+        check(t.room == room and t.player == up, "  after the battle you're still in the arena: %s" % (t.player,))
+        # a save made where the old map went straight up through the air: you're put back on a floor
+        g.walk_town_pos = ("PAST_POKEMON_LEAGUE", (15, 19), (0, -1)); g.walk_town_room = ("PAST_POKEMON_LEAGUE", room)
+        t = WalkTownState(g); g.current_state = t
+        check(t._open(t.player, {}) or t.player in t.exits, "  a save from its old way up loads on a floor: %s %s" % (t.room, t.player))
+    for area in ("UNOVA_POKEMON_LEAGUE", "PAST_POKEMON_LEAGUE"):   # (loaded in each room, then out by its door and in again)
+        bad = []
+        for room in [None] + list(TM[area]["rooms"]):
+            story.current_area_key = area; g.walk_town_pos = None; g.walk_town_room = (area, room) if room else None
+            t = WalkTownState(g); g.current_state = t
+            lv = t._live()
+            sc = lv[0] if lv else None
+            h = t._live_height(*t.player); ys = hits(sc, [t.player])[0] if sc is not None else []
+            if not ys or min(abs(y[0] - h) for y in ys) > 0.45:
+                bad.append((room, t.player, round(h, 2), [y[0] for y in ys][:4]))
+            drop()
+        check(not bad, "%s: loaded in each room, you stand on its floor %s" % (area, bad or ""))
+print("##### %d failures" % len(fails))

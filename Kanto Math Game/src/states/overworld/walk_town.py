@@ -988,7 +988,8 @@ class WalkTownState(TownWalkUps, CityState):
         Unova 11-23) or a fall - places you can stand on that need no walk out."""
         tm = self.town_map if isinstance(getattr(self, "town_map", None), dict) else {}
         m = (tm.get("rooms") or {}).get(self.room) if getattr(self, "room", None) else tm
-        return {tuple(t) for t in ((m or {}).get("landings") or [])}
+        stairs = {tuple(int(v) for v in k.split(",")[:2]) for k, c in ((m or {}).get("cocoons") or {}).items() if len(c) > 5 and c[5]}
+        return stairs | {tuple(t) for t in ((m or {}).get("landings") or [])}   # (and the past Elite Four's winding stairs: their arenas)
 
     def _reaches_out(self, start):
         """True when a way out (an exit or a door) can be walked to from start - or one of the room's landings (a platform
