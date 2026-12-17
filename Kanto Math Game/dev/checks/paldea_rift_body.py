@@ -114,6 +114,67 @@ for a in (OU, OL, OD):
     check(not any("Tera" in str(t) for t in txt), f"{a}: nobody of ours left on it {sorted(set(map(str, txt)))}")
 shut = [tuple(t) for a in (OU, OL, OD) for b in _tm[a].get("barred") or [] for t in b["tiles"]]
 check(len(shut) == 5, f"four stations and the lab shut {shut}")
+
+print("7) the four stations: the code, the notes, the locks in turn, what stands at three of the doors")
+STN = {1: (OU, (14, 7)), 2: (OL, (23, 7)), 3: (OL, (23, 7)), 4: (OD, (15, 7))}
+GUARD = {"SCARLET": {2: (1010, 82), 3: (1022, 83), 4: (1023, 84)}, "VIOLET": {2: (1009, 82), 3: (1020, 83), 4: (1021, 84)}}
+B2 = ["pd_rift_codes"] + ["pd_rift_lock%d" % n for n in (1, 2, 3, 4)] + ["pd_rift_guard%d" % n for n in (2, 3, 4)]
+
+
+def shown(st, label):
+    return [k for k, o in st.people.items() for c in _opts(o) if isinstance(c, dict) and c.get("text") == label and st._shown(c)]
+
+
+def door_shut(st, n):
+    """The station's door bars the way."""
+    t = next(b for b in _tm[STN[n][0]]["barred"] if "No. %d." % n in str(b["lines"]))
+    return not story._boss_variant_met(t["until"]["condition"])
+
+
+for _v in ("SCARLET", "VIOLET"):
+    flags["paldea_version"] = _v
+    _oth = PRO[_v][1]
+    for _f in B2:
+        flags.pop(_f, None); flags.pop("legend_rematch_" + _f, None)
+    flags["pd_rift_met"] = flags["pd_rift_in"] = True
+    check([door_shut(None, n) for n in (1, 2, 3, 4)] == [True] * 4, f"{_v}: all four shut without a code")
+    st = town(OU, (188, 88)); settle(20)   # (a save that came through before batch 2: the Professor hands the code over)
+    k = spot_of(st, "Professor " + _oth); said.clear(); st._talk(k); settle(150)
+    check(flags.get("pd_rift_codes") and not door_shut(None, 1) and door_shut(None, 2), f"{_v}: No. 1's code {said[-1:]}")
+    for n in (1, 2, 3, 4):
+        area, at = STN[n]
+        if n > 1:
+            pid, lv = GUARD[_v][n]
+            check(door_shut(None, n), f"{_v}: No. {n}'s door shut while something stands there")
+            st = town(area, open_tile(area)); settle(20)
+            k = next((k for k, o in st.people.items() for c in _opts(o) if isinstance(c, dict) and st._shown(c)
+                      and ((c.get("event") or {}).get("legend") or {}).get("id") == pid), None)
+            st = town(area, beside(st, k)); said.clear(); st._talk(k)
+            cur = until(("WildBattleState",), 600); _o = getattr(cur, "opponent_pokemon", None)
+            check(type(cur).__name__ == "WildBattleState" and _o and (int(_o.id), int(_o.level)) == (pid, lv), f"{_v}: No. {n}: {_o and (_o.name, _o.level)} {(pid, lv)}")
+            if type(cur).__name__ == "WildBattleState":
+                cur._record_boss_win(); cur.player_won = True; cur.exit_battle(); settle(300)   # (beaten, not caught)
+            check(flags.get("pd_rift_guard%d" % n) and not door_shut(None, n), f"{_v}: beaten, the door opens")
+            st = town(area, open_tile(area))
+            _back = lambda: bool([1 for o in town(area, open_tile(area)).people.values() for c in _opts(o) if isinstance(c, dict)
+                                  and ((c.get("event") or {}).get("legend") or {}).get("id") == pid and g.current_state._shown(c)])
+            _now = _back(); _rk = "legend_rematch_pd_rift_guard%d" % n
+            flags[_rk] = int(flags.get(_rk) or 0) - 1
+            check(not _now and _back(), f"{_v}: not caught: gone today, back after a rest")
+            flags.pop(_rk, None)
+        st = town(area, at, room="station%d" % n); settle(20)
+        notes = shown(st, "Note")
+        for k in notes:
+            said.clear(); st._talk(k); settle(120)
+        check(len(notes) == 2, f"{_v}: No. {n}: two notes on the desk {said[-1:]}")
+        st = town(area, at, room="station%d" % n); settle(20)
+        said.clear(); st._talk(spot_of(st, "Terminal")); settle(1500)
+        check(flags.get("pd_rift_lock%d" % n) and "Arven:" in heard() and f"Professor {_oth}:" in heard(), f"{_v}: lock {n} open, the two of them there {said[-1:]}")
+        st = town(area, at, room="station%d" % n); settle(20)
+        check(shown(st, "Professor " + _oth) and shown(st, "Arven"), f"{_v}: they wait there for the next one")
+    check("rift_m2" not in [m["id"] for m in story.get_active_missions()], "the Journal's Four Locks done")
+_w = [o for o in _tm[OD]["rooms"]["station4"]["people"] for c in _opts(o) if c.get("text") == "Warp panel" for o in [c]][0]["event"]["travel_choices"]
+check([c["text"] for c in _w] == ["The mist", "Research Station No. 1", "Research Station No. 2", "Research Station No. 3"], "the warp panel: the mist and the other stations")
 flags["paldea_version"] = _ver0
 if not GS_MAKING:
     print(f"##### {len(fails)} failures")

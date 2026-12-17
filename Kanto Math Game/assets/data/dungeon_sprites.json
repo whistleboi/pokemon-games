@@ -2245,6 +2245,78 @@
     "PALDEA_OTHER_AREA_ZERO_UPPER:Professor Turo": {
       "sheet": "pd_turo.png"
     },
+    "PALDEA_OTHER_AREA_ZERO_UPPER:Note": {
+      "draw": "none"
+    },
+    "PALDEA_OTHER_AREA_ZERO_UPPER:Bed": {
+      "draw": "none"
+    },
+    "PALDEA_OTHER_AREA_ZERO_UPPER:Warp panel": {
+      "draw": "none"
+    },
+    "PALDEA_OTHER_AREA_ZERO_UPPER:Terminal": {
+      "draw": "none"
+    },
+    "PALDEA_OTHER_AREA_ZERO_LOWER:Arven": {
+      "sheet": "pd_arven.png"
+    },
+    "PALDEA_OTHER_AREA_ZERO_LOWER:Professor Sada": {
+      "sheet": "pd_sada.png"
+    },
+    "PALDEA_OTHER_AREA_ZERO_LOWER:Professor Turo": {
+      "sheet": "pd_turo.png"
+    },
+    "PALDEA_OTHER_AREA_ZERO_LOWER:Note": {
+      "draw": "none"
+    },
+    "PALDEA_OTHER_AREA_ZERO_LOWER:Bed": {
+      "draw": "none"
+    },
+    "PALDEA_OTHER_AREA_ZERO_LOWER:Warp panel": {
+      "draw": "none"
+    },
+    "PALDEA_OTHER_AREA_ZERO_LOWER:Terminal": {
+      "draw": "none"
+    },
+    "PALDEA_OTHER_AREA_ZERO_LOWER:Iron Leaves": {
+      "pokemon": 1010
+    },
+    "PALDEA_OTHER_AREA_ZERO_LOWER:Walking Wake": {
+      "pokemon": 1009
+    },
+    "PALDEA_OTHER_AREA_ZERO_LOWER:Iron Boulder": {
+      "pokemon": 1022
+    },
+    "PALDEA_OTHER_AREA_ZERO_LOWER:Gouging Fire": {
+      "pokemon": 1020
+    },
+    "PALDEA_OTHER_AREA_ZERO_DEPTHS:Arven": {
+      "sheet": "pd_arven.png"
+    },
+    "PALDEA_OTHER_AREA_ZERO_DEPTHS:Professor Sada": {
+      "sheet": "pd_sada.png"
+    },
+    "PALDEA_OTHER_AREA_ZERO_DEPTHS:Professor Turo": {
+      "sheet": "pd_turo.png"
+    },
+    "PALDEA_OTHER_AREA_ZERO_DEPTHS:Note": {
+      "draw": "none"
+    },
+    "PALDEA_OTHER_AREA_ZERO_DEPTHS:Bed": {
+      "draw": "none"
+    },
+    "PALDEA_OTHER_AREA_ZERO_DEPTHS:Warp panel": {
+      "draw": "none"
+    },
+    "PALDEA_OTHER_AREA_ZERO_DEPTHS:Terminal": {
+      "draw": "none"
+    },
+    "PALDEA_OTHER_AREA_ZERO_DEPTHS:Iron Crown": {
+      "pokemon": 1023
+    },
+    "PALDEA_OTHER_AREA_ZERO_DEPTHS:Raging Bolt": {
+      "pokemon": 1021
+    },
     "PALDEA_AREA_ZERO_UPPER:Arven": {
       "sheet": "pd_arven.png"
     },

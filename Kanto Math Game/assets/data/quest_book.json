@@ -1076,7 +1076,8 @@
       {"mission": "indigo_m3", "title": "Loyalty Plaza", "say": "Nemona's at the shrine, and she isn't herself. Behind her, the one who sent the berry.", "steps": [9, 10, 11]}
     ]},
     {"title": "The Other Professor", "side": true, "own": true, "chapters": [
-      {"mission": "rift_m1", "title": "Mist on the Pool", "say": "White mist on the Crystal Pool, and somebody in it who shouldn't be there. Ring Arven."}
+      {"mission": "rift_m1", "title": "Mist on the Pool", "say": "White mist on the Crystal Pool, and somebody in it who shouldn't be there. Ring Arven."},
+      {"mission": "rift_m2", "title": "Four Locks", "say": "Four stations, four locks, and things at the doors that no Professor ever wrote down. Read the notes on the desks as you go."}
     ]}
   ]
 }

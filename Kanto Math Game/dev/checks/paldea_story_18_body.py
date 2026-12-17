@@ -285,7 +285,7 @@ def _shows(area, key, room=None, at=None):
 check(_shows(ZL, OTHER["st2"][0]) and not _shows(ZL, MINE["st2"][0]), f"Station 2: {OTHER['st2'][2]}")
 flags["pd_zero_st2_mon"] = True
 _l2 = "paldea_zero_lock2" if VIOLET else "paldea_zero_lock2_v"
-check(_shows(ZL, _l2, room="station2", at=(14, 18)), f"Station 2's lock: the {OTHER['book'].title()}")
+check(_shows(ZL, _l2, room="station2", at=(23, 18)), f"Station 2's lock: the {OTHER['book'].title()}")
 flags["pd_zero_lock2"] = True
 check(_shows(ZL, OTHER["st3"][0]), f"Station 3: {OTHER['st3'][2]}")
 check(_shows(ZD, OTHER["door"][0]) and not _shows(ZD, MINE["door"][0]), "the lab's door: that side's Paradox Pokemon")

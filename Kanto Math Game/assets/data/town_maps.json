@@ -2946299,7 +2946299,7 @@
          "to": "PALDEA_AREA_ZERO_LOWER",
          "land_floor": [
           "station2",
-          14,
+          23,
           13
          ],
          "requires": [
@@ -2946311,7 +2946311,7 @@
          "to": "PALDEA_AREA_ZERO_LOWER",
          "land_floor": [
           "station3",
-          14,
+          23,
           13
          ],
          "requires": [
@@ -3002495,7 +3002495,7 @@
          "to": "PALDEA_AREA_ZERO_LOWER",
          "land_floor": [
           "station2",
-          14,
+          23,
           13
          ],
          "requires": [
@@ -3002507,7 +3002507,7 @@
          "to": "PALDEA_AREA_ZERO_LOWER",
          "land_floor": [
           "station3",
-          14,
+          23,
           13
          ],
          "requires": [
@@ -3002879,9 +3002879,9 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........cccccccccccc......c.....ccc.c........................v.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccc.....cc......cc..c...........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccc....cc........../ccc..........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccc..ccc.............cccc........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccc..NDBccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccc..ccc.............cccc........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccc...DBccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccc....................ccc........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c..................vcc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccc...c...ccccccccccccccccccc<............cc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c..................vcc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccc...c...ccccccccccccccccccc<............cc.N..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....c....................cc......<.............ccccccccccccccccccccccccccccccccccccccccccccc.<......../..c...cccccccccccccccccccccccccc....cc..ccc<cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....c....................cc....................cccccccccccccccccccccccccccccccccccccccccccc...........c..c....cccccccccccccccc.........cccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<...c......................cc..................ccccccccccccccccccccccccccccccccccccccccccccc..............c....ccccccccccccccc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -3003815,11 +3003815,11 @@
      "cccccccccccccccccc..cccccc..cccccccccccccccc",
      "cccccccccccc.ccccc..cccccc..ccccc.cccccccccc",
      "cccccccccccc..ccc............ccc..cccccccccc",
-     "ccccccccccc.N..cN..N.........cc....ccccccccc",
-     "cccccccccccc..N...................cccccccccc",
+     "ccccccccccc....cc....N...N..Ncc....ccccccccc",
+     "cccccccccccc...........N..........cccccccccc",
      "ccccccccccccccc................ccccccccccccc",
-     "cccccccccccccccN...............ccccccccccccc",
-     "cccccccccccccccc..............cccccccccccccc",
+     "ccccccccccccccc................ccccccccccccc",
+     "cccccccccccccccc.......N......cccccccccccccc",
      "ccccccccccccc.c................c.ccccccccccc",
      "cc...........c..c............c.............c",
      "cc...........c.............................c",
@@ -3003981,7 +3003981,7 @@
          "to": "PALDEA_AREA_ZERO_LOWER",
          "land_floor": [
           "station3",
-          14,
+          23,
           13
          ],
          "requires": [
@@ -3004029,11 +3004029,11 @@
        {
         "sheet": "sheet:pd_arven.png",
         "from": [
-         14,
+         23,
          12
         ],
         "to": [
-         15,
+         24,
          7
         ],
         "lines": [
@@ -3004057,11 +3004057,11 @@
        {
         "sheet": "sheet:pd_arven.png",
         "from": [
-         14,
+         23,
          12
         ],
         "to": [
-         15,
+         24,
          7
         ],
         "lines": [
@@ -3004081,11 +3004081,11 @@
      "cccccccccccccccccc..cccccc..cccccccccccccccc",
      "cccccccccccc.ccccc..cccccc..ccccc.cccccccccc",
      "cccccccccccc..ccc............ccc..cccccccccc",
-     "ccccccccccc.N..cN..N.........cc....ccccccccc",
-     "cccccccccccc..N...................cccccccccc",
+     "ccccccccccc....cc....N...N..Ncc....ccccccccc",
+     "cccccccccccc...........N..........cccccccccc",
      "ccccccccccccccc................ccccccccccccc",
-     "cccccccccccccccN...............ccccccccccccc",
-     "cccccccccccccccc..............cccccccccccccc",
+     "ccccccccccccccc................ccccccccccccc",
+     "cccccccccccccccc.......N......cccccccccccccc",
      "ccccccccccccc.c................c.ccccccccccc",
      "cc...........c..c............c.............c",
      "cc...........c.............................c",
@@ -3004251,7 +3004251,7 @@
          "to": "PALDEA_AREA_ZERO_LOWER",
          "land_floor": [
           "station2",
-          14,
+          23,
           13
          ],
          "requires": [
@@ -3004298,11 +3004298,11 @@
        {
         "sheet": "sheet:pd_penny.png",
         "from": [
-         14,
+         23,
          12
         ],
         "to": [
-         15,
+         24,
          7
         ],
         "lines": [
@@ -3006438,7 +3006438,7 @@
          "to": "PALDEA_AREA_ZERO_LOWER",
          "land_floor": [
           "station2",
-          14,
+          23,
           13
          ],
          "requires": [
@@ -3006450,7 +3006450,7 @@
          "to": "PALDEA_AREA_ZERO_LOWER",
          "land_floor": [
           "station3",
-          14,
+          23,
           13
          ],
          "requires": [
@@ -3132970,7 +3132970,7 @@
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........c.....................cc....ccc..............................................................................................................................c..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........c.......N.............cccccc................................................................................................................................c..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........c...................................................................................................ccc..../c................................................c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........c....N.............................................................................................cccccc...cc...............................................c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........c..................................................................................................cccccc...cc...............................................c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.......c....N...............................................................................................cccc....c...............................................c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......cc............................................./cc..................................................ccccc.....c..............................................c.cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......c........................................cccc.....cc..........................................ccccccccc......c..............................................c..ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -3133427,36 +3133427,42 @@
      "not:pd_rift_codes"
     ]
    },
-   {
-    "text": "Professor Sada",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Professor Sada: I'm still on the codes for the stations. ...Is it very different, your Paldea?"
-     ]
+   [
+    {
+     "text": "Professor Turo",
+     "action": "EVENT",
+     "_look": "sheet:pd_turo.png",
+     "condition": [
+      "pd_rift_in",
+      "not:pd_rift_codes",
+      "world:paldea_story:scarlet"
+     ],
+     "event": {
+      "lines": [
+       "Professor Turo: I have it! The code for Station No. 1, down the slope. Arven and I will go ahead.",
+       "(You got the code for Station No. 1.)"
+      ],
+      "flag": "pd_rift_codes"
+     }
     },
-    "_look": "sheet:pd_sada.png",
-    "condition": [
-     "pd_rift_in",
-     "not:pd_rift_codes",
-     "world:paldea_story:violet"
-    ]
-   },
-   {
-    "text": "Professor Turo",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "Professor Turo: I'm still on the codes for the stations. ...Is it very different, your Paldea?"
-     ]
-    },
-    "_look": "sheet:pd_turo.png",
-    "condition": [
-     "pd_rift_in",
-     "not:pd_rift_codes",
-     "world:paldea_story:scarlet"
-    ]
-   }
+    {
+     "text": "Professor Sada",
+     "action": "EVENT",
+     "_look": "sheet:pd_sada.png",
+     "condition": [
+      "pd_rift_in",
+      "not:pd_rift_codes",
+      "world:paldea_story:violet"
+     ],
+     "event": {
+      "lines": [
+       "Professor Sada: I have it! The code for Station No. 1, down the slope. Arven and I will go ahead.",
+       "(You got the code for Station No. 1.)"
+      ],
+      "flag": "pd_rift_codes"
+     }
+    }
+   ]
   ],
   "edge_to": {
    "271,147": [
@@ -3133860,12 +3133866,12 @@
      "cccccccccc........cccccccccc",
      "ccc..cccccc......cccccc..ccc",
      "ccc...cc.cc......cccc....ccc",
-     "cc....cc.cc..ccc..cccc....cc",
-     "cc....c...................cc",
+     "cc....cc.cc.NcccN.cccc....cc",
+     "cc....c.......N....N......cc",
      "ccc..c................c..ccc",
      "cccccc................cccccc",
-     "cccccccc.............ccccccc",
-     "cccccccc.............ccccccc",
+     "cccccccc......N......ccccccc",
+     "cccccccc...N.....N...ccccccc",
      "ccccccccc..........ccccccccc",
      "ccccccc.c..........ccccccccc",
      "ccccccc..c........cccccccccc",
@@ -3133897,7 +3133903,196 @@
      "_shadows": true
     },
     "signs": [],
-    "people": [],
+    "people": [
+     [
+      {
+       "text": "Note",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The Professor's note.) The light has changed over the whole crater. The machine did that. I sent the team home today. I should have gone with them."
+        ]
+       },
+       "_look": "none",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:scarlet"
+       ]
+      },
+      {
+       "text": "Note",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The Professor's note.) The light has changed over the whole crater. The machine did that. I sent the team home today. I should have gone with them."
+        ]
+       },
+       "_look": "none",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:violet"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Note",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The Professor's note.) Sada has left. We argued about the hours I keep, and she was right. Arven asks when she's coming back. I say I don't know."
+        ]
+       },
+       "_look": "none",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:scarlet"
+       ]
+      },
+      {
+       "text": "Note",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The Professor's note.) Turo has left. We argued about the hours I keep, and he was right. Arven asks when he's coming back. I say I don't know."
+        ]
+       },
+       "_look": "none",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:violet"
+       ]
+      }
+     ],
+     {
+      "text": "Terminal",
+      "action": "EVENT",
+      "_look": "none",
+      "no_tag": true,
+      "condition": [
+       "not:pd_rift_lock1"
+      ],
+      "event": {
+       "lines": [
+        "(The lock's terminal hums.)"
+       ]
+      }
+     },
+     {
+      "text": "Bed",
+      "action": "HEAL",
+      "_look": "none",
+      "no_tag": true
+     },
+     {
+      "text": "Warp panel",
+      "action": "EVENT",
+      "_look": "none",
+      "no_tag": true,
+      "event": {
+       "lines": [
+        "(A warp panel. Where to?)"
+       ],
+       "ask": "WARP TO?",
+       "travel_choices": [
+        {
+         "text": "The mist",
+         "to": "PALDEA_OTHER_AREA_ZERO_UPPER",
+         "land_floor": [
+          0,
+          187,
+          82
+         ]
+        },
+        {
+         "text": "Research Station No. 2",
+         "to": "PALDEA_OTHER_AREA_ZERO_LOWER",
+         "land_floor": [
+          "station2",
+          23,
+          13
+         ],
+         "requires": [
+          "pd_rift_lock2"
+         ]
+        },
+        {
+         "text": "Research Station No. 3",
+         "to": "PALDEA_OTHER_AREA_ZERO_LOWER",
+         "land_floor": [
+          "station3",
+          23,
+          13
+         ],
+         "requires": [
+          "pd_rift_lock3"
+         ]
+        },
+        {
+         "text": "Research Station No. 4",
+         "to": "PALDEA_OTHER_AREA_ZERO_DEPTHS",
+         "land_floor": [
+          "station4",
+          14,
+          13
+         ],
+         "requires": [
+          "pd_rift_lock4"
+         ]
+        }
+       ],
+       "cancel": [
+        "(You step off the panel.)"
+       ]
+      }
+     },
+     [
+      {
+       "text": "Professor Turo",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Professor Turo: No. 2 is one level down. Mind what's at the door."
+        ]
+       },
+       "_look": "sheet:pd_turo.png",
+       "condition": [
+        "pd_rift_lock1",
+        "not:pd_rift_lock2",
+        "world:paldea_story:scarlet"
+       ]
+      },
+      {
+       "text": "Professor Sada",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Professor Sada: No. 2 is one level down. Mind what's at the door."
+        ]
+       },
+       "_look": "sheet:pd_sada.png",
+       "condition": [
+        "pd_rift_lock1",
+        "not:pd_rift_lock2",
+        "world:paldea_story:violet"
+       ]
+      }
+     ],
+     {
+      "text": "Arven",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Arven: Same beds, same desks. It's like walking round in somebody's dream."
+       ]
+      },
+      "_look": "sheet:pd_arven.png",
+      "condition": [
+       "pd_rift_lock1",
+       "not:pd_rift_lock2"
+      ]
+     }
+    ],
     "edge_to": {},
     "theme": "room",
     "land": {
@@ -3133905,7 +3134100,147 @@
       387,
       205
      ]
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "talk",
+      "who": "Terminal",
+      "condition": [
+       "not:pd_rift_lock1",
+       "world:paldea_story:scarlet"
+      ],
+      "flag": "pd_rift_lock1",
+      "cast": [
+       {
+        "you": [
+         [
+          14,
+          7
+         ]
+        ],
+        "face": "u",
+        "look": [
+         14,
+         10
+        ]
+       },
+       {
+        "sheet": "sheet:pd_turo.png",
+        "from": [
+         14,
+         12
+        ],
+        "to": [
+         16,
+         7
+        ],
+        "lines": [
+         "Professor Turo: Lock one. I built these so that nobody could switch the machine off in a temper. Not even me."
+        ],
+        "face": "l",
+        "stay": true
+       },
+       {
+        "sheet": "sheet:pd_arven.png",
+        "from": [
+         14,
+         12
+        ],
+        "to": [
+         12,
+         7
+        ],
+        "lines": [
+         "Arven: Did you have a lot of tempers?"
+        ],
+        "face": "r",
+        "stay": true
+       },
+       {
+        "as": 1,
+        "lines": [
+         "Professor Turo: I had a lot of deadlines. ...It comes to the same thing, I think.",
+         "Professor Turo: Here's the code for No. 2, one level down. But watch the door. Something has moved in there, and it isn't in any of my notes."
+        ],
+        "event": {
+         "flag": "pd_rift_lock1",
+         "lines": [
+          "(Lock 1 of 4 is open.)"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "trigger": "talk",
+      "who": "Terminal",
+      "condition": [
+       "not:pd_rift_lock1",
+       "world:paldea_story:violet"
+      ],
+      "flag": "pd_rift_lock1",
+      "cast": [
+       {
+        "you": [
+         [
+          14,
+          7
+         ]
+        ],
+        "face": "u",
+        "look": [
+         14,
+         10
+        ]
+       },
+       {
+        "sheet": "sheet:pd_sada.png",
+        "from": [
+         14,
+         12
+        ],
+        "to": [
+         16,
+         7
+        ],
+        "lines": [
+         "Professor Sada: Lock one. I built these so that nobody could switch the machine off in a temper. Not even me."
+        ],
+        "face": "l",
+        "stay": true
+       },
+       {
+        "sheet": "sheet:pd_arven.png",
+        "from": [
+         14,
+         12
+        ],
+        "to": [
+         12,
+         7
+        ],
+        "lines": [
+         "Arven: Did you have a lot of tempers?"
+        ],
+        "face": "r",
+        "stay": true
+       },
+       {
+        "as": 1,
+        "lines": [
+         "Professor Sada: I had a lot of deadlines. ...It comes to the same thing, I think.",
+         "Professor Sada: Here's the code for No. 2, one level down. But watch the door. Something has moved in there, and it isn't in any of my notes."
+        ],
+        "event": {
+         "flag": "pd_rift_lock1",
+         "lines": [
+          "(Lock 1 of 4 is open.)"
+         ]
+        }
+       }
+      ]
+     }
+    ]
    }
   },
   "rock_climb": true,
@@ -3133920,7 +3134255,7 @@
     ],
     "until": {
      "condition": [
-      "pd_rift_st1_open"
+      "pd_rift_codes"
      ]
     },
     "look": "unseen",
@@ -3133989,9 +3134324,15 @@
      {
       "as": 1,
       "lines": [
-       "Professor Turo: My stations need codes, and I changed them all when the trouble began. Give me time to work them out.",
-       "Professor Turo: Have a look round until then. Go carefully - it's rougher than your side, and rougher the deeper you go."
-      ]
+       "Professor Turo: My stations need codes, and I changed them all when the trouble began. The first one I do remember.",
+       "Professor Turo: Station No. 1, down the slope. Arven and I will go ahead - and go carefully. It's rougher the deeper you get."
+      ],
+      "event": {
+       "lines": [
+        "(You got the code for Station No. 1.)"
+       ],
+       "flag": "pd_rift_codes"
+      }
      }
     ]
    },
@@ -3134054,9 +3134395,15 @@
      {
       "as": 1,
       "lines": [
-       "Professor Sada: My stations need codes, and I changed them all when the trouble began. Give me time to work them out.",
-       "Professor Sada: Have a look round until then. Go carefully - it's rougher than your side, and rougher the deeper you go."
-      ]
+       "Professor Sada: My stations need codes, and I changed them all when the trouble began. The first one I do remember.",
+       "Professor Sada: Station No. 1, down the slope. Arven and I will go ahead - and go carefully. It's rougher the deeper you get."
+      ],
+      "event": {
+       "lines": [
+        "(You got the code for Station No. 1.)"
+       ],
+       "flag": "pd_rift_codes"
+      }
      }
     ]
    }
@@ -3134249,7 +3134596,7 @@
    "cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccc.....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccccc...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccc..../cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc........ccccccccccAD...............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "cccccccccc..../.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........ccccccccc.................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccc..../.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........cccccccccN................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccc..../..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............cccc...................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccc....c....ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccc.....cc...<ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..................................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -3134349,7 +3134696,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......ccccccccccccc....cc........../ccc..........................cccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...ccccccccccccc..ccc.............cccc........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccccccccc...DBccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..ccccccccccccc....................ccc........................ccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...cccccccccccccccccccccccccccc..........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c..................vcc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccc...c...ccccccccccccccccccc<............cc....cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...c..................vcc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccc...c...ccccccccccccccccccc<............cc.N..cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....c....................cc......<.............ccccccccccccccccccccccccccccccccccccccccccccc.<......../..c...cccccccccccccccccccccccccc....cc..ccc<cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc....c....................cc....................cccccccccccccccccccccccccccccccccccccccccccc...........c..c....cccccccccccccccc.........cccc........cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc<...c......................cc..................ccccccccccccccccccccccccccccccccccccccccccccc..............c....ccccccccccccccc......................cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -3134410,7 +3134757,124 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   [
+    {
+     "text": "Iron Leaves",
+     "action": "EVENT",
+     "color": "RED",
+     "_look": "mon:1010",
+     "condition": [
+      "pd_rift_lock1",
+      "world:paldea_story:scarlet",
+      {
+       "any": [
+        "not:pd_rift_guard2",
+        "legend_back:pd_rift_guard2"
+       ]
+      }
+     ],
+     "event": {
+      "world": "walked_legend",
+      "lines": [
+       "(Iron Leaves stands at the station's door. It has seen you, and it isn't moving aside!)"
+      ],
+      "legend": {
+       "id": 1010,
+       "name": "Iron Leaves",
+       "level": 82,
+       "victory_flag": "pd_rift_guard2"
+      }
+     }
+    },
+    {
+     "text": "Walking Wake",
+     "action": "EVENT",
+     "color": "RED",
+     "_look": "mon:1009",
+     "condition": [
+      "pd_rift_lock1",
+      "world:paldea_story:violet",
+      {
+       "any": [
+        "not:pd_rift_guard2",
+        "legend_back:pd_rift_guard2"
+       ]
+      }
+     ],
+     "event": {
+      "world": "walked_legend",
+      "lines": [
+       "(Walking Wake stands at the station's door. It has seen you, and it isn't moving aside!)"
+      ],
+      "legend": {
+       "id": 1009,
+       "name": "Walking Wake",
+       "level": 82,
+       "victory_flag": "pd_rift_guard2"
+      }
+     }
+    }
+   ],
+   [
+    {
+     "text": "Iron Boulder",
+     "action": "EVENT",
+     "color": "RED",
+     "_look": "mon:1022",
+     "condition": [
+      "pd_rift_lock2",
+      "world:paldea_story:scarlet",
+      {
+       "any": [
+        "not:pd_rift_guard3",
+        "legend_back:pd_rift_guard3"
+       ]
+      }
+     ],
+     "event": {
+      "world": "walked_legend",
+      "lines": [
+       "(Iron Boulder stands at the station's door. It has seen you, and it isn't moving aside!)"
+      ],
+      "legend": {
+       "id": 1022,
+       "name": "Iron Boulder",
+       "level": 83,
+       "victory_flag": "pd_rift_guard3"
+      }
+     }
+    },
+    {
+     "text": "Gouging Fire",
+     "action": "EVENT",
+     "color": "RED",
+     "_look": "mon:1020",
+     "condition": [
+      "pd_rift_lock2",
+      "world:paldea_story:violet",
+      {
+       "any": [
+        "not:pd_rift_guard3",
+        "legend_back:pd_rift_guard3"
+       ]
+      }
+     ],
+     "event": {
+      "world": "walked_legend",
+      "lines": [
+       "(Gouging Fire stands at the station's door. It has seen you, and it isn't moving aside!)"
+      ],
+      "legend": {
+       "id": 1020,
+       "name": "Gouging Fire",
+       "level": 83,
+       "victory_flag": "pd_rift_guard3"
+      }
+     }
+    }
+   ]
+  ],
   "edge_to": {
    "220,34": [
     271,
@@ -3134730,12 +3135194,12 @@
      "cccccccccccccccccc..cccccc..cccccccccccccccc",
      "cccccccccccc.ccccc..cccccc..ccccc.cccccccccc",
      "cccccccccccc..ccc............ccc..cccccccccc",
-     "ccccccccccc....c.............cc....ccccccccc",
-     "cccccccccccc......................cccccccccc",
+     "ccccccccccc....cc....N...N..Ncc....ccccccccc",
+     "cccccccccccc...........N..........cccccccccc",
      "ccccccccccccccc................ccccccccccccc",
      "ccccccccccccccc................ccccccccccccc",
-     "cccccccccccccccc..............cccccccccccccc",
-     "ccccccccccccc.c................c.ccccccccccc",
+     "cccccccccccccccc.......N......cccccccccccccc",
+     "ccccccccccccc.c.....N.....N....c.ccccccccccc",
      "cc...........c..c............c.............c",
      "cc...........c.............................c",
      "cc...........c.............................c",
@@ -3134773,7 +3135237,196 @@
      "_shadows": true
     },
     "signs": [],
-    "people": [],
+    "people": [
+     [
+      {
+       "text": "Note",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The Professor's note.) Missed dinner again. Arven left me a plate by the station door - he'd carried it all the way down here! I told him never to do that again. It was very good."
+        ]
+       },
+       "_look": "none",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:scarlet"
+       ]
+      },
+      {
+       "text": "Note",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The Professor's note.) Missed dinner again. Arven left me a plate by the station door - he'd carried it all the way down here! I told him never to do that again. It was very good."
+        ]
+       },
+       "_look": "none",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:violet"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Note",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The Professor's note.) I've built a guard for the machine: Pokemon from the future, on watch day and night. Now I can sleep. (Underneath: I can't sleep.)"
+        ]
+       },
+       "_look": "none",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:scarlet"
+       ]
+      },
+      {
+       "text": "Note",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The Professor's note.) I've built a guard for the machine: Pokemon from the past, on watch day and night. Now I can sleep. (Underneath: I can't sleep.)"
+        ]
+       },
+       "_look": "none",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:violet"
+       ]
+      }
+     ],
+     {
+      "text": "Bed",
+      "action": "HEAL",
+      "_look": "none",
+      "no_tag": true
+     },
+     {
+      "text": "Terminal",
+      "action": "EVENT",
+      "_look": "none",
+      "no_tag": true,
+      "condition": [
+       "not:pd_rift_lock2"
+      ],
+      "event": {
+       "lines": [
+        "(The lock's terminal hums.)"
+       ]
+      }
+     },
+     {
+      "text": "Warp panel",
+      "action": "EVENT",
+      "_look": "none",
+      "no_tag": true,
+      "event": {
+       "lines": [
+        "(A warp panel. Where to?)"
+       ],
+       "ask": "WARP TO?",
+       "travel_choices": [
+        {
+         "text": "The mist",
+         "to": "PALDEA_OTHER_AREA_ZERO_UPPER",
+         "land_floor": [
+          0,
+          187,
+          82
+         ]
+        },
+        {
+         "text": "Research Station No. 1",
+         "to": "PALDEA_OTHER_AREA_ZERO_UPPER",
+         "land_floor": [
+          "station1",
+          14,
+          13
+         ],
+         "requires": [
+          "pd_rift_lock1"
+         ]
+        },
+        {
+         "text": "Research Station No. 3",
+         "to": "PALDEA_OTHER_AREA_ZERO_LOWER",
+         "land_floor": [
+          "station3",
+          23,
+          13
+         ],
+         "requires": [
+          "pd_rift_lock3"
+         ]
+        },
+        {
+         "text": "Research Station No. 4",
+         "to": "PALDEA_OTHER_AREA_ZERO_DEPTHS",
+         "land_floor": [
+          "station4",
+          14,
+          13
+         ],
+         "requires": [
+          "pd_rift_lock4"
+         ]
+        }
+       ],
+       "cancel": [
+        "(You step off the panel.)"
+       ]
+      }
+     },
+     [
+      {
+       "text": "Professor Turo",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Professor Turo: No. 3 is at the far end of this level."
+        ]
+       },
+       "_look": "sheet:pd_turo.png",
+       "condition": [
+        "pd_rift_lock2",
+        "not:pd_rift_lock3",
+        "world:paldea_story:scarlet"
+       ]
+      },
+      {
+       "text": "Professor Sada",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Professor Sada: No. 3 is at the far end of this level."
+        ]
+       },
+       "_look": "sheet:pd_sada.png",
+       "condition": [
+        "pd_rift_lock2",
+        "not:pd_rift_lock3",
+        "world:paldea_story:violet"
+       ]
+      }
+     ],
+     {
+      "text": "Arven",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Arven: He's a braver cook than I am, this other me. Those stairs, with a hot plate?"
+       ]
+      },
+      "_look": "sheet:pd_arven.png",
+      "condition": [
+       "pd_rift_lock2",
+       "not:pd_rift_lock3"
+      ]
+     }
+    ],
     "edge_to": {},
     "theme": "room",
     "land": {
@@ -3134781,7 +3135434,147 @@
       124,
       183
      ]
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "talk",
+      "who": "Terminal",
+      "condition": [
+       "not:pd_rift_lock2",
+       "world:paldea_story:scarlet"
+      ],
+      "flag": "pd_rift_lock2",
+      "cast": [
+       {
+        "you": [
+         [
+          23,
+          7
+         ]
+        ],
+        "face": "u",
+        "look": [
+         23,
+         10
+        ]
+       },
+       {
+        "sheet": "sheet:pd_turo.png",
+        "from": [
+         23,
+         12
+        ],
+        "to": [
+         25,
+         7
+        ],
+        "lines": [
+         "Professor Turo: You beat it! I never saw one like that come through. The machine is reaching further than it should."
+        ],
+        "face": "l",
+        "stay": true
+       },
+       {
+        "sheet": "sheet:pd_arven.png",
+        "from": [
+         23,
+         12
+        ],
+        "to": [
+         21,
+         7
+        ],
+        "lines": [
+         "Arven: That note. Your Arven carried a plate down here? Past all of THAT?"
+        ],
+        "face": "r",
+        "stay": true
+       },
+       {
+        "as": 1,
+        "lines": [
+         "Professor Turo: Every week, until I changed the codes. I told him it was for his own good.",
+         "Professor Turo: No. 3 next, at the far end of this level. ...He found another way in twice, you know. I never told him I was impressed."
+        ],
+        "event": {
+         "flag": "pd_rift_lock2",
+         "lines": [
+          "(Lock 2 of 4 is open.)"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "trigger": "talk",
+      "who": "Terminal",
+      "condition": [
+       "not:pd_rift_lock2",
+       "world:paldea_story:violet"
+      ],
+      "flag": "pd_rift_lock2",
+      "cast": [
+       {
+        "you": [
+         [
+          23,
+          7
+         ]
+        ],
+        "face": "u",
+        "look": [
+         23,
+         10
+        ]
+       },
+       {
+        "sheet": "sheet:pd_sada.png",
+        "from": [
+         23,
+         12
+        ],
+        "to": [
+         25,
+         7
+        ],
+        "lines": [
+         "Professor Sada: You beat it! I never saw one like that come through. The machine is reaching further than it should."
+        ],
+        "face": "l",
+        "stay": true
+       },
+       {
+        "sheet": "sheet:pd_arven.png",
+        "from": [
+         23,
+         12
+        ],
+        "to": [
+         21,
+         7
+        ],
+        "lines": [
+         "Arven: That note. Your Arven carried a plate down here? Past all of THAT?"
+        ],
+        "face": "r",
+        "stay": true
+       },
+       {
+        "as": 1,
+        "lines": [
+         "Professor Sada: Every week, until I changed the codes. I told him it was for his own good.",
+         "Professor Sada: No. 3 next, at the far end of this level. ...He found another way in twice, you know. I never told him I was impressed."
+        ],
+        "event": {
+         "flag": "pd_rift_lock2",
+         "lines": [
+          "(Lock 2 of 4 is open.)"
+         ]
+        }
+       }
+      ]
+     }
+    ]
    },
    "station3": {
     "art": [
@@ -3134790,12 +3135583,12 @@
      "cccccccccccccccccc..cccccc..cccccccccccccccc",
      "cccccccccccc.ccccc..cccccc..ccccc.cccccccccc",
      "cccccccccccc..ccc............ccc..cccccccccc",
-     "ccccccccccc....c.............cc....ccccccccc",
-     "cccccccccccc......................cccccccccc",
+     "ccccccccccc....cc....N...N..Ncc....ccccccccc",
+     "cccccccccccc...........N..........cccccccccc",
      "ccccccccccccccc................ccccccccccccc",
      "ccccccccccccccc................ccccccccccccc",
-     "cccccccccccccccc..............cccccccccccccc",
-     "ccccccccccccc.c................c.ccccccccccc",
+     "cccccccccccccccc.......N......cccccccccccccc",
+     "ccccccccccccc.c.....N.....N....c.ccccccccccc",
      "cc...........c..c............c.............c",
      "cc...........c.............................c",
      "cc...........c.............................c",
@@ -3134833,7 +3135626,196 @@
      "_shadows": true
     },
     "signs": [],
-    "people": [],
+    "people": [
+     [
+      {
+       "text": "Note",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The Professor's note.) Two skies over the crater tonight. Under the other one somebody was working at my desk, and I could swear it was Sada."
+        ]
+       },
+       "_look": "none",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:scarlet"
+       ]
+      },
+      {
+       "text": "Note",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The Professor's note.) Two skies over the crater tonight. Under the other one somebody was working at my desk, and I could swear it was Turo."
+        ]
+       },
+       "_look": "none",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:violet"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Note",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The Professor's note.) The shutdown needs four locks open and the guard beaten. I made very sure I could never do it alone. What was I so afraid of?"
+        ]
+       },
+       "_look": "none",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:scarlet"
+       ]
+      },
+      {
+       "text": "Note",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The Professor's note.) The shutdown needs four locks open and the guard beaten. I made very sure I could never do it alone. What was I so afraid of?"
+        ]
+       },
+       "_look": "none",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:violet"
+       ]
+      }
+     ],
+     {
+      "text": "Bed",
+      "action": "HEAL",
+      "_look": "none",
+      "no_tag": true
+     },
+     {
+      "text": "Terminal",
+      "action": "EVENT",
+      "_look": "none",
+      "no_tag": true,
+      "condition": [
+       "not:pd_rift_lock3"
+      ],
+      "event": {
+       "lines": [
+        "(The lock's terminal hums.)"
+       ]
+      }
+     },
+     {
+      "text": "Warp panel",
+      "action": "EVENT",
+      "_look": "none",
+      "no_tag": true,
+      "event": {
+       "lines": [
+        "(A warp panel. Where to?)"
+       ],
+       "ask": "WARP TO?",
+       "travel_choices": [
+        {
+         "text": "The mist",
+         "to": "PALDEA_OTHER_AREA_ZERO_UPPER",
+         "land_floor": [
+          0,
+          187,
+          82
+         ]
+        },
+        {
+         "text": "Research Station No. 1",
+         "to": "PALDEA_OTHER_AREA_ZERO_UPPER",
+         "land_floor": [
+          "station1",
+          14,
+          13
+         ],
+         "requires": [
+          "pd_rift_lock1"
+         ]
+        },
+        {
+         "text": "Research Station No. 2",
+         "to": "PALDEA_OTHER_AREA_ZERO_LOWER",
+         "land_floor": [
+          "station2",
+          23,
+          13
+         ],
+         "requires": [
+          "pd_rift_lock2"
+         ]
+        },
+        {
+         "text": "Research Station No. 4",
+         "to": "PALDEA_OTHER_AREA_ZERO_DEPTHS",
+         "land_floor": [
+          "station4",
+          14,
+          13
+         ],
+         "requires": [
+          "pd_rift_lock4"
+         ]
+        }
+       ],
+       "cancel": [
+        "(You step off the panel.)"
+       ]
+      }
+     },
+     [
+      {
+       "text": "Professor Turo",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Professor Turo: No. 4 is down in the Depths, through the caves."
+        ]
+       },
+       "_look": "sheet:pd_turo.png",
+       "condition": [
+        "pd_rift_lock3",
+        "not:pd_rift_lock4",
+        "world:paldea_story:scarlet"
+       ]
+      },
+      {
+       "text": "Professor Sada",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Professor Sada: No. 4 is down in the Depths, through the caves."
+        ]
+       },
+       "_look": "sheet:pd_sada.png",
+       "condition": [
+        "pd_rift_lock3",
+        "not:pd_rift_lock4",
+        "world:paldea_story:violet"
+       ]
+      }
+     ],
+     {
+      "text": "Arven",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Arven: ...There was a photo. Huh."
+       ]
+      },
+      "_look": "sheet:pd_arven.png",
+      "condition": [
+       "pd_rift_lock3",
+       "not:pd_rift_lock4"
+      ]
+     }
+    ],
     "edge_to": {},
     "theme": "room",
     "land": {
@@ -3134841,7 +3135823,149 @@
       290,
       282
      ]
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "talk",
+      "who": "Terminal",
+      "condition": [
+       "not:pd_rift_lock3",
+       "world:paldea_story:scarlet"
+      ],
+      "flag": "pd_rift_lock3",
+      "cast": [
+       {
+        "you": [
+         [
+          23,
+          7
+         ]
+        ],
+        "face": "u",
+        "look": [
+         23,
+         10
+        ]
+       },
+       {
+        "sheet": "sheet:pd_turo.png",
+        "from": [
+         23,
+         12
+        ],
+        "to": [
+         25,
+         7
+        ],
+        "lines": [
+         "Professor Turo: One more after this. I can hear the machine from here."
+        ],
+        "face": "l",
+        "stay": true
+       },
+       {
+        "sheet": "sheet:pd_arven.png",
+        "from": [
+         23,
+         12
+        ],
+        "to": [
+         21,
+         7
+        ],
+        "lines": [
+         "Arven: That desk you saw, under the other sky. I think that was ours. I think that was Mum."
+        ],
+        "face": "r",
+        "stay": true
+       },
+       {
+        "as": 1,
+        "lines": [
+         "Professor Turo: There was a photo on it. A small boy, and a smaller Maschiff. I took it for mine.",
+         "Arven: ...There was a photo?",
+         "Professor Turo: There was. Right where she'd see it. ...Come. No. 4 is down in the Depths."
+        ],
+        "event": {
+         "flag": "pd_rift_lock3",
+         "lines": [
+          "(Lock 3 of 4 is open.)"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "trigger": "talk",
+      "who": "Terminal",
+      "condition": [
+       "not:pd_rift_lock3",
+       "world:paldea_story:violet"
+      ],
+      "flag": "pd_rift_lock3",
+      "cast": [
+       {
+        "you": [
+         [
+          23,
+          7
+         ]
+        ],
+        "face": "u",
+        "look": [
+         23,
+         10
+        ]
+       },
+       {
+        "sheet": "sheet:pd_sada.png",
+        "from": [
+         23,
+         12
+        ],
+        "to": [
+         25,
+         7
+        ],
+        "lines": [
+         "Professor Sada: One more after this. I can hear the machine from here."
+        ],
+        "face": "l",
+        "stay": true
+       },
+       {
+        "sheet": "sheet:pd_arven.png",
+        "from": [
+         23,
+         12
+        ],
+        "to": [
+         21,
+         7
+        ],
+        "lines": [
+         "Arven: That desk you saw, under the other sky. I think that was ours. I think that was Dad."
+        ],
+        "face": "r",
+        "stay": true
+       },
+       {
+        "as": 1,
+        "lines": [
+         "Professor Sada: There was a photo on it. A small boy, and a smaller Maschiff. I took it for mine.",
+         "Arven: ...There was a photo?",
+         "Professor Sada: There was. Right where he'd see it. ...Come. No. 4 is down in the Depths."
+        ],
+        "event": {
+         "flag": "pd_rift_lock3",
+         "lines": [
+          "(Lock 3 of 4 is open.)"
+         ]
+        }
+       }
+      ]
+     }
+    ]
    }
   },
   "rock_climb": true,
@@ -3134856,12 +3135980,13 @@
     ],
     "until": {
      "condition": [
-      "pd_rift_st2_open"
+      "pd_rift_lock1",
+      "pd_rift_guard2"
      ]
     },
     "look": "unseen",
     "lines": [
-     "(Research Station No. 2. The door's shut, and its panel wants a code.)"
+     "(Research Station No. 2. The door's shut - and something has left tracks all round it.)"
     ]
    },
    {
@@ -3134873,12 +3135998,13 @@
     ],
     "until": {
      "condition": [
-      "pd_rift_st3_open"
+      "pd_rift_lock2",
+      "pd_rift_guard3"
      ]
     },
     "look": "unseen",
     "lines": [
-     "(Research Station No. 3. The door's shut, and its panel wants a code.)"
+     "(Research Station No. 3. The door's shut - and something has left tracks all round it.)"
     ]
    }
   ],
@@ -3134959,7 +3136085,7 @@
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............ccc..........c....cccccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.........c.....c............c...cccccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..........c..................c....ccccccccccccccccccccccccccccccc",
-   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......h.......................c....cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc......h..N....................c....cccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccch.............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............................c...cccccccccccccccccccccccccccccc",
    "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc..............ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.................................cc..ccccccccccccccccccccccccccccc",
    "ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc...............cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.....................................cccccccccccccccccccccccccccccc",
@@ -3135178,7 +3136304,66 @@
    "_shadows": true
   },
   "signs": [],
-  "people": [],
+  "people": [
+   [
+    {
+     "text": "Iron Crown",
+     "action": "EVENT",
+     "color": "RED",
+     "_look": "mon:1023",
+     "condition": [
+      "pd_rift_lock3",
+      "world:paldea_story:scarlet",
+      {
+       "any": [
+        "not:pd_rift_guard4",
+        "legend_back:pd_rift_guard4"
+       ]
+      }
+     ],
+     "event": {
+      "world": "walked_legend",
+      "lines": [
+       "(Iron Crown stands at the station's door. It has seen you, and it isn't moving aside!)"
+      ],
+      "legend": {
+       "id": 1023,
+       "name": "Iron Crown",
+       "level": 84,
+       "victory_flag": "pd_rift_guard4"
+      }
+     }
+    },
+    {
+     "text": "Raging Bolt",
+     "action": "EVENT",
+     "color": "RED",
+     "_look": "mon:1021",
+     "condition": [
+      "pd_rift_lock3",
+      "world:paldea_story:violet",
+      {
+       "any": [
+        "not:pd_rift_guard4",
+        "legend_back:pd_rift_guard4"
+       ]
+      }
+     ],
+     "event": {
+      "world": "walked_legend",
+      "lines": [
+       "(Raging Bolt stands at the station's door. It has seen you, and it isn't moving aside!)"
+      ],
+      "legend": {
+       "id": 1021,
+       "name": "Raging Bolt",
+       "level": 84,
+       "victory_flag": "pd_rift_guard4"
+      }
+     }
+    }
+   ]
+  ],
   "edge_to": {
    "199,34": [
     212,
@@ -3135514,12 +3136699,12 @@
      "cccccccccc........cccccccccc",
      "ccc..cccc.c......cccccc.cccc",
      "ccc..............ccccc...ccc",
-     "cc....cc...c.ccc..cccc....cc",
-     "cc....c...cc.cc...........cc",
+     "cc....cc...cNcccN.cccc....cc",
+     "cc....c...cc.ccN...N......cc",
      "ccc..c....c.......cc..c..ccc",
      "cccccc...c.......c.cc.cccccc",
-     "ccccc....c...........ccccccc",
-     "ccccc....c........c....ccccc",
+     "ccccc....c....N......ccccccc",
+     "ccccc....c.N....N.c....ccccc",
      "cccccc....c.......c...cccccc",
      "cccccc....c.......c...cccccc",
      "ccccccc....c......c..ccccccc",
@@ -3135551,7 +3136736,196 @@
      "_shadows": true
     },
     "signs": [],
-    "people": [],
+    "people": [
+     [
+      {
+       "text": "Note",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The Professor's note.) The guard has stopped answering me. It keeps everyone from the machine, and that means me. It's only doing what I asked."
+        ]
+       },
+       "_look": "none",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:scarlet"
+       ]
+      },
+      {
+       "text": "Note",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The Professor's note.) The guard has stopped answering me. It keeps everyone from the machine, and that means me. It's only doing what I asked."
+        ]
+       },
+       "_look": "none",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:violet"
+       ]
+      }
+     ],
+     [
+      {
+       "text": "Note",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The Professor's note.) Changed the last code. I won't forget this one."
+        ]
+       },
+       "_look": "none",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:scarlet"
+       ]
+      },
+      {
+       "text": "Note",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(The Professor's note.) Changed the last code. I won't forget this one."
+        ]
+       },
+       "_look": "none",
+       "no_tag": true,
+       "condition": [
+        "world:paldea_story:violet"
+       ]
+      }
+     ],
+     {
+      "text": "Terminal",
+      "action": "EVENT",
+      "_look": "none",
+      "no_tag": true,
+      "condition": [
+       "not:pd_rift_lock4"
+      ],
+      "event": {
+       "lines": [
+        "(The lock's terminal hums.)"
+       ]
+      }
+     },
+     {
+      "text": "Bed",
+      "action": "HEAL",
+      "_look": "none",
+      "no_tag": true
+     },
+     {
+      "text": "Warp panel",
+      "action": "EVENT",
+      "_look": "none",
+      "no_tag": true,
+      "event": {
+       "lines": [
+        "(A warp panel. Where to?)"
+       ],
+       "ask": "WARP TO?",
+       "travel_choices": [
+        {
+         "text": "The mist",
+         "to": "PALDEA_OTHER_AREA_ZERO_UPPER",
+         "land_floor": [
+          0,
+          187,
+          82
+         ]
+        },
+        {
+         "text": "Research Station No. 1",
+         "to": "PALDEA_OTHER_AREA_ZERO_UPPER",
+         "land_floor": [
+          "station1",
+          14,
+          13
+         ],
+         "requires": [
+          "pd_rift_lock1"
+         ]
+        },
+        {
+         "text": "Research Station No. 2",
+         "to": "PALDEA_OTHER_AREA_ZERO_LOWER",
+         "land_floor": [
+          "station2",
+          23,
+          13
+         ],
+         "requires": [
+          "pd_rift_lock2"
+         ]
+        },
+        {
+         "text": "Research Station No. 3",
+         "to": "PALDEA_OTHER_AREA_ZERO_LOWER",
+         "land_floor": [
+          "station3",
+          23,
+          13
+         ],
+         "requires": [
+          "pd_rift_lock3"
+         ]
+        }
+       ],
+       "cancel": [
+        "(You step off the panel.)"
+       ]
+      }
+     },
+     [
+      {
+       "text": "Professor Turo",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Professor Turo: Rest a while. The lab's the last of it."
+        ]
+       },
+       "_look": "sheet:pd_turo.png",
+       "condition": [
+        "pd_rift_lock4",
+        "not:pd_rift_guard",
+        "world:paldea_story:scarlet"
+       ]
+      },
+      {
+       "text": "Professor Sada",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Professor Sada: Rest a while. The lab's the last of it."
+        ]
+       },
+       "_look": "sheet:pd_sada.png",
+       "condition": [
+        "pd_rift_lock4",
+        "not:pd_rift_guard",
+        "world:paldea_story:violet"
+       ]
+      }
+     ],
+     {
+      "text": "Arven",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Arven: One more. Then that Professor's going home for dinner, if I have to carry them up myself."
+       ]
+      },
+      "_look": "sheet:pd_arven.png",
+      "condition": [
+       "pd_rift_lock4",
+       "not:pd_rift_guard"
+      ]
+     }
+    ],
     "edge_to": {},
     "theme": "room",
     "land": {
@@ -3135559,7 +3136933,151 @@
       250,
       67
      ]
-    }
+    },
+    "scenes": [
+     {
+      "trigger": "talk",
+      "who": "Terminal",
+      "condition": [
+       "not:pd_rift_lock4",
+       "world:paldea_story:scarlet"
+      ],
+      "flag": "pd_rift_lock4",
+      "cast": [
+       {
+        "you": [
+         [
+          15,
+          7
+         ]
+        ],
+        "face": "u",
+        "look": [
+         15,
+         10
+        ]
+       },
+       {
+        "sheet": "sheet:pd_turo.png",
+        "from": [
+         14,
+         12
+        ],
+        "to": [
+         17,
+         7
+        ],
+        "lines": [
+         "Professor Turo: The last lock, and I've forgotten the code. I've tried my birthday. I've tried the day the machine first ran."
+        ],
+        "face": "l",
+        "stay": true
+       },
+       {
+        "sheet": "sheet:pd_arven.png",
+        "from": [
+         14,
+         12
+        ],
+        "to": [
+         13,
+         7
+        ],
+        "lines": [
+         "Arven: ...Try the day he was born."
+        ],
+        "face": "r",
+        "stay": true
+       },
+       {
+        "as": 1,
+        "lines": [
+         "(The last lock slides open.)",
+         "Professor Turo: How did you know that?",
+         "Arven: It's my birthday too. I'd have noticed.",
+         "Professor Turo: Four locks. Only the guard is left now, in the lab. Rest here first, both of you."
+        ],
+        "event": {
+         "flag": "pd_rift_lock4",
+         "lines": [
+          "(Lock 4 of 4 is open.)"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "trigger": "talk",
+      "who": "Terminal",
+      "condition": [
+       "not:pd_rift_lock4",
+       "world:paldea_story:violet"
+      ],
+      "flag": "pd_rift_lock4",
+      "cast": [
+       {
+        "you": [
+         [
+          15,
+          7
+         ]
+        ],
+        "face": "u",
+        "look": [
+         15,
+         10
+        ]
+       },
+       {
+        "sheet": "sheet:pd_sada.png",
+        "from": [
+         14,
+         12
+        ],
+        "to": [
+         17,
+         7
+        ],
+        "lines": [
+         "Professor Sada: The last lock, and I've forgotten the code. I've tried my birthday. I've tried the day the machine first ran."
+        ],
+        "face": "l",
+        "stay": true
+       },
+       {
+        "sheet": "sheet:pd_arven.png",
+        "from": [
+         14,
+         12
+        ],
+        "to": [
+         13,
+         7
+        ],
+        "lines": [
+         "Arven: ...Try the day he was born."
+        ],
+        "face": "r",
+        "stay": true
+       },
+       {
+        "as": 1,
+        "lines": [
+         "(The last lock slides open.)",
+         "Professor Sada: How did you know that?",
+         "Arven: It's my birthday too. I'd have noticed.",
+         "Professor Sada: Four locks. Only the guard is left now, in the lab. Rest here first, both of you."
+        ],
+        "event": {
+         "flag": "pd_rift_lock4",
+         "lines": [
+          "(Lock 4 of 4 is open.)"
+         ]
+        }
+       }
+      ]
+     }
+    ]
    }
   },
   "rock_climb": true,
@@ -3135574,12 +3137092,13 @@
     ],
     "until": {
      "condition": [
-      "pd_rift_st4_open"
+      "pd_rift_lock3",
+      "pd_rift_guard4"
      ]
     },
     "look": "unseen",
     "lines": [
-     "(Research Station No. 4. The door's shut, and its panel wants a code.)"
+     "(Research Station No. 4. The door's shut - and something has left tracks all round it.)"
     ]
    },
    {
@@ -3135589,11 +3137108,6 @@
       169
      ]
     ],
-    "until": {
-     "condition": [
-      "pd_rift_lab_open"
-     ]
-    },
     "look": "unseen",
     "lines": [
      "(The Zero Lab's door is sealed. Behind it, something hums.)"
