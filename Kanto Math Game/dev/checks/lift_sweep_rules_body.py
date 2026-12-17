@@ -63,6 +63,9 @@ check(not got, f"... nor outdoors, where it starts at its full height ({len(got)
 both = {**flat(0, 0, 14, 2, 1.0), **ring(7, 10, [1.2, 0.9, 0.6, 0.3])}
 got, _ = ls.lift(place(both), covered=True)
 check(len(got) == 49 and not any(t[1] <= 2 for t in got), f"a rock beside an awning: the rock only ({len(got)})")
+step = {(6, 6): 0.3, (7, 6): 0.3, (6, 7): 0.5}   # (a little stall counter / building step, rising 0.3 then 0.5: three tiles)
+got, _ = ls.lift(place(step), covered=True)
+check(not got, f"a model only three tiles would stand on (a stall's step): left alone ({len(got)})")
 got, _ = ls.lift(place(rock, ch="o"), covered=True)
 check(not got, f"never in water ({len(got)})")
 

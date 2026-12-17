@@ -10,7 +10,8 @@ The covered rule (12-17, Infernal Pass's boulders: the land under a rock is draw
 legs inside the rock): land at your feet counts as hidden when something solid is drawn 0.2 to 1.7 over it, and you go up onto
 it only where it rises gently out of the ground - each step from ground you stand on 0.6 or less. A rock rises out of the land;
 a walk-under roof doesn't: an awning, a bridge, an arch, a tunnel's roof, a market stall's top start at their full height, so
-you stay under them. Never indoors (a room's tables and counters), never onto see-through things (mist, leaves, glass).
+you stay under them. Never indoors (a room's tables and counters), never onto see-through things (mist, leaves, glass), and
+never onto a model only a few tiles would stand on (under 10 in the place: a stall's counter, a hedge, a building's step).
 Checked by the lift_sweep_rules suite."""
 import json
 import os
@@ -18,7 +19,7 @@ import pickle
 import sys
 
 REDO = [x for x in os.environ.get("REDO", "").split(",") if x]
-STEP, STEP_COVERED, TOP_COVERED = 1.2, 0.6, 1.7
+STEP, STEP_COVERED, TOP_COVERED, FEW_COVERED = 1.2, 0.6, 1.7, 10
 
 
 def lift(T, covered=False, indoor=False):
@@ -26,12 +27,13 @@ def lift(T, covered=False, indoor=False):
     covered: the covered rule (land under a rock counts as hidden); indoor: the scene is a room (nothing lifted by it)."""
     if covered and indoor:
         return {}, {}
-    H, want = {t: v[0] for t, v in T.items()}, {}
+    H, want, part = {t: v[0] for t, v in T.items()}, {}, {}
     for t, v in T.items():
         ys = [y[0] for y in v[2] if y[3]]
         up = [y for y in ys if 0.2 < y - v[0] < (TOP_COVERED if covered else 2.6)]
         if v[1] not in "o~xwu" and up and (covered or min(abs(y - v[0]) for y in ys) > 0.2):
             want[t] = min(up)
+            part[t] = next((y[2] for y in v[2] if y[3] and y[0] == want[t]), None)
     step = STEP_COVERED if covered else STEP
     got = {}
     todo = [t for t in T if t not in want]
@@ -41,6 +43,11 @@ def lift(T, covered=False, indoor=False):
             if q in want and q not in got and abs(want[q] - got.get((x, y), H[(x, y)])) <= step:
                 got[q] = round(want[q], 3)
                 todo.append(q)
+    if covered:   # (a model only a few tiles stand on: a prop, not ground)
+        n = {}
+        for t in got:
+            n[part[t]] = n.get(part[t], 0) + 1
+        got = {t: h for t, h in got.items() if n[part[t]] >= FEW_COVERED}
     return got, want
 
 
