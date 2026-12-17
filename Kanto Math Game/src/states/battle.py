@@ -2009,6 +2009,12 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         p = getattr(self, "player_pokemon", None)
         if p is not None and not any(p is q for q in self._xp_participants):
             self._xp_participants.append(p)
+        if p is not None and getattr(p, "held_item", None) == "LUCK_INCENSE":
+            self._luck_incense = True
+
+    def _double_prize(self):
+        """Twice the prize money: the Amulet Coin, or a Pokemon that fought holding a Luck Incense (the two don't add up; 12-17)."""
+        return self.game.story_manager.inventory.get("AMULET_COIN", 0) > 0 or getattr(self, "_luck_incense", False)
 
     def _xp_shares(self):
         """[(pokemon, share)] for this KO (Jordan, 10-29). The Pokemon that battled this foe and
@@ -2977,7 +2983,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                             msgs.append(f"With it, {hms.item_name(_hm)[3:]} can be used outside of battle!")
 
             money_reward = 0 if self.battle_options.get("no_prize") else self._calc_money_reward()   # ("no_prize": the Trainer Hill)
-            if self.game.story_manager.inventory.get("AMULET_COIN", 0) > 0:
+            if self._double_prize():
                 money_reward *= 2
             if money_reward > 0:
                 msgs.append(f"You got ${money_reward:,} for winning!")
@@ -3164,7 +3170,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             hms.give_for_badges(self.game.story_manager)  # this badge's HM (Cut, Surf...)
 
         money_reward = 0 if lost or getattr(self, "bingo", None) is not None else self._calc_money_reward()   # (Bingo pays at the desk)
-        if self.game.story_manager.inventory.get("AMULET_COIN", 0) > 0:
+        if self._double_prize():
             money_reward *= 2
         self.game.story_manager.money += money_reward
         if self.is_trainer_battle and money_reward > 0:
