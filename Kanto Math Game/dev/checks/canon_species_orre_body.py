@@ -50,6 +50,11 @@ _run_story_event(st, du["event"], lambda c: story.story_flags.get(c) if not c.st
 check(early and len(story.player_team) == _n + 1 and story.player_team[-1].id == 311,
       "Duking gives you Plusle once Miror B. is beaten at Pyrite Cave (not before)")
 story.player_team = story.player_team[:_n]
+from src.world import orre_safari as _os
+from src.pokemon import breeding as _br
+_babies = {b for b, _inc in _br.INCENSE_BABIES.values()}
+_sold = {row[0] for row in _os.SETS["babies"]}
+check(not _babies - _sold, f"the Safari Shop's Baby Seller has every incense baby, Bonsly too (missing {sorted(_babies - _sold)})")
 
 
 print(f"##### {fails} failures")

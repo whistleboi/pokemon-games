@@ -47,7 +47,7 @@ MAGIKARP_SOLD = "orre_safari_magikarp_sold"
 
 # (species, level, moves, nature) - the Safari Shop's two sellers, as sold (31 in every stat, the fan game's)
 SETS = {
-    "babies": [(pid, 5, [], None) for pid in (172, 173, 174, 175, 236, 238, 239, 240, 298, 360, 433, 458, 446, 439, 440, 406)],
+    "babies": [(pid, 5, [], None) for pid in (172, 173, 174, 175, 236, 238, 239, 240, 298, 360, 433, 458, 446, 439, 440, 406, 438)],   # (438, Bonsly: ours, 12-17 - nobody else in Orre has one)
     "smeargle": [(235, 100, ["SPORE", "FALSE-SWIPE", "THUNDER-WAVE", "MEAN-LOOK"], "ADAMANT")],
     "magikarp": [(129, 10, ["DRAGON-RAGE", "SACRED-FIRE"], "ADAMANT")],   # (shiny; one only)
     "house": [(461, 40, [], None), (424, 40, [], None), (472, 40, [], None)],   # (S4: the Safari House - Weavile, Ambipom, Gliscor)
