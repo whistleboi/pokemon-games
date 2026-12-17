@@ -990,12 +990,6 @@ class Scene:
                 h = hint(*t) if hint else None
                 H[t] = min(ys, key=lambda v: abs(v - h)) if h is not None else ys[-1]
                 heapq.heappush(todo, (up * H[t], t))
-        calm = {t: H[t] for t in low if t in H}
-        for t, y in rim.items():   # (never the blue ice of a cliff over the sea, Crown Tundra: it meets the water beside it)
-            beside = [abs(calm[q] - y) for q in ((t[0] + 1, t[1]), (t[0] - 1, t[1]), (t[0], t[1] + 1), (t[0], t[1] - 1)) if q in calm]
-            if not beside or min(beside) <= 3:
-                H[t] = y
-                heapq.heappush(todo, (y, t))
         seeds = list(todo)
         if hint:   # (Black 2's heights are followed only where they line up with the model: on tiles with one surface they
             # agree, give or take a fixed offset, at least 80% of the time; Pokestar's theater's and some rooms' don't, 11-21)
@@ -1032,6 +1026,15 @@ class Scene:
         for t, ys in S.items():
             if t not in H and ys:   # (cut off, as a seller boxed in by her stall: the lowest ground, not the awning)
                 H[t] = max(v for v in ys if v - ys[0] < 1.0)
+        go = [t for t, y in rim.items() if t not in H or abs(H[t] - y) <= 3]   # (a river's own sheet, where it lies near the water beside
+        done = set(go)                                                      #  it, and on upstream: not the blue ice of a cliff over the sea,
+        while go:                                                           #  Crown Tundra)
+            t = go.pop()
+            H[t] = rim[t]
+            for q in ((t[0] + 1, t[1]), (t[0] - 1, t[1]), (t[0], t[1] + 1), (t[0], t[1] - 1)):
+                if q in rim and q not in done and abs(rim[q] - rim[t]) <= 1:
+                    done.add(q)
+                    go.append(q)
         return self._game_heights(H, S, low)
 
     def _game_heights(self, H, S, low=(), grid=True):
@@ -1948,7 +1951,7 @@ def _over_crest(sc, px, py, pz, a, pitch, eye):
     need = 0.0   # (the steepest line from your feet over the ground between you and the eye: rise over run)
     for r in CREST_AT:
         try:
-            g = sc.ground_under(px + math.sin(a) * r, pz + math.cos(a) * r, below=py + 1.3)
+            g = sc.ground_under(px + math.sin(a) * r, pz + math.cos(a) * r, below=py + 4)
         except Exception:
             g = None
         if g is not None:

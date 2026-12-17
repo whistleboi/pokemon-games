@@ -16,10 +16,11 @@ g.dungeon_routes = True; g.walk_towns = True; g.live3d_headless = True
 live3d.ALLOW_HOLES = True
 story.story_flags.update({"unova_version": "BLACK_2", "kalos_version": "X", "alola_version": "ULTRA_MOON", "galar_version": "SHIELD", "paldea_version": "SCARLET"})
 # area: {room or floor: tiles allowed off}; every other room or floor of it 0
+# (Skyarrow's 6: the gate's sill, 0.31 high on 5 tiles)
 # (Caitlin's 21: her arena's floor is see-through, the pit shows under it)
 PLACES = {"UNOVA_POKEMON_LEAGUE": {"plaza": 2, "temple": 7, "approach": 3, "shauntal": 1, "grimsley": 7, "caitlin": 21},
           "PAST_POKEMON_LEAGUE": {"plaza": 2},
-          "SKYARROW_BRIDGE": {0: 3}, "UNOVA_ROUTE_12": {}, "TWIST_MOUNTAIN_UPPER": {}, "PAST_WHITE_FOREST": {}, "PAST_RELIC_CASTLE": None,
+          "SKYARROW_BRIDGE": {0: 6}, "UNOVA_ROUTE_12": {}, "TWIST_MOUNTAIN_UPPER": {}, "PAST_WHITE_FOREST": {}, "PAST_RELIC_CASTLE": None,
           "CHARGESTONE_CAVE": None, "MARVELOUS_BRIDGE": None, "DESERT_RESORT_ENTRANCE": None,
           "JOHTO_ROUTE_35": {}, "SINNOH_ROUTE_230": {}, "BOLDEROLL_SLOPE": {0: 130}}
 CHECK = "SWEEP" not in os.environ

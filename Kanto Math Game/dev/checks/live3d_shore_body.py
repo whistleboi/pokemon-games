@@ -7,6 +7,7 @@ from src.states.overworld.walk_town import WalkTownState
 from src.dungeon import live3d
 from src.world import third_cam
 g.dungeon_routes = True; g.walk_towns = True; g.live3d_headless = True
+live3d.ALLOW_HOLES = True
 story.story_flags.update({"alola_version": "ULTRA_MOON", "galar_version": "SHIELD", "paldea_version": "SCARLET"})
 TM = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 fails = []
@@ -25,7 +26,7 @@ def at(area, tile, room=None):
     t = WalkTownState(g) if town else _PS(g)
     g.current_state = t
     if not town:
-        t.run.player = tile; t._dl_key = None
+        t.run.player = tile; t._render_floor(); t._dl_key = None
     return t
 
 
@@ -73,14 +74,14 @@ for area, tile in (("ALOLA_ROUTE_14", (89, 29)), ("LUMIOSE_PLAZAS", tuple(int(v)
     drop()
 
 print("4) the camera: up over a crest that hides your feet, never against your own tilt")
-class Hill:   # (flat where you stand, the ground behind you climbing 1 in 2 from half a tile on)
+class Hill:   # (flat where you stand, the ground behind you climbing from half a tile on)
     indoor = False; clip = None
     def __init__(self, slope): self.slope = slope
     def ground_under(self, x, z, below=None):
         y = max(0.0, (z - 0.5) * self.slope); return y if below is None or y <= below else None
     def clip_eye(self, me, eye, margin=0.35): return eye
 pitch = lambda cam: np.degrees(np.arctan2(cam["eye"][1] - cam["target"][1], cam["eye"][2] - cam["target"][2]))
-flat, hill, cliff = (pitch(live3d.play_cam(0, 0, 0, Hill(s))) for s in (0.0, 0.7, 3.0))
+flat, hill, cliff = (pitch(live3d.play_cam(0, 0, 0, Hill(s))) for s in (0.0, 1.15, 3.0))
 check(abs(flat - live3d.THIRD["pitch"]) < 0.1, "level ground: as before, %.1f degrees" % flat)
 check(flat < hill <= flat + live3d.CAM_CREST + 0.1, "a gentle crest behind you: %.1f" % hill)
 check(abs(cliff - flat) < 0.1, "a slope too steep to see over: not moved, %.1f" % cliff)
@@ -88,9 +89,9 @@ real = third_cam.tilt
 try:
     class St: pass
     third_cam.tilt = lambda s: 0.0
-    free = pitch(live3d.play_cam(0, 0, 0, Hill(0.7), state=St()))
+    free = pitch(live3d.play_cam(0, 0, 0, Hill(1.15), state=St()))
     third_cam.tilt = lambda s: -6.0
-    low = pitch(live3d.play_cam(0, 0, 0, Hill(0.7), state=St()))
+    low = pitch(live3d.play_cam(0, 0, 0, Hill(1.15), state=St()))
 finally:
     third_cam.tilt = real
 check(abs(free - hill) < 0.1 and abs(low - (live3d.THIRD["pitch"] - 6)) < 0.1, "tipped by you: left where you put it, %.1f" % low)
