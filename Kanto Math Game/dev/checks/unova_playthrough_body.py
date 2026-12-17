@@ -82,7 +82,7 @@ for _i in range(6):   # (Johto: the rival's name, then whatever naming screens c
             _c.on_confirm()
     else:
         break
-from src.states.unova import UnovaVersionState as _UVS
+from src.states.version_pick import VersionState as _UVS
 for _i in range(4):   # (Unova: Black 2 or White 2 first, as Hoenn's version pick: Black 2)
     if isinstance(g.current_state, _UVS):
         g.current_state.choose("BLACK_2")

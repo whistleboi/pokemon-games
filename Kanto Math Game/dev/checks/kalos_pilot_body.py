@@ -93,9 +93,9 @@ print("2) the opening, from the title screen's new game")
 flags.pop("kalos_version", None)
 st = region_opening_state(g, "KALOS")
 g.change_state(st)
-from src.states.kalos import KalosVersionState
-check(isinstance(st, KalosVersionState), f"first: Pokemon X or Pokemon Y, as Hoenn's Ruby or Sapphire ({type(st).__name__})")
-if isinstance(st, KalosVersionState):
+from src.states.version_pick import VersionState
+check(isinstance(st, VersionState) and st.region == "KALOS", f"first: Pokemon X or Pokemon Y, as Hoenn's Ruby or Sapphire ({type(st).__name__})")
+if isinstance(st, VersionState):
     st.choose("Y")
 from src.world import kalos_version as _kv
 check(flags.get("kalos_version") == "Y" and _kv.words(story)["legend"] == "Yveltal"
