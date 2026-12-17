@@ -421,6 +421,7 @@ class RouteLive:
             if p is None:
                 return pygame.Rect(-999, -999, TILE, TILE)
             return pygame.Rect(int(view.x + p[0] - TILE / 2), int(view.y + p[1] - TILE), TILE, TILE)
+        at.ground = __import__("src.world.guide_arrow", fromlist=["live_ground"]).live_ground(sc, size, cam, h, view)
         screen.set_clip(view)
         self._draw_cave_light(screen, at(*self.run.player).center)   # (a dark cave: a small light round you, till Flash)
         self._draw_tap_marks(screen, at)
@@ -463,5 +464,7 @@ class RouteLive:
         for ex, ey in emotes:
             r = at(int(round(ex)), int(round(ey)))
             theme.shadow_text(screen, "!", fonts["label"], r.centerx - 4, r.y - 34, color=(230, 60, 50))
+        if self.mode == "MAP" and not self._backdrop:
+            self._draw_guide(screen, at)   # (the guide arrow: the live routes never had the marker; 12-16)
         screen.set_clip(None)
         return at
