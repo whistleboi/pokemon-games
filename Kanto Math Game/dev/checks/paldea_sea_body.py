@@ -185,4 +185,38 @@ g._restore_spot({"area": k, "kind": "map", "x": x, "y": y, "floor": 0}, k)
 at = woken()
 check(art[at[1]][at[0]] in LAND and abs(at[0] - x) + abs(at[1] - y) <= 8, "saved on a rock %s: beside it at %s" % ((x, y), at))
 
+print("the land behind each map (12-16: far-off coasts whole, the sea out to the horizon; kanto_handoff/paldea_rom_tools/far_land.py):")
+import os
+from src.dungeon import live3d
+GEO = json.load(open("dev/builders/town_maps/paldea_geo.json", encoding="utf-8"))
+none = [n for n in GEO if n in OUT or "PALDEA_" + n in OUT if not os.path.exists("assets/3d/paldea/far/%s.npz" % GEO[n]["scene"])]
+check(all("ZERO" in n or "UNDERDEPTHS" in n or n in ("DALIZAPA", "ALFORNADA_CAVERN") for n in none), "every map of the mainland has its far file, but the caves and the crater (%s)" % none)
+
+
+def holes(name, x, y, yaw, back):
+    """Pixels under the horizon where nothing at all is drawn."""
+    path = "assets/3d/paldea/P_%s.npz" % name
+    sc = scenes.setdefault(name, None) or live3d.Scene(path)
+    scenes[name] = sc
+    h = float(np.nan_to_num(np.load(path)["pre_wh"][y, x], nan=13.5))
+    cam = live3d.play_cam(x + 0.5, h, y + 0.5, sc=sc, yaw=yaw)
+    if back:
+        cam = dict(live3d.follow(x + 0.5, h + 1.3, y + 0.5, 32.0, back, yaw, 55.0), clip=cam["clip"])
+    cam.pop("sky", None)
+    sc.sky_pic = None
+    pic = np.moveaxis(pygame.surfarray.array3d(sc.render((480, 270), cam, sky=(255, 0, 255))), 0, 1).astype(int)
+    e, t = (np.array(cam[q], float) for q in ("eye", "target"))
+    d = (t - e) * (1, 0, 1)
+    c = live3d._mvp((480, 270), cam) @ np.append((e + d / np.linalg.norm(d) * 2400) * (1, 0, 1) + (0, 13.4, 0), 1.0)      # (the sea, nearly at the far cut)
+    row = int(np.clip((1 - c[1] / c[3]) / 2 * 270, 0, 270)) + 1
+    low = pic[row:]
+    return int(((low[..., 0] > 240) & (low[..., 1] < 20) & (low[..., 2] > 240)).sum())
+
+
+scenes = {}
+VIEWS = (("EAST_SEA_1", 189, 317), ("SOUTH_SEA_1", 402, 289), ("NORTH_SEA_3", 520, 159), ("EAST_ONE", 674, 462), ("WEST_SEA_1", 125, 284))
+torn = {v[:3] + (yaw, back): holes(*v, yaw, back) for v in VIEWS for yaw in (0, 90, 180, 270) for back in (0, 26.0)}
+check(not any(torn.values()), "no hole in the sea or a far coast, at the player's camera or from 26 tiles back (%s)" % {k: n for k, n in torn.items() if n})
+check(all(s.far and s.far["tris"] > 1000 for s in scenes.values()) and len({id(s.far["land"]) for s in scenes.values()}) == 1, "one far land on the card, shared by every map")
+
 print("##### %d failures" % len(fails))

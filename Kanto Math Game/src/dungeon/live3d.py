@@ -132,6 +132,7 @@ uniform vec3 uvr0 = vec3(1.0, 0.0, 0.0);   // (12-14, Johto: a picture slid, tur
 uniform vec3 uvr1 = vec3(0.0, 1.0, 0.0);   //  animation - waterfalls, whirlpools, flags; the plain picture for every other part)
 uniform mat3 jr = mat3(1.0);   // (12-14, Johto: a part its joints move - windmills, the yacht, the S.S. Aqua's engine - turned
 uniform vec3 jt = vec3(0.0);   //  and moved by its own frame of the game's animation; still for every other part)
+uniform vec4 far_eye = vec4(0.0);   // (12-16: the far land a little further from the eye (xyz) than it is (w, tiles): the scene's own wins)
 uniform float w_lift;   // (12-15, Paldea: the sea drawn this much over 0, so it covers the ragged edge the beaches end in; 0 for the rest)
 in vec3 pos;
 in vec2 uv;
@@ -141,7 +142,7 @@ out vec3 v_dark;
 out float v_y;
 out vec2 v_wp;   // (where on the ground, tiles: a terrain part's layers repeat by it)
 out float v_dist;   // (how far from the camera, tiles: the fog, 12-06)
-void main() { vec3 p = jr * pos + jt; if (abs(p.y) < 0.02) p.y += w_lift; gl_Position = mvp * vec4(p, 1.0); v_uv = vec2(dot(uvr0, vec3(uv, 1.0)), dot(uvr1, vec3(uv, 1.0))) + uvflow; v_y = p.y; v_dark = dark; v_wp = p.xz; v_dist = gl_Position.w; }
+void main() { vec3 p = jr * pos + jt; if (abs(p.y) < 0.02) p.y += w_lift; vec3 p0 = p; if (far_eye.w > 0.0) p += normalize(p - far_eye.xyz) * far_eye.w; gl_Position = mvp * vec4(p, 1.0); v_uv = vec2(dot(uvr0, vec3(uv, 1.0)), dot(uvr1, vec3(uv, 1.0))) + uvflow; v_y = p.y; v_dark = dark; v_wp = p0.xz; v_dist = gl_Position.w; }
 """
 FRAG = """
 #version 330
@@ -176,6 +177,8 @@ uniform float cshade_k;  // (how dark: 1 = the picture's own grey)
 uniform int leaf_on;     // (12-15, Paldea: leaves between the camera and you thin out around you - Scene's _leaf parts)
 uniform vec3 leaf_eye;
 uniform vec3 leaf_at;    // (you)
+uniform int far_on;      // (12-16, Paldea: the land past the map - src/dungeon/far_land.py: 1 ground, 2 models (v_dark = shade, picture's number), 3 water)
+uniform vec4 far_box;    // (the tiles splat_a spans then: white where the scene draws its own; w 0: nowhere)
 uniform int water;       // (12-15, Paldea: the sea, lakes and rivers as Scarlet's water shader draws them - Scene._load_water)
 uniform sampler2D w_rip;   // (its two ripple maps: rg, ba)
 uniform sampler2D w_foam;  // (the shore's foam, the crests: 1 = none)
@@ -191,7 +194,8 @@ void sea() {
     vec3 p = vec3(v_wp.x, v_y, v_wp.y);
     float fall = smoothstep(0.35, 0.8, 1.0 - abs(normalize(cross(dFdx(p), dFdy(p))).y));   // (a waterfall's face: the ripples run down it)
     vec2 m = v_wp * 2.0 + vec2(0.0, v_y * 2.0 + fall * w_t * 2.2);   // (metres)
-    float d = texture(w_dep, (v_wp - w_box.xy) / w_box.zw).r * 15.94;
+    vec2 q = (v_wp - w_box.xy) / w_box.zw;
+    float d = q == clamp(q, 0.0, 1.0) && !(far_on == 3 && v_uv.x > 0.5) ? texture(w_dep, q).r * 15.94 : 15.94;   // (past its depth picture, or a far river: deep)
     vec2 a = texture(w_rip, m / 11.0 + vec2(0.012, 0.021) * w_t).rg - 0.498;
     vec2 b = texture(w_rip, vec2(m.y, -m.x) / 6.3 + vec2(0.026, -0.015) * w_t).ba - 0.502;
     vec2 c = texture(w_rip, m / 47.0 + vec2(-0.004, 0.005) * w_t).rg - 0.498;
@@ -245,6 +249,7 @@ void base() {
         color = vec4(col / max(tw, 0.001) * (1.0 - v_dark) * tint, alpha);
         return;
     }
+    if (far_on == 2) { color = vec4(texture(layers, vec3(v_uv, floor(v_dark.y + 0.5))).rgb * (1.0 - v_dark.x) * tint, 1.0); return; }
     vec4 c = texture(tex, v_uv);
     if (glass == 1) {   // (a tower's window panes, after everything solid: tinted, what's inside still showing)
         if (c.a < 0.05 || c.a > 0.95) discard;
@@ -261,6 +266,10 @@ void base() {
     color = vec4(c.rgb * (1.0 - v_dark) * tint, alpha);
 }
 void main() {
+    if (far_on > 0 && far_box.z > 0.0) {
+        vec2 q = (v_wp - far_box.xy) / far_box.zw;
+        if (q == clamp(q, 0.0, 1.0) && texture(splat_a, q).r > 0.5) discard;
+    }
     if (leaf_on == 1) {
         vec3 to = leaf_at - leaf_eye, q = vec3(v_wp.x, v_y, v_wp.y) - leaf_eye;
         float far = length(to), along = dot(q, to) / max(far * far, 0.001);   // (0 the camera, 1 you)
@@ -544,6 +553,10 @@ class Scene:
         self.glow_col = int(data["glow_col"]) if "glow_col" in data.files else 0   # (12-06: its glows tinted by their corners - Kalos)
         self.fbo = None
         self._sprites = {}
+        self.far = None
+        if not self.indoor:   # (12-16: the rest of the land behind this map, where the folder has it - Paldea's mainland)
+            from src.dungeon import far_land
+            far_land.load(self, ctx, mgl, prog, ox, oz)
 
     def _load_water(self, ctx, mgl, prog, ox, oz, data):
         """(12-15, Paldea's looks) The scene's water drawn as Scarlet's shader draws it: its ripple and foam pictures sliding
@@ -1421,6 +1434,11 @@ class Scene:
         if fog:
             prog["fog_col"].value = tuple(c / 255 for c in fog[0])
             prog["fog_range"].value = (float(fog[1]), float(fog[2]))
+        far_ = self.far is not None and backdrop and not fog and not cam.get("indoor")
+        if far_:   # (12-16: a long view fades into the sky's colour at the horizon)
+            from src.dungeon import far_land
+            prog["fog_on"].value = 1
+            prog["fog_col"].value, prog["fog_range"].value = far_land.haze(self, night)
         cut = cam.get("cut")
         _uset(prog, "cut_on", 1 if cut else 0)
         if cut:
@@ -1474,6 +1492,8 @@ class Scene:
             if kind == 4:
                 ctx.disable(_CTX["mgl"].CULL_FACE)
             ctx.depth_mask = True
+        if far_:
+            far_land.draw(self, ctx, prog, cam, _uset)
         _uset(prog, "cut_on", 0)   # (the cut is the scene's own: not props, sprites or glows)
         prop_light = []   # (a prop's own glow parts, with where it stands: drawn with the scene's glows when the scene says
         _pglow = bool(getattr(self, "prop_glows", False))   #  prop_glows - Hoenn's Delta ride, ORAS's aura and fire, 12-14)
