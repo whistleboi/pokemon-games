@@ -96,6 +96,10 @@ lab_door = tiles_of(ZD, "l")
 check(lab_door and near(seen[ZD], lab_door[0]), f"the Zero Lab's door {lab_door} reached from the landing")
 check(all(len(seen[k]) > 2000 for k in LEVELS), f"each level walked: {[len(seen[k]) for k in LEVELS]}")
 from src.states.overworld.dungeon import recipe_for as _recipe
+# (12-17: the Lower Field is all of Scarlet's - Station No. 3 on the ground it stands on, its door at the building's own)
+_low = _tm[ZL]
+check(sum(r.count(".") for r in _low["art"]) > 50000 and abs(len(_low["art"][0]) - 435) < 3, "the Lower Field's whole ground is there")
+check(sum(_low["art"][y][x] in ".N" for y in range(219, 229) for x in range(297, 317)) > 190, "open grass before Station No. 3's door")
 for k, want_to in ((W3, ZU), (ZU, W3), (ZU, ZL), (ZL, ZD), (ZD, "PALDEA_ZERO_LAB")):   # (as the game walks them: routes, rooms as floors)
     _fl = ((_recipe(g, k).get("art") or {}).get("floors")) or []
     _to = [i for i, f in enumerate(_fl) if want_to in (f.get("exits") or {}).values()]
@@ -245,6 +249,11 @@ _lab_at = tuple(st.player)
 check(flags.get("pd_zero_lab_talk") and "ai" in heard().lower(), f"the AI Professor ({k}) {said[1:2]}")
 st = town(LAB, _lab_at)
 check(not any(t in st.barred for t in down) and left_to(st, "ROOM:deep")[1] == "deep", "down the lift to the time machine room")
+# (12-17: the AI Professor, then the other legend, on the open floor in front of the machine - they had stood inside its tower)
+st = town(LAB, (50, 33), room="deep")
+_ai_at = by_event(st, MINE["ai"][0])
+check(_ai_at is not None and _ai_at[1] < 36 and near(walk_from(st, tuple(st.player)), _ai_at), f"the AI Professor stands out in the open ({_ai_at})")
+check(not any(o.get("_partner_of") for o in st.people.values() if isinstance(o, dict)), "and alone")
 shot("p46_zero_lab")
 heal()
 k = talk_event(LAB, MINE["ai"][0], room="deep", at=(50, 30))

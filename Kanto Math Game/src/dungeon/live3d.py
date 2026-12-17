@@ -189,9 +189,11 @@ uniform vec3 w_deep;
 uniform vec3 w_shal;
 uniform vec3 w_eye;
 uniform float w_t;         // (seconds)
+uniform float w_clear;     // (12-17: how much of the bed shows through, straight down - the Crystal Pool; 0: none)
 out vec4 frag_out;
 vec4 color;
 void sea() {
+    if (w_clear > 1.0) { color = vec4(0.0); return; }   // (its depth alone: only the nearest of two sheets shows)
     vec3 p = vec3(v_wp.x, v_y, v_wp.y);
     float fall = smoothstep(0.35, 0.8, 1.0 - abs(normalize(cross(dFdx(p), dFdy(p))).y));   // (a waterfall's face: the ripples run down it)
     vec2 m = v_wp * 2.0 + vec2(0.0, v_y * 2.0 + fall * w_t * 2.2);   // (metres)
@@ -221,7 +223,7 @@ void sea() {
     col = mix(col, vec3(0.97, 0.99, 1.0), clamp((edge * (0.18 + lace) * (1.0 - 0.65 * off) + wash * lace * (1.3 - 0.9 * off)) * (1.0 - fall), 0.0, 0.9));
     float streak = 1.0 - texture(w_foam, vec2((v_wp.x + v_wp.y) * 0.9, v_y * 0.16 + w_t * 0.5)).r;
     col = mix(col, vec3(0.95, 0.98, 1.0), fall * clamp(0.30 + streak * 1.4, 0.0, 0.92));
-    color = vec4(col * tint, 1.0);
+    color = vec4(col * tint, 1.0 - w_clear * (1.0 - fres) * (1.0 - clamp(edge + fall, 0.0, 1.0)));
 }
 void haze() {   // (one thin layer of a cloud bank: v_uv.x its height in the bank, -1 to 1 - Scene._load_mist)
     float thick = texture(w_dep, (v_wp - w_box.xy) / w_box.zw).r;
@@ -589,7 +591,7 @@ class Scene:
         dep = picture(io.BytesIO(data["depth"].tobytes()), 1, repeat=False, mip=False)
         box = [float(v) for v in data["box"]]
         self._sea = {"dep": dep, "pics": _WATER_PIC[folder], "box": (box[0] - ox, box[1] - oz, box[2], box[3]),
-                     "lift": float(data["lift"]) if "lift" in data.files else 0.0, "deep": tuple(float(v) / 255 for v in data["deep"]), "shal": tuple(float(v) / 255 for v in data["shallow"])}
+                     "lift": float(data["lift"]) if "lift" in data.files else 0.0, "clear": float(data["clear"]) if "clear" in data.files else 0.0, "deep": tuple(float(v) / 255 for v in data["deep"]), "shal": tuple(float(v) / 255 for v in data["shallow"])}
         self.__dict__.setdefault("_gl", []).append(dep)
         self._wet_h = {(int(x), int(y)): float(h) for x, y, h in data["wet"]} if "wet" in data.files else {}   # (a river's top, tiles)
         q, own = data["quads"], data["tris"] if "tris" in data.files else np.zeros((0, 3, 3), "f4")
@@ -1496,7 +1498,8 @@ class Scene:
         _wet = self.__dict__.get("_wet") or ()
         if _wet:
             self._water_on(prog, cam)
-        for kind, tex, vao in self.parts:
+        _clear = self._sea.get("clear", 0.0) if _wet else 0.0
+        for kind, tex, vao in (sorted(self.parts, key=lambda p: id(p[2]) in _wet) if _clear else self.parts):   # (clear water last: what's under it is there to see)
             if kind == 3:
                 light.append((tex, vao))
                 continue
@@ -1518,6 +1521,13 @@ class Scene:
             if id(vao) in _wet:
                 _uset(prog, "water", 1)
                 _uset(prog, "w_lift", self._sea["lift"])
+                if _clear and _clear < 1:   # (12-17: all the water's depth first, then each sheet where it is the nearest)
+                    _uset(prog, "w_clear", 9.0)
+                    for _p in self.parts:
+                        if id(_p[2]) in _wet:
+                            _p[2].render()
+                    ctx.depth_func, _clear = "<=", _clear + 2
+                _uset(prog, "w_clear", _clear - 2 if _clear else 0.0)
             if id(vao) in _leaf:
                 _uset(prog, "leaf_on", 1)
             vao.render()
@@ -1526,6 +1536,7 @@ class Scene:
             if id(vao) in _wet:
                 _uset(prog, "water", 0)
                 _uset(prog, "w_lift", 0.0)
+                _uset(prog, "w_clear", 0.0)
             if _an and id(vao) in _an:
                 self._anim_use(prog, None, 0)
             if terr is not None:
@@ -1533,6 +1544,8 @@ class Scene:
             if kind == 4:
                 ctx.disable(_CTX["mgl"].CULL_FACE)
             ctx.depth_mask = True
+        if _clear > 1:
+            ctx.depth_func = "<"
         if far_:
             far_land.draw(self, ctx, prog, cam, _uset)
         _uset(prog, "cut_on", 0)   # (the cut is the scene's own: not props, sprites or glows)

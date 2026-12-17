@@ -379,9 +379,9 @@ def trip_to(mid, upto, here, at):
     return through + ["..."]
 
 
-got = trip_to("paldea_m32", 4, "PALDEA_AREA_ZERO_LOWER", (123, 186))   # (out of Station 2 to Station 3)
-check(got == ["PALDEA_AREA_ZERO_LOWER", "PALDEA_AREA_ZERO_UPPER", "PALDEA_AREA_ZERO_LOWER"],
-      f"Area Zero, Station 2 to Station 3: up and down into its own corner, not round and round the Depths ({got})")
+got = trip_to("paldea_m32", 4, "PALDEA_AREA_ZERO_LOWER", (123, 202))   # (out of Station 2 to Station 3)
+check(got == ["PALDEA_AREA_ZERO_LOWER"],   # (12-17: one floor now, the Lower Field's whole ground - till then up and down by the Upper Field)
+      f"Area Zero, Station 2 to Station 3: straight over the Lower Field ({got})")
 got = trip_to("paldea_m32", 2, "PALDEA_AREA_ZERO_UPPER", (414, 225))
 check(got == ["PALDEA_AREA_ZERO_UPPER", "PALDEA_AREA_ZERO_LOWER"], f"Station 1 to Station 2: down by a way that reaches it ({got})")
 print(f"##### {fails} failures")

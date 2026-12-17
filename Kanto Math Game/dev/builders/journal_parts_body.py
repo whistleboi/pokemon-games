@@ -154,8 +154,8 @@ def big_entry(area):
                 sets[",".join(kit)] = [sorted([*m, outs[m]] for m in gr) for gr in sorted(grp, key=lambda s: sorted(s))]
                 # (a way-point off the place's main part: the ways in that reach it - Raikou's corner of West Province (Area One),
                 #  in only by four tiles off its south side; the rest need none. 12-12)
-                most = max(len(gr) for gr in grp)   # (and the main part too when it holds half the ways in or fewer - Area Zero's
-                if most * 2 <= sum(len(gr) for gr in grp):   # Lower Field, Station 2: in from the Upper Field by a pocket
+                most = max(len(gr) for gr in grp)   # (and the main part too when it holds nine in ten of the ways in or fewer (half till 12-17) - Area Zero's
+                if most * 10 <= 9 * sum(len(gr) for gr in grp):   # Lower Field, Station 2: in from the Upper Field by a pocket
                     most += 1                                 # first, back up and round; 12-13)
                 sw = {} if town else {k: w for k, w in _step_ways().items() if w and len(w) < most}
                 if sw:

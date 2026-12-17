@@ -3142,8 +3142,9 @@ B10_KEYS = {"AREA_ZERO_UPPER": "PALDEA_AREA_ZERO_UPPER", "AREA_ZERO_LOWER": "PAL
 KEYS.update(B10_KEYS)
 OUTSIDE += tuple(B10_KEYS)
 ZU, ZL, ZD = _base("AREA_ZERO_UPPER"), _base("AREA_ZERO_LOWER"), _base("AREA_ZERO_DEPTHS")
-ZERO_AIR = {_k: _shut_air(_k, _m, {"AREA_ZERO_LOWER": ((272, 284),)}.get(_k, ())) for _k, _m in (("AREA_ZERO_UPPER", ZU), ("AREA_ZERO_LOWER", ZL), ("AREA_ZERO_DEPTHS", ZD))}
-#  ((272, 284): the lip of the ledge by Research Station No. 3, the one way down onto it from the Upper Field without climbing)
+ZERO_AIR = {_k: _shut_air(_k, _m) for _k, _m in (("AREA_ZERO_UPPER", ZU), ("AREA_ZERO_LOWER", ZL), ("AREA_ZERO_DEPTHS", ZD))}
+#  (12-17: the Lower Field is the whole of Scarlet's now - the plain Station No. 3 stands on and the caves off it had been
+#   taken for the cloud layer and left out; paldea_rom_tools/svzero.LOWER_GROUND)
 ZD["fog3d"] = dict(CAVE_FOG)
 SADA = "sheet:pd_sada.png"
 TURO = "sheet:pd_turo.png"   # (Violet's AI Professor, 12-09; the battle picture a stand-in - skip list)
@@ -3290,7 +3291,7 @@ _pk = sorted(((p["x"], p["y"]) for p in GEO["AREA_ZERO_LOWER"]["points"] if p["n
 _add(ZL, *_pk[0], [_ev(_nm, _lk, _key, ["pd_zero_lock1", "not:pd_zero_st2_mon", _c], no_tag=True)   # (Violet: Iron Bundle)
                    for _nm, _lk, _key, _c in (("Scream Tail", "mon:985", "paldea_zero_screamtail", "world:paldea_story:scarlet"),
                                               ("Iron Bundle", "mon:991", "paldea_zero_ironbundle", "world:paldea_story:violet"))])
-_ST3 = _spot(ZL, 288, 284)   # (out in front of No. 3's door in the cliff, in view; it had stood inside the rock - 12-17)
+_ST3 = _spot(ZL, 305, 222)   # (out on the grass in front of No. 3, by the file's own battle spot)
 _add(ZL, *_ST3, [_ev(_nm, _lk, _key, ["pd_zero_lock2", "not:pd_zero_st3_mon", _c], no_tag=True)   # (Violet: Iron Treads)
                     for _nm, _lk, _key, _c in (("Great Tusk", "mon:984", "paldea_zero_greattusk", "world:paldea_story:scarlet"),
                                                ("Iron Treads", "mon:990", "paldea_zero_irontreads", "world:paldea_story:violet"))])
@@ -3360,15 +3361,15 @@ _add(LAB, 16, 12, [   # (in the hall, clear of the corridor from the door; Sada 
     *[_ev("Professor", _lk, "paldea_ai_sada_talk", ["pd_zero_lab_open", "not:pd_zero_lab_talk", _c]) for _lk, _c in PROF],
     *[_say("Professor", "Professor: Take the lift down. I'll be waiting by the machine.", _look=_lk,
            condition=["pd_zero_lab_talk", "not:pd_ai_sada", _c]) for _lk, _c in PROF]])
-_add(DEEP, 50, 40, [
-    _ev("AI Professor Sada", SADA, "paldea_ai_sada", ["pd_zero_lab_talk", "not:pd_ai_sada", "world:paldea_story:scarlet"]),
-    _ev("AI Professor Turo", TURO, "paldea_ai_turo", ["pd_zero_lab_talk", "not:pd_ai_sada", "world:paldea_story:violet"]),
+_add(DEEP, 50, 30, [   # (12-17: out on the open floor in front of the machine; 50,40 is inside its tower, out of sight)
+    _ev("AI Professor Sada", SADA, "paldea_ai_sada", ["pd_zero_lab_talk", "not:pd_ai_sada", "world:paldea_story:scarlet"], no_partner=True),
+    _ev("AI Professor Turo", TURO, "paldea_ai_turo", ["pd_zero_lab_talk", "not:pd_ai_sada", "world:paldea_story:violet"], no_partner=True),
     _ev("Koraidon", "mon:1007", "paldea_zero_koraidon", ["pd_ai_sada", "not:pd_zero_koraidon", "world:paldea_story:scarlet"]),
-    _ev("Miraidon", "mon:1008", "paldea_zero_miraidon", ["pd_ai_sada", "not:pd_zero_koraidon", "world:paldea_story:violet"])])
-_add(DEEP, 50, 30, {"text": "Arven", "action": "EVENT", "_look": ARVEN, "condition": ["pd_zero_koraidon", "not:pd_zero_home"],
+    _ev("Miraidon", "mon:1008", "paldea_zero_miraidon", ["pd_ai_sada", "not:pd_zero_koraidon", "world:paldea_story:violet"]),
+    {"text": "Arven", "action": "EVENT", "_look": ARVEN, "condition": ["pd_zero_koraidon", "not:pd_zero_home"],
                     "event": {"lines": ["Arven: ...It's over. Let's go home. The long way - together."], "flag": "pd_zero_home",
                               "scene": "credits", "region": "PALDEA",   # (F12 12-13, Jordan: a short animated roll first)
-                              "travel": "PALDEA_ACADEMY", "land": ["director", 7, 14]}})
+                              "travel": "PALDEA_ACADEMY", "land": ["director", 7, 14]}}])
 # the ending: the Director's office after the credits - the region done (beat_paldea_champion: Mum's call, a new region)
 _add(OFFICE, 9, 6, [_ev("Director Clavell", "sheet:" + sh, "paldea_way_home_end", ["pd_zero_home", "not:beat_paldea_champion", c])
                     for sh, c in CLAVELL])
@@ -3491,11 +3492,40 @@ _add(OFFICE, 9, 6, [{"text": "Director Clavell", "action": "EVENT", "_look": "sh
                      "event": {"lines": [], "world": "paldea_teachers", "teacher": "clavell"}} for s, c in SIDES])
 
 
-def _level_links(ka, A, kb, B, ch_down, ch_up, every=14, drop=3.0):
+def _roof_over(key):
+    """Per tile, the lowest thing drawn over your head (2 m units; inf: open sky): a cave's roof. Counted from 2.5 m up."""
+    import numpy as np
+    from src.dungeon import live3d as _l3
+    d = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "3d", "paldea", GEO[key]["scene"] + ".npz"))
+    wh = d["pre_wh"]
+    H, W = wh.shape
+    out = np.full((H, W), np.inf)
+    for i in sorted({k[1:] for k in d.files if k[0] == "k" and k[1:].isdigit()}):
+        if int(d["k" + i]) not in (0, 1, 5):
+            continue
+        T = np.asarray(_l3._part(d, i)[0], np.float64)[:, :3].reshape(-1, 3, 3)
+        lo, hi = np.ceil(T[:, :, [0, 2]].min(1) - 0.5), np.floor(T[:, :, [0, 2]].max(1) - 0.5)
+        lo, hi = np.maximum(lo, 0).astype(int), np.minimum(hi, (W - 1, H - 1)).astype(int)
+        for j in np.nonzero((hi >= lo).all(1))[0]:
+            a, b, c = T[j]
+            den = (b[2] - c[2]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[2] - c[2])
+            if abs(den) < 1e-9:
+                continue
+            ys, xs = np.mgrid[lo[j, 1]:hi[j, 1] + 1, lo[j, 0]:hi[j, 0] + 1]
+            u = ((b[2] - c[2]) * (xs + 0.5 - c[0]) + (c[0] - b[0]) * (ys + 0.5 - c[2])) / den
+            v = ((c[2] - a[2]) * (xs + 0.5 - c[0]) + (a[0] - c[0]) * (ys + 0.5 - c[2])) / den
+            y = u * a[1] + v * b[1] + (1 - u - v) * c[1]
+            ok = (u >= 0) & (v >= 0) & (u + v <= 1) & (y > wh[ys, xs] + 1.25)
+            out[ys[ok], xs[ok]] = np.minimum(out[ys[ok], xs[ok]], y[ok])
+    return out
+
+
+def _level_links(ka, A, kb, B, ch_down, ch_up, every=14, drop=3.0, roof=False):
     """Drop spots from A (higher) to B and climb spots back: where an open tile of A has a neighbour cell that A has no
     open tile at, and B an open tile there at least `drop` m lower - A's tile drops you onto B's, B's climbs you to A's.
-    Kept `every` tiles apart (chessboard) so the edges aren't all exits. -> (drops, climbs)."""
-    ha, hb = _walk_h(ka), _walk_h(kb)
+    Kept `every` tiles apart (chessboard) so the edges aren't all exits. roof: never through a cave's roof (12-17: the Lower
+    Field's caves) - nothing drawn over B's tile below where you stand on A's. -> (drops, climbs)."""
+    ha, hb, rb = _walk_h(ka), _walk_h(kb), _roof_over(kb) if roof else None
     bw = {}
     for y, r in enumerate(GEO[kb]["rows"]):
         for x, c in enumerate(r):
@@ -3513,7 +3543,7 @@ def _level_links(ka, A, kb, B, ch_down, ch_up, every=14, drop=3.0):
                 if n in aw or n not in bw:
                     continue
                 x2, y2 = bw[n]
-                if B["art"][y2][x2] in OPEN and (ha[y, x] - hb[y2, x2]) * 2.0 >= drop:
+                if B["art"][y2][x2] in OPEN and (ha[y, x] - hb[y2, x2]) * 2.0 >= drop and (rb is None or rb[y2, x2] > ha[y, x] - 0.5):
                     cand.append((x, y, x2, y2))
                     break
     kept = []
@@ -3530,7 +3560,7 @@ def _level_links(ka, A, kb, B, ch_down, ch_up, every=14, drop=3.0):
     return len(kept)
 
 
-ZERO_LINKS = {"upper-lower": _level_links("AREA_ZERO_UPPER", ZU, "AREA_ZERO_LOWER", ZL, "v", "<"),
+ZERO_LINKS = {"upper-lower": _level_links("AREA_ZERO_UPPER", ZU, "AREA_ZERO_LOWER", ZL, "v", "<", roof=True),
               "lower-depths": _level_links("AREA_ZERO_LOWER", ZL, "AREA_ZERO_DEPTHS", ZD, "v", "<"),
               "upper-depths": _level_links("AREA_ZERO_UPPER", ZU, "AREA_ZERO_DEPTHS", ZD, "g", "h")}
 for _m in (ZU, ZL, ZD):
