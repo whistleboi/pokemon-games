@@ -160,6 +160,7 @@ b2 = battle(mon(101, 60, ["TACKLE"]), mon(79, 20, ["GROWL"]))
 LOG.clear()
 seen = []
 for t in range(3):
+    b2.opponent_team[0].current_hp = b2.opponent_team[0].get_max_hp()   # (a critical hit could end it before turn three, 12-17)
     LOG.clear()
     pick_move(b2, "TACKLE")
     if b2.phase == "STYLE_SELECT":

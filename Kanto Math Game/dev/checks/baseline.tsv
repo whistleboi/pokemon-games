@@ -29,7 +29,7 @@ area_changes	143	2026-12-13
 battle2	14	2026-11-24
 battle_bg	61	2026-12-09
 battle_intros	81	2026-11-24
-battle_points	71	2026-12-10
+battle_points	82	2026-12-17
 canon_species	9	2026-11-24
 canon_species_alola	1	2026-12-06
 canon_species_galar	8	2026-12-08
@@ -63,7 +63,7 @@ galar_cup	37	2026-12-07
 galar_gates	160	2026-12-08
 galar_leaders	62	2026-12-07
 galar_live3d	227	2026-12-09
-galar_max_lair	108	2026-12-09
+galar_max_lair	108	2026-12-17
 galar_old_saves	8	2026-12-07
 galar_story	83	2026-12-09
 galar_story_2	58	2026-12-09
@@ -77,6 +77,7 @@ galar_story_8	37	2026-12-07
 galar_tools	35	2026-12-08
 galar_version	44	2026-12-06
 galar_quests	16	2026-12-08
+guide_arrow	50	2026-12-17
 guide_exits	12	2026-11-24
 gym_tms	10	2026-11-24
 held_more	16	2026-12-02
@@ -149,7 +150,7 @@ kanto_start	43	2026-11-24
 kanto_yellow	30	2026-11-24
 kitakami_games	41	2026-12-09
 night_tint	30	2026-12-14
-cam_drag	15	2026-12-12
+cam_drag	16	2026-12-17
 level_cap	9	2026-11-24
 loops	20	2026-11-24
 map_attacks	59	2026-11-29
@@ -394,7 +395,7 @@ form_abilities	17	2026-12-15
 galar_g8	23	2026-12-15
 galar_g9	26	2026-12-15
 galar_g10	22	2026-12-15
-galar_g11	22	2026-12-15
+galar_g11	23	2026-12-17
 galar_g11b	21	2026-12-15
 galar_g12	34	2026-12-15
 galar_g13	45	2026-12-15
@@ -417,3 +418,7 @@ paldea_starmobiles	16	2026-12-15
 paldea_named	38	2026-12-15
 trading	195	2026-12-15
 paldea_sea	29	2026-12-16
+free_cam	60	2026-12-17
+kalos_free	17	2026-12-17
+smooth_walk	22	2026-12-17
+live3d_ground	40	2026-12-17

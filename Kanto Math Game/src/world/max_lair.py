@@ -569,8 +569,9 @@ def buy(game, item, cost):
     story = game.story_manager
     if _ore(game) < cost:
         return f"You need {cost} Dynite Ore for that. (You have {_ore(game)}.)"
+    if not story.add_item(item, 1):   # (999 already: no trade, 12-17)
+        return f"Your Bag can't hold any more {forms.item_label(item)}."
     story.inventory[ORE] = _ore(game) - cost
-    story.add_item(item, 1)
     return f"You traded {cost} Dynite Ore for the {forms.item_label(item).upper()}!"
 
 

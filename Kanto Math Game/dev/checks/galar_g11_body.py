@@ -100,6 +100,10 @@ check(gw.buy(g, "NET_BALL", 50).startswith("You haven't") and not story.inventor
 gw.add(story, 5000)
 k = gw.tr(g, 2)[0]
 check(gw.buy(g, k, 5000).startswith("Here") and story.inventory.get(k) == 1 and gw.watts(story) == 0, "TR02 (Flamethrower) for 5,000 W")
+story.inventory["NET_BALL"] = story.MAX_ITEMS
+gw.add(story, 50)
+check("can't hold" in gw.buy(g, "NET_BALL", 50) and gw.watts(story) == 50, "a full Bag: no sale, the Watts stay yours")
+gw.add(story, -50); story.inventory.pop("NET_BALL")
 check(galar_dig.PRICE == 500, "the Digging Duo: 500 W a dig")
 gw.add(story, 500)
 st = town("WILD_AREA_NORTH", (214, 236))

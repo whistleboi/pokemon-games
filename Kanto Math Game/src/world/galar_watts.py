@@ -202,9 +202,11 @@ def buy(game, item, cost):
         return "Your Rotom Bike's turbo recharges faster now! (Upgrade %d of 3)" % n
     if tms.is_tm(item) and story.inventory.get(item, 0) > 0:
         return "You already have that TM."
-    if not spend(story, cost):
+    if watts(story) < cost:
         return "You haven't enough Watts for that."
-    story.add_item(item, 1)
+    if not story.add_item(item, 1):   # (999 already: no sale, 12-17)
+        return "Your Bag can't hold any more %s." % forms.item_label(item)
+    spend(story, cost)
     story.story_flags["gl_watt_bought"] = True   # (the Journal's page: J14)
     return "Here you are! (%s)" % (tms.label(game, item) if tms.is_tm(item) else forms.item_label(item))
 
@@ -248,6 +250,8 @@ def event(state_, ev, lines, show):
             item, price = highlight()
             if story.story_flags.get("gl_watt_highlight") == TODAY().isoformat():
                 show(["Watt Trader: I'm fresh out of my daily highlight. Check back tomorrow!"])
+            elif not story.has_room(item):
+                show(["Watt Trader: Today's highlight is %s, but your Bag can't hold any more of those!" % forms.item_label(item)])
             elif not spend(story, price):
                 show(["Watt Trader: Today's highlight is %s - just %s W! ...You haven't enough Watts, I'm afraid."
                       % (forms.item_label(item), format(price, ","))])

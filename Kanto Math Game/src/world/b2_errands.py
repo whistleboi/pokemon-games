@@ -144,6 +144,9 @@ def _berry_bunch(state, ev, show):
     if getattr(story, "money", 0) < 200:
         show([f"Today's bunch: five {name}s for $200! ...Oh, you're a bit short. Come back later!"])
         return
+    if not story.has_room(kind):
+        show([f"Today's bunch: five {name}s for $200! ...Oh, your Bag can't hold any more of them."])
+        return
     story.money -= 200
     story.add_item(kind, 5)
     story.story_flags[key] = _today()

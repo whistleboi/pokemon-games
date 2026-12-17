@@ -338,6 +338,8 @@ def event(state_, ev, lines, show):
             k, price = v
             if story.money < price:
                 return say(["Ingredients Seller: That's $%d - you're a bit short, I'm afraid." % price])
+            if not story.has_room(k):
+                return say(["(Your Bag can't hold any more %s.)" % label(k)])
             story.money -= price
             story.add_item(k, 1)
             say(["Ingredients Seller: And here you are! Cook up something scrummy, won't you?",

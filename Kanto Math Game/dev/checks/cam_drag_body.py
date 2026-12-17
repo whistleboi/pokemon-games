@@ -90,6 +90,8 @@ else:
 st = town("GALAR", "POSTWICK")
 if st._live():
     check(TC.can_swing(g), "Galar: the camera can turn")
+    check(abs(((st._cam_swing + 35.0) + 540) % 360 - 180) < 0.01 and st._cam_tilt == TC.TILT_RANGE[1], "  - and is as it was left in Paldea (12-16)")
+    st._cam_swing = st._cam_tilt = 0.0
     drag(st, -100, 40)
     check(abs(((st._cam_swing - 35.0) + 540) % 360 - 180) < 0.01 and abs(st._cam_tilt - 10.0) < 0.01,
           f"Galar: a drag left / down turns and tips it ({st._cam_swing}, {st._cam_tilt})")

@@ -86,6 +86,21 @@ SKY_LOW = -15.0   # (degrees: the sky picture's bottom row - alola_rom_tools/sms
 _SKY_IDX = {}
 
 
+_LIFTS = {}
+
+
+def _lifted_index(path):
+    """A scene folder's _lifted.json {scene: [[[x, y], height], ...]}, read once."""
+    if path not in _LIFTS:
+        try:
+            import json
+            with open(path, encoding="utf-8") as f:
+                _LIFTS[path] = json.load(f)
+        except (OSError, ValueError):
+            _LIFTS[path] = {}
+    return _LIFTS[path]
+
+
 def _skip_index(path):
     """A folder's _skip.json, {scene file stem: {"part": [its triangles, [first, last], ...], "hide": [part or [part, row], ...]}}: triangles a
     scene holds that its game never shows, left out, and parts not drawn, or not from a row south (Paldea's tunnel-mouth fades, 12-13;
@@ -347,17 +362,34 @@ def scene_dir(root, kind):
     return os.path.join(root or "assets", "3d", REGION_3D[kind])
 
 
+_FLOORS = {}   # folder -> its _floors.npz, unpacked
+
+
+def _floors(path):
+    """(rail heights, walk grid heights) for a scene file: arrays [y, x] in tiles, nan = none; (None, None) where its region has
+    no such file (only Unova's two do)."""
+    d, name = os.path.split(path or "")
+    if d not in _FLOORS:
+        p = os.path.join(d, "_floors.npz")
+        try:
+            _FLOORS[d] = dict(np.load(p)) if os.path.isfile(p) else {}
+        except Exception:
+            _FLOORS[d] = {}
+    z = name.split(".")[0].split("_")[0]
+    return _FLOORS[d].get("r" + z), _FLOORS[d].get("f" + z)
+
+
 def has_scene(game, zone, kind="b2"):
     """kind: "b2" Black 2's scenes (assets/3d/unova), "w1" Pokemon White's - Unova two years ago, the Memory Link (assets/3d/unova_past, 11-25)."""
     return os.path.exists(os.path.join(scene_dir(game.assets.assets_dir, kind), "%d.npz" % int(zone)))
 
 
-def _water(rgba, verts):
+def _water(rgba, verts, flat=True):
     """A ground piece that is the sea: every triangle flat, with a blue texture (11-21: Liberty Garden's sea sheet runs
     on under the whole island, 1.5 tiles below its grass, and the lowest-first height spread stood people on it, under
     the dock)."""
     ys = verts[:, 1].reshape(-1, 3)
-    if len(ys) == 0 or float((ys.max(1) - ys.min(1)).max()) > 0.05:
+    if len(ys) == 0 or flat and float((ys.max(1) - ys.min(1)).max()) > 0.05:   # (flat=False: a river running downhill too)
         return False
     px = rgba.reshape(-1, rgba.shape[-1])
     px = px[px[:, 3] > 0] if px.shape[1] > 3 else px
@@ -422,6 +454,8 @@ class Scene:
         _mp = _wp[:-4] + ".mist.npz"
         _md = np.load(_mp) if os.path.exists(_mp) else None   # (Area Zero's cloud layer as haze: _load_mist, for its flat sheet)
         solid, cam_solid = [], []
+        _leaves = os.path.basename(os.path.dirname(os.path.abspath(path))) in ("unova", "unova_past")
+        _room_ = "indoor" in data.files and int(data["indoor"]) and os.path.basename(os.path.dirname(os.path.abspath(path))) == "hisui"
         lo, hi = np.full(3, 1e9, np.float32), np.full(3, -1e9, np.float32)
         for i in sorted({k[1:] for k in data.files if k[:1] in ("v", "q") and k[1:].isdigit()}):
             verts, corner, rgba0 = _part(data, i)
@@ -440,17 +474,19 @@ class Scene:
                 verts[:, 0] -= ox
                 verts[:, 2] -= oz
             lo, hi = np.minimum(lo, verts[:, :3].min(0)), np.maximum(hi, verts[:, :3].max(0))
-            kind, rgba, verts = _fix(int(data["k" + i]), rgba0, verts)
+            kind, rgba, verts = _fix(int(data["k" + i]), rgba0, verts, glaze=not _room_)
             if kind in (0, 1):
                 solid.append(verts[:, :3].reshape(-1, 3, 3))
             if kind in (0, 1, 5):   # (what the camera behind you keeps out of and stays above: ground, buildings, scenery -
                 cam_solid.append(verts[:, :3].reshape(-1, 3, 3))   # Galar's hills are scenery, 12-06)
+            if kind in (0, 5) and _water(rgba, verts, False):   # (12-17: any blue sheet, sloping or not - what you surf on: walk_heights)
+                self.__dict__.setdefault("_swim", []).append(verts[:, :3].reshape(-1, 3, 3))
             if kind in (0, 5) and _water(rgba, verts):   # (the sea, a flat blue sheet: stood on only where there's nothing above it,
                 self.__dict__.setdefault("_water", []).append(verts[:, :3].reshape(-1, 3, 3))   # Liberty Garden's runs under the island)
                 # (kind 5 too, 12-02: Hisui's seas and lakes - a water mesh whose origin is off the map's crop was exported as
                 #  scenery, yet it lies under the map: you surf on its top, not on the bed under it)
-            elif kind == 0:
-                self.__dict__.setdefault("_kind0", []).append(verts[:, :3].reshape(-1, 3, 3))
+            elif kind == 0 and not (_leaves and (rgba[..., 3] > 100).mean() < 0.05):   # (12-17: nearly all air, no floor: White
+                self.__dict__.setdefault("_kind0", []).append(verts[:, :3].reshape(-1, 3, 3))   # Forest's leaves in the light, 17 over its path)
             elif kind == 1:   # (stairs, pier ramps: walked on where there's no ground of the block's own)
                 self.__dict__.setdefault("_kind1", []).append(verts[:, :3].reshape(-1, 3, 3))
             _hide = next((h for h in _skips.get("hide") or () if i == (h[0] if isinstance(h, list) else h)), None)
@@ -897,6 +933,17 @@ class Scene:
         return land
 
     def walk_heights(self, tiles, hint=None, high=(), low=()):
+        """The ground you walk on over a place's open tiles {(x, y): height}. Where the game's floor lies under the hill you
+        see, nothing drawn at its own level (a fifth of Galar Route 3's tiles), the hill's: you stood buried in it (12-16).
+        Those tiles are in the scene folder's _lifted.json, worked out by dev/tools/lift_feet.py."""
+        H = self._walk_heights(tiles, hint, high, low)
+        for t, h in _lifted_index(os.path.join(os.path.dirname(os.path.abspath(self.path)), "_lifted.json")).get(
+                os.path.splitext(os.path.basename(self.path))[0], ()):
+            if tuple(t) in H:
+                H[tuple(t)] = h
+        return H
+
+    def _walk_heights(self, tiles, hint=None, high=(), low=()):
         """The ground you walk on over a place's open tiles {(x, y): height}, worked out once (11-21): tiles with a single
         surface (or a road and its kerb) first, then outward a tile at a time from the lowest, each taking the surface nearest the neighbour it was reached from,
         so the street runs on under an awning, a planter or a ledge over it, and stairs climb step by step; hint(x, y)
@@ -910,7 +957,7 @@ class Scene:
         levels = {hint(*t) for t in tiles} if hint else set()
         if len(levels) == 1 and None not in levels:   # (one height for the whole floor: a level of a stacked room, the Gym's)
             lv = levels.pop()
-            return {t: min(ys, key=lambda v: abs(v - lv)) for t, ys in S.items() if ys}
+            return self._game_heights({t: min(ys, key=lambda v: abs(v - lv)) for t, ys in S.items() if ys}, S, (), False)
         H, todo = {}, []
         up = 1
         # (11-22, SoulSilver's floors: where two share a tile, our walk grid's own letter says which it means: `high`, a
@@ -924,6 +971,11 @@ class Scene:
                     w = (self.__dict__.get("_wet_h") or {}).get(t) or self._top(t[0], t[1], "_water", max)   # own sheet, where it lies over the bed: you surf on top, and
                     if w is not None and w > H[t]:              # the Pokemon carrying you shows)
                         H[t] = w
+                    over = []   # (12-17: a river's sheet slopes, so it isn't "the sea": Obsidian Falls, Bolderoll Slope, Gapejaw
+                    self._top(t[0], int(round(self.wz(*t))), "_swim", lambda v: over.extend(float(q) for q in v if H[t] < q < H[t] + 20) or 0.0)   # Bog had you ride on the bed)
+                    if over:
+                        near = [q for q in over if q < H[t] + 3]   # (deep water: the first sheet over the bed, Obsidian Falls' sea 11 up)
+                        H[t] = max(near) if near else min(over)
                 heapq.heappush(todo, (H[t], t))
             elif ys and self.bdhc is not None and ys[-1] - ys[0] >= 1.0:
                 # (two floors on a plain tile: the one the ground you SEE there lies on. The Safari Zone's raised grass has
@@ -972,6 +1024,72 @@ class Scene:
         for t, ys in S.items():
             if t not in H and ys:   # (cut off, as a seller boxed in by her stall: the lowest ground, not the awning)
                 H[t] = max(v for v in ys if v - ys[0] < 1.0)
+        return self._game_heights(H, S, low)
+
+    def _game_heights(self, H, S, low=(), grid=True):
+        """The heights Black 2 and White stand you at (12-17, <folder>/_floors.npz: kanto_handoff/unova_map_tools/floors.py),
+        where `H`, worked out from the model, is wrong. "r<zone>", a place walked along curves (the Elite Four's bridges,
+        Skyarrow, Victory Road): the floor nearest the game's height, or that height where the model has none. "f<zone>",
+        the walk grid's own: only where a floor lies just over your head, or none is near your feet, or you would stand well under
+        a floor drawn at the game's own height (Chargestone Cave's trenches, Marvelous Bridge's edge, Virbank's pier)."""
+        rail, flat = _floors(self.path)
+        if self.bdhc is not None and (not self.indoor or os.path.basename(self.path or "").split(".")[0] in ("D32", "D11R0101")):   # (both open air, marked as rooms for the black round them)
+            return self._seen_floor(H, S, low)
+        ox, oy = int(self.origin[0]), int(self.origin[1])
+        at = lambda A, x, y: float(A[y + oy, x + ox]) if A is not None and 0 <= y + oy < A.shape[0] and 0 <= x + ox < A.shape[1] else float("nan")
+        if rail is None and flat is None:
+            return H
+        flat = flat if grid else None   # (one level of a stacked room: the grid is the bottom one's)
+        snow = os.path.basename(self.path) == "113_winter.npz"
+        for t, ys in S.items():
+            blue = []   # (a blue floor passes for the sea, which surfaces() leaves out: Marvelous Bridge's, the PWT gate's carpet)
+            self._top(t[0], t[1], "_swim", lambda v: blue.extend(float(q) for q in v) or 0.0)
+            ys, h = ys + blue, H.get(t)
+            g = at(rail, *t)
+            if g == g:
+                if h is None or abs(h - g) > 1.3 or not ys or min(abs(v - h) for v in ys) > 0.3:
+                    near = min(ys, key=lambda v: abs(v - g)) if ys else g
+                    H[t] = near if abs(near - g) <= 1.3 else g
+                continue
+            if not ys:
+                continue
+            if h is not None and t in low:   # (the water you ride on, not the bed or the fall's foot under it: Routes 14, 20)
+                g = at(flat, *t)   # (or a deeper pool's top, where the grid says so)
+                H[t] = max([v for v in ys if h < v <= h + 1.3] or [v for v in ys if v > h and abs(v - g) <= 0.3] or [h])
+                continue
+            g = at(flat, *t)
+            if g == g and (h is None or (abs(g) > 0.3 and h < g or h < g - 1.2) and min(abs(v - g) for v in ys) <= (0.1 if h >= g - 1.2 else 0.35) or any(0.3 < v - h <= 1.7 for v in ys) or min(abs(v - h) for v in ys) > 0.45):
+                near = min(ys, key=lambda v: abs(v - g))
+                if abs(near - g) <= 0.6 and (h is None or abs(near - g) < abs(h - g) - 0.3):   # (else the street, not the ledge over it)
+                    H[t] = h = near
+            near = min(ys, key=lambda v: abs(v - h)) if h is not None else None
+            if h is not None and abs(near - h) > 1.3 and not abs(g - h) <= 1.3:
+                H[t] = near   # (neither the model nor the game has a floor there: White Forest, up among the treetops)
+            elif snow and h is not None and any(0.45 < v - h <= 1.2 for v in ys):
+                H[t] = max(v for v in ys if v - h <= 1.2)   # (deep snow: you walk on top, Icirrus City)
+        return H
+
+    def _seen_floor(self, H, S, low):
+        """Outdoors, where a game's own floor height lies nowhere near the ground you see (12-17: it gives a filler height under
+        ledges and corners it never lets you onto and our map does - Routes 35, 216, 221, 224, 230, the Frontier's lawns - so you
+        sank into them or stood in the air): the seen ground nearest it. Over 0.45 under it or 0.9 off; water keeps its own."""
+        def seen(t, *which):
+            ys = []
+            for w in which:
+                self._top(t[0], int(round(self.wz(*t))), w, lambda v: ys.extend(float(q) for q in v) or 0.0)
+            return ys
+        for t in S:
+            if t in low:
+                continue
+            h, ys = H.get(t), seen(t, "_kind0")
+            if not ys:
+                continue
+            near = min(ys) if h is None else min(ys, key=lambda v: abs(v - h))   # (None: a corner with no floor of the game's at all)
+            if h is not None:
+                off = lambda v: v - h > 0.45 or h - v > 0.9
+                if not off(near) or not all(off(v) for v in seen(t, "_kind1", "_water")):
+                    continue   # (a stair or a deck, a model over the ground; Sunyshore's blue walkways, which pass for water)
+            H[t] = round(near, 3)
         return H
 
     def _pre_heights(self, tiles, hint, high, low):
@@ -998,8 +1116,16 @@ class Scene:
             return True
         key = hash(tuple(sorted(tiles)))
         if key not in self._covers:
-            self._covers[key] = not self.holes(tiles)
+            self._covers[key] = all(self._own_floor(*t) for t in self.holes(tiles))
         return self._covers[key]
+
+    def _own_floor(self, x, y):
+        """Hisui and Galar: the game's own floor lies under tile (x, y), though the model drawn there was exported as scenery
+        (Galaxy Hall's floors, ten caves' edges, Galar Mine No. 2): no hole - they were drawn flat for it till 12-16."""
+        if self.bdhc is None or os.path.basename(os.path.dirname(os.path.abspath(self.path))) not in ("hisui", "galar"):
+            return False
+        zx, zy = int(x + self.origin[0]), int(round(y + self.origin[1]))
+        return 0 <= zy < self.bdhc.shape[0] and 0 <= zx < self.bdhc.shape[1] and bool((self.bdhc[zy, zx] == self.bdhc[zy, zx]).any())
 
     def release(self):
         """Free this scene's textures and buffers on the card (G6 12-11: let go of by _keep)."""
@@ -1613,7 +1739,7 @@ def _panes(rgba, reach=12):
     return rgba
 
 
-def _fix(kind, rgba, verts):
+def _fix(kind, rgba, verts, glaze=True):
     """(kind, picture, corners) with what the export left out put back (see the top)."""
     rgba = np.array(rgba, dtype=np.uint8)
     rgba[np.all(rgba[..., :3] == KEY, axis=-1), 3] = 0
@@ -1622,7 +1748,7 @@ def _fix(kind, rgba, verts):
     a = rgba[..., 3]
     seen = rgba[a > 0][:, :3]
     if not len(seen) or not (a == 0).any() or seen.min() < 190 or len(np.unique(seen, axis=0)) > 2:
-        if kind in (0, 1, 5) and len(verts) and float(verts[:, 1].max()) > 6.0:   # (a light sheet is tested first: the piers'
+        if glaze and kind in (0, 1, 5) and len(verts) and float(verts[:, 1].max()) > 6.0:   # (not Galaxy Hall, all of it 10 up: the crest on its carpet; a light sheet is tested first: the piers'
             rgba = _panes(rgba)   # cloud layer, 8 tiles up, had its gaps glazed into one solid white sheet, 11-21)
         return kind, rgba, verts
     verts = verts.copy()
@@ -1818,6 +1944,11 @@ def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, z
         tip = _tc.tilt(state)
         if tip:
             base = max(4.0, min(80.0, base + tip))
+        far = _tc.distance(state, indoor)   # (drawn back or in with the mouse wheel: 12-16)
+        dist *= far
+        ahead *= min(1.0, far)
+    else:
+        far = 1.0
     top = 70.0 if indoor else CAM_RISE
     a = math.radians(yaw)
     me = (px, py + lift, pz)
@@ -1840,7 +1971,7 @@ def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, z
         c, got = _try(base, dist)
         tries.append((base, dist, got))
         if got < dist * CAM_KEEP and not indoor and (not getattr(sc, "gap", False) or getattr(sc, "third", None)):   # (12-06, Jordan: "the camera can drop further back as it drops down, to
-            for p, d in CAM_LOW:                   #  keep line of sight" - lower and further back first, under what's over you; not in SoulSilver's /
+            for p, d in ((p, d * far) for p, d in CAM_LOW):   #  keep line of sight" - lower and further back first, under what's over you; not in SoulSilver's /
                                                    #  Platinum's block worlds, where a low look sees past the edge - but in Johto's,
                                                    #  12-07: its sky shows there now, Scene.third)
                 c, g2 = _try(p, d)
@@ -1867,7 +1998,7 @@ def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, z
             pitch, keep = q[0], q[2]
     if state is not None:   # (eased: up and out a little at a time, in at once so it never sees through a wall)
         was = getattr(state, "_cam_pd", None)
-        if was and abs(was[2] - yaw) < 90 and was[3] == indoor:
+        if was and abs((was[2] - yaw + 540) % 360 - 180) < 90 and was[3] == indoor:
             pitch = was[0] + (pitch - was[0]) * CAM_EASE
             keep = keep if keep < was[1] else was[1] + (keep - was[1]) * CAM_EASE
         state._cam_pd = (pitch, keep, yaw, indoor)

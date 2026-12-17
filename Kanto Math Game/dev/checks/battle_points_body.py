@@ -298,4 +298,22 @@ for _k, _v in _was.items():
 _mon = Pokemon(g.loader.fetch_specific(286), g.assets)
 check("SMELLING-SALTS" in _mv.preset_moves(g, _mon, ["SMELLINGSALT"]), "a set's SMELLINGSALT is Smelling Salts")
 
+print("a full Bag: no shop takes your payment for nothing (12-17)")
+from src.world import ash as _ash, pokeathlon_dome as _pd
+from src.states.game_corner import PrizeCounterState as _PCS, add_coins as _ac, coins as _co
+_bag = dict(story.inventory)
+check(story.has_room("POTION") and not story.inventory.update(POTION=story.MAX_ITEMS) and not story.has_room("POTION"), "999 is full")
+story.inventory["BLUE_FLUTE"] = story.MAX_ITEMS
+_ash.add(story, 1000); _was = _ash.ash(story)
+check("can't hold" in _ash.trade(g, "BLUE_FLUTE", 250) and _ash.ash(story) == _was, "the Glass Workshop keeps off your ash")
+story.story_flags["athlon_points"] = 99999
+_it = _pd.todays_prizes(story)[0][0]; story.inventory[_it] = story.MAX_ITEMS if not story.add_item(_it, 0) and story.has_room(_it) else story.inventory.get(_it, 0)
+check("can't hold" in " ".join(_pd.buy_prize(story, 0)) and story.story_flags["athlon_points"] == 99999, "the Athlete Shop keeps off your points")
+_can = _pd.data()["vending"][0][0]; story.inventory[_can] = story.MAX_ITEMS; _cash = story.money
+check("can't hold" in _pd.buy_drink(story, 0, False)[0] and story.money == _cash, "the vending machine gives no empty clang")
+_pc = _PCS(g, g.current_state); _ac(story, 9000); _was = _co(story); story.inventory["POTION"] = story.MAX_ITEMS
+_pc.buy(("ITEM", "POTION", 100))
+check("can't hold" in _pc.message and _co(story) == _was, "the Game Corner's counter keeps off your coins")
+story.inventory.clear(); story.inventory.update(_bag)
+
 print(f"##### {len(fails)} failures")

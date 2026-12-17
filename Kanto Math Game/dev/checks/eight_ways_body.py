@@ -41,6 +41,9 @@ else:
                     return (x, y)
         return None
 
+    # (12-16: Kalos's camera is free now, free_cam's checks. These are the rules of the live 3D regions it isn't free in -
+    #  Johto, Sinnoh, Unova -, tried on Kalos's maps with the switch off for it)
+    _tc.SWING_REGIONS = _tc.SWING_REGIONS - {"KALOS"}
     print("2) in a town (Santalune)")
     story.enter_region("KALOS")
     story.current_area_key = "SANTALUNE_CITY"; story.story_flags["visited_SANTALUNE_CITY"] = True

@@ -328,10 +328,14 @@ def event(state, ev, lines, show):
                 if story.money < c[2]:
                     show([f"{lot['owner']}: That's ${c[2]:,}... you've got ${story.money:,}. Come back with a little more!"])
                     return
-                story.money -= c[2]
-                got = appraise(lot, c)
-                story.add_item(got)
                 from src.world import hms
+                got = appraise(lot, c)
+                if not story.has_room(got):
+                    show([f"{lot['owner']}: Let's have a look... Oh! It's a {hms.item_name(got)}!",
+                          "...But your Bag can't hold any more of those. No charge, then!"])
+                    return
+                story.money -= c[2]
+                story.add_item(got)
                 show([f"You bought the {c[1]} for ${c[2]:,}.", f"{lot['owner']}: Let's have a look... Oh! It's a {hms.item_name(got)}!",
                       f"You received the {hms.item_name(got)}!"] + _grow(story, d, lot, 1))
             choices = [(f"{a[1]}  ${a[2]:,}", a) for a in antique_stock(lot)]

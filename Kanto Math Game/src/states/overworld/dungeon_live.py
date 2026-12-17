@@ -157,10 +157,14 @@ class RouteLive:
         from src.world import third_cam   # (12-06: behind your back, turned with you - src/world/third_cam.py)
         if getattr(sc, "indoor", False):   # (indoors: looking north, never turned - third_cam.fixed, 12-06)
             yaw = self._tp_yaw = 0.0
+        elif third_cam.free(self) and not focus:   # (the open-world regions: where you left it - swung() below, 12-16)
+            yaw = 0.0
         else:
             yaw = third_cam.yaw(self, third_cam.face8(self)) if not focus else (getattr(self, "_tp_yaw", None) or 0.0)
         if not focus:   # (turned N / E / S / W by the CAMERA button: Hisui, Paldea - 12-06)
             yaw += third_cam.swung(self, self.game)
+            if third_cam.free(self) and not getattr(sc, "indoor", False):
+                self._tp_yaw = yaw   # (a scene looking elsewhere keeps your angle)
         m = getattr(self, "_live_map", None) or {}
         fl = (m.get("floors") or [])[self.run.index] if m.get("floors") and self.run.index < len(m["floors"]) else {}
         rc = (fl or {}).get("cam3d") if getattr(sc, "indoor", False) else None   # (a room's own camera: Paldea's lighthouse - 12-06)
@@ -421,6 +425,7 @@ class RouteLive:
             if p is None:
                 return pygame.Rect(-999, -999, TILE, TILE)
             return pygame.Rect(int(view.x + p[0] - TILE / 2), int(view.y + p[1] - TILE), TILE, TILE)
+        at.ground = __import__("src.world.guide_arrow", fromlist=["live_ground"]).live_ground(sc, size, cam, h, view)
         screen.set_clip(view)
         self._draw_cave_light(screen, at(*self.run.player).center)   # (a dark cave: a small light round you, till Flash)
         self._draw_tap_marks(screen, at)
@@ -463,5 +468,7 @@ class RouteLive:
         for ex, ey in emotes:
             r = at(int(round(ex)), int(round(ey)))
             theme.shadow_text(screen, "!", fonts["label"], r.centerx - 4, r.y - 34, color=(230, 60, 50))
+        if self.mode == "MAP" and not self._backdrop:
+            self._draw_guide(screen, at)   # (the guide arrow: the live routes never had the marker; 12-16)
         screen.set_clip(None)
         return at
