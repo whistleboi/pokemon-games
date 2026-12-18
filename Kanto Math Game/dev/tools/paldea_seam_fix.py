@@ -24,7 +24,7 @@ spec.loader.exec_module(PL)
 STEP, NEAR = 1.0, 1.0   # (tiles: a crossing's step; how far a moved tile may then stand from any of its own neighbours)
 LIFTED = "assets/3d/paldea/_lifted.json"
 WRITE = "write" in sys.argv
-MODE = "seam" if "seam" in sys.argv else "cross"
+MODE = "seam" if "seam" in sys.argv else "drops" if "drops" in sys.argv else "cross"   # (drops: no moves, only the drop list)
 HELD = ("AREA_ZERO_", "UNDERDEPTHS_")
 
 PL.load_sweep()
@@ -296,3 +296,42 @@ def settle(write, before):
 
 if "settle" in sys.argv:
     settle(WRITE, next(a for a in sys.argv if a.endswith(".pkl")))
+
+
+def seam_drops(write):
+    """(12-18, Jordan on the held crossings: "Drop down, can't climb") Every crossing between two maps a step or more apart
+    is a one-way drop, as Scarlet's cliffs are: from the high side you hop down to the lower map; from below it's shut
+    (round by the path, or up on Koraidon / Miraidon once it climbs). Written beside the in-scene drops, in
+    assets/3d/paldea/_cliffs.json "_seams": [[high map, x, y, low map, x, y, metres]] (town-map keys, the edge tiles)."""
+    PL.measure(sweep=False, log=lambda *a: None)
+    rows = sorted({tuple(r[:6]): r for r in PL.STEPS}.values())
+    print("crossings a step or more apart: %d (%d maps meeting)" % (len(rows), len({(r[0], r[3]) for r in rows})))
+    # Only where the low map has another way up to the high one: a crossing that is every way between the two (a cave
+    # mouth, a city gate, Area Zero's descent) is a passage, not a cliff beside a path - shut, it would strand you. Those
+    # stay open both ways and held, listed for the report.
+    up = collections.defaultdict(set)
+    for r in rows:
+        up[(r[3], r[0])].add((r[4], r[5]))
+    only = {}
+    for (lo, hi), s in up.items():
+        m = PL.TM[lo.split(":")[0]]
+        m = (m.get("rooms") or {}).get(lo.split(":")[1]) if ":" in lo else m
+        chars = {c for c, v in (m.get("exits") or {}).items() if v == hi}
+        ways = {(x, y) for y, row in enumerate(m["art"]) for x, c in enumerate(row) if c in chars}
+        if ways and ways <= s:
+            only[(lo, hi)] = len(ways)
+    rows = [r for r in rows if (r[3], r[0]) not in only]
+    print("the only way between two maps, held open (%d): %s" % (len(only), sorted(only.items())))
+    print("one-way drops: %d (%d maps meeting)" % (len(rows), len({(r[0], r[3]) for r in rows})))
+    if write:
+        path = PL.DROPS_FILE
+        have = json.load(open(path, encoding="utf-8"))
+        have["_seams"] = rows
+        have["_passages"] = [[lo, hi, n] for (lo, hi), n in sorted(only.items())]
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(dict(sorted(have.items())), f, separators=(",", ":"))
+        print("written:", path)
+
+
+if "drops" in sys.argv:
+    seam_drops(WRITE)

@@ -34,6 +34,26 @@ LAYER = 4.0         # two open tiles side by side, 8 m or more apart: two layers
 WATER_NEAR = 0.15   # water drawn this far over your feet: you wade (30 cm)
 OVER_HEAD = 0.8     # this far: it's over your head (1.6 m)
 KEEP = 200
+DROPS_FILE = "assets/3d/paldea/_cliffs.json"   # "_seams": [[high map, x, y, low map, x, y, metres]] (12-18, Jordan: drop down, can't climb)
+STEPS = []          # (every crossing a step apart, as the last seams() found it: the drop writer's list)
+DROPS, PASSES = set(), set()
+
+
+def drops():
+    """The crossings written as one-way drops: {(high map, x, y, low map, x, y)}."""
+    try:
+        return {tuple(r[:6]) for r in json.load(open(DROPS_FILE, encoding="utf-8")).get("_seams", [])}
+    except (OSError, ValueError):
+        return set()
+
+
+def passages():
+    """{(low map, high map)}: two maps whose every way between is a step apart - a cave mouth, a gate, Area Zero's descent -
+    held open both ways (DROPS_FILE "_passages"), as shutting the way up would strand you."""
+    try:
+        return {(r[0], r[1]) for r in json.load(open(DROPS_FILE, encoding="utf-8")).get("_passages", [])}
+    except (OSError, ValueError):
+        return set()
 DUMP = {}           # the ground sweep's dump (live3d_ground SWEEP=sv_ DUMP=1): the height the game stands you at, per tile
 SWEEP = {}          # and its counts per place (sweep_sv.jsonl)
 
@@ -313,7 +333,10 @@ def seams(layers):
                 rec["tiles"] = {"step": step_bad[:KEEP], "gap": gap_bad[:KEEP], "water": wet_bad[:KEEP]}
                 if any(rec[k] for k in ("open_in_both", "step", "gap", "water")) or worst_gap or worst_step:
                     out["%s|%s" % (a, b)] = rec
-        # crossings: an exit tile of a map leads to a tile of the next; in one world they are the same spot
+        # crossings: an exit tile of a map leads to a tile of the next; in one world they are the same spot. One a step or more
+        # apart is held (both scenes draw both levels: a real cliff) and counts as fixed only as a one-way drop - written in
+        # DROPS_FILE from the high side down, the way the heights fall now (12-18, Jordan: "Drop down, can't climb")
+        key = {n: (lambda k: k[0] if k[1] is None else "%s:%s" % (k[0], k[1]))(grid_of(layers[n][0])) for n in names}
         for a in names:
             ea, (wa, oa, sa, ta, ma) = layers[a]
             ex = ma.get("exits") or {}
@@ -331,12 +354,19 @@ def seams(layers):
                 h_from = float(wa[y, x]) if wa[y, x] == wa[y, x] else None
                 h_to = float(hb[to[1], to[0]]) if 0 <= to[1] < hb.shape[0] and 0 <= to[0] < hb.shape[1] and hb[to[1], to[0]] == hb[to[1], to[0]] else None
                 dh = abs(h_from - h_to) if h_from is not None and h_to is not None else None
-                rec = out.setdefault("%s>%s" % (a, b), {"cross": 0, "cross_far": [], "cross_step": []})
+                rec = out.setdefault("%s>%s" % (a, b), {"cross": 0, "cross_far": [], "cross_step": [], "n_drop": 0})
                 rec["cross"] += 1
                 if off > 3:
                     rec["cross_far"].append([x, y, off])
                 if dh is not None and dh > STEP:
-                    rec["cross_step"].append([x, y, round(dh, 2)])
+                    hi, lo = ((key[a], x, y), (key[b], to[0], to[1])) if h_from > h_to else ((key[b], to[0], to[1]), (key[a], x, y))
+                    STEPS.append(list(hi + lo) + [round(dh * 2, 1)])
+                    if hi + lo in DROPS:
+                        rec["n_drop"] += 1
+                    elif (lo[0], hi[0]) in PASSES:
+                        rec["n_pass"] = rec.get("n_pass", 0) + 1
+                    else:
+                        rec["cross_step"].append([x, y, round(dh, 2)])
     for k, rec in out.items():
         if ">" in k:
             rec["n_far"], rec["n_step"] = len(rec["cross_far"]), len(rec["cross_step"])
@@ -348,6 +378,9 @@ def measure(sweep=True, only=None, log=print):
     """{scenes, seams}: with sweep, the ground sweep's heights where it walked (dev/checks/out/dump_sv.pkl); without, each
     scene's stored heights only (what the suite paldea_lockdown measures: no 3D card needed)."""
     rep, layers = {}, {}
+    global DROPS, PASSES
+    DROPS, PASSES = drops(), passages()
+    del STEPS[:]
     if sweep:
         load_sweep()
     log("sweep: %d places dumped, %d counted" % (len(DUMP), len(SWEEP)))
@@ -371,7 +404,7 @@ def main():
     os.makedirs(os.path.dirname(outp), exist_ok=True)
     json.dump({"scenes": rep, "seams": S}, open(outp, "w", encoding="utf-8"), default=float)
     for k, v in S.items():
-        bad = {a: v[a] for a in ("open_in_both", "step", "gap", "water", "n_far", "n_step") if v.get(a)}
+        bad = {a: v[a] for a in ("open_in_both", "step", "gap", "water", "n_far", "n_step", "n_drop", "n_pass") if v.get(a)}
         if bad:
             print("seam", k, bad, "worst", v.get("worst_step"), v.get("worst_gap"))
     return rep, S
