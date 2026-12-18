@@ -1,6 +1,6 @@
 # Johto's Town Map painted in Hisui's style (Jordan 12-17: "can you try copying the art style of hisui for a johto map?"
 # ... "Wire it in"): HGSS's Johto (its own artwork's shape and landmarks) painted as Legends: Arceus's map, built by
-# dev/builders/johto_painted_map.py. From a Johto save (read, never written): the map opens painted and smooth, every
+# dev/builders/painted_map.py (painted_maps/johto.py). From a Johto save (read, never written): the map opens painted and smooth, every
 # point stands on its own town, pointing names a place, Fly picks a town you've been to, the roamers' spots are on it.
 #   bash dev/checks/run.sh johto_painted_map
 import glob

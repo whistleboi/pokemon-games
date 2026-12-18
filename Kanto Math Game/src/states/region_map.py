@@ -8,7 +8,7 @@ assets/data/map_points.json puts them (dev/builders/build_map_points.py).
   active Journal mission points to (a gold marker, see src/world/guide.py).
 - HISUI (12-15): Legends: Arceus's own maps, the whole region and each land's (src/states/hisui_map.py).
 - KANTO (12-17): FireRed's own Town Map, its places square by square (src/states/frlg_map.py).
-- JOHTO (12-17): HGSS's Johto painted in Hisui's style (dev/builders/johto_painted_map.py, "look": "painted").
+- JOHTO (12-17): HGSS's Johto painted in Hisui's style (dev/builders/painted_map.py, "look": "painted"; every region to follow).
 - FLY: tap a town you've visited, then FLY. LIST opens the town list (FlyState) instead.
 Tabs switch between the regions you've been to."""
 import json

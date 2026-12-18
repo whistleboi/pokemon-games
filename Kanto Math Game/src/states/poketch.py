@@ -145,6 +145,8 @@ class PoketchState(GameState):
         if "map" not in _cache:   # (once: Journeys' Sinnoh town map, as the Town Map's)
             from src.states.region_map import map_data
             entry = (map_data(self.game).get("region_maps") or {}).get("SINNOH")
+            if entry and entry.get("pixel_file"):   # (a painted Town Map: the Poketch keeps the game's own pixel map)
+                entry = {"file": entry["pixel_file"], "points": entry.get("pixel_points") or {}}
             got = None
             if entry:
                 try:

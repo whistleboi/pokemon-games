@@ -1,0 +1,129 @@
+# Painting a region's Town Map in Hisui's style
+
+How-to for any helper, another AI included (written 12-17 for Gemini). Johto is done and in the game. Do every other
+region the same way, one region at a time.
+
+## What Jordan wants
+
+- Every region's Town Map looks like Legends: Arceus's map (`assets/graphics/region_maps/hisui/hisui.jpg`): a parchment
+  painting with a teal sea and ink wave strokes, sandy shores inside a brown ink coast, soft olive land with darker woods,
+  and a few big, soft mountains. It has sketched villages and landmarks, and cream clouds with a faint yellow-brown wash
+  along their lower edges.
+- Jordan's own words:
+  - "take the true game map shape, then the art style of hisui". The shape comes from the region's own game art, never
+    from the stylized world map picture in Downloads.
+  - "the buildings on the maps should look more hand drawn like an artist sketch"
+  - "the sketch should resemble the actual building". A landmark must look like the real one.
+  - "Your work overrides the new kanto map". Kanto's FireRed pixel map is replaced too.
+- Johto is the example. Look at `assets/graphics/region_maps/johto_painted.jpg`, then at its data:
+  `dev/builders/painted_maps/johto.py`.
+
+## The files
+
+| File | What it is |
+|---|---|
+| `dev/builders/painted_map.py` | The painter, shared by every region. Change it only to add a landmark drawing (see step 6). |
+| `dev/builders/painted_maps/<region>.py` | One region's data: places, routes, landmarks, and the colour rules that read its artwork. |
+| `assets/data/map_points.json` → `region_maps` → `<REGION>` | The game's Town Map entry. `--wire` writes it. |
+| `dev/checks/johto_painted_map_body.py` | Johto's in-game check. Copy it for each region. |
+
+Regions still to do (the `region_maps` keys): KANTO, HOENN, SINNOH, UNOVA, KALOS, ALOLA, GALAR, SEVII, ORANGE, ORRE,
+DECOLORE. Leave HISUI alone: it is the original. Paldea has no `region_maps` entry yet (it uses the world map), so it needs a
+new entry and a `views` check. Ask the hub before doing Paldea.
+
+## Steps for one region (Kanto as the example)
+
+Work on your own branch. Run every command from the `Kanto Math Game` folder.
+
+1. **Get the artwork.** Open the region's page on Bulbapedia (for example `https://bulbapedia.bulbagarden.net/wiki/Kanto`).
+   - Click the region's artwork in the infobox, open the full-size file, and save it from the browser. Scripts are
+     blocked there.
+   - Prefer the newest main-series game's art of the region (Johto used HeartGold/SoulSilver's).
+   - Keep the file outside the repo (`pokemon-games/sources/maps/`). It is a tracing source and is never shipped.
+   - Shrink it to 1024 wide:
+     `python -c "from PIL import Image as I; i=I.open('kanto_art.png').convert('RGB'); i.resize((1024, round(i.height*1024/i.width)), I.LANCZOS).save('kanto_1024.png')"`
+   - Crop off any blank border first.
+2. **Make the region's file.** Copy `painted_maps/johto.py` to `painted_maps/kanto.py`, then set:
+   - `KEY = "KANTO"`
+   - `FILE = "graphics/region_maps/kanto_painted.jpg"`
+   - `ART = (1024, <height>)`
+   - `ROUTE_PREFIX = "KANTO_ROUTE_"`
+3. **Fit the colour rules.** `rules()` decides from the artwork's colours what is sea, what is highland (where mountains
+   go) and what is snow. Each region's art uses different colours, so change the numbers. Look at the result with:
+   `python dev/builders/painted_map.py kanto kanto_1024.png --masks masks.png`
+   Blue is sea, green is land, brown is mountains and white is snow. Fix stray bits with simple boxes, as
+   Johto's file does (`sea |= (yy > 560) & (xx < 300)`).
+   - `ML, MT, MR, MB` add sea around the art.
+   - `COAST_LEFT`, `COAST_TOP`, `COAST_RIGHT` and `COAST_BOTTOM` close the land on that side. Otherwise the land runs on
+     off the map, as Johto's north does under fog.
+   - Where the real game shows a neighbouring region, run the land off that edge and name it with `EXTRA_LABELS`.
+     Johto shows "Kanto" this way.
+4. **Read coordinates off a grid.** Everything below is in the 1024-wide artwork's pixels. Make a gridded copy to read
+   them from:
+   `python -c "from PIL import Image as I, ImageDraw as D; i=I.open('kanto_1024.png').convert('RGB'); d=D.Draw(i); [d.line((x,0,x,i.height),fill=(255,0,0) if x%100==0 else (255,255,255)) for x in range(0,i.width,20)]; [d.line((0,y,i.width,y),fill=(255,0,0) if y%100==0 else (255,255,255)) for y in range(0,i.height,20)]; i.save('kanto_grid.png')"`
+   Zoom in on parts of it to read positions.
+5. **Fill in the data.**
+   - `PLACES`: every town, as `(name, x, y, "city" or "town")`. The name is painted on the map.
+   - `POINTS`: every key the region's Town Map has now. List them with:
+     `python -c "import json; print(list(json.load(open('assets/data/map_points.json',encoding='utf-8'))['region_maps']['KANTO']['points']))"`
+     `--wire` refuses to run if one is missing. Kanto's FireRed map has 56 points, including routes and caves, so place
+     each on its own spot: a route somewhere along its trail, a cave where its entrance is drawn.
+   - `SPOTS`: small names such as caves, forests and lakes.
+   - `ROUTES`: dotted land trails, each a list of points. `SEA_ROUTES`: dashed lanes over water. `RIVERS`.
+   - `LANDMARKS`: `(kind, x, y)`, with (x, y) the bottom middle of the drawing.
+   - `TOWN_STYLE`: `"trad"` (thatched, as in Ecruteak), `"block"` (city blocks, as in Goldenrod), or the default
+     houses. Every town gets a red-roofed Pokémon Center and a blue-roofed Mart.
+   - `SHIFT`: nudges a town's label when two labels overlap.
+   - `CLOUDS`: `(x, y, width)` in map pixels. A negative y counts from the bottom. Put them over the places not yet
+     reached and in the sea's corners, as Hisui's map does.
+   - `BIG_PEAKS` and `CAP_NEAR`: one great snowy mountain, and snowy tops on the peaks near it. Use them only where the
+     region has one (Johto's Mt. Silver; Kanto has none, so leave both empty).
+   - `ROUTE_AT`: where each route sits, for the roaming Pokémon. Only regions in `src/world/roamers.py` `MAP_AT` need
+     it (Kanto, Sinnoh, Hoenn, Kalos). Leave it empty for the others.
+6. **Landmarks.** The kinds already drawn in `painted_map.py` `landmark()` are:
+   - `tin`, a nine-tier pagoda; `burned`, a charred hall; `sprout`, a pagoda in a pond;
+   - `lighthouse`, a tower block with its lamp; `radio`, a stepped spire with an antenna;
+   - `park`, a round lawn; `ruins`, stone chambers; `rocks`, sea rocks with a whirlpool.
+
+   For a new building, such as Kanto's Silph Co., Celadon Department Store, the Pokémon Tower, the Power Plant or the
+   S.S. Anne, add an `elif kind == "...":` branch. Copy the nearest existing one and use `box3`, `eave_roof` and
+   `sketch` so it looks hand-drawn. First look at the real building in the region's artwork or the game, then match its
+   shape and colours. Do not draw a generic tower.
+7. **Preview and compare.** Run:
+   `python dev/builders/painted_map.py kanto kanto_1024.png kanto_painted.png`
+   Look at it beside `hisui.jpg` and beside the region's artwork. Check that:
+   - the coast matches the game;
+   - every town is on its spot;
+   - no label covers another;
+   - the landmarks look like the real ones;
+   - the clouds don't hide a town.
+
+   Send Jordan the side-by-side before you wire anything.
+8. **Wire it in** (after Jordan says yes): `python dev/builders/painted_map.py kanto kanto_1024.png --wire`
+   - This writes the picture and the `map_points.json` entry.
+   - The old picture and points are kept as `pixel_file` and `pixel_points`, for code drawn on them: Hoenn's soaring and
+     the Sinnoh Poketch already read those.
+   - If it prints `roamers.MAP_AT`, copy those numbers into `src/world/roamers.py` for the region (Kanto's are `KANTO_AT`,
+     so give them the same `KANTO_ROUTE_*` keys).
+   - **Kanto only:** its FireRed map was drawn by `src/states/frlg_map.py` (squares, heads, wings). With `"look": "painted"`
+     that code no longer runs and the general marker drawing takes over. Section 1 of `dev/checks/town_maps_body.py`
+     checks the FireRed map; rewrite it for the painted map, as Johto's check does.
+9. **Check it.**
+   - Copy `dev/checks/johto_painted_map_body.py` to `kanto_painted_map_body.py`. Change the region, the town keys, the
+     playthrough save (`kanto_playthrough`, an early-ish save) and the places it points at and flies to.
+   - Add its line to `dev/checks/suites.txt` and its count to `dev/checks/baseline.tsv`.
+   - Run `bash dev/checks/run.sh kanto_painted_map`, plus the suites that read the region's map:
+     - all regions: `town_maps`;
+     - roaming Pokémon: `kanto_events`, `johto_events`, `sinnoh_gaps`, `hoenn_side`, `kalos_g3`;
+     - Hoenn: `hoenn_soaring3d`.
+   - Each must end `##### 0 failures`.
+10. **Credit it.** Add a `CREDITS.md` line like Johto's ("Johto's Town Map"). Name the artwork the shape was traced from.
+11. **Commit** on your branch, then send the hub the commit, the checks and the shared files touched. The hub merges.
+
+## Tips
+
+- A painting takes about 8 seconds. `--masks` is instant, so get `rules()` right first.
+- Labels: city names are 32 px and town names 28. Keep them off the routes' dots and off each other.
+- Woods come from noise (`forest_field`). If a region's art shows big forests in a place (Viridian Forest, Ilex), more
+  pines there is fine, but keep the painter shared.
+- Keep each region's file self-contained. Every region should look like the same artist drew it.

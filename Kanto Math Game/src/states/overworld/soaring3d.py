@@ -679,7 +679,8 @@ class Soaring3DState(PlayState):
     def _map_points(self):
         try:
             with open(os.path.join(self.game.assets.assets_dir, "data", "map_points.json"), encoding="utf-8") as f:
-                return (json.load(f).get("region_maps", {}).get("HOENN") or {}).get("points") or {}
+                e = json.load(f).get("region_maps", {}).get("HOENN") or {}
+                return e.get("pixel_points") or e.get("points") or {}   # (the game's own 480 x 320 map, kept if Hoenn's is painted)
         except (OSError, ValueError):
             return {}
 

@@ -1,16 +1,15 @@
-"""Johto's region map painted in Hisui's style (Jordan 12-17: "can you try copying the art style of hisui for a johto map?").
+"""Every region's Town Map painted in Hisui's style (Jordan 12-17: "Your work overrides the new kanto map. your work was what
+I was going for"). Legends: Arceus's map (assets/graphics/region_maps/hisui/hisui.jpg) is a painting on parchment: a teal sea
+with ink wave strokes, sandy shores inside a brown ink coastline, soft olive land with darker woods, big soft mountains,
+sketched villages and landmarks, and cream clouds with a warm wash under them. This paints a region that way. Its true
+shape is read from the region's own official artwork; each region's places, routes, landmarks and colour rules live in
+dev/builders/painted_maps/<region>.py (johto.py is the first; copy it for a new one).
 
-Legends: Arceus's map (assets/graphics/region_maps/hisui/hisui.jpg) is a painting on parchment: a teal sea with ink wave
-strokes, sandy shores inside a brown ink coastline, soft yellow-green land, mountains drawn as peaks (lit on one side,
-shaded on the other), little pines for forests, a village drawn as a few houses, and cream clouds with ink edges. This
-paints Johto that way. Where everything is - the coast, the sea, the highlands, Mt. Silver's snow - is read from
-HeartGold / SoulSilver's own picture of the region (Bulbapedia's JohtoMap.png, the game's artwork; only its shapes are
-used, at 1024 x 687); the towns, routes and landmarks are placed on it by hand from the same picture.
-
-    python dev/builders/johto_painted_map.py <the artwork, 1024 wide> [out.png]     (a picture to look at)
-    python dev/builders/johto_painted_map.py <the artwork, 1024 wide> --wire       (into the game: the picture, and
-        map_points.json's Johto Town Map with its points on it; prints the roamers' spots for src/world/roamers.py)
-Jordan 12-17, after four takes: "Wire it in".
+    python dev/builders/painted_map.py <region> <the artwork> [out.png]   (a picture to look at)
+    python dev/builders/painted_map.py <region> <the artwork> --masks [out.png]   (how the region's rules() read the art)
+    python dev/builders/painted_map.py <region> <the artwork> --wire      (into the game: the picture, and map_points.json's
+        Town Map entry for the region with its points on it; prints the roamers' spots for src/world/roamers.py)
+How to make a new region's (for another AI too): dev/builders/painted_maps/HOWTO.md
 """
 import math
 import os
@@ -22,10 +21,8 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, "..", "..", "assets", "fonts", "AlegreyaSC-Bold.ttf")
-ML, MT, MR, MB = 120, 10, 70, 30   # (sea added round the artwork, in its pixels; Kanto runs on east)
 W = 1920
-K = W / (1024 + ML + MR)            # (the artwork's frame -> ours)
-H = int((687 + MT + MB) * K)
+R = None   # (the region being painted: use())
 
 INK = (84, 60, 40)            # (Hisui's own colours, sampled from its painting)
 SAND = (228, 199, 137)
@@ -36,52 +33,18 @@ LAND_DARK = (148, 160, 100)
 ROCK = (191, 175, 120)
 PAPER = (236, 222, 186)
 
-# places, in the artwork's frame: (name, x, y, kind)  kind: city / town / spot / sea
-PLACES = [
-    ("Cianwood City", 96, 338, "town"), ("Olivine City", 270, 322, "city"), ("Goldenrod City", 386, 428, "city"),
-    ("Ecruteak City", 426, 236, "city"), ("Violet City", 516, 318, "city"), ("Azalea Town", 452, 545, "town"),
-    ("Cherrygrove City", 584, 466, "town"), ("New Bark Town", 702, 470, "town"), ("Mahogany Town", 580, 234, "town"),
-    ("Blackthorn City", 702, 228, "city"), ("Silver League", 946, 322, "town")]
-SPOTS = [("Lake of Rage", 560, 112), ("Ilex Forest", 412, 500), ("National Park", 378, 298), ("Ruins of Alph", 436, 360),
-         ("Mt. Mortar", 505, 196), ("Mt. Silver", 900, 268), ("Whirl Islands", 250, 425), ("Union Cave", 525, 450),
-         ("Ice Path", 640, 206), ("Tohjo Falls", 902, 452), ("Safari Zone", 30, 388)]
-ROUTES = [   # (dotted trails; "sea": over the water)
-    [(584, 466), (640, 463), (702, 470)],                                   # 29
-    [(702, 470), (760, 472), (840, 468), (902, 462), (930, 440), (932, 380), (946, 322)],   # 27, 26
-    [(946, 322), (902, 318), (900, 250)],                                   # 28
-    [(584, 466), (590, 410), (592, 350), (588, 322), (540, 318)],          # 30, 31
-    [(516, 330), (506, 380), (505, 440), (488, 468), (462, 520), (452, 545)],   # 32, 33
-    [(452, 545), (414, 512), (398, 470), (390, 445)],                      # Ilex, 34
-    [(386, 410), (386, 340), (378, 300)],                                   # 35
-    [(378, 300), (430, 302), (480, 306), (516, 318)],                       # 36
-    [(440, 302), (434, 262), (426, 240)],                                   # 37
-    [(410, 236), (340, 236), (288, 242), (286, 285), (272, 318)],          # 38, 39
-    [(578, 234), (565, 180), (560, 122)],                                   # 43
-    [(442, 240), (500, 244), (540, 240), (578, 234)],                       # 42
-    [(580, 234), (630, 238), (668, 234), (702, 228)],                       # 44, Ice Path
-    [(702, 240), (690, 280), (690, 400), (660, 440), (640, 463)],          # 45, 46
-    [(96, 360), (60, 390), (18, 400)],                                      # 47, 48
-]
-SEA_ROUTES = [[(285, 350), (262, 390), (220, 392), (160, 372), (120, 350)]]   # 40, 41
-RIVERS = [[(700, 236), (690, 280), (688, 400), (720, 430), (760, 468)], [(0, 396), (40, 404), (80, 418)],
-          [(560, 130), (566, 170), (575, 225)]]
-LANDMARKS = [("tin", 418, 196), ("burned", 400, 222), ("sprout", 524, 282), ("lighthouse", 254, 314), ("radio", 356, 410),
-             ("park", 378, 302), ("ruins", 432, 350), ("rocks", 226, 404), ("rocks", 264, 402), ("rocks", 230, 432), ("rocks", 266, 434)]
-# (each after HGSS's own artwork of Johto: the Tin Tower in the trees north of Ecruteak, the Burned Tower in it, Sprout
-# Tower in Violet's pond, Olivine's lighthouse on its north-west edge, the Radio Tower on Goldenrod's west waterfront)
-
-
-# The Town Map's points (map_points.json "region_maps" JOHTO), in the artwork's frame: each town on its own houses.
-POINTS = {
-    "NEW_BARK_TOWN": (702, 470), "CHERRYGROVE_CITY": (584, 466), "VIOLET_CITY": (516, 318), "AZALEA_TOWN": (452, 545),
-    "GOLDENROD_CITY": (386, 428), "ECRUTEAK_CITY": (426, 236), "OLIVINE_CITY": (270, 322), "CIANWOOD_CITY": (96, 338),
-    "MAHOGANY_TOWN": (580, 234), "BLACKTHORN_CITY": (702, 228), "RUINS_OF_ALPH": (432, 350),
-    "ECRUTEAK_DANCE_THEATER": (446, 226), "POKEATHLON_DOME": (390, 385), "OLIVINE_LIGHTHOUSE": (254, 312),
-    "MR_POKEMONS_HOUSE": (592, 385), "MT_SILVER_CITY": (900, 300), "SILVER_LEAGUE_PLATEAU": (946, 322)}
-# Where each route sits, for the roaming beasts (src/world/roamers.py MAP_AT): along its trail.
-ROUTE_AT = {29: (640, 463), 30: (590, 410), 31: (565, 320), 32: (506, 400), 33: (470, 520), 34: (394, 470), 35: (386, 365),
-            36: (450, 304), 37: (434, 262), 38: (340, 236), 39: (287, 270), 42: (510, 242), 43: (565, 170), 44: (630, 236),
-            45: (690, 320), 46: (660, 440)}
+def use(name):
+    """Paint this region next: its module's places and rules become the painter's (and the frame's size)."""
+    global R, K, H
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("painted_" + name, os.path.join(HERE, "painted_maps", name + ".py"))
+    R = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(R)
+    for k in ("ML", "MT", "MR", "MB", "PLACES", "SPOTS", "ROUTES", "SEA_ROUTES", "RIVERS", "LANDMARKS", "POINTS", "ROUTE_AT",
+              "TOWN_STYLE"):
+        globals()[k] = getattr(R, k)
+    K = W / (R.ART[0] + ML + MR)       # (the artwork's frame -> ours)
+    H = int((R.ART[1] + MT + MB) * K)
 
 
 def P(x, y):
@@ -95,12 +58,7 @@ def masks(art):
     hgt = a.shape[0]
     yy = np.arange(hgt)[:, None] * np.ones((1, a.shape[1]))
     xx = np.arange(a.shape[1])[None, :] * np.ones((hgt, 1))
-    sea = ((b > r + 30) & (b > g - 25)) | ((yy > 615) & (r > 200))   # (the white haze along the bottom is sea)
-    sea &= ~((xx > 780) & (yy < 330))   # (Mt. Silver's blue-grey snow is not water)
-    grey = (np.abs(r - g) < 22) & (np.abs(g - b) < 26)
-    brown = (r >= g - 4) & (r - b > 12) & ~sea
-    hill = brown & ~sea & (xx > 430)   # (the north-west is forest under fog, not rock)
-    snow = (b >= r - 6) & (r > 120) & (xx > 790) & (xx < 990) & (yy > 110) & (yy < 280) & ~(b > r + 30)
+    sea, hill, snow = R.rules(a, r, g, b, xx, yy)
 
     rng = np.random.default_rng(5)
     def wobble(n, lo, hi):   # (a smooth random coast distance)
@@ -110,15 +68,21 @@ def masks(art):
 
     def pad(m, coast):
         m = np.pad(m, ((MT, MB), (ML, MR)), mode="edge")
-        if coast:   # (land ends a little past the artwork's left; north it runs on off the map, as the game's does)
+        if coast:   # (land ends a little past the artwork's edges the region names; elsewhere it runs on off the map)
             hh, ww = m.shape
             top = wobble(ww, 25, 75)
             left = wobble(hh, 20, 70)
+            right, bottom = wobble(hh, 20, 70), wobble(ww, 25, 75)   # (after the first two: Johto's coast stays as it was)
             ys, xs = np.mgrid[0:hh, 0:ww]
-            m &= ~(xs < ML - left[:, None] + 0 * xs)
+            if getattr(R, "COAST_LEFT", False):
+                m &= ~(xs < ML - left[:, None] + 0 * xs)
+            if getattr(R, "COAST_TOP", False):
+                m &= ~(ys < MT - top[None, :] + 0 * ys)
+            if getattr(R, "COAST_RIGHT", False):
+                m &= ~(xs >= ww - MR + right[:, None] + 0 * xs)
+            if getattr(R, "COAST_BOTTOM", False):
+                m &= ~(ys >= hh - MB + bottom[None, :] + 0 * ys)
         return m
-    ys, xs = np.mgrid[0:hgt, 0:a.shape[1]]
-    sea |= (ys > 560) & (xs < 300)   # (the haze along the bottom-left left a stray islet)
     sea, hill, snow = ~pad(~sea, True), pad(hill, False), pad(snow, False)
 
     def shape(m, blur, cut=128):
@@ -345,9 +309,6 @@ def block(layer, x, y, s, rng, roofc):
         for r in range(int(h / 7)):
             sketch(td, [T(-s * .32, -5 - r * 7), T(s * .32, -5 - r * 7)], rng, Z, (90, 110, 130, 200), jit=Z * .3)
     tile_draw(layer, x, y, s * 1.8, s * 2.1, fn, rng)
-
-
-TOWN_STYLE = {"Ecruteak City": "trad", "Azalea Town": "trad", "Mahogany Town": "trad", "Goldenrod City": "block"}
 
 
 def town(layer, name, x, y, kind, rng):
@@ -601,7 +562,7 @@ def paint(art):
     clear = np.asarray(Image.fromarray(near_route.astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(3))) > 0
     things = []
     fo = forest_field()
-    silver = P(900, 250)
+    caps = [(P(*c), r) for c, r in getattr(R, "CAP_NEAR", [])]
     shore = edge(land, 6)
     for gy in range(0, H, 22):
         for gx in range(0, W, 24):
@@ -622,7 +583,7 @@ def paint(art):
             if hill[yi, xi] or snow[yi, xi]:
                 s = rng.uniform(72, 130) * (1.3 if snow[yi, xi] else 1)
                 if rng.random() < .6:
-                    capped = math.hypot(x - silver[0], y - silver[1]) < 380 and s > 92
+                    capped = s > 92 and any(math.hypot(x - c[0], y - c[1]) < r for c, r in caps)
                     things.append((y, "peak", x, s, (bool(snow[yi, xi]), capped)))
     for y, kind, x, s, sn in sorted(things, key=lambda t: t[0]):
         if kind == "peak":
@@ -637,26 +598,26 @@ def paint(art):
         town(over, name, *P(x, y), kind, rng)
     for kind, x, y in sorted(LANDMARKS, key=lambda t: t[2]):
         landmark(over, kind, *P(x, y), rng)
-    # Mt. Silver: one great snowy peak over its range, as Hisui's Coronet stands over its own
+    # a great snowy peak over its range (Johto's Mt. Silver), as Hisui's Coronet stands over its own
     big = Image.new("RGBA", (W, H))
     db = ImageDraw.Draw(big)
-    for dx, sz in ((-95, 90), (105, 100), (0, 150)):
-        peak(db, P(900, 250)[0] + dx, P(900, 250)[1] + (0 if dx else 20), sz, True, rng, big)
+    for at, parts in getattr(R, "BIG_PEAKS", []):
+        for dx, dy, sz in parts:
+            peak(db, P(*at)[0] + dx, P(*at)[1] + dy, sz, True, rng, big)
     over = Image.alpha_composite(over, big)
     img = Image.alpha_composite(img, over)
-    # clouds over the unexplored north-west and a corner of the sea, as Hisui's map keeps them
-    cl = clouds([(200, 60, 420), (640, 40, 460), (1150, 50, 420), (1640, 70, 380), (1860, 330, 240),
-                    (1640, H - 90, 340), (180, H - 100, 300)], rng)   # (the fog over the north, as HGSS's own map has it)
+    # clouds over the places not yet reached and the corners of the sea, as Hisui's map keeps them
+    cl = clouds([(x, y if y >= 0 else H + y, w) for x, y, w in R.CLOUDS], rng)
     img = Image.alpha_composite(img, cl)
     lab = Image.new("RGBA", (W, H))
     dl = ImageDraw.Draw(lab)
-    shift = {"Mahogany Town": (10, 0), "Blackthorn City": (60, 0), "Ecruteak City": (-70, 0), "Goldenrod City": (-30, 0), "Cherrygrove City": (-60, 6), "New Bark Town": (40, 6),
-             "Cianwood City": (0, 10)}
+    shift = getattr(R, "SHIFT", {})
     for name, x, y, kind in PLACES:
         x, y = P(x, y)
         dx, dy = shift.get(name, (0, 0))
         label(dl, name, x + dx, y + 24 + dy, 32 if kind == "city" else 28, FONT)
-    label(dl, "Kanto", *P(1050, 300), 34, FONT)   # (Kanto runs on off the east edge)
+    for name, x, y, size in getattr(R, "EXTRA_LABELS", []):   # (a neighbour running on off the edge)
+        label(dl, name, *P(x, y), size, FONT)
     for name, x, y in SPOTS:
         x, y = P(x, y)
         label(dl, name, x, y + 8, 22, FONT)
@@ -672,31 +633,48 @@ def paint(art):
     return Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8))
 
 
-FILE = "graphics/region_maps/johto_painted.jpg"
-
-
 def wire(img):
-    """Into the game: the picture, and Johto's Town Map entry pointed at it with its points moved onto it."""
+    """Into the game: the picture, and the region's Town Map entry pointed at it with its points moved onto it."""
     import json
     assets = os.path.join(HERE, "..", "..", "assets")
-    img.save(os.path.join(assets, FILE), quality=92)
+    img.save(os.path.join(assets, R.FILE), quality=92)
     mp = os.path.join(assets, "data", "map_points.json")
     with open(mp, encoding="utf-8") as f:
         data = json.load(f)
-    data["region_maps"]["JOHTO"] = {"file": FILE, "look": "painted",
-                                    "points": {k: [round(v) for v in P(*xy)] for k, xy in POINTS.items()}}
+    old = data["region_maps"].get(R.KEY) or {}
+    new = {"file": R.FILE, "look": "painted", "points": {k: [round(v) for v in P(*xy)] for k, xy in POINTS.items()}}
+    lost = sorted(set(old.get("points") or {}) - set(new["points"]))
+    if lost:
+        sys.exit(f"POINTS is missing places the old map had: {lost}")
+    if old.get("look") != "painted" and old.get("file"):   # (the old picture and its points kept, for code drawn on them:
+        new["pixel_file"], new["pixel_points"] = old["file"], old.get("points") or {}   # Hoenn's soaring, the Poketch)
+    elif old.get("pixel_file"):
+        new["pixel_file"], new["pixel_points"] = old["pixel_file"], old["pixel_points"]
+    data["region_maps"][R.KEY] = new
     with open(mp, "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(data, indent=1, ensure_ascii=False))
-    print("roamers.MAP_AT:", {f"JOHTO_ROUTE_{k}": tuple(round(v) for v in P(*xy)) for k, xy in ROUTE_AT.items()})
+    if ROUTE_AT:
+        print("roamers.MAP_AT:", {f"{R.ROUTE_PREFIX}{k}": tuple(round(v) for v in P(*xy)) for k, xy in ROUTE_AT.items()})
 
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    use(args.pop(0))
     art = Image.open(args[0])
+    if "--masks" in sys.argv:   # (how rules() reads the artwork: sea blue, land green, highland brown, snow white)
+        land, hill, snow = masks(art)
+        m = np.zeros((H, W, 3), np.uint8) + np.array((60, 120, 200), np.uint8)
+        m[land] = (110, 170, 90)
+        m[hill] = (150, 110, 70)
+        m[snow] = (240, 240, 240)
+        out = args[1] if len(args) > 1 else R.KEY.lower() + "_masks.png"
+        Image.fromarray(m).save(out)
+        print(out)
+        sys.exit()
     img = paint(art)
     if "--wire" in sys.argv:
         wire(img)
     else:
-        out = args[1] if len(args) > 1 else "johto_painted.png"
+        out = args[1] if len(args) > 1 else R.KEY.lower() + "_painted.png"
         img.save(out)
         print(out)

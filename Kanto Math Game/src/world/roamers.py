@@ -123,7 +123,7 @@ def field_open(story, field):
     return field in ROUTES
 
 # Where each route sits on the region's town map (map_points.json "region_maps" JOHTO: the painted map, 1920 x 1149
-# pixels, along each route's trail - dev/builders/johto_painted_map.py ROUTE_AT, printed by its --wire).
+# pixels, along each route's trail - dev/builders/painted_maps/johto.py ROUTE_AT, printed by its --wire).
 MAP_AT = {
     "JOHTO_ROUTE_29": (1202, 748), "JOHTO_ROUTE_30": (1123, 664), "JOHTO_ROUTE_31": (1083, 522),
     "JOHTO_ROUTE_32": (990, 648), "JOHTO_ROUTE_33": (933, 838), "JOHTO_ROUTE_34": (813, 759),
