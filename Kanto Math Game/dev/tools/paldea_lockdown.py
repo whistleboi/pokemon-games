@@ -95,6 +95,17 @@ def kinds(art, m):
     return ~shut & ~swim, swim, climb, A
 
 
+def is_water(rgba):
+    """The game's water blue (live3d.is_water_sheet), or a see-through blue part drawn as water - the Underdepths' clear
+    lake (12-17: the game draws it as a plain part, so its test leaves it out; you swim it all the same)."""
+    if live3d.is_water_sheet(rgba):
+        return True
+    if rgba.shape[0] > 64 or rgba.shape[1] > 64 or not (rgba[..., 3] < 255).any():
+        return False
+    r, g, b = (float(rgba[..., k].mean()) for k in range(3))
+    return b - r > 60 and g - r > 30
+
+
 def water_top(path, shape):
     """Per tile, the highest water face (rivers, lakes, falls) over its middle; NaN where none. And the sea sheet's height."""
     data = np.load(path)
@@ -108,7 +119,7 @@ def water_top(path, shape):
             verts, _c, rgba = live3d._part(data, i)
         except Exception:
             continue
-        if not live3d.is_water_sheet(rgba):
+        if not is_water(rgba):
             continue
         _tri_fill(top, verts[:, :3].reshape(-1, 3, 3).astype("f8"))
     sea = None
@@ -180,6 +191,13 @@ def scene_report(name, e):
         for (x, y), h in LIFTS().get(e["scene"], {}).items():
             if 0 <= y < wh.shape[0] and 0 <= x < wh.shape[1]:
                 wh[y, x] = h
+        wp = os.path.join(os.path.dirname(path), "water", os.path.basename(path))
+        if os.path.exists(wp):   # (a canal's bed you wade through or swim on top of: its "wet" heights, as _pre_heights)
+            art0, low0 = m["art"], set("o~x" + "".join(m.get("surf_exits") or ()))
+            for x, y, h in np.load(wp)["wet"]:
+                x, y = int(x), int(y)
+                if 0 <= y < wh.shape[0] and 0 <= x < wh.shape[1] and y < len(art0) and x < len(art0[y]):
+                    wh[y, x] = float(h) - (0 if art0[y][x] in low0 else live3d.WADE)
     art = m["art"]
     if (len(art), len(art[0])) != wh.shape:
         return {"map": key, "room": room, "error": "grid %dx%d, scene %dx%d" % (len(art[0]), len(art), wh.shape[1], wh.shape[0])}, None

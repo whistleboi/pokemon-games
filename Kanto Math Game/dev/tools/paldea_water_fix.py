@@ -10,6 +10,7 @@ file's sheets and Scarlet's own sea models, paldea_lockdown.water_top) is one of
 Only plain ground turns to sea (not exits, doors or people's spots: those are listed). Faces come from the ground sweep:
     SWEEP=sv_ DUMP=1 bash dev/checks/run.sh live3d_ground
     python -X utf8 dev/tools/paldea_water_fix.py [write]        (without write: counts only)
+    python -X utf8 dev/tools/paldea_water_fix.py swim [write]   (batch 2: water swum under its own top, laid on it)
 """
 import importlib.util
 import json
@@ -29,10 +30,12 @@ PLAIN = '.",s'
 
 PL.load_sweep()
 D = PL.DUMP
+if "swim" in sys.argv:
+    D = {}
 beds = json.load(open(BEDS, encoding="utf-8")) if os.path.exists(BEDS) else {}
 lifted = json.load(open(LIFTED, encoding="utf-8"))
 left, tot = {}, [0, 0]
-for n, e in PL.GEO.items():
+for n, e in ([] if "swim" in sys.argv else PL.GEO.items()):
     if not e.get("outdoor"):
         continue
     key, room, m = PL.grid_of(e)
@@ -90,8 +93,54 @@ for n, e in PL.GEO.items():
             z["pre_wh"][y, x] = t
         np.savez_compressed(path, **z)
 print("land %d, sea %d" % tuple(tot))
-if WRITE:
+if WRITE and "swim" not in sys.argv:
     json.dump({k: [list(p) for p in v] for k, v in sorted(beds.items())}, open(BEDS, "w", encoding="utf-8"), separators=(",", ":"))
     with open(LIFTED, "w", encoding="utf-8", newline="\n") as f:
         json.dump(lifted, f, indent=2)   # (as the file was)
     print("written:", BEDS, LIFTED, "and the scenes' stored heights")
+
+
+def swim_on_top(write):
+    """(batch 2) Water you swim whose stored height lies off the water drawn there (the Coastal Biome's sea, 90 m down; the
+    Underdepths' clear lake, a metre or two over it):
+    laid on the top, where the water is level round the tile (not a fall's face: those keep theirs), as surf_on_top.py."""
+    n_all = 0
+    for n, e in PL.GEO.items():
+        if not e.get("outdoor"):
+            continue
+        key, room, m = PL.grid_of(e)
+        path = "assets/3d/paldea/%s.npz" % e["scene"]
+        if m is None or not os.path.exists(path):
+            continue
+        z = dict(np.load(path))
+        wh, pl = z["pre_wh"], z["pre_low"]
+        top, _ = PL.water_top(path, wh.shape)
+        _op, swim, _cl, _A = PL.kinds(m["art"], m)
+        if swim.shape != wh.shape:
+            continue
+        wp = "assets/3d/paldea/water/%s.npz" % e["scene"]
+        wet = {(int(x), int(y)) for x, y, _h in np.load(wp)["wet"]} if os.path.exists(wp) else set()
+        T = np.where(top == top, top, -1e9)
+        hi = T.copy()
+        lo = np.where(top == top, top, 1e9)
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                hi = np.maximum(hi, np.roll(np.roll(T, dy, 0), dx, 1))
+                lo = np.minimum(lo, np.roll(np.roll(np.where(top == top, top, 1e9), dy, 0), dx, 1))
+        fix = swim & pl & (top == top) & (np.abs(wh - top) > 0.3) & (hi - lo < 0.5)
+        for x, y in wet:
+            if 0 <= y < fix.shape[0] and 0 <= x < fix.shape[1]:
+                fix[y, x] = False
+        k = int(fix.sum())
+        if not k:
+            continue
+        n_all += k
+        print("%-22s swim laid on top %6d" % (n, k), flush=True)
+        if write:
+            z["pre_wh"] = np.where(fix, top, wh).astype(wh.dtype)
+            np.savez_compressed(path, **z)
+    print("swim laid on top:", n_all)
+
+
+if "swim" in sys.argv:
+    swim_on_top(WRITE)
