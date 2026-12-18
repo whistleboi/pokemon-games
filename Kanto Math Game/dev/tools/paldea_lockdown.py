@@ -50,6 +50,18 @@ def load_sweep(folder="dev/checks/out"):
             SWEEP[r["place"]] = {k[2:]: r[k] for k in r if k.startswith("n_")} | {"hops": r.get("hops", 0), "tiles": r["tiles"]}
 
 
+_LIFTS = {}
+
+
+def LIFTS():
+    """assets/3d/paldea/_lifted.json {scene: {(x, y): height}}, read once."""
+    if not _LIFTS:
+        p = "assets/3d/paldea/_lifted.json"
+        for sc, rows in (json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}).items():
+            _LIFTS[sc] = {tuple(t): float(h) for t, h in rows}
+    return _LIFTS
+
+
 def place_name(key, room):
     for n in ([key + ":" + room] if room else [key, key + "#0"]):
         if n in DUMP or n in SWEEP:
@@ -164,6 +176,10 @@ def scene_report(name, e):
             if 0 <= y < wh.shape[0] and 0 <= x < wh.shape[1]:
                 live[y, x] = v[0]
         wh = np.where(live == live, live, wh)
+    else:   # (no sweep there: the stored heights and the scene folder's lifts over them, as walk_heights reads them)
+        for (x, y), h in LIFTS().get(e["scene"], {}).items():
+            if 0 <= y < wh.shape[0] and 0 <= x < wh.shape[1]:
+                wh[y, x] = h
     art = m["art"]
     if (len(art), len(art[0])) != wh.shape:
         return {"map": key, "room": room, "error": "grid %dx%d, scene %dx%d" % (len(art[0]), len(art), wh.shape[1], wh.shape[0])}, None

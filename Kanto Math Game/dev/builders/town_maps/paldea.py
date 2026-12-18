@@ -18,6 +18,15 @@ import json
 import os
 
 GEO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_geo.json"), encoding="utf-8"))
+_BEDS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_sea_beds.json")
+if os.path.exists(_BEDS):   # (12-17 Paldea lockdown: ground the export walks under Scarlet's own sea, its water over your head -
+    for _k, _ts in json.load(open(_BEDS, encoding="utf-8")).items():   #  the Terarium's biomes most: water you swim,
+        if _k in GEO:                                                    #  dev/tools/paldea_water_fix.py)
+            _rows = [list(r) for r in GEO[_k]["rows"]]
+            for _x, _y in _ts:
+                if _rows[_y][_x] == ".":
+                    _rows[_y][_x] = "o"
+            GEO[_k]["rows"] = ["".join(r) for r in _rows]
 LETTERS = "ABCEFGHIJKLMOPQRSTUVWYZ"          # (building letters: not D, N or X)
 OPEN = '.",s'
 KEYS = {"POCO_PATH": "PALDEA_ROUTE_1", "AREA_ONE_ROAD": "PALDEA_AREA_ONE_ROAD",
