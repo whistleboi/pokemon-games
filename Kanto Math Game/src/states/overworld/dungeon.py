@@ -3731,8 +3731,18 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         self.problem_str, self.correct_ans, self.options = self.generate_math_set(self.total_caught, num_options=3)
         self.math_timer = self.math_full = self.game.story_manager.timer_frames(MATH_SECONDS)
         from src.core import math_off
-        if math_off.on(self.game):   # (12-17, math OFF: the ball goes at once, with its usual odds - a right answer, not a quick one)
+        if math_off.on(self.game):   # (12-17, math OFF: QUICK CATCH - the ball goes at once, a sneak throw: _quick_catch)
+            self._quick_throw = True
             self._answer(math_off.right(self.options, self.correct_ans), quick=False)
+
+    # QUICK CATCH (math OFF; Jordan 12-17: "in line with the later-gen features of sneak catching"): Legends: Arceus's and
+    # Scarlet's catch without a battle - the ball's own odds on an unhurt Pokemon (a region's sneak bonuses still count:
+    # Hisui's from behind), and caught, the reduced Exp. of Scarlet's Let's Go (lets_go.EXP, a quarter of a battle's).
+    def _quick_exp(self, p):
+        if self.contest or getattr(self, "safari", None):   # (no Exp. in a contest or the Safari Zone, as in the games)
+            return []
+        from src.world import lets_go
+        return self._sw_exp(p, lets_go.EXP, auto=True)
 
     def _answer(self, idx, quick=None):
         if self.mode != "MATH" or idx >= len(self.options):
@@ -3758,7 +3768,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 quick = (self.math_full - self.math_timer) < QUICK_SECONDS * FPS
             max_hp = p.get_max_hp()
             roll = catching.window_throw(self.game, p, ball, guaranteed=balance.is_legendary(p.id) or shiny_pass,
-                                         hp=1 if quick else max(1, max_hp // 4), max_hp=max_hp,
+                                         hp=1 if quick else (max_hp if getattr(self, "_quick_throw", False) else max(1, max_hp // 4)), max_hp=max_hp,
                                          terrain=self.area_data.get("battle_type", ""), **self._throw_hooks())
             self.throw_result = "caught" if roll[0] else "broke"
         else:
@@ -3784,6 +3794,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         _dexnav.ended(self.game, p, "caught" if self.throw_result == "caught" else self.throw_result)
         name = p.display_name.upper()
         self.run.remove(mover)
+        quick_throw, self._quick_throw = getattr(self, "_quick_throw", False), False
         if getattr(p, "snack_visitor", None):   # (a Poke Spot's snack visitor: caught or gone - Orre batch 8d)
             from src.world import poke_snacks as _snacks
             _snacks.visitor_gone(self.game, p.snack_visitor)
@@ -3805,7 +3816,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.pause_timer = 0
             self.p_data = [None] * 3
             evolve = self.dialogue_box.callback  # (the route checks for a catch evolution after)
-            self.say(self.dialogue_box.text_lines, then=evolve)
+            self.say(list(self.dialogue_box.text_lines) + (self._quick_exp(p) if quick_throw else []), then=evolve)
             return
         self.mode = "MAP"
         if self.throw_result == "broke":
@@ -8375,7 +8386,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         theme.shadow_text(screen, f"A wild {p.display_name.upper()} (Lv{p.level}) appeared!", fonts["button"],
                           card.centerx, card.centery - 18, align="center")
         if self.mode == "CHOICE":
-            sub = "Pick MATH to try a quick catch, or BATTLE." if self._can_catch() else "Pick BATTLE."
+            _qc = __import__("src.core.math_off", fromlist=["on"]).on(self.game)
+            sub = ("Pick QUICK CATCH to sneak a ball, or BATTLE." if _qc else "Pick MATH to try a quick catch, or BATTLE.") \
+                if self._can_catch() else "Pick BATTLE."
             sub = getattr(self, "_choice_note", None) or sub   # (a region's own word on the meeting: Hisui's sneaking up, G5)
         elif self.mode == "MATH":
             sub = "Answer right to throw a ball!"
@@ -8400,7 +8413,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         mouse = pygame.mouse.get_pos()
         if self.mode == "CHOICE":
             can = self._can_catch()
-            labels = [("MATH", "1 question: catch it!" if can else "No balls / no Pokedex", theme.RUN if can else theme.BACK),
+            _qc = __import__("src.core.math_off", fromlist=["on"]).on(self.game)   # (math OFF: QUICK CATCH, a sneak throw)
+            labels = [("QUICK CATCH" if _qc else "MATH", ("Throw a ball: less Exp." if _qc else "1 question: catch it!") if can
+                       else "No balls / no Pokedex", theme.RUN if can else theme.BACK),
                       ("BATTLE", "Fight it in a battle", theme.FIGHT)]
             for i, (rect, (label, small, color)) in enumerate(zip(self._choice_rects(), labels)):
                 theme.command_button(screen, rect, label, fonts["button"], color,

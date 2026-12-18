@@ -356,6 +356,8 @@ class OverworldView:
         self.last = {}    # each side's HP last frame (a drop: a hit landed)
         self.anim_seen = None
         self.atk = None   # the move playing: src/vfx/map_attacks.py (a lunge, a beam, a ring)
+        self.mover, self.den = mover, den
+        self.throws = {}    # a send-out: side ("me" / "foe") -> frames since its ball left the hand (_draw_sendouts)
 
     # ---------------------------------------------------------------- where the battle stands (Jordan 11-24)
     # Side by side first: a battle up and down the screen is hard to see. If the two can't stand side by side where they
@@ -768,6 +770,95 @@ class OverworldView:
         k = hpx / max(1, img.get_height())
         return pygame.transform.scale(img, (max(1, int(img.get_width() * k)), max(1, int(img.get_height() * k))))
 
+    # ---------------------------------------------------------------- a send-out (Jordan 12-17: "a small thrown pokeball when
+    # people swap pokemon in overworld"): each time a Pokemon is sent out - a swap, after a knockout, the first one - a small
+    # Poke Ball (the one it was caught in, the game's own item picture) flies from its trainer to its spot and pops open, and
+    # the Pokemon grows out of it. A wild Pokemon has no ball: it's simply there.
+    FLY, POP = int(FPS * 0.45), int(FPS * 0.25)
+
+    def _sendout_tick(self, battle):
+        """A new Pokemon on a side (the battle's first, a swap, one after a knockout): its ball is thrown."""
+        now = {"me": battle.player_pokemon, "foe": battle.opponent_pokemon}
+        was = self.__dict__.setdefault("_out", {})
+        for side, mon in now.items():
+            if mon is None or was.get(side) is mon:
+                continue
+            was[side] = mon
+            if side == "me" or (getattr(self.mover, "kind", "") != "wild" and not self.den):
+                self.throws[side] = 0
+        for side in list(self.throws):
+            self.throws[side] += 1
+            if self.throws[side] > self.FLY + self.POP:
+                del self.throws[side]
+
+    def _hidden(self, side):
+        """Still in its ball (in the air): not drawn yet."""
+        t = self.throws.get(side)
+        return t is not None and t < self.FLY
+
+    def _pop(self, side, img):
+        """Growing out of the ball just after it opened."""
+        t = self.throws.get(side)
+        if t is None or img is None or t < self.FLY:
+            return img
+        k = 0.25 + 0.75 * min(1.0, (t - self.FLY) / max(1, self.POP))
+        return pygame.transform.smoothscale(img, (max(1, int(img.get_width() * k)), max(1, int(img.get_height() * k))))
+
+    def _screen_tile(self, x, y):
+        play = self.play
+        if self._live():
+            r = self._live_rect(x, y)
+            if r is not None:
+                return r
+        play._focus, play._backdrop = self.focus, True
+        try:
+            return play._tile_rect(x, y)
+        finally:
+            play._backdrop = False
+
+    def _ball_pic(self, mon, size=26):
+        assets = self.play.game.assets
+        name = getattr(mon, "caught_ball", None) or "POKE_BALL"
+        cache = self.__dict__.setdefault("_ball_pics", {})
+        if name not in cache:
+            img = None
+            try:
+                img = assets.get_item_image(name)
+            except Exception:
+                img = None
+            if img is None:
+                img = assets.ball_imgs[0]
+            box = img.get_bounding_rect()   # (just the ball: the item pictures have room round them)
+            if box.w and box.h:
+                img = img.subsurface(box)
+            cache[name] = pygame.transform.smoothscale(img, (size, size))
+        return cache[name]
+
+    def _draw_sendouts(self, screen, battle, mr, fr):
+        import math
+        for side, t in self.throws.items():
+            mine = side == "me"
+            mon = battle.player_pokemon if mine else battle.opponent_pokemon
+            if mine:
+                frm = self._screen_tile(*self.play.run.player)
+            else:
+                frm = self._screen_tile(self.mover.x, self.mover.y)
+            to = mr if mine else fr
+            a = (frm.centerx, frm.centery - 10)
+            b = (to.centerx, to.bottom - 18)
+            if t < self.FLY:
+                k = t / max(1, self.FLY)
+                x = a[0] + (b[0] - a[0]) * k
+                y = a[1] + (b[1] - a[1]) * k - math.sin(k * math.pi) * 70
+                pic = pygame.transform.rotate(self._ball_pic(mon), -k * 540)
+                screen.blit(pic, pic.get_rect(center=(int(x), int(y))))
+            else:   # (it opens: a white flash where it landed)
+                k = (t - self.FLY) / max(1, self.POP)
+                r = int(10 + 34 * k)
+                glow = pygame.Surface((2 * r + 2, 2 * r + 2), pygame.SRCALPHA)
+                pygame.draw.circle(glow, (255, 255, 255, int(220 * (1 - k))), (r + 1, r + 1), r)
+                screen.blit(glow, glow.get_rect(center=b))
+
     def _back_tile(self):
         """A tile further back from you than the foe's own (a giant stands there)."""
         bx, by = self.spot[0] - self.mine[0], self.spot[1] - self.mine[1]
@@ -780,10 +871,11 @@ class OverworldView:
         play = self.play
         self._draw_map(screen)
         self._watch(battle)
+        self._sendout_tick(battle)
         fonts = play.game.assets.fonts
         fr, mr = self.catch_points()[::-1]  # (on the same camera as the map behind them)
         foe, me = battle.opponent_pokemon, battle.player_pokemon
-        summoning_foe = battle.phase == "ENEMY_SUMMON"
+        summoning_foe = battle.phase == "ENEMY_SUMMON" and "foe" not in self.throws
         fainting = battle.fainting_side if battle.phase in ("FAINT_ANIM_RUNNING", "RETRACT_ANIM") else None
         kept = getattr(battle, "_ow_ko", False)  # (a knocked-out wild Pokemon stays while you decide to catch it)
         if foe is not None and not summoning_foe and not getattr(battle, "_ow_hide", False) \
@@ -802,19 +894,20 @@ class OverworldView:
                     fr = fr.move(((bx > 0) - (bx < 0)) * TILE, ((by > 0) - (by < 0)) * TILE)
             elif img is not None and self._live():
                 img = self._live_sized(img, foe, *self.spot)
-            if img is not None:
-                at, img = self._moved(fr, foe, img)
+            if img is not None and not self._hidden("foe"):   # (still in its ball: only its banner yet)
+                at, img = self._moved(fr, foe, self._pop("foe", img))
                 screen.blit(img, img.get_rect(midbottom=(at.centerx, at.bottom + 4)))
             self.banner(screen, foe, battle.opponent_hp, battle.opp_max_hp, False)
-        if me is not None and battle.phase != "PLAYER_SUMMON" and not (fainting == "player" or me.current_hp <= 0 and battle.player_hp <= 0):
+        if me is not None and not (battle.phase == "PLAYER_SUMMON" and "me" not in self.throws) and not (fainting == "player" or me.current_hp <= 0 and battle.player_hp <= 0):
             img = play._icon(me, TILE + 8, flip=self.spot[0] > self.mine[0], facing=self._face(self.mine, self.spot))
             if img is not None and self._live():
                 img = self._live_sized(img, me, *self.mine)
-            if img is not None:
-                at, img = self._moved(mr, me, img)
+            if img is not None and not self._hidden("me"):
+                at, img = self._moved(mr, me, self._pop("me", img))
                 screen.blit(img, img.get_rect(midbottom=(at.centerx, at.bottom + 4)))
             self.banner(screen, me, battle.player_hp, battle.player_max_hp, True)
         self._draw_raid_team(screen, battle, mr, fr)
+        self._draw_sendouts(screen, battle, mr, fr)
         if self.atk is not None:   # (the move: its beam, its type's sprites)
             self.atk.draw(screen)
         for s in self.shots:  # an attack: an orb of the attacker's type's colour, flying across
