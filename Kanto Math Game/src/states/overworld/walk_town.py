@@ -362,7 +362,7 @@ class WalkTownState(TownWalkUps, CityState):
         self._bar_list = m.get("barred", [])
         # (ground crossed on a ride, {ride: [[x, y], ...]} - Route 12's rough ground on Mudsdale: rides.active, 12-09)
         self._ride_tiles = {k: {tuple(t) for t in v} for k, v in (m.get("ride_ground") or {}).items()}
-        self._edge_to = m.get("edge_to") or {}  # (out by this edge tile: in at its partner on the next map, Emerald's own connection)
+        self._edge_to = __import__("src.world.seamless", fromlist=["edges"]).edges(self.game, self.area_key, m)  # (out by this edge tile: in at its partner on the next map, Emerald's own connection)
         self.slide_ice = m.get("slide_ice")  # (its "%" floor is ice you slide across till something stops you; a "smash" bar you slide into breaks: Snowpoint Gym's snowballs, Platinum)
         self._slide = None
         # (12-13, Pokemon White's Icirrus Gym: "flips" {"x,y": {"flag", "lines"}} - step on it and its flag flips (a switch

@@ -1,0 +1,90 @@
+{
+"A_ALOLA_ROUTE_1": {
+"at": [
+160,
+135
+],
+"size": [
+140,
+30
+],
+"world": "melemele"
+},
+"A_ALOLA_ROUTE_2": {
+"at": [
+60,
+25
+],
+"size": [
+90,
+129
+],
+"world": "melemele"
+},
+"A_ALOLA_ROUTE_3": {
+"at": [
+150,
+20
+],
+"size": [
+55,
+64
+],
+"world": "melemele"
+},
+"A_HAUOLI_CITY": {
+"at": [
+45,
+145
+],
+"size": [
+115,
+105
+],
+"world": "melemele"
+},
+"A_HAUOLI_OUTSKIRTS": {
+"at": [
+160,
+165
+],
+"size": [
+140,
+70
+],
+"world": "melemele"
+},
+"A_IKI_TOWN": {
+"at": [
+128,
+84
+],
+"size": [
+80,
+51
+],
+"world": "melemele"
+},
+"A_KALAE_BAY": {
+"at": [
+205,
+20
+],
+"size": [
+95,
+115
+],
+"world": "melemele"
+},
+"A_MELEMELE_SEA": {
+"at": [
+150,
+235
+],
+"size": [
+150,
+55
+],
+"world": "melemele"
+}
+}
