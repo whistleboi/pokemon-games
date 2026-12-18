@@ -59,10 +59,6 @@ def masks(art):
     yy = np.arange(hgt)[:, None] * np.ones((1, a.shape[1]))
     xx = np.arange(a.shape[1])[None, :] * np.ones((hgt, 1))
     sea, hill, snow = R.rules(a, r, g, b, xx, yy)
-    for x, y, w, h in getattr(R, "HILLS", []):   # (ranges the artwork doesn't show as rock: placed by hand)
-        hill |= ~sea & (((xx - x) / (w / 2)) ** 2 + ((yy - y) / (h / 2)) ** 2 <= 1)
-    for x, y, w, h in getattr(R, "SNOWS", []):
-        snow |= ~sea & (((xx - x) / (w / 2)) ** 2 + ((yy - y) / (h / 2)) ** 2 <= 1)
     if getattr(R, "MIN_BLOB", 0):   # (specks - Pokemon drawn on the artwork - read as lakes and islands: gone)
         sea = despeck(sea, R.MIN_BLOB, getattr(R, "KEEP", []))
 
@@ -90,6 +86,25 @@ def masks(art):
                 m &= ~(ys >= hh - MB + bottom[None, :] + 0 * ys)
         return m
     sea, hill, snow = ~pad(~sea, True), pad(hill, False), pad(snow, False)
+    # placed by hand, in the artwork's pixels (they may run past its edges, into the added sea):
+    #   LANDS / SEAS: polygons made land or sea - a neighbouring region's land the artwork leaves out (Johto, west of Kanto)
+    #   HILLS / SNOWS: ovals (x, y, width, height) of mountains or snow the artwork doesn't show
+    if any(getattr(R, k, None) for k in ("LANDS", "SEAS", "HILLS", "SNOWS")):
+        hh, ww = sea.shape
+        def poly(pts):
+            im = Image.new("L", (ww, hh))
+            ImageDraw.Draw(im).polygon([(x + ML, y + MT) for x, y in pts], fill=255)
+            return np.asarray(im) > 0
+        for pts in getattr(R, "LANDS", []):
+            sea &= ~poly(pts)
+        for pts in getattr(R, "SEAS", []):
+            sea |= poly(pts)
+        py, px = np.mgrid[0:hh, 0:ww]
+        px, py = px - ML, py - MT
+        for x, y, w, h in getattr(R, "HILLS", []):
+            hill |= ~sea & (((px - x) / (w / 2)) ** 2 + ((py - y) / (h / 2)) ** 2 <= 1)
+        for x, y, w, h in getattr(R, "SNOWS", []):
+            snow |= ~sea & (((px - x) / (w / 2)) ** 2 + ((py - y) / (h / 2)) ** 2 <= 1)
 
     def shape(m, blur, cut=128):
         im = Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(blur))

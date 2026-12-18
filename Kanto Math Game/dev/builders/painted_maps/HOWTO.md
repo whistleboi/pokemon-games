@@ -59,6 +59,11 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
    - **Mountains the art doesn't show:** if the art is all green, `rules()` finds no highland. Place the ranges by hand:
      `HILLS = [(x, y, width, height), ...]`, ovals in artwork pixels (Kanto: Mt. Moon, Rock Tunnel, Victory Road and the
      Indigo Plateau's range, the range along the Johto border). `SNOWS` works the same way for snowy ground.
+   - **A neighbour's land:** where two regions join by land, show the neighbour's edge as real land running off the map, not
+     a label in the sea. Give it a margin (Kanto: `ML = 220`, no `COAST_LEFT`), draw it with
+     `LANDS = [[(x, y), (x, y), ...], ...]`, polygons in artwork pixels that may go negative into the margin, and give it
+     its own features from the neighbour's map: for Johto east of Kanto, the Mt. Silver range (`HILLS` + `SNOWS`), Route 27's
+     coast and Tohjo Falls. Name it with `EXTRA_LABELS`. `SEAS` polygons do the opposite and turn land into sea.
    - **Woods:** `FORESTS = [(x, y, width, height), ...]` makes thick, dark woods with crowded pines (Viridian Forest).
    - `ML, MT, MR, MB` add sea around the art.
    - `COAST_LEFT`, `COAST_TOP`, `COAST_RIGHT` and `COAST_BOTTOM` close the land on that side. Otherwise the land runs on
