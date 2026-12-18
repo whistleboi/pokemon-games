@@ -69,6 +69,7 @@ controller             systems  ui,quick             # (12-15, Systems 2: a Swit
 lets_go                systems  routes             # (12-15, Systems 2: Let's Go - your Pokemon beats weaker wild ones on the map: who, HP, Exp, materials, called back; a route of each region)
 device_menu            systems  ui                 # (12-15, Systems 2: the MENU on the region's own device - Johto's Pokegear: up and down, its cards, every entry, keys, taps, a controller)
 hisui_map              systems  ui                 # (12-15, Systems 2: Hisui's own maps from Legends: Arceus on the Town Map and the Arc Phone: you, goal, outbreaks, clouds)
+hisui_travel           systems  ui                 # (12-17, Jordan: Fly to and from Hisui after its title and a second one: every camp, both settlements, Jubilife; the rift both ways)
 kalos_pss              systems  ui                 # (12-15, Systems 2: Kalos's PSS played alone - friends' battles, rematches, a trade, Wonder Trade, calls, the screen)
 trading                systems  world,ui           # (12-15: every region's Wonder Trade by base stats, the Version Trade, Hisui's notice board)
 free_cam               systems  world,live3d   # (12-16: Kalos, Alola, Hisui, Galar, Paldea - the camera left where you put it, the wheel's distance, walking by the screen off the grid)

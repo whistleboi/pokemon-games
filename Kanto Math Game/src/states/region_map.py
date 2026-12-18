@@ -64,7 +64,8 @@ class RegionMapState(GameState):
             self.visited = {k for k in self.visited if fly_ok(game, k)}
         here_view = view_of(game, story.current_area_key)
         views = {view_of(game, k) for k in self.visited} | ({here_view} if here_view else set())
-        if fly:   # (no Fly in Hisui: you go by its camps)
+        from src.world import hisui_travel
+        if fly and not hisui_travel.open_(game):   # (no Fly in Hisui till its title and a second one; then its camps - 12-17)
             views.discard(hisui_map.VIEW)
         self.land = hisui_map.land_of(game, story.current_area_key)   # (Hisui: the land whose own map is up; None: all of it)
         self.hover_land = None
@@ -222,8 +223,8 @@ class RegionMapState(GameState):
             fly_land(self.game, key)
 
         def fly():
-            from src.states.systems.fly_scene import FlyScene
-            self.game.change_state(FlyScene(self.game, go))
+            from src.states.systems.fly_map import flight   # (into / out of Hisui: the rift - 12-17)
+            self.game.change_state(flight(self.game, go, key))
         if travel.held(self.game, travel.area_name(self.game, key), fly):
             return
         fly()

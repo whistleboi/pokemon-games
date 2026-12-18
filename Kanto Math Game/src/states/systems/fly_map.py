@@ -26,7 +26,12 @@ def has_center(game, key):
 
 def fly_ok(game, key):
     """Can Fly take you there (Jordan 11-17, set during Orange; every region 11-18): a place with a Pokemon Center, or
-    the region's home town (every game lets you fly home), or a Fly island (Navel Rock, Birth Island)."""
+    the region's home town (every game lets you fly home), or a Fly island (Navel Rock, Birth Island). Hisui (12-17):
+    shut both ways until its title and a second one, then its camps, settlements and Jubilife (src/world/hisui_travel.py)."""
+    from src.world import hisui_travel
+    _hisui = hisui_travel.fly_ok(game, key)
+    if _hisui is not None:
+        return _hisui
     data = (game.loader.area_data.get("STORY_PROGRESSION", {}) or {}).get(key) or {}
     here = (game.loader.area_data.get("STORY_PROGRESSION", {}) or {}).get(game.story_manager.current_area_key) or {}
     if (data.get("era") or "") != (here.get("era") or ""):   # (Unova two years ago, the Memory Link: Fly stays in the era you're
@@ -41,6 +46,9 @@ def fly_ok(game, key):
 
 def fly_name(game, key):
     """The name Fly shows for a place: a route's own town its "fly_point" name (Desert Town on Route 64), else the area's."""
+    from src.world import hisui_travel
+    if key in hisui_travel.spots(game):   # (Hisui: the camp's own name, as Legends: Arceus lists them)
+        return hisui_travel.spots(game)[key][0]
     data = (game.loader.area_data.get("STORY_PROGRESSION", {}) or {}).get(key) or {}
     return (data.get("fly_point") or {}).get("name") or data.get("route_name") or key
 
@@ -58,11 +66,23 @@ def fly_land(game, key):
         if door:
             x, y = (int(v) for v in door.split(","))
             game.arrive_floor = (key, 0, [x, y + 1])
+    from src.world import hisui_travel
+    hisui_travel.land(game, key)   # (Hisui: at the camp, by its guard; outside Galaxy Hall - 12-17)
     from src.vfx import area_changes   # (Fly's fade, as this region's game: Jordan 11-24)
     area_changes.note_leave(game, game.story_manager.current_area_key, kind="fly")
     from src.world import feats as _feats
     _feats.note(game.story_manager, "fly")   # (Black 2's Ace Pilot Medal, 12-13)
     game.change_state(AreaTransitionState(game, key))
+
+
+def flight(game, go, key):
+    """The trip's scene: the carrier's flight, or into / out of Hisui the space-time rift (src/states/systems/rift_scene.py)."""
+    from src.world import hisui_travel
+    if hisui_travel.crosses(game, key):
+        from src.states.systems.rift_scene import RiftScene
+        return RiftScene(game, go)
+    from src.states.systems.fly_scene import FlyScene
+    return FlyScene(game, go)
 
 
 class FlyState(GameState):
@@ -92,8 +112,11 @@ class FlyState(GameState):
 
         cities = []
         prog = game.loader.area_data.get("STORY_PROGRESSION", {})
+        from src.world import hisui_travel
+        _hisui_spots = hisui_travel.spots(game)   # (Hisui's camps: Center-like, 12-17)
         for key, data in prog.items():
-            if (data.get("area_type") == "town" or data.get("fly_island") or data.get("fly_point") or has_center(game, key)) \
+            if (data.get("area_type") == "town" or data.get("fly_island") or data.get("fly_point") or has_center(game, key)
+                    or key in _hisui_spots) \
                     and story.story_flags.get(f"visited_{key}") and fly_ok(game, key):   # (fly_island: Navel Rock, Birth Island;
                 cities.append((key, fly_name(game, key)))                              #  fly_point: Desert Town, Route 64)
         if story.inventory.get("MT_SILVER_MAP", 0) > 0:
@@ -134,8 +157,7 @@ class FlyState(GameState):
         from src.coop import travel
         if travel.held(self.game, travel.area_name(self.game, key), lambda: self.fly_to(key)):
             return
-        from src.states.systems.fly_scene import FlyScene
-        self.game.change_state(FlyScene(self.game, lambda: fly_land(self.game, key)))
+        self.game.change_state(flight(self.game, lambda: fly_land(self.game, key), key))
 
     def start(self):
         for btn in (self.btn_back, self.btn_up, self.btn_down):
