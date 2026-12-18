@@ -109,6 +109,34 @@ for region, area, kind, at in PLACES:
     check(bool(walks) == (region in ("KALOS", "ALOLA")),
           f"{region}: {'off the grid, as before' if region in ('KALOS', 'ALOLA') else 'on the grid, as the game'} (free_move {walks})")
 
+# Kalos: Pokemon X's own camera, read from its file (kanto_handoff/kalos_map_tools/xcamera.py -> assets/data/game_cameras.json):
+# its base view everywhere, and a map's own camera areas where you stand in one (Aquacorde's bridge), eased in
+import json as _json
+_gc = _json.load(open("assets/data/game_cameras.json", encoding="utf-8"))["kalos"]
+check(_gc["cam"][:3] == [40.74, 14.1361, 30.0] and len(_gc["areas"]) > 100,
+      f"Kalos: X's base camera, 40.74 degrees down, 14.1 tiles back, a 30-degree view ({_gc['cam']}), {len(_gc['areas'])} maps with their own areas")
+st = open_place("KALOS", "AQUACORDE_TOWN", "town", None)
+sc, c = cam_of(st)
+check([round(float(v), 3) for v in sc.cam[:3]] == [40.74, 14.136, 30.0], f"Aquacorde's scene takes X's camera ({[round(float(v), 2) for v in sc.cam]})")
+_area = next(a for a in sc.cam_areas if a[4] > 50)   # (the bridge's: 51.84 down, 15.5 back)
+_spot = next(((x, y) for y in range(_area[1], _area[3] + 1) for x in range(_area[0], _area[2] + 1) if st._open((x, y))), None)
+_low = next(a for a in sc.cam_areas if a[4] < 30)   # (Route 2's way north out of town: low, turned)
+_lspot = next(((x, y) for y in range(_low[1], _low[3] + 1) for x in range(_low[0], _low[2] + 1) if st._open((x, y))
+               and not any(b[0] <= x <= b[2] and b[1] <= y <= b[3] for b in sc.cam_areas if b is not _low and b[4] > 30)), None)
+for _at, _a, _what in ((_spot, _area, "its own area's view (the town square)"), (_lspot, _low, "the way north: its own low view, turned")):
+    st.player = st.anim_from = st.partner = st.partner_from = _at
+    frames(st, 90)
+    _p, _d, _y = shape(cam_of(st)[1])
+    check(_at is not None and abs(_p - _a[4]) < 0.6 and abs(_d - _a[5]) < 0.3 and abs(((_y + _a[8]) + 180) % 360 - 180) < 1.0,   # (shape()'s yaw runs the other way to X's turn)
+          f"Aquacorde {_at}: {_what} ({_p:.1f} / {_d:.1f} / turned {_y:.1f}; X: {_a[4]} / {_a[5]:.1f} / {_a[8]})")
+st = open_place("KALOS", "VANIVILLE_TOWN", "town", None)
+sc, c = cam_of(st)
+_out = next(((x, y) for y in range(st.h) for x in range(st.w) if st._open((x, y)) and not any(a[0] - 2 <= x <= a[2] + 2 and a[1] - 2 <= y <= a[3] + 2 for a in sc.cam_areas)), None)
+st.player = st.anim_from = st.partner = st.partner_from = _out
+frames(st, 90)
+_p, _d, _y = shape(cam_of(st)[1])
+check(_out is not None and abs(_p - _gc["cam"][0]) < 0.5 and abs(_d - _gc["cam"][1]) < 0.3, f"Vaniville {_out}, outside its areas: X's base view ({_p:.1f} / {_d:.1f})")
+
 for region in ("HISUI", "GALAR", "PALDEA"):
     import types
     _g = types.SimpleNamespace(story_manager=types.SimpleNamespace(get_current_region=lambda r=region: r))

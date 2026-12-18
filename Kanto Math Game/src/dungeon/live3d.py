@@ -13,6 +13,7 @@ see-through; a light sheet (a lamp's glow, the piers' clouds: one pale colour on
 the DS and its glow is a quarter circle mirrored into a whole one (its UVs run 0..2), so it is drawn mirrored, faint, after
 everything solid (kind 3).
 """
+import json
 import math
 import os
 
@@ -550,6 +551,11 @@ class Scene:
         #  work stored at export - svexport3d.prebake; holes() and walk_heights() use it when asked exactly what was stored)
         self.lo, self.hi = lo, hi
         self.cam = np.array(data["cam"], "f4") if "cam" in data.files else None   # (export3d.camera: Black 2's camera here)
+        self.cam_areas = ()
+        _gc = game_cams().get(os.path.basename(os.path.dirname(os.path.abspath(path))))
+        if _gc and self.cam is not None:   # (12-17: the game's own camera read from the game file - assets/data/game_cameras.json:
+            self.cam = np.array(_gc["cam"], "f4")   #  Pokemon X's base view, and this map's own camera areas over it)
+            self.cam_areas = tuple(tuple(a) for a in (_gc.get("areas") or {}).get(os.path.splitext(os.path.basename(path))[0], ()))
         self.raised = data["raise"] if "raise" in data.files else None   # (jexport3d.raise_grid)
         self.far_walls = "far_from" in data.files   # (scenery far past the map: Area Zero's crater, paldea_rom_tools/crater_far.py)
         self.clip = [float(v) for v in data["clip"]] if "clip" in data.files else None   # (the game's own near and far cut, tiles)
@@ -2111,6 +2117,52 @@ def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, z
     return cam
 
 
+_GAME_CAMS = None
+
+
+def game_cams():
+    """assets/data/game_cameras.json: {scene folder: {"cam": [pitch, distance, fov, look x, y, z], "areas": {scene:
+    [[x0, y0, x1, y1, pitch, distance, fov, look height, turn, ease frames], ...]}}} - read from the games' own files
+    (kanto_handoff/kalos_map_tools/xcamera.py: Pokemon X)."""
+    global _GAME_CAMS
+    if _GAME_CAMS is None:
+        p = os.path.join("assets", "data", "game_cameras.json")
+        try:
+            with open(p, encoding="utf-8") as fh:
+                _GAME_CAMS = json.load(fh)
+        except (OSError, ValueError):
+            _GAME_CAMS = {}
+    return _GAME_CAMS
+
+
+def _area_cam(sc, state, c):
+    """The camera (pitch, distance, fov, look height, turn) where you stand: the map's own camera area you're in, else its
+    base camera; eased toward it over the area's own frames, as the game does (Scene.cam_areas, 12-17)."""
+    goal, ease = (c[0], c[1], c[2], c[4] if len(c) > 4 else 0.0, 0.0), 15
+    if sc.cam_areas and state is not None:
+        feet = getattr(state, "_dl_feet", None) or getattr(state, "_live_feet", None)
+        try:
+            fx, fy = feet() if callable(feet) else (None, None)
+        except Exception:
+            fx = fy = None
+        if fx is not None:
+            tx, ty = int(round(fx)), int(round(fy))
+            for a in sc.cam_areas:
+                if a[0] <= tx <= a[2] and a[1] <= ty <= a[3]:
+                    goal, ease = (a[4], a[5], a[6], a[7], a[8]), a[9]
+                    break
+    if state is None:
+        return goal
+    cur = state.__dict__.get("_game_cam")
+    if cur is None or state.__dict__.get("_game_cam_sc") is not sc:
+        cur = goal
+    else:
+        k = 1.0 if ease <= 0 else min(1.0, 2.0 / ease)
+        cur = tuple(a + (b - a) * k if abs(b - a) > 1e-3 else b for a, b in zip(cur, goal))
+    state.__dict__["_game_cam"], state.__dict__["_game_cam_sc"] = cur, sc
+    return cur
+
+
 def game_view(px, py, pz, sc, yaw=0.0, fog=None, indoor=False, state=None):
     """The scene's own game camera on you at (px, py, pz) (12-17, Jordan: "use the real game cameras for Johto, sinnoh,
     unova, kalos, alola ... the only modification is scroll wheel distance and angle control. don't do auto moving"):
@@ -2118,8 +2170,12 @@ def game_view(px, py, pz, sc, yaw=0.0, fog=None, indoor=False, state=None):
     only: third_cam.swung), tipped by your drag and drawn back by your wheel. Never pulled in, raised or swung by what
     stands between it and you - you show through that, faint (YOU_ALPHA). Its near and far cut: the scene's own (render)."""
     c = [float(v) for v in sc.cam]
-    pitch, dist, fov = c[0], c[1], c[2]
-    off = c[3:6] if len(c) >= 6 else (0.0, 0.0, 0.0)
+    pitch, dist, fov, _lift, _turn = _area_cam(sc, state, c)   # (a camera area of the map's own where you stand - Kalos)
+    if _turn:   # (an area turned to frame its spot: the view's yaw - arrows by the screen, everyone faced to it)
+        yaw += _turn
+        if state is not None:
+            setattr(state, "_dl_yaw" if hasattr(state, "run") else "_live_yaw", yaw)
+    off = (c[3] if len(c) > 3 else 0.0, _lift, c[5] if len(c) > 5 else 0.0)
     if state is not None:
         from src.world import third_cam as _tc
         pitch = max(4.0, min(85.0, pitch + _tc.tilt(state)))

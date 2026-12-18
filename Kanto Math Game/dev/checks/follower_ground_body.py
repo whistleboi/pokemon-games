@@ -53,6 +53,9 @@ def walk(st, route, label):
         px, py = st.run.player
         st.step(max(-1, min(1, nx - px)), max(-1, min(1, ny - py)))   # (two ahead: a ledge, hopped over)
         for _ in range(400):
+            st.run.floor.movers[:] = [m for m in st.run.floor.movers if m.kind != "wild"]   # (no wild Pokemon meeting you: the walk alone)
+            if st.mode == "CHOICE":
+                st.mode = "MAP"
             if g.current_state is not st:   # (a trainer saw you: won, back on the route)
                 win(g.current_state)
                 if g.current_state is not st:
