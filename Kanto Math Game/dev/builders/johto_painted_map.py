@@ -7,8 +7,10 @@ paints Johto that way. Where everything is - the coast, the sea, the highlands, 
 HeartGold / SoulSilver's own picture of the region (Bulbapedia's JohtoMap.png, the game's artwork; only its shapes are
 used, at 1024 x 687); the towns, routes and landmarks are placed on it by hand from the same picture.
 
-    python dev/builders/johto_painted_map.py <the artwork, 1024 wide> [out.png]
-A look trial first (the hub, 12-17): nothing in the game uses it yet.
+    python dev/builders/johto_painted_map.py <the artwork, 1024 wide> [out.png]     (a picture to look at)
+    python dev/builders/johto_painted_map.py <the artwork, 1024 wide> --wire       (into the game: the picture, and
+        map_points.json's Johto Town Map with its points on it; prints the roamers' spots for src/world/roamers.py)
+Jordan 12-17, after four takes: "Wire it in".
 """
 import math
 import os
@@ -39,7 +41,7 @@ PLACES = [
     ("Cianwood City", 96, 338, "town"), ("Olivine City", 270, 322, "city"), ("Goldenrod City", 386, 428, "city"),
     ("Ecruteak City", 426, 236, "city"), ("Violet City", 516, 318, "city"), ("Azalea Town", 452, 545, "town"),
     ("Cherrygrove City", 584, 466, "town"), ("New Bark Town", 702, 470, "town"), ("Mahogany Town", 580, 234, "town"),
-    ("Blackthorn City", 702, 228, "city"), ("Indigo Plateau", 946, 322, "town")]
+    ("Blackthorn City", 702, 228, "city"), ("Silver League", 946, 322, "town")]
 SPOTS = [("Lake of Rage", 560, 112), ("Ilex Forest", 412, 500), ("National Park", 378, 298), ("Ruins of Alph", 436, 360),
          ("Mt. Mortar", 505, 196), ("Mt. Silver", 900, 268), ("Whirl Islands", 250, 425), ("Union Cave", 525, 450),
          ("Ice Path", 640, 206), ("Tohjo Falls", 902, 452), ("Safari Zone", 30, 388)]
@@ -67,6 +69,19 @@ LANDMARKS = [("tin", 418, 196), ("burned", 400, 222), ("sprout", 524, 282), ("li
              ("park", 378, 302), ("ruins", 432, 350), ("rocks", 226, 404), ("rocks", 264, 402), ("rocks", 230, 432), ("rocks", 266, 434)]
 # (each after HGSS's own artwork of Johto: the Tin Tower in the trees north of Ecruteak, the Burned Tower in it, Sprout
 # Tower in Violet's pond, Olivine's lighthouse on its north-west edge, the Radio Tower on Goldenrod's west waterfront)
+
+
+# The Town Map's points (map_points.json "region_maps" JOHTO), in the artwork's frame: each town on its own houses.
+POINTS = {
+    "NEW_BARK_TOWN": (702, 470), "CHERRYGROVE_CITY": (584, 466), "VIOLET_CITY": (516, 318), "AZALEA_TOWN": (452, 545),
+    "GOLDENROD_CITY": (386, 428), "ECRUTEAK_CITY": (426, 236), "OLIVINE_CITY": (270, 322), "CIANWOOD_CITY": (96, 338),
+    "MAHOGANY_TOWN": (580, 234), "BLACKTHORN_CITY": (702, 228), "RUINS_OF_ALPH": (432, 350),
+    "ECRUTEAK_DANCE_THEATER": (446, 226), "POKEATHLON_DOME": (390, 385), "OLIVINE_LIGHTHOUSE": (254, 312),
+    "MR_POKEMONS_HOUSE": (592, 385), "MT_SILVER_CITY": (900, 300), "SILVER_LEAGUE_PLATEAU": (946, 322)}
+# Where each route sits, for the roaming beasts (src/world/roamers.py MAP_AT): along its trail.
+ROUTE_AT = {29: (640, 463), 30: (590, 410), 31: (565, 320), 32: (506, 400), 33: (470, 520), 34: (394, 470), 35: (386, 365),
+            36: (450, 304), 37: (434, 262), 38: (340, 236), 39: (287, 270), 42: (510, 242), 43: (565, 170), 44: (630, 236),
+            45: (690, 320), 46: (660, 440)}
 
 
 def P(x, y):
@@ -657,8 +672,31 @@ def paint(art):
     return Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8))
 
 
+FILE = "graphics/region_maps/johto_painted.jpg"
+
+
+def wire(img):
+    """Into the game: the picture, and Johto's Town Map entry pointed at it with its points moved onto it."""
+    import json
+    assets = os.path.join(HERE, "..", "..", "assets")
+    img.save(os.path.join(assets, FILE), quality=92)
+    mp = os.path.join(assets, "data", "map_points.json")
+    with open(mp, encoding="utf-8") as f:
+        data = json.load(f)
+    data["region_maps"]["JOHTO"] = {"file": FILE, "look": "painted",
+                                    "points": {k: [round(v) for v in P(*xy)] for k, xy in POINTS.items()}}
+    with open(mp, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(data, indent=1, ensure_ascii=False))
+    print("roamers.MAP_AT:", {f"JOHTO_ROUTE_{k}": tuple(round(v) for v in P(*xy)) for k, xy in ROUTE_AT.items()})
+
+
 if __name__ == "__main__":
-    art = Image.open(sys.argv[1])
-    out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "..", "..", "assets", "graphics", "region_maps", "johto_painted.png")
-    paint(art).save(out)
-    print(out)
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    art = Image.open(args[0])
+    img = paint(art)
+    if "--wire" in sys.argv:
+        wire(img)
+    else:
+        out = args[1] if len(args) > 1 else "johto_painted.png"
+        img.save(out)
+        print(out)

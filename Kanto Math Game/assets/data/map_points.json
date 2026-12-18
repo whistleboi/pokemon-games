@@ -1441,75 +1441,76 @@
    }
   },
   "JOHTO": {
-   "file": "graphics/region_maps/johto.png",
+   "file": "graphics/region_maps/johto_painted.jpg",
+   "look": "painted",
    "points": {
     "NEW_BARK_TOWN": [
-     391,
-     220
+     1300,
+     759
     ],
     "CHERRYGROVE_CITY": [
-     316,
-     220
+     1113,
+     753
     ],
     "VIOLET_CITY": [
-     284,
-     128
+     1006,
+     519
     ],
     "AZALEA_TOWN": [
-     233,
-     248
+     905,
+     878
     ],
     "GOLDENROD_CITY": [
-     192,
-     196
+     800,
+     693
     ],
     "ECRUTEAK_CITY": [
-     224,
-     80
+     864,
+     389
     ],
     "OLIVINE_CITY": [
-     130,
-     112
+     617,
+     525
     ],
     "CIANWOOD_CITY": [
-     90,
-     188
+     342,
+     550
     ],
     "MAHOGANY_TOWN": [
-     310,
-     88
+     1107,
+     386
     ],
     "BLACKTHORN_CITY": [
-     384,
-     80
+     1300,
+     376
     ],
     "RUINS_OF_ALPH": [
-     248,
-     152
+     873,
+     569
     ],
     "ECRUTEAK_DANCE_THEATER": [
-     263,
-     75
+     895,
+     373
     ],
     "POKEATHLON_DOME": [
-     182,
-     121
+     807,
+     625
     ],
     "OLIVINE_LIGHTHOUSE": [
-     140,
-     118
+     591,
+     509
     ],
     "MR_POKEMONS_HOUSE": [
-     323,
-     131
+     1126,
+     625
     ],
     "MT_SILVER_CITY": [
-     470,
-     35
+     1613,
+     490
     ],
     "SILVER_LEAGUE_PLATEAU": [
-     470,
-     48
+     1686,
+     525
     ]
    }
   },
