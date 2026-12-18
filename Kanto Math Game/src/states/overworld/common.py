@@ -401,6 +401,7 @@ def _start_event_battle(game, area_key, t_info, flag):
     titan_view.prepare_team(team, t_info)
     if str(t_info.get("sprite") or "").startswith("alt:") and team:   # (it is drawn so in the battle too)
         team[0].wear_picture(game.assets.alt_picture(t_info["sprite"][4:]))
+        team[0].ow_look = t_info["sprite"][4:]   # (and on the map, its walking sheet of the same name: dungeon.follower_names)
     sprite = _trainer_sprite(game, t_info.get("sprite"))
     dlg = t_info.get("dialogue") or {}
     battle = TrainerBattleState(

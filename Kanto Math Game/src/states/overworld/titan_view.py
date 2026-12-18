@@ -146,16 +146,25 @@ def find_play(game):
     return st if st is not None and hasattr(st, "_follower_img") else None
 
 
+def on_map(game, info):
+    """A story battle fought on the map in the OVERWORLD battle style ("on_map": the Starmobiles - Jordan 12-17: "I want to
+    be able to do those types of battles in overworld mode as well"): this view, without a Titan's aura or partner."""
+    story = getattr(game, "story_manager", None)
+    return bool(isinstance(info, dict) and info.get("on_map") and getattr(story, "battle_style", "") == "OVERWORLD")
+
+
 def start(game, battle, info):
-    """Give a Titan's battle its view (nothing for any other, or with no map to draw it from)."""
+    """Give a Titan's battle its view (nothing for any other, or with no map to draw it from); an "on_map" one in the
+    OVERWORLD style gets it too (on_map)."""
     rnd = titan(info)
-    if not rnd:
+    big = not rnd and on_map(game, info)
+    if not rnd and not big:
         return None
     play = find_play(game)
     if play is None:
         return None
     from src.vfx import animations
-    view = TitanView(play, battle, rnd, info.get("titan_partner") or PARTNER)
+    view = OnMapView(play, battle) if big else TitanView(play, battle, rnd, info.get("titan_partner") or PARTNER)
     battle.titan_view = animations.LOOK = view
     try:
         battle.background = view.background()
@@ -369,3 +378,13 @@ class TitanView(RaidView):
                 screen.blit(im, r)
         finally:
             screen.set_clip(clip)
+
+
+class OnMapView(TitanView):
+    """An "on_map" story battle in the OVERWORLD style (on_map): a Titan's view, round one - the map behind, you and your
+    Pokemon from behind, the foe's walking sprite facing you - with no aura or partner. A Starmobile stands a little lower
+    than a Titan towers: its sheet is wide (dev/builders/starmobile_walks.py)."""
+    GIANT = 0.34
+
+    def __init__(self, play, battle):
+        super().__init__(play, battle, 1)
