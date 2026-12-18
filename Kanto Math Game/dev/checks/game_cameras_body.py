@@ -115,6 +115,13 @@ import json as _json
 _gc = _json.load(open("assets/data/game_cameras.json", encoding="utf-8"))["kalos"]
 check(_gc["cam"][:3] == [40.74, 14.1361, 30.0] and len(_gc["areas"]) > 100,
       f"Kalos: X's base camera, 40.74 degrees down, 14.1 tiles back, a 30-degree view ({_gc['cam']}), {len(_gc['areas'])} maps with their own areas")
+_ga = _json.load(open("assets/data/game_cameras.json", encoding="utf-8"))["alola"]["cam"]
+check(_ga == [18.0, 13.0, 30.0, 0.0, 1.55, 0.0], f"Alola: Sun/Moon's own camera, measured from its Blush Mountain frame - 18 down, 13 back, looking 1.55 up ({_ga})")
+_st = open_place("ALOLA", "BLUSH_MOUNTAIN", "town", (26, 39))
+_st.player = _st.anim_from = _st.partner = _st.partner_from = (26, 39)
+frames(_st, 30)
+_p, _d, _y = shape(cam_of(_st)[1])
+check(abs(_p - 18.0) < 0.5 and abs(_d - 13.0) < 0.3 and abs(_y) < 0.5, f"Blush Mountain, the frame's spot: the camera as measured ({_p:.1f} / {_d:.1f} / turned {_y:.1f})")
 st = open_place("KALOS", "AQUACORDE_TOWN", "town", None)
 sc, c = cam_of(st)
 check([round(float(v), 3) for v in sc.cam[:3]] == [40.74, 14.136, 30.0], f"Aquacorde's scene takes X's camera ({[round(float(v), 2) for v in sc.cam]})")
