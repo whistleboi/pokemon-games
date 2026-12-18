@@ -12,6 +12,8 @@ behind Options > Gameplay > "Seamless world" (settings "seamless_world"); off, e
     own grid keep their doors.
   - Johto (12-18, Jordan: "Yes all"): SoulSilver's towns and routes out of doors on its world matrix, the game's own camera
     kept; gatehouses, caves and rooms keep their doors (dev/tools/ds_seamless_bake.py).
+  - Sinnoh (12-18, the same): Platinum's towns and routes on its world matrix; a map that is a crop of its zone stands where
+    its crop does ("crop" in _world.json); gatehouses, caves, the Battle Zone ferry and rooms keep their doors.
 
 How it goes, on a Paldea route (DungeonState) out of doors:
   - the next areas' scenes - each map's own 3D scene is the ready-made piece of the world - come onto the card while you
@@ -35,7 +37,8 @@ PREF = "seamless_world"
 OLD_PREF = "paldea_seamless"   # (12-18's first trial, Paldea only)
 # region -> (scene kind, assets/3d folder, its picture's prefix)
 REGIONS = {"PALDEA": ("sv", "paldea", "sv_ground/"), "HISUI": ("la", "hisui", "la_ground/"), "GALAR": ("sw", "galar", "sw_ground/"),
-           "ALOLA": ("sm", "alola", "sm_ground/"), "JOHTO": ("ss", "johto", "ss_ground/")}
+           "ALOLA": ("sm", "alola", "sm_ground/"), "JOHTO": ("ss", "johto", "ss_ground/"),
+           "SINNOH": ("pt", "sinnoh", "pt_ground/")}
 SHUT = {"HISUI": ("CAVE", "CAVERN", "_INSIDE"), "GALAR": ("MINE", "TUNNEL")}   # (names of places that keep their mouths)
 
 _WORLD = {}
@@ -117,7 +120,7 @@ def ways(game, key):
 
 
 _EDGES = {}
-GRID_PAIRS = {"ALOLA", "JOHTO"}   # (regions whose unpaired exits are paired on the grid; the others keep their maps' own pairs)
+GRID_PAIRS = {"ALOLA", "JOHTO", "SINNOH"}   # (regions whose unpaired exits are paired on the grid; the others keep their maps' own pairs)
 NEAR_EXIT = 4   # (tiles: an exit with no partner given is paired with the next map's nearest exit back, this near on the grid)
 
 

@@ -106,7 +106,7 @@ def cross(here, there, shots=None):
         import pygame
         pygame.image.save(g.screen, shots % ("a_" + here.lower()))
     face = getattr(st, "facing", None)
-    fr, seen = [], set()
+    fr, seen, crossed0 = [], set(), seamless.STATS["crossed"]
     for _try in range(16):   # (on toward the way in till over it: someone talking takes a step now and then)
         t0 = time.perf_counter()
         if getattr(g.current_state, "mode", None) == "CHOICE" and getattr(g.current_state, "encounter", None) is not None:
@@ -131,7 +131,8 @@ def cross(here, there, shots=None):
         _cs = g.current_state
         print("   (stuck: %s mode %s at %s, way in %s)" % (type(_cs).__name__, getattr(_cs, "mode", None),
               tuple(_cs.run.player) if getattr(_cs, "run", None) is not None else getattr(_cs, "player", None), p))
-    check(story.current_area_key == there and "AreaTransitionState(seamless)" in seen, "stepped over the old seam into %s (%s)" % (there, sorted(seen)))
+    check(story.current_area_key == there and ("AreaTransitionState(seamless)" in seen or seamless.STATS["crossed"] > crossed0),   # (a quick one
+          "stepped over the old seam into %s (%s)" % (there, sorted(seen)))   #  is over within the frame)
     check(not getattr(g, "_fade_left", 0), "no fade (facing %s, was %s)" % (getattr(g.current_state, "facing", None), face))
     for _ in range(4):
         frame()
