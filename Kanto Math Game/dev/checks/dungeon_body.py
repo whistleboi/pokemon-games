@@ -2,6 +2,7 @@
 # story gates, followers, battle style, Mega on the map - on Kanto's first routes. Region parts: dungeon_kanto, dungeon_johto.
 #   bash dev/checks/run.sh dungeon
 exec(open("dev/checks/dungeon_lib.py", encoding="utf-8").read())
+import os
 
 
 
@@ -361,6 +362,45 @@ check(isinstance(_b, TrainerBattleState) and getattr(_b, "overworld", None) is n
 _ov = _b.overworld
 check(_ov.spot != _ov.mine and _p.run.player not in (_ov.spot, _ov.mine) and (_t.x, _t.y) not in (_ov.spot, _ov.mine),
       "...the two Pokemon on their own tiles (no one standing on anyone)")
+# a send-out on the map (Jordan 12-17: "a small thrown pokeball when people swap pokemon"): a small ball flies from the
+# trainer, and from you, to the spot; the Pokemon grows out of it once it opens (OverworldView._draw_sendouts)
+_SO = os.path.join(S, "sendout"); os.makedirs(_SO, exist_ok=True)
+_seen, _flying, _shot = set(), set(), set()
+_ph = [_b.phase]
+for _i in range(240):
+    _b.update(); _b.draw()
+    if _b.phase != _ph[-1]: _ph.append(_b.phase)
+    for _side, _tt in list(_ov.throws.items()):
+        _seen.add(_side)
+        if _tt < _ov.FLY:
+            _flying.add((_side, _ov._hidden(_side)))
+            if _side not in _shot and _tt >= _ov.FLY // 2:
+                _shot.add(_side); pygame.image.save(g.screen, os.path.join(_SO, f"sendout_{_side}.png"))
+    if _b.phase == "MENU" and not _ov.throws and _i > 10:
+        break
+print("   phases seen:", _ph, sorted(_seen), sorted(_flying))
+check({"foe", "me"} <= _seen and all(h for _s, h in _flying),
+      f"the first send-outs: a ball from the trainer and from you, each Pokemon hidden till it opens ({sorted(_seen)})")
+_b.perform_switch(1)
+_seen2 = set(); _ph2 = [_b.phase]
+for _i in range(240):
+    if g.current_state is not _b:
+        _ph2.append("LEFT:" + type(g.current_state).__name__); break
+    _b.update(); _b.draw()
+    if _b.phase != _ph2[-1]: _ph2.append(_b.phase)
+    if "me" in _ov.throws:
+        _seen2.add("me")
+        if _ov.throws["me"] == _ov.FLY // 2:
+            pygame.image.save(g.screen, os.path.join(_SO, "swap_me.png"))
+    if _b.phase == "MENU" and not _ov.throws and _seen2:
+        break
+print("   swap phases:", _ph2)
+check("me" in _seen2 and _b.player_pokemon is story.player_team[1], f"a swap: the new one comes out of a thrown ball ({_b.player_pokemon.display_name})")
+_b.perform_switch(0)
+for _i in range(240):
+    if g.current_state is not _b or (_b.phase == "MENU" and not _ov.throws and _b.player_pokemon is _ow):
+        break
+    _b.update()
 _asked = fight(_b)
 check(_asked >= 1 and g.current_state is _p and story.is_trainer_defeated("KANTO_ROUTE_3", _t.payload[0])
       and story.money > _money, f"...a math question every turn ({_asked}), won: back on the map, the trainer beaten, paid")
