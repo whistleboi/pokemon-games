@@ -21,6 +21,7 @@ _lock = threading.Lock()
 
 _PS = ("Add-Type -AssemblyName System.Speech; "
        "$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; "
+       "try { $s.Volume = [int]$env:POKEMATH_VOL } catch {}; "
        "try { $s.SelectVoiceByHints([System.Speech.Synthesis.VoiceGender]::$env:POKEMATH_GENDER) } catch {}; "
        "$t = [System.Security.SecurityElement]::Escape($env:POKEMATH_SAY); "
        "$x = \"<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='en-US'>"
@@ -57,6 +58,11 @@ KIDS = {"HOP", "HAU", "BARRY", "ARVEN", "WALLY", "YOUNGSTER", "BUG CATCHER", "BL
         "SILVER", "CHEREN", "N", "TIERNO", "TREVOR"}
 
 SPEAKER = re.compile(r"^\s*([A-Z][A-Za-z.'\- ]{0,28}):\s+(.+)$")
+
+
+def _volume():
+    from src import config
+    return max(0, min(100, config.speech_volume()))
 
 
 def available():
@@ -117,7 +123,8 @@ def say(text, voice=NARRATOR):
             if _proc and _proc.poll() is None:
                 _proc.kill()
             env = dict(os.environ, POKEMATH_SAY=text, POKEMATH_GENDER=gender,
-                       POKEMATH_PITCH=pitch, POKEMATH_RATE=rate)
+                       POKEMATH_PITCH=pitch, POKEMATH_RATE=rate,
+                       POKEMATH_VOL=str(_volume()))
             try:
                 _proc = subprocess.Popen(
                     ["powershell", "-NoProfile", "-NonInteractive", "-Command", _PS],

@@ -36,16 +36,21 @@ except pygame.error:  # (no sound device: the game carries on, silent)
 
 # [REF-0062: Global Constants for Game Configuration]
 FPS = 25
-VOLUME = 0.1
-AUDIO_LEVELS = {"music": 5, "sfx": 5}  # Options: 0-10 (5: VOLUME as it always was)
+VOLUME = 0.5
+AUDIO_LEVELS = {"music": 5, "sfx": 5}  # Options: 0-10 (12-17, Jordan: 10 is full volume, 5 half - it was 0.1 to 0.2, too quiet)
 
 
 def music_volume():
-    return VOLUME * AUDIO_LEVELS["music"] / 5
+    return AUDIO_LEVELS["music"] / 10
 
 
 def sfx_volume():
-    return VOLUME * AUDIO_LEVELS["sfx"] / 5
+    return AUDIO_LEVELS["sfx"] / 10
+
+
+def speech_volume():
+    """Read-aloud's loudness, 0-100 (12-17: it was always 100, far over the music): the sound effects level."""
+    return int(AUDIO_LEVELS["sfx"] * 7)
 
 # Colors
 WHITE = (255, 255, 255)
