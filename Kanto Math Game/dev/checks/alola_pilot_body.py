@@ -32,7 +32,7 @@ for key in ("IKI_TOWN", "ALOLA_ROUTE_1"):
           f"{key}: world {_geo[key]['world']}, {_geo[key]['w']} x {_geo[key]['h']}, its scene {pic}")
 from src.dungeon import live3d as _l3
 _sc = _l3.scene_of(g, "sm_ground/A_IKI_TOWN.png", at=(0, 0))
-check(_sc is not None and list(_sc.cam)[:3] == [52.0, 22.0, 30.0], "Iki Town draws from Ultra Moon's own 3D scene, with Jordan's camera A")
+check(_sc is not None and [round(float(v), 2) for v in _sc.cam[:3]] == [18.0, 13.0, 30.0], "Iki Town draws from Ultra Moon's own 3D scene, with Sun/Moon's own camera (12-17: measured from its frames)")
 _open = sum(r.count(".") + r.count('"') for r in _tm["IKI_TOWN"]["art"])
 check(_open > 1000, f"Iki Town's walk area from the game's floor and walls ({_open} open tiles)")
 
