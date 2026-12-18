@@ -59,10 +59,6 @@ def masks(art):
     yy = np.arange(hgt)[:, None] * np.ones((1, a.shape[1]))
     xx = np.arange(a.shape[1])[None, :] * np.ones((hgt, 1))
     sea, hill, snow = R.rules(a, r, g, b, xx, yy)
-    for x, y, w, h in getattr(R, "HILLS", []):   # (ranges the artwork doesn't show as rock: placed by hand)
-        hill |= ~sea & (((xx - x) / (w / 2)) ** 2 + ((yy - y) / (h / 2)) ** 2 <= 1)
-    for x, y, w, h in getattr(R, "SNOWS", []):
-        snow |= ~sea & (((xx - x) / (w / 2)) ** 2 + ((yy - y) / (h / 2)) ** 2 <= 1)
     if getattr(R, "MIN_BLOB", 0):   # (specks - Pokemon drawn on the artwork - read as lakes and islands: gone)
         sea = despeck(sea, R.MIN_BLOB, getattr(R, "KEEP", []))
 
@@ -90,6 +86,25 @@ def masks(art):
                 m &= ~(ys >= hh - MB + bottom[None, :] + 0 * ys)
         return m
     sea, hill, snow = ~pad(~sea, True), pad(hill, False), pad(snow, False)
+    # placed by hand, in the artwork's pixels (they may run past its edges, into the added sea):
+    #   LANDS / SEAS: polygons made land or sea - a neighbouring region's land the artwork leaves out (Johto, west of Kanto)
+    #   HILLS / SNOWS: ovals (x, y, width, height) of mountains or snow the artwork doesn't show
+    if any(getattr(R, k, None) for k in ("LANDS", "SEAS", "HILLS", "SNOWS")):
+        hh, ww = sea.shape
+        def poly(pts):
+            im = Image.new("L", (ww, hh))
+            ImageDraw.Draw(im).polygon([(x + ML, y + MT) for x, y in pts], fill=255)
+            return np.asarray(im) > 0
+        for pts in getattr(R, "LANDS", []):
+            sea &= ~poly(pts)
+        for pts in getattr(R, "SEAS", []):
+            sea |= poly(pts)
+        py, px = np.mgrid[0:hh, 0:ww]
+        px, py = px - ML, py - MT
+        for x, y, w, h in getattr(R, "HILLS", []):
+            hill |= ~sea & (((px - x) / (w / 2)) ** 2 + ((py - y) / (h / 2)) ** 2 <= 1)
+        for x, y, w, h in getattr(R, "SNOWS", []):
+            snow |= ~sea & (((px - x) / (w / 2)) ** 2 + ((py - y) / (h / 2)) ** 2 <= 1)
 
     def shape(m, blur, cut=128):
         im = Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(blur))
@@ -511,6 +526,20 @@ def landmark(layer, kind, x, y, rng):
                 box3(td, T, Z, rng, cx - 7, cx + 7, cy - 9, cy, 5, -3, (196, 188, 168), (150, 144, 130), (172, 166, 150))
                 td.rectangle([*T(cx - 2, cy - 5), *T(cx + 2, cy)], fill=(70, 60, 54, 255))
         tile_draw(layer, x, y, 64, 36, fn, rng)
+    elif kind == "cave":   # (a cave or tunnel - Mt. Moon, Rock Tunnel: a rocky hill, its dark mouth at the foot)
+        def fn(td, T, Z):
+            hill = [T(-30, 0), T(-24, -12), T(-15, -22), T(-6, -27), T(3, -25), T(11, -29), T(20, -19), T(27, -9), T(31, 0)]
+            td.polygon(hill, fill=(176, 158, 118, 255))
+            td.polygon([T(3, -25), T(11, -29), T(20, -19), T(27, -9), T(31, 0), T(6, 0)], fill=(146, 128, 98, 255))
+            sketch(td, hill, rng, Z + 1, INK + (240,), jit=Z * .5)
+            for a_, b_ in (((-15, -22), (-10, -12)), ((11, -29), (8, -16)), ((-24, -12), (-20, -5))):
+                sketch(td, [T(*a_), T(*b_)], rng, Z, INK + (170,), jit=Z * .4)
+            mouth = [T(-9, 0), T(-8, -7), T(-4, -11), T(1, -11), T(5, -7), T(6, 0)]
+            td.polygon(mouth, fill=(48, 36, 30, 255))
+            sketch(td, mouth, rng, Z + 1, INK + (255,), jit=Z * .3)
+            for bx in (-22, 16, 24):
+                td.ellipse([*T(bx - 3, -3), *T(bx + 3, 1)], fill=(150, 136, 116, 255), outline=INK + (220,), width=Z)
+        tile_draw(layer, x, y, 72, 40, fn, rng)
     elif kind == "rocks":   # (a Whirl Island: a jagged rock and the whirlpool by it)
         def fn(td, T, Z):
             r = [T(-12, 0), T(-10, -8), T(-4, -14), T(2, -10), T(7, -16), T(12, -6), T(13, 0)]
@@ -542,6 +571,46 @@ def trail(d, pts, sea=False):
                 d.line([a, b], fill=col, width=3)
             t += step
         acc = (acc + L) % step
+
+
+def route_report(land):
+    """Printed while painting, so sloppy trails are caught: a land route over water, a route end at no town or other
+    route, two routes running side by side, and sharp zigzags. Coordinates are in the artwork's pixels."""
+    seen = []
+    towns = [(x, y) for _n, x, y, _k in PLACES] + list(POINTS.values()) + [(x, y) for _n, x, y in SPOTS]
+    ends = towns
+    for i, rt in enumerate(ROUTES):
+        others = [p for j, r2 in enumerate(ROUTES + SEA_ROUTES) if j != i for p in r2]
+        wet = []
+        for (x0, y0), (x1, y1) in zip(rt, rt[1:]):
+            for t in np.linspace(0, 1, 25)[1:-1]:
+                x, y = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
+                X, Y = P(x, y)
+                if 0 <= X < W and 0 <= Y < H and not land[int(Y), int(X)]:
+                    wet.append((round(x), round(y)))
+        if wet:
+            print(f"ROUTES[{i}] crosses water near {wet[len(wet) // 2]} ({len(wet)} spots): bend it round the coast, unless "
+                  "the game's route crosses water there too")
+        for e in (rt[0], rt[-1]):
+            X, Y = P(*e)
+            if not (40 < X < W - 40 and 40 < Y < H - 40):   # (runs off the map: fine)
+                continue
+            if not any(math.hypot(e[0] - x, e[1] - y) < 22 for x, y in towns + others):
+                print(f"ROUTES[{i}] ends at {e}, at no town or other route: join it to one")
+        for a, b, c in zip(rt, rt[1:], rt[2:]):
+            v1, v2 = (b[0] - a[0], b[1] - a[1]), (c[0] - b[0], c[1] - b[1])
+            n = math.hypot(*v1) * math.hypot(*v2)
+            if n and (v1[0] * v2[0] + v1[1] * v2[1]) / n < -.2:
+                print(f"ROUTES[{i}] doubles back at {b}: a zigzag")
+        for (x0, y0), (x1, y1) in zip(rt, rt[1:]):
+            for t in np.linspace(0, 1, 12):
+                x, y = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
+                near = [j for j, x2, y2 in seen if j != i and math.hypot(x - x2, y - y2) < 9]
+                seen.append((i, x, y))
+                joins = ends + [p for r2 in ROUTES + SEA_ROUTES for p in (r2[0], r2[-1])]
+                if near and min(math.hypot(x - P_[0], y - P_[1]) for P_ in joins) > 20:
+                    print(f"ROUTES[{i}] runs on top of ROUTES[{near[0]}] near ({round(x)}, {round(y)}): share one trail")
+                    break
 
 
 def river(d, pts):
@@ -636,7 +705,12 @@ def paint(art):
                 continue
             if hill[yi, xi] or snow[yi, xi]:
                 s = rng.uniform(72, 130) * (1.3 if snow[yi, xi] else 1)
-                if rng.random() < .6:
+                def on_land(s):   # (both ends of the base, and a little below, on land: no slopes in the sea)
+                    return all(land[int(min(H - 1, max(0, y + dy))), int(min(W - 1, max(0, x + dx)))]
+                               for dx, dy in ((-s * 1.15, 0), (s * 1.15, 0), (-s * .6, 6), (s * .6, 6), (0, 8)))
+                while s >= 50 and not on_land(s):
+                    s *= .85
+                if rng.random() < .6 and s >= 50:
                     capped = s > 92 and any(math.hypot(x - c[0], y - c[1]) < r for c, r in caps)
                     things.append((y, "peak", x, s, (bool(snow[yi, xi]), capped)))
     for y, kind, x, s, sn in sorted(things, key=lambda t: t[0]):
@@ -644,6 +718,7 @@ def paint(art):
             peak(d, x, y, s, sn[0], rng, over, sn[1])
         else:
             pine(d, x, y, s * rng.uniform(.85, 1.1))
+    route_report(land)
     for rt in SEA_ROUTES:
         trail(d, rt, sea=True)
     for rt in ROUTES:
@@ -702,8 +777,13 @@ def wire(img):
         sys.exit(f"POINTS is missing places the old map had: {lost}")
     if old.get("look") != "painted" and old.get("file"):   # (the old picture and its points kept, for code drawn on them:
         new["pixel_file"], new["pixel_points"] = old["file"], old.get("points") or {}   # Hoenn's soaring, the Poketch)
+        if old.get("cells"):   # (the game's own grid: dev/builders/painted_routes.py takes routes from it)
+            new["pixel_grid"], new["pixel_cells"] = old.get("grid"), old["cells"]
     elif old.get("pixel_file"):
         new["pixel_file"], new["pixel_points"] = old["pixel_file"], old["pixel_points"]
+        for k in ("pixel_grid", "pixel_cells"):
+            if k in old:
+                new[k] = old[k]
     data["region_maps"][R.KEY] = new
     with open(mp, "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(data, indent=1, ensure_ascii=False))

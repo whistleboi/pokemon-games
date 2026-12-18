@@ -59,6 +59,11 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
    - **Mountains the art doesn't show:** if the art is all green, `rules()` finds no highland. Place the ranges by hand:
      `HILLS = [(x, y, width, height), ...]`, ovals in artwork pixels (Kanto: Mt. Moon, Rock Tunnel, Victory Road and the
      Indigo Plateau's range, the range along the Johto border). `SNOWS` works the same way for snowy ground.
+   - **A neighbour's land:** where two regions join by land, show the neighbour's edge as real land running off the map, not
+     a label in the sea. Give it a margin (Kanto: `ML = 220`, no `COAST_LEFT`), draw it with
+     `LANDS = [[(x, y), (x, y), ...], ...]`, polygons in artwork pixels that may go negative into the margin, and give it
+     its own features from the neighbour's map: for Johto east of Kanto, the Mt. Silver range (`HILLS` + `SNOWS`), Route 27's
+     coast and Tohjo Falls. Name it with `EXTRA_LABELS`. `SEAS` polygons do the opposite and turn land into sea.
    - **Woods:** `FORESTS = [(x, y, width, height), ...]` makes thick, dark woods with crowded pines (Viridian Forest).
    - `ML, MT, MR, MB` add sea around the art.
    - `COAST_LEFT`, `COAST_TOP`, `COAST_RIGHT` and `COAST_BOTTOM` close the land on that side. Otherwise the land runs on
@@ -76,7 +81,14 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
      `--wire` refuses to run if one is missing. Kanto's FireRed map has 56 points, including routes and caves, so place
      each on its own spot: a route somewhere along its trail, a cave where its entrance is drawn.
    - `SPOTS`: small names such as caves, forests and lakes.
-   - `ROUTES`: dotted land trails, each a list of points. `SEA_ROUTES`: dashed lanes over water. `RIVERS`.
+   - `ROUTES` / `SEA_ROUTES`: **don't draw them by eye.** Once `POINTS` has the towns, generate them from the game's own
+     Town Map grid, which knows every route's true path:
+     `python dev/builders/painted_routes.py kanto kanto_1024.png --sea 19,20,21`
+     (`--sea` lists the water routes; land routes are pulled onto the painted land, so finish `LANDS`/`SEAS`/`MIN_BLOB` first.) Paste its output over `ROUTES` and `SEA_ROUTES`. The painter's route report then
+     prints any problem left: a trail over water, a loose end, or two trails on top of each other. Regions without a grid
+     (all but Kanto today) still draw routes by hand: follow the roads in the artwork, end each route exactly on a town's
+     point or another route's point, and never let two routes share a stretch.
+   - Land trails are lists of points. `SEA_ROUTES`: dashed lanes over water. `RIVERS`.
    - `LANDMARKS`: `(kind, x, y)`, with (x, y) the bottom middle of the drawing.
    - `TOWN_STYLE`: `"trad"` (thatched, as in Ecruteak), `"block"` (city blocks, as in Goldenrod), or the default
      houses. Every town gets a red-roofed Pokémon Center and a blue-roofed Mart.
@@ -87,7 +99,9 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
      region has one (Johto's Mt. Silver; Kanto has none, so leave both empty).
    - `ROUTE_AT`: where each route sits, for the roaming Pokémon. Only regions in `src/world/roamers.py` `MAP_AT` need
      it (Kanto, Sinnoh, Hoenn, Kalos). Leave it empty for the others.
-6. **Landmarks.** The kinds already drawn in `painted_map.py` `landmark()` are:
+6. **Landmarks.** Every cave and tunnel gets `("cave", x, y)`: a rocky hill with its dark mouth. `painted_routes.py` prints a
+   `CAVES` list from the game's grid (Kanto); add those to `LANDMARKS`, moving any that land in a town. The kinds already
+   drawn in `painted_map.py` `landmark()` are:
    - `tin`, a nine-tier pagoda; `burned`, a charred hall; `sprout`, a pagoda in a pond;
    - `lighthouse`, a tower block with its lamp; `radio`, a stepped spire with an antenna;
    - `park`, a round lawn; `ruins`, stone chambers; `rocks`, sea rocks with a whirlpool.
