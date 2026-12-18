@@ -7,6 +7,7 @@ assets/data/map_points.json puts them (dev/builders/build_map_points.py).
 - TOWN MAP: where you are (a blinking marker), the towns you've visited, and the town your
   active Journal mission points to (a gold marker, see src/world/guide.py).
 - HISUI (12-15): Legends: Arceus's own maps, the whole region and each land's (src/states/hisui_map.py).
+- KANTO (12-17): FireRed's own Town Map, its places square by square (src/states/frlg_map.py).
 - FLY: tap a town you've visited, then FLY. LIST opens the town list (FlyState) instead.
 Tabs switch between the regions you've been to."""
 import json
@@ -14,7 +15,7 @@ import os
 
 import pygame
 
-from src.states import hisui_map
+from src.states import frlg_map, hisui_map
 from src.states.base import GameState
 from src.config import WHITE, GOLD, RED, GREEN
 
@@ -74,6 +75,7 @@ class RegionMapState(GameState):
         self.view_idx = 0
         self.selected = None
         self.hover = None
+        self.hover_pos = None
         self.frame = 0
         try:
             self.world = pygame.image.load(os.path.join(game.assets.assets_dir, data.get("map", "graphics/region_maps/world_map.png"))).convert()
@@ -143,6 +145,8 @@ class RegionMapState(GameState):
             x0, y0, x1, y1 = box
             crop = self.world.subsurface((x0, y0, x1 - x0, y1 - y0))
         self.scale = min(area_w / (x1 - x0), area_h / (y1 - y0))
+        if own and frlg_map.entry(self) and self.scale >= 1:   # (a game's own pixel map: whole pixels)
+            self.scale = int(self.scale)
         w, h = int((x1 - x0) * self.scale), int((y1 - y0) * self.scale)
         grow = pygame.transform.smoothscale if self.view == hisui_map.VIEW else pygame.transform.scale
         self.map_img = grow(crop, (w, h))  # crisp pixel art, like the games (Hisui's is a painting)
@@ -168,6 +172,9 @@ class RegionMapState(GameState):
         return out
 
     def _hit(self, pos):
+        if frlg_map.entry(self):   # (the game's own squares)
+            key = frlg_map.key_at(self, pos)
+            return key if key and (key in self.visited or not self.fly) else None
         best, dist = None, 26 ** 2
         for key, (x, y) in self.towns():
             d = (x - pos[0]) ** 2 + (y - pos[1]) ** 2
@@ -237,6 +244,7 @@ class RegionMapState(GameState):
         for event in events:
             if event.type == pygame.MOUSEMOTION:
                 self.hover = self._hit(event.pos)
+                self.hover_pos = event.pos
                 self.hover_land = self._land_under(event.pos)
             elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 land = self._land_under(event.pos)
@@ -321,6 +329,12 @@ class RegionMapState(GameState):
             self.game.ui_manager.draw(screen)
             return
 
+        if frlg_map.entry(self):
+            frlg_map.draw(self, screen)
+            f = fonts["s_med"]
+            theme.shadow_text(screen, self._hint(), f, self.bar_rect.x + 32, self.bar_rect.centery - f.get_height() // 2 - 2)
+            self.game.ui_manager.draw(screen)
+            return
         here = self.game.story_manager.current_area_key
         size = max(14, int(self.scale * 5))
         for key, (x, y) in self.towns():
@@ -349,12 +363,17 @@ class RegionMapState(GameState):
             pos = dict(self.towns()).get(self.goal)
             if pos:
                 self._label(screen, "GOAL: " + self.names.get(self.goal, self.goal).upper(), pos, GOLD)
+        f = fonts["s_med"]
+        theme.shadow_text(screen, self._hint(), f, self.bar_rect.x + 32, self.bar_rect.centery - f.get_height() // 2 - 2)
+        self.game.ui_manager.draw(screen)
+
+    def _hint(self):
+        """The words under the map."""
+        own = frlg_map.entry(self)
         if self.selected:
-            hint = self.names.get(self.selected, self.selected) + (
+            return (frlg_map.name_of(self, self.selected) if own else self.names.get(self.selected, self.selected)) + (
                 "  -  tap FLY" if self.fly and self.selected in self.visited else
                 ("  -  not visited yet" if self.fly else ""))
-        else:
-            hint = "Tap a town you've visited, then FLY." if self.fly else "Tap a town to see its name."
-        f = fonts["s_med"]
-        theme.shadow_text(screen, hint, f, self.bar_rect.x + 32, self.bar_rect.centery - f.get_height() // 2 - 2)
-        self.game.ui_manager.draw(screen)
+        if own:
+            return "Tap a town with a wing, then FLY." if self.fly else "Point at the map to see each place's name."
+        return "Tap a town you've visited, then FLY." if self.fly else "Tap a town to see its name."
