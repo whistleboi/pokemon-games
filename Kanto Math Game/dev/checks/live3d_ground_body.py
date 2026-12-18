@@ -59,6 +59,9 @@ def hits(sc, tiles):
         solid = kind not in (2, 3) and (rgba.shape[-1] < 4 or (rgba[..., 3] >= 100).mean() > .9)
         wet = bool(live3d.is_water_sheet(rgba) if PALDEA_SCENE[0] else live3d._water(rgba, v, flat=False))   # (12-17: a sea, lake or river sheet - lift_sweep never
         #  stands you on it. Paldea: its export's own water colour only, the blue test takes the Polar Biome's ice for water)
+        if wet and not PALDEA_SCENE[0]:   # (Systems 12-17, Galar's Crown Shrine: the blue test took its snow for water too - snow
+            _op = rgba[..., 3] >= 100 if rgba.shape[-1] > 3 else np.ones(rgba.shape[:2], bool)   #  and ice are pale, every channel bright)
+            wet = not (_op.any() and rgba[..., :3][_op].mean(0).min() > 150)
         T = v[:, :3].reshape(-1, 3, 3).astype("f8"); UV = v[:, 3:5].reshape(-1, 3, 2)
         n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); L = np.linalg.norm(n, axis=1)
         ok = np.abs(n[:, 1]) > np.maximum(1e-9, .5 * L)
@@ -216,12 +219,12 @@ if CHECK:
         check(bool(got) and not off, "%s: you stand on the floor you see in all %d places, %d tiles %s" % (area, len(got), sum(v[0] for v in got.values()), off or ""))
     # (WORLD BRAIN 12-17, after Paldea's Infernal Pass: standing sunk in a rock, a step or snow drawn over your feet - one
     #  spot of each kind fixed per region stands on top; dev/tools/lift_sweep.py SUNK=1, kanto_handoff/unova_check/ground_level_sweep.md)
-    _want = {("galar", "G_WILD_AREA_NORTH", (125, 178)): "the Wild Area's boulder", ("galar", "G_CROWN_SHRINE", (3, 39)): "the Crown Shrine's snow",
-             ("galar", "G_MASTER_DOJO_2", (124, 77)): "the dojo's track", ("hisui", "L_TEMPLE_STAIRWAY", (30, 48)): "the Temple's stairway",
-             ("unova_past", "255", (17, 10)): "Village Bridge's mound (every season)", ("unova_past", "255_winter", (17, 10)): "and in winter",
-             ("alola", "A_ALOLA_ROUTE_12", (30, 9)): "Route 12's rock", ("sinnoh", "R216", (32, 1)): "Route 216's snow"}
+    #  (WORLD BRAIN's later word: Paldea's covered rule - gently rising, steps 0.6 at most, 1.7 up, models 10 tiles or more)
+    _want = {("galar", "G_WILD_AREA_NORTH", (196, 93)): "a Wild Area rock", ("galar", "G_CROWN_TUNDRA_SOUTH", (215, 21)): "a Crown Tundra rock",
+             ("galar", "G_WILD_AREA_NORTH", (177, 200)): "a taller Wild Area rock", ("hisui", "L_BONECHILL_WASTES", (29, 10)): "Bonechill's snow bank",
+             ("hisui", "L_ICE_ROCK", (20, 28)): "the Ice Rock's ground"}
     _miss = [w for (r, sc, t), w in _want.items() if t not in {tuple(q) for q, h in live3d._lifted_index(os.path.abspath("assets/3d/%s/_lifted.json" % r)).get(sc, [])}]
-    check(not _miss, "stood on top, not sunk in: %d spots in five regions %s" % (len(_want), _miss or ""))
+    check(not _miss, "stood on top, not sunk in: %d spots in Galar and Hisui %s" % (len(_want), _miss or ""))
     rooms = [k for k in FOUND if "POKEMON_LEAGUE" in k]
     # (a filler floor down in the pit fooled the count above: Iris and Caitlin stood 13 and 36 under their arenas)
     drops = [(k, FOUND[k][2][:3]) for k in rooms if FOUND[k][2]]
