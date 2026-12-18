@@ -579,7 +579,7 @@ class OverworldView:
             key = (side, id(poke))
             was = self.last.get(key)
             self.last[key] = hp
-            if was is not None and hp < was - 0.5:
+            if was is not None and hp < was - 0.5 and not _standing(battle):   # (a move's blow: its number at impact - battle._impact)
                 self.fx.append([side, f"-{int(round(was - hp))}", (255, 255, 255) if side == "foe" else (255, 140, 130),
                                 int(FPS * 0.9)])
         anim = getattr(battle, "move_anim", None)
@@ -785,7 +785,11 @@ class OverworldView:
         foe, me = battle.opponent_pokemon, battle.player_pokemon
         summoning_foe = battle.phase == "ENEMY_SUMMON"
         fainting = battle.fainting_side if battle.phase in ("FAINT_ANIM_RUNNING", "RETRACT_ANIM") else None
-        kept = getattr(battle, "_ow_ko", False)  # (a knocked-out wild Pokemon stays while you decide to catch it)
+        kept = getattr(battle, "_ow_ko", False) or _standing(battle)  # (a knocked-out wild Pokemon stays while you decide to catch
+        #  it; one knocked out stands till its bar is empty and it falls - Jordan 12-17)
+        falls = getattr(battle, "faint_anim", None) if fainting in ("opponent", "player") and battle.faint_anim.active else None
+        if foe is not None and falls is not None and fainting == "opponent":   # (it slumps into the ground and fades)
+            self._fall(screen, play._icon(foe, TILE + 8, facing=self._face(self.spot, self.mine)), fr, falls)
         if foe is not None and not summoning_foe and not getattr(battle, "_ow_hide", False) \
                 and (kept or not (fainting == "opponent" or foe.current_hp <= 0 and battle.opponent_hp <= 0)):
             img = play._icon(foe, TILE + 8, facing=self._face(self.spot, self.mine))
@@ -802,18 +806,20 @@ class OverworldView:
                     fr = fr.move(((bx > 0) - (bx < 0)) * TILE, ((by > 0) - (by < 0)) * TILE)
             elif img is not None and self._live():
                 img = self._live_sized(img, foe, *self.spot)
-            if img is not None:
-                at, img = self._moved(fr, foe, img)
+            if img is not None and _hit_shown(battle, "opponent"):
+                at, img = self._moved(fr.move(*self._knock(battle, "opponent", fr, mr)), foe, img)
                 screen.blit(img, img.get_rect(midbottom=(at.centerx, at.bottom + 4)))
-            self.banner(screen, foe, battle.opponent_hp, battle.opp_max_hp, False)
-        if me is not None and battle.phase != "PLAYER_SUMMON" and not (fainting == "player" or me.current_hp <= 0 and battle.player_hp <= 0):
+            self.banner(screen, foe, _shown_hp(battle, "opp", foe, battle.opponent_hp, battle.opp_max_hp), battle.opp_max_hp, False)
+        if me is not None and falls is not None and fainting == "player":
+            self._fall(screen, play._icon(me, TILE + 8, flip=self.spot[0] > self.mine[0], facing=self._face(self.mine, self.spot)), mr, falls)
+        if me is not None and battle.phase != "PLAYER_SUMMON" and (_standing(battle) or not (fainting == "player" or me.current_hp <= 0 and battle.player_hp <= 0)):
             img = play._icon(me, TILE + 8, flip=self.spot[0] > self.mine[0], facing=self._face(self.mine, self.spot))
             if img is not None and self._live():
                 img = self._live_sized(img, me, *self.mine)
-            if img is not None:
-                at, img = self._moved(mr, me, img)
+            if img is not None and _hit_shown(battle, "player"):
+                at, img = self._moved(mr.move(*self._knock(battle, "player", mr, fr)), me, img)
                 screen.blit(img, img.get_rect(midbottom=(at.centerx, at.bottom + 4)))
-            self.banner(screen, me, battle.player_hp, battle.player_max_hp, True)
+            self.banner(screen, me, _shown_hp(battle, "player", me, battle.player_hp, battle.player_max_hp), battle.player_max_hp, True)
         self._draw_raid_team(screen, battle, mr, fr)
         if self.atk is not None:   # (the move: its beam, its type's sprites)
             self.atk.draw(screen)
@@ -834,6 +840,30 @@ class OverworldView:
                               shadow=(20, 20, 30), align="center")  # (beside it, clear of its name)
             f[3] -= 1
         self.fx = [f for f in self.fx if f[3] > 0]
+
+    @staticmethod
+    def _knock(battle, side, mine, other):
+        """The hit Pokemon's knock-back (battle.anim_ctrl, as the classic screen): a little push away from its attacker."""
+        ctrl = getattr(battle, "anim_ctrl", None)
+        push = ctrl.knockback(side) if ctrl is not None else 0
+        if not push:
+            return 0, 0
+        dx, dy = mine.centerx - other.centerx, mine.centery - other.centery
+        n = max(1.0, (dx * dx + dy * dy) ** 0.5)
+        return int(push * dx / n), int(push * dy / n)
+
+    @staticmethod
+    def _fall(screen, img, rect, anim):
+        """A fainted Pokemon sinks into the ground and fades (the battle's FaintAnimation, on the map)."""
+        if img is None:
+            return
+        h = img.get_height()
+        cut = min(h, int(anim.y_offset * h / max(1, anim.sprite.get_height() if anim.sprite else h)))
+        if cut >= h:
+            return
+        part = img.subsurface((0, 0, img.get_width(), h - cut)).copy()
+        part.set_alpha(anim.alpha)
+        screen.blit(part, part.get_rect(bottomleft=(rect.centerx - img.get_width() // 2, rect.bottom + 4)))
 
     # ---------------------------------------------------------------- a double battle on the map (battle_double.py)
     def _double_rects(self, battle):
@@ -860,7 +890,7 @@ class OverworldView:
             hp = mon.current_hp
             was = self.last.get(key)
             self.last[key] = hp
-            if was is not None and hp < was - 0.5:
+            if was is not None and hp < was - 0.5 and not _standing(battle):
                 self.fx.append([key, f"-{int(round(was - hp))}", (255, 140, 130) if mine else (255, 255, 255),
                                 int(FPS * 0.9)])
         actor, hit = getattr(battle, "_d_actor", None), list(getattr(battle, "_d_hit", None) or [])
@@ -876,7 +906,8 @@ class OverworldView:
             if not battle._shown(mon):
                 continue
             img = play._icon(mon, TILE + 8, flip=mine and self.spot[0] > self.mine[0], facing=my_face if mine else foe_face)
-            if img is not None:
+            side = "player" if mine else "opponent"
+            if img is not None and (not battle._has(getattr(battle, "_d_hit", None) or [], mon) or _hit_shown(battle, side)):
                 at, img = self._moved(r, mon, img)
                 screen.blit(img, img.get_rect(midbottom=(at.centerx, at.bottom + 4)))
         if self.atk is not None:   # (the move: its beam, its type's sprites)
@@ -907,7 +938,28 @@ class OverworldView:
         for mine, slots in ((False, battle.o_slots), (True, battle.p_slots)):   # (each side's two banners, one under the other)
             for k, mon in enumerate(slots):
                 if mon is not None and battle._shown(mon):
-                    self.banner(screen, mon, mon.current_hp, mon.get_max_hp(), mine, row=k)
+                    self.banner(screen, mon, _shown_hp(battle, "player" if mine else "opp", mon, mon.current_hp, mon.get_max_hp()),
+                                mon.get_max_hp(), mine, row=k)
+
+
+def _standing(battle):
+    """A move is playing, or a Pokemon it knocked out hasn't fallen yet (battle.ko_standing)."""
+    f = getattr(battle, "ko_standing", None)
+    return bool(f()) if f else bool(getattr(battle, "_move_seq", None))
+
+
+def _hit_shown(battle, side):
+    """False on the blink frames of the Pokemon just hit (battle.anim_ctrl)."""
+    ctrl = getattr(battle, "anim_ctrl", None)
+    return ctrl is None or ctrl.hit_visible(side)
+
+
+def _shown_hp(battle, kind, mon, hp, top):
+    """HP as its bar shows it: it drains after the blow, with the battle's own bar (src/vfx/renderer.py)."""
+    r = getattr(battle, "renderer", None)
+    if r is None or not hasattr(r, "hp_share"):
+        return hp
+    return r.hp_share((kind, id(mon)), hp, top) * top
 
 
 # ---------------------------------------------------------------- the FIGHT menu on the map (Jordan 11-29, his GIF)

@@ -918,6 +918,36 @@ class DoubleBattleState(TrainerBattleState):
         self.game.change_state(PokemonPartyMenuState(self.game, previous_state=self, context="forced_switch",
                                                      on_select=chosen, on_cancel=cancel))
 
+    def _pop_spot(self, key, side):
+        """Where a blow's number goes: beside the Pokemon hit, whichever slot it's in."""
+        mon = next((m for m in self._slots(side) if m is not None and id(m) == key[1]), None)
+        return self._spot(mon) if mon is not None else None
+
+    def _fall_first(self, rest, callback):
+        """After the blow, as the games: the other lines, then each knocked-out Pokemon falls before its "fainted!"
+        (Jordan 12-17); _step sinks them one by one and _fall_next says each one's lines."""
+        if callback is not None or not self._d_faint_queue:
+            return False
+        at = [i for i, line in enumerate(rest) if str(line).endswith("fainted!")]
+        if not at:
+            return False
+        self._d_fall_rest = rest[at[0]:]
+        if at[0]:
+            self._say(rest[:at[0]])
+        else:
+            self.dialogue_box.visible = False
+        return True
+
+    def _fall_next(self):
+        """One has fallen: its "fainted!" and what follows it, up to the next one's."""
+        rest = self.__dict__.pop("_d_fall_rest", None) or []
+        if not rest:
+            return
+        nxt = next((i for i, line in enumerate(rest) if i and str(line).endswith("fainted!")), len(rest))
+        if nxt < len(rest):
+            self._d_fall_rest = rest[nxt:]
+        self._say(rest[:nxt])
+
     def _step(self):
         """The turn plays out, one beat at a time (each waits for its text, animation and HP bars)."""
         if self.dialogue_box.visible and not self.dialogue_box.is_finished:
@@ -960,6 +990,7 @@ class DoubleBattleState(TrainerBattleState):
             if self._d_fanim.update() or not self._d_fanim.active:
                 self._d_fainting = None
                 self.phase = "D_RESOLVE"
+                self._fall_next()
             return
         super().update()
         if self.phase == "D_RESOLVE" and not self._move_seq:
@@ -1141,6 +1172,7 @@ class DoubleBattleState(TrainerBattleState):
                 screen.blit(self.foe2_sprite, self.foe2_sprite.get_rect(center=(w * 0.88 + self.trainer_slide_offset, h * 0.26)))
         if self.move_anim:
             self.move_anim.draw(screen)
+        self.renderer.draw_pops(screen)
         self._draw_weather(screen)
         screen.set_clip(None)
         for side in ("opponent", "player"):
