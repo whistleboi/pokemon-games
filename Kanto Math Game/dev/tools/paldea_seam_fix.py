@@ -1,0 +1,124 @@
+"""paldea_seam_fix.py (12-17, Systems 2, Paldea lockdown batches 3-4): where two maps meet, the ground on both sides one surface.
+
+Two scenes cut from Scarlet's one ground can each stand you on a different surface at the same spot - a cliff's top in one,
+its foot in the other - so a crossing lifted or dropped you 4-30 m (batch 3), and the two maps' tiles side by side across a
+seam stood apart (batch 4). Where one side's scene draws a surface at the other side's height there (the ground sweep's
+faces), the tile moves onto it - the side whose move keeps it nearest its own neighbours, and only when that leaves it
+within STEP of them (else the seam is held, listed). The moves go to assets/3d/paldea/_lifted.json, as the rock lifts.
+Area Zero's rings and the Underdepths' warps are the story's own drops: held.
+    python -X utf8 dev/tools/paldea_seam_fix.py cross|seam [write]
+"""
+import collections
+import importlib.util
+import json
+import os
+import sys
+
+import numpy as np
+
+spec = importlib.util.spec_from_file_location("paldea_lockdown", os.path.join(os.path.dirname(os.path.abspath(__file__)), "paldea_lockdown.py"))
+PL = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(PL)
+STEP, NEAR = 1.0, 1.0   # (tiles: a crossing's step; how far a moved tile may then stand from any of its own neighbours)
+LIFTED = "assets/3d/paldea/_lifted.json"
+WRITE = "write" in sys.argv
+MODE = "seam" if "seam" in sys.argv else "cross"
+HELD = ("AREA_ZERO_", "UNDERDEPTHS_")
+
+PL.load_sweep()
+DUMP = dict(PL.DUMP)
+PL.DUMP.clear()
+PL.SWEEP.clear()
+rep, seams = PL.measure(sweep=False, log=lambda *_a: None)   # (the heights as the game stands you now: stored, lifts, canals)
+H = {}
+
+
+def heights(n):
+    """{(x, y): height} the game stands you at now (stored + lifts + canals), and the sweep's faces per tile."""
+    if n not in H:
+        e = PL.GEO[n]
+        key, room, m = PL.grid_of(e)
+        z = np.load("assets/3d/paldea/%s.npz" % e["scene"])
+        wh = z["pre_wh"].astype("f8")
+        for (x, y), h in PL.LIFTS().get(e["scene"], {}).items():
+            if 0 <= y < wh.shape[0] and 0 <= x < wh.shape[1]:
+                wh[y, x] = h
+        pn = None
+        for c in ([key + ":" + room] if room else [key, key + "#0"]):
+            if c in DUMP:
+                pn = c
+                break
+        op, _sw, _cl, _A = PL.kinds(m["art"], m)
+        H[n] = (wh, DUMP[pn][2] if pn else {}, m, op, e["scene"])
+    return H[n]
+
+
+def own_far(n, x, y, h, skip):
+    """How far height h would stand from the furthest of the tile's own walked neighbours."""
+    wh, _f, m, op, _s = heights(n)
+    v = [wh[y + dy, x + dx] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+         if 0 <= y + dy < wh.shape[0] and 0 <= x + dx < wh.shape[1] and op[y + dy, x + dx] and (x + dx, y + dy) not in skip
+         and wh[y + dy, x + dx] == wh[y + dy, x + dx]]
+    return max(abs(h - float(q)) for q in v) if v else None
+
+
+def best(n, x, y, want, skip):
+    """The surface the scene draws at (x, y) within STEP of `want`, and how far it would stand from its own neighbours."""
+    wh, faces, _m, _op, _s = heights(n)
+    f = [float(v[0]) for v in (faces.get((x, y)) or (0, 0, ()))[2] if not v[4] and abs(v[0] - want) <= STEP]
+    if not f:
+        return None
+    h = min(f, key=lambda v: abs(v - want))
+    far = own_far(n, x, y, h, skip)
+    return h, (far if far is not None else 0.0)
+
+
+pairs = []   # (map a, tile a, map b, tile b): the two tiles that should stand at one height
+for k, r in seams.items():
+    if MODE == "cross" and ">" in k:
+        a, b = k.split(">")
+        if a.startswith(HELD) and b.startswith(HELD):
+            continue
+        ma = heights(a)[2]
+        for x, y, _dh in r.get("cross_step", []):
+            to = (ma.get("edge_to") or {}).get("%d,%d" % (x, y))
+            if to:
+                pairs.append((a, (x, y), b, tuple(to)))
+    if MODE == "seam" and "|" in k:
+        a, b = k.split("|")
+        if a.startswith(HELD) and b.startswith(HELD):
+            continue
+        for ta, tb in (r.get("pairs_step") or []) + (r.get("pairs_gap") or []):
+            pairs.append((a, tuple(ta), b, tuple(tb)))
+moves, held = {}, collections.Counter()
+for a, ta, b, tb in pairs:
+    wa, wb = heights(a)[0], heights(b)[0]
+    ha, hb = float(wa[ta[1], ta[0]]), float(wb[tb[1], tb[0]])
+    if not (ha == ha and hb == hb) or abs(ha - hb) <= STEP:
+        continue
+    ca = best(a, ta[0], ta[1], hb, {ta})   # (a's tile onto b's height)
+    cb = best(b, tb[0], tb[1], ha, {tb})   # (b's tile onto a's height)
+    opts = [(c[1], n, t, c[0]) for c, n, t in ((ca, a, ta), (cb, b, tb)) if c and c[1] <= NEAR]
+    if not opts:
+        held["%s/%s" % (a, b)] += 1
+        continue
+    _cost, n, t, h = min(opts)
+    moves.setdefault(n, {})[t] = round(h, 2)
+print("%s: %d pairs, %d tiles moved, held %d" % (MODE, len(pairs), sum(len(v) for v in moves.values()), sum(held.values())))
+for n, v in sorted(moves.items(), key=lambda kv: -len(kv[1])):
+    print("   %-22s %d" % (n, len(v)))
+print("held:", held.most_common(12))
+if "list" in sys.argv:   # (the held seams for the report: kanto_handoff/paldea_check/paldea_lockdown.md)
+    print("| maps | %s held |\n|---|---:|" % MODE)
+    for k, v in held.most_common():
+        print("| %s | %d |" % (k.replace("/", " > " if MODE == "cross" else " / "), v))
+if WRITE and moves:
+    lifted = json.load(open(LIFTED, encoding="utf-8"))
+    for n, v in moves.items():
+        sc = heights(n)[4]
+        have = {tuple(t): h for t, h in lifted.get(sc, [])}
+        have.update(v)
+        lifted[sc] = [[list(t), h] for t, h in sorted(have.items(), key=lambda kv: (kv[0][1], kv[0][0]))]
+    with open(LIFTED, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(lifted, f, indent=2)
+    print("written:", LIFTED)
