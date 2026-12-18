@@ -69,6 +69,8 @@ class RegionMapState(GameState):
         if fly and not hisui_travel.open_(game):   # (no Fly in Hisui till its title and a second one; then its camps - 12-17)
             views.discard(hisui_map.VIEW)
         self.land = hisui_map.land_of(game, story.current_area_key)   # (Hisui: the land whose own map is up; None: all of it)
+        if fly:   # (Fly, Jordan 12-17: only the whole of Hisui is a page; tap a land for its camps)
+            self.land = None
         self.hover_land = None
         order = list(data.get("views", {}))
         self.views = sorted((v for v in views if v), key=lambda v: (v != here_view, order.index(v)))
@@ -184,13 +186,14 @@ class RegionMapState(GameState):
 
     # ---------------------------------------------------------------- actions
     def turn(self, step):
-        if self.view == hisui_map.VIEW:   # (all of Hisui, then each land that's open; past the last, the next region)
+        if self.view == hisui_map.VIEW and not self.fly:   # (all of Hisui, then each land that's open; past the last, the next
+            #  region. Fly, Jordan 12-17: "don't show those sub-maps in the normal rotation" - a land opens by a tap only)
             stops = [None] + [i for i in range(len(hisui_map.lands(self.game))) if hisui_map.is_open(self.game, i)]
             j = stops.index(self.land) + step if self.land in stops else 0
             if 0 <= j < len(stops) or len(self.views) == 1:
                 self.open_land(stops[j % len(stops)])
                 return
-            self.land = None
+        self.land = None   # (a land opened by a tap in Fly closes as you turn the page)
         self.view_idx = (self.view_idx + step) % len(self.views)
         self.selected = self.hover = self.hover_land = None
         self.btn_fly.set_visibility(False)
