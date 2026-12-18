@@ -107,8 +107,10 @@ def cross(here, there, shots=None):
         pygame.image.save(g.screen, shots % ("a_" + here.lower()))
     face = getattr(st, "facing", None)
     fr, seen = [], set()
-    for _try in range(8):   # (on toward the way in till over it: someone talking takes a step now and then)
+    for _try in range(16):   # (on toward the way in till over it: someone talking takes a step now and then)
         t0 = time.perf_counter()
+        if _try == 8 and g.current_state is st and story.current_area_key != there:   # (someone walked into the way: back to the start)
+            _place(st, p)
         if g.current_state is st:
             st.step(dx, dy)
         fr.append(time.perf_counter() - t0)
