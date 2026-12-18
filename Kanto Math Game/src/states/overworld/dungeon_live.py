@@ -107,10 +107,16 @@ class RouteLive:
             near = lambda a, b: float(lift[b][a]) / k + base if 0 <= b < len(lift) and 0 <= a < len(lift[b]) else None
             _g = getattr(self, "_live_grid", None) or []
             _ch = lambda t: _g[t[1]][t[0]] if t[1] < len(_g) and t[0] < len(_g[t[1]]) else "."
-            _ts = [(x, y) for y in range(f.h) for x in range(f.w) if f.walkable(x, y) or (x, y) in f.exits]
-            from src.states.overworld.dungeon import recipe_for as _rf
-            _sea = "o~x" + "".join(((_rf(self.game, self.area_key).get("art") or {}).get("surf_exits")) or ())   # (12-09: a map's sea ways out are water too - Paldea's seas; else the baked heights didn't match and were worked out again)
-            _wet = {tuple(t) for t in (_rf(self.game, self.area_key).get("art") or {}).get("wet") or ()}   # (people in the water)
+            from src.dungeon.core import WALL as _W, WATER as _A   # (12-18: the grid read row by row - f.walkable's own test, the same
+            _ex = f.exits                                       #  tiles in the same order; a whole Paldea area asked it 700,000 times)
+            _ts = [(x, y) for y, row in enumerate(f.tiles[:f.h]) for x, c in enumerate(row[:f.w]) if (c != _W and c != _A) or (x, y) in _ex]
+            _rc = getattr(self, "recipe", None)
+            if not isinstance(_rc, dict) or _rc.get("seed") != self.area_key:   # (the state's own recipe: worked out once, 0.3 s on Paldea)
+                from src.states.overworld.dungeon import recipe_for as _rf
+                _rc = _rf(self.game, self.area_key)
+            _art = _rc.get("art") or {}
+            _sea = "o~x" + "".join(_art.get("surf_exits") or ())   # (12-09: a map's sea ways out are water too - Paldea's seas; else the baked heights didn't match and were worked out again)
+            _wet = {tuple(t) for t in _art.get("wet") or ()}   # (people in the water)
             memo[mk] = sc.walk_heights(_ts, near, high=[t for t in _ts if _ch(t) in "|;"], low=[t for t in _ts if _ch(t) in _sea or t in _wet])   # (a bridge's deck, the water: 11-22)
         G = memo[mk]
         x, y = int(round(fx)), int(round(fy))

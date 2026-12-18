@@ -417,7 +417,6 @@ def _far_spots(floor, rng, start, min_dist):
 def _free_tile(floor, rng, room=None, avoid=(), prefer_grass=False, far_from=None, min_dist=0):
     if prefer_grass and far_from is not None and not room and not avoid and floor.w * floor.h >= 4000:
         return _far_spots(floor, rng, far_from, min_dist)
-    tiles = room.tiles() if room else [(x, y) for y in range(floor.h) for x in range(floor.w)]
     # (what floor.occupied asks, gathered once: it looked through every mover for every tile - millions of checks on a
     #  big route, 11-24; the same tiles come out, in the same order, so the same rng picks the same one)
     taken = set(floor.exits) | set(floor.items) | set(floor.tm_spots)
@@ -425,7 +424,12 @@ def _free_tile(floor, rng, room=None, avoid=(), prefer_grass=False, far_from=Non
         k = getattr(m, "size", 1)
         taken.update((m.x + dx, m.y + dy) for dx in range(k) for dy in range(k))
     avoid = set(avoid)
-    ok = [t for t in tiles if t not in taken and t not in avoid and t != floor.start and floor.walkable(*t)]
+    if room:
+        ok = [t for t in room.tiles() if t not in taken and t not in avoid and t != floor.start and floor.walkable(*t)]
+    else:   # (12-18: the grid read row by row - floor.walkable's own test, the same tiles in the same order; a whole Paldea
+        bad, st = (WALL, WATER), floor.start   #  area asked walkable() a million times, 0.7 s each time you came in)
+        ok = [(x, y) for y, row in enumerate(floor.tiles[:floor.h]) for x, c in enumerate(row[:floor.w])
+              if c not in bad and (x, y) not in taken and (x, y) not in avoid and (x, y) != st]
     if far_from is not None:
         ok = [t for t in ok if abs(t[0] - far_from[0]) + abs(t[1] - far_from[1]) >= min_dist]
     if prefer_grass:

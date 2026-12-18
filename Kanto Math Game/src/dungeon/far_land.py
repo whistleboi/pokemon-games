@@ -70,12 +70,25 @@ def _land(folder, ctx, mgl, prog):
 
 def load(scene, ctx, mgl, prog, ox, oz):
     """This map's part of it: scene.far, or nothing."""
+    L = land_for(scene, ctx, mgl, prog)
+    if L is not None:
+        upload(scene, ctx, mgl, prog, ox, oz, plan(scene, L, ox, oz))
+
+
+def land_for(scene, ctx, mgl, prog):
+    """The whole land on the card (once), when this scene's folder has it and a file for this map; else None."""
     folder = os.path.join(os.path.dirname(os.path.abspath(scene.path)), "far")
     me = os.path.join(folder, os.path.basename(scene.path))
     if not os.path.exists(me) or not os.path.exists(os.path.join(folder, "_land.npz")):
-        return
-    d = np.load(me)
-    L = _land(folder, ctx, mgl, prog)
+        return None
+    return _land(folder, ctx, mgl, prog)
+
+
+def plan(scene, L, ox, oz):
+    """What of the land this map shows, worked out without the card (12-18: on a worker thread, for the seamless trial)."""
+    from src.dungeon import live3d
+    folder = os.path.join(os.path.dirname(os.path.abspath(scene.path)), "far")
+    d = live3d._npz(os.path.join(folder, os.path.basename(scene.path)))   # (read ahead on a worker thread for the seamless trial; else from disk)
     H, W = (int(a) for a in d["shape"])
     own, near = (np.unpackbits(d[q])[:H * W].reshape(H, W).astype(bool) for q in ("own", "near"))
     pad, (x0, n1) = int(d["pad"]), (float(a) / 2 for a in d["origin"])
@@ -112,8 +125,6 @@ def load(scene, ctx, mgl, prog, ox, oz):
     models = L["tri"][ok].ravel().astype("u4")
     w = L["water"]
     w = w[~inside(w, own)].reshape(-1, 3) + np.array((-x0, 0, n1), "f4")
-    if getattr(scene, "_sea", None) is None:   # (a map with no water of its own: it may still look out over some)
-        _dry(scene, ctx, mgl)
     # (the open sea: one sheet under everything but dry ground that lies lower, a hair below the scene's own so its seams show water)
     R, y, n = SIGHT * 1.2, L["sea"] - 0.1, L["world"]
     q = np.concatenate([L["sheet"], np.array([(-R, -n - R, n + R, -n), (-R, 0, n + R, R), (-R, -n, 0, 0), (n, -n, n + R, 0)], "f4")]) + np.array((-x0 - ox, n1 - oz) * 2, "f4")
@@ -122,6 +133,16 @@ def load(scene, ctx, mgl, prog, ox, oz):
     wv = np.concatenate([w - np.array((ox, 0, oz), "f4"), sea.astype("f4")])
     i = np.arange(len(wv))
     deep = (i < len(w)) | (i >= len(wv) - 24)      # (rivers, and the sea past the land's edge: no depth picture tells theirs)
+    return {"ground": ground, "models": models, "wv": wv, "deep": deep, "own": own, "near": near, "W": W, "H": H, "pad": pad, "x0": x0, "n1": n1}
+
+
+def upload(scene, ctx, mgl, prog, ox, oz, P):
+    """plan()'s land onto the card: scene.far."""
+    L = _land(os.path.join(os.path.dirname(os.path.abspath(scene.path)), "far"), ctx, mgl, prog)
+    ground, models, wv, deep, own, near = P["ground"], P["models"], P["wv"], P["deep"], P["own"], P["near"]
+    W, H, pad, x0, n1 = P["W"], P["H"], P["pad"], P["x0"], P["n1"]
+    if getattr(scene, "_sea", None) is None:   # (a map with no water of its own: it may still look out over some)
+        _dry(scene, ctx, mgl)
     buf = [ctx.buffer(np.ascontiguousarray(b).tobytes()) for b in (ground, models, np.concatenate([wv, np.repeat(deep[:, None], 2, 1)], 1).astype("f4"))]
     fmt = ("3f 2f 3f", "pos", "uv", "dark")
     vaos = [ctx.vertex_array(prog, [(L["ground"],) + fmt], buf[0]), ctx.vertex_array(prog, [(L["models"],) + fmt], buf[1]),
