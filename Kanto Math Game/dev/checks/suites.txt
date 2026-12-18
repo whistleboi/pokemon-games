@@ -592,3 +592,4 @@ paldea_snacks          paldea   quick   # (12-12, F11b: Snacksworth's treats for
 paldea_ways            paldea   maps    # (12-12: every way between Paldea's, Kitakami's and the Terarium's maps leads back - on foot, swimming, climbing; no one-way doors)
 canon_species_paldea   paldea   dex   # (12-12, F14: every Paldea dex species (906-1025) in one playthrough, Scarlet and Violet each)
 town_maps              systems  ui                 # (12-17, Systems 2, Jordan: every region's Town Map in its own game's look as Hisui's: from a save, you, the goal and the Fly spots on the map's own points)
+battle_timing          systems  battle             # (12-17, Systems 2, Jordan: a hit as the games - the move, the reaction and its number, the HP drain, the fall at 0, "fainted!", then Exp.; classic, on the map, multi-hit, doubles)
