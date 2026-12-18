@@ -651,7 +651,12 @@ def paint(art):
                 continue
             if hill[yi, xi] or snow[yi, xi]:
                 s = rng.uniform(72, 130) * (1.3 if snow[yi, xi] else 1)
-                if rng.random() < .6:
+                def on_land(s):   # (both ends of the base, and a little below, on land: no slopes in the sea)
+                    return all(land[int(min(H - 1, max(0, y + dy))), int(min(W - 1, max(0, x + dx)))]
+                               for dx, dy in ((-s * 1.15, 0), (s * 1.15, 0), (-s * .6, 6), (s * .6, 6), (0, 8)))
+                while s >= 50 and not on_land(s):
+                    s *= .85
+                if rng.random() < .6 and s >= 50:
                     capped = s > 92 and any(math.hypot(x - c[0], y - c[1]) < r for c, r in caps)
                     things.append((y, "peak", x, s, (bool(snow[yi, xi]), capped)))
     for y, kind, x, s, sn in sorted(things, key=lambda t: t[0]):
