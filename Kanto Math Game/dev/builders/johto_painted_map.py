@@ -81,7 +81,7 @@ def masks(art):
     sea &= ~((xx > 780) & (yy < 330))   # (Mt. Silver's blue-grey snow is not water)
     grey = (np.abs(r - g) < 22) & (np.abs(g - b) < 26)
     brown = (r >= g - 4) & (r - b > 12) & ~sea
-    hill = brown & ~sea & (yy > 150) & (xx > 430)   # (the north-west is forest under fog, not rock)
+    hill = brown & ~sea & (xx > 430)   # (the north-west is forest under fog, not rock)
     snow = (b >= r - 6) & (r > 120) & (xx > 790) & (xx < 990) & (yy > 110) & (yy < 280) & ~(b > r + 30)
 
     rng = np.random.default_rng(5)
@@ -92,18 +92,14 @@ def masks(art):
 
     def pad(m, coast):
         m = np.pad(m, ((MT, MB), (ML, MR)), mode="edge")
-        if coast:   # (land ends a little past the artwork's top and left)
+        if coast:   # (land ends a little past the artwork's left; north it runs on off the map, as the game's does)
             hh, ww = m.shape
             top = wobble(ww, 25, 75)
             left = wobble(hh, 20, 70)
             ys, xs = np.mgrid[0:hh, 0:ww]
-            m &= ~(ys < MT - top[None, :] + 0 * ys)
             m &= ~(xs < ML - left[:, None] + 0 * xs)
         return m
-    # the artwork's top is fog: the north coast runs close above Ecruteak in the west, past the Lake of Rage in the east
     ys, xs = np.mgrid[0:hgt, 0:a.shape[1]]
-    north = np.interp(xs, [0, 380, 500, 640, 1024], [160, 150, 50, 35, 80]) + wobble(a.shape[1], -15, 15)[None, :]
-    sea |= ys < north
     sea |= (ys > 560) & (xs < 300)   # (the haze along the bottom-left left a stray islet)
     sea, hill, snow = ~pad(~sea, True), pad(hill, False), pad(snow, False)
 
@@ -238,20 +234,65 @@ def pine(d, x, y, s):
     d.line([(x, y), (x, y + s * .2)], fill=INK + (255,), width=2)
 
 
-def house(d, x, y, s, roof=(170, 80, 58)):
-    w, h = s, s * .62
-    d.rectangle([x - w / 2, y - h, x + w / 2, y], fill=(236, 220, 186, 255), outline=INK + (255,), width=2)
-    d.polygon([(x - w / 2 - 3, y - h), (x, y - h - s * .55), (x + w / 2 + 3, y - h)], fill=roof + (255,), outline=INK + (255,))
-    d.line([(x - w / 2 - 3, y - h), (x, y - h - s * .55), (x + w / 2 + 3, y - h)], fill=INK + (255,), width=2)
-    d.rectangle([x - s * .1, y - h * .55, x + s * .1, y], fill=(110, 76, 52, 255))
+def sketch(d, pts, rng, width=2, col=INK + (235,), closed=False, jit=1.2):
+    """An ink line drawn twice with a slightly shaky hand, as an artist's sketch."""
+    if closed:
+        pts = list(pts) + [pts[0]]
+    for k in range(2):
+        q = [(x + rng.uniform(-jit, jit), y + rng.uniform(-jit, jit)) for x, y in pts]
+        d.line(q, fill=col[:3] + (col[3] if k == 0 else col[3] // 2,), width=width if k == 0 else max(1, width - 1))
+
+
+def house(d, x, y, s, roof=(180, 104, 86), rng=None, big=False):
+    """A sketched house seen from three-quarters: gabled front, side wall, hatched roof (Hisui's village)."""
+    Z = 3
+    w, h = s * (1.4 if big else 1.0), s * (.75 if big else .62)
+    g, dx, dy = s * .42, s * .5, -s * .26
+    tw, th = int(w + dx + 14), int(h + g - dy + 14)
+    tile = Image.new("RGBA", (tw * Z, th * Z))
+    td = ImageDraw.Draw(tile)
+    ox, oy = 6, th - 6
+    def T(px, py):
+        return ((ox + px) * Z, (oy + py) * Z)
+    x0, x1 = 0, w
+    front = [T(x0, 0), T(x1, 0), T(x1, -h), T(w / 2, -h - g), T(x0, -h)]
+    side = [T(x1, 0), T(x1 + dx, dy), T(x1 + dx, dy - h), T(x1, -h)]
+    roof_p = [T(w / 2, -h - g), T(w / 2 + dx, -h - g + dy), T(x1 + dx + 2, dy - h + 2), T(x1 + 2, -h + 2)]
+    td.polygon(side, fill=(178, 148, 118, 255))
+    td.polygon(front, fill=(222, 198, 160, 255))
+    td.polygon(roof_p, fill=roof + (255,))
+    for t in np.linspace(.15, .85, 5 if not big else 7):   # (roof hatching along the slope)
+        a0 = (roof_p[0][0] + (roof_p[1][0] - roof_p[0][0]) * t, roof_p[0][1] + (roof_p[1][1] - roof_p[0][1]) * t)
+        a1 = (roof_p[3][0] + (roof_p[2][0] - roof_p[3][0]) * t, roof_p[3][1] + (roof_p[2][1] - roof_p[3][1]) * t)
+        sketch(td, [a0, a1], rng, Z, (110, 60, 46, 170), jit=Z * .6)
+    td.rectangle([T(w * .4, -h * .55)[0], T(0, -h * .55)[1], T(w * .6, 0)[0], T(0, 0)[1]], fill=(96, 66, 48, 255))   # (door)
+    if big:
+        for wx in (.15, .72):
+            td.rectangle([T(w * wx, -h * .7)[0], T(0, -h * .7)[1], T(w * (wx + .13), 0)[0], T(0, -h * .45)[1]], fill=(110, 80, 60, 255))
+    for poly in (front, side, roof_p):
+        sketch(td, poly, rng, Z + 1, INK + (235,), closed=True, jit=Z * .7)
+    tile = tile.resize((tw, th), Image.LANCZOS)
+    d._image.alpha_composite(tile, (int(x - w / 2 - ox), int(y - oy)))
+
+
+def clearing(d, x, y, r, rng):
+    """The sandy ground a village stands on, its edge inked."""
+    pts = [(x + math.cos(a) * r * rng.uniform(.85, 1.1) * 1.25, y + math.sin(a) * r * rng.uniform(.85, 1.1) * .8)
+           for a in np.linspace(0, 2 * math.pi, 14, endpoint=False)]
+    d.polygon(pts, fill=(226, 200, 140, 235))
+    sketch(d, pts, rng, 2, INK + (200,), closed=True, jit=1.5)
 
 
 def town(d, x, y, kind, rng):
-    n = 6 if kind == "city" else 3
-    spots = [(0, 0), (-26, 6), (26, 4), (-12, -16), (14, -18), (0, 16), (-30, -12)][:n]
-    roofs = [(170, 80, 58), (150, 96, 64), (182, 104, 70), (120, 84, 70)]
-    for dx, dy in sorted(spots, key=lambda p: p[1]):
-        house(d, x + dx, y + dy, 18 if kind == "city" else 16, roofs[rng.integers(len(roofs))])
+    n = 5 if kind == "city" else 3
+    clearing(d, x, y + 2, 40 if kind == "city" else 30, rng)
+    spots = [(-22, 14), (20, 16), (-28, -8), (24, -6), (0, 22)][:n] if kind == "city" else [(-16, 6), (16, 8), (0, -10)]
+    roofs = [(196, 100, 80), (184, 90, 72), (204, 112, 86), (170, 96, 80)]
+    items = [(dy, dx, False) for dx, dy in spots]
+    if kind == "city":
+        items.append((-14, 0, True))   # (one big hall in the middle, as Hisui's village has)
+    for dy, dx, big in sorted(items):
+        house(d, x + dx, y + dy, 17 if not big else 24, roofs[rng.integers(len(roofs))], rng, big)
 
 
 def tower(d, kind, x, y):
@@ -309,18 +350,31 @@ def river(d, pts):
     d.line(pts, fill=(118, 182, 176, 255), width=5, joint="curve")
 
 
-def cloud(d, x, y, w, rng):
-    """Hisui's cloud: stacked long rounded bars, cream with an ink edge."""
-    bars = [(0, 0, w), (w * .12, -32, w * .55), (-w * .08, 30, w * .62)]
-    for pass_ in (0, 1):
-        for bx, by, bw in bars:
-            r = 22
-            box = [x + bx - bw / 2, y + by - r, x + bx + bw / 2, y + by + r]
-            if pass_ == 0:
-                d.rounded_rectangle([box[0] - 4, box[1] - 4, box[2] + 4, box[3] + 4], r + 4, fill=INK + (255,))
-            else:
-                d.rounded_rectangle(box, r, fill=(238, 228, 204, 255))
-                d.line([(box[0] + r, box[1] + 9), (box[2] - r, box[1] + 9)], fill=(250, 244, 230, 255), width=4)
+def clouds(spots, rng):
+    """Hisui's clouds: cream bars merged into one shape, faint stains, a soft yellow-brown wash along each lower edge,
+    and a thick, slightly uneven ink outline."""
+    m = Image.new("L", (W, H))
+    md = ImageDraw.Draw(m)
+    for x, y, w in spots:
+        r = 24
+        for bx, by, bw in ((0, 0, w), (w * .12, -2 * r + 6, w * .55), (-w * .08, 2 * r - 6, w * .62)):
+            md.rounded_rectangle([x + bx - bw / 2, y + by - r, x + bx + bw / 2, y + by + r], r, fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(2.5)).point(lambda v: 255 if v > 128 else 0)
+    mask = np.asarray(m) > 0
+    up = np.zeros_like(mask)
+    up[:-16] = mask[16:]   # (the shape moved up: what it no longer covers is a lower edge)
+    warm = np.asarray(Image.fromarray(((mask & ~up) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(9))) / 255
+    stain = noise(21, 50)
+    col = np.zeros((H, W, 3), np.float32) + (240, 230, 206)
+    col = blend(col, (222, 208, 176), np.clip(stain * 1.6 - .6, 0, .6))
+    col = blend(col, (214, 180, 120), warm * .75 * mask)
+    ink = ring(mask, 5)
+    ink_n = noise(22, 8, 2)
+    ink |= ring(mask, 6) & (ink_n > .55)   # (an uneven pen)
+    out = np.zeros((H, W, 4), np.uint8)
+    out[..., :3] = np.where(ink[..., None], np.array(INK), col).astype(np.uint8)
+    out[..., 3] = ((mask | ink) * 255).astype(np.uint8)
+    return Image.fromarray(out, "RGBA")
 
 
 def label(d, text, x, y, size, font_path, bold=True):
@@ -391,10 +445,8 @@ def paint(art):
     over = Image.alpha_composite(over, big)
     img = Image.alpha_composite(img, over)
     # clouds over the unexplored north-west and a corner of the sea, as Hisui's map keeps them
-    cl = Image.new("RGBA", (W, H))
-    dc = ImageDraw.Draw(cl)
-    for x, y, w in ((230, 80, 380), (560, 50, 300), (1830, 100, 300), (1640, H - 90, 340), (180, H - 100, 300), (1080, H - 60, 260)):
-        cloud(dc, x, y, w, rng)
+    cl = clouds([(200, 60, 420), (640, 40, 460), (1150, 50, 420), (1640, 70, 380), (1860, 330, 240),
+                    (1640, H - 90, 340), (180, H - 100, 300)], rng)   # (the fog over the north, as HGSS's own map has it)
     img = Image.alpha_composite(img, cl)
     lab = Image.new("RGBA", (W, H))
     dl = ImageDraw.Draw(lab)
