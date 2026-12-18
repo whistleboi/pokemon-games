@@ -63,7 +63,10 @@ ROUTES = [   # (dotted trails; "sea": over the water)
 SEA_ROUTES = [[(285, 350), (262, 390), (220, 392), (160, 372), (120, 350)]]   # 40, 41
 RIVERS = [[(700, 236), (690, 280), (688, 400), (720, 430), (760, 468)], [(0, 396), (40, 404), (80, 418)],
           [(560, 130), (566, 170), (575, 225)]]
-TOWERS = [("pagoda", 418, 188), ("lighthouse", 246, 330), ("radio", 404, 404), ("dome", 378, 298)]
+LANDMARKS = [("tin", 418, 196), ("burned", 400, 222), ("sprout", 524, 282), ("lighthouse", 254, 314), ("radio", 356, 410),
+             ("park", 378, 302), ("ruins", 456, 352), ("rocks", 226, 404), ("rocks", 264, 402), ("rocks", 230, 432), ("rocks", 266, 434)]
+# (each after HGSS's own artwork of Johto: the Tin Tower in the trees north of Ecruteak, the Burned Tower in it, Sprout
+# Tower in Violet's pond, Olivine's lighthouse on its north-west edge, the Radio Tower on Goldenrod's west waterfront)
 
 
 def P(x, y):
@@ -143,6 +146,19 @@ def blend(base, col, a):
     return base * (1 - a) + np.array(col, np.float32) * a
 
 
+def forest_field():
+    """Where Johto's woods are thick: soft patches, painted darker with pines crowded in them."""
+    return np.clip((noise(31, 110) - .54) * 7, 0, 1)
+
+
+def streaks(seed):
+    """Long sideways brush streaks for the wash on the plains."""
+    rng = np.random.default_rng(seed)
+    n = rng.random((H // 12 + 2, W // 110 + 2)).astype(np.float32)
+    n = np.asarray(Image.fromarray((n * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC).filter(ImageFilter.GaussianBlur(6)))
+    return n / 255
+
+
 def paint_ground(land, hill, snow):
     n1, n2, n3 = noise(1, 160), noise(2, 40), noise(3, 10, 2)
     img = np.zeros((H, W, 3), np.float32)
@@ -155,6 +171,11 @@ def paint_ground(land, hill, snow):
     # land: yellow-green, mottled; the highlands rock-brown, Mt. Silver snowy
     g = blend(np.zeros_like(img) + LAND, LAND_DARK, np.clip(n1 * 1.6 - .5, 0, 1) * .8)
     g *= (.92 + .12 * n2 + .05 * n3)[..., None]
+    st = streaks(41)   # (watercolour: sunny and shaded streaks of wash across the grass)
+    g = blend(g, (204, 206, 140), np.clip(st * 2.2 - 1.15, 0, .45))
+    g = blend(g, (136, 156, 96), np.clip(.95 - st * 2.2, 0, .35))
+    fo = forest_field()
+    g = blend(g, (112, 140, 84), fo * .75)
     hs = np.asarray(Image.fromarray((hill * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(14))) / 255
     g = blend(g, ROCK, hs * (.75 + .25 * n2))
     ss = np.asarray(Image.fromarray((snow * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(18))) / 255
@@ -180,7 +201,7 @@ def wave_strokes(d, land, rng):
             d.line(pts, fill=(40, 100, 108, 150), width=2)
 
 
-def peak(d, x, y, s, snowy=False, rng=None, layer=None):
+def peak(d, x, y, s, snowy=False, rng=None, layer=None, cap=False):
     """One painted mountain as Hisui paints them: pale top fading to green-olive foot, the shaded side blended softly
     into the lit one, a few pines on the lower slopes, a thin ink outline and ridge strokes."""
     Z = 2   # (drawn at twice the size, then shrunk: soft edges)
@@ -211,6 +232,11 @@ def peak(d, x, y, s, snowy=False, rng=None, layer=None):
     lit = np.array(lit_foot) * (1 - k) + np.array(lit_top) * k
     dark = np.array(dark_foot) * (1 - k) + np.array(dark_top) * k
     col = lit * (1 - shade[..., None]) + dark * shade[..., None]
+    if cap:   # (a snowy top with a ragged line, as the peaks near Mt. Silver have)
+        rag = np.sin(xx / max(4, s * .08)) * .04
+        cm = np.clip((up - .62 + rag) * 10, 0, 1)[..., None]
+        snowc = np.array((244, 244, 238)) * (1 - shade[..., None]) + np.array((190, 200, 214)) * shade[..., None]
+        col = col * (1 - cm) + snowc * cm
     col *= (.94 + .08 * np.random.default_rng(int(x * 7 + y)).random((h, w)))[..., None]   # (paper grain in the wash)
     tile = Image.fromarray(np.dstack([np.clip(col, 0, 255), np.asarray(m)]).astype(np.uint8), "RGBA")
     td = ImageDraw.Draw(tile)
@@ -283,36 +309,187 @@ def clearing(d, x, y, r, rng):
     sketch(d, pts, rng, 2, INK + (200,), closed=True, jit=1.5)
 
 
-def town(d, x, y, kind, rng):
-    n = 5 if kind == "city" else 3
-    clearing(d, x, y + 2, 40 if kind == "city" else 30, rng)
-    spots = [(-22, 14), (20, 16), (-28, -8), (24, -6), (0, 22)][:n] if kind == "city" else [(-16, 6), (16, 8), (0, -10)]
-    roofs = [(196, 100, 80), (184, 90, 72), (204, 112, 86), (170, 96, 80)]
-    items = [(dy, dx, False) for dx, dy in spots]
+def hut(layer, x, y, s, rng):
+    """A traditional house as HGSS's art draws Ecruteak's and Azalea's: low walls under a big rounded thatch."""
+    def fn(td, T, Z):
+        box3(td, T, Z, rng, -s * .5, s * .5, -s * .35, 0, s * .3, -s * .18, (210, 184, 146), (170, 140, 108))
+        roof = [T(-s * .62, -s * .3), T(-s * .5, -s * .62), T(-s * .1, -s * .82), T(s * .5, -s * .8), T(s * .85, -s * .55),
+                T(s * .88, -s * .45), T(s * .4, -s * .32)]
+        td.polygon(roof, fill=(150, 110, 70, 255))
+        for k in np.linspace(-.4, .7, 6):   # (thatch strokes)
+            sketch(td, [T(s * k, -s * .76), T(s * (k - .05), -s * .36)], rng, Z, (96, 66, 44, 170), jit=Z * .4)
+        sketch(td, roof + [roof[0]], rng, Z + 1, INK + (240,), jit=Z * .5)
+    tile_draw(layer, x, y, s * 2, s * 1.3, fn, rng)
+
+
+def block(layer, x, y, s, rng, roofc):
+    """A city building, as Goldenrod's: a two-storey box with a flat coloured roof and window rows."""
+    h = s * rng.uniform(.8, 1.3)
+    def fn(td, T, Z):
+        box3(td, T, Z, rng, -s * .45, s * .45, -h, 0, s * .32, -s * .2, (222, 210, 190), (176, 160, 140), roofc)
+        for r in range(int(h / 7)):
+            sketch(td, [T(-s * .32, -5 - r * 7), T(s * .32, -5 - r * 7)], rng, Z, (90, 110, 130, 200), jit=Z * .3)
+    tile_draw(layer, x, y, s * 1.8, s * 2.1, fn, rng)
+
+
+TOWN_STYLE = {"Ecruteak City": "trad", "Azalea Town": "trad", "Mahogany Town": "trad", "Goldenrod City": "block"}
+
+
+def town(layer, name, x, y, kind, rng):
+    d = ImageDraw.Draw(layer)
+    style = TOWN_STYLE.get(name, "house")
+    clearing(d, x, y + 2, 44 if kind == "city" else 32, rng)
     if kind == "city":
-        items.append((-14, 0, True))   # (one big hall in the middle, as Hisui's village has)
-    for dy, dx, big in sorted(items):
-        house(d, x + dx, y + dy, 17 if not big else 24, roofs[rng.integers(len(roofs))], rng, big)
+        spots = [(-24, 14), (22, 16), (-30, -8), (26, -6), (0, 24), (-6, -16)]
+    else:
+        spots = [(-16, 6), (16, 8), (0, -10)]
+    items = []
+    for i, (dx, dy) in enumerate(spots):
+        role = "center" if i == 0 else "mart" if i == 1 else "home"   # (every town has its Pokemon Center and Mart)
+        items.append((dy, dx, role))
+    for dy, dx, role in sorted(items):
+        if role == "center":
+            house(d, x + dx, y + dy, 18, (204, 72, 60), rng, False)   # (the Center's red roof)
+        elif role == "mart":
+            house(d, x + dx, y + dy, 17, (70, 110, 176), rng, False)  # (the Mart's blue roof)
+        elif style == "trad":
+            hut(layer, x + dx, y + dy, 19, rng)
+        elif style == "block":
+            block(layer, x + dx, y + dy, 20, rng, [(214, 140, 70), (90, 130, 190), (200, 180, 110)][rng.integers(3)])
+        else:
+            house(d, x + dx, y + dy, 17, [(196, 100, 80), (184, 90, 72), (204, 112, 86), (170, 96, 80)][rng.integers(4)], rng)
 
 
-def tower(d, kind, x, y):
-    if kind == "pagoda":   # (the Tin Tower: tiers)
-        for i in range(5):
-            w, yy = 30 - i * 5, y - i * 12
-            d.rectangle([x - w / 2 + 4, yy - 10, x + w / 2 - 4, yy], fill=(196, 160, 110, 255), outline=INK + (255,), width=2)
-            d.polygon([(x - w / 2 - 4, yy - 9), (x, yy - 15), (x + w / 2 + 4, yy - 9)], fill=(150, 70, 52, 255), outline=INK + (255,))
-        d.line([(x, y - 70), (x, y - 86)], fill=INK + (255,), width=3)
-    elif kind == "lighthouse":
-        d.polygon([(x - 9, y), (x - 5, y - 52), (x + 5, y - 52), (x + 9, y)], fill=(240, 232, 214, 255), outline=INK + (255,))
-        d.rectangle([x - 7, y - 64, x + 7, y - 52], fill=(250, 214, 120, 255), outline=INK + (255,), width=2)
-        d.polygon([(x - 9, y - 64), (x, y - 76), (x + 9, y - 64)], fill=(170, 80, 58, 255), outline=INK + (255,))
-    elif kind == "radio":
-        d.polygon([(x - 10, y), (x - 6, y - 58), (x + 6, y - 58), (x + 10, y)], fill=(214, 206, 196, 255), outline=INK + (255,))
-        d.line([(x, y - 58), (x, y - 84)], fill=INK + (255,), width=3)
-        d.ellipse([x - 5, y - 90, x + 5, y - 80], fill=(200, 70, 60, 255), outline=INK + (255,))
-    elif kind == "dome":   # (the National Park's round garden)
-        d.ellipse([x - 26, y - 14, x + 26, y + 14], fill=(160, 186, 104, 255), outline=INK + (255,), width=2)
-        d.ellipse([x - 9, y - 5, x + 9, y + 5], fill=(120, 180, 186, 255), outline=INK + (255,), width=2)
+def tile_draw(layer, x, y, w, h, fn, rng, Z=3):
+    """Draw fn(td, T, Z) on a tile at Z times the size, origin at the tile's bottom middle, shrink it and lay it on the
+    map with its bottom middle at (x, y): soft, hand-drawn edges."""
+    tile = Image.new("RGBA", (int(w * Z), int(h * Z)))
+    td = ImageDraw.Draw(tile)
+    def T(px, py):
+        return ((w / 2 + px) * Z, (h - 4 + py) * Z)
+    fn(td, T, Z)
+    tile = tile.resize((int(w), int(h)), Image.LANCZOS)
+    layer.alpha_composite(tile, (int(x - w / 2), int(y - h + 4)))
+
+
+def box3(td, T, Z, rng, x0, x1, top, base, dx, dy, front, side, roofc=None):
+    """A sketched 3/4 box: front face, side face and (flat) top."""
+    f = [T(x0, base), T(x1, base), T(x1, top), T(x0, top)]
+    sd = [T(x1, base), T(x1 + dx, base + dy), T(x1 + dx, top + dy), T(x1, top)]
+    tp = [T(x0, top), T(x1, top), T(x1 + dx, top + dy), T(x0 + dx, top + dy)]
+    td.polygon(sd, fill=side + (255,))
+    td.polygon(f, fill=front + (255,))
+    td.polygon(tp, fill=(roofc or side) + (255,))
+    for q in (f, sd, tp):
+        sketch(td, q, rng, Z + 1, INK + (235,), closed=True, jit=Z * .6)
+
+
+def eave_roof(td, T, Z, rng, cx, y, half, rise, col, gold=None):
+    """A temple roof with upturned eaves, seen from the front."""
+    pts = [T(cx - half - 3, y + 1), T(cx - half, y - 2), T(cx - half * .55, y - rise * .7), T(cx, y - rise),
+           T(cx + half * .55, y - rise * .7), T(cx + half, y - 2), T(cx + half + 3, y + 1)]
+    td.polygon(pts, fill=col + (255,))
+    sketch(td, pts, rng, Z + 1, INK + (240,), jit=Z * .5)
+    if gold:
+        sketch(td, [T(cx - half - 3, y + 1), T(cx + half + 3, y + 1)], rng, Z, gold + (255,), jit=Z * .3)
+
+
+def landmark(layer, kind, x, y, rng):
+    if kind == "tin":   # (the Tin Tower: nine dark tiers, gold-edged eaves, a tall finial)
+        def fn(td, T, Z):
+            td.rectangle([*T(-20, -6), *T(20, 0)], fill=(150, 140, 128, 255))
+            sketch(td, [T(-20, -6), T(20, -6), T(20, 0), T(-20, 0)], rng, Z, INK + (230,), True, Z * .5)
+            yb = -6
+            for i in range(9):
+                bw = 13 - i * .9
+                th = 9 - i * .3
+                td.rectangle([*T(-bw, yb - th), *T(bw, yb)], fill=(116, 74, 52, 255))
+                sketch(td, [T(-bw, yb), T(-bw, yb - th)], rng, Z, INK + (200,), jit=Z * .4)
+                sketch(td, [T(bw, yb), T(bw, yb - th)], rng, Z, INK + (200,), jit=Z * .4)
+                yb -= th
+                eave_roof(td, T, Z, rng, 0, yb + 2, bw + 6, 5, (74, 60, 56), (214, 170, 84))
+            sketch(td, [T(0, yb), T(0, yb - 18)], rng, Z + 1, (120, 96, 60, 255), jit=Z * .3)
+            for r in range(3):
+                td.ellipse([*T(-2.5, yb - 6 - r * 4), *T(2.5, yb - 3 - r * 4)], outline=INK + (220,), width=Z)
+        tile_draw(layer, x, y, 60, 120, fn, rng)
+    elif kind == "burned":   # (the Burned Tower: a charred two-tier hall, its top roof broken open)
+        def fn(td, T, Z):
+            td.rectangle([*T(-18, -16), *T(18, 0)], fill=(84, 66, 54, 255))
+            sketch(td, [T(-18, 0), T(-18, -16), T(18, -16), T(18, 0)], rng, Z + 1, INK + (240,), jit=Z * .5)
+            for px in (-12, -4, 4, 12):
+                sketch(td, [T(px, 0), T(px, -16)], rng, Z, (50, 38, 32, 230), jit=Z * .4)
+            eave_roof(td, T, Z, rng, 0, -15, 24, 7, (60, 50, 46))
+            td.rectangle([*T(-11, -30), *T(11, -20)], fill=(70, 56, 46, 255))
+            broken = [T(-17, -28), T(-12, -34), T(-6, -30), T(-2, -37), T(4, -31), T(9, -35), T(17, -28)]
+            td.polygon(broken + [T(11, -26), T(-11, -26)], fill=(56, 46, 42, 255))
+            sketch(td, broken, rng, Z + 1, INK + (240,), jit=Z * .5)
+        tile_draw(layer, x, y, 60, 50, fn, rng)
+    elif kind == "sprout":   # (Sprout Tower: a three-tier pagoda standing in its pond)
+        def fn(td, T, Z):
+            pond = [T(-26, 4), T(-30, -4), T(-18, -12), T(18, -12), T(30, -4), T(26, 4)]
+            td.polygon(pond, fill=(126, 186, 180, 255))
+            sketch(td, pond, rng, Z, INK + (220,), True, Z * .5)
+            yb = -4
+            for i in range(3):
+                bw, th = 9 - i * 1.5, 11
+                td.rectangle([*T(-bw, yb - th), *T(bw, yb)], fill=(150, 104, 70, 255))
+                sketch(td, [T(-bw, yb), T(-bw, yb - th), T(bw, yb - th), T(bw, yb)], rng, Z, INK + (220,), jit=Z * .4)
+                yb -= th
+                eave_roof(td, T, Z, rng, 0, yb + 2, bw + 7, 6, (90, 96, 108))
+            sketch(td, [T(0, yb), T(0, yb - 10)], rng, Z + 1, INK + (240,), jit=Z * .3)
+        tile_draw(layer, x, y, 70, 64, fn, rng)
+    elif kind == "lighthouse":   # (Olivine's lighthouse: a tall square tower of windows, the lamp on top)
+        def fn(td, T, Z):
+            box3(td, T, Z, rng, -14, 14, -14, 0, 8, -5, (214, 206, 190), (170, 160, 146), (150, 140, 130))
+            box3(td, T, Z, rng, -8, 8, -74, -14, 5, -3, (206, 210, 214), (160, 168, 178), (130, 140, 150))
+            for r in range(9):   # (rows of windows)
+                yy = -20 - r * 6
+                sketch(td, [T(-6, yy), T(6, yy)], rng, Z, (80, 110, 140, 220), jit=Z * .3)
+            td.rectangle([*T(-6, -84), *T(6, -74)], fill=(250, 220, 120, 255))
+            sketch(td, [T(-6, -74), T(-6, -84), T(6, -84), T(6, -74)], rng, Z, INK + (240,), True, Z * .4)
+            td.polygon([T(-8, -84), T(0, -92), T(8, -84)], fill=(70, 90, 140, 255))
+            sketch(td, [T(-8, -84), T(0, -92), T(8, -84)], rng, Z, INK + (240,), jit=Z * .3)
+            for a in (-1, 1):   # (its light)
+                sketch(td, [T(a * 9, -80), T(a * 20, -82)], rng, Z, (250, 220, 120, 200), jit=Z * .3)
+        tile_draw(layer, x, y, 56, 100, fn, rng)
+    elif kind == "radio":   # (the Radio Tower: a stepped spire with its antenna, dish domes at the foot)
+        def fn(td, T, Z):
+            for cx in (-15, 15):
+                td.pieslice([*T(cx - 7, -10), *T(cx + 7, 4)], 180, 360, fill=(170, 200, 214, 255))
+                sketch(td, [T(cx - 7, -3), T(cx, -10), T(cx + 7, -3)], rng, Z, INK + (230,), jit=Z * .3)
+            box3(td, T, Z, rng, -10, 10, -26, 0, 6, -4, (210, 210, 206), (166, 166, 166), (140, 150, 160))
+            box3(td, T, Z, rng, -7, 7, -50, -26, 4, -3, (220, 218, 210), (170, 170, 170), (140, 150, 160))
+            box3(td, T, Z, rng, -4, 4, -66, -50, 3, -2, (226, 224, 216), (176, 176, 176), (140, 150, 160))
+            td.ellipse([*T(-6, -72), *T(6, -62)], fill=(190, 200, 210, 255), outline=INK + (230,), width=Z)
+            sketch(td, [T(0, -70), T(0, -96)], rng, Z + 1, INK + (250,), jit=Z * .2)
+            for yy in (-78, -86):
+                sketch(td, [T(-4, yy), T(4, yy)], rng, Z, INK + (220,), jit=Z * .2)
+            td.ellipse([*T(-2.5, -100), *T(2.5, -95)], fill=(210, 70, 60, 255))
+        tile_draw(layer, x, y, 56, 106, fn, rng)
+    elif kind == "park":   # (the National Park: a round lawn, its ring path and fountain)
+        def fn(td, T, Z):
+            td.ellipse([*T(-30, -22), *T(30, 2)], fill=(150, 184, 104, 255), outline=INK + (230,), width=Z + 1)
+            td.ellipse([*T(-20, -16), *T(20, -4)], outline=(232, 214, 170, 255), width=Z * 2)
+            td.ellipse([*T(-7, -13), *T(7, -7)], fill=(130, 190, 196, 255), outline=INK + (230,), width=Z)
+            for a in np.linspace(0, 2 * math.pi, 8, endpoint=False):
+                px, py = T(26 * math.cos(a), -10 + 11 * math.sin(a))
+                pine(td, px, py, 10 * Z)
+        tile_draw(layer, x, y, 70, 44, fn, rng)
+    elif kind == "ruins":   # (the Ruins of Alph: small stone chambers in the grass)
+        def fn(td, T, Z):
+            for cx, cy in ((-18, -6), (14, -8), (-2, 4)):
+                box3(td, T, Z, rng, cx - 7, cx + 7, cy - 9, cy, 5, -3, (196, 188, 168), (150, 144, 130), (172, 166, 150))
+                td.rectangle([*T(cx - 2, cy - 5), *T(cx + 2, cy)], fill=(70, 60, 54, 255))
+        tile_draw(layer, x, y, 64, 36, fn, rng)
+    elif kind == "rocks":   # (a Whirl Island: a jagged rock and the whirlpool by it)
+        def fn(td, T, Z):
+            r = [T(-12, 0), T(-10, -8), T(-4, -14), T(2, -10), T(7, -16), T(12, -6), T(13, 0)]
+            td.polygon(r, fill=(150, 136, 116, 255))
+            td.polygon([T(2, -10), T(7, -16), T(12, -6), T(13, 0), T(2, 0)], fill=(116, 104, 92, 255))
+            sketch(td, r + [r[0]], rng, Z + 1, INK + (240,), jit=Z * .4)
+            sp = [T(20 + math.cos(t) * t * 1.3, -4 + math.sin(t) * t * .6) for t in np.linspace(0, 4 * math.pi, 30)]
+            sketch(td, sp, rng, Z, (230, 244, 240, 230), jit=Z * .2)
+        tile_draw(layer, x, y, 64, 30, fn, rng)
 
 
 def trail(d, pts, sea=False):
@@ -408,35 +585,43 @@ def paint(art):
                 near_route[int((y0 + (y1 - y0) * t) // 20), int((x0 + (x1 - x0) * t) // 20)] = True
     clear = np.asarray(Image.fromarray(near_route.astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(3))) > 0
     things = []
-    for gy in range(0, H, 40):
-        for gx in range(0, W, 52):
-            x, y = gx + rng.uniform(-14, 14), gy + rng.uniform(-10, 10)
+    fo = forest_field()
+    silver = P(900, 250)
+    shore = edge(land, 6)
+    for gy in range(0, H, 22):
+        for gx in range(0, W, 24):
+            x, y = gx + rng.uniform(-8, 8), gy + rng.uniform(-6, 6)
+            xi, yi = int(min(W - 1, max(0, x))), int(min(H - 1, max(0, y)))
+            if (land[yi, xi] and not hill[yi, xi] and not snow[yi, xi] and not clear[yi // 20, xi // 20]
+                    and rng.random() < (.7 if fo[yi, xi] > .5 else .035) and not shore[yi, xi]
+                    and not any(math.hypot(x - P(px, py)[0], y - P(px, py)[1]) < 60 for _n, px, py, _k in PLACES)):
+                things.append((y, "pine", x, rng.uniform(13, 19), False))
+    for gy in range(0, H, 56):
+        for gx in range(0, W, 80):
+            x, y = gx + rng.uniform(-20, 20), gy + rng.uniform(-14, 14)
             xi, yi = int(min(W - 1, max(0, x))), int(min(H - 1, max(0, y)))
             if not land[yi, xi] or clear[yi // 20, xi // 20]:
                 continue
             if any(math.hypot(x - P(px, py)[0], y - P(px, py)[1]) < 70 for _n, px, py, _k in PLACES):
                 continue
             if hill[yi, xi] or snow[yi, xi]:
-                s = rng.uniform(46, 84) * (1.5 if snow[yi, xi] else 1)
-                if rng.random() < (.75 if snow[yi, xi] else .5):
-                    things.append((y, "peak", x, s, bool(snow[yi, xi])))
-            elif rng.random() < .34 and not edge(land, 1)[yi, xi]:
-                things.append((y, "pines", x, rng.uniform(14, 20), False))
+                s = rng.uniform(72, 130) * (1.3 if snow[yi, xi] else 1)
+                if rng.random() < .6:
+                    capped = math.hypot(x - silver[0], y - silver[1]) < 380 and s > 92
+                    things.append((y, "peak", x, s, (bool(snow[yi, xi]), capped)))
     for y, kind, x, s, sn in sorted(things, key=lambda t: t[0]):
         if kind == "peak":
-            peak(d, x, y, s, sn, rng, over)
+            peak(d, x, y, s, sn[0], rng, over, sn[1])
         else:
-            for dx, dy in ((0, 0), (-12, 6), (11, 5)):
-                if rng.random() < .85:
-                    pine(d, x + dx, y + dy, s * rng.uniform(.8, 1.1))
+            pine(d, x, y, s * rng.uniform(.85, 1.1))
     for rt in SEA_ROUTES:
         trail(d, rt, sea=True)
     for rt in ROUTES:
         trail(d, rt)
-    for kind, x, y in TOWERS:
-        tower(d, kind, *P(x, y))
     for name, x, y, kind in sorted(PLACES, key=lambda t: t[2]):
-        town(d, *P(x, y), kind, rng)
+        town(over, name, *P(x, y), kind, rng)
+    for kind, x, y in sorted(LANDMARKS, key=lambda t: t[2]):
+        landmark(over, kind, *P(x, y), rng)
     # Mt. Silver: one great snowy peak over its range, as Hisui's Coronet stands over its own
     big = Image.new("RGBA", (W, H))
     db = ImageDraw.Draw(big)
