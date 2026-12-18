@@ -12,8 +12,8 @@ empty save slot as ALL CHAMPIONS; no other file is touched.
 
 12-10: every region in REGION_START, 13 titles: Kanto, Orange, Johto, Hoenn, Orre, Sinnoh, Hisui, Unova, Kalos, Lumiose
 (Legends Z-A's end, za_mm42), Alola, Galar, Paldea. Sevii, Decolore, the Isle of Armor / Crown Tundra and Kitakami /
-Blueberry are their regions' post-game (no League of their own), so they're left as they are. Hisui can't be gone back
-to once left (no Fly points, no rift on walked Jubilife): --check notes it.
+Blueberry are their regions' post-game (no League of their own), so they're left as they are. Hisui is flown back to
+from 12-17 (its title and a second one open its camps to Fly: src/world/hisui_travel.py).
 """
 import json
 import os
@@ -584,9 +584,8 @@ def main():
 
 
 # Regions the game has no way back into once you've left (12-10): the check notes them instead of failing.
-ONE_WAY = {"HISUI"}
-ONE_WAY_WHY = {"HISUI": "it has no Fly points, and walked Jubilife has no Space-Time Rift (only the old menu option, "
-                        "beat_sinnoh_champion); you leave through Prelude Beach's portal"}
+ONE_WAY = set()   # (Hisui was, till 12-17: Fly reaches its camps now, from its title and a second one)
+ONE_WAY_WHY = {}
 
 
 def check(path):

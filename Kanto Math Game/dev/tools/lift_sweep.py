@@ -74,7 +74,9 @@ def main(args):
             if (key in have or REDO) and key not in REDO:   # (with REDO: only those scenes, so a lane touches its own keys)
                 continue
             redo = key in REDO
-            got, want = lift(T, covered=redo, indoor=redo and is_indoor(region, scene))
+            got, want = lift(T, covered=redo, indoor=redo and (is_indoor(region, scene) or ":" in place))   # (a town's room: only Paldea's scenes carry the flag - Systems 12-17)
+            if redo and region != "paldea":   # (Systems 12-17: not on the walk's outer row - a bank, a cliff's foot, the map's corner:
+                got = {t: h for t, h in got.items() if all((t[0] + a, t[1] + b) in T for a in (-1, 0, 1) for b in (-1, 0, 1))}   #  the Isle of Armor's put you behind the bank)
             if redo:   # (and the ones lifted before stay where the new rule doesn't reach)
                 got = {**{tuple(t): h for t, h in have.get(key, [])}, **got}
             if at.setdefault(key, (place, off)) != (place, off):   # (one scene, two places: only lifts both agree on)
@@ -85,6 +87,11 @@ def main(args):
         have.update({k: [[list(t), h] for t, h in sorted(v.items())] for k, v in new.items() if v})
         for k in [k for k in REDO if k in new and not new[k]]:
             have.pop(k, None)
+        for k in [k for k in new if new[k] and k in REDO]:   # (Unova's seasons: one shape, four texture sets - each takes the lifts)
+            base = k.rsplit("_", 1)[0] if k.endswith(("_summer", "_autumn", "_winter")) else k
+            for sib in (base, base + "_summer", base + "_autumn", base + "_winter"):
+                if sib != k and sib not in new and os.path.exists("assets/3d/%s/%s.npz" % (region, sib)):
+                    have[sib] = have[k]
         with open(out, "w", encoding="utf-8", newline="\n") as f:
             json.dump(have, f, separators=(",", ":"))
         print(region, sum(len(v) for v in new.values()), "lifted ->", out, os.path.getsize(out) // 1024, "KB")

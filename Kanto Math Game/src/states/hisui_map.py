@@ -227,6 +227,8 @@ def draw(m, screen):
         mine = [pygame.Rect(0, 0, 44, 44).move(at(q)[0] - 22, at(q)[1] - 22) for q in [o[1] for o in out if o[0] == m.land] + [me[1] for _ in (1,) if me and me[0] == m.land]]   # (the names: none over another; the one you point at and your goal's come first)
         for key, p in sorted(points, key=lambda t: (t[0] != shown, t[0] != m.goal, t[0] not in m.visited)):
             text, f = name_of(game, key).replace(" 1F", ""), fonts["label" if key == shown else "caption"]
+            if getattr(m, "fly", False) and key in m.visited:   # (Fly: the camp's own name - src/world/hisui_travel.py, 12-17)
+                text = __import__("src.world.hisui_travel", fromlist=["spots"]).spots(game).get(key, (text,))[0]
             w, h = f.size(text)
             x, y = at(p)
             side = w * .5 + 11

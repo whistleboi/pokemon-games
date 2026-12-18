@@ -7377,6 +7377,42 @@ LEAGUE = town(136, {0: _say("Veteran at the door", "Beyond here is the Pokemon L
               title="Pokémon League")
 
 
+def _forecourt(m, z=136):
+    """(12-17, Jordan: "the location does not match where the map lays".) The forecourt's walk layer in the game file
+    is a wide field with its doors out in the open (the League at 31,45, the Center at 18,47), while the game's own model,
+    and the game on screen (Bulbapedia's entrance picture), have a hedged lane from Victory Road up to the League's ring,
+    the Center's dome on its left. So the walk map is the model's: the lane and the sand in front of the ring (its own
+    heights, GEO lift: the ground at 0, the sand outside the hedges 2.7 lower), the League's steps at the top of the lane,
+    the Center's arch in its dome, Victory Road at the lane's foot; the two Veterans by the steps."""
+    lift = GEO[str(z)]["lift"]
+    h, w = len(lift), len(lift[0])
+    flat = lambda x, y: abs(lift[y][x]) < 0.3
+    rows = [["c"] * w for _ in range(h)]
+    todo, seen = [(16, 50)], {(16, 50)}
+    while todo:   # (the lane, and the sand it opens onto in front of the ring: rows 31 down)
+        x, y = todo.pop()
+        rows[y][x] = "."
+        for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if 0 <= q[0] < w and 31 <= q[1] < h and q not in seen and flat(*q):
+                seen.add(q)
+                todo.append(q)
+    for x, y in ((14, 31), (17, 31), (18, 31), (19, 31), (18, 32), (19, 32), (0, 36), (25, 36), (26, 36), (3, 38), (6, 38),
+                 (7, 38), (12, 39), (20, 39)):   # (the small rocks on the sand, the steps' sides, the lane's two posts: the model's)
+        rows[y][x] = "c"
+    for x, y, ch in ((15, 30, "A"), (16, 30, "D"), (17, 30, "A"),     # the League's steps -> the plaza
+                     (2, 31, "B"), (3, 31, "D"), (4, 31, "B"),        # the Center's arch
+                     (15, 57, "C"), (16, 57, "D"), (17, 57, "C"),     # Victory Road
+                     (13, 31, "N"), (21, 39, "N")):                   # the Veterans: at the door, by the steps
+        rows[y][x] = ch
+    m["art"] = ["".join(r) for r in rows]
+    m["inside"] = {k: r for k, r in (("16,30", "plaza"), ("3,31", "center"), ("16,57", "approach")) if r in m["rooms"]}
+    for k, r in m["inside"].items():   # (Pokemon White's has no Victory Road room: its foot is the way out itself)
+        m["rooms"][r]["exits"]["v"] = "OUT:" + k
+
+
+_forecourt(LEAGUE)
+
+
 # ======================================================================================================== batch 11a (11-24)
 # The post-game east (Jordan 11-24: 11a / 11b / 11c): Route 14 (374: south of Undella, its Black Gate 375 to Black City /
 # White Forest, 11b's), the Abundant Shrine (376, its house 377; Landorus after the League, the Reveal Glass), Route 15 (378:
@@ -11311,6 +11347,7 @@ def _past_league():
                     1: _say("Veteran by the steps", "The Elite Four wait inside, and after them the Champion. Good luck!")},
               {}, {137: ("house", "plaza"), 146: ("center", "center"), 214: ("gate", None, "PAST_VICTORY_ROAD")}, rooms,
               title="Pokémon League (two years ago)")
+    _forecourt(lg)   # (12-17: Pokemon White's forecourt has the same open-field walk layer as Black 2's)
     out["lg"] = lg
     return out
 
