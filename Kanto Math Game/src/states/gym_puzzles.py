@@ -177,6 +177,10 @@ class GymPuzzleState(GameState):
         self.timer = 0
         self.buttons = []
         self._new_step()
+        from src.core import math_off
+        if math_off.on(game):   # (math OFF, 12-17: no puzzle - solved as if answered right, and the event goes on)
+            self.prompt, self.picture, self.message = "", "", DONE[kind]
+            self._finish(True)
 
     # --- logic (kept UI-free so it can be tested headless) ---
     def _new_step(self):

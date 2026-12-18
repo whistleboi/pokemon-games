@@ -23,6 +23,10 @@ class QuestionGame(Minigame):
             text, ans = f"{a} + {b} = ?", a + b
             opts = sorted({ans, ans + 1, max(0, ans - 2)})
         self.question = [text, ans, list(opts), None]
+        from src.core import math_off
+        if math_off.on(self.game):   # (math OFF, 12-17: never shown - it counts as answered right, and the game goes on)
+            self.question[3] = True
+            self._answered()
 
     def _answer_rects(self):
         n = len(self.question[2]) if self.question else 0
@@ -42,6 +46,9 @@ class QuestionGame(Minigame):
 
     def _tap_answer(self, pos):
         """A tap on an answer: True if it was one."""
+        from src.core import math_off
+        if math_off.on(self.game):
+            return False
         for i, r in enumerate(self._answer_rects()):
             if r.collidepoint(pos):
                 self._answer(i)
@@ -59,7 +66,8 @@ class QuestionGame(Minigame):
     def _draw_question(self, screen):
         """The question and its answers (once answered, the right one green, the others grey); its box, or None with no question."""
         q, f = self.question, self.fonts
-        if not q:
+        from src.core import math_off
+        if not q or math_off.on(self.game):
             return None
         box = pygame.Rect(0, 0, 560, 64)
         box.midtop = (self.W // 2, self.area.top + 14)

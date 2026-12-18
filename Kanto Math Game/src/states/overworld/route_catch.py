@@ -34,48 +34,63 @@ class RouteCatch:
         for i, btn_rect in enumerate(self.answer_btn_rects):
             if i >= len(self.p_data) or self.p_data[i] is None:
                 continue
-
             if btn_rect.width > 0 and btn_rect.collidepoint(pos):
-                story = self.game.story_manager
-                ball = catching.selected(story)  # the ball you picked (BALL button)
-                catching.use(story, ball)
-                img = self.game.assets.get_item_image("POKE_BALL" if ball == catching.POKE else ball)
-                size = self.game.assets.ball_imgs[0].get_size()
-                self.current_ball_img = pygame.transform.scale(img, size) if img else self.game.assets.ball_imgs[0]
-                self._thrown_ball = ball
-
-                target_p_idx = self.selected_catch_idx if self.selected_catch_idx != -1 else i
-
-                pi = (
-                    self.boss_manager.boss_pokemon_data
-                    if self.boss_manager.in_boss_mode
-                    else self.p_data[target_p_idx]
-                )
-                if pi is None:
-                    return
-                is_shiny_catch = (
-                    not self.boss_manager.in_boss_mode and pi and pi.is_shiny
-                )
-                is_correct_answer = self.options[i] == self.correct_ans
-                story.note_answer(self.problem_str, is_correct_answer, (story.timer_frames(30) - self.question_timer) < 5 * FPS)
-
-                self.was_shiny_override = is_shiny_catch and not is_correct_answer
-
-                self._catch_roll = None
-                if (is_correct_answer or is_shiny_catch) and not self.boss_manager.in_boss_mode:
-                    # The games' catch formula: a right answer has weakened it to a quarter of its
-                    # HP, a quick one (under 5 s) all the way to 1 HP.
-                    quick = (self.game.story_manager.timer_frames(30) - self.question_timer) < 5 * FPS
-                    max_hp = pi.get_max_hp()
-                    terrain = self.area_data.get("battle_type", "")
-                    self._catch_roll = catching.window_throw(
-                        self.game, pi, ball, guaranteed=balance.is_legendary(pi.id),
-                        hp=1 if quick else max(1, max_hp // 4), max_hp=max_hp, terrain=terrain)
-                if is_correct_answer or is_shiny_catch:
-                    self.handle_correct(target_p_idx, pi, is_shiny_catch, self.get_cx(target_p_idx))
-                else:
-                    self.handle_wrong(i, pi)
+                self._throw_answer(i)
                 return
+
+    def throw_math_off(self, target=None):
+        """Math OFF (12-17): the ball goes at once - at the Pokemon tapped (or the one picked, or the boss) - as a right answer
+        with the usual odds (a quarter of its HP, not a quick one's 1 HP)."""
+        if target is not None:
+            self.selected_catch_idx = target
+        if not self.options:
+            return
+        from src.core import math_off
+        self._throw_answer(math_off.right(self.options, self.correct_ans), quick=False)
+
+    def _throw_answer(self, i, quick=None):
+        """Answer i picked: a ball thrown (at the Pokemon picked, else the one over that answer)."""
+        story = self.game.story_manager
+        ball = catching.selected(story)  # the ball you picked (BALL button)
+        catching.use(story, ball)
+        img = self.game.assets.get_item_image("POKE_BALL" if ball == catching.POKE else ball)
+        size = self.game.assets.ball_imgs[0].get_size()
+        self.current_ball_img = pygame.transform.scale(img, size) if img else self.game.assets.ball_imgs[0]
+        self._thrown_ball = ball
+
+        target_p_idx = self.selected_catch_idx if self.selected_catch_idx != -1 else i
+
+        pi = (
+            self.boss_manager.boss_pokemon_data
+            if self.boss_manager.in_boss_mode
+            else self.p_data[target_p_idx]
+        )
+        if pi is None:
+            return
+        is_shiny_catch = (
+            not self.boss_manager.in_boss_mode and pi and pi.is_shiny
+        )
+        is_correct_answer = self.options[i] == self.correct_ans
+        story.note_answer(self.problem_str, is_correct_answer, (story.timer_frames(30) - self.question_timer) < 5 * FPS)
+
+        self.was_shiny_override = is_shiny_catch and not is_correct_answer
+
+        self._catch_roll = None
+        if (is_correct_answer or is_shiny_catch) and not self.boss_manager.in_boss_mode:
+            # The games' catch formula: a right answer has weakened it to a quarter of its
+            # HP, a quick one (under 5 s) all the way to 1 HP.
+            if quick is None:
+                quick = (self.game.story_manager.timer_frames(30) - self.question_timer) < 5 * FPS
+            max_hp = pi.get_max_hp()
+            terrain = self.area_data.get("battle_type", "")
+            self._catch_roll = catching.window_throw(
+                self.game, pi, ball, guaranteed=balance.is_legendary(pi.id),
+                hp=1 if quick else max(1, max_hp // 4), max_hp=max_hp, terrain=terrain)
+        if is_correct_answer or is_shiny_catch:
+            self.handle_correct(target_p_idx, pi, is_shiny_catch, self.get_cx(target_p_idx))
+        else:
+            self.handle_wrong(i, pi)
+        return
 
     def handle_correct(self, idx, pi, is_shiny_catch, target_x):
         if self.boss_manager.in_boss_mode:

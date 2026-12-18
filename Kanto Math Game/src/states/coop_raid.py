@@ -111,7 +111,7 @@ class CoopRaidState(CoopWatchState):
         self._draw_raid_allies(screen)
         theme.shadow_text(screen, "Max Raid", self.font, self.game.width // 2, 20, color=(255, 255, 255), shadow=(16, 20, 36), align="center")
         self.btn_stop.draw(screen)
-        if self.math is not None:
+        if self.math is not None and not self.math.answer_itself():   # (math OFF: answered for you, then the waiting words)
             self.math.draw(screen)
         elif self.stage == "pick":
             for b in self.buttons:

@@ -843,8 +843,7 @@ class StarterSelectionState(GameState):
         if hit == self.preview_idx:
             self.dialogue_box.reset("")
             self.selected_idx = hit
-            self.problem_str, self.correct_ans, self.options = self.generate_math_set()
-            self.update_answer_buttons()
+            self._ask_for_pick()
             return
         self.preview_idx = hit
         p = self.starters[hit]
@@ -922,6 +921,15 @@ class StarterSelectionState(GameState):
         # Starter pick uses the difficulty chosen on the previous screen
         level = self.game.story_manager.get_math_level()
         return self.game.math.generate(level, num_options=3)
+
+    def _ask_for_pick(self):
+        """A starter picked: its questions (math OFF, 12-17: none - it's yours at once)."""
+        from src.core import math_off
+        if math_off.on(self.game):
+            self.complete_selection()
+            return
+        self.problem_str, self.correct_ans, self.options = self.generate_math_set()
+        self.update_answer_buttons()
 
     def update_answer_buttons(self):
         self.math_buttons_ready = True
@@ -1009,10 +1017,7 @@ class StarterSelectionState(GameState):
                     if clicked_idx != -1:
                         self.dialogue_box.reset("")
                         self.selected_idx = clicked_idx
-                        self.problem_str, self.correct_ans, self.options = (
-                            self.generate_math_set()
-                        )
-                        self.update_answer_buttons()
+                        self._ask_for_pick()
 
             self.dialogue_box.handle_event(event)
 
@@ -1854,6 +1859,8 @@ class DifficultySelectionState(GameState):
         self.entries = [{"key": "AUTO", "name": "AUTO", "desc": ""}]
         for lv in game.math.levels:
             self.entries.append({"key": lv["id"], "name": lv["name"], "desc": lv["desc"]})
+        from src.core import math_off
+        self.entries.append({"key": math_off.OFF, "name": math_off.NAME, "desc": math_off.DESC})   # (12-17: no questions at all)
 
         current = self.story.math_difficulty
         self.selected_idx = next(
@@ -2013,6 +2020,9 @@ class DifficultySelectionState(GameState):
     def _refresh_preview(self):
         # Prefer a plain "a + b = ?" style example; it explains the level best
         level = self._selected_level()
+        if self.entries[self.selected_idx]["key"] == "OFF":
+            self.preview = None
+            return
         for _ in range(20):
             self.preview = self.game.math.generate(level, 3)[0]
             if self.preview.endswith("= ?") and len(self.preview.split()) == 5:
@@ -2100,7 +2110,7 @@ class DifficultySelectionState(GameState):
             selected = i == self.selected_idx
             theme.card(screen, rect, hover=rect.collidepoint(mouse), selected=selected, accent=accent)
             inner_w = rect.width - 30
-            name = entry["name"] if entry["key"] == "AUTO" else f"{entry['key']}. {entry['name']}"
+            name = entry["name"] if entry["key"] in ("AUTO", "OFF") else f"{entry['key']}. {entry['name']}"
             theme.shadow_text(screen, name, self._fit_font(name, inner_w, ("button", "label")), rect.x + 16,
                               rect.y + 12, color=theme.shade(accent, 0.8) if selected else theme.TEXT)
             desc = self._entry_desc(entry)
@@ -2136,7 +2146,8 @@ class DifficultySelectionState(GameState):
 
         # The text box: an example question at this level, and CONFIRM.
         theme.draw_textbox(screen, self.bar_rect)
-        example = f"Example:  {self.preview}"
+        from src.core import math_off
+        example = f"Example:  {self.preview}" if self.preview is not None else math_off.TEXT
         ef = self._fit_font(example, self.btn_confirm.rect.x - self.bar_rect.x - 60, ("dialog", "s_med", "label"))
         theme.shadow_text(screen, example, ef, self.bar_rect.x + 32, self.bar_rect.centery - ef.get_height() // 2 - 2)
         self.btn_confirm.draw(screen)

@@ -149,6 +149,8 @@ class CoopWorldState(GameState):
         game.story_manager.game = game
         game.story_manager.balls_left = BALLS
         game.story_manager.money = 0  # (a blank story starts with some: a guest's is what they earn)
+        if str(getattr(self._home[0], "math_difficulty", "")).upper() == "OFF":   # (math OFF on this device stays off: 12-17)
+            game.story_manager.math_difficulty = "OFF"
         game.states["play"] = self
         game.data.read_only = True
         self.total_caught, self.p_data = 0, [None] * 3
@@ -512,7 +514,8 @@ class CoopWorldState(GameState):
         got = msg.get("settings") or {}
         story.badges = got.get("badges", {})
         story.active_badge_region = got.get("active_badge_region")
-        story.math_difficulty = got.get("math_difficulty", "AUTO")
+        from src.core import math_off   # (each player's own math, 12-17)
+        story.math_difficulty = math_off.coop_setting(getattr(self._home[0], "math_difficulty", "AUTO"), got.get("math_difficulty", "AUTO"))
         story.story_flags = got.get("story_flags", {})  # (level caps and obedience as on the host's game; a copy, never sent back)
         story.level_cap_mode = got.get("level_cap_mode", "STORY")
         can = bool(got.get("can_catch", True))

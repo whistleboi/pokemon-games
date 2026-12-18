@@ -190,7 +190,8 @@ class CoopWatchState(GameState):
         self._play_attacks(now)
         if "qid" in now and now["qid"] != self.qid:
             self.qid, self.picked = now["qid"], None
-            self.math = MathBattleUI(self.game, now["q"], now["opts"], self._pick)
+            from src.core import math_off   # (math OFF on this device: the question isn't shown to answer along)
+            self.math = None if math_off.on(self.game) else MathBattleUI(self.game, now["q"], now["opts"], self._pick)
         self._judge()
         if self.math is not None and self.math.feedback:
             self.math.feedback["frames"] -= 1

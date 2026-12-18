@@ -206,6 +206,9 @@ class SafariState(GameState):
             self.problem = self.game.math.generate(self.game.story_manager.get_math_level(), num_options=3)
             self.timer = self.full = self.game.story_manager.timer_frames(MATH_SECONDS)
             self.mode = "MATH"
+            from src.core import math_off
+            if math_off.on(self.game):   # (12-17, math OFF: the ball is thrown at once, with its usual odds - a right answer, not a quick one)
+                self.answer(math_off.right(self.problem[2], self.problem[1]), quick=False)
         elif i == 1:
             self._say(self.fight.bait())
         elif i == 2:
@@ -213,12 +216,13 @@ class SafariState(GameState):
         else:
             self._say(self.fight.run())
 
-    def answer(self, idx):
+    def answer(self, idx, quick=None):
         if self.mode != "MATH":
             return
         problem, correct, options = self.problem
         right = idx is not None and idx < len(options) and options[idx] == correct
-        quick = (self.full - self.timer) < QUICK_SECONDS * 60
+        if quick is None:
+            quick = (self.full - self.timer) < QUICK_SECONDS * 60
         self.game.story_manager.note_answer(problem, right, quick and right)
         lines, caught = self.fight.ball(right, quick)
         self._shot = caught
@@ -371,8 +375,10 @@ class SafariState(GameState):
             box = pygame.Rect(40, H - 140, W - 620, 110)
             theme.draw_textbox(screen, box)
             theme.shadow_text(screen, f"What will {getattr(self.game, 'player_name', None) or 'you'} do?", fonts["button"], box.x + 24, box.y + 34)
+            from src.core import math_off
             for i, (r, (label, sub, color)) in enumerate(zip(self._cmd_rects(), self.COMMANDS)):
                 ok = i != 0 or int(self.safari.get("balls", 0)) > 0
+                sub = "Throw a ball" if i == 0 and math_off.on(self.game) else sub
                 theme.command_button(screen, r, label, fonts["button"], color if ok else theme.BACK,
                                      hover=r.collidepoint(mouse) or self.choice == i, small=fonts["caption"], sub=sub)
         elif self.mode == "MATH":

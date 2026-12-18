@@ -162,6 +162,7 @@ class GameCornerState(GameState):
         from src import minigames
         story = self.game.story_manager
         won = minigames.beaten(self.game)
+        from src.core import math_off
         self.phase = "MAIN_MENU"
         self.dialogue_box.reset(line or "Buy coins at the counter, then try your luck!")
         self.btn_yes.set_visibility(False)
@@ -193,7 +194,8 @@ class GameCornerState(GameState):
             ("SLOTS", "Bet 1-3 coins", self.start_slot_machine, theme.FIGHT),
             ("VOLTORB FLIP", "Flip for coins", self.start_voltorb_flip, theme.POKEMON),
             ("BLACKJACK", "Beat Meowth to 21", self.start_blackjack, theme.MEGA),
-            ("POKEMATH", "Math for money", self.start_infinite, theme.RUN),
+            ("POKEMATH", "Math is off (Options)", None, theme.RUN) if math_off.on(self.game)   # (a math mode: shut with math OFF, 12-17)
+            else ("POKEMATH", "Math for money", self.start_infinite, theme.RUN),
             # the Gym games you've won (Jordan, 11-06), to play again for coins
             ("GYM GAMES", f"{len(won)} won so far" if won else "Win a Gym's challenge first",
              self.open_gym_games if won else None, theme.POKEMON)])

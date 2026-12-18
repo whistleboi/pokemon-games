@@ -3719,9 +3719,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 return
             self._start_math()
         elif self.contest:
-            self.flash("In the contest, you catch with MATH!")
+            self.flash("In the contest, you catch with " + ("Sport Balls!" if __import__("src.core.math_off", fromlist=["on"]).on(self.game) else "MATH!"))
         elif getattr(self, "safari", None):
-            self.flash("No battling in the Safari Zone. Catch with MATH!")
+            self.flash("No battling in the Safari Zone. Catch with " + ("Safari Balls!" if __import__("src.core.math_off", fromlist=["on"]).on(self.game) else "MATH!"))
         else:
             self._battle_wild(self.encounter)
 
@@ -3730,8 +3730,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         self.mode = "MATH"
         self.problem_str, self.correct_ans, self.options = self.generate_math_set(self.total_caught, num_options=3)
         self.math_timer = self.math_full = self.game.story_manager.timer_frames(MATH_SECONDS)
+        from src.core import math_off
+        if math_off.on(self.game):   # (12-17, math OFF: the ball goes at once, with its usual odds - a right answer, not a quick one)
+            self._answer(math_off.right(self.options, self.correct_ans), quick=False)
 
-    def _answer(self, idx):
+    def _answer(self, idx, quick=None):
         if self.mode != "MATH" or idx >= len(self.options):
             return
         story = self.game.story_manager
@@ -3751,7 +3754,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         shiny_pass = bool(p.is_shiny) and not right  # a shiny is caught even on a wrong answer (as on the route)
         self.was_shiny_override = shiny_pass
         if right or shiny_pass:
-            quick = (self.math_full - self.math_timer) < QUICK_SECONDS * FPS
+            if quick is None:
+                quick = (self.math_full - self.math_timer) < QUICK_SECONDS * FPS
             max_hp = p.get_max_hp()
             roll = catching.window_throw(self.game, p, ball, guaranteed=balance.is_legendary(p.id) or shiny_pass,
                                          hp=1 if quick else max(1, max_hp // 4), max_hp=max_hp,
@@ -4014,7 +4018,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return
         if sf.pop("hello", False):
             self.say([f"Welcome to the Safari Zone! Here are {sf['balls']} Safari Balls.",
-                      f"You have {sf['steps']} steps to catch what you can. Catch with MATH: no battling here!"])
+                      f"You have {sf['steps']} steps to catch what you can. Catch with " + ("Safari Balls" if __import__("src.core.math_off", fromlist=["on"]).on(self.game) else "MATH") + ": no battling here!"])
             return
         if sf["steps"] <= 0 or sf["balls"] <= 0:
             self.safari = None

@@ -41,6 +41,9 @@ class _Sums:
             text, ans = f"{a} + {b} = ?", a + b
             opts = sorted({ans, ans + 1, max(0, ans - 2)})
         self.question = [text, ans, list(opts), None]
+        from src.core import math_off
+        if math_off.on(self.game):   # (math OFF, 12-17: never shown - it counts as answered right)
+            self.question[3] = True
 
     def answer_rects(self):
         n = len(self.question[2]) if self.question else 0
@@ -55,6 +58,9 @@ class _Sums:
         q[3] = str(q[2][i]) == str(q[1])
 
     def tap_answer(self, pos):
+        from src.core import math_off
+        if math_off.on(self.game):
+            return False
         for i, r in enumerate(self.answer_rects()):
             if r.collidepoint(pos):
                 self.answer(i)
@@ -70,7 +76,8 @@ class _Sums:
 
     def draw_sum(self, screen):
         q = self.question
-        if not q:
+        from src.core import math_off
+        if not q or math_off.on(self.game):
             return
         f = self.fonts.get("medium") or self.fonts.get("small")
         t = f.render(str(q[0]), True, (255, 255, 255))
