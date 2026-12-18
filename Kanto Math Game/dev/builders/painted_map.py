@@ -59,6 +59,12 @@ def masks(art):
     yy = np.arange(hgt)[:, None] * np.ones((1, a.shape[1]))
     xx = np.arange(a.shape[1])[None, :] * np.ones((hgt, 1))
     sea, hill, snow = R.rules(a, r, g, b, xx, yy)
+    for x, y, w, h in getattr(R, "HILLS", []):   # (ranges the artwork doesn't show as rock: placed by hand)
+        hill |= ~sea & (((xx - x) / (w / 2)) ** 2 + ((yy - y) / (h / 2)) ** 2 <= 1)
+    for x, y, w, h in getattr(R, "SNOWS", []):
+        snow |= ~sea & (((xx - x) / (w / 2)) ** 2 + ((yy - y) / (h / 2)) ** 2 <= 1)
+    if getattr(R, "MIN_BLOB", 0):   # (specks - Pokemon drawn on the artwork - read as lakes and islands: gone)
+        sea = despeck(sea, R.MIN_BLOB, getattr(R, "KEEP", []))
 
     rng = np.random.default_rng(5)
     def wobble(n, lo, hi):   # (a smooth random coast distance)
@@ -91,6 +97,45 @@ def masks(art):
         return np.asarray(im) > cut
     land = ~shape(sea, 3.5)
     return land, shape(hill, 5, 120) & land, shape(snow, 6, 110) & land
+
+
+def blobs(m):
+    """The 4-connected patches of a mask: [(flat indices, touches the edge)]."""
+    from collections import deque
+    hh, ww = m.shape
+    flat = m.ravel()
+    seen = np.zeros(flat.size, bool)
+    out = []
+    for start in np.flatnonzero(flat):
+        if seen[start]:
+            continue
+        seen[start] = True
+        q, got, edge_ = deque([start]), [start], False
+        while q:
+            i = q.popleft()
+            y, x = divmod(int(i), ww)
+            if x == 0 or y == 0 or x == ww - 1 or y == hh - 1:
+                edge_ = True
+            for j, ok in ((i - 1, x > 0), (i + 1, x < ww - 1), (i - ww, y > 0), (i + ww, y < hh - 1)):
+                if ok and flat[j] and not seen[j]:
+                    seen[j] = True
+                    q.append(j)
+                    got.append(j)
+        out.append((np.array(got), edge_))
+    return out
+
+
+def despeck(sea, size, keep):
+    """Lakes and islands smaller than size (artwork pixels) filled in, unless a KEEP point is in them."""
+    ww = sea.shape[1]
+    kept = {int(y) * ww + int(x) for x, y in keep}
+    sea = sea.copy()
+    for mask, value in ((~sea, True), (sea, False)):   # (islands sink, then lakes fill)
+        for idx, at_edge in blobs(mask):
+            if len(idx) < size and not (value is False and at_edge) and not kept.intersection(idx.tolist()):
+                sea.ravel()[idx] = value
+        mask = None
+    return sea
 
 
 def noise(seed, scale, octaves=4):
@@ -126,8 +171,17 @@ def blend(base, col, a):
 
 
 def forest_field():
-    """Where Johto's woods are thick: soft patches, painted darker with pines crowded in them."""
-    return np.clip((noise(31, 110) - .54) * 7, 0, 1)
+    """Where the woods are thick: soft patches, painted darker with pines crowded in them (from noise, and the region's
+    FORESTS placed by hand: Viridian Forest, Ilex)."""
+    f = np.clip((noise(31, 110) - .54) * 7, 0, 1)
+    if getattr(R, "FORESTS", []):
+        yy, xx = np.mgrid[0:H, 0:W]
+        hand = np.zeros((H, W), np.float32)
+        for x, y, w, h in R.FORESTS:
+            cx, cy = P(x, y)
+            hand = np.maximum(hand, np.clip(1.6 - 1.6 * (((xx - cx) / (w * K / 2)) ** 2 + ((yy - cy) / (h * K / 2)) ** 2), 0, 1))
+        f = np.maximum(f, hand)
+    return f
 
 
 def streaks(seed):
