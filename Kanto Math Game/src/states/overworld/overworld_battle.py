@@ -859,6 +859,42 @@ class OverworldView:
                 pygame.draw.circle(glow, (255, 255, 255, int(220 * (1 - k))), (r + 1, r + 1), r)
                 screen.blit(glow, glow.get_rect(center=b))
 
+    def _dsendout_tick(self, battle):
+        """A double battle on the map: each slot's new Pokemon (the first two, a swap, one after a knockout) comes out of its
+        own thrown ball (key ("d", id of the Pokemon)); a wild pair has none."""
+        was = self.__dict__.setdefault("_dout", {})
+        wild = getattr(self.mover, "kind", "") == "wild" or self.den
+        for mine, slots in ((True, battle.p_slots), (False, battle.o_slots)):
+            for k, mon in enumerate(slots):
+                if mon is None or was.get((mine, k)) is mon:
+                    continue
+                was[(mine, k)] = mon
+                if mine or not wild:
+                    self.throws[("d", id(mon))] = 0
+        for key in [t for t in self.throws if isinstance(t, tuple)]:
+            self.throws[key] += 1
+            if self.throws[key] > self.FLY + self.POP:
+                del self.throws[key]
+
+    def _draw_dsendouts(self, screen, spots):
+        import math
+        for key, t in self.throws.items():
+            if not isinstance(key, tuple) or key[1] not in spots:
+                continue
+            to, mine, mon = spots[key[1]]
+            frm = self._screen_tile(*(self.play.run.player if mine else (self.mover.x, self.mover.y)))
+            a, b = (frm.centerx, frm.centery - 10), (to.centerx, to.bottom - 18)
+            if t < self.FLY:
+                k = t / max(1, self.FLY)
+                pic = pygame.transform.rotate(self._ball_pic(mon), -k * 540)
+                screen.blit(pic, pic.get_rect(center=(int(a[0] + (b[0] - a[0]) * k), int(a[1] + (b[1] - a[1]) * k - math.sin(k * math.pi) * 70))))
+            else:
+                k = (t - self.FLY) / max(1, self.POP)
+                r = int(10 + 34 * k)
+                glow = pygame.Surface((2 * r + 2, 2 * r + 2), pygame.SRCALPHA)
+                pygame.draw.circle(glow, (255, 255, 255, int(220 * (1 - k))), (r + 1, r + 1), r)
+                screen.blit(glow, glow.get_rect(center=b))
+
     def _back_tile(self):
         """A tile further back from you than the foe's own (a giant stands there)."""
         bx, by = self.spot[0] - self.mine[0], self.spot[1] - self.mine[1]
@@ -965,13 +1001,17 @@ class OverworldView:
             self.shots.append([id(actor), TYPE_COLOR.get(kind, (255, 255, 255)), 0, id(hit[0])])
         self.anim_seen = now
         foe_face, my_face = self._face(self.spot, self.mine), self._face(self.mine, self.spot)
+        self._dsendout_tick(battle)
         for key, (r, mine, mon) in spots.items():
             if not battle._shown(mon):
+                continue
+            if self._hidden(("d", key)):   # (still in its ball, in the air: _draw_dsendouts)
                 continue
             img = play._icon(mon, TILE + 8, flip=mine and self.spot[0] > self.mine[0], facing=my_face if mine else foe_face)
             if img is not None:
                 at, img = self._moved(r, mon, img)
                 screen.blit(img, img.get_rect(midbottom=(at.centerx, at.bottom + 4)))
+        self._draw_dsendouts(screen, spots)
         if self.atk is not None:   # (the move: its beam, its type's sprites)
             self.atk.draw(screen)
         for s in self.shots:
