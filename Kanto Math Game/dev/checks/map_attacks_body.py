@@ -180,8 +180,9 @@ def open_spot(p, w=4, h=10):
     f.movers[:] = [m for m in f.movers if m.kind != "wild"]
     for y in range(h, f.h - h):
         for x in range(w, f.w - w):
-            if all(f.walkable(x + dx, y + dy) and not f.occupied(x + dx, y + dy) for dx in range(-w, w + 1) for dy in range(-2, 3)):
-                return x, y
+            if all(f.walkable(x + dx, y + dy) and not f.occupied(x + dx, y + dy) for dx in range(-w, w + 1) for dy in range(-2, 3)) \
+                    and all(f.walkable(x, y + dy) and not f.occupied(x, y + dy) for dy in range(-5, 6)):   # (and the up-and-down
+                return x, y   #  test's column: four tiles each way - the spot moves with the map's people, so it was flaky)
     return None
 
 
@@ -244,6 +245,7 @@ p = kanto(_try)
 f = p.run.floor
 f.movers[:] = [m for m in f.movers if m.kind != "wild"]
 walls = [rock(p, (x + dx, y + dy)) for dy in range(-8, 9) for dx in (-1, 1)] + [rock(p, (x, y - 9)), rock(p, (x, y + 9))]   # (a closed corridor one tile wide)
+f.movers[:] = [m for m in f.movers if m in walls or not (m.x == x and abs(m.y - y) <= 8)]   # (no one already standing in it)
 b, w = battle_at(p, (x, y), (x, y + 1))
 ov = b.overworld
 check(ov.spot[0] == ov.mine[0] and abs(ov.spot[1] - ov.mine[1]) == 3,
@@ -297,8 +299,10 @@ for _ in range(40):
 check(b is not None and getattr(b, "overworld", None) is not None, "a bite: the battle is on the map")
 if b is not None:
     ov = b.overworld
-    water = (shore[0][0] + shore[1][0], shore[0][1] + shore[1][1])
-    check(ov.spot == water and f.tile(*ov.mine) not in (core.WATER, core.SURF),
+    # (the water you cast into: the tile beside you the game picks - _beside("water"); at a bend in the shore that isn't
+    #  always the one you face, so the check takes any water tile right beside where you stood - it was flaky)
+    check(f.tile(*ov.spot) in (core.WATER, core.SURF) and abs(ov.spot[0] - shore[0][0]) + abs(ov.spot[1] - shore[0][1]) == 1
+          and f.tile(*ov.mine) not in (core.WATER, core.SURF),
           f"...the hooked Pokemon in the water you cast into, yours on the shore (foe {ov.spot}, yours {ov.mine})")
     ov.attack(b, {"name": "WATER-GUN", "side": "opponent", "user": b.opponent_pokemon, "target": b.player_pokemon})
     for _ in range(14):
