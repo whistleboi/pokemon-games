@@ -61,8 +61,8 @@ class OptionsState(GameState):
                     ("Level cap", caps, *self._story("level_cap_mode"), levels.LEVEL_CAP_TEXT[levels.cap_mode(self.story)][1]),
                     ("Exp Share", [(True, "On"), (False, "Off")], *self._story("exp_share"), "The whole party earns XP from a win."),
                     ("Autosave", [(True, "On"), (False, "Off")], *self._story("autosave"), "Save every time you travel to a new area."),
-                    ("Paldea world", [(False, "By area"), (True, "Seamless (trial)")], *self._pref("paldea_seamless"),
-                     "Seamless: walk Paldea's open world with no loading between areas.")]
+                    ("Seamless world", [(False, "By area"), (True, "Seamless (trial)")], *self._pref("seamless_world"),
+                     "Seamless: walk Paldea, Hisui and Galar's open worlds with no loading between areas.")]
         if name == "TEXT & BATTLE":
             return [("Text speed", [(2, "Slow"), (3, "Normal"), (6, "Fast")], *self._pref("text_speed"), "How fast words appear in text boxes."),
                     ("Auto-forward text", [(0, "Off"), (1, "Quick"), (2, "Normal"), (3, "Slow")], *self._pref("auto_text"), "In battles, a line that's fully shown moves on by itself."),

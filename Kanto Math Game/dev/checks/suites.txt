@@ -599,3 +599,5 @@ game_cameras           paldea   world,live3d   # (12-17, Jordan: the real game c
 follower_ground        paldea   world,live3d   # (12-17, Jordan: your Pokemon walks your own path off the grid, on your ground - Kalos Route 11's stairs, a Johto ledge)
 paldea_lockdown        systems  maps            # (12-17, Systems 2, Jordan: Paldea locked down for a seamless world - every scene's water, cliffs and seams held at their numbers, none may rise; kanto_handoff/paldea_check/paldea_lockdown.md)
 paldea_seamless        systems  maps            # (12-18, Systems 2, Jordan: "Do the seamless map" - Paldea's open world walked with no screen between areas, a trial behind Options > Gameplay > Paldea world; src/world/seamless.py)
+hisui_seamless         systems  maps            # (12-18, Systems 2, Jordan: "Start hisui galar" - each Hisui area's pieces walked as one, no screen between; the seamless world trial, src/world/seamless.py)
+galar_seamless         systems  maps            # (12-18, Systems 2, Jordan: "Start hisui galar" - Galar's Wild Area, routes and towns' edges walked with no screen between; the seamless world trial)

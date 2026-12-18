@@ -1,0 +1,772 @@
+{
+"L_AIPOM_HILL": {
+"at": [
+40,
+380
+],
+"size": [
+160,
+115
+],
+"world": "ha_area03"
+},
+"L_ANCIENT_QUARRY": {
+"at": [
+180,
+390
+],
+"size": [
+140,
+105
+],
+"world": "ha_area04"
+},
+"L_ANCIENT_RETREAT": {
+"at": [
+210,
+232
+],
+"size": [
+90,
+46
+],
+"world": "ha_area06"
+},
+"L_ARENAS_APPROACH": {
+"at": [
+20,
+260
+],
+"size": [
+120,
+120
+],
+"world": "ha_area05"
+},
+"L_ASPIRATION_HILL": {
+"at": [
+120,
+10
+],
+"size": [
+128,
+140
+],
+"world": "ha_area01"
+},
+"L_AVALANCHE_SLOPES": {
+"at": [
+20,
+380
+],
+"size": [
+120,
+115
+],
+"world": "ha_area05"
+},
+"L_AVALUGGS_LEGACY": {
+"at": [
+260,
+140
+],
+"size": [
+120,
+120
+],
+"world": "ha_area05"
+},
+"L_BATHERS_LAGOON": {
+"at": [
+200,
+380
+],
+"size": [
+130,
+115
+],
+"world": "ha_area03"
+},
+"L_BOLDEROLL_SLOPE": {
+"at": [
+345,
+175
+],
+"size": [
+145,
+105
+],
+"world": "ha_area02"
+},
+"L_BONECHILL_WASTES": {
+"at": [
+260,
+260
+],
+"size": [
+140,
+120
+],
+"world": "ha_area05"
+},
+"L_CASTAWAY_SHORE": {
+"at": [
+150,
+140
+],
+"size": [
+140,
+120
+],
+"world": "ha_area03"
+},
+"L_CELESTICA_RUINS": {
+"at": [
+180,
+150
+],
+"size": [
+140,
+130
+],
+"world": "ha_area04"
+},
+"L_CELESTICA_TRAIL": {
+"at": [
+180,
+280
+],
+"size": [
+140,
+110
+],
+"world": "ha_area04"
+},
+"L_CLAMBERCLAW_CLIFFS": {
+"at": [
+320,
+150
+],
+"size": [
+150,
+130
+],
+"world": "ha_area04"
+},
+"L_CLOUDPOOL_RIDGE": {
+"at": [
+60,
+15
+],
+"size": [
+140,
+160
+],
+"world": "ha_area02"
+},
+"L_DEADWOOD_HAUNT": {
+"at": [
+330,
+380
+],
+"size": [
+80,
+115
+],
+"world": "ha_area03"
+},
+"L_DEERTRACK_HEIGHTS": {
+"at": [
+282,
+150
+],
+"size": [
+108,
+130
+],
+"world": "ha_area01"
+},
+"L_DEERTRACK_PATH": {
+"at": [
+120,
+150
+],
+"size": [
+162,
+130
+],
+"world": "ha_area01"
+},
+"L_DIAMOND_SETTLEMENT": {
+"at": [
+200,
+15
+],
+"size": [
+145,
+160
+],
+"world": "ha_area02"
+},
+"L_DRONING_MEADOW": {
+"at": [
+345,
+280
+],
+"size": [
+145,
+110
+],
+"world": "ha_area02"
+},
+"L_FABLED_SPRING": {
+"at": [
+30,
+390
+],
+"size": [
+150,
+105
+],
+"world": "ha_area04"
+},
+"L_FIRESPIT_ISLAND": {
+"at": [
+370,
+15
+],
+"size": [
+125,
+125
+],
+"world": "ha_area03"
+},
+"L_FLOARO_GARDENS": {
+"at": [
+0,
+10
+],
+"size": [
+120,
+140
+],
+"world": "ha_area01"
+},
+"L_GAPEJAW_BOG": {
+"at": [
+60,
+280
+],
+"size": [
+140,
+110
+],
+"world": "ha_area02"
+},
+"L_GINKGO_LANDING": {
+"at": [
+15,
+260
+],
+"size": [
+135,
+120
+],
+"world": "ha_area03"
+},
+"L_GLACIER_TERRACE": {
+"at": [
+120,
+10
+],
+"size": [
+110,
+130
+],
+"world": "ha_area05"
+},
+"L_GOLDEN_LOWLANDS": {
+"at": [
+60,
+175
+],
+"size": [
+140,
+105
+],
+"world": "ha_area02"
+},
+"L_GRANDTREE_ARENA": {
+"at": [
+420,
+390
+],
+"size": [
+92,
+122
+],
+"world": "ha_area01"
+},
+"L_GRUELING_GROVE": {
+"at": [
+362,
+10
+],
+"size": [
+150,
+140
+],
+"world": "ha_area01"
+},
+"L_HEARTS_CRAG": {
+"at": [
+380,
+140
+],
+"size": [
+110,
+120
+],
+"world": "ha_area05"
+},
+"L_HOLM_OF_TRIALS": {
+"at": [
+60,
+390
+],
+"size": [
+140,
+110
+],
+"world": "ha_area02"
+},
+"L_HORSESHOE_PLAINS": {
+"at": [
+248,
+10
+],
+"size": [
+114,
+140
+],
+"world": "ha_area01"
+},
+"L_ICEBOUND_FALLS": {
+"at": [
+140,
+380
+],
+"size": [
+120,
+115
+],
+"world": "ha_area05"
+},
+"L_ICEPEAK_ARENA": {
+"at": [
+20,
+140
+],
+"size": [
+120,
+120
+],
+"world": "ha_area05"
+},
+"L_ICEPEAK_CAMP": {
+"at": [
+140,
+140
+],
+"size": [
+120,
+120
+],
+"world": "ha_area05"
+},
+"L_ICE_ROCK": {
+"at": [
+140,
+260
+],
+"size": [
+120,
+120
+],
+"world": "ha_area05"
+},
+"L_ISLESPY_SHORE": {
+"at": [
+150,
+15
+],
+"size": [
+140,
+125
+],
+"world": "ha_area03"
+},
+"L_JUBILIFE_VILLAGE": {
+"at": [
+195,
+200
+],
+"size": [
+105,
+80
+],
+"world": "ha_area00"
+},
+"L_LAKE_ACUITY": {
+"at": [
+230,
+10
+],
+"size": [
+110,
+130
+],
+"world": "ha_area05"
+},
+"L_LAKE_VALOR": {
+"at": [
+345,
+15
+],
+"size": [
+145,
+160
+],
+"world": "ha_area02"
+},
+"L_LAKE_VERITY": {
+"at": [
+0,
+150
+],
+"size": [
+120,
+130
+],
+"world": "ha_area01"
+},
+"L_LUNKERS_LAIR": {
+"at": [
+410,
+140
+],
+"size": [
+85,
+120
+],
+"world": "ha_area03"
+},
+"L_MOONVIEW_ARENA": {
+"at": [
+30,
+150
+],
+"size": [
+150,
+130
+],
+"world": "ha_area04"
+},
+"L_NATURES_PANTRY": {
+"at": [
+282,
+280
+],
+"size": [
+138,
+110
+],
+"world": "ha_area01"
+},
+"L_OBSIDIAN_FALLS": {
+"at": [
+390,
+150
+],
+"size": [
+122,
+130
+],
+"world": "ha_area01"
+},
+"L_PEARL_SETTLEMENT": {
+"at": [
+340,
+10
+],
+"size": [
+140,
+130
+],
+"world": "ha_area05"
+},
+"L_PRELUDE_BEACH": {
+"at": [
+184,
+280
+],
+"size": [
+125,
+66
+],
+"world": "ha_area00"
+},
+"L_RAMANAS_ISLAND": {
+"at": [
+150,
+390
+],
+"size": [
+132,
+122
+],
+"world": "ha_area01"
+},
+"L_SACRED_PLAZA": {
+"at": [
+30,
+280
+],
+"size": [
+150,
+110
+],
+"world": "ha_area04"
+},
+"L_SANDGEM_FLATS": {
+"at": [
+0,
+280
+],
+"size": [
+150,
+110
+],
+"world": "ha_area01"
+},
+"L_SANDGEM_FLATS_SOUTH": {
+"at": [
+0,
+390
+],
+"size": [
+150,
+122
+],
+"world": "ha_area01"
+},
+"L_SANDS_REACH": {
+"at": [
+410,
+260
+],
+"size": [
+85,
+120
+],
+"world": "ha_area03"
+},
+"L_SCARLET_BOG": {
+"at": [
+200,
+280
+],
+"size": [
+145,
+110
+],
+"world": "ha_area02"
+},
+"L_SEAGRASS_HAVEN": {
+"at": [
+290,
+15
+],
+"size": [
+80,
+125
+],
+"world": "ha_area03"
+},
+"L_SLUDGE_MOUND": {
+"at": [
+200,
+390
+],
+"size": [
+145,
+110
+],
+"world": "ha_area02"
+},
+"L_SOLACEON_RUINS": {
+"at": [
+200,
+175
+],
+"size": [
+145,
+105
+],
+"world": "ha_area02"
+},
+"L_SONOROUS_PATH": {
+"at": [
+320,
+280
+],
+"size": [
+150,
+110
+],
+"world": "ha_area04"
+},
+"L_SPRING_PATH": {
+"at": [
+15,
+15
+],
+"size": [
+135,
+125
+],
+"world": "ha_area03"
+},
+"L_TEMPLE_OF_SINNOH": {
+"at": [
+85,
+5
+],
+"size": [
+45,
+90
+],
+"world": "ha_area04"
+},
+"L_THE_HEARTWOOD": {
+"at": [
+282,
+390
+],
+"size": [
+138,
+122
+],
+"world": "ha_area01"
+},
+"L_THE_HEARTWOOD_NORTH": {
+"at": [
+420,
+280
+],
+"size": [
+92,
+110
+],
+"world": "ha_area01"
+},
+"L_TOMBOLO_WALK": {
+"at": [
+410,
+380
+],
+"size": [
+85,
+115
+],
+"world": "ha_area03"
+},
+"L_TRANQUILITY_COVE": {
+"at": [
+290,
+260
+],
+"size": [
+120,
+120
+],
+"world": "ha_area03"
+},
+"L_TRANQUILITY_COVE_WEST": {
+"at": [
+150,
+260
+],
+"size": [
+140,
+120
+],
+"world": "ha_area03"
+},
+"L_URSAS_RING": {
+"at": [
+345,
+390
+],
+"size": [
+145,
+110
+],
+"world": "ha_area02"
+},
+"L_VEILSTONE_CAPE": {
+"at": [
+290,
+140
+],
+"size": [
+120,
+120
+],
+"world": "ha_area03"
+},
+"L_WAYWARD_WOOD": {
+"at": [
+320,
+390
+],
+"size": [
+150,
+105
+],
+"world": "ha_area04"
+},
+"L_WHITEOUT_VALLEY": {
+"at": [
+260,
+380
+],
+"size": [
+140,
+115
+],
+"world": "ha_area05"
+},
+"L_WINDBREAK_STAND": {
+"at": [
+15,
+140
+],
+"size": [
+135,
+120
+],
+"world": "ha_area03"
+},
+"L_WINDSWEPT_RUN": {
+"at": [
+150,
+280
+],
+"size": [
+132,
+110
+],
+"world": "ha_area01"
+}
+}

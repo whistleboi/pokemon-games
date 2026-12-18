@@ -25,6 +25,49 @@ LEVEL_STEP = 1.5     # (tiles: more than this between two neighbours' ground is 
 LIFT_STEP = 10.0     # (tiles: more than this is a lift carrying you, not a drop: 11-22, as walk_town)
 
 
+def ground(sc, f, grid, cam, art, key=None):
+    """The ground's heights over a route floor's open tiles (RouteLive._dl_height's, worked out once a visit; 12-18 its own
+    function, so the seamless trial can work out the next area's on a worker thread while you walk - src/world/seamless.py).
+    The same answer is kept on the scene for the same tiles (sc._wh_kept), so coming back or arriving finds it ready."""
+    lift, k = cam.get("lift") or [], float(cam.get("lift_k") or 1.0) or 1.0
+    base = float(cam.get("base") or 0.0)
+    near = lambda a, b: float(lift[b][a]) / k + base if 0 <= b < len(lift) and 0 <= a < len(lift[b]) else None
+    _g = grid
+    _ch = lambda t: _g[t[1]][t[0]] if t[1] < len(_g) and t[0] < len(_g[t[1]]) else "."
+    from src.dungeon.core import WALL as _W, WATER as _A   # (12-18: the grid read row by row - f.walkable's own test, the same
+    _ex = f.exits                                       #  tiles in the same order; a whole Paldea area asked it 700,000 times)
+    _ts = [(x, y) for y, row in enumerate(f.tiles[:f.h]) for x, c in enumerate(row[:f.w]) if (c != _W and c != _A) or (x, y) in _ex]
+    _sea = "o~x" + "".join(art.get("surf_exits") or ())   # (12-09: a map's sea ways out are water too - Paldea's seas; else the baked heights didn't match and were worked out again)
+    _wet = {tuple(t) for t in art.get("wet") or ()}   # (people in the water)
+    high, low = [t for t in _ts if _ch(t) in "|;"], [t for t in _ts if _ch(t) in _sea or t in _wet]   # (a bridge's deck, the water: 11-22)
+    kk = "%s|%s|%d|%d|%d|%d" % (key[0] if key else "", key[1] if key else "", hash(tuple(_ts)), hash(tuple(high)), hash(tuple(low)), len(lift))
+    kept = sc.__dict__.get("_wh_kept")
+    if kept is None:
+        kept = sc._wh_kept = _baked_ground(sc)
+    if kk not in kept:
+        kept[kk] = sc.walk_heights(_ts, near, high=high, low=low)
+    return kept[kk]
+
+
+def _baked_ground(sc):
+    """ground()'s answers worked out ahead by dev/tools/seamless_ground_bake.py (Hisui's and Galar's routes, 3-4 s each
+    time you came in): assets/3d/<region>/_ground/<scene>.npz, one entry per (area, floor, tiles asked). A map changed
+    since asks other tiles: its entry isn't found and the heights are worked out as before."""
+    import os
+    out = {}
+    p = os.path.join(os.path.dirname(os.path.abspath(sc.path)), "_ground", os.path.basename(sc.path))
+    if os.path.exists(p):
+        try:
+            import numpy as np
+            d = np.load(p, allow_pickle=False)
+            for i, kk in enumerate(str(d["keys"]).split("\n")):
+                t, h = d["t%d" % i], d["h%d" % i]
+                out[kk] = {(int(a), int(b)): float(v) for (a, b), v in zip(t.tolist(), h.tolist())}
+        except Exception:
+            out = {}
+    return out
+
+
 class RouteLive:
     # ------------------------------------------------------------------ the scene
     def _dl_live(self):
@@ -103,21 +146,11 @@ class RouteLive:
         memo = self.__dict__.setdefault("_dl_ground", {})
         mk = (id(sc), self.area_key, self.run.index)
         if mk not in memo:
-            f = self.run.floor
-            near = lambda a, b: float(lift[b][a]) / k + base if 0 <= b < len(lift) and 0 <= a < len(lift[b]) else None
-            _g = getattr(self, "_live_grid", None) or []
-            _ch = lambda t: _g[t[1]][t[0]] if t[1] < len(_g) and t[0] < len(_g[t[1]]) else "."
-            from src.dungeon.core import WALL as _W, WATER as _A   # (12-18: the grid read row by row - f.walkable's own test, the same
-            _ex = f.exits                                       #  tiles in the same order; a whole Paldea area asked it 700,000 times)
-            _ts = [(x, y) for y, row in enumerate(f.tiles[:f.h]) for x, c in enumerate(row[:f.w]) if (c != _W and c != _A) or (x, y) in _ex]
             _rc = getattr(self, "recipe", None)
             if not isinstance(_rc, dict) or _rc.get("seed") != self.area_key:   # (the state's own recipe: worked out once, 0.3 s on Paldea)
                 from src.states.overworld.dungeon import recipe_for as _rf
                 _rc = _rf(self.game, self.area_key)
-            _art = _rc.get("art") or {}
-            _sea = "o~x" + "".join(_art.get("surf_exits") or ())   # (12-09: a map's sea ways out are water too - Paldea's seas; else the baked heights didn't match and were worked out again)
-            _wet = {tuple(t) for t in _art.get("wet") or ()}   # (people in the water)
-            memo[mk] = sc.walk_heights(_ts, near, high=[t for t in _ts if _ch(t) in "|;"], low=[t for t in _ts if _ch(t) in _sea or t in _wet])   # (a bridge's deck, the water: 11-22)
+            memo[mk] = ground(sc, self.run.floor, getattr(self, "_live_grid", None) or [], cam, _rc.get("art") or {}, (self.area_key, self.run.index))
         G = memo[mk]
         x, y = int(round(fx)), int(round(fy))
         own = G.get((x, y))

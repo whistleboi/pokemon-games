@@ -259,7 +259,7 @@ class AreaTransitionState(GameState):
                 self.game.change_state(self.game.states["play"])
             if getattr(self, "seamless", False):
                 self.game._fade_left = 0   # (the seamless trial: no crossfade either)
-                if self._facing and getattr(self.game.current_state, "run", None) is not None:
+                if self._facing and hasattr(self.game.current_state, "facing"):
                     self.game.current_state.facing = self._facing   # (still walking the way you were)
             elif getattr(self, "quick", None) and getattr(self.game, "screen", None) is not None:
                 self.game.screen.fill(BLACK)   # (the map you left isn't left showing round the new one's frame)

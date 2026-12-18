@@ -1,6 +1,11 @@
-"""The seamless Paldea trial (12-18, Jordan: "Do the seamless map"): Paldea's open world walked as one, with no loading
-screen between its areas. A trial behind Options > Gameplay > "Paldea world" (settings "paldea_seamless"); off, every map
-loads as before.
+"""The seamless world trial (12-18, Jordan: "Do the seamless map"; then "Start hisui galar. It is the vision so push forward
+with it"): Paldea's, Hisui's and Galar's open worlds walked as one, with no loading screen between their areas. A trial
+behind Options > Gameplay > "Seamless world" (settings "seamless_world"); off, every map loads as before.
+  - Paldea: its routes out of doors (towns, caves and rooms keep their doors); Kitakami and the Terarium each a world.
+  - Hisui: each area's pieces (the Obsidian Fieldlands' and the rest) walk as one; between areas, Jubilife and the base
+    camps as in the game. Its caves keep their mouths.
+  - Galar: the Wild Area, the routes and the towns' edges (their buildings' doors stay); the Isle of Armor and the Crown
+    Tundra each a world. The mines and tunnels keep their mouths.
 
 How it goes, on a Paldea route (DungeonState) out of doors:
   - the next areas' scenes - each map's own 3D scene is the ready-made piece of the world - come onto the card while you
@@ -20,7 +25,11 @@ NEAR = 140      # (tiles from a way into the next area: its scene starts coming 
 DRAW = 200      # (tiles: drawn beside this one while you're this near the way in)
 MOST = 3        # (the next areas worked on at once, nearest first)
 BUDGET = 0.004  # (seconds a frame for the card work)
-PREF = "paldea_seamless"
+PREF = "seamless_world"
+OLD_PREF = "paldea_seamless"   # (12-18's first trial, Paldea only)
+# region -> (scene kind, assets/3d folder, its picture's prefix)
+REGIONS = {"PALDEA": ("sv", "paldea", "sv_ground/"), "HISUI": ("la", "hisui", "la_ground/"), "GALAR": ("sw", "galar", "sw_ground/")}
+SHUT = {"HISUI": ("CAVE", "CAVERN", "_INSIDE"), "GALAR": ("MINE", "TUNNEL")}   # (names of places that keep their mouths)
 
 _WORLD = {}
 _STREAM = {}    # (scene name -> live3d.Scene still coming onto the card)
@@ -34,18 +43,23 @@ def on(game):
         return False
     from src.core import settings
     try:
-        if not settings.get(story, PREF):
+        if not (settings.get(story, PREF) or getattr(story, "prefs", {}).get(OLD_PREF)):
             return False
-        return str(story.get_current_region()).upper() == "PALDEA"
+        return _region(game) in REGIONS
     except Exception:
         return False
 
 
+def _region(game):
+    return str(game.story_manager.get_current_region()).upper()
+
+
 def _world(game):
-    if not _WORLD:
-        p = os.path.join(game.assets.assets_dir, "3d", "paldea", "_world.json")
-        _WORLD.update(json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {})
-    return _WORLD
+    r = _region(game)
+    if r not in _WORLD:
+        p = os.path.join(game.assets.assets_dir, "3d", REGIONS.get(r, ("", "paldea"))[1], "_world.json")
+        _WORLD[r] = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    return _WORLD[r]
 
 
 def _tm(game, key):
@@ -58,16 +72,21 @@ def scene_name(game, key):
     """The open-world scene of an area (its map's picture "sv_ground/<name>.png"), or None."""
     m = _tm(game, key)
     pic = str((((m or {}).get("roofs") or {}).get("_picture") or {}).get("f") or "")
-    if not pic.startswith("sv_ground/"):
+    if not pic.startswith(REGIONS.get(_region(game), ("", "", "?"))[2]):
         return None
     name = os.path.splitext(os.path.basename(pic))[0]
     return name if name in _world(game) else None
 
 
 def open_world(game, key):
-    """An area walked as part of the open world: a Paldea route out of doors (not a town, a cave or a room)."""
+    """An area walked as part of the open world (the module's head says which, region by region)."""
     a = game.loader.area_data.get("STORY_PROGRESSION", {}).get(key) or {}
-    if a.get("area_type") in ("town", "city", "dungeon"):
+    r = _region(game)
+    if r == "PALDEA" and a.get("area_type") in ("town", "city", "dungeon"):
+        return False
+    if r == "HISUI" and a.get("area_type") in ("town", "city"):
+        return False
+    if any(w in str(key) for w in SHUT.get(r, ())):
         return False
     return scene_name(game, key) is not None
 
@@ -96,20 +115,41 @@ def offset(game, here, there):
     return float(b[0] - a[0]), float(b[1] - a[1])
 
 
+def _kind(game):
+    return REGIONS.get(_region(game), ("sv",))[0]
+
+
 def _path(game, name):
     from src.dungeon import live3d
-    return os.path.join(live3d.scene_dir(game.assets.assets_dir, "sv"), name + ".npz")
+    return os.path.join(live3d.scene_dir(game.assets.assets_dir, _kind(game)), name + ".npz")
 
 
-def _key(name):
-    return ("sv", name, (0, 0))
+def _key(name, kind="sv"):
+    return (kind, name, (0, 0))
 
 
 def ready(game, key):
     """The area's scene is whole on the card (so crossing into it needs no load)."""
     from src.dungeon import live3d
     name = scene_name(game, key)
-    return name is not None and live3d._SCENES.get(_key(name)) is not None
+    k = _key(name, _kind(game))
+    if name is None or live3d._SCENES.get(k) is None:
+        return False
+    return not _route(game, key) or _GROUND.get((key, k)) is True or bool(live3d._SCENES[k].__dict__.get("_pre", {}).get("pre_wh") is not None)
+
+
+def _here(state):
+    """(scene, (x, y) you stand on, area key) of a route's or a town's live view, or None."""
+    try:
+        if hasattr(state, "_dl_live") and getattr(state, "run", None) is not None:
+            got = state._dl_live()
+            return (got[0] if got else None), tuple(int(v) for v in state.run.player[:2]), state.area_key
+        if hasattr(state, "_live") and hasattr(state, "player"):   # (a walked town: Galar's town edges)
+            got = state._live()
+            return (got[0] if got else None), tuple(int(v) for v in state.player[:2]), state.area_key
+    except Exception:
+        return None
+    return None
 
 
 def tick(state):
@@ -122,29 +162,30 @@ def tick(state):
         while _DRAWN:
             _DRAWN.pop().neighbours = []
         return
-    got = state._dl_live() if hasattr(state, "_dl_live") else None
+    got = _here(state)
     sc = got[0] if got else None
     if sc is None:
         return
-    if not on(game) or not open_world(game, state.area_key) or getattr(sc, "indoor", False):
+    (px, py), area = got[1], got[2]
+    if not open_world(game, area) or getattr(sc, "indoor", False) or getattr(state, "room", None):
         sc.neighbours = []
         return
     from src.dungeon import live3d
-    px, py = (int(v) for v in state.run.player[:2])
-    near = sorted((min(abs(px - x) + abs(py - y) for x, y in tiles), t) for t, tiles in ways(game, state.area_key).items())
+    kind = _kind(game)
+    near = sorted((min(abs(px - x) + abs(py - y) for x, y in tiles), t) for t, tiles in ways(game, area).items())
     near = [(d, t) for d, t in near if d < NEAR][:MOST]
     beside, budget = [], BUDGET
     for d, t in near:
         name = scene_name(game, t)
-        k = _key(name)
+        k = _key(name, kind)
+        if t not in _PRE and _route(game, t):   # (its recipe worked out ahead, while its scene comes in - or is in already)
+            _warm(game, t)
         nb = live3d._SCENES.get(k)
         if nb is None:
             nb = _STREAM.get(name)
             if nb is None:
                 nb = _STREAM[name] = live3d.Scene(_path(game, name), (0, 0), stream=True)
                 STATS["started"] += 1
-            if t not in _PRE:
-                _warm(game, t)
             if budget > 0:
                 import time
                 t0 = time.perf_counter()
@@ -155,12 +196,65 @@ def tick(state):
             if not nb.ready:
                 continue
         live3d._keep(game, k)
+        if (t, k) not in _GROUND and _route(game, t) and _PRE.get(t):
+            _ground(game, t, nb)
         if d < DRAW:
-            beside.append((nb, *offset(game, state.area_key, t)))
+            _box(game, nb, name)
+            _box(game, sc, scene_name(game, area))
+            beside.append((nb, *offset(game, area, t)))
     sc.neighbours = beside
     if beside:
         _DRAWN.add(sc)
     _share(bool(_STREAM) or any(v is None for v in _PRE.values()))
+
+
+def _route(game, key):
+    """Walked as a route (a recipe to work out ahead), not a town."""
+    a = game.loader.area_data.get("STORY_PROGRESSION", {}).get(key) or {}
+    return a.get("area_type") not in ("town", "city")
+
+
+def _box(game, sc, name):
+    """A scene with no far file (Hisui's, Galar's): the tiles it covers taken as its map's box (_world.json "size"), so the
+    scenery round its edge isn't drawn twice over the next area's own (live3d.Scene.draw_beside)."""
+    if sc is not None and getattr(sc, "far", None) is None and getattr(sc, "seam_box", None) is None:
+        size = (_world(game).get(name) or {}).get("size")
+        if size:
+            sc.seam_box = (0.0, 0.0, float(size[0]), float(size[1]))
+
+
+import threading as _threading
+_ONE = _threading.Lock()
+_GROUND = {}    # ((area key, scene key) -> None while worked out, True once kept on the scene)
+
+
+def _ground(game, key, sc):
+    """On a worker thread: the next route's ground heights (dungeon_live.ground), kept on its scene for when you arrive -
+    Hisui's and Galar's aren't baked, 3-4 s each time you came in."""
+    import copy
+    import random
+    import threading
+    gk = (key, _key(scene_name(game, key), _kind(game)))
+    _GROUND[gk] = None
+    m = _tm(game, key)
+    seen = _PRE.get(key)
+    if not m or not seen or not seen[1] or m.get("floors"):
+        return
+    recipe = copy.deepcopy(seen[1][0])
+    cam = (m.get("roofs") or {}).get("_cam") or {}
+
+    def run():
+        try:
+            from src.dungeon import core
+            from src.states.overworld.dungeon_live import ground
+            f = core.Run(recipe, random.Random()).floor
+            with _ONE:   # (one at a time, nearest first: three at once each took three times as long)
+                ground(sc, f, m.get("art") or [], cam, recipe.get("art") or {}, (key, 0))
+            STATS["ground"] = STATS.get("ground", 0) + 1
+            _GROUND[gk] = True
+        except Exception as e:
+            STATS["ground_err"] = repr(e)[:120]
+    threading.Thread(target=run, daemon=True).start()
 
 
 _SWITCH = []
