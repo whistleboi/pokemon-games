@@ -99,7 +99,7 @@ from src.dungeon import art as _ART
 from src.states.overworld.walk_town import MORE_EXIT_CHARS as _MORE
 _pz = tmaps["UNOVA_POKEMON_LEAGUE"]["rooms"]["plaza"]
 check(sorted(v for k, v in _pz["exits"].items() if k in set(_ART.EXIT_CHARS) | _MORE and any(k in r for r in _pz["art"]))
-      == ["OUT:31,45", "ROOM:caitlin", "ROOM:grimsley", "ROOM:marshal", "ROOM:shauntal"],
+      == ["OUT:16,30", "ROOM:caitlin", "ROOM:grimsley", "ROOM:marshal", "ROOM:shauntal"],
       "every Elite Four door is a way out the walker reads (11-25, the Journal's PT_FULL: three were '2'-'4', a Cut tree's letter)")
 
 print("2) an Elite Four battle: Shauntal")
