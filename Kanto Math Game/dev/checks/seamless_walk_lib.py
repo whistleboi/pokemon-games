@@ -100,7 +100,7 @@ def cross(here, there, shots=None):
     check(seamless.ready(g, there), "%s streamed in while you walk: %d frames, worst %.3f s" % (there, n, worst))
     sc = seamless._here(g.current_state)[0]
     frame()
-    nk = seamless._key(seamless.scene_name(g, there), seamless._kind(g))
+    nk = seamless._key(seamless.scene_name(g, there), seamless._kind(g), g)
     check(any(x[0] is live3d._SCENES.get(nk) for x in sc.neighbours), "%s drawn beside %s" % (there, here))
     if shots:
         import pygame

@@ -5,6 +5,8 @@
 # Runs inside the checks' harness (it opens the game headless):
 #   cat dev/checks/harness_head.py dev/tools/seamless_ground_bake.py > <scratch>/bake.py
 #   python -X utf8 <scratch>/bake.py <scratch>   [REGIONS=HISUI,GALAR] [ONLY=AREA,AREA]
+import json
+
 import numpy as np
 from src.dungeon import live3d
 from src.states.overworld import PlayState
@@ -14,7 +16,17 @@ g.dungeon_routes = True
 g.walk_towns = True
 g.live3d_headless = True
 story.autosave = False
-PIC = {"HISUI": "la_ground/", "GALAR": "sw_ground/", "ALOLA": "sm_ground/"}   # (Alola: its open-world pilot, 12-18)
+PIC = {"HISUI": "la_ground/", "GALAR": "sw_ground/", "ALOLA": "sm_ground/",   # (Alola: its open-world pilot, 12-18)
+       "JOHTO": "ss_ground/", "SINNOH": "pt_ground/", "UNOVA": "b2_ground/", "KALOS": "xy_ground/"}   # (12-18, "Yes all")
+from src.world import seamless
+
+
+def _w(region):
+    p = os.path.join("assets", "3d", seamless.REGIONS[region][1], "_world.json")
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+
+
+
 SP = g.loader.area_data.get("STORY_PROGRESSION", {})
 ONLY = set(filter(None, os.environ.get("ONLY", "").split(",")))
 for region in os.environ.get("REGIONS", "HISUI,GALAR").split(","):
@@ -23,7 +35,8 @@ for region in os.environ.get("REGIONS", "HISUI,GALAR").split(","):
     for k in custom(g):
         m = story_map(g, k)
         pic = str(((m or {}).get("roofs") or {}).get("_picture", {}).get("f") or "") if isinstance(m, dict) else ""
-        if pic.startswith(PIC[region]) and SP.get(k, {}).get("area_type") not in ("town", "city") and (not ONLY or k in ONLY):
+        if pic.startswith(PIC[region]) and SP.get(k, {}).get("area_type") not in ("town", "city") and (not ONLY or k in ONLY) \
+                and os.path.splitext(os.path.basename(pic))[0] in _w(region):   # (only the open world's: in its _world.json)
             keys.append(k)
     print(region, len(keys), "routes", flush=True)
     for k in keys:

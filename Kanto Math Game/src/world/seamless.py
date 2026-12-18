@@ -10,6 +10,8 @@ behind Options > Gameplay > "Seamless world" (settings "seamless_world"); off, e
     (Ultra Moon lays them on one grid an island), with Alola's own game camera kept (third_cam.game_cam; Jordan 12-18:
     "keep their camera settings we made yesterday, but have the maps be seamless"). Rooms, caves and the places on their
     own grid keep their doors.
+  - Johto (12-18, Jordan: "Yes all"): SoulSilver's towns and routes out of doors on its world matrix, the game's own camera
+    kept; gatehouses, caves and rooms keep their doors (dev/tools/ds_seamless_bake.py).
 
 How it goes, on a Paldea route (DungeonState) out of doors:
   - the next areas' scenes - each map's own 3D scene is the ready-made piece of the world - come onto the card while you
@@ -33,7 +35,7 @@ PREF = "seamless_world"
 OLD_PREF = "paldea_seamless"   # (12-18's first trial, Paldea only)
 # region -> (scene kind, assets/3d folder, its picture's prefix)
 REGIONS = {"PALDEA": ("sv", "paldea", "sv_ground/"), "HISUI": ("la", "hisui", "la_ground/"), "GALAR": ("sw", "galar", "sw_ground/"),
-           "ALOLA": ("sm", "alola", "sm_ground/")}
+           "ALOLA": ("sm", "alola", "sm_ground/"), "JOHTO": ("ss", "johto", "ss_ground/")}
 SHUT = {"HISUI": ("CAVE", "CAVERN", "_INSIDE"), "GALAR": ("MINE", "TUNNEL")}   # (names of places that keep their mouths)
 
 _WORLD = {}
@@ -115,7 +117,7 @@ def ways(game, key):
 
 
 _EDGES = {}
-GRID_PAIRS = {"ALOLA"}   # (regions whose unpaired exits are paired on the grid; the others keep their maps' own pairs)
+GRID_PAIRS = {"ALOLA", "JOHTO"}   # (regions whose unpaired exits are paired on the grid; the others keep their maps' own pairs)
 NEAR_EXIT = 4   # (tiles: an exit with no partner given is paired with the next map's nearest exit back, this near on the grid)
 
 
@@ -169,15 +171,18 @@ def _path(game, name):
     return os.path.join(live3d.scene_dir(game.assets.assets_dir, _kind(game)), name + ".npz")
 
 
-def _key(name, kind="sv"):
-    return (kind, name, (0, 0))
+def _key(name, kind="sv", game=None):
+    """The scene's key on the card: a map that is a crop of its zone (Sinnoh's, _world.json "crop") is the scene moved by it,
+    as live3d.scene_of keeps it."""
+    c = ((_world(game).get(name) or {}).get("crop") if game is not None else None) or (0, 0)
+    return (kind, name, (int(c[0]), int(c[1])))
 
 
 def ready(game, key):
     """The area's scene is whole on the card (so crossing into it needs no load)."""
     from src.dungeon import live3d
     name = scene_name(game, key)
-    k = _key(name, _kind(game))
+    k = _key(name, _kind(game), game)
     if name is None or live3d._SCENES.get(k) is None:
         return False
     return not _route(game, key) or _GROUND.get((key, k)) is True or bool(live3d._SCENES[k].__dict__.get("_pre", {}).get("pre_wh") is not None)
@@ -222,14 +227,14 @@ def tick(state):
     beside, budget = [], BUDGET
     for d, t in near:
         name = scene_name(game, t)
-        k = _key(name, kind)
+        k = _key(name, kind, game)
         if t not in _PRE and _route(game, t):   # (its recipe worked out ahead, while its scene comes in - or is in already)
             _warm(game, t)
         nb = live3d._SCENES.get(k)
         if nb is None:
             nb = _STREAM.get(name)
             if nb is None:
-                nb = _STREAM[name] = live3d.Scene(_path(game, name), (0, 0), stream=True)
+                nb = _STREAM[name] = live3d.Scene(_path(game, name), k[2], stream=True)
                 STATS["started"] += 1
             if budget > 0:
                 import time
@@ -279,7 +284,7 @@ def _ground(game, key, sc):
     import copy
     import random
     import threading
-    gk = (key, _key(scene_name(game, key), _kind(game)))
+    gk = (key, _key(scene_name(game, key), _kind(game), game))
     _GROUND[gk] = None
     m = _tm(game, key)
     seen = _PRE.get(key)
