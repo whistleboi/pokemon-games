@@ -477,6 +477,7 @@ hisui_b7               hisui    story,maps
 hisui_b8               hisui    story,maps
 hisui_b9               hisui    story,maps
 hisui_gaps             hisui    story,items,sound   # (12-14: the canon-gap batches - Tip A: satchels, Grit, Zisu, Vessa, field music)
+hisui_glide            hisui    story,maps          # (12-17, Jordan at Veilstone Cape: off the sea cliffs on Braviary - faster, steered, set down on the shore)
 hisui_playthrough      hisui    story,playthrough   # (12-02: a new Hisui game, Prelude Beach to the credits by the marker; default leg to hisui_m8, PT_FULL=1 the whole story)
 
 # galar (12-06: step 0 - the Pokemon Shield file readers and live 3D, lean: the pilot area a_0101 only)
