@@ -45,7 +45,7 @@ live3d._fix, live3d.Scene.__init__ = _fix, _init
 
 PALDEA_SCENE = [False]
 def hits(sc, tiles):
-    """per tile: [(height, kind, part, solid, water)] of every opaque, fairly level face drawn under its middle"""
+    """per tile: [(height, kind, part, solid, water, looks up)] of every opaque, fairly level face drawn under its middle"""
     PALDEA_SCENE[0] = os.path.basename(sc.path).startswith("P_")
     P = np.array([(x + .5, sc.wz(x, y) + .5) for x, y in tiles], "f8")
     out = [[] for _ in tiles]
@@ -59,13 +59,16 @@ def hits(sc, tiles):
         solid = kind not in (2, 3) and (rgba.shape[-1] < 4 or (rgba[..., 3] >= 100).mean() > .9)
         wet = bool(live3d.is_water_sheet(rgba) if PALDEA_SCENE[0] else live3d._water(rgba, v, flat=False))   # (12-17: a sea, lake or river sheet - lift_sweep never
         #  stands you on it. Paldea: its export's own water colour only, the blue test takes the Polar Biome's ice for water)
+        if wet and not PALDEA_SCENE[0]:   # (Systems 12-17, Galar's Crown Shrine: the blue test took its snow for water too - snow
+            _op = rgba[..., 3] >= 100 if rgba.shape[-1] > 3 else np.ones(rgba.shape[:2], bool)   #  and ice are pale, every channel bright)
+            wet = not (_op.any() and rgba[..., :3][_op].mean(0).min() > 150)
         T = v[:, :3].reshape(-1, 3, 3).astype("f8"); UV = v[:, 3:5].reshape(-1, 3, 2)
         n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); L = np.linalg.norm(n, axis=1)
         ok = np.abs(n[:, 1]) > np.maximum(1e-9, .5 * L)
         if kind == 4: ok &= n[:, 1] > 0
         lo, hi = T.min(1), T.max(1)
         ok &= (hi[:, 0] >= x0) & (lo[:, 0] <= x1 + 1) & (hi[:, 2] >= z0) & (lo[:, 2] <= z1 + 1)
-        T, UV, lo, hi = T[ok], UV[ok], lo[ok], hi[ok]
+        T, UV, lo, hi, fy = T[ok], UV[ok], lo[ok], hi[ok], n[ok][:, 1] > 0   # (fy: which way the face looks - a top or an underside, 12-17)
         if not len(T): continue
         gx0 = np.clip(np.floor(lo[:, 0]).astype(int) - x0, 0, W - 1); gx1 = np.clip(np.floor(hi[:, 0]).astype(int) - x0, 0, W - 1)
         gz0 = np.clip(np.floor(lo[:, 2]).astype(int) - z0, 0, H - 1); gz1 = np.clip(np.floor(hi[:, 2]).astype(int) - z0, 0, H - 1)
@@ -92,8 +95,8 @@ def hits(sc, tiles):
                 q = (u[:, None] * UV[tt, 0] + w[:, None] * UV[tt, 1] + r[:, None] * UV[tt, 2])[h]
                 th, tw = rgba.shape[:2]
                 al = rgba[np.floor(np.nan_to_num(q[:, 1]) * th).astype(int) % th, np.floor(np.nan_to_num(q[:, 0]) * tw).astype(int) % tw, 3] if rgba.shape[-1] > 3 else np.full(len(ys), 255)
-                for i, y, al_ in zip(ii[h], ys, al):
-                    if al_ >= 100 or kind in (2, 3): out[i].append((round(float(y), 2), kind, pi, solid, wet))
+                for i, y, al_, f_ in zip(ii[h], ys, al, fy[tt][h]):
+                    if al_ >= 100 or kind in (2, 3): out[i].append((round(float(y), 2), kind, pi, solid, wet, bool(f_)))
     return out
 
 DUMP = {} if os.environ.get('DUMP') else None
@@ -110,7 +113,12 @@ def own(sc, HS, ch):
     return out
 
 def look(name, sc, tiles, H, ch, start):
-    hh = hits(sc, tiles); bad = {"buried": [], "float": [], "nofloor": [], "far": []}; over = 0; cov = {}
+    hh = hits(sc, tiles); bad = {"buried": [], "float": [], "nofloor": [], "far": [], "sunk": [], "under": []}; over = 0; cov = {}
+    # (WORLD BRAIN 12-17, Paldea's Infernal Pass: land drawn at your feet AND a boulder drawn over it. Which way is "up" for
+    #  this scene's faces: the way most floors at the feet face. A solid face 0.3-1.7 over you facing that way is the top of
+    #  something you're sunk into (rock, ledge, plank, step) - "sunk"; facing down it's the underside of a roof - "under")
+    _fl = [y[5] for t, ys in zip(tiles, hh) for y in ys if y[3] and abs(y[0] - H(*t)) <= .2]
+    UP = sum(_fl) * 2 >= len(_fl)
     for t, ys in zip(tiles, hh):
         h = H(*t)
         if not ys: bad["nofloor"].append((t, round(h, 2), ch(t))); continue
@@ -118,7 +126,11 @@ def look(name, sc, tiles, H, ch, start):
         for y in ys:
             if y[3] and y[0] > h + .3: cov.setdefault("k%d%s" % (y[1], "low" if y[0] <= h + 1.7 else "high"), {}).setdefault(t, round(y[0] - h, 2))
         near = min(ys, key=lambda y: abs(y[0] - h))
-        if up: bad["buried"].append((t, round(h, 2), ch(t), up[:2]))
+        if up:
+            bad["buried"].append((t, round(h, 2), ch(t), up[:2]))
+            low = min(up)   # (the nearest face over you: a top, unless an underside is as low or lower)
+            dn = [y for y in up if y[5] != UP]
+            bad["under" if dn and min(dn)[0] <= low[0] + .05 else "sunk"].append((t, round(h, 2), ch(t), low[:3], [y[0] for y in ys if y[3] and abs(y[0] - h) <= .2][:1]))
         elif abs(near[0] - h) > .4: bad["float" if near[0] < h else "far"].append((t, round(h, 2), ch(t), near))
         if any(y[3] and y[0] > h + 1.7 for y in ys): over += 1
     HS = {t: H(*t) for t in tiles}
@@ -202,9 +214,17 @@ if CHECK:
         for k, (tiles, n, _h) in got.items():
             part = int(k.split("#")[1]) if "#" in k else k.split(":")[1] if ":" in k else None
             most = tiles // 12 if allow is None else allow.get(part, 0)   # (None: a step here and there on a rough cave floor)
-            if sum(n.values()) > most:
+            if sum(v for k, v in n.items() if k not in ("sunk", "under")) > most:   # (those two are parts of buried)
                 off.append((k, tiles, n, most))
         check(bool(got) and not off, "%s: you stand on the floor you see in all %d places, %d tiles %s" % (area, len(got), sum(v[0] for v in got.values()), off or ""))
+    # (WORLD BRAIN 12-17, after Paldea's Infernal Pass: standing sunk in a rock, a step or snow drawn over your feet - one
+    #  spot of each kind fixed per region stands on top; dev/tools/lift_sweep.py SUNK=1, kanto_handoff/unova_check/ground_level_sweep.md)
+    #  (WORLD BRAIN's later word: Paldea's covered rule - gently rising, steps 0.6 at most, 1.7 up, models 10 tiles or more)
+    _want = {("galar", "G_WILD_AREA_NORTH", (196, 93)): "a Wild Area rock", ("galar", "G_CROWN_TUNDRA_SOUTH", (215, 21)): "a Crown Tundra rock",
+             ("galar", "G_WILD_AREA_NORTH", (177, 200)): "a taller Wild Area rock", ("hisui", "L_BONECHILL_WASTES", (29, 10)): "Bonechill's snow bank",
+             ("hisui", "L_ICE_ROCK", (20, 28)): "the Ice Rock's ground"}
+    _miss = [w for (r, sc, t), w in _want.items() if t not in {tuple(q) for q, h in live3d._lifted_index(os.path.abspath("assets/3d/%s/_lifted.json" % r)).get(sc, [])}]
+    check(not _miss, "stood on top, not sunk in: %d spots in Galar and Hisui %s" % (len(_want), _miss or ""))
     rooms = [k for k in FOUND if "POKEMON_LEAGUE" in k]
     # (a filler floor down in the pit fooled the count above: Iris and Caitlin stood 13 and 36 under their arenas)
     drops = [(k, FOUND[k][2][:3]) for k in rooms if FOUND[k][2]]

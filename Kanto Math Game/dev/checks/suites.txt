@@ -218,6 +218,7 @@ unova_liberty          unova    live3d
 unova_live3d           unova    long,live3d
 unova_live3d_quick     unova    live3d
 live3d_ground          unova    live3d   # (12-17: you stand on the floor you see - both Leagues, the past Elite Four's stairs, one place of each kind that was wrong; SWEEP=<kind>_ lists a whole region)
+league_forecourt       unova    live3d,world,unova   # (12-17, Jordan: the League's forecourt in both Unovas walked as the model draws it: by Fly, from Victory Road, out of the League, to the door)
 lift_sweep_rules       paldea   live3d,maps   # (12-17: the ground sweep's lift stands you on rocks, never on a walk-under roof, mist or a room's tables)
 live3d_shore           unova    live3d   # (12-17: surfing on the water you see (Terarium, Kitakami, Hisui), Alola's beaches walked, undrawn tiles shut, the camera over a crest)
 unova_royal            unova    world
