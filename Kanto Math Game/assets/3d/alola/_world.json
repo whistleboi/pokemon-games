@@ -1,4 +1,15 @@
 {
+"A_AKALA_OUTSKIRTS": {
+"at": [
+44,
+0
+],
+"size": [
+26,
+44
+],
+"world": "akala_memorial"
+},
 "A_ALOLA_ROUTE_1": {
 "at": [
 160,
@@ -9,6 +20,61 @@
 30
 ],
 "world": "melemele"
+},
+"A_ALOLA_ROUTE_11": {
+"at": [
+175,
+184
+],
+"size": [
+81,
+31
+],
+"world": "ulaula"
+},
+"A_ALOLA_ROUTE_12": {
+"at": [
+240,
+190
+],
+"size": [
+94,
+106
+],
+"world": "ulaula"
+},
+"A_ALOLA_ROUTE_14": {
+"at": [
+60,
+345
+],
+"size": [
+140,
+55
+],
+"world": "ulaula_tapu"
+},
+"A_ALOLA_ROUTE_15": {
+"at": [
+0,
+247
+],
+"size": [
+160,
+89
+],
+"world": "ulaula_tapu"
+},
+"A_ALOLA_ROUTE_16": {
+"at": [
+25,
+205
+],
+"size": [
+70,
+42
+],
+"world": "ulaula_tapu"
 },
 "A_ALOLA_ROUTE_2": {
 "at": [
@@ -32,6 +98,83 @@
 ],
 "world": "melemele"
 },
+"A_ALOLA_ROUTE_4": {
+"at": [
+142,
+238
+],
+"size": [
+46,
+43
+],
+"world": "akala"
+},
+"A_ALOLA_ROUTE_6": {
+"at": [
+183,
+196
+],
+"size": [
+28,
+74
+],
+"world": "akala"
+},
+"A_ALOLA_ROUTE_7": {
+"at": [
+262,
+136
+],
+"size": [
+38,
+51
+],
+"world": "akala"
+},
+"A_ALOLA_ROUTE_9": {
+"at": [
+80,
+330
+],
+"size": [
+55,
+65
+],
+"world": "akala_konikoni"
+},
+"A_ANCIENT_PONI_PATH": {
+"at": [
+204,
+98
+],
+"size": [
+43,
+102
+],
+"world": "poni"
+},
+"A_HANO_BEACH": {
+"at": [
+246,
+268
+],
+"size": [
+64,
+57
+],
+"world": "akala_hano"
+},
+"A_HANO_GRAND_RESORT": {
+"at": [
+212,
+268
+],
+"size": [
+39,
+48
+],
+"world": "akala_hano"
+},
 "A_HAUOLI_CITY": {
 "at": [
 45,
@@ -53,6 +196,17 @@
 70
 ],
 "world": "melemele"
+},
+"A_HEAHEA_CITY": {
+"at": [
+70,
+245
+],
+"size": [
+146,
+67
+],
+"world": "akala"
 },
 "A_IKI_TOWN": {
 "at": [
@@ -76,6 +230,28 @@
 ],
 "world": "melemele"
 },
+"A_KONIKONI_CITY": {
+"at": [
+55,
+300
+],
+"size": [
+66,
+92
+],
+"world": "akala_konikoni"
+},
+"A_MALIE_CITY": {
+"at": [
+155,
+75
+],
+"size": [
+137,
+111
+],
+"world": "ulaula"
+},
 "A_MELEMELE_SEA": {
 "at": [
 150,
@@ -86,5 +262,137 @@
 55
 ],
 "world": "melemele"
+},
+"A_MEMORIAL_HILL": {
+"at": [
+0,
+15
+],
+"size": [
+44,
+29
+],
+"world": "akala_memorial"
+},
+"A_PANIOLA_TOWN": {
+"at": [
+156,
+198
+],
+"size": [
+40,
+40
+],
+"world": "akala"
+},
+"A_PONI_BREAKER_COAST": {
+"at": [
+247,
+158
+],
+"size": [
+53,
+48
+],
+"world": "poni"
+},
+"A_PONI_COAST": {
+"at": [
+278,
+42
+],
+"size": [
+62,
+82
+],
+"world": "poni"
+},
+"A_PONI_GAUNTLET": {
+"at": [
+234,
+10
+],
+"size": [
+88,
+72
+],
+"world": "poni"
+},
+"A_PONI_GROVE": {
+"at": [
+238,
+115
+],
+"size": [
+84,
+87
+],
+"world": "poni"
+},
+"A_PONI_PLAINS": {
+"at": [
+238,
+78
+],
+"size": [
+102,
+124
+],
+"world": "poni"
+},
+"A_PONI_WILDS": {
+"at": [
+136,
+94
+],
+"size": [
+68,
+88
+],
+"world": "poni"
+},
+"A_ROYAL_AVENUE": {
+"at": [
+211,
+187
+],
+"size": [
+73,
+55
+],
+"world": "akala"
+},
+"A_SEAFOLK_VILLAGE": {
+"at": [
+128,
+158
+],
+"size": [
+74,
+66
+],
+"world": "poni"
+},
+"A_TAPU_VILLAGE": {
+"at": [
+60,
+300
+],
+"size": [
+106,
+45
+],
+"world": "ulaula_tapu"
+},
+"A_ULAULA_BEACH": {
+"at": [
+275,
+285
+],
+"size": [
+65,
+45
+],
+"world": "ulaula"
 }
 }

@@ -22,12 +22,13 @@ story.story_flags["al_ilima_trial"] = True   # (Route 2's barricade to Route 3 c
 
 print("the island's world file:")
 W = json.load(open("assets/3d/alola/_world.json", encoding="utf-8"))
-check(len(W) >= 8 and {v["world"] for v in W.values()} == {"melemele"}, "%d of Melemele's outdoor scenes placed on its grid" % len(W))
+check(len(W) >= 36 and {"melemele", "akala", "ulaula", "poni"} <= {v["world"] for v in W.values()},
+      "%d outdoor scenes placed on their islands' grids (%d grids)" % (len(W), len({v["world"] for v in W.values()})))
 check(W["A_IKI_TOWN"]["at"] == [128, 84] and W["A_ALOLA_ROUTE_1"]["at"] == [160, 135], "Iki Town's south gate meets Route 1 (world row 134 / 135)")
 check(seamless.crossing(g, "IKI_TOWN", "ALOLA_ROUTE_1") is False and third_cam.game_cam(g), "switched off: crossings load as before, the game's own camera")
 story.prefs["seamless_world"] = True
-check(seamless.on(g) and not third_cam.game_cam(g) and third_cam.free_walk(type("S", (), {"game": g})()),
-      "on: the camera is yours and walking is off the grid, as in the open-world regions")
+check(seamless.on(g) and third_cam.game_cam(g),
+      "on: still Alola's own game camera (Jordan 12-18: \"keep their camera settings ... but have the maps be seamless\")")
 check(all(seamless.open_world(g, k) for k in ("IKI_TOWN", "ALOLA_ROUTE_1", "HAUOLI_CITY", "HAUOLI_OUTSKIRTS", "ALOLA_ROUTE_2", "ALOLA_ROUTE_3", "KALAE_BAY"))
       and not any(seamless.open_world(g, k) for k in ("VERDANT_CAVERN", "TEN_CARAT_HILL", "IKI_TOWN_ROOM_39", "MELEMELE_MEADOW", "HAUOLI_CEMETERY")),
       "towns and routes join; caves, rooms and the places on their own grid keep their doors")
@@ -43,7 +44,11 @@ times = []
 try:
     enter("IKI_TOWN", "MAHALO_TRAIL")
     for i, (a, b) in enumerate(walk):
+        yaw0 = third_cam.view_yaw(g.current_state)
         t = cross(a, b, OUT and OUT + "/alola_%d_%%s.png" % (i + 1))
+        if i == 0:
+            check(third_cam.game_cam(g) and abs(third_cam.view_yaw(g.current_state) - yaw0) < 1e-6,
+                  "over the seam: the game's camera, not turned by itself (%.1f / %.1f)" % (yaw0, third_cam.view_yaw(g.current_state)))
         times.append(t)
         check(t is not None and t < 3.0, "%s -> %s: arrival under 3 s" % (a, b))
     print("   (arrivals %s s)" % ", ".join("%.2f" % t for t in times if t is not None))
@@ -66,5 +71,32 @@ except Exception as e:
     import traceback
     traceback.print_exc()
     check(False, "the same map: %s %s" % (type(e).__name__, e))
+
+print("the other islands: Akala, Ula'ula, Poni (their story gates open):")
+for f in ("al_hotel_lillie", "al_lana_trial", "al_r6_grunt", "al_battle_royal", "al_sophocles_trial"):
+    story.story_flags[f] = True
+ISLANDS = [("akala", ["HEAHEA_CITY", "ALOLA_ROUTE_4", "PANIOLA_TOWN"]), ("akala", ["HEAHEA_CITY", "ALOLA_ROUTE_6", "ROYAL_AVENUE", "ALOLA_ROUTE_7"]),
+           ("konikoni", ["ALOLA_ROUTE_9", "KONIKONI_CITY"]), ("hano", ["HANO_GRAND_RESORT", "HANO_BEACH"]), ("memorial", ["AKALA_OUTSKIRTS", "MEMORIAL_HILL"]),
+           ("ulaula", ["MALIE_CITY", "ALOLA_ROUTE_11", "ALOLA_ROUTE_12"]), ("tapu", ["TAPU_VILLAGE", "ALOLA_ROUTE_15", "ALOLA_ROUTE_16"]),
+           ("poni", ["PONI_WILDS", "ANCIENT_PONI_PATH", "PONI_BREAKER_COAST", "PONI_GROVE", "PONI_PLAINS", "PONI_COAST"])]
+isle_times = []
+for n, (isle, ch) in enumerate(ISLANDS):
+    story.story_flags["beat_alola_champion"] = isle == "poni"   # (Poni Grove's gate; elsewhere it'd bring Mom's call to move on)
+    story.current_area_key = ch[0]
+    try:
+        m = seamless._tm(g, ch[0])
+        enter(ch[0], next((v for v in m["exits"].values() if isinstance(v, str) and v != ch[1]), ch[1]))
+        for i, (a, b) in enumerate(zip(ch, ch[1:])):
+            t = cross(a, b, OUT and OUT + "/%s_%d%d_%%s.png" % (isle, n, i + 1))
+            isle_times.append(t)
+            check(t is not None and t < 3.0, "%s -> %s: arrival under 3 s" % (a, b))
+            if t is None or story.current_area_key != b:
+                break
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        check(False, "walking %s: %s %s" % (isle, type(e).__name__, e))
+story.story_flags["beat_alola_champion"] = False
+print("   (arrivals %s s)" % ", ".join("%.2f" % t for t in isle_times if t is not None))
 
 print("##### %d failures" % len(fails))

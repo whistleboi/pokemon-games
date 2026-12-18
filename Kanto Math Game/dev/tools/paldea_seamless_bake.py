@@ -7,7 +7,7 @@ Writes assets/3d/<region>/_world.json {scene: {"at": [x, z] tiles of the scene's
 - Hisui: origin in tiles; a world is each of the game's areas (ha_area01 the Obsidian Fieldlands...): between them, Jubilife.
 - Galar: origin in tiles; worlds galar / armor (the Isle of Armor and its seas) / crown (the Crown Tundra).
 - Alola (12-18, Jordan: "work on alola as a 3d-to-open pilot"): origin in tiles; Ultra Moon's field sets that share an
-  island's grid make one world each (ALOLA_ISLANDS: Melemele first); rooms, caves and places on their own grid keep doors.
+  island's grid make one world each (ALOLA_ISLANDS); rooms, caves and places on their own grid keep doors.
 """
 import json
 import sys
@@ -18,7 +18,14 @@ def paldea_world(e):
     return "kitakami" if zone.startswith("a_su01") else "terarium" if zone.startswith(("a_su02", "a_su2")) else "paldea"
 
 
-ALOLA_ISLANDS = {0: "melemele", 1: "melemele", 3: "melemele", 4: "melemele", 5: "melemele"}   # (Ultra Moon field set -> island)
+ALOLA_ISLANDS = {   # (Ultra Moon field set -> the grid it shares; 12-18: joined where the maps' ways meet a step apart on the grid
+    #  with the game's floor at one height, or the two scenes' ground agrees where they overlap - kanto_handoff/alola_check/open_world)
+    0: "melemele", 1: "melemele", 3: "melemele", 4: "melemele", 5: "melemele",
+    65: "akala", 66: "akala", 67: "akala", 69: "akala", 70: "akala", 75: "akala",   # (Heahea, Routes 4, 6, 7, Paniola, Royal Avenue)
+    72: "akala_konikoni", 74: "akala_konikoni", 73: "akala_hano", 81: "akala_memorial",
+    135: "ulaula", 137: "ulaula", 142: "ulaula", 143: "ulaula",   # (Malie, Routes 11, 12, Ula'ula Beach)
+    139: "ulaula_tapu", 140: "ulaula_tapu",   # (Tapu Village, Routes 14, 15, 16)
+    223: "poni", 224: "poni", 225: "poni", 226: "poni", 227: "poni", 228: "poni", 229: "poni"}
 
 
 def galar_world(n):

@@ -107,8 +107,15 @@ def cross(here, there, shots=None):
         pygame.image.save(g.screen, shots % ("a_" + here.lower()))
     face = getattr(st, "facing", None)
     fr, seen = [], set()
-    for _try in range(8):   # (on toward the way in till over it: someone talking takes a step now and then)
+    for _try in range(16):   # (on toward the way in till over it: someone talking takes a step now and then)
         t0 = time.perf_counter()
+        if getattr(g.current_state, "mode", None) == "CHOICE" and getattr(g.current_state, "encounter", None) is not None:
+            _cs = g.current_state   # (a wild Pokemon on the map walked into you: off the map, on with the walk - not what's checked)
+            if _cs.encounter in _cs.run.floor.movers:
+                _cs.run.remove(_cs.encounter)
+            _cs.encounter, _cs.mode = None, "MAP"
+        if _try == 8 and g.current_state is st and story.current_area_key != there:   # (someone walked into the way: back to the start)
+            _place(st, p)
         if g.current_state is st:
             st.step(dx, dy)
         fr.append(time.perf_counter() - t0)
@@ -120,6 +127,10 @@ def cross(here, there, shots=None):
                 break
         if story.current_area_key == there:
             break
+    if story.current_area_key != there:   # (why not: what the walker is doing, where you stand)
+        _cs = g.current_state
+        print("   (stuck: %s mode %s at %s, way in %s)" % (type(_cs).__name__, getattr(_cs, "mode", None),
+              tuple(_cs.run.player) if getattr(_cs, "run", None) is not None else getattr(_cs, "player", None), p))
     check(story.current_area_key == there and "AreaTransitionState(seamless)" in seen, "stepped over the old seam into %s (%s)" % (there, sorted(seen)))
     check(not getattr(g, "_fade_left", 0), "no fade (facing %s, was %s)" % (getattr(g.current_state, "facing", None), face))
     for _ in range(4):
