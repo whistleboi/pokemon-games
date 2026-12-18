@@ -5,9 +5,9 @@ exec(open("dev/checks/dungeon_lib.py", encoding="utf-8").read())
 
 
 
-# ---- headless default: the old route screen (the other suites keep working)
+# ---- the old route menu screen is gone (Jordan 12-17): PlayState is the walked map, headless too
 story.current_area_key = "KANTO_ROUTE_1"
-check(type(PlayState(g)) is PlayState, "headless: PlayState stays the route menu unless dungeon_routes is on")
+check(isinstance(PlayState(g), DungeonState), "headless: PlayState is the walked map (no route menu)")
 g.dungeon_routes = True
 
 # ---- Route 1
@@ -219,8 +219,19 @@ p.mode = "MAP"
 # the map replaces the route menu everywhere (Jordan, 11-05): no CLASSIC button
 check(not any(b[1] == "CLASSIC" for b in p._buttons()), "no CLASSIC button: the map is the way")
 story.current_area_key = "KANTO_ROUTE_1"
-check(isinstance(PlayState(g), DungeonState) and type(PlayState(g, classic=True)) is PlayState,
-      "PlayState(game) is the map; classic=True is the route menu underneath")
+check(isinstance(PlayState(g), DungeonState) and isinstance(PlayState(g, classic=True), DungeonState),
+      "PlayState(game) is the map, classic=True too: no route menu underneath")
+story.current_area_key = "PALLET_TOWN"
+_helper = PlayState(g)
+g.change_state(_helper)
+check(type(_helper) is PlayState and isinstance(g.current_state, _CS) and g.current_state is not _helper,
+      f"in a town: a bare PlayState is only the battles' helper - put on screen, the town takes over ({type(g.current_state).__name__})")
+story.current_area_key = "RUINS_OF_ALPH"
+_alph = _CS(g)
+_alph.action_explore_ruins()
+check(isinstance(g.current_state, WildBattleState) and g.current_state.opponent_pokemon.id == 201 and g.current_state.back_to_town,
+      "Ruins of Alph, Explore Ruins: a wild Unown battle, back to the town after (was the route menu's catch screen)")
+story.current_area_key = "KANTO_ROUTE_1"
 
 
 # Story gates on the map (Jordan, 11-06): what's in the way stands on the locked way out

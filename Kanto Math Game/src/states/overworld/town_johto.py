@@ -135,12 +135,28 @@ class JohtoTown:
         return None
 
     def action_explore_ruins(self):
-        from src.states.overworld.route import PlayState
+        """Into the ruins: a wild Pokemon from the area's own table - an Unown of a letter the puzzles have called (12-17: was the old
+        route menu's three-Pokemon catch screen, removed with that menu)."""
+        from src.pokemon import field_abilities
+        from src.pokemon.data import Pokemon
+        from src.world import levels, alph
+        from src.states.battle import WildBattleState
         self.clear_hover_menu()
-        from src.states.overworld import PlayState
-        ruins_state = PlayState(self.game)
-        self.game.change_state(ruins_state)
-        ruins_state.action_search_pokemon()
+        area = self.game.story_manager.current_area_key
+        data = self.game.loader.area_data
+        pool = data.get(((data.get("STORY_PROGRESSION", {}).get(area) or {}).get("wild_pool_percentages")) or "") or {}
+        pid = int(field_abilities.pick(self.game, pool)) if isinstance(pool, dict) and pool else 201
+        form = "normal"
+        if pid == 201:
+            form = alph.pick(self.game.story_manager, ((self.area_data or {}).get("alt_forms") or {}).get("weights")) or "normal"
+        raw = self.game.loader.fetch_specific(pid, form) or self.game.loader.fetch_specific(pid)
+        if not raw:
+            return
+        mon = Pokemon(raw, self.game.assets, size_mult=3.125)
+        levels.set_wild(self.game, mon, area)
+        battle = WildBattleState(self.game, mon, area)
+        battle.back_to_town = True
+        self.game.change_state(battle)
 
     def visit_kurt(self):
         self.clear_hover_menu()

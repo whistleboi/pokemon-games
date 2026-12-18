@@ -25,7 +25,7 @@ from src.states.overworld.route import PlayState  # noqa: F401
 from src.states.overworld.route_actions import RouteActions  # noqa: F401
 from src.states.overworld.route_catch import RouteCatch  # noqa: F401
 from src.states.overworld.route_encounters import RouteEncounters  # noqa: F401
-from src.states.overworld.route_menu import RouteActionMenu, RouteMenu  # noqa: F401
+from src.states.overworld.route_menu import RouteMenu  # noqa: F401
 from src.states.overworld.town import CityState  # noqa: F401
 from src.states.overworld.town_johto import JohtoTown  # noqa: F401
 from src.states.overworld.town_kanto import KantoTown  # noqa: F401

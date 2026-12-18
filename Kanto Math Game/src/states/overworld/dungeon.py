@@ -953,8 +953,6 @@ def enabled(game, area_key):
         return False
     if (recipes(game).get(area_key) or {}).get("enabled") is False:
         return False
-    if not getattr(game, "dungeon_routes", os.environ.get("SDL_VIDEODRIVER") != "dummy"):
-        return False
     area = game.loader.area_data.get("STORY_PROGRESSION", {}).get(area_key)
     return bool(area) and area.get("area_type") != "town"
 

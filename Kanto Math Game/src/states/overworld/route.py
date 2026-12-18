@@ -40,13 +40,27 @@ class PlayState(RouteMenu, RouteEncounters, RouteActions, RouteCatch, GameState)
     def __new__(cls, game=None, restore_data=None, classic=False):
         # Every route is walked on a map (Jordan, 11-05): PlayState(game) hands back a DungeonState,
         # or the walk going on when a battle comes back to it (src/states/overworld/dungeon.py).
-        # classic=True: this route menu (what the map uses underneath; the headless check suites).
-        if cls is PlayState and game is not None and not classic:
+        # The old route menu screen is gone (Jordan 12-17: "a legacy menu feature ... removed from the game entirely"):
+        # in a town, PlayState(game) is only a helper never shown (_to_place_screen); classic=True is the walked maps' own base.
+        if cls is PlayState and game is not None:
             from src.states.overworld.dungeon import dungeon_for
             state = dungeon_for(game, restore_data)
             if state is not None:
                 return state
-        return super().__new__(cls)
+        return super().__new__(cls)   # (in a town: a bare PlayState - never a screen, only the helper battles lean on: _to_place_screen)
+
+    def _to_place_screen(self):
+        """A bare PlayState (made in a town, for the battles' questions and catches) is never shown: the old route menu screen is gone
+        (Jordan 12-17). Put on screen, it hands over to the place's own screen - the town, or the walked map."""
+        from src.states.overworld import CityState
+        from src.states.overworld.dungeon import dungeon_for
+        game = self.game
+        if dungeon_for(game) is not None:
+            game.states["play"] = PlayState(game)
+            game.change_state(game.states["play"])
+        else:
+            game.states["city"] = CityState(game)
+            game.change_state(game.states["city"])
 
     def __init__(self, game, restore_data=None, classic=False):
         from src.states.overworld.area_transition import _collapse_hud
@@ -386,87 +400,8 @@ class PlayState(RouteMenu, RouteEncounters, RouteActions, RouteCatch, GameState)
         self.game.change_state(SaveState(self.game, self))
 
     def start(self):
-        if self.dialogue_box not in self.game.ui_manager.elements:
-            self.game.ui_manager.add_element(self.dialogue_box)
-        for btn in self.hud_buttons:
-            if btn not in self.game.ui_manager.elements:
-                self.game.ui_manager.add_element(btn)
-        if self.btn_flee not in self.game.ui_manager.elements:
-            self.game.ui_manager.add_element(self.btn_flee)
-        if self.btn_yes not in self.game.ui_manager.elements:
-            self.game.ui_manager.add_element(self.btn_yes)
-        if self.btn_no not in self.game.ui_manager.elements:
-            self.game.ui_manager.add_element(self.btn_no)
-
-        if self.is_progression_paused:
-            menu = getattr(self, "route_action_menu", None)
-            if menu is not None and menu not in self.game.ui_manager.elements:
-                self.game.ui_manager.add_element(menu)
-            if getattr(self, "route_popup", None):
-                group, self.route_popup = self.route_popup, None
-                self.toggle_route_popup(group)
-
-        pygame.event.clear()
-
-        visited_flag = f"visited_{self.game.story_manager.current_area_key}"
-        if not self.game.story_manager.story_flags.get(visited_flag, False):
-            self.game.story_manager.story_flags[visited_flag] = True
-
-        if self._starter_return():
-            return
-
-        if self.is_resuming:
-            self.is_resuming = False
-            if self.is_progression_paused:
-                self.show_progression_menu()
-            else:
-                if self.catch_selection_active:
-                    self.show_dialogue(["Choose a Pokémon to catch!"])
-                elif self.p_data[0] is None and not self.boss_manager.in_boss_mode:
-                    self.show_progression_menu()
-            return
-
-        if self.route_starter_event():
-            return
-
-        if self.check_roaming_encounter():
-            return
-
-        num_johto = len(self.game.story_manager.badges.get("JOHTO", []))
-        if (self.game.story_manager.inventory.get("MYSTERY_EGG", 0) > 0
-            and num_johto >= 2
-            and not self.game.story_manager.story_flags.get("egg_hatched")):
-            self.trigger_egg_hatch()
-            return
-
-        gauntlet_areas = ["INDIGO_PLATEAU", "KANTO_ROUTE_24"]  # (Nugget Bridge is Route 24, FRLG)
-        current_area = self.game.story_manager.current_area_key
-        is_gauntlet_area = current_area in gauntlet_areas
-        if is_gauntlet_area and self.rounds_completed == 0 and self.fresh_entry:
-            self.create_checkpoint()
-
-        events = self.area_data.get("on_enter_event")
-        for on_enter in (events if isinstance(events, list) else [events] if events else []):
-            if on_enter.get("type") != "trainer_battle":  # (one list can hold several story battles)
-                continue
-            v_flag = on_enter.get("flag_check")
-            cond = on_enter.get("condition")
-            met = True
-            if v_flag and self.game.story_manager.story_flags.get(v_flag):
-                met = False
-            elif cond and not self._check_route_condition(cond, False):
-                met = False
-
-            if met:
-                self.trigger_scripted_on_enter_battle(on_enter)
-                return
-
-        if self.pending_wild_encounters > 0:
-            self.trigger_wild_encounter()
-        elif self.initial_round_active and self.rounds_completed == 0:
-            self.start_initial_round()
-        else:
-            self.show_progression_menu()
+        """Never a screen of its own (the old route menu is gone, 12-17): the walked maps have their own start."""
+        self._to_place_screen()
 
     def _draw_season_hud(self, screen, x, y):
         _draw_season_hud(self.game, screen, self.game.story_manager.current_area_key, x, y)
@@ -506,10 +441,6 @@ class PlayState(RouteMenu, RouteEncounters, RouteActions, RouteCatch, GameState)
             return
 
         if self.is_progression_paused:
-            if getattr(self, "route_popup", None) and any(
-                    e.type == pygame.MOUSEBUTTONDOWN and e.button == 1 and not self.route_popup_rect.collidepoint(e.pos)
-                    for e in events):
-                self.close_route_popup()
             return
 
         for event in events:
@@ -571,7 +502,6 @@ class PlayState(RouteMenu, RouteEncounters, RouteActions, RouteCatch, GameState)
 
     def update(self):
         self.boss_manager.update()
-        self._sync_route_menu()
 
         if self.boss_prompt_active:
             self.dialogue_box.update()
@@ -747,8 +677,6 @@ class PlayState(RouteMenu, RouteEncounters, RouteActions, RouteCatch, GameState)
                     )
                     Utils.draw_star(screen, GOLD, (width // 2 + 160 + offset_x, 25 + offset_y), 12)
 
-        if self.is_progression_paused and getattr(self, "route_popup_rect", None):  # the pop-up's card
-            theme.card(screen, self.route_popup_rect)
         self.game.ui_manager.draw(screen)
         unique_team_for_display = []
         seen_ids = set()
@@ -915,18 +843,3 @@ class PlayState(RouteMenu, RouteEncounters, RouteActions, RouteCatch, GameState)
                 self.current_ball_img, (self.ball_pos[0] - 42, self.ball_pos[1] - 42)
             )
 
-        if self.is_progression_paused:
-            if self.rounds_completed == 0:
-                route_name = self.area_data.get(
-                    "route_name",
-                    self.game.story_manager.current_area_key.replace("_", " ").title(),
-                )
-                msg = f"Entered {route_name}"
-            else:
-                msg = self.game.assets.get_text("explored_area")
-            if not self.dialogue_box.visible and getattr(self, "route_action_menu", None) is None:
-                theme.draw_textbox(screen, bar)
-                font = self.game.assets.fonts["dialog"]
-                theme.shadow_text(screen, msg, font, bar.x + 40, bar.y + 34)
-                theme.shadow_text(screen, self.game.assets.get_text("whats_next"), font, bar.x + 40,
-                                  bar.y + 34 + int(font.get_linesize() * 1.25))
