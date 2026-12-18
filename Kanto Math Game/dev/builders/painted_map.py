@@ -559,6 +559,45 @@ def trail(d, pts, sea=False):
         acc = (acc + L) % step
 
 
+def route_report(land):
+    """Printed while painting, so sloppy trails are caught: a land route over water, a route end at no town or other
+    route, two routes running side by side, and sharp zigzags. Coordinates are in the artwork's pixels."""
+    seen = []
+    towns = [(x, y) for _n, x, y, _k in PLACES] + list(POINTS.values()) + [(x, y) for _n, x, y in SPOTS]
+    ends = towns
+    for i, rt in enumerate(ROUTES):
+        others = [p for j, r2 in enumerate(ROUTES + SEA_ROUTES) if j != i for p in r2]
+        wet = []
+        for (x0, y0), (x1, y1) in zip(rt, rt[1:]):
+            for t in np.linspace(0, 1, 25)[1:-1]:
+                x, y = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
+                X, Y = P(x, y)
+                if 0 <= X < W and 0 <= Y < H and not land[int(Y), int(X)]:
+                    wet.append((round(x), round(y)))
+        if wet:
+            print(f"ROUTES[{i}] crosses water near {wet[len(wet) // 2]} ({len(wet)} spots): bend it round the coast, unless "
+                  "the game's route crosses water there too")
+        for e in (rt[0], rt[-1]):
+            X, Y = P(*e)
+            if not (40 < X < W - 40 and 40 < Y < H - 40):   # (runs off the map: fine)
+                continue
+            if not any(math.hypot(e[0] - x, e[1] - y) < 22 for x, y in towns + others):
+                print(f"ROUTES[{i}] ends at {e}, at no town or other route: join it to one")
+        for a, b, c in zip(rt, rt[1:], rt[2:]):
+            v1, v2 = (b[0] - a[0], b[1] - a[1]), (c[0] - b[0], c[1] - b[1])
+            n = math.hypot(*v1) * math.hypot(*v2)
+            if n and (v1[0] * v2[0] + v1[1] * v2[1]) / n < -.2:
+                print(f"ROUTES[{i}] doubles back at {b}: a zigzag")
+        for (x0, y0), (x1, y1) in zip(rt, rt[1:]):
+            for t in np.linspace(0, 1, 12):
+                x, y = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
+                near = [j for j, x2, y2 in seen if j != i and math.hypot(x - x2, y - y2) < 9]
+                seen.append((i, x, y))
+                if near and min(math.hypot(x - P_[0], y - P_[1]) for P_ in ends) > 20:
+                    print(f"ROUTES[{i}] runs on top of ROUTES[{near[0]}] near ({round(x)}, {round(y)}): share one trail")
+                    break
+
+
 def river(d, pts):
     rng = random.Random(len(pts))
     raw = [P(*p) for p in pts]
@@ -664,6 +703,7 @@ def paint(art):
             peak(d, x, y, s, sn[0], rng, over, sn[1])
         else:
             pine(d, x, y, s * rng.uniform(.85, 1.1))
+    route_report(land)
     for rt in SEA_ROUTES:
         trail(d, rt, sea=True)
     for rt in ROUTES:
@@ -722,8 +762,13 @@ def wire(img):
         sys.exit(f"POINTS is missing places the old map had: {lost}")
     if old.get("look") != "painted" and old.get("file"):   # (the old picture and its points kept, for code drawn on them:
         new["pixel_file"], new["pixel_points"] = old["file"], old.get("points") or {}   # Hoenn's soaring, the Poketch)
+        if old.get("cells"):   # (the game's own grid: dev/builders/painted_routes.py takes routes from it)
+            new["pixel_grid"], new["pixel_cells"] = old.get("grid"), old["cells"]
     elif old.get("pixel_file"):
         new["pixel_file"], new["pixel_points"] = old["pixel_file"], old["pixel_points"]
+        for k in ("pixel_grid", "pixel_cells"):
+            if k in old:
+                new[k] = old[k]
     data["region_maps"][R.KEY] = new
     with open(mp, "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(data, indent=1, ensure_ascii=False))

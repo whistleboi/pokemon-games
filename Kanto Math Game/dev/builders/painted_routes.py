@@ -1,0 +1,119 @@
+"""A painted Town Map's ROUTES, from the game's own Town Map grid (Jordan 12-17: "could you give it a better source for
+pathing? our game map?").
+
+FireRed's Town Map (map_points.json region_maps KANTO "cells", or "pixel_cells" once the painted map is wired) says which
+place every square of the map is: each route is a row of squares between two towns. This walks each route's squares in
+order, joins it to the town or route at each end, and moves the squares onto the painted map: the towns' own squares go
+exactly onto the region file's POINTS, and everything between follows smoothly. Prints ROUTES and SEA_ROUTES to paste into
+dev/builders/painted_maps/<region>.py (sea routes: the ones in --sea).
+
+    python dev/builders/painted_routes.py kanto --sea 19,20,21
+"""
+import json
+import math
+import os
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import painted_map as pm   # noqa: E402
+
+
+def grid(key):
+    with open(os.path.join(HERE, "..", "..", "assets", "data", "map_points.json"), encoding="utf-8") as f:
+        e = json.load(f)["region_maps"][key]
+    cells = e.get("pixel_cells") or e.get("cells")
+    if not cells:
+        sys.exit(f"{key} has no Town Map grid (cells) to take routes from")
+    return {tuple(map(int, k.split(","))): v[0] for k, v in cells.items()}
+
+
+def warp(anchors):
+    """Grid square -> painted map's artwork pixels: a straight fit through the towns, then each town's leftover pulled
+    exactly onto it, fading with distance (so roads between towns bend smoothly)."""
+    src = np.array([a for a, _ in anchors], float)
+    dst = np.array([b for _, b in anchors], float)
+    A = np.c_[src, np.ones(len(src))]
+    fit, *_ = np.linalg.lstsq(A, dst, rcond=None)
+    left = dst - A @ fit
+
+    def f(c):
+        p = np.array([c[0], c[1], 1.0]) @ fit
+        d = np.hypot(*(src - np.array(c, float)).T)
+        if d.min() < 1e-6:
+            return tuple(dst[d.argmin()])
+        w = 1 / d ** 2
+        return tuple(p + (w[:, None] * left).sum(0) / w.sum())
+    return f
+
+
+def order(sq):
+    """A route's squares as one line, end to end."""
+    sq = set(sq)
+    nb = lambda c: [(c[0] + dx, c[1] + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if (c[0] + dx, c[1] + dy) in sq]
+    start = min(sq, key=lambda c: (len(nb(c)), c))
+    line, seen = [start], {start}
+    while True:
+        nxt = [c for c in nb(line[-1]) if c not in seen]
+        if not nxt:
+            break
+        line.append(nxt[0])
+        seen.add(nxt[0])
+    return line
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    pm.use(args[0])
+    sea = set()
+    if "--sea" in sys.argv:
+        sea = {int(n) for n in sys.argv[sys.argv.index("--sea") + 1].split(",")}
+    cells = grid(pm.R.KEY)
+    places = {}
+    for c, k in cells.items():
+        places.setdefault(k, []).append(c)
+    anchors = [(tuple(np.mean(sq, 0)), pm.POINTS[k]) for k, sq in places.items()
+               if k in pm.POINTS and not k.startswith(pm.R.ROUTE_PREFIX) and len(sq) <= 4]
+    f = warp(anchors)
+    towns = {k for k, _ in places.items() if k in pm.POINTS and not k.startswith(pm.R.ROUTE_PREFIX)}
+
+    def where(c):
+        x, y = f(c)
+        return (round(x), round(y))
+    land, water = [], []
+    drawn = set()   # (each stretch between two squares drawn once: twice, its dots would double up)
+    for k in sorted((k for k in places if k.startswith(pm.R.ROUTE_PREFIX)),
+                    key=lambda k: (int("".join(ch for ch in k[len(pm.R.ROUTE_PREFIX):] if ch.isdigit()) or 0), k)):
+        line = order(places[k])
+        for i, end in ((0, line[0]), (-1, line[-1])):   # (join each end to the town, else the route, next to it)
+            near = [(cells[(end[0] + dx, end[1] + dy)], (end[0] + dx, end[1] + dy)) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                    if (end[0] + dx, end[1] + dy) in cells and cells[(end[0] + dx, end[1] + dy)] != k]
+            near.sort(key=lambda t: t[0] not in towns)
+            line_pts = []
+            if near:
+                to = near[0][0]
+                at = tuple(pm.POINTS[to]) if to in towns else where(near[0][1])
+                edge_ = frozenset((at, where(end)))
+                if edge_ not in drawn and not (i == -1 and start and start[0] == at):
+                    drawn.add(edge_)
+                    line_pts = [at]
+            if i == 0:
+                start = line_pts
+            else:
+                stop = line_pts
+        pts = start + [where(c) for c in line] + stop
+        drawn.update(frozenset((a, b)) for a, b in zip(pts, pts[1:]))
+        pts = [p for j, p in enumerate(pts) if j == 0 or math.hypot(p[0] - pts[j - 1][0], p[1] - pts[j - 1][1]) > 4]
+        num = int("".join(ch for ch in k[len(pm.R.ROUTE_PREFIX):] if ch.isdigit()) or 0)
+        (water if num in sea else land).append((k, pts))
+    for name, rows in (("ROUTES", land), ("SEA_ROUTES", water)):
+        print(f"{name} = [   # (from the game's own Town Map grid: dev/builders/painted_routes.py)")
+        for k, pts in rows:
+            print(f"    {[tuple(p) for p in pts]},   # {k[len(pm.R.ROUTE_PREFIX):]}")
+        print("]")
+
+
+if __name__ == "__main__":
+    main()

@@ -81,7 +81,14 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
      `--wire` refuses to run if one is missing. Kanto's FireRed map has 56 points, including routes and caves, so place
      each on its own spot: a route somewhere along its trail, a cave where its entrance is drawn.
    - `SPOTS`: small names such as caves, forests and lakes.
-   - `ROUTES`: dotted land trails, each a list of points. `SEA_ROUTES`: dashed lanes over water. `RIVERS`.
+   - `ROUTES` / `SEA_ROUTES`: **don't draw them by eye.** Once `POINTS` has the towns, generate them from the game's own
+     Town Map grid, which knows every route's true path:
+     `python dev/builders/painted_routes.py kanto --sea 19,20,21`
+     (`--sea` lists the water routes.) Paste its output over `ROUTES` and `SEA_ROUTES`. The painter's route report then
+     prints any problem left: a trail over water, a loose end, or two trails on top of each other. Regions without a grid
+     (all but Kanto today) still draw routes by hand: follow the roads in the artwork, end each route exactly on a town's
+     point or another route's point, and never let two routes share a stretch.
+   - Land trails are lists of points. `SEA_ROUTES`: dashed lanes over water. `RIVERS`.
    - `LANDMARKS`: `(kind, x, y)`, with (x, y) the bottom middle of the drawing.
    - `TOWN_STYLE`: `"trad"` (thatched, as in Ecruteak), `"block"` (city blocks, as in Goldenrod), or the default
      houses. Every town gets a red-roofed Pokémon Center and a blue-roofed Mart.
