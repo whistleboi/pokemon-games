@@ -83,8 +83,8 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
    - `SPOTS`: small names such as caves, forests and lakes.
    - `ROUTES` / `SEA_ROUTES`: **don't draw them by eye.** Once `POINTS` has the towns, generate them from the game's own
      Town Map grid, which knows every route's true path:
-     `python dev/builders/painted_routes.py kanto --sea 19,20,21`
-     (`--sea` lists the water routes.) Paste its output over `ROUTES` and `SEA_ROUTES`. The painter's route report then
+     `python dev/builders/painted_routes.py kanto kanto_1024.png --sea 19,20,21`
+     (`--sea` lists the water routes; land routes are pulled onto the painted land, so finish `LANDS`/`SEAS`/`MIN_BLOB` first.) Paste its output over `ROUTES` and `SEA_ROUTES`. The painter's route report then
      prints any problem left: a trail over water, a loose end, or two trails on top of each other. Regions without a grid
      (all but Kanto today) still draw routes by hand: follow the roads in the artwork, end each route exactly on a town's
      point or another route's point, and never let two routes share a stretch.

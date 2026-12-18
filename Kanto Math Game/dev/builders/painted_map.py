@@ -593,7 +593,8 @@ def route_report(land):
                 x, y = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
                 near = [j for j, x2, y2 in seen if j != i and math.hypot(x - x2, y - y2) < 9]
                 seen.append((i, x, y))
-                if near and min(math.hypot(x - P_[0], y - P_[1]) for P_ in ends) > 20:
+                joins = ends + [p for r2 in ROUTES + SEA_ROUTES for p in (r2[0], r2[-1])]
+                if near and min(math.hypot(x - P_[0], y - P_[1]) for P_ in joins) > 20:
                     print(f"ROUTES[{i}] runs on top of ROUTES[{near[0]}] near ({round(x)}, {round(y)}): share one trail")
                     break
 
