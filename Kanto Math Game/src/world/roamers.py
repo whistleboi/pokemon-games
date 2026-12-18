@@ -122,14 +122,15 @@ def field_open(story, field):
         return story.is_region_champion("JOHTO")
     return field in ROUTES
 
-# Where each route sits on the region's town map (map_points.json "region_maps" JOHTO, 480 x 320 pixels).
+# Where each route sits on the region's town map (map_points.json "region_maps" JOHTO: the painted map, 1920 x 1149
+# pixels, along each route's trail - dev/builders/painted_maps/johto.py ROUTE_AT, printed by its --wire).
 MAP_AT = {
-    "JOHTO_ROUTE_29": (355, 220), "JOHTO_ROUTE_30": (323, 178), "JOHTO_ROUTE_31": (306, 140),
-    "JOHTO_ROUTE_32": (277, 190), "JOHTO_ROUTE_33": (272, 245), "JOHTO_ROUTE_34": (178, 240),
-    "JOHTO_ROUTE_35": (200, 155), "JOHTO_ROUTE_36": (240, 122), "JOHTO_ROUTE_37": (233, 100),
-    "JOHTO_ROUTE_38": (175, 83), "JOHTO_ROUTE_39": (136, 95), "JOHTO_ROUTE_42": (275, 82),
-    "JOHTO_ROUTE_43": (310, 40), "JOHTO_ROUTE_44": (340, 87), "JOHTO_ROUTE_45": (373, 130),
-    "JOHTO_ROUTE_46": (353, 190),
+    "JOHTO_ROUTE_29": (1202, 748), "JOHTO_ROUTE_30": (1123, 664), "JOHTO_ROUTE_31": (1083, 522),
+    "JOHTO_ROUTE_32": (990, 648), "JOHTO_ROUTE_33": (933, 838), "JOHTO_ROUTE_34": (813, 759),
+    "JOHTO_ROUTE_35": (800, 593), "JOHTO_ROUTE_36": (901, 497), "JOHTO_ROUTE_37": (876, 430),
+    "JOHTO_ROUTE_38": (728, 389), "JOHTO_ROUTE_39": (644, 443), "JOHTO_ROUTE_42": (996, 399),
+    "JOHTO_ROUTE_43": (1083, 285), "JOHTO_ROUTE_44": (1186, 389), "JOHTO_ROUTE_45": (1281, 522),
+    "JOHTO_ROUTE_46": (1234, 712),
 }
 # Kanto's (its own map's 480 x 320 pixels): between the towns each route joins.
 _KT = {"PALLET": (102, 238), "VIRIDIAN": (102, 174), "PEWTER": (110, 57), "CERULEAN": (322, 50), "VERMILION": (322, 192),

@@ -8,6 +8,7 @@ assets/data/map_points.json puts them (dev/builders/build_map_points.py).
   active Journal mission points to (a gold marker, see src/world/guide.py).
 - HISUI (12-15): Legends: Arceus's own maps, the whole region and each land's (src/states/hisui_map.py).
 - KANTO (12-17): FireRed's own Town Map, its places square by square (src/states/frlg_map.py).
+- JOHTO (12-17): HGSS's Johto painted in Hisui's style (dev/builders/painted_map.py, "look": "painted"; every region to follow).
 - FLY: tap a town you've visited, then FLY. LIST opens the town list (FlyState) instead.
 Tabs switch between the regions you've been to."""
 import json
@@ -148,8 +149,9 @@ class RegionMapState(GameState):
         if own and frlg_map.entry(self) and self.scale >= 1:   # (a game's own pixel map: whole pixels)
             self.scale = int(self.scale)
         w, h = int((x1 - x0) * self.scale), int((y1 - y0) * self.scale)
-        grow = pygame.transform.smoothscale if self.view == hisui_map.VIEW else pygame.transform.scale
-        self.map_img = grow(crop, (w, h))  # crisp pixel art, like the games (Hisui's is a painting)
+        painted = self.view == hisui_map.VIEW or (map_data(self.game).get("region_maps", {}).get(self.view) or {}).get("look") == "painted"
+        grow = pygame.transform.smoothscale if painted else pygame.transform.scale
+        self.map_img = grow(crop, (w, h))  # crisp pixel art, like the games (Hisui's and Johto's are paintings - 12-17)
         self.map_rect = self.map_img.get_rect(center=(self.game.width // 2, self.TOP + area_h // 2))
         self.origin = (x0, y0)
         hisui = self.view == hisui_map.VIEW
