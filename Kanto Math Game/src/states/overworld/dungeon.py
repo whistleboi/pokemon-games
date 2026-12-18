@@ -3448,7 +3448,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.say((self.area_data.get("area_boss") or {}).get("blocked_lines")   # (its own words: the Pokemon Tower's ghost)
                      or [f"A {name} is sound asleep, right in the way!", "It won't budge. Maybe a sound would wake it..."])
             return
-        _up = (self._here_art() or {}).get("edge_to", {}).get("%d,%d" % tuple(self.run.player))
+        _sw_edges = __import__("src.world.seamless", fromlist=["edges"]).edges(self.game, self.area_key, self._here_art() or {})   # (+ partners on the world's grid: the seamless trial)
+        _up = _sw_edges.get("%d,%d" % tuple(self.run.player))
         _no = _up and __import__("src.world.cliff_drops", fromlist=["shut"]).shut(self.game.story_manager, self.area_key, self.run.player, target, _up)
         if _no:   # (a cliff between two maps: you drop off the high side, never walk up it - Paldea 12-18, Jordan)
             self._step_back()
@@ -3457,7 +3458,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         same = [t for t, v in self.run.floor.exits.items() if v == target]
         _hit = __import__("src.world.guide_look", fromlist=["spot"]).spot(self) if self.__dict__.get("_look_job") else getattr(self, "_guide_hit", None)   # (did the Journal's marker point this way? None: there was no marker; 11-21)
         self.game.story_manager._guide_left = (self.area_key, target, None if not _hit else tuple(_hit[0]) in same)
-        _to = (self._here_art() or {}).get("edge_to", {}).get("%d,%d" % tuple(self.run.player))
+        _to = _sw_edges.get("%d,%d" % tuple(self.run.player))
         self.game.arrive_edge = (self.area_key, target, tuple(_to)) if _to else None  # (out by an edge tile: in at its partner there)
         core.ENTRANCE_INDEX = same.index(tuple(self.run.player)) if tuple(self.run.player) in same else 0
         core.ENTRANCE_COUNT = len(same)  # (how many tiles that way out has here: the far side takes the matching place along its own)

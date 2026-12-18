@@ -6,6 +6,9 @@ behind Options > Gameplay > "Seamless world" (settings "seamless_world"); off, e
     camps as in the game. Its caves keep their mouths.
   - Galar: the Wild Area, the routes and the towns' edges (their buildings' doors stay); the Isle of Armor and the Crown
     Tundra each a world. The mines and tunnels keep their mouths.
+  - Alola (12-18, Jordan: "work on alola as a 3d-to-open pilot"): an island's towns and routes out of doors walk as one
+    (Ultra Moon lays them on one grid an island; Melemele first), with the camera yours as in the open-world regions
+    (third_cam.game_cam: off while this is on). Rooms, caves and the places on their own grid keep their doors.
 
 How it goes, on a Paldea route (DungeonState) out of doors:
   - the next areas' scenes - each map's own 3D scene is the ready-made piece of the world - come onto the card while you
@@ -28,7 +31,8 @@ BUDGET = 0.004  # (seconds a frame for the card work)
 PREF = "seamless_world"
 OLD_PREF = "paldea_seamless"   # (12-18's first trial, Paldea only)
 # region -> (scene kind, assets/3d folder, its picture's prefix)
-REGIONS = {"PALDEA": ("sv", "paldea", "sv_ground/"), "HISUI": ("la", "hisui", "la_ground/"), "GALAR": ("sw", "galar", "sw_ground/")}
+REGIONS = {"PALDEA": ("sv", "paldea", "sv_ground/"), "HISUI": ("la", "hisui", "la_ground/"), "GALAR": ("sw", "galar", "sw_ground/"),
+           "ALOLA": ("sm", "alola", "sm_ground/")}
 SHUT = {"HISUI": ("CAVE", "CAVERN", "_INSIDE"), "GALAR": ("MINE", "TUNNEL")}   # (names of places that keep their mouths)
 
 _WORLD = {}
@@ -93,19 +97,59 @@ def open_world(game, key):
 
 def ways(game, key):
     """{next open-world area in the same world: [its edge tiles here]}."""
-    if key not in _WAYS:
+    ck = (key, bool(on(game)))
+    if ck not in _WAYS:
         out = {}
         m, me = _tm(game, key), scene_name(game, key)
         if m and me:
             ex, art = m.get("exits") or {}, m.get("art") or []
-            for k in (m.get("edge_to") or {}):
+            for k in edges(game, key, m):
                 x, y = (int(v) for v in k.split(","))
                 t = ex.get(art[y][x]) if 0 <= y < len(art) and 0 <= x < len(art[y]) else None
                 if isinstance(t, str) and t != key and open_world(game, t) and \
                         _world(game)[scene_name(game, t)]["world"] == _world(game)[me]["world"]:
                     out.setdefault(t, []).append((x, y))
-        _WAYS[key] = out
-    return _WAYS[key]
+        _WAYS[ck] = out
+    return _WAYS[ck]
+
+
+_EDGES = {}
+GRID_PAIRS = {"ALOLA"}   # (regions whose unpaired exits are paired on the grid; the others keep their maps' own pairs)
+NEAR_EXIT = 4   # (tiles: an exit with no partner given is paired with the next map's nearest exit back, this near on the grid)
+
+
+def edges(game, key, m):
+    """The map's edge_to (out by this edge tile: in at its partner on the next map), and, while the trial is on, a partner for
+    each exit into the next open-world map of the same world that has none (Alola 12-18: Hau'oli City's road north to Route 2
+    is an exit tile each side): the next map's exit back nearest to it on the world's grid."""
+    own = (m or {}).get("edge_to") or {}
+    t0 = _tm(game, key) if m else None
+    if not (t0 and _region(game) in GRID_PAIRS and on(game) and (m is t0 or m.get("art") == t0.get("art")) and scene_name(game, key)):   # (not a room's)
+        return own
+    if key not in _EDGES:
+        m = t0
+        out = dict(own)
+        W, me = _world(game), scene_name(game, key)
+        ex, art = m.get("exits") or {}, m.get("art") or []
+        backs = {}
+        for y, row in enumerate(art):
+            for x, c in enumerate(row):
+                t = ex.get(c)
+                if not isinstance(t, str) or t == key or "%d,%d" % (x, y) in out:
+                    continue
+                if t not in backs:
+                    o, there = _tm(game, t), scene_name(game, t)
+                    if not (o and there and W[there]["world"] == W[me]["world"] and open_world(game, t)):
+                        backs[t] = None
+                        continue
+                    oex = o.get("exits") or {}
+                    bx, bz = W[there]["at"][0] - W[me]["at"][0], W[there]["at"][1] - W[me]["at"][1]
+                    backs[t] = [(xx, yy, xx + bx, yy + bz) for yy, r in enumerate(o.get("art") or []) for xx, cc in enumerate(r) if oex.get(cc) == key]
+                got = backs[t] and min(backs[t], key=lambda b: abs(b[2] - x) + abs(b[3] - y))
+                if got and abs(got[2] - x) + abs(got[3] - y) <= NEAR_EXIT:
+                    out["%d,%d" % (x, y)] = [got[0], got[1]]
+        _EDGES[key] = out
+    return _EDGES[key]
 
 
 def offset(game, here, there):

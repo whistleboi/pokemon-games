@@ -1,4 +1,4 @@
-# The walk heights of Hisui's and Galar's routes, worked out ahead (12-18, the seamless world trial: they took 3-5 s each time
+# The walk heights of Hisui's, Galar's and Alola's routes, worked out ahead (12-18, the seamless world trial: they took 3-5 s each time
 # you came in, Paldea's are baked into its scenes). Each route is entered once, as the game does, and what
 # dungeon_live.ground() worked out is written to assets/3d/<region>/_ground/<scene>.npz, which the game reads instead.
 # A map changed since asks other tiles, so its entry isn't used and the heights are worked out as before: run again after.
@@ -14,7 +14,7 @@ g.dungeon_routes = True
 g.walk_towns = True
 g.live3d_headless = True
 story.autosave = False
-PIC = {"HISUI": "la_ground/", "GALAR": "sw_ground/"}
+PIC = {"HISUI": "la_ground/", "GALAR": "sw_ground/", "ALOLA": "sm_ground/"}   # (Alola: its open-world pilot, 12-18)
 SP = g.loader.area_data.get("STORY_PROGRESSION", {})
 ONLY = set(filter(None, os.environ.get("ONLY", "").split(",")))
 for region in os.environ.get("REGIONS", "HISUI,GALAR").split(","):
