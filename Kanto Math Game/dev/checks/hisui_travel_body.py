@@ -17,6 +17,7 @@ from src.states.systems import fly_map as fm
 from src.states.systems.fly_scene import FlyScene
 from src.states.systems.rift_scene import RiftScene
 from src.world import hisui_travel as ht
+from src.states import hisui_map as hm
 SHOTS = os.path.join(S, "hisui_travel")
 os.makedirs(SHOTS, exist_ok=True)
 g.dungeon_routes = True; g.walk_towns = True; g.live3d_headless = True
@@ -111,7 +112,23 @@ check(isinstance(fm.flight(g, lambda: None, "ASPIRATION_HILL"), RiftScene), "int
 check(isinstance(fm.flight(g, lambda: None, "PALLET_TOWN"), FlyScene), "within Kanto: the usual flight")
 m = rm.RegionMapState(g, g.current_state, fly=True); g.change_state(m); frame(20)
 check("HISUI" in m.views, "the Fly map has Hisui's page")
-m.turn(m.views.index("HISUI") - m.view_idx); frame(3)
+pages = []
+for _ in range(len(m.views) + 1):   # (Jordan 12-17: only the whole of Hisui in the rotation, no land maps)
+    pages.append((m.view, m.land)); m.turn(1); frame(1)
+check(("HISUI", None) in pages and not any(v == "HISUI" and l is not None for v, l in pages),
+      f"Fly's pages: Hisui only as its whole map ({[p for p in pages if p[0] == 'HISUI']})")
+while m.view != "HISUI":
+    m.turn(1); frame(1)
+shot("0_fly_map_whole_hisui")
+mid = hm.lands(g)[1]["mid"]
+pos = (int(m.map_rect.x + mid[0] * m.scale), int(m.map_rect.y + mid[1] * m.scale))
+pygame.event.post(pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=pos)); frame()
+pygame.event.post(pygame.event.Event(pygame.MOUSEBUTTONUP, button=1, pos=pos)); frame(5)
+check(m.view == "HISUI" and m.land == 1, f"a tap on the Fieldlands opens its map, its camps to pick ({m.view}, {m.land})")
+m.turn(1); frame(2)
+check(m.view != "HISUI" and m.land is None, f"> from a land: the next region's page ({m.view})")
+m.turn(-1); frame(2)
+check(m.view == "HISUI" and m.land is None, "< back: the whole of Hisui again")
 m.open_land(1); frame(5)
 check({"ASPIRATION_HILL", "DEERTRACK_HEIGHTS"} <= m.visited, "the Fieldlands' camps can be tapped")
 m.selected = "ASPIRATION_HILL"; m.btn_fly.set_visibility(True)

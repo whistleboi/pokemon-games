@@ -1508,7 +1508,8 @@ class Scene:
             tex.use(0)
             if _an and id(vao) in _an:
                 self._anim_use(prog, _an[id(vao)], _af)
-            prog["kind"].value = 1 if kind in (4, 5) else kind   # (backdrop and scenery: drawn as a building's pieces)
+            prog["kind"].value = 1 if kind in (4, 5, 6) else kind   # (backdrop, scenery and small decor: drawn as a building's pieces;
+            #  6, 12-17: Kalos's tall grass, X's own tufts - never floor, wall or a camera stop: kalos_map_tools/xgrass.py)
             if kind == 4:   # (the backdrop past a street's edges: one-sided, seen only from inside, 11-21)
                 ctx.enable(_CTX["mgl"].CULL_FACE)
             terr = self.__dict__.get("_terr", {}).get(id(vao))
