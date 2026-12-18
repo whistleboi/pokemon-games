@@ -3445,6 +3445,12 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.say((self.area_data.get("area_boss") or {}).get("blocked_lines")   # (its own words: the Pokemon Tower's ghost)
                      or [f"A {name} is sound asleep, right in the way!", "It won't budge. Maybe a sound would wake it..."])
             return
+        _up = (self._here_art() or {}).get("edge_to", {}).get("%d,%d" % tuple(self.run.player))
+        _no = _up and __import__("src.world.cliff_drops", fromlist=["shut"]).shut(self.game.story_manager, self.area_key, self.run.player, target, _up)
+        if _no:   # (a cliff between two maps: you drop off the high side, never walk up it - Paldea 12-18, Jordan)
+            self._step_back()
+            self.say([_no])
+            return
         same = [t for t, v in self.run.floor.exits.items() if v == target]
         _hit = __import__("src.world.guide_look", fromlist=["spot"]).spot(self) if self.__dict__.get("_look_job") else getattr(self, "_guide_hit", None)   # (did the Journal's marker point this way? None: there was no marker; 11-21)
         self.game.story_manager._guide_left = (self.area_key, target, None if not _hit else tuple(_hit[0]) in same)
@@ -7520,6 +7526,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         _good = guide.good_ways(self.game, self.area_key, [(x, y) for f_, x, y in tiles if f_ == 0], hop, nxt) if nxt and _best is None else None
         if _good:   # (place by place, when part by part can't be told)
             tiles = [t for t in tiles if t[0] != 0 or (t[1], t[2]) in _good]
+        _cd = __import__("src.world.cliff_drops", fromlist=["shut"])   # (not a cliff up from below, while another way is open: Paldea 12-18)
+        _open = [t for t in tiles if t[0] != 0 or not _cd.shut(self.game.story_manager, self.area_key, (t[1], t[2]), hop)]
+        tiles = _open or tiles
         return self._guide_route(start, frozenset(tiles), self._exit_label(hop))
 
     def _guide_route(self, start, goals, label):

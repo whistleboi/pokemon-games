@@ -1876,6 +1876,11 @@ class WalkTownState(TownWalkUps, CityState):
                                       lambda: self._go(_to, "ROOM:" + (self.room or "MAIN")))
             self._room_sign(_to is None)
             return out
+        _up = None if getattr(self, "room", None) else getattr(self, "_edge_to", {}).get(f"{self.player[0]},{self.player[1]}")
+        _no = _up and __import__("src.world.cliff_drops", fromlist=["shut"]).shut(self.game.story_manager, self.area_key, self.player, target, _up)
+        if _no:   # (a cliff between two maps: you drop off the high side, never walk up it - Paldea 12-18, Jordan)
+            self.flash(_no)
+            return self._step_back()
         opt = self._travel_option(target)
         if opt is None or not self._shown(opt):
             here = self.player
@@ -4001,6 +4006,10 @@ class WalkTownState(TownWalkUps, CityState):
         east). Ways out to a town pair up with its ways back here in reading order, as _arrive does; the part you land in
         is flooded over its plain ground. All of them when that can't be told."""
         from src.world import guide
+        _cd = __import__("src.world.cliff_drops", fromlist=["shut"])   # (not a cliff up from below, while another way is open: Paldea 12-18)
+        _up = {(r, t) for r, t in tiles if r is None and _cd.shut(self.game.story_manager, self.area_key, t, hop)}
+        if _up and len(_up) < len(tiles):
+            tiles = {w for w in tiles if w not in _up}
         if not getattr(self, "room", None) and any(r is not None for r, t in tiles):   # (11-30, Kalos: a way out in a corner of the street you
             me = self._part_of(self.player)                                           #  can't walk to - Ambrette's to Route 8's Cyllage half - when a
             if me is not None:                                                        #  building's way out is there instead: the Aquarium's back door)

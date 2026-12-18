@@ -33,6 +33,7 @@ for n, r in rep.items():
 for k, v in seams.items():
     for f in (("step", "gap", "water", "open_in_both") if "|" in k else ("n_step", "n_far")):
         now["%s.%s" % (k, f)] = int(v.get(f, 0))
+DROPS = PL.drops()
 LOCKED = "dev/checks/paldea_lockdown_locked.json"
 if os.environ.get("LOCK"):
     json.dump(dict(sorted(now.items())), open(LOCKED, "w", encoding="utf-8"), indent=0)
@@ -53,4 +54,73 @@ for group, keys in (("water: swum where none is drawn, off the water, under it, 
     check(not up, "none rose: %d numbers, %d tiles now (%s)" % (len(mine), sum(mine.values()), dict(list(up.items())[:8])))
     if down:
         print("      lower than locked (LOCK=1 to keep): %s" % dict(list(down.items())[:8]))
+
+# (12-18, Jordan on the crossings held a cliff apart: "Drop down, can't climb") - each is a one-way drop in
+# assets/3d/paldea/_cliffs.json "_seams", from the high side down as the heights fall now; src/world/cliff_drops.py
+print("held crossings: one-way drops")
+n_drop = sum(v.get("n_drop", 0) for k, v in seams.items() if ">" in k)
+n_pass = sum(v.get("n_pass", 0) for k, v in seams.items() if ">" in k)
+n_step = sum(v.get("n_step", 0) for k, v in seams.items() if ">" in k)
+check(n_step == 0 and n_drop >= 1800 and len(PL.STEPS) == n_drop + n_pass,
+      "every crossing a step or more apart is a drop the way it falls (%d, %d listed) or the only way between two maps, "
+      "held open (%d crossings, %d pairs); %d neither (%s)"
+      % (n_drop, len(DROPS), n_pass, len(PL.PASSES), n_step, [k for k, v in seams.items() if v.get("n_step")][:4]))
+steps = {tuple(r[:6]) for r in PL.STEPS}
+check(DROPS <= steps and not DROPS & {s for s in steps if (s[3], s[0]) in PL.PASSES},
+      "the drop list is the measure's, none of it on a held passage (%d)" % len(DROPS))
+
+from src.states.overworld import PlayState   # noqa: E402
+g.dungeon_routes = True; g.walk_towns = True; g.live3d_headless = True
+story.starting_region = "PALDEA"
+story.story_flags.update(paldea_version="SCARLET")
+story.story_flags.pop("pd_ride_climb", None)
+HI, LO = "PALDEA_WEST_TWO", "PALDEA_ASADO_DESERT"
+
+
+def on(area, last, at):
+    story.current_area_key, story.last_area_key = area, last
+    story.story_flags["visited_" + area] = True
+    g.walk_town_pos = None
+    g.change_state(PlayState(g))
+    for _ in range(3):
+        g.current_state.update()
+    st = g.current_state
+    st.run.player = list(at) if isinstance(st.run.player, list) else tuple(at)
+    return st
+
+
+def walk(st, dx, dy, n=400):
+    """One step; then frames till the next map is up (the area change's wipe first), or n frames on the same map."""
+    here = story.current_area_key
+    st.step(dx, dy)
+    for _ in range(n):
+        s = g.current_state
+        if getattr(s, "dialogue_box", None) is not None and s.dialogue_box.visible:
+            s.dialogue_box.advance()
+        s.update()
+        if story.current_area_key != here and getattr(g.current_state, "run", None) is not None:
+            break
+    return g.current_state
+
+
+cl = PL.json.load(open(PL.DROPS_FILE, encoding="utf-8"))["_seams"]
+row = next((r for r in cl if r[0] == HI and r[3] == LO and (r[1], r[2]) == (353, 148)), None)
+check(row is not None and row[6] > 4, "West Two (353, 148) over Asado Desert (343, 13): %s m, a drop" % (row and row[6]))
+try:
+    st = walk(on(HI, LO, (353, 147)), 0, 1)
+    check(story.current_area_key == LO and tuple(st.run.player) in {(343, 13), (343, 14)},
+          "from West Two's high edge you hop down into Asado Desert (now %s at %s)" % (story.current_area_key, tuple(st.run.player)))
+    st = on(LO, HI, (343, 14))
+    st = walk(st, 0, -1)
+    check(story.current_area_key == LO and g.current_state is st and tuple(st.run.player) == (343, 14),
+          "from Asado Desert below, the way up is shut: still in %s at %s" % (story.current_area_key, tuple(st.run.player)))
+    story.story_flags["pd_ride_climb"] = True
+    from src.world import hms
+    if hms.usable(story, "HM_ROCK_CLIMB"):
+        st = walk(on(LO, HI, (343, 14)), 0, -1)
+        check(story.current_area_key == HI, "on a ride that climbs (pd_ride_climb), the way up opens (now %s)" % story.current_area_key)
+    story.story_flags.pop("pd_ride_climb", None)
+except Exception as e:
+    import traceback; traceback.print_exc()
+    check(False, "walking the West Two / Asado Desert drop: %s %s" % (type(e).__name__, e))
 print("##### %d failures" % len(fails))
