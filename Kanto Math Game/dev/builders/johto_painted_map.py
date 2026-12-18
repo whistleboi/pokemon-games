@@ -20,16 +20,18 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, "..", "..", "assets", "fonts", "AlegreyaSC-Bold.ttf")
-W, H = 1920, 1290
-K = W / 1024          # (the artwork's frame -> ours)
+ML, MT, MR, MB = 120, 10, 70, 30   # (sea added round the artwork, in its pixels; Kanto runs on east)
+W = 1920
+K = W / (1024 + ML + MR)            # (the artwork's frame -> ours)
+H = int((687 + MT + MB) * K)
 
-INK = (78, 54, 36)
-SAND = (226, 204, 152)
-SEA = (62, 148, 150)
-SEA_DEEP = (44, 118, 128)
-LAND = (178, 198, 106)
-LAND_DARK = (140, 166, 92)
-ROCK = (196, 170, 124)
+INK = (84, 60, 40)            # (Hisui's own colours, sampled from its painting)
+SAND = (228, 199, 137)
+SEA = (100, 169, 159)
+SEA_DEEP = (78, 140, 137)
+LAND = (180, 192, 124)
+LAND_DARK = (148, 160, 100)
+ROCK = (191, 175, 120)
 PAPER = (236, 222, 186)
 
 # places, in the artwork's frame: (name, x, y, kind)  kind: city / town / spot / sea
@@ -39,7 +41,7 @@ PLACES = [
     ("Cherrygrove City", 584, 466, "town"), ("New Bark Town", 702, 470, "town"), ("Mahogany Town", 580, 234, "town"),
     ("Blackthorn City", 702, 228, "city"), ("Indigo Plateau", 946, 322, "town")]
 SPOTS = [("Lake of Rage", 560, 112), ("Ilex Forest", 412, 500), ("National Park", 378, 298), ("Ruins of Alph", 456, 362),
-         ("Mt. Mortar", 505, 196), ("Mt. Silver", 900, 268), ("Whirl Islands", 250, 425), ("Union Cave", 470, 452),
+         ("Mt. Mortar", 505, 196), ("Mt. Silver", 900, 268), ("Whirl Islands", 250, 425), ("Union Cave", 525, 450),
          ("Ice Path", 640, 206), ("Tohjo Falls", 902, 452), ("Safari Zone", 30, 388)]
 ROUTES = [   # (dotted trails; "sea": over the water)
     [(584, 466), (640, 463), (702, 470)],                                   # 29
@@ -65,7 +67,7 @@ TOWERS = [("pagoda", 418, 188), ("lighthouse", 246, 330), ("radio", 404, 404), (
 
 
 def P(x, y):
-    return x * K, y * K
+    return (x + ML) * K, (y + MT) * K
 
 
 def masks(art):
@@ -81,6 +83,29 @@ def masks(art):
     brown = (r >= g - 4) & (r - b > 12) & ~sea
     hill = brown & ~sea & (yy > 150) & (xx > 430)   # (the north-west is forest under fog, not rock)
     snow = (b >= r - 6) & (r > 120) & (xx > 790) & (xx < 990) & (yy > 110) & (yy < 280) & ~(b > r + 30)
+
+    rng = np.random.default_rng(5)
+    def wobble(n, lo, hi):   # (a smooth random coast distance)
+        v = rng.random(n // 40 + 3)
+        v = np.interp(np.arange(n) / 40, np.arange(len(v)), v)
+        return lo + (hi - lo) * np.convolve(v, np.ones(15) / 15, "same")
+
+    def pad(m, coast):
+        m = np.pad(m, ((MT, MB), (ML, MR)), mode="edge")
+        if coast:   # (land ends a little past the artwork's top and left)
+            hh, ww = m.shape
+            top = wobble(ww, 25, 75)
+            left = wobble(hh, 20, 70)
+            ys, xs = np.mgrid[0:hh, 0:ww]
+            m &= ~(ys < MT - top[None, :] + 0 * ys)
+            m &= ~(xs < ML - left[:, None] + 0 * xs)
+        return m
+    # the artwork's top is fog: the north coast runs close above Ecruteak in the west, past the Lake of Rage in the east
+    ys, xs = np.mgrid[0:hgt, 0:a.shape[1]]
+    north = np.interp(xs, [0, 380, 500, 640, 1024], [160, 150, 50, 35, 80]) + wobble(a.shape[1], -15, 15)[None, :]
+    sea |= ys < north
+    sea |= (ys > 560) & (xs < 300)   # (the haze along the bottom-left left a stray islet)
+    sea, hill, snow = ~pad(~sea, True), pad(hill, False), pad(snow, False)
 
     def shape(m, blur, cut=128):
         im = Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(blur))
@@ -129,7 +154,7 @@ def paint_ground(land, hill, snow):
     near = np.asarray(Image.fromarray((land * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(60))) / 255
     img[:] = SEA_DEEP
     img = blend(img, SEA, .55 + near * 1.6)
-    img = blend(img, (118, 182, 170), np.clip(near * 3.2 - .55, 0, .8))
+    img = blend(img, (150, 198, 178), np.clip(near * 3.2 - .55, 0, .8))
     img *= (.93 + .1 * n1 + .05 * n2)[..., None]
     # land: yellow-green, mottled; the highlands rock-brown, Mt. Silver snowy
     g = blend(np.zeros_like(img) + LAND, LAND_DARK, np.clip(n1 * 1.6 - .5, 0, 1) * .8)
@@ -159,33 +184,51 @@ def wave_strokes(d, land, rng):
             d.line(pts, fill=(40, 100, 108, 150), width=2)
 
 
-def peak(d, x, y, s, snowy=False, rng=None):
-    """One painted mountain: lit left side, shaded right, an ink outline, ridge strokes."""
-    top = (x + rng.uniform(-.12, .12) * s, y - s)
-    left, right = (x - s * rng.uniform(.8, 1.05), y), (x + s * rng.uniform(.8, 1.05), y)
-    mid = (top[0] + rng.uniform(-.05, .08) * s, y)
-    def ridge(a, b, n=4, j=.06):   # (a hand-drawn slope: a few kinks)
-        return [(a[0] + (b[0] - a[0]) * t / n + rng.uniform(-j, j) * s * (0 < t < n), a[1] + (b[1] - a[1]) * t / n + rng.uniform(-j, j) * s * (0 < t < n)) for t in range(n + 1)]
-    ls, rs = ridge(left, top), ridge(top, right)
-    lit = (214, 196, 150) if not snowy else (244, 244, 240)
-    dark = (156, 136, 100) if not snowy else (192, 200, 214)
-    d.polygon(ls + [mid], fill=lit + (255,))
-    d.polygon([mid] + rs, fill=dark + (255,))
-    if not snowy:   # (green foothills along the foot, as Hisui's slopes have)
-        d.polygon([left, (x - s * .3, y - s * .2), (x + s * .4, y - s * .14), right], fill=(150, 168, 98, 200))
-    left, right = ls[0], rs[-1]
-    if not snowy and s > 30:   # (a little snow on the tall ones' tops? no: Johto's are rock - a lighter tip)
-        tip = [(top[0] - s * .12, top[1] + s * .16), top, (top[0] + s * .1, top[1] + s * .17)]
-        d.polygon(tip, fill=(232, 216, 178, 255))
-    if snowy:   # (grey rock showing at the foot, the snowline ragged)
-        foot = [(left[0] + (mid[0] - left[0]) * t / 5, y - s * (.18 + .08 * (t % 2))) for t in range(6)]
-        foot += [(mid[0] + (right[0] - mid[0]) * t / 5, y - s * (.14 + .08 * (t % 2))) for t in range(1, 6)]
-        d.polygon([left] + foot + [right], fill=(150, 142, 128, 255))
-    for k in range(2):   # (ridge strokes down the shaded side)
-        t = rng.uniform(.3, .8)
-        a = (top[0] + (right[0] - top[0]) * t * .3, top[1] + (y - top[1]) * t * .3)
-        d.line([a, (a[0] + s * .18, a[1] + s * .35)], fill=INK + (150,), width=2)
-    d.line(ls + rs[1:], fill=INK + (255,), width=3, joint="curve")
+def peak(d, x, y, s, snowy=False, rng=None, layer=None):
+    """One painted mountain as Hisui paints them: pale top fading to green-olive foot, the shaded side blended softly
+    into the lit one, a few pines on the lower slopes, a thin ink outline and ridge strokes."""
+    Z = 2   # (drawn at twice the size, then shrunk: soft edges)
+    w, h = int(s * 2.3) + 8, int(s * 1.25) + 8
+    ox, oy = w // 2, h - 4
+    tx = ox + rng.uniform(-.12, .12) * s
+    top = (tx, oy - s)
+    lw, rw = s * rng.uniform(.85, 1.1), s * rng.uniform(.85, 1.1)
+    def ridge(a, b, n=5, j=.05):
+        return [(a[0] + (b[0] - a[0]) * t / n + rng.uniform(-j, j) * s * (0 < t < n),
+                 a[1] + (b[1] - a[1]) * t / n + rng.uniform(-j, j) * s * (0 < t < n)) for t in range(n + 1)]
+    ls, rs = ridge((ox - lw, oy), top), ridge(top, (ox + rw, oy))
+    outline = ls + rs[1:]
+    m = Image.new("L", (w * Z, h * Z))
+    ImageDraw.Draw(m).polygon([(a * Z, b * Z) for a, b in outline], fill=255)
+    m = m.resize((w, h), Image.LANCZOS)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    up = np.clip((oy - yy) / s, 0, 1)                     # (0 at the foot, 1 at the top)
+    # the shaded side: right of the line from the top down to a point near the foot
+    fx = tx + rng.uniform(-.05, .15) * s
+    side = (xx - (tx + (fx - tx) * (yy - top[1]) / max(1, oy - top[1]))) / (s * .10)
+    shade = np.clip(side * .5 + .5, 0, 1)
+    if snowy:
+        lit_top, lit_foot, dark_top, dark_foot = (246, 246, 240), (186, 190, 178), (196, 206, 220), (130, 140, 140)
+    else:
+        lit_top, lit_foot, dark_top, dark_foot = (226, 212, 160), (176, 188, 116), (170, 152, 108), (120, 138, 92)
+    k = np.clip(up * 1.3, 0, 1)[..., None]
+    lit = np.array(lit_foot) * (1 - k) + np.array(lit_top) * k
+    dark = np.array(dark_foot) * (1 - k) + np.array(dark_top) * k
+    col = lit * (1 - shade[..., None]) + dark * shade[..., None]
+    col *= (.94 + .08 * np.random.default_rng(int(x * 7 + y)).random((h, w)))[..., None]   # (paper grain in the wash)
+    tile = Image.fromarray(np.dstack([np.clip(col, 0, 255), np.asarray(m)]).astype(np.uint8), "RGBA")
+    td = ImageDraw.Draw(tile)
+    for _ in range(int(s / 14) if not snowy else 0):   # (pines on the lower slopes)
+        px = ox + rng.uniform(-.6, .6) * s
+        py = oy - rng.uniform(.04, .3) * s
+        if np.asarray(m)[int(min(h - 1, py)), int(min(w - 1, max(0, px)))] > 200:
+            pine(td, px, py, rng.uniform(9, 13))
+    for k2 in range(3):   # (ridge strokes running down from the top)
+        t = rng.uniform(.15, .55)
+        a = (top[0] + (rs[-1][0] - top[0]) * t * .4, top[1] + (oy - top[1]) * t * .4)
+        td.line([a, (a[0] + s * rng.uniform(.05, .2), a[1] + s * rng.uniform(.25, .45))], fill=INK + (120,), width=2)
+    td.line(outline, fill=INK + (235,), width=2, joint="curve")
+    layer.alpha_composite(tile, (int(x - ox), int(y - oy)))
 
 
 def pine(d, x, y, s):
@@ -320,14 +363,14 @@ def paint(art):
             if any(math.hypot(x - P(px, py)[0], y - P(px, py)[1]) < 70 for _n, px, py, _k in PLACES):
                 continue
             if hill[yi, xi] or snow[yi, xi]:
-                s = rng.uniform(42, 80) * (1.5 if snow[yi, xi] else 1)
+                s = rng.uniform(46, 84) * (1.5 if snow[yi, xi] else 1)
                 if rng.random() < (.75 if snow[yi, xi] else .5):
                     things.append((y, "peak", x, s, bool(snow[yi, xi])))
             elif rng.random() < .34 and not edge(land, 1)[yi, xi]:
                 things.append((y, "pines", x, rng.uniform(14, 20), False))
     for y, kind, x, s, sn in sorted(things, key=lambda t: t[0]):
         if kind == "peak":
-            peak(d, x, y, s, sn, rng)
+            peak(d, x, y, s, sn, rng, over)
         else:
             for dx, dy in ((0, 0), (-12, 6), (11, 5)):
                 if rng.random() < .85:
@@ -344,24 +387,24 @@ def paint(art):
     big = Image.new("RGBA", (W, H))
     db = ImageDraw.Draw(big)
     for dx, sz in ((-95, 90), (105, 100), (0, 150)):
-        peak(db, P(900, 250)[0] + dx, P(900, 250)[1] + (0 if dx else 20), sz, True, rng)
+        peak(db, P(900, 250)[0] + dx, P(900, 250)[1] + (0 if dx else 20), sz, True, rng, big)
     over = Image.alpha_composite(over, big)
     img = Image.alpha_composite(img, over)
     # clouds over the unexplored north-west and a corner of the sea, as Hisui's map keeps them
     cl = Image.new("RGBA", (W, H))
     dc = ImageDraw.Draw(cl)
-    for x, y, w in ((240, 110, 440), (700, 70, 380), (1120, 150, 340), (1520, 70, 360), (1840, 200, 260), (330, 300, 300),
-                    (1700, 1180, 340), (130, 1150, 300)):
+    for x, y, w in ((230, 80, 380), (560, 50, 300), (1830, 100, 300), (1640, H - 90, 340), (180, H - 100, 300), (1080, H - 60, 260)):
         cloud(dc, x, y, w, rng)
     img = Image.alpha_composite(img, cl)
     lab = Image.new("RGBA", (W, H))
     dl = ImageDraw.Draw(lab)
-    shift = {"Mahogany Town": (-40, 0), "Blackthorn City": (60, 0), "Cherrygrove City": (-60, 6), "New Bark Town": (40, 6),
+    shift = {"Mahogany Town": (10, 0), "Blackthorn City": (60, 0), "Ecruteak City": (-70, 0), "Goldenrod City": (-30, 0), "Cherrygrove City": (-60, 6), "New Bark Town": (40, 6),
              "Cianwood City": (0, 10)}
     for name, x, y, kind in PLACES:
         x, y = P(x, y)
         dx, dy = shift.get(name, (0, 0))
         label(dl, name, x + dx, y + 24 + dy, 32 if kind == "city" else 28, FONT)
+    label(dl, "Kanto", *P(1050, 300), 34, FONT)   # (Kanto runs on off the east edge)
     for name, x, y in SPOTS:
         x, y = P(x, y)
         label(dl, name, x, y + 8, 22, FONT)
@@ -372,7 +415,7 @@ def paint(art):
     rgb *= (.94 + .09 * grain)[..., None]
     yy, xx = np.mgrid[0:H, 0:W]
     v = ((xx / W - .5) ** 2 * 1.2 + (yy / H - .5) ** 2 * 1.4)
-    rgb = blend(rgb, (120, 92, 58), np.clip(v * 1.2 - .2, 0, .35))
+    rgb = blend(rgb, (120, 92, 58), np.clip(v * 1.0 - .22, 0, .22))
     rgb = blend(rgb, PAPER, .05)
     return Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8))
 
