@@ -73,6 +73,32 @@ def best(n, x, y, want, skip):
     return h, (far if far is not None else 0.0)
 
 
+def seam_pairs(a, b):
+    """Walked tiles of a and of b side by side in the world (each open in its own map only), 2-8 m apart."""
+    out = []
+    wa, _fa, _ma, oa, _sa = heights(a)
+    wb, _fb, _mb, ob, _sb = heights(b)
+    pa = [int(round(PL.GEO[a]["origin"][0] / 2)), int(round(-PL.GEO[a]["origin"][1] / 2))]
+    pb = [int(round(PL.GEO[b]["origin"][0] / 2)), int(round(-PL.GEO[b]["origin"][1] / 2))]
+    ox, oy = pb[0] - pa[0], pb[1] - pa[1]   # (b's (0, 0) in a's tiles)
+
+    def b_open(x, y):   # (a's tile (x, y) in b)
+        u, v = x - ox, y - oy
+        return 0 <= v < ob.shape[0] and 0 <= u < ob.shape[1] and ob[v, u]
+    ys, xs = np.nonzero(oa)
+    for x, y in zip(xs.tolist(), ys.tolist()):
+        if b_open(x, y):
+            continue
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            x2, y2 = x + dx, y + dy
+            if not b_open(x2, y2) or (0 <= y2 < oa.shape[0] and 0 <= x2 < oa.shape[1] and oa[y2, x2]):
+                continue
+            ha, hb = wa[y, x], wb[y2 - oy, x2 - ox]
+            if ha == ha and hb == hb and STEP < abs(ha - hb) < PL.LAYER:
+                out.append((a, (x, y), b, (x2 - ox, y2 - oy)))
+    return out
+
+
 pairs = []   # (map a, tile a, map b, tile b): the two tiles that should stand at one height
 for k, r in seams.items():
     if MODE == "cross" and ">" in k:
@@ -84,12 +110,11 @@ for k, r in seams.items():
             to = (ma.get("edge_to") or {}).get("%d,%d" % (x, y))
             if to:
                 pairs.append((a, (x, y), b, tuple(to)))
-    if MODE == "seam" and "|" in k:
+    if MODE == "seam" and "|" in k and (r.get("step") or 0):
         a, b = k.split("|")
         if a.startswith(HELD) and b.startswith(HELD):
             continue
-        for ta, tb in (r.get("pairs_step") or []) + (r.get("pairs_gap") or []):
-            pairs.append((a, tuple(ta), b, tuple(tb)))
+        pairs += seam_pairs(a, b)
 moves, held = {}, collections.Counter()
 for a, ta, b, tb in pairs:
     wa, wb = heights(a)[0], heights(b)[0]
