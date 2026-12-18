@@ -58,10 +58,11 @@ for key in sorted(KALOS):
     if m.get("rooms") is not None or "trainer_spots" not in m and key.endswith("_TOWN"):
         st = town(key, _start(m))
         live = st._live() if hasattr(st, "_live") else None
-        ring = key in ("LUMIOSE_CITY", "LUMIOSE_SOUTH_WEST", "LUMIOSE_NORTH", "LUMIOSE_NORTH_EAST")   # (11-29: X's rail boulevards - the ring camera round Prism Tower)
-        want = [50.0, 24.0, 30.0] if ring else [52.0, 22.0, 30.0]
-        check(live is not None and list(live[0].cam)[:3] == want and (len(live[0].cam) == 8) == ring,
-              f"{key}: live from X's own scene, " + ("the ring-road camera round Prism Tower" if ring else "Jordan's camera"))
+        # (12-17, Jordan: "use the real game cameras" - Pokemon X's own, read from its file: assets/data/game_cameras.json,
+        #  game_cameras checks its areas; the boulevards' ring camera and the 11-29 pick are gone)
+        want = [round(float(v), 3) for v in __import__("src.dungeon.live3d", fromlist=["game_cams"]).game_cams()["kalos"]["cam"][:3]]
+        check(live is not None and [round(float(v), 3) for v in live[0].cam[:3]] == want,
+              f"{key}: live from X's own scene, X's own camera ({[round(float(v), 2) for v in live[0].cam[:3]] if live else None})")
         ms = _timed(st)
         check(ms < 40, f"{key}: {ms:.1f} ms a frame")
         for rname, rm in (m.get("rooms") or {}).items():
