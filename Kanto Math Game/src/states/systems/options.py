@@ -28,6 +28,8 @@ class OptionsState(GameState):
         self.tab_rects = [pygame.Rect(16 + i * (tab_w + 10), H + 10, tab_w, 54) for i in range(len(self.tabs))]
         self.bar = pygame.Rect(16, h - 86, w - 32, 78)
         self.levels = [{"key": "AUTO", "name": "AUTO", "desc": ""}] + [{"key": lv["id"], "name": lv["name"], "desc": lv["desc"]} for lv in game.math.levels]
+        from src.core import math_off
+        self.levels.append({"key": math_off.OFF, "name": math_off.NAME, "desc": math_off.DESC})   # (12-17: no questions at all)
         gap, top = 10, H + 76
         card_w, card_h = (w - 32 - 2 * gap) // 3, 72
         self.level_rects = [pygame.Rect(16 + (i % 3) * (card_w + gap), top + (i // 3) * (card_h + gap), card_w, card_h) for i in range(len(self.levels))]
@@ -90,6 +92,10 @@ class OptionsState(GameState):
 
     def _new_preview(self):
         level = self.story.get_math_level()
+        from src.core import math_off
+        if math_off.on(self.story):
+            self.preview = None
+            return
         for _ in range(20):
             self.preview = self.game.math.generate(level, 3)[0]
             if self.preview.endswith("= ?"):
@@ -174,8 +180,12 @@ class OptionsState(GameState):
             theme.shadow_text(screen, label, self._fit(label, right.left - left.right - 16), mid, r.centery, align="center")
         theme.draw_textbox(screen, self.bar)
         if self.tabs[self.tab] == "MATH":
-            text = f"Example:  {self.preview}"
-            theme.math_text(screen, text, f["label"], self.bar.centerx, self.bar.centery)
+            if self.preview is None:   # (math OFF)
+                from src.core import math_off
+                theme.shadow_text(screen, math_off.TEXT, self._fit(math_off.TEXT, self.bar.w - 48), self.bar.centerx, self.bar.centery - 12, align="center")
+            else:
+                text = f"Example:  {self.preview}"
+                theme.math_text(screen, text, f["label"], self.bar.centerx, self.bar.centery)
         elif rows:
             desc = rows[min(self.row, len(rows) - 1)][4]
             theme.shadow_text(screen, desc, self._fit(desc, self.bar.w - 48), self.bar.x + 24, self.bar.centery - 12)
@@ -191,7 +201,7 @@ class OptionsState(GameState):
         for entry, r in zip(self.levels, self.level_rects):
             picked = entry["key"] == self.story.math_difficulty
             theme.card(screen, r, selected=picked, accent=accent)
-            name = entry["name"] if entry["key"] == "AUTO" else f"{entry['key']}. {entry['name']}"
+            name = entry["name"] if entry["key"] in ("AUTO", "OFF") else f"{entry['key']}. {entry['name']}"
             theme.shadow_text(screen, name, self._fit(name, r.w - 50), r.x + 14, r.y + 8, color=theme.shade(accent, 0.8) if picked else theme.TEXT)
             note = self._level_note(entry)
             theme.shadow_text(screen, note, self._fit(note, r.w - 28, ("caption", "tiny")), r.x + 14, r.bottom - 30, color=(96, 102, 122))

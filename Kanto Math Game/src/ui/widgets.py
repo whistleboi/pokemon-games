@@ -436,8 +436,22 @@ class MathBattleUI(UIElement):
             return True
         return self.answer_grid.handle_event(event)
 
+    def answer_itself(self):
+        """Math OFF (12-17): no question shown - the right answer is given for you, once, the first time the panel would
+        be drawn (so the screen that made it has finished setting up). True if it did (or already has)."""
+        from src.core import math_off
+        if not math_off.on(self.game):
+            return False
+        if not getattr(self, "_auto_done", False):
+            self._auto_done = True
+            ans = self.game.math.answer_to(self.problem_str)
+            self.on_click(math_off.right(self.options, ans))
+        return True
+
     def draw(self, surface):
         if not self.visible:
+            return
+        if self.answer_itself():
             return
         from src.ui import theme
         theme.draw_textbox(surface, self.rect)

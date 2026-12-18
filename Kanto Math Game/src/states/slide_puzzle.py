@@ -55,6 +55,9 @@ class SlidePuzzleState(GameState):
         story = game.story_manager
         self.level = level or (story.get_math_level() if hasattr(story, "get_math_level") else 1)
         self.side, self.values = numbers(self.level, self.rng)
+        from src.core import math_off
+        if math_off.on(game):   # (math OFF, 12-17: no counting - plain 1, 2, 3... on the board its size would be)
+            self.values = list(range(1, len(self.values) + 1))
         self.board = shuffled(self.side, self.rng)
         self.on_done = on_done
         self.title = title

@@ -105,6 +105,9 @@ class AmieState(_MenuState):
         if self.phase != "PLAY":
             return
         elapsed = pygame.time.get_ticks() - self.asked_at
+        from src.core import math_off
+        if math_off.on(self.game):   # (math OFF: a plain right answer, not a quick one - 12-17)
+            elapsed = PLAY_TIME_MS * 3 // 4
         name = self.mon.display_name.upper()
         if self.options[index] != self.answer:
             msg = f"{name} tilted its head, confused."

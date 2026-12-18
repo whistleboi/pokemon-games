@@ -156,11 +156,17 @@ class TargetPractice(Minigame):
             col = (int(130 + 80 * k), int(190 + 40 * k), 250) if k < 0.45 else (int(90 + 30 * k), int(150 + 30 * k), 80)
             pygame.draw.rect(screen, col, (0, a.top + i, self.W, 8))
         f = self.fonts
+        from src.core import math_off
+        off = math_off.on(self.game)   # (math OFF, 12-17: no numbers - the one to hit has a gold ring, as quick as ever)
         for i, (rect, n, look) in enumerate(self.targets):
             pygame.draw.line(screen, (110, 80, 50), (rect.centerx, rect.bottom - 20), (rect.centerx, rect.bottom + 40), 6)
             pygame.draw.circle(screen, (245, 240, 230), rect.center, rect.w // 2)
-            pygame.draw.circle(screen, (200, 60, 60), rect.center, rect.w // 2, 6)
+            gold = off and str(n) == str(self.question[1])
+            pygame.draw.circle(screen, (240, 190, 40) if gold else (200, 60, 60), rect.center, rect.w // 2, 12 if gold else 6)
             screen.blit(self._look(look, rect.w - 40), (rect.x + 20, rect.y + 10))
+            if off:
+                theme.shadow_text(screen, str(i + 1), f["label"], rect.x + 8, rect.y + 4, color=(255, 255, 255))
+                continue
             badge = pygame.Rect(0, 0, 90, 44)
             badge.midtop = (rect.centerx, rect.bottom - 30)
             theme.draw_textbox(screen, badge)
@@ -169,7 +175,7 @@ class TargetPractice(Minigame):
         box = pygame.Rect(0, 0, 560, 64)
         box.midtop = (self.W // 2, a.top + 14)
         theme.draw_textbox(screen, box)
-        theme.shadow_text(screen, self.question[0], f["button"], box.centerx, box.centery - f["button"].get_height() // 2,
+        theme.shadow_text(screen, "Hit the gold target!" if off else self.question[0], f["button"], box.centerx, box.centery - f["button"].get_height() // 2,
                           align="center")
         theme.shadow_text(screen, f"SCORE {self.score:,} / {GOAL:,}", f["button"], 30, a.bottom - 60, color=(255, 255, 255))
         theme.shadow_text(screen, f"TIME {max(0, self.left) // FPS}", f["button"], self.W - 220, a.bottom - 60, color=(255, 255, 255))

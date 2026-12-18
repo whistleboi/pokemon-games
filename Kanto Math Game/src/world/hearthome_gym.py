@@ -80,6 +80,13 @@ def event(state, ev, lines, show):
 
     def ask():
         game.change_state(PickListState(game, state, problem, pick, chose))
+    from src.core import math_off
+    if math_off.on(game) and ans in options:   # (math OFF, 12-17: Platinum's own way - the right door's clue glows, and it's open)
+        i = options.index(ans)
+        intro = ["A faint light glows on the floor in the dark...", f"It points to the {doors[i]} door!"]
+
+        def ask():
+            chose(i)
     say = getattr(state, "show_message", None)
     if say:
         say(intro, callback=ask)

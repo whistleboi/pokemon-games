@@ -95,8 +95,19 @@ class BerryCrushState(GameState):
             done(powder)
 
     # ---------------------------------------------------------------- events
+    def _off(self):
+        from src.core import math_off   # (math OFF, 12-17: no sums - each press is a tap of PRESS, as FireRed's A button: quick ones crush harder)
+        return math_off.on(self.game)
+
+    def _press(self):
+        problem, correct, options = self.problem
+        from src.core import math_off
+        self.answer(math_off.right(options, correct))
+
     def _answer_rects(self):
         W, H = self.game.width, self.game.height
+        if self._off():
+            return [pygame.Rect(W // 2 - 200, int(H * 0.68), 400, 110)]
         bw = 230
         x0 = W // 2 - (3 * bw + 2 * 30) // 2
         return [pygame.Rect(x0 + i * (bw + 30), int(H * 0.72), bw, 100) for i in range(3)]
@@ -107,6 +118,9 @@ class BerryCrushState(GameState):
             click = e.type == pygame.MOUSEBUTTONDOWN and e.button == 1
             if self.mode == "READY" and (ok or click):
                 self._next_sum()
+            elif self.mode == "SUM" and self._off():
+                if (ok or click) and (not click or self._answer_rects()[0].collidepoint(e.pos)):
+                    self._press()
             elif self.mode == "SUM":
                 if click:
                     for i, r in enumerate(self._answer_rects()):
@@ -172,8 +186,20 @@ class BerryCrushState(GameState):
             box = pygame.Rect(0, 0, 820, 120)
             box.center = (W // 2, int(H * 0.8))
             theme.draw_textbox(screen, box)
-            theme.shadow_text(screen, "Answer the sums to drive the crusher down!", fonts["button"], box.centerx, box.y + 26, align="center")
-            theme.shadow_text(screen, "Quick answers crush harder. Tap to start.", fonts["label"], box.centerx, box.y + 70, align="center")
+            off = self._off()
+            theme.shadow_text(screen, "Press to drive the crusher down!" if off else "Answer the sums to drive the crusher down!",
+                              fonts["button"], box.centerx, box.y + 26, align="center")
+            theme.shadow_text(screen, ("Quick presses" if off else "Quick answers") + " crush harder. Tap to start.", fonts["label"],
+                              box.centerx, box.y + 70, align="center")
+        elif self.mode == "SUM" and self._off():
+            r = self._answer_rects()[0]
+            theme.card(screen, r, hover=r.collidepoint(mouse), accent=theme.BAG)
+            theme.shadow_text(screen, "PRESS!", fonts["big"], r.centerx, r.centery - fonts["big"].get_height() // 2, align="center")
+            k = max(0.0, self.sum_left / max(1, self.sum_full))
+            track = pygame.Rect(W // 2 - 300, int(H * 0.72) + 112, 600, 12)
+            pygame.draw.rect(screen, (60, 64, 80), track, border_radius=6)
+            pygame.draw.rect(screen, theme.POKEMON if k > 0.5 else theme.BAG if k > 0.2 else theme.FIGHT,
+                             (track.x, track.y, max(6, int(track.w * k)), track.h), border_radius=6)
         elif self.mode == "SUM":
             problem, correct, options = self.problem
             q = pygame.Rect(0, 0, max(380, fonts["big"].size(problem)[0] + 120), 84)

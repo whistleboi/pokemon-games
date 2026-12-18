@@ -54,5 +54,5 @@ class UIManager:
         return left
 
     def draw(self, surface):
-        for element in self.elements:
+        for element in list(self.elements):   # (a copy: an answer panel may answer itself while drawn, math OFF)
             element.draw(surface)

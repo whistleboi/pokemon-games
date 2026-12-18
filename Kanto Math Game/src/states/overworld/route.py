@@ -11,6 +11,7 @@ from src.ui.dialogue import ClassicDialogueBox
 from src.ui.widgets import Button
 from src.ui.panels import CommandButton
 from src.ui import theme
+from src.core import math_off
 from src.world.boss import BossManager
 from src.world import hoenn
 from src.world import black_fog
@@ -531,7 +532,13 @@ class PlayState(RouteMenu, RouteEncounters, RouteActions, RouteCatch, GameState)
                     if self.catch_selection_active:
                         self.check_selection(event.pos)
                     elif not self.dialogue_box.visible:
-                        self.check_answer(event.pos)
+                        if math_off.on(self.game):   # (12-17, math OFF: tap a Pokemon - the boss anywhere - and the ball goes)
+                            if self.boss_manager.in_boss_mode:
+                                self.throw_math_off()
+                            else:
+                                self.check_selection(event.pos)
+                        else:
+                            self.check_answer(event.pos)
 
     def check_selection(self, pos):
         """Allows the player to click a Pokemon sprite to target it for catching."""
@@ -550,6 +557,8 @@ class PlayState(RouteMenu, RouteEncounters, RouteActions, RouteCatch, GameState)
                 self.catch_selection_active = False
                 self.question_timer = self.game.story_manager.timer_frames(30)
                 self.dialogue_box.visible = False
+                if math_off.on(self.game):   # (math OFF: no question - the ball goes at once)
+                    self.throw_math_off(i)
                 return
 
     def _open_pokedex(self):
@@ -613,7 +622,7 @@ class PlayState(RouteMenu, RouteEncounters, RouteActions, RouteCatch, GameState)
         if self.boss_manager.boss_intro_timer > 0:
             return
 
-        if self.pause_timer == 0 and not self.ball_active and not self.catch_selection_active:
+        if self.pause_timer == 0 and not self.ball_active and not self.catch_selection_active and not math_off.on(self.game):
             self.question_timer -= 1
             if self.question_timer <= 0:
                 self.handle_timeout()
@@ -847,7 +856,8 @@ class PlayState(RouteMenu, RouteEncounters, RouteActions, RouteCatch, GameState)
                             r = p_info.image.get_rect(center=(dx, dy))
                             screen.blit(self.caught_indicator, (r.right - 60, r.top))
 
-            if self.pause_timer == 0 and not self.is_progression_paused and not self.dialogue_box.visible and not self.catch_selection_active:
+            if self.pause_timer == 0 and not self.is_progression_paused and not self.dialogue_box.visible and not self.catch_selection_active \
+                    and not math_off.on(self.game):
                 # The answer under each Pokemon, in the bottom bar: the battle's white answer card.
                 txt = str(self.options[i])
                 font = self.game.assets.fonts["num"]
@@ -868,7 +878,13 @@ class PlayState(RouteMenu, RouteEncounters, RouteActions, RouteCatch, GameState)
             for r in self.answer_btn_rects:
                 pygame.draw.rect(screen, (255, 0, 255), r, 2)
 
-        if self.pause_timer == 0 and not self.is_progression_paused and not self.catch_selection_active:
+        if self.pause_timer == 0 and not self.is_progression_paused and not self.catch_selection_active and math_off.on(self.game):
+            hint = "Tap the Pokemon to throw a ball!" if self.boss_manager.in_boss_mode else "Tap a Pokemon to throw a ball!"
+            card = pygame.Rect(0, 0, self.game.assets.fonts["label"].size(hint)[0] + 80, 70)   # (math OFF: no question card)
+            card.center = (width // 2, 80)
+            theme.draw_textbox(screen, card)
+            theme.shadow_text(screen, hint, self.game.assets.fonts["label"], card.centerx, card.centery - 12, align="center")
+        elif self.pause_timer == 0 and not self.is_progression_paused and not self.catch_selection_active:
             # The question on a card at the top (the battle's text box style), the time left
             # as a bar along its bottom.
             qfont = self.game.assets.fonts["big"]

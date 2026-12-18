@@ -1184,7 +1184,9 @@ class StoryManager:
         return 10 ** 8 if mode == "OFF" else int(seconds * FPS * (1.5 if mode == "LONG" else 1))
 
     def note_answer(self, problem, right, quick=False):
-        """Every question answered, for Math Stats."""
+        """Every question answered, for Math Stats (none while math is OFF: nothing was asked)."""
+        if str(self.math_difficulty).upper() == "OFF":
+            return
         s = self.math_stats
         s["right" if right else "wrong"] += 1
         s["streak"] = s["streak"] + 1 if right else 0

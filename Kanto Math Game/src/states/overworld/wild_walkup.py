@@ -491,6 +491,9 @@ class WildWalkUps:
         self.problem_str, self.correct_ans, self.options = self.generate_math_set(self._wu_total(), num_options=3)
         self.math_timer = self.math_full = self.game.story_manager.timer_frames(self._math_seconds())
         sw["phase"], sw["t"] = "ASK", 0
+        from src.core import math_off
+        if math_off.on(self.game):   # (12-17, math OFF: no question - your Pokemon just attacks, as a right answer)
+            self._sw_shot(True)
 
     def _math_seconds(self):
         from src.states.overworld import dungeon

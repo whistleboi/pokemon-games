@@ -64,9 +64,10 @@ class SuperTrainingState(_MenuState):
     def begin(self, level):
         self.level, self.asked, self.right = level, 0, 0
         spec = st.LEVELS[level]
-        self.say([f"{st.LABEL[self.stat]} regimen, level {level}!",
-                  f"{spec['problems']} problems, {spec['ms'] // 1000} seconds each. Get {spec['need']} right to clear it!"],
-                 self.ask)
+        from src.core import math_off
+        how = ("Math is off: your Pokemon runs the regimen!" if math_off.on(self.game)   # (12-17: no problems shown)
+               else f"{spec['problems']} problems, {spec['ms'] // 1000} seconds each. Get {spec['need']} right to clear it!")
+        self.say([f"{st.LABEL[self.stat]} regimen, level {level}!", how], self.ask)
 
     def ask(self):
         self.put_problem(self.game.math.generate(self.story.get_math_level(), num_options=4), "PLAY")

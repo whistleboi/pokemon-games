@@ -259,6 +259,9 @@ class PoffinCookState(_MenuState):
         if self.phase != "STIR":
             return
         elapsed = pygame.time.get_ticks() - self.asked_at
+        from src.core import math_off
+        if math_off.on(self.game):   # (math OFF: a plain right answer, not a quick one - 12-17)
+            elapsed = self.limit * 3 // 4
         if self.options[index] != self.answer:
             self.mistakes += 1
             msg = "Oops! Some batter spilled out!"

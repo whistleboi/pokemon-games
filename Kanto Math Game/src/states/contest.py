@@ -451,7 +451,8 @@ class ContestState(GameState):
 
     def on_answer(self, index):
         correct = self.options[index] == self.answer
-        quick = pygame.time.get_ticks() - self.asked_at <= QUICK_ANSWER_MS
+        from src.core import math_off
+        quick = pygame.time.get_ticks() - self.asked_at <= QUICK_ANSWER_MS and not math_off.on(self.game)   # (math OFF: a plain right answer, not a quick one - 12-17)
         self.math_ui.set_visibility(False)
         lines = self._player_appeal(correct, quick)
         rest = lines[1:]

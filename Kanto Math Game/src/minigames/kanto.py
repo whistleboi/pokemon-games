@@ -71,6 +71,18 @@ class _Choice(Minigame):
             if self.wait == 0 and self.after:
                 fn, self.after = self.after, None
                 fn()
+        self._math_off_step()
+
+    def _math_off_step(self):
+        """Math OFF (12-17): no sums - each step is shown without its numbers and taken for you, as a right answer."""
+        from src.core import math_off
+        if self.wait or self.picked is not None or self.phase != "PLAY" or not math_off.on(self.game):
+            return
+        self.prompt = "Math is off - the way opens for you!"
+        self.options = [("", ok) for _label, ok in self.options]
+        right = next((i for i, (_l, ok) in enumerate(self.options) if ok), None)
+        if right is not None:
+            self._choose(right)
 
     def on_tap(self, pos):
         for i, rect in enumerate(self.choice_rects()):

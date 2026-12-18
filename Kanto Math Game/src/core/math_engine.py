@@ -85,13 +85,15 @@ class MathEngine:
 
     def resolve_level(self, setting, region="KANTO", badges_in_region=0):
         """setting is AUTO or a level id. Returns a concrete level id."""
-        if setting == AUTO or setting is None:
+        if setting == AUTO or setting is None or setting == "OFF":   # (OFF: no questions, but a level for what else uses it)
             return self.auto_level(region, badges_in_region)
         return self.clamp_level(setting)
 
     def describe(self, setting, region="KANTO", badges_in_region=0):
         """Short label for UI, e.g. 'AUTO (GREAT BALL)'."""
         level = self.level_by_id[self.resolve_level(setting, region, badges_in_region)]
+        if setting == "OFF":
+            return "OFF"
         if setting == AUTO or setting is None:
             return f"AUTO ({level['name']})"
         return level["name"]
@@ -104,7 +106,21 @@ class MathEngine:
         Returns (problem_str, correct_answer, options).
         Same contract the old generate_math_set() had, so every caller
         (catching, battles, starter pick, PokeMath Infinite) keeps working.
+        Each answer is kept a while by its question (answer_to), so a screen that only has the question and options
+        (the answer panel, with math OFF: src/core/math_off.py) can still pick the right one.
         """
+        problem, ans, options = self._make(level_id, num_options)
+        recent = self.__dict__.setdefault("_recent", {})
+        recent[str(problem)] = ans
+        while len(recent) > 64:
+            del recent[next(iter(recent))]
+        return problem, ans, options
+
+    def answer_to(self, problem):
+        """The answer to a question made here lately (None if it wasn't)."""
+        return self.__dict__.get("_recent", {}).get(str(problem))
+
+    def _make(self, level_id, num_options=3):
         level = self.level_by_id[self.clamp_level(level_id)]
         op = _weighted_pick(level["ops"])
         a, b, c = self._make_fact(op, level)

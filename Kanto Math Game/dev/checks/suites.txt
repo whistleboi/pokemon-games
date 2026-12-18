@@ -96,6 +96,7 @@ field_moves            systems  world,quick     # (12-13: Dig, Teleport, Sweet S
 wild_items             systems  battle,quick    # (12-13: wild held items 50/5/1% and egg moves, from the games' lists - src/pokemon/wild_items.py)
 pokerus                systems  battle,quick    # (12-13: Pokerus caught / spread / cured, double effort points; Pokemon-Amie from the MENU in every region - src/pokemon/pokerus.py)
 super_training         systems  battle,quick    # (12-13: Super Training - regimens as timed math, training bags, base points 252 / 510; from the MENU everywhere)
+math_off               systems  battle,wild,menu    # (12-17: math OFF - no question anywhere; battle, catching, minigames, care screens, co-op; back on asks again)
 field_abilities        systems  battle,quick    # (12-13: field abilities batch 1 - encounter rate, type pullers, Synchronize, Cute Charm, Hustle, Intimidate, Compound Eyes, Pickup, Honey Gather)
 scenery                systems  world,quick     # (12-14: animated scenery - tall grass hides your legs, leaves fly up; a wake as you surf, puddles splash, glints on the sea)
 area_memory            systems  world           # (12-14: memory over a 64-area walk - each area's map let go of as you leave it, src/core/area_memory.py)

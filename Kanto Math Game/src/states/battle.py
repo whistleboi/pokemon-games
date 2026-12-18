@@ -478,8 +478,16 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
     def start_math_phase(self):
         self.phase = "BATTLE"
         self.action_menu.set_visibility(False)
-        self.math_ui.set_visibility(True)
         self.dialogue_box.set_visibility(False)
+        from src.core import math_off
+        if math_off.on(self.game):   # (12-17, math OFF: no question - the move goes as a plain right answer, no quick bonus;
+            self._answer_mode, self._answer_correct = None, True   #  the next frame's tick plays the turn, as after the cheer)
+            if self.math_ui:
+                self.math_ui.feedback = None
+                self.math_ui.set_visibility(False)
+            self.phase = "ANSWER_FEEDBACK"
+            return
+        self.math_ui.set_visibility(True)
         self._question_at = pygame.time.get_ticks()  # hidden timer for quick-answer bonuses
 
     def trigger_outro(self, win):
@@ -1315,7 +1323,8 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         they cheer the foe's instead (a knockout gets a cheer too, for the side that scored it: battle_double's faints,
         F10 12-13). Then the turn as ever."""
         lines = []
-        if self.battle_options.get("crowd"):
+        from src.core import math_off
+        if self.battle_options.get("crowd") and not math_off.on(self.game):   # (math OFF: no answers, no runs of them to cheer)
             run = self.__dict__.setdefault("_crowd_run", {"right": 0, "wrong": 0})
             run["right"], run["wrong"] = (run["right"] + 1, 0) if correct else (0, run["wrong"] + 1)
             side = None
