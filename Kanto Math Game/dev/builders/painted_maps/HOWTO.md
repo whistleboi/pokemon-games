@@ -53,6 +53,13 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
    `python dev/builders/painted_map.py kanto kanto_1024.png --masks masks.png`
    Blue is sea, green is land, brown is mountains and white is snow. Fix stray bits with simple boxes, as
    Johto's file does (`sea |= (yy > 560) & (xx < 300)`).
+   - **Specks:** artwork with Pokémon drawn on it (Let's Go's Kanto) reads as dozens of little lakes and islands. Set
+     `MIN_BLOB = 400`: lakes and islands smaller than that (in artwork pixels) disappear. Real small ones stay if you list
+     a point inside each in `KEEP = [(x, y), ...]` (Seafoam Islands, Cinnabar, the Whirl Islands).
+   - **Mountains the art doesn't show:** if the art is all green, `rules()` finds no highland. Place the ranges by hand:
+     `HILLS = [(x, y, width, height), ...]`, ovals in artwork pixels (Kanto: Mt. Moon, Rock Tunnel, Victory Road and the
+     Indigo Plateau's range, the range along the Johto border). `SNOWS` works the same way for snowy ground.
+   - **Woods:** `FORESTS = [(x, y, width, height), ...]` makes thick, dark woods with crowded pines (Viridian Forest).
    - `ML, MT, MR, MB` add sea around the art.
    - `COAST_LEFT`, `COAST_TOP`, `COAST_RIGHT` and `COAST_BOTTOM` close the land on that side. Otherwise the land runs on
      off the map, as Johto's north does under fog.
@@ -124,6 +131,8 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
 
 - A painting takes about 8 seconds. `--masks` is instant, so get `rules()` right first.
 - Labels: city names are 32 px and town names 28. Keep them off the routes' dots and off each other.
-- Woods come from noise (`forest_field`). If a region's art shows big forests in a place (Viridian Forest, Ilex), more
-  pines there is fine, but keep the painter shared.
+- Woods come from noise (`forest_field`) plus the region's `FORESTS`. Keep the painter shared: put region things in the
+  region's file.
+- Keep the land off the frame where the game has sea: set `COAST_RIGHT`/`COAST_BOTTOM` (and the margins `MR`/`MB`) so a
+  shoreline shows. Let land run off an edge only toward a neighbouring region, and name it with `EXTRA_LABELS`.
 - Keep each region's file self-contained. Every region should look like the same artist drew it.
