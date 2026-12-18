@@ -119,8 +119,8 @@ class MoveAnimation:
                 self._sounds[path] = None
         sound = self._sounds[path]
         if sound:
-            from src.core.music import VOLUME
-            sound.set_volume(VOLUME * t.get("volume", 100) / 100)
+            from src.config import sfx_volume
+            sound.set_volume(sfx_volume() * t.get("volume", 100) / 100)
             sound.play()
 
     # ------------------------------------------------------------------ placing

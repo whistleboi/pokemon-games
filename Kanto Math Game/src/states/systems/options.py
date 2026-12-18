@@ -68,8 +68,8 @@ class OptionsState(GameState):
                     ("Battle intros", [(True, "On"), (False, "Off")], *self._pref("battle_intros"), "The transition into a battle."),
                     ("Screen fade", [(True, "On"), (False, "Off")], *self._pref("screen_fade"), "The quick fade between screens.")]
         vols = [(n, str(n)) for n in range(11)]
-        return [("Music volume", vols, *self._pref("music"), "0 is silent, 5 is the usual level."),
-                ("Sound effects", vols, *self._pref("sfx"), "Cries and button sounds. New sounds use this right away.")]
+        return [("Music volume", vols, *self._pref("music"), "0 is silent, 10 is full volume."),
+                ("Sound effects", vols, *self._pref("sfx"), "Cries, button sounds and the read-aloud voice.")]
 
     def _top(self):
         H = theme.HEADER_H

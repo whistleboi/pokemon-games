@@ -206,6 +206,8 @@ def follower_names(game, pokemon):
         own = next((int(k) for k, m in fm.items() if int(m.get("id", 0)) == raw
                     and str(m.get("form", "")).lower() == form), None)
     names = [FORM_SHEETS[own]] if own in FORM_SHEETS else []
+    if getattr(pokemon, "ow_look", None):   # (a story battle's own look: a Starmobile's car, as its battle picture - Sprites 12-17)
+        names.insert(0, str(pokemon.ow_look))
     variant = str(((getattr(pokemon, "_form_state", None) or {}).get("form")) or "").lower()
     if form in ("mega", "gmax") and variant in ("pinkan", "valencia"):   # (a Mega Pinkan: 15_pinkan_mega, Jordan 11-23)
         names.append(f"{species}_{variant}_{form}")
@@ -6064,7 +6066,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return None
         form_key = str(getattr(pokemon, "form", "normal") or "normal").lower()
         _here = str(getattr(self.game.story_manager, "get_current_region", lambda: "")() or "")   # (a region's own sheet differs by region)
-        data = self._sprite(("follower_sheet", int(pokemon.id), pid, form_key, shiny, female, _here), sheet)
+        _look = getattr(pokemon, "ow_look", None)
+        data = self._sprite(("follower_sheet", int(pokemon.id), pid, form_key, shiny, female, _here, _look), sheet)
         if not data:
             return None
 
@@ -6078,7 +6081,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             #  stands beside you as that game draws them side by side; at the follower sheets' scale it was half that size)
             k = set_k or self._trainer_scale()
             return pygame.transform.scale(cell, (max(1, round(cell.get_width() * k)), max(1, round(cell.get_height() * k))))
-        return self._sprite(("follower", int(pokemon.id), pid, form_key, shiny, row, frame, female, _here), make)
+        return self._sprite(("follower", int(pokemon.id), pid, form_key, shiny, row, frame, female, _here, _look), make)
 
     def _sheet_frame(self, sheet, facing=(0, 1), col=None, frame=0, height=None, scale=None):
         """One cell of a Pokemon Journeys overworld sheet (4 x 4): a person's walking frame (col None: the

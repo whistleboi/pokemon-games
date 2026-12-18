@@ -1660,7 +1660,7 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
         "dialogue": {"player_won": ["Giacomo: Hm. That track had a beat I didn't expect.", "Giacomo: But the show's not over. Starmobile - drop in!"],
                      "player_lost": ["Giacomo: That's the end of your set. Come back when you've got rhythm."]}}},
     "paldea_starmobile": {"flag": "pd_giacomo", "battle": {   # (his Starmobile, the Segin Squad's Revavroom, Tera Dark)
-        "name": "Segin Starmobile", "class": "POKEMON", "sprite": "alt:966_starmobile_segin", "team": [966], "levels": [20], "tera": ["DARK"],
+        "name": "Segin Starmobile", "class": "POKEMON", "sprite": "alt:966_starmobile_segin", "on_map": True, "team": [966], "levels": [20], "tera": ["DARK"],
         "is_boss_battle": True, "no_catch": True, "rewards": {"balls": 5, "TM062": 1},
         "dialogue": {"player_won": ["The Starmobile sputtered to a stop!", "Giacomo: ...That's it. Segin Squad's done. The band breaks up.",
                                     "Giacomo: Take this TM, Foul Play. You earned it.", "(Your phone buzzes.) Cassiopeia: The Dark crew's base is down. One down, four to go."],
@@ -1686,7 +1686,7 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
         "dialogue": {"player_won": ["Mela: Tch! You actually burned through my Torkoal?", "Mela: Fine. Then you get the full blast - Starmobile, roll out!"],
                      "player_lost": ["Mela: Burned out already? Come back when you can take the heat."]}}},
     "paldea_schedar_starmobile": {"flag": "pd_mela", "battle": {   # (her Starmobile, the Schedar Squad's Revavroom, Tera Fire)
-        "name": "Schedar Starmobile", "class": "POKEMON", "sprite": "alt:966_starmobile_schedar", "team": [966], "levels": [27], "tera": ["FIRE"],
+        "name": "Schedar Starmobile", "class": "POKEMON", "sprite": "alt:966_starmobile_schedar", "on_map": True, "team": [966], "levels": [27], "tera": ["FIRE"],
         "is_boss_battle": True, "no_catch": True, "rewards": {"balls": 5, "TM038": 1},
         "dialogue": {"player_won": ["The Starmobile sputtered to a stop!", "Mela: ...Okay. You win. The Schedar Squad's done.",
                                     "Mela: Here - Flame Charge. Don't make me regret it.",
@@ -1758,7 +1758,7 @@ EVENTS.update({   # (Paldea batch 1, 12-07: Area One's end to the Treasure Hunt 
         "dialogue": {"player_won": ["Atticus: Alas... my verses falter.", "Atticus: Then hear the final stanza - Starmobile, rise!"],
                      "player_lost": ["Atticus: The poem ends here. Return when your spirit is stronger."]}}},
     "paldea_navi_starmobile": {"flag": "pd_atticus", "battle": {   # (his Starmobile, the Navi Squad's Revavroom, Tera Poison)
-        "name": "Navi Starmobile", "class": "POKEMON", "sprite": "alt:966_starmobile_navi", "team": [966], "levels": [32], "tera": ["POISON"],
+        "name": "Navi Starmobile", "class": "POKEMON", "sprite": "alt:966_starmobile_navi", "on_map": True, "team": [966], "levels": [32], "tera": ["POISON"],
         "is_boss_battle": True, "no_catch": True, "rewards": {"balls": 5, "TM102": 1},
         "dialogue": {"player_won": ["The Starmobile coughed out a cloud of smoke and stopped!", "Atticus: ...Defeated. The Navi Squad bows.",
                                     "Atticus: Take Gunk Shot. Let it remind you of this day.",
@@ -1950,7 +1950,7 @@ EVENTS.update({   # (Paldea Batch 7, 12-08: Nemona before Tulip's test, the Emot
         "dialogue": {"player_won": ["Ortega: No fair! That wasn't supposed to happen!", "Ortega: Fine! Then meet my Starmobile!"],
                      "player_lost": ["Ortega: Ha! Told you. Now get out of my base!"]}}},
     "paldea_ruchbah_starmobile": {"flag": "pd_ortega", "battle": {   # (his Starmobile, the Ruchbah Squad's Revavroom, Tera Fairy)
-        "name": "Ruchbah Starmobile", "class": "POKEMON", "sprite": "alt:966_starmobile_ruchbah", "team": [966], "levels": [50], "tera": ["FAIRY"],
+        "name": "Ruchbah Starmobile", "class": "POKEMON", "sprite": "alt:966_starmobile_ruchbah", "on_map": True, "team": [966], "levels": [50], "tera": ["FAIRY"],
         "is_boss_battle": True, "no_catch": True, "rewards": {"balls": 5, "TM079": 1},
         "dialogue": {"player_won": ["The Starmobile sputtered and rolled to a stop!", "Ortega: ...You beat me. The Ruchbah Squad is done.",
                                     "Ortega: Take Dazzling Gleam. Don't make it a big deal."],
@@ -1961,7 +1961,7 @@ EVENTS.update({   # (Paldea Batch 7, 12-08: Nemona before Tulip's test, the Emot
         "dialogue": {"player_won": ["Eri: You're strong... But I won't back down. Not yet!", "Eri: Starmobile - let's go!"],
                      "player_lost": ["Eri: I protect my crew. Come back when you're ready to face that."]}}},
     "paldea_caph_starmobile": {"flag": "pd_eri", "battle": {   # (her Starmobile, the Caph Squad's Revavroom, Tera Fighting)
-        "name": "Caph Starmobile", "class": "POKEMON", "sprite": "alt:966_starmobile_caph", "team": [966], "levels": [56], "tera": ["FIGHTING"],
+        "name": "Caph Starmobile", "class": "POKEMON", "sprite": "alt:966_starmobile_caph", "on_map": True, "team": [966], "levels": [56], "tera": ["FIGHTING"],
         "is_boss_battle": True, "no_catch": True, "rewards": {"balls": 5, "TM167": 1},
         "dialogue": {"player_won": ["The Starmobile let out a roar of smoke and stopped!", "Eri: ...It's over. The Caph Squad lost.",
                                     "Eri: Take Close Combat. You've earned it."],

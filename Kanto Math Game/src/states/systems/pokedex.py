@@ -10,7 +10,7 @@ from src.states.base import GameState
 from src.ui.panels import CommandButton
 from src.ui import theme
 from src.utils import Utils
-from src.config import GOLD, VOLUME
+from src.config import GOLD, sfx_volume
 from src.pokemon.data import Pokemon
 from src.pokemon import forms
 
@@ -250,7 +250,7 @@ def silhouette(img):
 
 def play_cry(game, pid):
     try:
-        pygame.mixer.Sound(game.assets.get_cry(pid)).play().set_volume(VOLUME)
+        pygame.mixer.Sound(game.assets.get_cry(pid)).play().set_volume(sfx_volume())
     except Exception:
         pass
 

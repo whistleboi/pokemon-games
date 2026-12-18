@@ -21,6 +21,9 @@ def has_center(game, key):
     if isinstance(m, dict) and ("center" in (m.get("rooms") or {}) or "center" in (m.get("buildings") or {}).values()
                                 or "center" in (m.get("inside") or {}).values()):
         return True
+    if isinstance(m, dict) and any(isinstance(o, dict) and str(o.get("action") or "").upper() == "HEAL"
+                                   for p in m.get("people") or [] for o in (p if isinstance(p, list) else [p])):
+        return True   # (12-17: Paldea's Centers stand outdoors, a nurse at a counter on the town's own map)
     return any(str(o.get("action") or "").upper() == "HEAL" for o in data.get("explore_options") or [])
 
 
