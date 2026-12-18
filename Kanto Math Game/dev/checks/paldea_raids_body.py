@@ -211,21 +211,32 @@ story.inventory = {}
 check(SV.drops(story, hs, "FIRE") and "ABILITY_PATCH" not in dict(SV.drops(story, hs, "FIRE")), "the first-time rewards once")
 wk7 = SV.this_week()
 F[SV.FLAG] = [wk7["key"]]
-st = route("PALDEA_MESAGOZA_WEST"); F.pop(R.FLAG, None)
-st._raid_rolls = {}
-st.action_max_raid(seven)
+# the way the game does: Mesagoza West's town map (Scarlet picked, as a player has by then), up to the black crystal, talk
+from src.states.overworld import CityState as _CS
+F.setdefault("paldea_version", "SCARLET"); F["beat_paldea_champion"] = True; F.pop(R.FLAG, None)
+story.current_area_key, story.last_area_key = "PALDEA_MESAGOZA_WEST", "PALDEA_MESAGOZA"
+g.walk_town_pos = g.walk_town_exit = g.walk_town_room = None
+g.change_state(_CS(g)); settle(30)
+tw = g.current_state
+spot = next((s for s, o in (getattr(tw, "people", None) or {}).items() if isinstance(o, dict) and o.get("crystal") == "SEVEN_STAR"), None)
+check(type(tw).__name__ == "WalkTownState" and spot is not None and tw._shown(tw.people[spot]),
+      f"Mesagoza West's map, the black crystal at {spot} (lit: the League beaten)")
+tw.player = (spot[0], spot[1] + 1); tw.facing = (0, -1)
+tw._talk(spot)
 from src.states.battle import WildBattleState as _WB
 for _ in range(600):
     cs = g.current_state
     if isinstance(cs, _WB) or isinstance(getattr(cs, "next_state", None), _WB):
         break
-    db = getattr(cs, "dialogue_box", None)
-    if db is not None and db.visible:
-        db.is_finished = True
-        if db.callback:
-            cb = db.callback; db.callback = None; cb()
+    for box in (getattr(cs, "npc_dialogue", None) if getattr(cs, "npc_active", False) else None, getattr(cs, "dialogue_box", None)):
+        if box is not None and getattr(box, "visible", True) and getattr(box, "callback", None):
+            box.is_finished = True
+            cb = box.callback; box.callback = None; cb()
+            break
     cs.update()
 cs = g.current_state; wb = cs if isinstance(cs, _WB) else getattr(cs, "next_state", None)
 check(isinstance(wb, _WB) and wb.opponent_pokemon.level == 100 and wb.opponent_pokemon.tera_type == wk7["tera"] and getattr(wb, "no_catch", False),
       f"the crystal's battle: {wk7['name']} Lv {getattr(getattr(wb, 'opponent_pokemon', None), 'level', '?')}, already caught -> no catch")
+check(getattr(wb, "back_to_town", False) and type(wb._map_to_go_back_to()).__name__ == "WalkTownState",
+      "after it: back on Mesagoza West's map")
 print(f"##### {len(fails)} failures")
