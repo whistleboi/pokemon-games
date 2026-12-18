@@ -92,4 +92,15 @@ with tempfile.TemporaryDirectory() as d:
 lifted = json.load(open("assets/3d/paldea/_lifted.json", encoding="utf-8"))
 check(len(lifted.get("P_INFERNAL_PASS", [])) > 2000, f"Infernal Pass's boulders stay lifted ({len(lifted.get('P_INFERNAL_PASS', []))})")
 
+import numpy as np
+from src.dungeon import live3d
+sea = np.zeros((16, 16, 4), np.uint8)
+sea[...] = (64, 120, 160, 255)
+sheet = np.array([[0, 13.5, 0], [4, 13.5, 0], [0, 13.5, 4]] * 2, "f4")
+check(live3d.is_water_sheet(sea) or live3d._water(sea, sheet), "Paldea's sea sheet is water to the ground sweep: never ground over your feet (12-17)")
+got, _ = ls.lift(place(flat(0, 0, 14, 14, 0.3), solid=False), covered=True)
+check(not got, f"...so wading in a shallow sea 0.3 deep: you stay in it, not on its surface ({len(got)} lifted)")
+_sea = [k for k in ("P_SOUTH_SEA_3", "P_NORTH_SEA_2", "P_NORTH_SEA_4") if any(abs(h - 13.5) < 0.01 for _t, h in lifted.get(k, []))]
+check(not _sea, f"no shallow sea of group 2 has you standing on the water's surface {_sea}")
+
 print("##### %d failures" % len(fails))

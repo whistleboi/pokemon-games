@@ -55,6 +55,8 @@ def hits(sc, tiles):
     for pi, (kind, rgba, v) in enumerate(sc.cap):
         if not len(v): continue
         solid = kind not in (2, 3) and (rgba.shape[-1] < 4 or (rgba[..., 3] >= 100).mean() > .9)
+        if solid and kind in (0, 1, 5) and (live3d.is_water_sheet(rgba) or live3d._water(rgba, v[:, :3])):
+            solid = False   # (12-17: the sea's sheet - you wade in it, it isn't ground over you; lift_sweep never stands you on it)
         T = v[:, :3].reshape(-1, 3, 3).astype("f8"); UV = v[:, 3:5].reshape(-1, 3, 2)
         n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); L = np.linalg.norm(n, axis=1)
         ok = np.abs(n[:, 1]) > np.maximum(1e-9, .5 * L)
