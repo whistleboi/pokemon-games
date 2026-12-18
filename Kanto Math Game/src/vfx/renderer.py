@@ -169,6 +169,8 @@ class BattleRenderer:
              anim_ctrl=None, fainting_side=None, trainer_x_offset=0, hide_opponent=False, show_fainted=False,
              move_anim=None, keep_battlers=False):
         w, h = self.game.width, self.game.height
+        keep_opp, keep_me = keep_battlers if isinstance(keep_battlers, tuple) else (keep_battlers, keep_battlers)   # (each side:
+        #  a Pokemon knocked out stays standing till its own fall - Jordan 12-17)
         screen.fill(BLACK)
         if background:
             screen.blit(background, (0, 0))
@@ -186,7 +188,7 @@ class BattleRenderer:
         # The foe.
         # (show_fainted: a knocked-out wild Pokemon stays in view for the catch window; both stay while a
         # move's text, animation and HP drop play: the blow lands before it faints)
-        if fainting_side != "opponent" and not hide_opponent and (opponent_pokemon.current_hp > 0 or show_fainted or keep_battlers) \
+        if fainting_side != "opponent" and not hide_opponent and (opponent_pokemon.current_hp > 0 or show_fainted or keep_opp) \
                 and (not anim_ctrl or anim_ctrl.hit_visible("opponent")):
             img = battle_sprite(opponent_pokemon, "opponent")
             ox, oy = 0, 0
@@ -212,7 +214,7 @@ class BattleRenderer:
                 self._shadow_fog(screen, opponent_pokemon, rect)
 
         # Your Pokemon.
-        if fainting_side not in ("player", "player_switch") and (player_pokemon.current_hp > 0 or keep_battlers) \
+        if fainting_side not in ("player", "player_switch") and (player_pokemon.current_hp > 0 or keep_me) \
                 and (not anim_ctrl or anim_ctrl.hit_visible("player")):
             img = battle_sprite(player_pokemon, "player")
             px, py = 0, 0
