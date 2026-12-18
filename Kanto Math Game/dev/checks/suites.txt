@@ -591,3 +591,4 @@ paldea_named           paldea   look    # (12-15, sign-off: nine named people on
 paldea_snacks          paldea   quick   # (12-12, F11b: Snacksworth's treats for Blueberry Quests and the 25 legends they call, each at Scarlet's own spot; the menu-era Terarium gone)
 paldea_ways            paldea   maps    # (12-12: every way between Paldea's, Kitakami's and the Terarium's maps leads back - on foot, swimming, climbing; no one-way doors)
 canon_species_paldea   paldea   dex   # (12-12, F14: every Paldea dex species (906-1025) in one playthrough, Scarlet and Violet each)
+town_maps              systems  ui                 # (12-17, Systems 2, Jordan: every region's Town Map in its own game's look as Hisui's: from a save, you, the goal and the Fly spots on the map's own points)
