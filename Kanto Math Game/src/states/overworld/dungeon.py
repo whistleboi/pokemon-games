@@ -5719,8 +5719,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     # ---------------------------------------------------------------- each frame
     def update(self):
-        if getattr(self, "run", None) is not None and getattr(self, "area_key", "").startswith("PALDEA_"):   # (the seamless trial: the next
-            __import__("src.world.seamless", fromlist=["tick"]).tick(self)                                  #  areas streamed in, 12-18)
+        if getattr(self, "run", None) is not None:   # (the seamless trial: the next areas streamed in, 12-18 - src/world/seamless.py)
+            __import__("src.world.seamless", fromlist=["tick"]).tick(self)
         if getattr(self, "_spin", 0) and getattr(self, "run", None) is not None:   # (an Orange ring whirlpool spinning you: no moving meanwhile)
             return self._spin_tick()
         if getattr(self, "_climb", None):   # (up or down the lighthouse's ladder, in sight: src/world/ladder_climb.py)
@@ -5895,7 +5895,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             if self._floor_theme == "distortion":   # (12-07, sky batch: the void is see-through - Platinum's own backdrop behind it, _draw_world)
                 _make0 = _make
                 _make = lambda: _art.see_through_void(_make0())
-            if max(len(grid), len(grid[0]) if grid else 0) > self.BIG_MAP:   # (12-07, Paldea's whole-area routes: 512 tiles a side is a
+            _sw = __import__("src.world.seamless", fromlist=["open_world"])   # (12-18, the seamless trial: an open-world map is seen in 3D -
+            _lazy = _sw.on(self.game) and _sw.open_world(self.game, self.area_key)   #  its flat picture, 2 s for the Wild Area, waits too)
+            if _lazy or max(len(grid), len(grid[0]) if grid else 0) > self.BIG_MAP:   # (12-07, Paldea's whole-area routes: 512 tiles a side is a
                 self._floor_surf = None                                      #  flat picture of gigabytes; made only if the flat view
                 self.__dict__["_floor_make"] = _make                         #  ever draws it - in live 3D it never does)
                 _r0 = own_roofs or m.get("roofs") or {}

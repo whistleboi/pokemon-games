@@ -1,7 +1,7 @@
 # Paldea's seamless trial (12-18, Systems 2 - Jordan: "Do the seamless map"): the open world walked with no screen between
 # areas. Each area's own 3D scene is the chunk (already in world space: assets/3d/paldea/_world.json, from
 # dev/tools/paldea_seamless_bake.py); the next areas stream in on a worker thread and draw beside this one; stepping over an
-# old seam swaps maps with no wipe. Behind Options > Gameplay > "Paldea world" (off: map by map, as before). src/world/seamless.py
+# old seam swaps maps with no wipe. Behind Options > Gameplay > "Seamless world" (off: map by map, as before). src/world/seamless.py
 #   bash dev/checks/run.sh paldea_seamless
 import json
 import time
@@ -26,10 +26,10 @@ story.starting_region = "PALDEA"
 story.story_flags.update(paldea_version="SCARLET")
 story.story_flags.pop("pd_ride_climb", None)
 story.autosave = False
-story.prefs.pop("paldea_seamless", None)
+story.prefs.pop("seamless_world", None)
 
 print("the switch:")
-check(settings.DEFAULTS.get("paldea_seamless") is False and not seamless.on(g),
+check(settings.DEFAULTS.get("seamless_world") is False and not seamless.on(g),
       "off unless chosen in Options (map by map stays the default)")
 W = json.load(open("assets/3d/paldea/_world.json", encoding="utf-8"))
 check(len(W) >= 92, "%d outdoor scenes placed in the world" % len(W))
@@ -75,7 +75,7 @@ for _ in range(5):
 check(seamless.STATS["started"] == 0, "switched off, nothing streams (%s)" % seamless.STATS)
 
 print("switched on:")
-story.prefs["paldea_seamless"] = True
+story.prefs["seamless_world"] = True
 check(seamless.open_world(g, A) and seamless.open_world(g, B) and not seamless.open_world(g, "PALDEA_MESAGOZA"),
       "routes are open world; towns keep their doors")
 dx_, dz_ = seamless.offset(g, A, B)
@@ -133,5 +133,5 @@ st.step(0, -1)
 for _ in range(60):
     frame()
 check(story.current_area_key == LO, "switched on, Asado Desert's way up to West Two is still shut (in %s)" % story.current_area_key)
-story.prefs.pop("paldea_seamless", None)
+story.prefs.pop("seamless_world", None)
 print("##### %d failures" % len(fails))

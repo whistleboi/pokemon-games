@@ -1,0 +1,508 @@
+{
+"G_BALLONLEA": {
+"at": [
+4,
+16
+],
+"size": [
+26,
+54
+],
+"world": "galar"
+},
+"G_CIRCHESTER": {
+"at": [
+8,
+26
+],
+"size": [
+48,
+51
+],
+"world": "galar"
+},
+"G_CIRCHESTER_BAY": {
+"at": [
+6,
+128
+],
+"size": [
+84,
+58
+],
+"world": "galar"
+},
+"G_CROWN_TUNDRA_EAST": {
+"at": [
+365,
+216
+],
+"size": [
+204,
+184
+],
+"world": "crown"
+},
+"G_CROWN_TUNDRA_NORTH": {
+"at": [
+75,
+134
+],
+"size": [
+290,
+206
+],
+"world": "crown"
+},
+"G_CROWN_TUNDRA_SOUTH": {
+"at": [
+75,
+340
+],
+"size": [
+290,
+252
+],
+"world": "crown"
+},
+"G_ENERGY_PLANT": {
+"at": [
+16,
+20
+],
+"size": [
+26,
+29
+],
+"world": "galar"
+},
+"G_GALAR_MINE": {
+"at": [
+16,
+6
+],
+"size": [
+33,
+68
+],
+"world": "galar"
+},
+"G_GALAR_MINE_2": {
+"at": [
+2,
+4
+],
+"size": [
+51,
+54
+],
+"world": "galar"
+},
+"G_GLIMWOOD_TANGLE": {
+"at": [
+20,
+6
+],
+"size": [
+28,
+52
+],
+"world": "galar"
+},
+"G_HAMMERLOCKE": {
+"at": [
+14,
+24
+],
+"size": [
+148,
+54
+],
+"world": "galar"
+},
+"G_HULBURY": {
+"at": [
+12,
+16
+],
+"size": [
+70,
+56
+],
+"world": "galar"
+},
+"G_ISLE_OF_ARMOR_NORTH": {
+"at": [
+200,
+116
+],
+"size": [
+420,
+254
+],
+"world": "armor"
+},
+"G_ISLE_OF_ARMOR_SOUTH": {
+"at": [
+180,
+370
+],
+"size": [
+270,
+130
+],
+"world": "armor"
+},
+"G_ISLE_SEA_NORTH": {
+"at": [
+200,
+-40
+],
+"size": [
+420,
+156
+],
+"world": "armor"
+},
+"G_ISLE_SEA_SOUTH": {
+"at": [
+180,
+500
+],
+"size": [
+270,
+120
+],
+"world": "armor"
+},
+"G_ISLE_SEA_SOUTHEAST": {
+"at": [
+450,
+370
+],
+"size": [
+170,
+250
+],
+"world": "armor"
+},
+"G_ISLE_SEA_SOUTHWEST": {
+"at": [
+-40,
+370
+],
+"size": [
+220,
+250
+],
+"world": "armor"
+},
+"G_ISLE_SEA_WEST": {
+"at": [
+-40,
+-40
+],
+"size": [
+240,
+410
+],
+"world": "armor"
+},
+"G_MOTOSTOKE": {
+"at": [
+100,
+0
+],
+"size": [
+86,
+118
+],
+"world": "galar"
+},
+"G_MOTOSTOKE_OUTSKIRTS": {
+"at": [
+186,
+24
+],
+"size": [
+58,
+26
+],
+"world": "galar"
+},
+"G_OUTER_SPIKEMUTH": {
+"at": [
+36,
+186
+],
+"size": [
+54,
+28
+],
+"world": "galar"
+},
+"G_POSTWICK": {
+"at": [
+90,
+251
+],
+"size": [
+38,
+29
+],
+"world": "galar"
+},
+"G_ROSE_TOWER_PLAZA": {
+"at": [
+-5,
+19
+],
+"size": [
+60,
+42
+],
+"world": "galar"
+},
+"G_ROUTE_1": {
+"at": [
+112,
+222
+],
+"size": [
+15,
+29
+],
+"world": "galar"
+},
+"G_ROUTE_10": {
+"at": [
+49,
+2
+],
+"size": [
+43,
+124
+],
+"world": "galar"
+},
+"G_ROUTE_2": {
+"at": [
+140,
+96
+],
+"size": [
+64,
+93
+],
+"world": "galar"
+},
+"G_ROUTE_2_LAKESIDE": {
+"at": [
+128,
+96
+],
+"size": [
+12,
+88
+],
+"world": "galar"
+},
+"G_ROUTE_3": {
+"at": [
+2,
+18
+],
+"size": [
+98,
+33
+],
+"world": "galar"
+},
+"G_ROUTE_4": {
+"at": [
+35,
+46
+],
+"size": [
+36,
+40
+],
+"world": "galar"
+},
+"G_ROUTE_5": {
+"at": [
+77,
+0
+],
+"size": [
+143,
+60
+],
+"world": "galar"
+},
+"G_ROUTE_6": {
+"at": [
+134,
+96
+],
+"size": [
+48,
+62
+],
+"world": "galar"
+},
+"G_ROUTE_7": {
+"at": [
+-12,
+0
+],
+"size": [
+82,
+32
+],
+"world": "galar"
+},
+"G_ROUTE_8": {
+"at": [
+0,
+6
+],
+"size": [
+36,
+58
+],
+"world": "galar"
+},
+"G_ROUTE_9_TUNNEL": {
+"at": [
+-1,
+4
+],
+"size": [
+28,
+7
+],
+"world": "galar"
+},
+"G_SLUMBERING_WEALD": {
+"at": [
+7,
+1
+],
+"size": [
+107,
+131
+],
+"world": "galar"
+},
+"G_SPIKEMUTH": {
+"at": [
+4,
+2
+],
+"size": [
+114,
+22
+],
+"world": "galar"
+},
+"G_STEAMDRIFT_WAY": {
+"at": [
+6,
+77
+],
+"size": [
+84,
+51
+],
+"world": "galar"
+},
+"G_STOW_ON_SIDE": {
+"at": [
+72,
+68
+],
+"size": [
+62,
+88
+],
+"world": "galar"
+},
+"G_TOWER_SUMMIT": {
+"at": [
+25,
+28
+],
+"size": [
+31,
+34
+],
+"world": "galar"
+},
+"G_TURFFIELD": {
+"at": [
+16,
+0
+],
+"size": [
+61,
+46
+],
+"world": "galar"
+},
+"G_WEALD_SHRINE": {
+"at": [
+11,
+12
+],
+"size": [
+8,
+39
+],
+"world": "galar"
+},
+"G_WEDGEHURST": {
+"at": [
+106,
+184
+],
+"size": [
+34,
+38
+],
+"world": "galar"
+},
+"G_WILD_AREA_NORTH": {
+"at": [
+100,
+62
+],
+"size": [
+292,
+276
+],
+"world": "galar"
+},
+"G_WILD_AREA_SOUTH": {
+"at": [
+36,
+338
+],
+"size": [
+306,
+259
+],
+"world": "galar"
+},
+"G_WYNDON": {
+"at": [
+17,
+8
+],
+"size": [
+128,
+114
+],
+"world": "galar"
+}
+}

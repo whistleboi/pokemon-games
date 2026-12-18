@@ -2427,7 +2427,8 @@ class WalkTownState(TownWalkUps, CityState):
 
     def update(self):
         from src.states.overworld import stream_overlay as _so
-        _so.tick(self)   # (a livestream over the map - Iono's Gym Test: its chat moves on, even while someone talks)
+        _so.tick(self)
+        __import__("src.world.seamless", fromlist=["tick"]).tick(self)   # (the seamless trial: Galar's town edges, 12-18)   # (a livestream over the map - Iono's Gym Test: its chat moves on, even while someone talks)
         if self.npc_active:
             return super().update()
         self._npc_tick()

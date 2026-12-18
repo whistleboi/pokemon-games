@@ -1692,13 +1692,14 @@ class Scene:
         _uset(prog, "nb_on", 1)
         _uset(prog, "nb_me", 8)
         _uset(prog, "nb_cur", 9)
-        mine, theirs = (s.far["masks"][0] if s.far else None for s in (self, here))
-        if mine is not None:
+        mine, theirs = (s.far["masks"][0] if s.far else _white(ctx) if getattr(s, "seam_box", None) else None for s in (self, here))
+        if mine is not None:   # (no far file - Hisui, Galar: its map's box, src/world/seamless._box)
             mine.use(8)
         if theirs is not None:
             theirs.use(9)
-        _uset(prog, "nb_me_box", self.far["box"] if mine is not None else (0.0, 0.0, 0.0, 0.0))
-        b = here.far["box"] if theirs is not None else (0.0, 0.0, 0.0, 0.0)
+        box = lambda s: s.far["box"] if s.far else s.seam_box
+        _uset(prog, "nb_me_box", box(self) if mine is not None else (0.0, 0.0, 0.0, 0.0))
+        b = box(here) if theirs is not None else (0.0, 0.0, 0.0, 0.0)
         _uset(prog, "nb_cur_box", (b[0] - dx, b[1] - dz, b[2], b[3]))
         light = self._draw_parts(ctx, prog, c2)
         if light:   # (its lamps' glow, at night)
@@ -1878,6 +1879,17 @@ def _picture(raw):
     surf = pygame.image.load(io.BytesIO(np.asarray(raw, np.uint8).tobytes()))
     w, h = surf.get_size()
     return np.frombuffer(pygame.image.tobytes(surf, "RGBA"), np.uint8).reshape(h, w, 4).copy()
+
+
+_WHITE = {}
+
+
+def _white(ctx):
+    """A one-texel all-covering mask (Scene.draw_beside, a scene with no far file)."""
+    t = _WHITE.get(id(ctx))
+    if t is None:
+        t = _WHITE[id(ctx)] = ctx.texture((1, 1), 4, b"\xff\xff\xff\xff")
+    return t
 
 
 def _buffer(ctx, arr, stream, out):
