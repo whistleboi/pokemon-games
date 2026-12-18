@@ -35,7 +35,9 @@ def ds_region(region, folder, flags, items, badges, start, pairs, shut, chains, 
 
     OUT = os.environ.get("SEAM_SHOTS")
     times, first = [], True
-    for name, ch in chains:
+    for name, ch, *extra in chains:   # (extra: flags for this walk only - a Champion's gate, which elsewhere would bring the region picker)
+        for f in (extra[0] if extra else ()):
+            story.story_flags[f] = True
         story.current_area_key = ch[0]
         try:
             m = seamless._tm(g, ch[0])
@@ -55,6 +57,8 @@ def ds_region(region, folder, flags, items, badges, start, pairs, shut, chains, 
             import traceback
             traceback.print_exc()
             check(False, "walking %s: %s %s" % (name, type(e).__name__, e))
+        for f in (extra[0] if extra else ()):
+            story.story_flags[f] = False
     print("   (arrivals %s s)" % ", ".join("%.2f" % t for t in times if t is not None))
 
     print("the map you walk into is the one the old way loads:")
@@ -68,7 +72,7 @@ def ds_region(region, folder, flags, items, badges, start, pairs, shut, chains, 
         _place(st2, pos)   # (the Journal's marker goes by where you stand: the same tile)
         again = (grid(st2), dict(getattr(st2, "exits", None) or st2.run.floor.exits), rides.active(st2), day_light.of_state(st2), st2._guide_spot())
         for i, what in enumerate(("its walk grid", "its exits and doors", "the ride", "the light of the hour", "the Journal's marker")):
-            a_, b_ = seen[i], again[i]
+            a_, b_ = (seen[i], again[i]) if i < 4 else (seen[i] and seen[i][1], again[i] and again[i][1])   # (the marker: where it
             check(a_ == b_, "%s: %s the same%s" % (here, what, "" if a_ == b_ else " (%r / %r)" % (a_, b_)))
     except Exception as e:
         import traceback

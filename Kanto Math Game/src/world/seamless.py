@@ -14,6 +14,8 @@ behind Options > Gameplay > "Seamless world" (settings "seamless_world"); off, e
     kept; gatehouses, caves and rooms keep their doors (dev/tools/ds_seamless_bake.py).
   - Sinnoh (12-18, the same): Platinum's towns and routes on its world matrix; a map that is a crop of its zone stands where
     its crop does ("crop" in _world.json); gatehouses, caves, the Battle Zone ferry and rooms keep their doors.
+  - Unova (12-18, the same): Black 2's towns and routes on its world matrix, over the maps' own edges; gatehouses, caves
+    and rooms keep their doors.
 
 How it goes, on a Paldea route (DungeonState) out of doors:
   - the next areas' scenes - each map's own 3D scene is the ready-made piece of the world - come onto the card while you
@@ -38,7 +40,7 @@ OLD_PREF = "paldea_seamless"   # (12-18's first trial, Paldea only)
 # region -> (scene kind, assets/3d folder, its picture's prefix)
 REGIONS = {"PALDEA": ("sv", "paldea", "sv_ground/"), "HISUI": ("la", "hisui", "la_ground/"), "GALAR": ("sw", "galar", "sw_ground/"),
            "ALOLA": ("sm", "alola", "sm_ground/"), "JOHTO": ("ss", "johto", "ss_ground/"),
-           "SINNOH": ("pt", "sinnoh", "pt_ground/")}
+           "SINNOH": ("pt", "sinnoh", "pt_ground/"), "UNOVA": ("b2", "unova", "b2_ground/")}
 SHUT = {"HISUI": ("CAVE", "CAVERN", "_INSIDE"), "GALAR": ("MINE", "TUNNEL")}   # (names of places that keep their mouths)
 
 _WORLD = {}
@@ -109,18 +111,29 @@ def ways(game, key):
         m, me = _tm(game, key), scene_name(game, key)
         if m and me:
             ex, art = m.get("exits") or {}, m.get("art") or []
-            for k in edges(game, key, m):
+            E = edges(game, key, m)
+            for k in E:
                 x, y = (int(v) for v in k.split(","))
                 t = ex.get(art[y][x]) if 0 <= y < len(art) and 0 <= x < len(art[y]) else None
                 if isinstance(t, str) and t != key and open_world(game, t) and \
-                        _world(game)[scene_name(game, t)]["world"] == _world(game)[me]["world"]:
+                        _world(game)[scene_name(game, t)]["world"] == _world(game)[me]["world"] and _agrees(game, key, (x, y), t, E[k]):
                     out.setdefault(t, []).append((x, y))
         _WAYS[ck] = out
     return _WAYS[ck]
 
 
+def _agrees(game, key, at, there, to):
+    """A map's own edge pair stands where the world grid has it (the game-camera regions: GRID_CHECK): out of here by at,
+    in at to there, within NEAR_EXIT tiles - else it isn't a seam (Kalos's Lumiose sections pair up far apart)."""
+    if _region(game) not in GRID_CHECK or not isinstance(to, (list, tuple)) or len(to) < 2:
+        return True
+    dx, dz = offset(game, key, there)
+    return abs(at[0] - (to[0] + dx)) + abs(at[1] - (to[1] + dz)) <= NEAR_EXIT + 1
+
+
 _EDGES = {}
-GRID_PAIRS = {"ALOLA", "JOHTO", "SINNOH"}   # (regions whose unpaired exits are paired on the grid; the others keep their maps' own pairs)
+GRID_CHECK = {"ALOLA", "JOHTO", "SINNOH", "UNOVA", "KALOS"}   # (12-18: regions whose edge pairs must agree with the world grid)
+GRID_PAIRS = {"ALOLA", "JOHTO", "SINNOH", "UNOVA", "KALOS"}   # (regions whose unpaired exits are paired on the grid; the others keep their maps' own pairs)
 NEAR_EXIT = 4   # (tiles: an exit with no partner given is paired with the next map's nearest exit back, this near on the grid)
 
 
@@ -171,12 +184,20 @@ def _kind(game):
 
 def _path(game, name):
     from src.dungeon import live3d
+    if _kind(game) == "b2" and name.isdigit():   # (Unova: today's season's own file, as live3d.scene loads it)
+        own = live3d.season_file(game, int(name))
+        if own:
+            return own
     return os.path.join(live3d.scene_dir(game.assets.assets_dir, _kind(game)), name + ".npz")
 
 
 def _key(name, kind="sv", game=None):
     """The scene's key on the card: a map that is a crop of its zone (Sinnoh's, _world.json "crop") is the scene moved by it,
     as live3d.scene_of keeps it."""
+    if kind == "b2" and str(name).isdigit() and game is not None:   # (Unova: live3d.scene's own key - the zone, and its season's file)
+        from src.dungeon import live3d
+        own = live3d.season_file(game, int(name))
+        return (int(name), own) if own else int(name)
     c = ((_world(game).get(name) or {}).get("crop") if game is not None else None) or (0, 0)
     return (kind, name, (int(c[0]), int(c[1])))
 
@@ -237,7 +258,7 @@ def tick(state):
         if nb is None:
             nb = _STREAM.get(name)
             if nb is None:
-                nb = _STREAM[name] = live3d.Scene(_path(game, name), k[2], stream=True)
+                nb = _STREAM[name] = live3d.Scene(_path(game, name), k[2] if isinstance(k, tuple) and len(k) == 3 else (0, 0), stream=True)
                 STATS["started"] += 1
             if budget > 0:
                 import time
