@@ -2860595,6 +2860595,7 @@
        "name": "Segin Starmobile",
        "class": "POKEMON",
        "sprite": "alt:966_starmobile_segin",
+       "on_map": true,
        "team": [
         966
        ],
@@ -2892187,6 +2892188,7 @@
        "name": "Schedar Starmobile",
        "class": "POKEMON",
        "sprite": "alt:966_starmobile_schedar",
+       "on_map": true,
        "team": [
         966
        ],
@@ -2920220,6 +2920222,7 @@
        "name": "Navi Starmobile",
        "class": "POKEMON",
        "sprite": "alt:966_starmobile_navi",
+       "on_map": true,
        "team": [
         966
        ],
@@ -2958558,6 +2958561,7 @@
        "name": "Ruchbah Starmobile",
        "class": "POKEMON",
        "sprite": "alt:966_starmobile_ruchbah",
+       "on_map": true,
        "team": [
         966
        ],
@@ -2959912,6 +2959916,7 @@
        "name": "Caph Starmobile",
        "class": "POKEMON",
        "sprite": "alt:966_starmobile_caph",
+       "on_map": true,
        "team": [
         966
        ],
