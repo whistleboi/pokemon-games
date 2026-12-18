@@ -16,6 +16,8 @@ behind Options > Gameplay > "Seamless world" (settings "seamless_world"); off, e
     its crop does ("crop" in _world.json); gatehouses, caves, the Battle Zone ferry and rooms keep their doors.
   - Unova (12-18, the same): Black 2's towns and routes on its world matrix, over the maps' own edges; gatehouses, caves
     and rooms keep their doors.
+  - Kalos (12-18, the same): Pokemon X's towns and routes out of doors where kalos_geo places them; Lumiose's sections
+    whose edges don't meet on the grid, the Wild Zones, Hyperspace, caves and rooms keep their doors.
 
 How it goes, on a Paldea route (DungeonState) out of doors:
   - the next areas' scenes - each map's own 3D scene is the ready-made piece of the world - come onto the card while you
@@ -40,8 +42,10 @@ OLD_PREF = "paldea_seamless"   # (12-18's first trial, Paldea only)
 # region -> (scene kind, assets/3d folder, its picture's prefix)
 REGIONS = {"PALDEA": ("sv", "paldea", "sv_ground/"), "HISUI": ("la", "hisui", "la_ground/"), "GALAR": ("sw", "galar", "sw_ground/"),
            "ALOLA": ("sm", "alola", "sm_ground/"), "JOHTO": ("ss", "johto", "ss_ground/"),
-           "SINNOH": ("pt", "sinnoh", "pt_ground/"), "UNOVA": ("b2", "unova", "b2_ground/")}
-SHUT = {"HISUI": ("CAVE", "CAVERN", "_INSIDE"), "GALAR": ("MINE", "TUNNEL")}   # (names of places that keep their mouths)
+           "SINNOH": ("pt", "sinnoh", "pt_ground/"), "UNOVA": ("b2", "unova", "b2_ground/"),
+           "KALOS": ("xy", "kalos", "xy_ground/")}
+SHUT = {"HISUI": ("CAVE", "CAVERN", "_INSIDE"), "GALAR": ("MINE", "TUNNEL"),
+        "KALOS": ("WILD_ZONE", "HYPERSPACE")}   # (Kalos: Legends Z-A's places on the same scenes keep their own doors and rules)   # (names of places that keep their mouths)
 
 _WORLD = {}
 _STREAM = {}    # (scene name -> live3d.Scene still coming onto the card)

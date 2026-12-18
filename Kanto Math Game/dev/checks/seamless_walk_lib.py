@@ -79,6 +79,14 @@ def _place(st, p):
         st.player = list(p) if isinstance(st.player, list) else tuple(p)
 
 
+def _shoo():
+    if getattr(g.current_state, "mode", None) == "CHOICE" and getattr(g.current_state, "encounter", None) is not None:
+        _cs = g.current_state   # (a wild Pokemon on the map walked into you: off the map, on with the walk - not what's checked)
+        if _cs.encounter in _cs.run.floor.movers:
+            _cs.run.remove(_cs.encounter)
+        _cs.encounter, _cs.mode = None, "MAP"
+
+
 def cross(here, there, shots=None):
     """Walk from here over its seam into there with the trial on. Returns the arrival time (s) or None."""
     st = g.current_state
@@ -94,10 +102,12 @@ def cross(here, there, shots=None):
             frame()
     n, worst = 0, 0.0
     while not seamless.ready(g, there) and n < 4000:
+        _shoo()   # (12-18: a wild Pokemon meeting you on the way in held the walk, so nothing streamed)
         worst = max(worst, frame())
         time.sleep(0.004)
         n += 1
-    check(seamless.ready(g, there), "%s streamed in while you walk: %d frames, worst %.3f s" % (there, n, worst))
+    check(seamless.ready(g, there), "%s streamed in while you walk: %d frames, worst %.3f s (%s %s)" % (there, n, worst,
+          type(g.current_state).__name__, getattr(g.current_state, "mode", None)))
     sc = seamless._here(g.current_state)[0]
     frame()
     nk = seamless._key(seamless.scene_name(g, there), seamless._kind(g), g)
@@ -109,11 +119,7 @@ def cross(here, there, shots=None):
     fr, seen, crossed0 = [], set(), seamless.STATS["crossed"]
     for _try in range(16):   # (on toward the way in till over it: someone talking takes a step now and then)
         t0 = time.perf_counter()
-        if getattr(g.current_state, "mode", None) == "CHOICE" and getattr(g.current_state, "encounter", None) is not None:
-            _cs = g.current_state   # (a wild Pokemon on the map walked into you: off the map, on with the walk - not what's checked)
-            if _cs.encounter in _cs.run.floor.movers:
-                _cs.run.remove(_cs.encounter)
-            _cs.encounter, _cs.mode = None, "MAP"
+        _shoo()
         if _try == 8 and g.current_state is st and story.current_area_key != there:   # (someone walked into the way: back to the start)
             _place(st, p)
         if g.current_state is st:
