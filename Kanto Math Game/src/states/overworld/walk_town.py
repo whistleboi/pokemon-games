@@ -1801,7 +1801,22 @@ class WalkTownState(TownWalkUps, CityState):
         if str(opt_data.get("action") or "").upper() == "LEAGUE":  # (an Elite Four member, or the Champion, in their own room)
             from src.states.overworld.gym_lobby import league_member
             return lambda: league_member(self, opt_data)
+        if str(opt_data.get("action") or "").upper() == "MAX_RAID":   # (a raid crystal on a town's map: Mesagoza West's black one)
+            return lambda: self._town_raid(opt_data)
         return super()._get_callback_for_option(opt_data)
+
+    def _town_raid(self, item):
+        """A raid crystal standing in a town (Mesagoza West's black 7-star one, Paldea G10): the routes' raid (roll, intro, the
+        battle), its words in the town's box, then back here where you stood. It used to be reached only through the old route
+        menu, gone 12-17; on the town's map it did nothing."""
+        from src.states.overworld.route import PlayState
+        raid = PlayState(self.game)   # (in a town: the bare helper the battles use, never shown)
+        if not raid.roll_raid(item):
+            return self.flash("The crystal is quiet for now.")
+        raid.raid_town = True
+        raid.show_dialogue = lambda lines, callback=None: self.show_message(list(lines), callback=callback)
+        self._remember()
+        raid.action_max_raid(item)
 
     def _heal_here(self):
         story = self.game.story_manager

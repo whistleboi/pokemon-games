@@ -838,6 +838,8 @@ class RouteEncounters:
                 "initial_round_active": False
             }
             battle_state.raid_allies = allies  # (they attack the boss after you each turn)
+            if getattr(self, "raid_town", False):   # (a crystal in a town: back to its map after - walk_town._town_raid)
+                battle_state.back_to_town = True
             den = self._raid_den_on_map()
             if den is not None:   # (Options > BATTLE STYLE: OVERWORLD - the raid at the den in its own view: the classic screen over
                 from src.states.overworld.raid_view import RaidView   #  the den's place seen from behind you; Jordan 12-07)
