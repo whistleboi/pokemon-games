@@ -885,6 +885,9 @@ def recipe_for(game, area_key):
     (a cave, a building, the sea...), ponds where you can fish, a smaller map for a small place.
     A route with a real map (Jordan, 11-06: Route 1 first) is walked on it: its picture, its grass, its
     ways out, wide open."""
+    _pre = __import__("src.world.seamless", fromlist=["take_recipe"]).take_recipe(game, area_key)   # (worked out ahead on a
+    if _pre is not None:                                                                       #  worker thread: the seamless trial, 12-18)
+        return _pre
     all_ = recipes(game)
     recipe = dict(all_.get("DEFAULT", {}))
     from src.states.overworld.walk_town import custom, story_map
@@ -5716,6 +5719,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     # ---------------------------------------------------------------- each frame
     def update(self):
+        if getattr(self, "run", None) is not None and getattr(self, "area_key", "").startswith("PALDEA_"):   # (the seamless trial: the next
+            __import__("src.world.seamless", fromlist=["tick"]).tick(self)                                  #  areas streamed in, 12-18)
         if getattr(self, "_spin", 0) and getattr(self, "run", None) is not None:   # (an Orange ring whirlpool spinning you: no moving meanwhile)
             return self._spin_tick()
         if getattr(self, "_climb", None):   # (up or down the lighthouse's ladder, in sight: src/world/ladder_climb.py)

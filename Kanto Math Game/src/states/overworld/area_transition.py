@@ -135,6 +135,12 @@ class AreaTransitionState(GameState):
         from src.vfx import area_changes
         self.quick = area_changes.quick(self.game, self.game.story_manager.current_area_key, self.next_area_key,
                                         initial_message, heal, ride, travel_lines)
+        from src.world import seamless   # (12-18, the seamless Paldea trial: one step in the open world - no wipe, no screen)
+        self.seamless = not (initial_message or heal or ride or travel_lines) and \
+            seamless.crossing(self.game, self.game.story_manager.current_area_key, self.next_area_key)
+        if self.seamless and not self.quick:
+            self.quick = ("seamless", None, False)
+        self._facing = getattr(self.game.current_state, "facing", None) if self.seamless else None   # (kept on the far side)
         self.game.__dict__.pop("area_leave", None)
         if self.quick:
             self.snapshot = self.game.screen.copy() if getattr(self.game, "screen", None) is not None else None
@@ -146,7 +152,8 @@ class AreaTransitionState(GameState):
             self.dialogue_box.visible = False
             self.npc_sprite, self.npc_pos_x = None, -300
             kind, key, cave_from = self.quick
-            area_changes.start(self.game, kind, key, snap=self.snapshot, cave_from=cave_from)
+            if not self.seamless:
+                area_changes.start(self.game, kind, key, snap=self.snapshot, cave_from=cave_from)
             return
         if travel_lines:
             self.wait_for_dialogue = True
@@ -250,7 +257,11 @@ class AreaTransitionState(GameState):
             else:
                 self.game.states["play"] = PlayState(self.game)
                 self.game.change_state(self.game.states["play"])
-            if getattr(self, "quick", None) and getattr(self.game, "screen", None) is not None:
+            if getattr(self, "seamless", False):
+                self.game._fade_left = 0   # (the seamless trial: no crossfade either)
+                if self._facing and getattr(self.game.current_state, "run", None) is not None:
+                    self.game.current_state.facing = self._facing   # (still walking the way you were)
+            elif getattr(self, "quick", None) and getattr(self.game, "screen", None) is not None:
                 self.game.screen.fill(BLACK)   # (the map you left isn't left showing round the new one's frame)
             if self.game.story_manager.autosave:
                 autosave(self.game)
