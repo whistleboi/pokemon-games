@@ -44,6 +44,8 @@ else:
     # (12-16: Kalos's camera is free now, free_cam's checks. These are the rules of the live 3D regions it isn't free in -
     #  Johto, Sinnoh, Unova -, tried on Kalos's maps with the switch off for it)
     _tc.SWING_REGIONS = _tc.SWING_REGIONS - {"KALOS"}
+    _tc.WALK_REGIONS = _tc.WALK_REGIONS - {"KALOS"}           # (12-17: and off the game-camera list and the off-grid one too -
+    _tc.GAME_CAM_REGIONS = _tc.GAME_CAM_REGIONS - {"KALOS"}   #  Johto, Sinnoh, Unova now have their game's own camera: game_cameras)
     print("2) in a town (Santalune)")
     story.enter_region("KALOS")
     story.current_area_key = "SANTALUNE_CITY"; story.story_flags["visited_SANTALUNE_CITY"] = True

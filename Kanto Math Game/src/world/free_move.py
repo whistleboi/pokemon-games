@@ -28,10 +28,10 @@ AT_IT = 0.6       # (the share of your way that must point at a door, a person, 
 
 
 def on(state):
-    """Free movement here: where the camera is the player's (a region in third_cam.SWING_REGIONS, no forced view - Stow-on-Side
-    Gym's cups take their own steps), on a map shown in live 3D."""
+    """Free movement here: a region in third_cam.WALK_REGIONS, no forced view - Stow-on-Side Gym's cups take their own
+    steps - on a map shown in live 3D. (12-17: the game-camera regions turn the camera too, but walk the grid.)"""
     from src.world import third_cam
-    if not third_cam.free(state):
+    if not third_cam.free_walk(state):
         return False
     live = getattr(state, "_live", None) if not hasattr(state, "run") else getattr(state, "_dl_live", None)
     try:

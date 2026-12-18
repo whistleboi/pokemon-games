@@ -1292,7 +1292,7 @@ class WalkTownState(TownWalkUps, CityState):
             self._key_face = None
             hold = getattr(self, "_tp_hold", None)   # (held down: the way it meant when pressed - holding left doesn't circle)
             if not hold or hold[0] != (dx, dy):   # (a town or a room: the camera looks north, the arrows go by the screen)
-                hold = self._tp_hold = ((dx, dy), third_cam.fixed_way(self, self.game, (dx, dy)) if self._tp_fixed() else third_cam.key_way(third_cam.face8(self), (dx, dy)))
+                hold = self._tp_hold = ((dx, dy), third_cam.fixed_way(self, self.game, (dx, dy)) if self._tp_fixed() or third_cam.game_cam(self.game) else third_cam.key_way(third_cam.face8(self), (dx, dy)))
             wx, wy = hold[1]
             if wx and wy:   # (two arrows: the diagonal between them, 12-06 - or, where it can't be walked, the straight step)
                 if self._diag_ok(wx, wy):
@@ -2317,7 +2317,7 @@ class WalkTownState(TownWalkUps, CityState):
         from src.world import third_cam   # (facing a diagonal: the tile that way, 12-06)
         f = third_cam.face8(self)
         ahead = (self.player[0] + f[0], self.player[1] + f[1])
-        if self._live() and third_cam.free(self):   # (off the grid, at any angle: someone or something a little to one side will do)
+        if self._live() and third_cam.free_walk(self):   # (off the grid, at any angle: someone or something a little to one side will do)
             there = lambda t: t in self._people() or t in self.signs or t in self.doors
             if not there(ahead):
                 side = [(f[0], 0), (0, f[1])] if f[0] and f[1] else [(f[0] or i, f[1] or i) for i in (-1, 1)]
@@ -3410,10 +3410,11 @@ class WalkTownState(TownWalkUps, CityState):
         sprites, shadows, emotes = [], [], []
         h = self._live_height
 
-        def put(img, fx, fy, tall=None):
+        def put(img, fx, fy, tall=None, z=None):
             if img is not None:
-                sprites.append((img, (fx + 0.5, h(fx, fy), sc.wz(fx, fy) + 0.55), tall or dn.live_height(img, LIVE_SPRITE)))   # (a person: one adult height, 11-23)
-                shadows.append((fx + 0.5, h(fx, fy), sc.wz(fx, fy) + 0.55))
+                g = h(fx, fy) if z is None else z   # (z: a height given - your Pokemon on your own path, follow_trail)
+                sprites.append((img, (fx + 0.5, g, sc.wz(fx, fy) + 0.55), tall or dn.live_height(img, LIVE_SPRITE)))   # (a person: one adult height, 11-23)
+                shadows.append((fx + 0.5, g, sc.wz(fx, fy) + 0.55))
         people = self._people()
         mos = getattr(self, "motions", {})
         by_pos = {mo.pos: mo for mo in mos.values() if not mo.gone}
@@ -3464,23 +3465,19 @@ class WalkTownState(TownWalkUps, CityState):
                 _nb = next(((a, b) for a, b in ((_bx, _by + 1), (_bx, _by - 1), (_bx - 1, _by), (_bx + 1, _by))
                             if 0 <= b < self.h and 0 <= a < self.w and self.rows[b][a] != "#"), (_bx, _by))
                 sprites.append((_plant, (_bx + 0.5, h(*_nb), sc.wz(_bx, _by) + 0.5), dn.live_height(_plant, LIVE_SPRITE)))
-        if lead and self.partner != self.player:
+        from src.world import follow_trail as _ftr
+        _ftr.note(self, mfx, mfy, h(mfx, mfy))   # (your path, for your Pokemon to walk: 12-17)
+        _fs = _ftr.spot(self) if lead and me is not None else None
+        if lead and (_fs or self.partner != self.player):
             k = 1 - self.anim / STEP if self.anim > 0 else 1
             if getattr(self, "_air", None):   # (in the air on Paldea's ride)
                 from src.world import paldea_rides as _prd
                 k = _prd.part(self) if _prd.air(self) else k
-            (ax, ay), (bx, by) = self.partner_from, self.partner
-            tx, ty = self.player
-            way = (tx - bx, ty - by)
-            way = (max(-1, min(1, way[0])), 0) if way[0] else (0, max(-1, min(1, way[1])) or 1)
-            way = self._live_face(way)
-            _fx, _fy = ax + (bx - ax) * k, ay + (by - ay) * k
-            _dx, _dy = _fx - mfx, _fy - mfy   # (12-06, Jordan: a tile further back in 3D - right behind you it stood
-            _dn = math.hypot(_dx, _dy)        #  between you and the camera; drawn only, the trail itself unchanged)
-            if _dn > 0.1:
-                _fx, _fy = _fx + _dx / _dn, _fy + _dy / _dn
-            _li = self._icon(lead, TILE, flip=(way[0] > 0) if way[0] else (tx > bx), facing=way)
-            put(_li, _fx, _fy, tall=dn.follower_height(lead, _li, LIVE_SPRITE))   # (by its real height beside you, 12-06)
+            if _fs:   # (12-17, Jordan: off the grid as you are, on the ground you stood on - never up a stair top's cliff)
+                _fx, _fy, _fz, way = _fs
+                way = self._live_face(way)
+                _li = self._icon(lead, TILE, flip=way[0] > 0, facing=way)
+                put(_li, _fx, _fy, tall=dn.follower_height(lead, _li, LIVE_SPRITE), z=_fz)   # (by its real height beside you, 12-06)
             for _sp, _x, _y, _way in self._trail_spots(k, back=1):   # (Artazon's Sunflora in a line behind it)
                 _ti = self._mon_img(_sp, self._live_face(_way))
                 if _ti is not None:

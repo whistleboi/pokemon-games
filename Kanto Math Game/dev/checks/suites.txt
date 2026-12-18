@@ -592,3 +592,5 @@ paldea_snacks          paldea   quick   # (12-12, F11b: Snacksworth's treats for
 paldea_ways            paldea   maps    # (12-12: every way between Paldea's, Kitakami's and the Terarium's maps leads back - on foot, swimming, climbing; no one-way doors)
 canon_species_paldea   paldea   dex   # (12-12, F14: every Paldea dex species (906-1025) in one playthrough, Scarlet and Violet each)
 town_maps              systems  ui                 # (12-17, Systems 2, Jordan: every region's Town Map in its own game's look as Hisui's: from a save, you, the goal and the Fly spots on the map's own points)
+game_cameras           paldea   world,live3d   # (12-17, Jordan: the real game cameras in Johto, Sinnoh, Unova, Kalos, Alola - towns and routes, wheel + angle only, nothing moves by itself, you show through)
+follower_ground        paldea   world,live3d   # (12-17, Jordan: your Pokemon walks your own path off the grid, on your ground - Kalos Route 11's stairs, a Johto ledge)
