@@ -162,12 +162,14 @@ for _key in ("NEW_BARK_TOWN", "CHERRYGROVE_CITY"):   # (in the game: at the town
     t = town(_key)
     _op = [(x, y) for y in range(t.h) for x in range(t.w) if t._open((x, y))]
     t.player = t.anim_from = t.partner = t.partner_from = max(_op, key=lambda q: (q[1], -abs(q[0] - t.w // 2)))
-    t.facing = (0, -1); t._tp_yaw = None; settle(4)
+    t.facing = (0, -1); t._tp_yaw = None
+    t._cam_tilt = -38.0   # (12-17: SoulSilver's own camera looks down on the town - game_cameras; tipped up by a drag, the sky)
+    settle(4)
     img = pygame.display.get_surface(); v = t._view()
     pygame.image.save(img, f"{S}/johto_live3d_sky_{_key}.png")
     _top = [tuple(img.get_at((px, py)))[:3] for px in range(v.x + 4, v.right - 4, 8) for py in range(v.y + 2, v.y + v.h // 12, 3)]
     check(sum(map(_SKY_BLUE, _top)) > len(_top) // 4 and live3d.GAP not in _top,
-          f"{_key}: walking, the sky over the far side is SoulSilver's ({sum(map(_SKY_BLUE, _top))} / {len(_top)} sky blue, no gap colour)")
+          f"{_key}: walking, the camera tipped up: the sky over the far side is SoulSilver's ({sum(map(_SKY_BLUE, _top))} / {len(_top)} sky blue, no gap colour)")
 
 print("3) Cherrygrove's Center: its two levels")
 t = town("CHERRYGROVE_CITY", "center")

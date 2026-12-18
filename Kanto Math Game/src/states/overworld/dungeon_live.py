@@ -276,11 +276,12 @@ class RouteLive:
         h = self._dl_height
         sprites, shadows, emotes = [], [], []
 
-        def put(img, fx, fy, lift=0.0, tall=None):
+        def put(img, fx, fy, lift=0.0, tall=None, z=None):
             if img is not None and img.get_width() > 1:   # (1 x 1: a spot with nobody drawn - no shadow either, 12-15)
                 from src.states.overworld.dungeon import live_height
-                sprites.append((img, (fx + 0.5, h(fx, fy) + lift, sc.wz(fx, fy) + 0.55), tall or live_height(img, LIVE_SPRITE)))   # (a person: one adult height, 11-23)
-                shadows.append((fx + 0.5, h(fx, fy), sc.wz(fx, fy) + 0.55))
+                g = h(fx, fy) if z is None else z   # (z: a height given - your Pokemon on your own path, follow_trail)
+                sprites.append((img, (fx + 0.5, g + lift, sc.wz(fx, fy) + 0.55), tall or live_height(img, LIVE_SPRITE)))   # (a person: one adult height, 11-23)
+                shadows.append((fx + 0.5, g, sc.wz(fx, fy) + 0.55))
         for (x, y), what in core.marked_decor(f.decor):   # (Chargestone's stones: the game's model at each one's middle, as on the flat map)
             if str(what).startswith("stone:") and str(what).split(":")[2] == f"{x},{y}" and (x, y) in f.seen:
                 from src.dungeon import art as _art_s
@@ -395,18 +396,14 @@ class RouteLive:
                 put(ride, mfx, mfy - 0.02, 0.03 * math.sin(pygame.time.get_ticks() / 180))
                 hop += 0.3
             lead = None
-        if lead and self.partner != self.run.player and me is not None and not self._backdrop:
-            (ax, ay), (bx, by) = self.partner_from, self.partner
-            way = (self.run.player[0] - bx, self.run.player[1] - by)
-            way = (max(-1, min(1, way[0])), 0) if way[0] else (0, max(-1, min(1, way[1])) or 1)
-            _fx, _fy = ax + (bx - ax) * k, ay + (by - ay) * k
-            _dx, _dy = _fx - mfx, _fy - mfy   # (12-06, Jordan: a tile further back in 3D - right behind you it stood
-            _dn = math.hypot(_dx, _dy)        #  between you and the camera; drawn only, the trail itself unchanged)
-            if _dn > 0.1:
-                _fx, _fy = _fx + _dx / _dn, _fy + _dy / _dn
-            _li = self._icon(lead, TILE, flip=(self.run.player[0] > bx), facing=way)
+        from src.world import follow_trail as _ftr
+        _ftr.note(self, mfx, mfy, h(mfx, mfy))   # (your path, for your Pokemon to walk: 12-17)
+        _fs = _ftr.spot(self) if lead and me is not None and not self._backdrop else None
+        if _fs:   # (12-17, Jordan: off the grid as you are, on the ground you stood on - never up a stair top's cliff)
+            _fx, _fy, _fz, way = _fs
+            _li = self._icon(lead, TILE, flip=way[0] > 0, facing=_third.facing(way, getattr(self, "_dl_yaw", None)) or way)
             from src.states.overworld.dungeon import follower_height
-            put(_li, _fx, _fy, tall=follower_height(lead, _li, LIVE_SPRITE))   # (by its real height beside you, 12-06)
+            put(_li, _fx, _fy, tall=follower_height(lead, _li, LIVE_SPRITE), z=_fz)   # (by its real height beside you, 12-06)
         # whoever walks with you (Lance and Dragonite, Platinum's five, Hugh...): behind your Pokemon, as on the flat map (12-12)
         for _who, (ax, ay), (bx, by), _ahead in (self._companion_spots() if me is not None and not self._backdrop and not _water else ()):
             way = (_ahead[0] - bx, _ahead[1] - by)

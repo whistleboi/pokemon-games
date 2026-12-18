@@ -594,3 +594,5 @@ canon_species_paldea   paldea   dex   # (12-12, F14: every Paldea dex species (9
 town_maps              systems  ui                 # (12-17, Systems 2, Jordan: every region's Town Map in its own game's look as Hisui's: from a save, you, the goal and the Fly spots on the map's own points)
 battle_timing          systems  battle             # (12-17, Systems 2, Jordan: a hit as the games - the move, the reaction and its number, the HP drain, the fall at 0, "fainted!", then Exp.; classic, on the map, multi-hit, doubles)
 johto_painted_map      johto    ui,look            # (12-17, Sprites, Jordan: Johto's Town Map painted in Hisui's style; from a Johto save: points on its towns, pointing, Fly, the roamers' spots)
+game_cameras           paldea   world,live3d   # (12-17, Jordan: the real game cameras in Johto, Sinnoh, Unova, Kalos, Alola - towns and routes, wheel + angle only, nothing moves by itself, you show through)
+follower_ground        paldea   world,live3d   # (12-17, Jordan: your Pokemon walks your own path off the grid, on your ground - Kalos Route 11's stairs, a Johto ledge)

@@ -418,7 +418,7 @@ paldea_starmobiles	16	2026-12-15
 paldea_named	38	2026-12-15
 trading	195	2026-12-15
 paldea_sea	29	2026-12-16
-free_cam	60	2026-12-17
+free_cam	61	2026-12-17
 kalos_free	17	2026-12-17
 smooth_walk	22	2026-12-17
 live3d_ground	41	2026-12-17
@@ -433,3 +433,5 @@ math_off	41	2026-12-17
 town_maps	20	2026-12-17
 battle_timing	42	2026-12-17
 johto_painted_map	14	2026-12-17
+game_cameras	74	2026-12-17
+follower_ground	10	2026-12-17

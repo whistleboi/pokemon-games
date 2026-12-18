@@ -2006,6 +2006,10 @@ def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, z
     t = THIRD
     indoor = bool(indoor or getattr(sc, "indoor", False))
     rc = room if indoor and room else None
+    if state is not None and sc is not None and getattr(sc, "cam", None) is not None and not rc:
+        from src.world import third_cam as _tc
+        if _tc.game_cam(getattr(state, "game", None)):   # (12-17, Jordan: the real game cameras - game_view)
+            return game_view(px, py, pz, sc, yaw, fog, indoor, state)
     base, dist = ((float(rc.get("pitch", INDOOR["pitch"])), float(rc.get("dist", INDOOR["dist"]))) if rc else
                   (INDOOR["pitch"], INDOOR["dist"]) if indoor else (t["pitch"], t["dist"]))
     lift, ahead = (float(rc.get("lift", t["lift"])), 0.0) if rc else (t["lift"], t["ahead"])
@@ -2103,6 +2107,35 @@ def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, z
             cam["clip"] = (0.25, min(THIRD["far"], far + 1.0))
         except (TypeError, ValueError, AttributeError):
             pass   # (nothing drawn past the horizon's haze: a low camera sees a long way, 12-06)
+    return cam
+
+
+def game_view(px, py, pz, sc, yaw=0.0, fog=None, indoor=False, state=None):
+    """The scene's own game camera on you at (px, py, pz) (12-17, Jordan: "use the real game cameras for Johto, sinnoh,
+    unova, kalos, alola ... the only modification is scroll wheel distance and angle control. don't do auto moving"):
+    Scene.cam's pitch, distance, field of view and look offset, as the export took them from the game; turned by yaw (yours
+    only: third_cam.swung), tipped by your drag and drawn back by your wheel. Never pulled in, raised or swung by what
+    stands between it and you - you show through that, faint (YOU_ALPHA). Its near and far cut: the scene's own (render)."""
+    c = [float(v) for v in sc.cam]
+    pitch, dist, fov = c[0], c[1], c[2]
+    off = c[3:6] if len(c) >= 6 else (0.0, 0.0, 0.0)
+    if state is not None:
+        from src.world import third_cam as _tc
+        pitch = max(4.0, min(85.0, pitch + _tc.tilt(state)))
+        dist *= _tc.distance(state, indoor)
+    a = math.radians(yaw)
+    ox, oz = off[0] * math.cos(a) + off[2] * math.sin(a), -off[0] * math.sin(a) + off[2] * math.cos(a)
+    cam = follow(px + ox, py + off[1], pz + oz, pitch, dist, yaw, fov)
+    cam["sky"] = not indoor
+    if indoor:
+        cam["indoor"] = True
+    if fog:
+        try:
+            col = tuple(int(v) for v in fog.get("color", (200, 200, 205)))[:3]
+            near, far = float(fog.get("near", 6)), float(fog.get("far", 22))
+            cam["fog"] = (col, near, max(near + 0.5, far))
+        except (TypeError, ValueError, AttributeError):
+            pass
     return cam
 
 
