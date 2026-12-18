@@ -146,12 +146,9 @@ def can_swing(game):
 
 
 def game_cam(game):
-    """The scene's own game camera here (GAME_CAM_REGIONS, 12-17): never behind your back, never moved by itself. Alola's
-    open-world pilot (12-18, seamless.on) lifts it: the camera is free there, as in Hisui, Galar and Paldea."""
-    r = region(game)
-    if r == "ALOLA" and __import__("src.world.seamless", fromlist=["on"]).on(game):
-        return False
-    return r in GAME_CAM_REGIONS
+    """The scene's own game camera here (GAME_CAM_REGIONS, 12-17): never behind your back, never moved by itself. The
+    seamless world keeps it (12-18, Jordan: "keep their camera settings we made yesterday, but have the maps be seamless")."""
+    return region(game) in GAME_CAM_REGIONS
 
 
 def free_walk(state):

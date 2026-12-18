@@ -7,8 +7,9 @@ behind Options > Gameplay > "Seamless world" (settings "seamless_world"); off, e
   - Galar: the Wild Area, the routes and the towns' edges (their buildings' doors stay); the Isle of Armor and the Crown
     Tundra each a world. The mines and tunnels keep their mouths.
   - Alola (12-18, Jordan: "work on alola as a 3d-to-open pilot"): an island's towns and routes out of doors walk as one
-    (Ultra Moon lays them on one grid an island; Melemele first), with the camera yours as in the open-world regions
-    (third_cam.game_cam: off while this is on). Rooms, caves and the places on their own grid keep their doors.
+    (Ultra Moon lays them on one grid an island), with Alola's own game camera kept (third_cam.game_cam; Jordan 12-18:
+    "keep their camera settings we made yesterday, but have the maps be seamless"). Rooms, caves and the places on their
+    own grid keep their doors.
 
 How it goes, on a Paldea route (DungeonState) out of doors:
   - the next areas' scenes - each map's own 3D scene is the ready-made piece of the world - come onto the card while you
