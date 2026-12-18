@@ -6,7 +6,9 @@ seam stood apart (batch 4). Where one side's scene draws a surface at the other 
 faces), the tile moves onto it - the side whose move keeps it nearest its own neighbours, and only when that leaves it
 within STEP of them (else the seam is held, listed). The moves go to assets/3d/paldea/_lifted.json, as the rock lifts.
 Area Zero's rings and the Underdepths' warps are the story's own drops: held.
-    python -X utf8 dev/tools/paldea_seam_fix.py cross|seam [write]
+    python -X utf8 dev/tools/paldea_seam_fix.py cross|seam [write] [list]
+    python -X utf8 dev/tools/paldea_seam_fix.py cliff [write]        (batch 5: cliffs inside a map)
+    python -X utf8 dev/tools/paldea_seam_fix.py settle BEFORE.pkl [write]   (batch 6: what 1-5 buried, from a sweep before and after)
 """
 import collections
 import importlib.util
@@ -29,7 +31,7 @@ PL.load_sweep()
 DUMP = dict(PL.DUMP)
 PL.DUMP.clear()
 PL.SWEEP.clear()
-rep, seams = PL.measure(sweep=False, log=lambda *_a: None)   # (the heights as the game stands you now: stored, lifts, canals)
+rep, seams = ({}, {}) if "cliff" in sys.argv or "settle" in sys.argv else PL.measure(sweep=False, log=lambda *_a: None)   # (the heights as the game stands you now: stored, lifts, canals)
 H = {}
 
 
@@ -73,6 +75,32 @@ def best(n, x, y, want, skip):
     return h, (far if far is not None else 0.0)
 
 
+def seam_pairs(a, b):
+    """Walked tiles of a and of b side by side in the world (each open in its own map only), 2-8 m apart."""
+    out = []
+    wa, _fa, _ma, oa, _sa = heights(a)
+    wb, _fb, _mb, ob, _sb = heights(b)
+    pa = [int(round(PL.GEO[a]["origin"][0] / 2)), int(round(-PL.GEO[a]["origin"][1] / 2))]
+    pb = [int(round(PL.GEO[b]["origin"][0] / 2)), int(round(-PL.GEO[b]["origin"][1] / 2))]
+    ox, oy = pb[0] - pa[0], pb[1] - pa[1]   # (b's (0, 0) in a's tiles)
+
+    def b_open(x, y):   # (a's tile (x, y) in b)
+        u, v = x - ox, y - oy
+        return 0 <= v < ob.shape[0] and 0 <= u < ob.shape[1] and ob[v, u]
+    ys, xs = np.nonzero(oa)
+    for x, y in zip(xs.tolist(), ys.tolist()):
+        if b_open(x, y):
+            continue
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            x2, y2 = x + dx, y + dy
+            if not b_open(x2, y2) or (0 <= y2 < oa.shape[0] and 0 <= x2 < oa.shape[1] and oa[y2, x2]):
+                continue
+            ha, hb = wa[y, x], wb[y2 - oy, x2 - ox]
+            if ha == ha and hb == hb and STEP < abs(ha - hb) < PL.LAYER:
+                out.append((a, (x, y), b, (x2 - ox, y2 - oy)))
+    return out
+
+
 pairs = []   # (map a, tile a, map b, tile b): the two tiles that should stand at one height
 for k, r in seams.items():
     if MODE == "cross" and ">" in k:
@@ -84,12 +112,11 @@ for k, r in seams.items():
             to = (ma.get("edge_to") or {}).get("%d,%d" % (x, y))
             if to:
                 pairs.append((a, (x, y), b, tuple(to)))
-    if MODE == "seam" and "|" in k:
+    if MODE == "seam" and "|" in k and (r.get("step") or 0):
         a, b = k.split("|")
         if a.startswith(HELD) and b.startswith(HELD):
             continue
-        for ta, tb in (r.get("pairs_step") or []) + (r.get("pairs_gap") or []):
-            pairs.append((a, tuple(ta), b, tuple(tb)))
+        pairs += seam_pairs(a, b)
 moves, held = {}, collections.Counter()
 for a, ta, b, tb in pairs:
     wa, wb = heights(a)[0], heights(b)[0]
@@ -112,7 +139,7 @@ if "list" in sys.argv:   # (the held seams for the report: kanto_handoff/paldea_
     print("| maps | %s held |\n|---|---:|" % MODE)
     for k, v in held.most_common():
         print("| %s | %d |" % (k.replace("/", " > " if MODE == "cross" else " / "), v))
-if WRITE and moves:
+if WRITE and moves and "cliff" not in sys.argv and "settle" not in sys.argv:
     lifted = json.load(open(LIFTED, encoding="utf-8"))
     for n, v in moves.items():
         sc = heights(n)[4]
@@ -122,3 +149,150 @@ if WRITE and moves:
     with open(LIFTED, "w", encoding="utf-8", newline="\n") as f:
         json.dump(lifted, f, indent=2)
     print("written:", LIFTED)
+
+
+def cliffs(write):
+    """(batch 5) Inside one map, walked tiles side by side over 4 m apart. (a) where one tile's scene draws the other's height
+    too (it stood on a rock's top, a ledge's foot...), it moves there when no own neighbour is then a cliff away - in passes, as
+    each move settles the next; (b) the rest are Scarlet's cliffs, which you drop off but never walk up: written to
+    assets/3d/paldea/_cliffs.json {scene: [[x, y, dx, dy, metres]]} (from the high tile down) for the free movement to use."""
+    CL = PL.CLIFF
+    moves, real = {}, {}
+    for n, e in PL.GEO.items():
+        if not e.get("outdoor") or PL.grid_of(e)[2] is None or not os.path.exists("assets/3d/paldea/%s.npz" % e["scene"]):
+            continue
+        wh, faces, m, op, sc = heights(n)
+        if wh.shape != op.shape:
+            continue
+        _o, _s, climb, _A = PL.kinds(m["art"], m)
+        ok = op & ~climb & (wh == wh)
+        W = wh.copy()
+        top, _sea = PL.water_top("assets/3d/paldea/%s.npz" % sc, W.shape)
+        near_edge = set()   # (a crossing's tiles and two round them keep their height: the seams were settled in batches 3-4)
+        for k in (m.get("edge_to") or {}):
+            ex, ey = map(int, k.split(","))
+            near_edge.update((ex + i, ey + j) for i in range(-2, 3) for j in range(-2, 3))
+        mv = {}
+
+        def far(x, y, h):
+            v = [abs(h - W[y + dy, x + dx]) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                 if 0 <= y + dy < W.shape[0] and 0 <= x + dx < W.shape[1] and ok[y + dy, x + dx]]
+            return max(v) if v else 0.0
+        for _p in range(4):
+            changed = 0
+            ys, xs = np.nonzero(ok)
+            for x, y in zip(xs.tolist(), ys.tolist()):
+                if far(x, y, W[y, x]) <= CL or (x, y) in near_edge:
+                    continue
+                fs = [float(v[0]) for v in (faces.get((x, y)) or (0, 0, ()))[2] if not v[4]]
+                cands = [(far(x, y, f), f) for f in fs if abs(f - W[y, x]) > STEP and not top[y, x] - f > 0.4]
+                if cands:
+                    c, f = min(cands)
+                    if c <= CL:
+                        W[y, x] = f
+                        mv[(x, y)] = round(f, 2)
+                        changed += 1
+            if not changed:
+                break
+        if mv:
+            moves[n] = mv
+        R = []
+        for dx, dy in ((1, 0), (0, 1)):
+            a = ok[:W.shape[0] - dy, :W.shape[1] - dx] & ok[dy:, dx:]
+            d = W[dy:, dx:] - W[:W.shape[0] - dy, :W.shape[1] - dx]
+            ys, xs = np.nonzero(a & (np.abs(d) > CL))
+            for x, y in zip(xs.tolist(), ys.tolist()):
+                dd = float(d[y, x])
+                R.append([x, y, dx, dy, round(dd * 2, 1)] if dd < 0 else [x + dx, y + dy, -dx, -dy, round(-dd * 2, 1)])
+        if R:
+            real[sc] = R
+        print("%-22s moved %5d  cliffs %5d" % (n, len(mv), len(R)), flush=True)
+    print("moved %d, cliffs %d" % (sum(len(v) for v in moves.values()), sum(len(v) for v in real.values())))
+    if write:
+        lifted = json.load(open(LIFTED, encoding="utf-8"))
+        for n, v in moves.items():
+            sc = heights(n)[4]
+            have = {tuple(t): h for t, h in lifted.get(sc, [])}
+            have.update(v)
+            lifted[sc] = [[list(t), h] for t, h in sorted(have.items(), key=lambda kv: (kv[0][1], kv[0][0]))]
+        with open(LIFTED, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(lifted, f, indent=2)
+        with open("assets/3d/paldea/_cliffs.json", "w", encoding="utf-8", newline="\n") as f:
+            json.dump(dict(sorted(real.items())), f, separators=(",", ":"))
+        print("written:", LIFTED, "assets/3d/paldea/_cliffs.json")
+
+
+if "cliff" in sys.argv:
+    cliffs(WRITE)
+
+
+def settle(write, before):
+    """(batch 6) Tiles batches 1-5 moved that the new ground sweep finds buried (a rock 0.6-3.4 m over your head) and the sweep
+    before them did not: land goes back to its height before; water laid under an ice floe (Polar) stands on the floe instead,
+    as Scarlet's floes are walked (out of paldea_sea_beds.json, the stored heights back to land)."""
+    import pickle
+    A, B = pickle.load(open(before, "rb")), pickle.load(open("dev/checks/out/dump_sv.pkl", "rb"))
+
+    def buried(v):
+        return any(f[3] and not f[4] and 0.3 <= f[0] - v[0] <= 1.7 for f in v[2])
+    beds = json.load(open("dev/builders/town_maps/paldea_sea_beds.json", encoding="utf-8"))
+    lifted = json.load(open(LIFTED, encoding="utf-8"))
+    by_scene = {e["scene"]: n for n, e in PL.GEO.items() if e.get("outdoor")}
+    back, floe, log = collections.Counter(), collections.Counter(), []
+    tops = {}
+
+    def top_of(sc):
+        if sc not in tops:
+            p = "assets/3d/paldea/%s.npz" % sc
+            tops[sc] = PL.water_top(p, np.load(p)["pre_wh"].shape)[0]
+        return tops[sc]
+    for p, (sc, _o, tb) in B.items():
+        sc = sc[:-4] if sc.endswith(".npz") else sc
+        n = by_scene.get(sc)
+        ta = A.get(p, (0, 0, {}))[2]
+        if n is None:
+            continue
+        have = {tuple(t): h for t, h in lifted.get(sc, [])}
+        bset = {tuple(t) for t in beds.get(n, [])}
+        z = None
+        for t, v in tb.items():
+            if not buried(v) or t not in ta or buried(ta[t]) or abs(v[0] - ta[t][0]) < 0.05:
+                continue
+            if v[1] == "o" and t not in bset:   # (laid on the water in batch 2, a low rock over it: you swim under, held)
+                log.append([n, list(t), "held: swims under a rock", round(float(v[0]), 2), round(float(v[0]), 2)])
+                continue
+            up = [float(f[0]) for f in v[2] if f[3] and not f[4] and 0.3 <= f[0] - v[0] <= 1.7]
+            nb = [tb[q][0] for q in ((t[0] + 1, t[1]), (t[0] - 1, t[1]), (t[0], t[1] + 1), (t[0], t[1] - 1)) if q in tb and not buried(tb[q])]
+            on_top = min(up) if up and all(abs(min(up) - q) <= PL.CLIFF for q in nb) else None
+            if t in bset:
+                if z is None:
+                    z = dict(np.load("assets/3d/paldea/%s.npz" % sc))
+                bset.discard(t)
+                z["pre_low"][t[1], t[0]] = False
+                z["pre_wh"][t[1], t[0]] = min(up)
+                floe[n] += 1
+                log.append([n, list(t), "onto the floe", round(float(v[0]), 2), round(min(up), 2)])
+            elif on_top is not None:
+                have[t] = round(on_top, 2)
+                back[n + " onto the top"] += 1
+                log.append([n, list(t), "onto the top", round(float(v[0]), 2), round(on_top, 2)])
+            elif t in have and not ta[t][1] == "o" and not top_of(sc)[t[1], t[0]] - ta[t][0] > 0.8:   # (never back under water)
+                have[t] = round(float(ta[t][0]), 2)
+                back[n] += 1
+                log.append([n, list(t), "back to before", round(float(v[0]), 2), round(float(ta[t][0]), 2)])
+        lifted[sc] = [[list(t), h] for t, h in sorted(have.items(), key=lambda kv: (kv[0][1], kv[0][0]))] if have else lifted.get(sc, [])
+        if n in beds:
+            beds[n] = sorted(bset, key=lambda q: (q[1], q[0]))
+        if write and z is not None:
+            np.savez_compressed("assets/3d/paldea/%s.npz" % sc, **z)
+    print("back to their height:", dict(back), "onto the floe:", dict(floe))
+    json.dump(log, open("dev/checks/out/settle_log.json", "w", encoding="utf-8"))
+    if write:
+        with open(LIFTED, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(lifted, f, indent=2)
+        json.dump({k: [list(q) for q in v] for k, v in sorted(beds.items())}, open("dev/builders/town_maps/paldea_sea_beds.json", "w", encoding="utf-8"), separators=(",", ":"))
+        print("written")
+
+
+if "settle" in sys.argv:
+    settle(WRITE, next(a for a in sys.argv if a.endswith(".pkl")))
