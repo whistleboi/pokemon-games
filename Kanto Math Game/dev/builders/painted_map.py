@@ -526,6 +526,20 @@ def landmark(layer, kind, x, y, rng):
                 box3(td, T, Z, rng, cx - 7, cx + 7, cy - 9, cy, 5, -3, (196, 188, 168), (150, 144, 130), (172, 166, 150))
                 td.rectangle([*T(cx - 2, cy - 5), *T(cx + 2, cy)], fill=(70, 60, 54, 255))
         tile_draw(layer, x, y, 64, 36, fn, rng)
+    elif kind == "cave":   # (a cave or tunnel - Mt. Moon, Rock Tunnel: a rocky hill, its dark mouth at the foot)
+        def fn(td, T, Z):
+            hill = [T(-30, 0), T(-24, -12), T(-15, -22), T(-6, -27), T(3, -25), T(11, -29), T(20, -19), T(27, -9), T(31, 0)]
+            td.polygon(hill, fill=(176, 158, 118, 255))
+            td.polygon([T(3, -25), T(11, -29), T(20, -19), T(27, -9), T(31, 0), T(6, 0)], fill=(146, 128, 98, 255))
+            sketch(td, hill, rng, Z + 1, INK + (240,), jit=Z * .5)
+            for a_, b_ in (((-15, -22), (-10, -12)), ((11, -29), (8, -16)), ((-24, -12), (-20, -5))):
+                sketch(td, [T(*a_), T(*b_)], rng, Z, INK + (170,), jit=Z * .4)
+            mouth = [T(-9, 0), T(-8, -7), T(-4, -11), T(1, -11), T(5, -7), T(6, 0)]
+            td.polygon(mouth, fill=(48, 36, 30, 255))
+            sketch(td, mouth, rng, Z + 1, INK + (255,), jit=Z * .3)
+            for bx in (-22, 16, 24):
+                td.ellipse([*T(bx - 3, -3), *T(bx + 3, 1)], fill=(150, 136, 116, 255), outline=INK + (220,), width=Z)
+        tile_draw(layer, x, y, 72, 40, fn, rng)
     elif kind == "rocks":   # (a Whirl Island: a jagged rock and the whirlpool by it)
         def fn(td, T, Z):
             r = [T(-12, 0), T(-10, -8), T(-4, -14), T(2, -10), T(7, -16), T(12, -6), T(13, 0)]

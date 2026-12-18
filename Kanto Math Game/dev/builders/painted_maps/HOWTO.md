@@ -99,7 +99,9 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
      region has one (Johto's Mt. Silver; Kanto has none, so leave both empty).
    - `ROUTE_AT`: where each route sits, for the roaming Pokémon. Only regions in `src/world/roamers.py` `MAP_AT` need
      it (Kanto, Sinnoh, Hoenn, Kalos). Leave it empty for the others.
-6. **Landmarks.** The kinds already drawn in `painted_map.py` `landmark()` are:
+6. **Landmarks.** Every cave and tunnel gets `("cave", x, y)`: a rocky hill with its dark mouth. `painted_routes.py` prints a
+   `CAVES` list from the game's grid (Kanto); add those to `LANDMARKS`, moving any that land in a town. The kinds already
+   drawn in `painted_map.py` `landmark()` are:
    - `tin`, a nine-tier pagoda; `burned`, a charred hall; `sprout`, a pagoda in a pond;
    - `lighthouse`, a tower block with its lamp; `radio`, a stepped spire with an antenna;
    - `park`, a round lawn; `ruins`, stone chambers; `rocks`, sea rocks with a whirlpool.

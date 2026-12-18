@@ -62,8 +62,14 @@ def depth_map(land, most=16):
     return depth
 
 
+MOVED = {}   # (a game square's spot, once moved: every route through it uses the same)
+
+
 def onto_land(pts, depth, keep):
-    """A land route's points, every ~10 artwork pixels, each moved to the middle of the land near it (towns stay put)."""
+    """A land route's points, every ~10 artwork pixels, each moved to the middle of the land near it (towns stay put).
+    Walked from a town end, so each move is checked from land already reached."""
+    if tuple(pts[0]) not in keep and tuple(pts[-1]) in keep:
+        return onto_land(pts[::-1], depth, keep)[::-1]
     dense = []
     for a, b in zip(pts, pts[1:]):
         n = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1]) // 10))
@@ -75,6 +81,9 @@ def onto_land(pts, depth, keep):
     dist = np.hypot(xx, yy)
     out = []
     for i, (x, y) in enumerate(dense):
+        if grid_pt[i] and (x, y) in MOVED:
+            out.append(MOVED[(x, y)])
+            continue
         if (round(x), round(y)) in keep:
             out.append((x, y))
             continue
@@ -87,12 +96,21 @@ def onto_land(pts, depth, keep):
             out.append((x, y))   # (already well inland)
             continue
         score = np.minimum(win, 12) - .3 * d
-        score[(win == 0) | (dist[:win.shape[0], :win.shape[1]] > R)] = -1e9
-        j = np.unravel_index(score.argmax(), score.shape)
-        if score[j] < -1e8:
-            out.append((x, y))
-            continue
-        out.append(((x0 + j[1]) / pm.K - pm.ML, (y0 + j[0]) / pm.K - pm.MT))
+        score[(win == 0) | (d > R)] = -1e9
+        prev = pm.P(*out[-1]) if out else (X, Y)
+        got = None
+        for j in np.argsort(score, axis=None)[::-1]:   # (the best spot reached from the last one over land only:
+            jy, jx = divmod(int(j), score.shape[1])          #  never across a channel to the far shore)
+            if score[jy, jx] < -1e8:
+                break
+            cx, cy = x0 + jx, y0 + jy
+            if all(depth[int(prev[1] + (cy - prev[1]) * t), int(prev[0] + (cx - prev[0]) * t)] > 0
+                   for t in np.linspace(.15, 1, 10)):
+                got = (cx / pm.K - pm.ML, cy / pm.K - pm.MT)
+                break
+        out.append(got or (x, y))
+        if grid_pt[i]:
+            MOVED[(x, y)] = out[-1]
     sm = [out[0]] + [out[i] if grid_pt[i] else tuple((np.array(out[i - 1]) + 2 * np.array(out[i]) + np.array(out[i + 1])) / 4)
                      for i in range(1, len(out) - 1)] + [out[-1]]   # (a steady hand, not a jitter)
     keep_pts = [sm[0]]
@@ -170,6 +188,17 @@ def main():
         if num not in sea:
             pts = onto_land(pts, depth, keep)
         (water if num in sea else land_routes).append((k, pts))
+    caves = {}   # (the game's dungeon squares - Mt. Moon, Rock Tunnel: drawn as a cave on the painting)
+    with open(os.path.join(HERE, "..", "..", "assets", "data", "map_points.json"), encoding="utf-8") as fh:
+        e = json.load(fh)["region_maps"][pm.R.KEY]
+    for k, v in (e.get("pixel_cells") or e.get("cells")).items():
+        if v[1] and any(w in v[1] for w in ("CAVE", "MT_", "MOUNT", "TUNNEL", "VICTORY_ROAD", "ISLANDS", "PATH")):
+            caves.setdefault(v[1], []).append(tuple(map(int, k.split(","))))
+    print("CAVES = [   # (add to LANDMARKS; move any that sit in a town or the sea; drop ones that aren't caves)")
+    for k, sq in sorted(caves.items()):
+        at = pm.POINTS.get(k) or where(tuple(np.mean(sq, 0)))
+        print(f"    (\"cave\", {round(at[0])}, {round(at[1])}),   # {k}")
+    print("]")
     for name, rows in (("ROUTES", land_routes), ("SEA_ROUTES", water)):
         print(f"{name} = [   # (from the game's own Town Map grid: dev/builders/painted_routes.py)")
         for k, pts in rows:
