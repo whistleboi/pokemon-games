@@ -43,8 +43,10 @@ def _init(self, *a, **k):
     CAP.clear(); _init0(self, *a, **k); self.cap = list(CAP); CAP.clear()
 live3d._fix, live3d.Scene.__init__ = _fix, _init
 
+PALDEA_SCENE = [False]
 def hits(sc, tiles):
-    """per tile: [(height, kind, part)] of every opaque, fairly level face drawn under its middle"""
+    """per tile: [(height, kind, part, solid, water, looks up)] of every opaque, fairly level face drawn under its middle"""
+    PALDEA_SCENE[0] = os.path.basename(sc.path).startswith("P_")
     P = np.array([(x + .5, sc.wz(x, y) + .5) for x, y in tiles], "f8")
     out = [[] for _ in tiles]
     x0, z0 = np.floor(P.min(0)).astype(int); x1, z1 = np.floor(P.max(0)).astype(int)
@@ -54,16 +56,16 @@ def hits(sc, tiles):
     occ = np.zeros(W * H, bool); occ[list(cell)] = True
     for pi, (kind, rgba, v) in enumerate(sc.cap):
         if not len(v): continue
-        _op = rgba[..., 3] >= 100 if rgba.shape[-1] > 3 else np.ones(rgba.shape[:2], bool)   # (the part's mean colour: water from land, 12-17)
-        col = tuple(int(c) for c in (rgba[..., :3][_op].mean(0) if _op.any() else (0, 0, 0)))
         solid = kind not in (2, 3) and (rgba.shape[-1] < 4 or (rgba[..., 3] >= 100).mean() > .9)
+        wet = bool(live3d.is_water_sheet(rgba) if PALDEA_SCENE[0] else live3d._water(rgba, v, flat=False))   # (12-17: a sea, lake or river sheet - lift_sweep never
+        #  stands you on it. Paldea: its export's own water colour only, the blue test takes the Polar Biome's ice for water)
         T = v[:, :3].reshape(-1, 3, 3).astype("f8"); UV = v[:, 3:5].reshape(-1, 3, 2)
         n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); L = np.linalg.norm(n, axis=1)
         ok = np.abs(n[:, 1]) > np.maximum(1e-9, .5 * L)
         if kind == 4: ok &= n[:, 1] > 0
         lo, hi = T.min(1), T.max(1)
         ok &= (hi[:, 0] >= x0) & (lo[:, 0] <= x1 + 1) & (hi[:, 2] >= z0) & (lo[:, 2] <= z1 + 1)
-        T, UV, lo, hi, fy = T[ok], UV[ok], lo[ok], hi[ok], n[ok][:, 1] > 0
+        T, UV, lo, hi, fy = T[ok], UV[ok], lo[ok], hi[ok], n[ok][:, 1] > 0   # (fy: which way the face looks - a top or an underside, 12-17)
         if not len(T): continue
         gx0 = np.clip(np.floor(lo[:, 0]).astype(int) - x0, 0, W - 1); gx1 = np.clip(np.floor(hi[:, 0]).astype(int) - x0, 0, W - 1)
         gz0 = np.clip(np.floor(lo[:, 2]).astype(int) - z0, 0, H - 1); gz1 = np.clip(np.floor(hi[:, 2]).astype(int) - z0, 0, H - 1)
@@ -91,7 +93,7 @@ def hits(sc, tiles):
                 th, tw = rgba.shape[:2]
                 al = rgba[np.floor(np.nan_to_num(q[:, 1]) * th).astype(int) % th, np.floor(np.nan_to_num(q[:, 0]) * tw).astype(int) % tw, 3] if rgba.shape[-1] > 3 else np.full(len(ys), 255)
                 for i, y, al_, f_ in zip(ii[h], ys, al, fy[tt][h]):
-                    if al_ >= 100 or kind in (2, 3): out[i].append((round(float(y), 2), kind, pi, solid, bool(f_), col))
+                    if al_ >= 100 or kind in (2, 3): out[i].append((round(float(y), 2), kind, pi, solid, wet, bool(f_)))
     return out
 
 DUMP = {} if os.environ.get('DUMP') else None
@@ -112,7 +114,7 @@ def look(name, sc, tiles, H, ch, start):
     # (WORLD BRAIN 12-17, Paldea's Infernal Pass: land drawn at your feet AND a boulder drawn over it. Which way is "up" for
     #  this scene's faces: the way most floors at the feet face. A solid face 0.3-1.7 over you facing that way is the top of
     #  something you're sunk into (rock, ledge, plank, step) - "sunk"; facing down it's the underside of a roof - "under")
-    _fl = [y[4] for t, ys in zip(tiles, hh) for y in ys if y[3] and abs(y[0] - H(*t)) <= .2]
+    _fl = [y[5] for t, ys in zip(tiles, hh) for y in ys if y[3] and abs(y[0] - H(*t)) <= .2]
     UP = sum(_fl) * 2 >= len(_fl)
     for t, ys in zip(tiles, hh):
         h = H(*t)
@@ -124,7 +126,7 @@ def look(name, sc, tiles, H, ch, start):
         if up:
             bad["buried"].append((t, round(h, 2), ch(t), up[:2]))
             low = min(up)   # (the nearest face over you: a top, unless an underside is as low or lower)
-            dn = [y for y in up if y[4] != UP]
+            dn = [y for y in up if y[5] != UP]
             bad["under" if dn and min(dn)[0] <= low[0] + .05 else "sunk"].append((t, round(h, 2), ch(t), low[:3], [y[0] for y in ys if y[3] and abs(y[0] - h) <= .2][:1]))
         elif abs(near[0] - h) > .4: bad["float" if near[0] < h else "far"].append((t, round(h, 2), ch(t), near))
         if any(y[3] and y[0] > h + 1.7 for y in ys): over += 1
