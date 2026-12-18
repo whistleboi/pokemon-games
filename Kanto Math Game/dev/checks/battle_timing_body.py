@@ -72,7 +72,8 @@ def numbers(b):
 def play(b, foe, name, frames=900, film=None):
     """Plays b on until its menu (or the battle's end) and returns {beat: first frame}, and the text in order."""
     at, lines, start_hp, start_xp = {}, [], shown_hp(b, foe), None
-    seen_move = False
+    me = b.player_pokemon if hasattr(b, "player_pokemon") else None
+    b.reacts, b.drops, last_hit, last_hp = [], [], 0, start_hp
     for n in range(frames):
         st = g.current_state
         if st is not b:
@@ -89,16 +90,29 @@ def play(b, foe, name, frames=900, film=None):
             at["move"] = n
         if b.anim_ctrl.hit_timer > 0 and "react" not in at:
             at["react"] = n
+        if b.anim_ctrl.hit_timer > 0 and last_hit <= 0:
+            b.reacts.append(n)
+        last_hit = b.anim_ctrl.hit_timer
         if numbers(b) and "number" not in at:
             at["number"] = n
         hp = shown_hp(b, foe)
         if hp < start_hp - 0.5 and "hp" not in at:
             at["hp"] = n
+        if hp < last_hp - 0.5 and (not b.drops or b.drops[-1][1] < n - 2):
+            b.drops.append((n, n))
+        elif hp < last_hp - 0.5:
+            b.drops[-1] = (b.drops[-1][0], n)
+        last_hp = hp
         if hp <= 0.5 and "hp0" not in at:
             at["hp0"] = n
         falling = b.faint_anim.active or b.phase in ("FAINT_ANIM_RUNNING", "D_FAINT")
-        if falling and "fall" not in at:
+        if falling and "fall" not in at and getattr(b, "fainting_side", "opponent") != "player":
             at["fall"] = n
+        if falling and getattr(b, "fainting_side", None) == "player" and "fall_me" not in at:
+            at["fall_me"] = n
+        if me is not None and me.current_hp <= 0 and id(me) not in _drawn and not falling and not blink_me(b, ow) \
+                and "fall_me" not in at and "me_gone" not in at:
+            at["me_gone"] = n
         blink = b.anim_ctrl.hit_timer > 0 or (ow is not None and ow.atk is not None)
         if not drawn and not falling and not blink and "gone" not in at and "fall" not in at and foe.current_hp <= 0:
             at["gone"] = n
@@ -112,6 +126,8 @@ def play(b, foe, name, frames=900, film=None):
                 lines.append((n, line))
                 if "fainted!" in line and "fainted_text" not in at:
                     at["fainted_text"] = n
+                if me is not None and line.startswith(me.display_name.upper() + " fainted!") and "me_text" not in at:
+                    at["me_text"] = n
             if box.is_waiting_for_click or box.is_finished:
                 click(box.rect.center)
         if film is not None:
@@ -124,6 +140,10 @@ def play(b, foe, name, frames=900, film=None):
     for n, l in lines:
         print(f"         {n:4d} {l}")
     return at, lines
+
+
+def blink_me(b, ow):
+    return b.anim_ctrl.hit_timer > 0 or (ow is not None and ow.atk is not None)
 
 
 def fight(b, move):
@@ -224,6 +244,60 @@ for style in ("TRADITIONAL", "OVERWORLD"):
     at, _ = play(b, foe, "Double Kick knocks out Rattata")
     order(at, FULL, "multi-hit KO")
     check("gone" not in at, "...standing till it falls")
+
+    print("5) a critical hit: the same beats, \"A critical hit!\" with the drain")
+    import random as _r
+    foe = mon(143, 60, ["SPLASH"])
+    b = wild(foe, mon(6, 60, ["FLAMETHROWER"]), style)
+    _rr = _r.random
+    _r.random = lambda: 0.0
+    try:
+        fight(b, "FLAMETHROWER")
+        at, lines = play(b, foe, "a critical Flamethrower on Snorlax")
+    finally:
+        _r.random = _rr
+    order(at, ["move", "react", "number", "hp"], "critical hit")
+    crit = [n for n, l in lines if "critical" in l.lower()]
+    check(bool(crit) and crit[0] >= at.get("react", 10 ** 6), f"\"A critical hit!\" after the blow lands ({crit})")
+
+    print("6) two at once (recoil): the foe falls, \"fainted!\", then yours falls, then its \"fainted!\"")
+    foe = mon(19, 10, ["SPLASH"])
+    me = mon(6, 40, ["DOUBLE-EDGE"], hp=1)
+    b = wild(foe, me, style, trainer=True)
+    fight(b, "DOUBLE-EDGE")
+    at, lines = play(b, foe, "Double-Edge knocks out both")
+    order(at, FULL + ["fall_me", "me_text"], "both down")
+    check("me_gone" not in at and "gone" not in at, f"each stands till its own fall (yours gone at {at.get('me_gone')})")
+
+print("7) raid partners: each partner's blow its own hit - the boss reacts, then its bar drains, before the next")
+story.battle_style = "TRADITIONAL"
+from src.states import battle_many as _bm
+story.player_team = [mon(9, 60, ["SPLASH"])]
+boss = mon(143, 100, ["SPLASH"])
+r = _bm.raid_battle(g, boss, "KANTO_ROUTE_1", partners=3)
+r.RAID_ALLY_SHARE = 0.9   # (timing only: the turn's damage cap would leave the last partner nothing to show)
+g.change_state(r)
+check(ready(r), "the raid reaches its menu")
+fight(r, "SPLASH")
+at, lines = play(r, boss, "three partners strike the boss")
+used = [n for n, l in lines if "'s " in l and " USED " in l.upper()]
+ok = len(used) == 3 and all(any(u <= x < (used[i + 1] if i + 1 < len(used) else 10 ** 6) for x in r.reacts) and
+                            any(u <= d0 < (used[i + 1] if i + 1 < len(used) else 10 ** 6) for d0, _d1 in r.drops)
+                            for i, u in enumerate(used))
+check(ok, f"each partner's line, then the boss reacts and drains (lines {used}, reacts {r.reacts}, drains {r.drops})")
+check(all(any(x <= d0 for x in r.reacts) for d0, _d1 in r.drops), "every drain after a reaction")
+
+print("8) N against one: one of two foes knocked out, the same order")
+foes = [mon(19, 5, ["SPLASH"], hp=4), mon(143, 60, ["SPLASH"])]
+story.player_team = [mon(6, 40, ["FLAMETHROWER"])]
+nb = TrainerBattleState(g, foes, trainer_img_name="steven.png", trainer_class="GALAXY_GRUNT", trainer_name="Grunt",
+                        area_name="KANTO_ROUTE_1", options={"many": {}})
+g.change_state(nb)
+check(ready(nb), f"the battle reaches its menu ({type(nb).__name__})")
+fight(nb, "FLAMETHROWER")
+at, _ = play(nb, foes[0], "Flamethrower knocks out one of two")
+order(at, FULL, "N-against-one KO")
+check("gone" not in at, "...standing till it falls")
 
 print("4) doubles: a knockout in a double battle, the same order")
 story.battle_style = "TRADITIONAL"

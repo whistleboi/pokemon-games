@@ -2748,20 +2748,27 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         return lines
 
     def raid_allies_attack(self):
-        """Each Max Raid teammate's Pokemon uses its strongest damaging move on the boss (Jordan, 11-06)."""
+        """Each Max Raid teammate's Pokemon uses its strongest damaging move on the boss (Jordan, 11-06), one at a time, each
+        a hit as the games (Jordan 12-17: its line, the boss reacts with the number, then its bar drains); then the boss's
+        own strikes (_raid_allies_end)."""
         if self.player_hp <= 0 or self.opponent_hp <= 0:
             return
+        self._raid_left = list(getattr(self, "raid_allies", []))
+        self._raid_room = max(1, int(self.opp_max_hp * self.RAID_ALLY_SHARE))  # (what they can still do this turn)
+        self._raid_said = []
+        self._raid_ally_step()
+
+    def _raid_ally_step(self):
+        """The next partner's hit (a turn action of its own, so the bar drains before the next one strikes)."""
         foe = self.opponent_pokemon
         chart = TypeAdvantage(self.game.loader.area_data.get("TYPE_CHART", {}))
-        lines = []
-        room = max(1, int(self.opp_max_hp * self.RAID_ALLY_SHARE))  # (what they can still do this turn)
         from src.coop import raid as coop_raid
-        for name, _sprite, mon in list(getattr(self, "raid_allies", [])):
-            if self.opponent_hp <= 0:
-                break
+        left = self.__dict__.get("_raid_left") or []
+        while left and self.opponent_hp > 0:
+            name, _sprite, mon = left.pop(0)
             plan = coop_raid.plan_for(self, mon)
             if plan is not None:  # (a friend: their own move and answer)
-                lines += coop_raid.human_attack(self, name, mon, plan) if plan else []
+                self._raid_said += coop_raid.human_attack(self, name, mon, plan) if plan else []
                 continue
             infos = [movelib.info(self.game, m) for m in (mon.moves or [])]
             infos = [i for i in infos if (i.get("power") or 0) > 0] or [movelib.info(self.game, "TACKLE")]
@@ -2772,18 +2779,30 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                                      mon.stat_value("SPATK" if special else "ATTACK"),
                                      foe.stat_value("SPDEF" if special else "DEFENSE"),
                                      stab=move.get("type") in (mon.types or []), effectiveness=eff)
-            dmg = min(room, max(1, int(dmg * self.RAID_ALLY_POWER))) if eff else 0
-            room -= dmg
+            dmg = min(self._raid_room, max(1, int(dmg * self.RAID_ALLY_POWER))) if eff else 0
+            self._raid_room -= dmg
             extra = []
             if getattr(foe, "tera_row", None):
                 from src.world import paldea_raids
                 dmg = paldea_raids.hit(self, mon, move, dmg, extra)
             self.opponent_hp = max(0, self.opponent_hp - dmg)
             foe.current_hp = self.opponent_hp
-            lines.append(f"{name}'s {mon.display_name.upper()} used {str(move.get('name', 'TACKLE')).replace('-', ' ')}!")
+            lines, self._raid_said = self._raid_said + [self.game.assets.get_text("used_move", name=f"{name}'s {mon.display_name.upper()}",
+                                                                    move=str(move.get('name', 'TACKLE')).replace('-', ' ').upper())], []
             if eff > 1:
                 lines.append("It's super effective!")
-            lines += extra
+            self.turn_actions.insert(0, self._raid_ally_step if left and self.opponent_hp > 0 else self._raid_allies_end)
+            self._show_move_text(lines + extra)
+            self.feedback_timer = 30
+            return
+        self._raid_allies_end()
+
+    def _raid_allies_end(self):
+        """After the partners: the boss's own strikes."""
+        foe = self.opponent_pokemon
+        chart = TypeAdvantage(self.game.loader.area_data.get("TYPE_CHART", {}))
+        from src.coop import raid as coop_raid
+        lines, self._raid_said = list(self.__dict__.get("_raid_said") or []), []
         lines += coop_raid.boss_strikes(self)
         lines += self._raid_partner_hit(foe, chart)
         coop_raid.next_turn(self)
@@ -2883,10 +2902,14 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             self.trainer_class != "WILD" and self.current_opponent_idx + 1 < len(self.opponent_team)
             and any(p is not None and p.current_hp > 0 for p in self.opponent_team[self.current_opponent_idx + 1:]))
         self.player_pokemon.current_hp = 0
-        self.phase = "MESSAGE"
-        self.dialogue_box.reset([f"{self.player_pokemon.display_name.upper()} fainted!"])
-        self.dialogue_box.set_visibility(True)
-        self.dialogue_box.callback = lambda: self.trigger_outro(win=not lost)
+        self.fainting_side = "player"   # (yours falls too, then its line - Jordan 12-17)
+
+        def done():
+            self.fainting_side = None
+            self.trigger_outro(win=not lost)
+        self._fall_then, self._fall_done = [f"{self.player_pokemon.display_name.upper()} fainted!"], done
+        self.dialogue_box.set_visibility(False)
+        self._start_faint_animation()
         return True
 
     def _start_pending_faint(self):
@@ -2926,9 +2949,9 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         self.action_menu.set_visibility(False)
         if self.math_ui:
             self.math_ui.set_visibility(False)
-        self.dialogue_box.reset(msgs)
-        self.dialogue_box.set_visibility(True)
-        self.dialogue_box.callback = self._start_faint_animation
+        self.dialogue_box.set_visibility(False)
+        self._fall_then = msgs   # (as the games: it falls, then "fainted!" - Jordan 12-17)
+        self._start_faint_animation()
         return True
 
     def _faint_finish(self):
@@ -3000,11 +3023,16 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
                     self.phase = "TRAINER_SLIDE_IN"
                     self.trainer_slide_offset = 300
                     self.show_trainer = True
-        self.fainting_side = None
+        if self.phase != "FAINT_ANIM_RUNNING":   # (yours falling too: _both_last_down)
+            self.fainting_side = None
 
     def _start_faint_animation(self):
         self._ko_standing = False
         self.phase = "FAINT_ANIM_RUNNING"
+        if self.renderer.hp_animating():   # (it falls once its bar is empty: update() starts it then)
+            self._fall_wait = True
+            return
+        self._fall_wait = False
         self.dialogue_box.callback = None
         if self.fainting_side == "opponent":
             img = battle_sprite(self.opponent_pokemon, "opponent")
@@ -3506,7 +3534,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             self.trainer_sprite if (self.phase == "INTRO" or self.show_trainer) else None,
             self.background,
             anim_ctrl=self.anim_ctrl,
-            move_anim=self.move_anim, keep_battlers=self.ko_standing(),
+            move_anim=self.move_anim, keep_battlers=(self.standing(self.opponent_pokemon), self.standing(self.player_pokemon)),
             fainting_side="player" if is_summoning_player else (self.fainting_side if (self.phase == "FAINT_ANIM_RUNNING" or self.phase == "RETRACT_ANIM") else None),
             trainer_x_offset=self.trainer_slide_offset,
             hide_opponent=is_summoning_enemy or self._snag_hides()
@@ -3727,6 +3755,14 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         line = box.text_lines[box.current_line] if box.visible and box.text_lines and box.current_line < len(box.text_lines) else ""
         return self.ko_standing() or self.faint_anim.active or self.phase == "FAINT_ANIM_RUNNING" or str(line).endswith("fainted!")
 
+    def standing(self, mon):
+        """Drawn: up, or knocked out and not fallen yet (it stands till its own faint plays - Jordan 12-17)."""
+        if mon is None:
+            return False
+        return mon.current_hp > 0 or self.ko_standing() or (
+            self.phase in ("MESSAGE", "FAINT_ANIM_RUNNING", "RESOLVE_TURN", "BATTLE", "ANSWER_FEEDBACK")
+            and id(mon) not in self.__dict__.setdefault("_fallen", set()))
+
     def ko_standing(self):
         """A Pokemon knocked out by the move playing still stands: till its bar is empty and it falls (Jordan 12-17)."""
         return bool(getattr(self, "_move_seq", None)) or bool(self.__dict__.get("_ko_standing"))
@@ -3793,13 +3829,20 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             self._tick_answer_feedback()
             return
 
+        if self.__dict__.get("_fall_wait"):
+            if not self.renderer.hp_animating():
+                self._start_faint_animation()
+            return
         if self.faint_anim.active:
             if self.faint_anim.update():
+                if self.fainting_side in ("opponent", "player"):   # (it has fallen: no longer drawn standing)
+                    _down = self.opponent_pokemon if self.fainting_side == "opponent" else self.player_pokemon
+                    self.__dict__.setdefault("_fallen", set()).add(id(_down))
                 post = self.__dict__.pop("_fall_then", None)
                 if post:   # (it has fallen: now "fainted!" and the Exp., then the battle goes on - Jordan 12-17)
                     self.phase = "MESSAGE"
                     self.dialogue_box.reset(post)
-                    self.dialogue_box.callback = self._faint_finish
+                    self.dialogue_box.callback = self.__dict__.pop("_fall_done", None) or self._faint_finish
                     self.dialogue_box.set_visibility(True)
                 else:
                     self._faint_finish()
@@ -4651,7 +4694,7 @@ class WildBattleState(TrainerBattleState):
             self.trainer_sprite if self.phase == "INTRO" else None,
             self.background,
             anim_ctrl=self.anim_ctrl,
-            move_anim=self.move_anim, keep_battlers=self.ko_standing(),
+            move_anim=self.move_anim, keep_battlers=(self.standing(self.opponent_pokemon), self.standing(self.player_pokemon)),
             fainting_side="opponent" if hide_opponent else ("player" if self.phase == "PLAYER_SUMMON" else (self.fainting_side if self.phase == "FAINT_ANIM_RUNNING" else None)),
             hide_opponent=hide_opponent,
             show_fainted=show_ko,

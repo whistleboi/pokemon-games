@@ -913,13 +913,13 @@ class OverworldView:
         foe, me = battle.opponent_pokemon, battle.player_pokemon
         summoning_foe = battle.phase == "ENEMY_SUMMON" and "foe" not in self.throws
         fainting = battle.fainting_side if battle.phase in ("FAINT_ANIM_RUNNING", "RETRACT_ANIM") else None
-        kept = getattr(battle, "_ow_ko", False) or _standing(battle)  # (a knocked-out wild Pokemon stays while you decide to catch
+        kept = getattr(battle, "_ow_ko", False) or _standing(battle, foe)  # (a knocked-out wild Pokemon stays while you decide to catch
         #  it; one knocked out stands till its bar is empty and it falls - Jordan 12-17)
         falls = getattr(battle, "faint_anim", None) if fainting in ("opponent", "player") and battle.faint_anim.active else None
         if foe is not None and falls is not None and fainting == "opponent":   # (it slumps into the ground and fades)
             self._fall(screen, play._icon(foe, TILE + 8, facing=self._face(self.spot, self.mine)), fr, falls)
         if foe is not None and not summoning_foe and not getattr(battle, "_ow_hide", False) \
-                and (kept or not (fainting == "opponent" or foe.current_hp <= 0 and battle.opponent_hp <= 0)):
+                and fainting != "opponent" and (kept or not (foe.current_hp <= 0 and battle.opponent_hp <= 0)):
             img = play._icon(foe, TILE + 8, facing=self._face(self.spot, self.mine))
             from src.states.overworld.dungeon import is_giant, GIANT_H
             giant = img is not None and is_giant(foe)
@@ -940,8 +940,8 @@ class OverworldView:
             self.banner(screen, foe, _shown_hp(battle, "opp", foe, battle.opponent_hp, battle.opp_max_hp), battle.opp_max_hp, False)
         if me is not None and falls is not None and fainting == "player":
             self._fall(screen, play._icon(me, TILE + 8, flip=self.spot[0] > self.mine[0], facing=self._face(self.mine, self.spot)), mr, falls)
-        if me is not None and not (battle.phase == "PLAYER_SUMMON" and "me" not in self.throws) \
-                and (_standing(battle) or not (fainting == "player" or me.current_hp <= 0 and battle.player_hp <= 0)):
+        if me is not None and not (battle.phase == "PLAYER_SUMMON" and "me" not in self.throws) and fainting != "player" \
+                and (_standing(battle, me) or not (me.current_hp <= 0 and battle.player_hp <= 0)):
             img = play._icon(me, TILE + 8, flip=self.spot[0] > self.mine[0], facing=self._face(self.mine, self.spot))
             if img is not None and self._live():
                 img = self._live_sized(img, me, *self.mine)
@@ -1076,8 +1076,10 @@ class OverworldView:
                                 mon.get_max_hp(), mine, row=k)
 
 
-def _standing(battle):
-    """A move is playing, or a Pokemon it knocked out hasn't fallen yet (battle.ko_standing)."""
+def _standing(battle, mon=None):
+    """A move is playing, or a Pokemon it knocked out hasn't fallen yet (battle.ko_standing / battle.standing(mon))."""
+    if mon is not None and getattr(battle, "standing", None) and mon.current_hp <= 0:
+        return bool(battle.standing(mon))
     f = getattr(battle, "ko_standing", None)
     return bool(f()) if f else bool(getattr(battle, "_move_seq", None))
 
