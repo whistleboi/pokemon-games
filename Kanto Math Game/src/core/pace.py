@@ -16,6 +16,7 @@ SLACK = 0.002      # (s it then works before waiting again)
 
 _IDLE = threading.Event()
 _IDLE.set()
+_RUSH = [False]   # (rush(): the threads working ahead are what the loop waits on - they go flat out)
 _FREE = threading.local()
 
 
@@ -27,8 +28,14 @@ def busy(on):
         _IDLE.set()
 
 
+def rush(on):
+    """The game loop is waiting on the threads' work (a step over a seamless edge held till the next area is in): they don't
+    pause for its frames meanwhile."""
+    _RUSH[0] = bool(on)
+
+
 def _pace(frame, event, arg):
-    if _IDLE.is_set() or event not in ("call", "c_call"):   # (a C call too: numpy's loops)
+    if _IDLE.is_set() or _RUSH[0] or event not in ("call", "c_call"):   # (a C call too: numpy's loops)
         return
     now = time.perf_counter()
     if now < getattr(_FREE, "until", 0.0):

@@ -1051,6 +1051,9 @@ SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("g5_hoenn_", 2
 # the world, whatever its set (Black 2's people stood exactly that tall before; the DS shows people about 1.5 tiles).
 PERSON_FRAMES = weakref.WeakSet()
 _SHEET_FILES = {}   # (a character sheet's path -> its picture, read once)
+_JUMBO_AT = {}      # ((area, floor, x, y) of a Max Raid den's figure -> where its 2 x 2 stands, or None: _fit_jumbo)
+JUMBO_REACH = 12    # (tiles round a den's figure looked at for open, level ground)
+_JUMBO_FRAME = [None]   # (the tick a den was last fitted on)
 _SHEET_RAW = {}     # (a sheet's path -> its picture read from disk on a worker, not yet converted for the screen)
 
 
@@ -6540,6 +6543,14 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """A Max Raid den's figure takes up 2 x 2 tiles: moved, once, to where all four are free."""
         if getattr(m, "size", 1) > 1 or not isinstance(m.payload, dict) or m.payload.get("action") != "MAX_RAID":
             return
+        if m.__dict__.get("_fit_tried"):   # (12-18: one with nowhere to fit was searched for again every frame - 250 ms each,
+            return                         #  Paldea's South Province road; it stands where it is)
+        import time as _t
+        now = _t.perf_counter()
+        if now - getattr(self.game, "_seam_at", -9.0) < 0.1 or _JUMBO_FRAME[0] == pygame.time.get_ticks():
+            return   # (not on a seamless step's first frames, and one den a frame: 12-18, "cut pauses")
+        _JUMBO_FRAME[0] = pygame.time.get_ticks()
+        m.__dict__["_fit_tried"] = True
         f = self.run.floor
         px, py = self.run.player
 
@@ -6563,9 +6574,15 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 return True
             hs = [float(hgt(*t)) for t in block]
             return max(hs) - min(hs) < 0.6
-        spots = sorted(((x, y) for x in range(1, f.w - 2) for y in range(1, f.h - 2)),
-                       key=lambda t: abs(t[0] - m.x) + abs(t[1] - m.y))
-        spot = next((t for t in spots[:2500] if clear(*t)), None) or next((t for t in spots[:400] if fits(*t)), None)
+        key = (getattr(self, "area_key", None), getattr(self.run, "index", 0), m.x, m.y)
+        if key in _JUMBO_AT:   # (worked out on an earlier visit)
+            spot = _JUMBO_AT[key]
+        else:   # (12-18, "cut pauses": the nearest spots only, ring by ring - every tile of the floor sorted and 2500 tried took
+            spots = [(m.x + dx, m.y + dy) for r in range(JUMBO_REACH + 1) for dx in range(-r, r + 1)   # 130-250 ms on the
+                     for dy in ((r - abs(dx),) if abs(dx) == r else (r - abs(dx), abs(dx) - r))]      # step into Paldea's fields)
+            spots = [t for t in spots if 1 <= t[0] < f.w - 2 and 1 <= t[1] < f.h - 2]
+            spot = next((t for t in spots if clear(*t)), None) or next((t for t in spots[:400] if fits(*t)), None)
+            _JUMBO_AT[key] = spot
         if spot:
             m.x, m.y = spot
             m.size = 2

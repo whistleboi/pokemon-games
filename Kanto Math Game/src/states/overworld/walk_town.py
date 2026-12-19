@@ -1944,7 +1944,9 @@ class WalkTownState(TownWalkUps, CityState):
             self.flash(_no)
             return self._step_back()
         opt = self._travel_option(target)
-        if opt is None or not self._shown(opt):
+        if opt is None and __import__("src.world.seamless", fromlist=["joined"]).joined(self.game, self.area_key, target):
+            opt = {"text": target, "target_area": target}   # (12-18: an edge the open world joins is a way out, listed or not -
+        if opt is None or not self._shown(opt):             #  Paldea's towns list few of theirs: Mesagoza none)
             here = self.player
             self.flash(self.locked.get(target) or ("The water's deep here. You'll need Surf to cross it!"
                        if here in self.water_exits else "You can't go that way yet."))
