@@ -4,6 +4,7 @@
 import os
 import time
 
+from src.core import pace
 from src.dungeon import live3d
 from src.states.overworld import PlayState
 from src.world import seamless
@@ -29,10 +30,14 @@ def frame():
         else:
             s.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
     t = time.perf_counter()
-    g.current_state.update()
+    pace.busy(True)   # (as Game.run: threads working ahead wait while a frame is worked out, then the loop sleeps out
+    g.current_state.update()   #  its 60th of a second and they have the rest - src/core/pace.py)
     if not g.__dict__.pop("hold_draw", False):   # (as Game._frame: a seamless step's new place drawn from the next frame)
         g.current_state.draw()
-    return time.perf_counter() - t
+    took = time.perf_counter() - t
+    pace.busy(False)
+    time.sleep(max(0.0, 1 / 60 - took))
+    return took
 
 
 def enter(area, last):
@@ -149,6 +154,8 @@ def _cross(here, there, shots=None):
         import pygame
         pygame.image.save(g.screen, shots % ("a_" + here.lower()))
     face = getattr(st, "facing", None)
+    YAWS[:] = []
+    _yaw()
     fr, seen, crossed0 = [], set(), seamless.STATS["crossed"]
     for _try in range(16):   # (on toward the way in till over it: someone talking takes a step now and then)
         t0 = time.perf_counter()
@@ -162,6 +169,7 @@ def _cross(here, there, shots=None):
             _cs = g.current_state
             seen.add(type(_cs).__name__ + ("(seamless)" if getattr(_cs, "seamless", False) else ""))
             fr.append(frame())
+            _yaw()
             if story.current_area_key == there and seamless._here(g.current_state):
                 break
         if story.current_area_key == there:
@@ -183,6 +191,7 @@ def _cross(here, there, shots=None):
             except Exception:
                 pass
         after.append(frame())
+        _yaw()
         if shots and i == 3:
             import pygame
             pygame.image.save(g.screen, shots % ("b_" + there.lower()))
@@ -197,6 +206,20 @@ def _cross(here, there, shots=None):
 
 
 AFTER = 36       # (frames timed past the seam)
+YAWS = []        # (the view's yaw each frame of the last crossing: yaw_jump)
+
+
+def _yaw():
+    from src.world import third_cam
+    s = g.current_state   # (only a view drawn: not the step's own state, nor the new one before its first picture)
+    if getattr(s, "_dl_yaw" if hasattr(s, "run") else "_live_yaw", None) is None:
+        return
+    YAWS.append(third_cam.view_yaw(s))
+
+
+def yaw_jump():
+    """The biggest turn of the view from one frame to the next over the last crossing (degrees): the camera never pops."""
+    return max([abs((b - a + 540) % 360 - 180) for a, b in zip(YAWS, YAWS[1:])] or [0.0])
 CROSSINGS = []   # ((here, there, worst frame s)) for the report
 LIMIT = 0.1    # (12-18, Jordan: "basically 0 as far as a player can tell": crossings now 20-25 ms typical, worst seen 83 ms over
 #   eight runs, 290-1950 ms before; 0.1 s leaves room for a busy PC so the check is not flaky)

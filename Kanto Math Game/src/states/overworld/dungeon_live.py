@@ -36,8 +36,19 @@ def ground(sc, f, grid, cam, art, key=None):
     _ch = lambda t: _g[t[1]][t[0]] if t[1] < len(_g) and t[0] < len(_g[t[1]]) else "."
     _sea = "o~x" + "".join(art.get("surf_exits") or ())   # (12-09: a map's sea ways out are water too - Paldea's seas; else the baked heights didn't match and were worked out again)
     _wet = {tuple(t) for t in art.get("wet") or ()}   # (people in the water)
-    _ts, high, low = _open_rows(f, _ch, _sea, _wet, (id(grid), key))
-    kk = "%s|%s|%d|%d|%d|%d" % (key[0] if key else "", key[1] if key else "", hash(tuple(_ts)), hash(tuple(high)), hash(tuple(low)), len(lift))
+    mine = key   # (by the place, its grid compared: each visit's grid is a copy of the map's - the worker's too)
+    tiles, exs = [r[:f.w] for r in f.tiles[:f.h]], tuple(sorted(f.exits))
+    whole = _WHOLE.get(mine)
+    if (whole is not None and whole[0] == tiles and whole[1] == exs and whole[2] == (_sea, frozenset(_wet))
+            and (whole[4] is grid or whole[4] == grid)):   # (the floor as
+        _ts, high, low, hk = whole[3]   # it was last time, the worker's or a visit's: its tiles and their key as they were -
+    else:                               #  12-18, Galar's Wild Area: 80,000 tiles listed and hashed again on the step in)
+        _ts, high, low = _open_rows(f, _ch, _sea, _wet, mine, grid)
+        hk = (hash(tuple(_ts)), hash(tuple(high)), hash(tuple(low)))
+        if len(_WHOLE) > 16 and mine not in _WHOLE:
+            _WHOLE.pop(next(iter(_WHOLE)))
+        _WHOLE[mine] = (tiles, exs, (_sea, frozenset(_wet)), (_ts, high, low, hk), grid)
+    kk = "%s|%s|%d|%d|%d|%d" % (key[0] if key else "", key[1] if key else "", hk[0], hk[1], hk[2], len(lift))
     kept = sc.__dict__.get("_wh_kept")
     if kept is None:
         kept = sc._wh_kept = _baked_ground(sc)
@@ -46,10 +57,11 @@ def ground(sc, f, grid, cam, art, key=None):
     return kept[kk]
 
 
+_WHOLE = {}   # ((grid, area) -> (tiles, ways out, (sea, wet), (open, high, low, their hashes))): ground()'s last answer whole
 _ROWS = {}   # ((grid, area) -> [(row, its exits, (open, high, low))]: ground()'s tiles row by row, kept)
 
 
-def _open_rows(f, _ch, sea, wet, mine):
+def _open_rows(f, _ch, sea, wet, mine, grid=None):
     """ground()'s open tiles (f.walkable's own test, or a way out), the bridge decks and the water among them, in reading order.
     Kept row by row for the place: a floor made again with a gate opened reads only that row again (12-18, Jordan "cut
     pauses": Galar's Wild Area, 80,000 tiles, 50 ms on the step in)."""
@@ -58,7 +70,9 @@ def _open_rows(f, _ch, sea, wet, mine):
     ex_rows = {}
     for (x, y) in _ex:
         ex_rows.setdefault(y, []).append(x)
-    old = _ROWS.get(mine) or []
+    old, was = _ROWS.get(mine) or ([], None)
+    if was is not grid and was != grid:   # (another grid: nothing of it holds)
+        old = []
     rows, ts, high, low = [], [], [], []
     for y, row in enumerate(f.tiles[:f.h]):
         row = row[:f.w]
@@ -74,7 +88,7 @@ def _open_rows(f, _ch, sea, wet, mine):
         low += got[2][2]
     if len(_ROWS) > 16 and mine not in _ROWS:
         _ROWS.pop(next(iter(_ROWS)))
-    _ROWS[mine] = rows
+    _ROWS[mine] = (rows, grid)
     return ts, high, low
 
 
@@ -155,7 +169,12 @@ class RouteLive:
         if sc is None or sc.cam is None:
             return None
         f = self.run.floor
-        if not sc.covers([(x, int(round(sc.wz(x, y)))) for y in range(f.h) for x in range(f.w) if f.walkable(x, y)]):   # (wz: a Johto room's moved grid, 11-21)
+        if sc.zshift is None:   # (no moved grid: the tiles row by row, as f.walkable's own test - 12-18, quicker)
+            from src.dungeon.core import WALL as _W, WATER as _A
+            _ts = [(x, y) for y, row in enumerate(f.tiles[:f.h]) for x, c in enumerate(row[:f.w]) if c != _W and c != _A]
+        else:
+            _ts = [(x, int(round(sc.wz(x, y)))) for y in range(f.h) for x in range(f.w) if f.walkable(x, y)]
+        if not sc.covers(_ts):   # (wz: a Johto room's moved grid, 11-21)
             return None
         self._dl_got = (sc, roofs.get("_cam") or {})
         self._dl_yaw = None

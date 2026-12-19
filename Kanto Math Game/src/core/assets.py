@@ -627,12 +627,30 @@ class AssetManager:
                                 self._map_bg_paths[(kind, f[:-4].lower())] = os.path.join(folder, f)
         return self._map_bg_paths
 
+    def background_ahead(self, kind, area_key):
+        """get_journeys_background's picture read from disk ahead, on a worker thread (12-18, Jordan "cut pauses": Galar's
+        Wild Area's, read on the step into it); the main thread only converts it."""
+        name = str(area_key).lower()
+        raw = self.__dict__.setdefault("_journeys_raw", {})
+        for key, path in list(self.map_backgrounds().items()):   # (its own and its zones' - <key>_<zone>: the Wild Area's)
+            if key[0] != kind or not (key[1] == name or key[1].startswith(name + "_")):
+                continue
+            if key in raw or key in self.__dict__.get("_journeys_bgs", {}) or not path:
+                continue
+            try:
+                raw[key] = pygame.image.load(path)
+            except pygame.error:
+                pass
+
     def get_journeys_background(self, kind, area_key):
         """A town ('towns') or route ('routes') background rendered from a fan game's maps (Pokemon
         Journeys, Pokemon Orre) or the cleaned X/Y maps, from its region's folder. None where there
         isn't one."""
         cache = self.__dict__.setdefault("_journeys_bgs", {})
         key = (kind, str(area_key).lower())
+        raw = self.__dict__.get("_journeys_raw", {}).pop(key, None)
+        if key not in cache and raw is not None:   # (read ahead: background_ahead)
+            cache[key] = raw.convert()
         if key not in cache:
             path = self.map_backgrounds().get(key)
             try:

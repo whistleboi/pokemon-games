@@ -11,6 +11,7 @@ from src.config import FPS, MUSIC_ENDED_EVENT, LOGICAL_W, LOGICAL_H
 # [FIX] Import necessary modules
 from src.utils import Utils
 from src.core.assets import AssetManager
+from src.core import pace
 from src.core.data import DataManager
 from src.core.math_engine import MathEngine
 from src.core.music import MusicManager
@@ -419,6 +420,7 @@ class Game:
                 self.pad.let_go()
                 pygame.time.wait(100)
                 continue
+            pace.busy(True)   # (threads working ahead wait while a frame is worked out: src/core/pace.py, 12-18)
             try:
                 self._frame()
             except SystemExit:
@@ -429,6 +431,7 @@ class Game:
                 pygame.display.flip()
             except pygame.error:  # the screen can be lost for a moment while the window comes back
                 pass
+            pace.busy(False)
             self.clock.tick(FPS * self.speed())
             story = getattr(self, "story_manager", None)
             if story is not None:  # time played (the Trainer Card on the save screen)

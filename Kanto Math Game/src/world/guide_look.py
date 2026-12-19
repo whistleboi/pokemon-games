@@ -3,6 +3,8 @@
 same search and the same answer, but no stop while you walk. While it looks, the last answer stands.
 
 _guide_spot itself still answers at once (the checks, a door gone through): whatever was being worked out is finished first."""
+import time
+
 import pygame
 
 from src.world import think
@@ -10,6 +12,7 @@ from src.world.think import Job
 
 EACH, FIRST, ASKED = 3.0, 10.0, 12.0   # (ms a frame: walking; at most, nothing found here yet; the guide arrow waited for)
 _LAST, _WARM = None, set()
+CALM = 1.0   # (s after a seamless step the search keeps to EACH a frame)
 REST = 400                            # (ms between one answer and the next look, while you walk on)
 PRESS = 25.0                          # (ms at the press of the button itself, before the last answer is taken)
 
@@ -69,6 +72,11 @@ def frame(state):
         from src.world import guide
         guide.place_groups(state.game, state.area_key)
     hit = d.get("_look_hit")
+    if time.perf_counter() - float(state.game.__dict__.get("_seam_at", -9.0)) < CALM:   # (just over a seamless edge: its
+        _run(state, ASKED if d.get("_look_ask") else EACH)                       #  small share, the frames there are full - 12-18)
+        if d.get("_look_ask"):
+            _answer(state)
+        return
     _run(state, ASKED if d.get("_look_ask") else EACH if hit and hit[0] == _here(state) else think.spare(EACH, FIRST))
     if d.get("_look_ask"):
         _answer(state)

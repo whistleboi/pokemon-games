@@ -159,10 +159,15 @@ def picture_ahead(game, key, sc):
     def run():
         try:
             from src.dungeon import art
-            if _p.get("f") and not (m.get("roofs") or {}).get("_screen"):
-                could = [(x, int(round(sc.wz(x, y)))) for y, row in enumerate(grid) for x, c in enumerate(row) if c in ".o$/2"]
-                if not sc.holes(could):   # (whole: it's walked in 3D, no flat picture wanted)
-                    return
+            could = [(x, int(round(sc.wz(x, y)))) for y, row in enumerate(grid) for x, c in enumerate(row) if c in ".o$/2"]
+            whole = not sc.holes(could)
+            sc.holes(could[:1])   # (its triangles' cell index made here too: a few tiles asked on the step in)
+            if whole:   # (the town's own test, _live's covers, then answered from this set: no tile asked on the step in)
+                got = sc.__dict__.setdefault("_covered", [])
+                got.append(frozenset(could))
+                del got[:-4]
+            if _p.get("f") and not (m.get("roofs") or {}).get("_screen") and whole:   # (whole: walked in 3D, no flat picture)
+                return
             img = art.surface(grid, m.get("buildings", {}), TILE, m.get("roofs"), m.get("theme"))
             if ck not in cache:
                 while len(cache) >= WalkTownState.TOWN_PICTURES:
