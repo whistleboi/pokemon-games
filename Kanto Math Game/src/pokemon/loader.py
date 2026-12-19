@@ -700,6 +700,8 @@ class PokemonLoader:
         return 3
 
     def _worker(self):
+        from src.core import pace
+        pace.polite()   # (the next battles' Pokemon made in the game loop's spare time: src/core/pace.py, 12-18)
         while self.running:
             if not self.queue.full():
                 p_list = []

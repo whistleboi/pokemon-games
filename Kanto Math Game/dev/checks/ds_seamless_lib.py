@@ -49,8 +49,9 @@ def ds_region(region, folder, flags, items, badges, start, pairs, shut, chains, 
                 check(t is not None and t < 3.0, "%s -> %s: arrival under 3 s" % (a, b))
                 if first and t is not None:
                     first = False
-                    check(third_cam.game_cam(g) and abs(third_cam.view_yaw(g.current_state) - yaw0) < 1e-6,
-                          "over the seam: the game's camera, not turned by itself (%.1f / %.1f)" % (yaw0, third_cam.view_yaw(g.current_state)))
+                    check(third_cam.game_cam(g) and yaw_jump() < 3.0,   # (12-18: Kalos's turned camera areas ease from one to the
+                          "over the seam: the game's camera, never snapped round (%.1f -> %.1f, at most %.1f a frame)"   #  next, as in X)
+                          % (yaw0, third_cam.view_yaw(g.current_state), yaw_jump()))
                 if t is None or story.current_area_key != b:
                     break
             if name == chains[0][0] and story.current_area_key == ch[-1] and len(ch) > 1:   # (12-18 "cut pauses": and back the way

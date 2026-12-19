@@ -67,7 +67,7 @@ def swapped(name):
 
 _INDEX = {}   # characters folder -> {name: full path}
 _SCANNED = {}   # (characters folder -> when it was last walked)
-RESCAN_S = 30.0
+RESCAN_S = 600.0   # (a sheet added while the game runs: the dev tools)
 _MISSED = set()   # (root, name) already looked for after a rescan: not rescanned again
 
 
@@ -89,6 +89,13 @@ def _scan(root):
     _INDEX[root] = found
     _SCANNED[root] = time.monotonic()
     return found
+
+
+def scan_ahead(where):
+    """The characters folder's index made on a worker thread before a town first needs it (12-18, "cut pauses")."""
+    root = char_dir(where)
+    if root not in _INDEX:
+        _scan(root)
 
 
 def char_sheet(where, name):

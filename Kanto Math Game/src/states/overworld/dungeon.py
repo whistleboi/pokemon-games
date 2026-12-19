@@ -1051,6 +1051,37 @@ SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("g5_hoenn_", 2
 # the world, whatever its set (Black 2's people stood exactly that tall before; the DS shows people about 1.5 tiles).
 PERSON_FRAMES = weakref.WeakSet()
 _SHEET_FILES = {}   # (a character sheet's path -> its picture, read once)
+_SHEET_RAW = {}     # (a sheet's path -> its picture read from disk on a worker, not yet converted for the screen)
+
+
+def sheets_ahead(game, key, m):
+    """On a worker thread: the sheets a town's people are drawn from, read from disk before you walk in (12-18, Jordan "cut
+    pauses": Wedgehurst's people each read their sheet on the first frame there). Their own looks, the area's figures in
+    the sprite table, and the townsperson's; whatever they turn out to be, the step in only converts and cuts them."""
+    names = set()
+    for who in (m or {}).get("people") or ():
+        for w in (who if isinstance(who, list) else [who]):
+            look = str(w.get("_look") or "") if isinstance(w, dict) else ""
+            if look.startswith("sheet:"):
+                names.add(look[6:])
+    sm = sprite_map(game)
+    for k, spec in (sm.get("figures") or {}).items():
+        if k.startswith(key + ":") and isinstance(spec, dict) and spec.get("sheet"):
+            names.add(spec["sheet"])
+    names.add(sm.get("townsperson") or "NPC 17.png")
+    for n in names:
+        try:
+            s = scene_sheet(game, n) or n
+            if "+" in str(s) or "mon:" in str(s):
+                continue
+            path = char_sheet(game, s)
+            if path in _SHEET_FILES or path in _SHEET_RAW or not os.path.exists(path):
+                continue
+            _SHEET_RAW[path] = pygame.image.load(path)
+            while len(_SHEET_RAW) > 200:
+                _SHEET_RAW.pop(next(iter(_SHEET_RAW)))
+        except Exception:
+            pass
 SHARED_SPRITES = ("sheet", "sheet_pair", "item", "pic")   # (made from files alone: kept for the whole game, not each map -
 #  12-18, Jordan "cut pauses": a town's people were cut from their sheets again on every step into it)
 LIVE_PERSON = 1.5
@@ -6158,7 +6189,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             path = char_sheet(self.game, sheet)
             img = _SHEET_FILES.get(path)   # (the sheet read once: each of its sixteen cells cut from it - 12-18)
             if img is None:
-                img = pygame.image.load(path).convert_alpha()
+                raw = _SHEET_RAW.pop(path, None)   # (read from disk ahead: sheets_ahead)
+                img = (raw if raw is not None else pygame.image.load(path)).convert_alpha()
                 if len(_SHEET_FILES) > 400:
                     _SHEET_FILES.clear()
                 _SHEET_FILES[path] = img

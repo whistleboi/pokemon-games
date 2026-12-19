@@ -572,7 +572,13 @@ class Scene:
         yield from _work(prep, self._stream)
         for i, kind, rgba, verts, corner, wet_, leaf_, glass_ in made:
             yield   # (stream: a part a step)
-            terr = self._terrain_part(data, i, ox, oz) if "tsa" + i in data.files else None
+            terr = None
+            if "tsa" + i in data.files:   # (streamed: a layer onto the card a step - 12-18, Hisui's ground took 0.1 s at once)
+                box = {}
+                for _ in self._terrain_steps(data, i, ox, oz, box):
+                    if self._stream:
+                        yield
+                terr = box["out"]
             if self._stream and rgba.nbytes > CHUNK:   # (a big picture onto the card in bands, a band a step: no hitch)
                 tex = ctx.texture((rgba.shape[1], rgba.shape[0]), 4)
                 rows = max(1, CHUNK // (rgba.shape[1] * 4))
@@ -812,12 +818,15 @@ class Scene:
                 ks, ids = c0[ids][order], ids[order]
                 cut = np.nonzero(np.any(np.diff(ks, axis=0) != 0, axis=1))[0] + 1
                 for k, part in zip(ks[np.r_[0, cut]], np.split(ids, cut)):
-                    grid[(int(k[0]), int(k[1]))] = list(part)
+                    grid[(int(k[0]), int(k[1]))] = part
+            more = {}   # (the few spanning cells)
             for i in np.nonzero(~one)[0]:
                 for cx in range(c0[i, 0], c1[i, 0] + 1):
                     for cz in range(c0[i, 1], c1[i, 1] + 1):
-                        grid.setdefault((cx, cz), []).append(int(i))
-            grid = {k: np.array(v, int) for k, v in grid.items()}
+                        more.setdefault((cx, cz), []).append(int(i))
+            for k, v in more.items():
+                grid[k] = np.concatenate([grid[k], v]) if k in grid else v
+            grid = {k: np.asarray(v, int) for k, v in grid.items()}
             self._solid_grid = grid
         return grid
 
@@ -902,6 +911,13 @@ class Scene:
         return dx, dz
 
     def _terrain_part(self, data, i, ox, oz):
+        box = {}
+        for _ in self._terrain_steps(data, i, ox, oz, box):
+            pass
+        return box["out"]
+
+    def _terrain_steps(self, data, i, ox, oz, box):
+        """_terrain_part a piece at a time (a generator; its answer in box["out"])."""
         """A terrain part (12-01, Hisui's ground): its splat weights (tsa / tsb: PNG, 8 layers' weights in RGBA + RGBA over
         the part's own UV square), its layers' pictures (tl<i>_<k>: JPEG, one a layer, made a mip-mapped array) and how
         often each repeats (tr<i>, metres), and where the part's tiles sit in the world (to<i>: x, z metres of tile 0,
@@ -914,13 +930,18 @@ class Scene:
             t.filter = (mgl.LINEAR, mgl.LINEAR)
             t.repeat_x = t.repeat_y = False
             out[unit] = t
+            yield
         n = 0
         pics = []
         while ("tl%s_%d" % (i, n)) in data.files and n < 8:
             pics.append(_picture(data["tl%s_%d" % (i, n)])[..., :3])
             n += 1
         w, h = pics[0].shape[1], pics[0].shape[0]
-        arr = ctx.texture_array((w, h, n), 3, b"".join(np.ascontiguousarray(p[:h, :w]).tobytes() for p in pics))
+        arr = ctx.texture_array((w, h, n), 3)
+        for k, p in enumerate(pics):
+            yield
+            arr.write(np.ascontiguousarray(p[:h, :w]).tobytes(), viewport=(0, 0, k, w, h, 1))
+        yield
         arr.build_mipmaps()
         arr.filter = (mgl.LINEAR_MIPMAP_LINEAR, mgl.LINEAR)
         arr.repeat_x = arr.repeat_y = True
@@ -930,7 +951,7 @@ class Scene:
         to = np.asarray(data["to" + i], "f4")
         out["reps"], out["n"] = reps.tobytes(), n
         out["wofs"] = (float(to[0] + ox * to[2]), float(to[1] + oz * to[2]), float(to[2]))
-        return out
+        box["out"] = out
 
     def wz(self, fx, fy):
         """Where grid position (fx, fy) stands in the scene, north-south (tiles): fy itself, but in a room whose walk grid
@@ -1245,6 +1266,10 @@ class Scene:
         exported with holes where you walk would show the sky there and drop you through it (11-21)."""
         if ALLOW_HOLES:
             return True
+        for S in self.__dict__.get("_covered") or ():   # (a set found whole: only the tiles past it asked, nothing sorted -
+            e = [t for t in tiles if t not in S]        #  12-18, Galar's Wild Area sorted 80,000 tiles on the step in)
+            if len(e) <= 64:
+                return all(self._own_floor(*t) for t in self.holes(e)) if e else True
         key = hash(tuple(sorted(tiles)))
         if key not in self._covers:
             baked = self.__dict__.get("_covers_baked")
@@ -1324,10 +1349,22 @@ class Scene:
         x0, y0 = int(xs.min()), int(ys.min())
         W, H = int(xs.max()) - x0 + 1, int(ys.max()) - y0 + 1
         hit = np.zeros(H * W, bool)
-        a, b, c = tris[:, 0].astype("f4"), tris[:, 1].astype("f4"), tris[:, 2].astype("f4")   # (32-bit, as the old test: its rounding
-        #  counts a sliver of floor along a seam as ground, and the maps were checked with that)
-        lo = np.floor(tris.min(1) - 0.5 - 1e-3).astype("i8")
-        hi = np.ceil(tris.max(1) - 0.5 + 1e-3).astype("i8")
+        pre = self.__dict__.get("_holes_pre")
+        if pre is None or pre[0] is not tris:   # (the triangles' corners and boxes made once a scene: 12-18, a few tiles asked
+            a, b, c = tris[:, 0].astype("f4"), tris[:, 1].astype("f4"), tris[:, 2].astype("f4")   #  took 5-15 ms each time)
+            lo = np.floor(tris.min(1) - 0.5 - 1e-3).astype("i8")   # (32-bit, as the old test: its rounding counts a sliver
+            hi = np.ceil(tris.max(1) - 0.5 + 1e-3).astype("i8")    #  of floor along a seam as ground, and the maps were checked with that)
+            e1, e2 = b - a, c - a
+            cross = np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0])
+            edge = np.maximum((e1 * e1).sum(1), (e2 * e2).sum(1))
+            pre = self.__dict__["_holes_pre"] = [tris, a, b, c, lo, hi, (cross < 1e-3) | (cross < 1e-2 * edge), None]
+        _t, a, b, c, lo, hi, flat, cells = pre
+        if len(tiles) <= FEW_HOLES:
+            if cells is None:
+                cells = pre[7] = _tri_cells(lo, hi)   # (a few tiles: only the triangles in their cells, and every sliver - the same answer)
+            near = [cells[0]] + [cells[1].get((x // HOLE_CELL, y // HOLE_CELL), _NONE) for x, y in tiles] + [np.flatnonzero(flat)]
+            sel = np.unique(np.concatenate(near))
+            a, b, c, lo, hi, flat = a[sel], b[sel], c[sel], lo[sel], hi[sel], flat[sel]
         gx0, gy0 = np.maximum(lo[:, 0], x0), np.maximum(lo[:, 1], y0)
         gx1, gy1 = np.minimum(hi[:, 0], x0 + W - 1), np.minimum(hi[:, 1], y0 + H - 1)
         nx, ny = gx1 - gx0 + 1, gy1 - gy0 + 1
@@ -1361,11 +1398,8 @@ class Scene:
             hit[(py[ins] - y0) * W + (px[ins] - x0)] = True
             start = stop
         # (flat slivers along seams - zero area, a triangle in name only: the old test's 32-bit rounding counted them as
-        #  ground under tiles far from them too, and every map was checked that way. Kept: those few against every tile.)
-        e1, e2 = b - a, c - a
-        cross = np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0])
-        edge = np.maximum((e1 * e1).sum(1), (e2 * e2).sum(1))
-        flat = (cross < 1e-3) | (cross < 1e-2 * edge)   # (no area, or long and thin: rounding's playground)
+        #  ground under tiles far from them too, and every map was checked that way. Kept: those few against every tile.
+        #  flat: no area, or long and thin - rounding's playground; worked out with the corners above)
         left = ~hit[(ys - y0) * W + (xs - x0)]
         if flat.any() and left.any():
             P = np.stack([xs[left] + 0.5, ys[left] + 0.5], 1).astype("f4")
@@ -1959,6 +1993,35 @@ def _baked_covers(sc):
         return {}
 
 
+HOLE_CELL = 8     # (tiles a side of holes()'s triangle index)
+FEW_HOLES = 256   # (tiles asked at most for holes() to use it)
+_NONE = np.zeros(0, "i8")
+
+
+def _tri_cells(lo, hi):
+    """(triangles spanning many cells, {cell: its triangles}) for holes(): a triangle in every HOLE_CELL square its box
+    touches (12-18, Jordan "cut pauses": a few tiles asked swept every triangle of a route, 5-20 ms on the step in)."""
+    c0, c1 = lo // HOLE_CELL, hi // HOLE_CELL
+    span = (c1[:, 0] - c0[:, 0] + 1) * (c1[:, 1] - c0[:, 1] + 1)
+    big = np.flatnonzero(span > 16)
+    ii = np.flatnonzero(span <= 16)   # (each triangle once for each cell it touches, all at once)
+    nn = span[ii]
+    nx = (c1[ii, 0] - c0[ii, 0] + 1)
+    t = np.repeat(np.arange(len(ii)), nn)
+    k = np.arange(int(nn.sum())) - np.repeat(np.cumsum(nn) - nn, nn)
+    cx, cy = c0[ii, 0][t] + k % nx[t], c0[ii, 1][t] + k // nx[t]
+    ids = ii[t]
+    cells = {}
+    if len(ids):
+        order = np.lexsort((cy, cx))
+        cx, cy, ids = cx[order], cy[order], ids[order]
+        cut = np.flatnonzero((np.diff(cx) != 0) | (np.diff(cy) != 0)) + 1
+        starts = np.r_[0, cut]
+        for s, part in zip(starts, np.split(ids, cut)):
+            cells[(int(cx[s]), int(cy[s]))] = part.astype("i8")
+    return big.astype("i8"), cells
+
+
 def _work(fn, stream):
     """A generator: fn() run - on a worker thread when streamed, yielding till it's done (its error raised here); else
     at once. Only numpy and file work goes there: nothing that touches the card."""
@@ -1969,6 +2032,8 @@ def _work(fn, stream):
     box = {}
 
     def run():
+        from src.core import pace
+        pace.polite()   # (in the game loop's spare time: src/core/pace.py)
         try:
             fn()
         except BaseException as e:   # (handed back to the main thread)
@@ -2427,12 +2492,19 @@ def _area_cam(sc, state, c):
     if state is None:
         return goal
     cur = state.__dict__.get("_game_cam")
+    g = getattr(state, "game", None)
+    if cur is None and g is not None and g.__dict__.pop("_game_cam_carry", False):   # (over a seamless edge: on from the camera
+        cur = g.__dict__.get("_game_cam_last")   # of the area you left, easing into this one's - 12-18, Kalos: Vaniville's edge
+        if cur is not None:                       # turned 32.5, Route 1's way in 10, and the view snapped between them)
+            state.__dict__["_game_cam_sc"] = sc
     if cur is None or state.__dict__.get("_game_cam_sc") is not sc:
         cur = goal
     else:
         k = 1.0 if ease <= 0 else min(1.0, 2.0 / ease)
         cur = tuple(a + (b - a) * k if abs(b - a) > 1e-3 else b for a, b in zip(cur, goal))
     state.__dict__["_game_cam"], state.__dict__["_game_cam_sc"] = cur, sc
+    if g is not None:
+        g.__dict__["_game_cam_last"] = cur
     return cur
 
 

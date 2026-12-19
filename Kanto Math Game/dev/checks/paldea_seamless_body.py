@@ -14,7 +14,7 @@ def check(c, m):
         fails.append(m)
 
 
-from src.core import settings
+from src.core import pace, settings
 from src.dungeon import live3d
 from src.states.overworld import PlayState
 from src.world import seamless
@@ -75,10 +75,14 @@ g.change_state = _no_wild
 
 def frame():
     t = time.perf_counter()
+    pace.busy(True)   # (as Game.run - seamless_walk_lib.frame)
     g.current_state.update()
     if not g.__dict__.pop("hold_draw", False):   # (as Game._frame: a seamless step's new place drawn from the next frame)
         g.current_state.draw()
-    return time.perf_counter() - t
+    took = time.perf_counter() - t
+    pace.busy(False)
+    time.sleep(max(0.0, 1 / 60 - took))
+    return took
 
 
 def approach(st, there):

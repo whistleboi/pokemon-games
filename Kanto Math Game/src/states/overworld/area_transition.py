@@ -252,6 +252,9 @@ class AreaTransitionState(GameState):
             area_type = new_area_data.get("area_type", "wild_route")
 
             self.game.seamless_step = bool(getattr(self, "seamless", False))   # (12-18, Jordan "cut pauses": no screen change -
+            self.game.__dict__["_game_cam_carry"] = self.game.seamless_step
+            if self.game.seamless_step:
+                self.game.__dict__["_seam_at"] = __import__("time").perf_counter()   # (the guide's search kept small a while: guide_look)   # (the game camera eases on, not snapping: live3d._area_cam)
             from src.dungeon import core as _core                               # what can wait for one waits: area_memory, the save;
             _core.WILD_LATER = self.game.seamless_step                          # the wild Pokemon wander in after, one a frame)
             try:

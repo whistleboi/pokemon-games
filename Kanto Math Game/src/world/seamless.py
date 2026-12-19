@@ -244,6 +244,10 @@ def tick(state):
         while _DRAWN:
             _DRAWN.pop().neighbours = []
         return
+    if not _SHEETS:   # (the characters folder indexed on a worker before a town first asks: sprite_paths.scan_ahead)
+        _SHEETS.append(1)
+        from src.core import sprite_paths
+        background(lambda: sprite_paths.scan_ahead(game))
     got = _here(state)
     sc = got[0] if got else None
     if sc is None:
@@ -258,6 +262,7 @@ def tick(state):
     near = sorted((min(abs(px - x) + abs(py - y) for x, y in tiles), t) for t, tiles in ways(game, area).items())
     near = [(d, t) for d, t in near if d < NEAR][:MOST]
     beside, budget = [], BUDGET
+    _ways_done = [False]
     for d, t in near:
         name = scene_name(game, t)
         k = _key(name, kind, game)
@@ -279,12 +284,21 @@ def tick(state):
             if not nb.ready:
                 continue
         live3d._keep(game, k)
+        if (t, bool(on(game))) not in _WAYS and not _ways_done[0]:   # (its own ways on, one area a frame: the step in found them
+            _ways_done[0] = True                                     #  all to list - 12-18, Paldea's 15 ms)
+            ways(game, t)
         budget = min(budget, _props_ahead(game, t, max(budget, PROP_BUDGET)))   # (a little time of their own each frame)
         if "_wh_kept" not in nb.__dict__ and id(nb) not in _KEPT:
             _kept_ahead(nb)
         elif not _route(game, t) and d < DRAW:   # (a town that may be drawn flat: its picture ahead)
             from src.states.overworld.walk_town import picture_ahead
             picture_ahead(game, t, nb)
+            if t not in _SHEETS_AT:   # (its people's sheets read from disk too)
+                _SHEETS_AT.add(t)
+                from src.states.overworld import dungeon as _dn
+                from src.states.overworld.walk_town import story_map
+                _m = story_map(game, t)
+                background(lambda g=game, k=t, mm=_m: _dn.sheets_ahead(g, k, mm))
         if (t, k) not in _GROUND and _route(game, t) and _PRE.get(t):
             _ground(game, t, nb)
         if d < DRAW:
@@ -311,6 +325,8 @@ def background(fn):
         _JOBS = queue.Queue()
 
         def work():
+            from src.core import pace
+            pace.polite()   # (in the game loop's spare time: src/core/pace.py)
             while True:
                 job = _JOBS.get()
                 try:
@@ -322,6 +338,8 @@ def background(fn):
     _JOBS.put(fn)
 
 
+_SHEETS = []   # (the characters folder's index asked for)
+_SHEETS_AT = set()   # (towns whose people's sheets were read ahead)
 _PROPS = {}   # (prop name -> its scene coming in)
 PROP_BUDGET = 0.002   # (s a frame the props may have, whatever the scenes took)
 _PROP_NAMES = {}
@@ -430,10 +448,11 @@ def _ground(game, key, sc):
     _GROUND[gk] = None
     m = _tm(game, key)
     seen = _PRE.get(key)
-    if not m or not seen or not seen[1] or m.get("floors"):
+    if not m or not seen or not seen[1]:
         return
     recipe = copy.deepcopy(seen[1][0])
     cam = (m.get("roofs") or {}).get("_cam") or {}
+    many = bool(m.get("floors"))   # (floors of its own: its heights worked out there as you walk; its holes asked here all the same)
 
     def run():
         try:
@@ -441,9 +460,11 @@ def _ground(game, key, sc):
             from src.states.overworld.dungeon_live import ground
             f = core.Run(recipe, random.Random()).floor
             with _ONE:   # (one at a time, nearest first: three at once each took three times as long)
-                ground(sc, f, m.get("art") or [], cam, recipe.get("art") or {}, (key, 0))
+                if not many:
+                    ground(sc, f, m.get("art") or [], cam, recipe.get("art") or {}, (key, 0))
                 sc.covers([(x, int(round(sc.wz(x, y)))) for y in range(f.h) for x in range(f.w) if f.walkable(x, y)])   # (as
                 #  dungeon_live._dl_live asks on the step in: answered now - 1.7 s on Galar's Wild Area; 12-18 "cut pauses")
+                sc.holes([(0, 0)])   # (its triangles' cell index made here too: a gate's few tiles asked on the step in)
             STATS["ground"] = STATS.get("ground", 0) + 1
             _GROUND[gk] = True
         except Exception as e:
@@ -492,8 +513,13 @@ def _warm(game, key):
             for c in rs:                   #  - the step in only copies it)
                 for i in range(len(c.get("layout") or ())):
                     core.plan_sig(c, i)
+            try:
+                game.assets.background_ahead("routes", key)   # (its flat picture read from disk too)
+            except Exception:
+                pass
             for i in range(len(r.get("layout") or ())):
                 core.parse_floor(r, i)
+                core.base_ahead(r, i)   # (its open tiles listed for the loot too)
             _PRE[key] = (seen, rs)
         except Exception:
             _PRE.pop(key, None)
