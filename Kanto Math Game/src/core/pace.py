@@ -16,7 +16,10 @@ SLACK = 0.002      # (s it then works before waiting again)
 
 _IDLE = threading.Event()
 _IDLE.set()
-_RUSH = [False]   # (rush(): the threads working ahead are what the loop waits on - they go flat out)
+_RUSH = [False, None]   # (rush(): the threads working ahead are what the loop waits on - they go flat out; [1] the
+#                          area the loop waits on: threads tagged for another stand aside meanwhile)
+_CALM = threading.Event()   # (set while not rushed)
+_CALM.set()
 _FREE = threading.local()
 
 
@@ -28,14 +31,42 @@ def busy(on):
         _IDLE.set()
 
 
-def rush(on):
-    """The game loop is waiting on the threads' work (a step over a seamless edge held till the next area is in): they don't
-    pause for its frames meanwhile."""
-    _RUSH[0] = bool(on)
+def wait(ev, timeout):
+    """The game loop sleeps on ev (a worker's work it needs) for up to timeout: threads aren't held back meanwhile, the frame
+    being idle while it waits. True if ev was set."""
+    was = not _IDLE.is_set()
+    _IDLE.set()
+    try:
+        return ev.wait(timeout)
+    finally:
+        if was:
+            _IDLE.clear()
+
+
+def rush(on, keep=None):
+    """The game loop is waiting on the threads' work (a step over a seamless edge held till area keep is in): they don't
+    pause for its frames meanwhile - bar those tagged for something else (tag()), which wait till it's over."""
+    _RUSH[0], _RUSH[1] = bool(on), frozenset(keep if isinstance(keep, (set, frozenset, tuple, list)) else (keep,))
+    if on:
+        _CALM.clear()
+    else:
+        _CALM.set()
+
+
+def tag(what):
+    """What this thread's work is for now (an area's name, or anything else), for rush(); None: untagged - it never waits."""
+    _FREE.tag = what
 
 
 def _pace(frame, event, arg):
-    if _IDLE.is_set() or _RUSH[0] or event not in ("call", "c_call"):   # (a C call too: numpy's loops)
+    if _RUSH[0]:
+        t = getattr(_FREE, "tag", None)
+        if t is not None and t not in _RUSH[1] and event in ("call", "c_call"):   # (another area's work: aside till the held
+            #                                                                           step is over - a C call too: a loop of
+            #                                                                           builtins makes no Python calls, 12-19)
+            _CALM.wait(PAUSE_MAX)
+        return
+    if _IDLE.is_set() or event not in ("call", "c_call"):   # (a C call too: numpy's loops)
         return
     now = time.perf_counter()
     if now < getattr(_FREE, "until", 0.0):

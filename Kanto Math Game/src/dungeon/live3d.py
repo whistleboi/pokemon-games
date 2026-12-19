@@ -421,6 +421,12 @@ def _water(rgba, verts, flat=True):
     return b > r + 40 and b > g + 10
 
 
+def _flat(verts):
+    """Every triangle level (_water's flat test)."""
+    ys = verts[:, 1].reshape(-1, 3)
+    return len(ys) > 0 and float((ys.max(1) - ys.min(1)).max()) <= 0.05
+
+
 def is_water_sheet(rgba):
     """A part drawn in the Paldea export's water blue (64, 120, 160), plain or with its drawn ripples (svexport3d): shader
     water in Scarlet, so it takes the water pass where its scene folder has one (Scene._load_water, 12-15)."""
@@ -458,15 +464,19 @@ class Scene:
             return True
         end = time.perf_counter() + budget
         for v in self._gen:
-            if v is _WAIT or time.perf_counter() >= end:   # (waiting on its worker: the rest of the frame left to it -
-                return False                                #  12-18, spinning here held up the very work it waited on)
+            left = end - time.perf_counter()
+            if left <= 0:
+                return False
+            if v is not None and not _pace_wait(v, left):   # (waiting on its worker: asleep till it's done, for what's left of the
+                return False                          #  budget - spinning here held up the very work it waited on, and
+                #                                        stopping at each wait made a scene's 700 small jobs 700 frames; 12-18)
         self._gen = None
         return True
 
     def _build(self, path, origin):
         ctx, prog, mgl = _context(), _CTX["prog"], _CTX["mgl"]
         if self._stream:   # (its files read and its pictures unpacked off the main thread)
-            yield from _work(lambda: prefetch(path), True)
+            yield from _work(lambda: prefetch(path), True, self.__dict__.get("_tag"))
         data = _npz(path)
         self.path = path
         self.zshift = None
@@ -532,9 +542,10 @@ class Scene:
                     solid.append(verts[:, :3].reshape(-1, 3, 3))
                 if kind in (0, 1, 5):   # (what the camera behind you keeps out of and stays above: ground, buildings, scenery -
                     cam_solid.append(verts[:, :3].reshape(-1, 3, 3))   # Galar's hills are scenery, 12-06)
-                if kind in (0, 5) and _water(rgba, verts, False):   # (12-17: any blue sheet, sloping or not - what you surf on: walk_heights)
+                _wa = kind in (0, 5) and _water(rgba, verts, False)   # (blue: worked out once, 12-19 - flat or not below)
+                if _wa:   # (12-17: any blue sheet, sloping or not - what you surf on: walk_heights)
                     self.__dict__.setdefault("_swim", []).append(verts[:, :3].reshape(-1, 3, 3))
-                if kind in (0, 5) and _water(rgba, verts):   # (the sea, a flat blue sheet: stood on only where there's nothing above it,
+                if _wa and _flat(verts):   # (the sea, a flat blue sheet: stood on only where there's nothing above it,
                     self.__dict__.setdefault("_water", []).append(verts[:, :3].reshape(-1, 3, 3))   # Liberty Garden's runs under the island)
                     # (kind 5 too, 12-02: Hisui's seas and lakes - a water mesh whose origin is off the map's crop was exported as
                     #  scenery, yet it lies under the map: you surf on its top, not on the bed under it)
@@ -569,7 +580,7 @@ class Scene:
                 made.append((i, kind, rgba, verts, corner, kind in (0, 1, 5) and is_water_sheet(rgba),
                              kind in (1, 5) and os.path.basename(os.path.dirname(os.path.abspath(path))) == "paldea" and (rgba[..., 3] < 100).mean() > 0.05,
                              kind in (0, 1, 5) and (rgba[..., 3] == GLASS[3]).any()))
-        yield from _work(prep, self._stream)
+        yield from _work(prep, self._stream, self.__dict__.get("_tag"))
         for i, kind, rgba, verts, corner, wet_, leaf_, glass_ in made:
             yield   # (stream: a part a step)
             terr = None
@@ -621,7 +632,7 @@ class Scene:
             self._solid_box = (self._solid3.min(1), self._solid3.max(1))   # (seen from above: for covers())
             if self._stream and len(self._solid3):   # (the camera's wall grid too, off the main thread)
                 self._make_solid_grid()
-        yield from _work(solids, self._stream)
+        yield from _work(solids, self._stream, self.__dict__.get("_tag"))
         yield
         self._load_water(ctx, mgl, prog, ox, oz, _wd)
         if _md is not None:
@@ -654,7 +665,7 @@ class Scene:
             _L = far_land.land_for(self, ctx, mgl, prog)
             if _L is not None:   # (worked out off the main thread when streamed; onto the card here)
                 _fp = {}
-                yield from _work(lambda: _fp.update(p=far_land.plan(self, _L, ox, oz)), self._stream)
+                yield from _work(lambda: _fp.update(p=far_land.plan(self, _L, ox, oz)), self._stream, self.__dict__.get("_tag"))
                 yield
                 far_land.upload(self, ctx, mgl, prog, ox, oz, _fp["p"])
 
@@ -819,13 +830,23 @@ class Scene:
                 cut = np.nonzero(np.any(np.diff(ks, axis=0) != 0, axis=1))[0] + 1
                 for k, part in zip(ks[np.r_[0, cut]], np.split(ids, cut)):
                     grid[(int(k[0]), int(k[1]))] = part
-            more = {}   # (the few spanning cells)
-            for i in np.nonzero(~one)[0]:
-                for cx in range(c0[i, 0], c1[i, 0] + 1):
-                    for cz in range(c0[i, 1], c1[i, 1] + 1):
-                        more.setdefault((cx, cz), []).append(int(i))
-            for k, v in more.items():
-                grid[k] = np.concatenate([grid[k], v]) if k in grid else v
+            sp = np.nonzero(~one)[0]   # (the spanning ones: every cell each covers, all at once - 12-19, one by one in
+            if len(sp):                #  Python it was most of a second on Galar's and Paldea's big scenes)
+                nx = c1[sp, 0] - c0[sp, 0] + 1
+                nz = c1[sp, 1] - c0[sp, 1] + 1
+                cnt = nx * nz
+                tri = np.repeat(sp, cnt)
+                j = np.arange(int(cnt.sum())) - np.repeat(np.cumsum(cnt) - cnt, cnt)   # (each cell's number within its triangle)
+                nzr = np.repeat(nz, cnt)
+                cx = np.repeat(c0[sp, 0], cnt) + j // nzr
+                cz = np.repeat(c0[sp, 1], cnt) + j % nzr
+                order = np.lexsort((tri, cz, cx))
+                cx, cz, tri = cx[order], cz[order], tri[order]
+                cut = np.nonzero((np.diff(cx) != 0) | (np.diff(cz) != 0))[0] + 1
+                starts = np.r_[0, cut]
+                for x_, z_, v in zip(cx[starts].tolist(), cz[starts].tolist(), np.split(tri, cut)):
+                    k = (x_, z_)
+                    grid[k] = np.concatenate([grid[k], v]) if k in grid else v
             grid = {k: np.asarray(v, int) for k, v in grid.items()}
             self._solid_grid = grid
         return grid
@@ -2022,12 +2043,77 @@ def _tri_cells(lo, hi):
     return big.astype("i8"), cells
 
 
-_WAIT = object()   # (what _work yields while its worker is still at it: Scene.step stops there for the frame)
+def _pace_wait(ev, left):
+    from src.core import pace
+    return pace.wait(ev, left)
 
 
-def _work(fn, stream):
+POOL = 4   # (scene workers, started once: 12-19 - a thread started for each piece made the main thread wait till the
+#              system first ran it, 50-80 ms on a busy machine: the rare slow step over a seam)
+_POOL = {"q": None, "idle": 0, "n": 0}
+_POOL_LOCK = __import__("threading").Condition()
+
+
+def _held(tag):
+    from src.core import pace
+    return pace._RUSH[0] and tag is not None and tag in pace._RUSH[1]
+
+
+def _pool_worker():
+    from src.core import pace
+    pace.polite()   # (in the game loop's spare time: src/core/pace.py)
+    q = _POOL["q"]
+    while True:
+        with _POOL_LOCK:
+            _POOL["idle"] += 1
+            while not q:
+                _POOL_LOCK.wait()
+            i = next((k for k, (t, _r) in enumerate(q) if _held(t)), 0)   # (a held step's work first)
+            job = q.pop(i)[1]
+            _POOL["idle"] -= 1
+        try:
+            job()
+        except BaseException:
+            pass
+
+
+def _grow(n=1):
+    import threading
+    for _ in range(n):
+        _POOL["n"] += 1
+        threading.Thread(target=_pool_worker, daemon=True, name="scene-worker").start()
+
+
+def warm_pool():
+    """The scene workers started (once, before any step over a seam needs them)."""
+    with _POOL_LOCK:
+        if _POOL["q"] is None:
+            _POOL["q"] = []
+            _grow(POOL)
+
+
+def _submit(run, tag):
+    """run() on a scene worker; a step held for tag's area goes first, and gets a worker of its own if all are busy (the
+    others' work stands aside meanwhile: pace.rush)."""
+    warm_pool()
+    with _POOL_LOCK:
+        _POOL["q"].append((tag, run))
+        _POOL_LOCK.notify()
+    kick()
+
+
+def kick():
+    """A held step's work waiting with every scene worker busy (the others' work standing aside: pace.rush): one more."""
+    with _POOL_LOCK:
+        if _POOL["q"] and _POOL["idle"] == 0 and any(_held(t) for t, _r in _POOL["q"]):
+            _grow()
+            _POOL_LOCK.notify()
+
+
+def _work(fn, stream, tag=None):
     """A generator: fn() run - on a worker thread when streamed, yielding till it's done (its error raised here); else
-    at once. Only numpy and file work goes there: nothing that touches the card."""
+    at once. Only numpy and file work goes there: nothing that touches the card. tag: what it's for (pace.tag - the
+    seamless world's area: another area's work stands aside while a step is held for one, 12-19)."""
     if not stream:
         fn()
         return
@@ -2036,15 +2122,17 @@ def _work(fn, stream):
 
     def run():
         from src.core import pace
-        pace.polite()   # (in the game loop's spare time: src/core/pace.py)
+        pace.tag(tag)
         try:
             fn()
         except BaseException as e:   # (handed back to the main thread)
             box["err"] = e
-        box["done"] = True
-    threading.Thread(target=run, daemon=True).start()
-    while "done" not in box:
-        yield _WAIT
+        pace.tag(None)
+        box["ev"].set()
+    ev = box["ev"] = threading.Event()
+    _submit(run, tag)
+    while not ev.is_set():
+        yield ev
     if "err" in box:
         raise box["err"]
 
@@ -2072,7 +2160,9 @@ def prefetch(path):
                 continue
         if not os.path.exists(p):
             continue
-        d = np.load(p)
+        import io
+        with open(p, "rb") as fh:   # (the whole file in one read, 12-19: np.load's many small reads each waited its turn
+            d = np.load(io.BytesIO(fh.read()))   # for Python's lock behind the other threads - 3 s on a held step, not 0.3)
         r = _Read({k: d[k] for k in d.files})
         if p == path:
             for k in [k for k in r if k[:1] in ("j", "p") and k[1:].isdigit()]:
@@ -2119,7 +2209,7 @@ def _panes(rgba, reach=12):
     texel (not the atlas's key colour) with the picture's own frame within `reach` texels on all four sides, so a
     railing's gaps, a tree's edge and unused space stay open."""
     a = rgba[..., 3] > 0
-    hole = ~a & ~np.all(rgba[..., :3] == KEY, axis=-1)
+    hole = ~a & ~_is_key(rgba)
     if not hole.any():
         return rgba
     h, w = a.shape
@@ -2138,15 +2228,26 @@ def _panes(rgba, reach=12):
     return rgba
 
 
+def _is_key(rgba):
+    """Where an RGBA picture shows the atlas's key colour (KEY), any alpha - one compare of whole texels (12-19: channel
+    by channel took a third of a second over a Galar town's pictures)."""
+    if rgba.ndim == 3 and rgba.shape[-1] == 4 and rgba.dtype == np.uint8 and rgba.flags.c_contiguous:
+        k = np.array([KEY[0], KEY[1], KEY[2], 0], np.uint8).view(np.uint32)[0]
+        m = np.array([255, 255, 255, 0], np.uint8).view(np.uint32)[0]
+        return (rgba.view(np.uint32)[..., 0] & m) == k
+    return np.all(rgba[..., :3] == KEY, axis=-1)
+
+
 def _fix(kind, rgba, verts, glaze=True):
     """(kind, picture, corners) with what the export left out put back (see the top)."""
     rgba = np.array(rgba, dtype=np.uint8)
-    rgba[np.all(rgba[..., :3] == KEY, axis=-1), 3] = 0
+    rgba[_is_key(rgba), 3] = 0
     if kind == 2:
         return kind, rgba, verts
     a = rgba[..., 3]
-    seen = rgba[a > 0][:, :3]
-    if not len(seen) or not (a == 0).any() or seen.min() < 190 or len(np.unique(seen, axis=0)) > 2:
+    vis = a > 0
+    if not vis.any() or vis.all() or int(np.where(vis, rgba[..., :3].min(-1), 255).min()) < 190 or \
+            len(np.unique(rgba[vis][:, :3], axis=0)) > 2:   # (in that order, 12-19: the cheap tests first - a second a big scene)
         if glaze and kind in (0, 1, 5) and len(verts) and float(verts[:, 1].max()) > 6.0:   # (not Galaxy Hall, all of it 10 up: the crest on its carpet; a light sheet is tested first: the piers'
             rgba = _panes(rgba)   # cloud layer, 8 tiles up, had its gaps glazed into one solid white sheet, 11-21)
         return kind, rgba, verts
