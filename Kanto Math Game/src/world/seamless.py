@@ -33,7 +33,13 @@ How it goes, on a Paldea route (DungeonState) out of doors:
 import json
 import os
 
-NEAR = 140      # (tiles from a way into the next area: its scene starts coming onto the card)
+NEAR = 240      # (tiles from a way into the next area: its scene starts coming onto the card - 12-18 140, too late for
+#                  Jordan running or riding: 20-30 tiles a second, and a Galar or Paldea scene took 5-13 s to come in)
+NEAR_RUSH = 60  # (tiles: closer than this to a way whose area isn't in yet, the card work gets up to RUSH_BUDGET a frame)
+RUSH_BUDGET = 0.010
+SETTLE = 0.25        # (s after a seamless step before the next areas' work starts)
+HOLD_BUDGET = 0.030   # (a step over an edge held for the next area - hurry(): this much a frame on the card, the picture
+#                        standing still meanwhile)
 DRAW = 200      # (tiles: drawn beside this one while you're this near the way in)
 MOST = 3        # (the next areas worked on at once, nearest first)
 BUDGET = 0.004  # (seconds a frame for the card work)
@@ -47,6 +53,8 @@ REGIONS = {"PALDEA": ("sv", "paldea", "sv_ground/"), "HISUI": ("la", "hisui", "l
 SHUT = {"HISUI": ("CAVE", "CAVERN", "_INSIDE"), "GALAR": ("MINE", "TUNNEL"),
         "KALOS": ("WILD_ZONE", "HYPERSPACE")}   # (Kalos: Legends Z-A's places on the same scenes keep their own doors and rules)   # (names of places that keep their mouths)
 
+PALDEA_DOORS = ("PALDEA_ACADEMY", "PALDEA_LEAGUE_ROOF", "KITAKAMI_HALL", "DREADED_DEN", "UNDERDEPTHS_CHAMBER")   # (Paldea's
+#  "towns" that are a building or a cave in the game: their doors stay)
 _WORLD = {}
 _STREAM = {}    # (scene name -> live3d.Scene still coming onto the card)
 _WAYS = {}      # (area key -> {next area: [edge tiles]})
@@ -98,8 +106,8 @@ def open_world(game, key):
     """An area walked as part of the open world (the module's head says which, region by region)."""
     a = game.loader.area_data.get("STORY_PROGRESSION", {}).get(key) or {}
     r = _region(game)
-    if r == "PALDEA" and a.get("area_type") in ("town", "city", "dungeon"):
-        return False
+    if r == "PALDEA" and (a.get("area_type") == "dungeon" or key in PALDEA_DOORS):   # (12-18, Jordan met screens at Paldea's
+        return False                                                               #  towns: in Scarlet they're open ground too)
     if r == "HISUI" and a.get("area_type") in ("town", "city"):
         return False
     if any(w in str(key) for w in SHUT.get(r, ())):
@@ -253,15 +261,24 @@ def tick(state):
     if sc is None:
         return
     (px, py), area = got[1], got[2]
-    _still(game, (px, py))
+    if _HURRY[0] is False:
+        _still(game, (px, py))
     if not open_world(game, area) or getattr(sc, "indoor", False) or getattr(state, "room", None):
         sc.neighbours = []
         return
     from src.dungeon import live3d
     kind = _kind(game)
     near = sorted((min(abs(px - x) + abs(py - y) for x, y in tiles), t) for t, tiles in ways(game, area).items())
-    near = [(d, t) for d, t in near if d < NEAR][:MOST]
+    near = [(d, t) for d, t in near if d < NEAR and (_HURRY[0] in (False, t))][:MOST]   # (held for one: that one alone)
+    import time as _time
+    if _HURRY[0] is False and _time.perf_counter() - getattr(game, "_seam_at", -9.0) < SETTLE:   # (just stepped over: the
+        near = [(d, t) for d, t in near if live3d._SCENES.get(_key(scene_name(game, t), kind, game)) is not None]   # new place's
+        #  first frames first - nothing new started for SETTLE s; 12-18, Paldea's 110 ms steps in)
     beside, budget = [], BUDGET
+    if _HURRY[0] is not False:
+        budget = HOLD_BUDGET
+    elif near and near[0][0] < NEAR_RUSH and not ready(game, near[0][1]):   # (nearly at a way in that isn't ready: on faster)
+        budget = BUDGET + (RUSH_BUDGET - BUDGET) * (1 - near[0][0] / NEAR_RUSH)
     _ways_done = [False]
     for d, t in near:
         name = scene_name(game, t)
@@ -543,10 +560,59 @@ def take_recipe(game, key):
 
 
 def crossing(game, here, there):
-    """AreaTransitionState: walking from here into there is one step in the open world - no wipe, no screen between."""
-    if not (on(game) and here and there and open_world(game, here) and open_world(game, there) and there in ways(game, here)):
-        return False
-    if not ready(game, there):
+    """AreaTransitionState: walking from here into there is one step in the open world - no wipe, no screen between. Never
+    a wipe for want of the next area (12-18, Jordan running and riding met screens): one not in yet is held for (hurry)."""
+    if not joined(game, here, there):
         return False
     STATS["crossed"] += 1
     return True
+
+
+def joined(game, here, there):
+    """here and there meet in the open world, with the switch on: the step between them is one step."""
+    return bool(on(game) and here and there and open_world(game, here) and open_world(game, there) and there in ways(game, here))
+
+
+_HURRY = [False]
+STATS["held"] = 0
+
+
+def hurry(state, there, n=0):
+    """A frame of a step over an edge held for its next area (AreaTransitionState): the area you're leaving still drawn,
+    the next one's scene, ground and models brought in as fast as it goes - HOLD_BUDGET a frame on the card, and the
+    threads working ahead flat out (pace.rush: polite, Paldea's next area took 10 s to come in; flat out, 2-7 s at
+    20 frames a second - the picture stands still meanwhile, so the wait is what shows). True once it's in."""
+    from src.core import pace
+    game = state.game
+    if _held_ready(game, there, n):
+        pace.rush(False)
+        return True
+    _HURRY[0] = there
+    pace.rush(True)
+    try:
+        tick(state)
+    finally:
+        _HURRY[0] = False
+    done = _held_ready(game, there, n)
+    if done:
+        pace.rush(False)
+    return done
+
+
+HOLD_GROUND = 180   # (frames a held step waits for the route's ground worked out too, at most: past that it's made on arrival)
+
+
+def _held_ready(game, there, n=0):
+    """Held for (n frames so far): its scene in, and a route's recipe and ground worked out too (else the step in makes
+    them - 120-200 ms, Paldea's fields)."""
+    if not ready(game, there):
+        return False
+    from src.dungeon import live3d
+    k = _key(scene_name(game, there), _kind(game), game)
+    if "_covers_baked" not in live3d._SCENES[k].__dict__ and n <= HOLD_GROUND:   # (its baked heights and covers read: _kept_ahead)
+        return False
+    if not _route(game, there):
+        return True
+    if _PRE.get(there) is None:
+        return False
+    return _GROUND.get((there, k)) is True or n > HOLD_GROUND

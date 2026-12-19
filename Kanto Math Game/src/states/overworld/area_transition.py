@@ -41,6 +41,7 @@ def heal_team(game):
 
 
 RIDE_FRAMES = 150  # Orre's motorbike ride: about two and a half seconds
+HOLD_MAX = 600     # (frames a seamless step waits on its next area at most: past that it goes on, the rest made on arrival)
 
 
 def _ride_pictures():
@@ -141,6 +142,10 @@ class AreaTransitionState(GameState):
         if self.seamless and not self.quick:
             self.quick = ("seamless", None, False)
         self._facing = getattr(self.game.current_state, "facing", None) if self.seamless else None   # (kept on the far side)
+        self._hold_from, self._hold_n = None, 0   # (12-18, Jordan met screens running and riding: an area not in yet is held
+        if self.seamless and not seamless.ready(self.game, self.next_area_key):   # for - the one you leave still drawn, the
+            self._hold_from = self.game.current_state                             # next brought in flat out; never a wipe)
+            seamless.STATS["held"] += 1
         self.game.__dict__.pop("area_leave", None)
         if self.quick:
             self.snapshot = self.game.screen.copy() if getattr(self.game, "screen", None) is not None else None
@@ -219,6 +224,15 @@ class AreaTransitionState(GameState):
     def update(self):
         from src.states.overworld.route import PlayState
         from src.states.overworld.town import CityState
+        if getattr(self, "_hold_from", None) is not None:   # (a seamless step held for its next area: seamless.hurry)
+            from src.world import seamless
+            self._hold_n += 1
+            self.game._fade_left = 0   # (no crossfade: the same place, still)
+            if not (seamless.hurry(self._hold_from, self.next_area_key, self._hold_n) or self._hold_n > HOLD_MAX):
+                return
+            from src.core import pace
+            pace.rush(False)
+            self._hold_from = None
         if not getattr(self, "quick", None):
             self.dialogue_box.update()
         if self.scene:
@@ -349,6 +363,12 @@ class AreaTransitionState(GameState):
         self.game.screen.blit(out, ((self.game.width - out.get_width()) // 2, 0))
 
     def draw(self):
+        if getattr(self, "_hold_from", None) is not None:   # (held for the next area: the picture of the step, standing
+            if getattr(self, "snapshot", None) is not None:   #  still - drawn afresh each frame, the old place took the
+                self.game.screen.blit(self.snapshot, (0, 0))   #  time the threads bringing the next one in need)
+            else:
+                self._hold_from.draw()
+            return
         if getattr(self, "quick", None):   # (no screen of its own: the map you left, under its wipe)
             if self.snapshot is not None:
                 self.game.screen.blit(self.snapshot, (0, 0))

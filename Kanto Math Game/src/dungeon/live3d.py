@@ -457,9 +457,9 @@ class Scene:
         if self._gen is None:
             return True
         end = time.perf_counter() + budget
-        for _ in self._gen:
-            if time.perf_counter() >= end:
-                return False
+        for v in self._gen:
+            if v is _WAIT or time.perf_counter() >= end:   # (waiting on its worker: the rest of the frame left to it -
+                return False                                #  12-18, spinning here held up the very work it waited on)
         self._gen = None
         return True
 
@@ -2022,6 +2022,9 @@ def _tri_cells(lo, hi):
     return big.astype("i8"), cells
 
 
+_WAIT = object()   # (what _work yields while its worker is still at it: Scene.step stops there for the frame)
+
+
 def _work(fn, stream):
     """A generator: fn() run - on a worker thread when streamed, yielding till it's done (its error raised here); else
     at once. Only numpy and file work goes there: nothing that touches the card."""
@@ -2041,7 +2044,7 @@ def _work(fn, stream):
         box["done"] = True
     threading.Thread(target=run, daemon=True).start()
     while "done" not in box:
-        yield
+        yield _WAIT
     if "err" in box:
         raise box["err"]
 

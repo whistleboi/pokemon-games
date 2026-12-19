@@ -103,8 +103,9 @@ check(seamless.STATS["started"] == 0, "switched off, nothing streams (%s)" % sea
 
 print("switched on:")
 story.prefs["seamless_world"] = True
-check(seamless.open_world(g, A) and seamless.open_world(g, B) and not seamless.open_world(g, "PALDEA_MESAGOZA"),
-      "routes are open world; towns keep their doors")
+check(seamless.open_world(g, A) and seamless.open_world(g, B) and seamless.open_world(g, "PALDEA_MESAGOZA")
+      and not seamless.open_world(g, "PALDEA_ACADEMY") and not seamless.open_world(g, "INLET_GROTTO"),
+      "routes and towns are open world (12-18, Jordan met screens at Paldea's towns); the Academy and caves keep their doors")
 dx_, dz_ = seamless.offset(g, A, B)
 wa, wb = W[seamless.scene_name(g, A)]["at"], W[seamless.scene_name(g, B)]["at"]
 check((dx_, dz_) == (wb[0] - wa[0], wb[1] - wa[1]), "the next area sits at its place in the world (%s, %s)" % (dx_, dz_))
