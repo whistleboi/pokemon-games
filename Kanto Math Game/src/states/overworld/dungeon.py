@@ -1050,6 +1050,9 @@ SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("g5_hoenn_", 2
 # picture, so a person's picture is remembered here as it's made, and stands LIVE_PERSON tiles tall for a PERSON_H adult in
 # the world, whatever its set (Black 2's people stood exactly that tall before; the DS shows people about 1.5 tiles).
 PERSON_FRAMES = weakref.WeakSet()
+_SHEET_FILES = {}   # (a character sheet's path -> its picture, read once)
+SHARED_SPRITES = ("sheet", "sheet_pair", "item", "pic")   # (made from files alone: kept for the whole game, not each map -
+#  12-18, Jordan "cut pauses": a town's people were cut from their sheets again on every step into it)
 LIVE_PERSON = 1.5
 
 
@@ -5722,6 +5725,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def update(self):
         if getattr(self, "run", None) is not None:   # (the seamless trial: the next areas streamed in, 12-18 - src/world/seamless.py)
             __import__("src.world.seamless", fromlist=["tick"]).tick(self)
+            self.run.owed_wild()
         if getattr(self, "_spin", 0) and getattr(self, "run", None) is not None:   # (an Orange ring whirlpool spinning you: no moving meanwhile)
             return self._spin_tick()
         if getattr(self, "_climb", None):   # (up or down the lighthouse's ladder, in sight: src/world/ladder_climb.py)
@@ -6020,6 +6024,17 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     def _sprite(self, key, make):
         sprites = self.__dict__.setdefault("_sprites", {})
+        if key not in sprites and isinstance(key, tuple) and key and key[0] in SHARED_SPRITES:
+            shared = self.game.__dict__.setdefault("_shared_sprites", {})
+            if key not in shared:
+                try:
+                    got = make()
+                except (pygame.error, OSError, ValueError, TypeError):
+                    got = None
+                if len(shared) > 6000:
+                    shared.clear()
+                shared[key] = got
+            sprites[key] = shared[key]
         if key not in sprites:
             try:
                 self._sprites[key] = make()
@@ -6140,7 +6155,13 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return self._sprite(("sheet_pair", sheet, facing, col, frame, height, scale), make_pair)
 
         def make():
-            img = pygame.image.load(char_sheet(self.game, sheet)).convert_alpha()
+            path = char_sheet(self.game, sheet)
+            img = _SHEET_FILES.get(path)   # (the sheet read once: each of its sixteen cells cut from it - 12-18)
+            if img is None:
+                img = pygame.image.load(path).convert_alpha()
+                if len(_SHEET_FILES) > 400:
+                    _SHEET_FILES.clear()
+                _SHEET_FILES[path] = img
             cw, ch = img.get_width() // 4, img.get_height() // 4
             cell = img.subsurface(((frame if col is None else col) * cw, FACING_ROW.get(facing, 0) * ch, cw, ch))
             box = cell.get_bounding_rect()

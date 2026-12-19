@@ -15,6 +15,38 @@ _BEGUN = 0.0
 _GC = [False, False]   # (Python's garbage collector held back by us; a job ran this frame)
 
 
+_IDLE = []   # (threads whose job is done, waiting for the next: 12-18, Jordan "cut pauses" - one started for each look took
+#               its turn to start, often on the step over a seamless edge)
+
+
+class _Carrier(threading.Thread):
+    def __init__(self):
+        super().__init__(daemon=True)
+        self.job, self.wake = None, threading.Semaphore(0)
+
+    def run(self):
+        while True:
+            self.wake.acquire()
+            job, self.job = self.job, None
+            try:
+                job._work()
+            finally:
+                job = None   # (nothing of it kept while this thread waits)
+                _IDLE.append(self)
+
+
+def _carrier(job):
+    """A thread to carry job: one left idle by an earlier job, else a new one."""
+    try:
+        c = _IDLE.pop()
+    except IndexError:
+        c = _Carrier()
+        c.start()
+    c.job = job
+    c.wake.release()
+    return c
+
+
 class _Stop(BaseException):
     """A job nobody wants any more ends where it stands."""
 
@@ -26,8 +58,7 @@ class Job:
         self.done = False    # (and its big tables put away)
         self._off, self._until, self._spent = False, 0.0, []
         self._go, self._back = threading.Semaphore(0), threading.Semaphore(0)
-        self._thread = threading.Thread(target=self._work, daemon=True)
-        self._thread.start()
+        self._thread = _carrier(self)
 
     def _work(self):
         self._go.acquire()

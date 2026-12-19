@@ -116,6 +116,64 @@ def _flags_hold(game, when):
     return all(one(c) for c in (when or []))
 
 
+def _cleared_of(game):
+    """What stands in the way till you have the move for it, cleared now: small trees (Cut), cracked rocks (Rock Smash),
+    muddy slopes (the Bicycle) - their letters."""
+    from src.world.hms import usable as _usable
+    return "".join(c for c, item in (("2", "HM_CUT"), ("0", "HM_ROCK_SMASH")) if _usable(game.story_manager, item)) \
+        + ("7" if __import__("src.world.bikes", fromlist=["can"]).can(game.story_manager, "slope") else "")   # (Hoenn: the Mach Bike, G5b)
+
+
+def _pic_key(m):
+    from src.dungeon import art
+    _pic = (m.get("roofs") or {}).get("_picture")
+    if _pic and (_pic.get("until") or _pic.get("when") or _pic.get("by_version")):
+        return "|pic:" + art._version_file(_pic)  # (a picture that changes with a flag: Mauville Gym's barriers, flipped by its switches)
+    return ""
+
+
+_AHEAD_PICS = set()
+
+
+def picture_ahead(game, key, sc):
+    """The seamless world, walking up to a town whose 3D scene sc may have holes where you walk (then it's drawn flat: Sinnoh's
+    Pokemon League on a late save): its flat picture drawn on a worker thread now, kept where WalkTownState looks for it -
+    not on the step in (0.11 s; 12-18, Jordan "cut pauses"). Holes looked for over every tile that could be open (the
+    town's own test, _live, asks fewer: none here, none there). A map with rocks broken one by one, or past BIG_MAP: as before."""
+    m = story_map(game, key)
+    if not isinstance(m, dict) or not m.get("art") or m.get("smash_wild") or m.get("floors"):
+        return
+    cleared = _cleared_of(game)
+    ck = key + ("|" + cleared if cleared else "") + _pic_key(m)
+    cache = game.__dict__.setdefault("_walk_town_imgs", {})
+    if ck in cache or ck in _AHEAD_PICS:
+        return
+    grid = m["art"]
+    for c in cleared:
+        grid = [row.replace(c, ".") for row in grid]
+    if max(len(grid), len(grid[0])) > WalkTownState.BIG_MAP:
+        return
+    _AHEAD_PICS.add(ck)
+    _p = (m.get("roofs") or {}).get("_picture") or {}
+
+    def run():
+        try:
+            from src.dungeon import art
+            if _p.get("f") and not (m.get("roofs") or {}).get("_screen"):
+                could = [(x, int(round(sc.wz(x, y)))) for y, row in enumerate(grid) for x, c in enumerate(row) if c in ".o$/2"]
+                if not sc.holes(could):   # (whole: it's walked in 3D, no flat picture wanted)
+                    return
+            img = art.surface(grid, m.get("buildings", {}), TILE, m.get("roofs"), m.get("theme"))
+            if ck not in cache:
+                while len(cache) >= WalkTownState.TOWN_PICTURES:
+                    cache.pop(next(iter(cache)))
+                cache[ck] = img
+            _AHEAD_PICS.discard(ck)   # (drawn: in the pictures kept; tried again once let go of. Whole: never asked again)
+        except Exception:
+            _AHEAD_PICS.discard(ck)
+    __import__("src.world.seamless", fromlist=["background"]).background(run)
+
+
 def story_map(game, key):
     """The map an area is walked on now (Orange 5.7, 11-18): its own, or the one its "story_maps" [{"when": [flag,
     "not:flag", ...], "map": {a whole map}}] swaps in while those flags stand, the first that does. The swapped-in map
@@ -314,10 +372,7 @@ class WalkTownState(TownWalkUps, CityState):
         from src.dungeon import art
         grid = m["art"]
         # what stands in the way till you have the move for it, as on the routes: small trees (Cut), cracked rocks (Rock Smash), muddy slopes (the Bicycle)
-        _inv = self.game.story_manager.inventory
-        from src.world.hms import usable as _usable
-        self._cleared = "".join(c for c, item in (("2", "HM_CUT"), ("0", "HM_ROCK_SMASH")) if _usable(self.game.story_manager, item)) \
-            + ("7" if __import__("src.world.bikes", fromlist=["can"]).can(self.game.story_manager, "slope") else "")   # (Hoenn: the Mach Bike, G5b)
+        self._cleared = _cleared_of(self.game)
         # (a map with "smash_wild": its cracked rocks stay till you break each one by walking into it, and some hide a wild
         #  Pokemon - HGSS's Cianwood, as the routes' dungeon._smash; Johto 11-24)
         self._smash_map = bool(m.get("smash_wild")) and "0" in self._cleared
@@ -419,9 +474,8 @@ class WalkTownState(TownWalkUps, CityState):
             _ck += "|smash:" + ",".join(f"{x}.{y}" for x, y in sorted(self._smashed_here()))
         if getattr(self, "room", None):
             _ck += "|room:" + self.room  # (a room inside one of its buildings: its own picture)
+        _ck += _pic_key(m)
         _pic = (m.get("roofs") or {}).get("_picture")
-        if _pic and (_pic.get("until") or _pic.get("when") or _pic.get("by_version")):
-            _ck += "|pic:" + art._version_file(_pic)  # (a picture that changes with a flag: Mauville Gym's barriers, flipped by its switches)
         def _make(_ck=_ck, grid=grid, kinds=kinds, m=m):
             if _ck not in cache:
                 while len(cache) >= self.TOWN_PICTURES:   # (the oldest goes: a town and the building you're in stay drawn, so in and back
@@ -443,8 +497,11 @@ class WalkTownState(TownWalkUps, CityState):
                     pc["at"] = [a0[0] + x0, a0[1] + y0]; r["_picture"] = pc
                 return art.surface([row[x0:x0 + w] for row in _g[y0:y0 + h]], _b, TILE, r or None, _t)
             self.__dict__["_map_win"] = _win
-        else:
+        elif _ck in cache:
             self.map_img = _make()
+        else:   # (12-18, Jordan "cut pauses": drawn the first time the flat view asks - in live 3D it never does, and drawing it
+            self.map_img = None                       #  took 0.1-0.35 s of a seamless step into a town)
+            self.__dict__["_map_img_make"] = _make
         self.overheads = [(o, *art.overhead(o, TILE)) for o in m.get("overheads", [])]
         self._pic_now = art._version_file(_pic) if _pic else None
         # seen as the DS camera sees it (B2W2's towns: src/dungeon/camera3d.py): the ground lifted by height, leaning buildings
@@ -3213,8 +3270,15 @@ class WalkTownState(TownWalkUps, CityState):
                 near = lambda a, b: float(lift[b][a]) / k + float(cam.get("base") or 0.0) if 0 <= b < len(lift) and 0 <= a < len(lift[b]) else None
                 _ts = [(a, b) for b in range(self.h) for a in range(self.w) if self.rows[b][a] != "#" or (a, b) in self.people]
                 _sea = "o~x" + "".join(((getattr(self, "town_map", None) or {}).get("surf_exits") or ()) if isinstance(getattr(self, "town_map", None), dict) else ())
-                memo[(id(sc), getattr(self, "room", None))] = sc.walk_heights(_ts, near, high=[t for t in _ts if self._art_char(t) in "|;"],
-                                                                                  low=[t for t in _ts if self._art_char(t) in _sea])   # (a bridge's deck, the water: 11-22; 12-09 a map's sea ways out are water too - Paldea's coast, else its baked heights didn't match and were worked out again, minutes on Casseroya)
+                _hi, _lo = [t for t in _ts if self._art_char(t) in "|;"], [t for t in _ts if self._art_char(t) in _sea]   # (a bridge's deck, the water: 11-22; 12-09 a map's sea ways out are water too - Paldea's coast, else its baked heights didn't match and were worked out again, minutes on Casseroya)
+                _kk = "town|%s|%s|%d|%d|%d|%d" % (self.area_key, getattr(self, "room", None) or "", hash(tuple(_ts)), hash(tuple(_hi)), hash(tuple(_lo)), len(lift))
+                _kept = sc.__dict__.get("_wh_kept")   # (12-18, "cut pauses": kept on the scene as a route's are - worked out ahead
+                if _kept is None:                     #  by dev/tools/seamless_ground_bake.py, or once, then free on the way back)
+                    from src.states.overworld.dungeon_live import _baked_ground
+                    _kept = sc._wh_kept = _baked_ground(sc)
+                if _kk not in _kept:
+                    _kept[_kk] = sc.walk_heights(_ts, near, high=_hi, low=_lo)
+                memo[(id(sc), getattr(self, "room", None))] = _kept[_kk]
                 _tm0 = self.town_map if isinstance(getattr(self, "town_map", None), dict) else {}
                 _wh = (((_tm0.get("rooms") or {}).get(self.room) if getattr(self, "room", None) else _tm0) or {}).get("walk_h")
                 if _wh:   # (a map's "walk_h" {"x,y": height}: tiles walked at their own height - a stage on stilts and its
@@ -3759,6 +3823,8 @@ class WalkTownState(TownWalkUps, CityState):
         key = (room, getattr(self, "_cleared", ""), self._has("HM_SURF"), self._has_waterfall(), id(self.town_map), self._car_floor(room), self._has("HM_ROCK_CLIMB"))
         if key in cache:
             return cache[key]
+        from src.world import think   # (12-18, "cut pauses": a big place's rooms, read one by one, each a turn of the look - think.py)
+        think.tick()
         m = self.town_map["rooms"][room] if room else self.town_map
         grid = m["art"]
         for c in getattr(self, "_cleared", ""):
@@ -3932,8 +3998,10 @@ class WalkTownState(TownWalkUps, CityState):
         """{room: (how many passages from where you are, the passage of this room that starts the way)}."""
         here = getattr(self, "room", None)
         seen, q = {here: (0, None)}, deque([here])
+        from src.world import think
         while q:
             cur = q.popleft()
+            think.tick()
             for t, to, kind in self._guide_passages(cur):
                 if to not in seen:
                     seen[to] = (seen[cur][0] + 1, seen[cur][1] or (to, kind) if cur != here else (to, kind))
@@ -3956,7 +4024,9 @@ class WalkTownState(TownWalkUps, CityState):
         reach = self._guide_rooms()
         px, py = self.player
         near = lambda t: abs(t[0] - px) + abs(t[1] - py)
+        from src.world import think
         for room in sorted(reach, key=lambda r: (reach[r][0], str(r))):
+            think.tick()
             part = self._guide_part(room)
             people = self._people() if room == here else \
                 {t: (next((o for o in opt["any"] if self._shown(o)), None) if "any" in opt else opt)

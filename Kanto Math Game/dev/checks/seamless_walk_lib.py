@@ -1,6 +1,7 @@
 # Shared by the seamless world suites (hisui_seamless, galar_seamless; 12-18): walk up to an old seam with the trial on,
 # wait for the next area to stream in, step over, and check it crossed with no screen. exec()'d by a suite's body, after
 # harness_head.py (g, story). The suite sets REGION and calls cross(here, there).
+import os
 import time
 
 from src.dungeon import live3d
@@ -29,7 +30,8 @@ def frame():
             s.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(640, 600))])
     t = time.perf_counter()
     g.current_state.update()
-    g.current_state.draw()
+    if not g.__dict__.pop("hold_draw", False):   # (as Game._frame: a seamless step's new place drawn from the next frame)
+        g.current_state.draw()
     return time.perf_counter() - t
 
 
@@ -79,6 +81,27 @@ def _place(st, p):
         st.player = list(p) if isinstance(st.player, list) else tuple(p)
 
 
+from src.states.overworld.dungeon import DungeonState as _DS_walk
+
+
+def _step_aside(self, mover):   # (12-18, the walker flake: these walks time the seams, not battles - a wild Pokemon met on
+    if mover in self.run.floor.movers:   # the way steps aside instead of starting one)
+        self.run.remove(mover)
+
+
+_DS_walk._meet_wild = _step_aside
+_change0 = g.change_state
+
+
+def _no_wild(new, *a, **k):   # (and one met any other way - a roamer on the way in, a step in the grass: no battle either)
+    if type(new).__name__ == "WildBattleState":
+        return None
+    return _change0(new, *a, **k)
+
+
+g.change_state = _no_wild
+
+
 def _shoo():
     if getattr(g.current_state, "mode", None) == "CHOICE" and getattr(g.current_state, "encounter", None) is not None:
         _cs = g.current_state   # (a wild Pokemon on the map walked into you: off the map, on with the walk - not what's checked)
@@ -88,7 +111,17 @@ def _shoo():
 
 
 def cross(here, there, shots=None):
-    """Walk from here over its seam into there with the trial on. Returns the arrival time (s) or None."""
+    """Walk from here over its seam into there with the trial on. Returns the worst frame (s) or None."""
+    if "_ds_init0" in globals():   # (the checks' own memory trim on a route's start - harness_head - is not the game's: not timed)
+        _DS_mem.__init__ = _ds_init0
+    try:
+        return _cross(here, there, shots)
+    finally:
+        if "_ds_init_mem" in globals() and not os.environ.get("CHECKS_NO_MEMTRIM"):
+            _DS_mem.__init__ = _ds_init_mem
+
+
+def _cross(here, there, shots=None):
     st = g.current_state
     p, d = approach(st, there)
     check(p is not None, "%s: a way into %s with open ground behind it" % (here, there))
@@ -140,10 +173,30 @@ def cross(here, there, shots=None):
     check(story.current_area_key == there and ("AreaTransitionState(seamless)" in seen or seamless.STATS["crossed"] > crossed0),   # (a quick one
           "stepped over the old seam into %s (%s)" % (there, sorted(seen)))   #  is over within the frame)
     check(not getattr(g, "_fade_left", 0), "no fade (facing %s, was %s)" % (getattr(g.current_state, "facing", None), face))
-    for _ in range(4):
-        frame()
-    if shots:
-        import pygame
-        pygame.image.save(g.screen, shots % ("b_" + there.lower()))
-    print("   (arrival %.2f s)" % max(fr))
-    return max(fr)
+    after = []   # (12-18, Jordan "cut pauses": the frames just past the seam count too - walking on into the new area)
+    ws = g.current_state
+    for i in range(AFTER):
+        _shoo()
+        if i % 12 == 0 and g.current_state is not None and hasattr(g.current_state, "step") and story.current_area_key == there:
+            try:
+                g.current_state.step(dx, dy)
+            except Exception:
+                pass
+        after.append(frame())
+        if shots and i == 3:
+            import pygame
+            pygame.image.save(g.screen, shots % ("b_" + there.lower()))
+    if g.current_state is not ws and story.current_area_key == there:   # (someone's eyes met yours a step in: not what's checked)
+        g.current_state = ws
+    worst = max(fr + after)
+    CROSSINGS.append((here, there, worst))
+    print("   (arrival %.2f s; worst frame at the crossing %.0f ms; a frame as you walk on %.0f ms)" % (max(fr), worst * 1000,
+          sorted(after)[len(after) // 2] * 1000))
+    check(worst < LIMIT, "%s -> %s: no frame over %.0f ms stepping over the seam and on (%.0f ms)" % (here, there, LIMIT * 1000, worst * 1000))
+    return worst
+
+
+AFTER = 36       # (frames timed past the seam)
+CROSSINGS = []   # ((here, there, worst frame s)) for the report
+LIMIT = 0.1    # (12-18, Jordan: "basically 0 as far as a player can tell": crossings now 20-25 ms typical, worst seen 83 ms over
+#   eight runs, 290-1950 ms before; 0.1 s leaves room for a busy PC so the check is not flaky)

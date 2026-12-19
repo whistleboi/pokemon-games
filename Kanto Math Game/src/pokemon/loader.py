@@ -221,11 +221,24 @@ class PokemonLoader:
 
         return form, display_name, target_dir, target_map, target_fname
 
+    _BYTES = {}   # (12-18, "cut pauses": a picture's bytes kept once read - a wild Pokemon wandering in read three from disk)
+
     def _read_asset_bytes(self, directory, filename):
         """Helper to safely read bytes from a file if it exists."""
         if not filename:
             return b""
         path = os.path.join(directory, filename)
+        got = self._BYTES.get(path)
+        if got is not None:
+            return got
+        got = self._read_asset_bytes0(path)
+        if got:
+            if len(self._BYTES) > 3000:
+                self._BYTES.clear()
+            self._BYTES[path] = got
+        return got
+
+    def _read_asset_bytes0(self, path):
         if os.path.exists(path) and not os.path.isdir(path):
             try:
                 with open(path, "rb") as f:

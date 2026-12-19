@@ -381,6 +381,16 @@ class Game:
             area_memory.left(self, old_state, self.current_state)
         except Exception:
             pass
+        if not getattr(self, "seamless_step", False):   # (12-18: the Journal's table of places in parts, read at a screen change)
+            try:
+                from src.world import guide
+                guide.preload(self)
+            except Exception:
+                pass
+        if getattr(self, "save_owed", False) and not getattr(self, "seamless_step", False):   # (12-18: a seamless step's autosave,
+            self.save_owed = False                                                            #  kept for the next screen change)
+            from src.states.overworld.area_transition import autosave
+            autosave(self)
         if hasattr(new_state, "ui_elements"):
             self.ui_manager.elements = new_state.ui_elements
 
@@ -527,7 +537,8 @@ class Game:
             mega_clock.tick(self)
         if hasattr(self, "music"):
             self.music.update()  # a fanfare that ended lets the music carry on
-        self.current_state.draw()
+        if not self.__dict__.pop("hold_draw", False):   # (a seamless step: the new place shows from the next frame - area_transition)
+            self.current_state.draw()
         think.frame_over()   # (no search at work: its hold on the garbage collector ends)
         from src.ui import challenge_clock   # (a facility's clock on the map: FireRed's Trainer Tower, 11-23)
         challenge_clock.draw(self)

@@ -303,19 +303,19 @@ class MusicManager:
         return path if path and os.path.isfile(path) else None
 
     @staticmethod
-    def _load_play(path, loops):
+    def _load_play(path, loops, fade_ms=0):
         """Load and play a track. A looping track with a "<name>_intro.ogg" beside it plays that once first, then loops
-        itself (12-08, Galar's battle themes: Shield plays each one's intro once, then its loop)."""
+        itself (12-08, Galar's battle themes: Shield plays each one's intro once, then its loop). fade_ms: faded in."""
         intro = os.path.splitext(path)[0] + "_intro.ogg"
         if loops == -1 and os.path.isfile(intro):
             pygame.mixer.music.load(intro)
             pygame.mixer.music.set_volume(music_volume())
-            pygame.mixer.music.play(0)
+            pygame.mixer.music.play(0, fade_ms=fade_ms)
             pygame.mixer.music.queue(path, "", -1)
             return
         pygame.mixer.music.load(path)
         pygame.mixer.music.set_volume(music_volume())
-        pygame.mixer.music.play(loops)
+        pygame.mixer.music.play(loops, fade_ms=fade_ms)
 
     def foe_out(self, battle):
         """A foe's Pokemon comes out: a theme with "phases" in music.json turns to its "next" piece once a Pokemon of theirs
@@ -391,6 +391,7 @@ class MusicManager:
         path = os.path.join(getattr(self.game.assets, "assets_dir", "") or "", "audio", "music", *f"{name}.ogg".split("/"))
         if not pygame.mixer.get_init() or not os.path.isfile(path) or (path == self.path and pygame.mixer.music.get_busy()):
             return
+        self.__dict__.pop("_soft", None)   # (a scene's own track: no seamless fade still to come)
         try:
             self._layers_stop()
             self._load_play(path, -1 if loop else 0)
@@ -415,12 +416,24 @@ class MusicManager:
             pass
         path = self.region_track(kind, region) or self.kanto_track(kind, region)
         if path == SILENCE:
+            self.__dict__.pop("_soft", None)
             if self.path != SILENCE or pygame.mixer.music.get_busy():
                 self._layers_stop()
                 pygame.mixer.music.fadeout(600)
             self.kind, self.path = kind, SILENCE
             return
         if path and path == self.path and pygame.mixer.music.get_busy() and not force:
+            if self.__dict__.pop("_soft", None):   # (back where it was going from: up again)
+                pygame.mixer.music.set_volume(music_volume())
+            return
+        soft = self.__dict__.get("_soft")
+        if soft and path == soft["path"]:
+            return
+        if path and kind in ("town", "route") and self.kind in ("town", "route") and pygame.mixer.music.get_busy() \
+                and (getattr(self.game, "seamless_step", False) or soft):   # (12-18, Jordan "cut pauses": over a seamless world's
+            self._soft = {"path": path, "kind": kind, "region": region, "t0": pygame.time.get_ticks(),   # old edge the place's
+                          "from": soft["from"] if soft else pygame.mixer.music.get_volume()}             # music fades down, then
+            self.kind = kind                                                                             # the next fades up: update())
             return
         if not path:
             if kind == self.kind and pygame.mixer.music.get_busy() and not force and not self._was_kanto():
@@ -429,6 +442,7 @@ class MusicManager:
             if not choices:
                 return
             path = os.path.join(self.game.assets.sounds_dir, random.choice(choices))
+        self.__dict__.pop("_soft", None)   # (any other change: now, and no seamless fade still to come)
         try:
             self._layers_stop()
             self._load_play(path, 0 if kind == "victory" else -1)
@@ -528,8 +542,29 @@ class MusicManager:
         self.play("hall_of_fame", force=True)
         self.hof_until = pygame.time.get_ticks() + self.HOF_HOLD_MS
 
+    SOFT_OUT, SOFT_IN = 700, 900   # (ms: a seamless step's music, down and then up)
+
+    def _soft_tick(self):
+        s = self.__dict__.get("_soft")
+        if not s or self.jingle_channel is not None:   # (a fanfare playing: the change waits for it)
+            return
+        t = pygame.time.get_ticks() - s["t0"]
+        if t < self.SOFT_OUT and pygame.mixer.music.get_busy():
+            pygame.mixer.music.set_volume(s["from"] * (1.0 - t / float(self.SOFT_OUT)))
+            return
+        self.__dict__.pop("_soft", None)
+        try:
+            self._layers_stop()
+            self._load_play(s["path"], -1, self.SOFT_IN)
+            pygame.mixer.music.set_endevent(self._end_event())
+            self.kind, self.path = s["kind"], s["path"]
+            self._layers_start(s["region"], s["path"])
+        except Exception as e:
+            print(f"Music: couldn't play {s['path']}: {e}")
+
     def update(self):
         """Each frame: once a fanfare ends, the music goes on from where it paused."""
+        self._soft_tick()
         if self.kind == "hall_of_fame" and self.pending and pygame.time.get_ticks() >= self.hof_until:
             kind, self.pending = self.pending, None
             self.play(kind)

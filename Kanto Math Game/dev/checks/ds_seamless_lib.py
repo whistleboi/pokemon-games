@@ -53,6 +53,9 @@ def ds_region(region, folder, flags, items, badges, start, pairs, shut, chains, 
                           "over the seam: the game's camera, not turned by itself (%.1f / %.1f)" % (yaw0, third_cam.view_yaw(g.current_state)))
                 if t is None or story.current_area_key != b:
                     break
+            if name == chains[0][0] and story.current_area_key == ch[-1] and len(ch) > 1:   # (12-18 "cut pauses": and back the way
+                t = cross(ch[-1], ch[-2])                                                    #  you came - the area just left is kept ready)
+                times.append(t)
         except Exception as e:
             import traceback
             traceback.print_exc()
