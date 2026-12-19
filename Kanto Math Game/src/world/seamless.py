@@ -213,6 +213,8 @@ def ready(game, key):
     k = _key(name, _kind(game), game)
     if name is None or live3d._SCENES.get(k) is None:
         return False
+    if any(("prop:" + n) not in live3d._SCENES for n in _PROP_NAMES.get(key, ())):   # (its single models in too: 12-18)
+        return False
     return not _route(game, key) or _GROUND.get((key, k)) is True or bool(live3d._SCENES[k].__dict__.get("_pre", {}).get("pre_wh") is not None)
 
 
@@ -233,6 +235,8 @@ def _here(state):
 def tick(state):
     """Each frame on a route: the next areas' scenes streamed in, and drawn beside this one's."""
     game = state.game
+    from src.core import area_memory
+    area_memory.hold_full(on(game))   # (Python's full collection at a screen change, not mid-walk: 12-18)
     if not on(game):   # (the switch off: nothing at all, bar letting go of what was drawn beside)
         if _STREAM or _SWITCH:
             _STREAM.clear()
@@ -245,6 +249,7 @@ def tick(state):
     if sc is None:
         return
     (px, py), area = got[1], got[2]
+    _still(game, (px, py))
     if not open_world(game, area) or getattr(sc, "indoor", False) or getattr(state, "room", None):
         sc.neighbours = []
         return
@@ -274,6 +279,12 @@ def tick(state):
             if not nb.ready:
                 continue
         live3d._keep(game, k)
+        budget = min(budget, _props_ahead(game, t, max(budget, PROP_BUDGET)))   # (a little time of their own each frame)
+        if "_wh_kept" not in nb.__dict__ and id(nb) not in _KEPT:
+            _kept_ahead(nb)
+        elif not _route(game, t) and d < DRAW:   # (a town that may be drawn flat: its picture ahead)
+            from src.states.overworld.walk_town import picture_ahead
+            picture_ahead(game, t, nb)
         if (t, k) not in _GROUND and _route(game, t) and _PRE.get(t):
             _ground(game, t, nb)
         if d < DRAW:
@@ -284,6 +295,84 @@ def tick(state):
     if beside:
         _DRAWN.add(sc)
     _share(bool(_STREAM) or any(v is None for v in _PRE.values()))
+
+
+_JOBS = None
+WORKERS = 2
+
+
+def background(fn):
+    """fn() on one of the seamless world's own worker threads, started once (12-18, Jordan "cut pauses": a thread started
+    for each piece of work ahead made the main thread wait its turn to start it, often on the step over an edge)."""
+    global _JOBS
+    if _JOBS is None:
+        import queue
+        import threading
+        _JOBS = queue.Queue()
+
+        def work():
+            while True:
+                job = _JOBS.get()
+                try:
+                    job()
+                except Exception:
+                    pass
+        for _ in range(WORKERS):
+            threading.Thread(target=work, daemon=True).start()
+    _JOBS.put(fn)
+
+
+_PROPS = {}   # (prop name -> its scene coming in)
+PROP_BUDGET = 0.002   # (s a frame the props may have, whatever the scenes took)
+_PROP_NAMES = {}
+
+
+def _props_ahead(game, key, budget):
+    """The next area's single models ("prop:<name>" in its "barred" looks: Alola Route 15's sea rocks) streamed in as its
+    scene was, so its first frame needn't load them (12-18, Jordan "cut pauses"). Returns the budget left."""
+    import os
+    import time
+    from src.dungeon import live3d
+    names = _PROP_NAMES.get(key)
+    if names is None:
+        m = _tm(game, key) or {}
+        names = _PROP_NAMES[key] = sorted({str(b.get("look"))[5:] for b in m.get("barred") or ()
+                                           if isinstance(b, dict) and str(b.get("look") or "").startswith("prop:")})
+    for n in names:
+        pk = "prop:" + n
+        if pk in live3d._SCENES or budget <= 0:
+            continue
+        sc = _PROPS.get(n)
+        if sc is None:
+            path = os.path.join(live3d.scene_dir(game.assets.assets_dir, "b2"), "prop_%s.npz" % n)
+            if not os.path.exists(path):
+                live3d._SCENES[pk] = None
+                continue
+            sc = _PROPS[n] = live3d.Scene(path, stream=True)
+        t0 = time.perf_counter()
+        if sc.step(budget):
+            live3d._SCENES[pk] = _PROPS.pop(n)
+        budget -= time.perf_counter() - t0
+    return budget
+
+
+_STILL = {"at": None, "n": 0}
+STILL_FRAMES = 40   # (frames standing on one tile before an owed save is written: 12-18 "cut pauses")
+
+
+def _still(game, at):
+    """A seamless step's autosave (game.save_owed, area_transition) written once you stand still a moment - not mid-walk."""
+    if _STILL["at"] != at:
+        _STILL["at"], _STILL["n"] = at, 0
+        return
+    _STILL["n"] += 1
+    if _STILL["n"] == STILL_FRAMES:   # (and memory let go of, if it has grown a lot: area_memory.settle)
+        from src.core import area_memory
+        area_memory.settle(game)
+    if _STILL["n"] >= STILL_FRAMES and getattr(game, "save_owed", False):
+        game.save_owed = False
+        from src.states.overworld.area_transition import autosave
+        autosave(game)
 
 
 def _route(game, key):
@@ -306,12 +395,37 @@ _ONE = _threading.Lock()
 _GROUND = {}    # ((area key, scene key) -> None while worked out, True once kept on the scene)
 
 
+_KEPT = set()   # (scenes whose baked heights and covers are being read ahead)
+
+
+def _kept_ahead(sc):
+    """On a worker thread: the next scene's baked walk heights and covers (its _ground file - a quarter second read on the
+    step in otherwise; 12-18, Jordan "cut pauses"), kept on the scene as walk_town and dungeon_live look for them."""
+    _KEPT.add(id(sc))
+
+    def run():
+        try:
+            from src.dungeon import live3d
+            from src.states.overworld.dungeon_live import _baked_ground
+            got = _baked_ground(sc)
+            cur = sc.__dict__.get("_wh_kept")
+            if cur is None:
+                sc._wh_kept = got
+            else:   # (worked out meanwhile on the other thread: both kept)
+                for kk, v in got.items():
+                    cur.setdefault(kk, v)
+            if "_covers_baked" not in sc.__dict__:
+                sc._covers_baked = live3d._baked_covers(sc)
+        except Exception as e:
+            STATS["kept_err"] = repr(e)[:120]
+    background(run)
+
+
 def _ground(game, key, sc):
     """On a worker thread: the next route's ground heights (dungeon_live.ground), kept on its scene for when you arrive -
     Hisui's and Galar's aren't baked, 3-4 s each time you came in."""
     import copy
     import random
-    import threading
     gk = (key, _key(scene_name(game, key), _kind(game), game))
     _GROUND[gk] = None
     m = _tm(game, key)
@@ -328,11 +442,13 @@ def _ground(game, key, sc):
             f = core.Run(recipe, random.Random()).floor
             with _ONE:   # (one at a time, nearest first: three at once each took three times as long)
                 ground(sc, f, m.get("art") or [], cam, recipe.get("art") or {}, (key, 0))
+                sc.covers([(x, int(round(sc.wz(x, y)))) for y in range(f.h) for x in range(f.w) if f.walkable(x, y)])   # (as
+                #  dungeon_live._dl_live asks on the step in: answered now - 1.7 s on Galar's Wild Area; 12-18 "cut pauses")
             STATS["ground"] = STATS.get("ground", 0) + 1
             _GROUND[gk] = True
         except Exception as e:
             STATS["ground_err"] = repr(e)[:120]
-    threading.Thread(target=run, daemon=True).start()
+    background(run)
 
 
 _SWITCH = []
@@ -362,7 +478,6 @@ def _flags(game):
 def _warm(game, key):
     """On a worker thread: the next area's recipe (0.3 s each time, three times as you come in) - ready copies."""
     import copy
-    import threading
     if key in _PRE:
         return
     _PRE[key] = None
@@ -372,10 +487,17 @@ def _warm(game, key):
             from src.states.overworld.dungeon import recipe_for
             seen = _flags(game)
             r = recipe_for(game, key)
-            _PRE[key] = (seen, [r] + [copy.deepcopy(r) for _ in range(COPIES - 1)])
+            rs = [r] + [copy.deepcopy(r) for _ in range(COPIES - 1)]
+            from src.dungeon import core   # (12-18, "cut pauses": each copy's floors known by their text, and the text read
+            for c in rs:                   #  - the step in only copies it)
+                for i in range(len(c.get("layout") or ())):
+                    core.plan_sig(c, i)
+            for i in range(len(r.get("layout") or ())):
+                core.parse_floor(r, i)
+            _PRE[key] = (seen, rs)
         except Exception:
             _PRE.pop(key, None)
-    threading.Thread(target=run, daemon=True).start()
+    background(run)
 
 
 def take_recipe(game, key):

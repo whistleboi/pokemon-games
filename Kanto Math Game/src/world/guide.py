@@ -202,6 +202,13 @@ def _kit(game):
     return frozenset(out)
 
 
+def preload(game):
+    """journal_parts.json read now (0.2 s), at a screen change - not on the first step of a walk, the seamless world's
+    no-screen crossings included (12-18, Jordan "cut pauses")."""
+    if "table" not in _GROUPS:
+        place_groups(game, None)
+
+
 def place_groups(game, area_key, kit=None):
     """A walked place whose ways out don't all join (assets/data/journal_parts.json, made by dev/builders/journal_parts_body.py
     with the walker's own reach; Jordan 11-24): its groups of ways out as they stand with the HMs you carry now -
@@ -518,9 +525,28 @@ def map_parts(game, area_key):
     return _PARTS[key]
 
 
+_TRACKED = {}   # (12-18, "cut pauses": the answer kept for the frame - asked 3-4 times a frame, 5-10 ms each)
+
+
 def tracked_mission(game):
     """The Journal mission being guided to: the one the player picked, else the first active
     story mission (None when there's nothing to do)."""
+    story = game.story_manager
+    try:
+        fl = story.story_flags
+        key = (think._BEGUN, id(story), len(fl), sum(1 for v in fl.values() if v), getattr(story, "tracked_mission", None),
+               str(story.current_area_key), str(story.get_current_region()), len(story.inventory or ()))
+    except Exception:
+        key = None
+    if key is not None and _TRACKED.get("key") == key:
+        return _TRACKED["m"]
+    m = _tracked(game)
+    if key is not None:
+        _TRACKED["key"], _TRACKED["m"] = key, m
+    return m
+
+
+def _tracked(game):
     story = game.story_manager
     try:
         active = [m for m in story.get_all_journal_entries() if m.get("status") == "ACTIVE"]
@@ -825,6 +851,7 @@ def path_to(game, start, goal, avoid=None, came=None):
 def _path_to(game, start, goal, avoid=None, came=None):
     _GOAL_NOW["goal"] = goal
     avoid = _avoided(game) if avoid is None else set(avoid)
+    _rest()
     avoid -= {start, goal}
     for parts in (True, False):   # (places in parts: their own parts first; with no way at all that way, as one place -
      for skip in ((avoid, set()) if avoid else (set(),)):   #  a door the table, made from a new game, saw shut; 11-24)
@@ -854,6 +881,7 @@ def next_hop(game, here=None):
     goal = goal_area(game)
     if not goal or goal == here:
         return None
+    think.tick()   # (12-18: a long look as you walk takes its turns here too - src/world/think.py)
     path = path_to(game, here, goal, came=getattr(game.story_manager, "last_area_key", None))
     return path[1] if path and len(path) > 1 else None
 

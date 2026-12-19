@@ -34,19 +34,76 @@ def ground(sc, f, grid, cam, art, key=None):
     near = lambda a, b: float(lift[b][a]) / k + base if 0 <= b < len(lift) and 0 <= a < len(lift[b]) else None
     _g = grid
     _ch = lambda t: _g[t[1]][t[0]] if t[1] < len(_g) and t[0] < len(_g[t[1]]) else "."
-    from src.dungeon.core import WALL as _W, WATER as _A   # (12-18: the grid read row by row - f.walkable's own test, the same
-    _ex = f.exits                                       #  tiles in the same order; a whole Paldea area asked it 700,000 times)
-    _ts = [(x, y) for y, row in enumerate(f.tiles[:f.h]) for x, c in enumerate(row[:f.w]) if (c != _W and c != _A) or (x, y) in _ex]
     _sea = "o~x" + "".join(art.get("surf_exits") or ())   # (12-09: a map's sea ways out are water too - Paldea's seas; else the baked heights didn't match and were worked out again)
     _wet = {tuple(t) for t in art.get("wet") or ()}   # (people in the water)
-    high, low = [t for t in _ts if _ch(t) in "|;"], [t for t in _ts if _ch(t) in _sea or t in _wet]   # (a bridge's deck, the water: 11-22)
+    _ts, high, low = _open_rows(f, _ch, _sea, _wet, (id(grid), key))
     kk = "%s|%s|%d|%d|%d|%d" % (key[0] if key else "", key[1] if key else "", hash(tuple(_ts)), hash(tuple(high)), hash(tuple(low)), len(lift))
     kept = sc.__dict__.get("_wh_kept")
     if kept is None:
         kept = sc._wh_kept = _baked_ground(sc)
     if kk not in kept:
-        kept[kk] = sc.walk_heights(_ts, near, high=high, low=low)
+        kept[kk] = _patched(sc, kept, kk, _ts, near, high, low) or sc.walk_heights(_ts, near, high=high, low=low)
     return kept[kk]
+
+
+_ROWS = {}   # ((grid, area) -> [(row, its exits, (open, high, low))]: ground()'s tiles row by row, kept)
+
+
+def _open_rows(f, _ch, sea, wet, mine):
+    """ground()'s open tiles (f.walkable's own test, or a way out), the bridge decks and the water among them, in reading order.
+    Kept row by row for the place: a floor made again with a gate opened reads only that row again (12-18, Jordan "cut
+    pauses": Galar's Wild Area, 80,000 tiles, 50 ms on the step in)."""
+    from src.dungeon.core import WALL as _W, WATER as _A
+    _ex = f.exits
+    ex_rows = {}
+    for (x, y) in _ex:
+        ex_rows.setdefault(y, []).append(x)
+    old = _ROWS.get(mine) or []
+    rows, ts, high, low = [], [], [], []
+    for y, row in enumerate(f.tiles[:f.h]):
+        row = row[:f.w]
+        ey = tuple(sorted(ex_rows.get(y, ())))
+        got = old[y] if y < len(old) and old[y][0] == row and old[y][1] == ey else None
+        if got is None:
+            eys = set(ey)
+            o = [(x, y) for x, c in enumerate(row) if (c != _W and c != _A) or x in eys]
+            got = (row, ey, (o, [t for t in o if _ch(t) in "|;"], [t for t in o if _ch(t) in sea or t in wet]))
+        rows.append(got)
+        ts += got[2][0]
+        high += got[2][1]
+        low += got[2][2]
+    if len(_ROWS) > 16 and mine not in _ROWS:
+        _ROWS.pop(next(iter(_ROWS)))
+    _ROWS[mine] = rows
+    return ts, high, low
+
+
+def _patched(sc, kept, kk, ts, near, high, low, most=64):
+    """The heights of a floor a few tiles off one kept for the same place (a gate opened, a rock gone, after the floor was
+    made: the copy worked out ahead on the way in had them shut - 12-18, Jordan "cut pauses"; a whole route again took up
+    to a second on the step in): the kept one's, and the new tiles worked out with their neighbours round them. None:
+    nothing near enough kept."""
+    head = kk.split("|")[:2]
+    have = set(ts)
+    best, miss = None, None
+    for k, v in list(kept.items()):
+        if k == kk or k.split("|")[:2] != head or not isinstance(v, dict):
+            continue
+        m = [t for t in ts if t not in v]
+        if len(m) <= most and (miss is None or len(m) < len(miss)) and len(v) <= len(have) + most:
+            best, miss = v, m
+    if best is None:
+        return None
+    out = {t: best[t] for t in ts if t in best}
+    if miss:
+        ring = {(x + dx, y + dy) for x, y in miss for dx in range(-2, 3) for dy in range(-2, 3)} & have
+        hs, ls = set(high), set(low)
+        got = sc.walk_heights(sorted(ring, key=lambda t: (t[1], t[0])), near,
+                              high=[t for t in ring if t in hs], low=[t for t in ring if t in ls])
+        for t in miss:
+            if t in got:
+                out[t] = got[t]
+    return out
 
 
 def _baked_ground(sc):
@@ -55,7 +112,8 @@ def _baked_ground(sc):
     since asks other tiles: its entry isn't found and the heights are worked out as before."""
     import os
     out = {}
-    p = os.path.join(os.path.dirname(os.path.abspath(sc.path)), "_ground", os.path.basename(sc.path))
+    from src.dungeon import live3d
+    p = live3d.ground_file(sc)
     if os.path.exists(p):
         try:
             import numpy as np

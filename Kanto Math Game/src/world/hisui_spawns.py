@@ -181,7 +181,10 @@ def tick(ds, now=None, rng=None):
         want = st["want"].get(i)
         if want is None:   # (come into reach: its whole group, never right beside you)
             want = st["want"][i] = rng.randint(int(sp["n"][0]), int(sp["n"][1]))
-            for _ in range(want - len(live)):
+            n = want - len(live)
+            if "wild_owed" in f.__dict__:   # (a floor come into over a seamless edge: one a look, the rest on the next looks -
+                n = min(n, 1)               #  12-18, Jordan "cut pauses": a group made at once held a frame)
+            for _ in range(n):
                 if _put(ds, i, sp, rng, tod, wx, 3 if first else NEAR_YOU) is None:
                     break
             continue

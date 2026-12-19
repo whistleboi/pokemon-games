@@ -34,6 +34,7 @@ check(settings.DEFAULTS.get("seamless_world") is False and not seamless.on(g),
 W = json.load(open("assets/3d/paldea/_world.json", encoding="utf-8"))
 check(len(W) >= 92, "%d outdoor scenes placed in the world" % len(W))
 A, B, C = "PALDEA_AREA_ONE_ROAD", "PALDEA_AREA_ONE_NORTH", "PALDEA_AREA_THREE"
+LIMIT = 0.1   # (seamless_walk_lib.LIMIT: crossings 20-25 ms typical, worst seen 83 ms; room for a busy PC)
 check(seamless.crossing(g, A, B) is False, "switched off, a crossing is the old one")
 
 
@@ -51,10 +52,32 @@ def on(area, last, at=None):
     return st
 
 
+from src.states.overworld.dungeon import DungeonState as _DS_walk
+
+
+def _step_aside(self, mover):   # (12-18, the walker flake: these walks time the seams, not battles - a wild Pokemon met on
+    if mover in self.run.floor.movers:   # the way steps aside instead of starting one)
+        self.run.remove(mover)
+
+
+_DS_walk._meet_wild = _step_aside
+_change0 = g.change_state
+
+
+def _no_wild(new, *a, **k):   # (and one met any other way - a roamer on the way in, a step in the grass: no battle either)
+    if type(new).__name__ == "WildBattleState":
+        return None
+    return _change0(new, *a, **k)
+
+
+g.change_state = _no_wild
+
+
 def frame():
     t = time.perf_counter()
     g.current_state.update()
-    g.current_state.draw()
+    if not g.__dict__.pop("hold_draw", False):   # (as Game._frame: a seamless step's new place drawn from the next frame)
+        g.current_state.draw()
     return time.perf_counter() - t
 
 
@@ -108,6 +131,8 @@ try:
         for _ in range(12):
             frame()
     face = st.facing
+    if "_ds_init0" in globals():   # (the checks' own memory trim - harness_head - is not the game's: not timed)
+        _DS_mem.__init__ = _ds_init0
     fr, seen = [], set()
     t0 = time.perf_counter()
     st.step(dx, dy)
@@ -119,8 +144,14 @@ try:
             break
     check(story.current_area_key == B and "AreaTransitionState" in seen and len(fr) < 10, "stepped over the old seam into %s in %d frames (%s)" % (B, len(fr), sorted(seen)))
     check(g.current_state.facing == face and not getattr(g, "_fade_left", 0), "no fade, still facing the way you walked")
-    print("   (arrival %.2f s; crossed %s)" % (max(fr), seamless.STATS))
-    check(max(fr) < 3.0, "arrival under 3 s (was a 3.5 s wipe)")
+    after = []   # (12-18, Jordan "cut pauses": walking on into the new area counts too)
+    for i in range(36):
+        if i % 12 == 0 and getattr(g.current_state, "run", None) is not None:
+            g.current_state.step(dx, dy)
+        after.append(frame())
+    worst = max(fr + after)
+    print("   (arrival %.2f s; worst frame at the crossing %.0f ms; crossed %s)" % (max(fr), worst * 1000, seamless.STATS))
+    check(worst < LIMIT, "the step over the seam: no frame over %.0f ms (%.0f ms)" % (LIMIT * 1000, worst * 1000))
 except Exception as e:
     import traceback
     traceback.print_exc()

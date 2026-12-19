@@ -251,20 +251,32 @@ class AreaTransitionState(GameState):
             )
             area_type = new_area_data.get("area_type", "wild_route")
 
-            if area_type == "town":
-                self.game.states["city"] = CityState(self.game)
-                self.game.change_state(self.game.states["city"])
-            else:
-                self.game.states["play"] = PlayState(self.game)
-                self.game.change_state(self.game.states["play"])
+            self.game.seamless_step = bool(getattr(self, "seamless", False))   # (12-18, Jordan "cut pauses": no screen change -
+            from src.dungeon import core as _core                               # what can wait for one waits: area_memory, the save;
+            _core.WILD_LATER = self.game.seamless_step                          # the wild Pokemon wander in after, one a frame)
+            try:
+                if area_type == "town":
+                    self.game.states["city"] = CityState(self.game)
+                    self.game.change_state(self.game.states["city"])
+                else:
+                    self.game.states["play"] = PlayState(self.game)
+                    self.game.change_state(self.game.states["play"])
+            finally:
+                self.game.seamless_step = False
+                _core.WILD_LATER = False
             if getattr(self, "seamless", False):
                 self.game._fade_left = 0   # (the seamless trial: no crossfade either)
+                self.game.hold_draw = True   # (the new place drawn from the next frame: the step's work and its first picture
+                #                               - each up to a frame - not both in one; this frame shows the last again)
                 if self._facing and hasattr(self.game.current_state, "facing"):
                     self.game.current_state.facing = self._facing   # (still walking the way you were)
             elif getattr(self, "quick", None) and getattr(self.game, "screen", None) is not None:
                 self.game.screen.fill(BLACK)   # (the map you left isn't left showing round the new one's frame)
             if self.game.story_manager.autosave:
-                autosave(self.game)
+                if getattr(self, "seamless", False):   # (a seamless step: saved once you stand still, or at the next screen
+                    self.game.save_owed = True         #  change - src/world/seamless.py tick; 12-18 "cut pauses")
+                else:
+                    autosave(self.game)
             # A trip: the Day Care counts towards an Egg, Eggs in the party towards hatching (11-03).
             from src.pokemon import breeding, pokerus
             pokerus.tick(self.game)   # (the party's Pokerus: cured once its days are up - 12-13)

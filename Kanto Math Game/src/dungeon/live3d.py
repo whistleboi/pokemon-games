@@ -764,6 +764,11 @@ class Scene:
         near = self._solid_near(np.array((x, 0.0, z)), np.array((x, 0.0, z)))
         if not len(near):
             return None
+        b0, b1 = self._solid_box   # (only the triangles whose box holds the point: a Galar cell has tens of thousands -
+        e = 1e-3
+        near = near[(b0[near, 0] <= x + e) & (b1[near, 0] >= x - e) & (b0[near, 2] <= z + e) & (b1[near, 2] >= z - e)]   # 12-18 "cut pauses")
+        if not len(near):
+            return None
         P = T[near]
         a, b, c = P[:, 0], P[:, 1], P[:, 2]
         n = np.cross(b - a, c - a)
@@ -789,6 +794,8 @@ class Scene:
             grid = self._make_solid_grid()
         out = [grid[(cx, cz)] for cx in range(int(np.floor(lo[0] / self.CELL)), int(np.floor(hi[0] / self.CELL)) + 1)
                for cz in range(int(np.floor(lo[2] / self.CELL)), int(np.floor(hi[2] / self.CELL)) + 1) if (cx, cz) in grid]
+        if len(out) == 1:   # (one cell, its own list has no twice-listed triangle: no sort - 12-18, Galar's cells hold
+            return out[0]   #  tens of thousands; ground_under asks a point, 50 ms each the camera looked)
         return np.unique(np.concatenate(out)) if out else np.zeros(0, int)
 
     def _make_solid_grid(self):
@@ -1240,7 +1247,27 @@ class Scene:
             return True
         key = hash(tuple(sorted(tiles)))
         if key not in self._covers:
-            self._covers[key] = all(self._own_floor(*t) for t in self.holes(tiles))
+            baked = self.__dict__.get("_covers_baked")
+            if baked is None:   # (12-18, Jordan "cut pauses": the answers worked out ahead - dev/tools/seamless_ground_bake.py -
+                baked = self._covers_baked = _baked_covers(self)   # Galar's routes took over a second on the step in)
+            whole = self.__dict__.setdefault("_covered", [])
+            if key in baked:
+                self._covers[key] = baked[key]
+                if baked[key]:
+                    whole.append(frozenset(tiles))
+                    del whole[:-4]
+            else:   # (tile sets found whole: a floor a few tiles off one of
+                extra = None                                        #  them - a gate opened since - asks only those tiles)
+                for S in whole:
+                    e = [t for t in tiles if t not in S]
+                    if len(e) <= 64:
+                        extra = e
+                        break
+                ok = all(self._own_floor(*t) for t in self.holes(tiles if extra is None else extra)) if extra != [] else True
+                self._covers[key] = ok
+                if ok and extra is None:
+                    whole.append(frozenset(tiles))
+                    del whole[:-4]
         return self._covers[key]
 
     def _own_floor(self, x, y):
@@ -1497,18 +1524,21 @@ class Scene:
     def _sprite(self, surf):
         """A pygame Surface as a texture (cached by the surface itself: the same frame, the same texture)."""
         key = id(surf)
-        got = self._sprites.get(key)
+        shared = _CTX.setdefault("sprite_tex", {})   # (one card, one set for every scene: 12-18, Jordan "cut pauses" - each
+        got = shared.get(key)                        #  scene sent everyone's pictures to the card again on the step in)
         if got is not None and got[0] is surf:
             return got[1]
         ctx, mgl = _context(), _CTX["mgl"]
         raw = pygame.image.tobytes(surf, "RGBA", False)
         tex = ctx.texture(surf.get_size(), 4, raw)
         tex.filter = (mgl.NEAREST, mgl.NEAREST)
-        if len(self._sprites) > 400:
-            for _k, (_s, t) in list(self._sprites.items())[:200]:
+        if len(shared) > 1200:
+            for _k, (_s, t) in list(shared.items())[:400]:
                 t.release()
-                self._sprites.pop(_k, None)
-        self._sprites[key] = (surf, tex)
+                shared.pop(_k, None)
+        if got is not None:   # (the same id, another surface: the old one's gone)
+            got[1].release()
+        shared[key] = (surf, tex)
         return tex
 
     def render(self, size, cam, sprites=(), sky=(150, 190, 235), shadows=(), you=None, backdrop=True):
@@ -1903,6 +1933,30 @@ def _buffer(ctx, arr, stream, out):
         yield
         b.write(raw[b0:b0 + CHUNK], offset=b0)
     out.append(b)
+
+
+def ground_file(sc):
+    """The scene's baked walk heights and covers: assets/3d/<region>/_ground/<scene>.npz - one for all of Unova's seasons (a
+    season's file is the same ground in its own colours: 1234_winter.npz -> 1234.npz)."""
+    name = os.path.basename(sc.path)
+    stem, ext = os.path.splitext(name)
+    for s in ("_summer", "_autumn", "_winter"):
+        if stem.endswith(s) and stem[:-len(s)].isdigit():
+            name = stem[:-len(s)] + ext
+    return os.path.join(os.path.dirname(os.path.abspath(sc.path)), "_ground", name)
+
+
+def _baked_covers(sc):
+    """Scene.covers' answers kept with the scene's baked walk heights (assets/3d/<region>/_ground/<scene>.npz "covers": rows
+    of (the tiles' hash, 0/1)); {} if none."""
+    p = ground_file(sc)
+    if not os.path.exists(p):
+        return {}
+    try:
+        d = np.load(p, allow_pickle=False)
+        return {int(h): bool(v) for h, v in d["covers"].tolist()} if "covers" in d.files else {}
+    except Exception:
+        return {}
 
 
 def _work(fn, stream):
