@@ -240,6 +240,36 @@ def _here(state):
     return None
 
 
+from time import perf_counter as _clock
+EDGE = [(9999, 0.0)]   # (tiles to the nearest seamless edge, and when it was measured: guide_look keeps quiet near one)
+
+
+def edge_near(tiles):
+    """Within tiles of a seamless edge (measured this last moment)."""
+    d, at = EDGE[0]
+    return d <= tiles and _clock() - at < 0.5
+
+
+_MODS = []
+WALK_MODULES = ("src.coop.raid", "src.coop.roster", "src.coop.travel", "src.coop.world", "src.pokemon.pokerus",
+                "src.world.accessories", "src.world.ash", "src.world.beast_hunt", "src.world.blueberry_story",
+                "src.world.cliff_drops", "src.world.dexnav", "src.world.escorts", "src.world.galar_dynamax",
+                "src.world.galar_watts", "src.world.hisui_distortion_fx", "src.world.hisui_distortions",
+                "src.world.hisui_field", "src.world.hisui_field_acts", "src.world.hisui_outbreaks", "src.world.honey_trees",
+                "src.world.lets_go", "src.world.paldea_raids", "src.world.phenomena", "src.world.poke_radar",
+                "src.world.pokeathlon_dome", "src.world.pokewalker", "src.world.purify_chamber", "src.world.underground")
+#  (what a route's or town's first frames import after a save is loaded: seamless_real_save, 12-19)
+
+
+def _read_modules():
+    import importlib
+    for m in WALK_MODULES:
+        try:
+            importlib.import_module(m)
+        except Exception:
+            pass
+
+
 def tick(state):
     """Each frame on a route: the next areas' scenes streamed in, and drawn beside this one's."""
     game = state.game
@@ -252,6 +282,11 @@ def tick(state):
         while _DRAWN:
             _DRAWN.pop().neighbours = []
         return
+    if not _MODS:   # (12-19: the modules a walk first asks for read ahead - 50 ms of the step into a route after a save loads)
+        _MODS.append(True)
+        background(_read_modules)
+        from src.dungeon import live3d
+        live3d.warm_pool()   # (the scene workers too: never started on a step over a seam)
     if not _SHEETS:   # (the characters folder indexed on a worker before a town first asks: sprite_paths.scan_ahead)
         _SHEETS.append(1)
         from src.core import sprite_paths
@@ -269,6 +304,7 @@ def tick(state):
     from src.dungeon import live3d
     kind = _kind(game)
     near = sorted((min(abs(px - x) + abs(py - y) for x, y in tiles), t) for t, tiles in ways(game, area).items())
+    EDGE[0] = (near[0][0] if near else 9999, _clock())
     near = [(d, t) for d, t in near if d < NEAR and (_HURRY[0] in (False, t))][:MOST]   # (held for one: that one alone)
     import time as _time
     if _HURRY[0] is False and _time.perf_counter() - getattr(game, "_seam_at", -9.0) < SETTLE:   # (just stepped over: the
@@ -290,6 +326,7 @@ def tick(state):
             nb = _STREAM.get(name)
             if nb is None:
                 nb = _STREAM[name] = live3d.Scene(_path(game, name), k[2] if isinstance(k, tuple) and len(k) == 3 else (0, 0), stream=True)
+                nb._tag = t   # (its threads' work is for area t: pace.rush)
                 STATS["started"] += 1
             if budget > 0:
                 import time
@@ -306,7 +343,7 @@ def tick(state):
             ways(game, t)
         budget = min(budget, _props_ahead(game, t, max(budget, PROP_BUDGET)))   # (a little time of their own each frame)
         if "_wh_kept" not in nb.__dict__ and id(nb) not in _KEPT:
-            _kept_ahead(nb)
+            _kept_ahead(nb, t)
         elif not _route(game, t) and d < DRAW:   # (a town that may be drawn flat: its picture ahead)
             from src.states.overworld.walk_town import picture_ahead
             picture_ahead(game, t, nb)
@@ -315,7 +352,7 @@ def tick(state):
                 from src.states.overworld import dungeon as _dn
                 from src.states.overworld.walk_town import story_map
                 _m = story_map(game, t)
-                background(lambda g=game, k=t, mm=_m: _dn.sheets_ahead(g, k, mm))
+                background(lambda g=game, k=t, mm=_m: _dn.sheets_ahead(g, k, mm), t)
         if (t, k) not in _GROUND and _route(game, t) and _PRE.get(t):
             _ground(game, t, nb)
         if d < DRAW:
@@ -332,27 +369,73 @@ _JOBS = None
 WORKERS = 2
 
 
-def background(fn):
+def background(fn, area=None):
     """fn() on one of the seamless world's own worker threads, started once (12-18, Jordan "cut pauses": a thread started
-    for each piece of work ahead made the main thread wait its turn to start it, often on the step over an edge)."""
+    for each piece of work ahead made the main thread wait its turn to start it, often on the step over an edge). area:
+    the area it's for - a step held for that area puts its jobs still waiting first (first())."""
     global _JOBS
     if _JOBS is None:
         import queue
         import threading
-        _JOBS = queue.Queue()
+        _JOBS = queue.PriorityQueue()
 
         def work():
             from src.core import pace
             pace.polite()   # (in the game loop's spare time: src/core/pace.py)
             while True:
-                job = _JOBS.get()
-                try:
+                _, _, area, job = _JOBS.get()
+                pace.tag(area if area is not None else "other")   # (other areas' work stands aside while a step is
+                try:                                                #  held for one: pace.rush)
                     job()
                 except Exception:
                     pass
+                pace.tag(None)
         for _ in range(WORKERS):
             threading.Thread(target=work, daemon=True).start()
-    _JOBS.put(fn)
+    box = {}
+
+    def once():
+        if not box:   # (queued twice, done once: first())
+            box["on"] = True
+            try:
+                _AREA_JOBS.get(area, []).remove(once)
+            except ValueError:
+                pass
+            fn()
+    from src.core import pace
+    if area is not None and pace._RUSH[0] and area in pace._RUSH[1]:   # (for the area a step is held for: now)
+        _spawn(area, once)
+        return
+    if area is not None:
+        _AREA_JOBS.setdefault(area, []).append(once)
+    _JOB_N[0] += 1
+    _JOBS.put((0 if area is not None and _HURRY[0] == area else 1, _JOB_N[0], area, once))
+
+
+_AREA_JOBS = {}   # (area -> its jobs still waiting)
+_JOB_N = [0]
+
+
+def first(area):
+    """Jobs for area still waiting: started now, each on a thread of its own (a step held for it - the workers may be
+    busy with other areas' work, which stands aside meanwhile: pace.rush)."""
+    for job in list(_AREA_JOBS.get(area, ())):
+        _spawn(area, job)
+    _AREA_JOBS.pop(area, None)
+
+
+def _spawn(area, job):
+    import threading
+
+    def run():
+        from src.core import pace
+        pace.polite()
+        pace.tag(area)
+        try:
+            job()
+        except Exception:
+            pass
+    threading.Thread(target=run, daemon=True).start()
 
 
 _SHEETS = []   # (the characters folder's index asked for)
@@ -433,7 +516,7 @@ _GROUND = {}    # ((area key, scene key) -> None while worked out, True once kep
 _KEPT = set()   # (scenes whose baked heights and covers are being read ahead)
 
 
-def _kept_ahead(sc):
+def _kept_ahead(sc, area=None):
     """On a worker thread: the next scene's baked walk heights and covers (its _ground file - a quarter second read on the
     step in otherwise; 12-18, Jordan "cut pauses"), kept on the scene as walk_town and dungeon_live look for them."""
     _KEPT.add(id(sc))
@@ -453,7 +536,7 @@ def _kept_ahead(sc):
                 sc._covers_baked = live3d._baked_covers(sc)
         except Exception as e:
             STATS["kept_err"] = repr(e)[:120]
-    background(run)
+    background(run, area)
 
 
 def _ground(game, key, sc):
@@ -475,18 +558,25 @@ def _ground(game, key, sc):
         try:
             from src.dungeon import core
             from src.states.overworld.dungeon_live import ground
+            from src.core import pace
             f = core.Run(recipe, random.Random()).floor
-            with _ONE:   # (one at a time, nearest first: three at once each took three times as long)
+            got = _ONE.acquire(timeout=0.02)   # (one at a time, nearest first: three at once each took three times as long -
+            while not got and not (pace._RUSH[0] and key in pace._RUSH[1]):   # bar the area a step is held for, which
+                got = _ONE.acquire(timeout=0.02)   # goes now: the one ahead of it stands aside meanwhile, 12-19)
+            try:
                 if not many:
                     ground(sc, f, m.get("art") or [], cam, recipe.get("art") or {}, (key, 0))
                 sc.covers([(x, int(round(sc.wz(x, y)))) for y in range(f.h) for x in range(f.w) if f.walkable(x, y)])   # (as
                 #  dungeon_live._dl_live asks on the step in: answered now - 1.7 s on Galar's Wild Area; 12-18 "cut pauses")
                 sc.holes([(0, 0)])   # (its triangles' cell index made here too: a gate's few tiles asked on the step in)
+            finally:
+                if got:
+                    _ONE.release()
             STATS["ground"] = STATS.get("ground", 0) + 1
             _GROUND[gk] = True
         except Exception as e:
             STATS["ground_err"] = repr(e)[:120]
-    background(run)
+    background(run, key)
 
 
 _SWITCH = []
@@ -540,7 +630,7 @@ def _warm(game, key):
             _PRE[key] = (seen, rs)
         except Exception:
             _PRE.pop(key, None)
-    background(run)
+    background(run, key)
 
 
 def take_recipe(game, key):
@@ -573,7 +663,7 @@ def joined(game, here, there):
     return bool(on(game) and here and there and open_world(game, here) and open_world(game, there) and there in ways(game, here))
 
 
-_HURRY = [False]
+_HURRY = [False, None]   # (the area a step is held for now; the last one its jobs were put first for)
 STATS["held"] = 0
 
 
@@ -587,8 +677,14 @@ def hurry(state, there, n=0):
     if _held_ready(game, there, n):
         pace.rush(False)
         return True
+    if _HURRY[1] != there:   # (its jobs waiting behind the others' go first)
+        _HURRY[1] = there
+        first(there)
     _HURRY[0] = there
-    pace.rush(True)
+    _sc = _STREAM.get(scene_name(game, there))
+    pace.rush(True, {there, getattr(_sc, "_tag", there)})   # (its scene's work too, should another area have started it)
+    from src.dungeon import live3d
+    live3d.kick()   # (its scene's work, queued before the step was held, given a worker if all are busy)
     try:
         tick(state)
     finally:

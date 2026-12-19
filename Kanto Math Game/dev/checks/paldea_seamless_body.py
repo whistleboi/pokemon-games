@@ -170,4 +170,20 @@ for _ in range(60):
     frame()
 check(story.current_area_key == LO, "switched on, Asado Desert's way up to West Two is still shut (in %s)" % story.current_area_key)
 story.prefs.pop("seamless_world", None)
+
+print("towns' ways out, switched off:")   # (12-19: each town edge listed, so the switch-off game agrees with the open world)
+from src.states.overworld.walk_town import custom as _custom
+_SP = g.loader.area_data.get("STORY_PROGRESSION", {})
+_cm = _custom(g)
+_gaps = []
+for _k, _v in _SP.items():
+    if not (isinstance(_v, dict) and _v.get("region") == "PALDEA" and _v.get("area_type") == "town" and _k in _cm):
+        continue
+    _ex = (_cm[_k] or {}).get("exits") or {}
+    _tv = {o.get("target_area") for o in _v.get("travel_options") or []}
+    _gaps += ["%s->%s" % (_k, t) for t in sorted(set(_ex.values() if isinstance(_ex, dict) else ())) if isinstance(t, str)
+              and t in _SP and t not in _tv]
+check(not _gaps, "every Paldea town edge has its travel entry (%d missing: %s)" % (len(_gaps), ", ".join(_gaps[:6])))
+_lp = [o.get("target_area") for o in _SP["LOS_PLATOS"].get("travel_options") or []]
+check(_lp == ["PALDEA_AREA_ONE_ROAD"], "Los Platos leads into South Province (Area One), as in Scarlet (%s)" % _lp)
 print("##### %d failures" % len(fails))

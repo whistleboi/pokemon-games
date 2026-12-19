@@ -12,6 +12,7 @@ from src.world.think import Job
 
 EACH, FIRST, ASKED = 3.0, 10.0, 12.0   # (ms a frame: walking; at most, nothing found here yet; the guide arrow waited for)
 _LAST, _WARM = None, set()
+QUIET = 12   # (tiles from a seamless edge within which the search waits, unless asked)
 CALM = 1.0   # (s after a seamless step the search keeps to EACH a frame)
 REST = 400                            # (ms between one answer and the next look, while you walk on)
 PRESS = 25.0                          # (ms at the press of the button itself, before the last answer is taken)
@@ -72,6 +73,11 @@ def frame(state):
         from src.world import guide
         guide.place_groups(state.game, state.area_key)
     hit = d.get("_look_hit")
+    from src.world import seamless
+    if not d.get("_look_ask") and (seamless.edge_near(QUIET) or
+                                   time.perf_counter() - float(state.game.__dict__.get("_seam_at", -9.0)) < CALM):
+        return   # (12-19: near a seamless edge and just over one, no search unless the arrow's asked for - a frame's share
+        #          ran 30-55 ms over on a busy machine, the rare slow step over a seam; the last answer stands meanwhile)
     if time.perf_counter() - float(state.game.__dict__.get("_seam_at", -9.0)) < CALM:   # (just over a seamless edge: its
         _run(state, ASKED if d.get("_look_ask") else EACH)                       #  small share, the frames there are full - 12-18)
         if d.get("_look_ask"):
