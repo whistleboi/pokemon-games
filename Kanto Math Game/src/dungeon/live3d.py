@@ -475,8 +475,20 @@ class Scene:
 
     def _build(self, path, origin):
         ctx, prog, mgl = _context(), _CTX["prog"], _CTX["mgl"]
-        if self._stream:   # (its files read and its pictures unpacked off the main thread)
-            yield from _work(lambda: prefetch(path), True, self.__dict__.get("_tag"))
+        _rd = {}   # (12-19: its parts worked out ahead and saved - ready_file(); {} when there's none, or it's out of date)
+        _rp = ready_file(path)
+        _tg = self.__dict__.get("_tag")
+        if os.path.exists(_rp):   # (built at once too: arriving by Fly, a door)
+            _two = _work(lambda: prefetch(path, light=True), True, _tg) if self._stream else None   # (its other files
+            _ev = next(_two, None) if _two is not None else None                                    #  side by side with it)
+            yield from _work(lambda: _rd.update(read_ready(path, origin, _rp)), self._stream, _tg)
+            if _ev is not None:
+                yield _ev
+                yield from _two
+        if self._stream and not _rd:   # (its files read and its pictures unpacked off the main thread - its parts' too, not ready)
+            with _NPZ_LOCK:
+                _NPZ.pop(path, None)   # (read without its parts just now, for a ready file that turned out out of date)
+            yield from _work(lambda: prefetch(path), True, _tg)
         data = _npz(path)
         self.path = path
         self.zshift = None
@@ -520,6 +532,12 @@ class Scene:
 
         def prep():
             nonlocal lo, hi
+            if _rd:
+                made.extend(_rd["made"])
+                lo, hi = _rd["lo"], _rd["hi"]
+                for a_, v_ in _rd["lists"].items():
+                    self.__dict__[a_] = v_
+                return
             for i in sorted({k[1:] for k in data.files if k[:1] in ("v", "q") and k[1:].isdigit()}):
                 verts, corner, rgba0 = _part(data, i)
                 _cut = _skips.get(i)
@@ -581,6 +599,7 @@ class Scene:
                              kind in (1, 5) and os.path.basename(os.path.dirname(os.path.abspath(path))) == "paldea" and (rgba[..., 3] < 100).mean() > 0.05,
                              kind in (0, 1, 5) and (rgba[..., 3] == GLASS[3]).any()))
         yield from _work(prep, self._stream, self.__dict__.get("_tag"))
+        _keep = list(made) if not _rd and bakes(path) else None   # (saved once built: write_ready)
         for i, kind, rgba, verts, corner, wet_, leaf_, glass_ in made:
             yield   # (stream: a part a step)
             terr = None
@@ -627,12 +646,21 @@ class Scene:
         made = None
 
         def solids():
+            if _rd:
+                self._flat, self._solid3, self._solid_box = _rd["flat"], _rd["solid3"], _rd["box"]
+                if _rd["grid"] is not None:
+                    self._solid_grid = _rd["grid"]
+                return
             self._flat = np.concatenate(solid)[:, :, [0, 2]] if solid else np.zeros((0, 3, 2), "f4")
             self._solid3 = np.concatenate(cam_solid).astype("f8") if cam_solid else np.zeros((0, 3, 3))   # (clip_eye: the camera kept out of walls)
             self._solid_box = (self._solid3.min(1), self._solid3.max(1))   # (seen from above: for covers())
             if self._stream and len(self._solid3):   # (the camera's wall grid too, off the main thread)
                 self._make_solid_grid()
         yield from _work(solids, self._stream, self.__dict__.get("_tag"))
+        if _keep is not None:   # (worked out from the scene file: saved for next time - at the end, its far land's plan too)
+            _lists = {a_: self.__dict__[a_] for a_ in READY_LISTS if a_ in self.__dict__}
+            _keep = (path, origin, _rp, _keep, lo, hi, _lists, self._flat, self._solid3, self._solid_box,
+                     self.__dict__.get("_solid_grid"))
         yield
         self._load_water(ctx, mgl, prog, ox, oz, _wd)
         if _md is not None:
@@ -664,10 +692,15 @@ class Scene:
             yield
             _L = far_land.land_for(self, ctx, mgl, prog)
             if _L is not None:   # (worked out off the main thread when streamed; onto the card here)
-                _fp = {}
-                yield from _work(lambda: _fp.update(p=far_land.plan(self, _L, ox, oz)), self._stream, self.__dict__.get("_tag"))
+                _fp = {"p": _rd.get("far")} if _rd.get("far") is not None else {}
+                if not _fp:
+                    yield from _work(lambda: _fp.update(p=far_land.plan(self, _L, ox, oz)), self._stream, self.__dict__.get("_tag"))
                 yield
                 far_land.upload(self, ctx, mgl, prog, ox, oz, _fp["p"])
+                if _keep is not None:
+                    _keep = _keep + (_fp["p"],)
+        if _keep is not None:   # (on a scene worker: write_ready)
+            _submit(lambda a=_keep: write_ready(*a), None)
 
     def _load_water(self, ctx, mgl, prog, ox, oz, data):
         """(12-15, Paldea's looks) The scene's water drawn as Scarlet's shader draws it: its ripple and foam pictures sliding
@@ -2148,7 +2181,161 @@ _NPZ = {}   # (path -> _Read, read by prefetch() on a worker thread; taken once 
 _NPZ_LOCK = __import__("threading").Lock()
 
 
-def prefetch(path):
+READY_DIR = "_ready"   # (12-19: assets/3d/<folder>/_ready/<scene>.npz - a scene's parts worked out ahead; not kept in git,
+#                         made by dev/tools/scene_ready.py or by the game itself the first time it builds the scene)
+READY_FOLDERS = ("galar", "paldea", "hisui")   # (the open worlds whose scenes took 1-2 s to work out on a held step)
+READY_VERSION = 1   # (raise when what prep() or solids() work out changes: every ready file is then out of date)
+READY_LISTS = ("_swim", "_water", "_kind0", "_kind1")   # (the scene's lists of triangles prep() fills)
+
+
+def ready_file(path):
+    return os.path.join(os.path.dirname(os.path.abspath(path)), READY_DIR, os.path.basename(path))
+
+
+def bakes(path):
+    """A scene the game saves ready (its folder's one of READY_FOLDERS; not a single model)."""
+    return (os.path.basename(os.path.dirname(os.path.abspath(path))) in READY_FOLDERS
+            and not os.path.basename(path).startswith("prop_"))
+
+
+def _part_key(k):
+    """A key of the scene file only prep() reads (a part's corners, colours or picture)."""
+    return len(k) > 1 and k[0] in "vctjpqsuxyg" and k[1:].isdigit()
+
+
+def _zip_mark(path):
+    """An .npz's size and the checksum of its own index, which lists every array's checksum: any change inside shows,
+    and only the file's end is read. None: no such file."""
+    import zlib
+    try:
+        with open(path, "rb") as fh:
+            size = fh.seek(0, 2)
+            fh.seek(max(0, size - 22))
+            end = fh.read(22)   # (the zip's closing record, no comment: numpy writes none)
+            n, at = int.from_bytes(end[12:16], "little"), int.from_bytes(end[16:20], "little")
+            fh.seek(at)
+            return [size, zlib.crc32(fh.read(n))]
+    except FileNotFoundError:
+        return None
+
+
+def ready_sig(path, origin):
+    """What a ready file was worked out from: the scene file, its water and its far land (_zip_mark), its _skip.json entry,
+    the map's origin, READY_VERSION. A scene exported again, or its skips changed, doesn't match: worked out afresh."""
+    d = os.path.dirname(os.path.abspath(path))
+    wp = os.path.join(d, "water", os.path.basename(path))
+    skips = _skip_index(os.path.join(d, "_skip.json")).get(os.path.splitext(os.path.basename(path))[0]) or {}
+    fp, lp = os.path.join(d, "far", os.path.basename(path)), os.path.join(d, "far", "_land.npz")   # (the far land's: its plan)
+    return json.dumps([READY_VERSION, _zip_mark(path), _zip_mark(wp), skips, [_zip_mark(q) for q in (fp, lp)],
+                       list(origin) if isinstance(origin, (list, tuple)) else origin], sort_keys=True)
+
+
+def _save_arrays(fn, arrays):
+    """arrays {name: ndarray} to one file: a JSON head (name -> dtype, shape, where), then each array's bytes, 64-aligned
+    - read back whole in one read and used in place, no copy (_load_arrays)."""
+    head, at = {}, 0
+    for k, v in arrays.items():
+        v = np.ascontiguousarray(v)
+        arrays[k] = v
+        head[k] = [v.dtype.str, list(v.shape), at]
+        at += -(-v.nbytes // 64) * 64
+    hb = json.dumps(head).encode("utf-8")
+    pad = -(-(16 + len(hb)) // 64) * 64
+    with open(fn, "wb") as fh:
+        fh.write(b"PMREADY1" + len(hb).to_bytes(8, "little") + hb + b"\0" * (pad - 16 - len(hb)))
+        for k, v in arrays.items():
+            fh.write(v.tobytes())
+            fh.write(b"\0" * (-(-v.nbytes // 64) * 64 - v.nbytes))
+
+
+def _load_arrays(fn):
+    with open(fn, "rb") as fh:
+        size = os.fstat(fh.fileno()).st_size
+        buf = np.empty(size, np.uint8)   # (not a bytearray: clearing 200 MB first holds Python's lock, the picture stops)
+        if fh.readinto(memoryview(buf)) != size:   # (one read, the lock let go meanwhile)
+            raise ValueError("cut short")
+    if buf[:8].tobytes() != b"PMREADY1":
+        raise ValueError("not a ready file")
+    n = int.from_bytes(buf[8:16].tobytes(), "little")
+    head = json.loads(buf[16:16 + n].tobytes().decode("utf-8"))
+    base = -(-(16 + n) // 64) * 64
+    out = {}
+    for k, (dt, shape, at) in head.items():
+        dt = np.dtype(dt)
+        cnt = int(np.prod(shape)) if shape else 1
+        out[k] = np.frombuffer(buf, dt, cnt, base + at).reshape(shape)
+    return out
+
+
+FAR_KEYS = ("ground", "models", "wv", "deep", "own", "near")   # (far_land.plan's arrays; the rest of it are numbers)
+
+
+def write_ready(path, origin, rp, made, lo, hi, lists, flat, solid3, box, grid, far=None):
+    """Save what prep() and solids() worked out, as _save_arrays: what is f8 only for the arithmetic later (the camera's
+    walls and their boxes, worked out from f4 corners) kept as f4 and widened back on reading - the same numbers."""
+    d = {"sig": np.frombuffer(ready_sig(path, origin).encode("utf-8"), np.uint8),
+         "ids": np.frombuffer("\n".join(m[0] for m in made).encode("utf-8"), np.uint8),
+         "meta": np.array([[m[1], m[5], m[6], m[7]] for m in made], "i4").reshape(-1, 4), "lo": lo, "hi": hi,
+         "flat": flat, "solid3": solid3.astype("f4"), "box0": box[0].astype("f4"), "box1": box[1].astype("f4")}
+    for k, m in enumerate(made):
+        d["r%d" % k], d["v%d" % k] = m[2], m[3]
+        if m[4] is not None:
+            d["c%d" % k] = m[4]
+    for a, v in lists.items():
+        d["L" + a] = np.concatenate(v) if v else np.zeros((0, 3, 3), "f4")
+        d["N" + a] = np.array([len(x) for x in v], np.int64)
+    if grid is None and len(solid3):   # (built at once, its wall grid wasn't made: made here, off the main thread)
+        sh = type("_Walls", (), {"CELL": Scene.CELL, "_solid_box": box})()
+        grid = Scene._make_solid_grid(sh)
+    if grid is not None:
+        ks = sorted(grid)
+        d["gk"] = np.array(ks, np.int64).reshape(-1, 2)
+        d["gn"] = np.array([len(grid[k]) for k in ks], np.int64)
+        d["gi"] = (np.concatenate([grid[k] for k in ks]) if ks else np.zeros(0, np.int64)).astype(np.int32)
+    if far is not None:
+        for k in FAR_KEYS:
+            d["F" + k] = far[k]
+        d["Fnum"] = np.array([far["W"], far["H"], far["pad"], far["x0"], far["n1"]], "f8")
+    os.makedirs(os.path.dirname(rp), exist_ok=True)
+    tmp = "%s.%d.part" % (rp, os.getpid())   # (two games open at once don't write over each other)
+    _save_arrays(tmp, d)
+    os.replace(tmp, rp)
+
+
+def read_ready(path, origin, rp):
+    """A ready file read back, as prep() and solids() would have left it; {} if it's out of date or unreadable."""
+    try:
+        z = _load_arrays(rp)
+        if z["sig"].tobytes().decode("utf-8") != ready_sig(path, origin):
+            return {}
+        ids = z["ids"].tobytes().decode("utf-8").split("\n") if len(z["ids"]) else []
+        meta = z["meta"]
+        made = [(i, int(meta[k, 0]), z["r%d" % k], z["v%d" % k], z.get("c%d" % k),
+                 bool(meta[k, 1]), bool(meta[k, 2]), bool(meta[k, 3])) for k, i in enumerate(ids)]
+        lists = {}
+        for a in READY_LISTS:
+            if "L" + a in z:
+                # (copied: the scene keeps these, and a view would keep the whole file in memory with them)
+                lists[a] = list(np.split(z["L" + a].copy(), np.cumsum(z["N" + a])[:-1])) if len(z["N" + a]) else []
+        grid = None
+        if "gk" in z:
+            gk = z["gk"]
+            gi = z["gi"].astype(np.int64)
+            parts = np.split(gi, np.cumsum(z["gn"])[:-1]) if len(gk) else []
+            grid = {(int(a), int(b)): v for (a, b), v in zip(gk.tolist(), parts)}
+        far = None
+        if "Fnum" in z:
+            W, H, pad, x0, n1 = z["Fnum"].tolist()
+            far = {k: z["F" + k] for k in FAR_KEYS}
+            far.update(W=int(W), H=int(H), pad=int(pad), x0=x0, n1=n1)
+        return {"made": made, "lo": z["lo"].copy(), "hi": z["hi"].copy(), "lists": lists, "flat": z["flat"].copy(),
+                "solid3": z["solid3"].astype("f8"), "box": (z["box0"].astype("f8"), z["box1"].astype("f8")), "grid": grid,
+                "far": far}
+    except Exception:
+        return {}
+
+
+def prefetch(path, light=False):
     """Read a scene's files from disk and unpack its pictures (12-18, the seamless trial: on a worker thread, so a
     neighbour's scene only has its card work left for the main thread). Its water, mist and far files too."""
     base = os.path.dirname(os.path.abspath(path))
@@ -2163,7 +2350,7 @@ def prefetch(path):
         import io
         with open(p, "rb") as fh:   # (the whole file in one read, 12-19: np.load's many small reads each waited its turn
             d = np.load(io.BytesIO(fh.read()))   # for Python's lock behind the other threads - 3 s on a held step, not 0.3)
-        r = _Read({k: d[k] for k in d.files})
+        r = _Read({k: d[k] for k in d.files if not (light and p == path and _part_key(k))})   # (light: its parts are ready)
         if p == path:
             for k in [k for k in r if k[:1] in ("j", "p") and k[1:].isdigit()]:
                 r["t" + k[1:]] = _picture(r.pop(k))

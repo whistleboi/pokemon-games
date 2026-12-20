@@ -8261,22 +8261,43 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         return pygame.Rect(16, 126, FRAME_LEFT - 32, 106)  # (in the left band, beside the map)
 
     def _mini_ground(self, f, s):
-        """A big floor's seen open ground for the mini-map, as a picture: only tiles newly seen are painted on."""
+        """A floor's seen open ground for the mini-map, as a picture: only tiles newly seen, or changed since (a gate
+        opened), are painted on."""
         if s < 1:   # (drawn at one pixel a tile, then scaled down)
             full = self._mini_ground(f, 1)
             d = self.__dict__.get("_mini_down")
-            if not d or d[0] is not full or d[1:3] != [s, len(f.seen)]:
-                d = self._mini_down = [full, s, len(f.seen), mini_shrunk(full, s)]
-            return d[3]
+            mark = [s, len(f.seen), self._mini_cache[5]]
+            if not d or d[0] is not full or d[1] != mark:
+                d = self._mini_down = [full, mark, mini_shrunk(full, s)]
+            return d[2]
         c = self.__dict__.get("_mini_cache")
-        if not c or c[0] is not f or c[1] != s:
-            c = self._mini_cache = [f, s, pygame.Surface((f.w * s, f.h * s), pygame.SRCALPHA), set()]
+        if not c or c[0] is not f or c[1] != s or len(c[3]) > len(f.seen):   # (seen: forgotten again, the floor made anew)
+            c = self._mini_cache = [f, s, pygame.Surface((f.w * s, f.h * s), pygame.SRCALPHA), set(), [list(r) for r in f.tiles], 0]
             c[2].fill((150, 190, 230, 0))   # (clear, in the ground's own colour: scaled down, its edges don't darken)
+        for y, row in enumerate(f.tiles):   # ([4]: its tiles as painted, [5]: how often some changed)
+            if c[4][y] != row:
+                for x, (a, b) in enumerate(zip(c[4][y], row)):
+                    if a != b and (x, y) in c[3]:
+                        c[2].fill((150, 190, 230) if f.walkable(x, y) else (150, 190, 230, 0), (x * s, y * s, s, s))
+                c[4][y] = list(row)
+                c[5] += 1
         if len(c[3]) != len(f.seen):
-            new = f.seen - c[3]
-            for (x, y) in new:
-                if f.walkable(x, y):
-                    c[2].fill((150, 190, 230), (x * s, y * s, s, s))
+            new = f.seen - c[3] if c[3] else set(f.seen)
+            if len(new) > 2000:   # (a whole route seen at once, on the step in: all in one go, 12-20)
+                import numpy as np
+                t = np.array([r[:f.w] for r in f.tiles[:f.h]]).T   # (f.walkable's own test, every tile at once)
+                on = (t != core.WALL) & (t != core.WATER)
+                if len(new) < f.w * f.h:
+                    seen = np.zeros((f.w, f.h), bool)
+                    seen[tuple(np.array([p for p in new if f.inside(*p)]).T)] = True
+                    on &= seen
+                a = pygame.surfarray.pixels_alpha(c[2])   # (its colour's there already, clear)
+                a[np.repeat(np.repeat(on, s, 0), s, 1)] = 255
+                del a
+            else:
+                for (x, y) in new:
+                    if f.walkable(x, y):
+                        c[2].fill((150, 190, 230), (x * s, y * s, s, s))
             c[3] |= new
         return c[2]
 
@@ -8402,12 +8423,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         screen.blit(panel, mm.topleft)
         s = self._mini_scale()
         mark = lambda x, y, grow=0: pygame.Rect(mini_mark(x, y, s, grow)).move(mm.x + 4, mm.y + 4)
-        if s < 1 or max(f.w, f.h) > self.BIG_MAP:   # (12-07, Paldea's whole-area routes: 100,000s of seen tiles - painted once each, kept)
-            screen.blit(self._mini_ground(f, s), (mm.x + 4, mm.y + 4))
-        else:
-            for (x, y) in f.seen:
-                if f.walkable(x, y):
-                    screen.fill((150, 190, 230), (mm.x + 4 + x * s, mm.y + 4 + y * s, s, s))
+        screen.blit(self._mini_ground(f, s), (mm.x + 4, mm.y + 4))   # (painted once a tile, kept - 12-07 for Paldea's biggest
+        #  routes; every map 12-20: 17,000 tiles painted again each frame took 20 ms, a whole frame and more)
         for (x, y), target in f.exits.items():
             if (x, y) in f.seen:
                 screen.fill((250, 200, 60), mark(x, y, 1) if s >= 1 else mark(x, y))

@@ -98,6 +98,8 @@ def _patched(sc, kept, kk, ts, near, high, low, most=64):
     to a second on the step in): the kept one's, and the new tiles worked out with their neighbours round them. None:
     nothing near enough kept."""
     head = kk.split("|")[:2]
+    if (getattr(sc, "_pre", None) or {}).get("pre_wh") is not None:   # (its heights stored a tile at a time: any number
+        most = 2000                                                   #  patched is exact - Paldea's road was 74 off, 12-20)
     have = set(ts)
     best, miss = None, None
     for k, v in list(kept.items()):

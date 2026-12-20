@@ -261,6 +261,28 @@ WALK_MODULES = ("src.coop.raid", "src.coop.roster", "src.coop.travel", "src.coop
 #  (what a route's or town's first frames import after a save is loaded: seamless_real_save, 12-19)
 
 
+_TOUCHED = [None]   # (the area whose neighbours' ready files were last read ahead)
+
+
+def _touch_ready(game, area, names):
+    """The ready files (live3d.ready_file, 50-250 MB each) of the areas round this one read once, nearest first, and let
+    go: the system keeps them in memory, so the one you step into comes in 0.07 s, not 0.5 off the disk (12-20)."""
+    from src.core import pace
+    from src.dungeon import live3d
+    files = [live3d.ready_file(_path(game, n)) for n in names if n]
+
+    def run():
+        pace.tag("files")   # (not for a held step's area: it stands aside, the disk free for that one)
+        for p in files:
+            try:
+                with open(p, "rb", buffering=0) as fh:
+                    while _TOUCHED[0] == area and fh.read(1 << 22):
+                        pass
+            except OSError:   # (none made yet)
+                pass
+    pace.spawn(run)
+
+
 def _read_modules():
     import importlib
     for m in WALK_MODULES:
@@ -305,6 +327,9 @@ def tick(state):
     kind = _kind(game)
     near = sorted((min(abs(px - x) + abs(py - y) for x, y in tiles), t) for t, tiles in ways(game, area).items())
     EDGE[0] = (near[0][0] if near else 9999, _clock())
+    if _TOUCHED[0] != area:
+        _TOUCHED[0] = area
+        _touch_ready(game, area, [scene_name(game, t) for _d, t in near])
     near = [(d, t) for d, t in near if d < NEAR and (_HURRY[0] in (False, t))][:MOST]   # (held for one: that one alone)
     import time as _time
     if _HURRY[0] is False and _time.perf_counter() - getattr(game, "_seam_at", -9.0) < SETTLE:   # (just stepped over: the
