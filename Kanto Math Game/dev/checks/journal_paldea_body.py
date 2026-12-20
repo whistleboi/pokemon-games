@@ -384,4 +384,12 @@ check(got == ["PALDEA_AREA_ZERO_LOWER"],   # (12-17: one floor now, the Lower Fi
       f"Area Zero, Station 2 to Station 3: straight over the Lower Field ({got})")
 got = trip_to("paldea_m32", 2, "PALDEA_AREA_ZERO_UPPER", (414, 225))
 check(got == ["PALDEA_AREA_ZERO_UPPER", "PALDEA_AREA_ZERO_LOWER"], f"Station 1 to Station 2: down by a way that reaches it ({got})")
+print("Los Platos to Mesagoza, Scarlet's order (hub 12-19: the town's edges all lead into Area One)")
+fresh("pd_legend", "pd_lp")
+story.current_area_key = "LOS_PLATOS"
+guide._CACHE.clear()
+_m = guide.tracked_mission(g)
+_p = guide.path_to(g, "LOS_PLATOS", guide.goal_area(g)) or []
+check(_m and _m["id"] == "paldea_m5" and _p[:2] == ["LOS_PLATOS", "PALDEA_AREA_ONE_ROAD"] and "PALDEA_AREA_THREE" not in _p,
+      f"after Los Platos the Journal leads into South Province (Area One), not Area Three ({_m and _m['id']}: {_p})")
 print(f"##### {fails} failures")
