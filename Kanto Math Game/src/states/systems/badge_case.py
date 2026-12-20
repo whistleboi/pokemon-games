@@ -137,6 +137,84 @@ class BadgeCaseState(GameState):
         except Exception:
             pass
         self.card_regions = self._card_regions()
+        self._paldea_setup()
+
+    # Paldea (Jordan 12-20): three tracks for Scarlet / Violet's three stories, each won by its flags (src/world/paldea_story.py
+    # GYM_FLAGS, the Titans' and Team Star's flags). A stop's picture is the game's own: the Leader's or boss's portrait, the
+    # Titan's sprite (Great Tusk in Scarlet, Iron Treads in Violet). (flag, name, place, picture: trainer file or dex id)
+    PALDEA_TRACKS = (
+        ("VICTORY ROAD", (214, 120, 36), [
+            ("pd_katy", "Katy", "Cortondo Gym", "katy"), ("pd_brassius", "Brassius", "Artazon Gym", "brassius"),
+            ("pd_iono", "Iono", "Levincia Gym", "iono"), ("pd_kofu", "Kofu", "Cascarrafa Gym", "kofu"),
+            ("pd_larry", "Larry", "Medali Gym", "larry"), ("pd_ryme", "Ryme", "Montenevera Gym", "ryme"),
+            ("pd_tulip", "Tulip", "Alfornada Gym", "tulip"), ("pd_grusha", "Grusha", "Glaseado Gym", "grusha")],
+         ("pd_champion", "Champion", "the Pokemon League", "geeta")),
+        ("PATH OF LEGENDS", (60, 150, 96), [
+            ("pd_klawf", "Klawf", "Stony Cliff Titan, South Province (Area Three)", 950),
+            ("pd_bombirdier", "Bombirdier", "Open Sky Titan, West Province (Area One)", 962),
+            ("pd_orthworm", "Orthworm", "Lurking Steel Titan, East Province (Area Three)", 968),
+            ("pd_dondozo", "Dondozo", "False Dragon Titan, Casseroya Lake", 977),
+            ("pd_tusk", "Great Tusk", "Quaking Earth Titan, Asado Desert", 984)], None),
+        ("STARFALL STREET", (150, 64, 170), [
+            ("pd_giacomo", "Giacomo", "Segin Squad's base, West Province (Area One)", "giacomo"),
+            ("pd_mela", "Mela", "Schedar Squad's base, East Province (Area One)", "mela"),
+            ("pd_atticus", "Atticus", "Navi Squad's base, Tagtree Thicket", "atticus"),
+            ("pd_ortega", "Ortega", "Ruchbah Squad's base, North Province (Area Three)", "ortega"),
+            ("pd_eri", "Eri", "Caph Squad's base, North Province (Area One)", "eri")],
+         ("pd_star_done", "Cassiopeia", "Team Star's last stand", "penny")),
+    )
+
+    def _medal(self, pic, size=100):
+        """A round medal of a trainer's portrait (file under sprites/trainers) or a Pokemon's sprite (a dex id)."""
+        surf = pygame.Surface((size, size), pygame.SRCALPHA)
+        img = None
+        try:
+            if isinstance(pic, int):
+                img = self.game.assets.get_pokemon_image(pic, "normal", False)
+            else:
+                path = Utils.get_actual_path(os.path.join(self.game.assets.trainers_dir), f"{pic}.png")
+                img = pygame.image.load(path).convert_alpha() if os.path.exists(path) else None
+        except Exception:
+            img = None
+        pygame.draw.circle(surf, (40, 32, 28), (size // 2, size // 2), size // 2)
+        if img is not None:
+            box = img.get_bounding_rect()
+            img = img.subsurface(box) if box.w and box.h else img
+            k = (size * (0.92 if isinstance(pic, int) else 1.25)) / max(img.get_width(), img.get_height())
+            if not isinstance(pic, int):   # (a portrait: the head and shoulders)
+                k = size * 1.15 / img.get_width() if img.get_width() > img.get_height() * 0.6 else size * 1.5 / img.get_width()
+            img = pygame.transform.scale(img, (max(1, int(img.get_width() * k)), max(1, int(img.get_height() * k))))
+            layer = pygame.Surface((size, size), pygame.SRCALPHA)
+            layer.blit(img, img.get_rect(midtop=(size // 2, 4)) if not isinstance(pic, int) else img.get_rect(center=(size // 2, size // 2)))
+            mask = pygame.Surface((size, size), pygame.SRCALPHA)
+            pygame.draw.circle(mask, (255, 255, 255, 255), (size // 2, size // 2), size // 2 - 2)
+            layer.blit(mask, (0, 0), special_flags=pygame.BLEND_RGBA_MIN)
+            surf.blit(layer, (0, 0))
+        return surf
+
+    def _paldea_setup(self):
+        """Paldea's page: the Gym badges are the Leaders' flags (the card's badge row too), and the three tracks' medals."""
+        story = self.game.story_manager
+        flags = story.story_flags
+        try:
+            from src.world import paldea_version as pv
+            violet = pv.version(story) == "VIOLET"
+        except Exception:
+            violet = False
+        self.paldea_rows = []
+        for title, col, stops, last in self.PALDEA_TRACKS:
+            row = []
+            for flag, name, place, pic in list(stops) + ([last] if last else []):
+                if flag == "pd_tusk" and violet:
+                    name, pic = "Iron Treads", 990
+                row.append((flag, name, place, self._medal(pic), bool(flags.get(flag)), last is not None and flag == last[0]))
+            self.paldea_rows.append((title, col, row))
+        gyms = self.PALDEA_TRACKS[0][2]
+        self.region_maps["PALDEA"] = {flag: i for i, (flag, *_r) in enumerate(gyms, start=1)}
+        self.badge_sprites["PALDEA"] = {i: self.paldea_rows[0][2][i - 1][3] for i in range(1, len(gyms) + 1)}
+        self.earned_badges["PALDEA"] = [f for f, *_r in gyms if flags.get(f)] + list(self.earned_badges.get("PALDEA", []))
+        for flag, name, place, _p in gyms:
+            self.leaders.setdefault(flag, (name, place))
 
     def _card_regions(self):
         """The Trainer Card's pages: every region you've been to, in story order (Orre and Hisui too)."""
@@ -238,6 +316,8 @@ class BadgeCaseState(GameState):
         """The badge in pocket i ("Boulder Badge"), from the region's own list; a star rank's name ("3-Star Rank")."""
         if region in getattr(self, "rank_regions", ()):
             return f"{i}-Star Rank"
+        if region == "PALDEA" and 1 <= i <= len(self.PALDEA_TRACKS[0][2]):
+            return f"{self.PALDEA_TRACKS[0][2][i - 1][1]}'s Badge"
         for name, n in self.region_maps.get(region, {}).items():
             if n == i:
                 words = name.replace("_", " ").title().replace("Badge", "").strip()
@@ -272,7 +352,7 @@ class BadgeCaseState(GameState):
         "UNOVA_PAST": ("steel", (50, 54, 70), "octagon", "yinyang", "UNOVA STEEL CASE  -  TWO YEARS AGO"),
         "KALOS": ("silk", (30, 58, 122), None, "fleur", "KALOS JEWEL BOX"),
         "ALOLA": ("sand", (176, 124, 70), None, "flower", "ALOLA TRIAL CHARMS"),
-        "GALAR": ("carbon", (74, 26, 62), "shield", "crown", "GALAR LEAGUE PINS"),
+        "GALAR": ("carbon", (74, 26, 62), None, "crown", "GALAR LEAGUE BADGE CASE"),
         "PALDEA": ("canvas", (150, 72, 42), "hex", "sun", "PALDEA GYM PATCHES"),
         "HISUI": ("wood", (78, 56, 38), "star", "star", "GALAXY TEAM RANKS"),
         "ORANGE": ("sand", (190, 140, 80), None, "shell", "ORANGE CREW CASE"),
@@ -355,7 +435,7 @@ class BadgeCaseState(GameState):
             title = "TRAINER CARD"
         else:
             ranked = region in self.rank_regions
-            title = self.page_titles.get(region, f"{region} STAR RANKS" if ranked else f"{region} BADGES")
+            title = self.page_titles.get(region, f"{region} STAR RANKS" if ranked else "PALDEA STORIES" if region == "PALDEA" else f"{region} BADGES")
         rpg.ribbon(screen, W // 2, 14, title, f["button"], accent, min_w=360)
         labels = {k: ("UNOVA (PAST)" if k == "UNOVA_PAST" else k) for k in pages}
         cols = {k: self.REGION_COLORS.get(k) for k in pages}
@@ -398,6 +478,8 @@ class BadgeCaseState(GameState):
 
     def _draw_case(self, screen, f, region, accent):
         from src.ui import rpg
+        if region == "PALDEA" and getattr(self, "paldea_rows", None):
+            return self._draw_paldea(screen, f, accent)
         ranked = region in self.rank_regions
         mat, base, shape, emblem, case_name = self.THEMES.get(region, ("velvet", theme.shade(accent, 0.6), None, "ball",
                                                                          f"{region.replace('_', ' ')} BADGE CASE"))
@@ -436,16 +518,66 @@ class BadgeCaseState(GameState):
         mouse = pygame.mouse.get_pos()
         hovered, stars = None, 0
         t = pygame.time.get_ticks()
+        ring = region == "GALAR"   # (Jordan 12-20: Sword / Shield's round case - the badges in a ring round the League's crest)
+        if ring:
+            import math
+            R = tray.h // 2 + 2
+            hub = (tray.centerx, tray.centery)
+            rp, rr = R - 54, 40
+            disc = pygame.Surface((2 * R, 2 * R), pygame.SRCALPHA)
+            disc.blit(rpg.material((2 * R, 2 * R), mat, theme.shade(base, 0.8), seed=11), (0, 0))
+            m = pygame.Surface((2 * R, 2 * R), pygame.SRCALPHA)
+            pygame.draw.circle(m, (255, 255, 255, 255), (R, R), R)
+            disc.blit(m, (0, 0), special_flags=pygame.BLEND_RGBA_MIN)
+            pygame.draw.circle(screen, (0, 0, 0), (hub[0] + 5, hub[1] + 7), R + 6)
+            screen.blit(disc, (hub[0] - R, hub[1] - R))
+            pygame.draw.circle(screen, rpg.GOLD_DARK, hub, R + 6, 6)
+            pygame.draw.circle(screen, rpg.GOLD, hub, R + 2, 2)
+            pygame.draw.circle(screen, rpg.BRONZE, hub, R - 10, 1)
+            pygame.draw.circle(screen, theme.shade(base, 0.5), hub, rp - rr - 14)
+            pygame.draw.circle(screen, rpg.GOLD, hub, rp - rr - 14, 2)
+            done = earned_n / max(1, count)   # (a gold arc round the crest: how far round the ring you are)
+            if done:
+                pygame.draw.arc(screen, rpg.GOLD_LIGHT, pygame.Rect(0, 0, 2 * (rp - rr - 6), 2 * (rp - rr - 6)).move(
+                    hub[0] - (rp - rr - 6), hub[1] - (rp - rr - 6)), math.pi / 2 - 2 * math.pi * done, math.pi / 2, 4)
+            self._emblem(screen, "crown", (hub[0], hub[1] - 22), 24, rpg.GOLD)
+            rpg.gold_text(screen, "GALAR", f["label"], hub[0], hub[1] + 16, align="center", color=rpg.GOLD_LIGHT)
+            rpg.ink_text(screen, f"{earned_n} / {count}", f["caption"], hub[0], hub[1] + 40, align="center", color=rpg.INK_DIM)
+            spots = [(int(hub[0] + rp * math.cos(-math.pi / 2 + 2 * math.pi * (i - 1) / count)),
+                      int(hub[1] + rp * math.sin(-math.pi / 2 + 2 * math.pi * (i - 1) / count))) for i in range(1, count + 1)]
+            # the Gyms listed down both sides, as the League Card does
+            half = (count + 1) // 2
+            for i in range(1, count + 1):
+                left = i <= half
+                k = (i - 1) if left else (i - 1 - half)
+                rowh = min(64, (tray.h - 10) // half)
+                y = tray.y + 10 + k * rowh + rowh // 2
+                x0 = tray.x + 10 if left else hub[0] + R + 40
+                x1 = hub[0] - R - 40 if left else tray.right - 10
+                earned = any(badge_map.get(b) == i for b in earned_list)
+                plate = pygame.Rect(x0, y - rowh // 2 + 4, x1 - x0, rowh - 8)
+                pygame.draw.rect(screen, rpg.LEATHER_DARK, plate, border_radius=8)
+                pygame.draw.rect(screen, rpg.GOLD if earned else rpg.GOLD_DARK, plate, 1, border_radius=8)
+                rpg.gold_text(screen, f"{i}", f["s_med"], plate.x + 22, plate.centery, align="center",
+                              color=rpg.GOLD_LIGHT if earned else rpg.GOLD_DARK)
+                who = next((self.leaders.get(b) for b, n in badge_map.items() if n == i and b in self.leaders), None)
+                nm = self._badge_name(region, i) if earned else "???"
+                rpg.ink_text(screen, nm, f["label"], plate.x + 44, plate.centery - (9 if who and earned else 0),
+                             color=rpg.INK if earned else rpg.INK_DIM)
+                if who and earned:
+                    rpg.ink_text(screen, f"{who[0]} - {who[1]}", f["caption"], plate.x + 44, plate.centery + 12, color=rpg.INK_DIM)
         for i in range(1, count + 1):
             c, r = (i - 1) % cols, (i - 1) // cols
             row_n = min(cols, count - r * cols)   # (a short last row is centred)
             x0 = tray.x + (tray.w - row_n * cw) / 2
             cx, cy = int(x0 + c * cw + cw / 2), int(tray.y + r * ch + (ch - 34) / 2 + 4)
+            if ring:
+                cx, cy = spots[i - 1]
             earned = any(badge_map.get(b) == i for b in earned_list)
             rpg.pocket(screen, shape, (cx, cy), rr, lining, rpg.GOLD, earned, accent)
             sprite = self.badge_sprites.get(region, {}).get(i)
             if sprite:
-                size = int(rr * 1.45) if shape not in ("diamond", "star") else int(rr * 1.15)
+                size = int(rr * (1.75 if ring else 1.45)) if shape not in ("diamond", "star") else int(rr * 1.15)
                 img = pygame.transform.smoothscale(sprite, (size, size))
                 if earned:
                     rpg.shine(screen, (cx, cy), rr + 6, t=t)
@@ -456,13 +588,14 @@ class BadgeCaseState(GameState):
                 if earned and (t // 90 + i * 7) % 40 == 0:
                     rpg.sparkle(screen, cx + rr // 2, cy - rr // 2, 7)
             name = self._badge_name(region, i) if earned else f"No. {i}"
-            nf = f["label"] if f["label"].size(name)[0] <= cw - 26 else f["caption"]
-            tag = pygame.Rect(0, 0, min(int(cw) - 14, nf.size(name)[0] + 26), 26)
-            tag.midtop = (cx, cy + rr + 10)
-            pygame.draw.rect(screen, rpg.LEATHER_DARK, tag, border_radius=6)
-            pygame.draw.rect(screen, rpg.GOLD if earned else rpg.GOLD_DARK, tag, 1, border_radius=6)
-            rpg.ink_text(screen, name, nf, tag.centerx, tag.centery, align="center",
-                         color=rpg.INK if earned else rpg.INK_DIM)
+            if not ring:   # (the ring's names are in the lists at its sides)
+                nf = f["label"] if f["label"].size(name)[0] <= cw - 26 else f["caption"]
+                tag = pygame.Rect(0, 0, min(int(cw) - 14, nf.size(name)[0] + 26), 26)
+                tag.midtop = (cx, cy + rr + 10)
+                pygame.draw.rect(screen, rpg.LEATHER_DARK, tag, border_radius=6)
+                pygame.draw.rect(screen, rpg.GOLD if earned else rpg.GOLD_DARK, tag, 1, border_radius=6)
+                rpg.ink_text(screen, name, nf, tag.centerx, tag.centery, align="center",
+                             color=rpg.INK if earned else rpg.INK_DIM)
             starred = earned and not ranked and self._starred(region, i)
             if starred:  # won again in the League Redo
                 self._draw_star(screen, (cx + rr - 4, cy - rr + 4), 16)
@@ -485,4 +618,96 @@ class BadgeCaseState(GameState):
                     else f"{earned_n} of {count} {region.title()} badges.")
             if stars:
                 line += f"  League Redo: {stars} of {count}."
+        self._bar(screen, f, line, accent)
+
+    def _draw_paldea(self, screen, f, accent):
+        """Paldea (Jordan 12-20): Scarlet / Violet's three stories as three tracks - Victory Road's eight Gyms to the
+        Champion, the Path of Legends' five Titans, Starfall Street's five Team Star bases to Cassiopeia - each stop a
+        medal with the game's own portrait or sprite, the road lit as far as you've come."""
+        from src.ui import rpg
+        mat, base = self.THEMES["PALDEA"][0], self.THEMES["PALDEA"][1]
+        case = self.case_rect
+        rpg.gilded_frame(screen, case, accent, fill=None, radius=12)
+        inner = case.inflate(-16, -16)
+        screen.blit(rpg.material(inner.size, mat, base), inner.topleft)
+        lid = pygame.Rect(inner.x, inner.y, inner.w, 50)
+        shade = pygame.Surface(lid.size, pygame.SRCALPHA)
+        shade.fill((0, 0, 0, 100))
+        screen.blit(shade, lid.topleft)
+        pygame.draw.line(screen, rpg.GOLD_DARK, (lid.x, lid.bottom), (lid.right, lid.bottom), 2)
+        name = "THE TREASURE HUNT"
+        plate = pygame.Rect(0, 0, max(360, f["label"].size(name)[0] + 120), 34)
+        plate.center = lid.center
+        pygame.draw.rect(screen, rpg.LEATHER_DARK, plate, border_radius=8)
+        pygame.draw.rect(screen, rpg.GOLD, plate, 2, border_radius=8)
+        rpg.gold_text(screen, name, f["label"], plate.centerx, plate.centery, align="center", color=rpg.GOLD_LIGHT)
+        for x in (plate.x - 30, plate.right + 30):
+            self._emblem(screen, "sun", (x, plate.centery), 14, rpg.GOLD)
+        total = sum(len(r) for _t, _c, r in self.paldea_rows)
+        got = sum(1 for _t, _c, r in self.paldea_rows for s in r if s[4])
+        rpg.gold_text(screen, f"{got} / {total}", f["s_med"], lid.right - 22, lid.centery, align="right", color=rpg.GOLD_LIGHT)
+
+        area = pygame.Rect(inner.x + 14, lid.bottom + 8, inner.w - 28, inner.bottom - lid.bottom - 14)
+        rh = area.h / len(self.paldea_rows)
+        mouse = pygame.mouse.get_pos()
+        hovered = None
+        t = pygame.time.get_ticks()
+        for k, (title, col, stops) in enumerate(self.paldea_rows):
+            row = pygame.Rect(area.x, int(area.y + k * rh) + 4, area.w, int(rh) - 8)
+            band = pygame.Surface(row.size, pygame.SRCALPHA)
+            pygame.draw.rect(band, (*theme.shade(col, 0.35), 150), band.get_rect(), border_radius=10)
+            screen.blit(band, row.topleft)
+            pygame.draw.rect(screen, theme.shade(col, 0.8), row, 1, border_radius=10)
+            # the track's label: its colour, its name, how far
+            lab = pygame.Rect(row.x + 8, row.y + 8, 214, row.h - 16)
+            pygame.draw.rect(screen, col, lab, border_radius=8)
+            hi = pygame.Surface((lab.w, lab.h // 2), pygame.SRCALPHA)
+            hi.fill((255, 255, 255, 26))
+            screen.blit(hi, lab.topleft)
+            pygame.draw.rect(screen, rpg.GOLD, lab, 2, border_radius=8)
+            done = sum(1 for s in stops if s[4])
+            rpg.ink_text(screen, title, f["label"] if f["label"].size(title)[0] < lab.w - 16 else f["caption"], lab.centerx,
+                         lab.centery - 12, align="center")
+            rpg.ink_text(screen, f"{done} / {len(stops)}", f["s_med"], lab.centerx, lab.centery + 14, align="center",
+                         color=rpg.GOLD_LIGHT)
+            # the road and its stops
+            x0, x1 = lab.right + 50, row.right - 62
+            n = len(stops)
+            step = (x1 - x0) / max(1, n - 1)
+            cy = row.centery - 4
+            r = int(min(step * 0.42, (row.h - 56) * 0.5, 34))
+            far = max((i for i, s in enumerate(stops) if s[4]), default=-1)
+            pygame.draw.line(screen, theme.shade(col, 0.45), (x0, cy), (x1, cy), 8)
+            if far >= 0:
+                pygame.draw.line(screen, col, (x0, cy), (int(x0 + far * step), cy), 8)
+                pygame.draw.line(screen, theme.mix(col, (255, 255, 255), 0.5), (x0, cy - 2), (int(x0 + far * step), cy - 2), 2)
+            for i, (flag, nm, place, medal, won, last) in enumerate(stops):
+                cx = int(x0 + i * step)
+                rr = r + (6 if last else 0)
+                if won:
+                    rpg.shine(screen, (cx, cy), rr + 10, color=col, t=t)
+                pygame.draw.circle(screen, (0, 0, 0), (cx + 2, cy + 3), rr + 3)
+                img = pygame.transform.smoothscale(medal, (2 * rr, 2 * rr))
+                if not won:
+                    img.fill((0, 0, 0, 255), special_flags=pygame.BLEND_RGBA_MIN)
+                    img.set_alpha(150)
+                    pygame.draw.circle(screen, theme.shade(col, 0.3), (cx, cy), rr)
+                screen.blit(img, img.get_rect(center=(cx, cy)))
+                pygame.draw.circle(screen, rpg.GOLD if won else rpg.GOLD_DARK, (cx, cy), rr + 2, 3 if won or last else 2)
+                if last:
+                    self._emblem(screen, "crown" if flag == "pd_champion" else "star", (cx, cy - rr - 4), 10,
+                                 rpg.GOLD if won else rpg.GOLD_DARK)
+                if not won:
+                    rpg.ink_text(screen, "?", f["s_med"], cx, cy, align="center", color=rpg.INK_DIM)
+                label = nm if won else ("Champion" if last and flag == "pd_champion" else "???")
+                lf = f["caption"]
+                rpg.ink_text(screen, label, lf, cx, cy + rr + 14, align="center", color=rpg.INK if won else rpg.INK_DIM)
+                if (pygame.Vector2(mouse) - (cx, cy)).length() <= rr + 4:
+                    hovered = (title, nm, place, won)
+        if hovered:
+            title, nm, place, won = hovered
+            line = f"{nm} - {place} - done!" if won else f"{title.title().replace(' Of ', ' of ')}: {place} - not yet."
+        else:
+            parts = [f"{t_.title().replace(' Of ', ' of ')} {sum(1 for s in r_ if s[4])}/{len(r_)}" for t_, _c, r_ in self.paldea_rows]
+            line = "   ".join(parts)
         self._bar(screen, f, line, accent)

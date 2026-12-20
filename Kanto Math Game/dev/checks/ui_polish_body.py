@@ -96,7 +96,30 @@ check(any(t[2] == "BACK" for t in nav._targets()) and any(t[2] == "CARD" for t i
 bc.go_back()
 check(g.current_state is not bc and not isinstance(g.current_state, BadgeCaseState), f"BACK: to the map ({type(g.current_state).__name__})")
 
-print("4) the save screen's card")
+print("4) Galar's round case, Paldea's three stories (Jordan 12-20)")
+story.story_flags["unlocked_paldea_badges"] = True
+for fl in ("pd_katy", "pd_brassius", "pd_klawf", "pd_giacomo", "pd_mela", "pd_star_done"):
+    story.story_flags[fl] = True
+bc = BadgeCaseState(g, town); g.change_state(bc)
+check([t for t, _c, _r in bc.paldea_rows] == ["VICTORY ROAD", "PATH OF LEGENDS", "STARFALL STREET"]
+      and [len(r) for _t, _c, r in bc.paldea_rows] == [9, 5, 6], "Paldea: three tracks (8 Gyms + Champion, 5 Titans, 5 bases + Cassiopeia)")
+check([sum(1 for s_ in r if s_[4]) for _t, _c, r in bc.paldea_rows] == [2, 1, 3], "each stop won by its own flag")
+check(bc.paldea_rows[2][2][-1][5] and not bc.paldea_rows[1][2][-1][5], "the finales marked (Champion, Cassiopeia); the Titans' path has none")
+check(sorted(bc.earned_badges["PALDEA"]) == ["pd_brassius", "pd_katy"] and bc._badge_name("PALDEA", 3) == "Iono's Badge",
+      "the Victory Road badges are the Leaders' (the card's badge row too)")
+check(sum(1 for _s, e in TrainerCard(g, facts_region(g, "PALDEA")).badges if e) == 2, "Paldea's card: two badges lit")
+bc.set_page(bc.pages().index("PALDEA")); g.screen.fill((0, 0, 0)); bc.draw()
+pygame.image.save(g.screen, _os.path.join(OUT, "badges_PALDEA.png"))
+bc.set_page(bc.pages().index("GALAR")); g.screen.fill((0, 0, 0)); bc.draw()
+pygame.image.save(g.screen, _os.path.join(OUT, "badges_GALAR_ring.png"))
+hub = bc.case_rect.inflate(-16, -16)
+cx = hub.centerx
+check(tuple(g.screen.get_at((cx, hub.y + 56 + 14 + 3)))[:3] != tuple(g.screen.get_at((hub.x + 40, hub.y + 56 + 14 + 3)))[:3],
+      "Galar: the round case drawn at the middle")
+check(bc.THEMES["GALAR"][2] is None, "Galar's pockets are round, in a ring")
+g.change_state(town)
+
+print("5) the save screen's card")
 from src.states.menus import SaveState
 st = SaveState(g, town); g.change_state(st); st.update()
 g.screen.fill((0, 0, 0)); st.draw(); pygame.image.save(g.screen, _os.path.join(OUT, "save_card.png"))

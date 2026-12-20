@@ -19,7 +19,7 @@ def facts_live(game):
         "seconds": int(getattr(story, "play_seconds", 0)),
         "titles": _titles(game, story.story_flags),
         "region": story.get_current_region(),
-        "earned": list(story.badges.get(story.get_current_region(), [])),
+        "earned": _earned(story.badges, story.story_flags, story.get_current_region()),
         "party": [(p.id, getattr(p, "form", "normal"), getattr(p, "is_shiny", False))
                   for p in story.player_team[:6] if p is not None],
         "place": area.get("route_name") or (story.current_area_key or "").replace("_", " ").title(),
@@ -35,7 +35,7 @@ def facts_region(game, region):
     region = str(region).upper()
     out = facts_live(game)
     out["region"] = region
-    out["earned"] = list(story.badges.get(region, []))
+    out["earned"] = _earned(story.badges, story.story_flags, region)
     try:
         from src.states.systems.pokedex import region_dex
         ids = set(region_dex(story.get_region_start(region)))
@@ -93,11 +93,20 @@ def facts_from_save(game, data):
         "seconds": int(story.get("play_seconds", 0)),
         "titles": _titles(game, story.get("story_flags") or {}),
         "region": region,
-        "earned": list((story.get("badges") or {}).get(region, [])),
+        "earned": _earned(story.get("badges") or {}, story.get("story_flags") or {}, region),
         "party": [(p.get("id"), p.get("form", "normal"), p.get("shiny", False))
                   for p in team[:6] if isinstance(p, dict) and p.get("id")],
         "place": area.get("route_name") or key.replace("_", " ").title(),
     }
+
+
+def _earned(badges, flags, region):
+    """A region's won badges; Paldea's are its Gym Leaders' flags (the Badge Case's Victory Road, 12-20)."""
+    out = list((badges or {}).get(region, []))
+    if str(region).upper() == "PALDEA":
+        from src.world.paldea_story import GYM_FLAGS
+        out += [f for f in GYM_FLAGS if (flags or {}).get(f) and f not in out]
+    return out
 
 
 def _dex_count(dex):
