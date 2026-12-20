@@ -251,14 +251,31 @@ def edge_near(tiles):
 
 
 _MODS = []
-WALK_MODULES = ("src.coop.raid", "src.coop.roster", "src.coop.travel", "src.coop.world", "src.pokemon.pokerus",
-                "src.world.accessories", "src.world.ash", "src.world.beast_hunt", "src.world.blueberry_story",
-                "src.world.cliff_drops", "src.world.dexnav", "src.world.escorts", "src.world.galar_dynamax",
-                "src.world.galar_watts", "src.world.hisui_distortion_fx", "src.world.hisui_distortions",
-                "src.world.hisui_field", "src.world.hisui_field_acts", "src.world.hisui_outbreaks", "src.world.honey_trees",
-                "src.world.lets_go", "src.world.paldea_raids", "src.world.phenomena", "src.world.poke_radar",
-                "src.world.pokeathlon_dome", "src.world.pokewalker", "src.world.purify_chamber", "src.world.underground")
-#  (what a route's or town's first frames import after a save is loaded: seamless_real_save, 12-19)
+WALK_MODULES = ("src.coop.raid", "src.coop.roster", "src.coop.travel", "src.coop.world", "src.core.speech",
+                "src.dungeon.camera3d", "src.dungeon.far_land", "src.dungeon.snow", "src.pokemon.pokerus",
+                "src.pokemon.rowdy", "src.pokemon.variants", "src.pokemon.wild_items",
+                "src.states.overworld.stream_overlay", "src.states.version_pick", "src.world.accessories",
+                "src.world.alola_side", "src.world.alola_story", "src.world.ash", "src.world.battle_bg",
+                "src.world.beast_hunt", "src.world.berries", "src.world.berry_farm", "src.world.blueberry_story",
+                "src.world.cliff_drops", "src.world.daily_hidden", "src.world.day_light", "src.world.dexnav",
+                "src.world.drayden_gym", "src.world.escorts", "src.world.follow_trail", "src.world.free_move",
+                "src.world.frontier_arcade", "src.world.frontier_castle", "src.world.frontier_hall",
+                "src.world.frontier_rules", "src.world.galar_bike", "src.world.galar_camps", "src.world.galar_card",
+                "src.world.galar_dynamax", "src.world.galar_watts", "src.world.grottoes", "src.world.guide_arrow",
+                "src.world.guide_look", "src.world.hisui_craft", "src.world.hisui_distortion_fx",
+                "src.world.hisui_distortions", "src.world.hisui_field", "src.world.hisui_field_acts",
+                "src.world.hisui_outbreaks", "src.world.hisui_research", "src.world.hisui_rides",
+                "src.world.hisui_spawns", "src.world.hisui_temper", "src.world.honey_trees", "src.world.itemfinder",
+                "src.world.johto_phone", "src.world.kalos_pss", "src.world.kalos_story", "src.world.lets_go",
+                "src.world.meals", "src.world.mom_savings", "src.world.night_tint", "src.world.odd_egg",
+                "src.world.oras_stage", "src.world.paldea_outbreaks", "src.world.paldea_photos",
+                "src.world.paldea_picnic", "src.world.paldea_raids", "src.world.paldea_rides",
+                "src.world.paldea_synchro", "src.world.partners", "src.world.phenomena", "src.world.poke_radar",
+                "src.world.pokeathlon_dome", "src.world.pokewalker", "src.world.purify_chamber", "src.world.radio",
+                "src.world.ramanas", "src.world.rides", "src.world.rui", "src.world.scenery",
+                "src.world.sinnoh_version", "src.world.swarms", "src.world.underground", "src.world.unova_city",
+                "src.world.vs_seeker", "src.world.walk_partners", "src.world.weather_fx", "src.world.yearly_weather")
+#  (what a route's or town's first frames import after a save is loaded: seamless_real_save, 12-19; every region's, 12-20)
 
 
 _TOUCHED = [None]   # (the area whose neighbours' ready files were last read ahead)
@@ -273,10 +290,11 @@ def _touch_ready(game, area, names):
 
     def run():
         pace.tag("files")   # (not for a held step's area: it stands aside, the disk free for that one)
+        into = memoryview(bytearray(1 << 20))   # (the same small piece of memory each time: live3d.read_file)
         for p in files:
             try:
                 with open(p, "rb", buffering=0) as fh:
-                    while _TOUCHED[0] == area and fh.read(1 << 22):
+                    while _TOUCHED[0] == area and fh.readinto(into):
                         pass
             except OSError:   # (none made yet)
                 pass
@@ -290,6 +308,56 @@ def _read_modules():
             importlib.import_module(m)
         except Exception:
             pass
+
+
+def _read_data(game):
+    """On a worker thread: the data files a walk first asks for, kept where each is looked up - opened and read on the step
+    over a seam, the first one after starting the PC took 50-275 ms (the system had none of them in memory: 12-20)."""
+    from src.dungeon import live3d
+    from src.pokemon import forms, wild_items
+    from src.states.overworld import dungeon
+    from src.world import (cliff_drops, hisui_craft, hisui_research, hisui_spawns, hisui_temper, levels, night_tint,
+                           paldea_photos)
+    region = _region(game)
+    jobs = [lambda: dungeon.sprite_map(game), dungeon.heights, lambda: night_tint.rules(game), live3d.game_cams,
+            lambda: forms.all_forms(game.assets), lambda: paldea_photos.data(game), lambda: levels._area_levels(game),
+            wild_items._data]
+    if region in cliff_drops.FILES:
+        jobs.insert(0, lambda: cliff_drops._ups(region))
+    if region == "HISUI":
+        jobs = [hisui_spawns.data, hisui_craft.data, hisui_research.data, hisui_temper.data] + jobs
+    for job in jobs:
+        try:
+            job()
+        except Exception:
+            pass
+
+
+def _touch_sheets(game):
+    """On a thread of its own: every small picture a walk may draw read once and let go, this region's first - the system
+    keeps them in memory (about 45 MB), so a sheet first drawn on a step over a seam isn't waited for (12-20)."""
+    from src.core import pace
+    root = os.path.join(getattr(game.assets, "assets_dir", None) or "assets", "graphics")
+    chars = os.path.join(root, "dungeon", "characters")
+    region = _region(game).lower()
+
+    def run():
+        pace.tag("files")
+        seen = set()
+        for top in (os.path.join(chars, region), os.path.join(root, "dungeon", "followers"), os.path.join(root, "dungeon", "effects"),
+                    os.path.join(root, "dungeon", "rides"), os.path.join(root, "dungeon", "berries"),
+                    os.path.join(root, "sprites", "items"), os.path.join(root, "sprites", "icons", "tera"), chars):
+            for at, _dirs, files in os.walk(top):
+                if at in seen:
+                    continue
+                seen.add(at)
+                for n in files:
+                    try:
+                        with open(os.path.join(at, n), "rb", buffering=0) as fh:
+                            fh.read()
+                    except OSError:
+                        pass
+    pace.spawn(run)
 
 
 def tick(state):
@@ -307,6 +375,8 @@ def tick(state):
     if not _MODS:   # (12-19: the modules a walk first asks for read ahead - 50 ms of the step into a route after a save loads)
         _MODS.append(True)
         background(_read_modules)
+        background(lambda: _read_data(game))
+        _touch_sheets(game)
         from src.dungeon import live3d
         live3d.warm_pool()   # (the scene workers too: never started on a step over a seam)
     if not _SHEETS:   # (the characters folder indexed on a worker before a town first asks: sprite_paths.scan_ahead)
@@ -378,6 +448,10 @@ def tick(state):
                 from src.states.overworld.walk_town import story_map
                 _m = story_map(game, t)
                 background(lambda g=game, k=t, mm=_m: _dn.sheets_ahead(g, k, mm), t)
+        if d < DRAW and t not in _SHEETS_AT and _route(game, t):   # (a route's people too, and who walks with you: 12-20)
+            _SHEETS_AT.add(t)
+            from src.states.overworld import dungeon as _dn
+            background(lambda g=game, kk=t: _dn.sheets_ahead(g, kk, _tm(g, kk)), t)
         if (t, k) not in _GROUND and _route(game, t) and _PRE.get(t):
             _ground(game, t, nb)
         if d < DRAW:
