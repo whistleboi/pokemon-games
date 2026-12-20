@@ -156,7 +156,10 @@ def run_over(here, there, how):
     return ride
 
 
-for region, (a, b, c) in WALKS.items():
+if not os.environ.get("CHECKS_NO_MEMTRIM"):   # (12-20: the harness's own collection when memory grows - harness_head's
+    _DS_mem.__init__ = _ds_init0               #  _ds_init_mem - landed on the timed arrival, 150 ms the game never spends;
+for region, (a, b, c) in WALKS.items():   #          between the regions instead)
+    _gc_mem.collect()
     print("%s:" % region)
     region_now[0] = region
     enter(a, a)
