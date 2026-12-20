@@ -185,4 +185,70 @@ check(abs(rd.needle - STATIONS["talk"][0]) < 1 and rd.rows[0].active, "tuned in:
 g.screen.fill((0, 0, 0)); rd.draw(); pygame.image.save(g.screen, _os.path.join(OUT, "radio.png"))
 g.change_state(town)
 story.current_area_key = "LITTLEROOT_TOWN"
+
+print("8) batch 3: the Pokétch on the PokeNav Plus")
+from src.states.poketch import PoketchState
+from src.world import poketch as pk
+story.story_flags["got_poketch"] = True
+story.story_flags["visited_SINNOH_ROUTE_207"] = True
+pt = PoketchState(g, town); g.change_state(pt); pt.notes = []
+check(pt.glass.contains(pt.lcd) and pt.glass.contains(pt.side) and pt.side.contains(pt.button), "the screen, the app list and NEXT on the PokeNav's glass")
+check(abs(pt.lcd.w * 3 - pt.lcd.h * 4) <= 4, "the Pokétch's screen keeps its 4:3")
+g.screen.fill((0, 0, 0)); pt.draw(); pygame.image.save(g.screen, _os.path.join(OUT, "poketch.png"))
+check(tuple(g.screen.get_at((pt.glass.x - 30, pt.glass.centery)))[:3] != (0, 0, 0), "the PokeNav Plus drawn round it")
+_taps = []
+pt.tap = lambda x, y: _taps.append((x, y))
+pt.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=pt.lcd.center)])
+check(_taps and abs(_taps[0][0] - 288) <= 2 and abs(_taps[0][1] - 216) <= 2, f"a tap on the screen lands on the app's own spot ({_taps})")
+del pt.tap
+_apps = pt.apps
+if len(_apps) > 1:
+    pt.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=pt._app_rows()[1][1].center)])
+    check(pt.app == _apps[1], "tapping an app in the list opens it")
+pt.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=pt.button.center)])
+check(pt.app == _apps[2 % len(_apps)], "NEXT: the next app")
+g.change_state(town)
+
+print("9) batch 3: Pokemon-Amie with no math")
+from src.states.amie import AmieState
+from src.pokemon import affection
+story.story_flags["amie_explained"] = True
+am = AmieState(g, town); g.change_state(am); am.start()
+check(am.phase == "PICK" and sum(1 for b in am.buttons if hasattr(b, "mon")) == 3, "the party as cards")
+g.screen.fill((0, 0, 0)); am.draw(); pygame.image.save(g.screen, _os.path.join(OUT, "amie_party.png"))
+mon = story.player_team[0]
+mon.counters.pop("amie_day", None); mon.counters.pop("amie_gain", None)
+a0 = affection.get(mon)
+am.pick(mon); am.pet()
+check(am.phase == "PET" and am.own_arrows == "enter", "PET: rub it (the arrows and A are the screen's)")
+r = am._mon_rect()
+hx, hy = r.centerx, r.y + r.h // 4
+for k in range(60):
+    if am.phase != "PET":
+        break
+    am.rub_at(hx + (k % 2) * 20, hy, 40)
+check(am.phase == "WAIT" and affection.get(mon) > a0, f"rubbing its head: a pet, affection up ({a0} -> {affection.get(mon)})")
+while am.dialogue_box.visible:
+    am.dialogue_box.advance(); am.update()
+a1 = affection.get(mon)
+am.play()
+while am.dialogue_box.visible:
+    am.dialogue_box.advance(); am.update()
+check(am.phase == "PLAY" and am.math_ui is None and am.wanted in am.tree, "PLAY: Berry Picker - a berry it wants, on the tree, no problem asked")
+g.screen.fill((0, 0, 0)); am.draw(); pygame.image.save(g.screen, _os.path.join(OUT, "amie_play.png"))
+wrong = next(i for i, b in enumerate(am.tree) if b != am.wanted)
+am.pick_berry(wrong)
+check(affection.get(mon) == a1, "the wrong berry: no affection")
+for _ in range(2):
+    while am.dialogue_box.visible:
+        am.dialogue_box.advance(); am.update()
+    am.pick_berry(am.tree.index(am.wanted))
+check(affection.get(mon) > a1, f"the berry it wanted: affection up ({a1} -> {affection.get(mon)})")
+while am.dialogue_box.visible:
+    am.dialogue_box.advance(); am.update()
+check(am.phase == "WITH", "three berries, then back to it")
+am.pet()
+g.screen.fill((0, 0, 0)); am.draw(); pygame.image.save(g.screen, _os.path.join(OUT, "amie_pet.png"))
+am.leave()
+g.change_state(town)
 print(f"##### {len(fails)} failures")

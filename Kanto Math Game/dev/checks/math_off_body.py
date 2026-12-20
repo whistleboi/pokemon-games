@@ -178,11 +178,11 @@ from src.states.super_training import SuperTrainingState
 tr = SuperTrainingState(g, g.current_state); tr.start()
 tr.mon, tr.stat = story.player_team[0], "SPEED"; story.player_team[0].evs = {}
 tr.begin(1)
-for _ in range(40):
+for _ in range(10):
     if tr.dialogue_box.visible:
         tr.dialogue_box.advance()
     tr.update(); g.ui_manager.draw(g.screen)
-check(tr.right >= 1, f"Super Training: the regimen runs itself ({tr.right} right)")
+check(tr.phase == "PLAY" and tr.math_ui is None, f"Super Training: no problems at all, a shooting game (12-20: {tr.phase})")
 
 print("5) co-op: each player follows their own setting")
 check(math_off.coop_setting("OFF", "AUTO") == "OFF", "a guest with OFF, a host with math: the guest stays OFF")
