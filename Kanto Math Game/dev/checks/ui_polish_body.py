@@ -126,4 +126,63 @@ g.screen.fill((0, 0, 0)); st.draw(); pygame.image.save(g.screen, _os.path.join(O
 check(tuple(g.screen.get_at((st.card_rect.x + 2, st.card_rect.centery)))[:3] in (rpg.GOLD, rpg.GOLD_DARK),
       f"the gilded frame on the save screen ({tuple(g.screen.get_at((st.card_rect.x + 2, st.card_rect.centery)))[:3]})")
 g.change_state(town)
+print("6) batch 2: the PC")
+from src.states.systems.pc import PCState
+from src.states.systems.phone import PhoneState, RING_FRAMES
+from src.states.systems.radio import RadioState, STATIONS
+story.pc_pokemon = [mk(i) for i in range(1, 41)] + [None] * 260
+pc = PCState(g, town); g.change_state(pc)
+slots = [pc.box_slot(i) for i in range(30)]
+check(all(pc.box_rect.contains(r) for r in slots) and all(pc.party_rect.contains(pc.party_slot(i)) for i in range(6)),
+      "the Box's 30 slots and the party's 6 inside their frames")
+check(not any(a.colliderect(b) for k, a in enumerate(slots) for b in slots[k + 1:]), "no two slots overlap")
+check(not pc.view_rect.colliderect(pc.box_rect) and pc.view_rect.w >= 260, "the Pokemon view beside the Box")
+_mp = pygame.mouse.get_pos
+pygame.mouse.get_pos = lambda: pc.box_slot(4).center
+check(pc._view_mon() is story.pc_pokemon[4], "the view shows the Pokemon under the pointer")
+words = []
+rpg.ink_text = lambda s_, t, *a, **k: (words.append(str(t)), _ink(s_, t, *a, **k))[1]
+g.screen.fill((0, 0, 0)); pc.draw(); pygame.image.save(g.screen, _os.path.join(OUT, "pc.png"))
+rpg.ink_text = _ink
+pygame.mouse.get_pos = _mp
+check(story.pc_pokemon[4].display_name.upper() in words, "its name drawn large")
+b0 = pc.box_index
+pc.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_PAGEDOWN, unicode="", mod=0)])
+check(pc.box_index == (b0 + 1) % pc.get_total_boxes(), "R: the next Box")
+pc.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_PAGEUP, unicode="", mod=0)])
+check(pc.box_index == b0, "L: back")
+g.screen.fill((0, 0, 0)); pc.draw()
+check(tuple(g.screen.get_at((pc.box_rect.x + 2, pc.box_rect.centery)))[:3] in (rpg.GOLD, rpg.GOLD_DARK), "the Box in a gilded frame")
+g.change_state(town)
+
+print("7) batch 2: the Phone and the Radio")
+story.inventory["POKE_NAV"] = 1
+story.story_flags["badge_stone_earned"] = True
+ph = PhoneState(g, town); g.change_state(ph)
+check(ph.match_call and [c["name"] for c in ph.contacts][:3] == ["Mom", "Prof. Birch", "Dad"], f"Hoenn's Match Call book ({[c['name'] for c in ph.contacts]})")
+check(sum(1 for c in ph.contacts if c["pic"] is not None) >= 2, "the game's own pictures on the contacts")
+ph.rows[1].callback()
+check(ph.ringing == RING_FRAMES and ph.box is None, "a call rings first")
+for _ in range(RING_FRAMES):
+    ph.update()
+check(ph.box is not None and "Birch" in " ".join(ph.box.text_lines), "then they answer")
+g.screen.fill((0, 0, 0)); ph.draw(); pygame.image.save(g.screen, _os.path.join(OUT, "phone.png"))
+nav = KeyboardNav(g)
+check(sum(1 for t in nav._targets() if t[2] in [c["name"].upper() for c in ph.contacts]) == min(6, len(ph.contacts)),
+      "keyboard / controller reach every contact on the page")
+g.change_state(town)
+story.current_area_key = "NEW_BARK_TOWN"
+story.inventory["POKEGEAR"] = 1; story.inventory["RADIO_CARD"] = 1
+story.story_flags.pop("radio_station", None)
+rd = RadioState(g, town); g.change_state(rd)
+check([k for k, _n in rd.channels][:5] == ["talk", "music", "buena", "variety", "lucky"] and all(k in STATIONS for k, _n in rd.channels),
+      "every channel has its place on the dial")
+check(len({STATIONS[k][0] for k, _n in rd.channels}) == len(rd.channels), "no two channels on one number")
+rd.rows[0].callback()
+for _ in range(30):
+    rd.update()
+check(abs(rd.needle - STATIONS["talk"][0]) < 1 and rd.rows[0].active, "tuned in: the needle glides to Pokemon Talk, its button lit")
+g.screen.fill((0, 0, 0)); rd.draw(); pygame.image.save(g.screen, _os.path.join(OUT, "radio.png"))
+g.change_state(town)
+story.current_area_key = "LITTLEROOT_TOWN"
 print(f"##### {len(fails)} failures")
