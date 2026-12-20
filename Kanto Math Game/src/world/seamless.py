@@ -333,31 +333,40 @@ def _read_data(game):
             pass
 
 
-def _touch_sheets(game):
-    """On a thread of its own: every small picture a walk may draw read once and let go, this region's first - the system
-    keeps them in memory (about 45 MB), so a sheet first drawn on a step over a seam isn't waited for (12-20)."""
+def _read_ahead(game):
+    """A walk's modules, data files and small pictures, on a polite thread of its own (pace.spawn), tagged "files": never in
+    the workers' queue ahead of the next area's scene, and standing aside while a step is held for one (12-20: in the
+    workers' queue they put the first step's scene back - a 0.8 s hold, not 0.2)."""
     from src.core import pace
-    root = os.path.join(getattr(game.assets, "assets_dir", None) or "assets", "graphics")
-    chars = os.path.join(root, "dungeon", "characters")
-    region = _region(game).lower()
 
     def run():
         pace.tag("files")
-        seen = set()
-        for top in (os.path.join(chars, region), os.path.join(root, "dungeon", "followers"), os.path.join(root, "dungeon", "effects"),
-                    os.path.join(root, "dungeon", "rides"), os.path.join(root, "dungeon", "berries"),
-                    os.path.join(root, "sprites", "items"), os.path.join(root, "sprites", "icons", "tera"), chars):
-            for at, _dirs, files in os.walk(top):
-                if at in seen:
-                    continue
-                seen.add(at)
-                for n in files:
-                    try:
-                        with open(os.path.join(at, n), "rb", buffering=0) as fh:
-                            fh.read()
-                    except OSError:
-                        pass
+        _read_modules()
+        _read_data(game)
+        _touch_sheets(game)
     pace.spawn(run)
+
+
+def _touch_sheets(game):
+    """Every small picture a walk may draw read once and let go, this region's first - the system keeps them in memory
+    (about 45 MB), so a sheet first drawn on a step over a seam isn't waited for (12-20)."""
+    root = os.path.join(getattr(game.assets, "assets_dir", None) or "assets", "graphics")
+    chars = os.path.join(root, "dungeon", "characters")
+    region = _region(game).lower()
+    seen = set()
+    for top in (os.path.join(chars, region), os.path.join(root, "dungeon", "followers"), os.path.join(root, "dungeon", "effects"),
+                os.path.join(root, "dungeon", "rides"), os.path.join(root, "dungeon", "berries"),
+                os.path.join(root, "sprites", "items"), os.path.join(root, "sprites", "icons", "tera"), chars):
+        for at, _dirs, files in os.walk(top):
+            if at in seen:
+                continue
+            seen.add(at)
+            for n in files:
+                try:
+                    with open(os.path.join(at, n), "rb", buffering=0) as fh:
+                        fh.read()
+                except OSError:
+                    pass
 
 
 def tick(state):
@@ -374,9 +383,7 @@ def tick(state):
         return
     if not _MODS:   # (12-19: the modules a walk first asks for read ahead - 50 ms of the step into a route after a save loads)
         _MODS.append(True)
-        background(_read_modules)
-        background(lambda: _read_data(game))
-        _touch_sheets(game)
+        _read_ahead(game)
         from src.dungeon import live3d
         live3d.warm_pool()   # (the scene workers too: never started on a step over a seam)
     if not _SHEETS:   # (the characters folder indexed on a worker before a town first asks: sprite_paths.scan_ahead)
