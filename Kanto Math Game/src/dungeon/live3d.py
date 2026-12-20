@@ -2227,7 +2227,8 @@ def ready_sig(path, origin):
     skips = _skip_index(os.path.join(d, "_skip.json")).get(os.path.splitext(os.path.basename(path))[0]) or {}
     fp, lp = os.path.join(d, "far", os.path.basename(path)), os.path.join(d, "far", "_land.npz")   # (the far land's: its plan)
     return json.dumps([READY_VERSION, _zip_mark(path), _zip_mark(wp), skips, [_zip_mark(q) for q in (fp, lp)],
-                       list(origin) if isinstance(origin, (list, tuple)) else origin], sort_keys=True)
+                       origin if isinstance(origin, str) else list(origin or (0, 0))], sort_keys=True)   # (none is
+    #  (0, 0), as _build takes it: a scene built with none wrote over a good file, its mark another - the hub's find, 12-20)
 
 
 def _save_arrays(fn, arrays):
@@ -2248,12 +2249,56 @@ def _save_arrays(fn, arrays):
             fh.write(b"\0" * (-(-v.nbytes // 64) * 64 - v.nbytes))
 
 
-def _load_arrays(fn):
-    with open(fn, "rb") as fh:
+READ_STEP = 1 << 20   # (bytes a read: read_file)
+
+
+def read_file(fn):
+    """A big file's bytes as a uint8 array, read a little at a time through one small buffer. (12-20, the hub's find: read
+    in one go into new memory, the first time after starting the PC, Windows held the game's memory still till the disk was
+    done - another thread wanting memory meanwhile, Python's lock in hand, stopped the picture 150-740 ms.)"""
+    with open(fn, "rb", buffering=0) as fh:
         size = os.fstat(fh.fileno()).st_size
         buf = np.empty(size, np.uint8)   # (not a bytearray: clearing 200 MB first holds Python's lock, the picture stops)
-        if fh.readinto(memoryview(buf)) != size:   # (one read, the lock let go meanwhile)
-            raise ValueError("cut short")
+        tmp = np.empty(min(READ_STEP, max(size, 1)), np.uint8)
+        view, at = memoryview(tmp), 0
+        while at < size:
+            n = fh.readinto(view)
+            if not n:
+                raise ValueError("cut short")
+            n = min(n, size - at)
+            np.copyto(buf[at:at + n], tmp[:n])
+            at += n
+    return buf
+
+
+class _Bytes:
+    """read_file()'s array as an open file for np.load: nothing copied but what is read (io.BytesIO copies it all first)."""
+
+    def __init__(self, buf):
+        self.buf, self.at = buf, 0
+
+    def read(self, n=-1):
+        end = len(self.buf) if n is None or n < 0 else min(len(self.buf), self.at + n)
+        got = self.buf[self.at:end].tobytes()
+        self.at = max(self.at, end)
+        return got
+
+    def seek(self, to, whence=0):
+        self.at = max(0, to + (0, self.at, len(self.buf))[whence])
+        return self.at
+
+    def tell(self):
+        return self.at
+
+    def seekable(self):
+        return True
+
+    def close(self):
+        pass
+
+
+def _load_arrays(fn):
+    buf = read_file(fn)
     if buf[:8].tobytes() != b"PMREADY1":
         raise ValueError("not a ready file")
     n = int.from_bytes(buf[8:16].tobytes(), "little")
@@ -2347,9 +2392,8 @@ def prefetch(path, light=False):
                 continue
         if not os.path.exists(p):
             continue
-        import io
-        with open(p, "rb") as fh:   # (the whole file in one read, 12-19: np.load's many small reads each waited its turn
-            d = np.load(io.BytesIO(fh.read()))   # for Python's lock behind the other threads - 3 s on a held step, not 0.3)
+        d = np.load(_Bytes(read_file(p)))   # (the whole file first, 12-19: np.load's many small reads each waited its turn for
+        #                                      Python's lock behind the other threads - 3 s on a held step, not 0.3)
         r = _Read({k: d[k] for k in d.files if not (light and p == path and _part_key(k))})   # (light: its parts are ready)
         if p == path:
             for k in [k for k in r if k[:1] in ("j", "p") and k[1:].isdigit()]:

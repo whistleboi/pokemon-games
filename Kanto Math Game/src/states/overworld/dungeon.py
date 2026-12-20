@@ -468,14 +468,15 @@ def sprite_map(game):
         path = os.path.join(game.assets.assets_dir or "", "data", "dungeon_sprites.json")
         try:
             with open(path, encoding="utf-8-sig") as f:
-                _sprite_map["all"] = json.load(f)
+                got = json.load(f)
         except (OSError, ValueError):
-            _sprite_map["all"] = {}
+            got = {}
         try:   # (an overlay's own looks: Hoenn's ORAS items and the people who give them, assets/data/hoenn_oras.json "FIGURES")
             with open(os.path.join(game.assets.assets_dir or "", "data", "hoenn_oras.json"), encoding="utf-8") as f:
-                _sprite_map["all"].setdefault("figures", {}).update(json.load(f).get("FIGURES") or {})
+                got.setdefault("figures", {}).update(json.load(f).get("FIGURES") or {})
         except (OSError, ValueError):
             pass
+        _sprite_map["all"] = got   # (whole, then kept: a worker may be the one reading it - seamless._read_data, 12-20)
     return _sprite_map["all"]
 
 
@@ -1072,6 +1073,17 @@ def sheets_ahead(game, key, m):
         if k.startswith(key + ":") and isinstance(spec, dict) and spec.get("sheet"):
             names.add(spec["sheet"])
     names.add(sm.get("townsperson") or "NPC 17.png")
+    lead = (sm.get("players") or {}).get("male")   # (what followers are measured by: _trainer_scale)
+    if isinstance(lead, str):
+        names.add(lead)
+    for mon in list(getattr(getattr(game, "story_manager", None), "player_team", None) or ())[:6]:   # (who walks with you: whichever leads)
+        try:
+            path = next((p for p in region_sheet_paths(game, follower_names(game, mon), bool(getattr(mon, "is_shiny", False)))
+                         if os.path.isfile(p)), None)
+            if path and path not in _SHEET_FILES and path not in _SHEET_RAW:
+                _SHEET_RAW[path] = pygame.image.load(path)
+        except Exception:
+            pass
     for n in names:
         try:
             s = scene_sheet(game, n) or n
@@ -1085,6 +1097,18 @@ def sheets_ahead(game, key, m):
                 _SHEET_RAW.pop(next(iter(_SHEET_RAW)))
         except Exception:
             pass
+def sheet_file(path):
+    """A walking sheet's picture, read once (or read ahead: sheets_ahead), ready for the screen."""
+    img = _SHEET_FILES.get(path)
+    if img is None:
+        raw = _SHEET_RAW.pop(path, None)
+        img = (raw if raw is not None else pygame.image.load(path)).convert_alpha()
+        if len(_SHEET_FILES) > 400:
+            _SHEET_FILES.clear()
+        _SHEET_FILES[path] = img
+    return img
+
+
 SHARED_SPRITES = ("sheet", "sheet_pair", "item", "pic")   # (made from files alone: kept for the whole game, not each map -
 #  12-18, Jordan "cut pauses": a town's people were cut from their sheets again on every step into it)
 LIVE_PERSON = 1.5
@@ -1101,17 +1125,23 @@ def live_height(img, live_sprite):
 _DEX_H = {}
 
 
-def follower_height(mon, img, live_sprite):
-    """Your lead Pokemon's height in the 3D world, in tiles: by its real height (dex_info, metres) beside a person
-    LIVE_PERSON tall (about 1.6 m), held between 0.35 and 1.4 of a person so small ones stay seen and big ones don't
-    fill the view; the picture's empty margin above the Pokemon counted in (12-06, Jordan: Galar's Scorbunny stood
-    near twice your height - the picture's own size was used). Unknown species: by the picture, as before."""
+def heights():
+    """Every species' real height in metres (dex_info), read once."""
     if not _DEX_H:
         try:
             with open(os.path.join("assets", "data", "dex_info.json"), encoding="utf-8") as f:
                 _DEX_H.update({int(k): float(v.get("height") or 0) for k, v in json.load(f).items() if isinstance(v, dict)})
         except Exception:
             _DEX_H[0] = 0.0
+    return _DEX_H
+
+
+def follower_height(mon, img, live_sprite):
+    """Your lead Pokemon's height in the 3D world, in tiles: by its real height (dex_info, metres) beside a person
+    LIVE_PERSON tall (about 1.6 m), held between 0.35 and 1.4 of a person so small ones stay seen and big ones don't
+    fill the view; the picture's empty margin above the Pokemon counted in (12-06, Jordan: Galar's Scorbunny stood
+    near twice your height - the picture's own size was used). Unknown species: by the picture, as before."""
+    heights()
     try:   # (a form or colour variant past 1025: its species, when it carries one; else by the picture)
         pid = int(getattr(mon, "id", 0) or 0)
         base = int(getattr(mon, "meta_id", 0) or getattr(mon, "species_id", 0) or 0)
@@ -6095,7 +6125,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 players = sprite_map(self.game).get("players") or {}
                 sheet = players.get("male") or next(iter(v for v in players.values() if isinstance(v, str)), None)
                 if sheet:
-                    img = pygame.image.load(char_sheet(self.game, sheet))
+                    img = sheet_file(char_sheet(self.game, sheet))
                     cell = img.subsurface((0, 0, img.get_width() // 4, img.get_height() // 4))
                     h = cell.get_bounding_rect().h or cell.get_height()
                     self._t_scale = max(1, round((TILE + 22) / max(1, h)))
@@ -6126,7 +6156,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             names = follower_names(self.game, pokemon)  # (a form's own sheet first: 12_pinkan, 2055 Paldean Tauros)
             for path in region_sheet_paths(self.game, names, shiny):   # (the region's own sheet first, Jordan 11-23)
                 if os.path.isfile(path):
-                    img = pygame.image.load(path).convert_alpha()
+                    img = sheet_file(path)   # (kept: read again on every step into an area, 12-20)
                     cw, ch = img.get_width() // 4, img.get_height() // 4
                     box = None  # (the same box for every frame, so it doesn't jitter)
                     for c in range(4):
@@ -6190,13 +6220,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
         def make():
             path = char_sheet(self.game, sheet)
-            img = _SHEET_FILES.get(path)   # (the sheet read once: each of its sixteen cells cut from it - 12-18)
-            if img is None:
-                raw = _SHEET_RAW.pop(path, None)   # (read from disk ahead: sheets_ahead)
-                img = (raw if raw is not None else pygame.image.load(path)).convert_alpha()
-                if len(_SHEET_FILES) > 400:
-                    _SHEET_FILES.clear()
-                _SHEET_FILES[path] = img
+            img = sheet_file(path)   # (the sheet read once: each of its sixteen cells cut from it - 12-18)
             cw, ch = img.get_width() // 4, img.get_height() // 4
             cell = img.subsurface(((frame if col is None else col) * cw, FACING_ROW.get(facing, 0) * ch, cw, ch))
             box = cell.get_bounding_rect()

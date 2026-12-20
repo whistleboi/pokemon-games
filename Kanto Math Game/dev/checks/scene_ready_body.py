@@ -134,6 +134,21 @@ for _ in range(1200):
 check(bool(live3d.read_ready(_path, _org, _rp)), "and its ready file made again")
 _old.release()
 
+print("a scene built with no origin leaves the ready file alone:")
+_sp = os.path.join("assets", "3d", "paldea", "P_WEST_SEA_1.npz")
+live3d._NPZ.clear()
+build(_sp, (0, 0)).release()   # (made, should it be missing)
+for _ in range(1200):
+    if live3d.read_ready(_sp, (0, 0), live3d.ready_file(_sp)):
+        break
+    time.sleep(0.05)
+_m0 = os.stat(live3d.ready_file(_sp)).st_mtime_ns
+live3d._NPZ.clear()
+live3d.Scene(_sp).release()
+time.sleep(1.0)
+check(os.stat(live3d.ready_file(_sp)).st_mtime_ns == _m0 and bool(live3d.read_ready(_sp, (0, 0), live3d.ready_file(_sp))),
+      "none is (0, 0): not written again, still good")
+
 print("a scene file changed inside, its size the same, is noticed:")
 _t = os.path.join(os.environ.get("TEMP", "."), "scene_ready_mark_%d.npz" % os.getpid())
 np.savez(_t, v0=np.zeros(50, "f4"))
@@ -210,6 +225,45 @@ _pace.busy(False)
 sys.path.remove(_md)
 __import__("shutil").rmtree(_md, ignore_errors=True)
 check(_mn in sys.modules and _im < 1.5, "a worker never pauses in the middle of an import, its lock held (%.2f s)" % _im)
+
+print("files read ahead, cold or not (12-20):")
+_wp = os.path.join("assets", "3d", "paldea", "P_WEST_SEA_1.npz")
+_whole = open(_wp, "rb").read()
+_rf = live3d.read_file(_wp)
+check(_rf.tobytes() == _whole, "read_file: a file read a little at a time is the whole file (%d KB)" % (len(_whole) // 1024))
+_za, _zb = np.load(_wp), np.load(live3d._Bytes(_rf))
+check(_za.files == _zb.files and all(_za[k].tobytes() == _zb[k].tobytes() for k in _za.files), "a scene file opened from it holds the same arrays")
+_big = []
+class _Raw:   # (each read's size as asked: one read of a whole file stopped the picture 150-740 ms)
+    def __init__(self, f): self.f = f
+    def __enter__(self): return self
+    def __exit__(self, *a): self.f.close()
+    def fileno(self): return self.f.fileno()
+    def readinto(self, v): _big.append(len(v)); return self.f.readinto(v)
+    def read(self, n=-1): _big.append(1 << 40 if n is None or n < 0 else n); return self.f.read(n)
+live3d.open = lambda p, *a, **k: _Raw(open(p, *a, **k))
+try:
+    live3d._NPZ.clear()
+    live3d.prefetch(_wp, light=True)
+    live3d._load_arrays(live3d.ready_file(_wp))
+finally:
+    del live3d.open
+    live3d._NPZ.clear()
+check(_big and max(_big) <= live3d.READ_STEP, "scene and ready files: never over 1 MB in one read (%d reads, largest %d KB)" % (len(_big), max(_big or [0]) // 1024))
+from src.world import seamless as _sm, cliff_drops as _cd, paldea_photos as _pp, night_tint as _nt, levels as _lv
+from src.states.overworld import dungeon as _dn
+_reg = _sm._region
+_sm._region = lambda game: "PALDEA"
+for _d in (_cd._UP, _pp._DATA, _nt._RULES, _lv._AREA_LEVELS, _dn._sprite_map, _dn._DEX_H):
+    _d.clear()
+_sm._read_data(g)
+_opened, _on = [], [True]
+sys.addaudithook(lambda ev, a: _opened.append(str(a[0])) if ev == "open" and _on[0] and str(a[0]).endswith(".json") else None)
+_cd._ups("PALDEA"), _pp.data(g), _nt.rules(g), _lv._area_levels(g), _dn.heights()
+_fig = _dn.sprite_map(g).get("figures") or {}
+_on[0] = False
+_sm._region = _reg
+check(not _opened and _cd._UP["PALDEA"] and len(_dn._DEX_H) > 1000 and _fig, "a walk's data files are in memory before a step asks for them (%s)" % (_opened or "none opened"))
 
 print("every ready file on disk still matches its scene file:")
 stale = []
