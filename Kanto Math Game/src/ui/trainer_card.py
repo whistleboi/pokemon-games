@@ -4,8 +4,6 @@ screen shows the file about to be loaded (read from the file, before it is loade
 import pygame
 from src.ui import theme
 from src.ui.mon_tags import fit_sprite
-from src.utils import Utils
-from src.config import WHITE
 
 
 def facts_live(game):
@@ -27,6 +25,46 @@ def facts_live(game):
         "place": area.get("route_name") or (story.current_area_key or "").replace("_", " ").title(),
         "league": _league(story),
     }
+
+
+def facts_region(game, region):
+    """The card for one region of the game being played (the Trainer Card screen's pages, Jordan 12-20: the card cycles
+    through every region you've been to): the same trainer, money and time, with that region's badges, Pokedex, Journal,
+    League standing and the party kept in that region's storage."""
+    story = game.story_manager
+    region = str(region).upper()
+    out = facts_live(game)
+    out["region"] = region
+    out["earned"] = list(story.badges.get(region, []))
+    try:
+        from src.states.systems.pokedex import region_dex
+        ids = set(region_dex(story.get_region_start(region)))
+        caught = {v["id"] for v in game.data.data.get("pokedex", {}).values() if isinstance(v, dict) and v.get("id") in ids}
+        if ids:
+            out["region_dex"] = (len(caught), len(ids))
+    except Exception:
+        pass
+    try:
+        from src.states.systems.home_menu import journal_progress
+        done, total = journal_progress(story, region)
+        if total:
+            out["journal"] = (done, total)
+    except Exception:
+        pass
+    out["champion"] = bool(story.is_region_champion(region))
+    if region != str(story.get_current_region()).upper():
+        out["league"] = None
+    if story.store_key(region) != story.active_store:   # (another storage: that region's own party)
+        st = (getattr(story, "region_stores", {}) or {}).get(story.store_key(region)) or {}
+        out["party"] = []   # (none kept there yet: an empty row, not this region's party)
+        for p in (st.get("team") or []):
+            if isinstance(p, dict):   # (a store still as saved)
+                p_id, form, shiny, egg = p.get("id"), p.get("form", "normal"), p.get("shiny", False), p.get("is_egg")
+            else:
+                p_id, form, shiny, egg = getattr(p, "id", None), getattr(p, "form", "normal"), getattr(p, "is_shiny", False), getattr(p, "is_egg", False)
+            if p_id and not egg and len(out["party"]) < 6:
+                out["party"].append((p_id, form, shiny))
+    return out
 
 
 def _league(story):
@@ -123,81 +161,121 @@ class TrainerCard:
         secs = f["seconds"]
         out = [("NAME", f["name"]), ("MONEY", f"${f['money']:,}"), ("POKEDEX", str(f["dex"])),
                ("PLAY TIME", f"{secs // 3600}:{secs // 60 % 60:02d}"), ("CHAMPION TITLES", str(f["titles"]))]
+        if f.get("region_dex"):   # (a region's own page, the Trainer Card screen: its Pokedex and its League)
+            caught, total = f["region_dex"]
+            out[2] = (f"{str(f['region']).upper()} DEX", f"{caught} / {total}")
+        if f.get("journal"):
+            done, total = f["journal"]
+            out.append(("JOURNAL", f"{done} / {total}"))
+        if "champion" in f:
+            out[4] = ("LEAGUE", "Champion" if f["champion"] else "Challenger")
         if getattr(self, "league", None):
             out[1] = ("TITLE", self.league["title"])
         return out
 
     def draw(self, screen, c):
-        """The card in rect c (made for 764 x 448): Solar Eclipse's glossy card in the region's colour,
-        a faint ring watermark and a light streak, the facts on dark rows, the trainer on the right."""
+        """The card in rect c (made for 764 x 448, any size works): the Royal RPG look (Jordan 12-20, src/ui/rpg.py) -
+        a gilded frame with gems in the region's colour, a header band, the facts on a parchment inset, the trainer
+        on a lit pedestal in a frame of their own, the region's badges on round plates along the bottom."""
+        from src.ui import rpg
         f, accent = self.game.assets.fonts, tuple(self.accent)[:3]
-        cut = 18
-        theme.alpha_poly(screen, (0, 0, 0), theme.chamfer(c.move(6, 8), cut), 120)
-        pygame.draw.polygon(screen, theme.shade(accent, 0.45), theme.chamfer(c, cut))
-        body = c.inflate(-8, -8)
-        pygame.draw.polygon(screen, accent, theme.chamfer(body, cut - 3))
-        # the gloss: a lighter top half, a light diagonal streak, a faint ring
-        top = pygame.Surface(body.size, pygame.SRCALPHA)
-        pygame.draw.polygon(top, (255, 255, 255, 34), [(0, 0), (body.w, 0), (body.w, body.h // 3), (0, body.h // 2)])
-        pygame.draw.polygon(top, (255, 255, 255, 40), [(body.w * 0.62, 0), (body.w * 0.7, 0), (body.w * 0.48, body.h),
-                                                       (body.w * 0.40, body.h)])
-        pygame.draw.circle(top, (255, 255, 255, 22), (body.w // 2, body.h // 2 + 10), body.h // 3, 18)
-        screen.blit(top, body.topleft)
-        pygame.draw.polygon(screen, theme.mix(accent, (255, 255, 255), 0.5), theme.chamfer(body, cut - 3), 2)
-        theme.slashes(screen, c.x + 24, c.y + 22, 22, (255, 255, 255))
+        c = pygame.Rect(c)
+        k = min(c.w / 764.0, c.h / 448.0)
+        rpg.gilded_frame(screen, c, accent, fill=rpg.LEATHER)
+        if getattr(self, "league", None):   # (Paldea's League Card: its own background colour inside the frame)
+            lay = pygame.Surface(c.inflate(-16, -16).size, pygame.SRCALPHA)
+            lay.fill((*accent, 70))
+            screen.blit(lay, c.inflate(-16, -16).topleft)
+        band = pygame.Rect(c.x + 16, c.y + 16, c.w - 32, int(46 * k))
+        pygame.draw.rect(screen, theme.shade(accent, 0.8), band, border_radius=6)
+        hi = pygame.Surface((band.w, band.h // 2), pygame.SRCALPHA)
+        hi.fill((255, 255, 255, 24))
+        screen.blit(hi, band.topleft)
+        pygame.draw.rect(screen, rpg.GOLD, band, 2, border_radius=6)
         if getattr(self, "league", None) and self.league.get("frame"):
-            pygame.draw.polygon(screen, self.league["frame"], theme.chamfer(c, cut), 6)
-        Utils.draw_text_outline(screen, "LEAGUE CARD" if getattr(self, "league", None) else "TRAINER CARD", f["button"], WHITE, c.x + 74, c.y + 34, align="left",
-                                outline_color=theme.shade(accent, 0.4), thickness=3)
-        Utils.draw_text_outline(screen, f"IDNo. {self.facts['trainer_id']:05d}", f["label"], WHITE, c.right - 28,
-                                c.y + 34, align="right", outline_color=theme.shade(accent, 0.4), thickness=2)
+            pygame.draw.rect(screen, self.league["frame"], c.inflate(-6, -6), 4, border_radius=10)
+        title = "LEAGUE CARD" if getattr(self, "league", None) else "TRAINER CARD"
+        tf = f["button"] if k >= 0.95 else f["s_med"]
+        rpg.ink_text(screen, title, tf, band.x + 18, band.centery)
+        region = str(self.facts.get("region") or "").upper()
+        if region:
+            x = band.x + 30 + tf.size(title)[0]
+            rpg.corner_gem(screen, x, band.centery, rpg.GOLD, 6)
+            rpg.gold_text(screen, region, f["label"], x + 14, band.centery, color=rpg.GOLD_LIGHT)
+        rpg.gold_text(screen, f"ID No. {self.facts['trainer_id']:05d}", f["label"], band.right - 16,
+                      band.centery, align="right", color=rpg.GOLD_LIGHT)
 
-        inner = pygame.Rect(c.x + 18, c.y + 64, c.w - 36, c.h - 82)
-        # The facts on dark rows, the trainer on the right.
-        rows = pygame.Rect(inner.x + 4, inner.y + 8, inner.w - 286, 0)
-        for k, (label, value) in enumerate(self.rows()):
-            y = rows.y + k * 50
-            row = pygame.Rect(rows.x, y, rows.w, 44)
-            theme.alpha_poly(screen, (10, 10, 16), theme.chamfer(row, 8, tl=False, br=True, tr=False, bl=False), 150)
-            pygame.draw.rect(screen, (255, 255, 255), (row.x, row.y, 5, row.h))
-            theme.shadow_text(screen, label, f["label"], row.x + 18, y + 22 - f["label"].get_height() // 2,
-                              color=theme.mix(accent, (255, 255, 255), 0.7))
-            vf = f["s_med"] if f["s_med"].size(value)[0] <= rows.w - 200 else f["label"]
-            theme.shadow_text(screen, value, vf, row.right - 14, y + 22 - vf.get_height() // 2, align="right")
-        spot = pygame.Rect(inner.right - 262, inner.y + 8, 258, 262)
-        theme.alpha_poly(screen, (10, 10, 16), theme.chamfer(spot, 14, tl=False), 120)
-        pygame.draw.polygon(screen, theme.mix(accent, (255, 255, 255), 0.4), theme.chamfer(spot, 14, tl=False), 2)
+        body_top = band.bottom + int(14 * k)
+        strip_h = int(78 * k)
+        strip = pygame.Rect(c.x + 22, c.bottom - 22 - strip_h, c.w - 44, strip_h)
+        spot_w = int(c.w * 0.36)
+        spot = pygame.Rect(c.right - 24 - spot_w, body_top, spot_w, strip.y - 14 - body_top)
+        facts = pygame.Rect(c.x + 22, body_top, spot.x - 16 - (c.x + 22), spot.h)
+        rpg.inset(screen, facts)
+        rows = self.rows()
+        rh = facts.h / max(1, len(rows))
+        lf, vf0 = f["label"], f["s_med"]
+        for i, (label, value) in enumerate(rows):
+            y = int(facts.y + i * rh)
+            mid = int(y + rh / 2)
+            rpg.gold_text(screen, label, lf, facts.x + 16, mid)
+            vf = vf0 if vf0.size(value)[0] <= facts.w - lf.size(label)[0] - 50 else lf
+            rpg.ink_text(screen, value, vf, facts.right - 14, mid, align="right")
+            if i < len(rows) - 1:
+                rpg.divider(screen, facts.x + 10, int(y + rh), facts.w - 20)
+        rpg.gilded_frame(screen, spot, accent, fill=rpg.LEATHER_DARK, shadow=False)
+        glow = pygame.Surface(spot.size, pygame.SRCALPHA)
+        for r in range(int(spot.h * 0.48), 0, -12):
+            pygame.draw.circle(glow, (*accent, 9), (spot.w // 2, int(spot.h * 0.48)), r)
+        pygame.draw.ellipse(glow, (*accent, 60), (spot.w * 0.18, spot.h - 44, spot.w * 0.64, 24))
+        screen.blit(glow, spot.topleft)
         if self.trainer_img:
-            screen.blit(self.trainer_img, self.trainer_img.get_rect(midbottom=(spot.centerx, spot.bottom - 6)))
+            img = self.trainer_img
+            room = spot.h - (64 if self.facts.get("champion") else 28)   # (room under the CHAMPION plaque)
+            if img.get_height() > room or img.get_width() > spot.w - 24:
+                img = fit_sprite(img, spot.w - 24, room)
+            screen.blit(img, img.get_rect(midbottom=(spot.centerx, spot.bottom - 20)))
+        if self.facts.get("champion"):
+            plaque = pygame.Rect(0, 0, min(spot.w - 30, 150), 26)
+            plaque.midtop = (spot.centerx, spot.y + 12)
+            pygame.draw.rect(screen, theme.shade(accent, 0.75), plaque, border_radius=6)
+            pygame.draw.rect(screen, rpg.GOLD, plaque, 1, border_radius=6)
+            rpg.ink_text(screen, "CHAMPION", f["caption"], plaque.centerx, plaque.centery,
+                         align="center", color=rpg.GOLD_LIGHT)
 
-        # The region's badges along the bottom.
-        strip = pygame.Rect(inner.x + 4, inner.bottom - 84, inner.w - 8, 76)
-        pygame.draw.polygon(screen, (24, 24, 30), theme.chamfer(strip, 12))
-        pygame.draw.polygon(screen, theme.shade(accent, 0.6), theme.chamfer(strip, 12), 2)
+        # The region's badges along the bottom, on round plates.
+        rpg.gilded_frame(screen, strip, accent, fill=rpg.LEATHER_DARK, gems=True, shadow=False, radius=8)
         if not self.badges:
-            Utils.draw_text_outline(screen, "No Gym badges in this region", f["label"], WHITE, strip.centerx,
-                                    strip.centery, outline_color=(10, 10, 14), thickness=2)
+            rpg.ink_text(screen, "No Gym badges in this region", f["label"], strip.centerx,
+                         strip.centery, align="center", color=rpg.INK_DIM)
             return
-        step = strip.w / len(self.badges)
+        inner = strip.inflate(-50, 0)
+        step = inner.w / len(self.badges)
+        rr = int(min(step / 2 - 4, strip.h / 2 - 9))
         for i, (sprite, earned) in enumerate(self.badges):
-            cx = int(strip.x + step * (i + 0.5))
-            pygame.draw.circle(screen, (40, 40, 48), (cx, strip.centery), 30)
-            pygame.draw.circle(screen, theme.mix(accent, (255, 255, 255), 0.3) if earned else (60, 60, 70),
-                               (cx, strip.centery), 30, 2)
+            cx = int(inner.x + step * (i + 0.5))
+            cy = strip.centery
+            pygame.draw.circle(screen, (50, 38, 30), (cx, cy), rr)
+            pygame.draw.circle(screen, rpg.GOLD if earned else (90, 70, 50), (cx, cy), rr, 2)
             if sprite:
-                img = sprite.copy()
-                if not earned:
-                    img.fill((60, 60, 70), special_flags=pygame.BLEND_RGB_MULT)
-                    img.set_alpha(90)
-                screen.blit(img, img.get_rect(center=(cx, strip.centery)))
+                img = pygame.transform.smoothscale(sprite, (int(rr * 1.7), int(rr * 1.7)))
+                if earned:
+                    rpg.shine(screen, (cx, cy), rr + 8)
+                else:
+                    img.fill((60, 50, 44), special_flags=pygame.BLEND_RGB_MULT)
+                    img.set_alpha(110)
+                screen.blit(img, img.get_rect(center=(cx, cy)))
 
     def draw_party(self, screen, x, y, w):
-        """The party's icons in a row of six boxes, w wide."""
+        """The party's icons in a row of six gilded boxes, w wide."""
+        from src.ui import rpg
         cell = w // 6
         for i in range(6):
             r = pygame.Rect(x + i * cell, y, cell - 6, cell - 6)
-            pygame.draw.polygon(screen, (24, 24, 30), theme.chamfer(r, 8))
-            pygame.draw.polygon(screen, theme.PANEL_EDGE, theme.chamfer(r, 8), 1)
+            pygame.draw.rect(screen, rpg.LEATHER_DARK, r, border_radius=6)
+            pygame.draw.rect(screen, rpg.GOLD_DARK, r, 2, border_radius=6)
             icon = self.party_icons[i] if i < len(self.party_icons) else None
             if icon:
+                if icon.get_width() > r.w - 4 or icon.get_height() > r.h - 4:
+                    icon = fit_sprite(icon, r.w - 4, r.h - 4)
                 screen.blit(icon, icon.get_rect(center=r.center))
