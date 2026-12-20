@@ -333,6 +333,45 @@ def _read_data(game):
             pass
 
 
+def prefetch_code():
+    """The game's own program code - Python, numpy, pygame, the graphics driver (about 340 MB) - asked into memory at once
+    (Windows' PrefetchVirtualMemory; nothing elsewhere). 12-20: after the PC had read much else, Windows had let go of it;
+    code run for the first time then waited on the disk, Python's lock in hand - 100-260 ms with nothing running."""
+    import sys
+    if sys.platform != "win32":
+        return False
+    import ctypes
+    from ctypes import wintypes as w
+
+    class _Mod(ctypes.Structure):
+        _fields_ = [("base", ctypes.c_void_p), ("size", w.DWORD), ("entry", ctypes.c_void_p)]
+
+    class _Range(ctypes.Structure):
+        _fields_ = [("addr", ctypes.c_void_p), ("n", ctypes.c_size_t)]
+    try:
+        k, ps = ctypes.WinDLL("kernel32"), ctypes.WinDLL("psapi")
+        k.GetCurrentProcess.restype = w.HANDLE
+        ps.EnumProcessModulesEx.argtypes = [w.HANDLE, ctypes.c_void_p, w.DWORD, ctypes.POINTER(w.DWORD), w.DWORD]
+        ps.GetModuleInformation.argtypes = [w.HANDLE, ctypes.c_void_p, ctypes.POINTER(_Mod), w.DWORD]
+        k.PrefetchVirtualMemory.argtypes = [w.HANDLE, ctypes.c_size_t, ctypes.c_void_p, w.ULONG]
+        me = k.GetCurrentProcess()
+        mods, need = (ctypes.c_void_p * 2048)(), w.DWORD()
+        if not ps.EnumProcessModulesEx(me, mods, ctypes.sizeof(mods), ctypes.byref(need), 3):
+            return False
+        n = min(2048, need.value // ctypes.sizeof(ctypes.c_void_p))
+        ranges = (_Range * n)()
+        for i in range(n):
+            m = _Mod()
+            if ps.GetModuleInformation(me, mods[i], ctypes.byref(m), ctypes.sizeof(m)):
+                ranges[i].addr, ranges[i].n = m.base, m.size
+        return bool(k.PrefetchVirtualMemory(me, ctypes.c_size_t(n), ranges, 0))   # (Python's lock let go meanwhile: ctypes)
+    except (OSError, AttributeError):
+        return False
+
+
+_CODE_AT = [None]   # (the region the code was last asked into memory for)
+
+
 def _read_ahead(game):
     """A walk's modules, data files and small pictures, on a polite thread of its own (pace.spawn), tagged "files": never in
     the workers' queue ahead of the next area's scene, and standing aside while a step is held for one (12-20: in the
@@ -341,7 +380,8 @@ def _read_ahead(game):
 
     def run():
         pace.tag("files")
-        _read_modules()
+        _CODE_AT[0] = _region(game)   # (12-20: not the program code here - it was just loaded, and asking 340 MB of it
+        _read_modules()               #  in kept the disk from a first step's own import: 473 ms)
         _read_data(game)
         _touch_sheets(game)
     pace.spawn(run)
@@ -381,6 +421,10 @@ def tick(state):
         while _DRAWN:
             _DRAWN.pop().neighbours = []
         return
+    if _MODS and _CODE_AT[0] not in (None, _region(game)):   # (another region: the code asked in again, 12-20)
+        _CODE_AT[0] = _region(game)
+        from src.core import pace as _pc
+        _pc.spawn(prefetch_code)
     if not _MODS:   # (12-19: the modules a walk first asks for read ahead - 50 ms of the step into a route after a save loads)
         _MODS.append(True)
         _read_ahead(game)

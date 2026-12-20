@@ -265,6 +265,8 @@ _on[0] = False
 _sm._region = _reg
 check(not _opened and _cd._UP["PALDEA"] and len(_dn._DEX_H) > 1000 and _fig, "a walk's data files are in memory before a step asks for them (%s)" % (_opened or "none opened"))
 
+check(sys.platform != "win32" or _sm.prefetch_code(), "the game's program code asked into memory (Windows' PrefetchVirtualMemory)")
+
 print("every ready file on disk still matches its scene file:")
 stale = []
 n = 0
