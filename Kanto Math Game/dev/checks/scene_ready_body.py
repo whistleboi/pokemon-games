@@ -4,6 +4,7 @@
 # on disk still matches its scene file (one that doesn't is never read).
 #   bash dev/checks/run.sh scene_ready
 import json
+import sys
 import time
 
 import numpy as np
@@ -185,6 +186,30 @@ for s in (1, 3):
     f.seen = set(_r.sample(every, 30))
     ok.append(_like(m, f, s))   # (forgotten again)
     check(all(ok), "%d px a tile: a few seen, many, all, gates changed, forgotten %s" % (s, ok))
+
+print("the threads working ahead and the frame (src/core/pace.py, 12-20):")
+import threading as _thr
+from src.core import pace as _pace
+_ts = []
+for _ in range(20):
+    t = time.perf_counter()
+    _pace.wait(_thr.Event(), 0.005)
+    _ts.append((time.perf_counter() - t) * 1000)
+check(sorted(_ts)[10] < 9, "a 5 ms wait on a worker takes about that, not a 15 ms tick (%.1f ms)" % sorted(_ts)[10])
+_md = os.path.join(os.environ.get("TEMP", "."), "scene_ready_mod_%d" % os.getpid())
+os.makedirs(_md, exist_ok=True)
+_mn = "pm_slow_import_%d" % os.getpid()
+open(os.path.join(_md, _mn + ".py"), "w").write("def f():\n    pass\nfor _ in range(200000):\n    f()\n")
+sys.path.insert(0, _md)
+_pace.busy(True)   # (a frame being worked out all the while: a thread that paused in the import would take seconds)
+t = time.perf_counter()
+_w = _pace.spawn(lambda: __import__(_mn))
+_w.join(30)
+_im = time.perf_counter() - t
+_pace.busy(False)
+sys.path.remove(_md)
+__import__("shutil").rmtree(_md, ignore_errors=True)
+check(_mn in sys.modules and _im < 1.5, "a worker never pauses in the middle of an import, its lock held (%.2f s)" % _im)
 
 print("every ready file on disk still matches its scene file:")
 stale = []

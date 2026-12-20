@@ -37,7 +37,14 @@ def wait(ev, timeout):
     was = not _IDLE.is_set()
     _IDLE.set()
     try:
-        return ev.wait(timeout)
+        if timeout >= 0.017:
+            return ev.wait(timeout)
+        end = time.perf_counter() + timeout   # (Windows wakes a timed wait on its own 15 ms tick: one of 5 ms ran to 15 and
+        while not ev.is_set():                #  made the frames on the way to a seam 40 ms; short sleeps keep time, 12-20)
+            if time.perf_counter() >= end:
+                return False
+            time.sleep(0.0005)
+        return True
     finally:
         if was:
             _IDLE.clear()
@@ -58,20 +65,31 @@ def tag(what):
     _FREE.tag = what
 
 
+def _importing(frame):
+    """This thread is in the middle of an import: it holds that module's lock, and the game loop may want the same one."""
+    while frame is not None:
+        if frame.f_code.co_filename == "<frozen importlib._bootstrap>":
+            return True
+        frame = frame.f_back
+    return False
+
+
 def _pace(frame, event, arg):
     if _RUSH[0]:
         t = getattr(_FREE, "tag", None)
         if t is not None and t not in _RUSH[1] and event in ("call", "c_call"):   # (another area's work: aside till the held
             #                                                                           step is over - a C call too: a loop of
             #                                                                           builtins makes no Python calls, 12-19)
-            _CALM.wait(PAUSE_MAX)
+            if not _CALM.is_set() and not _importing(frame):
+                _CALM.wait(PAUSE_MAX)
         return
     if _IDLE.is_set() or event not in ("call", "c_call"):   # (a C call too: numpy's loops)
         return
     now = time.perf_counter()
     if now < getattr(_FREE, "until", 0.0):
         return
-    _IDLE.wait(PAUSE_MAX)
+    if not _importing(frame):   # (paused in one, it held the loop up too: 50-60 ms, Hisui's first steps - 12-20)
+        _IDLE.wait(PAUSE_MAX)
     _FREE.until = time.perf_counter() + SLACK
 
 
