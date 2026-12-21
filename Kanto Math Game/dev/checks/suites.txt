@@ -586,6 +586,7 @@ paldea_centers         paldea   look   # (12-12, F14: every Center stand Scarlet
 paldea_lp              paldea   quick   # (12-12, F9: League Points, materials, the TM Machine; hidden items new each day; mass outbreaks)
 paldea_raids           paldea   quick   # (12-12, F9: Tera Raid rules - a crystal's raid of the day, own moves, shield, cheers, time, rewards)
 paldea_bosses          paldea   quick   # (12-12, F8: the boss bar, Terapagos's phases, the Guardian of Paradise, Area Zero's tag battles, the Titans' chases, Stellar once a type)
+wild_near              paldea   maps,quick   # (12-20: wild Pokemon kept about you on the big open maps, Hisui's spawners doubled)
 paldea_jump            paldea   quick   # (12-20: Koraidon / Miraidon's jump by B, Space or the button; climbing and gliding started from it, no glide down where you couldn't have got to)
 paldea_rides           paldea   quick   # (12-12, F11: Koraidon / Miraidon's Dash, High Jump, Glide, Climb and Fly from their Titans, Kitakami's water, Scarlet's prize money, daily coaches, the Champion Ribbon and Sporty Cap)
 paldea_ninja           paldea   look    # (12-15, sign-off 7: Atticus's two ninja suits on every character, walking and riding)

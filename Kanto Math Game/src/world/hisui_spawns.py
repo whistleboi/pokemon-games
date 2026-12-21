@@ -16,6 +16,7 @@ import time
 ACTIVE = 30      # (tiles: spawners this close keep their groups out)
 FAR = 42         # (further than this: its Pokemon go back in, unless one is after you)
 NEAR_YOU = 6     # (a new one never pops out right beside you - only on arriving)
+TIMES_OUT = 2    # (the file's numbers, doubled: "at least 2x the wild pokemon", Jordan 12-20; a spot only an alpha has stays its own)
 RESPAWN = 90.0   # (seconds before a beaten / caught one's place is filled again)
 EVERY = 0.5      # (seconds between looks)
 TIMES = {"morning": 0, "day": 1, "evening": 2, "night": 3, "late_night": 3}
@@ -184,7 +185,7 @@ def tick(ds, now=None, rng=None):
         if one is None:   # (this look's is out)
             continue
         if want is None:   # (come into reach: its whole group, never right beside you)
-            want = st["want"][i] = rng.randint(int(sp["n"][0]), int(sp["n"][1]))
+            want = st["want"][i] = rng.randint(int(sp["n"][0]), int(sp["n"][1])) * (1 if all(s[4] for s in sp["slots"]) else TIMES_OUT)
             n = want - len(live)
             if one or "wild_owed" in f.__dict__:   # (a floor come into over a seamless edge too: 12-18, Jordan "cut pauses")
                 n = min(n, 1)

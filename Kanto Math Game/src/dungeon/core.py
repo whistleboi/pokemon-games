@@ -1015,8 +1015,8 @@ class Run:
                 f.wild_owed = n - 1
                 self._spawn_wild(f, far=True)
 
-    def _spawn_wild(self, floor, avoid_room=None, far=False):
-        spot = _free_tile(floor, self.rng, avoid=avoid_room.tiles() if avoid_room else (), prefer_grass=True,
+    def _spawn_wild(self, floor, avoid_room=None, far=False, at=None):
+        spot = at or _free_tile(floor, self.rng, avoid=avoid_room.tiles() if avoid_room else (), prefer_grass=True,
                           far_from=self.player if far else floor.start, min_dist=self.RESPAWN_FAR if far else 5)
         if spot is None:
             return None

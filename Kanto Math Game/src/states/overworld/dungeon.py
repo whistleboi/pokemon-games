@@ -5806,6 +5806,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def update(self):
         if getattr(self, "run", None) is not None:   # (the seamless trial: the next areas streamed in, 12-18 - src/world/seamless.py)
             __import__("src.world.seamless", fromlist=["tick"]).tick(self)
+            __import__("src.world.wild_near", fromlist=["tick"]).tick(self)   # (big open maps: kept about you, Jordan 12-20)
             self.run.owed_wild()
         if getattr(self, "_spin", 0) and getattr(self, "run", None) is not None:   # (an Orange ring whirlpool spinning you: no moving meanwhile)
             return self._spin_tick()
