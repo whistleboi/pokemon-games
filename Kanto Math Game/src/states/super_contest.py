@@ -545,7 +545,8 @@ class SuperContestState(GameState):
         """The panel under the stage: your moves, or the Judges; and what the move does."""
         rpg.gilded_frame(screen, self.box_rect.inflate(-8, -8), CATEGORY_COLOR[self.category])
         if self.phase == "MOVE":
-            on = next((i for i, b in enumerate(self.buttons) if b.rect.collidepoint(pygame.mouse.get_pos())), 0)
+            on = rpg.pointed(self.buttons)
+            on = self.buttons.index(on) if on else 0
             move = self.player.moves[min(on, len(self.player.moves) - 1)]
         else:
             move = self.move

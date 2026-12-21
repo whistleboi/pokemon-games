@@ -4,10 +4,9 @@ import pygame
 import os
 from src.states.base import GameState
 from src.ui.widgets import Button, ItemCard
-from src.ui.panels import CommandButton
-from src.ui import theme
-from src.utils import Utils
-from src.config import WHITE, GREEN, RED
+from src.ui import rpg, theme
+from src.ui.rpg import RpgButton
+from src.config import GREEN, RED
 from src.pokemon.contest import feed_pokeblock, POKEBLOCKS, ALL_POKEBLOCKS, MAX_CONDITION
 from src.pokemon import items as itemlib
 from src.pokemon import pp as pplib
@@ -17,6 +16,32 @@ from src.states.systems.evolution_scene import EvolutionState
 from src.states.systems.party_menu import PokemonPartyMenuState
 from src.states.systems.town_services import UnownReportState
 from src.ui.mon_tags import fit_sprite
+
+
+ACCENT = (206, 116, 40)
+
+
+class BagCard(ItemCard):
+    """An item in the open pocket: a gilded row with its picture, name and count; dimmed if it can't be used now."""
+
+    def draw(self, surface):
+        if not self.visible:
+            return
+        r, on = self.rect, rpg.pointed([self]) is self
+        rpg.inset(surface, r, fill=theme.mix(ACCENT, rpg.LEATHER, 0.55) if on else rpg.LEATHER, line=rpg.GOLD if on else rpg.GOLD_DARK)
+        if on:
+            pygame.draw.rect(surface, rpg.GOLD, r, 2, border_radius=6)
+        x = r.x + 12
+        if self._icon:
+            surface.blit(self._icon, (x, r.centery - 20))
+        x += 52
+        color = rpg.INK if self.usable else (150, 138, 122)
+        count = f"x{self.qty}"
+        font = self.font
+        if font.size(self.name)[0] > r.right - x - 34 - font.size(count)[0]:
+            font = theme.FONTS.get("caption", font)
+        rpg.ink_text(surface, self.name, font, x, r.centery, color=color)
+        rpg.gold_text(surface, count, self.font, r.right - 14, r.centery, align="right", color=rpg.GOLD if self.usable else color)
 
 
 # [REF-0032: Bag System]
@@ -35,36 +60,33 @@ class BagState(GameState):
         self.current_page = 0
         self.pocket_tabs = []
         f = game.assets.fonts
-        H = theme.HEADER_H
-        gap = 10
+        gap = 8
         tab_w = (game.width - 48 - gap * (len(self.pages) - 1)) // len(self.pages)
+        tf = f["label"] if max(f["label"].size(n)[0] for n in self.pages) <= tab_w - 72 else f["caption"]
         for i, name in enumerate(self.pages):
-            tf = f["label"] if f["label"].size(name)[0] <= tab_w - 24 else f["caption"]
-            self.pocket_tabs.append(CommandButton((24 + i * (tab_w + gap), H + 14, tab_w, 50), name, tf,
-                                                  (lambda i=i: self.open_pocket(i)), bg_color=theme.TAB_OFF,
-                                                  autosize=False))
+            self.pocket_tabs.append(RpgButton((24 + i * (tab_w + gap), 84, tab_w, 50), name, tf,
+                                              (lambda i=i: self.open_pocket(i)), accent=ACCENT,
+                                              icon=game.assets.get_item_image(self.POCKET_ICON[name])))
 
-        self.btn_back = CommandButton((16, 14, 140, 56), "BACK", f["button"], self.go_back, bg_color=theme.BACK,
-                                      autosize=False)
+        self.btn_back = RpgButton((24, 16, 150, 50), "BACK", f["button"], self.go_back)
 
         # (The tabs pick the pocket; these stay for anything that turns pockets in order.)
         cy = game.height // 2
         self.btn_prev = Button((20, cy - 30, 60, 60), "<", f["med"], self.prev_page, visible=False)
         self.btn_next = Button((game.width - 80, cy - 30, 60, 60), ">", f["med"], self.next_page, visible=False)
-        # The menu frame: the pocket's items as cards, the bar along the bottom (the item under the
-        # pointer, the page buttons). A full pocket is split into pages.
-        self.list_rect = pygame.Rect(24, H + 14 + 50 + 16, game.width - 48, 0)
-        self.bar_rect = pygame.Rect(16, game.height - 86, game.width - 32, 78)
-        self.list_rect.height = self.bar_rect.top - 12 - self.list_rect.top
+        # The item you're on at the left, large, with what it does; the pocket's items beside it. A full pocket is
+        # split into pages.
+        self.info_rect = pygame.Rect(24, 148, 372, game.height - 172)
+        self.panel_rect = pygame.Rect(410, 148, game.width - 434, game.height - 172)
+        self.list_rect = pygame.Rect(self.panel_rect.x + 20, self.panel_rect.y + 20, self.panel_rect.w - 40, self.panel_rect.h - 92)
+        self.last_on = None
         self.item_page = 0
         self.item_page_count = 1
-        bh = self.bar_rect.h - 28
-        self.btn_items_up = CommandButton((self.bar_rect.right - 18 - 230, self.bar_rect.y + 12, 110, bh), "UP",
-                                          f["label"], lambda: self.turn_item_page(-1),
-                                          bg_color=theme.ACCENT["bag"], autosize=False)
-        self.btn_items_down = CommandButton((self.bar_rect.right - 18 - 110, self.bar_rect.y + 12, 110, bh), "DOWN",
-                                            f["label"], lambda: self.turn_item_page(1),
-                                            bg_color=theme.ACCENT["bag"], autosize=False)
+        y = self.panel_rect.bottom - 62
+        self.btn_items_up = RpgButton((self.panel_rect.centerx - 220, y, 130, 44), "UP", f["label"],
+                                      lambda: self.turn_item_page(-1), accent=ACCENT)
+        self.btn_items_down = RpgButton((self.panel_rect.centerx + 90, y, 130, 44), "DOWN", f["label"],
+                                        lambda: self.turn_item_page(1), accent=ACCENT)
 
         self.item_buttons = []
         self.case_open = None   # (a collection case opened: its contents instead of the pocket's; src/pokemon/cases.py)
@@ -74,6 +96,8 @@ class BagState(GameState):
     #  cases be in their own tab?" - every case sits in CASES, and every pocket is in name order)
     POCKETS = ("ITEMS", "MEDICINE", "POKE BALLS", "BERRIES", "KEY ITEMS", "CASES")
     BATTLE_POCKETS = ("MEDICINE", "POKE BALLS", "BERRIES", "BATTLE ITEMS")
+    POCKET_ICON = {"ITEMS": "ESCAPE_ROPE", "MEDICINE": "POTION", "POKE BALLS": "POKE_BALL", "BERRIES": "ORAN_BERRY",
+                   "KEY ITEMS": "TOWN_MAP", "CASES": "COIN_CASE", "BATTLE ITEMS": "X_ATTACK"}
     MEDICINE = tuple(itemlib.MEDICINE) + tuple(k for k in pplib.PP_ITEMS if not k.endswith("_BERRY"))
     BATTLE_ITEMS = ("DAMP_ROCK", "HEAT_ROCK", "SMOOTH_ROCK", "ICY_ROCK") + tuple(itemlib.BATTLE)
     # Usable from the Bag (anything else says there's no use for it right now).
@@ -211,12 +235,12 @@ class BagState(GameState):
         self.item_buttons = []
 
         for i, tab in enumerate(self.pocket_tabs):  # the open pocket stands out
-            tab.bg_color = theme.ACCENT["bag"] if i == self.current_page else theme.TAB_OFF
+            tab.active = i == self.current_page
         if self.case_open and not cases.contents(self.case_open, self.game.story_manager.inventory):
             self.case_open = None   # (its last item used up)
         items_to_show = self.pocket_items(self.pages[self.current_page])
 
-        cols, gap, btn_h = 2, 12, 58
+        cols, gap, btn_h = 2, 8, 54
         col_w = (self.list_rect.w - gap * (cols - 1)) // cols
         rows = max(1, (self.list_rect.h + gap) // (btn_h + gap))
         per_page = rows * cols
@@ -227,6 +251,7 @@ class BagState(GameState):
         items_to_show = items_to_show[self.item_page * per_page:(self.item_page + 1) * per_page]
 
         if not items_to_show:
+            self.last_on = None
             return
 
         from src.world import hms
@@ -242,9 +267,9 @@ class BagState(GameState):
                     if icon is not None:
                         break
                     icon = self.game.assets.get_item_image(k)
-                self.item_buttons.append(ItemCard((x, y, col_w, btn_h), cases.name(item_key), qty,
-                                                  self.game.assets.fonts["label"], (lambda c=item_key: self.open_case(c)),
-                                                  icon=icon, usable=True, key=item_key))
+                self.item_buttons.append(BagCard((x, y, col_w, btn_h), cases.name(item_key), qty,
+                                                 self.game.assets.fonts["label"], (lambda c=item_key: self.open_case(c)),
+                                                 icon=icon, usable=True, key=item_key))
                 continue
             can_use = (qty > 0 or item_key == "EVERSTONE") and self.usable(item_key)
             callback = ((lambda k=item_key: self.use_item(k)) if can_use
@@ -256,9 +281,9 @@ class BagState(GameState):
                 if os.path.exists(egg_path):
                     icon = pygame.image.load(egg_path).convert_alpha()
 
-            self.item_buttons.append(ItemCard((x, y, col_w, btn_h), hms.item_name(item_key), qty,
-                                              self.game.assets.fonts["label"], callback, icon=icon,
-                                              usable=can_use, key=item_key))
+            self.item_buttons.append(BagCard((x, y, col_w, btn_h), hms.item_name(item_key), qty,
+                                             self.game.assets.fonts["label"], callback, icon=icon,
+                                             usable=can_use, key=item_key))
 
         for btn in self.item_buttons:
             self.game.ui_manager.add_element(btn)
@@ -1489,47 +1514,62 @@ class BagState(GameState):
         self._back_to_bag([msg])
 
     def draw(self):
-        """The menu frame (src/ui/theme.py) in the Bag's orange: pocket tabs, item cards, and the
-        bar with what the item under the pointer does."""
-        screen = self.game.screen
-        f = self.game.assets.fonts
-        accent = theme.ACCENT["bag"]
-        title = f"BAG: {cases.name(self.case_open).upper()}" if self.case_open else "BAG"
-        theme.menu_background(screen, accent, title, f["button"], title_x=176)
-        Utils.draw_text_outline(screen, f"${self.game.story_manager.money}", f["button"], WHITE,
-                                self.game.width - 24, theme.HEADER_H // 2 - 4, align="right",
-                                outline_color=theme.shade(accent, 0.45), thickness=3)
+        """The Royal RPG look (UI polish batch 6, 12-20): the pockets along the top, the item you're on at the left with
+        what it does, the pocket's items beside it."""
+        screen, f = self.game.screen, self.game.assets.fonts
+        W = self.game.width
+        rpg.leather_background(screen, ACCENT)
+        title = cases.name(self.case_open).upper() if self.case_open else "BAG"
+        rpg.ribbon(screen, W // 2, 12, title, f["button"], ACCENT)
+        money = f"${self.game.story_manager.money}"
+        purse = pygame.Rect(0, 18, f["button"].size(money)[0] + 64, 46)
+        purse.right = W - 24
+        rpg.inset(screen, purse, fill=rpg.LEATHER_DARK, line=rpg.GOLD)
+        pygame.draw.circle(screen, rpg.GOLD_DARK, (purse.x + 26, purse.centery), 13)
+        pygame.draw.circle(screen, rpg.GOLD, (purse.x + 26, purse.centery), 10)
+        pygame.draw.circle(screen, rpg.GOLD_LIGHT, (purse.x + 26, purse.centery), 6, 2)
+        rpg.gold_text(screen, money, f["button"], purse.right - 16, purse.centery, align="right", color=rpg.GOLD_LIGHT)
+        rpg.gilded_frame(screen, self.panel_rect, ACCENT)
+        self._draw_info(screen, f)
         if not self.item_buttons:
-            theme.shadow_text(screen, "Nothing in this pocket yet.", f["s_med"], self.list_rect.centerx,
-                              self.list_rect.centery, color=(200, 206, 222), shadow=theme.MENU_BG, align="center")
-
-        mouse = pygame.mouse.get_pos()
-        hovered = next((b for b in self.item_buttons if b.rect.collidepoint(mouse)), None)
-        if hovered is not None and cases.is_case(hovered.key):
-            line = f"{hovered.name}: {cases.describe(hovered.key, self.game.story_manager.inventory)}"
-        elif hovered is not None:
-            from src.pokemon import items as itemlib_
-            text = itemlib_.describe(hovered.key) or (
-                "Tap to use it." if hovered.usable else "Tap to see when it's used.")
-            line = f"{hovered.name}: {text}"
-        elif self.case_open:
-            line = f"In the {cases.name(self.case_open)}: tap an item to use it. BACK closes the case."
-        else:
-            line = "Tap an item to use it."
-        bf = f["label"]
-        from src.ui.dialogue import wrap_text
-        right = self.btn_items_up.rect.x - 90 if self.item_page_count > 1 else self.bar_rect.right - 32
-        rows = wrap_text(line, bf, right - self.bar_rect.x - 32)[:2]
-        theme.draw_textbox(screen, self.bar_rect)
-        lh = bf.get_linesize() + 4
-        top = self.bar_rect.centery - lh * len(rows) // 2 - 1
-        for k, row in enumerate(rows):
-            theme.shadow_text(screen, row, bf, self.bar_rect.x + 32, top + k * lh)
+            rpg.ink_text(screen, "Nothing in this pocket yet.", f["s_med"], self.panel_rect.centerx, self.panel_rect.centery,
+                         align="center", color=rpg.INK_DIM)
         if self.item_page_count > 1:
-            theme.shadow_text(screen, f"{self.item_page + 1}/{self.item_page_count}", f["s_med"],
-                              self.btn_items_up.rect.x - 16, self.bar_rect.centery - 14, align="right")
-
+            rpg.gold_text(screen, f"{self.item_page + 1} / {self.item_page_count}", f["s_med"], self.panel_rect.centerx,
+                          self.btn_items_up.rect.centery, align="center")
         self.game.ui_manager.draw(screen)
+
+    def _shown(self):
+        """The item the left side is about: the one you're on, else the last one, else the first."""
+        on = rpg.pointed(self.item_buttons)
+        if on is not None:
+            self.last_on = on.key
+        return next((b for b in self.item_buttons if b.key == self.last_on), self.item_buttons[0] if self.item_buttons else None)
+
+    def _draw_info(self, screen, f):
+        r = self.info_rect
+        rpg.gilded_frame(screen, r, ACCENT)
+        stage = pygame.Rect(r.x + 24, r.y + 24, r.w - 48, 200)
+        rpg.inset(screen, stage, fill=theme.mix(ACCENT, rpg.LEATHER_DARK, 0.82), line=rpg.GOLD_DARK)
+        rpg.poke_ball(screen, stage.center, 84, rpg.GOLD, 34)
+        card = self._shown()
+        if card is None:
+            return
+        if card.icon:
+            rpg.shine(screen, stage.center, 74, ACCENT)
+            big = pygame.transform.scale(card.icon, (120, 120))
+            screen.blit(big, big.get_rect(center=stage.center))
+        font = theme.readable_font(f["s_med"], card.name, pygame.Rect(0, 0, r.w - 48, 60))
+        rpg.gold_text(screen, card.name, font, r.centerx, stage.bottom + 34, align="center", color=rpg.GOLD_LIGHT)
+        case = cases.is_case(card.key)
+        rpg.ink_text(screen, f"{card.qty} kind{'s' * (card.qty != 1)} inside" if case else f"You have {card.qty}", f["label"], r.centerx,
+                     stage.bottom + 68, align="center", color=rpg.INK_DIM)
+        rpg.divider(screen, r.x + 40, stage.bottom + 92, r.w - 80, gem=ACCENT)
+        text = (cases.describe(card.key, self.game.story_manager.inventory) if case else itemlib.describe(card.key)
+                or ("An item for your journey." if card.usable else "Tap it to see when it's used."))
+        rpg.wrapped(screen, text, f["label"], r.x + 28, stage.bottom + 122, r.w - 56, step=30, rows=6)
+        rpg.ink_text(screen, "Tap to open" if case else "Tap to use" if card.usable else "No use right now", f["caption"],
+                     r.centerx, r.bottom - 32, align="center", color=rpg.GOLD if card.usable else rpg.INK_DIM)
 
 
 class ItemCountState(GameState):
@@ -1542,15 +1582,15 @@ class ItemCountState(GameState):
         self.preview, self.on_use = preview, on_use
         self.count = 1
         fonts = game.assets.fonts
-        cx, y = game.width // 2, game.height - 230
-        self.buttons = [Button((cx - 330 + i * 135, y, 120, 64), label, fonts["small"],
-                               (lambda d=d: self.change(d)), autosize=False)
+        cx, y = game.width // 2, game.height - 206
+        self.buttons = [RpgButton((cx - 330 + i * 135, y, 120, 60), label, fonts["small"],
+                                  (lambda d=d: self.change(d)), accent=ACCENT, gem=False)
                         for i, (label, d) in enumerate((("-10", -10), ("-1", -1), ("+1", 1), ("+10", 10),
                                                         ("MAX", most)))]
-        self.buttons.append(Button((cx - 270, y + 90, 250, 70), "USE", fonts["small"],
-                                   lambda: self.on_use(self.count), bg_color=GREEN, autosize=False))
-        self.buttons.append(Button((cx + 20, y + 90, 250, 70), "CANCEL", fonts["small"],
-                                   lambda: self.on_use(0), bg_color=RED, autosize=False))
+        self.buttons.append(RpgButton((cx - 270, y + 86, 250, 66), "USE", fonts["small"],
+                                      lambda: self.on_use(self.count), accent=GREEN))
+        self.buttons.append(RpgButton((cx + 20, y + 86, 250, 66), "CANCEL", fonts["small"],
+                                      lambda: self.on_use(0), accent=RED))
         img = pokemon.image or pokemon.sidebar_image
         self.sprite = pygame.transform.scale(img, (220, 220)) if img else None
 
@@ -1577,17 +1617,26 @@ class ItemCountState(GameState):
         cx = self.game.width // 2
         from src.world import hms
         name = hms.item_name(self.item).upper()
-        theme.menu_background(screen, theme.ACCENT["bag"], "USE HOW MANY?", fonts["button"], title_x=24)
-        Utils.draw_text_outline(screen, f"{name}: {self.game.story_manager.inventory.get(self.item, 0)} in the Bag",
-                                fonts["label"], WHITE, self.game.width - 24, theme.HEADER_H // 2 - 4, align="right",
-                                outline_color=theme.shade(theme.ACCENT["bag"], 0.45), thickness=2)
-        card = pygame.Rect(cx - 360, theme.HEADER_H + 20, 720, 340)
-        theme.card(screen, card, radius=16)
+        rpg.leather_background(screen, ACCENT)
+        rpg.ribbon(screen, cx, 12, "USE HOW MANY?", fonts["button"], ACCENT)
+        rpg.gold_text(screen, f"{name}: {self.game.story_manager.inventory.get(self.item, 0)} in the Bag", fonts["label"],
+                      cx, 96, align="center")
+        card = pygame.Rect(cx - 360, 122, 720, 366)
+        rpg.gilded_frame(screen, card, ACCENT)
+        stage = pygame.Rect(card.x + 24, card.y + 24, 300, card.h - 48)
+        rpg.inset(screen, stage, fill=theme.mix(ACCENT, rpg.LEATHER_DARK, 0.82), line=rpg.GOLD_DARK)
+        rpg.poke_ball(screen, stage.center, 120, rpg.GOLD, 34)
         if self.sprite:
-            spr = fit_sprite(self.sprite, 200, 170)
-            screen.blit(spr, spr.get_rect(center=(cx, card.y + 100)))
-        theme.shadow_text(screen, self.pokemon.display_name.upper(), fonts["s_med"], cx, card.y + 200, align="center")
-        theme.shadow_text(screen, f"x{self.count}", fonts["big"], cx, card.y + 252, align="center")
-        theme.shadow_text(screen, f"{self.preview(self.count)}   (up to {self.most})", fonts["label"], cx,
-                          card.y + 302, color=(110, 116, 136), align="center")
+            spr = fit_sprite(self.sprite, 260, 260)
+            screen.blit(spr, spr.get_rect(center=stage.center))
+        mid = (stage.right + card.right) // 2
+        rpg.gold_text(screen, self.pokemon.display_name.upper(), fonts["s_med"], mid, card.y + 62, align="center", color=rpg.GOLD_LIGHT)
+        img = self.game.assets.get_item_image(self.item)
+        if img:
+            img = pygame.transform.scale(img, (80, 80))
+            screen.blit(img, img.get_rect(center=(mid - 70, card.y + 166)))
+        rpg.ink_text(screen, f"x{self.count}", fonts["big"], mid + 40, card.y + 166, align="center")
+        rpg.divider(screen, stage.right + 40, card.y + 234, card.right - stage.right - 80, gem=ACCENT)
+        rpg.ink_text(screen, str(self.preview(self.count)), fonts["label"], mid, card.y + 268, align="center")
+        rpg.ink_text(screen, f"(up to {self.most})", fonts["label"], mid, card.y + 302, align="center", color=rpg.INK_DIM)
         self.game.ui_manager.draw(screen)

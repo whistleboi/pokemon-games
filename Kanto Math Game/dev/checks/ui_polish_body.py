@@ -428,4 +428,50 @@ while not bl.game_on and n < 9:
 _LB.cook_play(bl, each=lambda gm, k: k == 200 and snap(bl, "blender_spin"))
 check("Perfect timing" in " ".join(map(str, bl.dialogue_box.lines if hasattr(bl.dialogue_box, "lines") else ["Perfect timing"])), "the Blender: pressed in time, the smoothest blend")
 g.change_state(town)
+print("12) batch 6: the Bag and the Pokedex")
+from src.states.systems.bag import BagState, ItemCountState
+from src.states.systems.pokedex import PokedexState, DexEntryState, DexSearchState
+story.inventory.clear()
+story.inventory.update({"POTION": 5, "SUPER_POTION": 2, "FULL_HEAL": 3, "REVIVE": 1, "RARE_CANDY": 12, "ORAN_BERRY": 6, "SITRUS_BERRY": 2,
+                        "GREAT_BALL": 4, "ULTRA_BALL": 2, "REPEL": 7, "ESCAPE_ROPE": 1, "NUGGET": 1, "TOWN_MAP": 1, "TM001": 1, "TM002": 1,
+                        "FIRE_STONE": 2, "WATER_STONE": 1, "HELIX_FOSSIL": 1, "MYSTIC_WATER": 1, "KINGS_ROCK": 1, "LEFTOVERS": 1})
+story.money = 12850
+_dlg, g.show_dialogue = g.show_dialogue, lambda *a_, **k_: None
+bag = BagState(g, town); g.change_state(bag)
+for i, name in enumerate(bag.pages):
+    bag.open_pocket(i); snap(bag, "bag_" + name.lower().replace(" ", "_"))
+bag.open_pocket(bag.pages.index("CASES")); bag.item_buttons[0].callback(); snap(bag, "bag_case")
+bag.go_back()
+ic = ItemCountState(g, bag, story.player_team[0], "RARE_CANDY", 12, lambda n_: f"to Lv {n_ + 5}", lambda n_: None); g.change_state(ic); snap(ic, "bag_count")
+g.show_dialogue = _dlg
+rec = g.data.data.setdefault("pokedex", {})
+for pid in (1, 4, 6, 7, 9, 10, 25, 26, 94, 133, 255, 257, 258, 260, 261, 263, 280, 282, 370):
+    rec.setdefault(f"ui{pid}", {"id": pid, "form": "normal", "name": g.assets.pokemon_names.get(str(pid), "?"), "shiny": pid == 260})
+rec["ui2006"] = {"id": 6, "form": "megax", "name": "Charizard", "shiny": False}
+for v_ in ("HOENN", "KANTO"):
+    dx = PokedexState(g, town); g.change_state(dx)
+    dx.set_dex_view(v_)
+    k = next((i for i, e in enumerate(dx.full_dex) if e.get("status") == 2 and e["id"] in (257, 6)), 0)
+    dx.index = 0; dx._move(k); snap(dx, f"dex_{v_.lower()}")
+check(any(e.get("status") == 2 for e in dx.full_dex), "the Pokedex lists what you own")
+dx.open_picker(); snap(dx, "dex_picker"); dx.picking = None
+en = DexEntryState(g, dx, dx.index); g.change_state(en)
+for p_ in (1, 2, 3):
+    en.page = p_; snap(en, f"dex_entry_{p_}")
+g.data.data.setdefault("seen_pokemon", []).append(262)
+dx = PokedexState(g, town); g.change_state(dx); dx.set_dex_view("HOENN")
+dx.index = next(i for i, e in enumerate(dx.full_dex) if e["id"] == 262); snap(dx, "dex_seen")
+en = DexEntryState(g, dx, dx.index); g.change_state(en); en.page = 2; snap(en, "dex_area")
+check(en.areas and en.area_region, "Mightyena's area page has places")
+en.page = 1; snap(en, "dex_entry_seen")
+dx = PokedexState(g, town); g.change_state(dx)
+dx.dex_views = lambda: ["KANTO", "ORANGE", "JOHTO", "HOENN", "SINNOH", "UNOVA", "KALOS", "ALOLA", "GALAR", "HISUI", "PALDEA", "NATIONAL"]
+dx.set_dex_view("HISUI"); dx.index = next((i for i, e in enumerate(dx.full_dex) if e["id"] == 25), 0); dx._move(0); snap(dx, "dex_hisui")
+check(all(0 <= r.x and r.right <= g.width for _v, r in dx.tab_hits) and len(dx.tab_hits) == 12, "every dex has its tab")
+dx.open_picker(); snap(dx, "dex_picker_all"); dx.picking = None
+en = DexEntryState(g, dx, dx.index); g.change_state(en); snap(en, "dex_entry_hisui")
+check(getattr(en, "btn_tasks", None) is not None, "Hisui's entry has its TASKS")
+en.btn_tasks.callback(); _t = (g.states[-1] if isinstance(g.states, list) else g.current_state); snap(_t, "dex_tasks"); _t.go_back()
+srch = DexSearchState(g, dx); g.change_state(srch); srch.s["type1"] = 2; srch.s["shape"] = 5; snap(srch, "dex_search")
+g.change_state(town)
 print(f"##### {len(fails)} failures")

@@ -1,4 +1,5 @@
-"""The Pokedex: regional dexes, the National Dex, and its pages (in Pokemon Journeys' look)."""
+"""The Pokedex: regional dexes, the National Dex, and its pages in the Royal RPG look (UI polish batch 6, 12-20): each
+dex in its region's colour, the Pokemon on a lit stage, its entry in gilded panels. (Journeys' type labels, shapes.)"""
 
 import io
 import json
@@ -7,8 +8,8 @@ import os
 
 import pygame
 from src.states.base import GameState
-from src.ui.panels import CommandButton
-from src.ui import theme
+from src.ui import rpg, theme
+from src.ui.rpg import RpgButton
 from src.utils import Utils
 from src.config import GOLD, sfx_volume
 from src.pokemon.data import Pokemon
@@ -94,9 +95,9 @@ NAME_GROUPS = ("ABC", "DEF", "GHI", "JKL", "MNO", "PQR", "STU", "VWX", "YZ")
 HEIGHTS = (0, 0.5, 1, 1.5, 2, 3, 5, 10, 20, 100)
 WEIGHTS = (0, 5, 10, 25, 50, 100, 200, 500, 1000, 10000)
 UNOWN_FORMS = ["normal"] + list("bcdefghijklmnopqrstuvwxyz") + ["exclamation", "question"]
-BASE, SHADOW = (248, 248, 248), (20, 20, 26)   # (the dark look: light text, dark shadow)
-WHITE_T, BLACK_T = (248, 248, 248), (0, 0, 0)
-ROW_H, ROWS_SHOWN = 32, 10   # the list's rows (Journeys' sizes)
+ROW_H, ROWS_SHOWN = 53, 10   # the list's rows
+LEFT, RIGHT = pygame.Rect(24, 124, 452, 576), pygame.Rect(490, 124, 766, 576)   # (the list page's two panels)
+STAGE = pygame.Rect(48, 186, 404, 318)   # (the Pokemon's stage)
 
 _INFO = {}
 # The dexes in generation order (Jordan, 11-05): the Orange Islands after Johto, Orre after Hoenn.
@@ -143,20 +144,12 @@ def gen_rank(view):
 
 
 class DexFrame:
-    """Journeys' 512 x 384 Pokedex screens drawn on ours: scaled by k, centred; a dark grid at the sides."""
+    """Journeys' Pokedex pictures (type labels, shapes, the owned ball), scaled up crisp and kept."""
 
     def __init__(self, game):
         self.game = game
-        self.k = min(game.width / 512, game.height / 384)
-        self.ox = (game.width - 512 * self.k) / 2
-        self.oy = (game.height - 384 * self.k) / 2
-        self._imgs, self._scaled, self._caps = {}, {}, {}
-
-    def p(self, x, y):
-        return int(self.ox + x * self.k), int(self.oy + y * self.k)
-
-    def r(self, x, y, w, h):
-        return pygame.Rect(int(self.ox + x * self.k), int(self.oy + y * self.k), int(w * self.k), int(h * self.k))
+        self.k = game.height / 384
+        self._imgs, self._scaled = {}, {}
 
     def img(self, name):
         if name not in self._imgs:
@@ -184,42 +177,31 @@ class DexFrame:
                                                                  max(1, int(src.get_height() * k))))
         return self._scaled[key]
 
-    def background(self, screen, name):
-        pic = self.part(name)
-        if pic is None:
-            screen.fill((60, 60, 70))
-            return
-        x0, y0 = self.p(0, 0)
-        if x0 > 0:  # the sides: the menus' drifting grid
-            theme.grid_background(screen)
-        screen.blit(pic, (x0, y0))
-
-    def text(self, screen, s, x, y, align=0, color=BASE, shadow=SHADOW, font=None):
-        """Essentials' text: at (x, y) of the 512 x 384 screen, the top of its 32-high line (its capitals
-        centred in the line, whatever our font's size); 0 left, 1 right, 2 centred."""
-        font = font or self.game.assets.fonts["button"]
-        s = str(s)
-        img = font.render(s, True, color)
-        if font not in self._caps:
-            cap = font.render("H", True, (0, 0, 0)).get_bounding_rect()
-            self._caps[font] = cap.y + cap.h / 2
-        px, py = self.p(x, y + 16)
-        py = int(py - self._caps[font])
-        if align == 1:
-            px -= img.get_width()
-        elif align == 2:
-            px -= img.get_width() // 2
-        if shadow:
-            screen.blit(font.render(s, True, shadow), (px + 2, py + 2))
-        screen.blit(img, (px, py))
-        return img.get_width()
-
-    def type_label(self, screen, t, x, y):
-        """A type's label (icon_types.png: 96 x 32 a row) at (x, y)."""
+    def type_label(self, screen, t, x, y, k=1.25):
+        """A type's label (icon_types.png: 96 x 32 a row), its corner at (x, y) on screen. Returns its width."""
         row = TYPE_ROWS.index(t) if t in TYPE_ROWS else 9
-        pic = self.part("icon_types", (0, row * 32, 96, 32))
+        pic = self.part("icon_types", (0, row * 32, 96, 32), k)
         if pic:
-            screen.blit(pic, self.p(x, y))
+            screen.blit(pic, (x, y))
+        return int(96 * k)
+
+
+def dex_color(view):
+    return rpg.region_color(SUB_DEXES[view][0] if view in SUB_DEXES else view, (176, 44, 44))
+
+
+def stage(screen, rect, color):
+    """Where a Pokemon stands: a lit panel in the dex's colour, a faint Poke Ball behind."""
+    rpg.inset(screen, rect, fill=theme.mix(color, rpg.LEATHER_DARK, 0.76), line=rpg.GOLD_DARK)
+    r = min(rect.w, rect.h) // 2 - 14
+    rpg.poke_ball(screen, rect.center, r, rpg.GOLD, 30)
+    floor = pygame.Surface((int(r * 1.5), int(r * 0.36)), pygame.SRCALPHA)
+    pygame.draw.ellipse(floor, (0, 0, 0, 70), floor.get_rect())
+    screen.blit(floor, floor.get_rect(center=(rect.centerx, rect.centery + int(r * 0.72))))
+
+
+def shiny_star(screen, center, r, on):
+    Utils.draw_star(screen, GOLD if on else (120, 108, 92), center, r)
 
 
 def fit(img, w, h):
@@ -234,12 +216,11 @@ def fit(img, w, h):
     return pygame.transform.smoothscale(img, (max(1, int(img.get_width() * k)), max(1, int(img.get_height() * k))))
 
 
-def arrow(screen, fr, x, y, d, color=WHITE_T):
-    """A small arrow at (x, y) of the 512 x 384 screen, pointing left (d -1) or right (1)."""
-    pts = [(x + 7 * d, y), (x - 6 * d, y - 9), (x - 6 * d, y + 9)]
-    pts = [fr.p(px, py) for px, py in pts]
+def arrow(screen, x, y, d, color=rpg.GOLD_LIGHT, r=11):
+    """A small gold arrow at (x, y), pointing left (d -1) or right (1)."""
+    pts = [(x + r * d, y), (x - r * d, y - r - 3), (x - r * d, y + r + 3)]
     pygame.draw.polygon(screen, color, pts)
-    pygame.draw.polygon(screen, BLACK_T, pts, max(2, int(fr.k)))
+    pygame.draw.polygon(screen, rpg.BRONZE, pts, 2)
 
 
 def silhouette(img):
@@ -312,11 +293,12 @@ class PokedexState(GameState):
         self.dex_view = here if here in views else views[0]
         self.refresh_dex()
         f = game.assets.fonts
-        side = max(110, int(self.frame.ox) - 20)  # (in the dark sides, clear of the page)
-        self.btn_back = CommandButton((10, 40, side, 56), "BACK", f["button"], self.go_back,
-                                      bg_color=theme.BACK, autosize=False)
-        self.btn_search = CommandButton((game.width - 10 - side, 40, side, 56), "SEARCH",
-                                        f["label"], self.open_search, bg_color=(48, 160, 200), autosize=False)
+        self.hits = {"up": pygame.Rect(RIGHT.right - 52, RIGHT.y + 18, 36, 34), "down": pygame.Rect(RIGHT.right - 52, RIGHT.bottom - 52, 36, 34),
+                     "bar": pygame.Rect(RIGHT.right - 52, RIGHT.y + 56, 36, RIGHT.h - 112), "star": pygame.Rect(LEFT.right - 66, LEFT.y + 14, 48, 44)}
+        self.tab_hits = []          # (the dexes' tabs: view, where)
+        self._thumbs = {}
+        self.btn_back = RpgButton((24, 16, 150, 50), "BACK", f["button"], self.go_back)
+        self.btn_search = RpgButton((game.width - 224, 16, 200, 50), "SEARCH", f["button"], self.open_search)
 
     # ---------------------------------------------------------------- coming and going
     def go_back(self):
@@ -479,7 +461,7 @@ class PokedexState(GameState):
 
     # ---------------------------------------------------------------- input
     def _row_rect(self, i):
-        return self.frame.r(222, 46 + (i - self.top) * ROW_H, 244, ROW_H)
+        return pygame.Rect(RIGHT.x + 18, RIGHT.y + 20 + (i - self.top) * ROW_H, RIGHT.w - 80, ROW_H - 5)
 
     def _move(self, step):
         if not self.full_dex:
@@ -499,9 +481,10 @@ class PokedexState(GameState):
         views = self.dex_views()
         cols = 1 if len(views) <= 7 else 2
         rows = -(-len(views) // cols)
-        w, h = (220 if cols == 1 else 196), 30
-        x0, y0 = 256 - (w * cols + 8 * (cols - 1)) / 2, 200 - (rows * (h + 4) + 36) / 2 + 36
-        return [(v, self.frame.r(x0 + (i // rows) * (w + 8), y0 + (i % rows) * (h + 4), w, h))
+        w, h = 380, 54
+        W, H = self.game.width, self.game.height
+        x0, y0 = W // 2 - (w * cols + 16 * (cols - 1)) // 2, H // 2 - rows * (h + 8) // 2 + 30
+        return [(v, pygame.Rect(x0 + (i // rows) * (w + 16), y0 + (i % rows) * (h + 8), w, h))
                 for i, v in enumerate(views)]
 
     def _pick_events(self, e):
@@ -529,7 +512,6 @@ class PokedexState(GameState):
         self.picking = views.index(self.dex_view) if self.dex_view in views else 0
 
     def handle_events(self, events):
-        fr = self.frame
         for e in events:
             if self.picking is not None:
                 self._pick_events(e)
@@ -558,17 +540,19 @@ class PokedexState(GameState):
                         self.open_picker()
                     else:
                         self.cycle_dex_view(-1 if hit == "<" else 1)
-                elif fr.r(468, 48, 40, 30).collidepoint(pos):
+                elif self.search is None and any(r.collidepoint(pos) for _v, r in self.tab_hits):
+                    self.set_dex_view(next(v for v, r in self.tab_hits if r.collidepoint(pos)))
+                elif self.hits["up"].collidepoint(pos):
                     self._scroll(-ROWS_SHOWN)
-                elif fr.r(468, 346, 40, 30).collidepoint(pos):
+                elif self.hits["down"].collidepoint(pos):
                     self._scroll(ROWS_SHOWN)
-                elif fr.r(468, 78, 40, 268).collidepoint(pos) and len(self.full_dex) > ROWS_SHOWN:
-                    k = (pos[1] - fr.p(0, 78)[1]) / max(1, 268 * fr.k)
+                elif self.hits["bar"].collidepoint(pos) and len(self.full_dex) > ROWS_SHOWN:
+                    k = (pos[1] - self.hits["bar"].y) / self.hits["bar"].h
                     self.top = int(k * (len(self.full_dex) - ROWS_SHOWN))
                     self._scroll(0)
-                elif fr.r(4, 290, 28, 26).collidepoint(pos):  # the shiny star
+                elif self.hits["star"].collidepoint(pos):  # the shiny star
                     self.toggle_shiny_filter()
-                elif fr.r(20, 84, 184, 210).collidepoint(pos):  # its picture: its entry
+                elif STAGE.collidepoint(pos):  # its picture: its entry
                     self.open_entry()
                 else:
                     for i in range(self.top, min(len(self.full_dex), self.top + ROWS_SHOWN)):
@@ -594,112 +578,154 @@ class PokedexState(GameState):
         num = "???" if e["id"] == nown_id else f"{self._species(e['id']):03d}"
         return num, name
 
+    def _types(self, e):
+        sets = self.game.assets.movesets
+        return [t.upper() for t in (sets.get(str(e["id"])) or sets.get(str(self._species(e["id"]))) or {}).get("types", [])][:2]
+
+    def _thumb(self, e):
+        """A row's little picture (its shape only, if you've just seen it)."""
+        key = (e["id"], e.get("form", "normal"), bool(e.get("shiny")), e["status"])
+        if key not in self._thumbs:
+            img = self.game.assets.get_pokemon_image(key[0], key[1], key[2])
+            if img is not None:
+                img = img.subsurface(img.get_bounding_rect())
+                k = min(56 / img.get_width(), 44 / img.get_height())
+                img = pygame.transform.smoothscale(img.convert_alpha(), (max(1, int(img.get_width() * k)), max(1, int(img.get_height() * k))))
+                img = silhouette(img) if e["status"] == 1 else img
+            self._thumbs[key] = img
+        return self._thumbs[key]
+
     def draw(self):
-        screen, fr = self.game.screen, self.frame
-        fr.background(screen, "bg_listsearch" if self.search is not None else "bg_list")
-        title = self.view_title(self.dex_view)
+        screen, fr, f = self.game.screen, self.frame, self.game.assets.fonts
+        W, accent = self.game.width, dex_color(self.dex_view)
+        rpg.leather_background(screen, accent)
+        title = "SEARCH RESULTS" if self.search is not None else self.view_title(self.dex_view)
         if self.show_shinies_only:
             title = "Shiny " + title
-        big = self.game.assets.fonts["dialog"]
-        w = fr.text(screen, title, 256, -1, 2, WHITE_T, BLACK_T, font=big)
-        self.title_hits = {}
+        band = rpg.ribbon(screen, W // 2, 10, title, f["button"], accent, min_w=460)
+        self.title_hits, self.tab_hits = {}, []
         if self.search is None:
-            half = w / 2 / fr.k
-            left, right = max(10, 256 - half - 22), min(502, 256 + half + 22)
-            for key, x, d in (("<", left, -1), (">", right, 1)):
-                arrow(screen, fr, x, 15, d)
-                self.title_hits[key] = fr.r(x - 22, 0, 44, 34)
-            self.title_hits["name"] = fr.r(256 - half - 4, 0, 2 * half + 8, 34)
-        cur = self.full_dex[self.index] if 0 <= self.index < len(self.full_dex) else None
-        if cur and cur.get("status", 0) > 0:
-            self.selected_pkmn_id = cur["id"]
-            fr.text(screen, self._label(cur)[1], 112, 50, 2, font=big)
-            img = fit(self.game.assets.get_pokemon_image(cur["id"], cur.get("form", "normal"), cur.get("shiny", False)),
-                      int(160 * fr.k), int(160 * fr.k))
-            if img is not None:
-                if cur["status"] == 1:
-                    img = silhouette(img)
-                screen.blit(img, img.get_rect(center=fr.p(112, 196)))
-        else:
-            self.selected_pkmn_id = None
-        if self.search is not None:
-            fr.text(screen, "Search results", 112, 304, 2)
-            fr.text(screen, len(self.full_dex), 112, 336, 2)
-        else:
-            fr.text(screen, "Seen:", 42, 304)
-            fr.text(screen, sum(1 for e in self.full_dex if e.get("status", 0) > 0), 182, 304, 1)
-            fr.text(screen, "Owned:", 42, 336)
-            fr.text(screen, sum(1 for e in self.full_dex if e.get("status", 0) == 2), 182, 336, 1)
-        # the shiny star (discreet: bottom left of the counts)
-        cx, cy = fr.p(17, 302)
-        Utils.draw_star(screen, GOLD if self.show_shinies_only else (200, 204, 210), (cx, cy), int(9 * fr.k))
-        # the list
-        own, seen = fr.part("icon_own"), fr.part("icon_seen")
-        f = self.game.assets.fonts["button"]
-        from src.world import hisui_research   # (Hisui's view: Legends: Arceus's Complete / Perfect marks - G11)
-        for i in range(self.top, min(len(self.full_dex), self.top + ROWS_SHOWN)):
-            e = self.full_dex[i]
-            r = self._row_rect(i)
-            if i == self.index:
-                cur_img = fr.part("cursor_list")
-                if cur_img:
-                    screen.blit(cur_img, (r.x, r.y - int(6 * fr.k)))
-            y = 46 + (i - self.top) * ROW_H
-            num, name = self._label(e)
-            if e.get("status", 0) > 0:
-                mark = own if e["status"] == 2 else seen
-                if mark:
-                    screen.blit(mark, fr.p(232, y + 8 - 6))
-                fr.text(screen, f"{num}  {name}", 268, y, font=f)
-                hisui_research.list_mark(self, screen, fr, e, y)
-                if e.get("shiny"):
-                    Utils.draw_star(screen, GOLD, fr.p(452, y + 16), int(5 * fr.k))
-            else:
-                fr.text(screen, f"{num}  ----------", 268, y, font=f)
-        # the scroll bar
-        n = len(self.full_dex)
-        if n > ROWS_SHOWN:
-            slider = fr.img("icon_slider")
-            if slider:
-                if self.top > 0:
-                    screen.blit(fr.part("icon_slider", (0, 0, 40, 30)), fr.p(468, 48))
-                if self.top + ROWS_SHOWN < n:
-                    screen.blit(fr.part("icon_slider", (0, 30, 40, 30)), fr.p(468, 346))
-                box_h = max(40, min(268, int(268 * ROWS_SHOWN / n) + 24))
-                y = 78 + int((268 - box_h) * self.top / max(1, n - ROWS_SHOWN))
-                screen.blit(fr.part("icon_slider", (40, 0, 40, 8)), fr.p(468, y))
-                mid = fr.part("icon_slider", (40, 8, 40, 16))
-                for yy in range(y + 8, y + box_h - 16, 16):
-                    screen.blit(mid, fr.p(468, yy))
-                screen.blit(fr.part("icon_slider", (40, 24, 40, 16)), fr.p(468, y + box_h - 16))
+            for key, x, d in (("<", band.x + 24, -1), (">", band.right - 24, 1)):
+                arrow(screen, x, band.centery, d)
+                self.title_hits[key] = pygame.Rect(x - 24, band.y, 48, band.h)
+            self.title_hits["name"] = band.inflate(-100, 0)
+            views = self.dex_views()
+            if len(views) > 1:
+                self.tab_hits = rpg.region_tabs(screen, views, self.dex_view, f["caption"], 82, 24, W - 24, {v: dex_color(v) for v in views})
+        rpg.gilded_frame(screen, LEFT, accent)
+        rpg.gilded_frame(screen, RIGHT, accent)
+        self._draw_mon(screen, fr, f, accent)
+        self._draw_list(screen, fr, f, accent)
         self.game.ui_manager.draw(screen)
         if self.picking is not None:
             self._draw_picker(screen)
 
+    def _draw_mon(self, screen, fr, f, accent):
+        """The left panel: the Pokemon you're on, and how far you are."""
+        cur = self.full_dex[self.index] if 0 <= self.index < len(self.full_dex) else None
+        stage(screen, STAGE, accent)
+        self.selected_pkmn_id = None
+        if cur and cur.get("status", 0) > 0:
+            self.selected_pkmn_id = cur["id"]
+            num, name = self._label(cur)
+            rpg.ink_text(screen, "No. " + num, f["label"], LEFT.x + 28, LEFT.y + 36, color=rpg.INK_DIM)
+            font = f["button"] if f["button"].size(name)[0] < 220 else f["label"]
+            rpg.gold_text(screen, name, font, LEFT.x + 130, LEFT.y + 36, color=rpg.GOLD_LIGHT)
+            img = fit(self.game.assets.get_pokemon_image(cur["id"], cur.get("form", "normal"), cur.get("shiny", False)),
+                      STAGE.w - 60, STAGE.h - 24)
+            if img is not None:
+                screen.blit(silhouette(img) if cur["status"] == 1 else img, img.get_rect(center=STAGE.center))
+            if cur["status"] == 2:
+                types = self._types(cur)
+                for k, t in enumerate(types):
+                    fr.type_label(screen, t, LEFT.centerx - 63 * len(types) + 126 * k + 3, STAGE.bottom + 12, 1.25)
+            else:
+                rpg.ink_text(screen, "Seen, not caught yet", f["label"], LEFT.centerx, STAGE.bottom + 32, align="center", color=rpg.INK_DIM)
+        else:
+            rpg.ink_text(screen, "?????", f["button"], LEFT.x + 28, LEFT.y + 36, color=rpg.INK_DIM)
+            rpg.gold_text(screen, "?", f["big"], *STAGE.center, align="center", color=theme.mix(accent, rpg.GOLD, 0.4))
+        shiny_star(screen, self.hits["star"].center, 15, self.show_shinies_only)
+        # the counts
+        n, seen = len(self.full_dex), sum(1 for e in self.full_dex if e.get("status", 0) > 0)
+        own = sum(1 for e in self.full_dex if e.get("status", 0) == 2)
+        if self.search is not None:
+            rpg.gold_text(screen, f"{n} found", f["button"], LEFT.centerx, LEFT.bottom - 60, align="center")
+            return
+        for k, (word, v, col) in enumerate((("Seen", seen, rpg.INK_DIM), ("Owned", own, rpg.GOLD))):
+            y = LEFT.bottom - 104 + 44 * k
+            rpg.ink_text(screen, word, f["label"], LEFT.x + 28, y)
+            bar = pygame.Rect(LEFT.x + 116, y - 9, 190, 18)
+            rpg.inset(screen, bar, fill=rpg.LEATHER_DARK, line=rpg.GOLD_DARK)
+            if v and n:
+                pygame.draw.rect(screen, col, (bar.x + 3, bar.y + 3, max(6, int((bar.w - 6) * v / n)), bar.h - 6), border_radius=4)
+            rpg.gold_text(screen, f"{v} / {n}", f["label"], LEFT.right - 26, y, align="right", color=col)
+
+    def _draw_list(self, screen, fr, f, accent):
+        from src.world import hisui_research   # (Hisui's view: Legends: Arceus's Complete / Perfect marks - G11)
+        n = len(self.full_dex)
+        if not n:
+            rpg.ink_text(screen, "Nothing here yet.", f["s_med"], *RIGHT.center, align="center", color=rpg.INK_DIM)
+        ball = fr.part("icon_own", None, 1.0)
+        for i in range(self.top, min(n, self.top + ROWS_SHOWN)):
+            e, r, on = self.full_dex[i], self._row_rect(i), i == self.index
+            st = e.get("status", 0)
+            rpg.inset(screen, r, fill=theme.mix(accent, rpg.LEATHER, 0.45) if on else rpg.LEATHER_DARK if st == 0 else rpg.LEATHER,
+                      line=rpg.GOLD if on else rpg.GOLD_DARK)
+            if on:
+                pygame.draw.rect(screen, rpg.GOLD, r, 2, border_radius=6)
+            num, name = self._label(e)
+            ink = rpg.INK if st == 2 or on else rpg.INK_DIM
+            if st == 2 and ball:
+                screen.blit(ball, ball.get_rect(center=(r.x + 26, r.centery)))
+            rpg.gold_text(screen, num, f["label"], r.x + 52, r.centery, color=rpg.GOLD if st else (110, 96, 78))
+            if not st:
+                pygame.draw.line(screen, (90, 74, 56), (r.x + 186, r.centery), (r.x + 330, r.centery), 2)
+                continue
+            img = self._thumb(e)
+            if img is not None:
+                screen.blit(img, img.get_rect(center=(r.x + 142, r.centery)))
+            rpg.ink_text(screen, name, f["label"], r.x + 186, r.centery, color=ink)
+            x = r.right - 12
+            if st == 2:
+                for t in reversed(self._types(e)):
+                    x -= 78
+                    fr.type_label(screen, t, x, r.centery - 12, 0.78)
+                    x -= 4
+            if e.get("shiny"):
+                x -= 18
+                shiny_star(screen, (x, r.centery), 9, True)
+                x -= 14
+            hisui_research.list_mark(self, screen, e, (x - 18, r.centery))
+        if n > ROWS_SHOWN:   # the scroll bar
+            up, down, bar = self.hits["up"], self.hits["down"], self.hits["bar"]
+            for r, d, live in ((up, -1, self.top > 0), (down, 1, self.top + ROWS_SHOWN < n)):
+                pts = [(r.centerx, r.centery + 9 * d), (r.centerx - 13, r.centery - 8 * d), (r.centerx + 13, r.centery - 8 * d)]
+                pygame.draw.polygon(screen, rpg.GOLD if live else rpg.BRONZE, pts)
+            line = pygame.Rect(bar.centerx - 5, bar.y, 10, bar.h)
+            rpg.inset(screen, line, fill=rpg.LEATHER_DARK, line=rpg.GOLD_DARK)
+            h = max(44, int(bar.h * ROWS_SHOWN / n))
+            grip = pygame.Rect(bar.centerx - 9, bar.y + int((bar.h - h) * self.top / max(1, n - ROWS_SHOWN)), 18, h)
+            pygame.draw.rect(screen, accent, grip, border_radius=8)
+            pygame.draw.rect(screen, rpg.GOLD, grip, 2, border_radius=8)
+
     def _draw_picker(self, screen):
         """The dex list over the page: every dex you have, in generation order."""
-        fr = self.frame
         shade = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
-        shade.fill((0, 0, 0, 150))
+        shade.fill((0, 0, 0, 170))
         screen.blit(shade, (0, 0))
-        cells = self._pick_rects()
-        box = cells[0][1].unionall([r for _v, r in cells]).inflate(int(24 * fr.k), int(24 * fr.k))
-        box.y -= int(26 * fr.k)
-        box.h += int(26 * fr.k)
-        pygame.draw.rect(screen, (232, 56, 56), box, border_radius=int(8 * fr.k))
-        pygame.draw.rect(screen, (24, 24, 24), box, max(2, int(2 * fr.k)), border_radius=int(8 * fr.k))
-        f = self.game.assets.fonts["button"]
-        title = f.render("Choose a Pokédex", True, WHITE_T)
-        screen.blit(title, title.get_rect(center=(box.centerx, box.y + int(18 * fr.k))))
+        f, cells = self.game.assets.fonts, self._pick_rects()
+        box = cells[0][1].unionall([r for _v, r in cells]).inflate(56, 56)
+        box.y -= 34
+        box.h += 34
+        rpg.gilded_frame(screen, box, dex_color(self.dex_view))
+        rpg.ribbon(screen, box.centerx, box.y - 20, "CHOOSE A POKéDEX", f["button"], dex_color(self.dex_view))
         for i, (v, r) in enumerate(cells):
             on = i == self.picking
-            pygame.draw.rect(screen, (150, 40, 40) if on else (52, 52, 60), r, border_radius=int(5 * fr.k))
-            pygame.draw.rect(screen, (255, 255, 255) if on else (12, 12, 16), r, max(2, int(fr.k)),
-                             border_radius=int(5 * fr.k))
-            label = f.render(self.view_title(v), True, BASE)
-            if label.get_width() > r.w - 12:
-                label = pygame.transform.smoothscale(label, (r.w - 12, int(label.get_height() * (r.w - 12) / label.get_width())))
-            screen.blit(label, label.get_rect(center=r.center))
+            rpg.inset(screen, r, fill=theme.mix(dex_color(v), rpg.LEATHER, 0.3 if on else 0.8), line=rpg.GOLD if on else rpg.GOLD_DARK)
+            if on:
+                pygame.draw.rect(screen, rpg.GOLD, r, 2, border_radius=6)
+            rpg.corner_gem(screen, r.x + 24, r.centery, dex_color(v), 9)
+            rpg.ink_text(screen, self.view_title(v), f["label"], r.x + 46, r.centery)
 
 
 class DexEntryState(GameState):
@@ -714,15 +740,12 @@ class DexEntryState(GameState):
         self.index = index
         self.page = page
         f = game.assets.fonts
-        side = max(110, int(self.frame.ox) - 20)
-        self.btn_back = CommandButton((10, 40, side, 56), "BACK", f["button"], self.go_back,
-                                      bg_color=theme.BACK, autosize=False)
-        # the next Pokemon up or down the dex (the keys' up / down), in the right-hand side
-        rx = game.width - 10 - side
-        self.btn_prev = CommandButton((rx, 40, side, 56), "PREV", f["button"], lambda: self._step(-1),
-                                      bg_color=(48, 160, 200), autosize=False)
-        self.btn_next = CommandButton((rx, 108, side, 56), "NEXT", f["button"], lambda: self._step(1),
-                                      bg_color=(48, 160, 200), autosize=False)
+        self.hits = {}
+        self.region_hits = []
+        self.btn_back = RpgButton((24, 16, 150, 50), "BACK", f["button"], self.go_back)
+        # the next Pokemon up or down the dex (the keys' up / down)
+        self.btn_prev = RpgButton((game.width - 304, 16, 134, 50), "PREV", f["button"], lambda: self._step(-1))
+        self.btn_next = RpgButton((game.width - 158, 16, 134, 50), "NEXT", f["button"], lambda: self._step(1))
         self.area_region = None
         self._load()
         from src.world import hisui_research   # (Hisui's view: the research tasks' page - G11)
@@ -836,7 +859,6 @@ class DexEntryState(GameState):
 
     # ---------------------------------------------------------------- input
     def handle_events(self, events):
-        fr = self.frame
         for e in events:
             if e.type == pygame.KEYDOWN:
                 if e.key in (pygame.K_LEFT, pygame.K_RIGHT):
@@ -855,89 +877,99 @@ class DexEntryState(GameState):
                 self.go_back()
             elif e.type == pygame.MOUSEBUTTONDOWN and e.button == 1:
                 pos = e.pos
-                # the tab bar (Journeys' picture): its arrows turn the page; a page's name opens it
-                for page, (x0, x1) in enumerate(((52, 116), (138, 204), (226, 308)), start=1):
-                    if fr.r(x0, 0, x1 - x0, 34).collidepoint(pos):
-                        self.page = page
-                        break
-                else:
-                    if fr.r(8, 0, 44, 34).collidepoint(pos):
-                        self.turn_page(-1)
-                    elif fr.r(308, 0, 44, 34).collidepoint(pos):
-                        self.turn_page(1)
-                    elif self.page == 1 and fr.r(20, 50, 180, 180).collidepoint(pos):
-                        play_cry(self.game, self.pid)
-                    elif self.page == 2 and fr.r(316, 40, 196, 38).collidepoint(pos):
-                        regions = list(dict.fromkeys(r for r, _k in self.areas))
-                        if len(regions) > 1:
-                            self.area_region = regions[(regions.index(self.area_region) + 1) % len(regions)]
-                    elif self.page == 3 and len(self.forms) > 1:
-                        step = -1 if pos[0] < fr.p(256, 0)[0] and fr.r(46, 288, 420, 80).collidepoint(pos) else 1
-                        self.form_idx = (self.form_idx + step) % len(self.forms)
+                hit = next((k for k, r in self.hits.items() if r.collidepoint(pos)), None)
+                region = next((v for v, r in self.region_hits if r.collidepoint(pos)), None)
+                if hit in self.PAGES:
+                    self.page = self.PAGES.index(hit) + 1
+                elif hit in ("<", ">"):
+                    self.turn_page(-1 if hit == "<" else 1)
+                elif hit == "cry":
+                    play_cry(self.game, self.pid)
+                elif self.page == 2 and region:
+                    self.area_region = region
+                elif isinstance(hit, int):
+                    self.form_idx = hit
 
     def update(self):
         pass
 
     # ---------------------------------------------------------------- drawing
     def draw(self):
-        screen = self.game.screen
+        screen, f, W = self.game.screen, self.game.assets.fonts, self.game.width
+        self.accent = dex_color(self.dex.dex_view)
+        self.hits, self.region_hits = {}, []
+        rpg.leather_background(screen, self.accent)
+        rpg.ribbon(screen, W // 2, 10, f"{self.num}  {self.name}", f["button"], self.accent, min_w=440)
+        tabs = rpg.region_tabs(screen, list(self.PAGES), self.PAGES[self.page - 1], f["label"], 82, W // 2 - 260, W // 2 + 260,
+                               {p: self.accent for p in self.PAGES})
+        self.hits.update(dict(tabs))
+        for key, x, d in (("<", tabs[0][1].x - 34, -1), (">", tabs[-1][1].right + 34, 1)):
+            arrow(screen, x, 98, d)
+            self.hits[key] = pygame.Rect(x - 24, 76, 48, 42)
         {1: self._draw_info, 2: self._draw_area, 3: self._draw_forms}[self.page](screen)
-        __import__("src.world.hisui_research", fromlist=["entry_mark"]).entry_mark(self, screen)   # (Hisui: its level, G11)
         self.game.ui_manager.draw(screen)
 
     def _draw_info(self, screen):
-        fr = self.frame
-        fr.background(screen, "bg_info")
+        fr, f = self.frame, self.game.assets.fonts
+        left, right = pygame.Rect(24, 124, 500, 576), pygame.Rect(538, 124, 718, 576)
+        rpg.gilded_frame(screen, left, self.accent)
+        rpg.gilded_frame(screen, right, self.accent)
+        spot = left.inflate(-48, -48)
+        stage(screen, spot, self.accent)
+        self.hits["cry"] = spot
         img = fit(self.game.assets.get_pokemon_image(self.pid, self.entry.get("form", "normal"), self.entry.get("shiny", False)),
-                  int(160 * fr.k), int(160 * fr.k))
+                  spot.w - 40, spot.h - 90)
         if img is not None:
-            screen.blit(img if self.owned else silhouette(img), img.get_rect(center=fr.p(104, 136)))
-        fr.text(screen, f"{self.num}  {self.name}", 246, 36, 0, WHITE_T, BLACK_T, font=self.game.assets.fonts["dialog"])
-        fr.text(screen, "Height", 314, 158)
-        fr.text(screen, "Weight", 314, 190)
-        f = self.game.assets.fonts["button"]
-        if self.owned and self.info:
-            own = fr.part("icon_own")
-            if own:
-                screen.blit(own, fr.p(210, 38))
-            fr.text(screen, f"{self.info.get('kind', '?')} Pokémon", 480, 66, 1)
-            fr.text(screen, f"{self.info.get('height', 0):.1f} m", 470, 158, 1)
-            fr.text(screen, f"{self.info.get('weight', 0):.1f} kg", 482, 190, 1)
+            screen.blit(img if self.owned else silhouette(img), img.get_rect(center=spot.center))
+        rpg.ink_text(screen, "Tap to hear its cry", f["caption"], spot.centerx, spot.bottom - 22, align="center", color=rpg.INK_DIM)
+        known = self.owned and bool(self.info)
+        x, y = right.x + 32, right.y + 44
+        ball = fr.part("icon_own", None, 1.5)
+        if self.owned and ball:
+            screen.blit(ball, ball.get_rect(center=(x + 16, y)))
+        rpg.gold_text(screen, f"{self.info.get('kind', '?') if known else '?????'} Pokémon", f["button"], x + (50 if self.owned else 0), y,
+                      color=rpg.GOLD_LIGHT)
+        if known:
             for k, t in enumerate(self.types[:2]):
-                fr.type_label(screen, t, 296 + 100 * k, 120)
-            foot = None
-            path = os.path.join(self.game.assets.assets_dir, "graphics", "pokedex", "footprints", f"footprint{self.species:03d}.png")
-            if os.path.isfile(path):
-                try:
-                    foot = pygame.image.load(path).convert_alpha()
-                    foot.fill((236, 236, 240, 0), special_flags=pygame.BLEND_RGBA_ADD)  # (light on the dark page)
-                except pygame.error:
-                    foot = None
-            if foot is not None:
-                screen.blit(pygame.transform.scale(foot, (int(foot.get_width() * fr.k), int(foot.get_height() * fr.k))),
-                            fr.p(226, 138))
-            # our words, not the games' entry: where it lives, and its habitat
-            names = list(dict.fromkeys(
-                (self.game.loader.area_data.get("STORY_PROGRESSION", {}).get(k) or {}).get("route_name") or
-                k.replace("_", " ").title() for _r, k in self.areas))
-            lines = []
-            if names:
-                lines.append("Lives in: " + ", ".join(names[:4]) + (" and more." if len(names) > 4 else "."))
-            else:
-                lines.append("Not seen in the wild. Trade, evolve or meet it in the story!")
-            extra = [s for s in (self.info.get("habitat") and f"Habitat: {self.info['habitat']}",
-                                 self.info.get("color") and f"Colour: {self.info['color']}") if s]
-            if extra:
-                lines.append(".  ".join(extra) + ".")
-            from src.ui.dialogue import wrap_text
-            rows = [r for line in lines for r in wrap_text(line, f, int(432 * fr.k))][:4]
-            for k, row in enumerate(rows):
-                fr.text(screen, row, 40, 242 + 30 * k, font=f)
-        else:
-            fr.text(screen, "????? Pokémon", 480, 66, 1)
-            fr.text(screen, "????.? m", 470, 158, 1)
-            fr.text(screen, "????.? kg", 482, 190, 1)
-            fr.text(screen, "Catch it to fill in its page!", 256, 288, 2, font=f)
+                fr.type_label(screen, t, x + 156 * k, y + 34, 1.5)
+        foot = self._footprint() if known else None
+        if foot is not None:
+            box = pygame.Rect(right.right - 142, right.y + 24, 112, 112)
+            rpg.inset(screen, box, fill=rpg.LEATHER_DARK, line=rpg.GOLD_DARK)
+            foot = pygame.transform.scale(foot, (foot.get_width() * 2, foot.get_height() * 2))
+            screen.blit(foot, foot.get_rect(center=box.center))
+        facts = (("HEIGHT", f"{self.info.get('height', 0):.1f} m" if known else "???"), ("WEIGHT", f"{self.info.get('weight', 0):.1f} kg" if known else "???"),
+                 ("HABITAT", self.info.get("habitat") if known else "???"), ("COLOUR", self.info.get("color") if known else "???"))
+        for k, (word, v) in enumerate(facts):
+            r = pygame.Rect(x + (k % 2) * 332, right.y + 156 + (k // 2) * 88, 322, 76)
+            rpg.inset(screen, r, fill=rpg.LEATHER_DARK, line=rpg.GOLD_DARK)
+            rpg.ink_text(screen, word, f["caption"], r.x + 18, r.y + 20, color=rpg.INK_DIM)
+            rpg.ink_text(screen, str(v or "Unknown").title() if k > 1 else v, f["button"], r.x + 18, r.y + 50)
+        y = right.y + 356
+        rpg.divider(screen, x, y, right.w - 64, gem=self.accent)
+        if not known:
+            rpg.ink_text(screen, "Catch it to fill in its page!", f["button"], right.centerx, y + 90, align="center", color=rpg.INK_DIM)
+            return
+        # our words, not the games' entry: where it lives
+        names = list(dict.fromkeys(
+            (self.game.loader.area_data.get("STORY_PROGRESSION", {}).get(k) or {}).get("route_name") or
+            k.replace("_", " ").title() for _r, k in self.areas))
+        rpg.gold_text(screen, "LIVES IN", f["label"], x, y + 32)
+        words = (", ".join(names[:6]) + (" and more." if len(names) > 6 else ".")) if names else \
+            "Not seen in the wild. Trade, evolve or meet it in the story!"
+        rpg.wrapped(screen, words, f["label"], x, y + 66, right.w - 64, step=32, rows=3)
+        __import__("src.world.hisui_research", fromlist=["entry_mark"]).entry_mark(self, screen, (x, right.bottom - 36))   # (Hisui: its level, G11)
+
+    def _footprint(self):
+        path = os.path.join(self.game.assets.assets_dir, "graphics", "pokedex", "footprints", f"footprint{self.species:03d}.png")
+        if not os.path.isfile(path):
+            return None
+        try:
+            foot = pygame.image.load(path).convert_alpha()
+        except pygame.error:
+            return None
+        foot.fill((236, 226, 206, 0), special_flags=pygame.BLEND_RGBA_ADD)  # (light on the dark page)
+        return foot
 
     def _area_map(self, region):
         """(the map picture, {area key: (x, y) on it}) for a region: its town map, else its part of the world's."""
@@ -988,65 +1020,140 @@ class DexEntryState(GameState):
         return None
 
     def _draw_area(self, screen):
-        fr = self.frame
-        fr.background(screen, "bg_area")
-        box = fr.r(18, 50, 476, 316)
+        f = self.game.assets.fonts
+        panel = pygame.Rect(24, 124, self.game.width - 48, 576)
+        rpg.gilded_frame(screen, panel, self.accent)
         region = self.area_region
+        regions = list(dict.fromkeys(r for r, _k in self.areas))
+        box = pygame.Rect(panel.x + 22, panel.y + 22, panel.w - 44, panel.h - 96)
+        if len(regions) > 1:
+            self.region_hits = rpg.region_tabs(screen, regions, region, f["caption"], panel.y + 20, panel.x + 24, panel.right - 24)
+            box.y += 32
+            box.h -= 32
+        rpg.inset(screen, box, fill=rpg.LEATHER_DARK, line=rpg.GOLD_DARK)
         pic, points = self._area_map(region) if region else (None, {})
         spots = []
         if pic is not None:
-            k = min(box.w / pic.get_width(), box.h / pic.get_height())
+            k = min((box.w - 8) / pic.get_width(), (box.h - 8) / pic.get_height())
             size = (int(pic.get_width() * k), int(pic.get_height() * k))
-            m = pygame.transform.smoothscale(pic, size)
-            mr = m.get_rect(center=box.center)
-            screen.blit(m, mr)
+            key = (region, size)
+            if getattr(self, "_map_key", None) != key:   # (scaled once, not every frame)
+                self._map_key, self._map_pic = key, pygame.transform.smoothscale(pic, size)
+            mr = self._map_pic.get_rect(center=box.center)
+            screen.blit(self._map_pic, mr)
+            pygame.draw.rect(screen, rpg.GOLD, mr, 2)
             for _r, key in [a for a in self.areas if a[0] == region]:
                 s = self._spot(key, points)
                 if s:
                     spots.append((int(mr.x + s[0] * k), int(mr.y + s[1] * k)))
-            pulse = 6 + int(3 * (1 + math.sin(pygame.time.get_ticks() / 200)))
+            t = pygame.time.get_ticks() / 200
             for s in dict.fromkeys(spots):
-                pygame.draw.circle(screen, (248, 64, 64), s, pulse)
-                pygame.draw.circle(screen, (255, 255, 255), s, pulse, 2)
-        over = fr.part("overlay_area")
-        if over:
-            screen.blit(over, fr.p(0, 0))
+                ring = pygame.Surface((60, 60), pygame.SRCALPHA)
+                pygame.draw.circle(ring, (*rpg.GOLD_LIGHT, 120), (30, 30), 16 + int(5 * (1 + math.sin(t))), 3)
+                screen.blit(ring, ring.get_rect(center=s))
+                rpg.corner_gem(screen, s[0], s[1], (232, 56, 56), 12)
         if not spots:
-            none = fr.part("overlay_areanone")
-            if none:
-                screen.blit(none, fr.p(108, 188))
-            fr.text(screen, "Area unknown", 256, 192, 2)
-        regions = list(dict.fromkeys(r for r, _k in self.areas))
-        fr.text(screen, (region or "").title(), 420, 43, 2)
-        if len(regions) > 1:
-            arrow(screen, fr, 496, 59, 1, BASE)
-        fr.text(screen, f"{self.name}'s area", 256, 350, 2)
+            plate = pygame.Rect(0, 0, 420, 90)
+            plate.center = box.center
+            rpg.gilded_frame(screen, plate, self.accent)
+            rpg.gold_text(screen, "Area unknown", f["button"], *plate.center, align="center")
+        prog = self.game.loader.area_data.get("STORY_PROGRESSION", {})
+        names = list(dict.fromkeys((prog.get(k) or {}).get("route_name") or k.replace("_", " ").title() for r, k in self.areas if r == region))
+        head, n = (region or "").title() + ": ", len(names)
+        while n > 1 and f["label"].size(head + ", ".join(names[:n]) + " and more")[0] > panel.w - 60:
+            n -= 1
+        line = head + ", ".join(names[:n]) + (" and more" if n < len(names) else "") if names else "Not found in the wild."
+        rpg.ink_text(screen, line, f["label"], panel.centerx, panel.bottom - 38, align="center")
 
     def _draw_forms(self, screen):
-        fr = self.frame
-        fr.background(screen, "bg_forms")
+        f = self.game.assets.fonts
+        W = self.game.width
         mon = self._mon(self.form_idx) if self.owned else None
-        if mon is not None:
-            for img, (x, y) in ((mon[0], (130, 158)), (mon[1], (382, 158))):
-                pic = fit(img, int(180 * fr.k), int(180 * fr.k))
-                if pic is not None:
-                    screen.blit(pic, pic.get_rect(center=fr.p(x, y)))
-        fr.text(screen, self.name, 256, 288, 2)
+        for i, x in enumerate((24, W // 2 + 7)):
+            r = pygame.Rect(x, 124, W // 2 - 31, 424)
+            rpg.gilded_frame(screen, r, self.accent)
+            spot = r.inflate(-44, -44)
+            stage(screen, spot, self.accent)
+            pic = fit(mon[i], spot.w - 40, spot.h - 20) if mon else None
+            if pic is not None:
+                screen.blit(pic, pic.get_rect(center=spot.center))
+            else:
+                rpg.gold_text(screen, "?", f["big"], *spot.center, align="center", color=rpg.GOLD_DARK)
+        strip = pygame.Rect(24, 562, W - 48, 138)
+        rpg.gilded_frame(screen, strip, self.accent)
         label = self.forms[self.form_idx][3] if self.owned else "?????"
-        if len(self.forms) > 1 and self.owned:
-            label = f"{label}  ({self.form_idx + 1}/{len(self.forms)})"
-            arrow(screen, fr, 92, 336, -1, BASE)
-            arrow(screen, fr, 420, 336, 1, BASE)
-        fr.text(screen, label, 256, 320, 2)
+        rpg.gold_text(screen, label, f["button"], strip.x + 32, strip.centery - 14, color=rpg.GOLD_LIGHT)
+        n = len(self.forms)
+        rpg.ink_text(screen, f"{self.form_idx + 1} of {n} look{'s' * (n != 1)}" if self.owned else "Catch it to see its looks", f["label"],
+                     strip.x + 32, strip.centery + 24, color=rpg.INK_DIM)
+        if not self.owned:
+            return
+        shown = 7
+        first = max(0, min(self.form_idx - shown // 2, n - shown))
+        x = strip.right - 24 - min(n, shown) * 112
+        for k in range(first, min(n, first + shown)):   # (every look you've found: tap one)
+            r = pygame.Rect(x + (k - first) * 112, strip.y + 18, 102, 102)
+            on = k == self.form_idx
+            rpg.inset(screen, r, fill=theme.mix(self.accent, rpg.LEATHER, 0.4) if on else rpg.LEATHER_DARK, line=rpg.GOLD if on else rpg.GOLD_DARK)
+            if on:
+                pygame.draw.rect(screen, rpg.GOLD, r, 2, border_radius=6)
+            pics = self._mon(k)
+            if pics:
+                key = ("thumb", k)
+                if key not in self._form_mon:
+                    th = pics[0]
+                    z = min(90 / th.get_width(), 90 / th.get_height())
+                    self._form_mon[key] = pygame.transform.smoothscale(th, (max(1, int(th.get_width() * z)), max(1, int(th.get_height() * z))))
+                screen.blit(self._form_mon[key], self._form_mon[key].get_rect(center=r.center))
+            self.hits[k] = r
+
+
+SEARCH_ACCENT = (40, 130, 176)
+
+
+class _Field(RpgButton):
+    """A search setting: its name at the left, what it's set to at the right (words, a type's label or a shape)."""
+
+    def __init__(self, rect, name, font, callback, state, value):
+        super().__init__(rect, name, font, callback, accent=SEARCH_ACCENT)
+        self.state, self.value = state, value
+
+    def draw(self, surface):
+        name, self.text = self.text, ""
+        super().draw(surface)
+        self.text = name
+        r = self.rect
+        rpg.ink_text(surface, name, self.font, r.x + 42, r.centery, color=rpg.INK_DIM)
+        kind, v = self.value()
+        if kind == "type":
+            self.state.frame.type_label(surface, v, r.right - 118, r.centery - 17, 1.05)
+        elif kind == "shape":
+            pic = self.state.frame.part("icon_shapes", (0, v * 60, 60, 60), 0.8)
+            if pic:
+                surface.blit(pic, pic.get_rect(midright=(r.right - 40, r.centery)))
+        else:
+            rpg.gold_text(surface, v, self.font, r.right - 24, r.centery, align="right", color=rpg.INK_DIM if v == "Any" else rpg.GOLD_LIGHT)
 
 
 class DexSearchState(GameState):
-    """Journeys' search screen: tap a setting to change it; START shows what matches (seen ones)."""
+    """The search: tap a setting to change it; START shows what matches (seen ones)."""
 
     def __init__(self, game, dex):
         super().__init__(game)
         self.dex, self.frame = dex, dex.frame
-        self.s = dict(dex.search) if dex.search else self.blank()
+        self.s = {k: list(v) if isinstance(v, list) else v for k, v in dex.search.items()} if dex.search else self.blank()
+        f = game.assets.fonts
+        x, y, w, h = 190, 156, 440, 60
+        self.buttons = [_Field((x + (i % 2) * (w + 20), y + (i // 2) * (h + 14), w, h), name, f["label"], act, self, value)
+                        for i, (name, act, value) in enumerate(self.fields())]
+        self.buttons += [RpgButton((x + k * 306, 566, 288, 62), word, f["button"], act, accent=col)
+                         for k, (word, act, col) in enumerate((("RESET", self.reset, (150, 112, 60)), ("START", self.begin, (60, 150, 70)),
+                                                               ("CANCEL", self.cancel, (176, 60, 50))))]
+
+    def start(self):
+        for b in self.buttons:
+            if b not in self.game.ui_manager.elements:
+                self.game.ui_manager.add_element(b)
 
     @staticmethod
     def blank():
@@ -1058,21 +1165,28 @@ class DexSearchState(GameState):
         self.s[key] = 0 if v is None else (None if v + 1 >= n else v + 1)
 
     def fields(self):
-        """(rect in 512 x 384, what a tap does)"""
-        s = self.s
-        return [((258, 54, 172, 26), lambda: s.__setitem__("order", (s["order"] + 1) % len(ORDERS))),
-                ((120, 112, 112, 26), lambda: self._cycle("name", len(NAME_GROUPS))),
-                ((388, 112, 112, 26), lambda: self._cycle("color", len(COLORS))),
-                ((120, 164, 112, 26), lambda: self._cycle("type1", len(SEARCH_TYPES))),
-                ((248, 164, 112, 26), lambda: self._cycle("type2", len(SEARCH_TYPES))),
-                ((120, 216, 92, 26), lambda: self._step_range("h", 0)),
-                ((248, 216, 92, 26), lambda: self._step_range("h", 1)),
-                ((120, 268, 92, 26), lambda: self._step_range("w", 0)),
-                ((248, 268, 92, 26), lambda: self._step_range("w", 1)),
-                ((426, 216, 56, 52), lambda: self._cycle("shape", SHAPES)),
-                ((8, 326, 144, 34), self.reset),
-                ((176, 326, 160, 34), self.begin),
-                ((360, 326, 144, 34), self.cancel)]
+        """(its name, what a tap does, how it's set now)"""
+        def pick(key, names):
+            return lambda: ("text", "Any" if self.s[key] is None else names[self.s[key]])
+
+        def typ(key):
+            return lambda: ("text", "Any") if self.s[key] is None else ("type", SEARCH_TYPES[self.s[key]])
+
+        def span(key, vals, unit, end):
+            def value():
+                k = self.s[key][end]
+                return "text", "Any" if end and k == len(vals) - 1 else f"{vals[k]:g} {unit}"
+            return value
+        return [("Order", lambda: self.s.__setitem__("order", (self.s["order"] + 1) % len(ORDERS)), lambda: ("text", ORDERS[self.s["order"]])),
+                ("Name starts with", lambda: self._cycle("name", len(NAME_GROUPS)), pick("name", NAME_GROUPS)),
+                ("Type", lambda: self._cycle("type1", len(SEARCH_TYPES)), typ("type1")),
+                ("Second type", lambda: self._cycle("type2", len(SEARCH_TYPES)), typ("type2")),
+                ("Colour", lambda: self._cycle("color", len(COLORS)), pick("color", COLORS)),
+                ("Shape", lambda: self._cycle("shape", SHAPES), lambda: ("text", "Any") if self.s["shape"] is None else ("shape", self.s["shape"])),
+                ("Height from", lambda: self._step_range("h", 0), span("h", HEIGHTS, "m", 0)),
+                ("Height to", lambda: self._step_range("h", 1), span("h", HEIGHTS, "m", 1)),
+                ("Weight from", lambda: self._step_range("w", 0), span("w", WEIGHTS, "kg", 0)),
+                ("Weight to", lambda: self._step_range("w", 1), span("w", WEIGHTS, "kg", 1))]
 
     def _step_range(self, key, end):
         """Height or weight: the low end steps up (back to 0 past the top), the high end steps down."""
@@ -1098,12 +1212,7 @@ class DexSearchState(GameState):
 
     def handle_events(self, events):
         for e in events:
-            if e.type == pygame.MOUSEBUTTONDOWN and e.button == 1:
-                for rect, act in self.fields():
-                    if self.frame.r(*rect).collidepoint(e.pos):
-                        act()
-                        break
-            elif e.type == pygame.MOUSEBUTTONDOWN and e.button == 3:
+            if e.type == pygame.MOUSEBUTTONDOWN and e.button == 3:
                 self.cancel()
             elif e.type == pygame.KEYDOWN:
                 if e.key in (pygame.K_ESCAPE, pygame.K_BACKSPACE):
@@ -1115,32 +1224,8 @@ class DexSearchState(GameState):
         pass
 
     def draw(self):
-        screen, fr, s = self.game.screen, self.frame, self.s
-        fr.background(screen, "bg_search")
-        fr.text(screen, "Search Mode", 256, -1, 2, WHITE_T, BLACK_T)
-        for label, x, y in (("Order", 136, 58), ("Name", 58, 116), ("Type", 58, 168), ("Height", 58, 220),
-                            ("Weight", 58, 272), ("Color", 326, 116), ("Shape", 454, 168)):
-            fr.text(screen, label, x, y, 2)
-        for label, x in (("Reset", 80), ("Start", 256), ("Cancel", 432)):
-            fr.text(screen, label, x, 336, 2)
-        fr.text(screen, ORDERS[s["order"]], 344, 58, 2)
-        fr.text(screen, "----" if s["name"] is None else NAME_GROUPS[s["name"]], 176, 116, 2)
-        fr.text(screen, "----" if s["color"] is None else COLORS[s["color"]], 444, 116, 2)
-        for key, x in (("type1", 128), ("type2", 256)):
-            if s[key] is None:
-                fr.text(screen, "----", x + 48, 168, 2)
-            else:
-                fr.type_label(screen, SEARCH_TYPES[s[key]], x, 166)
-        for key, vals, y, col in (("h", HEIGHTS, 220, 0), ("w", WEIGHTS, 272, 32)):
-            lo, hi = s[key]
-            fr.text(screen, f"{vals[lo]:g}", 166, y, 2)
-            fr.text(screen, f"{vals[hi]:g}" if hi < len(vals) - 1 else "any", 294, y, 2)
-            unit = fr.part("icon_hw", (col, 0, 32, 44))  # (m, kg: Journeys' pictures)
-            if unit:
-                screen.blit(unit, fr.p(344, y - 6))
-        if s["shape"] is not None:
-            pic = fr.part("icon_shapes", (0, s["shape"] * 60, 60, 60))
-            if pic:
-                screen.blit(pic, fr.p(424, 214))
-        else:
-            fr.text(screen, "----", 454, 230, 2)
+        screen, f = self.game.screen, self.game.assets.fonts
+        rpg.leather_background(screen, SEARCH_ACCENT)
+        rpg.ribbon(screen, self.game.width // 2, 24, "SEARCH THE POKéDEX", f["button"], SEARCH_ACCENT)
+        rpg.gilded_frame(screen, pygame.Rect(150, 116, self.game.width - 300, 540), SEARCH_ACCENT)
+        self.game.ui_manager.draw(screen)
