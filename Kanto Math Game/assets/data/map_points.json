@@ -152,7 +152,8 @@
    "EXPLOUD_DEN",
    "PALADIN_FIELDS",
    "DECOLORE_FERRY",
-   "DECOLORE_OLD_FERRY"
+   "DECOLORE_OLD_FERRY",
+   "PALADIN_TOWER_ISLE"
   ]
  },
  "points": {
@@ -8234,7 +8235,7 @@
     ]
    ],
    "same": {
-    "DECOLORE_OLD_FERRY": "DECOLORE_FERRY"
+    "DECOLORE_OLD_FERRY": "DECOLORE_FERRY", "PALADIN_TOWER_ISLE": "PALADIN_FIELDS"
    },
    "pixel_file": "graphics/region_maps/decolore.png",
    "pixel_points": {

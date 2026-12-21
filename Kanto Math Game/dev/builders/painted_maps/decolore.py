@@ -102,7 +102,7 @@ POINTS = {k: T(i, x, y) for k, i, x, y in (
     ("FROND_ISLAND", "frond", 38, 52), ("DESERTED_ISLAND", "deserted", 44, 66), ("CAVE_ISLAND", "caveisle", 44, 70), ("DECOLORE_GREAT_CAVE", "caveisle", 44, 40),
     ("COMET_ISLAND", "cometisle", 42, 78), ("CONLEY_HALL", "cometisle", 42, 48), ("OBSERVATORY_ISLAND", "observatory", 48, 76), ("EXPLOUD_ISLAND", "exploud", 42, 62),
     ("EXPLOUD_DEN", "exploud", 42, 36), ("PALADIN_ISLAND", "paladin", 46, 64), ("PALADIN_FIELDS", "paladin", 104, 60))} | {"DECOLORE_FERRY": (752, 344)}
-SAME = {"DECOLORE_OLD_FERRY": "DECOLORE_FERRY"}
+SAME = {"DECOLORE_OLD_FERRY": "DECOLORE_FERRY", "PALADIN_TOWER_ISLE": "PALADIN_FIELDS"}   # (the tower islet, east of Paladin: at the Fields till it is painted, hub 12-21)
 VIEW_KEYS = list(SAME)   # (the old ferry opens this map too)
 ROUTES = []
 # the Queen's course: once round the lagoon
