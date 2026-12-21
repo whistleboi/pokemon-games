@@ -9728,5 +9728,395 @@
     ]
    }
   ]
+ },
+ "world": {
+  "file": "graphics/region_maps/world_painted.jpg",
+  "size": [
+   2560,
+   1440
+  ],
+  "boxes": {
+   "PALDEA": [
+    [
+     1368,
+     238,
+     1626,
+     456
+    ],
+    [
+     205,
+     971,
+     633,
+     1349
+    ],
+    [
+     2408,
+     744,
+     2479,
+     814
+    ]
+   ],
+   "SINNOH": [
+    [
+     847,
+     143,
+     1266,
+     545
+    ]
+   ],
+   "JOHTO": [
+    [
+     762,
+     593,
+     1127,
+     823
+    ]
+   ],
+   "KANTO": [
+    [
+     1109,
+     587,
+     1531,
+     873
+    ]
+   ],
+   "UNOVA": [
+    [
+     1877,
+     338,
+     2491,
+     719
+    ]
+   ],
+   "ORRE": [
+    [
+     1844,
+     962,
+     2419,
+     1337
+    ]
+   ],
+   "KALOS": [
+    [
+     114,
+     527,
+     701,
+     945
+    ]
+   ],
+   "GALAR": [
+    [
+     52,
+     103,
+     597,
+     497
+    ]
+   ],
+   "HOENN": [
+    [
+     697,
+     942,
+     1161,
+     1233
+    ]
+   ],
+   "SEVII": [
+    [
+     1175,
+     907,
+     1367,
+     1048
+    ]
+   ],
+   "ORANGE": [
+    [
+     1496,
+     865,
+     1736,
+     1026
+    ]
+   ],
+   "ALOLA": [
+    [
+     1344,
+     1106,
+     1735,
+     1373
+    ]
+   ],
+   "DECOLORE": [
+    [
+     1539,
+     580,
+     1750,
+     705
+    ]
+   ]
+  },
+  "parts": {
+   "GALAR": {
+    "file": "graphics/region_maps/galar_painted.jpg",
+    "parts": [
+     [
+      null,
+      0.315,
+      [
+       980,
+       700
+      ],
+      [
+       335,
+       300
+      ]
+     ]
+    ]
+   },
+   "KALOS": {
+    "file": "graphics/region_maps/kalos_painted.jpg",
+    "parts": [
+     [
+      null,
+      0.33,
+      [
+       960,
+       630
+      ],
+      [
+       395,
+       735
+      ]
+     ]
+    ]
+   },
+   "PALDEA": {
+    "file": "graphics/region_maps/paldea_painted.jpg",
+    "parts": [
+     [
+      [
+       0,
+       0,
+       1330,
+       1364
+      ],
+      0.33,
+      [
+       680,
+       700
+      ],
+      [
+       405,
+       1165
+      ]
+     ],
+     [
+      [
+       1330,
+       0,
+       1920,
+       700
+      ],
+      0.345,
+      [
+       1633,
+       341
+      ],
+      [
+       1497,
+       355
+      ]
+     ],
+     [
+      [
+       1330,
+       700,
+       1920,
+       1364
+      ],
+      0.2,
+      [
+       1640,
+       1000
+      ],
+      [
+       2448,
+       778
+      ]
+     ]
+    ]
+   },
+   "SINNOH": {
+    "file": "graphics/region_maps/sinnoh_painted.jpg",
+    "parts": [
+     [
+      null,
+      0.325,
+      [
+       840,
+       640
+      ],
+      [
+       1040,
+       345
+      ]
+     ]
+    ]
+   },
+   "JOHTO": {
+    "file": "graphics/region_maps/johto_painted.jpg",
+    "parts": [
+     [
+      null,
+      0.235,
+      [
+       1613,
+       411
+      ],
+      [
+       1118,
+       690
+      ]
+     ]
+    ]
+   },
+   "KANTO": {
+    "file": "graphics/region_maps/kanto_painted.jpg",
+    "parts": [
+     [
+      null,
+      0.265,
+      [
+       175,
+       415
+      ],
+      [
+       1118,
+       690
+      ]
+     ]
+    ]
+   },
+   "HOENN": {
+    "file": "graphics/region_maps/hoenn_painted.jpg",
+    "parts": [
+     [
+      null,
+      0.265,
+      [
+       900,
+       600
+      ],
+      [
+       915,
+       1090
+      ]
+     ]
+    ]
+   },
+   "SEVII": {
+    "file": "graphics/region_maps/sevii_painted.jpg",
+    "parts": [
+     [
+      null,
+      0.125,
+      [
+       960,
+       637
+      ],
+      [
+       1268,
+       978
+      ]
+     ]
+    ]
+   },
+   "ORANGE": {
+    "file": "graphics/region_maps/orange_painted.jpg",
+    "parts": [
+     [
+      null,
+      0.14,
+      [
+       960,
+       615
+      ],
+      [
+       1612,
+       945
+      ]
+     ]
+    ]
+   },
+   "ALOLA": {
+    "file": "graphics/region_maps/alola_painted.jpg",
+    "parts": [
+     [
+      null,
+      0.225,
+      [
+       960,
+       685
+      ],
+      [
+       1535,
+       1242
+      ]
+     ]
+    ]
+   },
+   "DECOLORE": {
+    "file": "graphics/region_maps/decolore.png",
+    "parts": [
+     [
+      null,
+      0.115,
+      [
+       960,
+       615
+      ],
+      [
+       1645,
+       645
+      ]
+     ]
+    ]
+   },
+   "UNOVA": {
+    "file": "graphics/region_maps/unova_painted.jpg",
+    "parts": [
+     [
+      null,
+      0.32,
+      [
+       960,
+       630
+      ],
+      [
+       2185,
+       540
+      ]
+     ]
+    ]
+   },
+   "ORRE": {
+    "file": "graphics/region_maps/orre_painted.jpg",
+    "parts": [
+     [
+      null,
+      0.3,
+      [
+       960,
+       626
+      ],
+      [
+       2132,
+       1150
+      ]
+     ]
+    ]
+   }
+  },
+  "same": {
+   "HISUI": "SINNOH"
+  }
  }
 }

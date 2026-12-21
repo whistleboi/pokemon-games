@@ -254,3 +254,7 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
 - A landmark city (Sootopolis, Fortree) takes `TOWN_STYLE` "none": the drawing is the town, no houses round it.
 - Draw from the game's own map of the place, never from its name; keep it no wider than the island it stands on.
 - Drawings go in the region's own file (`@mark`), never in the shared painter. `ASH` ovals paint volcanic ash.
+
+## The world map (12-21)
+
+`dev/builders/painted_world.py` lays every region's painted map on one sheet (AT: scale, a point of its map, where it goes). After a region's map changes shape, delete its `<sources>/maps/world/<region>.npy` and run `--wire`: the game's World page (`src/states/world_map.py`) reads each region's boxes and parts from map_points.json's "world", and puts you there only while that region's map file is the one the world was painted from.
