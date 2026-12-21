@@ -185,3 +185,14 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
   (deserts), and the marks `snow_peak`, `great_tree`, `whirl`, `stadium`.
 - **After changing the shared painter, repaint every finished map** and compare it with the file in the game: they must be identical.
 - A name that lands nearer the next island than its own, or over a landmark: move it with `SHIFT`.
+
+## Lessons from Orre (12-20)
+
+- **A 3D game may hold a 3D world map.** XD's is a model on the disc: seen from above it gives the coast, the ground and every place's
+  spot (`kanto_handoff/orre_rom_tools/orre_world_map.py`). Look for one before tracing a picture.
+- **A region where every place has its own landmark** draws them in its own file: `MARKS = {kind: function}` (see `orre.py`, `@mark`), so
+  the shared painter stays as it is. Sketch each from the game's own model or picture.
+- `ground(r, g, b)` in the region's file gives desert, forest and bare rock from the tracing colours. With it, woods stand only in the
+  forest, mountains are bare rock, and no pines grow in the sand.
+- **On a sketch's tile, a see-through pen cuts a hole** and the ground shows through: use solid colours, paler for a lighter line.
+- A place too far out to fit (Citadark Isle) can come closer, but say so in the file.

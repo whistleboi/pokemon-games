@@ -614,3 +614,4 @@ scene_ready            systems  maps            # (12-19, Systems 2: Galar's, Pa
 kanto_painted_map      kanto    ui,look            # (12-17, Sprites, Jordan: Kanto's Town Map painted in Hisui's style; from a Kanto save: points on its towns, pointing, Fly, the roamers' spots)
 sevii_painted_map      kanto    ui,look            # (12-20, Sprites: Sevii's Town Map painted from FireRed's own land and water; from a Kanto save set there: every area's point, pointing, Fly, the secret islands hidden)
 orange_painted_map     orange   ui,look            # (12-20, Sprites: Orange's Town Map painted from Orange Islands 5.7's own map and grid; from an Orange save: every area's point, pointing, Fly)
+orre_painted_map       orre     ui,look            # (12-20, Sprites: Orre's Town Map painted from XD's own 3D world map; from an Orre save: every area's point, Citadark's secret, pointing, Fly)
