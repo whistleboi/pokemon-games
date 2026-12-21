@@ -474,4 +474,49 @@ check(getattr(en, "btn_tasks", None) is not None, "Hisui's entry has its TASKS")
 en.btn_tasks.callback(); _t = (g.states[-1] if isinstance(g.states, list) else g.current_state); snap(_t, "dex_tasks"); _t.go_back()
 srch = DexSearchState(g, dx); g.change_state(srch); srch.s["type1"] = 2; srch.s["shape"] = 5; snap(srch, "dex_search")
 g.change_state(town)
+print("13) batch 7: the party, the Summary, the Mart and the small pop-ups")
+from src.states.systems.party_menu import PokemonPartyMenuState
+from src.states.systems.summary import PokemonDetailState
+from src.states.systems.mart import PokeMartState
+from src.states.systems.pick_list import PickListState
+from src.states.systems.yes_no_quiz import YesNoQuizState
+from src.states.systems.text_prompt import TextPromptState
+from src.states.systems.name_rater import NameRaterState
+_team7 = []
+for k, (pid, lv) in enumerate(((25, 24), (6, 41), (260, 36), (94, 33), (282, 38))):
+    m_ = Pokemon(g.loader.fetch_specific(pid), g.assets, size_mult=2.5); m_.level = lv
+    m_.current_hp = m_.get_max_hp() * (1, .4, .15, 0, 1)[k]; _team7.append(m_)
+_team7[1].status = "burn"; _team7[4].is_shiny = True
+_old_team, story.player_team = story.player_team, _team7
+pm = PokemonPartyMenuState(g, town); g.change_state(pm); snap(pm, "party")
+pm._slot_clicked(1); snap(pm, "party_menu"); pm._hide_popup()
+bag = BagState(g, town); bag.selected_item = "FIRE_STONE"
+pu = PokemonPartyMenuState(g, bag, context="use_item"); g.change_state(pu); snap(pu, "party_item")
+su = PokemonDetailState(g, _team7[1], pm, roster=list(_team7)); g.change_state(su)
+for t_ in su.tab_order:
+    su.show_tab(t_); snap(su, "summary_" + t_.lower())
+su.click_moves(su.slot_rects[0].center); snap(su, "summary_swap")
+su.show_tab("STATS"); su.toggle_stat_view(); snap(su, "summary_ivs")
+ma = PokeMartState(g, town); g.change_state(ma); ma.phase = "SHOP"; ma.refresh_buttons(); snap(ma, "mart")
+ma.init_purchase(ma._list()[0]); ma.change_qty(2); snap(ma, "mart_qty"); ma.cancel_purchase()
+ma.set_mode("SELL"); snap(ma, "mart_sell")
+mt = PokeMartState(g, town, stock=[f"TM{n:03d}" for n in range(1, 25)], tutor_sale=True); g.change_state(mt); mt.phase = "SHOP"; mt.refresh_buttons(); snap(mt, "mart_tms")
+g.change_state(town); town.draw()
+pl = PickListState(g, town, "WHICH FLOOR?", [(f"{n}F", n) for n in range(1, 7)], None); g.change_state(pl); pl.draw(); snap(pl, "pick_list")
+yq = YesNoQuizState(g, town); g.change_state(yq); snap(yq, "quiz")
+tp = TextPromptState(g, town, "JOIN AVENUE", "What should they shout?", lambda t_: None, start_text="Hooray"); g.change_state(tp); snap(tp, "text_prompt")
+nr = NameRaterState(g, town, _team7[0], lambda l_: None); g.change_state(nr); nr.text = "Sparky"; snap(nr, "name_rater")
+g.change_state(mt); mt.toggle_type_menu(); snap(mt, "mart_types"); mt.toggle_type_menu()
+g.change_state(ma); ma.set_mode("BUY"); ma.init_purchase(ma._list()[0]); ma.confirm_purchase(); snap(ma, "mart_bought")
+check(all(b.rect.right <= g.width - 24 for b in ma.cat_buttons.values() if b.visible), "the Mart's tabs fit side by side")
+_m = _team7[1]
+_m.held_item = "LEFTOVERS"; _m.caught_region = "KANTO"; _m.gmax_factor = True; _m.ribbons = ["effort", "champion"]; _m.condition = {"COOL": 200, "BEAUTY": 90, "TOUGH": 40}
+story.inventory.update({"DYNAMAX_BAND": 1, "TERA_ORB": 1}); _m.size = 128; _m.dynamax_level = 6
+su = PokemonDetailState(g, _m, pm, roster=list(_team7)); g.change_state(su); snap(su, "summary_full")
+su = PokemonDetailState(g, _m, pm, dex=True); g.change_state(su); snap(su, "summary_dex")
+_e = _team7[0]; _e.is_egg = True
+su = PokemonDetailState(g, _e, pm, roster=list(_team7)); g.change_state(su); snap(su, "summary_egg")
+pm = PokemonPartyMenuState(g, town, context="forced_switch"); g.change_state(pm); snap(pm, "party_egg")
+story.player_team = _old_team
+g.change_state(town)
 print(f"##### {len(fails)} failures")

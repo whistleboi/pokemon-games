@@ -182,6 +182,35 @@ def poke_ball(surface, center, r, color, alpha=40):
     surface.blit(lay, lay.get_rect(center=center))
 
 
+def stage(surface, rect, color):
+    """Where a Pokemon stands: a lit panel in the colour given, a faint Poke Ball behind, its shadow on the floor."""
+    inset(surface, rect, fill=theme.mix(color, LEATHER_DARK, 0.76), line=GOLD_DARK)
+    r = min(rect.w, rect.h) // 2 - 14
+    poke_ball(surface, rect.center, r, GOLD, 30)
+    floor = pygame.Surface((int(r * 1.5), int(r * 0.36)), pygame.SRCALPHA)
+    pygame.draw.ellipse(floor, (0, 0, 0, 70), floor.get_rect())
+    surface.blit(floor, floor.get_rect(center=(rect.centerx, rect.centery + int(r * 0.72))))
+
+
+def type_color(t, default=(120, 120, 120)):
+    from src.states.battle import TrainerBattleState
+    return TrainerBattleState.TYPE_COLORS.get(t, default)
+
+
+def coin(surface, center):
+    """The little gold coin beside your money."""
+    pygame.draw.circle(surface, GOLD_DARK, center, 13)
+    pygame.draw.circle(surface, GOLD, center, 10)
+    pygame.draw.circle(surface, GOLD_LIGHT, center, 6, 2)
+
+
+def entry_box(surface, rect, text, font):
+    """A box you type in: a gilded inset with the words and a blinking line."""
+    inset(surface, rect, fill=LEATHER_DARK, line=GOLD)
+    pygame.draw.rect(surface, GOLD, rect, 2, border_radius=6)
+    ink_text(surface, text + ("_" if (pygame.time.get_ticks() // 400) % 2 == 0 else " "), font, rect.x + 22, rect.centery)
+
+
 def wrapped(surface, text, font, x, y, width, step=26, rows=9, color=INK):
     """Text wrapped to width, its first line's middle at y. Returns the y after it."""
     from src.ui.dialogue import wrap_text

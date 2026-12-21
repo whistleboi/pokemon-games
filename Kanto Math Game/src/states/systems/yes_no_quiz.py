@@ -6,10 +6,8 @@ import random
 import pygame
 
 from src.states.base import GameState
-from src.ui import theme
-from src.ui.panels import CommandButton
-from src.utils import Utils
-from src.config import WHITE
+from src.ui import rpg, theme
+from src.ui.rpg import RpgButton
 
 ACCENT = (200, 120, 40)
 
@@ -39,9 +37,9 @@ class YesNoQuizState(GameState):
         self.q, self.truth = make_question(self.rng, level)
         self.note = ""
         f = game.assets.fonts
-        w, h = game.width, game.height
-        self.btn_yes = CommandButton((w // 2 - 330, int(h * 0.62), 300, 120), "YES", f["button"], lambda: self.answer(True), bg_color=theme.RUN, autosize=False)
-        self.btn_no = CommandButton((w // 2 + 30, int(h * 0.62), 300, 120), "NO", f["button"], lambda: self.answer(False), bg_color=theme.FIGHT, autosize=False)
+        w = game.width
+        self.btn_yes = RpgButton((w // 2 - 320, 470, 300, 100), "YES", f["button"], lambda: self.answer(True), accent=(60, 150, 70))
+        self.btn_no = RpgButton((w // 2 + 20, 470, 300, 100), "NO", f["button"], lambda: self.answer(False), accent=(176, 60, 50))
         self.finished = None
 
     def start(self):
@@ -83,15 +81,18 @@ class YesNoQuizState(GameState):
     def draw(self):
         screen = self.game.screen
         f = self.game.assets.fonts
-        w, h = self.game.width, self.game.height
-        theme.menu_background(screen, ACCENT, self.title, f["button"], title_x=40)
-        Utils.draw_text_outline(screen, f"{self.host}: Question {self.n + 1} of {self.rounds}. Is this right?", f["med"], WHITE, w // 2,
-                                int(h * 0.30), outline_color=theme.shade(ACCENT, 0.45))
-        box = pygame.Rect(0, 0, max(420, f["big"].size(self.q)[0] + 120), 100)
-        box.center = (w // 2, int(h * 0.45))
-        theme.draw_textbox(screen, box)
+        cx = self.game.width // 2
+        rpg.leather_background(screen, ACCENT)
+        rpg.ribbon(screen, cx, 24, self.title, f["button"], ACCENT)
+        rpg.gilded_frame(screen, pygame.Rect(cx - 400, 120, 800, 490), ACCENT)
+        rpg.ink_text(screen, f"{self.host}: Is this right?", f["s_med"], cx, 172, align="center")
+        for k in range(self.rounds):   # (a gem for each one right so far)
+            rpg.corner_gem(screen, cx + int((k - (self.rounds - 1) / 2) * 44), 216, ACCENT if k < self.n else (74, 60, 46), 11)
+        box = pygame.Rect(0, 0, max(460, f["big"].size(self.q)[0] + 120), 120)
+        box.center = (cx, 314)
+        rpg.inset(screen, box, fill=rpg.LEATHER_DARK, line=rpg.GOLD)
         theme.math_text(screen, self.q, f["big"], box.centerx, box.centery)
         if self.note:
-            Utils.draw_text_outline(screen, self.note, f["med"], WHITE, w // 2, int(h * 0.56), outline_color=theme.shade(ACCENT, 0.45))
+            rpg.gold_text(screen, self.note, f["s_med"], cx, 418, align="center")
         for b in (self.btn_yes, self.btn_no):   # (12-06: the game draws no screen's buttons for it - each draws its own)
             b.draw(screen)
