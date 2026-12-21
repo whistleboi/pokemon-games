@@ -45,25 +45,31 @@ PLACES = [(n, *p(x, y), k) for n, x, y, k in (
     ("Laverre City", 660, 98, "city"), ("Dendemille Town", 876, 252, "town"), ("Anistar City", 1124, 320, "city"), ("Couriway Town", 1192, 384, "town"), ("Snowbelle City", 1084, 468, "city"),
     ("Kiloude City", 960, 776, "city"))]
 SPOTS = [(n, *p(x, y), *key) for n, x, y, *key in (
-    ("Pok\u00e9mon League", 940, 372), ("Victory Road", 940, 462), ("Parfum Palace", 376, 380), ("Battle Chateau", 410, 452), ("Glittering Cave", 464, 636), ("Frost Cavern", 928, 196),
-    ("Reflection Cave", 160, 340), ("Connecting Cave", 284, 484), ("Terminus Cave", 1228, 318), ("Power Plant", 492, 344), ("Lost Hotel", 760, 220), ("Santalune Forest", 860, 540),
+    ("Pok\u00e9mon League", 940, 372), ("Victory Road", 940, 462), ("Parfum Palace", 376, 380), ("Battle Chateau", 420, 456), ("Glittering Cave", 464, 636), ("Frost Cavern", 928, 196),
+    ("Reflection Cave", 236, 366), ("Connecting Cave", 284, 484), ("Terminus Cave", 1228, 318), ("Power Plant", 492, 344), ("Lost Hotel", 760, 220), ("Santalune Forest", 860, 540),
     ("Pok\u00e9 Ball Factory", 660, 46), ("Azure Bay", 384, 196), ("Pok\u00e9mon Village", 1032, 636, "POKEMON_VILLAGE"))]
 
 AT = {"VANIVILLE_TOWN": (848, 720), "AQUACORDE_TOWN": (848, 628), "SANTALUNE_CITY": (788, 476), "LUMIOSE_CITY": (660, 312), "CAMPHRIER_TOWN": (524, 484), "CYLLAGE_CITY": (224, 480),
       "AMBRETTE_TOWN": (288, 636), "GEOSENGE_TOWN": (116, 400), "SHALOUR_CITY": (192, 304), "COUMARINE_CITY": (440, 252), "LAVERRE_CITY": (660, 98), "DENDEMILLE_TOWN": (876, 252),
       "ANISTAR_CITY": (1124, 320), "COURIWAY_TOWN": (1192, 384), "SNOWBELLE_CITY": (1084, 468), "KILOUDE_CITY": (960, 776), "KALOS_POKEMON_LEAGUE": (940, 368), "KALOS_LEAGUE_GATE": (940, 414),
-      "VICTORY_ROAD_KALOS": (940, 460), "PARFUM_PALACE": (376, 376), "BATTLE_CHATEAU": (410, 448), "GLITTERING_CAVE": (464, 632), "FROST_CAVERN": (928, 192), "REFLECTION_CAVE": (160, 336),
+      "VICTORY_ROAD_KALOS": (940, 460), "PARFUM_PALACE": (376, 376), "BATTLE_CHATEAU": (412, 446), "GLITTERING_CAVE": (464, 632), "FROST_CAVERN": (928, 192), "REFLECTION_CAVE": (138, 344),
       "CONNECTING_CAVE": (284, 480), "TERMINUS_CAVE": (1228, 316), "KALOS_POWER_PLANT": (492, 340), "LOST_HOTEL": (760, 216), "SANTALUNE_FOREST": (848, 540), "POKEBALL_FACTORY": (660, 46),
       "AZURE_BAY": (384, 200), "SEA_SPIRITS_DEN": (320, 152), "POKEMON_VILLAGE": (1032, 632), "UNKNOWN_DUNGEON": (1066, 652), "GEOSENGE_FLARE_HQ": (86, 376)}
-ROUTE = {1: (848, 672), 2: (848, 582), 3: (812, 508), 4: (736, 408), 5: (580, 416), 6: (444, 424), 7: (400, 482), 8: (256, 564), 9: (376, 636), 10: (168, 440), 11: (134, 366), 12: (312, 276), 13: (536, 280),
+ROUTE = {1: (848, 672), 2: (848, 582), 3: (812, 508), 4: (736, 408), 5: (580, 416), 6: (444, 424), 7: (400, 482), 8: (256, 564), 9: (376, 636), 10: (168, 440), 11: (128, 369), 12: (312, 276), 13: (536, 280),
          14: (660, 192), 15: (772, 172), 16: (784, 280), 17: (1000, 284), 18: (1160, 352), 19: (1140, 428), 20: (1060, 556), 21: (1008, 464), 22: (868, 468)}
 POINTS = {k: p(*v) for k, v in AT.items()} | {f"KALOS_ROUTE_{k}": p(*v) for k, v in ROUTE.items()}
+_PARTS = ("LUMIOSE_SOUTH_WEST LUMIOSE_NORTH LUMIOSE_NORTH_EAST LUMIOSE_PLAZAS LUMIOSE_PLAZAS_SOUTH LUMIOSE_CENTRICO LYSANDRE_LABS XEROSIC_HIDEOUT "
+          "LUMIOSE_GATE_SOUTH LUMIOSE_GATE_WEST LUMIOSE_GATE_R13 LUMIOSE_GATE_R14 LUMIOSE_GATE_R16 HYPERSPACE_LUMIOSE HYPERSPACE_LUMIOSE_CITY HYPERSPACE_LUMIOSE_SOUTH_WEST "
+          "HYPERSPACE_LUMIOSE_NORTH HYPERSPACE_LUMIOSE_NORTH_EAST HYPERSPACE_LUMIOSE_PLAZAS HYPERSPACE_LUMIOSE_PLAZAS_SOUTH HYPERSPACE_LUMIOSE_CENTRICO").split()
+SAME = {k: "LUMIOSE_CITY" for k in _PARTS} | {f"WILD_ZONE_{i}": "LUMIOSE_CITY" for i in range(1, 21)} | {   # (a part of a place, a gate: where the map shows you)
+    "AMBRETTE_GATE": "KALOS_ROUTE_9", "DENDEMILLE_GATE_WEST": "DENDEMILLE_TOWN", "DENDEMILLE_GATE_EAST": "DENDEMILLE_TOWN", "ANISTAR_GATE_WEST": "ANISTAR_CITY",
+    "TERMINUS_DEPTHS": "TERMINUS_CAVE", "FRIEND_SAFARI": "KILOUDE_CITY"}
 ROUTE_AT = {k: p(*v) for k, v in ROUTE.items()}   # (the roaming bird's: src/world/roamers.py)
 
 ROUTES = [
     path((848, 720), (850, 672), (848, 628)), path((848, 628), (846, 582), (848, 540)), path((848, 540), (814, 510), (788, 476)), path((788, 476), (736, 408), (690, 342)), path((632, 342), (580, 416), (524, 484)),
     path((524, 484), (444, 424), (376, 380)), path((524, 484), (462, 486), (400, 482), (340, 480), (284, 482), (224, 480)), path((236, 500), (264, 560), (288, 636)), path((288, 636), (376, 640), (464, 636)),
-    path((224, 480), (168, 440), (116, 400)), path((116, 400), (134, 366), (160, 336), (192, 304)), path((192, 304), (250, 288), (312, 278), (380, 284), (440, 252)), path((440, 252), (500, 268), (536, 280), (606, 296)),
+    path((224, 480), (168, 440), (116, 400)), path((116, 400), (124, 378), (140, 352), (192, 304)), path((192, 304), (250, 288), (312, 278), (380, 284), (440, 252)), path((440, 252), (500, 268), (536, 280), (606, 296)),
     path((660, 250), (662, 192), (660, 98)), path((660, 98), (660, 46)), path((660, 98), (720, 134), (772, 172), (876, 252)), path((772, 172), (760, 216)), path((716, 296), (784, 280), (876, 252)),
     path((876, 252), (906, 222), (928, 196)), path((876, 252), (940, 270), (1000, 284), (1060, 300), (1124, 320)), path((1124, 320), (1160, 352), (1192, 384)), path((1160, 352), (1228, 318)),
     path((1192, 384), (1140, 428), (1084, 468)), path((1084, 468), (1068, 520), (1056, 560), (1032, 632)), path((1084, 468), (1008, 466), (940, 460)), path((940, 460), (940, 368)), path((940, 460), (868, 468), (788, 476))]
@@ -91,9 +97,10 @@ PEAK_BEHIND = True
 CAP_NEAR = [(p(1040, 180), 330)]
 CLOUDS = [(150, 56, 380), (120, 1190, 330), (24, 700, 150), (1660, 24, 330), (1860, 1000, 330), (60, -90, 380), (1800, -60, 320)]
 TOWN_STYLE = {"Lumiose City": "none", "Coumarine City": "house", "Anistar City": "house", "Laverre City": "trad", "Geosenge Town": "trad"}
-SHIFT = {"Lumiose City": (0, 62)}
+SHIFT = {"Lumiose City": (0, 62), "Shalour City": (45, 0)}
 EXTRA_LABELS = []
 NAME_SIZE = .84
+CLEAR = True   # (the game keeps its names off the landmarks)
 
 
 def rules(a, r, g, b, xx, yy):
@@ -303,6 +310,6 @@ def grove(q):
 
 MARKS = {k: globals()[k] for k in ("lumiose mastery palace chateau keep windmill treehouse factory plant menhirs sundial falls league aquarium fountain hotel glade crystals icecave maison den harbour grove").split()}
 LANDMARKS = [(k, *p(x, y)) for k, x, y in (
-    ("lumiose", 660, 350), ("mastery", 148, 254), ("palace", 376, 396), ("chateau", 410, 462), ("keep", 488, 462), ("windmill", 838, 236), ("treehouse", 708, 118), ("factory", 660, 54), ("plant", 492, 352),
+    ("lumiose", 660, 350), ("mastery", 148, 254), ("palace", 376, 396), ("chateau", 424, 448), ("keep", 488, 462), ("windmill", 838, 236), ("treehouse", 708, 118), ("factory", 660, 54), ("plant", 492, 352),
     ("menhirs", 72, 414), ("menhirs", 150, 456), ("sundial", 1092, 296), ("falls", 1226, 404), ("league", 940, 390), ("aquarium", 262, 628), ("fountain", 752, 486), ("hotel", 760, 226), ("glade", 1032, 644),
-    ("crystals", 464, 646), ("icecave", 928, 204), ("maison", 1000, 780), ("den", 320, 160), ("harbour", 474, 238), ("grove", 848, 556), ("cave", 160, 346), ("cave", 284, 492), ("cave", 1230, 328), ("cave", 940, 474))]
+    ("crystals", 464, 646), ("icecave", 928, 204), ("maison", 1000, 780), ("den", 320, 160), ("harbour", 474, 238), ("grove", 848, 556), ("cave", 138, 354), ("cave", 284, 492), ("cave", 1230, 328), ("cave", 940, 474))]

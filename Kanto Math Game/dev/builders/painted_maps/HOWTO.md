@@ -217,3 +217,11 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
   `ERAS` (Unova two years ago), shown only while you're there. `region_map.all_points` gives every area's spot.
 - `TOWN_STYLE "none"`: a city drawn wholly as a landmark (Castelia). `BARE`: ground with no pines (the desert).
 - Two places on one spot (Black City / White Forest): `unova_city.standing` says which one shows.
+
+## Lessons from Kalos (12-21)
+
+- **`CLEAR = True`** in the region's file: `--wire` saves each landmark's box (`pictures`), and the game keeps its names off them. Use it for every new region.
+- The game lays the names out itself, at its own size: look at `look.png`, not only at the picture with names on.
+- `AUTUMN`: ovals of gold ground with round orange trees. `SNOWFIELD`: a whole district under snow.
+- A city of many parts (Lumiose's streets, gates, Wild Zones): every part in `SAME`, so the map shows you at the city.
+- A place in `frlg_map.HIDDEN` still shows while the story sends you there.

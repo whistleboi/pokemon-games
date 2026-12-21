@@ -12,6 +12,7 @@ class F(dict):
 g=types.SimpleNamespace(assets=types.SimpleNamespace(assets_dir='assets',fonts={}),story_manager=types.SimpleNamespace(story_flags=F(),current_area_key=""))
 e={"file":sys.argv[4],"labels":pm.labels(),"points":{k:pm.P(*v) for k,v in R.POINTS.items()}}
 if getattr(R,"NAME_SIZE",None): e["name_size"]=R.NAME_SIZE
+if getattr(R,"CLEAR",False): e["pictures"]=pm.pictures()
 k=min(1240/pm.W,516/pm.H); rect=pygame.Rect(4,4,int(pm.W*k),int(pm.H*k))
 out=pygame.Surface((1600,530)); pic=pygame.transform.smoothscale(pygame.image.load(S+'/bare.png'),rect.size)
 for i in (0,1):

@@ -927,6 +927,17 @@ def labels():
     return out
 
 
+def pictures():
+    """Each landmark's box [left, top, right, bottom] in map pixels, for a region with CLEAR = True: the game keeps its names off them."""
+    out = []
+    for kind, x, y in LANDMARKS:
+        layer = Image.new("RGBA", (W, H))
+        landmark(layer, kind, *P(x, y), np.random.default_rng(12))
+        if layer.getbbox():
+            out.append(list(layer.getbbox()))
+    return out
+
+
 def paint(art, names=True):
     """names: written on the picture, to look at. Not on the game's: it writes them itself (src/states/map_names.py)."""
     rng = np.random.default_rng(12)
@@ -1044,6 +1055,8 @@ def wire(img):
            "labels": labels()}
     if getattr(R, "NAME_SIZE", None):
         new["name_size"] = R.NAME_SIZE
+    if getattr(R, "CLEAR", False):
+        new["pictures"] = pictures()
     if getattr(R, "ERAS", None):   # (Unova two years ago: the places of that time, shown while you're there)
         new["eras"] = {era: {k: [round(v) for v in P(*xy)] for k, xy in pts.items()} for era, pts in R.ERAS.items()}
     if getattr(R, "SAME", None):   # (a cave's floor: the place it belongs to, where the map shows you)
