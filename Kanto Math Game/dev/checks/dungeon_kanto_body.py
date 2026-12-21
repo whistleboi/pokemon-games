@@ -186,7 +186,8 @@ for _a in _all:
 check(not _bad, f"every region: all {len(_all)} areas that aren't towns are maps {_bad[:5]}")
 print(f"   (memory through the every-region loop: at most {_peak} MB)")
 _styles = {_dg.recipe_for(g, k).get("style") for k in _all}
-check({"field", "forest", "cave", "building", "sea", "snow", "desert"} <= _styles, f"their looks from their battle types {sorted(_styles)}")
+check({"field", "forest", "cave", "building", "snow", "desert"} <= _styles,   # (no "sea": every sea route has its own drawn map now, hub 12-21)
+       f"their looks from their battle types {sorted(_styles)}")
 
 # zones: a floor each, the zone you're on is the one whose Pokemon you meet
 _p = kanto("SEAFOAM_ISLANDS", came="KANTO_ROUTE_20")
