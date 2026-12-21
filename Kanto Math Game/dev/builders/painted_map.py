@@ -943,6 +943,9 @@ def wire(img):
             if k in old:
                 new[k] = old[k]
     data["region_maps"][R.KEY] = new
+    view = data.get("sub_views", {}).get(R.KEY)
+    if view is not None:   # (a part of another region - Sevii: every place drawn here opens this map, not its region's)
+        view += [k for k in list(POINTS) + getattr(R, "VIEW_KEYS", []) if k not in view]
     with open(mp, "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(data, indent=1, ensure_ascii=False))
     if ROUTE_AT:

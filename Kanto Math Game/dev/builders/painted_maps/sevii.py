@@ -57,7 +57,7 @@ PLACES = [
     ("Seven Island", *U("seven", 52, 83.5), "town"),
 ]
 AT = {
-    "MT_EMBER": U("one", 28, 48), "KINDLE_ROAD": U("one", 29, 67), "TREASURE_BEACH": U("one", 19.5, 102),
+    "MT_EMBER": U("one", 28, 42), "KINDLE_ROAD": U("one", 29, 67), "TREASURE_BEACH": U("one", 19.5, 102),
     "CAPE_BRINK": U("two", 84, 78), "BOND_BRIDGE": U("three", 138, 116), "BERRY_FOREST": U("three", 123, 116),
     "THREE_ISLE_PORT": U("three", 158, 127), "ICEFALL_CAVE": U("four", 44, 49), "NAVEL_ROCK": U("navel", 91, 83),
     "WATER_LABYRINTH": U("five", 131, 100), "RESORT_GORGEOUS": U("five", 139.5, 91), "LOST_CAVE": U("five", 161, 93),
@@ -66,8 +66,9 @@ AT = {
     "PATTERN_BUSH": U("six", 153, 46), "WATER_PATH": U("six", 164, 57), "RUIN_VALLEY": U("six", 156, 77), "DOTTED_HOLE": U("six", 147, 85),
     "TRAINER_TOWER": U("seven", 52, 66), "CANYON_ENTRANCE": U("seven", 54, 93), "SEVAULT_CANYON": U("seven", 61.5, 103),
     "TANOBY_RUINS": U("seven", 58, 115.5), "BIRTH_ISLAND": U("birth", 155, 123),
-}   # (Faraway Island is on none of FireRed's maps)
-SPOTS = [("Mt. Ember", *AT["MT_EMBER"]), ("Kindle Road", *AT["KINDLE_ROAD"]), ("Treasure Beach", *AT["TREASURE_BEACH"]),
+}
+VIEW_KEYS = ["FARAWAY_ISLAND"]   # (on none of FireRed's maps, so no point; there, the Town Map still opens on Sevii)
+SPOTS = [("Mt. Ember", *U("one", 28, 48)), ("Kindle Road", *AT["KINDLE_ROAD"]), ("Treasure Beach", *AT["TREASURE_BEACH"]),
          ("Cape Brink", *AT["CAPE_BRINK"]), ("Berry Forest", *AT["BERRY_FOREST"]), ("Icefall Cave", *AT["ICEFALL_CAVE"]),
          ("Resort Gorgeous", AT["RESORT_GORGEOUS"][0], AT["RESORT_GORGEOUS"][1] - 38), ("Lost Cave", *AT["LOST_CAVE"]), ("Memorial Pillar", *AT["MEMORIAL_PILLAR"]),
          ("Outcast Island", *AT["OUTCAST_ISLAND"]), ("Pattern Bush", *AT["PATTERN_BUSH"]), ("Ruin Valley", *AT["RUIN_VALLEY"]),

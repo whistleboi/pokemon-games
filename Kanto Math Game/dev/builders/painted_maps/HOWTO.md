@@ -156,3 +156,18 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
 - Keep the land off the frame where the game has sea: set `COAST_RIGHT`/`COAST_BOTTOM` (and the margins `MR`/`MB`) so a
   shoreline shows. Let land run off an edge only toward a neighbouring region, and name it with `EXTRA_LABELS`.
 - Keep each region's file self-contained. Every region should look like the same artist drew it.
+
+## Lessons from Sevii (12-20): check these on every region
+
+- **Trace real land, not route blocks.** A Town Map that draws routes as coloured bars draws water routes the same way: traced,
+  they become land that isn't there. Use artwork where land and water differ, and compare each island or coast with the game.
+- **Water routes** go in `SEA_ROUTES` (pale dashes), land ones in `ROUTES`. Don't invent ferry lines, least of all to secret places.
+- **The region's famous mountain or building must stand out.** Mt. Ember is a volcano, not a cave mark. Add a landmark kind to
+  `landmark()` if none fits (there: `volcano`, `crags`, `villa`, `pillar`, `trainer_tower`). Nothing may hang off the shore.
+- **Check each name against the area links** in `assets/data/*_area_data.json`: a name on the next island along is easy to miss.
+- **Small islands:** draw them bigger where they are (`GROUPS` in `sevii.py`), or the names crowd over empty sea.
+- **`POINTS` needs every area of the region**, not just its towns. Secret places: a 4th value in `SPOTS` (the name) and the key in
+  `HIDDEN` in `src/states/frlg_map.py` (the marker).
+- **A map that is part of another region** (Sevii, Decolore: `sub_views` in `map_points.json`): `--wire` adds every place in `POINTS`
+  and `VIEW_KEYS` to it, so the Town Map and the Pokedex open there on this map. Check it from an area that isn't a town.
+- Copy `dev/checks/sevii_painted_map_body.py` for islands, `kanto_painted_map_body.py` for a region of land.

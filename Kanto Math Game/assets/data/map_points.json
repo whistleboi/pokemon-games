@@ -94,7 +94,35 @@
    "FOUR_ISLAND",
    "FIVE_ISLAND",
    "SIX_ISLAND",
-   "SEVEN_ISLAND"
+   "SEVEN_ISLAND",
+   "MT_EMBER",
+   "KINDLE_ROAD",
+   "TREASURE_BEACH",
+   "CAPE_BRINK",
+   "BOND_BRIDGE",
+   "BERRY_FOREST",
+   "THREE_ISLE_PORT",
+   "ICEFALL_CAVE",
+   "NAVEL_ROCK",
+   "WATER_LABYRINTH",
+   "RESORT_GORGEOUS",
+   "LOST_CAVE",
+   "FIVE_ISLE_MEADOW",
+   "ROCKET_WAREHOUSE",
+   "MEMORIAL_PILLAR",
+   "SEVII_ALTERING_CAVE",
+   "OUTCAST_ISLAND",
+   "GREEN_PATH",
+   "PATTERN_BUSH",
+   "WATER_PATH",
+   "RUIN_VALLEY",
+   "DOTTED_HOLE",
+   "TRAINER_TOWER",
+   "CANYON_ENTRANCE",
+   "SEVAULT_CANYON",
+   "TANOBY_RUINS",
+   "BIRTH_ISLAND",
+   "FARAWAY_ISLAND"
   ],
   "DECOLORE": [
    "HONEY_ISLAND",
@@ -2417,8 +2445,318 @@
    }
   },
   "SEVII": {
-   "file": "graphics/region_maps/sevii.png",
+   "file": "graphics/region_maps/sevii_painted.jpg",
+   "look": "painted",
    "points": {
+    "ONE_ISLAND": [
+     308,
+     424
+    ],
+    "TWO_ISLAND": [
+     795,
+     240
+    ],
+    "THREE_ISLAND": [
+     1538,
+     214
+    ],
+    "FOUR_ISLAND": [
+     698,
+     626
+    ],
+    "FIVE_ISLAND": [
+     1556,
+     645
+    ],
+    "SIX_ISLAND": [
+     1215,
+     994
+    ],
+    "SEVEN_ISLAND": [
+     330,
+     922
+    ],
+    "MT_EMBER": [
+     368,
+     116
+    ],
+    "KINDLE_ROAD": [
+     375,
+     300
+    ],
+    "TREASURE_BEACH": [
+     304,
+     561
+    ],
+    "CAPE_BRINK": [
+     799,
+     137
+    ],
+    "BOND_BRIDGE": [
+     1406,
+     214
+    ],
+    "BERRY_FOREST": [
+     1296,
+     214
+    ],
+    "THREE_ISLE_PORT": [
+     1554,
+     296
+    ],
+    "ICEFALL_CAVE": [
+     788,
+     596
+    ],
+    "NAVEL_ROCK": [
+     1001,
+     536
+    ],
+    "WATER_LABYRINTH": [
+     1492,
+     585
+    ],
+    "RESORT_GORGEOUS": [
+     1556,
+     519
+    ],
+    "LOST_CAVE": [
+     1716,
+     534
+    ],
+    "FIVE_ISLE_MEADOW": [
+     1628,
+     638
+    ],
+    "ROCKET_WAREHOUSE": [
+     1628,
+     698
+    ],
+    "MEMORIAL_PILLAR": [
+     1674,
+     842
+    ],
+    "SEVII_ALTERING_CAVE": [
+     1097,
+     701
+    ],
+    "OUTCAST_ISLAND": [
+     1089,
+     767
+    ],
+    "GREEN_PATH": [
+     1140,
+     878
+    ],
+    "PATTERN_BUSH": [
+     1222,
+     878
+    ],
+    "WATER_PATH": [
+     1303,
+     960
+    ],
+    "RUIN_VALLEY": [
+     1245,
+     1108
+    ],
+    "DOTTED_HOLE": [
+     1178,
+     1166
+    ],
+    "TRAINER_TOWER": [
+     330,
+     793
+    ],
+    "CANYON_ENTRANCE": [
+     345,
+     994
+    ],
+    "SEVAULT_CANYON": [
+     401,
+     1069
+    ],
+    "TANOBY_RUINS": [
+     375,
+     1161
+    ],
+    "BIRTH_ISLAND": [
+     1598,
+     1121
+    ]
+   },
+   "labels": [
+    [
+     "One Island",
+     308,
+     448,
+     "town",
+     null
+    ],
+    [
+     "Two Island",
+     795,
+     264,
+     "town",
+     null
+    ],
+    [
+     "Three Island",
+     1538,
+     238,
+     "town",
+     null
+    ],
+    [
+     "Four Island",
+     698,
+     650,
+     "town",
+     null
+    ],
+    [
+     "Five Island",
+     1556,
+     669,
+     "town",
+     null
+    ],
+    [
+     "Six Island",
+     1215,
+     1018,
+     "town",
+     null
+    ],
+    [
+     "Seven Island",
+     330,
+     946,
+     "town",
+     null
+    ],
+    [
+     "Mt. Ember",
+     368,
+     167,
+     "spot",
+     null
+    ],
+    [
+     "Kindle Road",
+     375,
+     308,
+     "spot",
+     null
+    ],
+    [
+     "Treasure Beach",
+     304,
+     569,
+     "spot",
+     null
+    ],
+    [
+     "Cape Brink",
+     799,
+     145,
+     "spot",
+     null
+    ],
+    [
+     "Berry Forest",
+     1296,
+     222,
+     "spot",
+     null
+    ],
+    [
+     "Icefall Cave",
+     788,
+     604,
+     "spot",
+     null
+    ],
+    [
+     "Resort Gorgeous",
+     1556,
+     456,
+     "spot",
+     null
+    ],
+    [
+     "Lost Cave",
+     1716,
+     542,
+     "spot",
+     null
+    ],
+    [
+     "Memorial Pillar",
+     1674,
+     850,
+     "spot",
+     null
+    ],
+    [
+     "Outcast Island",
+     1089,
+     775,
+     "spot",
+     null
+    ],
+    [
+     "Pattern Bush",
+     1222,
+     886,
+     "spot",
+     null
+    ],
+    [
+     "Ruin Valley",
+     1245,
+     1116,
+     "spot",
+     null
+    ],
+    [
+     "Trainer Tower",
+     330,
+     801,
+     "spot",
+     null
+    ],
+    [
+     "Sevault Canyon",
+     401,
+     1077,
+     "spot",
+     null
+    ],
+    [
+     "Tanoby Ruins",
+     375,
+     1169,
+     "spot",
+     null
+    ],
+    [
+     "Navel Rock",
+     1001,
+     544,
+     "spot",
+     "NAVEL_ROCK"
+    ],
+    [
+     "Birth Island",
+     1598,
+     1129,
+     "spot",
+     "BIRTH_ISLAND"
+    ]
+   ],
+   "pixel_file": "graphics/region_maps/sevii.png",
+   "pixel_points": {
     "ONE_ISLAND": [
      108,
      58
