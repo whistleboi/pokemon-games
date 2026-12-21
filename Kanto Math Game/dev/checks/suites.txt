@@ -665,4 +665,5 @@ decolore_paladin           unova    maps            # (12-21, Decolore D7: Palad
 decolore_paladin_story     unova    story           # (12-21, Decolore D7: Morana, the light in the snow, the Paladin Tournament's four rounds, the goodbye)
 decolore_cup               unova    story           # (12-21, Decolore D8: the Paladin Tournament played again, twice; the news crew, Malva and Alexa in their own colours; their words in Kalos)
 decolore_voices            unova    rules           # (12-21, Decolore D9: nobody has two lines at once, read at every step of the story)
+decolore_keystone          unova    rules           # (12-21, Decolore: the Key Stone search, Meloetta, and the Old Key Stone - Houndoom only, islands only)
 decolore_playthrough       unova    story,long,playthrough       # (12-21, Decolore D9: the voyage played by the Journal's marker; the last islands by default, DPT_FROM=start the whole way)

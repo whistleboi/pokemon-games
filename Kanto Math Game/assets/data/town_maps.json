@@ -3170554,7 +3170554,7 @@
    "ooooooooooooossssscccc..........c..........................c.....c...csssssooooooooo",
    "oooooooooooosssssc.ccc..c.....cc............N..............c.....c...csssssoooocccoo",
    "ooooooooooosssssc...c..........c.......................c....c.....c...cssssoooocccoo",
-   "ooooooooooosssssc..c...........c.......c.............c......c.c\"\"\"c...csssssooocccoo",
+   "ooooooooooosssssc..c...........c.......c......N......c......c.c\"\"\"c...csssssooocccoo",
    "ooooooooooossssc...c...........c.......c.............c......c..\"\"\".c...cssssoooooooo",
    "oooooooooosssssc..c............c..c....N.............N.....cc..\"\"\"\"c.c.csssssooooooo",
    "oooooooooossssc..c.............c..............N.............c.\"\"\"\"\"c....cssssooooooo",
@@ -3170726,6 +3170726,47 @@
      ]
     }
    ],
+   [
+    {
+     "text": "Meloetta",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "_look": "mon:648",
+     "condition": [
+      "dc_ks_sing",
+      "not:decolore_meloetta"
+     ],
+     "boss": {
+      "id": 648,
+      "name": "Meloetta",
+      "level": 60,
+      "victory_flag": "decolore_meloetta",
+      "lines": [
+       "(A small Pokemon with long green hair floats down onto the star. It has been singing up here, unseen, for a hundred years.)",
+       "(It holds out a little grey stone... then snatches it back, and sings at you. First, it wants to see what kind of crew you are!)"
+      ]
+     }
+    },
+    {
+     "text": "Little grey stone",
+     "action": "EVENT",
+     "_look": "unseen",
+     "condition": [
+      "decolore_meloetta",
+      "not:dc_ks_stone"
+     ],
+     "event": {
+      "lines": [
+       "(Where Meloetta sang, a little grey stone lies in the water that runs round the star.)",
+       "(It's rough, and no bigger than a button, and there's a twist of light inside. The captain's stone for the hound!)",
+       "(Alexa will want to see this. She's waiting down on the beach.)"
+      ],
+      "flag": "dc_ks_stone",
+      "no_tag": true
+     },
+     "draw": "none"
+    }
+   ],
    {
     "text": "Statue of Honchkrow",
     "action": "EVENT",
@@ -3170782,18 +3170823,75 @@
      "draw": "none"
     }
    ],
-   {
-    "text": "Statue of Mismagius",
-    "action": "EVENT",
-    "event": {
-     "lines": [
-      "(A stone Mismagius. You could swear that it's humming. \"For songs,\" says the stone.)"
-     ]
+   [
+    {
+     "text": "Statue of Mismagius",
+     "action": "EVENT",
+     "_look": "unseen",
+     "no_tag": true,
+     "condition": [
+      "dc_ks_log",
+      "not:dc_ks_sing"
+     ],
+     "event": {
+      "lines": [
+       "(The stone Mismagius is humming. You put your hand on it, and hum the captain's song with it.)",
+       "(\"Honchkrow, on lookout. Nidoking, at the oars. The Shiftry, for wind...\")"
+      ],
+      "quiz_flag": "dc_ks_sing",
+      "must_be_right": true,
+      "quiz": [
+       {
+        "q": "What comes next in the captain's song?",
+        "options": [
+         "And Vulpix, at the wheel",
+         "The Mismagius, for songs",
+         "Honchkrow, at the oars"
+        ],
+        "right": 1
+       }
+      ],
+      "wrong": [
+       "(The humming stops. The stone is just a stone. Perhaps the log on the old ship has it right.)"
+      ],
+      "after": [
+       "(\"...The Mismagius, for songs. And little Vulpix, who keeps my feet warm.\")",
+       "(Somebody sings the last line with you. It isn't the statue. It's coming from the star.)"
+      ]
+     },
+     "draw": "none"
     },
-    "_look": "unseen",
-    "no_tag": true,
-    "draw": "none"
-   },
+    {
+     "text": "Statue of Mismagius",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(A stone Mismagius. You could swear that it's humming. \"For songs,\" says the stone.)"
+      ]
+     },
+     "_look": "unseen",
+     "no_tag": true,
+     "condition": [
+      "not:dc_ks_log"
+     ],
+     "draw": "none"
+    },
+    {
+     "text": "Statue of Mismagius",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(A stone Mismagius. You could swear that it's humming. \"For songs,\" says the stone.)"
+      ]
+     },
+     "_look": "unseen",
+     "no_tag": true,
+     "condition": [
+      "dc_ks_sing"
+     ],
+     "draw": "none"
+    }
+   ],
    {
     "text": "Statue of Nidoking",
     "action": "EVENT",
@@ -3171114,6 +3171212,41 @@
     {
      "text": "Old ship",
      "action": "EVENT",
+     "_look": "unseen",
+     "condition": [
+      "dc_ks_ask",
+      "not:dc_ks_log"
+     ],
+     "event": {
+      "lines": [
+       "(The old ship rocks in the shallows. You climb up from the rocks. The log is still in its dry corner.)",
+       "(You turn to the last page. Then you turn it again: two pages have stuck together, round a pressed rose.)",
+       "(\"Last of all, my stone for the hound. I've left it with the one who sang for us, who never liked to be seen.\")",
+       "(\"Hum my crew's song at the stone that sings, and she'll come. Honchkrow, on lookout. Nidoking, at the oars...\")"
+      ],
+      "flag": "dc_ks_log",
+      "no_tag": true
+     },
+     "draw": "none"
+    },
+    {
+     "text": "Old ship",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(\"Hum my crew's song at the stone that sings, and she'll come.\" The stone that sings... the Mismagius on the mountain top?)"
+      ]
+     },
+     "_look": "unseen",
+     "no_tag": true,
+     "condition": [
+      "dc_ks_log"
+     ],
+     "draw": "none"
+    },
+    {
+     "text": "Old ship",
+     "action": "EVENT",
      "event": {
       "lines": [
        "(\"Honchkrow, on lookout. Nidoking, at the oars. The Shiftry, for wind. The Mismagius, for songs. And little Vulpix, who keeps my feet warm.\")"
@@ -3171192,7 +3171325,60 @@
      },
      "_look": "sheet:dc_alexa.png",
      "condition": [
-      "dc_fr_done"
+      "dc_fr_done",
+      "not:dc_ks_ask"
+     ]
+    },
+    {
+     "text": "Alexa",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Alexa: The old ship's in the bay now, but you can still climb aboard from the rocks. Reporters read the last page twice!"
+      ]
+     },
+     "_look": "sheet:dc_alexa.png",
+     "condition": [
+      "dc_ks_ask",
+      "not:dc_ks_stone"
+     ]
+    },
+    {
+     "text": "Alexa",
+     "action": "EVENT",
+     "_look": "sheet:dc_alexa.png",
+     "condition": [
+      "dc_ks_stone",
+      "not:dc_ks_done"
+     ],
+     "event": {
+      "flag": "dc_ks_done",
+      "heal": true,
+      "gift_item": {
+       "OLD_KEY_STONE": 1
+      },
+      "lines": [
+       "Alexa: Meloetta?! The Captain's singer was a MELOETTA? And it kept his stone for a hundred years... Show me!",
+       "(You open your hand. The little grey stone has a twist of light inside, just like the Houndoominite's.)",
+       "Alexa: It's a Key Stone. A very old one, before anybody learned to cut them. Hold still...",
+       "(She takes the strap off her camera, winds it round the stone three times, and ties it round your wrist.)",
+       "Alexa: There! Now, listen. A stone this old only knows one song. It'll wake the Houndoominite, and nothing else.",
+       "Alexa: And it only works here, where it was found. In Kalos you'll need a proper Key Stone, and the people who give those are very particular.",
+       "Alexa: Give a Houndoom the Houndoominite, and the Old Key Stone will do the rest. No pictures this time either. Promise!"
+      ]
+     }
+    },
+    {
+     "text": "Alexa",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Alexa: A Mega Houndoom, on the Decolore Islands! Not one reader would believe me. That's how you know it's a good secret."
+      ]
+     },
+     "_look": "sheet:dc_alexa.png",
+     "condition": [
+      "dc_ks_done"
      ]
     }
    ],
@@ -3171881,7 +3172067,7 @@
       "ooooooooooooossssscccc..........c..........................c.....c...csssssooooooooo",
       "oooooooooooosssssc.ccc..c.....cc............N..............c.....c...csssssoooocccoo",
       "ooooooooooosssssc...c..........c.......................c....c.....c...cssssoooocccoo",
-      "ooooooooooosssssc..c...........c.......c.............c......c.c\"\"\"c...csssssooocccoo",
+      "ooooooooooosssssc..c...........c.......c......N......c......c.c\"\"\"c...csssssooocccoo",
       "ooooooooooossssc...c...........c.......c.............c......c..\"\"\".c...cssssoooooooo",
       "oooooooooosssssc..c............c..c....N.............N.....cc..\"\"\"\"c.c.csssssooooooo",
       "oooooooooossssc..c.............c..............N.............c.\"\"\"\"\"c....cssssooooooo",
@@ -3172053,6 +3172239,47 @@
         ]
        }
       ],
+      [
+       {
+        "text": "Meloetta",
+        "action": "BOSS",
+        "color": "PURPLE",
+        "_look": "mon:648",
+        "condition": [
+         "dc_ks_sing",
+         "not:decolore_meloetta"
+        ],
+        "boss": {
+         "id": 648,
+         "name": "Meloetta",
+         "level": 60,
+         "victory_flag": "decolore_meloetta",
+         "lines": [
+          "(A small Pokemon with long green hair floats down onto the star. It has been singing up here, unseen, for a hundred years.)",
+          "(It holds out a little grey stone... then snatches it back, and sings at you. First, it wants to see what kind of crew you are!)"
+         ]
+        }
+       },
+       {
+        "text": "Little grey stone",
+        "action": "EVENT",
+        "_look": "unseen",
+        "condition": [
+         "decolore_meloetta",
+         "not:dc_ks_stone"
+        ],
+        "event": {
+         "lines": [
+          "(Where Meloetta sang, a little grey stone lies in the water that runs round the star.)",
+          "(It's rough, and no bigger than a button, and there's a twist of light inside. The captain's stone for the hound!)",
+          "(Alexa will want to see this. She's waiting down on the beach.)"
+         ],
+         "flag": "dc_ks_stone",
+         "no_tag": true
+        },
+        "draw": "none"
+       }
+      ],
       {
        "text": "Statue of Honchkrow",
        "action": "EVENT",
@@ -3172109,18 +3172336,75 @@
         "draw": "none"
        }
       ],
-      {
-       "text": "Statue of Mismagius",
-       "action": "EVENT",
-       "event": {
-        "lines": [
-         "(A stone Mismagius. You could swear that it's humming. \"For songs,\" says the stone.)"
-        ]
+      [
+       {
+        "text": "Statue of Mismagius",
+        "action": "EVENT",
+        "_look": "unseen",
+        "no_tag": true,
+        "condition": [
+         "dc_ks_log",
+         "not:dc_ks_sing"
+        ],
+        "event": {
+         "lines": [
+          "(The stone Mismagius is humming. You put your hand on it, and hum the captain's song with it.)",
+          "(\"Honchkrow, on lookout. Nidoking, at the oars. The Shiftry, for wind...\")"
+         ],
+         "quiz_flag": "dc_ks_sing",
+         "must_be_right": true,
+         "quiz": [
+          {
+           "q": "What comes next in the captain's song?",
+           "options": [
+            "And Vulpix, at the wheel",
+            "The Mismagius, for songs",
+            "Honchkrow, at the oars"
+           ],
+           "right": 1
+          }
+         ],
+         "wrong": [
+          "(The humming stops. The stone is just a stone. Perhaps the log on the old ship has it right.)"
+         ],
+         "after": [
+          "(\"...The Mismagius, for songs. And little Vulpix, who keeps my feet warm.\")",
+          "(Somebody sings the last line with you. It isn't the statue. It's coming from the star.)"
+         ]
+        },
+        "draw": "none"
        },
-       "_look": "unseen",
-       "no_tag": true,
-       "draw": "none"
-      },
+       {
+        "text": "Statue of Mismagius",
+        "action": "EVENT",
+        "event": {
+         "lines": [
+          "(A stone Mismagius. You could swear that it's humming. \"For songs,\" says the stone.)"
+         ]
+        },
+        "_look": "unseen",
+        "no_tag": true,
+        "condition": [
+         "not:dc_ks_log"
+        ],
+        "draw": "none"
+       },
+       {
+        "text": "Statue of Mismagius",
+        "action": "EVENT",
+        "event": {
+         "lines": [
+          "(A stone Mismagius. You could swear that it's humming. \"For songs,\" says the stone.)"
+         ]
+        },
+        "_look": "unseen",
+        "no_tag": true,
+        "condition": [
+         "dc_ks_sing"
+        ],
+        "draw": "none"
+       }
+      ],
       {
        "text": "Statue of Nidoking",
        "action": "EVENT",
@@ -3172441,6 +3172725,41 @@
        {
         "text": "Old ship",
         "action": "EVENT",
+        "_look": "unseen",
+        "condition": [
+         "dc_ks_ask",
+         "not:dc_ks_log"
+        ],
+        "event": {
+         "lines": [
+          "(The old ship rocks in the shallows. You climb up from the rocks. The log is still in its dry corner.)",
+          "(You turn to the last page. Then you turn it again: two pages have stuck together, round a pressed rose.)",
+          "(\"Last of all, my stone for the hound. I've left it with the one who sang for us, who never liked to be seen.\")",
+          "(\"Hum my crew's song at the stone that sings, and she'll come. Honchkrow, on lookout. Nidoking, at the oars...\")"
+         ],
+         "flag": "dc_ks_log",
+         "no_tag": true
+        },
+        "draw": "none"
+       },
+       {
+        "text": "Old ship",
+        "action": "EVENT",
+        "event": {
+         "lines": [
+          "(\"Hum my crew's song at the stone that sings, and she'll come.\" The stone that sings... the Mismagius on the mountain top?)"
+         ]
+        },
+        "_look": "unseen",
+        "no_tag": true,
+        "condition": [
+         "dc_ks_log"
+        ],
+        "draw": "none"
+       },
+       {
+        "text": "Old ship",
+        "action": "EVENT",
         "event": {
          "lines": [
           "(\"Honchkrow, on lookout. Nidoking, at the oars. The Shiftry, for wind. The Mismagius, for songs. And little Vulpix, who keeps my feet warm.\")"
@@ -3172519,7 +3172838,60 @@
         },
         "_look": "sheet:dc_alexa.png",
         "condition": [
-         "dc_fr_done"
+         "dc_fr_done",
+         "not:dc_ks_ask"
+        ]
+       },
+       {
+        "text": "Alexa",
+        "action": "EVENT",
+        "event": {
+         "lines": [
+          "Alexa: The old ship's in the bay now, but you can still climb aboard from the rocks. Reporters read the last page twice!"
+         ]
+        },
+        "_look": "sheet:dc_alexa.png",
+        "condition": [
+         "dc_ks_ask",
+         "not:dc_ks_stone"
+        ]
+       },
+       {
+        "text": "Alexa",
+        "action": "EVENT",
+        "_look": "sheet:dc_alexa.png",
+        "condition": [
+         "dc_ks_stone",
+         "not:dc_ks_done"
+        ],
+        "event": {
+         "flag": "dc_ks_done",
+         "heal": true,
+         "gift_item": {
+          "OLD_KEY_STONE": 1
+         },
+         "lines": [
+          "Alexa: Meloetta?! The Captain's singer was a MELOETTA? And it kept his stone for a hundred years... Show me!",
+          "(You open your hand. The little grey stone has a twist of light inside, just like the Houndoominite's.)",
+          "Alexa: It's a Key Stone. A very old one, before anybody learned to cut them. Hold still...",
+          "(She takes the strap off her camera, winds it round the stone three times, and ties it round your wrist.)",
+          "Alexa: There! Now, listen. A stone this old only knows one song. It'll wake the Houndoominite, and nothing else.",
+          "Alexa: And it only works here, where it was found. In Kalos you'll need a proper Key Stone, and the people who give those are very particular.",
+          "Alexa: Give a Houndoom the Houndoominite, and the Old Key Stone will do the rest. No pictures this time either. Promise!"
+         ]
+        }
+       },
+       {
+        "text": "Alexa",
+        "action": "EVENT",
+        "event": {
+         "lines": [
+          "Alexa: A Mega Houndoom, on the Decolore Islands! Not one reader would believe me. That's how you know it's a good secret."
+         ]
+        },
+        "_look": "sheet:dc_alexa.png",
+        "condition": [
+         "dc_ks_done"
         ]
        }
       ],
@@ -3186176,6 +3186548,31 @@
     {
      "text": "Alexa",
      "action": "EVENT",
+     "_look": "sheet:dc_alexa.png",
+     "condition": [
+      "dc_pa_done",
+      "not:dc_ks_ask"
+     ],
+     "event": {
+      "flag": "dc_ks_ask",
+      "lines": [
+       "Alexa: Before you go, {player_name}... that red and black stone from the captain's chest. May I tell you what it is?",
+       "Alexa: In Kalos we call it a Mega Stone. Give it to a Houndoom, and in battle it can become something new. But only with a Key Stone.",
+       "Alexa: A Mega Stone at the bottom of a chest, and no Key Stone? Nobody hides half of a thing. The captain left the other half somewhere.",
+       "Alexa: I've read his log in my pictures twenty times. The last page is a bit thick. Shall we go and look? The boat keeper on Frond will take us!",
+       "(The Decolore Queen sails back to Frond Island, and the little boat spins through the whirlpool once more.)"
+      ],
+      "travel": "DESERTED_ISLAND",
+      "land_floor": [
+       0,
+       45,
+       90
+      ]
+     }
+    },
+    {
+     "text": "Alexa",
+     "action": "EVENT",
      "event": {
       "lines": [
        "Alexa: I'll see you in Kalos one day, {player_name}. Look me up at the Lumiose Press! And if a man ever tells you that he wants to make the world more beautiful... ask him who for."
@@ -3186183,7 +3186580,7 @@
      },
      "_look": "sheet:dc_alexa.png",
      "condition": [
-      "dc_pa_done"
+      "dc_ks_ask"
      ]
     }
    ],

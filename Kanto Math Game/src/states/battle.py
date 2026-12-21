@@ -857,14 +857,14 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             return None
         used = getattr(self, "mega_used", {}).get("player", False)
         return forms.player_form(self.game.assets, self.player_pokemon,
-                                 self.game.story_manager.inventory, used)
+                                 self.game.story_manager.inventory, used, forms.place_of(self.game.story_manager))
 
     def player_form_options(self):
         """Every one it can take (two with both a species' stones: Charizard X and Y, Lucario and Lucario Z)."""
         if self.starter_battle or not self.player_pokemon:
             return []
         return forms.player_forms(self.game.assets, self.player_pokemon, self.game.story_manager.inventory,
-                                  getattr(self, "mega_used", {}).get("player", False))
+                                  getattr(self, "mega_used", {}).get("player", False), forms.place_of(self.game.story_manager))
 
     def activate_player_form(self, form=None):
         """MEGA / PRIMAL button: then pick a move and answer as usual. The change comes first when the turn plays

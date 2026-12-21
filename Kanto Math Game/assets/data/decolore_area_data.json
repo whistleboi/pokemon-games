@@ -4777,6 +4777,109 @@
           "done": "dc_pa_done"
         }
       ]
+    },
+    {
+      "id": "decolore_m38",
+      "type": "MAIN",
+      "title": "A Stone With No Key",
+      "description": "Alexa knows what the red and black stone is. The captain hid the other half of it somewhere.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_pa_done",
+        "flag_not": "dc_ks_log"
+      },
+      "completed_flag": "dc_ks_log",
+      "target": "DESERTED_ISLAND",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "PALADIN_ISLAND",
+          "at": [
+            48,
+            81
+          ],
+          "label": "Alexa, on Paladin's pier",
+          "done": "dc_ks_ask"
+        },
+        {
+          "area": "DESERTED_ISLAND",
+          "at": [
+            43,
+            87
+          ],
+          "label": "The old ship's log",
+          "done": "dc_ks_log"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m39",
+      "type": "MAIN",
+      "title": "The Captain's Song",
+      "description": "The captain left his stone with the one who sang for his crew. Hum his song at the stone that sings.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_ks_log",
+        "flag_not": "dc_ks_stone"
+      },
+      "completed_flag": "dc_ks_stone",
+      "target": "DESERTED_ISLAND",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "DESERTED_ISLAND",
+          "at": [
+            41,
+            40
+          ],
+          "label": "The stone Mismagius",
+          "done": "dc_ks_sing"
+        },
+        {
+          "area": "DESERTED_ISLAND",
+          "at": [
+            46,
+            30
+          ],
+          "label": "A voice above the star",
+          "done": "decolore_meloetta"
+        },
+        {
+          "area": "DESERTED_ISLAND",
+          "at": [
+            46,
+            30
+          ],
+          "label": "Where the singer sang",
+          "done": "dc_ks_stone"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m40",
+      "type": "MAIN",
+      "title": "The Old Key Stone",
+      "description": "A little grey stone with a twist of light inside. Alexa is waiting on the beach.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_ks_stone",
+        "flag_not": "dc_ks_done"
+      },
+      "completed_flag": "dc_ks_done",
+      "target": "DESERTED_ISLAND",
+      "region": "UNOVA",
+      "reward": "The Old Key Stone: Houndoom's Mega Evolution, on the islands only",
+      "steps": [
+        {
+          "area": "DESERTED_ISLAND",
+          "at": [
+            47,
+            90
+          ],
+          "label": "Alexa, on the beach",
+          "done": "dc_ks_done"
+        }
+      ]
     }
   ],
   "DECOLORE_HONEY_MEADOW_PERCENTAGES": {
@@ -4847,7 +4950,8 @@
     "427": 8,
     "39": 8,
     "573": 5,
-    "587": 5
+    "587": 5,
+    "228": 6
   },
   "DECOLORE_DECOLORE_PIRATE_ISLES_PERCENTAGES": {
     "554": 25,

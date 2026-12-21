@@ -1672,6 +1672,12 @@ DE_LAND, DE_LOG, DE_DOOR, DE_MIS = "dc_de_land", "dc_de_log", "dc_de_door", "dc_
 DE_NIDO, DE_SHIF, DE_NINE, DE_STAR = "dc_de_nido", "dc_de_shif", "dc_de_nine", "dc_de_star"
 DE_CREW, DE_CHEST, DE_TRIO, DE_MALVA = "dc_de_crew", "dc_de_chest", "decolore_eevee_trio", "dc_de_malva"
 PROF, CHEST = "sheet:b2_c104.png", "sheet:orre_object_chest.png"
+# After the tournament (12-21, Jordan: "Add Meloetta and have Alexa give a Key Stone. Have the search for the Keystone as a part of the
+# story"): the captain's log has one more line, his song wakes the singer he left it with, and Alexa sets what she guarded. It's an old,
+# rough Key Stone: it answers only the Houndoominite, and only on these islands (Jordan: "a unique Keystone that only works for the
+# Houndoom one, A Primitive version"; src/pokemon/forms.py LOCAL_KEY_STONES), so Kalos keeps its own Mega story.
+KS_ASK, KS_LOG, KS_SING, MELOETTA_WON, KS_STONE, KS_DONE = "dc_ks_ask", "dc_ks_log", "dc_ks_sing", "decolore_meloetta", "dc_ks_stone", "dc_ks_done"
+MELOETTA = "mon:648"
 
 _fr = Map("FROND_ISLAND", {})
 _dock(_fr, 37, 78, "DECOLORE_FERRY")
@@ -1790,7 +1796,19 @@ def _desert(scene, open_):
                         "(She looks up at the mountain for a while. Then she presses a button. Beep. Beep. Beep.)",
                         "Alexa: Oops. All gone. How clumsy of me! ...Some places should stay off the map. Shall we go home?",
                         "Alexa: Clair, the dragon master, is on Cave Island this week. I'd love an interview. Meet you there?"]}},
-             _say("Alexa", "Alexa: No pictures. Just the two of us, and five very good friends. I think that's the best kind of secret.", _look=ALEXA, condition=[FR_DONE]))
+             _say("Alexa", "Alexa: No pictures. Just the two of us, and five very good friends. I think that's the best kind of secret.", _look=ALEXA, condition=[FR_DONE, "not:" + KS_ASK]),
+             _say("Alexa", "Alexa: The old ship's in the bay now, but you can still climb aboard from the rocks. Reporters read the last page twice!", _look=ALEXA,
+                  condition=[KS_ASK, "not:" + KS_STONE]),
+             {"text": "Alexa", "action": "EVENT", "_look": ALEXA, "condition": [KS_STONE, "not:" + KS_DONE], "event": {"flag": KS_DONE, "heal": True,
+              "gift_item": {"OLD_KEY_STONE": 1}, "lines": [
+                  "Alexa: Meloetta?! The Captain's singer was a MELOETTA? And it kept his stone for a hundred years... Show me!",
+                  "(You open your hand. The little grey stone has a twist of light inside, just like the Houndoominite's.)",
+                  "Alexa: It's a Key Stone. A very old one, before anybody learned to cut them. Hold still...",
+                  "(She takes the strap off her camera, winds it round the stone three times, and ties it round your wrist.)",
+                  "Alexa: There! Now, listen. A stone this old only knows one song. It'll wake the Houndoominite, and nothing else.",
+                  "Alexa: And it only works here, where it was found. In Kalos you'll need a proper Key Stone, and the people who give those are very particular.",
+                  "Alexa: Give a Houndoom the Houndoominite, and the Old Key Stone will do the rest. No pictures this time either. Promise!"]}},
+             _say("Alexa", "Alexa: A Mega Houndoom, on the Decolore Islands! Not one reader would believe me. That's how you know it's a good secret.", _look=ALEXA, condition=[KS_DONE]))
     m.person(49, 91, {"text": "Helioptile", "action": "EVENT", "_look": "mon:694", "condition": [DE_LAND], "event": {
         "lines": ["(Helioptile is minding the boat. It's looking forward to going home.)"], "ask": "GO BACK?", "cancel": ["(Helioptile shuts its eyes, and opens its frills to the sun.)"],
         "travel_choices": [{"text": "Frond Island", "to": "FROND_ISLAND", "requires": [], "land_floor": [0, 70, 51]}]}})
@@ -1800,6 +1818,13 @@ def _desert(scene, open_):
                  "(\"My crew: Honchkrow, on lookout. Nidoking, at the oars. The Shiftry, for wind. The Mismagius, for songs.\")",
                  "(\"And little Vulpix, who keeps my feet warm. I've told them: let nobody by who doesn't know you all. I'll be back before the flowers fade.\")",
                  "(That's the last page.)"]),
+             _do("Old ship", "unseen", [KS_ASK], KS_LOG, [
+                 "(The old ship rocks in the shallows. You climb up from the rocks. The log is still in its dry corner.)",
+                 "(You turn to the last page. Then you turn it again: two pages have stuck together, round a pressed rose.)",
+                 "(\"Last of all, my stone for the hound. I've left it with the one who sang for us, who never liked to be seen.\")",
+                 "(\"Hum my crew's song at the stone that sings, and she'll come. Honchkrow, on lookout. Nidoking, at the oars...\")"], no_tag=True),
+             _say("Old ship", "(\"Hum my crew's song at the stone that sings, and she'll come.\" The stone that sings... the Mismagius on the mountain top?)",
+                  _look="unseen", no_tag=True, condition=[KS_LOG]),
              _say("Old ship", "(\"Honchkrow, on lookout. Nidoking, at the oars. The Shiftry, for wind. The Mismagius, for songs. And little Vulpix, who keeps my feet warm.\")",
                   _look="unseen", no_tag=True, condition=[DE_LOG, "not:" + DE_STAR]))
     m.person(42, 81, {"text": "Stone door", "action": "EVENT", "_look": "sheet:dc_code_door.png", "no_tag": True, "condition": ["not:" + DE_DOOR], "event": {
@@ -1855,7 +1880,25 @@ def _desert(scene, open_):
              _say("Ninetales ", "Ninetales: Kyuuu...", "(She's looking out over the bay, at the ship. Its mast is full of roses.)", _look="mon:38", condition=[DE_STAR]))
     m.person(39, 32, _say("Statue of Honchkrow", "(A stone Honchkrow, looking far out to sea. \"On lookout,\" says the stone.)", _look="unseen", no_tag=True))
     m.person(53, 32, _say("Statue of Shiftry", "(A stone Shiftry, with its leaf fans. \"For wind,\" says the stone.)", _look="unseen", no_tag=True))
-    m.person(41, 40, _say("Statue of Mismagius", "(A stone Mismagius. You could swear that it's humming. \"For songs,\" says the stone.)", _look="unseen", no_tag=True))
+    m.person(41, 40, {"text": "Statue of Mismagius", "action": "EVENT", "_look": "unseen", "no_tag": True, "condition": [KS_LOG, "not:" + KS_SING], "event": {
+                 "lines": ["(The stone Mismagius is humming. You put your hand on it, and hum the captain's song with it.)",
+                           "(\"Honchkrow, on lookout. Nidoking, at the oars. The Shiftry, for wind...\")"],
+                 "quiz_flag": KS_SING, "must_be_right": True, "quiz": [{"q": "What comes next in the captain's song?", "options": [
+                     "And Vulpix, at the wheel", "The Mismagius, for songs", "Honchkrow, at the oars"], "right": 1}],
+                 "wrong": ["(The humming stops. The stone is just a stone. Perhaps the log on the old ship has it right.)"],
+                 "after": ["(\"...The Mismagius, for songs. And little Vulpix, who keeps my feet warm.\")",
+                           "(Somebody sings the last line with you. It isn't the statue. It's coming from the star.)"]}},
+             _say("Statue of Mismagius", "(A stone Mismagius. You could swear that it's humming. \"For songs,\" says the stone.)", _look="unseen", no_tag=True, condition=["not:" + KS_LOG]),
+             _say("Statue of Mismagius", "(A stone Mismagius. You could swear that it's humming. \"For songs,\" says the stone.)", _look="unseen", no_tag=True, condition=[KS_SING]))
+    m.person(46, 30,
+             {"text": "Meloetta", "action": "BOSS", "color": "PURPLE", "_look": MELOETTA, "condition": [KS_SING, "not:" + MELOETTA_WON],
+              "boss": {"id": 648, "name": "Meloetta", "level": 60, "victory_flag": MELOETTA_WON, "lines": [
+                  "(A small Pokemon with long green hair floats down onto the star. It has been singing up here, unseen, for a hundred years.)",
+                  "(It holds out a little grey stone... then snatches it back, and sings at you. First, it wants to see what kind of crew you are!)"]}},
+             _do("Little grey stone", "unseen", [MELOETTA_WON], KS_STONE, [
+                 "(Where Meloetta sang, a little grey stone lies in the water that runs round the star.)",
+                 "(It's rough, and no bigger than a button, and there's a twist of light inside. The captain's stone for the hound!)",
+                 "(Alexa will want to see this. She's waiting down on the beach.)"], no_tag=True))
     m.person(50, 40, _say("Statue of Nidoking", "(A stone Nidoking, with big strong arms. \"At the oars,\" says the stone.)", _look="unseen", no_tag=True))
     m.person(46, 33, _say("Star in the ground", "(A star with five points, cut deep in the earth, and as dry as a bone. Four of its points have a statue. The fifth has only an empty stone.)", _look="unseen", no_tag=True, condition=["not:" + DE_STAR]),
              _say("Star in the ground", "(Clear water runs round the star, from point to point, and never stops.)", _look="unseen", no_tag=True, condition=[DE_STAR]))
@@ -2579,7 +2622,14 @@ _guard(_pa, 51, 83)
 _pa.person(48, 81,
            _say("Alexa", "Alexa: Two brothers and a letter! Go on up to the lighthouse, on the left. I'll bring the camera.", _look=ALEXA, condition=[PA_IN, "not:" + PA_LIGHT]),
            _say("Alexa", "Alexa: The ring's just up the path. Four leaders, one after another! I'm taking off my shoes and shouting for you.", _look=ALEXA, condition=[PA_LIGHT, "not:" + PA_WON]),
-           _say("Alexa", "Alexa: I'll see you in Kalos one day, {player_name}. Look me up at the Lumiose Press! And if a man ever tells you that he wants to make the world more beautiful... ask him who for.", _look=ALEXA, condition=[PA_DONE]))
+           {"text": "Alexa", "action": "EVENT", "_look": ALEXA, "condition": [PA_DONE, "not:" + KS_ASK], "event": {"flag": KS_ASK, "lines": [
+               "Alexa: Before you go, {player_name}... that red and black stone from the captain's chest. May I tell you what it is?",
+               "Alexa: In Kalos we call it a Mega Stone. Give it to a Houndoom, and in battle it can become something new. But only with a Key Stone.",
+               "Alexa: A Mega Stone at the bottom of a chest, and no Key Stone? Nobody hides half of a thing. The captain left the other half somewhere.",
+               "Alexa: I've read his log in my pictures twenty times. The last page is a bit thick. Shall we go and look? The boat keeper on Frond will take us!",
+               "(The Decolore Queen sails back to Frond Island, and the little boat spins through the whirlpool once more.)"],
+               "travel": "DESERTED_ISLAND", "land_floor": [0, 45, 90]}},
+           _say("Alexa", "Alexa: I'll see you in Kalos one day, {player_name}. Look me up at the Lumiose Press! And if a man ever tells you that he wants to make the world more beautiful... ask him who for.", _look=ALEXA, condition=[KS_ASK]))
 # ---- the lighthouse
 _pa.person(23, 58, {"text": "Morana", "action": "EVENT", "_look": MORANA, "condition": ["dc_pa_meet", "not:" + MORANA_WON], "_from_event": "decolore_morana", "event": {"lines": [
     "Morana: You again? I don't give up either. That's the only thing I like about you."]}})

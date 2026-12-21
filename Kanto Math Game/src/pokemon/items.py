@@ -1087,6 +1087,7 @@ STORY_TEXT = {
     "MAGMA_EMBLEM": "Team Magma's emblem. It gets you past their guards.",
     "GO_GOGGLES": "Goggles that keep sand out of your eyes in a sandstorm.",
     "MEGA_RING": "A ring with a Key Stone: a Pokemon holding the right Mega Stone can Mega Evolve.",
+    "OLD_KEY_STONE": "A rough, uncut Key Stone on a camera strap, from the Decolore captain's singer. It wakes only the Houndoominite, and only on the Decolore Islands.",
     "METEORITE": "A strange rock that fell from space.",
     "NATIONAL_DEX": "The National Pokedex: it now lists Pokemon from every region.",
     "BICYCLE": "A folding bike: get around faster.",
