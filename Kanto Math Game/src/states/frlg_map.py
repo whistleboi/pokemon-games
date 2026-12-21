@@ -12,7 +12,8 @@ import pygame
 from src.config import GOLD, GREEN, WHITE
 
 LOOK = "frlg"
-HIDDEN = {"CERULEAN_CAVE", "NAVEL_ROCK", "BIRTH_ISLAND", "XD_CITADARK_ISLE"}   # (places the map shows only once you've been: Sevii's secret two, Orre's fortress)
+HIDDEN = {"CERULEAN_CAVE", "NAVEL_ROCK", "BIRTH_ISLAND", "XD_CITADARK_ISLE", "FULLMOON_ISLAND", "NEWMOON_ISLAND", 
+          "FLOWER_PARADISE", "SENDOFF_SPRING", "TURNBACK_CAVE", "SPEAR_PILLAR"}   # (places the map shows only once you've been: Sevii's secret two, Orre's fortress, Sinnoh's legendary places)
 _PICS = {}
 
 

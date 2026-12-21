@@ -196,3 +196,15 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
   forest, mountains are bare rock, and no pines grow in the sand.
 - **On a sketch's tile, a see-through pen cuts a hole** and the ground shows through: use solid colours, paler for a lighter line.
 - A place too far out to fit (Citadark Isle) can come closer, but say so in the file.
+
+## Lessons from Sinnoh (12-20)
+
+- **The DS games hold a place grid** (Platinum: `data/tmap_block.dat`, 30 x 30): `g(x, y)` in `sinnoh.py` turns a square into a spot on the
+  picture. Look for the same table in Black 2 before placing anything by eye.
+- **A map cut off at its frame** needs its edges closed: round them into capes with `SEAS`, never leave straight cuts.
+- **A crowded region:** set `NAME_SIZE` (Sinnoh .84), give up printed names for small spots that have a building, and move a town's name
+  with `SHIFT` (towns only; a spot's name moves by its own place in `SPOTS`). Look at the real screen: a name can pass the test and still
+  stand under the next town.
+- `SNOWFIELD = True`: snow on flat land, with snowy pines. `PEAK_BEHIND = True`: a great peak is drawn before the towns at its foot.
+- **Who else uses the old map's spots?** The Poketch keeps the pixel map, so its roaming Pokemon need the old spots (`POKETCH_AT` in
+  `src/world/roamers.py`). Search for `roamers.markers` and `pixel_points` before wiring a region.

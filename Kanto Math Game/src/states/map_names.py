@@ -48,6 +48,8 @@ def place(game, entry, rect, scale, shrink=1.0):
     flags = game.story_manager.story_flags
     labels = [l for l in entry.get("labels") or [] if not l[4] or flags.get(f"visited_{l[4]}")]
     points = entry.get("points") or {}
+    tight = entry.get("name_size")   # (a crowded region, Sinnoh: smaller names, kept off other towns' houses)
+    shrink *= tight or 1
     towns = [l for l in labels if l[3] in ("city", "town")]
     pinned = [p for q, p in points.items() if flags.get(f"visited_{q}") or any(abs(l[1] - p[0]) < 90 and 0 < l[2] - p[1] < 50 for l in towns)]
     k = (entry["file"], tuple(rect), shrink, len(labels), len(pinned))
@@ -62,7 +64,7 @@ def place(game, entry, rect, scale, shrink=1.0):
             best, town = None, kind in ("city", "town")
             own = home((text, x, y), rect, scale)
             for step in range(-5, 6):   # (the nearest room round its place: under it best, then over it, then aside)
-                for dy in range(-h - 34, 27, 4):
+                for dy in range(-h - 34, 43 if tight else 27, 4):
                     dx = step * w * .16
                     r = img.get_rect(midtop=(round(rect.x + x * scale + dx), round(rect.y + y * scale + dy - 4)))
                     r.clamp_ip(rect)
@@ -70,6 +72,8 @@ def place(game, entry, rect, scale, shrink=1.0):
                     cost = abs(dx) * (1.7 if town else 1) + abs(dy) * 1.2 + (24 if -h - 14 < dy < -3 and abs(dx) < w * .6 else 0)
                     cost += sum(200 + c.w * c.h for c in (body.clip(t) for t in taken) if c.w and c.h) * 10
                     cost += sum(c.w * c.h for c in (body.clip(t) for t in pins)) * (.15 if town else .6)
+                    if tight:
+                        cost += sum(4 for t in homes if t != own and body.inflate(16, 12).collidepoint(t)) * 60
                     if town and any(far(r, t) < far(r, own) + 8 for t in homes if t != own):   # (nearest its own town, never another)
                         cost += 4000
                     if best is None or cost < best[0]:
