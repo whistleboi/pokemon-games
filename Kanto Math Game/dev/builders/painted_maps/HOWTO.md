@@ -238,3 +238,11 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
 - A tall region: stretch each axis on its own (`S()` in `galar.py`), and say so in the file.
 - Land the screen leaves out (expansions): draw the game's 3D ground from above (`swtop.py`) and trace that.
 - Trace onto flat colours (sea, land, snow): buildings and clouds drawn on the source never become lakes or islands.
+
+## Lessons from Paldea (12-21)
+
+- **An open-world game** has its map as tiles: stitch them, find the metres a tile covers, and every place's spot comes from the game's own coordinates (`P()`, `K()`, `B()` in `paldea.py`: one function for each land).
+- The game's map screen may keep a photo of each place (`ymap_pic_mission`): sketch landmarks from those.
+- Many floors under one place (Area Zero): one spot, the rest in `SAME`.
+- A landmark as wide as a town's name (the crater) goes in `OPEN`, so names may stand on it.
+- A region with no map of its own yet: `--wire` makes its `region_maps` entry; check Fly picks and lands.
