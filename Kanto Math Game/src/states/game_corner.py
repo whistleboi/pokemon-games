@@ -1,7 +1,7 @@
 """The Game Corner's games and counters (Jordan, 11-01), drawn with Pokemon Essentials' Slot Machine
 and Voltorb Flip pictures (from Pokemon Orre 2.1.1: dev/builders/import_game_corner.py), the
 HeartGold/SoulSilver look. Each machine's 512 x 384 picture is scaled up (crisp) to the screen's height,
-centred, with our buttons either side.
+centred, in a gilded frame with our buttons either side (the Royal RPG look: src/ui/arcade.py, 12-20).
 
 Coins: kept in story flag "game_corner_coins" (max 9,999). Bought at the counter (50 for $1,000),
 won at the Slots and Voltorb Flip, spent at the Prize Counter.
@@ -22,9 +22,7 @@ import random
 import pygame
 
 from src.states.base import GameState
-from src.ui import theme
-from src.ui.panels import CommandButton
-from src.utils import Utils
+from src.ui import arcade, rpg, theme
 from src.config import FPS
 
 COINS_FLAG = "game_corner_coins"
@@ -73,22 +71,6 @@ def buy_coins(story, n=50):
     return f"You bought {n:,} coins for ${price:,}! You have {coins(story):,} coins."
 
 
-class PriceButton(CommandButton):
-    """A command button with a second line under its label (a price, what a game is)."""
-
-    def __init__(self, rect, text, sub, font, small, callback, bg_color):
-        super().__init__(rect, text, font, callback, bg_color=bg_color, autosize=False)
-        self.sub, self.small = sub, small
-
-    def draw(self, surface):
-        if not self.visible:
-            return
-        hover = self.callback is not None and self.rect.collidepoint(pygame.mouse.get_pos())
-        color = self.bg_color if self.callback is not None else (128, 132, 144)
-        theme.command_button(surface, self.rect, self.text, self.font, color, hover=hover, small=self.small,
-                             sub=self.sub)
-
-
 _pics = {}
 
 
@@ -114,8 +96,8 @@ def frames(img, count, vertical=False):
 
 
 class _Machine(GameState):
-    """A machine screen: its 512 x 384 picture scaled to the screen height (crisp), centred; the
-    Game Corner's background either side; EXIT and the coin count in the left margin."""
+    """A machine screen: its 512 x 384 picture scaled to the screen height (crisp), centred between two leather margins;
+    EXIT and the coin count in the left one."""
     W0, H0 = 512, 384
 
     def __init__(self, game, previous_state, background=None):
@@ -124,14 +106,12 @@ class _Machine(GameState):
         self.story = game.story_manager
         self.k = game.height / self.H0
         self.ox = (game.width - int(self.W0 * self.k)) // 2
-        self.side = None
-        if background is not None:
-            self.side = pygame.transform.smoothscale(background, (game.width, game.height))
-            shade = pygame.Surface(self.side.get_size(), pygame.SRCALPHA)
-            shade.fill((10, 10, 20, 170))
-            self.side.blit(shade, (0, 0))
-        self.buttons = [CommandButton((16, 14, self.ox - 32, 60), "EXIT", game.assets.fonts["button"], self.leave,
-                                      bg_color=theme.BACK, autosize=False)]
+        self.buttons = [self.margin_button(14, 54, "EXIT", self.leave, right=False)]
+
+    def margin_button(self, y, h, text, callback, accent=rpg.GOLD, right=True):
+        """A gilded button in a side margin (its width the margin's)."""
+        x = self.game.width - self.ox + 10 if right else 10
+        return rpg.RpgButton((x, y, self.ox - 20, h), text, self.game.assets.fonts["button"], callback, accent=accent, gem=False)
 
     def S(self, img):
         """A picture at the machine's scale (crisp)."""
@@ -151,27 +131,31 @@ class _Machine(GameState):
             self.game.ui_manager.add_element(b)
 
     def draw_frame(self, screen):
-        if self.side:
-            screen.blit(self.side, (0, 0))
-        else:
-            screen.fill((24, 20, 36))
+        rpg.leather_background(screen, rpg.here())
+        for x in (self.ox - 4, self.game.width - self.ox):   # (a gold rail each side of the machine)
+            pygame.draw.rect(screen, rpg.GOLD_DARK, (x, 0, 4, self.game.height))
+            pygame.draw.line(screen, rpg.GOLD, (x + 1, 0), (x + 1, self.game.height), 2)
 
-    def side_text(self, screen, text, cx, y, color=(255, 255, 255)):
-        """A few words in a side margin, wrapped to fit it."""
+    def side_note(self, screen, text, y):
+        """A gilded note in the right margin: what's happening."""
         from src.ui.dialogue import wrap_text
         f = self.game.assets.fonts["caption"]
-        for i, row in enumerate(wrap_text(text, f, self.ox - 24)):
-            theme.shadow_text(screen, row, f, cx, y + i * (f.get_linesize() + 2), color=color, shadow=(20, 20, 30),
-                              align="center")
+        step = f.get_linesize() + 3
+        rows = wrap_text(text, f, self.ox - 46)
+        box = pygame.Rect(self.game.width - self.ox + 10, y, self.ox - 20, len(rows) * step + 30)
+        rpg.gilded_frame(screen, box, None, gems=False)
+        for i, row in enumerate(rows):
+            rpg.ink_text(screen, row, f, box.centerx, box.y + 15 + step // 2 + i * step, align="center")
 
-    def draw_coins(self, screen, extra=None):
-        f = self.game.assets.fonts
-        box = pygame.Rect(16, 96, self.ox - 32, 110)
-        theme.draw_textbox(screen, box)
-        theme.shadow_text(screen, "COINS", f["label"], box.centerx, box.y + 22, align="center")
-        theme.shadow_text(screen, f"{coins(self.story):,}", f["button"], box.centerx, box.y + 70, align="center")
-        if extra:
-            self.side_text(screen, extra, box.centerx, box.bottom + 24)
+    def draw_coins(self, screen, keys=()):
+        """The Coin Case in the left margin; the keys [(key, what it does)] at its foot."""
+        box = pygame.Rect(10, 84, self.ox - 20, 92)
+        arcade.side_bar(screen, box, "COINS", f"{coins(self.story):,}", self.game.assets.fonts)
+        f, y = self.game.assets.fonts["caption"], self.game.height - 20 - 46 * len(keys)
+        for key, what in keys:
+            rpg.gold_text(screen, key, f, box.centerx, y, align="center")
+            rpg.ink_text(screen, what, f, box.centerx, y + 19, align="center", color=rpg.INK_DIM)
+            y += 46
 
 
 # ------------------------------------------------------------------------------------------- slots
@@ -230,12 +214,8 @@ class SlotsState(_Machine):
         self.spin_time = 0
         self.free = False
         self.won_lines = []
-        f = game.assets.fonts
-        x, w = game.width - self.ox + 16, self.ox - 32
-        self.btn_bet = [CommandButton((x, 96 + i * 76, w, 64), f"BET {i + 1}", f["button"], (lambda n=i + 1: self.place_bet(n)),
-                                      bg_color=theme.BAG, autosize=False) for i in range(3)]
-        self.btn_start = CommandButton((x, 340, w, 90), "START", f["button"], self.spin, bg_color=theme.POKEMON,
-                                       autosize=False)
+        self.btn_bet = [self.margin_button(122 + i * 64, 54, f"BET {i + 1}", (lambda n=i + 1: self.place_bet(n))) for i in range(3)]
+        self.btn_start = self.margin_button(326, 84, "START", self.spin, accent=(60, 150, 80))
         self.buttons += self.btn_bet + [self.btn_start]
 
     # ---- play
@@ -367,10 +347,12 @@ class SlotsState(_Machine):
         self._digits(screen, self.payout, 438, 66)
         f = self.game.assets.fonts
         hint = "Free spin!" if self.free else ("Bet, then START" if not any(self.spinning) else "STOP each reel!")
-        self.side_text(screen, hint, self.game.width - self.ox // 2, 460)
-        theme.shadow_text(screen, f"Bet: {self.bet}", f["label"], self.game.width - self.ox // 2, 74,
-                          color=(255, 255, 255), shadow=(20, 20, 30), align="center")
-        self.draw_coins(screen, "Keys: 1 2 3 bet or stop a reel, Space: start / stop")
+        arcade.side_bar(screen, pygame.Rect(self.game.width - self.ox + 10, 14, self.ox - 20, 92), "BET", str(self.bet), f)
+        for i, b in enumerate(self.btn_bet):
+            b.active = self.bet == i + 1
+        self.btn_start.active = bool(self.bet or self.free) and not any(self.spinning) and not self.paying
+        self.side_note(screen, hint, 428)
+        self.draw_coins(screen, [("1 2 3", "bet / stop"), ("SPACE", "start / stop")])
         self.game.ui_manager.draw(screen)
 
     def _digits(self, screen, n, x, y):
@@ -416,12 +398,8 @@ class VoltorbFlipState(_Machine):
         self.boom = [self.S(f) for f in frames(pic(game, "voltorb", "explosion.png"), 6)]
         self.cursor = [self.S(f) for f in frames(pic(game, "voltorb", "cursor.png"), 2)]
         self.level = max(1, min(8, int(self.story.story_flags.get(LEVEL_FLAG, 1) or 1)))
-        f = game.assets.fonts
-        x, w = game.width - self.ox + 16, self.ox - 32
-        self.btn_memo = CommandButton((x, 96, w, 70), "MEMO", f["button"], self.toggle_memo, bg_color=theme.BAG,
-                                      autosize=False)
-        self.btn_quit = CommandButton((x, 186, w, 70), "QUIT", f["button"], self.quit_round, bg_color=theme.FIGHT,
-                                      autosize=False)
+        self.btn_memo = self.margin_button(14, 64, "MEMO", self.toggle_memo, accent=(60, 150, 80))
+        self.btn_quit = self.margin_button(88, 64, "QUIT", self.quit_round, accent=(196, 60, 52))
         self.buttons += [self.btn_memo, self.btn_quit]
         self.memo_mode = False
         self.message = ""
@@ -573,19 +551,36 @@ class VoltorbFlipState(_Machine):
             cur = self.cursor[1 if self.memo_mode else 0]
             screen.blit(cur, self.tile_rect(*self.cur).topleft)
         f = self.game.assets.fonts
-        box = pygame.Rect(*self.at(10, 10), int(108 * self.k), int(100 * self.k))
-        theme.shadow_text(screen, f"Lv. {self.level}", f["label"], box.centerx, box.y + 20, align="center")
-        theme.shadow_text(screen, "This round", f["caption"], box.centerx, box.y + 62, align="center")
-        theme.shadow_text(screen, str(self.round_coins), f["button"], box.centerx, box.y + 110, align="center")
-        if self.memo_mode:
-            theme.shadow_text(screen, "MEMO ON: tap a tile to mark it", f["caption"], self.game.width // 2,
-                              self.game.height - 20, color=(255, 230, 120), shadow=(20, 20, 30), align="center")
-        if self.message:
-            self.side_text(screen, self.message, self.game.width - self.ox // 2, 290)
+        box = pygame.Rect(*self.at(5, 5), int(118 * self.k), int(178 * self.k))   # (over the board's own score card)
+        rpg.gilded_frame(screen, box, rpg.here())
+        rpg.gold_text(screen, f"LEVEL {self.level}", f["s_med"], box.centerx, box.y + 36, align="center", color=rpg.GOLD_LIGHT)
+        for i in range(8):   # (the eight levels, a gem each)
+            x = box.centerx - 77 + i * 22
+            if i < self.level:
+                rpg.corner_gem(screen, x, box.y + 68, (230, 160, 40), 8)
+            else:
+                pygame.draw.polygon(screen, rpg.BRONZE, [(x, box.y + 60), (x + 8, box.y + 68), (x, box.y + 76), (x - 8, box.y + 68)], 1)
+        rpg.divider(screen, box.x + 22, box.y + 94, box.w - 44)
+        rpg.ink_text(screen, "This board", f["caption"], box.centerx, box.y + 118, align="center", color=rpg.INK_DIM)
+        rpg.ink_text(screen, f"{self.round_coins:,}", f["big"], box.centerx, box.y + 160, align="center")
+        rpg.coin(screen, (box.centerx, box.y + 200))
+        rpg.divider(screen, box.x + 22, box.y + 224, box.w - 44)
+        rpg.ink_text(screen, "Tiles flipped", f["caption"], box.centerx, box.y + 250, align="center", color=rpg.INK_DIM)
+        rpg.ink_text(screen, str(self.flips), f["button"], box.centerx, box.y + 286, align="center")
+        self.btn_memo.active = self.memo_mode
+        self.side_note(screen, "Memo: tap a tile to mark it." if self.memo_mode and not self.over else self.message, 172)
         if self.over and self.over_time > FPS:
-            theme.shadow_text(screen, "Tap for the next board", f["label"], self.game.width // 2,
-                              self.game.height // 2, color=(255, 255, 255), shadow=(20, 20, 30), align="center")
-        self.draw_coins(screen, "Keys: arrows move, Enter flips, M: memo")
+            won = self.over == "WIN"
+            mid = self.tile_rect(2, 2).center
+            end = pygame.Rect(0, 0, 560, 170)
+            end.center = mid
+            rpg.gilded_frame(screen, end, (230, 160, 40) if won else (196, 60, 52), radius=14)
+            rpg.gold_text(screen, "BOARD CLEARED!" if won else "VOLTORB!", f["button"], mid[0], end.y + 40, align="center", color=rpg.GOLD_LIGHT)
+            rpg.divider(screen, end.x + 40, end.y + 66, end.w - 80, gem=rpg.here())
+            line = (self.message.split("! ")[-1] if won else self.message.replace("Oh no! A Voltorb! ", "")) or "On to the next one."
+            rpg.ink_text(screen, line, arcade.fit((f["label"], f["caption"]), line, end.w - 50), mid[0], end.y + 96, align="center")
+            rpg.ink_text(screen, "Tap for the next board", f["caption"], mid[0], end.y + 134, align="center", color=rpg.INK_DIM)
+        self.draw_coins(screen, [("ARROWS", "move"), ("ENTER", "flip"), ("M", "memo")])
         self.game.ui_manager.draw(screen)
 
     def _hint(self, screen, x, y, points, bombs):
@@ -779,11 +774,11 @@ class PlatinumSlotsState(_Machine):
         self.message = "Put in 3 coins and START!"
         mw = int(self.W0 * self.k)
         self.cx = self.ox + mw // 2
-        self.reel_rects = [pygame.Rect(self.cx - 3 * self.CELL_W // 2 - 12 + i * (self.CELL_W + 12), 36, self.CELL_W,
-                                       3 * self.CELL_H) for i in range(3)]
-        self.stop_at = [(r.centerx, self.reel_rects[0].bottom + 44) for r in self.reel_rects]
-        top = self.stop_at[0][1] + 44
-        self.lower = pygame.Rect(self.cx - mw // 2 + 40, top, mw - 80, game.height - top - 20)
+        self.reel_rects = [pygame.Rect(self.ox + 62 + i * (self.CELL_W + 12), 46, self.CELL_W, 3 * self.CELL_H) for i in range(3)]
+        self.stop_at = [(r.centerx, self.reel_rects[0].bottom + 60) for r in self.reel_rects]
+        self.table = pygame.Rect(self.reel_rects[2].right + 40, 30, self.ox + mw - 36 - self.reel_rects[2].right - 40, 388)
+        self.lower = pygame.Rect(self.ox + 36, 434, mw - 72, 182)
+        self.says = pygame.Rect(self.ox + 36, 628, mw - 72, 62)
         self.marks = {}
         for m in PT_MARKS:
             img = pic(game, "pt_slots", m.lower() + ".png")
@@ -792,11 +787,12 @@ class PlatinumSlotsState(_Machine):
                 img = pygame.transform.scale(img, (int(img.get_width() * s), int(img.get_height() * s)))
             self.marks[m] = img
         self.clefs = {}
-        f = game.assets.fonts
-        x, w = game.width - self.ox + 16, self.ox - 32
-        self.btn_start = CommandButton((x, 96, w, 90), "START", f["button"], self.spin, bg_color=theme.POKEMON,
-                                       autosize=False)
+        self.btn_start = self.margin_button(122, 86, "START", self.spin, accent=(60, 150, 80))
         self.buttons += [self.btn_start]
+
+    def nav_rects(self):
+        """The STOP buttons, for the keyboard's and a controller's highlight."""
+        return [pygame.Rect(x - 34, y - 34, 68, 68) for i, (x, y) in enumerate(self.stop_at) if self.spinning[i]]
 
     # ---- play
     def spin(self):
@@ -941,14 +937,11 @@ class PlatinumSlotsState(_Machine):
         f = self.game.assets.fonts
         self.draw_frame(screen)
         r = self.reels
-        body = pygame.Rect(self.ox + 8, 8, int(self.W0 * self.k) - 16, self.game.height - 16)
-        pygame.draw.rect(screen, (92, 58, 150), body, border_radius=26)
-        pygame.draw.rect(screen, (236, 196, 72), body, 6, border_radius=26)
-        frame = self.reel_rects[0].union(self.reel_rects[2]).inflate(28, 28)
-        pygame.draw.rect(screen, (40, 28, 72), frame, border_radius=16)
+        arcade.cabinet(screen, pygame.Rect(self.ox + 4, 6, int(self.W0 * self.k) - 8, self.game.height - 12), (92, 58, 150))
+        arcade.reel_bed(screen, self.reel_rects)
         for i, rect in enumerate(self.reel_rects):   # (the reels: three marks showing, rolling down while they spin)
             screen.set_clip(rect)
-            pygame.draw.rect(screen, (250, 248, 240), rect)
+            pygame.draw.rect(screen, arcade.CREAM, rect)
             frac = self.anim[i] - int(self.anim[i])
             for row in range(-1, 4):
                 m = r.strips[i][(int(self.anim[i]) + row) % 21]
@@ -957,59 +950,77 @@ class PlatinumSlotsState(_Machine):
                 if img is not None:
                     screen.blit(img, img.get_rect(center=(rect.centerx, y + self.CELL_H // 2)))
                 else:
-                    theme.shadow_text(screen, m.title(), f["label"], rect.centerx, y + self.CELL_H // 2 - 10, align="center")
+                    rpg.ink_text(screen, m.title(), f["label"], rect.centerx, y + self.CELL_H // 2, align="center")
             screen.set_clip(None)
-            pygame.draw.rect(screen, (24, 16, 40), rect, 4, border_radius=6)
+            arcade.reel_glass(screen, rect)
         if self.last and self.last["lines"] and (self.led_time // 8) % 2 == 0:   # (the winning lines, blinking)
             for idx in self.last["lines"]:
                 ln = PT_LINES[idx]
                 pts = [(self.reel_rects[j].centerx, self.reel_rects[j].y + ln[j] * self.CELL_H + self.CELL_H // 2) for j in range(3)]
-                pts = [(self.reel_rects[0].x - 10, pts[0][1])] + pts + [(self.reel_rects[2].right + 10, pts[2][1])]
-                pygame.draw.lines(screen, (248, 80, 60), False, pts, 5)
+                arcade.win_line(screen, [(self.reel_rects[0].x - 10, pts[0][1])] + pts + [(self.reel_rects[2].right + 10, pts[2][1])])
         for i, (x, y) in enumerate(self.stop_at):   # (the round STOP buttons; Clefairy's order over them in the bonus round)
-            lit = self.spinning[i]
-            pygame.draw.circle(screen, (24, 16, 40), (x, y + 4), 34)
-            pygame.draw.circle(screen, (230, 60, 60) if lit else (130, 70, 80), (x, y), 32)
-            pygame.draw.circle(screen, (255, 255, 255), (x, y), 32, 3)
-            theme.shadow_text(screen, "STOP", f["caption"], x, y - 9, align="center")
+            arcade.stop_button(screen, (x, y), self.spinning[i], f)
             if r.order is not None and self.spinning[i]:
-                theme.shadow_text(screen, str(r.order.index(i) + 1), f["button"], x + 48, y - 18, color=(255, 230, 90),
-                                  align="center")
+                rpg.gold_text(screen, str(r.order.index(i) + 1), f["button"], x + 54, y, align="center", color=rpg.GOLD_LIGHT)
+        if not hasattr(self, "_table"):
+            pics = {m: arcade.small_pic(self.marks.get(m)) for m in PT_MARKS}
+            self._table = [([pics[m]] * 3, str(PT_PAY[m])) for m in ("SEVEN", "GALACTIC", "MOON_STONE", "PIKACHU", "BERRY")]
+            self._table.append(([pics["REPLAY"]] * 3, "Free spin"))
+        arcade.pay_table(screen, self.table, self._table, f, rpg.here(), title="THREE IN A LINE")
         lo = self.lower   # (the lower screen: a night sky, the moon, the Ball and Clefairy)
-        pygame.draw.rect(screen, (16, 22, 56), lo, border_radius=18)
-        pygame.draw.rect(screen, (236, 196, 72), lo, 4, border_radius=18)
+        screen.set_clip(lo)
+        screen.blit(rpg._kept(("ptsky", lo.size), lo.size, self._sky), lo)
         moon = {"RED": (236, 72, 64), "WHITE": (255, 255, 255)}.get(r.moon, (250, 226, 120))
-        mc = (lo.right - 70, lo.y + 62)
+        mc = (lo.right - 78, lo.y + 62)
+        rpg.shine(screen, mc, 70, moon)
         if r.moon:
-            pygame.draw.circle(screen, theme.shade(moon, 0.6), mc, 50)
-        pygame.draw.circle(screen, moon, mc, 40)
+            pygame.draw.circle(screen, theme.shade(moon, 0.6), mc, 46)
+        pygame.draw.circle(screen, moon, mc, 36)
         if r.clefairy:
-            img = self._clefairy(r.clefairy, min(150, lo.h - 40))
+            img = self._clefairy(r.clefairy, min(150, lo.h - 30))
             if img is not None:
                 bob = int(4 * ((self.led_time // 10) % 2))
-                screen.blit(img, img.get_rect(midbottom=(lo.centerx, lo.bottom - 14 - bob)))
+                screen.blit(img, img.get_rect(midbottom=(lo.centerx, lo.bottom - 12 - bob)))
             if r.order is not None and any(self.spinning):   # (Clefairy points at the reel to stop next)
                 nxt = next((j for j in r.order if self.spinning[j]), None)
                 if nxt is not None:
                     tx = self.stop_at[nxt][0]
-                    pygame.draw.polygon(screen, (255, 230, 90), [(tx, lo.y + 8), (tx - 16, lo.y + 34), (tx + 16, lo.y + 34)])
+                    pygame.draw.polygon(screen, rpg.GOLD_LIGHT, [(tx, lo.y + 8), (tx - 16, lo.y + 34), (tx + 16, lo.y + 34)])
         elif r.ball:
-            self._ball(screen, r.ball, (lo.centerx, lo.bottom - 50), 32)
+            self._ball(screen, r.ball, (lo.centerx, lo.bottom - 52), 32)
+        screen.set_clip(None)
+        pygame.draw.rect(screen, rpg.GOLD_DARK, lo.inflate(6, 6), 5, border_radius=8)
+        pygame.draw.rect(screen, rpg.GOLD, lo.inflate(4, 4), 2, border_radius=8)
         if r.mode == "bonus":
-            theme.shadow_text(screen, f"BONUS  {PT_BONUS_SPINS - r.bonus_left + (1 if any(self.spinning) else 0)}/{PT_BONUS_SPINS}",
-                              f["label"], lo.x + 24, lo.y + 18)
+            words = f"BONUS  {PT_BONUS_SPINS - r.bonus_left + (1 if any(self.spinning) else 0)}/{PT_BONUS_SPINS}"
+            rpg.gold_text(screen, words, f["label"], lo.x + 24, lo.bottom - 26, color=rpg.GOLD_LIGHT)
         elif r.mode == "chance":
-            theme.shadow_text(screen, "LINE UP THE 7s!", f["label"], lo.x + 24, lo.y + 18, color=(255, 230, 90))
+            rpg.gold_text(screen, "LINE UP THE 7s!", f["label"], lo.x + 24, lo.bottom - 26, color=rpg.GOLD_LIGHT)
+        rpg.message_bar(screen, self.says, self.message, f["label"], rpg.here())
         self.btn_start.text = "START" if not r.free else "FREE SPIN"
+        self.btn_start.active = not any(self.spinning) and not self.paying
         cost = r.cost()
-        self.side_text(screen, f"{cost} coin{'s' if cost != 1 else ''} a spin" if cost else "Free spin!",
-                       self.game.width - self.ox // 2, 204)
-        self.side_text(screen, self.message, self.game.width - self.ox // 2, 270)
-        self.draw_coins(screen, "Keys: Space start / stop, 1 2 3 stop a reel")
+        arcade.side_bar(screen, pygame.Rect(self.game.width - self.ox + 10, 14, self.ox - 20, 92), "A SPIN", str(cost) if cost else "FREE", f)
         if self.last and self.last["pay"]:
-            theme.shadow_text(screen, f"+{self.last['pay']}", f["button"], self.ox // 2, 360, color=(255, 230, 90),
-                              align="center")
+            rpg.gold_text(screen, f"+{self.last['pay']}", f["button"], self.ox // 2, 206, align="center", color=rpg.GOLD_LIGHT)
+        self.draw_coins(screen, [("SPACE", "start / stop"), ("1 2 3", "stop a reel")])
         self.game.ui_manager.draw(screen)
+
+    @staticmethod
+    def _sky(s):
+        """The lower screen's night: stars over a line of hills."""
+        w, h = s.get_size()
+        s.blit(rpg._vgrad((w, h), (12, 16, 48), (46, 44, 96)), (0, 0))
+        rnd = random.Random(35)
+        for _ in range(70):
+            c = rnd.randrange(130, 255)
+            pygame.draw.circle(s, (c, c, 255), (rnd.randrange(w), rnd.randrange(h - 40)), rnd.choice((1, 1, 2)))
+        for col, base, amp in (((34, 32, 76), 60, 24), ((22, 22, 56), 34, 12)):
+            pts, x = [(0, h)], 0
+            while x <= w + 100:
+                pts.append((x, h - base + rnd.randrange(-amp, amp)))
+                x += rnd.randrange(50, 110)
+            pygame.draw.polygon(s, col, pts + [(w + 100, h)])
 
 
 # A Game Corner's walked-up machines and its SLOTS by town: Veilstone's are Platinum's Clefairy slots; elsewhere the
@@ -1091,18 +1102,81 @@ class PrizeCounterState(GameState):
         self.bg = background
         self.list = prizes_here(self.story)
         self.message = "What prize would you like?"
-        f = game.assets.fonts
-        self.btn_back = CommandButton((16, 14, 140, 56), "BACK", f["button"], self.leave, bg_color=theme.BACK,
-                                      autosize=False)
-        self.cards = []
-        self.compact = len(self.list) > 8   # (Celadon's three FireRed windows: 16 prizes on one screen, 12-13)
-        cols, (w, h), gap = (6, (196, 156), 10) if self.compact else (4, (280, 200), 20)
-        if len(self.list) > 18:   # (Veilstone's nineteen, Platinum: seven across)
-            cols, (w, h), gap = 7, (166, 156), 8
-        x0 = (game.width - (cols * w + (cols - 1) * gap)) // 2
-        for i, prize in enumerate(self.list):
-            r, c = divmod(i, cols)
-            self.cards.append((pygame.Rect(x0 + c * (w + gap), 104 + r * (h + gap), w, h), prize))
+        self.btn_back = self._back_button()
+        self.last_on = None
+        self.cards = self._grid(self.list)
+
+    # ---- the page every counter shares (Battle Points, coupons, ash, Watts, the TM Machine): a side panel for the prize
+    # ---- you're on, its cards beside it, your purse, a line along the bottom
+    SIDE = pygame.Rect(16, 84, 304, 540)
+    ACCENT = (176, 62, 122)
+    COINS = True   # (prices in coins: a coin beside them)
+
+    def _back_button(self):
+        return rpg.RpgButton((16, 14, 140, 52), "BACK", self.game.assets.fonts["label"], self.leave)
+
+    def _grid(self, prizes, bottom=624):
+        """[(rect, prize)]: the cards sized to how many there are."""
+        n, x0, y0, gap = len(prizes), 336, 84, 10
+        cols = 5 if n > 16 else 4
+        rows = max(2 if n <= 8 else 3, -(-n // cols))
+        w, h = (self.game.width - 16 - x0 - gap * (cols - 1)) // cols, min(200, (bottom - y0 - gap * (rows - 1)) // rows)
+        return [(pygame.Rect(x0 + (i % cols) * (w + gap), y0 + (i // cols) * (h + gap), w, h), prize) for i, prize in enumerate(prizes)]
+
+    def nav_rects(self):
+        """The cards, for the keyboard's and a controller's highlight."""
+        return [r for r, _p in self.cards]
+
+    def _on(self):
+        """(the prize under the highlight or the pointer, the one the side panel shows: that one, else the last)."""
+        kb = getattr(self.game, "keyboard", None)
+        pos = kb.focus[1].center if kb and kb.active and kb.focus else pygame.mouse.get_pos()
+        on = next((p for r, p in self.cards if r.collidepoint(pos)), None)
+        if on is not None:
+            self.last_on = on
+        shown = [p for _r, p in self.cards]
+        return on, (self.last_on if self.last_on in shown else shown[0] if shown else None)
+
+    def _wallet(self):
+        return f"{coins(self.story):,}"
+
+    def _price(self, cost):
+        return f"{cost:,}"
+
+    def _afford(self, cost):
+        """Whether you can pay it (the purse's number)."""
+        return int("".join(c for c in self._wallet().split(" ")[0] if c.isdigit()) or 0) >= cost
+
+    def _about(self, prize):
+        """What the side panel says of a prize: ([(words, colour)], its description)."""
+        kind, what, cost = prize
+        lines = [(self._price(cost) + (" coins" if self.COINS else ""), rpg.INK if self._afford(cost) else (230, 140, 120))]
+        if kind == "POKEMON":
+            types = " / ".join(str(t).title() for t in (self.game.loader.fetch_specific(what) or {}).get("types") or [] if isinstance(t, str))
+            return lines, (f"{types} type. " if types else "") + "It joins your party, or goes to your PC if the party is full."
+        lines.append((f"You have {int(self.story.inventory.get(what, 0) or 0)}", rpg.INK_DIM))
+        from src.pokemon import items
+        return lines, items.describe(what) or "A useful item."
+
+    def _face(self, screen, rect, prize, on):
+        """A card on the counter."""
+        arcade.prize_card(screen, rect, self._image(prize, 72 if rect.h > 150 else 60), self._name(prize), self._price(prize[2]),
+                          self.game.assets.fonts, self.ACCENT, on, enough=self._afford(prize[2]), coin=self.COINS)
+
+    def _paint(self, screen, title):
+        f = self.game.assets.fonts
+        arcade.page(screen, title, f, self.ACCENT, self._wallet(), coin=self.COINS)
+        on, shown = self._on()
+        if shown is None:
+            rpg.gilded_frame(screen, self.SIDE, self.ACCENT)
+            rpg.ink_text(screen, "Nothing here now.", f["label"], *self.SIDE.center, align="center", color=rpg.INK_DIM)
+        else:
+            lines, text = self._about(shown)
+            arcade.side_panel(screen, self.SIDE, self.ACCENT, self._image(shown, 128), self._name(shown), lines, text, f)
+        for rect, prize in self.cards:
+            self._face(screen, rect, prize, prize is on)
+        arcade.message(screen, self.message, f, self.ACCENT)
+        self.game.ui_manager.draw(screen)
 
     def leave(self):
         self.game.change_state(self.previous_state)
@@ -1117,18 +1191,16 @@ class PrizeCounterState(GameState):
             return tms.label(self.game, what)
         return str(what).replace("_", " ").title()
 
-    def _image(self, prize):
-        kind, what, _ = prize
+    def _image(self, prize, size=80):
+        kind, what = prize[0], prize[1]
         if kind == "POKEMON":
             from src.minigames.base import icon
-            return icon(self.game, what, 110)
-        from src.pokemon import tms
-        if tms.is_tm(what):
+            return icon(self.game, what, size + 8)
+        pics = self.__dict__.setdefault("_pics", {})
+        if (what, size) not in pics:
             img = self.game.assets.get_item_image(what)
-            if img is not None:
-                return pygame.transform.smoothscale(img, (80, 80))
-        from src.minigames.base import item
-        return item(self.game, str(what).lower().replace("_", "-"), 80)
+            pics[(what, size)] = pygame.transform.smoothscale(img, (size, size)) if img is not None else None   # (no picture: the plain card)
+        return pics[(what, size)]
 
     def buy(self, prize):
         kind, what, cost = prize
@@ -1162,27 +1234,7 @@ class PrizeCounterState(GameState):
         pass
 
     def draw(self):
-        screen = self.game.screen
-        theme.menu_background(screen, (196, 70, 140), "PRIZE COUNTER", self.game.assets.fonts["button"], title_x=176)
-        f = self.game.assets.fonts
-        Utils.draw_text_outline(screen, f"{coins(self.story):,} coins", f["button"], (255, 255, 255),
-                                self.game.width - 24, theme.HEADER_H // 2 - 4, align="right")
-        mouse = pygame.mouse.get_pos()
-        for rect, prize in self.cards:
-            theme.card(screen, rect, hover=rect.collidepoint(mouse), accent=(196, 70, 140))
-            img = self._image(prize)
-            ys = (56, 106, 132) if self.compact else (70, 140, 176)
-            if self.compact and img.get_height() > 84:
-                img = pygame.transform.smoothscale(img, (img.get_width() * 84 // img.get_height(), 84))
-            screen.blit(img, img.get_rect(center=(rect.centerx, rect.y + ys[0])))
-            theme.shadow_text(screen, self._name(prize), f["caption" if self.compact else "label"], rect.centerx,
-                              rect.y + ys[1], align="center")
-            theme.shadow_text(screen, f"{prize[2]:,} coins", f["caption"], rect.centerx, rect.y + ys[2],
-                              color=(176, 60, 120), align="center")
-        bar = pygame.Rect(16, self.game.height - 86, self.game.width - 32, 78)
-        theme.draw_textbox(screen, bar)
-        theme.shadow_text(screen, self.message, f["s_med"], bar.x + 32, bar.centery - f["s_med"].get_height() // 2)
-        self.game.ui_manager.draw(screen)
+        self._paint(self.game.screen, "PRIZE COUNTER")
 
 
 # ------------------------------------------------------------------------------------------ Battle Points
@@ -1190,6 +1242,8 @@ class BPShopState(PrizeCounterState):
     """A battle facility's Exchange Service Corner: items and TMs for Battle Points (src/world/battle_points.py), a page
     of twelve at a time. shop: a key of battle_points.SHOPS (Jordan 11-22: Battle Points in every walkable region)."""
     PER_PAGE = 12
+    ACCENT = (56, 112, 176)
+    COINS = False
 
     def __init__(self, game, previous_state, shop=None, background=None, items=None, title=None):
         from src.world import battle_points as bpl
@@ -1201,37 +1255,30 @@ class BPShopState(PrizeCounterState):
         self.list = [("ITEM", key, cost) for key, cost in (items if items is not None else bpl.stock(game, shop))]
         self.page = 0
         self.message = "What would you like? Prizes are paid for in Battle Points (BP)."
-        f = game.assets.fonts
-        self.btn_back = CommandButton((16, 14, 140, 56), "BACK", f["button"], self.leave, bg_color=theme.BACK, autosize=False)
-        pages = max(1, (len(self.list) + self.PER_PAGE - 1) // self.PER_PAGE)
-        self.btn_prev = CommandButton((16, game.height - 160, 150, 56), "< PREV", f["button"], lambda: self._turn(-1),
-                                      bg_color=theme.BACK, autosize=False, visible=pages > 1)
-        self.btn_next = CommandButton((game.width - 166, game.height - 160, 150, 56), "NEXT >", f["button"], lambda: self._turn(1),
-                                      bg_color=theme.BACK, autosize=False, visible=pages > 1)
+        self.last_on = None
+        self.btn_back = self._back_button()
+        self._page_buttons()
         self._lay_out()
 
+    def _pages_n(self):
+        return max(1, (len(self.list) + self.PER_PAGE - 1) // self.PER_PAGE)
+
+    def _page_buttons(self):
+        f, many = self.game.assets.fonts["label"], self._pages_n() > 1
+        self.btn_prev = rpg.RpgButton((336, 576, 130, 48), "< PREV", f, lambda: self._turn(-1), gem=False, visible=many)
+        self.btn_next = rpg.RpgButton((self.game.width - 146, 576, 130, 48), "NEXT >", f, lambda: self._turn(1), gem=False, visible=many)
+
     def _turn(self, d):
-        pages = max(1, (len(self.list) + self.PER_PAGE - 1) // self.PER_PAGE)
-        self.page = (self.page + d) % pages
+        self.page = (self.page + d) % self._pages_n()
         self._lay_out()
 
     def _lay_out(self):
-        cols, w, h, gap = 4, 280, 140, 14
-        x0 = (self.game.width - (cols * w + (cols - 1) * gap)) // 2
-        here = self.list[self.page * self.PER_PAGE:(self.page + 1) * self.PER_PAGE]
-        self.cards = [(pygame.Rect(x0 + (i % cols) * (w + gap), 100 + (i // cols) * (h + gap), w, h), prize)
-                      for i, prize in enumerate(here)]
+        self.cards = self._grid(self.list[self.page * self.PER_PAGE:(self.page + 1) * self.PER_PAGE], bottom=566 if self._pages_n() > 1 else 624)
 
     def _name(self, prize):
         from src.pokemon import tms
         what = prize[1]
         return tms.label(self.game, what) if tms.is_tm(what) else str(what).replace("_", " ").title()
-
-    def _image(self, prize):
-        img = self.game.assets.get_item_image(prize[1])
-        if img is None:
-            return super()._image(prize)
-        return pygame.transform.smoothscale(img, (64, 64))
 
     def buy(self, prize):
         from src.world import battle_points as bpl
@@ -1249,29 +1296,13 @@ class BPShopState(PrizeCounterState):
         for b in (self.btn_back, self.btn_prev, self.btn_next):
             self.game.ui_manager.add_element(b)
 
+    def _page_words(self, screen, x):
+        if self._pages_n() > 1:
+            rpg.gold_text(screen, f"{self.page + 1} / {self._pages_n()}", self.game.assets.fonts["s_med"], x, self.btn_prev.rect.centery, align="center")
+
     def draw(self):
-        from src.world import battle_points as bpl
-        screen = self.game.screen
-        accent = (70, 130, 196)
-        theme.menu_background(screen, accent, self.title, self.game.assets.fonts["button"], title_x=176)
-        f = self.game.assets.fonts
-        Utils.draw_text_outline(screen, self._wallet(), f["button"], (255, 255, 255),
-                                self.game.width - 24, theme.HEADER_H // 2 - 4, align="right")
-        mouse = pygame.mouse.get_pos()
-        for rect, prize in self.cards:
-            theme.card(screen, rect, hover=rect.collidepoint(mouse), accent=accent)
-            img = self._image(prize)
-            screen.blit(img, img.get_rect(center=(rect.centerx, rect.y + 44)))
-            theme.shadow_text(screen, self._name(prize), f["caption"], rect.centerx, rect.y + 86, align="center")
-            theme.shadow_text(screen, self._price(prize[2]), f["caption"], rect.centerx, rect.y + 112, color=(50, 100, 170), align="center")
-        pages = max(1, (len(self.list) + self.PER_PAGE - 1) // self.PER_PAGE)
-        if pages > 1:
-            theme.shadow_text(screen, f"Page {self.page + 1} of {pages}", f["caption"], self.game.width // 2,
-                              self.game.height - 132, align="center")
-        bar = pygame.Rect(16, self.game.height - 86, self.game.width - 32, 78)
-        theme.draw_textbox(screen, bar)
-        theme.shadow_text(screen, self.message, f["s_med"], bar.x + 32, bar.centery - f["s_med"].get_height() // 2)
-        self.game.ui_manager.draw(screen)
+        self._paint(self.game.screen, self.title)
+        self._page_words(self.game.screen, (336 + self.game.width - 16) // 2)
 
 
 class CouponShopState(BPShopState):
@@ -1335,7 +1366,10 @@ def scratch_result(picked):
 
 class ScratchOffState(GameState):
     """Three cards for 1 BP: scratch three squares on each (a quick flip as each opens); three of a kind wins its prize."""
-    SQ = 104
+    SQ = 112
+    BOARD = pygame.Rect(40, 84, 720, 540)
+    PRIZES = pygame.Rect(784, 84, 456, 540)
+    ACCENT = (190, 132, 44)
 
     def __init__(self, game, previous_state, rng=None):
         from src.world import battle_points as bpl
@@ -1346,9 +1380,9 @@ class ScratchOffState(GameState):
         self.rng = rng or random.Random()
         self.prizes = scratch_prizes(datetime.date.today().isoformat())
         f = game.assets.fonts
-        self.btn_back = CommandButton((16, 14, 140, 56), "BACK", f["button"], self.leave, bg_color=theme.BACK, autosize=False)
-        self.btn_next = CommandButton((game.width - 236, game.height - 160, 220, 56), "NEXT CARD", f["button"], self.next_card,
-                                      bg_color=theme.POKEMON, autosize=False, visible=False)
+        self.btn_back = rpg.RpgButton((16, 14, 140, 52), "BACK", f["label"], self.leave)
+        self.btn_next = rpg.RpgButton((self.BOARD.right - 236, self.BOARD.bottom - 74, 212, 54), "NEXT CARD", f["label"], self.next_card,
+                                      accent=(60, 150, 80), visible=False)
         self.cards_left, self.card, self.won = 0, None, []
         self._paid, self._scratched = False, False
         if bpl.bp(self.story) < 1:
@@ -1368,8 +1402,13 @@ class ScratchOffState(GameState):
         self.btn_next.set_visibility(False)
 
     def _grid_rect(self, i):
-        gx = (self.game.width - 3 * self.SQ - 2 * 12) // 2 - 120
-        return pygame.Rect(gx + (i % 3) * (self.SQ + 12), 130 + (i // 3) * (self.SQ + 12), self.SQ, self.SQ)
+        gx = self.BOARD.centerx - (3 * self.SQ + 2 * 14) // 2
+        return pygame.Rect(gx + (i % 3) * (self.SQ + 14), self.BOARD.y + 66 + (i // 3) * (self.SQ + 14), self.SQ, self.SQ)
+
+    def nav_rects(self):
+        """The squares still to scratch, for the keyboard's and a controller's highlight."""
+        c = self.card
+        return [self._grid_rect(i) for i in range(9) if i not in c["open"]] if c and not c["done"] else []
 
     def scratch(self, i):
         c = self.card
@@ -1418,41 +1457,59 @@ class ScratchOffState(GameState):
     def draw(self):
         from src.minigames.base import icon
         from src.world import battle_points as bpl
-        screen = self.game.screen
-        accent = (200, 150, 60)
-        theme.menu_background(screen, accent, "SCRATCH-OFF", self.game.assets.fonts["button"], title_x=176)
-        f = self.game.assets.fonts
-        Utils.draw_text_outline(screen, f"{bpl.bp(self.story):,} BP", f["button"], (255, 255, 255),
-                                self.game.width - 24, theme.HEADER_H // 2 - 4, align="right")
+        screen, f, accent = self.game.screen, self.game.assets.fonts, self.ACCENT
+        arcade.page(screen, "SCRATCH-OFF", f, accent, f"{bpl.bp(self.story):,} BP", coin=False)
         now = pygame.time.get_ticks()
+        rpg.gilded_frame(screen, self.BOARD, accent)
+        rpg.ink_text(screen, "Scratch three squares: three of a kind wins" if self.card else "No cards", f["label"], self.BOARD.centerx, self.BOARD.y + 34,
+                     align="center", color=rpg.INK_DIM)
         if self.card:
+            win = scratch_result([self.card["squares"][j] for j in self.card["open"]]) if self.card["done"] else None
+            mouse = pygame.mouse.get_pos()
             for i in range(9):
                 r = self._grid_rect(i)
                 t0 = self.card["open"].get(i)
                 k = 0.0 if t0 is None else min(1.0, (now - t0) / 220)   # (the flip: the silver layer narrows, the Pokemon widens)
                 w = int(r.w * abs(1 - 2 * k)) or 1
-                face = pygame.Rect(0, 0, w, r.h); face.center = r.center
+                face = pygame.Rect(0, 0, w, r.h)
+                face.center = r.center
                 if k < 0.5:
-                    pygame.draw.rect(screen, (190, 196, 206), face, border_radius=10)
-                    pygame.draw.rect(screen, (120, 126, 140), face, 3, border_radius=10)
+                    lit = r.collidepoint(mouse) and not self.card["done"]
+                    screen.blit(pygame.transform.scale(rpg.material(r.size, "silk", (176, 180, 192)), face.size), face)
+                    if k == 0:
+                        rpg.poke_ball(screen, r.center, 36, (255, 255, 255), 70)
+                    pygame.draw.rect(screen, rpg.GOLD_LIGHT if lit else (92, 96, 110), face, 3, border_radius=4)
                 else:
-                    pygame.draw.rect(screen, (250, 244, 228), face, border_radius=10)
-                    img = icon(self.game, self.card["squares"][i], 80)
+                    good = win and self.card["squares"][i] in (win, SCRATCH_DITTO) and i in self.card["open"]
+                    pygame.draw.rect(screen, (255, 232, 150) if good else arcade.CREAM, face, border_radius=6)
+                    img = icon(self.game, self.card["squares"][i], 88)
                     img = pygame.transform.scale(img, (max(1, int(img.get_width() * w / r.w)), img.get_height()))
                     screen.blit(img, img.get_rect(center=r.center))
-        px = self.game.width - 400   # the prizes: who wins what
-        theme.shadow_text(screen, "PRIZES", f["label"], px, 120)
-        for n_, (mon, (item, cnt)) in enumerate(self.prizes.items()):
-            y = 160 + n_ * 76
-            screen.blit(icon(self.game, mon, 64), (px, y))
-            theme.shadow_text(screen, f"{item.replace('_', ' ').title()}{' x' + str(cnt) if cnt > 1 else ''}", f["caption"], px + 76, y + 22)
-        screen.blit(icon(self.game, SCRATCH_DITTO, 48), (px, 160 + 4 * 76))
-        theme.shadow_text(screen, "Ditto: counts as any one", f["caption"], px + 76, 160 + 4 * 76 + 14)
-        theme.shadow_text(screen, f"Cards left after this one: {self.cards_left}" if self.card else "", f["caption"],
-                          self.game.width // 2 - 120, self.game.height - 132, align="center")
-        bar = pygame.Rect(16, self.game.height - 86, self.game.width - 32, 78)
-        theme.draw_textbox(screen, bar)
-        theme.shadow_text(screen, self.message, f["s_med"], bar.x + 32, bar.centery - f["s_med"].get_height() // 2)
+                    pygame.draw.rect(screen, rpg.GOLD, face, 4 if good else 2, border_radius=6)
+            now_on = 2 - self.cards_left
+            for i in range(3):   # (the three cards you bought: the one you're on in gold)
+                spot = pygame.Rect(self.BOARD.x + 28 + i * 32, self.BOARD.bottom - 64, 24, 34)
+                pygame.draw.rect(screen, rpg.GOLD if i == now_on else rpg.LEATHER_DARK if i < now_on else theme.shade(accent, 0.7), spot, border_radius=4)
+                pygame.draw.rect(screen, rpg.GOLD_LIGHT if i == now_on else rpg.GOLD_DARK, spot, 2, border_radius=4)
+            rpg.ink_text(screen, f"Card {now_on + 1} of 3", f["label"], self.BOARD.x + 136, self.BOARD.bottom - 47)
+        px = self.PRIZES   # the prizes: who wins what
+        rpg.gilded_frame(screen, px, accent)
+        rpg.gold_text(screen, "TODAY'S PRIZES", f["s_med"], px.centerx, px.y + 34, align="center", color=rpg.GOLD_LIGHT)
+        rpg.divider(screen, px.x + 30, px.y + 58, px.w - 60, gem=accent)
+        for n_, (mon, (item, cnt)) in enumerate(list(self.prizes.items()) + [(SCRATCH_DITTO, (None, 0))]):
+            row = pygame.Rect(px.x + 22, px.y + 72 + n_ * 90, px.w - 44, 80)
+            rpg.inset(screen, row, fill=rpg.LEATHER_DARK, line=rpg.GOLD_DARK)
+            who = icon(self.game, mon, 64)
+            screen.blit(who, who.get_rect(center=(row.x + 46, row.centery)))
+            if item is None:
+                rpg.ink_text(screen, "Ditto counts as any one", f["label"], row.x + 92, row.centery, color=rpg.INK_DIM)
+                continue
+            img = self.game.assets.get_item_image(item)
+            if img is not None:
+                img = pygame.transform.smoothscale(img, (48, 48))
+                screen.blit(img, img.get_rect(center=(row.x + 116, row.centery)))
+            rpg.ink_text(screen, f"{item.replace('_', ' ').title()}{' x' + str(cnt) if cnt > 1 else ''}", f["label"], row.x + 154, row.centery)
+        arcade.message(screen, self.message, f, accent)
         self.game.ui_manager.draw(screen)
 
 
@@ -1509,9 +1566,6 @@ class BlackjackState(GameState):
         self.previous_state = previous_state
         self.story = game.story_manager
         self.rng = rng or random.Random()
-        self.bg = None
-        if background is not None:
-            self.bg = pygame.transform.smoothscale(background, (game.width, game.height))
         self.shoe = []
         self.bet = 0
         self.doubled = False
@@ -1522,22 +1576,22 @@ class BlackjackState(GameState):
         self.wait = 0
         self.message = "Place a bet, then DEAL."
         f = game.assets.fonts
-        y = game.height - 96
-        self.btn_exit = CommandButton((16, 14, 140, 56), "EXIT", f["button"], self.leave, bg_color=theme.BACK,
-                                      autosize=False)
-        self.bet_buttons = [CommandButton((24 + i * 150, y, 136, 70), f"+{b}", f["button"],
-                                          (lambda b=b: self.add_bet(b)), bg_color=theme.BAG, autosize=False)
-                            for i, b in enumerate(self.BETS)]
-        self.btn_clear = CommandButton((24 + 4 * 150, y, 150, 70), "CLEAR", f["button"], self.clear_bet,
-                                       bg_color=theme.BACK, autosize=False)
-        self.btn_deal = CommandButton((game.width - 240, y, 216, 70), "DEAL", f["button"], self.deal,
-                                      bg_color=theme.POKEMON, autosize=False)
-        self.btn_hit = CommandButton((game.width - 720, y, 216, 70), "HIT", f["button"], self.hit,
-                                     bg_color=theme.POKEMON, autosize=False)
-        self.btn_stand = CommandButton((game.width - 480, y, 216, 70), "STAND", f["button"], self.stand,
-                                       bg_color=theme.FIGHT, autosize=False)
-        self.btn_double = CommandButton((game.width - 240, y, 216, 70), "DOUBLE", f["button"], self.double,
-                                        bg_color=theme.MEGA, autosize=False)
+        y, w, green = game.height - 78, game.width, (60, 150, 80)
+        self.btn_exit = rpg.RpgButton((16, 14, 140, 52), "EXIT", f["label"], self.leave)
+        self.bet_buttons = [rpg.RpgButton((24 + i * 146, y, 134, 62), f"+{b}", f["button"], (lambda b=b: self.add_bet(b)), accent=arcade.CHIP[b],
+                                          icon=self._chip_icon(b)) for i, b in enumerate(self.BETS)]
+        self.btn_clear = rpg.RpgButton((24 + 4 * 146, y, 150, 62), "CLEAR", f["button"], self.clear_bet, gem=False)
+        self.btn_deal = rpg.RpgButton((w - 240, y, 216, 62), "DEAL", f["button"], self.deal, accent=green)
+        self.btn_hit = rpg.RpgButton((w - 720, y, 216, 62), "HIT", f["button"], self.hit, accent=green)
+        self.btn_stand = rpg.RpgButton((w - 480, y, 216, 62), "STAND", f["button"], self.stand, accent=(196, 60, 52))
+        self.btn_double = rpg.RpgButton((w - 240, y, 216, 62), "DOUBLE", f["button"], self.double, accent=(130, 80, 190))
+        self.stake = 0   # (the bet the hand was dealt with: its chips stay on the table till it's settled)
+
+    @staticmethod
+    def _chip_icon(worth):
+        s = pygame.Surface((46, 46), pygame.SRCALPHA)
+        arcade.chip(s, (22, 22), 20, arcade.CHIP[worth])
+        return s
 
     # ---- the cards
     def _draw_card(self):
@@ -1705,63 +1759,72 @@ class BlackjackState(GameState):
 
     def _card(self, screen, card, x, y, face=True):
         r = pygame.Rect(x, y, *self.CARD)
-        pygame.draw.rect(screen, (20, 30, 20), r.move(4, 6), border_radius=12)
+        lay = pygame.Surface((r.w + 10, r.h + 12), pygame.SRCALPHA)
+        pygame.draw.rect(lay, (0, 0, 0, 90), (5, 8, r.w, r.h), border_radius=12)
+        screen.blit(lay, r.topleft)
         if not face:
-            from src.minigames.board import _ball_back
-            _ball_back(screen, r)
+            arcade.card_back(screen, r, rpg.here())
             return
-        pygame.draw.rect(screen, (250, 250, 246), r, border_radius=12)
-        pygame.draw.rect(screen, (60, 60, 70), r, 3, border_radius=12)
+        pygame.draw.rect(screen, arcade.CREAM, r, border_radius=12)
+        pygame.draw.rect(screen, (196, 168, 110), r.inflate(-12, -12), 1, border_radius=8)
+        pygame.draw.rect(screen, (60, 44, 34), r, 2, border_radius=12)
         rank, suit = card
-        color = (210, 40, 40) if suit in ("heart", "diamond") else (30, 30, 40)
+        color = (196, 36, 40) if suit in ("heart", "diamond") else (34, 28, 40)
         f = self.game.assets.fonts
-        theme.shadow_text(screen, rank, f["button"], r.x + 14, r.y + 8, color=color, shadow=(230, 230, 230))
-        _suit(screen, suit, (r.x + 28, r.y + 62), 12, color)
-        _suit(screen, suit, (r.centerx + 8, r.centery + 20), 30, color)
+        img = f["button"].render(rank, False, color)
+        corner = pygame.Surface((34, 58), pygame.SRCALPHA)   # (the rank over its suit, in two corners)
+        img = pygame.transform.scale(img, (30, img.get_height())) if img.get_width() > 32 else img
+        corner.blit(img, img.get_rect(midtop=(17, -4)))
+        _suit(corner, suit, (17, 46), 9, color)
+        screen.blit(corner, (r.x + 8, r.y + 12))
+        screen.blit(pygame.transform.rotate(corner, 180), (r.right - 42, r.bottom - 70))
+        _suit(screen, suit, r.center, 26, color)
 
     def draw(self):
-        screen = self.game.screen
-        if self.bg:
-            screen.blit(self.bg, (0, 0))
-        else:
-            screen.fill((24, 20, 36))
-        table = pygame.Rect(40, 80, self.game.width - 80, self.game.height - 200)
-        pygame.draw.rect(screen, (20, 70, 40), table.move(0, 8), border_radius=40)
-        pygame.draw.rect(screen, (32, 120, 66), table, border_radius=40)
-        pygame.draw.rect(screen, (196, 150, 60), table, 8, border_radius=40)
-        f = self.game.assets.fonts
         from src.minigames.base import icon
-        meowth = icon(self.game, self.DEALER, 110)
-        screen.blit(meowth, (table.x + 40, table.y + 20))
-        theme.shadow_text(screen, "Dealer", f["label"], table.x + 95, table.y + 140, color=(255, 255, 255),
-                          shadow=(20, 50, 30), align="center")
+        screen, f, accent = self.game.screen, self.game.assets.fonts, rpg.here()
+        arcade.page(screen, "BLACKJACK", f, accent, f"{coins(self.story):,}")
+        table = pygame.Rect(24, 82, self.game.width - 48, 546)
+        arcade.felt(screen, table)
+        who = pygame.Rect(table.x + 50, table.y + 44, 150, 150)   # the dealer, in a frame of its own
+        rpg.gilded_frame(screen, who, accent)
+        rpg.stage(screen, who.inflate(-24, -24), (200, 160, 60))
+        meowth = icon(self.game, self.DEALER, 104)
+        screen.blit(meowth, meowth.get_rect(center=who.center))
+        rpg.gold_text(screen, "Meowth deals", f["label"], who.centerx, who.bottom + 22, align="center", color=rpg.GOLD_LIGHT)
         for i, rule in enumerate(("Blackjack pays 3 to 2", "Dealer draws to 17")):
-            theme.shadow_text(screen, rule, f["caption"], table.x + 120, table.y + 178 + i * 30, color=(230, 210, 140),
-                              shadow=(20, 50, 30), align="center")
-        for hand, y, hide in ((self.dealer, table.y + 24, self.hide),
-                              (self.player, table.bottom - self.CARD[1] - 24, False)):
-            x0 = table.centerx - (len(hand) * 70 + 50) // 2
+            rpg.ink_text(screen, rule, f["caption"], who.centerx, who.bottom + 52 + i * 24, align="center", color=(200, 220, 190))
+        for hand, y, hide in ((self.dealer, table.y + 36, self.hide), (self.player, table.bottom - self.CARD[1] - 36, False)):
+            step = min(84, 520 // max(1, len(hand)))
+            x0 = table.centerx - ((max(2, len(hand)) - 1) * step + self.CARD[0]) // 2
+            if not hand:   # (where the cards go)
+                for i in range(2):
+                    spot = pygame.Rect(x0 + i * 130 - 22, y, *self.CARD)
+                    pygame.draw.rect(screen, theme.mix(arcade.FELT, rpg.GOLD, 0.35), spot, 2, border_radius=12)
+                    rpg.poke_ball(screen, spot.center, 34, rpg.GOLD, 46)
             for i, card in enumerate(hand):
-                self._card(screen, card, x0 + i * 70, y, face=not (hide and i == 1))
+                self._card(screen, card, x0 + i * step, y, face=not (hide and i == 1))
         if self.dealer:
             shown = self.dealer[:1] if self.hide else self.dealer
-            more = " + ?" if self.hide and len(self.dealer) > 1 else ""
-            theme.shadow_text(screen, f"{hand_total(shown)[0]}{more}", f["big"], table.right - 140, table.y + 70,
-                              color=(255, 255, 255), shadow=(20, 50, 30), align="center")
+            more = "+?" if self.hide and len(self.dealer) > 1 else ""
+            arcade.medallion(screen, (table.right - 120, table.y + 116), f"{hand_total(shown)[0]}{more}", f)
         if self.player:
             total, soft = hand_total(self.player)
-            theme.shadow_text(screen, str(total), f["big"], table.right - 140, table.bottom - 110,
-                              color=(255, 255, 255), shadow=(20, 50, 30), align="center")
+            arcade.medallion(screen, (table.right - 120, table.bottom - 124), str(total), f)
             if soft and total < 21:
-                theme.shadow_text(screen, "(an Ace as 11)", f["caption"], table.right - 140, table.bottom - 60,
-                                  color=(230, 230, 200), shadow=(20, 50, 30), align="center")
-        tw = f["dialog"].size(self.message)[0]
-        box = pygame.Rect(0, 0, min(table.w - 40, tw + 70), 54)
-        box.center = (table.centerx, table.y + 24 + self.CARD[1] + (table.h - 48 - 2 * self.CARD[1]) // 2)
-        theme.draw_textbox(screen, box)
-        theme.shadow_text(screen, self.message, f["dialog"], box.centerx, box.centery, align="center")
-        Utils.draw_text_outline(screen, f"{coins(self.story):,} coins   Bet: {self.bet}", f["button"],
-                                (255, 255, 255), self.game.width - 24, 40, align="right")
+                rpg.ink_text(screen, "an Ace as 11", f["caption"], table.right - 120, table.bottom - 62, align="center", color=(200, 220, 190))
+        self.stake = self.bet if self.phase != "DONE" else self.stake
+        chips = self.stake
+        rpg.ink_text(screen, f"Your bet: {chips}" if chips else "Your bet", f["label"], table.x + 125, table.bottom - 44, align="center")
+        if chips:
+            arcade.chip_pile(screen, table.x + 70, table.bottom - 92, chips)
+        else:
+            pygame.draw.circle(screen, theme.mix(arcade.FELT, rpg.GOLD, 0.35), (table.x + 125, table.bottom - 100), 30, 2)
+        tw = f["s_med"].size(self.message)[0]
+        box = pygame.Rect(0, 0, min(table.w - 460, tw + 70), 54)
+        box.center = table.center
+        rpg.gilded_frame(screen, box, accent, radius=8)
+        rpg.ink_text(screen, self.message, arcade.fit((f["s_med"], f["label"], f["caption"]), self.message, box.w - 50), box.centerx, box.centery, align="center")
         self.game.ui_manager.draw(screen)
 
 
@@ -1777,29 +1840,37 @@ class GymGamesState(GameState):
         super().__init__(game)
         from src import minigames
         self.corner = corner
-        self.bg = getattr(corner, "bg", None)
         self.games = minigames.beaten(game)
         self.message = message or (f"Win a game again for {GYM_GAME_COINS} coins!" if self.games
                                    else "Win a Gym's challenge, and you can play it here!")
         f = game.assets.fonts
         prog = game.loader.area_data.get("STORY_PROGRESSION", {})
         cols = 3
-        margin, gap, bh = 60, 20, 84
-        bw = (game.width - 2 * margin - (cols - 1) * gap) // cols
-        top = 190
-        colors = (theme.FIGHT, theme.POKEMON, theme.MEGA, theme.RUN, theme.BAG)
+        rows = max(1, -(-len(self.games) // cols))
+        margin, gap, top = 44, 16, 114
+        bw, bh = (game.width - 2 * margin - (cols - 1) * gap) // cols, min(104, (600 - top - (rows - 1) * 12) // rows)
         self.buttons = []
         for i, (key, area) in enumerate(self.games):
             cls = minigames.GAMES[key]
             r, c = divmod(i, cols)
-            rect = (margin + c * (bw + gap), top + r * (bh + gap), bw, bh)
+            rect = (margin + c * (bw + gap), top + r * (bh + min(gap, 12)), bw, bh)
             where = (prog.get(area) or {}).get("route_name") or area.replace("_", " ").title()
-            name = cls.title_for(game).upper()
-            font = f["label"] if f["label"].size(name)[0] <= bw - 30 else f["small"]
-            self.buttons.append(PriceButton(rect, name, f"{where} Gym", font, f["caption"],
-                                            lambda k=key, a=area: self.play(k, a), colors[i % len(colors)]))
-        self.btn_back = CommandButton((game.width // 2 - 110, game.height - 92, 220, 62), "BACK", f["button"],
-                                      self.go_back, bg_color=theme.BACK, autosize=False)
+            self.buttons.append(arcade.PicButton(rect, cls.title_for(game).upper(), f"{where} Gym", f["label"], f["caption"],
+                                                 lambda k=key, a=area: self.play(k, a), accent=rpg.here(), pic=self._mark(game, area, prog, bh - 26)))
+        self.btn_back = rpg.RpgButton((16, 14, 140, 52), "BACK", f["label"], self.go_back)
+
+    @staticmethod
+    def _mark(game, area, prog, size):
+        """A Gym's picture for its card: the last Pokemon of its Leader's team."""
+        gym = (prog.get(area) or {}).get("gym") or {}
+        team = (gym.get("leader") or {}).get("team") or []
+        lead = team[-1] if team else None
+        pid = lead.get("id") if isinstance(lead, dict) else lead[0] if isinstance(lead, (list, tuple)) and lead else lead
+        from src.minigames.base import icon
+        try:
+            return lambda pid=int(pid): icon(game, pid, size)
+        except (TypeError, ValueError):
+            return None
 
     def start(self):
         for b in self.buttons + [self.btn_back]:
@@ -1825,7 +1896,7 @@ class GymGamesState(GameState):
                 line = f"You won {GYM_GAME_COINS} coins! You have {coins(story):,} now."
             game.change_state(GymGamesState(game, self.corner, line))
 
-        mg = minigames.GAMES[key](game, done, level=len(story.badges.get(region, [])), background=self.bg,
+        mg = minigames.GAMES[key](game, done, level=len(story.badges.get(region, [])), background=getattr(self.corner, "bg", None),
                                   leader=leader, team=leader.get("team"), partner=getattr(lead, "id", 25))
         mg.win_line = f"You did it! {GYM_GAME_COINS} coins are yours."
         game.change_state(mg)
@@ -1840,17 +1911,9 @@ class GymGamesState(GameState):
 
     def draw(self):
         screen, f = self.game.screen, self.game.assets.fonts
-        if self.bg:
-            screen.blit(pygame.transform.scale(self.bg, (self.game.width, self.game.height)), (0, 0))
-        else:
-            screen.fill(theme.MENU_BG)
-        shade = pygame.Surface((self.game.width, self.game.height), pygame.SRCALPHA)
-        shade.fill((10, 14, 30, 150))
-        screen.blit(shade, (0, 0))
-        head = pygame.Rect(40, 20, self.game.width - 80, 140)
-        theme.draw_panel(screen, head)
-        Utils.draw_text_outline(screen, "GYM GAMES", f["button"], (255, 255, 255), head.centerx, head.y + 44,
-                                outline_color=theme.PANEL_BORDER, thickness=3)
-        Utils.draw_text_outline(screen, self.message, f["label"], (214, 222, 246), head.centerx, head.y + 104,
-                                outline_color=theme.PANEL_BORDER, thickness=2)
+        arcade.page(screen, "GYM GAMES", f, rpg.here(), f"{coins(self.game.story_manager):,}")
+        rpg.gilded_frame(screen, pygame.Rect(24, 90, self.game.width - 48, 536), rpg.here())
+        if not self.games:
+            rpg.ink_text(screen, "No Gym games yet.", f["s_med"], self.game.width // 2, 340, align="center", color=rpg.INK_DIM)
+        arcade.message(screen, self.message, f, rpg.here())
         self.game.ui_manager.draw(screen)

@@ -2,9 +2,7 @@
 
 import pygame
 from src.states.base import GameState
-from src.ui import theme
-from src.utils import Utils
-from src.config import WHITE, BLACK
+from src.ui import arcade, rpg, theme
 from src.pokemon.data import Pokemon
 import random
 
@@ -22,8 +20,7 @@ class PokeMathInfiniteState(GameState):
         self.ball_pos, self.ball_target = [0, 0], [0, 0]
         self.pause_timer, self.caught_idx = 0, -1
         self.ball_img = game.assets.ball_imgs[0]
-        self.stars = [[random.randint(0, game.width), random.randint(0, game.height), random.randint(2, 4)] for _ in range(40)]
-        self.sprite_y = game.height * 0.4
+        self.sprite_y = 340
         self.base_level = game.story_manager.get_math_level()
         self.generate_round()
 
@@ -37,7 +34,10 @@ class PokeMathInfiniteState(GameState):
     def get_cx(self, i): return (i * self.game.width // 3) + (self.game.width // 6)
 
     def get_btn_rect(self, i):
-        return pygame.Rect(self.get_cx(i) - 90, self.game.height * 0.65, 180, 90)
+        return pygame.Rect(self.get_cx(i) - 120, 510, 240, 92)
+
+    def nav_rects(self):
+        return [self.get_btn_rect(i) for i in range(3)] if not self.ball_active and self.pause_timer == 0 else []
 
     def start(self):
         self.game.ui_manager.elements.clear()
@@ -78,33 +78,31 @@ class PokeMathInfiniteState(GameState):
                     self.generate_round()
 
     def draw(self):
-        screen = self.game.screen
-        screen.fill(BLACK)
-        for s in self.stars:
-            s[1] += s[2]
-            if s[1] > self.game.height:
-                s[1], s[0] = 0, random.randint(0, self.game.width)
-            pygame.draw.circle(screen, (150, 150, 150), (s[0], s[1]), 1)
-        f = self.game.assets.fonts
-        Utils.draw_text_outline(screen, f"SCORE: {self.score}", f["button"], theme.BAG, 24, 30, align="left",
-                                outline_color=(20, 20, 30), thickness=3)
-        Utils.draw_text_outline(screen, f"BALLS: {self.balls}", f["label"], WHITE, 24, 66, align="left",
-                                outline_color=(20, 20, 30), thickness=2)
+        screen, f, accent = self.game.screen, self.game.assets.fonts, (56, 112, 176)
+        rpg.leather_background(screen, accent)
+        for x, word, value in ((16, "SCORE", str(self.score)), (self.game.width - 176, "BALLS", str(self.balls))):
+            arcade.side_bar(screen, pygame.Rect(x, 14, 160, 92), word, value, f)
+        asking = not self.ball_active and self.pause_timer == 0
+        mouse = pygame.mouse.get_pos()
         for i, p in enumerate(self.p_data):
-            if p and p.image:
-                if not (self.pause_timer > 0 and i == self.caught_idx):
-                    screen.blit(p.image, p.image.get_rect(center=(self.get_cx(i), self.sprite_y)))
-        if not self.ball_active and self.pause_timer == 0:
-            qf = f["big"]
-            card = pygame.Rect(0, 0, max(360, qf.size(self.problem_str)[0] + 120), 100)
-            card.center = (self.game.width // 2, 100)
-            theme.draw_textbox(screen, card)
-            theme.math_text(screen, self.problem_str, qf, card.centerx, card.centery)
-            mouse = pygame.mouse.get_pos()
-            for i in range(3):
-                txt = str(self.options[i])
-                rect = self.get_btn_rect(i)
-                theme.card(screen, rect, hover=rect.collidepoint(mouse), accent=theme.RUN)
-                theme.answer_text(screen, txt, f["num"], rect.centerx, rect.centery)
+            pen = pygame.Rect(self.get_cx(i) - 190, 146, 380, 480)
+            rpg.gilded_frame(screen, pen, accent)
+            rpg.stage(screen, pygame.Rect(pen.x + 22, pen.y + 22, pen.w - 44, 320), accent)
+            if p and p.image and not (self.pause_timer > 0 and i == self.caught_idx):
+                screen.blit(p.image, p.image.get_rect(center=(self.get_cx(i), self.sprite_y - 14)))
+            rect = self.get_btn_rect(i)
+            arcade.tile(screen, rect, accent, on=asking and rect.collidepoint(mouse))
+            if asking:
+                theme.answer_text(screen, str(self.options[i]), f["num"], rect.centerx, rect.centery)
+        right = self.caught_idx >= 0 and self.options[self.caught_idx] == self.correct_ans
+        said = "Go, Poké Ball!" if self.ball_active else "Right! It's yours!" if right else "That one wasn't it..."
+        card = pygame.Rect(0, 0, max(420, f["big"].size(self.problem_str)[0] + 120), 100)
+        card.center = (self.game.width // 2, 72)
+        rpg.gilded_frame(screen, card, accent, radius=14)
+        if asking:
+            theme.math_text(screen, self.problem_str, f["big"], card.centerx, card.centery)
+        else:
+            rpg.ink_text(screen, said, f["button"], card.centerx, card.centery, align="center")
+        arcade.message(screen, "Tap the right answer to throw a ball at that Pokémon. Ten right earns another ball!", f, accent)
         if self.ball_active:
-            screen.blit(self.ball_img, (self.ball_pos[0]-42, self.ball_pos[1]-42))
+            screen.blit(self.ball_img, (self.ball_pos[0] - 42, self.ball_pos[1] - 42))

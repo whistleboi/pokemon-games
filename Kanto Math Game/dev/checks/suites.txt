@@ -99,6 +99,7 @@ pokerus                systems  battle,quick    # (12-13: Pokerus caught / sprea
 ui_polish              systems  ui               # (12-20, UI polish lane region/ui-polish: Royal RPG screens - Badge Case per region, Trainer Card by region)
 ui_battle              systems  battle,ui,quick  # (12-20, UI polish batch 9: every battle page drawn in the Royal RPG look - wild, trainer, doubles, triples, hordes, raid, boss bar, Noble, Safari, on the map)
 ui_fly                 systems  ui               # (12-20, UI polish batch 10: the Town Map and Fly pages in the Royal RPG look, and the flight's three parts: out of the map, a random place, down onto your spot)
+ui_services            systems  ui               # (12-20, UI polish batch 11: the Game Corner, its machines and prizes, Battle Points counters, Day Care, Unown Report, crafting in the Royal RPG look)
 super_training         systems  battle,quick    # (12-13: Super Training - regimens as timed math, training bags, base points 252 / 510; from the MENU everywhere)
 math_off               systems  battle,wild,menu    # (12-17: math OFF - no question anywhere; battle, catching, minigames, care screens, co-op; back on asks again)
 field_abilities        systems  battle,quick    # (12-13: field abilities batch 1 - encounter rate, type pullers, Synchronize, Cute Charm, Hustle, Intimidate, Compound Eyes, Pickup, Honey Gather)
