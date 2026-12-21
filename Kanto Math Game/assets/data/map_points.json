@@ -2788,8 +2788,492 @@
    }
   },
   "ORANGE": {
-   "file": "graphics/region_maps/orange.png",
+   "file": "graphics/region_maps/orange_painted.jpg",
+   "look": "painted",
    "points": {
+    "VALENCIA_ISLAND": [
+     429,
+     909
+    ],
+    "TANGELO_ISLAND": [
+     191,
+     835
+    ],
+    "MIKAN_ISLAND": [
+     191,
+     616
+    ],
+    "MANDARIN_NORTH": [
+     421,
+     535
+    ],
+    "SUNBURST_ISLAND": [
+     429,
+     689
+    ],
+    "KINNOW_ISLAND": [
+     1227,
+     689
+    ],
+    "NAVEL_ISLAND": [
+     1691,
+     634
+    ],
+    "MORO_ISLAND": [
+     1612,
+     909
+    ],
+    "GOLDEN_ISLAND": [
+     1308,
+     975
+    ],
+    "MURCOTT_ISLAND": [
+     1467,
+     1055
+    ],
+    "MANDARIN_SOUTH": [
+     1052,
+     1129
+    ],
+    "YAMBERA": [
+     1052,
+     982
+    ],
+    "TROVITOPOLIS": [
+     892,
+     1063
+    ],
+    "TROVITA_ISLAND": [
+     733,
+     1048
+    ],
+    "SHAMOUTI_ISLAND": [
+     973,
+     388
+    ],
+    "ASCORBIA_ISLAND": [
+     1548,
+     242
+    ],
+    "KUMQUAT_ISLAND": [
+     980,
+     242
+    ],
+    "PUMMELO_ISLAND": [
+     590,
+     169
+    ],
+    "TARROCO_ISLAND": [
+     740,
+     103
+    ],
+    "HAMLIN_ISLAND": [
+     909,
+     95
+    ],
+    "ORANGE_ROUTE_64": [
+     892,
+     978
+    ],
+    "PINKAN_ISLAND": [
+     716,
+     762
+    ],
+    "FUKUHARA_ISLAND": [
+     1037,
+     769
+    ],
+    "SEVEN_GRAPEFRUITS": [
+     1667,
+     747
+    ],
+    "CLEOPATRA_ISLAND": [
+     1284,
+     381
+    ],
+    "BUTWAL_ISLAND": [
+     1363,
+     235
+    ],
+    "RIND_ISLAND": [
+     573,
+     315
+    ],
+    "SALVEYO_ISLAND": [
+     374,
+     242
+    ],
+    "FAIRCHILD_ISLAND": [
+     861,
+     638
+    ],
+    "CRYSTAL_CAVE": [
+     533,
+     660
+    ],
+    "FIRE_ISLAND": [
+     901,
+     491
+    ],
+    "ICE_ISLAND": [
+     956,
+     502
+    ],
+    "LIGHTNING_ISLAND": [
+     1013,
+     491
+    ],
+    "MT_NAVEL": [
+     1748,
+     561
+    ],
+    "BAY_CAVE": [
+     1092,
+     758
+    ],
+    "TANGELO_JUNGLE": [
+     253,
+     806
+    ],
+    "VALENCIA_PARK": [
+     493,
+     887
+    ],
+    "ASCORBIA_FOREST": [
+     1620,
+     220
+    ],
+    "MURCOTT_MEADOWS": [
+     1548,
+     1055
+    ],
+    "MANDARIN_UNDERGROUND": [
+     398,
+     498
+    ],
+    "TROVITOPOLIS_SEWERS": [
+     940,
+     1107
+    ],
+    "HAMLIN_FIELDS": [
+     964,
+     88
+    ],
+    "SHOWBOAT": [
+     1301,
+     718
+    ],
+    "ORANGE_ROUTE_49": [
+     286,
+     909
+    ],
+    "ORANGE_ROUTE_50": [
+     181,
+     725
+    ],
+    "ORANGE_ROUTE_53": [
+     262,
+     542
+    ],
+    "ORANGE_ROUTE_54": [
+     421,
+     619
+    ],
+    "ORANGE_ROUTE_55": [
+     517,
+     762
+    ],
+    "ORANGE_ROUTE_56": [
+     821,
+     762
+    ],
+    "ORANGE_ROUTE_57": [
+     1180,
+     762
+    ],
+    "ORANGE_ROUTE_58": [
+     1555,
+     616
+    ],
+    "ORANGE_ROUTE_59": [
+     1700,
+     685
+    ],
+    "ORANGE_ROUTE_59_SOUTH": [
+     1620,
+     828
+    ],
+    "ORANGE_ROUTE_60": [
+     1436,
+     909
+    ],
+    "ORANGE_ROUTE_61": [
+     1372,
+     1055
+    ],
+    "ORANGE_ROUTE_62": [
+     1260,
+     1129
+    ],
+    "ORANGE_ROUTE_63": [
+     1052,
+     1055
+    ],
+    "ORANGE_ROUTE_65": [
+     813,
+     1055
+    ],
+    "ORANGE_ROUTE_66": [
+     740,
+     953
+    ],
+    "ORANGE_ROUTE_67": [
+     1061,
+     506
+    ],
+    "ORANGE_ROUTE_68": [
+     1420,
+     396
+    ],
+    "ORANGE_ROUTE_69": [
+     1180,
+     249
+    ],
+    "ORANGE_ROUTE_70": [
+     821,
+     249
+    ],
+    "ORANGE_ROUTE_71": [
+     733,
+     322
+    ],
+    "ORANGE_ROUTE_72": [
+     421,
+     322
+    ],
+    "ORANGE_ROUTE_73": [
+     661,
+     103
+    ],
+    "ORANGE_ROUTE_74": [
+     821,
+     103
+    ]
+   },
+   "labels": [
+    [
+     "Valencia Island",
+     429,
+     933,
+     "town",
+     null
+    ],
+    [
+     "Tangelo Island",
+     191,
+     859,
+     "town",
+     null
+    ],
+    [
+     "Mikan Island",
+     191,
+     640,
+     "town",
+     null
+    ],
+    [
+     "Mandarin North",
+     421,
+     559,
+     "town",
+     null
+    ],
+    [
+     "Sunburst Island",
+     429,
+     713,
+     "town",
+     null
+    ],
+    [
+     "Kinnow Island",
+     1251,
+     609,
+     "town",
+     null
+    ],
+    [
+     "Navel Island",
+     1691,
+     658,
+     "town",
+     null
+    ],
+    [
+     "Moro Island",
+     1612,
+     933,
+     "town",
+     null
+    ],
+    [
+     "Golden Island",
+     1308,
+     999,
+     "town",
+     null
+    ],
+    [
+     "Murcott Island",
+     1467,
+     1079,
+     "town",
+     null
+    ],
+    [
+     "Mandarin South",
+     1052,
+     1153,
+     "town",
+     null
+    ],
+    [
+     "Yambera",
+     1052,
+     1006,
+     "town",
+     null
+    ],
+    [
+     "Trovitopolis",
+     892,
+     1087,
+     "city",
+     null
+    ],
+    [
+     "Trovita Island",
+     733,
+     1072,
+     "town",
+     null
+    ],
+    [
+     "Shamouti Island",
+     973,
+     412,
+     "town",
+     null
+    ],
+    [
+     "Ascorbia Island",
+     1548,
+     266,
+     "town",
+     null
+    ],
+    [
+     "Kumquat Island",
+     980,
+     266,
+     "town",
+     null
+    ],
+    [
+     "Pummelo Island",
+     590,
+     193,
+     "town",
+     null
+    ],
+    [
+     "Tarroco Island",
+     662,
+     27,
+     "town",
+     null
+    ],
+    [
+     "Hamlin Island",
+     909,
+     119,
+     "town",
+     null
+    ],
+    [
+     "Desert Town",
+     892,
+     1002,
+     "town",
+     null
+    ],
+    [
+     "Pinkan Island",
+     716,
+     770,
+     "spot",
+     null
+    ],
+    [
+     "Fukuhara Island",
+     1037,
+     777,
+     "spot",
+     null
+    ],
+    [
+     "Grapefruit Islands",
+     1667,
+     755,
+     "spot",
+     null
+    ],
+    [
+     "Cleopatra Island",
+     1284,
+     389,
+     "spot",
+     null
+    ],
+    [
+     "Butwal Island",
+     1363,
+     243,
+     "spot",
+     null
+    ],
+    [
+     "Rind Island",
+     573,
+     323,
+     "spot",
+     null
+    ],
+    [
+     "Salveyo Island",
+     374,
+     250,
+     "spot",
+     null
+    ],
+    [
+     "Fairchild Island",
+     861,
+     646,
+     "spot",
+     null
+    ],
+    [
+     "Crystal Cave",
+     533,
+     668,
+     "spot",
+     null
+    ]
+   ],
+   "pixel_file": "graphics/region_maps/orange.png",
+   "pixel_points": {
     "VALENCIA_ISLAND": [
      217,
      64

@@ -171,3 +171,15 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
 - **A map that is part of another region** (Sevii, Decolore: `sub_views` in `map_points.json`): `--wire` adds every place in `POINTS`
   and `VIEW_KEYS` to it, so the Town Map and the Pokedex open there on this map. Check it from an area that isn't a town.
 - Copy `dev/checks/sevii_painted_map_body.py` for islands, `kanto_painted_map_body.py` for a region of land.
+
+## Lessons from Orange (12-20)
+
+- **Look for the source game's own Town Map first.** Our picture may be from another game (Orange's was). A FireRed hack keeps
+  FireRed's place grid at 0x3f2490, so every place and route has its square; the picture may have moved: follow FireRed's pointers.
+  `T()` in `orange.py` turns a square into a spot on the picture, so nothing is placed by eye.
+- **Marks and drawings aren't land.** Leave out town squares, trees and hills drawn on the source (`OFF`) and give each town its own
+  ground (`ROOM`), or they become bumps on the coast. Islets closer than about a third of a square run together: part them.
+- New in the painter, off unless a region sets them: `TREES = "palm"`, `LANES_AT_SEA = True` (dashes stop at the shore), `SANDS`
+  (deserts), and the marks `snow_peak`, `great_tree`, `whirl`, `stadium`.
+- **After changing the shared painter, repaint every finished map** and compare it with the file in the game: they must be identical.
+- A name that lands nearer the next island than its own, or over a landmark: move it with `SHIFT`.

@@ -44,7 +44,7 @@ POINTS = {k: T(x, y) for _n, k, x, y in TOWNS + WILD} | {k: T(x, y) for k, x, y 
     ("MANDARIN_UNDERGROUND", 4.2, 5.9), ("TROVITOPOLIS_SEWERS", 11, 14.2), ("HAMLIN_FIELDS", 11.3, .3), ("SHOWBOAT", 15.5, 8.9),
     # the routes, each on its own squares (the game's A to X)
     ("ORANGE_ROUTE_49", 2.8, 11.5), ("ORANGE_ROUTE_50", 1.5, 9), ("ORANGE_ROUTE_53", 2.5, 6.5), ("ORANGE_ROUTE_54", 4.5, 7.55),
-    ("ORANGE_ROUTE_55", 5.7, 9.5), ("ORANGE_ROUTE_56", 9.5, 9.5), ("ORANGE_ROUTE_57", 14, 9.5), ("ORANGE_ROUTE_58", 17, 7.5),
+    ("ORANGE_ROUTE_55", 5.7, 9.5), ("ORANGE_ROUTE_56", 9.5, 9.5), ("ORANGE_ROUTE_57", 14, 9.5), ("ORANGE_ROUTE_58", 18.7, 7.5),
     ("ORANGE_ROUTE_59", 20.5, 8.45), ("ORANGE_ROUTE_59_SOUTH", 19.5, 10.4), ("ORANGE_ROUTE_60", 17.2, 11.5), ("ORANGE_ROUTE_61", 16.4, 13.5),
     ("ORANGE_ROUTE_62", 15, 14.5), ("ORANGE_ROUTE_63", 12.4, 13.5), ("ORANGE_ROUTE_65", 9.4, 13.5), ("ORANGE_ROUTE_66", 8.5, 12.1),
     ("ORANGE_ROUTE_67", 12.5, 6), ("ORANGE_ROUTE_68", 17, 4.5), ("ORANGE_ROUTE_69", 14, 2.5), ("ORANGE_ROUTE_70", 9.5, 2.5),

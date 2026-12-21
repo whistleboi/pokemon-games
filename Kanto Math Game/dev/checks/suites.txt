@@ -612,3 +612,4 @@ seamless_real_save     systems  maps            # (12-18, Systems 2: Jordan met 
 scene_ready            systems  maps            # (12-19, Systems 2: Galar's, Paldea's and Hisui's scenes worked out ahead - ready files hold exactly what the scene file works out to, a scene built from one is the same, every one on disk still matches)
 kanto_painted_map      kanto    ui,look            # (12-17, Sprites, Jordan: Kanto's Town Map painted in Hisui's style; from a Kanto save: points on its towns, pointing, Fly, the roamers' spots)
 sevii_painted_map      kanto    ui,look            # (12-20, Sprites: Sevii's Town Map painted from FireRed's own land and water; from a Kanto save set there: every area's point, pointing, Fly, the secret islands hidden)
+orange_painted_map     orange   ui,look            # (12-20, Sprites: Orange's Town Map painted from Orange Islands 5.7's own map and grid; from an Orange save: every area's point, pointing, Fly)
