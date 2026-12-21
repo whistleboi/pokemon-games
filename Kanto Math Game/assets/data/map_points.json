@@ -7519,6 +7519,666 @@
      477
     ]
    }
+  },
+  "PALDEA": {
+   "file": "graphics/region_maps/paldea_painted.jpg",
+   "look": "painted",
+   "points": {
+    "PALDEA_MESAGOZA": [
+     687,
+     997
+    ],
+    "PALDEA_MESAGOZA_WEST": [
+     652,
+     992
+    ],
+    "PALDEA_MESAGOZA_EAST": [
+     722,
+     992
+    ],
+    "PALDEA_ACADEMY": [
+     688,
+     957
+    ],
+    "PALDEA_AREA_ONE_ROAD": [
+     689,
+     1102
+    ],
+    "PALDEA_AREA_ONE_NORTH": [
+     688,
+     1059
+    ],
+    "PALDEA_AREA_ONE_EAST": [
+     813,
+     1177
+    ],
+    "PALDEA_AREA_TWO": [
+     494,
+     967
+    ],
+    "PALDEA_AREA_THREE": [
+     867,
+     953
+    ],
+    "PALDEA_AREA_FOUR": [
+     522,
+     1125
+    ],
+    "PALDEA_AREA_FIVE": [
+     902,
+     1079
+    ],
+    "PALDEA_SOUTH_SIX": [
+     332,
+     1089
+    ],
+    "PALDEA_ALFORNADA": [
+     270,
+     1149
+    ],
+    "PALDEA_ALFORNADA_CAVERN": [
+     273,
+     1105
+    ],
+    "PALDEA_WEST_ONE_SOUTH": [
+     303,
+     925
+    ],
+    "PALDEA_WEST_ONE_NORTH": [
+     336,
+     776
+    ],
+    "PALDEA_WEST_TWO": [
+     303,
+     563
+    ],
+    "PALDEA_WEST_THREE": [
+     564,
+     516
+    ],
+    "PALDEA_ASADO_DESERT": [
+     296,
+     671
+    ],
+    "PALDEA_CASCARRAFA": [
+     442,
+     667
+    ],
+    "PALDEA_PORTO_MARINADA": [
+     175,
+     618
+    ],
+    "PALDEA_SEGIN_BASE": [
+     448,
+     743
+    ],
+    "PALDEA_MEDALI": [
+     580,
+     574
+    ],
+    "PALDEA_DALIZAPA": [
+     744,
+     575
+    ],
+    "PALDEA_NAVI_BASE": [
+     876,
+     578
+    ],
+    "PALDEA_TAGTREE": [
+     943,
+     540
+    ],
+    "PALDEA_ZAPAPICO": [
+     891,
+     681
+    ],
+    "PALDEA_EAST_ONE": [
+     987,
+     819
+    ],
+    "PALDEA_EAST_TWO": [
+     1087,
+     785
+    ],
+    "PALDEA_EAST_THREE": [
+     1058,
+     624
+    ],
+    "PALDEA_SCHEDAR_BASE": [
+     1006,
+     899
+    ],
+    "PALDEA_ARTAZON": [
+     1052,
+     958
+    ],
+    "PALDEA_LEVINCIA": [
+     1165,
+     730
+    ],
+    "PALDEA_GLASEADO": [
+     811,
+     447
+    ],
+    "PALDEA_GLASEADO_NORTH": [
+     703,
+     278
+    ],
+    "PALDEA_MONTENEVERA": [
+     777,
+     336
+    ],
+    "PALDEA_NORTH_ONE": [
+     933,
+     232
+    ],
+    "PALDEA_NORTH_TWO": [
+     1139,
+     397
+    ],
+    "PALDEA_NORTH_THREE": [
+     616,
+     196
+    ],
+    "PALDEA_RUCHBAH_BASE": [
+     646,
+     150
+    ],
+    "PALDEA_CAPH_BASE": [
+     1216,
+     461
+    ],
+    "PALDEA_CASSEROYA": [
+     388,
+     361
+    ],
+    "PALDEA_SOCARRAT_TRAIL": [
+     338,
+     224
+    ],
+    "PALDEA_LEAGUE": [
+     562,
+     865
+    ],
+    "PALDEA_AREA_ZERO_UPPER": [
+     681,
+     761
+    ],
+    "PALDEA_EAST_SEA_1": [
+     1295,
+     879
+    ],
+    "PALDEA_EAST_SEA_2": [
+     1315,
+     598
+    ],
+    "PALDEA_NORTH_SEA_1": [
+     1112,
+     229
+    ],
+    "PALDEA_NORTH_SEA_2": [
+     910,
+     115
+    ],
+    "PALDEA_NORTH_SEA_3": [
+     475,
+     122
+    ],
+    "PALDEA_NORTH_SEA_4": [
+     143,
+     223
+    ],
+    "PALDEA_WEST_SEA_1": [
+     105,
+     592
+    ],
+    "PALDEA_WEST_SEA_2": [
+     99,
+     933
+    ],
+    "PALDEA_SOUTH_SEA_1": [
+     154,
+     1251
+    ],
+    "PALDEA_SOUTH_SEA_2": [
+     577,
+     1257
+    ],
+    "PALDEA_SOUTH_SEA_3": [
+     838,
+     1262
+    ],
+    "PALDEA_SOUTH_SEA_4": [
+     1082,
+     1132
+    ],
+    "CABO_POCO": [
+     706,
+     1241
+    ],
+    "PALDEA_ROUTE_1": [
+     700,
+     1203
+    ],
+    "INLET_GROTTO": [
+     744,
+     1181
+    ],
+    "LOS_PLATOS": [
+     688,
+     1144
+    ],
+    "MOSSUI_TOWN": [
+     1642,
+     488
+    ],
+    "KITAKAMI_HALL": [
+     1721,
+     398
+    ],
+    "KITAKAMI": [
+     1602,
+     558
+    ],
+    "APPLE_HILLS": [
+     1572,
+     489
+    ],
+    "KITAKAMI_REVELERS_ROAD": [
+     1724,
+     505
+    ],
+    "INFERNAL_PASS": [
+     1495,
+     360
+    ],
+    "ONI_MOUNTAIN": [
+     1614,
+     330
+    ],
+    "WISTFUL_FIELDS": [
+     1436,
+     466
+    ],
+    "MOSSFELL_CONFLUENCE": [
+     1807,
+     502
+    ],
+    "FELLHORN_GORGE": [
+     1783,
+     276
+    ],
+    "KITAKAMI_PARADISE_BARRENS": [
+     1454,
+     193
+    ],
+    "KITAKAMI_TIMELESS_WOODS": [
+     1741,
+     176
+    ],
+    "CHILLING_WATERHEAD": [
+     1676,
+     309
+    ],
+    "ONIS_MAW": [
+     1590,
+     407
+    ],
+    "DREADED_DEN": [
+     1649,
+     383
+    ],
+    "TERARIUM_CENTRAL_PLAZA": [
+     1620,
+     1000
+    ],
+    "SAVANNA_BIOME": [
+     1696,
+     1083
+    ],
+    "COASTAL_BIOME": [
+     1677,
+     904
+    ],
+    "CANYON_BIOME": [
+     1543,
+     1089
+    ],
+    "POLAR_BIOME": [
+     1543,
+     918
+    ],
+    "CHARGESTONE_CAVERN": [
+     1536,
+     1009
+    ],
+    "TORCHLIT_LABYRINTH": [
+     1670,
+     986
+    ]
+   },
+   "labels": [
+    [
+     "Mesagoza",
+     687,
+     1045,
+     "city",
+     null
+    ],
+    [
+     "Cabo Poco",
+     712,
+     1264,
+     "town",
+     null
+    ],
+    [
+     "Los Platos",
+     689,
+     1160,
+     "town",
+     null
+    ],
+    [
+     "Cortondo",
+     425,
+     1018,
+     "town",
+     null
+    ],
+    [
+     "Artazon",
+     1050,
+     987,
+     "town",
+     null
+    ],
+    [
+     "Levincia",
+     1161,
+     758,
+     "city",
+     null
+    ],
+    [
+     "Zapapico",
+     892,
+     702,
+     "town",
+     null
+    ],
+    [
+     "Cascarrafa",
+     441,
+     692,
+     "city",
+     null
+    ],
+    [
+     "Porto Marinada",
+     175,
+     642,
+     "town",
+     null
+    ],
+    [
+     "Medali",
+     579,
+     600,
+     "city",
+     null
+    ],
+    [
+     "Montenevera",
+     779,
+     361,
+     "town",
+     null
+    ],
+    [
+     "Alfornada",
+     270,
+     1173,
+     "town",
+     null
+    ],
+    [
+     "Mossui Town",
+     1644,
+     514,
+     "town",
+     null
+    ],
+    [
+     "Kitakami",
+     1602,
+     98,
+     "land",
+     null
+    ],
+    [
+     "Area Zero",
+     680,
+     811,
+     "spot",
+     null
+    ],
+    [
+     "Pokémon League",
+     504,
+     852,
+     "spot",
+     null
+    ],
+    [
+     "Asado Desert",
+     282,
+     703,
+     "spot",
+     null
+    ],
+    [
+     "Casseroya Lake",
+     359,
+     415,
+     "spot",
+     null
+    ],
+    [
+     "Glaseado Mountain",
+     842,
+     270,
+     "spot",
+     null
+    ],
+    [
+     "Tagtree Thicket",
+     929,
+     560,
+     "spot",
+     null
+    ],
+    [
+     "Socarrat Trail",
+     330,
+     220,
+     "spot",
+     null
+    ],
+    [
+     "Kitakami Hall",
+     1733,
+     419,
+     "spot",
+     null
+    ],
+    [
+     "Oni Mountain",
+     1543,
+     356,
+     "spot",
+     null
+    ],
+    [
+     "Timeless Woods",
+     1750,
+     199,
+     "spot",
+     null
+    ],
+    [
+     "Blueberry Academy",
+     1620,
+     1195,
+     "spot",
+     null
+    ]
+   ],
+   "name_size": 0.8,
+   "pictures": [
+    [
+     613,
+     904,
+     760,
+     1027
+    ],
+    [
+     526,
+     828,
+     596,
+     879
+    ],
+    [
+     733,
+     1138,
+     766,
+     1203
+    ],
+    [
+     673,
+     1216,
+     739,
+     1250
+    ],
+    [
+     381,
+     965,
+     467,
+     1004
+    ],
+    [
+     1010,
+     915,
+     1088,
+     972
+    ],
+    [
+     1109,
+     677,
+     1206,
+     773
+    ],
+    [
+     860,
+     635,
+     924,
+     683
+    ],
+    [
+     398,
+     619,
+     484,
+     683
+    ],
+    [
+     140,
+     587,
+     214,
+     628
+    ],
+    [
+     538,
+     532,
+     620,
+     589
+    ],
+    [
+     739,
+     306,
+     818,
+     350
+    ],
+    [
+     232,
+     1110,
+     307,
+     1161
+    ],
+    [
+     797,
+     397,
+     852,
+     430
+    ],
+    [
+     442,
+     731,
+     487,
+     757
+    ],
+    [
+     969,
+     867,
+     1014,
+     893
+    ],
+    [
+     838,
+     567,
+     883,
+     593
+    ],
+    [
+     607,
+     147,
+     652,
+     173
+    ],
+    [
+     1191,
+     443,
+     1236,
+     469
+    ],
+    [
+     1682,
+     362,
+     1740,
+     414
+    ],
+    [
+     1584,
+     968,
+     1654,
+     1012
+    ]
+   ],
+   "same": {
+    "PALDEA_AREA_ZERO_LOWER": "PALDEA_AREA_ZERO_UPPER",
+    "PALDEA_AREA_ZERO_DEPTHS": "PALDEA_AREA_ZERO_UPPER",
+    "PALDEA_OTHER_AREA_ZERO_UPPER": "PALDEA_AREA_ZERO_UPPER",
+    "PALDEA_OTHER_AREA_ZERO_LOWER": "PALDEA_AREA_ZERO_UPPER",
+    "PALDEA_OTHER_AREA_ZERO_DEPTHS": "PALDEA_AREA_ZERO_UPPER",
+    "PALDEA_ZERO_LAB": "PALDEA_AREA_ZERO_UPPER",
+    "PALDEA_OTHER_ZERO_LAB": "PALDEA_AREA_ZERO_UPPER",
+    "UNDERDEPTHS_UPPER": "PALDEA_AREA_ZERO_UPPER",
+    "UNDERDEPTHS_LOWER": "PALDEA_AREA_ZERO_UPPER",
+    "UNDERDEPTHS_CHAMBER": "PALDEA_AREA_ZERO_UPPER",
+    "PALDEA_LEAGUE_ROOF": "PALDEA_LEAGUE",
+    "ONI_MOUNTAIN_CAVE": "ONI_MOUNTAIN",
+    "ONI_MOUNTAIN_CAVE_MIDDLE": "ONI_MOUNTAIN",
+    "ONI_MOUNTAIN_CAVE_TOP": "ONI_MOUNTAIN"
+   }
   }
  },
  "lands": {
