@@ -931,6 +931,8 @@ def pictures():
     """Each landmark's box [left, top, right, bottom] in map pixels, for a region with CLEAR = True: the game keeps its names off them."""
     out = []
     for kind, x, y in LANDMARKS:
+        if kind in getattr(R, "OPEN", ()):   # (a crater: a name may stand on it)
+            continue
         layer = Image.new("RGBA", (W, H))
         landmark(layer, kind, *P(x, y), np.random.default_rng(12))
         if layer.getbbox():
