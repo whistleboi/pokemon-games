@@ -1286,6 +1286,15 @@ def _run_story_event(state, key, check, show):
             game.change_state(state)
         scalchop.play(state, ev, back, lambda out: show(_resolve_lines(game, out)), lambda go: _say_then(state, list(lines), go))
         return
+    if ev.get("minigame") == "storm_rescue":   # (the Pirate Isles' storm, the Decolore Islands: src/minigames/storm_rescue.py; "win_flag"
+        from src.minigames import storm_rescue   #  set and "won" said on a win, D4 12-21)
+
+        def back():
+            if hasattr(state, "is_resuming"):
+                state.is_resuming = True
+            game.change_state(state)
+        storm_rescue.play(state, ev, back, lambda out: show(_resolve_lines(game, out)), lambda go: _say_then(state, list(lines), go))
+        return
     if ev.get("minigame") == "poke_finder":   # (the Rotom Dex's camera at a USUM photo spot: src/minigames/poke_finder.py;
         from src.minigames.poke_finder import PokeFinder   #  Alola after closing, A5)
 
