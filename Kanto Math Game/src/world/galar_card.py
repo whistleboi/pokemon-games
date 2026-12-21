@@ -324,8 +324,7 @@ ROWS = [("BACKGROUND", "bg"), ("EFFECT", "fx"), ("FRAME", "fr"), ("POSE", "pose"
 def _card_class():
     import pygame
     from src.states.base import GameState
-    from src.ui import theme
-    from src.ui.panels import CommandButton
+    from src.ui import rpg, theme
 
     class LeagueCardState(GameState):
         def __init__(self, game, back, edit=True):
@@ -337,8 +336,7 @@ def _card_class():
             self.message = ("Rotomi: Card Maker! Up / Down picks a part, Left / Right changes it." if edit else
                             "Your League Card.")
             f = game.assets.fonts
-            self.btn_back = CommandButton((16, 14, 140, 56), "BACK", f["button"], self.close, bg_color=theme.BACK,
-                                          autosize=False)
+            self.btn_back = rpg.back_button(game, self.close)
             self.preview = None
 
         def close(self):
@@ -409,8 +407,8 @@ def _card_class():
                                     self._step(key, -1 if e.pos[0] < r.centerx else 1)
 
         def _row_rects(self):
-            x0, y0 = 520, 110
-            return [pygame.Rect(x0, y0 + i * 50, self.game.width - x0 - 40, 44) for i in range(len(ROWS))]
+            x0, y0 = 536, 108
+            return [pygame.Rect(x0, y0 + i * 49, self.game.width - x0 - 56, 43) for i in range(len(ROWS))]
 
         def update(self):
             pass
@@ -418,32 +416,41 @@ def _card_class():
         def draw(self):
             screen = self.game.screen
             f = self.game.assets.fonts
-            screen.fill((24, 26, 38))
+            accent = rpg.region_color("GALAR")
+            rpg.page(screen, accent, "LEAGUE CARD MAKER" if self.edit else "LEAGUE CARD", f["button"])
             if self.preview is None:
                 self.preview = render(self.game, self.draft if self.edit else card(self.story))
+            rpg.gilded_frame(screen, (44, 84, CARD_W + 32, CARD_H + 32), accent)
             screen.blit(self.preview, (60, 100))
-            pygame.draw.rect(screen, (230, 230, 240), (58, 98, CARD_W + 4, CARD_H + 4), 2, border_radius=6)
-            title = "LEAGUE CARD MAKER" if self.edit else "LEAGUE CARD"
-            theme.shadow_text(screen, title, f["button"], 180, 26)
+            side = pygame.Rect(520, 84, self.game.width - 552, 532)
+            rpg.gilded_frame(screen, side, accent)
             if self.edit:
                 for i, (r, (lab, key)) in enumerate(zip(self._row_rects(), ROWS)):
-                    theme.card(screen, r, selected=(i == self.row))
-                    theme.shadow_text(screen, lab, f["label"], r.x + 14, r.y + 10)
-                    v = self._name(key)
-                    if v:
-                        t = f["label"].render("<  %s  >" % v, True, (255, 255, 255))
-                        screen.blit(t, (r.right - t.get_width() - 14, r.y + 10))
+                    on = i == self.row
+                    if key == "print":
+                        rpg.plate(screen, r, lab, f["label"], accent, gem=True, active=on)
+                        continue
+                    rpg.inset(screen, r, fill=theme.mix(accent, rpg.LEATHER_DARK, 0.6) if on else rpg.LEATHER_DARK, line=rpg.GOLD if on else rpg.BRONZE)
+                    rpg.ink_text(screen, lab, f["label"], r.x + 18, r.centery, color=rpg.INK if on else rpg.INK_DIM)
+                    v, room = self._name(key), 300
+                    mid = r.right - 32 - room // 2
+                    rpg.gold_text(screen, v, f["label"] if f["label"].size(v)[0] < room - 40 else f["caption"], mid, r.centery, align="center",
+                                  color=rpg.GOLD_LIGHT if on else rpg.INK)
+                    for x, way in ((mid - room // 2, -1), (mid + room // 2, 1)):
+                        pygame.draw.polygon(screen, rpg.GOLD if on else rpg.BRONZE, [(x + 9 * way, r.centery), (x - 5 * way, r.centery - 10), (x - 5 * way, r.centery + 10)])
             else:
                 from src.world import galar_cup
                 held = galar_cup.cards(self.game)
-                theme.shadow_text(screen, "Rare League Cards: %d" % len(held), f["label"], 520, 110)
+                rpg.gold_text(screen, "RARE LEAGUE CARDS: %d" % len(held), f["label"], side.x + 32, side.y + 40, color=rpg.GOLD_LIGHT)
+                rpg.divider(screen, side.x + 28, side.y + 66, side.w - 56, gem=accent)
                 for i, n in enumerate(held):
-                    theme.shadow_text(screen, "- %s's rare card" % n, f["label"], 540, 150 + i * 34)
+                    rpg.ink_text(screen, "%s's rare card" % n, f["label"], side.x + 40 + (i // 11) * 330, side.y + 100 + (i % 11) * 38)
                 if not held:
-                    theme.shadow_text(screen, "(None yet - the Leaders hand theirs over after the title.)", f["label"], 540, 150)
-            box = pygame.Rect(20, self.game.height - 86, self.game.width - 40, 70)
-            theme.card(screen, box)
-            theme.shadow_text(screen, self.message, f["label"], box.x + 20, box.y + 22)
+                    rpg.wrapped(screen, "None yet - the Leaders hand theirs over after the title.", f["label"], side.x + 32, side.y + 104, side.w - 64,
+                                step=32, color=rpg.INK_DIM)
+            box = pygame.Rect(32, self.game.height - 92, self.game.width - 64, 76)
+            rpg.text_box(screen, box, accent)
+            rpg.ink_text(screen, self.message, f["label"], box.x + 30, box.centery)
             self.btn_back.draw(screen)
 
     return LeagueCardState

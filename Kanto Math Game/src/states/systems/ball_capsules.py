@@ -7,14 +7,12 @@ import time
 import pygame
 
 from src.states.base import GameState
-from src.ui import theme
-from src.ui.panels import CommandButton
-from src.utils import Utils
-from src.config import WHITE
+from src.ui import rpg, theme
+from src.ui.change_show import trimmed
 
 ACCENT = (200, 80, 140)
-CAP_C = (640, 390)
-CAP_R = 190
+CAP_C = (610, 372)
+CAP_R = 196
 PER_PAGE = 12
 
 
@@ -29,16 +27,22 @@ class BallCapsuleState(GameState):
         self.page = 0
         self.test_t0 = None
         f = game.assets.fonts
-        self.btn_back = CommandButton((16, 14, 140, 56), "BACK", f["button"], self.go_back, bg_color=theme.BACK, autosize=False)
+        self.btn_back = rpg.back_button(game, self.go_back)
         self.mon_btns = []
         for i, p in enumerate(self.mons[:6]):
-            r = (24, theme.HEADER_H + 20 + i * 92, 300, 80)
-            self.mon_btns.append(CommandButton(r, p.display_name.upper(), f["med"], (lambda k=i: self._pick_mon(k)),
-                                               bg_color=theme.TAB_OFF, autosize=False))
-        self.btn_clear = CommandButton((450, 640, 160, 60), "CLEAR", f["button"], self._clear, bg_color=theme.TAB_OFF, autosize=False)
-        self.btn_test = CommandButton((670, 640, 160, 60), "TEST", f["button"], self._test, bg_color=ACCENT, autosize=False)
-        self.btn_prev = CommandButton((960, 640, 120, 60), "<", f["button"], lambda: self._turn(-1), bg_color=theme.TAB_OFF, autosize=False)
-        self.btn_next = CommandButton((1120, 640, 120, 60), ">", f["button"], lambda: self._turn(1), bg_color=theme.TAB_OFF, autosize=False)
+            b = rpg.RpgButton((32, 92 + i * 84, 284, 74), p.display_name.upper(), f["label"], (lambda k=i: self._pick_mon(k)), accent=ACCENT)
+            img = trimmed(p.image) if getattr(p, "image", None) is not None else None
+            if img is not None:
+                k = 58 / max(img.get_size())
+                pic = pygame.Surface((62, 62), pygame.SRCALPHA)
+                img = pygame.transform.scale(img, (int(img.get_width() * k), int(img.get_height() * k)))
+                pic.blit(img, img.get_rect(midbottom=(31, 60)))
+                b.icon = pic
+            self.mon_btns.append(b)
+        self.btn_clear = rpg.RpgButton((420, 640, 180, 60), "CLEAR", f["button"], self._clear, accent=(150, 120, 110))
+        self.btn_test = rpg.RpgButton((620, 640, 180, 60), "TEST", f["button"], self._test, accent=ACCENT)
+        self.btn_prev = rpg.RpgButton((904, 640, 80, 60), "<", f["button"], lambda: self._turn(-1), accent=ACCENT)
+        self.btn_next = rpg.RpgButton((1168, 640, 80, 60), ">", f["button"], lambda: self._turn(1), accent=ACCENT)
 
     # ---- actions
     def _mon(self):
@@ -69,7 +73,7 @@ class BallCapsuleState(GameState):
     def _seal_rects(self):
         out = []
         for i, k in enumerate(self._kinds()[self.page * PER_PAGE:(self.page + 1) * PER_PAGE]):
-            out.append((pygame.Rect(900 + (i % 3) * 120, theme.HEADER_H + 20 + (i // 3) * 128, 108, 116), k))
+            out.append((pygame.Rect(914 + (i % 3) * 110, 146 + (i // 3) * 118, 102, 110), k))
         return out
 
     def tap(self, pos):
@@ -118,18 +122,21 @@ class BallCapsuleState(GameState):
         from src.world import seals
         screen = self.game.screen
         f = self.game.assets.fonts
-        theme.menu_background(screen, ACCENT, "BALL CAPSULES", f["button"], title_x=176)
+        rpg.page(screen, ACCENT, "BALL CAPSULES", f["button"])
         for i, b in enumerate(self.mon_btns):
-            b.bg_color = ACCENT if i == self.sel else theme.TAB_OFF
+            b.active = i == self.sel
         mon = self._mon()
-        pygame.draw.circle(screen, (236, 236, 244), CAP_C, CAP_R)
-        pygame.draw.circle(screen, (60, 60, 80), CAP_C, CAP_R, 6)
-        pygame.draw.line(screen, (60, 60, 80), (CAP_C[0] - CAP_R, CAP_C[1]), (CAP_C[0] + CAP_R, CAP_C[1]), 4)
+        table = pygame.Rect(336, 92, 548, 536)
+        rpg.gilded_frame(screen, table, ACCENT)
+        inner = table.inflate(-24, -24)
+        screen.blit(rpg.material(inner.size, "velvet", (110, 40, 78)), inner)
+        pygame.draw.rect(screen, rpg.GOLD_DARK, inner, 2)
+        screen.blit(_capsule(CAP_R), (CAP_C[0] - CAP_R - 12, CAP_C[1] - CAP_R - 12))
         if mon is None:
-            Utils.draw_text_outline(screen, "No Pokemon to dress up.", f["med"], WHITE, CAP_C[0], CAP_C[1], outline_color=(40, 40, 60))
+            rpg.ink_text(screen, "No Pokemon to dress up.", f["label"], CAP_C[0], CAP_C[1], align="center", color=(60, 44, 60))
         else:
-            Utils.draw_text_outline(screen, mon.display_name.upper(), f["med"], WHITE, CAP_C[0], CAP_C[1] - CAP_R - 30, outline_color=(40, 40, 60))
             cap = getattr(mon, "capsule", None) or []
+            rpg.gold_text(screen, mon.display_name.upper(), f["s_med"], inner.x + 20, inner.y + 26, color=rpg.GOLD_LIGHT)
             if self.test_t0 is not None and time.time() - self.test_t0 < 1.2:
                 from src.vfx import seal_burst
                 seal_burst._last["mon"], seal_burst._last["t0"] = mon, self.test_t0
@@ -137,18 +144,54 @@ class BallCapsuleState(GameState):
             else:
                 for s in cap:
                     seals.draw_seal(screen, s["s"], (CAP_C[0] + s["x"] * CAP_R * 0.85, CAP_C[1] + s["y"] * CAP_R * 0.85), 40)
-            Utils.draw_text_outline(screen, f"{len(cap)} / {seals.MAX_ON_CAPSULE} Seals", f["med"], WHITE, CAP_C[0], CAP_C[1] + CAP_R + 26,
-                                    outline_color=(40, 40, 60))
+            rpg.ink_text(screen, f"{len(cap)} / {seals.MAX_ON_CAPSULE} Seals", f["label"], CAP_C[0], inner.bottom - 26, align="center")
+        case = pygame.Rect(900, 92, 352, 536)
+        rpg.gilded_frame(screen, case, ACCENT)
+        rpg.gold_text(screen, "SEAL CASE", f["label"], case.centerx, case.y + 32, align="center", color=rpg.GOLD_LIGHT)
         c = seals.case(self.game.story_manager)
         rects = self._seal_rects()
         if not rects:
-            Utils.draw_text_outline(screen, "The Seal Case is empty.", f["med"], WHITE, 1080, 300, outline_color=(40, 40, 60))
+            rpg.ink_text(screen, "The Seal Case is empty.", f["label"], case.centerx, case.centery, align="center", color=rpg.INK_DIM)
+        mouse = pygame.mouse.get_pos()
         for r, k in rects:
-            pygame.draw.rect(screen, ACCENT if k == self.kind else theme.TAB_OFF, r, border_radius=10)
+            on = k == self.kind
+            rpg.inset(screen, r, fill=theme.mix(ACCENT, rpg.LEATHER_DARK, 0.5) if on else rpg.LEATHER_DARK, line=rpg.GOLD if on or r.collidepoint(mouse) else rpg.BRONZE)
+            if on:
+                pygame.draw.rect(screen, rpg.GOLD_LIGHT, r, 2, border_radius=6)
             seals.draw_seal(screen, k, (r.centerx, r.y + 44), 48)
-            Utils.draw_text_outline(screen, f"x{c.get(k, 0)}", f["med"], WHITE, r.centerx, r.bottom - 22, outline_color=(40, 40, 60))
+            rpg.ink_text(screen, f"x{c.get(k, 0)}", f["label"], r.centerx, r.bottom - 20, align="center", color=rpg.INK if on else rpg.INK_DIM)
+        pages = max(1, math.ceil(len(self._kinds()) / PER_PAGE))
+        rpg.ink_text(screen, f"{self.page + 1} / {pages}", f["label"], (self.btn_prev.rect.right + self.btn_next.rect.x) // 2, self.btn_prev.rect.centery, align="center")
         self.game.ui_manager.draw(screen)
 
+
+_CAPSULES = {}
+
+
+def _capsule(r):
+    """The clear capsule a Ball goes in: a glass shell, its seam and button in gold (made once)."""
+    if r not in _CAPSULES:
+        big = 2   # (drawn double, made smooth)
+        R, m = r * big, 12 * big
+        s = pygame.Surface((2 * (R + m), 2 * (R + m)), pygame.SRCALPHA)
+        c = R + m
+        pygame.draw.circle(s, (0, 0, 0, 70), (c + 8, c + 12), R)
+        pygame.draw.circle(s, rpg.GOLD_DARK, (c, c), R)
+        for i in range(60):   # (the shell, lit from the top left)
+            k = i / 59
+            col = theme.mix((172, 176, 206), (250, 250, 255), k ** 0.7)
+            pygame.draw.circle(s, col, (int(c - R * 0.16 * k), int(c - R * 0.2 * k)), int((R - 10) * (1 - k * 0.72)))
+        pygame.draw.rect(s, (150, 150, 180), (c - R + 10, c - 7, 2 * R - 20, 14))
+        pygame.draw.rect(s, rpg.GOLD, (c - R + 10, c - 3, 2 * R - 20, 6))
+        pygame.draw.circle(s, rpg.GOLD_LIGHT, (c, c), R, 8)
+        pygame.draw.circle(s, rpg.GOLD_DARK, (c, c), R, 2)
+        pygame.draw.circle(s, rpg.GOLD_DARK, (c, c), 34)
+        pygame.draw.circle(s, (240, 240, 250), (c, c), 26)
+        shine = pygame.Surface(s.get_size(), pygame.SRCALPHA)
+        pygame.draw.ellipse(shine, (255, 255, 255, 110), (int(c - R * 0.66), int(c - R * 0.78), int(R * 0.66), int(R * 0.36)))
+        s.blit(pygame.transform.rotate(shine, 0), (0, 0))
+        _CAPSULES[r] = pygame.transform.smoothscale(s, (s.get_width() // big, s.get_height() // big))
+    return _CAPSULES[r]
 
 
 def open_capsules(game, back):

@@ -15,10 +15,9 @@ import random
 import pygame
 
 from src.states.amie import AmieState
-from src.states.poffin import _button_row
-from src.utils import Utils
-from src.config import WHITE, GOLD, RED
+from src.config import RED
 from src.pokemon import affection
+from src.ui import rpg, spot_stage
 from src.ui.hearts import draw_hearts
 
 BEAN_JAR = 10          # beans a day
@@ -66,6 +65,8 @@ def open_for(game, mon, back):
 
 
 class RefreshState(AmieState):
+    accent, title = (64, 176, 170), "POKEMON REFRESH"
+
     def __init__(self, game, previous_state, mon=None):
         super().__init__(game, previous_state)
         self.pending = None
@@ -77,6 +78,14 @@ class RefreshState(AmieState):
                             "Wipe off the dirt, treat what ails it, and share a Poke Bean.",
                             "The more you care for it, the more it will love you."]
         self._seed = random.random()
+        self.place = spot_stage.Still(game, "ALOLA")   # (out in Alola's sun: Hau'oli Outskirts in 3D; no 3D: Amie's room)
+
+    def loading(self):
+        return self.place.spot is not None
+
+    def leave(self):
+        self.place.release()
+        super().leave()
 
     def start(self):
         self.game.ui_manager.add_element(self.dialogue_box)
@@ -90,14 +99,14 @@ class RefreshState(AmieState):
     def show_actions(self):
         self.phase = "WITH"
         self.dialogue_box.set_visibility(False)
-        specs = [("PET", self.pet, (230, 120, 160), None)]
+        specs = [("PET", self.pet, (230, 120, 160))]
         if spots(self.mon):
-            specs.append(("CLEAN", self.clean, (150, 120, 90), None))
+            specs.append(("CLEAN", self.clean, (150, 120, 90)))
         if getattr(self.mon, "status", None):
-            specs.append(("TREAT", self.treat, (90, 170, 120), None))
-        specs.append((f"BEANS ({beans_left(self.story)})", self.bean, (230, 170, 60), None))
-        specs.append(("LEAVE", self.leave, RED, None))
-        self.set_buttons(_button_row(self.game, specs, self.box_rect.top + 45, width=200))
+            specs.append(("TREAT", self.treat, (90, 170, 120)))
+        specs.append((f"BEANS ({beans_left(self.story)})", self.bean, (230, 170, 60)))
+        specs.append(("LEAVE", self.leave, RED))
+        self.set_buttons(self._row(specs, w=226))
 
     def _gain(self, n, line):
         name = self.mon.display_name.upper()
@@ -129,33 +138,50 @@ class RefreshState(AmieState):
         self.mon.counters["beans"], self.mon.counters["beans_day"] = eaten_today(self.mon) + 1, today
         self._gain(BEAN_GAIN, random.choice(("{n} munched the Poke Bean happily!", "{n} gobbled up the Poke Bean!")))
 
-    def draw(self):
-        screen = self.game.screen
-        top = self.box_rect.top
-        screen.fill((200, 236, 230))
-        pygame.draw.rect(screen, (170, 215, 205), (0, int(top * 0.7), self.game.width, top))
-        cx = self.game.width // 2
-        Utils.draw_text_outline(screen, "POKEMON REFRESH", self.game.assets.fonts["big"], GOLD, cx, 60)
-        font = self.game.assets.fonts["label"]
+    def _draw_room(self, screen):
+        r = self.room.inflate(-20, -20)
+        pic = self.place.picture((r.w, r.h))
+        if pic is None:
+            return super()._draw_room(screen)
+        rpg.gilded_frame(screen, self.room, self.accent)
+        screen.blit(pic, pic.get_rect(center=r.center))
+        pygame.draw.rect(screen, rpg.GOLD_DARK, r, 2)
+
+    def _draw_mon(self, screen):
+        super()._draw_mon(screen)
+        r = self._mon_rect()
+        rnd = random.Random(int(self._seed * 1e6))
+        for k in range(spots(self.mon)):   # (the dirt on it: a smudge of little blots)
+            kind, col = DIRT[(k + int(self._seed * 3)) % 3]
+            x, y = rnd.randint(r.left + r.w // 4, r.right - r.w // 4), rnd.randint(r.top + r.h // 4, r.bottom - r.h // 5)
+            lay = pygame.Surface((64, 64), pygame.SRCALPHA)
+            for n in range(9):
+                bx, by, br = 32 + rnd.randint(-17, 17), 32 + rnd.randint(-13, 13), rnd.randint(4, 11)
+                pygame.draw.circle(lay, (*col, 215), (bx, by), br)
+                if kind == "splash":
+                    pygame.draw.circle(lay, (225, 240, 255, 230), (bx - br // 3, by - br // 3), max(1, br // 4))
+            screen.blit(lay, (x - 32, y - 32))
+
+    def _draw_info(self, screen):
         if self.mon is None:
-            Utils.draw_text_outline(screen, "Who would you like to look after?", font, WHITE, cx, 110)
-        else:
-            img = self.mon.image
-            if img:
-                h = int(top * 0.5)
-                img = pygame.transform.scale(img, (int(img.get_width() * h / img.get_height()), h))
-                r = img.get_rect(midbottom=(cx, int(top * 0.78)))
-                screen.blit(img, r)
-                rnd = random.Random(int(self._seed * 1e6))
-                for k in range(spots(self.mon)):
-                    col = DIRT[(k + int(self._seed * 3)) % 3][1]
-                    x, y = rnd.randint(r.left + r.w // 5, r.right - r.w // 5), rnd.randint(r.top + r.h // 4, r.bottom - r.h // 6)
-                    pygame.draw.circle(screen, col, (x, y), 14)
-                    pygame.draw.circle(screen, (90, 70, 50), (x, y), 14, 2)
-            st = getattr(self.mon, "status", None)
-            label = f"{self.mon.display_name.upper()} {affection.mood(self.mon)}" + (f"  [{str(st).upper()}]" if st else "")
-            Utils.draw_text_outline(screen, label, font, WHITE, cx, 110)
-            draw_hearts(screen, self.mon, cx, int(top * 0.86))
-        if not self.dialogue_box.visible:
-            Utils.draw_textbox(screen, *self.box_rect)
-        self.game.ui_manager.draw(screen)
+            return super()._draw_info(screen)
+        f, r, mon = self.game.assets.fonts, self.info, self.mon
+        from src.ui.dialogue import wrap_text
+        rpg.gilded_frame(screen, r, self.accent)
+        rpg.ink_text(screen, mon.display_name.upper(), f["s_med"], r.centerx, r.y + 34, align="center")
+        rpg.gold_text(screen, f"Lv{mon.level}", f["label"], r.centerx, r.y + 66, align="center", color=rpg.GOLD_LIGHT)
+        rpg.divider(screen, r.x + 20, r.y + 88, r.w - 40, gem=self.accent)
+        draw_hearts(screen, mon, r.centerx, r.y + 124, size=34)
+        for k, ln in enumerate(wrap_text(f"{mon.display_name} {affection.mood(mon).strip('()').strip()}", f["caption"], r.w - 40)[:2]):
+            rpg.ink_text(screen, ln, f["caption"], r.centerx, r.y + 160 + k * 24, align="center", color=rpg.INK_DIM)
+        dirt, st = spots(mon), getattr(mon, "status", None)
+        rows = [("COAT", "Spotless" if not dirt else f"{dirt} spot{'s' if dirt > 1 else ''}", (225, 200, 130) if dirt else (120, 210, 150)),
+                ("HEALTH", str(st).title() if st else "Fine", (240, 130, 110) if st else (120, 210, 150)),
+                ("BEANS", f"{eaten_today(mon)} / {FULL} today", rpg.INK)]
+        for k, (word, says, col) in enumerate(rows):
+            y = r.y + 214 + k * 54
+            rpg.inset(screen, pygame.Rect(r.x + 20, y, r.w - 40, 46), fill=rpg.LEATHER_DARK, line=rpg.BRONZE)
+            rpg.gold_text(screen, word, f["caption"], r.x + 34, y + 23, color=rpg.GOLD_LIGHT)
+            rpg.ink_text(screen, says, f["caption"], r.right - 34, y + 23, align="right", color=col)
+        rpg.gold_text(screen, "CARE TODAY", f["caption"], r.x + 24, r.bottom - 84, color=rpg.GOLD_LIGHT)
+        rpg.meter(screen, (r.x + 24, r.bottom - 60, r.w - 48, 16), min(1, affection.gain_today(mon) / affection.DAILY_CAP), self.accent)

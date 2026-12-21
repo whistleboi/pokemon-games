@@ -1,10 +1,14 @@
 """Roto Loto's screen (src/world/roto_loto.py): Rotom spins the reel of Roto Powers - it slows and stops on one - then
 says what it does. Tap or any key: stop the reel sooner / close. No spins left today: Rotom says so."""
+import math
+
 import pygame
 
 from src.states.base import GameState
+from src.ui import rpg, theme
 from src.world import roto_loto as rl
 
+COLORS = ((214, 84, 70), (226, 150, 50), (92, 168, 92), (70, 136, 206), (140, 104, 196), (206, 96, 150))   # (the reel's rows)
 SPIN_TICKS = 150     # (about two and a half seconds of reel)
 
 
@@ -68,32 +72,58 @@ class RotoLotoState(GameState):
                 self._land()
 
     def draw(self):
-        from src.utils import Utils
         s = self.game.screen
         w, h = s.get_size()
-        s.fill((30, 40, 70))
         f = self.game.assets.fonts
-        Utils.draw_text_outline(s, "ROTO LOTO", f["big"], (255, 210, 80), w // 2, 50)
+        accent, tick = (236, 116, 44), pygame.time.get_ticks()
+        rpg.page(s, accent, "ROTO LOTO", f["button"])
+        done = self.done_at is not None
+        stage = pygame.Rect(w // 2 - 480, 92, 320, 388)   # (Rotom, buzzing beside its reel)
+        rpg.gilded_frame(s, stage, accent)
+        rpg.stage(s, stage.inflate(-24, -24), accent)
         if self.rotom is not None:
-            img = pygame.transform.scale(self.rotom, (self.rotom.get_width() * 160 // self.rotom.get_height(), 160))
-            s.blit(img, img.get_rect(midbottom=(w // 2, 260)))
+            k = min(220 / self.rotom.get_height(), 250 / self.rotom.get_width())
+            img = pygame.transform.scale(self.rotom, (int(self.rotom.get_width() * k), int(self.rotom.get_height() * k)))
+            buzz = 0 if done else (self.t // 2 % 2) * 4 - 2
+            s.blit(img, img.get_rect(center=(stage.centerx + buzz, stage.centery + int(8 * math.sin(tick / 300)))))
         n = len(rl.POWERS)
-        box = pygame.Rect(w // 2 - 260, 290, 520, 150)
-        pygame.draw.rect(s, (15, 20, 40), box, border_radius=14)
-        pygame.draw.rect(s, (255, 210, 80), box, 3, border_radius=14)
+        frame = pygame.Rect(stage.right + 24, stage.y, 616, stage.h)
+        rpg.gilded_frame(s, frame, accent)
+        box = frame.inflate(-44, -44)
+        rpg.inset(s, box, fill=(18, 12, 14), line=rpg.GOLD_DARK)
         base = int(self.pos)
         frac = self.pos - base
+        step = 86
         clip = s.get_clip()
         s.set_clip(box.inflate(-6, -6))
-        for d in (-1, 0, 1, 2):
+        for d in (-2, -1, 0, 1, 2, 3):
             i = (base + d) % n
-            y = box.centery + int((d - frac) * 56)
-            col = (255, 255, 255) if d == 0 and self.done_at is not None else (170, 180, 210)
-            Utils.draw_text_outline(s, rl.POWERS[i][1], f["label"], col, w // 2, y)
+            y = box.centery + int((d - frac) * step)
+            row = pygame.Rect(box.x + 14, y - step // 2 + 5, box.w - 28, step - 10)
+            on = d == 0 and done
+            pygame.draw.rect(s, theme.mix(COLORS[i % len(COLORS)], (20, 14, 14), 0.35 if on else 0.68), row, border_radius=10)
+            pygame.draw.rect(s, rpg.GOLD if on else rpg.BRONZE, row, 3 if on else 1, border_radius=10)
+            rpg.ink_text(s, rl.POWERS[i][1], f["s_med"], row.centerx, row.centery, align="center", color=rpg.INK if on else rpg.INK_DIM)
+        shade = pygame.Surface((box.w, box.h), pygame.SRCALPHA)   # (the drum: darker at its top and bottom)
+        for y in range(0, box.h, 3):
+            away = abs(y - box.h / 2) / (box.h / 2)
+            pygame.draw.rect(shade, (8, 5, 6, int(215 * away ** 2)), (0, y, box.w, 3))
+        s.blit(shade, box)
         s.set_clip(clip)
-        pygame.draw.line(s, (255, 210, 80), (box.x + 10, box.centery - 28), (box.right - 10, box.centery - 28), 2)
-        pygame.draw.line(s, (255, 210, 80), (box.x + 10, box.centery + 28), (box.right - 10, box.centery + 28), 2)
-        y = 480
-        for line in self.lines:
-            Utils.draw_text_outline(s, line, f["label"], (255, 255, 255), w // 2, y)
-            y += 36
+        for x, way in ((box.x - 4, 1), (box.right + 4, -1)):   # (the two pointers)
+            pygame.draw.polygon(s, rpg.GOLD, [(x, box.centery - 18), (x + 26 * way, box.centery), (x, box.centery + 18)])
+            pygame.draw.polygon(s, rpg.GOLD_DARK, [(x, box.centery - 18), (x + 26 * way, box.centery), (x, box.centery + 18)], 2)
+        if done and self.result is not None:
+            for k in range(8):
+                a = tick / 700 + k * math.pi / 4
+                rpg.sparkle(s, int(box.centerx + math.cos(a) * 250), int(box.centery + math.sin(a) * 58), 7)
+        bar = pygame.Rect(32, h - 206, w - 64, 146)
+        rpg.text_box(s, bar, accent)
+        if self.lines:
+            y = bar.y + 40
+            for line in self.lines:
+                small = line.startswith("(")
+                y = rpg.wrapped(s, line, f["label"], bar.x + 36, y, bar.w - 72, step=32, rows=2, color=rpg.INK_DIM if small else rpg.INK)
+        else:
+            rpg.ink_text(s, "Rotom Dex: Round and round it goes, zzt!", f["label"], bar.x + 36, bar.y + 40)
+        rpg.hint_chips(s, [("A", "Stop the reel" if not done else "Close")], f["caption"], y=h - 24)

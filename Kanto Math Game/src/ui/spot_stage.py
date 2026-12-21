@@ -41,6 +41,37 @@ START = {
     "PALDEA": {"file": "paldea/P_CABO_POCO", "at": (99, 38), "yaw": 20, "pitch": 10},
 }
 
+# A region's Hall of Fame (src/states/hall_of_fame.py): where the winning team stands. Kanto's and Johto's League is the one hall.
+HALL = {
+    "KANTO": {"file": "johto/T10R0701", "at": (6, 8), "yaw": 0, "pitch": 16, "dist": 9, "indoor": True},
+    "JOHTO": {"file": "johto/T10R0701", "at": (6, 8), "yaw": 0, "pitch": 16, "dist": 9, "indoor": True},
+    "SINNOH": {"file": "sinnoh/C10R0113", "at": (8, 7), "yaw": 0, "pitch": 28, "dist": 8, "up": 1.0, "indoor": True},
+    "UNOVA": {"file": "unova/145", "at": (8.5, 13), "yaw": 0, "pitch": 14, "dist": 9, "indoor": True},
+    "KALOS": {"file": "kalos/K257", "at": (19, 22), "yaw": 0, "pitch": 14, "dist": 9, "indoor": True},
+    "ALOLA": {"file": "alola/A_ALOLA_LEAGUE_CHAMPION", "at": (10, 12), "yaw": 0, "pitch": 14, "dist": 9, "sky": (44, 64, 120)},
+    "GALAR": {"file": "galar/G_WYNDON_PITCH", "at": (100, 100), "yaw": 90, "pitch": 7, "dist": 10},
+    "HISUI": {"file": "hisui/L_TEMPLE_OF_SINNOH", "at": (21.8, 25, 151), "yaw": 0, "pitch": 9},
+    "PALDEA": {"file": "paldea/P_LEAGUE_ROOF", "at": (30, 30), "yaw": 225, "pitch": 10, "dist": 9},
+}
+
+# The story / version choice pages: where each one's legend waits. "tint": the light (1.0: as it is).
+NIGHT = (0.42, 0.46, 0.78)
+STORY = {
+    "OMEGA_RUBY": {"file": "hoenn_scenes/z83", "at": (38, 22), "yaw": 0, "pitch": 12, "dist": 10, "sky_pic": "hoenn/_sky.png"},
+    "ALPHA_SAPPHIRE": {"file": "hoenn_scenes/sea_dewford", "at": (38, 160), "yaw": 0, "pitch": 12, "dist": 10, "sky_pic": "hoenn/_sky.png"},
+    "SINNOH": {"file": "sinnoh/D05R0119", "at": (30, 24), "yaw": 0, "pitch": 12, "dist": 10},
+    "UNOVA": {"file": "unova/213", "at": (18, 14.5), "yaw": 0, "pitch": 14, "dist": 9, "sky": (110, 150, 200)},
+    "KALOS": {"file": "kalos/K21", "at": (35, 65), "yaw": 0, "pitch": 12, "dist": 10, "sky_pic": "kalos/_sky.png"},
+    "ALOLA": {"file": "alola/A_ALTAR_TOP", "at": (22, 43), "yaw": 0, "pitch": 9, "dist": 10},
+    "GALAR": {"file": "galar/G_SLUMBERING_WEALD", "at": (12, 4), "yaw": 0, "pitch": 12, "dist": 9},
+    "PALDEA": EVOLVE["crystal"],
+}
+# A route's grass, for a scene.
+FIELD = {
+    "HOENN_ROUTE_102": {"file": "hoenn_scenes/z24", "at": (40, 20), "yaw": 0, "pitch": 14},
+    "JOHTO_ROUTE_29": {"file": "johto/R29", "at": (23, 9), "yaw": 0, "pitch": 16, "dist": 10},   # (the Pokewalker's screen)
+}
+
 
 def path_of(spec):
     return os.path.join("assets", "3d", *(spec["file"] + ".npz").split("/"))
@@ -213,11 +244,12 @@ def light(game):
 
 
 class Still:
-    """One picture of the place a region's story starts (START), for a page's stage: drawn once, when it has loaded."""
+    """One picture of a place, for a page's stage: where a region's story starts (START), or a spec's (tint: its light). Drawn
+    once, when it has loaded."""
 
-    def __init__(self, game, region):
-        self.game, self.region, self.spot, self.pic = game, region, None, None
-        spec = START.get(region)
+    def __init__(self, game, region, spec=None, tint=None):
+        self.game, self.region, self.spot, self.pic, self.tint = game, region, None, None, tint
+        spec = spec or START.get(region)
         if spec is not None and usable(game, spec):
             try:
                 self.spot = Spot(game, spec)
@@ -229,7 +261,7 @@ class Still:
         if self.spot is not None:
             try:
                 if self.spot.ready:
-                    self.pic = self.spot.draw(size, tint=None if self.spot.spec.get("indoor") else light(self.game), aim=(0.0, -0.5 if self.spot.spec.get("indoor") else 0.35)).copy()
+                    self.pic = self.spot.draw(size, tint=self.tint or (None if self.spot.spec.get("indoor") else light(self.game)), aim=(0.0, -0.5 if self.spot.spec.get("indoor") else 0.35)).copy()
                     self.release()
                 else:
                     self.spot.step(0.02)
@@ -242,3 +274,21 @@ class Still:
         if self.spot is not None:
             self.spot.release()
             self.spot = None
+
+
+def flat(name, center, size, top=None, zoom=0):
+    """A place with no 3D, from its map's own picture (assets/graphics/tiles/<name>.png, top over it): size cut out round center, at
+    a whole number of times its pixels (zoom at least), or None. center: in the picture's pixels, or None for its middle."""
+    root = os.path.join("assets", "graphics", "tiles")
+    try:
+        pic = pygame.image.load(os.path.join(root, *(name + ".png").split("/"))).convert()
+        if top and os.path.exists(os.path.join(root, *(top + ".png").split("/"))):
+            pic.blit(pygame.image.load(os.path.join(root, *(top + ".png").split("/"))).convert_alpha(), (0, 0))
+    except (pygame.error, OSError):
+        return None
+    k = max(2, zoom, math.ceil(size[0] / pic.get_width()), math.ceil(size[1] / pic.get_height()))
+    cut = pygame.Rect(0, 0, math.ceil(size[0] / k), math.ceil(size[1] / k))
+    cut.center = center or pic.get_rect().center
+    cut.clamp_ip(pic.get_rect())
+    big = pygame.transform.scale(pic.subsurface(cut), (cut.w * k, cut.h * k))
+    return big.subsurface((0, 0, *size)).copy()
