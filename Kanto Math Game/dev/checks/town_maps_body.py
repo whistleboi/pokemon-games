@@ -101,19 +101,20 @@ def on_own_square(m, e, key, pos):
     return key in v or not fm.squares(e, key)
 
 
-print("1) KANTO: FireRed's own map, every area on its own square")
+print("1) KANTO: the painted map, every area on it")
 e = rm.map_data(g)["region_maps"]["KANTO"]
-check(e.get("look") == fm.LOOK and e["file"].endswith("frlg/kanto.png"), f"Kanto's map is FireRed's ({e['file']})")
+pic = pygame.image.load(os.path.join(g.assets.assets_dir, e["file"]))
+W, H = pic.get_size()
+check(e.get("look") == "painted" and e["file"].endswith("kanto_painted.jpg") and (W, H) == (1920, 1272), f"Kanto's map is the painting ({e['file']}, {W}x{H})")
 kanto = [k for k, a in prog.items() if str(a.get("region", "KANTO")).upper() == "KANTO" and not a.get("subregion")]
 lost = sorted(set(kanto) - set(e["points"]) - {"GIANT_VOLCANO"})
 check(not lost, f"{len(e['points'])} of Kanto's areas have their place {lost}")
-x0, y0, size = e["grid"]
-off = [k for k, (x, y) in e["points"].items() if fm.squares(e, k) and (int((x - x0) // size), int((y - y0) // size)) not in fm.squares(e, k)]
-check(not off, f"each point on one of its own squares {off}")
+off = [k for k, (x, y) in e["points"].items() if not (0 <= x < W and 0 <= y < H)]
+check(not off, f"each point on the painted map {off}")
 towns = ["PALLET_TOWN", "VIRIDIAN_CITY", "PEWTER_CITY", "CERULEAN_CITY", "VERMILLION_CITY", "LAVENDER_TOWN", "CELADON_CITY",
          "SAFFRON_CITY", "FUCHSIA_CITY", "CINNABAR_ISLAND", "INDIGO_PLATEAU"]
-check(all(len(fm.squares(e, t)) == 1 for t in towns), "each town is one square, as the game's")
-check(len(fm.squares(e, "KANTO_ROUTE_17")) >= 5 and len(fm.squares(e, "DIGGLETT_CAVE")) == 2, "a long route has many squares; Diglett's Cave its two ends")
+check(all(t in e["points"] for t in towns), "each town has its point on the painted map")
+check("pixel_file" in e and "pixel_points" in e and "pixel_grid" in e, "the old FireRed pixel map and grid are kept alongside")
 
 print("2) From a save: you, the goal and the Fly spots on the map's own points")
 name = load("kanto_playthrough", "k_ssanne")
@@ -122,49 +123,67 @@ story = g.story_manager
 w = walk_in("VERMILLION_CITY")
 m = town_map(w)
 check(m.view == "KANTO" and m.map_img is not None, f"the Town Map opens on Kanto ({m.view})")
-check(m.scale == int(m.scale) and m.scale >= 3, f"the game's pixels grown whole ({m.scale}x)")
-me = fm.here(m, e)
-check(me is not None and on_own_square(m, e, "VERMILLION_CITY", me), f"you: your head on Vermilion's square {me}")
-check(m.goal is None or (m.goal in e["points"] and on_own_square(m, e, m.goal, (m.map_rect.x + e['points'][m.goal][0] * m.scale, m.map_rect.y + e['points'][m.goal][1] * m.scale))),
-      f"the goal on its own square ({m.goal})")
-spots = fm.fly_spots(m, e)
-want = [k for k in e["points"] if story.story_flags.get(f"visited_{k}") and fm.squares(e, k) and fly_ok(g, k)]
-check(spots == want and "PALLET_TOWN" in spots and "VERMILLION_CITY" in spots, f"the wing on every town you can fly to {spots}")
-check("LAVENDER_TOWN" not in spots, "...and not on one you haven't been to")
+area_h = g.height - m.TOP - m.BAR_H - 2 * m.PAD
+check(m.scale < 1 and abs(m.map_rect.h - area_h) <= 2, f"the whole painting fills the space under the title ({m.scale:.2f}, {m.map_rect.size})")
+at = lambda mm, k: (round(mm.map_rect.x + e["points"][k][0] * mm.scale), round(mm.map_rect.y + e["points"][k][1] * mm.scale))
+
+
+def marked(mm, k, want):
+    """Over a blink, the screen shows a marker of this colour on the place."""
+    x, y = at(mm, k)
+    for _ in range(32):
+        frame()
+        if any(tuple(g.screen.get_at((x + dx, y + dy))[:3]) == tuple(want[:3]) for dx in range(-14, 15) for dy in range(-14, 15)):
+            return True
+    return False
+
+
+from src.config import RED, GOLD
+check(marked(m, "VERMILLION_CITY", RED), "you: the red marker blinks on Vermilion")
+check(not marked(m, "PEWTER_CITY", RED), "...and on no other town (Pewter)")
+check(m.goal in e["points"] and marked(m, m.goal, GOLD), f"the goal's gold marker on its own place ({m.goal})")
 shot("kanto_after")
 
-print("3) Pointing names a place, the square's dungeon first")
+print("3) Pointing names a place")
 pt = lambda k: (round(m.map_rect.x + e["points"][k][0] * m.scale), round(m.map_rect.y + e["points"][k][1] * m.scale))
 move(pt("KANTO_ROUTE_6"))
 check(m.hover == "KANTO_ROUTE_6", f"Route 6 under the pointer ({m.hover})")
 move(pt("MT_MOON"))
-check(m.hover == "MT_MOON", f"Mt. Moon's square over Route 4 ({m.hover})")
-move(pt("CERULEAN_CAVE"))
-check(m.hover != "CERULEAN_CAVE", f"Cerulean Cave's square not shown before you've been in ({m.hover})")
+check(m.hover == "MT_MOON", f"Mt. Moon under the pointer ({m.hover})")
+hid = "CERULEAN_CAVE"
+check(hid not in m.visited and m._hit(pt(hid)) != hid, "Cerulean Cave can't be pointed at before you've been in")
+story.story_flags["visited_CERULEAN_CAVE"] = True
+from src.states import map_names
+story.story_flags.pop("visited_CERULEAN_CAVE")
+n0 = len(map_names.place(g, e, m.map_rect, m.scale))
+story.story_flags["visited_CERULEAN_CAVE"] = True
+check(len(map_names.place(g, e, m.map_rect, m.scale)) == n0 + 1, "its name is written only once you've been in")
+check(town_map(w)._hit(pt(hid)) == hid, "...and can once you have")
+story.story_flags.pop("visited_CERULEAN_CAVE")
+m = town_map(w)
+wrong = [(k, m._hit(pt(k))) for k in e["points"] if k != hid and m._hit(pt(k)) != k]
+check(not wrong, f"every other place, pointed at, names itself (Seafoam not Route 20) {wrong}")
 move(pt("CELADON_CITY"))
 shot("kanto_after_point")
 tap(pt("CELADON_CITY"))
 check(m.selected == "CELADON_CITY" and "Celadon" in m._hint(), f"a tap picks the town ({m.selected}: {m._hint()})")
 
-print("4) Fly: only the wings")
+print("4) Fly: only towns you've been to")
 f = town_map(w, fly=True)
+want = {k for k in e["points"] if story.story_flags.get(f"visited_{k}") and fly_ok(g, k)}
+got = {k for k in e["points"] if f._hit(pt(k)) == k}
+check(got == want and {"PALLET_TOWN", "VERMILLION_CITY"} <= got and "LAVENDER_TOWN" not in got, f"the map lets you pick just the towns you can fly to {sorted(got ^ want)} ({len(got)})")
 tap(pt("PALLET_TOWN"))
 check(f.selected == "PALLET_TOWN" and f.btn_fly.visible, f"Pallet picked, FLY shown ({f.selected})")
 tap(pt("LAVENDER_TOWN"))
 check(f.selected == "PALLET_TOWN", f"Lavender (not been) can't be picked ({f.selected})")
 shot("kanto_fly")
 
-print("5) On a long route, your head moves with you")
+print("5) On Route 17, you are on Cycling Road's trail")
 story.story_flags["visited_KANTO_ROUTE_17"] = True
 r = walk_in("KANTO_ROUTE_17")
-hs = []
-for y in (2, max(3, getattr(r, "h", 40) - 3)):
-    if hasattr(r, "player"):
-        r.player = (getattr(r, "w", 10) // 2, y)
-    mm = town_map(r)
-    hs.append(fm.here(mm, e))
-check(all(hs) and hs[1][1] > hs[0][1] and all(on_own_square(mm, e, "KANTO_ROUTE_17", h) for h in hs),
-      f"north end, south end: two squares of Route 17 ({type(r).__name__}: {hs})")
+mm = town_map(r)
+check(mm.view == "KANTO" and marked(mm, "KANTO_ROUTE_17", RED), f"the red marker on Route 17 ({type(r).__name__})")
 shot("kanto_route17")
 
 print("6) The Pokedex's and the device's maps still find Kanto's places")

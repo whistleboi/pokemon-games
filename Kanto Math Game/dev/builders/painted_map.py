@@ -20,7 +20,7 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FONT = os.path.join(HERE, "..", "..", "assets", "fonts", "AlegreyaSC-Bold.ttf")
+FONT = os.path.join(HERE, "..", "..", "assets", "fonts", "Fondamento-Regular.ttf")   # (the game's: src/states/map_names.py)
 W = 1920
 R = None   # (the region being painted: use())
 
@@ -549,6 +549,112 @@ def landmark(layer, kind, x, y, rng):
             sp = [T(20 + math.cos(t) * t * 1.3, -4 + math.sin(t) * t * .6) for t in np.linspace(0, 4 * math.pi, 30)]
             sketch(td, sp, rng, Z, (230, 244, 240, 230), jit=Z * .2)
         tile_draw(layer, x, y, 64, 30, fn, rng)
+    elif kind == "silph":   # (Silph Co. HQ: tall 11-story modern glass-and-steel skyscraper in Saffron)
+        def fn(td, T, Z):
+            # Entrance podium
+            box3(td, T, Z, rng, -18, 18, -14, 0, 8, -5, (206, 210, 214), (156, 166, 178), (130, 142, 156))
+            # Main skyscraper shaft
+            box3(td, T, Z, rng, -14, 14, -78, -14, 7, -4, (222, 226, 232), (168, 182, 198), (120, 142, 168))
+            # Blue glass curtain-wall window bands
+            for r in range(8):
+                yy = -20 - r * 7
+                sketch(td, [T(-11, yy), T(11, yy)], rng, Z + 1, (76, 114, 156, 235), jit=Z * .25)
+                sketch(td, [T(15, yy - 1), T(20, yy - 4)], rng, Z, (60, 92, 130, 220), jit=Z * .2)
+            # Crown band and circular Silph emblem
+            td.rectangle([*T(-14, -84), *T(14, -78)], fill=(86, 120, 162, 255))
+            sketch(td, [T(-14, -78), T(-14, -84), T(14, -84), T(14, -78)], rng, Z + 1, INK + (240,), True, Z * .3)
+            td.ellipse([*T(-5, -83), *T(5, -73)], fill=(242, 240, 234, 255), outline=INK + (235,), width=Z)
+            td.pieslice([*T(-5, -83), *T(5, -73)], 180, 360, fill=(210, 74, 68, 255))
+            sketch(td, [T(-5, -78), T(5, -78)], rng, Z, INK + (235,), jit=Z * .2)
+            # Entrance double doors
+            td.rectangle([*T(-5, -8), *T(5, 0)], fill=(70, 94, 120, 255))
+            sketch(td, [T(-5, 0), T(-5, -8), T(5, -8), T(5, 0)], rng, Z, INK + (230,), jit=Z * .25)
+        tile_draw(layer, x, y, 60, 98, fn, rng)
+    elif kind == "celadon_dept":   # (Celadon Department Store: wide 5-story + rooftop shopping mall)
+        def fn(td, T, Z):
+            # Wide cream/tan boxy store body
+            box3(td, T, Z, rng, -26, 26, -34, 0, 10, -6, (232, 222, 198), (192, 182, 160), (168, 188, 174))
+            # Teal-green awning / sign bands between floors
+            for yy in (-28, -20, -12):
+                sketch(td, [T(-25, yy), T(25, yy)], rng, Z + 1, (72, 138, 126, 235), jit=Z * .3)
+                sketch(td, [T(-22, yy - 3), T(22, yy - 3)], rng, Z, (96, 124, 146, 215), jit=Z * .25)
+            # Rooftop terrace parapet & little rooftop shelter
+            box3(td, T, Z, rng, -10, 8, -42, -36, 4, -2, (214, 206, 186), (170, 164, 148), (120, 150, 140))
+            for tx in (-20, 16):
+                px, py = T(tx, -36)
+                pine(td, px, py, 7 * Z)
+            # Double sliding doors
+            td.rectangle([*T(-14, -7), *T(-6, 0)], fill=(78, 110, 124, 255))
+            td.rectangle([*T(6, -7), *T(14, 0)], fill=(78, 110, 124, 255))
+            sketch(td, [T(-26, -34), T(26, -34)], rng, Z + 1, (64, 122, 110, 255), jit=Z * .3)
+        tile_draw(layer, x, y, 76, 60, fn, rng)
+    elif kind == "pokemon_tower":   # (Pokemon Tower: tall somber grey-lavender 7-story memorial tower)
+        def fn(td, T, Z):
+            # Stone stepped plinth
+            td.rectangle([*T(-18, -6), *T(18, 0)], fill=(144, 138, 146, 255))
+            sketch(td, [T(-18, -6), T(18, -6), T(18, 0), T(-18, 0)], rng, Z, INK + (235,), True, Z * .4)
+            yb = -6
+            for i in range(6):
+                bw = 13 - i * 1.1
+                th = 10 - i * 0.4
+                td.rectangle([*T(-bw, yb - th), *T(bw, yb)], fill=(158, 150, 166, 255))
+                sketch(td, [T(-bw, yb), T(-bw, yb - th)], rng, Z, INK + (220,), jit=Z * .35)
+                sketch(td, [T(bw, yb), T(bw, yb - th)], rng, Z, INK + (220,), jit=Z * .35)
+                # Small dark arched window
+                td.rectangle([*T(-2.2, yb - th + 3), *T(2.2, yb - 1)], fill=(68, 60, 74, 255))
+                yb -= th
+                # Flat-tiered somber slate cornice
+                td.rectangle([*T(-bw - 2.5, yb - 2), *T(bw + 2.5, yb + 1)], fill=(104, 98, 114, 255))
+                sketch(td, [T(-bw - 2.5, yb - 2), T(bw + 2.5, yb - 2)], rng, Z + 1, INK + (235,), jit=Z * .3)
+            # Tapered memorial roof & finial
+            roof = [T(-11, yb - 2), T(0, yb - 15), T(11, yb - 2)]
+            td.polygon(roof, fill=(92, 84, 104, 255))
+            sketch(td, roof, rng, Z + 1, INK + (245,), True, Z * .35)
+            sketch(td, [T(0, yb - 15), T(0, yb - 24)], rng, Z + 1, INK + (245,), jit=Z * .2)
+        tile_draw(layer, x, y, 56, 100, fn, rng)
+    elif kind == "power_plant":   # (Power Plant: industrial steel hall with twin red-white smokestacks)
+        def fn(td, T, Z):
+            # Twin smokestacks behind main hall
+            for sx in (-12, 0):
+                td.rectangle([*T(sx - 3.5, -52), *T(sx + 3.5, -20)], fill=(196, 192, 184, 255))
+                td.rectangle([*T(sx - 3.5, -46), *T(sx + 3.5, -40)], fill=(196, 86, 72, 255))
+                td.rectangle([*T(sx - 3.5, -34), *T(sx + 3.5, -29)], fill=(196, 86, 72, 255))
+                sketch(td, [T(sx - 3.5, -20), T(sx - 3.5, -52), T(sx + 3.5, -52), T(sx + 3.5, -20)], rng, Z, INK + (235,), jit=Z * .3)
+                # Little puff of steam
+                td.ellipse([*T(sx - 2, -62), *T(sx + 8, -54)], fill=(238, 232, 218, 200))
+            # Industrial boxy hall
+            box3(td, T, Z, rng, -20, 16, -24, 0, 8, -5, (176, 178, 176), (138, 142, 142), (124, 128, 130))
+            # Vertical corrugated ribs
+            for rx in (-14, -8, -2, 4, 10):
+                sketch(td, [T(rx, -2), T(rx, -22)], rng, Z, (112, 114, 116, 200), jit=Z * .25)
+            # Small dark industrial door
+            td.rectangle([*T(4, -10), *T(12, 0)], fill=(70, 74, 78, 255))
+        tile_draw(layer, x, y, 64, 72, fn, rng)
+    elif kind == "ss_anne":   # (S.S. Anne: classic white luxury cruise liner docked in Vermilion Bay)
+        def fn(td, T, Z):
+            # Hull: dark navy lower hull + red waterline stripe
+            hull = [T(-32, -8), T(28, -8), T(34, -2), T(22, 4), T(-28, 4)]
+            td.polygon(hull, fill=(64, 78, 104, 255))
+            sketch(td, [T(-28, 1), T(27, 1)], rng, Z + 1, (196, 68, 60, 255), jit=Z * .25)
+            sketch(td, hull, rng, Z + 1, INK + (245,), True, Z * .35)
+            # White passenger decks
+            td.polygon([T(-28, -8), T(24, -8), T(20, -18), T(-24, -18)], fill=(238, 234, 224, 255))
+            sketch(td, [T(-28, -8), T(24, -8), T(20, -18), T(-24, -18)], rng, Z + 1, INK + (235,), True, Z * .3)
+            # Portholes / deck windows
+            for wx in (-20, -12, -4, 4, 12):
+                td.ellipse([*T(wx - 2, -15), *T(wx + 2, -11)], fill=(68, 92, 118, 255))
+            # Bridge cabin
+            td.rectangle([*T(-14, -26), *T(12, -18)], fill=(244, 240, 230, 255))
+            sketch(td, [T(-14, -18), T(-14, -26), T(12, -26), T(12, -18)], rng, Z, INK + (235,), True, Z * .3)
+            # Twin red-and-black funnels
+            for fx in (-10, 4):
+                td.polygon([T(fx - 3, -26), T(fx + 3, -26), T(fx + 2, -38), T(fx - 4, -38)], fill=(198, 72, 62, 255))
+                td.polygon([T(fx - 3.5, -35), T(fx + 2.2, -35), T(fx + 2, -38), T(fx - 4, -38)], fill=(54, 48, 46, 255))
+                sketch(td, [T(fx - 3, -26), T(fx + 3, -26), T(fx + 2, -38), T(fx - 4, -38)], rng, Z, INK + (240,), True, Z * .25)
+            # Soft steam & wake ripples
+            td.ellipse([*T(-12, -45), *T(-2, -39)], fill=(240, 236, 224, 195))
+            sketch(td, [T(-32, 6), T(26, 6)], rng, Z, (236, 244, 240, 220), jit=Z * .3)
+        tile_draw(layer, x, y, 82, 60, fn, rng)
 
 
 def trail(d, pts, sea=False):
@@ -577,7 +683,7 @@ def route_report(land):
     """Printed while painting, so sloppy trails are caught: a land route over water, a route end at no town or other
     route, two routes running side by side, and sharp zigzags. Coordinates are in the artwork's pixels."""
     seen = []
-    towns = [(x, y) for _n, x, y, _k in PLACES] + list(POINTS.values()) + [(x, y) for _n, x, y in SPOTS]
+    towns = [(x, y) for _n, x, y, _k in PLACES] + list(POINTS.values()) + [(s[1], s[2]) for s in SPOTS]
     ends = towns
     for i, rt in enumerate(ROUTES):
         others = [p for j, r2 in enumerate(ROUTES + SEA_ROUTES) if j != i for p in r2]
@@ -664,7 +770,25 @@ def label(d, text, x, y, size, font_path, bold=True):
     d.text((tx, ty), text, font=f, fill=(60, 38, 24, 255))
 
 
-def paint(art):
+def labels():
+    """The map's names: [text, x, y, kind, area key or None], (x, y) the middle of the name's top in map pixels."""
+    out = []
+    shift = getattr(R, "SHIFT", {})
+    for name, x, y, kind in PLACES:
+        x, y = P(x, y)
+        dx, dy = shift.get(name, (0, 0))
+        out.append([name, round(x + dx), round(y + 24 + dy), kind, None])
+    for name, x, y, _size in getattr(R, "EXTRA_LABELS", []):   # (a neighbour running on off the edge)
+        x, y = P(x, y)
+        out.append([name, round(x), round(y), "land", None])
+    for name, x, y, *key in SPOTS:   # (a 4th: the area whose name waits till you've been there)
+        x, y = P(x, y)
+        out.append([name, round(x), round(y + 8), "spot", key[0] if key else None])
+    return out
+
+
+def paint(art, names=True):
+    """names: written on the picture, to look at. Not on the game's: it writes them itself (src/states/map_names.py)."""
     rng = np.random.default_rng(12)
     land, hill, snow = masks(art)
     img = Image.fromarray(np.clip(paint_ground(land, hill, snow), 0, 255).astype(np.uint8)).convert("RGBA")
@@ -740,16 +864,8 @@ def paint(art):
     img = Image.alpha_composite(img, cl)
     lab = Image.new("RGBA", (W, H))
     dl = ImageDraw.Draw(lab)
-    shift = getattr(R, "SHIFT", {})
-    for name, x, y, kind in PLACES:
-        x, y = P(x, y)
-        dx, dy = shift.get(name, (0, 0))
-        label(dl, name, x + dx, y + 24 + dy, 32 if kind == "city" else 28, FONT)
-    for name, x, y, size in getattr(R, "EXTRA_LABELS", []):   # (a neighbour running on off the edge)
-        label(dl, name, *P(x, y), size, FONT)
-    for name, x, y in SPOTS:
-        x, y = P(x, y)
-        label(dl, name, x, y + 8, 22, FONT)
+    for name, x, y, kind, _key in labels() if names else ():
+        label(dl, name, x, y, {"city": 46, "town": 42, "land": 52}.get(kind, 34), FONT)
     img = Image.alpha_composite(img, lab)
     # parchment: a paper grain over all, the edges browned
     rgb = np.asarray(img.convert("RGB")).astype(np.float32)
@@ -771,7 +887,8 @@ def wire(img):
     with open(mp, encoding="utf-8") as f:
         data = json.load(f)
     old = data["region_maps"].get(R.KEY) or {}
-    new = {"file": R.FILE, "look": "painted", "points": {k: [round(v) for v in P(*xy)] for k, xy in POINTS.items()}}
+    new = {"file": R.FILE, "look": "painted", "points": {k: [round(v) for v in P(*xy)] for k, xy in POINTS.items()},
+           "labels": labels()}
     lost = sorted(set(old.get("points") or {}) - set(new["points"]))
     if lost:
         sys.exit(f"POINTS is missing places the old map had: {lost}")
@@ -805,7 +922,7 @@ if __name__ == "__main__":
         Image.fromarray(m).save(out)
         print(out)
         sys.exit()
-    img = paint(art)
+    img = paint(art, names="--wire" not in sys.argv)
     if "--wire" in sys.argv:
         wire(img)
     else:

@@ -80,6 +80,9 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
      `python -c "import json; print(list(json.load(open('assets/data/map_points.json',encoding='utf-8'))['region_maps']['KANTO']['points']))"`
      `--wire` refuses to run if one is missing. Kanto's FireRed map has 56 points, including routes and caves, so place
      each on its own spot: a route somewhere along its trail, a cave where its entrance is drawn.
+     Set the routes' points last, from the finished `ROUTES`: each at the middle of its own drawn trail, and the same in
+     `ROUTE_AT`. No two places may share a point, or only one of them can be pointed at. Copy Kanto's check
+     (`kanto_painted_map`), which tests this, and never drop a test because the new map fails it.
    - `SPOTS`: small names such as caves, forests and lakes.
    - `ROUTES` / `SEA_ROUTES`: **don't draw them by eye.** Once `POINTS` has the towns, generate them from the game's own
      Town Map grid, which knows every route's true path:
@@ -92,7 +95,10 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
    - `LANDMARKS`: `(kind, x, y)`, with (x, y) the bottom middle of the drawing.
    - `TOWN_STYLE`: `"trad"` (thatched, as in Ecruteak), `"block"` (city blocks, as in Goldenrod), or the default
      houses. Every town gets a red-roofed Pokémon Center and a blue-roofed Mart.
-   - `SHIFT`: nudges a town's label when two labels overlap.
+   - **Names** (12-20, Jordan: "Use Fondamento"): the game writes them itself, in Fondamento, over a picture with none on it
+     (`src/states/map_names.py`), and finds each its own room by its town. `--wire` saves them from `PLACES`, `SPOTS` and
+     `EXTRA_LABELS`; only the preview has them painted on, so names touching there are fine. Leave `SHIFT = {}`. A 4th value
+     in `SPOTS`, an area key, keeps a secret place's name back until you've been there (Kanto's Cerulean Cave).
    - `CLOUDS`: `(x, y, width)` in map pixels. A negative y counts from the bottom. Put them over the places not yet
      reached and in the sea's corners, as Hisui's map does.
    - `BIG_PEAKS` and `CAP_NEAR`: one great snowy mountain, and snowy tops on the peaks near it. Use them only where the
@@ -144,7 +150,7 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
 ## Tips
 
 - A painting takes about 8 seconds. `--masks` is instant, so get `rules()` right first.
-- Labels: city names are 32 px and town names 28. Keep them off the routes' dots and off each other.
+- Names: at most about 30 a map, or they crowd at the size the game shows.
 - Woods come from noise (`forest_field`) plus the region's `FORESTS`. Keep the painter shared: put region things in the
   region's file.
 - Keep the land off the frame where the game has sea: set `COAST_RIGHT`/`COAST_BOTTOM` (and the margins `MR`/`MB`) so a

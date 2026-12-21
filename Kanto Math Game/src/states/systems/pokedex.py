@@ -1031,6 +1031,10 @@ class DexEntryState(GameState):
                 self._map_key, self._map_pic = key, pygame.transform.smoothscale(pic, size)
             mr = self._map_pic.get_rect(center=box.center)
             screen.blit(self._map_pic, mr)
+            from src.states import map_names, region_map
+            entry = (region_map.map_data(self.game).get("region_maps") or {}).get(region) or {}
+            if entry.get("labels"):
+                map_names.draw(self.game, screen, entry, mr, k, shrink=.9)
             pygame.draw.rect(screen, rpg.GOLD, mr, 2)
             for _r, key in [a for a in self.areas if a[0] == region]:
                 s = self._spot(key, points)

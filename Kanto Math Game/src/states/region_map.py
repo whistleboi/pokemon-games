@@ -7,8 +7,7 @@ assets/data/map_points.json puts them (dev/builders/build_map_points.py).
 - TOWN MAP: where you are (a blinking marker), the towns you've visited, and the town your
   active Journal mission points to (a gold marker, see src/world/guide.py).
 - HISUI (12-15): Legends: Arceus's own maps, the whole region and each land's (src/states/hisui_map.py).
-- KANTO (12-17): FireRed's own Town Map, its places square by square (src/states/frlg_map.py).
-- JOHTO (12-17): HGSS's Johto painted in Hisui's style (dev/builders/painted_map.py, "look": "painted"; every region to follow).
+- KANTO, JOHTO (12-17): each region's own shape painted in Hisui's style (dev/builders/painted_map.py, "look": "painted"; every region to follow).
 - FLY: tap a town you've visited, then FLY. LIST opens the town list (FlyState) instead.
 Tabs switch between the regions you've been to."""
 import json
@@ -16,7 +15,7 @@ import os
 
 import pygame
 
-from src.states import frlg_map, hisui_map
+from src.states import frlg_map, hisui_map, map_names
 from src.states.base import GameState
 from src.config import WHITE, GOLD, RED, GREEN
 
@@ -185,6 +184,8 @@ class RegionMapState(GameState):
             points = [(k, p) for k, p in map_data(self.game)["points"].items() if view_of(self.game, k) == self.view]
         out = []
         for key, (x, y) in points:
+            if not frlg_map.shown(self, key):   # (Cerulean Cave: only once you've been in, as FireRed's map)
+                continue
             sx = self.map_rect.x + (x - self.origin[0]) * self.scale
             sy = self.map_rect.y + (y - self.origin[1]) * self.scale
             out.append((key, (int(sx), int(sy))))
@@ -341,6 +342,9 @@ class RegionMapState(GameState):
             return
         theme.draw_panel(screen, self.map_rect.inflate(16, 16), radius=10)
         screen.blit(self.map_img, self.map_rect)
+        entry = (map_data(self.game).get("region_maps") or {}).get(self.view) or {}
+        if entry.get("labels"):
+            map_names.draw(self.game, screen, entry, self.map_rect, self.scale)
 
         if self.view == hisui_map.VIEW:
             hisui_map.draw(self, screen)
