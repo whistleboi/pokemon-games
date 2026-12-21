@@ -512546,7 +512546,7 @@
      "cccccccccccN.........ccccccccccc",
      "ccccccccccc..........ccccccccccc",
      "cccccccccccc........cccccccccccc",
-     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc.......N..ccccccccccc",
      "ccccccccccc..........ccccccccccc",
      "ccccccccccc.c......c.ccccccccccc",
      "ccccccccccc.c......c.ccccccccccc",
@@ -513785,34 +513785,72 @@
      ],
      [
       {
-       "text": "Decolore ferry sailor",
+       "text": "Porter",
        "action": "EVENT",
        "event": {
         "lines": [
-         "The ferry to the Decolore Islands only sails for Trainers who've beaten the Champion."
+         "Porter: The Decolore Queen only sails for Trainers who've beaten the Champion."
         ]
        },
+       "_look": "sheet:b2_c71.png",
        "condition": [
         "not:beat_unova_champion"
-       ],
-       "_look": "sheet:b2_c71.png"
+       ]
       },
       {
-       "text": "Decolore ferry sailor ",
+       "text": "Porter ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Porter: The Decolore Queen sails for the Decolore Islands today! May I see your ticket?",
+         "Porter: No ticket? Oh dear, we're all booked up. Though I heard someone down the pier is giving some away..."
+        ]
+       },
+       "_look": "sheet:b2_c71.png",
+       "condition": [
+        "beat_unova_champion",
+        "not:dc_ticket"
+       ]
+      },
+      {
+       "text": "Porter  ",
        "action": "EVENT",
        "condition": [
-        "beat_unova_champion"
+        "beat_unova_champion",
+        "dc_ticket"
        ],
        "_look": "sheet:b2_c71.png",
        "event": {
         "lines": [
-         "Sailing for the colorful Decolore Islands! All aboard!"
+         "Porter: A first-class ticket! Welcome, welcome. All aboard the Decolore Queen!"
         ],
         "heal": true,
         "travel": "DECOLORE_FERRY"
        }
       }
      ],
+     {
+      "text": "Show assistant",
+      "action": "EVENT",
+      "_look": "sheet:g5_rita.png",
+      "condition": [
+       "beat_unova_champion",
+       "not:dc_ticket"
+      ],
+      "event": {
+       "lines": [
+        "Assistant: Looking for the Decolore Queen? It's your lucky day! Holo Caster News is giving away VIP tickets!",
+        "Assistant: And the VIP boat is boarding right now. No, not that one. The... cosy one, round the back. Hurry, hurry!"
+       ],
+       "flag": "dc_ferry_lured",
+       "travel": "DECOLORE_OLD_FERRY",
+       "land_floor": [
+        1,
+        7,
+        6
+       ]
+      }
+     },
      {
       "text": "Man by the rail",
       "action": "EVENT",
@@ -3140425,6 +3140463,3760 @@
      }
     ]
    }
+  ]
+ },
+ "HONEY_ISLAND": {
+  "art": [
+   "wwwwwwwww^^c^^.c^^^^^^^^^^^^^^^^^^^^.cnnnnnnncnnnnnnnnnnnuuuuuuuuuuu",
+   "oooooooooosc...c.....................c.c......cssssssssssooooooooooo",
+   "oooooooooossc..c.....................c\"\"\"\"\"\"\"csssssscssssooooooooooo",
+   "oooooooooossc...c...c................c\"\"\"\"\"\"\".csssssssssoooooooooooo",
+   "ooooooooooossc..c.\"\"\"\"...............c\"\"\"\"\"\"\".csssssssssoooooooooooo",
+   "ooooooooooossc...c\"\"\"\"...............c\"\"\"\"\"\"\".csssssssssoooooooooooo",
+   "ooooooooooossc...c\"\"\"\"..............!c\"\"\"\"\"\"\".cccsssssssoooooooooooo",
+   "oooooooooooossc..c\"\"\"\".....c.........c\"\"\"\"\"\"\"c.cssssscssoooooooooooo",
+   "oooooooooooossc.cc\"\"\"\"..............cc\"\"\"\"\"\"\"c.cssssssssoooooooooooo",
+   "oooooooooooosssc.c\"N\"\"...............c....c.c..cssssssssoooooooooooo",
+   "ooooooooooooossc..c..................c.....c...cssssssssoooooooooooo",
+   "ooooooooooooossc..c..................c....c....cssssssssoooooooooooo",
+   "ooooooooooooosscc.c..................c...c.....cssscsssooooooooooooo",
+   "ooooooooooooosscc.c............c....c.....c....csssssssooooooooooooo",
+   "ooooooooooooosscc..c..............cc.c....c....csssssssooooooooooooo",
+   "ooooooooooooosscc...c..cN.cccccccc........c....csssssssooooooooooooo",
+   "ooooooooooooossccc..c..cccccccccccccc.....c.c..csssssssooooooooooooo",
+   "ooooooooooooosscc......cccccccccccccc.....c....cs!sssssooooooooooooo",
+   "ooooooooooooossc.c.....cccccccccccccc.....c....ccsssssoooooooooooooo",
+   "ooooooooooooossc.c.....ccEDEccccCDCcc.....c.......ssssoooooooooooooo",
+   "ooooooooooooossc.c....................cccc........sNssoooooooooooooo",
+   "ooooooooooooossc..c.........c.........ccccc....ccsssssoooooooooooooo",
+   "ooooooooooooossc...c.c..c...........cccNcc.....cssssssoooooooooooooo",
+   "ooooooooooooossc....cc..cccccccccccc...........cssssssoooooooooooooo",
+   "ooooooooooooossc.c........ccccccccc.ccccccccccccsssssooooooooooooooo",
+   "ooooooooooooosssc.........ccccccccc.ccccccccccccsssssooooooooooooooo",
+   "ooooooooooooosssc\"\"\"\".....ccccccccc.ccccccccccccsssssooooooooooooooo",
+   "ooooooooooooosssc\"\"\"\".....ccccccccc.ccccccBDBcccscsssooooooooooooooo",
+   "oooooooooooooossc\"\"\"\".....ccccccccc............cssssoooooooooooooooo",
+   "oooooooooooooossc\"\"\"\".....ccccccccc...c....N...cssssoooooooooooooooo",
+   "oooooooooooooossc\"\"\"\".....ccccccccc......cc...cssssooooooooooooooooo",
+   "oooooooooooooosssc\"\"\".....cccADAccc..c~~~~~~~.cssssooooooooooooooooo",
+   "oooooooooooooosssc...................c~~~~~~~ccsssoooooooooooooooooo",
+   "ooooooooooooooossscc......Nc...........cc~ccccssssoooooooooooooooooo",
+   "ooooooooooooooosssscccc...............ccccccssscssoooooooooooooooooo",
+   "oooooooooooooooossssssscccccc...ccccccssssssssssssoooooooooooooooooo",
+   "ooooooooooooooooossssssssssss...sssscccssssssssssooooooooooooooooooo",
+   "ooooooooooooooooossssssssssssssssssscccssscssssooooooooooooooooooooo",
+   "oooooooooooooooooosssssssscsssssss!scccsssssssoooooooooooooooooooooo",
+   "oooooooooooooooooooossssssssNssscssscccssssssooooooooooooooooooooooo",
+   "oooooooooooooooooooooNsssssss...ssssNssNssssoooooooooooooooooooooooo",
+   "ooooooooooooooooooooooossssssc.csssssssssooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooosc.cssssoooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooo...oooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooo...oooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooo...ooocccccccccccccoooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooo...ooocccccccccccccoooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooo...ooocccccccccccccoooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooo...ooocccccccccccccoooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooo...ooocccccccccccccoooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooovvvooocccccccccccccoooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooocccooocccccccccccccoooooooooooooooooooo"
+  ],
+  "signs": [
+   [
+    "ROUTE 24 - MOUNTAIN PATH",
+    "Honey Meadow. Beware of steep rocks and Beedrill.",
+    "Left: the lookout. Right: over the pass."
+   ],
+   [
+    "COAST PATH",
+    "North along the beach: Honey Meadow. The safe way!"
+   ],
+   [
+    "HONEY ISLAND",
+    "The Island of Sweet Things"
+   ]
+  ],
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not dc_item_honey_2",
+    "event": {
+     "lines": [
+      "You found a PP Up!"
+     ],
+     "gift_item": {
+      "PP_UP": 1
+     },
+     "flag": "dc_item_honey_2"
+    }
+   },
+   [
+    {
+     "text": "Hiker",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Going over the mountain? Keep to the path. The Kakuna up there are about to evolve, and they're touchy!"
+      ]
+     },
+     "_look": "sheet:b2_c64.png",
+     "condition": [
+      "not:dc_honey_swarm"
+     ]
+    },
+    {
+     "text": "Hiker",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "The Beedrill have settled down. Thanks to you, the mountain path is quiet again."
+      ]
+     },
+     "_look": "sheet:b2_c64.png",
+     "condition": [
+      "dc_honey_swarm"
+     ]
+    }
+   ],
+   {
+    "text": "Boy on the beach",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "This beach goes all the way up to the meadow! It's the safe way. Mom only lets me go this way."
+     ]
+    },
+    "_look": "sheet:b2_c8.png"
+   },
+   [
+    {
+     "text": "Oran Berry bush",
+     "action": "EVENT",
+     "_look": "unseen",
+     "condition": [
+      "dc_honey_asked",
+      "not:dc_honey_oran"
+     ],
+     "event": {
+      "lines": [
+       "(You picked a ripe Oran Berry!)"
+      ],
+      "flag": "dc_honey_oran",
+      "gift_item": {
+       "ORAN_BERRY": 1
+      }
+     },
+     "draw": "none"
+    },
+    {
+     "text": "Rose bush",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(Roses, with Oran Berries ripening in between. The Combee love it here.)"
+      ]
+     },
+     "_look": "unseen",
+     "no_tag": true,
+     "condition": [
+      "not:dc_honey_asked"
+     ],
+     "draw": "none"
+    },
+    {
+     "text": "Rose bush",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(Roses, with Oran Berries ripening in between. The Combee love it here.)"
+      ]
+     },
+     "_look": "unseen",
+     "no_tag": true,
+     "condition": [
+      "dc_honey_oran"
+     ],
+     "draw": "none"
+    }
+   ],
+   {
+    "text": "Waitress outside",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Our shop sells honey in jars. Use one on a route, and wild Pokemon come running!"
+     ]
+    },
+    "_look": "sheet:b2_c43.png"
+   },
+   {
+    "text": "Islander",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "All the honey on this island comes from wild Combee. They live up in the meadow."
+     ]
+    },
+    "_look": "sheet:b2_c29.png"
+   },
+   {
+    "text": "Porter",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Porter: Welcome to Honey Island, first stop of the Decolore cruise!",
+      "Porter: Walk to the end of the dock whenever you'd like to go back aboard the Decolore Queen."
+     ]
+    },
+    "_look": "sheet:b2_c71.png"
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not dc_item_honey_1",
+    "event": {
+     "lines": [
+      "You found a Net Ball!"
+     ],
+     "gift_item": {
+      "NET_BALL": 1
+     },
+     "flag": "dc_item_honey_1"
+    }
+   },
+   [
+    {
+     "text": "Show assistant",
+     "action": "EVENT",
+     "_look": "sheet:g5_rita.png",
+     "condition": [
+      "not:dc_honey_lottery"
+     ],
+     "event": {
+      "lines": [
+       "Assistant: Step right up! We're from Holo Caster News, and every visitor gets one free lottery ticket!",
+       "Assistant: Let's see your number... Oh my! It's the GRAND PRIZE! One hundred and fifty-one honey desserts!",
+       "Assistant: They're waiting at our dessert factory, right over the mountain. Just follow Route 24!"
+      ],
+      "flag": "dc_honey_lottery"
+     }
+    },
+    {
+     "text": "Show assistant",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Assistant: The dessert factory is over the mountain on Route 24. Leave the path at the sign and go up!",
+       "Assistant: Smile when you get there, okay? ...No reason!"
+      ]
+     },
+     "_look": "sheet:g5_rita.png",
+     "condition": [
+      "dc_honey_lottery",
+      "not:dc_honey_trap"
+     ]
+    },
+    {
+     "text": "Dessert baker",
+     "action": "EVENT",
+     "_look": "sheet:b2_c66.png",
+     "condition": [
+      "dc_honey_done"
+     ],
+     "event": {
+      "lines": [
+       "Baker: A real dessert stall, this time! Everything's made with Combee honey."
+      ],
+      "stock": [
+       "HONEY",
+       "MOOMOO_MILK",
+       "LEMONADE",
+       "SODA_POP"
+      ]
+     }
+    }
+   ],
+   {
+    "text": "Camera operator",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Camera operator: Don't mind me. Just filming the island for a show!"
+     ]
+    },
+    "_look": "sheet:g5_hoenn_cameraman.png",
+    "condition": [
+     "not:dc_honey_trap"
+    ]
+   }
+  ],
+  "roofs": {
+   "_picture": {
+    "f": "dc_ground/HONEY_ISLAND.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "exits": {
+   "w": "UNOVA_ROUTE_24",
+   "^": "UNOVA_ROUTE_24",
+   "n": "HONEY_MEADOW",
+   "u": "HONEY_MEADOW",
+   "v": "DECOLORE_FERRY"
+  },
+  "edge_to": {
+   "0,0": [
+    0,
+    43
+   ],
+   "1,0": [
+    1,
+    43
+   ],
+   "2,0": [
+    2,
+    43
+   ],
+   "3,0": [
+    3,
+    43
+   ],
+   "4,0": [
+    4,
+    43
+   ],
+   "5,0": [
+    5,
+    43
+   ],
+   "6,0": [
+    6,
+    43
+   ],
+   "7,0": [
+    7,
+    43
+   ],
+   "8,0": [
+    8,
+    43
+   ],
+   "9,0": [
+    9,
+    43
+   ],
+   "10,0": [
+    10,
+    43
+   ],
+   "12,0": [
+    12,
+    43
+   ],
+   "13,0": [
+    13,
+    43
+   ],
+   "16,0": [
+    16,
+    43
+   ],
+   "17,0": [
+    17,
+    43
+   ],
+   "18,0": [
+    18,
+    43
+   ],
+   "19,0": [
+    19,
+    43
+   ],
+   "20,0": [
+    20,
+    43
+   ],
+   "21,0": [
+    21,
+    43
+   ],
+   "22,0": [
+    22,
+    43
+   ],
+   "23,0": [
+    23,
+    43
+   ],
+   "24,0": [
+    24,
+    43
+   ],
+   "25,0": [
+    25,
+    43
+   ],
+   "26,0": [
+    26,
+    43
+   ],
+   "27,0": [
+    27,
+    43
+   ],
+   "28,0": [
+    28,
+    43
+   ],
+   "29,0": [
+    29,
+    43
+   ],
+   "30,0": [
+    30,
+    43
+   ],
+   "31,0": [
+    31,
+    43
+   ],
+   "32,0": [
+    32,
+    43
+   ],
+   "33,0": [
+    33,
+    43
+   ],
+   "34,0": [
+    34,
+    43
+   ],
+   "35,0": [
+    35,
+    43
+   ],
+   "38,0": [
+    2,
+    43
+   ],
+   "39,0": [
+    3,
+    43
+   ],
+   "40,0": [
+    4,
+    43
+   ],
+   "41,0": [
+    5,
+    43
+   ],
+   "42,0": [
+    6,
+    43
+   ],
+   "43,0": [
+    7,
+    43
+   ],
+   "44,0": [
+    8,
+    43
+   ],
+   "46,0": [
+    10,
+    43
+   ],
+   "47,0": [
+    11,
+    43
+   ],
+   "48,0": [
+    12,
+    43
+   ],
+   "49,0": [
+    13,
+    43
+   ],
+   "50,0": [
+    14,
+    43
+   ],
+   "51,0": [
+    15,
+    43
+   ],
+   "52,0": [
+    16,
+    43
+   ],
+   "53,0": [
+    17,
+    43
+   ],
+   "54,0": [
+    18,
+    43
+   ],
+   "55,0": [
+    19,
+    43
+   ],
+   "56,0": [
+    20,
+    43
+   ],
+   "57,0": [
+    21,
+    43
+   ],
+   "58,0": [
+    22,
+    43
+   ],
+   "59,0": [
+    23,
+    43
+   ],
+   "60,0": [
+    24,
+    43
+   ],
+   "61,0": [
+    25,
+    43
+   ],
+   "62,0": [
+    26,
+    43
+   ],
+   "63,0": [
+    27,
+    43
+   ],
+   "64,0": [
+    28,
+    43
+   ],
+   "65,0": [
+    29,
+    43
+   ],
+   "66,0": [
+    30,
+    43
+   ],
+   "67,0": [
+    31,
+    43
+   ]
+  },
+  "buildings": {
+   "A": "center",
+   "B": "house",
+   "C": "house",
+   "E": "house"
+  },
+  "rooms": {
+   "center": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccccccc",
+     "c.............ccccccccccccc",
+     "c.............ccccccccccccc",
+     "c.............ccccccccccccc",
+     "ccccNccNccNcccccccccccccccc",
+     "c...........ccccccccccccccc",
+     "c...........ccccccccccccccc",
+     "c.....ccc.....ccccccccccccc",
+     "c..cc.ccc.cc..ccccccccccccc",
+     "c..cc.ccc.cc..ccccccccccccc",
+     "c..ccc.N.ccc..ccccccccccccc",
+     "c..ccccmccNc..ccccccccccccc",
+     "c..N.N...NN...ccccccccccccc",
+     "c.............ccccccccccccc",
+     "c..........cccccccccccccccc",
+     "cc..N.....ccc.ccccccccccccc",
+     "cc........c.ccccccccccccccc",
+     "cccc......c...ccccccccccccc",
+     "cccccN....c.ccccccccccccccc",
+     "ccccccvvvcccccccccccccccccc",
+     "ccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:30,31"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "b2_ground/472.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_signs_in_picture": true,
+     "_objects": [
+      {
+       "k": "b2:472_99_0",
+       "at": [
+        4.5,
+        1.5
+       ],
+       "h": 0.6
+      },
+      {
+       "k": "b2:472_99_0",
+       "at": [
+        7.5,
+        1.5
+       ],
+       "h": 0.6
+      },
+      {
+       "k": "b2:472_99_0",
+       "at": [
+        10.5,
+        1.5
+       ],
+       "h": 0.6
+      },
+      {
+       "k": "b2:472_127_0",
+       "at": [
+        13.0,
+        6.0
+       ],
+       "h": 3.1
+      },
+      {
+       "k": "b2:472_34_0",
+       "at": [
+        7.5,
+        8.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "b2:472_0_0",
+       "at": [
+        4.5,
+        11.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "b2:472_54_16384",
+       "at": [
+        1.5,
+        16.0
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "b2:472_13_0",
+       "at": [
+        13.0,
+        16.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "b2:472_36_16384",
+       "at": [
+        1.5,
+        17.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "b2:472_36_49152",
+       "at": [
+        3.5,
+        17.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "b2:472_36_16384",
+       "at": [
+        1.5,
+        18.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "b2:472_37_0",
+       "at": [
+        2.5,
+        18.0
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "b2:472_36_49152",
+       "at": [
+        3.5,
+        18.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "b2:472_19_0",
+       "at": [
+        4.5,
+        18.5
+       ],
+       "h": 0.1
+      },
+      {
+       "k": "b2:472_13_0",
+       "at": [
+        13.0,
+        18.5
+       ],
+       "h": 0.1
+      }
+     ],
+     "_models": true,
+     "_cam": {
+      "picture": "b2_ground/472_cam.png",
+      "top": 270,
+      "base": -0.1,
+      "tops": "b2_ground/472_top",
+      "camera": 3,
+      "pitch": 39.16,
+      "lift_k": 1.2281,
+      "zoom": 1.035,
+      "lean_tile": 0.0699,
+      "lift": [
+       [
+        7.18,
+        4.89,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        4.89,
+        7.18,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        7.18,
+        4.88,
+        3.5,
+        3.5,
+        0.0,
+        3.5,
+        3.5,
+        0.0,
+        3.5,
+        3.5,
+        0.0,
+        3.5,
+        3.5,
+        4.89,
+        7.18,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        7.18,
+        4.88,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        4.89,
+        7.18,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        7.18,
+        4.89,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        4.88,
+        7.18,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        7.18,
+        4.88,
+        4.89,
+        4.65,
+        3.5,
+        4.8,
+        4.65,
+        3.5,
+        4.8,
+        4.65,
+        3.5,
+        4.8,
+        4.89,
+        4.89,
+        7.18,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        7.18,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        7.18,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        7.18,
+        3.5,
+        3.5,
+        3.49,
+        3.49,
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.49,
+        3.49,
+        3.49,
+        3.5,
+        3.5,
+        7.18,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        7.18,
+        3.5,
+        3.5,
+        3.5,
+        4.42,
+        -0.18,
+        -0.18,
+        -0.18,
+        -0.18,
+        -0.18,
+        3.49,
+        3.49,
+        3.5,
+        3.5,
+        7.18,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        7.18,
+        2.85,
+        2.85,
+        0.6,
+        0.81,
+        -0.18,
+        -0.18,
+        -0.18,
+        -0.18,
+        -0.18,
+        0.8,
+        2.54,
+        2.85,
+        2.85,
+        7.18,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        7.18,
+        1.62,
+        1.62,
+        0.15,
+        0.8,
+        -0.18,
+        -0.18,
+        -0.18,
+        -0.18,
+        -0.18,
+        0.79,
+        1.31,
+        1.62,
+        1.62,
+        7.18,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        7.18,
+        0.39,
+        0.39,
+        -0.18,
+        0.63,
+        0.81,
+        -0.18,
+        -0.18,
+        -0.18,
+        0.81,
+        0.52,
+        0.09,
+        0.39,
+        0.39,
+        7.18,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        7.18,
+        -0.18,
+        -0.18,
+        -0.18,
+        -0.18,
+        0.1,
+        0.79,
+        0.79,
+        0.79,
+        0.05,
+        -0.18,
+        -0.18,
+        -0.18,
+        -0.18,
+        7.18,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        7.18,
+        -0.18,
+        -0.18,
+        -0.18,
+        -0.18,
+        -0.18,
+        -0.18,
+        -0.18,
+        -0.18,
+        -0.18,
+        -0.18,
+        -0.18,
+        -0.18,
+        -0.18,
+        7.18,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        7.18,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.18,
+        -0.18,
+        -0.02,
+        -0.18,
+        -0.18,
+        -0.02,
+        0.81,
+        0.81,
+        0.81,
+        7.18,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        7.18,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        0.81,
+        0.81,
+        0.82,
+        4.7,
+        7.18,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        7.18,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.18,
+        -0.02,
+        -0.18,
+        -0.02,
+        0.81,
+        0.81,
+        0.14,
+        0.14,
+        7.18,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        7.18,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.18,
+        -0.18,
+        -0.18,
+        0.05,
+        0.82,
+        -0.02,
+        -0.02,
+        -0.02,
+        7.18,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        7.18,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.18,
+        -0.18,
+        -0.18,
+        0.05,
+        1.19,
+        -0.02,
+        -0.02,
+        -0.02,
+        7.18,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        5.98,
+        6.04
+       ],
+       [
+        7.18,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.18,
+        -0.18,
+        -0.18,
+        0.05,
+        0.82,
+        -0.02,
+        -0.02,
+        4.7,
+        7.18,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        5.06,
+        5.08
+       ],
+       [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.18,
+        -0.18,
+        -0.18,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.18,
+        -0.18,
+        -0.18,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        -0.02,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ]
+      ]
+     },
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Shop",
+      "action": "SHOP",
+      "_look": "sheet:b2_c79.png"
+     },
+     {
+      "text": "Clerk ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Specialty Poke Balls are over here!"
+       ]
+      },
+      "_look": "sheet:b2_c82.png"
+     },
+     {
+      "text": "Clerk  ",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The counter on the left sells everyday items."
+       ]
+      },
+      "_look": "sheet:b2_c81.png"
+     },
+     {
+      "text": "Pokémon Center",
+      "action": "HEAL",
+      "_look": "sheet:b2_c78.png"
+     },
+     {
+      "text": "Audino",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Audino: Dino dino!"
+       ]
+      },
+      "_look": "mon:531"
+     },
+     {
+      "text": "Medal Box painter",
+      "action": "EVENT",
+      "event": {
+       "world": "unova_story",
+       "medal_paint": true
+      },
+      "_look": "sheet:b2_c34.png"
+     },
+     {
+      "text": "Mr. Medal  ",
+      "action": "EVENT",
+      "condition": [
+       "b2_gym_open"
+      ],
+      "event": {
+       "medal_rally": true
+      },
+      "_look": "sheet:b2_c360.png"
+     },
+     {
+      "text": "Man by the counter",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Humilau was a resort only a few people knew. More fun if lots of people come!"
+       ]
+      },
+      "_look": "sheet:b2_c22.png"
+     },
+     [
+      {
+       "text": "Dessert baker",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Baker: We're planning a honey buffet for the whole island, right here in the Center!",
+         "Baker: But the Miltank that brings our milk hasn't come home. The beekeeper up in the meadow is worried sick."
+        ]
+       },
+       "_look": "sheet:b2_c66.png",
+       "condition": [
+        "not:dc_honey_miltank"
+       ]
+      },
+      {
+       "text": "Dessert baker",
+       "action": "EVENT",
+       "_look": "sheet:b2_c66.png",
+       "condition": [
+        "dc_honey_miltank",
+        "not:dc_honey_done"
+       ],
+       "event": {
+        "lines": [
+         "Nurse Joy: You're back! Miltank came home, and it brought fresh milk. We heard what you did!",
+         "Baker: So the buffet is on! Honey cake, honey pudding, honey soda... The first plate is yours!",
+         "(You eat until you can't move. Your Pokemon eat even more.)",
+         "Nurse Joy: That news crew left on the morning ferry, by the way. They're filming on every island. Do be careful.",
+         "Baker: And take some along for the trip!"
+        ],
+        "gift_item": {
+         "HONEY": 5,
+         "MOOMOO_MILK": 5,
+         "RARE_CANDY": 2
+        },
+        "flag": "dc_honey_done",
+        "heal": true
+       }
+      },
+      {
+       "text": "Dessert baker",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Baker: There's always a slice left for you!"
+        ]
+       },
+       "_look": "sheet:b2_c66.png",
+       "condition": [
+        "dc_honey_done"
+       ]
+      }
+     ],
+     {
+      "text": "Cruise passenger",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "There are two ways to the meadow. Nurse Joy says the coast is safe and the mountain isn't."
+       ]
+      },
+      "_look": "sheet:b2_c36.png"
+     },
+     {
+      "text": "Mr. Medal",
+      "action": "EVENT",
+      "event": {
+       "medal_rally": true
+      },
+      "_look": "sheet:b2_c70.png"
+     }
+    ],
+    "camera_zoom": 1.035,
+    "title": "Pokémon Center"
+   },
+   "honey_shop": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccccccccc",
+     "cccccc..c..c..........c",
+     "cc.........c.....c....c",
+     "c....N..c..c.c....c.N.c",
+     "c..........c..c.......c",
+     "c.c.c.c....c..........c",
+     "c................c...cc",
+     "c................c...cc",
+     "c......c...c.....c...cc",
+     "cccccccc...cccccccccccc",
+     "cccccccc...cccccccccccc",
+     "ccccccccvvvcccccccccccc",
+     "ccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:43,27"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K163.png",
+      "at": [
+       9,
+       23
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Honey shop owner",
+      "action": "EVENT",
+      "_look": "sheet:b2_c42.png",
+      "event": {
+       "lines": [
+        "Owner: Welcome to the honey shop! Everything on the shelf is sweet."
+       ],
+       "stock": [
+        "HONEY",
+        "MOOMOO_MILK",
+        "LEMONADE",
+        "SODA_POP",
+        "FRESH_WATER"
+       ]
+      }
+     },
+     [
+      {
+       "text": "Beekeeper's daughter",
+       "action": "EVENT",
+       "_look": "sheet:b2_c43.png",
+       "condition": [
+        "not:tasted_decolore_honey"
+       ],
+       "event": {
+        "lines": [
+         "Try some! Our Combee make the sweetest honey in all of Unova.",
+         "Here, take a jar for the road. Wild Pokemon love the smell!"
+        ],
+        "flag": "tasted_decolore_honey",
+        "gift_item": {
+         "HONEY": 1,
+         "balls": 5,
+         "RARE_CANDY": 1
+        }
+       }
+      },
+      {
+       "text": "Beekeeper's daughter",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Sweet, isn't it?"
+        ]
+       },
+       "_look": "sheet:b2_c43.png",
+       "condition": [
+        "tasted_decolore_honey"
+       ]
+      }
+     ]
+    ],
+    "title": "Honey Shop"
+   },
+   "cottage_e": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "cccc....c.c.c",
+     "cc.....N....c",
+     "c...........c",
+     "c...N...ccc.c",
+     "c.......ccccc",
+     "c.......ccc.c",
+     "c........c..c",
+     "cc..........c",
+     "cccccvvvccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:33,19"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K58.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Woman in the kitchen",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "I put honey in everything. Soup, too. My husband has stopped asking."
+       ]
+      },
+      "_look": "sheet:b2_c29.png"
+     },
+     {
+      "text": "Man by the table",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "A TV crew came by to film our kitchen. They kept pointing a beeping box at the honey instead."
+       ]
+      },
+      "_look": "sheet:b2_c32.png"
+     }
+    ]
+   },
+   "cottage_w": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccc",
+     "c.c.cccc..ccc",
+     "c....ccc..ccc",
+     "c.........ccc",
+     "c...N.......c",
+     "c....c......c",
+     "c.....N.....c",
+     "c...........c",
+     "cccc.....cccc",
+     "cccc.....c..c",
+     "cc..........c",
+     "c...........c",
+     "c.c.........c",
+     "c...........c",
+     "c...........c",
+     "cccccvvvccccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:26,19"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K44.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Old man",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Long ago a Beedrill swarm chased the first settlers right into the sea. That's how our beach got its name: Run-For-It Beach."
+       ]
+      },
+      "_look": "sheet:b2_c28.png"
+     },
+     {
+      "text": "Girl",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Kakuna are fine if you're quiet. Don't shout, don't stomp, and don't dig holes under their trees!"
+       ]
+      },
+      "_look": "sheet:b2_c53.png"
+     }
+    ]
+   }
+  },
+  "inside": {
+   "30,31": "center",
+   "43,27": "honey_shop",
+   "33,19": "cottage_e",
+   "26,19": "cottage_w"
+  },
+  "hidden": {
+   "47,35": "HEART_SCALE",
+   "52,5": "BIG_MUSHROOM"
+  },
+  "split": true
+ },
+ "UNOVA_ROUTE_24": {
+  "art": [
+   "ooooooooooooooooooooooooooooooooooou",
+   "ooooooooooooooooooooooooooooooooooou",
+   "ooooooooooooooooooooooooooooooooooou",
+   "ooooooooooooooooooooooooooooooooooou",
+   "ooooooooooooooooooooooooooooooooooou",
+   "ooooooooooooooooossssssssssoooooooou",
+   "ooooooooooooooossssssssssssssssssssu",
+   "oooooooooooooosssssssssssssssssssss>",
+   "oooooooooooosssssscccccccccccssssss>",
+   "ooooooooooossssccc...........cccsss>",
+   "oooooooooossssc...c...c...c....ccss>",
+   "ooooooooossscc.....\"ccccccc......cs>",
+   "ooooooooossc......cc\"\"\"\"\"\"\"cc.\"..css",
+   "oooooooosssc....cc.\"\"\"\"\"N\"\".\"c....cc",
+   "oooooooosscc...c..c.....c...\"\"c.c.cc",
+   "ooooooosssc...c.....cccccc..\"\"c...cc",
+   "ooooooossc....c....c......c.\"\"\"c..c>",
+   "oooooosssc...c....c.......c...Xcc..c",
+   "oooooossscc..c.c.c..c....c.c.......c",
+   "ooooossssc..c...c....ccc...c....c..c",
+   "ooooosssc...c...c...ccccc..c...c...c",
+   "ooooosssc...c..c...cccccc..c...c...c",
+   "ooooossscc..c..c...cccccc..c...c...c",
+   "ooooosssc..c..cc..ccccccc..c...c..Xc",
+   "ooooosssc..c...c..ccccccc..c...c...c",
+   "ooooosssc..c\"\".c..ccccccc..c...c...>",
+   "ooooosssc..c\"\".c.cccccccc\"\"c....c..>",
+   "ooooosssc..c\"N.c.cccccccc\"\"cX...c..c",
+   "ooooosssc..c\"\".c.cccccccc\"\"c....c..c",
+   "ooooosssc..c\"\"c..cccccccc\"\"c....c...",
+   "ooooosssc..c\"\".c..cccccc.\"\"c....cc..",
+   "ooooosssc...c\"c....cccc..\"\"c....c...",
+   "ooooossscc..c\".c\"\".....c.\"\"c....c...",
+   "ooooosssc...c\".c\"\".......\"\"\"c...c\"\".",
+   "ooooosssc...c..c\"\".......\"\"\"c....c\"c",
+   "oooooossc...c.cc\"\".c..N.....c.\"..c\">",
+   "oooooosssc..c...c.......N...cX\"...c>",
+   "ooooooossc..c.\"\"c\"\"......N..c.\"\"..c>",
+   "ooooooossc...c\"\".c\"...N......c....c>",
+   "ooooooossc...c\"N\".c..........c.....c",
+   "oooooooosscc.c\"\"\"\"\"cc.......cc.....c",
+   "oooooooossc...c......cc..cccc.......",
+   "oooooooossc...cc...c..c..c..........",
+   "wwwwwwwwwvvcvvc.vvvvvvvvvvvvvvvvvvvv"
+  ],
+  "signs": [],
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not dc_item_r24_1",
+    "event": {
+     "lines": [
+      "You found a Rare Candy!"
+     ],
+     "gift_item": {
+      "RARE_CANDY": 1
+     },
+     "flag": "dc_item_r24_1"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not dc_item_r24_3",
+    "event": {
+     "lines": [
+      "You found a Silver Powder!"
+     ],
+     "gift_item": {
+      "SILVER_POWDER": 1
+     },
+     "flag": "dc_item_r24_3"
+    }
+   },
+   [
+    {
+     "text": "Miltank",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(A Miltank is lying in the grass. It can't move! Something has paralysed it.)",
+       "(There's a tag on its bell: \"Honey Meadow, the beekeeper's cabin\". The meadow is over the pass, or up the coast path.)"
+      ]
+     },
+     "_look": "mon:241",
+     "condition": [
+      "dc_honey_swarm",
+      "not:dc_honey_asked"
+     ]
+    },
+    {
+     "text": "Miltank",
+     "action": "EVENT",
+     "_look": "mon:241",
+     "condition": [
+      "dc_honey_asked",
+      "dc_honey_cheri",
+      "dc_honey_pecha",
+      "dc_honey_oran",
+      "not:dc_honey_miltank"
+     ],
+     "event": {
+      "lines": [
+       "(You mash the three Berries together with the beekeeper's honey...)",
+       "(A long vine whips out of the bushes! It's the Victreebel that stung Miltank!)"
+      ],
+      "flag": "dc_honey_miltank",
+      "battle": {
+       "name": "Wild Victreebel",
+       "class": "POKEMON",
+       "sprite": "mon:71",
+       "team": [
+        71
+       ],
+       "levels": [
+        58
+       ],
+       "movesets": {
+        "71": [
+         "LEAF-BLADE",
+         "SLUDGE-BOMB",
+         "STUN-SPORE",
+         "SUCKER-PUNCH"
+        ]
+       },
+       "rewards": {
+        "balls": 0
+       },
+       "is_boss_battle": true,
+       "no_catch": true,
+       "dialogue": {
+        "player_won": [
+         "(The Victreebel slinks back into the bushes.)",
+         "(Miltank licks up the remedy... It's on its feet! It rubs its head on you and trots off home.)",
+         "(It's heading down to the Pokemon Center with its milk. Better go and tell them!)"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "text": "Miltank",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(It still can't move. The remedy needs a Cheri, a Pecha and an Oran Berry.)"
+      ]
+     },
+     "_look": "mon:241",
+     "condition": [
+      "dc_honey_asked",
+      "not:dc_honey_miltank"
+     ]
+    }
+   ],
+   {
+    "text": "Beedrill",
+    "action": "EVENT",
+    "_look": "mon:15",
+    "no_tag": true,
+    "_from_event": "dc_honey_swarm",
+    "condition": [
+     "dc_honey_buzz",
+     "not:dc_honey_swarm"
+    ],
+    "event": {
+     "lines": [
+      "(The Beedrill swarm turns on you again!)"
+     ]
+    }
+   },
+   {
+    "text": "Camera operator",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Camera operator: Still rolling!"
+     ]
+    },
+    "_look": "sheet:g5_hoenn_cameraman.png",
+    "condition": [
+     "dc_honey_trap",
+     "not:dc_honey_crew"
+    ]
+   },
+   {
+    "text": "Show assistant",
+    "action": "EVENT",
+    "condition": [
+     "dc_honey_trap",
+     "not:dc_honey_crew"
+    ],
+    "_look": "sheet:g5_rita.png",
+    "_from_event": "dc_honey_crew",
+    "event": {
+     "lines": [
+      "Assistant: Back again? Take two!"
+     ]
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not dc_item_r24_2",
+    "event": {
+     "lines": [
+      "You found a Full Heal!"
+     ],
+     "gift_item": {
+      "FULL_HEAL": 1
+     },
+     "flag": "dc_item_r24_2"
+    }
+   }
+  ],
+  "roofs": {
+   "_picture": {
+    "f": "dc_ground/ROUTE_24.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "exits": {
+   "w": "HONEY_ISLAND",
+   "v": "HONEY_ISLAND",
+   "u": "HONEY_MEADOW",
+   ">": "HONEY_MEADOW"
+  },
+  "edge_to": {
+   "0,43": [
+    0,
+    0
+   ],
+   "1,43": [
+    1,
+    0
+   ],
+   "2,43": [
+    2,
+    0
+   ],
+   "3,43": [
+    3,
+    0
+   ],
+   "4,43": [
+    4,
+    0
+   ],
+   "5,43": [
+    5,
+    0
+   ],
+   "6,43": [
+    6,
+    0
+   ],
+   "7,43": [
+    7,
+    0
+   ],
+   "8,43": [
+    8,
+    0
+   ],
+   "9,43": [
+    9,
+    0
+   ],
+   "10,43": [
+    10,
+    0
+   ],
+   "12,43": [
+    12,
+    0
+   ],
+   "13,43": [
+    13,
+    0
+   ],
+   "16,43": [
+    16,
+    0
+   ],
+   "17,43": [
+    17,
+    0
+   ],
+   "18,43": [
+    18,
+    0
+   ],
+   "19,43": [
+    19,
+    0
+   ],
+   "20,43": [
+    20,
+    0
+   ],
+   "21,43": [
+    21,
+    0
+   ],
+   "22,43": [
+    22,
+    0
+   ],
+   "23,43": [
+    23,
+    0
+   ],
+   "24,43": [
+    24,
+    0
+   ],
+   "25,43": [
+    25,
+    0
+   ],
+   "26,43": [
+    26,
+    0
+   ],
+   "27,43": [
+    27,
+    0
+   ],
+   "28,43": [
+    28,
+    0
+   ],
+   "29,43": [
+    29,
+    0
+   ],
+   "30,43": [
+    30,
+    0
+   ],
+   "31,43": [
+    31,
+    0
+   ],
+   "32,43": [
+    32,
+    0
+   ],
+   "33,43": [
+    33,
+    0
+   ],
+   "34,43": [
+    34,
+    0
+   ],
+   "35,43": [
+    35,
+    0
+   ],
+   "35,0": [
+    0,
+    0
+   ],
+   "35,1": [
+    0,
+    1
+   ],
+   "35,2": [
+    0,
+    2
+   ],
+   "35,3": [
+    0,
+    3
+   ],
+   "35,4": [
+    0,
+    4
+   ],
+   "35,5": [
+    0,
+    5
+   ],
+   "35,6": [
+    0,
+    6
+   ],
+   "35,7": [
+    0,
+    7
+   ],
+   "35,8": [
+    0,
+    8
+   ],
+   "35,9": [
+    0,
+    9
+   ],
+   "35,10": [
+    0,
+    10
+   ],
+   "35,11": [
+    0,
+    11
+   ],
+   "35,16": [
+    0,
+    16
+   ],
+   "35,25": [
+    0,
+    25
+   ],
+   "35,26": [
+    0,
+    26
+   ],
+   "35,35": [
+    0,
+    35
+   ],
+   "35,36": [
+    0,
+    36
+   ],
+   "35,37": [
+    0,
+    37
+   ],
+   "35,38": [
+    0,
+    38
+   ]
+  },
+  "hidden": {
+   "32,24": "STAR_PIECE",
+   "5,32": "HEART_SCALE"
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      20,
+      35,
+      28,
+      41
+     ]
+    },
+    "condition": [
+     "dc_honey_lottery",
+     "not:dc_honey_trap"
+    ],
+    "flag": "dc_honey_trap",
+    "cast": [
+     {
+      "sheet": "g5_rita.png",
+      "from": [
+       22,
+       35
+      ],
+      "to": "player",
+      "stay": true,
+      "lines": [
+       "(There's no factory here. Just a big X painted on the ground, and...)",
+       "(CRASH! The ground gives way! You drop into a pit full of leaves!)",
+       "Assistant: And... cut! Oh, that was PERFECT. Did you get the face?",
+       "Camera operator: Got it! And the meter's jumping, too. There's something about this mountain...",
+       "Assistant: Shh! Ahem. It was just a prank for our show! There's no factory. No desserts, either.",
+       "(You climb out of the pit. You're not laughing.)",
+       "Assistant: Ooh, angry! That's good television. Camera, keep rolling!"
+      ]
+     }
+    ],
+    "then": "event:dc_honey_crew"
+   },
+   {
+    "trigger": {
+     "zone": [
+      18,
+      33,
+      28,
+      42
+     ]
+    },
+    "condition": [
+     "dc_honey_crew",
+     "not:dc_honey_buzz"
+    ],
+    "flag": "dc_honey_buzz",
+    "cast": [],
+    "call": [
+     "(All that noise has shaken the trees. Kakuna are dropping to the ground... and they're glowing!)",
+     "(They evolved! A swarm of angry Beedrill rises into the air!)",
+     "Camera operator: B-b-bees! Run!",
+     "(The crew are gone in a flash. The swarm turns to you!)"
+    ],
+    "then": "event:dc_honey_swarm"
+   }
+  ],
+  "moves": {
+   "29,36": {
+    "m": "face",
+    "d": "r",
+    "s": 4
+   },
+   "28,27": {
+    "m": "face",
+    "d": "r",
+    "s": 4
+   },
+   "30,17": {
+    "m": "face",
+    "d": "d",
+    "s": 4
+   },
+   "34,23": {
+    "m": "face",
+    "d": "l",
+    "s": 4
+   }
+  },
+  "trainer_spots": [
+   "Hiker Osgood",
+   "Backpacker Theo",
+   "Backpacker Nina",
+   "Hiker Barrett"
+  ],
+  "split": true
+ },
+ "HONEY_MEADOW": {
+  "art": [
+   "uooooooooooooooooooooooooooooooo",
+   "uooooooooooooooooooooooooooooooo",
+   "uooooooooooooooooooooooooooooooo",
+   "uooooooooooooooooooooooooooooooo",
+   "uooooooooooosooooooooooooooooooo",
+   "uooooooooosssssooooooooooooooooo",
+   "uossssssssssssssssssoooooooooooo",
+   "<ssssssssssssssssssssooooooooooo",
+   "<ssssssssssssssssssssssooooooooo",
+   "<ssscccccccccccssssssssooooooooo",
+   "<scc.....c....ccccssssssoooooooo",
+   "<c..c........\"\"\"\"\"cssssssooooooo",
+   "c..\"\"\"\"\"\"\"...\"\"\"\"\"\"ccssssooooooo",
+   "...\"\"\"\"\"\"\"...\"\"\"\"\"\"Nccsssooooooo",
+   "...\"\"\"\"\"\"\"...\"\"\"\"\"\"\".cssssoooooo",
+   "...\"\"\"\"\"\"\"cX.\"\"\"\"\"\"\"..csssoooooo",
+   "<............\"\"\"\"\"\"\"..csssoooooo",
+   "..c.....cccccc........cssssooooo",
+   "........cccccc.cccc...cssssooooo",
+   "........cccccc.cccc...cssssooooo",
+   "........ccADAc.cNcc....csssooooo",
+   "......c........c\"\"\"\"\"\".csssooooo",
+   "c..cccc..N......\"\"\"\"\"\".csssooooo",
+   "...cccc.........\"\"\"\"\"\".csssooooo",
+   "cc.ccNc.........\"\"\"\"\"\".csssooooo",
+   "<.......X.......\"\"N\"\"\"cscssooooo",
+   "<...............\"\"\"\"\"\"cssssooooo",
+   "cc....................cssssooooo",
+   "................cc~~.ccssssooooo",
+   "c.\"\"\"\"\"\"\"\"......c~~~~ccssssooooo",
+   "c.\"\"\"\"\"\"\"\"..N...c~~~~cssssoooooo",
+   "c.\"\"\"\"\"\"\"\"......c~~~csssssoooooo",
+   "c.\"\"\"\"\"\"\"\"........cccssssooooooo",
+   "c.\"\"\"\"\"\"\"\".........csssssooooooo",
+   ".c\"\"\"\"\"\"\"\".......ccssscsoooooooo",
+   "<c\"\"\"\"\"\"\"\"c..X...cssssssoooooooo",
+   "<c...c..........csssssssoooooooo",
+   "<.c..............cssssssoooooooo",
+   "<..ccccccccccc...!sssssooooooooo",
+   ".\"\"\"ccssssssssc...sssssooooooooo",
+   ".\"\"\"\"\"ccsssssss...scsssooooooooo",
+   "c\"\"\"\"\"\".cssssss.ssssssoooooooooo",
+   "c\"\"\"\"\"\"..csscsssssssssoooooooooo",
+   "c.vvvvvvvcvvvvvvvvvvvwwwwwwwwwww"
+  ],
+  "signs": [
+   [
+    "HONEY MEADOW",
+    "Please don't disturb the Combee at work!"
+   ]
+  ],
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not dc_item_meadow_1",
+    "event": {
+     "lines": [
+      "You found a Nest Ball!"
+     ],
+     "gift_item": {
+      "NEST_BALL": 1
+     },
+     "flag": "dc_item_meadow_1"
+    }
+   },
+   [
+    {
+     "text": "Pecha Berry bush",
+     "action": "EVENT",
+     "_look": "unseen",
+     "condition": [
+      "dc_honey_asked",
+      "not:dc_honey_pecha"
+     ],
+     "event": {
+      "lines": [
+       "(You picked a ripe Pecha Berry!)"
+      ],
+      "flag": "dc_honey_pecha",
+      "gift_item": {
+       "PECHA_BERRY": 1
+      }
+     },
+     "draw": "none"
+    },
+    {
+     "text": "Rose bed",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(Roses, with Pecha Berries ripening in between. The Combee love it here.)"
+      ]
+     },
+     "_look": "unseen",
+     "no_tag": true,
+     "condition": [
+      "not:dc_honey_asked"
+     ],
+     "draw": "none"
+    },
+    {
+     "text": "Rose bed",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(Roses, with Pecha Berries ripening in between. The Combee love it here.)"
+      ]
+     },
+     "_look": "unseen",
+     "no_tag": true,
+     "condition": [
+      "dc_honey_pecha"
+     ],
+     "draw": "none"
+    }
+   ],
+   [
+    {
+     "text": "Old beekeeper",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Beekeeper: Have you seen a Miltank? Mine went over the mountain yesterday and hasn't come back."
+      ]
+     },
+     "_look": "sheet:b2_c28.png",
+     "condition": [
+      "not:dc_honey_swarm"
+     ]
+    },
+    {
+     "text": "Old beekeeper",
+     "action": "EVENT",
+     "_look": "sheet:b2_c28.png",
+     "condition": [
+      "dc_honey_swarm",
+      "not:dc_honey_asked"
+     ],
+     "event": {
+      "lines": [
+       "Beekeeper: My Miltank! Lying up by the lookout, you say, and it can't move? That's a Victreebel's work.",
+       "Beekeeper: There's an island remedy for that. Mash a Cheri, a Pecha and an Oran Berry in honey, and it'll be up in no time.",
+       "Beekeeper: Cheri and Pecha Berries grow in my rose beds here. Oran grows by the roses in town. Take this honey, and hurry!"
+      ],
+      "flag": "dc_honey_asked",
+      "gift_item": {
+       "HONEY": 1
+      }
+     }
+    },
+    {
+     "text": "Old beekeeper",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Beekeeper: A Cheri and a Pecha from my two rose beds, and an Oran from the roses in town. Then up to the lookout!"
+      ]
+     },
+     "_look": "sheet:b2_c28.png",
+     "condition": [
+      "dc_honey_asked",
+      "not:dc_honey_miltank"
+     ]
+    },
+    {
+     "text": "Old beekeeper",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Beekeeper: Miltank trotted in like nothing happened! Bless you. The whole island will hear about it."
+      ]
+     },
+     "_look": "sheet:b2_c28.png",
+     "condition": [
+      "dc_honey_miltank"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Cheri Berry bush",
+     "action": "EVENT",
+     "_look": "unseen",
+     "condition": [
+      "dc_honey_asked",
+      "not:dc_honey_cheri"
+     ],
+     "event": {
+      "lines": [
+       "(You picked a ripe Cheri Berry!)"
+      ],
+      "flag": "dc_honey_cheri",
+      "gift_item": {
+       "CHERI_BERRY": 1
+      }
+     },
+     "draw": "none"
+    },
+    {
+     "text": "Rose bed",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(Roses, with Cheri Berries ripening in between. The Combee love it here.)"
+      ]
+     },
+     "_look": "unseen",
+     "no_tag": true,
+     "condition": [
+      "not:dc_honey_asked"
+     ],
+     "draw": "none"
+    },
+    {
+     "text": "Rose bed",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(Roses, with Cheri Berries ripening in between. The Combee love it here.)"
+      ]
+     },
+     "_look": "unseen",
+     "no_tag": true,
+     "condition": [
+      "dc_honey_cheri"
+     ],
+     "draw": "none"
+    }
+   ],
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not dc_item_meadow_2",
+    "event": {
+     "lines": [
+      "You found a Sitrus Berry!"
+     ],
+     "gift_item": {
+      "SITRUS_BERRY": 1
+     },
+     "flag": "dc_item_meadow_2"
+    }
+   },
+   {
+    "text": "Combee",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Combee: Bzz-bzz!"
+     ]
+    },
+    "_look": "mon:415"
+   }
+  ],
+  "roofs": {
+   "_picture": {
+    "f": "dc_ground/HONEY_MEADOW.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "exits": {
+   "v": "HONEY_ISLAND",
+   "w": "HONEY_ISLAND",
+   "u": "UNOVA_ROUTE_24",
+   "<": "UNOVA_ROUTE_24"
+  },
+  "edge_to": {
+   "2,43": [
+    38,
+    0
+   ],
+   "3,43": [
+    39,
+    0
+   ],
+   "4,43": [
+    40,
+    0
+   ],
+   "5,43": [
+    41,
+    0
+   ],
+   "6,43": [
+    42,
+    0
+   ],
+   "7,43": [
+    43,
+    0
+   ],
+   "8,43": [
+    44,
+    0
+   ],
+   "10,43": [
+    46,
+    0
+   ],
+   "11,43": [
+    47,
+    0
+   ],
+   "12,43": [
+    48,
+    0
+   ],
+   "13,43": [
+    49,
+    0
+   ],
+   "14,43": [
+    50,
+    0
+   ],
+   "15,43": [
+    51,
+    0
+   ],
+   "16,43": [
+    52,
+    0
+   ],
+   "17,43": [
+    53,
+    0
+   ],
+   "18,43": [
+    54,
+    0
+   ],
+   "19,43": [
+    55,
+    0
+   ],
+   "20,43": [
+    56,
+    0
+   ],
+   "21,43": [
+    57,
+    0
+   ],
+   "22,43": [
+    58,
+    0
+   ],
+   "23,43": [
+    59,
+    0
+   ],
+   "24,43": [
+    60,
+    0
+   ],
+   "25,43": [
+    61,
+    0
+   ],
+   "26,43": [
+    62,
+    0
+   ],
+   "27,43": [
+    63,
+    0
+   ],
+   "28,43": [
+    64,
+    0
+   ],
+   "29,43": [
+    65,
+    0
+   ],
+   "30,43": [
+    66,
+    0
+   ],
+   "31,43": [
+    67,
+    0
+   ],
+   "0,0": [
+    35,
+    0
+   ],
+   "0,1": [
+    35,
+    1
+   ],
+   "0,2": [
+    35,
+    2
+   ],
+   "0,3": [
+    35,
+    3
+   ],
+   "0,4": [
+    35,
+    4
+   ],
+   "0,5": [
+    35,
+    5
+   ],
+   "0,6": [
+    35,
+    6
+   ],
+   "0,7": [
+    35,
+    7
+   ],
+   "0,8": [
+    35,
+    8
+   ],
+   "0,9": [
+    35,
+    9
+   ],
+   "0,10": [
+    35,
+    10
+   ],
+   "0,11": [
+    35,
+    11
+   ],
+   "0,16": [
+    35,
+    16
+   ],
+   "0,25": [
+    35,
+    25
+   ],
+   "0,26": [
+    35,
+    26
+   ],
+   "0,35": [
+    35,
+    35
+   ],
+   "0,36": [
+    35,
+    36
+   ],
+   "0,37": [
+    35,
+    37
+   ],
+   "0,38": [
+    35,
+    38
+   ]
+  },
+  "buildings": {
+   "A": "house"
+  },
+  "rooms": {
+   "cabin": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccc",
+     "c..c.ccc......ccc",
+     "c......c.....N.cc",
+     "c......c.......cc",
+     "c..........c...cc",
+     "c..ccc.....c....c",
+     "c.ccccc....c....c",
+     "c..ccc.N...c..ccc",
+     "c..........c..ccc",
+     "c..........c..ccc",
+     "ccccccccvvvcccccc",
+     "ccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:11,20"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K179.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Beekeeper's wife",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "He talks to the Combee all day. The trouble is, he thinks they answer."
+       ]
+      },
+      "_look": "sheet:b2_c29.png"
+     },
+     {
+      "text": "Combee",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Combee: Bzzz?"
+       ]
+      },
+      "_look": "mon:415"
+     }
+    ]
+   }
+  },
+  "inside": {
+   "11,20": "cabin"
+  },
+  "hidden": {
+   "24,12": "BIG_MUSHROOM"
+  },
+  "moves": {
+   "8,25": {
+    "m": "face",
+    "d": "u",
+    "s": 4
+   },
+   "13,35": {
+    "m": "face",
+    "d": "u",
+    "s": 4
+   },
+   "11,15": {
+    "m": "face",
+    "d": "d",
+    "s": 4
+   }
+  },
+  "trainer_spots": [
+   "Picnicker Lily",
+   "Beekeeper Hal",
+   "Bug Catcher Wes"
+  ],
+  "split": true
+ },
+ "DECOLORE_FERRY": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc.cccccccccccccccccc",
+   "ccccccccccccccccccc....ccccccccccccccccc",
+   "cccccccccccccccccc......cccccccccccccccc",
+   "ccccccccccccccccc........ccccccccccccccc",
+   "cccccccccccccccc.........ccccccccccccccc",
+   "ccccccccccccccc.....X.....cccccccccccccc",
+   "ccccccccccccccc............ccccccccccccc",
+   "cccccccccccccc.............ccccccccccccc",
+   "cccccccccccccc..............cccccccccccc",
+   "ccccccccccccc...........N...cccccccccccc",
+   "ccccccccccccc................ccccccccccc",
+   "cccccccccccc.................ccccccccccc",
+   "cccccccccccc......cccccc......cccccccccc",
+   "cccccccccccc....cccccccccc....cccccccccc",
+   "cccccccccccc..cccccccccccccc..cccccccccc",
+   "cccccccccccc.cccccccccccccccc.cccccccccc",
+   "ccccccccccc..cccccccccccccccc.cccccccccc",
+   "ccccccccccc..ccccccccccccccccNcccccccccc",
+   "ccccccccccc..cccccccccccccccc.cccccccccc",
+   "ccccccccccc..cccccc...ccccccc.cccccccccc",
+   "ccccccccccc..cccc........cccc.cccccccccc",
+   "ccccccccccc..cc............cc.cccccccccc",
+   "ccccccccccc..cc............cc.cccccccccc",
+   "ccccccccccc..cc...N........cc.cccccccccc",
+   "ccccccccccc..cc............cc.cccccccccc",
+   "ccccccccccc..cc.....cc.....cc.cccccccccc",
+   "ccccccccccc..cc....cccc....cc.cccccccccc",
+   "ccccccccccc..cc....cccc....cc.cccccccccc",
+   "ccccccccccc..cc....ccc.....cc.cccccccccc",
+   "ccccccccccc..cc............cc.cccccccccc",
+   "ccccccccccc..cc............cc.cccccccccc",
+   "ccccccccccc..cc...........Xcc.cccccccccc",
+   "ccccccccccc..cc.ccc........cc.cccccccccc",
+   "ccccccccccc..cc.ccc.cc.....cc.cccccccccc",
+   "ccccccccccc..cc.ccc.cc.....cc.cccccccccc",
+   "ccccccccccc..cc............cc.cccccccccc",
+   "ccccccccccc..cc............cc.cccccccccc",
+   "ccccccccccc..cc............ccXcccccccccc",
+   "ccccccccccc..cc....ccc.....cc.cccccccccc",
+   "ccccccccccc..cc....cccc....cc.cccccccccc",
+   "ccccccccccc..cc....cccc....cc.cccccccccc",
+   "ccccccccccc..cc....ccc.....cc.cccccccccc",
+   "ccccccccccc..cc....cDc.....cc.cccccccccc",
+   "ccccccccccc..cc............cc.cccccccccc",
+   "ccccccccccc..cc............cc.cccccccccc",
+   "ccccccccccc..cc.X......ccc.cc.cccccccccc",
+   "ccccccccccc..cc.....c..ccc.cc.cccccccccc",
+   "ccccccccccc..cc........ccc.cc.cccccccccc",
+   "ccccccccccc..cc............cc.cccccccccc",
+   "ccccccccccc..cc........N...cc.cccccccccc",
+   "ccccccccccc..ccc.........cccc.cccccccccc",
+   "ccccccccccc..cccccc....cccccc.cccccccccc",
+   "ccccccccccc..cccccc....cccccc.cccccccccc",
+   "ccccccccccc..cccccc....cccccc.cccccccccc",
+   "ccccccccccc..ccc.........cccc.cccccccccc",
+   "ccccccccccc..cc............cc.cccccccccc",
+   "ccccccccccc..cc.........N.cc..cccccccccc",
+   "ccccccccccc...cc..........cc..cccccccccc",
+   "ccccccccccc...ccc........ccc..cccccccccc",
+   "ccccccccccc.N..ccc......ccc...cccccccccc",
+   "ccccccccccc.....cccccccccc....cccccccccc",
+   "cccccccccccc.....cADABDBc.....cccccccccc",
+   "cccccccccccc..................cccccccccc",
+   "cccccccccccc...ccc.cccc.ccc..ccccccccccc",
+   "ccccccccccccc..ccc.ccccNccc..ccccccccccc",
+   "ccccccccccccc..ccc.cccc.ccc..ccccccccccc",
+   "cccccccccccccc.....cccc.....cccccccccccc",
+   "ccccccccccccccc...X....N...ccccccccccccc",
+   "cccccccccccccccc..........cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "signs": [],
+  "people": [
+   {
+    "text": "Boy at the bow",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "I'm the king of the... Hey, no laughing! Everyone does it!"
+     ]
+    },
+    "_look": "sheet:b2_c8.png"
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not dc_item_queen_1",
+    "event": {
+     "lines": [
+      "You found a Luxury Ball!"
+     ],
+     "gift_item": {
+      "LUXURY_BALL": 1
+     },
+     "flag": "dc_item_queen_1"
+    }
+   },
+   {
+    "text": "Captain",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Captain: The islands change colour with the seasons. That's why they're called the Decolore Islands!",
+      "Captain: Honey Island first, then on from island to island. New ports open as you see the old ones."
+     ]
+    },
+    "_look": "sheet:b2_c107.png"
+   },
+   [
+    {
+     "text": "Blimp pilot",
+     "action": "EVENT",
+     "_look": "sheet:b2_c72.png",
+     "condition": [
+      "beat_champion"
+     ],
+     "event": {
+      "lines": [
+       "Pilot: My blimp's tied up overhead. I fly from this deck to Vermilion City, in Kanto. Coming?"
+      ],
+      "ask": "FLY WHERE?",
+      "cancel": [
+       "Pilot: The wind's good all day. Just say the word."
+      ],
+      "heal": true,
+      "travel_choices": [
+       {
+        "text": "Vermilion City",
+        "to": "VERMILLION_CITY",
+        "requires": [],
+        "ride": "oi_blimp",
+        "land": [
+         "harbor",
+         32,
+         9
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "text": "Blimp pilot",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Pilot: My blimp flies from this deck to Vermilion City, in Kanto. I only take Kanto Champions, though!"
+      ]
+     },
+     "_look": "sheet:b2_c72.png",
+     "condition": [
+      "not:beat_champion"
+     ]
+    }
+   ],
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not dc_item_queen_2",
+    "event": {
+     "lines": [
+      "You found Soft Sand!"
+     ],
+     "gift_item": {
+      "SOFT_SAND": 1
+     },
+     "flag": "dc_item_queen_2"
+    }
+   },
+   {
+    "text": "Woman at the rail",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Wingull and Ducklett have followed us all the way from Castelia. Look, there they go!"
+     ]
+    },
+    "_look": "sheet:b2_c22.png"
+   },
+   {
+    "text": "Oshawott",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Oshawott: Osha! Osha-wott!",
+      "(It's waiting for its turn in the pool.)"
+     ]
+    },
+    "_look": "mon:501"
+   },
+   {
+    "text": "Porter",
+    "action": "EVENT",
+    "_look": "sheet:b2_c71.png",
+    "event": {
+     "lines": [
+      "Porter: Welcome aboard the Decolore Queen! Where shall we sail?"
+     ],
+     "ask": "SAIL WHERE?",
+     "cancel": [
+      "Porter: Then enjoy the sea air. The lounge is open all day!"
+     ],
+     "travel_choices": [
+      {
+       "text": "Honey Island",
+       "to": "HONEY_ISLAND",
+       "requires": [],
+       "land": [
+        null,
+        30,
+        49
+       ]
+      },
+      {
+       "text": "Scalchop Island",
+       "to": "SCALCHOP_ISLAND",
+       "requires": [
+        "visited_HONEY_ISLAND"
+       ]
+      },
+      {
+       "text": "Grand Spectrala Island",
+       "to": "GRAND_SPECTRALA_ISLAND",
+       "requires": [
+        "visited_SCALCHOP_ISLAND"
+       ]
+      },
+      {
+       "text": "Torom Island",
+       "to": "TOROM_ISLAND",
+       "requires": [
+        "visited_GRAND_SPECTRALA_ISLAND"
+       ]
+      },
+      {
+       "text": "Pirate Isles",
+       "to": "DECOLORE_PIRATE_ISLES",
+       "requires": [
+        "visited_TOROM_ISLAND"
+       ]
+      },
+      {
+       "text": "Wayfarer Island",
+       "to": "WAYFARER_ISLAND",
+       "requires": [
+        "visited_DECOLORE_PIRATE_ISLES"
+       ]
+      },
+      {
+       "text": "Capacia Island",
+       "to": "CAPACIA_ISLAND",
+       "requires": [
+        "visited_WAYFARER_ISLAND"
+       ]
+      },
+      {
+       "text": "Harvest Island",
+       "to": "HARVEST_ISLAND",
+       "requires": [
+        "visited_CAPACIA_ISLAND"
+       ]
+      },
+      {
+       "text": "Frond Island",
+       "to": "FROND_ISLAND",
+       "requires": [
+        "visited_HARVEST_ISLAND"
+       ]
+      },
+      {
+       "text": "Cave Island",
+       "to": "CAVE_ISLAND",
+       "requires": [
+        "visited_FROND_ISLAND"
+       ]
+      },
+      {
+       "text": "Paladin Island",
+       "to": "PALADIN_ISLAND",
+       "requires": [
+        "visited_CAVE_ISLAND"
+       ]
+      },
+      {
+       "text": "Castelia City",
+       "to": "CASTELIA_CITY",
+       "requires": [],
+       "land": [
+        "prime_pier",
+        12,
+        15
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "roofs": {
+   "_picture": {
+    "f": "dc_ground/DECOLORE_QUEEN.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "exits": {},
+  "edge_to": {},
+  "buildings": {
+   "A": "house",
+   "B": "house"
+  },
+  "rooms": {
+   "lounge": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "ccc........ccccccccccccccccccccccccccccc",
+     "cc........N.cccccccccccccccccccccccccccc",
+     "cc..cc..cc..cccccccccccccccccccccccccccc",
+     "cc.Ncc..cc..ccccccczcccccccccccccccccccc",
+     "cc..cc.Ncc..ccccccc.cccccccccccccccccccc",
+     "cc..cc..cc..ccccccc.cccccccccccccccccccc",
+     "cc..cc..cc..........cccccccccccccccccccc",
+     "cc...........N......cccccccccccccccccccc",
+     "cc..................cccccccccccccccccccc",
+     "ccccccccccccc..ccccccccccccccccccccccccc",
+     "ccccccccccccccvccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:19,68",
+     "z": "OUT:20,49"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_SEAFOLK_ROOM_293.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Old sailor's wife",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The stairs by the kitchen go up to the sun deck. Mind your head!"
+       ]
+      },
+      "_look": "sheet:b2_c45.png"
+     },
+     {
+      "text": "Passenger by the window",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The Paladin Tournament is at the last island. I'm sailing all the way just to watch!"
+       ]
+      },
+      "_look": "sheet:b2_c29.png"
+     },
+     {
+      "text": "Passenger with a tablet",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "That reporter from Kalos is on again. Malva! She's covering the islands for Holo Caster News.",
+        "She's so charming. You'd never guess she's one of the strongest Trainers in Kalos."
+       ]
+      },
+      "_look": "sheet:b2_c36.png"
+     },
+     {
+      "text": "Lounge cook",
+      "action": "EVENT",
+      "_look": "sheet:b2_c66.png",
+      "event": {
+       "lines": [
+        "Cook: Welcome to the lounge! Lunch is on the house. Something for the road?"
+       ],
+       "heal": true,
+       "stock": [
+        "FRESH_WATER",
+        "SODA_POP",
+        "LEMONADE",
+        "MOOMOO_MILK",
+        "HONEY"
+       ]
+      }
+     }
+    ],
+    "signs": [],
+    "hidden": {
+     "8,10": "TOTEM_STICKER"
+    },
+    "title": "Lounge"
+   },
+   "your_cabin": {
+    "theme": "room",
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "ccc.cccccccc",
+     "ccc..ccccccc",
+     "ccc..N...ccc",
+     "ccc....N.ccc",
+     "ccc.....cccc",
+     "cc........cc",
+     "cc...v....cc",
+     "cccccccccccc",
+     "cccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:22,68"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ROUTE8_ROOM_142.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Your bed",
+      "action": "EVENT",
+      "_look": "unseen",
+      "no_tag": true,
+      "event": {
+       "lines": [
+        "(Your own cabin! You and your Pokemon take a long nap to the sound of the waves...)"
+       ],
+       "heal": true
+      },
+      "draw": "none"
+     },
+     {
+      "text": "Cabin steward",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Steward: This is your cabin for the whole cruise. The bed's just been made!"
+       ]
+      },
+      "_look": "sheet:b2_c71.png"
+     }
+    ],
+    "signs": [],
+    "title": "Your Cabin"
+   }
+  },
+  "inside": {
+   "19,68": "lounge",
+   "20,49": "lounge",
+   "22,68": "your_cabin"
+  },
+  "hidden": {
+   "12,40": "PEARL"
+  },
+  "moves": {
+   "20,12": {
+    "m": "face",
+    "d": "d",
+    "s": 4
+   },
+   "29,44": {
+    "m": "face",
+    "d": "d",
+    "s": 4
+   },
+   "16,52": {
+    "m": "face",
+    "d": "d",
+    "s": 4
+   },
+   "26,38": {
+    "m": "face",
+    "d": "l",
+    "s": 4
+   },
+   "18,74": {
+    "m": "face",
+    "d": "u",
+    "s": 2
+   }
+  },
+  "arrive": {
+   "HONEY_ISLAND": [
+    20,
+    74
+   ],
+   "CASTELIA_CITY": [
+    20,
+    74
+   ],
+   "VERMILLION_CITY": [
+    19,
+    56
+   ]
+  },
+  "trainer_spots": [
+   "Sailor Moby",
+   "Tourist Mae",
+   "Gentleman Percy",
+   "Rich Boy Lance",
+   "Swimmer Coral"
+  ],
+  "split": true,
+  "landings": [
+   [
+    20,
+    74
+   ]
+  ]
+ },
+ "DECOLORE_OLD_FERRY": {
+  "art": [
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc",
+   "ccccccc.........cccccccc",
+   "cccccc..cccccccc..cccccc",
+   "cccccc..cccccccc..cccccc",
+   "cccccc..cccccccc..cccccc",
+   "cccccc..cccccccc..cccccc",
+   "cccccc..cccccccc..cccccc",
+   "cccccc..ccADAccc..cccccc",
+   "cccccc.N..........cccccc",
+   "cccccc.........N.ccccccc",
+   "cccccccc........cccccccc",
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc"
+  ],
+  "signs": [],
+  "people": [
+   {
+    "text": "Camera operator",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Camera operator: Still rolling!"
+     ]
+    },
+    "_look": "sheet:g5_hoenn_cameraman.png",
+    "condition": [
+     "dc_ferry_free",
+     "not:dc_ferry_crew"
+    ]
+   },
+   [
+    {
+     "text": "Show assistant",
+     "action": "EVENT",
+     "condition": [
+      "dc_ferry_free",
+      "not:dc_ferry_crew"
+     ],
+     "_look": "sheet:g5_rita.png",
+     "_from_event": "dc_ferry_crew",
+     "event": {
+      "lines": [
+       "Assistant: From the top! Escaped Trainer, take two!"
+      ]
+     }
+    },
+    {
+     "text": "Ferry owner",
+     "action": "EVENT",
+     "_look": "sheet:b2_c28.png",
+     "condition": [
+      "dc_ferry_crew"
+     ],
+     "event": {
+      "lines": [
+       "Old sailor: I'm so sorry! They hired my old tub for a comedy show. Nobody said a word about locking people in!",
+       "Old sailor: They took off in a speedboat. But the lady dropped this: a real Decolore Queen ticket, first class!",
+       "Old sailor: You keep it. You've earned it. Now let me take you back to Castelia."
+      ],
+      "gift_item": {
+       "DECOLORE_TICKET": 1
+      },
+      "flag": "dc_ticket",
+      "heal": true,
+      "travel": "CASTELIA_CITY",
+      "land": [
+       "prime_pier",
+       13,
+       16
+      ]
+     }
+    }
+   ]
+  ],
+  "roofs": {
+   "_picture": {
+    "f": "dc_ground/OLD_FERRY.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "exits": {},
+  "edge_to": {},
+  "buildings": {
+   "A": "house"
+  },
+  "rooms": {
+   "cabin": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccc...Ncccccccccccccccccccccccccccccc",
+     "ccccvN...ccccccccccccccccccccccccccccccc",
+     "cccc....Nccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:11,13"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_SEAFOLK_ROOM_292.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Old bunk",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "dc_ferry_lured",
+        "not:dc_ferry_note"
+       ],
+       "event": {
+        "lines": [
+         "(There's a note under the pillow.)",
+         "\"Spare key's behind the life ring. Don't tell the captain I lost the other one again.\""
+        ],
+        "flag": "dc_ferry_note"
+       },
+       "draw": "none"
+      },
+      {
+       "text": "Old bunk",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(A lumpy old bunk. It smells of fish.)"
+        ]
+       },
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "dc_ferry_note"
+       ],
+       "draw": "none"
+      }
+     ],
+     [
+      {
+       "text": "Cabin door",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "dc_ferry_key",
+        "not:dc_ferry_free"
+       ],
+       "event": {
+        "lines": [
+         "(The spare key turns with a horrible squeak... Click! The door is open!)"
+        ],
+        "flag": "dc_ferry_free"
+       },
+       "draw": "none"
+      },
+      {
+       "text": "Cabin door",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(It's locked from the outside. Through the door you can hear giggling.)",
+         "(There must be a spare key in here somewhere.)"
+        ]
+       },
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "not:dc_ferry_key"
+       ],
+       "draw": "none"
+      }
+     ],
+     [
+      {
+       "text": "Life ring",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(A life ring hangs on the wall. The name on it isn't \"Decolore Queen\". It's \"Soggy Sally\".)"
+        ]
+       },
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "not:dc_ferry_note"
+       ],
+       "draw": "none"
+      },
+      {
+       "text": "Life ring",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "dc_ferry_note",
+        "not:dc_ferry_key"
+       ],
+       "event": {
+        "lines": [
+         "(You reach behind the life ring... Found it! A rusty spare key.)"
+        ],
+        "flag": "dc_ferry_key"
+       },
+       "draw": "none"
+      },
+      {
+       "text": "Life ring",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(\"Soggy Sally\".)"
+        ]
+       },
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "dc_ferry_key"
+       ],
+       "draw": "none"
+      }
+     ]
+    ],
+    "signs": [],
+    "hidden": {
+     "6,5": "TOTEM_STICKER"
+    },
+    "title": "Old Ferry",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "dc_ferry_lured",
+       "not:dc_ferry_locked"
+      ],
+      "flag": "dc_ferry_locked",
+      "cast": [],
+      "call": [
+       "(What a dump! This can't be the Decolore Queen...)",
+       "(SLAM! Click!)",
+       "Assistant: And that's the door! \"Trainer locked in a cabin\", take one. Smile, you're on Holo Caster News!",
+       "(You're locked in! Better look around for a way out.)"
+      ]
+     }
+    ]
+   }
+  },
+  "inside": {
+   "11,13": "cabin"
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      6,
+      14,
+      17,
+      16
+     ]
+    },
+    "condition": [
+     "dc_ferry_free",
+     "not:dc_ferry_caught"
+    ],
+    "flag": "dc_ferry_caught",
+    "cast": [
+     {
+      "person": "Show assistant",
+      "face": "l",
+      "lines": [
+       "Assistant: Hey! You weren't supposed to get out until after the commercial break!",
+       "Camera operator: Keep going, this is gold. \"Angry Trainer on a boat\"!",
+       "Assistant: It's all in fun! The Decolore Queen sails without you, we film your sad little face, everybody laughs...",
+       "Assistant: No? Fine. Then give our viewers a battle!"
+      ]
+     }
+    ],
+    "then": "event:dc_ferry_crew"
+   }
+  ],
+  "trainer_spots": [],
+  "split": true,
+  "landings": [
+   [
+    11,
+    14
+   ]
   ]
  }
 }

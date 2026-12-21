@@ -17,7 +17,7 @@ g.walk_towns = True
 g.live3d_headless = True
 story.autosave = False
 PIC = {"HISUI": "la_ground/", "GALAR": "sw_ground/", "ALOLA": "sm_ground/",   # (Alola: its open-world pilot, 12-18)
-       "JOHTO": "ss_ground/", "SINNOH": "pt_ground/", "UNOVA": "b2_ground/", "KALOS": "xy_ground/"}   # (12-18, "Yes all")
+       "JOHTO": "ss_ground/", "SINNOH": "pt_ground/", "UNOVA": "b2_ground/", "KALOS": "xy_ground/", "DECOLORE": "dc_ground/"}   # (12-18, "Yes all")
 from src.world import seamless
 
 
