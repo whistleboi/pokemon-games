@@ -57,6 +57,7 @@ def at(area, t):
         s.player = tuple(t)
     s.anim_from = s.partner = s.partner_from = tuple(t)
     s.draw()   # (its 3D scene)
+    s.toast, s.toast_timer = "", 0   # (12-21: that day's own Mass outbreak banner, up as you arrive)
     s._fm_way = (0, 0)
     s.anim, s._fo, s._air, s._jump, s.walk_goal = 0, None, None, None, None
     s._scenes().list[:] = [] if hasattr(s, "run") else s._scenes().list if hasattr(s, "_scenes") else []

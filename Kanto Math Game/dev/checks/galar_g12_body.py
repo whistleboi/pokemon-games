@@ -128,10 +128,13 @@ check(g.assets.get_item_image("DYNAMAX_CRYSTAL_AND458") is not None and g.assets
 print("6) Max Mushrooms regrow")
 story.inventory["MAX_MUSHROOMS"] = 0
 F.pop("gl_ioa_mushrooms", None)
+from src.world import galar_curry as _gc
+_mix, _gc.raid_gigantamix = _gc.raid_gigantamix, lambda story: []   # (12-21: a raid's now-and-then Gigantamix, G15, is not counted here)
 check(gdx.raid_won(story) == [] and not story.inventory.get("MAX_MUSHROOMS"), "not before Mustard's trial")
 F["gl_ioa_mushrooms"] = True
 _got = [gdx.raid_won(story) for _ in range(3)]
 check(_got[0] == [] and _got[1] == [] and _got[2] and story.inventory["MAX_MUSHROOMS"] == 1, "every third raid: a Max Mushroom")
+_gc.raid_gigantamix = _mix
 
 print("7) Isle trainers who Dynamax")
 _court = _tm["ISLE_OF_ARMOR"]["rooms"]["court"]
