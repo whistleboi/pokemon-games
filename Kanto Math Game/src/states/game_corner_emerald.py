@@ -22,8 +22,7 @@ import random
 import pygame
 
 from src.states.game_corner import _Machine, pic, coins, add_coins
-from src.ui import theme
-from src.ui.panels import CommandButton
+from src.ui import arcade, rpg, theme
 from src.config import FPS
 
 R7, B7, AZ, LO, CH, RP, BO = "RED_7", "BLUE_7", "AZURILL", "LOTAD", "CHERRY", "REPLAY", "LIGHTNING_BOLT"
@@ -236,7 +235,7 @@ class EmReels:
 
 class EmeraldSlotsState(_Machine):
     """One of the Game Corner's slot machines: Emerald's reels and symbols, our frame around them."""
-    CELL = 88
+    CELL = 116
 
     def __init__(self, game, previous_state, background=None, rng=None, luck=2):
         super().__init__(game, previous_state, background)
@@ -245,7 +244,7 @@ class EmeraldSlotsState(_Machine):
         for s in (R7, B7, AZ, LO, CH, RP, BO):
             img = pic(game, "em_slots", f"{s}.png")
             if img is not None:
-                self.sym[s] = pygame.transform.scale(img, (self.CELL - 8, self.CELL - 8))
+                self.sym[s] = pygame.transform.scale(img, (96, 96))   # (Emerald's 32 x 32, three times)
         self.off = [0.0, 0.0, 0.0]   # (how far into the next symbol each reel has slid, 0-1)
         self.spinning = [False, False, False]
         self.speed = 0.35
@@ -256,16 +255,15 @@ class EmeraldSlotsState(_Machine):
         self.paying = 0
         self.spin_time = 0
         self.led_time = 0
-        f = game.assets.fonts
-        x, w = game.width - self.ox + 16, self.ox - 32
-        self.btn_bet = [CommandButton((x, 96 + i * 76, w, 64), f"BET {i + 1}", f["button"], (lambda n=i + 1: self.place_bet(n)),
-                                      bg_color=theme.BAG, autosize=False) for i in range(3)]
-        self.btn_start = CommandButton((x, 340, w, 90), "START", f["button"], self.spin, bg_color=theme.POKEMON, autosize=False)
+        self.btn_bet = [self.margin_button(122 + i * 64, 54, f"BET {i + 1}", (lambda n=i + 1: self.place_bet(n))) for i in range(3)]
+        self.btn_start = self.margin_button(326, 84, "START", self.spin, accent=(60, 150, 80))
         self.buttons += self.btn_bet + [self.btn_start]
-        cx = game.width // 2
-        self.reel_rects = [pygame.Rect(cx - int(1.5 * self.CELL) - 16 + i * (self.CELL + 16), 150, self.CELL, self.CELL * 3)
-                           for i in range(3)]
-        self.stop_at = [(rr.centerx, rr.bottom + 70) for rr in self.reel_rects]
+        self.reel_rects = [pygame.Rect(self.ox + 78 + i * (self.CELL + 28), 156, self.CELL + 12, self.CELL * 3) for i in range(3)]
+        self.stop_at = [(rr.centerx, rr.bottom + 62) for rr in self.reel_rects]
+
+    def nav_rects(self):
+        """The STOP buttons, for the keyboard's and a controller's highlight."""
+        return [pygame.Rect(x - 34, y - 34, 68, 68) for i, (x, y) in enumerate(self.stop_at) if self.spinning[i]]
 
     def place_bet(self, n):
         if any(self.spinning) or self.paying or self.free:
@@ -368,41 +366,50 @@ class EmeraldSlotsState(_Machine):
         screen = self.game.screen
         self.draw_frame(screen)
         f = self.game.assets.fonts
-        box = pygame.Rect(self.ox, 0, self.game.width - 2 * self.ox, self.game.height)
-        pygame.draw.rect(screen, (60, 28, 96), box)
-        pygame.draw.rect(screen, (236, 196, 72), box.inflate(-12, -12), 4, border_radius=18)
-        theme.shadow_text(screen, "MAUVILLE SLOTS", f["button"], box.centerx, 40, color=(255, 230, 90), align="center")
+        box = pygame.Rect(self.ox + 4, 6, self.game.width - 2 * self.ox - 8, self.game.height - 12)
+        arcade.cabinet(screen, box, (104, 44, 132))
+        rpg.ribbon(screen, box.centerx, 22, "MAUVILLE SLOTS", f["button"], rpg.here(), min_w=420, h=50)
+        left = self.reel_rects[0].x - 14
+        rpg.gold_text(screen, "POWER", f["label"], left, 112, color=rpg.GOLD_LIGHT)
         for k in range(POWER_MAX):   # (the power meter: a bolt per three bolts lined up)
-            x = box.centerx - POWER_MAX * 11 + k * 22
-            pygame.draw.rect(screen, (255, 220, 60) if k < self.r.power else (90, 60, 120), (x, 100, 18, 26), border_radius=4)
+            x, on = left + 92 + k * 21, k < self.r.power
+            pts = [(x + 9, 98), (x, 114), (x + 6, 114), (x + 3, 126), (x + 14, 109), (x + 8, 109)]
+            pygame.draw.polygon(screen, (255, 214, 60) if on else (58, 26, 72), pts)
+            pygame.draw.polygon(screen, rpg.GOLD_LIGHT if on else (120, 80, 140), pts, 1)
+        arcade.reel_bed(screen, self.reel_rects)
         for i, rr in enumerate(self.reel_rects):
-            pygame.draw.rect(screen, (248, 248, 240), rr, border_radius=8)
+            pygame.draw.rect(screen, arcade.CREAM, rr)
             screen.set_clip(rr)
             for row in (-2, -1, 0, 1):
-                s = self.r.sym(i, row)
                 y = rr.y + (row + 1) * self.CELL + int(self.off[i] * self.CELL)
-                img = self.sym.get(s)
+                img = self.sym.get(self.r.sym(i, row))
                 if img is not None:
                     screen.blit(img, img.get_rect(center=(rr.centerx, y + self.CELL // 2)))
             screen.set_clip(None)
-            pygame.draw.rect(screen, (24, 16, 40), rr, 4, border_radius=8)
+            arcade.reel_glass(screen, rr)
         if self.last and self.last["lines"] and (self.led_time // 8) % 2 == 0:
             for idx in self.last["lines"]:
                 ln = LINES[max(1, self.bet or 3)][idx] if idx < len(LINES[max(1, self.bet or 3)]) else (0, 0, 0)
                 pts = [(self.reel_rects[j].centerx, self.reel_rects[j].y + (ln[j] + 1) * self.CELL + self.CELL // 2) for j in range(3)]
-                pygame.draw.lines(screen, (248, 80, 60), False, pts, 5)
-        for i, (x, y) in enumerate(self.stop_at):
-            lit = self.spinning[i]
-            pygame.draw.circle(screen, (230, 60, 60) if lit else (130, 70, 80), (x, y), 32)
-            pygame.draw.circle(screen, (255, 255, 255), (x, y), 32, 3)
-            theme.shadow_text(screen, "STOP", f["caption"], x, y - 9, align="center")
-        if any(self.spinning) and getattr(self, "rt_shown", False):
-            theme.shadow_text(screen, "REEL TIME", f["label"], box.centerx, 72, color=(255, 230, 90), align="center")
+                arcade.win_line(screen, [(self.reel_rects[0].x - 10, pts[0][1])] + pts + [(self.reel_rects[2].right + 10, pts[2][1])])
+        for i, c in enumerate(self.stop_at):
+            arcade.stop_button(screen, c, self.spinning[i], f)
+        if not hasattr(self, "_table"):
+            p = {s: arcade.small_pic(img, 36) for s, img in self.sym.items()}
+            p = {s: p.get(s) for s in (R7, B7, AZ, LO, CH, RP, BO)}
+            self._table = [([p[R7]] * 3, "300"), ([p[B7]] * 3, "300"), ([p[R7], p[R7], p[B7]], "90"), ([p[B7], p[B7], p[R7]], "90"),
+                           ([p[AZ]] * 3, "12"), ([p[LO]] * 3, "6"), ([p[CH], p[CH], None], "4"), ([p[CH], None, None], "2"),
+                           ([p[BO]] * 3, "3 + power"), ([p[RP]] * 3, "Free spin")]
+        x = self.reel_rects[2].right + 44
+        arcade.pay_table(screen, pygame.Rect(x, 92, box.right - 34 - x, 510), self._table, f, rpg.here())
+        rt = any(self.spinning) and getattr(self, "rt_shown", False)
+        rpg.message_bar(screen, pygame.Rect(box.x + 30, 624, box.w - 60, 66), self.message, f["label"], (255, 214, 60) if rt else rpg.here())
         self.btn_start.text = "FREE SPIN" if self.free else "START"
-        self.side_text(screen, f"Bet: {self.bet} coin{'s' if self.bet != 1 else ''}" if self.bet else "No bet yet",
-                       self.game.width - self.ox // 2, 460)
-        self.side_text(screen, self.message, self.game.width - self.ox // 2, 520)
-        self.draw_coins(screen, "Keys: 1 2 3 bet / stop, Space start")
+        for i, b in enumerate(self.btn_bet):
+            b.active = self.bet == i + 1
+        self.btn_start.active = bool(self.bet or self.free) and not any(self.spinning) and not self.paying
+        arcade.side_bar(screen, pygame.Rect(self.game.width - self.ox + 10, 14, self.ox - 20, 92), "BET", str(self.bet), f)
+        self.draw_coins(screen, [("1 2 3", "bet / stop"), ("SPACE", "start / stop")])
         self.game.ui_manager.draw(screen)
 
 
@@ -474,16 +481,20 @@ class RouletteState(_Machine):
         self.last = None
         self.paying = 0
         w = pic(game, "em_roulette", "wheel.png")
-        self.wheel_img = pygame.transform.scale(w, (360, 360)) if w is not None else None
-        self.ball = pic(game, "em_roulette", "ball.png")
-        self.heads = {m: pic(game, "em_roulette", f"{m}_head.png") for m in MONS}
-        f = game.assets.fonts
-        x, w2 = game.width - self.ox + 16, self.ox - 32
-        self.btn_spin = CommandButton((x, 340, w2, 90), "SPIN", f["button"], self.spin, bg_color=theme.POKEMON, autosize=False)
+        self.wheel_img = None if w is None else pygame.transform.scale(w, (459, 459))   # (Emerald's 153 x 153, three times)
+        def cut(name, size):   # (Emerald's own picture, its empty margin off, a whole number of times larger)
+            img = pic(game, "em_roulette", name)
+            if img is None:
+                return None
+            img = img.subsurface(img.get_bounding_rect())
+            k = max(1, size // max(img.get_size()))
+            return pygame.transform.scale(img, (img.get_width() * k, img.get_height() * k))
+        self.ball = cut("ball.png", 26)
+        self.heads = {m: cut(f"{m}_head.png", 56) for m in MONS}
+        self.btn_spin = self.margin_button(122, 86, "SPIN", self.spin, accent=(60, 150, 80))
         self.buttons += [self.btn_spin]
-        cx = self.ox + 210
-        self.wheel_c = (cx, game.height // 2 + 20)
-        gx, gy, cw, ch = self.ox + 420, 170, 70, 70
+        self.wheel_c = (self.ox + 272, 344)
+        gx, gy, cw, ch = self.ox + 540, 122, 92, 86
         self.grid = {}
         for r, m in enumerate(MONS):
             self.grid[("mon", m)] = pygame.Rect(gx, gy + (r + 1) * ch, cw, ch)
@@ -492,6 +503,10 @@ class RouletteState(_Machine):
                 self.grid[("slot", i)] = pygame.Rect(gx + (c + 1) * cw, gy + (r + 1) * ch, cw, ch)
         for c, col in enumerate(COLOURS):
             self.grid[("colour", col)] = pygame.Rect(gx + (c + 1) * cw, gy, cw, ch)
+
+    def nav_rects(self):
+        """The board's squares, for the keyboard's and a controller's highlight."""
+        return list(self.grid.values())
 
     def choose(self, bet):
         if self.spin_t or self.paying:
@@ -573,45 +588,54 @@ class RouletteState(_Machine):
         screen = self.game.screen
         self.draw_frame(screen)
         f = self.game.assets.fonts
-        box = pygame.Rect(self.ox, 0, self.game.width - 2 * self.ox, self.game.height)
-        pygame.draw.rect(screen, (40, 104, 64), box)
-        pygame.draw.rect(screen, (236, 196, 72), box.inflate(-12, -12), 4, border_radius=18)
-        theme.shadow_text(screen, f"ROULETTE  -  {self.wheel.wager} COIN{'S' if self.wheel.wager != 1 else ''} A BALL",
-                          f["label"], box.centerx, 40, color=(255, 230, 90), align="center")
+        accent, wager = rpg.here(), self.wheel.wager
+        box = pygame.Rect(self.ox + 4, 6, self.game.width - 2 * self.ox - 8, self.game.height - 20)
+        arcade.felt(screen, box)
+        rpg.ribbon(screen, box.centerx, 34, f"ROULETTE: {wager} COIN{'S' if wager != 1 else ''} A BALL", f["button"], accent, min_w=420, h=50)
+        pygame.draw.circle(screen, (0, 0, 0), (self.wheel_c[0] + 3, self.wheel_c[1] + 6), 236)
+        pygame.draw.circle(screen, rpg.GOLD_DARK, self.wheel_c, 236)
+        pygame.draw.circle(screen, rpg.GOLD, self.wheel_c, 235, 3)
         if self.wheel_img is not None:
             screen.blit(self.wheel_img, self.wheel_img.get_rect(center=self.wheel_c))
-        ball = pygame.transform.scale(self.ball, (30, 30)) if self.ball is not None else None
+        ball = self.ball
         for i in self.wheel.taken:
             if ball is not None and not (self.landing and self.landing["slot"] == i and self.spin_t):
-                screen.blit(ball, ball.get_rect(center=self._slot_point(i, 100)))
+                screen.blit(ball, ball.get_rect(center=self._slot_point(i, 128)))
         if self.spin_t and ball is not None:
             a = math.radians(self.angle)
-            screen.blit(ball, ball.get_rect(center=(int(self.wheel_c[0] + 150 * math.cos(a)), int(self.wheel_c[1] + 150 * math.sin(a)))))
-        tint = {"yellow": (232, 196, 64), "green": (96, 196, 150), "purple": (176, 128, 192)}
+            screen.blit(ball, ball.get_rect(center=(int(self.wheel_c[0] + 190 * math.cos(a)), int(self.wheel_c[1] + 190 * math.sin(a)))))
+        tint = {"yellow": (214, 168, 44), "green": (60, 156, 108), "purple": (142, 88, 164)}
+        rects = list(self.grid.values())
+        board = rects[0].unionall(rects[1:]).inflate(18, 18)
+        rpg.gilded_frame(screen, board, accent)
         for bet, rect in self.grid.items():
             kind, v = bet
-            if kind == "slot":
-                col = tint[WHEEL[v][1]]
-            elif kind == "colour":
-                col = tint[v]
-            else:
-                col = (232, 232, 216)
+            col = tint[WHEEL[v][1]] if kind == "slot" else tint[v] if kind == "colour" else rpg.PARCHMENT
             free = self.wheel.odds(bet) > 0
-            pygame.draw.rect(screen, col if free else theme.shade(col, 0.45), rect.inflate(-4, -4), border_radius=6)
-            if kind in ("slot", "mon"):
+            cell = rect.inflate(-6, -6)
+            rpg.inset(screen, cell, fill=col if free else theme.mix(col, rpg.LEATHER_DARK, 0.7), line=rpg.GOLD_DARK)
+            if kind != "colour":
                 head = self.heads.get(WHEEL[v][0] if kind == "slot" else v)
                 if head is not None:
-                    h = pygame.transform.scale(head, (48, 48))
-                    screen.blit(h, h.get_rect(center=rect.center))
+                    head.set_alpha(255 if free else 110)
+                    screen.blit(head, head.get_rect(center=(cell.centerx, cell.centery - (10 if kind == "mon" else 0))))
+            else:
+                rpg.ink_text(screen, v.upper(), f["caption"], cell.centerx, cell.y + 26, align="center")
             if kind != "slot":
-                theme.shadow_text(screen, f"x{self.wheel.odds(bet)}", f["caption"], rect.centerx, rect.bottom - 22, align="center")
+                rpg.gold_text(screen, f"x{self.wheel.odds(bet)}", f["label"], cell.centerx, cell.bottom - 16, align="center", color=rpg.GOLD_LIGHT)
             if kind == "slot" and not free and ball is not None:
-                screen.blit(ball, ball.get_rect(center=rect.center))
+                screen.blit(ball, ball.get_rect(center=cell.center))
             if bet == self.bet:
-                pygame.draw.rect(screen, (255, 255, 255), rect.inflate(-2, -2), 4, border_radius=6)
-        theme.shadow_text(screen, f"Balls: {self.wheel.balls}/{BALLS}", f["caption"], box.centerx + 160, box.bottom - 50, align="center")
-        self.side_text(screen, self.message, self.game.width - self.ox // 2, 460)
-        self.draw_coins(screen, "Click a bet, then SPIN (Space)")
+                pygame.draw.rect(screen, (255, 255, 255), cell, 4, border_radius=6)
+        for k in range(BALLS):   # (this wheel's six balls, the ones still to play bright)
+            if ball is not None:
+                b = ball.copy()
+                b.set_alpha(255 if k >= self.wheel.balls else 60)
+                screen.blit(b, b.get_rect(center=(board.centerx - 80 + k * 32, board.bottom + 22)))
+        rpg.message_bar(screen, pygame.Rect(box.x + 40, 612, box.w - 80, 62), self.message, f["label"], accent)
+        self.btn_spin.active = self.bet is not None and not self.spin_t and not self.paying
+        arcade.side_bar(screen, pygame.Rect(self.game.width - self.ox + 10, 14, self.ox - 20, 92), "BET", self._name(self.bet) if self.bet else "-", f)
+        self.draw_coins(screen, [("TAP", "pick a square"), ("SPACE", "spin")])
         self.game.ui_manager.draw(screen)
 
 

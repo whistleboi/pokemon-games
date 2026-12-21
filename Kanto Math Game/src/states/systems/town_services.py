@@ -4,11 +4,10 @@ import pygame
 import os
 from src.states.base import GameState
 from src.ui.widgets import Button
-from src.ui.panels import CommandButton
-from src.ui import theme
+from src.ui import arcade, rpg, theme
 from src.ui.dialogue import ClassicDialogueBox
 from src.utils import Utils
-from src.config import WHITE, BLACK, GREEN, RED, GOLD
+from src.config import WHITE, BLACK, GREEN, RED
 from src.pokemon.data import Pokemon
 from src.states.battle import TrainerBattleState, TrainerIntroState
 import random
@@ -171,84 +170,73 @@ class GameCornerState(GameState):
 
         f = self.game.assets.fonts
         w, top = self.game.width, Utils.get_full_dialogue_rect(self.game).top
-        margin, gap = 40, 20
-        self.header_rect = pygame.Rect(margin, 14, w - 2 * margin, 66)
-        bottom_y = top - 78
-        half = (w - 2 * margin - gap) // 2
-        panel_h = 58 + 3 * 72 + 2 * 20 + 52  # title, three rows of buttons (GYM GAMES the last), the note
-        room = bottom_y - self.header_rect.bottom
-        self.games_rect = pygame.Rect(margin, self.header_rect.bottom + max(0, (room - panel_h) // 2), half, panel_h)
-        self.counter_rect = pygame.Rect(self.games_rect.right + gap, self.games_rect.y, half, self.games_rect.h)
+        self.games_rect = pygame.Rect(24, 80, 712, top - 92)
+        self.counter_rect = pygame.Rect(752, 80, w - 776, top - 92)
+        from src.minigames.base import icon
+
+        def mon(pid):
+            return lambda: icon(self.game, pid, 72)
 
         def grid(panel, specs):
-            bw, bh = (panel.w - 3 * 18) // 2, 72
-            y0 = panel.y + 58
-            for i, (text, sub, cb, color) in enumerate(specs):
+            """Two to a row, three rows; an odd one out takes the whole row."""
+            pad, gap = 20, 14
+            bw, bh = (panel.w - 2 * pad - gap) // 2, (panel.h - 92 - 2 * gap) // 3
+            for i, (text, sub, cb, color, pic) in enumerate(specs):
                 r, c = divmod(i, 2)
-                rect = (panel.x + 18 + c * (bw + 18), y0 + r * (bh + 20), bw, bh)
-                if i == len(specs) - 1 and len(specs) % 2:  # an odd one out: the whole row
-                    rect = (panel.x + 18, y0 + r * (bh + 20), 2 * bw + 18, bh)
-                self._menu_add(gc.PriceButton(rect, text, sub, f["label"], f["caption"], cb, color))
+                wide = i == len(specs) - 1 and len(specs) % 2
+                rect = (panel.x + pad + c * (bw + gap), panel.y + 54 + r * (bh + gap), 2 * bw + gap if wide else bw, bh)
+                self._menu_add(arcade.PicButton(rect, text, sub, f["label"], f["caption"], cb, accent=color, pic=pic))
 
+        seven = gc.pic(self.game, "em_slots", "RED_7.png")
+        math_shut = math_off.on(self.game)   # (a math mode: shut with math OFF, 12-17)
         grid(self.games_rect, [
-            ("SLOTS", "Bet 1-3 coins", self.start_slot_machine, theme.FIGHT),
-            ("VOLTORB FLIP", "Flip for coins", self.start_voltorb_flip, theme.POKEMON),
-            ("BLACKJACK", "Beat Meowth to 21", self.start_blackjack, theme.MEGA),
-            ("POKEMATH", "Math is off (Options)", None, theme.RUN) if math_off.on(self.game)   # (a math mode: shut with math OFF, 12-17)
-            else ("POKEMATH", "Math for money", self.start_infinite, theme.RUN),
+            ("SLOTS", "Bet 1-3 coins", self.start_slot_machine, (196, 60, 52), pygame.transform.scale(seven, (64, 64)) if seven else None),
+            ("VOLTORB FLIP", "Flip for coins", self.start_voltorb_flip, (60, 150, 80), mon(100)),
+            ("BLACKJACK", "Beat Meowth to 21", self.start_blackjack, (130, 80, 190), mon(52)),
+            ("POKEMATH", "Math is off (Options)" if math_shut else "Math for money", None if math_shut else self.start_infinite, (56, 112, 176), mon(137)),
             # the Gym games you've won (Jordan, 11-06), to play again for coins
             ("GYM GAMES", f"{len(won)} won so far" if won else "Win a Gym's challenge first",
-             self.open_gym_games if won else None, theme.POKEMON)])
+             self.open_gym_games if won else None, (214, 150, 50), mon(68))])
         full = gc.coins(story) >= gc.max_coins(story)
-        grid(self.counter_rect, [
-            (f"{n:,} COINS", f"${gc.coin_cost(n):,}",
-             (lambda n=n: self.buy_coins(n)) if story.money >= gc.coin_cost(n) and not full else None, theme.BAG)
-            for n in gc.COIN_PACKS])
-
-        bottom = [("PRIZES", self.open_shop, theme.BAG)]
+        packs = [(f"{n:,}", f"${gc.coin_cost(n):,}", (lambda n=n: self.buy_coins(n)) if story.money >= gc.coin_cost(n) and not full else None,
+                  (214, 160, 50), self._coin_pic(i + 1)) for i, n in enumerate(gc.COIN_PACKS)]
+        prizes = gc.prizes_here(story)
+        lead = next((p[1] for p in prizes if p[0] == "POKEMON"), 35)
+        packs.append(("PRIZES", "Spend coins", self.open_shop, (176, 62, 122), mon(lead)))
         if story.current_area_key == "CELADON_CITY" and not self.cleared:
-            bottom.insert(0, ("STAIRS", self.check_stairs, theme.TAB_OFF))
-        bottom.append(("LEAVE", self.go_back, theme.BACK))
-        bw = 220
-        x0 = w // 2 - (len(bottom) * (bw + gap) - gap) // 2
-        for i, (text, cb, color) in enumerate(bottom):
-            self._menu_add(CommandButton((x0 + i * (bw + gap), bottom_y, bw, 60), text, f["button"], cb,
-                                         bg_color=color, autosize=False))
+            packs.append(("STAIRS", "Look closer", self.check_stairs, (110, 100, 120), mon(109)))
+        grid(self.counter_rect, packs)
+        self._menu_add(rpg.RpgButton((16, 14, 140, 52), "LEAVE", f["label"], self.go_back))
+
+    @staticmethod
+    def _coin_pic(size):
+        """A pile of coins, taller for the larger packs."""
+        s = pygame.Surface((64, 64), pygame.SRCALPHA)
+        for col in range(size):
+            for k in range(1 + size):
+                x, y = 32 + int((col - (size - 1) / 2) * 13), 52 - k * 7 - (col % 2) * 3
+                pygame.draw.ellipse(s, rpg.GOLD_DARK, (x - 11, y - 5, 22, 13))
+                pygame.draw.ellipse(s, rpg.GOLD, (x - 10, y - 6, 20, 10))
+                pygame.draw.ellipse(s, rpg.GOLD_LIGHT, (x - 6, y - 4, 12, 5), 1)
+        return s
 
     def _menu_add(self, btn):
         self.menu_buttons.append(btn)
         self.game.ui_manager.add_element(btn)
 
     def _draw_main_menu(self, screen):
-        """The counter's panels behind its buttons: the wallet bar, GAMES and COIN COUNTER."""
+        """The counter's page behind its buttons: your money and coins, GAMES and COIN COUNTER."""
         from src.states import game_corner as gc
-        f, story = self.game.assets.fonts, self.game.story_manager
-        shade = pygame.Surface((self.game.width, Utils.get_full_dialogue_rect(self.game).top), pygame.SRCALPHA)
-        shade.fill((10, 10, 24, 120))
-        screen.blit(shade, (0, 0))
-        bar = self.header_rect
-        theme.draw_panel(screen, bar)
-        Utils.draw_text_outline(screen, "GAME CORNER", f["button"], WHITE, bar.x + 28 + f["button"].size("GAME CORNER")[0] // 2,
-                                bar.centery, outline_color=theme.PANEL_BORDER, thickness=2)
-        x = bar.right - 24
-        for label, value, color in (("COINS", f"{gc.coins(story):,}", theme.BAG),
-                                    ("MONEY", f"${story.money:,}", theme.POKEMON)):
-            chip = pygame.Rect(0, 0, max(200, f["label"].size(value)[0] + 120), 44)
-            chip.midright = (x, bar.centery)
-            pygame.draw.rect(screen, theme.shade(color, 0.55), chip, border_radius=12)
-            pygame.draw.rect(screen, color, chip, 3, border_radius=12)
-            Utils.draw_text_outline(screen, label, f["caption"], WHITE, chip.x + 44, chip.centery,
-                                    outline_color=theme.PANEL_BORDER, thickness=2)
-            Utils.draw_text_outline(screen, value, f["label"], WHITE, chip.right - 16 - f["label"].size(value)[0] // 2,
-                                    chip.centery, outline_color=theme.PANEL_BORDER, thickness=2)
-            x = chip.x - 16
+        f, story, accent = self.game.assets.fonts, self.game.story_manager, rpg.here()
+        rpg.leather_background(screen, accent)
+        rpg.ribbon(screen, 500, 12, "GAME CORNER", f["button"], accent, min_w=360, h=50)
+        box = arcade.purse(screen, f"{gc.coins(story):,}", f)
+        arcade.purse(screen, f"${story.money:,}", f, right=box.x + 10, coin=False)
         for rect, title, note in ((self.games_rect, "GAMES", "Win coins to spend on prizes"),
-                                  (self.counter_rect, "COIN COUNTER", f"${gc.COIN_PRICE} per coin  |  holds {gc.max_coins(story):,}")):
-            theme.draw_panel(screen, rect)
-            Utils.draw_text_outline(screen, title, f["label"], WHITE, rect.centerx, rect.y + 30,
-                                    outline_color=theme.PANEL_BORDER, thickness=2)
-            Utils.draw_text_outline(screen, note, f["caption"], (214, 222, 246), rect.centerx, rect.bottom - 24,
-                                    outline_color=theme.PANEL_BORDER, thickness=2)
+                                  (self.counter_rect, "COINS", f"${gc.COIN_PRICE} each. Your case holds {gc.max_coins(story):,}.")):
+            rpg.gilded_frame(screen, rect, accent)
+            rpg.gold_text(screen, title, f["s_med"], rect.x + 26, rect.y + 32, color=rpg.GOLD_LIGHT)
+            rpg.ink_text(screen, note, f["caption"], rect.right - 26, rect.y + 33, align="right", color=rpg.INK_DIM)
 
     def buy_coins(self, n=50):
         from src.states import game_corner as gc
@@ -456,51 +444,46 @@ class FossilRevivalState(GameState):
         self.previous_state = previous_state
         self.phase = "START"
         self.timer = 60
-        self.scale = 1.0
-        self.alpha = 255
-
         self.fossil_img = game.assets.get_item_image(fossil_name)
         if self.fossil_img:
             self.fossil_img = pygame.transform.scale(self.fossil_img, (160, 160))
 
         raw = self.game.loader.fetch_specific(pokemon_id)
         self.evolved_pokemon_obj = Pokemon(raw, self.game.assets, size_mult=3.0).max_ivs()  # a revived fossil: a gift
-        from src.ui.scene_backdrop import SceneBackdrop
-        self.backdrop = SceneBackdrop((game.width, game.height))  # (one of a few, at random)
+        from src.ui import change_show, spot_stage
+        types = [str(t).upper() for t in (self.evolved_pokemon_obj.types or ["ROCK"])]
+        self.show = change_show.ChangeShow(game, self.fossil_img or self.evolved_pokemon_obj.image, rpg.type_color(types[0]), types,
+                                           place=spot_stage.EVOLVE["lab"], here=False)   # (a fossil lab's own work: indoors)
+        self.show.after = change_show.trimmed(self.evolved_pokemon_obj.image)
+
+    LONG = {"START": 60, "GROW": 80, "FLASH": 14, "REVEAL": 50, "END": 90}   # (frames)
 
     def handle_events(self, events):
         pass
 
     def update(self):
-        self.backdrop.update()
+        if not self.show.update():
+            return
         self.timer -= 1
-        if self.phase == "START" and self.timer <= 0:
+        if self.timer > 0:
+            return
+        if self.phase == "START":
             self.phase = "GROW"
-            self.timer = 50
         elif self.phase == "GROW":
-            self.scale += 0.06
-            self.alpha = max(0, self.alpha - 12)
-            if self.timer <= 0:
-                self.phase = "FLASH"
-                self.timer = 20
+            self.phase = "FLASH"
         elif self.phase == "FLASH":
-            if self.timer <= 0:
-                self.phase = "REVEAL"
-                self.timer = 60
-                if self.evolved_pokemon_obj.cry:
-                    self.evolved_pokemon_obj.cry.play()
-                self.scale = 4.0
-                self.alpha = 0
-        elif self.phase == "REVEAL":
-            self.scale = max(1.0, self.scale - 0.15)
-            self.alpha = min(255, self.alpha + 20)
-            if self.timer <= 0:  # once, when the reveal ends (these ran every frame before)
-                self.phase = "END"
-                self.timer = 60
-                self._finalize_revival()
-        elif self.phase == "END" and self.timer <= 0:
+            self.phase = "REVEAL"
+            if self.evolved_pokemon_obj.cry:
+                self.evolved_pokemon_obj.cry.play()
+        elif self.phase == "REVEAL":  # once, when the reveal ends
+            self.phase = "END"
+            self._finalize_revival()
+        else:
             pygame.event.clear()
+            self.show.release()
             self.game.change_state(self.previous_state)
+            return
+        self.timer = self.LONG[self.phase]
 
     def _finalize_revival(self):
         story = self.game.story_manager
@@ -533,30 +516,14 @@ class FossilRevivalState(GameState):
             self.previous_state.show_message(msg)
 
     def draw(self):
+        from src.ui import change_show
         screen = self.game.screen
-        cx, cy = self.game.width // 2, self.game.height // 2
-        from src.ui.scene_backdrop import text_band
-        self.backdrop.draw(screen, (cx, cy))
-        text_band(screen, self.game.height * 0.85, 90)
-
-        if self.phase in ["START", "GROW"]:
-            if self.fossil_img:
-                img = pygame.transform.rotozoom(self.fossil_img, 0, self.scale)
-                img.set_alpha(self.alpha)
-                screen.blit(img, img.get_rect(center=(cx, cy)))
-            Utils.draw_text_outline(screen, "REVIVING ANCIENT FOSSIL...", self.game.assets.fonts["med"], WHITE, cx, self.game.height * 0.85)
-
-        elif self.phase == "FLASH":
-            screen.fill(WHITE)
-
-        elif self.phase in ["REVEAL", "END"]:
-            if self.evolved_pokemon_obj.image:
-                img = pygame.transform.rotozoom(self.evolved_pokemon_obj.image, 0, self.scale)
-                img.set_alpha(self.alpha)
-                screen.blit(img, img.get_rect(center=(cx, cy)))
-                Utils.draw_text_outline(screen, f"REVIVED {self.evolved_pokemon_obj.display_name.upper()}!",
-                                        self.game.assets.fonts["med"], GOLD, cx, self.game.height * 0.85)
-
+        self.show.draw(screen, self.phase, self.timer, self.LONG[self.phase])
+        if self.phase in ("START", "GROW"):
+            change_show.words(screen, self.game, "The fossil is stirring...")
+        elif self.phase != "FLASH":
+            change_show.name_card(screen, self.game, self.evolved_pokemon_obj)
+            change_show.words(screen, self.game, f"{self.evolved_pokemon_obj.display_name} came back to life!")
         self.game.ui_manager.draw(screen)
 
 
@@ -572,24 +539,19 @@ class UnownReportState(GameState):
         super().__init__(game)
         self.previous_state = previous_state
         self.forms = self.FORMS
-        self.btn_back = CommandButton((16, 14, 140, 56), "BACK", game.assets.fonts["button"], self.go_back,
-                                      bg_color=theme.BACK, autosize=False)
-        w, h = game.width, game.height
-        self.bar = pygame.Rect(24, h - 92, w - 48, 76)
-        merge_rect = pygame.Rect(self.bar.right - 330, self.bar.y + 10, 314, 56)
         fonts = game.assets.fonts
-        merge_font = next((fonts[k] for k in ("button", "label") if fonts[k].size("MERGE THE UNOWN")[0] <= 290),
-                          fonts["caption"])
-        self.btn_merge = CommandButton(merge_rect, "MERGE THE UNOWN", merge_font, None, bg_color=self.MERGE_GOLD,
-                                       autosize=False)
+        self.btn_back = rpg.RpgButton((16, 14, 140, 52), "BACK", fonts["label"], self.go_back)
+        w, h = game.width, game.height
+        self.bar = pygame.Rect(16, h - 86, w - 32, 74)
+        self.btn_merge = rpg.RpgButton((self.bar.right - 330, self.bar.y + 12, 312, 50), "MERGE THE UNOWN", fonts["label"], None,
+                                       accent=self.MERGE_GOLD)
         self.confirm_rect = pygame.Rect(w // 2 - 330, h // 2 - 130, 660, 260)
-        self.btn_yes = CommandButton((self.confirm_rect.centerx - 230, self.confirm_rect.bottom - 82, 210, 60),
-                                     "MERGE", game.assets.fonts["button"], self.merge, bg_color=self.MERGE_GOLD,
-                                     autosize=False, visible=False)
-        self.btn_no = CommandButton((self.confirm_rect.centerx + 20, self.confirm_rect.bottom - 82, 210, 60),
-                                    "NOT YET", game.assets.fonts["button"], self.close_confirm, bg_color=theme.BACK,
-                                    autosize=False, visible=False)
+        self.btn_yes = rpg.RpgButton((self.confirm_rect.centerx - 230, self.confirm_rect.bottom - 82, 210, 56),
+                                     "MERGE", fonts["button"], self.merge, accent=self.MERGE_GOLD, visible=False)
+        self.btn_no = rpg.RpgButton((self.confirm_rect.centerx + 20, self.confirm_rect.bottom - 82, 210, 56),
+                                    "NOT YET", fonts["button"], self.close_confirm, visible=False)
         self.confirming = False
+        self._sprites = {}
         self.refresh()
 
     def refresh(self):
@@ -657,66 +619,57 @@ class UnownReportState(GameState):
     def draw(self):
         screen = self.game.screen
         f = self.game.assets.fonts
-        accent = theme.ACCENT["tool"]
-        theme.menu_background(screen, accent, "UNOWN REPORT", f["button"], title_x=176)
+        accent = (72, 78, 150)
         found = len(self.caught_forms)
-
+        rpg.leather_background(screen, accent)
+        rpg.ribbon(screen, 560, 12, "UNOWN REPORT", f["button"], accent, min_w=360, h=50)
         # Progress in the header: a bar that fills as the forms come in (gold at all 28).
-        bar = pygame.Rect(self.game.width - 404, theme.HEADER_H // 2 - 18, 380, 32)
-        pygame.draw.rect(screen, theme.shade(accent, 0.45), bar, border_radius=16)
-        if found:
-            fill = bar.inflate(-6, -6)
-            fill.w = max(fill.h, int(fill.w * found / len(self.forms)))
-            pygame.draw.rect(screen, self.MERGE_GOLD if self.ready else (120, 196, 120), fill, border_radius=13)
-        Utils.draw_text_outline(screen, f"{found} / {len(self.forms)} forms", f["label"], WHITE, bar.centerx,
-                                bar.centery, outline_color=theme.shade(accent, 0.35), thickness=2)
+        rpg.gold_text(screen, f"{found} of {len(self.forms)} forms", f["label"], self.game.width - 28, 28, align="right", color=rpg.GOLD_LIGHT)
+        rpg.meter(screen, pygame.Rect(self.game.width - 368, 46, 340, 14), found / len(self.forms), self.MERGE_GOLD if self.ready else (110, 120, 220))
 
-        cols, gap = 7, 10
-        top = theme.HEADER_H + 12
-        cw = (self.game.width - 48 - gap * (cols - 1)) // cols
-        ch = (self.bar.y - 10 - top - gap * 3) // 4
+        case = pygame.Rect(16, 78, self.game.width - 32, self.bar.y - 88)
+        rpg.gilded_frame(screen, case, accent)
+        cols, gap = 7, 8
+        cw = (case.w - 40 - gap * (cols - 1)) // cols
+        ch = (case.h - 36 - gap * 3) // 4
         for i, form in enumerate(self.forms):
             col, row = i % cols, i // cols
-            rect = pygame.Rect(24 + col * (cw + gap), top + row * (ch + gap), cw, ch)
+            rect = pygame.Rect(case.x + 20 + col * (cw + gap), case.y + 18 + row * (ch + gap), cw, ch)
             caught = form in self.caught_forms
-            theme.card(screen, rect, fill=theme.TEXTBOX if caught else (206, 210, 222))
+            rpg.inset(screen, rect, fill=theme.mix(accent, rpg.LEATHER_DARK, 0.68) if caught else rpg.LEATHER_DARK,
+                      line=rpg.GOLD if caught else rpg.BRONZE)
+            spot = (rect.centerx + 14, rect.centery)
+            if caught:
+                rpg.poke_ball(screen, spot, ch // 2 - 8, rpg.GOLD, 26)
             img = self.game.assets.get_pokemon_image(201, form, form in self.shiny)
             if img:
-                spr = fit_sprite(img, cw - 40, ch - 52).copy()
-                if not caught:  # its shape, so you know what to look for
-                    spr.fill((70, 74, 92), special_flags=pygame.BLEND_RGB_MULT)
-                    spr.set_alpha(140)
-                screen.blit(spr, spr.get_rect(center=(rect.centerx, rect.y + (ch - 30) // 2 + 4)))
-            theme.shadow_text(screen, self._label(form), f["label"], rect.centerx, rect.bottom - 26,
-                              color=theme.TEXT if caught else (120, 126, 146), align="center")
+                key = (form, form in self.shiny, caught)
+                spr = self._sprites.get(key)
+                if spr is None:
+                    spr = fit_sprite(img, cw - 60, ch - 16).copy()
+                    if not caught:  # its shape, so you know what to look for
+                        spr.fill((90, 78, 66), special_flags=pygame.BLEND_RGB_MULT)
+                        spr.set_alpha(150)
+                    self._sprites[key] = spr
+                screen.blit(spr, spr.get_rect(center=spot))
+            rpg.gold_text(screen, self._label(form), f["button"], rect.x + 24, rect.y + 26, align="center",
+                          color=rpg.GOLD_LIGHT if caught else rpg.GOLD_DARK)
             if form in self.shiny:
                 draw_shiny_star(screen, rect.right - 16, rect.y + 16, 9)
             if self.counts.get(form, 0) > 1:
-                theme.shadow_text(screen, f"x{self.counts[form]}", f["caption"], rect.x + 10, rect.y + 6)
+                rpg.ink_text(screen, f"x{self.counts[form]}", f["caption"], rect.x + 24, rect.bottom - 18, align="center", color=rpg.INK_DIM)
 
         # The bottom bar: how many to go and where they live, or the reward.
-        theme.draw_textbox(screen, self.bar)
         if self.ready:
             tip = "All 28 forms! Merge your Unown to see what they become."
         elif self.game.story_manager.story_flags.get("unown_merged") and not found:
             tip = "Your Unown became NOWN! The ruins still hold more Unown."
         else:
             tip = f"{len(self.forms) - found} to go! Unown live in the Ruins of Alph and Tanoby Ruins."
-        room = self.bar.w - 380
-        font = next((f[k] for k in ("button", "label") if f[k].size(tip)[0] <= room), f["caption"])
-        theme.shadow_text(screen, tip, font, self.bar.x + 20, self.bar.centery - font.get_height() // 2)
+        rpg.message_bar(screen, self.bar, tip, f["s_med"], accent, room=self.bar.w - 340)
 
         if self.confirming:
-            veil = pygame.Surface((self.game.width, self.game.height), pygame.SRCALPHA)
-            veil.fill((10, 12, 24, 160))
-            screen.blit(veil, (0, 0))
-            theme.popup_panel(screen, self.confirm_rect, "MERGE THE UNOWN?", f["button"])
-            room = self.confirm_rect.w - 60
-            lines = ("One of each Unown form will join", "together as one new Pokemon.",
-                     "They won't come back. Ready?")
-            font = next((f[key] for key in ("label", "caption")  # one size, the largest that fits every line
-                         if all(f[key].size(line)[0] <= room for line in lines)), f["caption"])
-            for k, line in enumerate(lines):
-                Utils.draw_text_outline(screen, line, font, WHITE, self.confirm_rect.centerx,
-                                        self.confirm_rect.y + 72 + k * 30, outline_color=theme.MENU_BG, thickness=2)
+            rpg.ask_box(screen, self.confirm_rect, "MERGE THE UNOWN?", f["button"], self.MERGE_GOLD)
+            for k, line in enumerate(("One of each Unown form will join", "together as one new Pokemon.", "They won't come back. Ready?")):
+                rpg.ink_text(screen, line, f["label"], self.confirm_rect.centerx, self.confirm_rect.y + 94 + k * 28, align="center")
         self.game.ui_manager.draw(screen)

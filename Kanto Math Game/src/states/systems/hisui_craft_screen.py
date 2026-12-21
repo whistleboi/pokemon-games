@@ -1,40 +1,18 @@
-"""Hisui's crafting screen (canon gaps G4, 12-14), drawn with Legends: Arceus's own crafting-screen pieces
-(assets/graphics/hisui_craft/, from the game's making.arc by dev/builders/hisui_craft_ui.py) and its item icons: the
-recipes you know as round slots on the left, the one picked on the right with its materials - each row the game's
-material bar, red where you're short - and how many to make. The arrows (or a tap) pick, - / + the count, ENTER or CRAFT
+"""Hisui's crafting screen (canon gaps G4, 12-14; the Royal RPG look 12-20) with Legends: Arceus's own item icons: the
+recipes you know as slots on the left, the one picked on the right with its materials - red where you're short - and
+how many to make. The arrows (or a tap) pick, - / + the count, ENTER or CRAFT
 makes them, ESC goes back. The rules are src/world/hisui_craft.py's."""
-import os
-
 import pygame
 
 from src.states.base import GameState
-from src.ui import theme
-from src.ui.panels import CommandButton
-from src.utils import Utils
+from src.ui import arcade, rpg, theme
 from src.world import hisui_craft
 
-ART = os.path.join(os.path.dirname(__file__), "..", "..", "..", "assets", "graphics", "hisui_craft")
-GOLD = (214, 186, 120)
-SHORT = (214, 70, 60)
-INK = (240, 236, 222)
-COLS, ROWS, SLOT = 5, 4, 108
-GRID = (40, 120)
-INFO = pygame.Rect(610, 112, 600, 470)
-
-
-def _art(name):
-    try:
-        return pygame.image.load(os.path.join(ART, name + ".png")).convert_alpha()
-    except (pygame.error, FileNotFoundError):
-        return None
-
-
-def _tint(img, rgb):
-    if img is None:
-        return None
-    out = img.copy()
-    out.fill(rgb + (255,), special_flags=pygame.BLEND_RGBA_MULT)
-    return out
+SHORT = (230, 120, 100)
+COLS, ROWS, SLOT = 5, 4, 104
+CASE = pygame.Rect(16, 84, 560, 540)
+GRID = (CASE.x + 24, CASE.y + 66)
+INFO = pygame.Rect(592, 84, 672, 540)
 
 
 class CraftState(GameState):
@@ -42,22 +20,14 @@ class CraftState(GameState):
         super().__init__(game)
         self.previous_state = previous_state
         self.kit = kit
-        self.backdrop = getattr(previous_state, "_menu_backdrop", None) or game.screen.copy()
         self.cursor, self.top, self.count = 0, 0, 1
         self.note, self.note_t = "", 0
         f = game.assets.fonts
-        self.btn_back = CommandButton((16, 14, 140, 56), "BACK", f["button"], self.go_back, bg_color=theme.BACK, autosize=False)
-        self.btn_less = CommandButton((INFO.x + 20, INFO.bottom + 30, 64, 60), "-", f["button"], lambda: self._more(-1),
-                                      bg_color=theme.TAB_OFF, autosize=False)
-        self.btn_more = CommandButton((INFO.x + 180, INFO.bottom + 30, 64, 60), "+", f["button"], lambda: self._more(1),
-                                      bg_color=theme.TAB_OFF, autosize=False)
-        self.btn_make = CommandButton((INFO.right - 220, INFO.bottom + 30, 200, 60), "CRAFT", f["button"], self.craft,
-                                      bg_color=(150, 120, 60), autosize=False)
-        self.pics = {k: _art(k) for k in ("inventory_base_select", "inventory_base_unselect", "making_base_material_00",
-                                          "making_base_material_shortage_00", "inventory_base_tab_00", "cursor_00")}
-        self.sel_ring = _tint(self.pics["inventory_base_select"], GOLD)
-        self.short_bar = _tint(self.pics["making_base_material_shortage_00"], SHORT)
-        self.head = _tint(self.pics["inventory_base_tab_00"], GOLD)
+        self.btn_back = rpg.RpgButton((16, 14, 140, 52), "BACK", f["label"], self.go_back)
+        y = INFO.bottom - 80
+        self.btn_less = rpg.RpgButton((INFO.x + 28, y, 60, 56), "-", f["button"], lambda: self._more(-1))
+        self.btn_more = rpg.RpgButton((INFO.x + 188, y, 60, 56), "+", f["button"], lambda: self._more(1))
+        self.btn_make = rpg.RpgButton((INFO.right - 248, y, 220, 56), "CRAFT", f["button"], self.craft, accent=(60, 150, 80))
         self._icons = {}
 
     # ---- what's shown
@@ -151,75 +121,72 @@ class CraftState(GameState):
             self.note_t -= 1
 
     def draw(self):
-        screen, f = self.game.screen, self.game.assets.fonts
+        screen, f, accent = self.game.screen, self.game.assets.fonts, rpg.here()
         story = self.game.story_manager
-        screen.blit(self.backdrop, (0, 0))
-        shade = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
-        shade.fill((10, 14, 12, 236))
-        screen.blit(shade, (0, 0))
-        if self.head is not None:
-            hd = pygame.transform.smoothscale(self.head, (750, 58))
-            screen.blit(hd, hd.get_rect(midtop=(screen.get_width() // 2, 18)))
-        Utils.draw_text_outline(screen, "CRAFTING KIT" if self.kit else "CRAFTING", f["button"], INK,
-                                screen.get_width() // 2, 47, outline_color=(20, 20, 16))
+        arcade.page(screen, "CRAFTING KIT" if self.kit else "CRAFTING", f, accent)
         recipes = self.recipes()
-        if not recipes:
-            Utils.draw_text_outline(screen, "No recipes yet.", f["med"], INK, 320, 300, outline_color=(20, 20, 16))
-        for i, key in enumerate(recipes):
+        rpg.gilded_frame(screen, CASE, accent)
+        rpg.gold_text(screen, "RECIPES", f["s_med"], CASE.x + 28, CASE.y + 38, color=rpg.GOLD_LIGHT)
+        if recipes:
+            rpg.ink_text(screen, "%d / %d" % (self.cursor + 1, len(recipes)), f["label"], CASE.right - 28, CASE.y + 39, align="right", color=rpg.INK_DIM)
+        else:
+            rpg.ink_text(screen, "No recipes yet.", f["s_med"], *CASE.center, align="center", color=rpg.INK_DIM)
+        for i in range(self.top * COLS, (self.top + ROWS) * COLS):
             r = self._slot(i)
-            if r.y < GRID[1] or r.bottom > GRID[1] + ROWS * SLOT:
+            if i >= len(recipes):   # (an empty slot)
+                pygame.draw.rect(screen, rpg.LEATHER_DARK, r, border_radius=6)
+                pygame.draw.rect(screen, rpg.BRONZE, r, 1, border_radius=6)
                 continue
-            base = self.sel_ring if i == self.cursor else self.pics["inventory_base_unselect"]
-            if base is not None:
-                screen.blit(pygame.transform.smoothscale(base, r.size), r.topleft)
-            ic = self.icon(key, 64)
+            on, can = i == self.cursor, hisui_craft.can_make(story, recipes[i])
+            rpg.inset(screen, r, fill=theme.mix(accent, rpg.LEATHER, 0.4) if on else rpg.LEATHER_DARK, line=rpg.GOLD_DARK)
+            if can:
+                rpg.poke_ball(screen, r.center, 38, rpg.GOLD, 40)
+            ic = self.icon(recipes[i], 64)
             if ic is not None:
+                ic.set_alpha(255 if can else 110)
                 screen.blit(ic, ic.get_rect(center=r.center))
-            if not hisui_craft.can_make(story, key):
-                dim = pygame.Surface(r.size, pygame.SRCALPHA)
-                pygame.draw.ellipse(dim, (0, 0, 0, 110), dim.get_rect())
-                screen.blit(dim, r.topleft)
-        n = len(recipes)
-        if n > COLS * ROWS:
-            Utils.draw_text_outline(screen, "%d / %d" % (self.cursor + 1, n), f["small"], INK, GRID[0] + COLS * SLOT // 2,
-                                    GRID[1] + ROWS * SLOT + 14, outline_color=(20, 20, 16))
+            if on:
+                pygame.draw.rect(screen, rpg.GOLD_LIGHT, r, 3, border_radius=6)
+            if can:   # (you have what it takes: a gem)
+                rpg.corner_gem(screen, r.right - 14, r.y + 14, (90, 190, 100), 7)
+        rpg.gilded_frame(screen, INFO, accent)
         item = self.item()
         if item:
             self._draw_item(screen, f, story, item)
-        if self.note_t:
-            Utils.draw_text_outline(screen, self.note, f["med"], GOLD, screen.get_width() // 2, screen.get_height() - 30,
-                                    outline_color=(20, 20, 16))
+        arcade.message(screen, self.note if self.note_t else "Arrows or a tap pick, - and + set how many, ENTER crafts.", f, accent)
         self.game.ui_manager.draw(screen)
 
     def _draw_item(self, screen, f, story, item):
         from src.pokemon import items
-        x, y = INFO.x, INFO.y
+        accent = rpg.here()
+        spot = pygame.Rect(INFO.x + 24, INFO.y + 24, 124, 124)
+        rpg.inset(screen, spot, fill=theme.mix(accent, rpg.LEATHER_DARK, 0.6), line=rpg.GOLD_DARK)
+        rpg.poke_ball(screen, spot.center, 54, rpg.GOLD, 34)
         ic = self.icon(item, 96)
         if ic is not None:
-            screen.blit(ic, (x, y))
-        Utils.draw_text_outline(screen, hisui_craft.label(item), f["button"], INK, x + 110, y + 26, align="left",
-                                outline_color=(20, 20, 16))
-        Utils.draw_text_outline(screen, "In the Bag: %d" % hisui_craft.have(story, item), f["small"], GOLD, x + 110, y + 66,
-                                align="left", outline_color=(20, 20, 16))
-        text = (items.describe(item) if hasattr(items, "describe") else "") or ""
-        Utils.draw_text_outline(screen, str(text)[:70], f["small"], INK, x, y + 112, align="left", outline_color=(20, 20, 16))
-        ry = y + 150
-        for k, need in hisui_craft.BY_ITEM[item][1].items():
-            got = hisui_craft.have(story, k)
-            bar = pygame.Rect(x, ry, INFO.w, 62)
-            if self.pics["making_base_material_00"] is not None:
-                screen.blit(pygame.transform.smoothscale(self.pics["making_base_material_00"], bar.size), bar.topleft)
-            short = got < need * self.count
-            if short and self.short_bar is not None:
-                sb = pygame.transform.smoothscale(self.short_bar, (190, 40))
-                screen.blit(sb, sb.get_rect(midright=(bar.right - 6, bar.centery)))
-            mi = self.icon(k, 48)
+            screen.blit(ic, ic.get_rect(center=spot.center))
+        x, room = spot.right + 24, INFO.right - spot.right - 52
+        name = hisui_craft.label(item)
+        rpg.gold_text(screen, name, arcade.fit((f["button"], f["s_med"]), name, room), x, INFO.y + 44, color=rpg.GOLD_LIGHT)
+        rpg.ink_text(screen, "In the Bag: %d" % hisui_craft.have(story, item), f["label"], x, INFO.y + 78, color=rpg.INK_DIM)
+        rpg.wrapped(screen, items.describe(item) or "", f["caption"], x, INFO.y + 108, room, step=22, rows=2)
+        rpg.divider(screen, INFO.x + 30, INFO.y + 170, INFO.w - 60, gem=accent)
+        needs = list(hisui_craft.BY_ITEM[item][1].items())
+        step = min(68, (INFO.bottom - 100 - (INFO.y + 188)) // max(1, len(needs)))
+        for i, (k, need) in enumerate(needs):
+            got, need = hisui_craft.have(story, k), need * self.count
+            short = got < need
+            bar = pygame.Rect(INFO.x + 24, INFO.y + 188 + i * step, INFO.w - 48, step - 8)
+            rpg.inset(screen, bar, fill=theme.mix((150, 40, 34), rpg.LEATHER_DARK, 0.72) if short else rpg.LEATHER_DARK,
+                      line=SHORT if short else rpg.GOLD_DARK)
+            size = min(48, bar.h - 6)
+            mi = self.icon(k, size)
             if mi is not None:
-                screen.blit(mi, (x + 8, ry + 7))
-            Utils.draw_text_outline(screen, hisui_craft.label(k), f["small"], INK, x + 66, bar.centery, align="left",
-                                    outline_color=(20, 20, 16))
-            Utils.draw_text_outline(screen, "%d / %d" % (got, need * self.count), f["small"], INK if not short else (255, 230, 220),
-                                    bar.right - 70, bar.centery, outline_color=(20, 20, 16))
-            ry += 70
-        Utils.draw_text_outline(screen, "x%d" % self.count, f["button"], INK, INFO.x + 132, INFO.bottom + 60,
-                                outline_color=(20, 20, 16))
+                mi.set_alpha(255)
+                screen.blit(mi, mi.get_rect(center=(bar.x + 36, bar.centery)))
+            rpg.ink_text(screen, hisui_craft.label(k), f["label"], bar.x + 72, bar.centery)
+            rpg.ink_text(screen, "%d / %d" % (got, need), f["s_med"], bar.right - 20, bar.centery, align="right",
+                         color=SHORT if short else (150, 214, 140))
+        rpg.ink_text(screen, "x%d" % self.count, f["button"], (self.btn_less.rect.right + self.btn_more.rect.x) // 2,
+                     self.btn_less.rect.centery, align="center")
+        self.btn_make.active = hisui_craft.can_make(story, item) >= self.count
