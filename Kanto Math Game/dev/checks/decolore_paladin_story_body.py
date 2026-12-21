@@ -32,6 +32,7 @@ for name, flag, team, step in (("Lenora", "dc_pa_r1", [505, 573, 508], "Round on
     settle(200)
 journal("decolore_m4", "The pier, to say goodbye")
 scene(P, (46, 81), (0, 1), "dc_pa_done", "all aboard")
-check(not any(m["id"].startswith("decolore_m") and m["type"] == "MAIN" for m in story.get_active_missions()), "the Journal: the Decolore Islands done")
+check([m["id"] for m in story.get_active_missions() if m["id"].startswith("decolore_m") and m["type"] == "MAIN"] == ["decolore_m38"],
+      "the Journal: after the goodbye, only Alexa's question about the stone (the Key Stone search, decolore_keystone)")
 quiet((P, "PALADIN_FIELDS"))
 print("##### %d failures" % len(fails))

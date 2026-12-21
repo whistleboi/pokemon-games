@@ -104,7 +104,7 @@ if _FROM == "start" or _MADE:   # (Unova's own last save: only a Champion to beg
     else:
         put_at("CASTELIA_CITY")
     print("== a Champion of Unova, back from two years ago, in Castelia City", flush=True)
-GOAL, CHAMPION_FLAG = "dc_pa_done", "dc_pa_done"
+GOAL, CHAMPION_FLAG = "dc_ks_done", "dc_ks_done"
 ENDED = "crashed"
 try:
     ENDED = play_through()
@@ -126,5 +126,5 @@ _miss = [m for m in _all_m[_from:_to] if m not in PER]
 if _miss:
     print("FAIL chapters the Journal never showed:", _miss)
 _ok = ENDED == "CHAMPION" if _STOP == "none" else ENDED.startswith("built so far")
-print(("   ok  " if _ok else "FAIL ") + ("the voyage's end: the goodbye at Paladin's pier" if ENDED == "CHAMPION" else ENDED) + f" | {STATE['battles']} battles, {STATE['puzzles']} minigames, {round(time.time() - T0)} s, at {here()}")
+print(("   ok  " if _ok else "FAIL ") + ("the voyage's end: the Old Key Stone from Alexa" if ENDED == "CHAMPION" else ENDED) + f" | {STATE['battles']} battles, {STATE['puzzles']} minigames, {round(time.time() - T0)} s, at {here()}")
 print("##### %d failures" % (sum(f["kind"] in ("STUCK", "CRASH", "HANG") for f in FIND) + bool(_miss) + (not _ok)))

@@ -51,7 +51,8 @@ for turn in (1, 2):
     settle(200)
     check(story.inventory.get("RARE_CANDY", 0) == candy + 3 and not any(flags.get(f) for f in CUP), "turn %d: the prize, and the ring is open again" % turn)
 check(all(flags.get(f) for f in STORY + ["dc_pa_done"]), "the story's own flags are left alone")
-check(not any(m["id"].startswith("decolore_m") and m["type"] == "MAIN" for m in story.get_active_missions()), "the Journal isn't sent back to the islands")
+check(not any(m["id"].startswith("decolore_m") and m["type"] == "MAIN" and m["id"] != "decolore_m38" for m in story.get_active_missions()),
+      "the Journal isn't sent back to the tournament (only on to the Key Stone search)")
 
 print("3) their own colours")
 import os

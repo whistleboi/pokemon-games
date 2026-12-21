@@ -6,7 +6,7 @@ import json
 import os
 D = json.load(open("assets/data/decolore_area_data.json", encoding="utf-8"))
 T = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
-ms = sorted((m for m in D["JOURNAL_MISSIONS"] if m["id"].startswith("decolore_m") and m["type"] == "MAIN"), key=lambda m: (m["id"] == "decolore_m4", int(m["id"][10:])))
+ms = sorted((m for m in D["JOURNAL_MISSIONS"] if m["id"].startswith("decolore_m") and m["type"] == "MAIN"), key=lambda m: 37.5 if m["id"] == "decolore_m4" else int(m["id"][10:]))   # (the tournament after m37; the Key Stone after it, 12-21)
 ORDER = list(dict.fromkeys(f for m in ms for f in [s["done"] for s in m["steps"]] + [m.get("completed_flag")] if f))
 ORDER += ["dc_cup", "dc_cup_1", "dc_cup_2", "dc_cup_3", "dc_cup_4"]
 at = {f: i for i, f in enumerate(ORDER)}
