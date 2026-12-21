@@ -519,4 +519,49 @@ su = PokemonDetailState(g, _e, pm, roster=list(_team7)); g.change_state(su); sna
 pm = PokemonPartyMenuState(g, town, context="forced_switch"); g.change_state(pm); snap(pm, "party_egg")
 story.player_team = _old_team
 g.change_state(town)
+print("14) batch 8: the Journal and the menus")
+from src.states.systems.journal import JournalState
+from src.states.systems.home_menu import HomeMenuState, entries_for
+from src.states.systems.device_menu import DeviceMenuState, DEVICES
+from src.states.menus import (MainMenuState, CharacterSelectionState, RegionSelectionState, RivalSelectionState,
+                              DifficultySelectionState, LoadingState)
+story.story_flags["got_poketch"] = story.story_flags["sm_rotom_dex"] = True
+story.player_team = list(_team7); _e.is_egg = False
+_home = story.current_area_key
+_starts = {r: cfg.get("start_area") for r, cfg in story.get_region_starts()}
+for t_ in ("STORY", "SIDE", "FEATS"):
+    jn = JournalState(g, town, t_); g.change_state(jn); snap(jn, "journal_" + t_.lower())
+g.change_state(town); town.draw()
+mn = HomeMenuState(g, town, entries_for(town)); g.change_state(mn); mn.cursor = 2; snap(mn, "menu")
+check(mn.panel.top >= 0 and mn.panel.bottom <= g.height and all(mn.panel.contains(b.rect) for b in mn._rows()), "the MENU's rows are all inside it, on the screen")
+mn.ask_quit(); snap(mn, "menu_quit"); mn.cancel_quit()
+for r_ in ("KANTO", "JOHTO", "SINNOH", "UNOVA", "KALOS", "ALOLA", "PALDEA", "HISUI"):
+    story.current_area_key = _starts[r_]
+    dm_ = DeviceMenuState(g, town, entries_for(town), DEVICES[r_]); g.change_state(dm_); dm_.t = 999; dm_.update(); snap(dm_, "device_" + r_.lower())
+story.current_area_key = _starts["ORRE"]; story.story_flags.update({"orre_kids_grid": True, "orre_got_jail_key": True, "orre_part2": True})
+story.story_flags["xd_strategy_memo"] = True
+g.data.data.setdefault("seen_pokemon", []).extend([196, 197, 296])
+for t_ in ("STORY", "FEATS", "mail", "snag", "monitor", "memo"):
+    jn = JournalState(g, town, t_); g.change_state(jn)
+    jn.set_tab(t_); snap(jn, "pda_" + t_.lower())
+story.current_area_key = _home
+check("memo" in jn.tab_buttons and jn.tab_buttons["STORY"].rect.x > jn.btn_back.rect.right + 180, "the P*DA's seven tabs, the Strategy Memo too, clear of its title")
+mm = MainMenuState(g); g.change_state(mm); snap(mm, "title")
+cs = CharacterSelectionState(g); cs.selected_idx = 0; cs.input_name = "RED"; g.change_state(cs); snap(cs, "new_character")
+cs.handle_events([pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=cs.hits[3][1].center)])
+check(cs.selected_idx == 3, "a tap on a small picture picks that look")
+rs = RegionSelectionState(g); g.change_state(rs); snap(rs, "new_region")
+check(all(not a.colliderect(b) for i, a in enumerate(rs.rects) for b in rs.rects[i + 1:] + [rs.bar_rect]), f"a card for each region ({len(rs.rects)}), none over another")
+rs.handle_events([pygame.event.Event(pygame.MOUSEMOTION, pos=rs.rects[6].center, rel=(1, 0), buttons=(0, 0, 0))])
+rs.handle_events([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RIGHT, mod=0, unicode="")])
+check(rs.selected_idx == 7, "the pointer and the arrows move one highlight")
+rs = RegionSelectionState(g, mode="move", return_state=town); g.change_state(rs); snap(rs, "move_region")
+rv = RivalSelectionState(g, region="HOENN", on_done=lambda: None); g.change_state(rv); snap(rv, "new_rival")
+df = DifficultySelectionState(g, lambda: None, lambda: None); g.change_state(df); snap(df, "new_level")
+check(all(not a.colliderect(b) for i, a in enumerate(df.card_rects) for b in df.card_rects[i + 1:] + [df.settings_rect, df.bar_rect]), "the math levels' cards don't overlap")
+lg = LoadingState(g); snap(lg, "loading")
+from src.states.version_pick import VersionState
+vs = VersionState(g, "KALOS", lambda: town); g.change_state(vs); vs.show_choices(); snap(vs, "new_version")
+story.player_team = _old_team
+g.change_state(town)
 print(f"##### {len(fails)} failures")

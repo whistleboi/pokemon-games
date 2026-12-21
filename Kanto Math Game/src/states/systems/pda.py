@@ -4,8 +4,6 @@ snagged, purified) and SPOT MONITOR (each Poke Spot's tray and visitor: src/worl
 The mail is read from story flags (MAIL below: each arrives when its flag is set), so nothing has to post it."""
 import pygame
 
-from src.ui import theme
-
 ACCENT = (52, 120, 196)
 TABS = [("journal", "JOURNAL"), ("mail", "MAIL"), ("snag", "SNAG LIST"), ("monitor", "MONITOR"), ("memo", "MEMO")]
 MEMO_FLAG = "xd_strategy_memo"   # (XD's Strategy Memo, from the Pre Gym - Orre canon gaps G5, 12-13: the tab shows once you have it)
@@ -113,21 +111,26 @@ def rows(game, tab):
 
 
 def draw(state, screen, rect, scroll):
-    """A tab's rows in rect (two lines each), from scroll."""
+    """A tab's rows in rect (a title, and up to two lines under it), from scroll."""
+    from src.ui import rpg
+    from src.ui.dialogue import wrap_text
     f = state.game.assets.fonts
-    theme.draw_panel(screen, rect)
+    rpg.gilded_frame(screen, rect, ACCENT)
     rs = rows(state.game, state.tab)
-    y = rect.y + 14
-    shown = 0
+    y, shown = rect.y + 18, 0
+    foot = rect.bottom - (68 if len(rs) > 9 or scroll else 16)   # (a long list: UP and DOWN under it)
     for title, body in rs[scroll:]:
-        if y + 58 > rect.bottom - 8:
+        lines = wrap_text(body, f["caption"], rect.w - 100)[:2] if body else []
+        h = 38 + 23 * len(lines) + (4 if lines else 0)
+        if y + h > foot:
             break
-        r = pygame.Rect(rect.x + 12, y, rect.w - 24, 54 if body else 34)
-        theme.card(screen, r, accent=ACCENT, radius=10)
-        theme.shadow_text(screen, title, f["label"], r.x + 14, r.y + 4)
-        if body:
-            from src.ui.slot_list import fit
-            theme.shadow_text(screen, fit(f["caption"], body, r.w - 28), f["caption"], r.x + 14, r.y + 30, color=(70, 80, 100))
-        y = r.bottom + 6
+        r = pygame.Rect(rect.x + 18, y, rect.w - 36, h)
+        done = "PURIFIED" in title or "SNAGGED" in title
+        rpg.inset(screen, r, fill=rpg.LEATHER_DARK, line=rpg.GOLD_DARK)
+        rpg.corner_gem(screen, r.x + 22, r.y + 19, rpg.GOLD if done else ACCENT, 6)
+        rpg.ink_text(screen, title, f["label"], r.x + 42, r.y + 19)
+        for k, line in enumerate(lines):
+            rpg.ink_text(screen, line, f["caption"], r.x + 42, r.y + 46 + k * 23, color=rpg.INK_DIM)
+        y = r.bottom + 8
         shown += 1
     return len(rs), shown

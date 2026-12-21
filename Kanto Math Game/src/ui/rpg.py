@@ -257,6 +257,35 @@ class RpgButton(CommandButton):
         ink_text(surface, str(self.text), f, x, r.centery, align="center", color=col)
 
 
+def plate(surface, rect, text, font, accent=GOLD, gem=False, active=False):
+    """A gilded button's look where the screen reads the tap itself (a plain rect of its own)."""
+    key = ("plate", tuple(rect), text, tuple(accent), gem, id(font))
+    b = _CACHE.get(key)
+    if b is None:
+        b = _CACHE[key] = RpgButton(rect, text, font, lambda: None, accent=accent, gem=gem)
+    b.active = active
+    b.draw(surface)
+
+
+def message_bar(surface, rect, text, font, accent=None, room=None):
+    """The gilded bar along the bottom and its line (smaller if it's too long for room)."""
+    gilded_frame(surface, rect, accent, radius=10)
+    room = (room or rect.w) - 60
+    if font.size(text)[0] > room:
+        font = theme.readable_font(font, text, pygame.Rect(0, 0, room, rect.h))
+    ink_text(surface, text, font, rect.x + 30, rect.centery)
+
+
+def ask_box(surface, rect, title, font, accent):
+    """The map dimmed and a gilded box over it, its question at the top (the buttons are the screen's own)."""
+    dim = pygame.Surface(surface.get_size(), pygame.SRCALPHA)
+    dim.fill((0, 0, 0, 160))
+    surface.blit(dim, (0, 0))
+    gilded_frame(surface, rect, accent, radius=14)
+    gold_text(surface, title, font, rect.centerx, rect.y + 42, align="center", color=GOLD_LIGHT)
+    divider(surface, rect.x + 40, rect.y + 70, rect.w - 80, gem=accent)
+
+
 def hint_chips(surface, hints, font, y=None, right=None):
     """Button hints along the bottom right: [(key, words)], each key in a small gold chip."""
     W = surface.get_width()

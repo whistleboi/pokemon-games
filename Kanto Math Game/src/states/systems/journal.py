@@ -4,10 +4,7 @@
 import math
 import pygame
 from src.states.base import GameState
-from src.ui.panels import CommandButton
-from src.ui import theme
-from src.utils import Utils
-from src.config import WHITE
+from src.ui import rpg, theme
 
 TABS = ("STORY", "SIDE", "FEATS")
 GOLD = (232, 176, 40)
@@ -30,7 +27,6 @@ class JournalState(GameState):
         self.tab = tab or ("SIDE" if tracked and str(tracked.get("type", "")).upper() != "MAIN" else "STORY")
 
         f = game.assets.fonts
-        H = theme.HEADER_H
         self.tab_buttons = {}
         # Orre: the book is the P*DA (its look, plus MAIL / SNAG LIST / MONITOR: src/states/systems/pda.py; Orre batch 8d)
         self.pda = str(game.story_manager.get_current_region() or "").upper() == "ORRE"
@@ -40,31 +36,30 @@ class JournalState(GameState):
             self._build_rows()
             return
         self.ROWS = 7
-        self.btn_back = CommandButton((16, 14, 140, 56), "BACK", f["button"], self.go_back, bg_color=theme.BACK,
-                                      autosize=False)
+        self.btn_back = rpg.RpgButton((20, 16, 116, 48), "BACK", f["button"], self.go_back, gem=False)
         from src.states.systems import pda
         tabs = [(t, t) for t in TABS] + [(k, label) for k, label in pda.tabs(game) if k != "journal"]
-        x = game.width - 24
+        x = game.width - 20
         for key, label in reversed(tabs):
-            w = max(120, f["label"].size(label)[0] + 30)
+            w = max(104, f["label"].size(label)[0] + 26)
             x -= w
-            self.tab_buttons[key] = CommandButton((x, 18, w - 8, 48), label, f["label"], (lambda k=key: self.set_tab(k)),
-                                                  bg_color=pda.ACCENT, autosize=False)
-            x -= 4
+            self.tab_buttons[key] = rpg.RpgButton((x, 18, w, 44), label, f["label"], (lambda k=key: self.set_tab(k)),
+                                                  accent=pda.ACCENT, gem=False)
+            x -= 8
         self.tab_buttons = dict(reversed(list(self.tab_buttons.items())))   # (left to right)
-        self.bar_rect = pygame.Rect(16, game.height - 86, game.width - 32, 78)
-        top = H + 16
-        self.list_rect = pygame.Rect(24, top, 470, self.bar_rect.top - 12 - top)
-        self.detail_rect = pygame.Rect(self.list_rect.right + 16, top, game.width - 24 - self.list_rect.right - 16,
+        self.bar_rect = pygame.Rect(20, game.height - 80, game.width - 40, 62)
+        top = 88
+        self.list_rect = pygame.Rect(20, top, 480, self.bar_rect.top - 12 - top)
+        self.detail_rect = pygame.Rect(self.list_rect.right + 14, top, game.width - 20 - self.list_rect.right - 14,
                                        self.list_rect.h)
-        arrow_y = self.list_rect.bottom - 52
-        self.btn_up = CommandButton((self.list_rect.x + 12, arrow_y, 110, 42), "UP", f["label"],
-                                    lambda: self.scroll(-1), bg_color=theme.ACCENT["journal"], autosize=False)
-        self.btn_down = CommandButton((self.list_rect.right - 12 - 110, arrow_y, 110, 42), "DOWN", f["label"],
-                                      lambda: self.scroll(1), bg_color=theme.ACCENT["journal"], autosize=False)
+        arrow_y = self.list_rect.bottom - 58
+        self.btn_up = rpg.RpgButton((self.list_rect.x + 18, arrow_y, 100, 40), "UP", f["label"],
+                                    lambda: self.scroll(-1), accent=pda.ACCENT, gem=False)
+        self.btn_down = rpg.RpgButton((self.list_rect.right - 18 - 100, arrow_y, 100, 40), "DOWN", f["label"],
+                                      lambda: self.scroll(1), accent=pda.ACCENT, gem=False)
         d = self.detail_rect
-        self.btn_guide = CommandButton((d.right - 24 - 240, d.bottom - 24 - 62, 240, 62), "GUIDE ME", f["button"],
-                                       self.toggle_guide, bg_color=theme.RUN, autosize=False)
+        self.btn_guide = rpg.RpgButton((d.right - 28 - 220, d.bottom - 28 - 56, 220, 56), "GUIDE ME", f["button"],
+                                       self.toggle_guide, accent=(60, 150, 90))
         self.guide_buttons = [self.btn_guide]
         self._build_rows()
 
@@ -138,13 +133,8 @@ class JournalState(GameState):
         return self.pda and self.tab not in TABS
 
     def _tab_colours(self):
-        if self.pda:
-            from src.states.systems import pda
-            for name, b in self.tab_buttons.items():
-                b.bg_color = theme.BAG if name == self.tab else pda.ACCENT
-        else:
-            for name, b in self.tab_buttons.items():
-                b.on = name == self.tab
+        for name, b in self.tab_buttons.items():   # (the P*DA's gilded tabs: active; the book's: on)
+            b.on = b.active = name == self.tab
 
     def set_tab(self, name):
         self.tab = "STORY" if name == "journal" else name   # ("journal": the P*DA's old first tab)
@@ -159,8 +149,8 @@ class JournalState(GameState):
         r = self.list_rect
         if not self.pda:   # a line of the left page
             return pygame.Rect(r.x + 34, r.y + 82 + k * 38, r.w - 34, 38)
-        h = (r.h - 12 - 64 - (self.ROWS - 1) * 8) // self.ROWS
-        return pygame.Rect(r.x + 12, r.y + 12 + k * (h + 8), r.w - 24, h)
+        h = (r.h - 18 - 66 - (self.ROWS - 1) * 7) // self.ROWS
+        return pygame.Rect(r.x + 18, r.y + 18 + k * (h + 7), r.w - 36, h)
 
     def scroll(self, step):
         if self._pda_tab():
@@ -201,7 +191,7 @@ class JournalState(GameState):
         tracked = guide.tracked_mission(self.game)
         on = bool(m and tracked and tracked.get("id") == m["id"])
         self.btn_guide.text = "GUIDING" if on else "GUIDE ME"
-        self.btn_guide.bg_color = theme.BAG if on else theme.RUN
+        self.btn_guide.bg_color, self.btn_guide.active = theme.BAG if on else theme.RUN, on
         row = self._row() or {}
         live = not row.get("chapter") or row["chapter"]["state"] == "now"
         self.btn_guide.set_visibility(bool(m) and m["status"] == "ACTIVE" and live)
@@ -243,9 +233,9 @@ class JournalState(GameState):
 
     # ------------------------------------------------------------------ drawing
     def _chip(self, screen, rect, text, color, font):
-        pygame.draw.rect(screen, color, rect, border_radius=rect.h // 2)
-        tc, oc = theme.text_on(color)
-        Utils.draw_text_outline(screen, text, font, tc, rect.centerx, rect.centery, outline_color=oc, thickness=1)
+        pygame.draw.rect(screen, theme.shade(color, 0.7), rect, border_radius=6)
+        pygame.draw.rect(screen, theme.mix(color, rpg.GOLD_LIGHT, 0.4), rect, 1, border_radius=6)
+        rpg.ink_text(screen, text, font, rect.centerx, rect.centery, align="center")
 
     def _where(self, mission, chapter=None):
         from src.world import guide
@@ -261,7 +251,7 @@ class JournalState(GameState):
 
     def draw(self):
         if self.pda:
-            return self._draw_classic()
+            return self._draw_pda()
         return self._draw_turning()
 
     # ------------------------------------------------------------------------------- page turns (12-14)
@@ -368,58 +358,52 @@ class JournalState(GameState):
         if edge:
             pygame.draw.line(screen, (150, 120, 80), edge[0], edge[1], 2)
 
-    def _draw_classic(self):
-        from src.ui.dialogue import wrap_text
+    def _draw_pda(self):
+        """Orre's P*DA (the Royal RPG look): the book's lists on the left, the row picked on the right, or one of its own
+        tabs over the whole width (src/states/systems/pda.py)."""
         from src.ui.slot_list import fit
         from src.world import guide, feats
-        screen = self.game.screen
-        f = self.game.assets.fonts
-        accent = theme.ACCENT["journal"]
-        if self.pda:
-            from src.states.systems import pda
-            accent = pda.ACCENT
-            theme.menu_background(screen, accent, "P  DA", f["button"], title_x=176)
-            sx = 176 + f["button"].size("P ")[0] - f["button"].size(" ")[0] // 2   # (the font has no star: drawn between P and DA)
-            sy, r = theme.HEADER_H // 2, 9
-            import math as _m
-            pts = [(sx + (r if k % 2 == 0 else r * 0.45) * _m.cos(_m.pi / 2 + k * _m.pi / 5),
-                    sy - (r if k % 2 == 0 else r * 0.45) * _m.sin(_m.pi / 2 + k * _m.pi / 5)) for k in range(10)]
-            pygame.draw.polygon(screen, (255, 232, 120), pts)
-            if self._pda_tab():
-                full = self.list_rect.union(self.detail_rect)
-                total, shown = pda.draw(self, screen, full, self.pda_scroll)
-                self.btn_up.set_visibility(self.pda_scroll > 0)
-                self.btn_down.set_visibility(self.pda_scroll + shown < total)
-                self.btn_guide.set_visibility(False)
-                bf = f["s_med"]
-                theme.draw_textbox(screen, self.bar_rect)
-                hint = {"mail": "Your e-mail, newest first.", "snag": "Every Shadow Pokemon in Orre, and where it is.",
-                        "monitor": "Snacks on a Poke Spot's tray bring visitors."}[self.tab]
-                theme.shadow_text(screen, hint, bf, self.bar_rect.x + 32, self.bar_rect.centery - bf.get_height() // 2 - 2)
-                self.game.ui_manager.draw(screen)
-                return
-        else:
-            theme.menu_background(screen, accent, "QUEST BOOK", f["button"], title_x=176)
+        from src.states.systems import pda
+        screen, f, accent = self.game.screen, self.game.assets.fonts, pda.ACCENT
+        rpg.leather_background(screen, accent)
+        cx = 238
+        rpg.ribbon(screen, cx, 14, "P  DA", f["button"], accent, min_w=136)
+        pts = [(cx - 15 + (9 if k % 2 == 0 else 4) * math.cos(math.pi / 2 + k * math.pi / 5),   # (the font has no star)
+                40 - (9 if k % 2 == 0 else 4) * math.sin(math.pi / 2 + k * math.pi / 5)) for k in range(10)]
+        pygame.draw.polygon(screen, (255, 232, 120), pts)
+        if self._pda_tab():
+            total, shown = pda.draw(self, screen, self.list_rect.union(self.detail_rect), self.pda_scroll)
+            self.btn_up.set_visibility(self.pda_scroll > 0)
+            self.btn_down.set_visibility(self.pda_scroll + shown < total)
+            self.btn_guide.set_visibility(False)
+            hint = {"mail": "Your e-mail, newest first.", "snag": "Every Shadow Pokemon in Orre, and where it is.",
+                    "memo": "Every Orre Pokemon you've seen, and what beats it.",
+                    "monitor": "Snacks on a Poke Spot's tray bring visitors."}.get(self.tab, "")
+            rpg.message_bar(screen, self.bar_rect, hint, f["label"], accent)
+            self.game.ui_manager.draw(screen)
+            return
         tracked = guide.tracked_mission(self.game)
         mouse = pygame.mouse.get_pos()
 
         # The list.
-        theme.draw_panel(screen, self.list_rect)
+        rpg.gilded_frame(screen, self.list_rect, accent)
         if not self.rows:
             empty = {"STORY": "No story yet.", "SIDE": "No errands yet.", "FEATS": "No feats here."}[self.tab]
-            theme.shadow_text(screen, empty, f["label"], self.list_rect.centerx, self.list_rect.y + 60,
-                              color=(220, 226, 244), shadow=theme.MENU_BG, align="center")
+            rpg.ink_text(screen, empty, f["label"], self.list_rect.centerx, self.list_rect.y + 60, align="center", color=rpg.INK_DIM)
         for k in range(self.ROWS):
             i = self.scroll_idx + k
             if i >= len(self.rows):
                 break
             row, r = self.rows[i], self.row_rect(k)
-            done = row["done"]
-            indent = 28 if row["kind"] == "chapter" else 0
+            done, on = row["done"], i == self.selected
+            indent = 26 if row["kind"] == "chapter" else 0
             rr = pygame.Rect(r.x + indent, r.y, r.w - indent, r.h)
             now = row["kind"] == "chapter" and row["chapter"]["state"] == "now"
-            theme.card(screen, rr, hover=rr.collidepoint(mouse), selected=i == self.selected, accent=accent,
-                       fill=(220, 224, 234) if done and row["kind"] != "chapter" else theme.TEXTBOX, radius=10)
+            lit = on or rr.collidepoint(mouse)
+            rpg.inset(screen, rr, fill=theme.mix(accent, rpg.LEATHER_DARK, 0.6) if lit else rpg.LEATHER_DARK,
+                      line=rpg.GOLD if lit else rpg.GOLD_DARK)
+            if on:
+                pygame.draw.rect(screen, rpg.GOLD, rr, 2, border_radius=6)
             if row["kind"] == "arc":
                 tag, col = f"ARC {row['n']}", theme.FIGHT
             elif row["kind"] == "chapter":
@@ -430,35 +414,35 @@ class JournalState(GameState):
                 nxt = row["next"]
                 tag = "DONE" if nxt is None else feats.TIER_NAMES[min(nxt, 4)].upper()
                 col = MEDALS[min((len(row["tiers"]) - 1) if nxt is None else nxt, 4)]
-            chip = pygame.Rect(rr.x + 10, rr.centery - 12, 84, 24)
+            chip = pygame.Rect(rr.x + 10, rr.centery - 13, 84, 26)
             self._chip(screen, chip, tag, col, f["caption"])
-            tw = rr.right - 40 - chip.right - 12
-            title = row["title"]
+            right = rr.right - 38
             if row["kind"] == "feat" and row["next"] is not None:
-                title = f"{title}  {min(row['value'], row['tiers'][row['next']][0])}/{row['tiers'][row['next']][0]}"
+                goal = row["tiers"][row["next"]][0]
+                count = f"{min(row['value'], goal)}/{goal}"
+                rpg.gold_text(screen, count, f["caption"], right, rr.centery, align="right", color=rpg.GOLD_LIGHT)
+                right -= f["caption"].size(count)[0] + 10
             dim = done and row["kind"] != "chapter"
-            theme.shadow_text(screen, fit(f["label"], title, tw), f["label"], chip.right + 12,
-                              rr.centery - f["label"].get_height() // 2, color=(120, 126, 146) if dim else theme.TEXT)
-            if row["kind"] == "chapter":
-                dot = theme.POKEMON if done else (GOLD if now else theme.TAB_OFF)
-            elif row["mission"] is not None:
+            rpg.ink_text(screen, fit(f["label"], row["title"], right - chip.right - 12), f["label"], chip.right + 12, rr.centery,
+                         color=rpg.INK_DIM if dim else rpg.INK)
+            if row["mission"] is not None and row["kind"] != "chapter":
                 dot = theme.POKEMON if done else (theme.BAG if tracked and tracked.get("id") == row["mission"]["id"] else theme.RUN)
             else:
-                dot = theme.POKEMON if done else theme.TAB_OFF
-            pygame.draw.circle(screen, dot, (rr.right - 20, rr.centery), 8)
+                dot = theme.POKEMON if done else (GOLD if now else theme.TAB_OFF)
+            rpg.corner_gem(screen, rr.right - 20, rr.centery, dot, 8)
         if len(self.rows) > self.ROWS:
             first, last = self.scroll_idx + 1, min(len(self.rows), self.scroll_idx + self.ROWS)
-            Utils.draw_text_outline(screen, f"{first}-{last} of {len(self.rows)}", f["label"], WHITE,
-                                    self.list_rect.centerx, self.btn_up.rect.centery)
+            rpg.ink_text(screen, f"{first}-{last} of {len(self.rows)}", f["label"], self.list_rect.centerx, self.btn_up.rect.centery,
+                         align="center", color=rpg.INK_DIM)
         self.btn_up.set_visibility(self.scroll_idx > 0)
         self.btn_down.set_visibility(self.scroll_idx + self.ROWS < len(self.rows))
 
         # The row picked, in full.
         d = self.detail_rect
         row = self._row()
-        theme.card(screen, d, radius=16)
+        rpg.gilded_frame(screen, d, accent)
         if row and row["kind"] == "feat":
-            self._draw_feat(screen, d, row)
+            self._pda_feat(screen, d, row, accent)
         elif row:
             m, ch = row["mission"], row.get("chapter")
             hidden = ch is not None and ch["state"] == "later"
@@ -482,66 +466,49 @@ class JournalState(GameState):
                 top, head = "SIDE", row["title"]
                 body = m.get("desc", "")
                 status = "DONE" if m["status"] == "COMPLETED" else "NOW"
-            chip = pygame.Rect(d.x + 24, d.y + 22, f["caption"].size(top)[0] + 28, 30)
+            x, w = d.x + 28, d.w - 56
+            chip = pygame.Rect(x, d.y + 26, f["caption"].size(top)[0] + 28, 30)
             self._chip(screen, chip, top, theme.FIGHT if row["kind"] != "side" else theme.RUN, f["caption"])
             st = pygame.Rect(chip.right + 10, chip.y, f["caption"].size(status)[0] + 24, 30)
             self._chip(screen, st, status, theme.POKEMON if status == "DONE" else (GOLD if status == "NOW" else theme.TAB_OFF),
                        f["caption"])
-            y = chip.bottom + 18
-            for line in wrap_text(head, f["s_med"], d.w - 48)[:2]:
-                theme.shadow_text(screen, line, f["s_med"], d.x + 24, y)
-                y += 34
-            y += 10
-            pygame.draw.line(screen, (214, 218, 228), (d.x + 24, y), (d.right - 24, y), 2)
-            y += 16
-            for line in wrap_text(body, f["label"], d.w - 48)[:7]:
-                theme.shadow_text(screen, line, f["label"], d.x + 24, y)
-                y += 28
-            ry = d.bottom - 24 - 62 - 58
+            y = rpg.wrapped(screen, head, f["s_med"], x, chip.bottom + 34, w, step=34, rows=2, color=rpg.GOLD_LIGHT)
+            rpg.divider(screen, x, y, w, gem=accent)
+            rpg.wrapped(screen, body, f["label"], x, y + 32, w, step=28, rows=7)
+            ry = self.btn_guide.rect.y
             where = None if hidden or not m else self._where(m, ch)
-            if where and status != "DONE":
-                theme.shadow_text(screen, "Where", f["caption"], d.x + 24, ry, color=(110, 116, 136))
-                theme.shadow_text(screen, where, f["label"], d.x + 24, ry + 22, color=(40, 110, 170))
-            elif row["kind"] == "side" and m.get("reward") and m.get("reward") != "None":
-                theme.shadow_text(screen, "Reward", f["caption"], d.x + 24, ry, color=(110, 116, 136))
-                theme.shadow_text(screen, str(m["reward"]), f["label"], d.x + 24, ry + 22, color=(40, 110, 170))
+            word, value = ("Where", where) if where and status != "DONE" else (
+                ("Reward", str(m["reward"])) if row["kind"] == "side" and m.get("reward") and m.get("reward") != "None" else (None, None))
+            if word:
+                box = pygame.Rect(x, ry, self.btn_guide.rect.x - x - 16, 56)
+                rpg.inset(screen, box)
+                rpg.gold_text(screen, word, f["caption"], box.x + 16, box.y + 16)
+                rpg.ink_text(screen, fit(f["label"], value, box.w - 30), f["label"], box.x + 16, box.y + 38)
         else:
-            theme.shadow_text(screen, "Explore to find more!", f["s_med"], d.centerx, d.centery, align="center")
+            rpg.ink_text(screen, "Explore to find more!", f["s_med"], d.centerx, d.centery, align="center")
 
         # The bar: who's being guided.
         line = f"Guiding: {tracked['text']}" if tracked else "Pick a chapter or errand, then GUIDE ME to follow it."
-        bf = f["s_med"]
-        theme.draw_textbox(screen, self.bar_rect)
-        theme.shadow_text(screen, fit(bf, line, self.bar_rect.w - 64), bf, self.bar_rect.x + 32,
-                          self.bar_rect.centery - bf.get_height() // 2 - 2)
+        rpg.message_bar(screen, self.bar_rect, fit(f["label"], line, self.bar_rect.w - 60), f["label"], accent)
         self.game.ui_manager.draw(screen)
 
-    def _draw_feat(self, screen, d, row):
-        from src.ui.dialogue import wrap_text
+    def _pda_feat(self, screen, d, row, accent):
         from src.world import feats
-        f = self.game.assets.fonts
-        feat = row["feat"]
-        chip = pygame.Rect(d.x + 24, d.y + 22, 96, 30)
-        self._chip(screen, chip, "FEAT", theme.MEGA, f["caption"])
-        y = chip.bottom + 18
-        theme.shadow_text(screen, row["title"], f["s_med"], d.x + 24, y)
-        y += 40
-        for line in wrap_text(feat.get("desc", ""), f["label"], d.w - 48)[:2]:
-            theme.shadow_text(screen, line, f["label"], d.x + 24, y)
-            y += 28
-        y += 8
-        theme.shadow_text(screen, f"So far: {row['value']:,}", f["label"], d.x + 24, y, color=(40, 110, 170))
-        y += 40
+        f, feat, x, w = self.game.assets.fonts, row["feat"], d.x + 28, d.w - 56
+        self._chip(screen, pygame.Rect(x, d.y + 26, 86, 30), "FEAT", theme.MEGA, f["caption"])
+        rpg.gold_text(screen, row["title"], f["s_med"], x, d.y + 90, color=rpg.GOLD_LIGHT)
+        y = rpg.wrapped(screen, feat.get("desc", ""), f["label"], x, d.y + 128, w, step=28, rows=2)
+        rpg.ink_text(screen, f"So far: {row['value']:,}", f["label"], x, y + 6, color=rpg.INK_DIM)
+        rpg.divider(screen, x, y + 32, w, gem=accent)
+        y += 60
         for i, (goal, reward, paid) in enumerate(row["tiers"]):
-            name = feats.TIER_NAMES[min(i, 4)]
-            pygame.draw.circle(screen, MEDALS[min(i, 4)] if paid or row["value"] >= goal else theme.TAB_OFF,
-                               (d.x + 40, y + 14), 12)
-            theme.shadow_text(screen, f"{name}: {goal:,}", f["label"], d.x + 62, y + 2,
-                              color=theme.TEXT if not paid else (120, 126, 146))
-            theme.shadow_text(screen, feats.reward_words(self.game, reward) + ("  (received)" if paid else ""),
-                              f["caption"], d.x + 260, y + 6, color=(110, 116, 136))
+            got = paid or row["value"] >= goal
+            rpg.corner_gem(screen, x + 14, y, MEDALS[min(i, 4)] if got else theme.TAB_OFF, 11)
+            rpg.ink_text(screen, f"{feats.TIER_NAMES[min(i, 4)]}: {goal:,}", f["label"], x + 38, y, color=rpg.INK_DIM if paid else rpg.INK)
+            rpg.ink_text(screen, feats.reward_words(self.game, reward) + ("  (received)" if paid else ""), f["caption"], x + 240, y,
+                         color=rpg.INK_DIM)
             y += 40
-            if y > d.bottom - 40:
+            if y > d.bottom - 30:
                 break
 
     # ------------------------------------------------------------------ the notebook (src/ui/book.py)

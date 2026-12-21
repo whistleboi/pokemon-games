@@ -4,19 +4,13 @@ can open on the right. Math Stats and Journal progress are here too.
 12-06, Jordan: "could it open up as a pop up menu on screen like the games" (FireRed's start menu as the picture): the
 MENU is a list that pops up over the map - the arrows move its cursor, ENTER / X / SPACE open, ESC / M close (EXIT too),
 a tap opens a row, a tap off it closes. The party and journey cards are left to POKEMON and STATS."""
-import math as _math
 import types
 
 import pygame
 
-from src.minigames.base import icon
 from src.states.base import GameState
 from src.states.menu_grid import MenuGridState, _glyph
-from src.ui import theme
-from src.ui.panels import CommandButton
-from src.utils import Utils
-
-COLS = 4
+from src.ui import rpg, theme
 
 
 def journal_progress(story, region=None):
@@ -125,38 +119,26 @@ class HomeMenuState(MenuGridState):
         self.mission_fn = mission
         rows = [types.SimpleNamespace(text=t, callback=(self.ask_quit if c == "quit" else self._and_back(c)), bg_color=b) for t, c, b in entries]
         super().__init__(game, previous_state, rows)
-        w, h, H = game.width, game.height, theme.HEADER_H
-        self.panel = screen_rect = pygame.Rect(0, 0, w, h)
-        x0, top, gap = 660, H + 16, 10
-        tile_w = (w - 16 - x0 - (COLS - 1) * gap) // COLS
-        n_rows = max(1, _math.ceil(len(self.tiles) / COLS))
-        tile_h = min(140, (h - top - 16 - (n_rows - 1) * gap) // n_rows)
-        for i, b in enumerate(self.tiles):
-            r, c = divmod(i, COLS)
-            b.rect = pygame.Rect(x0 + c * (tile_w + gap), top + r * (tile_h + gap), tile_w, tile_h)
-            icon_img = _glyph(b.label, min(56, tile_h - 44), game)
-            ink = icon_img.get_bounding_rect()  # (just the picture, so it's truly centred)
-            b.icon_surf = icon_img.subsurface(ink) if ink.w and ink.h else icon_img
-        self.btn_close.rect = pygame.Rect(w - 16 - 150, 14, 150, 56)
-        self.party_rects = [pygame.Rect(16, top + i * 92, 316, 84) for i in range(6)]
-        self.info = pygame.Rect(342, top, 306, h - top - 16)
-        self.quitting, self.quit_buttons = False, []
+        w, h = game.width, game.height
+        self.quitting = False
         f = game.assets.fonts
+        self._parts = {}
         # (the pop-up: a column of rows over the map's right side, the map itself behind it, not dimmed)
         self.backdrop = getattr(previous_state, "_menu_backdrop", None) or game.screen.copy()
-        row_h = 36 if len(self.tiles) <= 15 else 32
+        n = len(self.tiles) + 1
+        row_h = min(36 if n <= 16 else 34, (h - 24 - 40) // n)
         pw = 300
-        ph = (len(self.tiles) + 1) * row_h + 28
+        ph = n * row_h + 40
         self.panel = pygame.Rect(w - 176 - pw, max(12, min(84, h - ph - 12)), pw, ph)
-        for i, b in enumerate(self.tiles):
-            b.rect = pygame.Rect(self.panel.x + 10, self.panel.y + 14 + i * row_h, pw - 20, row_h)
-        self.btn_close.rect = pygame.Rect(self.panel.x + 10, self.panel.y + 14 + len(self.tiles) * row_h, pw - 20, row_h)
+        for i, b in enumerate(self.tiles + [self.btn_close]):   # (EXIT below a gold line)
+            b.rect = pygame.Rect(self.panel.x + 14, self.panel.y + 14 + i * row_h + (12 if b is self.btn_close else 0), pw - 28, row_h)
         self.row_h = row_h
         self.cursor = 0
+        self.quit_box = pygame.Rect(w // 2 - 250, 178, 500, 330)
         self.quit_buttons = [
-            CommandButton((w // 2 - 200, 270, 400, 62), "SAVE & QUIT TO TITLE", f["label"], lambda: self._quit(True), bg_color=theme.POKEMON, autosize=False),
-            CommandButton((w // 2 - 200, 344, 400, 62), "QUIT TO TITLE (NO SAVE)", f["label"], lambda: self._quit(False), bg_color=theme.FIGHT, autosize=False),
-            CommandButton((w // 2 - 200, 418, 400, 62), "CANCEL", f["label"], self.cancel_quit, bg_color=theme.BACK, autosize=False)]
+            rpg.RpgButton((w // 2 - 200, 270, 400, 62), "SAVE & QUIT TO TITLE", f["label"], lambda: self._quit(True), accent=(60, 150, 90)),
+            rpg.RpgButton((w // 2 - 200, 344, 400, 62), "QUIT TO TITLE (NO SAVE)", f["label"], lambda: self._quit(False), accent=(190, 66, 58)),
+            rpg.RpgButton((w // 2 - 200, 418, 400, 62), "CANCEL", f["label"], self.cancel_quit, accent=(120, 110, 100))]
         self._nav()
 
     def _and_back(self, callback):
@@ -244,92 +226,66 @@ class HomeMenuState(MenuGridState):
         from src.world import guide
         return guide.tracked_mission(self.game)
 
+    def _icon(self, b, size):
+        """A row's picture: the game's own where it has one, else the MENU's drawn one."""
+        key = ("icon", b.label, size)
+        if key not in self._parts:
+            ic = self._own_icon(b.label) or _glyph(b.label, 56, self.game)
+            if b.label == "STATS":   # (its bars' ink is too dark on a dark menu)
+                ic.fill((70, 70, 70, 0), special_flags=pygame.BLEND_RGBA_ADD)
+            ic = ic.subsurface(ic.get_bounding_rect())
+            k = size / max(ic.get_size())
+            self._parts[key] = pygame.transform.smoothscale(ic, (max(1, int(ic.get_width() * k)), max(1, int(ic.get_height() * k))))
+        return self._parts[key]
+
+    def _own_icon(self, label):
+        """A picture from the game for what the MENU's drawn icons leave out, or None."""
+        from src.states.systems.device_menu import ICONS, _pic
+        how = ICONS.get(label)
+        if isinstance(how, int):   # (a Pokemon's party icon)
+            from src.minigames.base import icon_frames
+            return icon_frames(self.game, how, 56)[0].copy()
+        if str(how).endswith(".png"):   # (the device itself)
+            pic = _pic(self.game, how)
+            return pygame.transform.smoothscale(pic.subsurface(pic.get_bounding_rect()), (56, 36))
+        img = self.game.assets.get_item_image(how) if how else None
+        return img.copy() if img else None
+
     def draw(self):
-        """The pop-up over the map (12-06): a dark panel of rows, a cursor at the one picked."""
+        """The pop-up over the map (12-06; the Royal RPG look 12-20): a gilded panel of rows, the one picked lit."""
         screen, f = self.game.screen, self.game.assets.fonts
+        accent = rpg.region_color(self.game.story_manager.get_current_region())
         screen.blit(self.backdrop, (0, 0))
-        theme.draw_panel(screen, self.panel, radius=12)
+        rpg.gilded_frame(screen, self.panel, accent, radius=12)
         for i, b in enumerate(self._rows()):
-            label = "EXIT" if b is self.btn_close else b.label
-            r = b.rect
-            if i == self.cursor:
-                sel = pygame.Surface(r.size, pygame.SRCALPHA)
-                sel.fill((255, 255, 255, 34))
-                screen.blit(sel, r.topleft)
-                cy = r.centery
-                pygame.draw.polygon(screen, (255, 214, 64), [(r.x + 10, cy - 9), (r.x + 10, cy + 9), (r.x + 22, cy)])
-            col = theme.theme_color(b.bg_color) if b is not self.btn_close else (200, 70, 70)
-            pygame.draw.rect(screen, col, (r.x + 30, r.centery - 7, 6, 14), border_radius=2)
-            Utils.draw_text_outline(screen, label, f["label"], (255, 255, 255), r.x + 46, r.centery - f["label"].get_height() // 2, align="left",
-                                    outline_color=(14, 14, 18), thickness=2)
+            r, last = b.rect, b is self.btn_close
+            if last:
+                rpg.divider(screen, r.x + 10, r.y - 5, r.w - 20, gem=accent)
+            on = i == self.cursor
+            if on:
+                bar = r.inflate(0, -2)
+                pygame.draw.rect(screen, theme.mix(accent, rpg.LEATHER, 0.35), bar, border_radius=6)
+                pygame.draw.rect(screen, rpg.GOLD, bar, 1, border_radius=6)
+                rpg.corner_gem(screen, r.x + 14, r.centery, accent, 7)
+            size = min(26, r.h - 8)
+            if last:
+                c, k = (r.x + 44, r.centery), size // 3
+                for a in (1, -1):
+                    pygame.draw.line(screen, (226, 110, 96), (c[0] - k, c[1] - k * a), (c[0] + k, c[1] + k * a), 4)
+            else:
+                ic = self._icon(b, size)
+                screen.blit(ic, ic.get_rect(center=(r.x + 44, r.centery)))
+            rpg.ink_text(screen, "EXIT" if last else b.label, f["label"], r.x + 70, r.centery,
+                         color=rpg.GOLD_LIGHT if on else rpg.INK)
         if self.quitting:
-            shade = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
-            shade.fill((0, 0, 0, 170))
-            screen.blit(shade, (0, 0))
-            for b in self.quit_buttons:
-                b.draw(screen)
+            self._draw_quit()
 
-    def _draw_full(self):
-        """The full-screen home MENU (11-08), kept for reference: party, journey, tiles."""
-        screen, f, story = self.game.screen, self.game.assets.fonts, self.game.story_manager
-        theme.menu_background(screen, theme.ACCENT["options"], "MENU", f["button"], title_x=24)
-        self.btn_close.draw(screen)
-        for r, p in zip(self.party_rects, story.player_team):
-            theme.card(screen, r)
-            img = icon(self.game, p.id, 64)
-            if img is not None:
-                screen.blit(img, img.get_rect(center=(r.x + 44, r.centery)))
-            theme.shadow_text(screen, p.display_name.upper()[:14], f["caption"], r.x + 84, r.y + 12)
-            theme.shadow_text(screen, f"Lv{p.level}", f["caption"], r.right - 64, r.y + 12)
-            if getattr(p, "is_egg", False):
-                continue
-            theme.hp_bar(screen, r.x + 84, r.y + 44, r.w - 110, p.current_hp, p.get_max_hp())
-        self._draw_info(screen, f, story)
-        mouse = pygame.mouse.get_pos()
-        for b in self.tiles:
-            theme.menu_tile(screen, b.rect, theme.theme_color(b.bg_color), b.rect.collidepoint(mouse))
-            ic = b.icon_surf
-            spot = (b.rect.centerx, b.rect.y + (b.rect.h - 34) // 2 + 4)
-            pygame.draw.circle(screen, theme.theme_color(b.bg_color), spot, max(ic.get_width(), ic.get_height()) // 2 + 8)
-            screen.blit(ic, ic.get_rect(center=spot))
-            Utils.draw_text_outline(screen, b.label, f["caption"], (255, 255, 255), b.rect.centerx, b.rect.bottom - 18,
-                                    outline_color=(14, 14, 18), thickness=2)
-        if self.quitting:
-            shade = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
-            shade.fill((0, 0, 0, 170))
-            screen.blit(shade, (0, 0))
-            for b in self.quit_buttons:
-                b.draw(screen)
-
-    def _draw_info(self, screen, f, story):
-        r = self.info
-        theme.card(screen, r)
-        x, y, area = r.x + 16, r.y + 14, story.get_current_area_data() or {}
-        place = theme.pokemon_word(area.get("route_name") or str(story.current_area_key).replace("_", " ").title())
-        theme.shadow_text(screen, place[:22], f["label"], x, y)
-        region = story.get_current_region()
-        badges = len(story.badges.get(region, []))
-        hours = int(story.play_seconds) // 3600
-        for k, text in enumerate((f"Money  ${story.money:,}", f"Badges  {badges}", f"Played  {hours}h {int(story.play_seconds) // 60 % 60:02d}m")):
-            theme.shadow_text(screen, text, f["caption"], x, y + 44 + k * 30)
-        done, total = journal_progress(story)
-        y2 = y + 150
-        theme.shadow_text(screen, f"Journal  {done}/{total}", f["caption"], x, y2)
-        bar = pygame.Rect(x, y2 + 32, r.w - 32, 12)
-        pygame.draw.rect(screen, (88, 88, 96), bar, border_radius=6)
-        if total:
-            pygame.draw.rect(screen, theme.ACCENT["journal"], (bar.x, bar.y, int(bar.w * done / total), bar.h), border_radius=6)
-        m = self._mission()
-        if m:
-            from src.ui.dialogue import wrap_text
-            y3 = y2 + 66
-            theme.shadow_text(screen, "Next:", f["caption"], x, y3, color=theme.shade(theme.ACCENT["journal"], 0.8))
-            title = str(m.get("text") or m.get("title") or "")
-            for k, row in enumerate(wrap_text(title, f["caption"], r.w - 32)[:2]):
-                theme.shadow_text(screen, row, f["caption"], x, y3 + 30 + k * 26)
-            desc = str(m.get("desc") or m.get("description") or "")
-            for k, row in enumerate(wrap_text(desc, f["small"], r.w - 32)[:7]):
-                theme.shadow_text(screen, row, f["small"], x, y3 + 88 + k * 24, color=(96, 102, 122))
+    def _draw_quit(self):
+        f = self.game.assets.fonts
+        rpg.ask_box(self.game.screen, self.quit_box, "BACK TO THE TITLE SCREEN?", f["label"],
+                    rpg.region_color(self.game.story_manager.get_current_region()))
+        for b in self.quit_buttons:
+            b.draw(self.game.screen)
 
 
 # The records the Stats screen keeps (12-20, UI polish, Jordan: "I don't want to have math stats in the stats screen"): what
