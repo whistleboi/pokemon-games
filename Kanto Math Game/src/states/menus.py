@@ -1367,11 +1367,9 @@ class LoadState(GameState):
         if mode == "load" and save_slots.used_slots(save_slots.folder(game)):
             self.slot_list.select(self.slot_list.order[0])  # the newest save, at the top
 
-        from src.ui.panels import CommandButton
-        from src.ui import theme
+        from src.ui import rpg
         f = game.assets.fonts
-        self.btn_back = CommandButton((16, 14, 140, 56), "BACK", f["button"], self.go_back, bg_color=theme.BACK,
-                                      autosize=False)
+        self.btn_back = rpg.RpgButton((20, 16, 132, 48), "BACK", f["button"], self.go_back, gem=False)
         # YES / NO: a card over the list ("Load this file?").
         self.confirm_lines = (["Load this file?", "Unsaved progress will be lost."] if mode == "load"
                               else ["Start a new game here?", "The game in this file will be replaced."])
@@ -1380,10 +1378,8 @@ class LoadState(GameState):
         )
         cx, cy = game.width // 2, game.height // 2
         self.confirm_rect = pygame.Rect(cx - 330, cy - 150, 660, 300)
-        self.btn_yes = CommandButton((cx - 230, cy + 50, 210, 64), "YES", f["button"], self._yes,
-                                     bg_color=theme.POKEMON, autosize=False)
-        self.btn_no = CommandButton((cx + 20, cy + 50, 210, 64), "NO", f["button"], self.cancel_load,
-                                    bg_color=theme.BACK, autosize=False)
+        self.btn_yes = rpg.RpgButton((cx - 230, cy + 50, 210, 64), "YES", f["button"], self._yes, accent=(90, 190, 110))
+        self.btn_no = rpg.RpgButton((cx + 20, cy + 50, 210, 64), "NO", f["button"], self.cancel_load, accent=(190, 80, 70))
         # Loading: the file's Trainer Card over the list, "Load this file?" and YES / NO under it.
         self.card = None
         self.card_rect = pygame.Rect(cx - 382, 24, 764, 448)
@@ -1393,8 +1389,8 @@ class LoadState(GameState):
         self.card_yes_no = (pygame.Rect(b.right - 262, b.y + 22, 230, 68), pygame.Rect(b.right - 262, b.y + 106, 230, 68))
         # DELETE (Load screen only): the next file picked is deleted, after a YES / NO.
         self.delete_mode = False
-        self.btn_delete = CommandButton((game.width - 196, 14, 180, 56), "DELETE", f["button"],
-                                        self.toggle_delete, bg_color=theme.FIGHT, autosize=False)
+        self.btn_delete = rpg.RpgButton((game.width - 196, 16, 176, 48), "DELETE", f["button"], self.toggle_delete,
+                                        accent=(200, 70, 60))
 
     @property
     def save_slots(self):
@@ -1406,10 +1402,10 @@ class LoadState(GameState):
         self.game.change_state(self.previous_state)
 
     def toggle_delete(self):
-        from src.ui import theme
         self.delete_mode = not self.delete_mode
         self.btn_delete.text = "CANCEL" if self.delete_mode else "DELETE"
-        self.btn_delete.bg_color = theme.BACK if self.delete_mode else theme.FIGHT
+        self.btn_delete.bg_color = self.btn_delete.accent = (120, 110, 130) if self.delete_mode else (200, 70, 60)
+        self.btn_delete.active = self.delete_mode
 
     def _yes(self):
         if self.delete_mode:
@@ -1516,12 +1512,13 @@ class LoadState(GameState):
 
     def draw(self):
         """The menu frame: the files as cards, PREV / NEXT in the text box; YES / NO on a card."""
-        from src.ui import theme
+        from src.ui import theme, rpg
         screen, f = self.game.screen, self.game.assets.fonts
-        title = ("DELETE - PICK A FILE" if self.delete_mode else
+        title = ("DELETE A FILE" if self.delete_mode else
                  "LOAD GAME" if self.mode == "load" else "NEW GAME - PICK A FILE")
-        theme.menu_background(screen, theme.ACCENT["mart"] if self.mode == "load" else theme.ACCENT["party"],
-                              title, f["button"], title_x=176)
+        accent = (200, 70, 60) if self.delete_mode else (60, 120, 190) if self.mode == "load" else (90, 160, 90)
+        rpg.leather_background(screen, accent)
+        rpg.ribbon(screen, self.game.width // 2, 14, title, f["button"], accent, min_w=360)
         self.slot_list.draw(screen)
         if self.phase == "SELECT":
             self.game.ui_manager.draw(screen)
@@ -1534,30 +1531,31 @@ class LoadState(GameState):
             self._draw_card_confirm(screen, f, theme)
             return
         q = self.confirm_rect
-        theme.card(screen, q, selected=True, accent=theme.RUN, radius=16)
+        rpg.gilded_frame(screen, q, accent, fill=rpg.LEATHER, radius=14)
         slot = self.slot_list.summary(self.selected_slot_index) if self.selected_slot_index >= 0 else None
         head = f"No.{self.selected_slot_index + 1:03d}" + (f"  {slot['name']}" if slot else "")
-        theme.shadow_text(screen, head, f["button"], q.centerx, q.y + 44, align="center")
+        rpg.gold_text(screen, head, f["button"], q.centerx, q.y + 48, align="center", color=rpg.GOLD_LIGHT)
+        rpg.divider(screen, q.x + 40, q.y + 80, q.w - 80, gem=accent)
         lines = ["Delete this file?", "This can't be undone."] if self.delete_mode else self.confirm_lines
         for k, line in enumerate(lines):
-            theme.shadow_text(screen, line, f["s_med"] if k == 0 else f["label"], q.centerx, q.y + 100 + k * 38,
-                              color=theme.TEXT if k == 0 else (110, 116, 136), align="center")
+            rpg.ink_text(screen, line, f["s_med"] if k == 0 else f["label"], q.centerx, q.y + 112 + k * 38,
+                         color=rpg.INK if k == 0 else rpg.INK_DIM, align="center")
         self.btn_yes.draw(screen)
         self.btn_no.draw(screen)
 
     def _draw_card_confirm(self, screen, f, theme):
         """Loading: the file's Trainer Card, then "Load <name>?", when it was saved, and its party."""
+        from src.ui import rpg
         self.card.draw(screen, self.card_rect)
         b = self.card_box
-        theme.draw_textbox(screen, b)
+        rpg.gilded_frame(screen, b, rpg.region_color(self.card.facts.get("region")), fill=rpg.LEATHER, radius=10)
         slot = self.slot_list.summary(self.selected_slot_index) or {}
         room = b.w - 330
         head = f"Load {slot.get('name', 'this file')}?"
-        theme.shadow_text(screen, head, f["s_med"] if f["s_med"].size(head)[0] <= room else f["label"],
-                          b.x + 34, b.y + 26)
+        rpg.ink_text(screen, head, f["s_med"] if f["s_med"].size(head)[0] <= room else f["label"], b.x + 34, b.y + 42)
         sub = f"Saved {slot['saved']} in {self.card.facts['place']}." if slot.get("saved") else self.card.facts["place"]
-        theme.shadow_text(screen, sub, f["label"] if f["label"].size(sub)[0] <= room else f["caption"],
-                          b.x + 34, b.y + 78, color=(110, 116, 140))
+        rpg.ink_text(screen, sub, f["label"] if f["label"].size(sub)[0] <= room else f["caption"], b.x + 34, b.y + 92,
+                     color=rpg.INK_DIM)
         self.card.draw_party(screen, b.x + 30, b.y + 116, min(room, 6 * 66))
         self.btn_yes.draw(screen)
         self.btn_no.draw(screen)
@@ -1600,8 +1598,6 @@ class SaveState(GameState):
         veil.fill((8, 10, 24, 150))
         self.backdrop.blit(veil, (0, 0))
 
-        from src.ui.panels import CommandButton
-        from src.ui import theme
         f = game.assets.fonts
         w, h = game.width, game.height
         self.card_rect = pygame.Rect(28, 24, 764, 448)
@@ -1609,15 +1605,14 @@ class SaveState(GameState):
         self.box_rect = pygame.Rect(28, 488, w - 56, h - 504)
         s = self.side_rect
         self.name_rect = pygame.Rect(s.x + 20, s.y + 252, s.w - 40, 52)
-        self.btn_slot = CommandButton((s.x + 20, s.y + 150, s.w - 40, 48), "CHANGE FILE", f["label"],
-                                      self.open_slots, bg_color=theme.RUN, autosize=False)
+        from src.ui import rpg
+        self.btn_slot = rpg.RpgButton((s.x + 20, s.y + 150, s.w - 40, 48), "CHANGE FILE", f["label"], self.open_slots)
         b = self.box_rect
-        self.btn_save = CommandButton((b.right - 262, b.y + 22, 230, 68), "YES", f["button"], self.confirm_save,
-                                      bg_color=theme.POKEMON, autosize=False)
-        self.btn_cancel_input = CommandButton((b.right - 262, b.y + 106, 230, 68), "NO", f["button"],
-                                              self.cancel_input, bg_color=theme.BACK, autosize=False)
-        self.btn_slots_back = CommandButton((16, 14, 140, 56), "BACK", f["button"], self.close_slots,
-                                            bg_color=theme.BACK, autosize=False)
+        self.btn_save = rpg.RpgButton((b.right - 262, b.y + 22, 230, 68), "YES", f["button"], self.confirm_save,
+                                      accent=(90, 190, 110))
+        self.btn_cancel_input = rpg.RpgButton((b.right - 262, b.y + 106, 230, 68), "NO", f["button"], self.cancel_input,
+                                              accent=(190, 80, 70))
+        self.btn_slots_back = rpg.RpgButton((20, 16, 132, 48), "BACK", f["button"], self.close_slots, gem=False)
         from src.ui.trainer_card import TrainerCard, facts_live
         self.card = TrainerCard(game, facts_live(game))
 
@@ -1748,7 +1743,9 @@ class SaveState(GameState):
         from src.ui import theme
         screen, f = self.game.screen, self.game.assets.fonts
         if self.slot_list is not None:
-            theme.menu_background(screen, theme.ACCENT["party"], "SAVE GAME - PICK A FILE", f["button"], title_x=176)
+            from src.ui import rpg
+            rpg.leather_background(screen, (90, 160, 90))
+            rpg.ribbon(screen, self.game.width // 2, 14, "SAVE - PICK A FILE", f["button"], (90, 160, 90), min_w=360)
             self.slot_list.draw(screen)
             self.game.ui_manager.draw(screen)
             return
@@ -1759,28 +1756,30 @@ class SaveState(GameState):
         self.game.ui_manager.draw(screen)
 
     def _draw_side(self, screen, f, theme):
+        from src.ui import rpg
         s = self.side_rect
-        theme.draw_panel(screen, s, radius=18)
-        Utils.draw_text_outline(screen, "SAVE FILE", f["button"], WHITE, s.centerx, s.y + 34,
-                                outline_color=theme.PANEL_BORDER, thickness=3)
+        accent = rpg.region_color(self.card.facts.get("region"))
+        rpg.gilded_frame(screen, s, accent, fill=rpg.LEATHER, radius=12)
+        rpg.gold_text(screen, "SAVE FILE", f["button"], s.centerx, s.y + 34, align="center", color=rpg.GOLD_LIGHT)
+        rpg.divider(screen, s.x + 20, s.y + 58, s.w - 40, gem=accent)
         place = self.card.facts["place"]
         pf = f["s_med"] if f["s_med"].size(place)[0] <= s.w - 40 else f["label"]
-        Utils.draw_text_outline(screen, place, pf, (255, 226, 120), s.centerx, s.y + 88,
-                                outline_color=theme.PANEL_BORDER, thickness=2)
-        Utils.draw_text_outline(screen, self.slot_label(), f["label"], WHITE, s.x + 22, s.y + 112, align="left",
-                                outline_color=theme.PANEL_BORDER, thickness=2)
-        Utils.draw_text_outline(screen, "Save name", f["label"], (200, 208, 230), s.x + 22, self.name_rect.y - 30,
-                                align="left", outline_color=theme.PANEL_BORDER, thickness=2)
-        theme.text_field(screen, self.name_rect, self.input_text, f["label"],
-                         focused=self.input_active and self.phase == "ASK")
+        rpg.ink_text(screen, place, pf, s.centerx, s.y + 86, align="center")
+        rpg.ink_text(screen, self.slot_label(), f["label"], s.x + 22, s.y + 124, color=rpg.INK_DIM)
+        rpg.gold_text(screen, "Save name", f["label"], s.x + 22, self.name_rect.y - 18, color=rpg.GOLD_LIGHT)
+        n = self.name_rect
+        focused = self.input_active and self.phase == "ASK"
+        rpg.inset(screen, n, fill=rpg.LEATHER_DARK, line=rpg.GOLD if focused else rpg.BRONZE)
+        caret = "_" if focused and pygame.time.get_ticks() // 500 % 2 else ""
+        rpg.ink_text(screen, self.input_text + caret, f["label"], n.x + 14, n.centery)
         # The party, as in the games' save box.
-        Utils.draw_text_outline(screen, "Party", f["label"], (200, 208, 230), s.x + 22, s.y + 324, align="left",
-                                outline_color=theme.PANEL_BORDER, thickness=2)
+        rpg.gold_text(screen, "Party", f["label"], s.x + 22, s.y + 336, color=rpg.GOLD_LIGHT)
         self.card.draw_party(screen, s.x + 20, s.y + 356, s.w - 40)
 
     def _draw_box(self, screen, f, theme):
+        from src.ui import rpg
         b = self.box_rect
-        theme.draw_textbox(screen, b)
+        rpg.gilded_frame(screen, b, rpg.region_color(self.card.facts.get("region")), fill=rpg.LEATHER, radius=10)
         name = getattr(self.game, "player_name", "TRAINER")
         if self.phase == "ASK":
             lines = ["Would you like to save your adventure?",
@@ -1793,8 +1792,7 @@ class SaveState(GameState):
         room = b.w - (330 if self.phase == "ASK" else 80)
         for k, line in enumerate(lines):
             font = f["s_med"] if (k == 0 and f["s_med"].size(line)[0] <= room) else f["label"]
-            theme.shadow_text(screen, line, font, b.x + 34, b.y + 34 + k * 58,
-                              color=theme.TEXT if k == 0 else (110, 116, 140))
+            rpg.ink_text(screen, line, font, b.x + 34, b.y + 50 + k * 58, color=rpg.INK if k == 0 else rpg.INK_DIM)
 
 
 # [REF-0028: Loading State]
