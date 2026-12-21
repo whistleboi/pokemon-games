@@ -113,7 +113,7 @@ journal("decolore_m3", "The dessert baker")
 honey = story.inventory.get("HONEY", 0)
 speak("HONEY_ISLAND", "Dessert baker", "center")
 check(flags.get("dc_honey_done") and story.inventory.get("HONEY", 0) == honey + 5, "the buffet, and five jars of honey for the trip")
-check(not any(m["id"].startswith("decolore_m") and m["type"] == "MAIN" for m in story.get_active_missions()), "the Journal: Honey Island done")
+journal("decolore_m5", "Porter, to Scalchop Island")   # (Honey Island done: the next one, D3)
 
 print("5) kept secret")
 words = json.dumps([TM[a] for a in ("HONEY_ISLAND", "UNOVA_ROUTE_24", "HONEY_MEADOW")]) + json.dumps(D["JOURNAL_MISSIONS"])

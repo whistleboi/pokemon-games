@@ -70,6 +70,10 @@ class Map:
         assert self.rows[y][x] == "c", (self.key, "no board at", x, y, self.rows[y][x])
         self.at[x, y] = ("!", list(lines))
 
+    def board(self, x, y):
+        """Where the board stood near x, y is, as the grid has it."""
+        return min(((x - a) ** 2 + (y - b) ** 2, a, b) for b in range(y - 1, y + 2) for a in range(x - 1, x + 2) if self.rows[b][a] == "c")[1:]
+
     def trainer(self, x, y, name, face, sight=4):
         x, y = self.near(x, y)
         self.at[x, y] = ("X", name)
@@ -107,16 +111,18 @@ class Map:
         return m
 
 
-def _room(region, town, name, people, title=None, outs=None):
+def _room(region, town, name, people, title=None, outs=None, keep=None, shut=()):
     """A room already in the game, with our own people: people(rows) -> [(x, y, option(s))]. outs: {letter: (its tiles, where to)}: other
-    ways out than the one door."""
+    ways out than the one door. keep: its own people stay (a Pokemon Center's do, unless said). shut: tiles walled off."""
     src = importlib.import_module("town_maps." + region).MAPS[town]["rooms"][name]
 
     def make(out):
         m = copy.deepcopy(src)
-        rows = [list(r.replace("N", "." if name != "center" else "N")) for r in m["art"]]
+        rows = [list(r if (name == "center" if keep is None else keep) else r.replace("N", ".")) for r in m["art"]]
         old = iter(m.get("people") or [])
         at = {(x, y): next(old) for y, r in enumerate(rows) for x, c in enumerate(r) if c == "N"}
+        for x, y in shut:
+            rows[y][x] = "c"
         for x, y, opt in people:
             assert rows[y][x] in ".N", (town, name, x, y, rows[y][x])
             rows[y][x], at[x, y] = "N", opt
@@ -317,8 +323,8 @@ _q = Map("DECOLORE_FERRY", scene="DECOLORE_QUEEN")
 _q.person(23, 74, {"text": "Porter", "action": "EVENT", "_look": STEWARD, "event": {
     "lines": ["Porter: Welcome aboard the Decolore Queen! Where shall we sail?"], "ask": "SAIL WHERE?",
     "cancel": ["Porter: Then enjoy the sea air. The lounge is open all day!"], "travel_choices": [
-        _isle("Honey Island", "HONEY_ISLAND", None, [None, 30, 49]), _isle("Scalchop Island", "SCALCHOP_ISLAND", "HONEY_ISLAND"),
-        _isle("Grand Spectrala Island", "GRAND_SPECTRALA_ISLAND", "SCALCHOP_ISLAND"), _isle("Torom Island", "TOROM_ISLAND", "GRAND_SPECTRALA_ISLAND"),
+        _isle("Honey Island", "HONEY_ISLAND", None, [None, 30, 49]), _isle("Scalchop Island", "SCALCHOP_ISLAND", "HONEY_ISLAND", [None, 41, 49]),
+        _isle("Grand Spectrala Island", "GRAND_SPECTRALA_ISLAND", "SCALCHOP_ISLAND", [None, 41, 51]), _isle("Torom Island", "TOROM_ISLAND", "GRAND_SPECTRALA_ISLAND"),
         _isle("Pirate Isles", "DECOLORE_PIRATE_ISLES", "TOROM_ISLAND"), _isle("Wayfarer Island", "WAYFARER_ISLAND", "DECOLORE_PIRATE_ISLES"),
         _isle("Capacia Island", "CAPACIA_ISLAND", "WAYFARER_ISLAND"), _isle("Harvest Island", "HARVEST_ISLAND", "CAPACIA_ISLAND"),
         _isle("Frond Island", "FROND_ISLAND", "HARVEST_ISLAND"), _isle("Cave Island", "CAVE_ISLAND", "FROND_ISLAND"),
@@ -359,7 +365,7 @@ _q.door("cabins", "house", "your_cabin", _room("alola", "ALOLA_ROUTE_8", "motel_
         "lines": ["(Your own cabin! You and your Pokemon take a long nap to the sound of the waves...)"], "heal": True}}),
     (7, 6, _say("Cabin steward", "Steward: This is your cabin for the whole cruise. The bed's just been made!", _look=STEWARD))],
     title="Your Cabin"))
-_q.m["arrive"] = {"HONEY_ISLAND": [20, 74], "CASTELIA_CITY": [20, 74], "VERMILLION_CITY": [19, 56]}
+_q.m["arrive"] = {"HONEY_ISLAND": [20, 74], "SCALCHOP_ISLAND": [20, 74], "GRAND_SPECTRALA_ISLAND": [20, 74], "CASTELIA_CITY": [20, 74], "VERMILLION_CITY": [19, 56]}
 DECOLORE_FERRY = _q.done(route=True, split=True, landings=[[20, 74]])   # (split: the sun deck is up the lounge's stairs)
 
 _o = Map("DECOLORE_OLD_FERRY", scene="OLD_FERRY")
@@ -394,8 +400,363 @@ _o.m["rooms"]["cabin"]["scenes"] = [{"trigger": "enter", "condition": [LURED, "n
     "(You're locked in! Better look around for a way out.)"]}]
 DECOLORE_OLD_FERRY = _o.done(route=True, split=True, landings=[[11, 14]])
 
+# ================================================================================ 3. Scalchop Island (BW126, D3 12-20)
+# The island of heaped-up shells, a fan opened from its harbour. Its festival crowns the Scalchop King in five events for Oshawott
+# and its kin: beauty, the target throw, the tile break, the Aqua Jet show and a battle on the pontoons (src/minigames/scalchop.py
+# has the three played ones). A masked contestant's scalchops fly by themselves: it's the TV crew, with remote-controlled toys.
+SC_IN, SC_BEAUTY, SC_THROW, SC_TILES, SC_FISHY = "dc_sc_in", "dc_sc_beauty", "dc_sc_throw", "dc_sc_tiles", "dc_sc_fishy"
+SC_CREW, SC_SHOW, SC_KING, SC_PRIZE = "dc_sc_crew", "dc_sc_show", "dc_sc_king", "dc_sc_prize"
+
+
+def _dock(m, x0, y, to):
+    """The end of a dock, three tiles wide: aboard the ship; past it nothing (off the boat you step onto the dock)."""
+    for x in range(x0, x0 + 3):
+        m.rows[y][x], m.rows[y + 1][x] = "v", "c"
+    m.m["exits"]["v"] = to
+
+
+def _later(look, name, line, before, flag):
+    """What a festival judge says until the event before theirs is won."""
+    return _say(name, line, _look=look, condition=["not:" + before, "not:" + flag])
+
+
+_sc = Map("SCALCHOP_ISLAND", {"SCALCHOP_COAST": "^w"})
+_dock(_sc, 40, 50, "DECOLORE_FERRY")
+HOST, JOY, GEORGE, STACKER = "sheet:b2_c132.png", "sheet:b2_c78.png", "sheet:b2_c46.png", "sheet:b2_c133.png"
+BAND, KING, GIRL = "sheet:b2_c56.png", "sheet:b2_c12.png", "sheet:b2_c16.png"
+_sc.person(38, 40, _say("Porter", "Porter: Scalchop Island! They say it's built from a million shells, and that a giant Cloyster left the first one.",
+                        "Porter: You've picked a fine day. It's the Scalchop King Festival! The Decolore Queen waits at the end of the dock.", _look=STEWARD))
+_sc.person(43, 23,
+           _do("Freddy the Scoop", HOST, [], SC_IN, [
+               "Freddy: Ladies, gentlemen and Oshawott! I'm Freddy the Scoop, and this is the Scalchop King Festival!",
+               "Freddy: Five events! Beauty, target throw, tile break, Aqua Jet show, and a battle out on the pontoons!",
+               "Freddy: No Oshawott of your own? No problem! The festival lends one to every visitor. Look, this one likes you already!",
+               "(An Oshawott hops up and taps its scalchop. Osha!)",
+               "Freddy: Start with the beauty show, over by Judge Joy!"]),
+           _say("Freddy the Scoop", "Freddy: One event at a time! First the beauty show with Judge Joy, then the target throw, then the tile break!",
+                _look=HOST, condition=[SC_IN, "not:" + SC_TILES]),
+           _say("Freddy the Scoop", "Freddy: Folks, we've got a mystery! That masked contestant ran off up the hill to the coast.",
+                "Freddy: The festival can't go on until somebody finds out what's buzzing in those scalchops!", _look=HOST,
+                condition=[SC_TILES, "not:" + SC_CREW]),
+           _say("Freddy the Scoop", "Freddy: Remote-control scalchops! What a scoop! Back to the show: the band is ready for your Aqua Jet!",
+                _look=HOST, condition=[SC_CREW, "not:" + SC_SHOW]),
+           _say("Freddy the Scoop", "Freddy: It's down to two! Cadbury and Caesar are waiting out on the pontoons. The winner is Scalchop King!",
+                _look=HOST, condition=[SC_SHOW, "not:" + SC_KING]),
+           _do("Freddy the Scoop", HOST, [SC_KING], SC_PRIZE, [
+               "Freddy: We have a new SCALCHOP KING! Let's hear it, everybody!",
+               "(The whole island cheers. Your Oshawott holds up its scalchop and beams!)",
+               "Freddy: Here it is, the prize every Oshawott dreams of: the Golden Scalchop!"],
+               gift_item={"GOLDEN_SCALCHOP": 1, "MYSTIC_WATER": 1, "RARE_CANDY": 2}, heal=True),
+           _say("Freddy the Scoop", "Freddy: The Scalchop King is in town! Come back and show off that golden shell any time!", _look=HOST,
+                condition=[SC_PRIZE]))
+_sc.person(37, 23,
+           _later(JOY, "Judge Joy", "Judge Joy: I'm the judge for the beauty show. Sign up with Freddy first!", SC_IN, SC_BEAUTY),
+           {"text": "Judge Joy", "action": "EVENT", "_look": JOY, "condition": [SC_IN, "not:" + SC_BEAUTY], "event": {
+               "lines": ["Judge Joy: Event one, the beauty show! Help your Oshawott look its best."],
+               "quiz_flag": SC_BEAUTY, "must_be_right": True, "quiz": [
+                   {"q": "There's sand all over its scalchop. What do you do?",
+                    "options": ["Scrub it with a rock", "Polish it with a soft cloth", "Leave it sandy"], "right": 1},
+                   {"q": "Everyone's looking, and Oshawott turns shy. What now?",
+                    "options": ["Cheer it on", "Look the other way", "Tell it to hurry up"], "right": 0},
+                   {"q": "Time for the big finish!", "options": ["Hide the scalchop", "Drop the scalchop", "Hold it up to the sun"], "right": 2}],
+               "wrong": ["Judge Joy: Hmm, Oshawott doesn't look happy with that. Talk to me and try again!"],
+               "after": ["(The scalchop flashes in the sun. Ooooh! goes the crowd.)", "Judge Joy: Beautiful! Full marks. Next is the target throw, with Don George."]}},
+           _say("Judge Joy", "Judge Joy: A scalchop comes off an Oshawott's belly and is as hard as a claw. But it's happiest when it's shiny!",
+                _look=JOY, condition=[SC_BEAUTY]))
+_sc.person(47, 23,
+           _later(GEORGE, "Don George", "Don George: Target throw comes second! The beauty show first.", SC_BEAUTY, SC_THROW),
+           {"text": "Don George", "action": "EVENT", "_look": GEORGE, "condition": [SC_BEAUTY, "not:" + SC_THROW], "event": {
+               "lines": ["Don George: Event two, the target throw! Send that scalchop flying!"], "minigame": "scalchop_throw", "win_flag": SC_THROW,
+               "won": ["Don George: Now THAT is an arm! Next, the tile break. My cousin runs it, right there."]}},
+           _say("Don George", "Don George: I judge battles all over Unova, but nothing beats a good target throw!", _look=GEORGE, condition=[SC_THROW]))
+_sc.person(51, 24,
+           _later(STACKER, "Tile stacker", "Tile stacker: I'm still stacking! Do the target throw first.", SC_THROW, SC_TILES),
+           {"text": "Tile stacker", "action": "EVENT", "_look": STACKER, "condition": [SC_THROW, "not:" + SC_TILES], "event": {
+               "lines": ["Tile stacker: Event three, the tile break! Wait for the right moment, then chop!"], "minigame": "scalchop_tiles",
+               "win_flag": SC_TILES, "won": ["Tile stacker: Five stacks! Do you know how long those took me?"]}},
+           _say("Tile stacker", "Tile stacker: I'll be sweeping up until next year's festival.", _look=STACKER, condition=[SC_TILES]))
+_sc.person(33, 24,
+           _later(BAND, "Bandleader", "Bandleader: We play for the Aqua Jet show. That's event four!", SC_TILES, SC_SHOW),
+           _say("Bandleader", "Bandleader: We can't play now! Something keeps buzzing in our speakers. Did that masked contestant do it?", _look=BAND,
+                condition=[SC_TILES, "not:" + SC_CREW]),
+           {"text": "Bandleader", "action": "EVENT", "_look": BAND, "condition": [SC_CREW, "not:" + SC_SHOW], "event": {
+               "lines": ["Bandleader: The buzzing's gone! Event four, the Aqua Jet show. A move on every beat, okay? And a-one, and a-two..."],
+               "minigame": "scalchop_show", "win_flag": SC_SHOW,
+               "won": ["Bandleader: Encore! Encore!", "Cadbury: So it's you and me. Caesar and I will be out on the pontoons!"]}},
+           _say("Bandleader", "Bandleader: That Aqua Jet spin at the end! I'm writing a song about it.", _look=BAND, condition=[SC_SHOW]))
+_sc.person(40, 25,
+           _say("Osharina", "Osharina: My Oshawott comes in last every year. We don't mind. We just love the festival!", _look=GIRL,
+                condition=["not:" + SC_PRIZE]),
+           {"text": "Osharina", "action": "EVENT", "_look": GIRL, "condition": [SC_PRIZE, "not:dc_sc_oshawott"], "event": {
+               "lines": ["Osharina: The Oshawott you borrowed won't let go of your leg! I think it wants to go with you.",
+                         "Osharina: Freddy says that's all right. Take good care of it!"], "gift_pokemon": 501, "gift_level": 30, "flag": "dc_sc_oshawott"}},
+           _say("Osharina", "Osharina: Is Oshawott eating well? Does it polish its scalchop every night?", _look=GIRL, condition=["dc_sc_oshawott"]))
+_sc.person(45, 25,
+           _say("Cadbury", "Cadbury: I'm Cadbury, and this is my Dewott, Caesar. We've been Scalchop King three years running!",
+                "Cadbury: Do your best. We'd hate to win too easily.", _look=KING, condition=["not:" + SC_TILES]),
+           _say("Cadbury", "Cadbury: Real scalchops don't buzz! Catch that cheat. I won't win a crown that way, and neither will you!", _look=KING,
+                condition=[SC_TILES, "not:" + SC_CREW]),
+           _say("Cadbury", "Cadbury: Toys on a remote control! Thanks for clearing that up. Now show me your Aqua Jet!", _look=KING,
+                condition=[SC_CREW, "not:" + SC_SHOW]))
+_sc.person(46, 15,
+           {"text": "Cadbury ", "action": "EVENT", "_look": KING, "condition": [SC_SHOW, "not:" + SC_KING], "event": {
+               "lines": ["Cadbury: The last event: a battle on the water! Mind the edge.", "Cadbury: Caesar, scalchops ready!"], "flag": SC_KING,
+               "battle": {"name": "Cadbury", "class": "SCALCHOP KING", "sprite": "school_kid_m.png", "team": [184, 419, 502], "levels": [58, 58, 60],
+                          "is_boss_battle": True, "rewards": {"balls": 6},
+                          "movesets": {"184": ["AQUA-TAIL", "PLAY-ROUGH", "DOUBLE-EDGE", "RAIN-DANCE"], "419": ["AQUA-JET", "CRUNCH", "ICE-FANG", "PURSUIT"],
+                                       "502": ["RAZOR-SHELL", "AQUA-JET", "FURY-CUTTER", "SWORDS-DANCE"]},
+                          "dialogue": {"player_won": ["Cadbury: Caesar! ...Ha! Look at him, he's clapping for you. A worthy king at last. Go and see Freddy!"],
+                                       "player_lost": ["Cadbury: Still the king! Come back when you've dried off."]}}}},
+           _say("Cadbury ", "Cadbury: We're training for next year already. Caesar wants his crown back!", _look=KING, condition=[SC_KING]))
+_sc.person(45, 16, _say("Caesar", "Caesar: Dewott! De!", "(It bows, one hand on each scalchop.)", _look="mon:502", condition=[SC_SHOW]))
+_sc.person(37, 15, _say("Oshawott", "Oshawott: Osha, osha! Wott!", "(It's practising its dive.)", _look="mon:501"))
+_sc.m["scenes"] = [{"trigger": {"zone": [28, 21, 56, 28]}, "condition": [SC_TILES, "not:" + SC_FISHY], "flag": SC_FISHY, "cast": [
+    {"sheet": CREW[6:], "from": [42, 18], "path": [[42, 21]], "face": "d", "stay": True, "lines": [
+        "Freddy: Next up, our masked contestant, who's asked us not to say their name!",
+        "(Five scalchops shoot out over the pool and fly in loops, all by themselves. Bzzzz... go the scalchops.)",
+        "Freddy: Incredible! Five at once! And not an Oshawott in sight!",
+        "Cadbury: Hang on. Real scalchops don't buzz! Those are toys!",
+        "Masked contestant: Er... technical difficulties! We'll be right back after this break!"]},
+    {"as": 0, "path": [[42, 21]], "leave": [31, 9], "lines": ["(The masked contestant runs off up the hill path, scalchops buzzing behind.)"]}]}]
+_sc.person(36, 27, {"text": "Shell stall", "action": "EVENT", "_look": "sheet:b2_c42.png", "event": {
+    "lines": ["Stall keeper: Everything a champion Oshawott needs!"], "stock": ["DIVE_BALL", "NET_BALL", "MYSTIC_WATER", "SHELL_BELL", "HYPER_POTION"]}})
+_sc.person(48, 27, {"text": "Snack stall", "action": "EVENT", "_look": "sheet:b2_c66.png", "event": {
+    "lines": ["Stall keeper: Scalchop waffles! They're shaped like scalchops. They taste like waffles."],
+    "stock": ["CASTELIACONE", "LEMONADE", "SODA_POP", "MOOMOO_MILK"]}})
+_sc.person(54, 27, _say("Cinccino", "Cinccino: Cinci!", "(It strolls past, brushes the sand off its tail, and strolls on. It isn't even in the contest.)",
+                        _look="mon:573"))
+_sc.person(28, 27, _say("Festival visitor", "The paths fan out from the harbour like the ribs of a shell. The higher you go, the older the shells!",
+                        _look="sheet:b2_c22.png"))
+_sc.person(70, 18, _say("Beachcomber", "This whole beach is shells, all the way down. Put one to your ear and it hums. No, really!", _look="sheet:b2_c153.png"))
+_sc.sign(*_sc.board(45, 38), "SCALCHOP ISLAND", "Shaped by shells. Home of the Scalchop King Festival!")
+_sc.sign(*_sc.board(45, 1), "SCALCHOP COAST", "Up the steps: the lookout terrace. Left and right: down to the beach.")
+_sc.ball(12, 12, "WATER_STONE", "a Water Stone", "dc_item_scalchop_1")
+_sc.ball(64, 26, "MAX_ELIXIR", "a Max Elixir", "dc_item_scalchop_2")
+_sc.hide(33, 38, "PEARL")
+_sc.hide(76, 10, "HEART_SCALE")
+_sc.hide(9, 18, "BIG_PEARL")
+_sc.door("center", "center", "center", _room("unova", "HUMILAU_CITY", "center", [
+    (10, 11, _say("Audino", "Audino: Dino dino!", _look="mon:531")),
+    (10, 12, _say("Tired contestant", "My Dewott dropped its scalchop in the pool. It's sulking. Nurse Joy says it only needs a nap.", _look="sheet:b2_c13.png")),
+    (4, 15, _say("Reporter's fan", "I saw the Holo Caster News crew on the ferry! They say Malva herself might come and film here one day.",
+                 _look="sheet:b2_c53.png"))]))
+_sc.door("shop", "house", "snack_shop", _room("kalos", "CYLLAGE_CITY", "cafe", [
+    (5, 3, {"text": "Snack shop owner", "action": "EVENT", "_look": "sheet:b2_c42.png", "event": {
+        "lines": ["Owner: Scalchop buns, scalchop crackers, scalchop jelly! No real scalchops in any of them."],
+        "stock": ["CASTELIACONE", "LEMONADE", "SODA_POP", "FRESH_WATER", "MOOMOO_MILK"]}}),
+    (20, 3, _say("Hungry visitor", "I ate twelve scalchop buns. I regret three of them.", _look="sheet:b2_c20.png"))], title="Snack Shop"))
+_sc.door("cottage_e", "house", "cottage_e", _room("kalos", "COUMARINE_CITY", "house_scarf", [
+    (13, 2, _say("Cadbury's mother", "Cadbury and Caesar practise on our roof. I've stopped buying tiles. I just buy glue.", _look="sheet:b2_c29.png")),
+    (7, 7, _say("Azurill", "Azurill: Zuu!", _look="mon:298"))]))
+_sc.door("cottage_w", "house", "cottage_w", _room("kalos", "ANISTAR_CITY", "house_lonely", [
+    (10, 6, _say("Old shell carver", "The first king wore a scalchop as big as a table. It's still up there, under the lookout rock. The whole hill grew on top of it!",
+                 "Some nights it glows a little. Old things do that, on these islands.", _look="sheet:b2_c28.png")),
+    (12, 9, _say("Granddaughter", "Grandpa's stories are the best. That TV lady wrote every one down!", _look="sheet:b2_c9.png"))]))
+_sc.door("cabin", "house", "cabin", _room("kalos", "SHALOUR_CITY", "house_berry", [
+    (13, 2, _say("Fisherman", "Binacle on the rocks, Skrelp in the weeds. They're from Kalos! They must have come over on the ships.",
+                 _look="sheet:b2_c150.png"))]))
+SCALCHOP_ISLAND = _sc.done(split=True)
+
+# ---- Scalchop Coast: the fan's rim, the terraces and the beach all round; the crew by the lookout rock
+_co = Map("SCALCHOP_COAST", {"SCALCHOP_ISLAND": "vw"})
+_co.trainer(24, 30, "Fisherman Ray", "l")
+_co.trainer(68, 30, "Swimmer Nell", "d")
+_co.trainer(56, 40, "Black Belt Taro", "l")
+_co.trainer(30, 22, "Beauty Marina", "d")
+_co.person(42, 35,
+           {"text": "Show assistant", "action": "EVENT", "_look": CREW, "condition": ["dc_sc_caught", "not:" + SC_CREW], "_from_event": "dc_sc_crew",
+            "event": {"lines": ["Assistant: You again! Places, everybody!"]}},
+           _say("Toy scalchop", "(A toy scalchop lies in the grass. There's a tiny propeller in it... It won't buzz any more.)", _look="unseen",
+                no_tag=True, condition=[SC_CREW]))
+_co.person(45, 35, _say("Camera operator", "Camera operator: Shh! I'm getting a reading. I mean, a recording!", _look=CAMERA,
+                        condition=[SC_FISHY, "not:" + SC_CREW]))
+_co.m["scenes"] = [{"trigger": {"zone": [36, 32, 48, 41]}, "condition": [SC_FISHY, "not:dc_sc_caught"], "flag": "dc_sc_caught", "cast": [
+    {"sheet": CREW[6:], "from": [42, 35], "path": [[42, 35]], "face": "u", "stay": True, "lines": [
+        "Assistant: Five remote-control scalchops, and nobody was going to notice! Who listens to a scalchop?",
+        "Camera operator: Boss, look at the meter! It's higher up here than on Honey Island. It's coming from under the rock."]},
+    {"as": 0, "path": [[42, 35]], "face": "d", "stay": True, "lines": [
+        "Assistant: Old, old energy... Malva will want to hear about... oh. OH. Hello! How long have you been standing there?",
+        "Assistant: It was a joke for the show! \"Can toys win a festival?\" You'd have loved it.",
+        "Assistant: No? Then let's give the viewers a big finish!"]}], "then": "event:dc_sc_crew"}]
+_co.person(28, 14, _say("Shell collector", "Every storm brings up new shells. The oldest ones have little spirals that seem to glow.", _look="sheet:b2_c35.png"))
+_co.ball(33, 20, "SHELL_BELL", "a Shell Bell", "dc_item_scoast_1")
+_co.ball(70, 38, "RARE_CANDY", "a Rare Candy", "dc_item_scoast_2")
+_co.ball(43, 12, "DIVE_BALL", "a Dive Ball", "dc_item_scoast_3")
+_co.hide(20, 18, "PEARL")
+_co.hide(60, 17, "STAR_PIECE")
+_co.hide(10, 36, "SHOAL_SHELL")
+SCALCHOP_COAST = _co.done(route=True, split=True)
+
+# ============================================================================ 4. Grand Spectrala Island and its Islet (BW127, D3)
+# Nearly everyone has left: a harbour, a restaurant whose owner is overjoyed to see a customer, a broken bridge, and a sandbar the
+# sea covers but for low tide. Across it, the misty Islet: giants that vanish when you come near, the TV crew with their meters,
+# and a Pokemon Center that closed years ago, where a Nurse Joy still says hello. A Zoroark keeps up the illusions, for its Zorua's
+# sake; a real Nurse Joy, come to look into it, thinks the Center might open again.
+TIDE, SP_G1, SP_G2, SP_CREW, SP_JOY, SP_FOX = "dc_tide_low", "dc_sp_giant1", "dc_sp_giant2", "dc_sp_crew", "dc_sp_joy", "dc_sp_zoroark"
+SP_DONE, TIDY = "dc_sp_done", ["dc_sp_tidy1", "dc_sp_tidy2", "dc_sp_tidy3"]
+THIN, THICK = {"color": [186, 196, 204], "near": 12, "far": 52}, {"color": [178, 190, 198], "near": 9, "far": 36}   # (the mist)
+_sp = Map("GRAND_SPECTRALA_ISLAND", {"SPECTRALA_WOODS": "^w"})
+_dock(_sp, 40, 52, "DECOLORE_FERRY")
+OWNER = "sheet:b2_c25.png"
+_sp.person(38, 41,
+           _say("Porter", "Porter: Grand Spectrala Island. Watch your step in this mist.",
+                "Porter: It was a busy place once. Then people started seeing things, and one by one they moved away.", _look=STEWARD,
+                condition=["not:" + SP_DONE]),
+           _say("Porter", "Porter: You found out what was behind it all? Then I'll tell everyone aboard. This island could use some visitors!",
+                _look=STEWARD, condition=[SP_DONE]))
+_sp.person(34, 21,
+           _say("Woman on the hill path", "The sea's over the sandbar again. You can only cross to the Islet at low tide.",
+                "If you're waiting, wait in the restaurant by the harbour. He'll be so happy to see you.", _look="sheet:b2_c26.png",
+                condition=["not:" + TIDE]),
+           _say("Woman on the hill path", "Low tide! There's the sandbar. The Islet is protected, so be kind to it.", _look="sheet:b2_c26.png", condition=[TIDE]))
+_sp.person(47, 28,
+           _say("Lookout keeper", "I saw a Heatmor as tall as my house, over on the Islet! I rubbed my eyes, and it was gone.",
+                "You don't believe me? Nobody does.", _look="sheet:b2_c72.png", condition=["not:" + SP_FOX]),
+           _say("Lookout keeper", "Illusions, you say? So I really did see it! That's a weight off my mind.", _look="sheet:b2_c72.png", condition=[SP_FOX]))
+_sp.sign(*_sp.board(45, 40), "GRAND SPECTRALA ISLAND", "Harbour. Restaurant: OPEN! (Please come in.)")
+_sp.sign(*_sp.board(27, 15), "SPECTRALA ISLET", "Over the sandbar, at low tide only. The old bridge is closed. (It fell down.)")
+_sp.ball(56, 34, "DUSK_BALL", "a Dusk Ball", "dc_item_spectrala_1")
+_sp.ball(17, 26, "CLEANSE_TAG", "a Cleanse Tag", "dc_item_spectrala_2")
+_sp.hide(52, 21, "HEART_SCALE")
+_sp.hide(30, 27, "BIG_PEARL")
+_sp.door("cafe", "house", "restaurant", _room("alola", "KONIKONI_CITY", "restaurant", [
+    (9, 9, [_do("Restaurant owner", OWNER, [], TIDE, [
+        "Owner: A customer? A CUSTOMER! Sit, sit, sit! I haven't had anyone in here since spring!",
+        "Owner: You want to get over to the Islet? Not now, the sea's right over the sandbar. And the bridge fell down years ago.",
+        "Owner: So eat! By the time you're through dessert, the tide will be out. It's on the house!",
+        "(Stew, dumplings, more stew, a cake as big as a Munchlax... You and your Pokemon eat until you can hardly stand.)",
+        "Owner: See? Low tide! Two others went over this morning, with a camera and a beeping box. They didn't even order soup."], heal=True),
+        {"text": "Restaurant owner", "action": "EVENT", "_look": OWNER, "condition": [TIDE], "event": {
+            "lines": ["Owner: My favourite customer! Seconds? Thirds? Something for the road?"], "heal": True,
+            "stock": ["FRESH_WATER", "SODA_POP", "LEMONADE", "MOOMOO_MILK", "HYPER_POTION", "FULL_HEAL", "REVIVE"]}}]),
+    (5, 9, _say("Munchlax", "Munchlax: Munch...", "(It's asleep with its face in a bowl.)", _look="mon:446")),
+    (12, 11, _say("Old fisherman", "There was a Pokemon Center over on the Islet when I was young. It closed when people stopped coming.",
+                 "But some nights I still see its lights...", _look="sheet:b2_c28.png"))], title="Restaurant", shut=[(12, 9)]))
+_sp.door("cottage_e", "house", "cottage_e", _room("kalos", "SANTALUNE_CITY", "house_cafe", [
+    (7, 2, _say("Old woman", "All my neighbours have moved to Castelia. I like the quiet. And the mist is good for the garden.", _look="sheet:b2_c45.png")),
+    (4, 4, _say("Old man", "On foggy nights, the giants of Spectrala walk about on the Islet. Don't worry. They only play tricks. Mostly.",
+                _look="sheet:b2_c150.png"))]))
+_sp.door("cottage_w", "house", "cottage_w", _room("kalos", "COURIWAY_TOWN", "house_quiz", [
+    (4, 4, _say("Boy", "I went over to the Islet once! A little black Pokemon with a tuft of red fur laughed at me. Then it turned into ME!",
+                _look="sheet:b2_c8.png")),
+    (10, 11, _say("Father", "He's got a lively imagination, that boy.", _look="sheet:b2_c24.png"))]))
+_sp.door("cabin", "house", "cabin", _room("kalos", "ANISTAR_CITY", "house_lonely", [
+    (10, 6, _say("Map maker", "I've drawn the Islet three times. The trees are never in the same place twice!", _look="sheet:b2_c18.png")),
+    (4, 3, {"text": "Poke Ball", "action": "EVENT", "no_tag": True, "flag_condition": "not dc_item_spectrala_3",
+            "event": {"lines": ["You found a Spell Tag!"], "gift_item": {"SPELL_TAG": 1}, "flag": "dc_item_spectrala_3"}})]))
+_LOW = _sp.done(split=True, fog3d=THIN)
+
+
+def _high_tide(m):
+    """The same place before low tide: the sea over the sandbar and the low beaches, and too rough to surf up to the Islet."""
+    m = copy.deepcopy(m)
+    rows, wet = [list(r) for r in m["art"]], {tuple(q) for q in GEO["GRAND_SPECTRALA_ISLAND"]["wet"]}
+    for y, r in enumerate(rows):
+        for x, c in enumerate(r):
+            assert not ((x, y) in wet and c in "N!"), ("someone in the sea at high tide", x, y)
+            if y < 9 and c in "^wos.":
+                r[x] = "c"
+            elif (x, y) in wet and c == "s":
+                r[x] = "o"
+    m["art"] = ["".join(r) for r in rows]
+    m["edge_to"], m["exits"] = {}, {"v": "DECOLORE_FERRY"}
+    m["roofs"]["_picture"]["f"] = "dc_ground/GRAND_SPECTRALA_ISLAND_HIGH.png"
+    return m
+
+
+GRAND_SPECTRALA_ISLAND = dict(_LOW, story_maps=[{"when": ["not:" + TIDE], "map": _high_tide(_LOW)}])
+
+# ---- the Islet: Spectrala Woods
+_wo = Map("SPECTRALA_WOODS", {"GRAND_SPECTRALA_ISLAND": "vw"})
+FOX, CUB = "sheet:b2_c196.png", "sheet:b2_c195.png"
+_wo.trainer(22, 34, "Ranger Elle", "l")
+_wo.trainer(46, 38, "Hiker Boulder", "l")
+_wo.trainer(52, 41, "Illusionist Ivo", "u")
+_wo.trainer(16, 38, "Hex Maniac Wilma", "r")
+_wo.sign(*_wo.board(34, 51), "SPECTRALA ISLET", "A protected place. Please leave only footprints.",
+         "Left: the high path. Right: the shelf. Pokemon Center: CLOSED")
+_wo.person(21, 24, {"text": "Show assistant", "action": "EVENT", "_look": CREW, "condition": ["dc_sp_caught", "not:" + SP_CREW], "_from_event": "dc_sp_crew",
+                    "event": {"lines": ["Assistant: Take two! And do try to look scared this time!"]}})
+_wo.person(23, 22, _say("Camera operator", "Camera operator: I filmed a giant! Then I played it back, and there's only fog.", _look=CAMERA,
+                        condition=["not:" + SP_CREW]))
+
+
+def _giant(pid, big, x, y, *lines):
+    """One of Zoroark's illusions: a Pokemon many times its size, that is gone when its lines are said."""
+    return {"sheet": "mon:%d" % pid, "from": [x, y], "path": [[x, y]], "face": "d", "big": big, "no_shadow": True, "cry": pid, "look": [x, y + 3, None, 0, 11, 7], "lines": list(lines)}
+
+
+_wo.m["scenes"] = [
+    {"trigger": {"zone": [22, 41, 30, 44]}, "condition": ["not:" + SP_G1], "flag": SP_G1, "cast": [
+        _giant(631, 4.7, 25, 40, "(The ground shakes. A Heatmor as tall as a house looms up out of the fog!)",
+               "(It opens its mouth, and a flame rolls over you...)", "(...and it isn't even warm. You take a step forward.)"),
+        {"you": [], "look": "you", "lines": ["(It's gone! There's nothing there but fog.)"]}]},
+    {"trigger": {"zone": [15, 28, 21, 33]}, "condition": [SP_G1, "not:" + SP_G2], "flag": SP_G2, "cast": [
+        _giant(623, 2.6, 18, 29, "(Two huge eyes light up. A Golurk, higher than the trees, bars the way!)", "(You look closely. It has no shadow.)",
+               "(You walk straight at it...)"),
+        {"you": [], "look": "you", "lines": ["(...and right through it. Somewhere in the trees, somebody giggles.)"]}]},
+    {"trigger": {"zone": [16, 20, 26, 27]}, "condition": ["not:dc_sp_caught"], "flag": "dc_sp_caught", "cast": [
+        {"sheet": CREW[6:], "from": [21, 23], "path": [[21, 24]], "face": "d", "stay": True, "lines": [
+            "Assistant: Giant Pokemon! In the fog! It's the story of the year, and all we have is film of FOG!",
+            "Camera operator: But the meter's off the scale. Something here makes pictures out of nothing. Think what the boss could do with that!",
+            "Assistant: We only need to catch whatever it is, and... Oh, not YOU again!",
+            "Assistant: Fine! If we can't film a giant, we'll film you losing!"]}], "then": "event:dc_sp_crew"}]
+_wo.person(35, 30, _say("Zorua", "(A little black tail whisks round the corner of the Center. Did something giggle?)", _look=CUB,
+                        condition=[SP_CREW, "not:" + SP_JOY]))
+_wo.ball(54, 40, "DUSK_STONE", "a Dusk Stone", "dc_item_swoods_1")
+_wo.ball(32, 12, "RARE_CANDY", "a Rare Candy", "dc_item_swoods_2")
+_wo.ball(50, 26, "REAPER_CLOTH", "a Reaper Cloth", "dc_item_swoods_3")
+_wo.hide(17, 24, "BIG_MUSHROOM")
+_wo.hide(54, 46, "ETHER")
+_wo.hide(42, 11, "STAR_PIECE")
+_JOBS = [(19, 20, "Leaves on the floor", "(You sweep out years and years of leaves. Zorua jumps in the pile. You sweep them out again.)"),
+         (10, 16, "Dusty window", "(You wipe the window clean. Light! It's a pretty room, really.)"),
+         (22, 16, "Old beds", "(You shake out the beds and find dry blankets. An old Audino bell was under one of them!)")]
+_ZORUA = {"text": "Zorua", "action": "EVENT", "_look": CUB, "condition": ["not:dc_sp_zorua"], "event": {
+        "lines": ["(Zorua turns into you, sticks out its tongue, and turns back again.)", "(It tugs at your bag. It wants to see the other islands!)",
+                  "(Zoroark nuzzles it once, and nods to you.)"], "gift_pokemon": 570, "gift_level": 30, "flag": "dc_sp_zorua"}}
+_wo.door("center", "center", "center", _room("alola", "PO_TOWN", "center", [
+    (17, 18, [_do("Nurse Joy ", JOY, [SP_FOX] + TIDY, SP_DONE, [
+        "Nurse Joy: It's shining! I've already called the mainland. The Islet's Pokemon Center is open again!",
+        "Nurse Joy: Zoroark will keep the forest safe, with no more giants. Well, maybe one, on special days.",
+        "Nurse Joy: This is from both of us. Thank you!"], gift_item={"RARE_CANDY": 2, "FULL_RESTORE": 3}, heal=True,
+            travel="SPECTRALA_WOODS", land_floor=[1, 7, 13]),
+        _say("Nurse Joy ", "Nurse Joy: Sweep up the leaves, wipe the window and shake out the beds. Then we'll have a Pokemon Center again!", _look=JOY,
+             condition=[SP_FOX, "not:" + SP_DONE])]),
+    (12, 17, [{"text": "Zoroark", "action": "EVENT", "_look": FOX, "condition": [SP_JOY, "not:" + SP_FOX], "_from_event": "dc_sp_zoroark",
+               "event": {"lines": ["(Zoroark growls. The walls ripple like water...)"]}},
+              _say("Zoroark", "Zoroark: Zorr...", "(It dips its head to you, very politely.)", _look=FOX, condition=[SP_FOX])]),
+    (13, 18, _say("Zorua", "Zorua: Zoru! Zoru!", "(It giggles and hides behind Zoroark.)", _look=CUB, condition=[SP_FOX, "not:" + SP_DONE]))]
+    + [(x, y, [_do(t, "unseen", [SP_FOX], f, [ln]), _say(t, "(Good as new.)", _look="unseen", no_tag=True, condition=[f])])
+       for (x, y, t, ln), f in zip(_JOBS, TIDY)], title="Islet Pokemon Center", keep=False))
+_wo.m["rooms"]["center"]["fog3d"] = {"color": [178, 190, 198], "near": 90, "far": 300}   # (none indoors)
+_wo.m["rooms"]["center"]["scenes"] = [{"trigger": "enter", "condition": [SP_CREW, "not:" + SP_JOY], "flag": SP_JOY, "cast": [
+    {"sheet": JOY[6:], "from": [15, 17], "path": [[15, 18]], "face": "d", "lines": [
+        "Nurse Joy: Oh, a visitor! Welcome to our Pokemon Center. You look tired. Shall I...", "(She smiles, flickers like a candle, and is gone!)"]},
+    {"sheet": JOY[6:], "from": [17, 21], "to": "player", "stay": True, "lines": [
+        "Nurse Joy: Excuse me! Did you see her too? The nurse who isn't there?",
+        "Nurse Joy: I'm Nurse Joy. A real one, I promise! This Center closed years ago, and I've come to find out why its lights still come on.",
+        "Nurse Joy: Dust, leaves, broken lamps... Nobody's worked here for a very long time."]},
+    {"sheet": CUB[6:], "from": [11, 17], "path": [[13, 18]], "face": "d", "stay": True, "lines": ["(Somebody giggles. A little Zorua peeks out from behind a bed!)"]},
+    {"sheet": FOX[6:], "from": [10, 17], "path": [[12, 17]], "face": "r", "stay": True, "cry": 571, "lines": [
+        "(A Zoroark leaps between you and the Zorua. Its eyes glow, and the whole room fills with fog!)",
+        "Nurse Joy: So THAT'S who's been making the giants! It thinks we've come to take its home!"]}], "then": "event:dc_sp_zoroark"}]
+_MISTY = _wo.done(route=True, split=True, fog3d=THICK)
+# Once it is open again: the mist lifts, and the Center is a proper one, clean and tidy (Black 2's, as on the other islands)
+_OPEN = dict(copy.deepcopy(_MISTY), fog3d=THIN)
+_OPEN["rooms"]["center"] = _room("unova", "HUMILAU_CITY", "center", [
+    (7, 10, {"text": "Nurse Joy", "action": "EVENT", "_look": JOY, "event": {"heal": True, "lines": [   # (a route's people know no HEAL)
+        "Nurse Joy: Welcome to the Islet's Pokemon Center! Let me look after your Pokemon.", "Nurse Joy: There! All better. Mind the Zorua on your way out!"]}}),
+    (4, 4, {"text": "Shop", "action": "SHOP", "_look": "sheet:b2_c79.png"}),
+    (10, 13, _say("Audino", "Audino: Audi! Audino!", "(It's wearing the old bell you found.)", _look="mon:531")),
+    (3, 12, _say("Zoroark", "Zoroark: Zorr...", "(It dips its head to you, very politely.)", _look=FOX)),
+    (5, 13, _ZORUA)], title="Islet Pokemon Center", keep=False)(_MISTY["rooms"]["center"]["exits"]["v"])
+_OPEN["rooms"]["center"]["fog3d"] = dict(_MISTY["rooms"]["center"]["fog3d"])
+SPECTRALA_WOODS = dict(_MISTY, story_maps=[{"when": [SP_DONE], "map": _OPEN}])
+
 MAPS = {"HONEY_ISLAND": HONEY_ISLAND, "UNOVA_ROUTE_24": UNOVA_ROUTE_24, "HONEY_MEADOW": HONEY_MEADOW, "DECOLORE_FERRY": DECOLORE_FERRY,
-        "DECOLORE_OLD_FERRY": DECOLORE_OLD_FERRY}
+        "DECOLORE_OLD_FERRY": DECOLORE_OLD_FERRY, "SCALCHOP_ISLAND": SCALCHOP_ISLAND, "SCALCHOP_COAST": SCALCHOP_COAST,
+        "GRAND_SPECTRALA_ISLAND": GRAND_SPECTRALA_ISLAND, "SPECTRALA_WOODS": SPECTRALA_WOODS}
 
 
 def _undrawn(o):

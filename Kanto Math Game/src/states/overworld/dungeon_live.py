@@ -292,7 +292,7 @@ class RouteLive:
             yaw = float(focus[3])
         self._dl_yaw = yaw
         from src.world import night_tint   # (12-14: the light of the hour, or a story night - cam["night"], live3d keeps lamps and windows lit)
-        _c = live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=(fl or {}).get("fog3d") or m.get("fog3d"), state=self, room=rc, zone=live3d.zone_cam((fl or {}).get("cam") or m.get("cam"), px, pz))   # (a map's fog; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        _c = live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=(fl or {}).get("fog3d") or m.get("fog3d"), state=self, room=rc, zone=(float(focus[4]), float(focus[5])) if focus and len(focus) > 5 else live3d.zone_cam((fl or {}).get("cam") or m.get("cam"), px, pz))   # (a scene's own low, far look: "look": [x, y, None, yaw, pitch, tiles back] - Spectrala's giants, 12-20)   # (a map's fog; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
         # the scene's own game camera below, its rails, strips and zoom, kept for reference)
         if focus and getattr(sc, "far_walls", False) and sc.clip and "fog" not in _c:   # (a scene's view sees Area Zero's far walls too, 12-17)
             _c["clip"] = (_c["clip"][0], max(_c["clip"][1], sc.clip[1]))
@@ -477,7 +477,15 @@ class RouteLive:
             put(img, fx, fy)
         for a in self._scenes().actors:   # (a scene's cast)
             ax, ay = a["m"].at()
-            put(self._actor_img(a["sheet"], _third.facing(a["m"].facing, getattr(self, "_dl_yaw", None)), a["m"].frame(), native=bool(a.get("native"))), ax, ay)
+            _ai = self._actor_img(a["sheet"], _third.facing(a["m"].facing, getattr(self, "_dl_yaw", None)), a["m"].frame(), native=bool(a.get("native")))
+            from src.world import scene_air as _sa   # (a giant, as in towns: "big" - Spectrala's, 12-20)
+            _ah, _at = _sa.height(a, pygame.time.get_ticks()), _sa.size(a, _ai, LIVE_SPRITE)
+            if _ah is not None and _ai is not None:   # (up in the air: no shadow of its own, as in towns)
+                sprites.append((_ai, (ax + 0.5, _ah, sc.wz(ax, ay) + 0.55), _at or __import__("src.states.overworld.dungeon", fromlist=["live_height"]).live_height(_ai, LIVE_SPRITE)))
+                continue
+            put(_ai, ax, ay, tall=_at)
+            if a["spec"].get("no_shadow") and shadows and _ai is not None and _ai.get_width() > 1:   # (an illusion: a Golurk with no shadow)
+                shadows.pop()
         if self._slope_on():   # (Grusha's slope run: the gates' poles, the Glalie: src/world/slope_run.py)
             from src.world import slope_run as _slope
             for _img, _px, _py, _tall in _slope.sprites(self):
