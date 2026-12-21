@@ -56,7 +56,7 @@ def game_of(story):
 
 # Which ground you fly over (Jordan, 11-14: "use that map instead of the blurry one"; 11-18: one big world):
 #   "world" - Hoenn, Johto, Kanto, the Sevii and Orange Islands as one ground, placed as Jordan's world map has them
-#             (assets/graphics/soaring3d/world, dev/builders/make_soaring_world.py); only where you've been is clear, the rest
+#             (assets/graphics/soaring3d/painted, dev/builders/make_soaring_painted.py; the old Journeys one is gone, 12-21); only where you've been is clear, the rest
 #             is under clouds (cover_open below). Hoenn is the same size and in the same place as on the "map" ground;
 #   "map"   - the 2D version's ground: the game's own Hoenn map picture redrawn in our pixel style
 #             (assets/graphics/soaring3d/map_ground.png, from hoenn-soaring-2d's dev/builders/make_soaring_ground.py);
