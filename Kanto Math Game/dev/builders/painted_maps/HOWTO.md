@@ -231,3 +231,10 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
 - **The important landmarks are enough** (Jordan): not every place needs a picture or a name.
 - **A place that isn't on the region's map gets no spot** (Festival Plaza, Ultra Space: nobody flies there). The map still opens on the region from there. This goes before "every area needs a spot".
 - Islands: lay the game's own island pictures out larger and closer, so the sea isn't empty; `lane()` in `alola.py` bends ferry lanes round the land.
+
+## Lessons from Galar (12-21)
+
+- **A Switch game's Town Map screen** has its painting and a layout with a named spot for every zone: read both (`galar_rom_tools/swtownmap.py`), then nothing is placed by eye.
+- A tall region: stretch each axis on its own (`S()` in `galar.py`), and say so in the file.
+- Land the screen leaves out (expansions): draw the game's 3D ground from above (`swtop.py`) and trace that.
+- Trace onto flat colours (sea, land, snow): buildings and clouds drawn on the source never become lakes or islands.

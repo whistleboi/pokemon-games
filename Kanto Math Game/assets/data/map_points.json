@@ -5283,8 +5283,545 @@
    }
   },
   "GALAR": {
-   "file": "graphics/region_maps/galar.png",
+   "file": "graphics/region_maps/galar_painted.jpg",
+   "look": "painted",
    "points": {
+    "POSTWICK": [
+     983,
+     1260
+    ],
+    "WEDGEHURST": [
+     983,
+     1173
+    ],
+    "SLUMBERING_WEALD": [
+     855,
+     1268
+    ],
+    "WEALD_ALTAR": [
+     814,
+     1238
+    ],
+    "MEETUP_SPOT": [
+     939,
+     1068
+    ],
+    "WILD_AREA": [
+     939,
+     1000
+    ],
+    "WILD_AREA_NORTH": [
+     973,
+     739
+    ],
+    "MOTOSTOKE": [
+     956,
+     876
+    ],
+    "MOTOSTOKE_OUTSKIRTS": [
+     1069,
+     875
+    ],
+    "GALAR_MINE": [
+     720,
+     841
+    ],
+    "GALAR_MINE_NO_2": [
+     1180,
+     837
+    ],
+    "TURFFIELD": [
+     767,
+     776
+    ],
+    "HULBURY": [
+     1138,
+     773
+    ],
+    "HAMMERLOCKE": [
+     966,
+     666
+    ],
+    "STOW_ON_SIDE": [
+     771,
+     605
+    ],
+    "GLIMWOOD_TANGLE": [
+     772,
+     533
+    ],
+    "BALLONLEA": [
+     737,
+     465
+    ],
+    "GALAR_ROUTE_9_TUNNEL": [
+     1154,
+     666
+    ],
+    "OUTER_SPIKEMUTH": [
+     1216,
+     634
+    ],
+    "SPIKEMUTH": [
+     1264,
+     666
+    ],
+    "STEAMDRIFT_WAY": [
+     1142,
+     539
+    ],
+    "CIRCHESTER": [
+     1209,
+     511
+    ],
+    "WYNDON": [
+     965,
+     304
+    ],
+    "ROSE_TOWER": [
+     965,
+     206
+    ],
+    "GALAR_ROUTE_2_LAKESIDE": [
+     1115,
+     1131
+    ],
+    "ISLE_OF_ARMOR": [
+     1620,
+     899
+    ],
+    "ISLE_OF_ARMOR_NORTH": [
+     1606,
+     757
+    ],
+    "ISLE_SEA_WEST": [
+     1333,
+     810
+    ],
+    "ISLE_SEA_NORTH": [
+     1532,
+     642
+    ],
+    "ISLE_SEA_SOUTHWEST": [
+     1354,
+     1020
+    ],
+    "ISLE_SEA_SOUTH": [
+     1543,
+     1053
+    ],
+    "ISLE_SEA_SOUTHEAST": [
+     1784,
+     915
+    ],
+    "CROWN_TUNDRA": [
+     159,
+     1011
+    ],
+    "MAX_LAIR": [
+     190,
+     945
+    ],
+    "CROWN_TUNDRA_SOUTH": [
+     274,
+     1100
+    ],
+    "CROWN_TUNDRA_EAST": [
+     497,
+     1035
+    ],
+    "GALAR_ROUTE_1": [
+     983,
+     1221
+    ],
+    "GALAR_ROUTE_2": [
+     1043,
+     1151
+    ],
+    "GALAR_ROUTE_3": [
+     804,
+     875
+    ],
+    "GALAR_ROUTE_4": [
+     730,
+     799
+    ],
+    "GALAR_ROUTE_5": [
+     872,
+     775
+    ],
+    "GALAR_ROUTE_6": [
+     809,
+     639
+    ],
+    "GALAR_ROUTE_7": [
+     1078,
+     666
+    ],
+    "GALAR_ROUTE_8": [
+     1120,
+     592
+    ],
+    "GALAR_ROUTE_9": [
+     1274,
+     546
+    ],
+    "GALAR_ROUTE_10": [
+     968,
+     423
+    ]
+   },
+   "labels": [
+    [
+     "Postwick",
+     983,
+     1281,
+     "town",
+     null
+    ],
+    [
+     "Wedgehurst",
+     983,
+     1197,
+     "town",
+     null
+    ],
+    [
+     "Motostoke",
+     956,
+     892,
+     "city",
+     null
+    ],
+    [
+     "Turffield",
+     827,
+     800,
+     "town",
+     null
+    ],
+    [
+     "Hulbury",
+     1138,
+     797,
+     "town",
+     null
+    ],
+    [
+     "Hammerlocke",
+     966,
+     683,
+     "city",
+     null
+    ],
+    [
+     "Stow-on-Side",
+     761,
+     637,
+     "town",
+     null
+    ],
+    [
+     "Ballonlea",
+     737,
+     489,
+     "town",
+     null
+    ],
+    [
+     "Circhester",
+     1209,
+     535,
+     "city",
+     null
+    ],
+    [
+     "Spikemuth",
+     1272,
+     688,
+     "town",
+     null
+    ],
+    [
+     "Wyndon",
+     965,
+     328,
+     "city",
+     null
+    ],
+    [
+     "Crown Tundra",
+     304,
+     754,
+     "land",
+     null
+    ],
+    [
+     "Slumbering Weald",
+     759,
+     1293,
+     "spot",
+     null
+    ],
+    [
+     "Rose Tower",
+     1084,
+     126,
+     "spot",
+     null
+    ],
+    [
+     "Wild Area",
+     951,
+     1027,
+     "spot",
+     null
+    ],
+    [
+     "Glimwood Tangle",
+     614,
+     563,
+     "spot",
+     null
+    ],
+    [
+     "Isle of Armor",
+     1585,
+     865,
+     "spot",
+     null
+    ],
+    [
+     "Master Dojo",
+     1658,
+     935,
+     "spot",
+     null
+    ],
+    [
+     "Tower of Waters",
+     1438,
+     753,
+     "spot",
+     null
+    ],
+    [
+     "Tower of Darkness",
+     1774,
+     771,
+     "spot",
+     null
+    ],
+    [
+     "Honeycalm Island",
+     1532,
+     671,
+     "spot",
+     null
+    ],
+    [
+     "Freezington",
+     159,
+     1043,
+     "spot",
+     null
+    ],
+    [
+     "Crown Shrine",
+     282,
+     821,
+     "spot",
+     null
+    ],
+    [
+     "Max Lair",
+     138,
+     934,
+     "spot",
+     null
+    ],
+    [
+     "Dyna Tree",
+     290,
+     1284,
+     "spot",
+     null
+    ],
+    [
+     "Giant's Bed",
+     264,
+     1129,
+     "spot",
+     null
+    ]
+   ],
+   "name_size": 0.8,
+   "pictures": [
+    [
+     933,
+     52,
+     995,
+     195
+    ],
+    [
+     857,
+     159,
+     1070,
+     305
+    ],
+    [
+     684,
+     398,
+     789,
+     480
+    ],
+    [
+     718,
+     552,
+     802,
+     615
+    ],
+    [
+     894,
+     543,
+     1036,
+     671
+    ],
+    [
+     890,
+     828,
+     1021,
+     933
+    ],
+    [
+     721,
+     718,
+     812,
+     758
+    ],
+    [
+     1117,
+     723,
+     1203,
+     788
+    ],
+    [
+     1157,
+     412,
+     1261,
+     480
+    ],
+    [
+     1234,
+     623,
+     1309,
+     671
+    ],
+    [
+     1026,
+     1229,
+     1093,
+     1263
+    ],
+    [
+     1003,
+     1146,
+     1063,
+     1196
+    ],
+    [
+     1100,
+     1073,
+     1158,
+     1120
+    ],
+    [
+     789,
+     1208,
+     846,
+     1260
+    ],
+    [
+     676,
+     819,
+     733,
+     861
+    ],
+    [
+     1169,
+     828,
+     1226,
+     870
+    ],
+    [
+     937,
+     753,
+     1007,
+     788
+    ],
+    [
+     832,
+     925,
+     865,
+     968
+    ],
+    [
+     1070,
+     582,
+     1120,
+     614
+    ],
+    [
+     1583,
+     862,
+     1655,
+     918
+    ],
+    [
+     1449,
+     673,
+     1496,
+     746
+    ],
+    [
+     1722,
+     677,
+     1769,
+     750
+    ],
+    [
+     1509,
+     603,
+     1554,
+     650
+    ],
+    [
+     119,
+     982,
+     198,
+     1023
+    ],
+    [
+     248,
+     781,
+     316,
+     846
+    ],
+    [
+     156,
+     910,
+     222,
+     960
+    ],
+    [
+     252,
+     1167,
+     326,
+     1248
+    ]
+   ],
+   "pixel_file": "graphics/region_maps/galar.png",
+   "pixel_points": {
     "WYNDON": [
      203,
      40
