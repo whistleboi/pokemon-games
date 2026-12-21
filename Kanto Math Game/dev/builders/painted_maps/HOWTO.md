@@ -241,6 +241,8 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
 
 ## Lessons from Paldea (12-21)
 
+- **No coast on the game's map means no island** (Kitakami is a valley inland): run the land off the edge or paint woods round it, never a shore along the walkable edge.
+- New land reshuffles the scattered hills over the whole picture: look at all of it again, and set the module's `SEED` if one falls on a landmark.
 - **An open-world game** has its map as tiles: stitch them, find the metres a tile covers, and every place's spot comes from the game's own coordinates (`P()`, `K()`, `B()` in `paldea.py`: one function for each land).
 - The game's map screen may keep a photo of each place (`ymap_pic_mission`): sketch landmarks from those.
 - Many floors under one place (Area Zero): one spot, the rest in `SAME`.
