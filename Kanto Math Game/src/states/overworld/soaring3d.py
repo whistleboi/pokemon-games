@@ -94,6 +94,32 @@ def rift_picture(size=256):
     return s
 
 
+def time_rift_picture(look, size=256):
+    """A rift in time, ours: "hisui_rift" a ring of rainbow light (Legends: Arceus's), "past_rift" a teal ring with ticks."""
+    s = pygame.Surface((size, size), pygame.SRCALPHA)
+    c = size / 2
+    rain = [(255, 120, 120), (255, 200, 110), (240, 255, 140), (120, 255, 190), (120, 200, 255), (190, 140, 255)]
+    for i in range(40, 0, -1):            # a soft glow, brightest in a ring
+        k = i / 40
+        ring = max(0.0, 1 - abs(k - 0.62) * 3.2)
+        col = rain[int(k * 23) % 6] if look == "hisui_rift" else (int(60 + 120 * ring), int(170 + 80 * ring), int(190 + 60 * ring))
+        pygame.draw.circle(s, col + (int(40 + 170 * ring),), (int(c), int(c)), int(c * k * 0.96))
+    pygame.draw.circle(s, (255, 255, 250, 235) if look == "hisui_rift" else (225, 255, 250, 235), (int(c), int(c)), int(c * 0.22))
+    if look == "hisui_rift":
+        for arm in range(6):              # the rainbow's streaks curling in
+            pts = [(c + math.cos(arm * math.pi / 3 + t / 39 * 3.4) * (c * 0.9 * (1 - t / 39) + 8),
+                    c + math.sin(arm * math.pi / 3 + t / 39 * 3.4) * (c * 0.9 * (1 - t / 39) + 8)) for t in range(40)]
+            pygame.draw.lines(s, rain[arm] + (220,), False, pts, 4)
+    else:
+        for n in range(12):               # a clock face's ticks
+            a = n * math.pi / 6
+            r0, r1 = c * (0.70 if n % 3 else 0.62), c * 0.86
+            pygame.draw.line(s, (240, 255, 255, 230), (c + math.cos(a) * r0, c + math.sin(a) * r0),
+                             (c + math.cos(a) * r1, c + math.sin(a) * r1), 5 if n % 3 == 0 else 3)
+        pygame.draw.circle(s, (230, 255, 255, 200), (int(c), int(c)), int(c * 0.88), 4)
+    return s
+
+
 def fit_text(fonts, texts, room, sizes=("label", "caption")):
     """(font, text) of the first of these texts that fits `room` pixels in the first font size it fits; else the last
     text cut short with "...", in the smallest size."""
@@ -251,8 +277,8 @@ class Tiled:
     and dropped again once far away."""
     KEEP = 20
 
-    def __init__(self, folder, name, size, tile, cover, level):
-        self.folder, self.name, self.size, self.tile = folder, name, size, tile
+    def __init__(self, folder, name, size, tile, cover, level, ext="png"):
+        self.folder, self.name, self.size, self.tile, self.ext = folder, name, size, tile, ext
         self.cover, self.level = cover, level
         self.tiles = {}
 
@@ -266,7 +292,7 @@ class Tiled:
         key = (col, row)
         if key not in self.tiles:
             try:
-                img = pygame.image.load(os.path.join(self.folder, f"{self.name}_{col}_{row}.png")).convert()
+                img = pygame.image.load(os.path.join(self.folder, f"{self.name}_{col}_{row}.{self.ext}")).convert()
             except (pygame.error, FileNotFoundError):
                 img = None
             if img is not None and self.cover is not None:
@@ -296,15 +322,20 @@ class Clouds:
     the cloud-tops are Omega Ruby's own (its cloud mass and its cloud-from-above), faded in over the edge."""
     BASE = (206, 218, 238)
 
-    def __init__(self, game, meta, open_ids):
-        folder = os.path.join(game.assets.assets_dir, "graphics", "soaring3d", S3.WORLD)
+    def __init__(self, game, meta, open_ids, folder=None):
+        import numpy as np
+        folder = folder or os.path.join(game.assets.assets_dir, "graphics", "soaring3d", S3.WORLD)
         self.cells = pygame.image.load(os.path.join(folder, "cells.png"))
         self.cell = meta["cell"]                       # town-map pixels a cell
+        self.per = meta.get("per_map_px", 4)           # the finest picture's pixels a town-map pixel
         self.meta = meta
         self.open = set(open_ids)
-        m = self.cells.copy()
-        m.set_palette([(0, 0, 0) if i in self.open else (255, 255, 255) for i in range(256)])
-        m = m.convert()
+        px = pygame.surfarray.array3d(self.cells.convert(24) if self.cells.get_bitsize() == 8 else self.cells).astype(np.int32)
+        ids = px[..., 0] + (px[..., 1] << 8) if meta.get("ids16") else px[..., 0]   # (x, y): the place each cell belongs to
+        self.ids = ids
+        self.lock = ~np.isin(ids, list(self.open))     # (x, y): under cloud
+        shade = np.where(self.lock, 255, 0).astype(np.uint8)
+        m = pygame.surfarray.make_surface(np.stack([shade] * 3, -1)).convert()
         w, h = m.get_size()                            # (blurred a little: a soft edge, not a staircase)
         m = pygame.transform.smoothscale(pygame.transform.smoothscale(m, (max(1, w // 4), max(1, h // 4))), (w, h))
         self.mask = m
@@ -317,7 +348,7 @@ class Clouds:
         cx, cy = int(mx // self.cell), int(my // self.cell)
         if not (0 <= cx < self.cells.get_width() and 0 <= cy < self.cells.get_height()):
             return None
-        i = self.cells.get_at((cx, cy))[0]
+        i = int(self.ids[cx, cy])
         seeds, regions = self.meta["seeds"], self.meta.get("regions") or []
         if i < len(seeds):
             return seeds[i][1]
@@ -328,24 +359,19 @@ class Clouds:
 
     def open_box(self):
         """(x0, y0, x1, y1) in town-map pixels round every clear cell, or None."""
-        w, h = self.cells.get_size()
-        xs, ys = [], []
-        for cy in range(0, h, 4):
-            for cx in range(0, w, 4):
-                if self.cells.get_at((cx, cy))[0] in self.open:
-                    xs.append(cx)
-                    ys.append(cy)
-        if not xs:
+        import numpy as np
+        xs, ys = np.nonzero(~self.lock)
+        if not len(xs):
             return None
         c = self.cell
-        return min(xs) * c, min(ys) * c, (max(xs) + 4) * c, (max(ys) + 4) * c
+        return int(xs.min()) * c, int(ys.min()) * c, (int(xs.max()) + 4) * c, (int(ys.max()) + 4) * c
 
     def locked(self, mx, my):
         """Is this town-map pixel of the world under cloud?"""
         cx, cy = int(mx // self.cell), int(my // self.cell)
         if not (0 <= cx < self.cells.get_width() and 0 <= cy < self.cells.get_height()):
             return True
-        return self.cells.get_at((cx, cy))[0] not in self.open
+        return bool(self.lock[cx, cy])
 
     def texture(self, level, w, h):
         """Cloud-tops as seen from above, w x h, at this level's size (the same clouds the same size on every level)."""
@@ -369,7 +395,7 @@ class Clouds:
     def cover(self, img, level, gx, gy):
         """Cloud this piece of a ground picture in place (level 0 = 4 pixels a town-map pixel, each level half that;
         (gx, gy): where the piece's top-left is in its level's picture)."""
-        per = 4 * self.cell / (2 ** level)              # the level's pixels a cell
+        per = self.per * self.cell / (2 ** level)       # the level's pixels a cell
         w, h = img.get_size()
         r = pygame.Rect(int(gx // per), int(gy // per), max(1, int(math.ceil(w / per))), max(1, int(math.ceil(h / per))))
         r = r.clip(self.mask.get_rect())
@@ -403,7 +429,7 @@ class Clouds:
 
         def is_locked(cx, cy):
             if (cx, cy) not in lock:
-                lock[(cx, cy)] = not (0 <= cx < w and 0 <= cy < h) or self.cells.get_at((cx, cy))[0] not in self.open
+                lock[(cx, cy)] = not (0 <= cx < w and 0 <= cy < h) or bool(self.lock[cx, cy])
             return lock[(cx, cy)]
 
         for cy in range(0, h, step):
@@ -438,6 +464,10 @@ class Soaring3DState(PlayState):
         self.rider = self._rider()
         came = getattr(story, "last_area_key", None) or "MOSSDEEP_CITY"
         start = S3.TOWNS.get(came) or S3.LAND_SPOTS.get(came, (None, None))[1]
+        arrive = next((r for r in S3.RIFTS if r["key"] == getattr(game, "soar_start", None)), None)
+        game.soar_start = None
+        if arrive:   # (out of a rift in time: just south of its far side, flying on south)
+            start = (arrive["at"][0], arrive["at"][1] + 1500)
         self.far = start is None                 # (the flute played in a region not on the world: off to the skies we know)
         start = start or S3.TOWNS.get("MOSSDEEP_CITY", (0, 0))
         self.x, self.z = float(start[0]), float(start[1]) + 2500   # (a little south, looking north at it)
@@ -447,7 +477,7 @@ class Soaring3DState(PlayState):
             if seen:
                 k, _d = S3.nearest_town(self.x, self.z, set(seen))
                 self.x, self.z = S3.TOWNS[k]
-        self.heading = 0.0       # degrees, 0 = north, clockwise
+        self.heading = 180.0 if arrive else 0.0       # degrees, 0 = north, clockwise
         self.alt = 1800.0
         self.speed = SPEEDS[1]
         self.bank = 0.0          # -1 .. 1 (left .. right)
@@ -460,7 +490,8 @@ class Soaring3DState(PlayState):
         self.wilds = []
         self.next_wild = FPS * 2
         self.region_now, self.region_seen, self.banner, self.banner_t = None, 0, None, 0
-        self.flash_text, self.flash_t = (f"{self.eon_name} flew you far over the sea, to skies you know!" if self.far
+        self.flash_text, self.flash_t = (f"{self.eon_name} flew you far over the sea, to skies you know!" if self.far and not arrive
+                                         else f"Through the rift: {self.world_name()}!" if arrive
                                          else f"You're soaring on {self.eon_name}!"), FPS * 3
         self.pool = self._get_wild_pool(self.area_data) or {"278": 1}
         self._refresh_spots()
@@ -475,7 +506,11 @@ class Soaring3DState(PlayState):
             pass
         self.levels = []
         self.sea = SEA
-        self.world = S3.world_meta(self.game.assets.assets_dir) if S3.GROUND == "world" else None
+        self.ground = S3.ground_for(self.game) if S3.GROUND == "world" else None
+        self.world = S3.world_meta(self.game.assets.assets_dir, self.ground) if self.ground else None
+        if self.world is None and self.ground not in (None, S3.WORLD):   # (that time's ground isn't built: today's world)
+            self.ground = S3.WORLD
+            self.world = S3.world_meta(self.game.assets.assets_dir, self.ground)
         self.clouds, self.wall = None, []
         near = _load(self.game, "map_ground.png", alpha=False) if S3.GROUND in ("map", "world") else None
         self.on_map = near is not None or self.world is not None
@@ -567,19 +602,20 @@ class Soaring3DState(PlayState):
                 p.blit(pygame.transform.smoothscale(_soft_disc(128), p.get_size()), (0, 0),
                        special_flags=pygame.BLEND_RGBA_MULT)
                 self.wall_pics.append(p)
-        folder = os.path.join(self.game.assets.assets_dir, "graphics", "soaring3d", S3.WORLD)
+        folder = os.path.join(self.game.assets.assets_dir, "graphics", "soaring3d", self.ground or S3.WORLD)
         flags = self.game.story_manager.story_flags
         opened = S3.cover_open(meta, flags)
         # (a save that has no town marked as visited would be all cloud: then nothing is hidden)
-        self.clouds = Clouds(self.game, meta, opened) if opened else None
+        self.clouds = Clouds(self.game, meta, opened, folder) if opened else None
         rect = S3.world_rect(meta)
         self.sea = Clouds.BASE if self.clouds is not None else SEA   # (past the farthest picture: more cloud)
         w, h = meta["ground_px"]
         tile = meta["tile"]
-        self.levels.append(Level(Tiled(folder, "t0", (w, h), tile, self.clouds, 0), rect, CROP, self.sea))
-        self.levels.append(Level(Tiled(folder, "t1", (w // 2, h // 2), tile, self.clouds, 1), rect, CROP, self.sea))
+        ext = meta.get("ext", "png")
+        self.levels.append(Level(Tiled(folder, "t0", (w, h), tile, self.clouds, 0, ext), rect, CROP, self.sea))
+        self.levels.append(Level(Tiled(folder, "t1", (w // 2, h // 2), tile, self.clouds, 1, ext), rect, CROP, self.sea))
         whole = []
-        for name, level in (("w2.png", 2), ("w3.png", 3)):
+        for name, level in ((f"w2.{ext}", 2), (f"w3.{ext}", 3)):
             try:
                 img = pygame.image.load(os.path.join(folder, name)).convert()
             except (pygame.error, FileNotFoundError):
@@ -736,15 +772,14 @@ class Soaring3DState(PlayState):
         progression = self.game.loader.area_data.get("STORY_PROGRESSION", {})
         names = {k: (progression.get(k) or {}).get("route_name") for k in S3.LAND_SPOTS}
         self.land = S3.mark_beacons(S3.land_spots(self.area_data, flags, names), progression, flags)
-        self.skyspots = S3.sky_spots(self.area_data, flags)
+        self.skyspots = S3.sky_spots(self.area_data, flags) + [r for r in S3.RIFTS if S3.rift_open(self.game, r)]
         if self.clouds is not None:            # (nothing shows through the clouds)
             self.land = [s for s in self.land if not self._locked(*s["at"])]
             self.skyspots = [s for s in self.skyspots if not self._locked(*s["at"])]
         self.visited = {k for k in S3.TOWNS if flags.get(f"visited_{k}")}
         # LAND sets you down where Fly could: a town you've been to with a Center, or a region's home town (any region
         # on the world, Jordan 11-18; landing in another region's town is a trip there, as Fly's is)
-        from src.states.systems.fly_map import fly_ok
-        self.land_towns = {k for k in self.visited if k in S3.LAND_TOWNS and fly_ok(self.game, k)}
+        self.land_towns = {k for k in self.visited if k in S3.LAND_TOWNS and S3.land_ok(self.game, k, self.ground)}
 
     # ---------------------------------------------------------------- the route underneath
     def _back_from_battle(self):
@@ -838,7 +873,13 @@ class Soaring3DState(PlayState):
         self.ask = None
         self.mode = "FLY"
 
+    def world_name(self):
+        return {S3.HISUI: "Hisui, long ago", S3.PAST: "Unova, two years ago"}.get(self.ground, "the world you know")
+
     def _ask_land(self):
+        if not self.land_towns and self.ground in (S3.HISUI, S3.PAST):   # (nowhere here to come down yet: home by the rift)
+            self.flash_text, self.flash_t = "There's nowhere you can land here yet. Fly back through the rift!", FPS * 3
+            return
         key, _d = S3.nearest_town(self.x, self.z, self.land_towns or set(S3.LAND_TOWNS))
         name = self._town_name(key)
         self._ask_box(None, f"Land at {name}?", "LAND", lambda: self._land_town(key), no="KEEP FLYING")
@@ -853,18 +894,24 @@ class Soaring3DState(PlayState):
     def _land_town(self, key):
         """Down at a town, as Fly lands you (outside its Center where it has one; into its region, as Fly goes)."""
         self.game.soaring3d_state = None
+        self.game.soar_ground = None
         self.mode = "GONE"
         from src.states.systems.fly_map import fly_land
         fly_land(self.game, key)
 
     def _land(self, key, line=None):
         self.game.soaring3d_state = None
+        self.game.soar_ground = None
         self.mode = "GONE"
         from src.states.overworld.area_transition import AreaTransitionState
         self.game.change_state(AreaTransitionState(self.game, key, initial_message=line))
 
     def _reach(self, spot):
-        if spot["look"] in ("rift", "storm"):
+        if spot["look"] in S3.RIFT_LOOKS:
+            what = {S3.HISUI: "A rift in time! Hisui lies beyond it, long ago.",
+                    S3.PAST: "A rift in time! Unova of two years ago lies beyond it."}.get(spot["to"], "A rift in time! It leads home.")
+            self._ask_box(spot, what, "FLY IN", lambda: self._through(spot))
+        elif spot["look"] in ("rift", "storm"):
             what = "A huge gap has opened in the sky!" if spot["look"] == "rift" else "A black cloud is crackling with power!"
             self._ask_box(spot, what, "FLY IN", lambda: self._legend(spot))
         else:
@@ -877,6 +924,20 @@ class Soaring3DState(PlayState):
             (S3.SPOT_PLACES.get(spot["area"]) or (None, None, None))[2]   # (today's place of its kind: each nook in turn, 11-24)
         extra = landing.on_landing(self.game.story_manager, spot["area"], place, self.rng)
         self._land(spot["area"], f"{self.eon_name} landed on {spot['name']}.{extra}")
+
+    def _through(self, spot):
+        """Through a rift in time: the rift scene (Hisui's distortion), then the flight goes on over that time's ground."""
+        game = self.game
+        self.ask = None
+        self.mode = "GONE"
+        game.soaring3d_state = None
+        game.soar_ground, game.soar_start = spot["to"], f"{spot['to']}>{self.ground}"
+
+        def go():
+            from src.states.overworld.route import PlayState
+            game.change_state(PlayState(game))
+        from src.states.systems.rift_scene import RiftScene
+        game.change_state(RiftScene(game, go))
 
     def _legend(self, spot):
         self.ask = None
@@ -948,18 +1009,21 @@ class Soaring3DState(PlayState):
     def _edge(self):
         """The edge of the sky (ORAS turns you back): a U-turn."""
         x0, z0, x1, z1 = self.bounds
-        m = 9000
+        m = (self.world or {}).get("edge", 9000)
         if self.x < x0 + m or self.x > x1 - m or self.z < z0 + m or self.z > z1 - m:
             self.x = max(x0 + m, min(x1 - m, self.x))
             self.z = max(z0 + m, min(z1 - m, self.z))
             cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
             self.heading = math.degrees(math.atan2(cx - self.x, -(cz - self.z))) % 360
-            self.flash_text, self.flash_t = "You can't fly any farther! Turning back...", FPS * 2
+            self.flash_text, self.flash_t = ("Time holds you here! Fly back through the rift to leave." if self.ground in (S3.HISUI, S3.PAST)
+                                             else "You can't fly any farther! Turning back..."), FPS * 2
 
     def _cloud_bank(self, f):
         """The clouds over where you haven't been (Jordan, 11-18): flying into them turns you back, as the edge does."""
         if self.clouds is None or not self._locked(self.x + f[0] * 1500, self.z + f[1] * 1500):
             return
+        if any(s["look"] in S3.RIFT_LOOKS and math.hypot(s["at"][0] - self.x, s["at"][1] - self.z) < 2600 for s in self.skyspots):
+            return   # (a rift in time at the clouds' edge: you can always reach it)
         self.x -= f[0] * self.speed * 2
         self.z -= f[1] * self.speed * 2
         self.heading = (self.heading + 180) % 360
@@ -1004,8 +1068,9 @@ class Soaring3DState(PlayState):
     def _check_spots(self):
         for spot in self.land + self.skyspots:
             d = math.hypot(spot["at"][0] - self.x, spot["at"][1] - self.z)
-            near = d < (900 if spot["look"] in ("rift", "storm") else 1100)
-            if spot["look"] in ("rift", "storm"):
+            sky = spot["look"] in ("rift", "storm") + S3.RIFT_LOOKS
+            near = d < (900 if sky else 1100)
+            if sky:
                 near = near and abs(self.alt - spot["alt"]) < 1200
             if not near:
                 self.skip.discard(spot["key"])
@@ -1127,6 +1192,8 @@ class Soaring3DState(PlayState):
             fade = max(0, min(255, int(255 * (1 - (ahead - 22000) / 18000)))) if ahead > 22000 else 255
             if kind == "wall":
                 self._draw_wall_cloud(view, s, sx, sy, k, ahead)
+            elif kind in S3.RIFT_LOOKS:
+                self._draw_time_rift(view, kind, sx, sy, max(8, int(1700 * k)), fade)
             elif kind == "rift" and self.rift_layers:
                 self._draw_rift(view, sx, sy, max(8, int(2600 * k)), fade)
             elif kind == "land":
@@ -1205,6 +1272,20 @@ class Soaring3DState(PlayState):
             view.blit(r, r.get_rect(center=(int(sx), int(sy))))
         pygame.draw.circle(view, (8, 0, 18), (int(sx), int(sy)), max(2, int(size * 0.13)))
 
+    def _draw_time_rift(self, view, look, sx, sy, size, fade):
+        """A rift in time (12-21): Hisui's a rainbow ring round a pale eye (Legends: Arceus's rift over Jubilife), the past's
+        a teal ring with a clock's ticks going round (the Memory Link); neither is the Dimensional Rift's violet hole."""
+        if size > 1400:
+            return
+        key = ("time_rift", look)
+        if key not in _cache:
+            _cache[key] = time_rift_picture(look)
+        pic = pygame.transform.smoothscale(_cache[key], (size, size))
+        for turn, a in ((self.t * 3, 1.0), (-self.t * 2 + 30, 0.55)):
+            p = pygame.transform.rotate(pic, turn % 360)
+            p.set_alpha(int(fade * a))
+            view.blit(p, p.get_rect(center=(int(sx), int(sy))))
+
     def _draw_land_spot(self, view, s, sx, sy, k, fade):
         """A Mirage place: a glowing ring on the ground, a shaft of light, and the red beacon while a legend's there."""
         rw = max(6, int(1500 * k))
@@ -1261,7 +1342,7 @@ class Soaring3DState(PlayState):
         fonts = self.game.assets.fonts
         bar = pygame.Rect(12, 8, self.W - 214, HUD_H - 16)
         theme.draw_textbox(screen, bar)
-        title = "Soaring in the Sky"
+        title = {S3.HISUI: "Soaring over Hisui", S3.PAST: "Soaring, two years ago"}.get(self.ground, "Soaring in the Sky")
         theme.shadow_text(screen, title, fonts["button"], bar.x + 20, bar.centery - fonts["button"].get_height() // 2)
         key, _d = S3.nearest_town(self.x, self.z, self.visited)
         room = bar.w - 60 - fonts["button"].size(title)[0]        # (a long town name never runs over the title)
@@ -1284,7 +1365,8 @@ class Soaring3DState(PlayState):
                 pygame.draw.circle(screen, (230, 40, 50) if s.get("beacon") else (255, 230, 120),
                                    (at.x + int((s["at"][0] - x0) * kx), at.y + int((s["at"][1] - z0) * kz)), 3)
             for s in self.skyspots:
-                pygame.draw.circle(screen, (150, 80, 220), (at.x + int((s["at"][0] - x0) * kx), at.y + int((s["at"][1] - z0) * kz)), 4)
+                c = {"hisui_rift": (255, 214, 110), "past_rift": (90, 230, 220)}.get(s["look"], (150, 80, 220))
+                pygame.draw.circle(screen, c, (at.x + int((s["at"][0] - x0) * kx), at.y + int((s["at"][1] - z0) * kz)), 5 if s["look"] in S3.RIFT_LOOKS else 4)
             me = (at.x + max(0, min(mm.get_width(), int((self.x - x0) * kx))),
                   at.y + max(0, min(mm.get_height(), int((self.z - z0) * kz))))
             f, _r = self._vectors()

@@ -44,7 +44,15 @@ def flute_block(story):
         return "There's no open sky here. Try it outside!"
     if story.current_area_key == AREA:
         return "You're already soaring!"
+    if str(story.area_region(story.current_area_key)).upper() == "HISUI":   # (12-21: Hisui is long ago - only once the rift
+        from src.world import hisui_travel                                    #  is open both ways, as Fly)
+        if game_of(story) is not None and not hisui_travel.open_(game_of(story)):
+            return "Your Eon friend can't find its way across time yet."
     return None
+
+
+def game_of(story):
+    return getattr(story, "game", None)
 
 # Which ground you fly over (Jordan, 11-14: "use that map instead of the blurry one"; 11-18: one big world):
 #   "world" - Hoenn, Johto, Kanto, the Sevii and Orange Islands as one ground, placed as Jordan's world map has them
@@ -55,9 +63,14 @@ def flute_block(story):
 #   "oras"  - Omega Ruby's own sky map, baked (ground.jpg, ground_far.jpg).
 # A missing world falls back to "map".
 GROUND = "world"
-# Which world: "world", placed as the game's own world map (Pokemon Journeys', assets/graphics/region_maps/world_map.png): Jordan's pick
-# (11-18) over duskl1ghtness's map ("world_dusk": make_soaring_world.py --layout=dusk builds it, not kept in assets).
-WORLD = "world"
+# Which world: "painted" (Jordan 12-21: "remake the soaring map now, using the new regional maps"): every region as the painted
+# world map has them (dev/builders/make_soaring_painted.py). Before: "world", Pokemon Journeys' world map with five regions
+# (make_soaring_world.py, Jordan's 11-18 pick over duskl1ghtness's "world_dusk").
+WORLD = "painted"
+# The other times, each its own ground, reached through a rift in time (Jordan 12-21): Hisui by the rift near Jubilife, Unova
+# two years ago by the one above Black City / White Forest. There, only that land can be flown over; the rift takes you home.
+HISUI, PAST = "hisui", "unova_past"
+RIFT_LOOKS = ("hisui_rift", "past_rift")
 # Who carries you (Jordan, 11-14: "the 2D sprite but still your 3D coordinating"):
 #   "sprite" - Jordan's Mega Latias / Latios from behind, the 2D version's (assets/graphics/soaring3d/mega_lati*_back.png);
 #   "model"  - Omega Ruby's own models, baked at 5 banks x 3 pitches (eon_<id>_<bank>_<pitch>.png).
@@ -126,8 +139,19 @@ SKY_BIRDS = {
 }
 SOLO = 0.12            # how often what comes is one strong flyer on its own, not a flock
 FLOCK = (3, 5)         # how many fly together
+SKY_BIRDS.update({   # (12-21: every region on the painted world, each its own generation's)
+    "SINNOH": ({396: 45, 425: 30, 441: 25}, {397: 40, 398: 30, 426: 25, 468: 5}),
+    "HISUI": ({396: 50, 425: 30, 627: 20}, {397: 35, 398: 30, 426: 25, 628: 10}),
+    "UNOVA": ({519: 40, 527: 30, 580: 30}, {520: 35, 521: 25, 581: 25, 628: 10, 630: 5}),
+    "KALOS": ({661: 45, 714: 30, 16: 25}, {662: 35, 663: 20, 715: 15, 701: 30}),
+    "ALOLA": ({731: 40, 741: 30, 21: 30}, {732: 35, 733: 20, 22: 30, 741: 15}),
+    "GALAR": ({821: 50, 519: 25, 16: 25}, {822: 40, 823: 25, 845: 35}),
+    "PALDEA": ({940: 45, 973: 25, 16: 30}, {941: 40, 962: 30, 931: 30}),
+    "ORRE": ({177: 35, 198: 35, 333: 30}, {178: 40, 227: 30, 334: 30}),
+    "DECOLORE": ({16: 40, 278: 35, 21: 25}, {18: 40, 279: 40, 22: 20}),
+})
 REGION_NAMES = {"HOENN": "Hoenn", "JOHTO": "Johto", "KANTO": "Kanto", "SEVII": "Sevii Islands",
-                "ORANGE": "Orange Islands"}
+                "ORANGE": "Orange Islands", "DECOLORE": "Decolore Islands"}
 
 
 def sky_wild(region, rng, fallback=None):
@@ -148,18 +172,58 @@ def sky_wild(region, rng, fallback=None):
 # LAND_TOWNS: the towns LAND can set you down in (on the world: every region's, Jordan 11-18; the flight lets you land
 # where Fly would: a town you've been to with a Pokemon Center, or a region's home town: fly_map.fly_ok).
 TOWNS, LAND_SPOTS, SKY_SPOTS, LAND_TOWNS = {}, {}, [], set()
+RIFTS = []   # (the rifts in time on this ground: key, to, at, alt, look)
 
 
 # ---------------------------------------------------------------- the world ground (GROUND = "world")
-def world_meta(assets_dir):
-    """assets/graphics/soaring3d/world/world.json (make_soaring_world.py), or None if the world isn't built."""
+def world_meta(assets_dir, name=None):
+    """assets/graphics/soaring3d/<name>/world.json (make_soaring_painted.py), or None if that ground isn't built."""
     import json
     import os
     try:
-        with open(os.path.join(assets_dir, "graphics", "soaring3d", WORLD, "world.json"), encoding="utf-8") as f:
+        with open(os.path.join(assets_dir, "graphics", "soaring3d", name or WORLD, "world.json"), encoding="utf-8") as f:
             return json.load(f)
     except (OSError, ValueError):
         return None
+
+
+def ground_for(game):
+    """The ground a flight is over: a rift's (game.soar_ground), else the time you played the flute in: Hisui's, the past's,
+    or today's world."""
+    if getattr(game, "soar_ground", None):
+        return game.soar_ground
+    story = game.story_manager
+    came = getattr(story, "last_area_key", None) or ""
+    try:
+        if str(story.area_region(came)).upper() == "HISUI":
+            return HISUI
+    except Exception:
+        pass
+    data = (game.loader.area_data.get("STORY_PROGRESSION", {}) or {}).get(came) or {}
+    return PAST if data.get("era") == "past" else WORLD
+
+
+def rift_open(game, rift):
+    """Can you go through this rift? Into Hisui: once Fly reaches it (its title and a second one, src/world/hisui_travel.py);
+    into the past: once you've been to Unova two years ago (the Memory Link); home: always."""
+    if rift["to"] == HISUI:
+        from src.world import hisui_travel
+        return hisui_travel.open_(game)
+    if rift["to"] == PAST:
+        return any(k.startswith("visited_PAST_") and v for k, v in game.story_manager.story_flags.items())
+    return True
+
+
+def land_ok(game, key, ground):
+    """May the flight set you down here? Where Fly could; two years ago, a place of that time with a Center (Fly itself keeps
+    to the time you're in)."""
+    from src.states.systems import fly_map
+    if ground != PAST:
+        return fly_map.fly_ok(game, key)
+    data = (game.loader.area_data.get("STORY_PROGRESSION", {}) or {}).get(key) or {}
+    from src.world import unova_city
+    return data.get("era") == "past" and unova_city.standing(game.story_manager, key) and (
+        data.get("area_type") == "town" or fly_map.has_center(game, key))
 
 
 def world_point(meta, sx, sy):
@@ -187,15 +251,22 @@ def cover_open(meta, flags):
     return towns | {meta.get("sea_of", 200) + n for n, r in enumerate(regions) if r in known}
 
 
+def rift_spots(meta):
+    """This ground's rifts in time (world.json "rifts"), placed in world units."""
+    return [dict(r, at=world_point(meta, *r["at"]), name=REGION_NAMES.get(r["to"].upper(), r["to"])) for r in meta.get("rifts") or []]
+
+
 def use_ground(ground, town_px=None, meta=None):
     """Put every place on this ground ("world", "map" or "oras"); town_px: map_points.json's Hoenn points; meta: the
     world's world.json."""
-    global TOWNS, LAND_SPOTS, SKY_SPOTS, LAND_TOWNS
+    global TOWNS, LAND_SPOTS, SKY_SPOTS, LAND_TOWNS, RIFTS
+    RIFTS = rift_spots(meta) if ground == "world" and meta else []
     if ground == "world" and meta:
         TOWNS = {key: world_point(meta, x, y) for key, _region, x, y in meta["seeds"]}
         LAND_TOWNS = {key for key, _region, _x, _y in meta["seeds"]}   # (any region's: the flight keeps Fly's rule)
-        LAND_SPOTS = {k: (look, map_xy(px)) for k, (look, _at, px) in SPOT_PLACES.items()}
-        SKY_SPOTS = [dict(s, at=map_xy(s["px"])) for s in SKY_PLACES]
+        today = meta.get("layout") not in (HISUI, PAST)   # (Hoenn's Mirage places and legends: today's world only)
+        LAND_SPOTS = {k: (look, map_xy(px)) for k, (look, _at, px) in SPOT_PLACES.items()} if today else {}
+        SKY_SPOTS = [dict(s, at=map_xy(s["px"])) for s in SKY_PLACES] if today else []
         return
     LAND_TOWNS = set(ORAS_TOWNS)
     if ground == "map":
