@@ -44,6 +44,7 @@ def trimmed(img):
 class AmieState(_MenuState):
     # (petting and Berry Picker read the arrows and A themselves; the menus leave them to the buttons - src/ui/keyboard.py)
     own_arrows = property(lambda self: "enter" if self.phase in ("PLAY", "PET") else None)
+    accent, title = ACCENT, "POKEMON-AMIE"   # (Refresh has its own: src/states/refresh.py)
 
     def __init__(self, game, previous_state):
         super().__init__(game, previous_state)
@@ -430,8 +431,7 @@ class AmieState(_MenuState):
     def draw(self):
         screen = self.game.screen
         f = self.game.assets.fonts
-        rpg.leather_background(screen, ACCENT)
-        rpg.ribbon(screen, self.game.width // 2, 14, "POKEMON-AMIE", f["button"], ACCENT, min_w=380)
+        rpg.page(screen, self.accent, self.title, f["button"])
         self._draw_room(screen)
         if self.mon is not None:
             if self.phase == "PLAY":
@@ -443,7 +443,7 @@ class AmieState(_MenuState):
             draw_heart(screen, int(x), int(y), 18, (255, 120, 160) if life > 15 else (255, 180, 200))
         self._draw_info(screen)
         if not self.dialogue_box.visible:
-            rpg.gilded_frame(screen, self.bar, ACCENT, fill=rpg.LEATHER_DARK, radius=8)
+            rpg.gilded_frame(screen, self.bar, self.accent, fill=rpg.LEATHER_DARK, radius=8)
             if self.phase == "PLAY":
                 rpg.ink_text(screen, "Tap the berry - or arrows to choose and A to pick!", f["label"], self.bar.centerx,
                              self.bar.centery, align="center")

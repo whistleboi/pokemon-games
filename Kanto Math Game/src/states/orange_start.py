@@ -2,11 +2,10 @@
 does - Mom, Professor Oak's GS Ball errand and his Pikachu, then the blimp south - or straight off the blimp on Valencia
 Island (the usual start, Ivy's partner). Pallet here is Orange's own area ORANGE_PALLET (kanto_handoff/orange_rom_tools
 o_batch26.py, odata29.py), not Kanto's: walked once, then never again. Picking it sets story flag orange_pallet_prologue."""
-import pygame
-
-from src.states.poffin import _MenuState, _button_row
+from src.states.poffin import _MenuState
+from src.ui import spot_stage
+from src.ui.story_page import StoryPage
 from src.utils import Utils
-from src.config import WHITE, GOLD
 
 PALLET = "ORANGE_PALLET"
 PROLOGUE = "orange_pallet_prologue"
@@ -45,10 +44,11 @@ class OrangeStartState(_MenuState):
     def __init__(self, game, valencia_factory):
         super().__init__(game, None)
         self.valencia_factory = valencia_factory
-        self.art = {}
-        for key, pid in (("PALLET TOWN", 25), ("VALENCIA ISLAND", 131)):
-            img = game.assets.get_pokemon_image(pid, "normal", False)
-            self.art[key] = pygame.transform.scale(img, (220, 220)) if img is not None else None
+        self.page = StoryPage(game, "ORANGE", "WHERE DOES YOUR STORY START?", [
+            {"accent": accent, "title": title, "caption": sub, "img": game.assets.get_pokemon_image(pid, "normal", False),
+             "flat": spot_stage.flat("oi_ground/" + pic, at, (591, 410), "oi_top/" + pic, zoom)}
+            # (Orange has no 3D: its own maps - your house, Valencia's shore)
+            for (title, sub, accent), (pid, pic, at, zoom) in zip(CHOICES, ((25, "3_0", (456, 500), 2), (131, "o_val", (690, 1050), 3)))])
 
     def start(self):
         self.game.ui_manager.add_element(self.dialogue_box)
@@ -58,8 +58,7 @@ class OrangeStartState(_MenuState):
 
     def show_choices(self):
         self.dialogue_box.set_visibility(False)
-        specs = [(title, (lambda t=title: self.choose(t)), accent, None) for title, _sub, accent in CHOICES]
-        self.set_buttons(_button_row(self.game, specs, self.box_rect.top + 40, width=320, height=70))
+        self.set_buttons(self.page.buttons([(title, (lambda t=title: self.choose(t))) for title, _sub, _accent in CHOICES]))
 
     def choose(self, title):
         self.set_buttons([])
@@ -70,19 +69,7 @@ class OrangeStartState(_MenuState):
 
     def draw(self):
         screen = self.game.screen
-        w = self.game.width
-        screen.fill((20, 20, 30))
-        half = w // 2
-        pygame.draw.rect(screen, (40, 90, 60), (0, 0, half, self.box_rect.top))
-        pygame.draw.rect(screen, (30, 90, 140), (half, 0, w - half, self.box_rect.top))
-        Utils.draw_text_outline(screen, "WHERE DOES YOUR STORY START?", self.game.assets.fonts["big"], GOLD, half, 50)
-        for i, (title, sub, _a) in enumerate(CHOICES):
-            cx = half // 2 + i * half
-            img = self.art.get(title)
-            if img is not None:
-                screen.blit(img, img.get_rect(center=(cx, 240)))
-            Utils.draw_text_outline(screen, title, self.game.assets.fonts["label"], WHITE, cx, 400)
-            Utils.draw_text_outline(screen, sub, self.game.assets.fonts["caption"], WHITE, cx, 445)
+        self.page.draw(screen)
         if not self.dialogue_box.visible:
             Utils.draw_textbox(screen, *self.box_rect)
         self.game.ui_manager.draw(screen)

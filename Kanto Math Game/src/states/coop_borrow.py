@@ -3,8 +3,7 @@ import pygame
 
 from src.minigames.base import icon
 from src.states.base import GameState
-from src.ui import theme
-from src.ui.panels import CommandButton
+from src.ui import rpg, theme
 
 PER_PAGE, COLS = 12, 4
 MAX = 6
@@ -21,9 +20,9 @@ class CoopBorrowState(GameState):
         f = game.assets.fonts
         self.font, self.small = f["label"], f["caption"]
         W, H = game.width, game.height
-        self.btn_done = CommandButton((W - 236, H - 76, 220, 62), "DONE", f["label"], self.done, bg_color=theme.POKEMON, autosize=False)
-        self.btn_prev = CommandButton((16, H - 76, 160, 62), "PREV", f["label"], lambda: self.turn(-1), bg_color=theme.RUN, autosize=False)
-        self.btn_next = CommandButton((190, H - 76, 160, 62), "NEXT", f["label"], lambda: self.turn(1), bg_color=theme.RUN, autosize=False)
+        self.btn_done = rpg.RpgButton((W - 236, H - 76, 220, 62), "DONE", f["label"], self.done, accent=theme.POKEMON)
+        self.btn_prev = rpg.RpgButton((16, H - 76, 160, 62), "PREV", f["label"], lambda: self.turn(-1), accent=theme.RUN)
+        self.btn_next = rpg.RpgButton((190, H - 76, 160, 62), "NEXT", f["label"], lambda: self.turn(1), accent=theme.RUN)
 
     def pages(self):
         return max(1, (len(self.rows) + PER_PAGE - 1) // PER_PAGE)
@@ -42,7 +41,7 @@ class CoopBorrowState(GameState):
         W = self.game.width
         w, h, gap = (W - 32 - (COLS - 1) * 10) // COLS, 150, 10
         shown = self.rows[self.page * PER_PAGE:(self.page + 1) * PER_PAGE]
-        return [(pygame.Rect(16 + (i % COLS) * (w + gap), 76 + (i // COLS) * (h + gap), w, h), row) for i, row in enumerate(shown)]
+        return [(pygame.Rect(16 + (i % COLS) * (w + gap), 82 + (i // COLS) * (h + gap), w, h), row) for i, row in enumerate(shown)]
 
     def handle_events(self, events):
         for e in events:
@@ -63,25 +62,27 @@ class CoopBorrowState(GameState):
 
     def draw(self):
         screen = self.game.screen
-        screen.fill((28, 36, 62))
-        title = f"{self.heading} {MAX} Pokemon: {len(self.chosen)} picked"
-        theme.shadow_text(screen, title, self.font, self.game.width // 2, 22, color=(255, 255, 255), shadow=(16, 20, 36), align="center")
+        accent = rpg.here()
+        rpg.page(screen, accent, f"{self.heading} {MAX} Pokemon: {len(self.chosen)} picked", self.font)
+        mouse = pygame.mouse.get_pos()
         for r, row in self.cards():
             picked = row["uid"] in self.chosen
-            pygame.draw.rect(screen, (70, 130, 90) if picked else (46, 56, 90), r, border_radius=10)
-            pygame.draw.rect(screen, (255, 230, 120) if picked else (90, 104, 150), r, 4, border_radius=10)
+            lit = picked or r.collidepoint(mouse)
+            rpg.gilded_frame(screen, r, rpg.GOLD if picked else accent, fill=theme.mix((92, 170, 104), rpg.LEATHER, 0.55) if picked else rpg.LEATHER, gems=lit)
             img = icon(self.game, row["id"], 96)
             if img is not None:
                 screen.blit(img, img.get_rect(center=(r.x + 62, r.centery)))
-            x = r.x + 124
-            theme.shadow_text(screen, str(row["name"]).upper()[:12], self.small, x, r.y + 30, color=(255, 255, 255), shadow=(16, 20, 36))
-            theme.shadow_text(screen, f"Lv {row['level']}", self.small, x, r.y + 62, color=(255, 255, 255), shadow=(16, 20, 36))
-            theme.shadow_text(screen, f"HP {row['hp']}/{row['max']}", self.small, x, r.y + 94, color=(255, 255, 255), shadow=(16, 20, 36))
+            x = r.x + 122
+            rpg.ink_text(screen, str(row["name"]).upper()[:12], self.small, x, r.y + 38)
+            rpg.gold_text(screen, f"Lv {row['level']}", self.small, x, r.y + 68, color=rpg.GOLD_LIGHT)
+            share = row["hp"] / max(1, row["max"])
+            rpg.meter(screen, (x, r.y + 90, r.right - x - 24, 10), share, (96, 214, 120) if share > 0.5 else (240, 196, 70) if share > 0.2 else (226, 80, 66))
+            rpg.ink_text(screen, f"HP {row['hp']}/{row['max']}", self.small, x, r.y + 120, color=rpg.INK_DIM)
         self.btn_done.draw(screen)
         if self.pages() > 1:
             self.btn_prev.draw(screen)
             self.btn_next.draw(screen)
-            theme.shadow_text(screen, f"{self.page + 1}/{self.pages()}", self.font, 400, self.game.height - 60, color=(255, 255, 255), shadow=(16, 20, 36))
+            rpg.ink_text(screen, f"{self.page + 1}/{self.pages()}", self.font, 400, self.game.height - 46)
 
 
 class CoopTakeBackState(CoopBorrowState):

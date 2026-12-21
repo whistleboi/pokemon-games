@@ -54,6 +54,12 @@ def _across(size, a, b, down=False):
 
 
 class PssState(GameState):
+    Button, box_ink = PssButton, NAVY   # (the trading screen has its own: src/states/trading.py)
+
+    def _box_back(self, to, r):
+        pygame.draw.rect(to, WHITE, r, border_radius=14)
+        pygame.draw.rect(to, (30, 96, 206), r, 4, border_radius=14)
+
     def __init__(self, game, menu):
         super().__init__(game)
         self.menu = menu          # (the Kalos device: BACK goes to it)
@@ -134,7 +140,7 @@ class PssState(GameState):
             words = [("YES", self.ask["yes"], GREEN), ("NO", self.ask.get("no") or self.shut, GREY)] if self.ask.get("yes") else \
                     [("OK", self.ask.get("no") or self.shut, BLUE)]
             x = r.centerx - (len(words) * 150 - 14) // 2
-            self.box_buttons = [PssButton((x + i * 150, r.bottom - 56, 136, 42), w, f["label"], go, c) for i, (w, go, c) in enumerate(words)]
+            self.box_buttons = [self.Button((x + i * 150, r.bottom - 56, 136, 42), w, f["label"], go, c) for i, (w, go, c) in enumerate(words)]
         for b in self.buttons:   # (the arrows keep to the box while it's up)
             b.nav_hidden = bool(self.ask or self.trade)
         for b in self.box_buttons if self.ask else [] if self.trade else self.buttons:
@@ -459,8 +465,7 @@ class PssState(GameState):
     def _box(self, to, f):
         from src.ui.dialogue import wrap_text
         r, a = self.box_rect(), self.ask
-        pygame.draw.rect(to, WHITE, r, border_radius=14)
-        pygame.draw.rect(to, (30, 96, 206), r, 4, border_radius=14)
+        self._box_back(to, r)
         y = r.y + 22
         left, right = a.get("left"), a.get("right")
         if left or right:
@@ -477,7 +482,7 @@ class PssState(GameState):
             y = r.y + 170
         for line in a["lines"]:
             for row in wrap_text(line, f["label"], r.w - 60):
-                self._text(to, row, f["label"], r.centerx, y, NAVY, mid=True)
+                self._text(to, row, f["label"], r.centerx, y, self.box_ink, mid=True)
                 y += 26
         for b in self.box_buttons:
             b.draw(to)

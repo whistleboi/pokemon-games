@@ -5,17 +5,50 @@ The screen fades to night over a desert horizon; the sun rises and sets once for
 up under it), then the title types out letter by letter and a subtitle fades in. A tap finishes what's playing; once
 it's all shown, a tap fades the card out and calls then()."""
 import math
+import os
 
 import pygame
 
 from src.states.base import GameState
-from src.ui import theme
+from src.ui import rpg, theme
 
 FADE_MS = 600
 YEAR_MS = 700      # (one sunrise to sunset)
 TYPE_MS = 70       # (each letter of the title)
 SUB_MS = 700       # (the subtitle fading in)
 OUT_MS = 500
+
+
+LIGHTS = ("_night", "_eve", "")
+_DESERT = {}
+GROUND = 163   # (the horizon, in the picture's pixels: a third of the screen's)
+
+
+def desert(size):
+    """Orre's own desert (its battle pictures: rocks on the horizon, sand in front) by night, at dusk and by day: (sky, land) of each."""
+    if size not in _DESERT:
+        out = []
+        for n in LIGHTS:
+            pic = pygame.image.load(os.path.join("assets", "graphics", "battle_bg", "ORRE", f"sand{n}.png")).convert()
+            w, h = 427, 240
+            land = pygame.Surface((w, h), pygame.SRCALPHA)
+            land.blit(pic, (0, GROUND - 131), (40, 0, w, 131))
+            for x in (0, 240):   # (its sand from the left, where the battle's platforms aren't)
+                land.blit(pic, (x, GROUND), (0, 134, 240, h - GROUND))
+            sky = pygame.Surface((w, h))
+            top, low = pic.get_at((511, 2))[:3], pic.get_at((511, 96))[:3]
+            for y in range(h):
+                pygame.draw.line(sky, theme.mix(top, low, min(1, y / GROUND)), (0, y), (w, y))
+            out.append((sky, land))
+        day = out[2][1].copy()
+        for y in range(GROUND):   # (where it's sky by day, the land lets the sun through)
+            for x in range(427):
+                r, g, b = day.get_at((x, y))[:3]
+                if y < GROUND - 131 or b > r + 24:
+                    for _s, land in out:
+                        land.set_at((x, y), (0, 0, 0, 0))
+        _DESERT[size] = [(pygame.transform.scale(a, size), pygame.transform.scale(b, size).convert_alpha()) for a, b in out]
+    return _DESERT[size]
 
 
 class TimeCardState(GameState):
@@ -62,35 +95,44 @@ class TimeCardState(GameState):
         w, h = screen.get_size()
         t = self._t()
         f = self.game.assets.fonts
-        sky = (14, 16, 34)
         ground_y = int(h * 0.68)
-        year = 0
+        year, up, k = 0, 0.0, None
         if self.years and t > FADE_MS:
             year = min(self.years, int((t - FADE_MS) // YEAR_MS))
-            if t < self._sun_end():   # (the sun crossing: the sky warms while it's up)
+            if t < self._sun_end():   # (the sun crossing: the desert lights up and darkens again)
                 k = ((t - FADE_MS) % YEAR_MS) / YEAR_MS
                 up = math.sin(k * math.pi)
-                sky = (int(14 + 150 * up), int(16 + 110 * up), int(34 + 90 * up))
-        screen.fill(sky)
-        if self.years and FADE_MS < t < self._sun_end():
-            k = ((t - FADE_MS) % YEAR_MS) / YEAR_MS
-            up = math.sin(k * math.pi)
-            pygame.draw.circle(screen, (255, 214, 120), (int(w * 0.1 + w * 0.8 * k), int(ground_y - up * h * 0.42)), 34)
-        pygame.draw.rect(screen, (150, 104, 60), (0, ground_y, w, h - ground_y))   # (Orre's sands)
-        for i in range(6):   # (dunes)
-            cx = int((i + 0.5) * w / 6)
-            pygame.draw.ellipse(screen, (172, 124, 74), (cx - w // 7, ground_y - 22, w // 3.5, 60))
+        night, eve, day = desert((w, h))
+        mix = [(night, 255)] + ([(eve, int(255 * min(1.0, up / 0.4)))] if up > 0 else []) + ([(day, int(255 * (up - 0.4) / 0.6))] if up > 0.4 else [])
+        for part in (0, 1):   # (the skies, the sun, then the land over it)
+            for pics, a in mix:
+                pics[part].set_alpha(a)
+                screen.blit(pics[part], (0, 0))
+            if part == 0 and k is not None:
+                at = (int(w * 0.1 + w * 0.8 * k), int(ground_y + 40 - up * h * 0.5))
+                glow = pygame.Surface((240, 240), pygame.SRCALPHA)
+                for r in range(120, 34, -6):
+                    pygame.draw.circle(glow, (255, 214, 130, 12), (120, 120), r)
+                screen.blit(glow, (at[0] - 120, at[1] - 120))
+                pygame.draw.circle(screen, (255, 226, 146), at, 36)
+                pygame.draw.circle(screen, (255, 244, 206), at, 28)
+        accent = rpg.region_color("ORRE")
         if self.years and t > FADE_MS:
-            theme.shadow_text(screen, f"{year} year{'s' if year != 1 else ''}...", f["button"], w // 2, ground_y + 40,
-                              color=(250, 236, 210), shadow=(60, 40, 20), align="center")
+            tag = pygame.Rect(0, 0, 250, 56)
+            tag.center = (w // 2, ground_y + 110)
+            rpg.text_box(screen, tag, accent)
+            rpg.ink_text(screen, f"{year} year{'s' if year != 1 else ''}...", f["button"], tag.centerx, tag.centery, align="center")
         if t >= self._sun_end():
             n = min(len(self.title), int((t - self._sun_end()) // TYPE_MS) + 1)
-            theme.shadow_text(screen, self.title[:n], f.get("title", f["label"]), w // 2, int(h * 0.3),
-                              color=(255, 246, 220), shadow=(30, 20, 10), align="center")
-        if self.subtitle and t >= self._type_end():
-            a = min(1.0, (t - self._type_end()) / SUB_MS)
-            c = tuple(int(x * a + y * (1 - a)) for x, y in zip((230, 220, 200), sky))
-            theme.shadow_text(screen, self.subtitle, f["caption"], w // 2, int(h * 0.3) + 60, color=c, shadow=sky, align="center")
+            card = pygame.Rect(0, 0, max(640, f["big"].size(self.title)[0] + 140), 190)
+            card.center = (w // 2, int(h * 0.36))
+            rpg.gilded_frame(screen, card, accent, radius=14)
+            rpg.gold_text(screen, self.title[:n], f["big"], card.centerx, card.y + 76, align="center", color=rpg.GOLD_LIGHT)
+            rpg.divider(screen, card.x + 60, card.y + 122, card.w - 120, gem=accent)
+            if self.subtitle and t >= self._type_end():
+                a = min(1.0, (t - self._type_end()) / SUB_MS)
+                rpg.ink_text(screen, self.subtitle, f["label"], card.centerx, card.y + 152, align="center",
+                             color=theme.mix(rpg.LEATHER, rpg.INK, a))
         fade = 1.0 - min(1.0, t / FADE_MS)   # (in from black)
         if self.out_at is not None:
             fade = min(1.0, (t - self.out_at) / OUT_MS)

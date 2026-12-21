@@ -16,6 +16,7 @@ plain Alcremie, 869), each "plain" (named just Alcremie, as the games do), art f
 The Battle Cafes (Motostoke, Hammerlocke, Wyndon - Yoshida's Coffee): the Cafe Master battles once a day (a loss can try
 again), Double Battles but Motostoke's before the Water Badge; a win gives one prize at random from the cafe's list.
 """
+import math
 import random
 
 import pygame
@@ -74,8 +75,9 @@ def evolve_to(game, sweet, clockwise, seconds, hour=None):
 
 def _spin_class():
     from src.states.base import GameState
-    from src.ui import theme
-    from src.ui.panels import CommandButton
+    from src.ui import rpg, spot_stage
+    from src.ui.change_show import trimmed
+    ACCENT = (222, 120, 160)
 
     class _Spin(GameState):
         TURN = ((0, 1), (-1, 0), (0, -1), (1, 0))   # (facing down, left, up, right: anticlockwise as seen from above)
@@ -99,12 +101,10 @@ def _spin_class():
                                 and hasattr(s, "_player_img")), None)
             f = game.assets.fonts
             w, h = game.width, game.height
-            self.btn_ccw = CommandButton((w // 2 - 330, h - 120, 300, 70), "SPIN LEFT", f["button"], lambda: None,
-                                         bg_color=theme.RUN, autosize=False)
-            self.btn_cw = CommandButton((w // 2 + 30, h - 120, 300, 70), "SPIN RIGHT", f["button"], lambda: None,
-                                        bg_color=theme.RUN, autosize=False)
-            self.btn_back = CommandButton((16, 14, 140, 56), "BACK", f["button"], self.cancel, bg_color=theme.BACK,
-                                          autosize=False)
+            self.btn_ccw = rpg.RpgButton((w // 2 - 330, h - 92, 300, 66), "SPIN LEFT", f["button"], lambda: None, accent=ACCENT)
+            self.btn_cw = rpg.RpgButton((w // 2 + 30, h - 92, 300, 66), "SPIN RIGHT", f["button"], lambda: None, accent=ACCENT)
+            self.btn_back = rpg.back_button(game, self.cancel)
+            self.place = spot_stage.Still(game, "GALAR")   # (out in Galar, in 3D)
 
         # --------------------------------------------------------------- input
         def _begin(self, d):
@@ -137,13 +137,18 @@ def _spin_class():
                 elif e.type == pygame.MOUSEBUTTONUP and e.button == 1:
                     self._end()
 
+        def loading(self):
+            return self.place.spot is not None
+
         def cancel(self):
+            self.place.release()
             self.game.change_state(self.return_state)
 
         def finish(self, clockwise, seconds, hour=None):
             """The pose: the Sweet is used and Milcery evolves (EvolutionState)."""
             from src.states.systems.evolution_scene import EvolutionState
             self.done = True
+            self.place.release()
             story = self.game.story_manager
             tid, form, cream = evolve_to(self.game, self.sweet, clockwise, seconds, hour)
             story.inventory[self.sweet] = max(0, story.inventory.get(self.sweet, 0) - 1)
@@ -163,10 +168,22 @@ def _spin_class():
         def draw(self):
             screen = self.game.screen
             f = self.game.assets.fonts
-            theme.background(screen) if hasattr(theme, "background") else screen.fill((24, 26, 38))
             w, h = self.game.width, self.game.height
-            card = pygame.Rect(w // 2 - 420, 100, 840, h - 250)
-            theme.card(screen, card)
+            rpg.page(screen, ACCENT, "STRIKE A POSE!", f["button"])
+            card = pygame.Rect(w // 2 - 480, 88, 960, 420)
+            rpg.gilded_frame(screen, card, ACCENT)
+            stage = card.inflate(-24, -24)
+            pic = self.place.picture(stage.size)
+            if pic is not None:
+                screen.blit(pic, stage)
+            else:
+                rpg.stage(screen, stage, ACCENT)
+            pygame.draw.rect(screen, rpg.GOLD_DARK, stage, 2)
+            floor = stage.bottom - 70
+            for x in ([card.centerx - 170] if self.walker is not None else []) + [card.centerx + 170]:
+                shade = pygame.Surface((170, 30), pygame.SRCALPHA)
+                pygame.draw.ellipse(shade, (0, 0, 0, 90), shade.get_rect())
+                screen.blit(shade, shade.get_rect(center=(x, floor - 4)))
             me = None
             if self.walker is not None:
                 keep = (getattr(self.walker, "facing", None), getattr(self.walker, "anim", None))
@@ -179,18 +196,31 @@ def _spin_class():
                 finally:
                     self.walker.facing, self.walker.anim = keep
             if me is not None:
-                me = pygame.transform.scale(me, (me.get_width() * 3, me.get_height() * 3))
-                screen.blit(me, me.get_rect(center=(card.centerx - 140, card.centery)))
+                me = trimmed(me)
+                k = max(3, 210 // me.get_height())
+                me = pygame.transform.scale(me, (me.get_width() * k, me.get_height() * k))
+                screen.blit(me, me.get_rect(midbottom=(card.centerx - 170, floor)))
             img = getattr(self.pokemon, "image", None)
             if img is not None:
-                if self.dir is not None:
-                    img = pygame.transform.rotate(img, (-1 if self.dir == "cw" else 1) * self.seconds * 360 % 360)
-                screen.blit(img, img.get_rect(center=(card.centerx + 150, card.centery)))
+                img = trimmed(img)
+                k = 190 / max(img.get_size())
+                img = pygame.transform.scale(img, (int(img.get_width() * k), int(img.get_height() * k)))
+                if self.dir is not None:   # (whirling round: seen from the side, it narrows and turns)
+                    turn = math.cos(self.seconds * 2 * math.pi * 1.5)
+                    img = pygame.transform.scale(img, (max(6, int(img.get_width() * abs(turn))), img.get_height()))
+                    if turn < 0:
+                        img = pygame.transform.flip(img, True, False)
+                    for n in range(6):
+                        a = self.seconds * (7 if self.dir == "cw" else -7) + n * math.pi / 3
+                        rpg.sparkle(screen, int(card.centerx + 170 + math.cos(a) * 130), int(floor - 90 + math.sin(a) * 44), 8)
+                screen.blit(img, img.get_rect(midbottom=(card.centerx + 170, floor)))
             name = self.sweet.replace("_", " ").title()
             top = ("Spinning... %.1f s - let go to strike a pose!" % self.seconds if self.dir else
                    "%s is holding the %s. Hold a direction to spin!" % (self.pokemon.display_name, name))
-            theme.shadow_text(screen, top, f["label"], card.x + 30, card.y + 24)
+            rpg.text_box(screen, (w // 2 - 480, 524, 960, 84), ACCENT)
+            rpg.ink_text(screen, top, f["label"], w // 2, 566, align="center")
             for b in (self.btn_ccw, self.btn_cw, self.btn_back):
+                b.active = b is (self.btn_cw if self.dir == "cw" else self.btn_ccw if self.dir else None)
                 b.draw(screen)
 
     return _Spin
