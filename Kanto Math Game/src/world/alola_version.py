@@ -30,3 +30,14 @@ def words(story):
     if not v:
         return dict(NEUTRAL)
     return {"legend": v["legend"], "other_legend": v["other_legend"], "version": v["title"].title()}
+
+
+def map_name(story, name):
+    """The name the Town Map writes there on your side (12-21): the Sun side has the Altar of the Sunne and walks to the Lake of the
+    Moone; the Moon side has the Altar of the Moone and walks to the Lake of the Sunne (your own side's lake is through the wormhole)."""
+    sun = version(story) == "SUN"
+    if name == "Altar of the Sunne":
+        return name if sun else "Altar of the Moone"
+    if name == "Lake of the Sunne":
+        return "Lake of the Moone" if sun else name
+    return name

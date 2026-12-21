@@ -143,6 +143,12 @@ kept = dict(story.story_flags)
 story.story_flags.update({f"visited_{k}": True for k in every})   # (late in the game: a marker on every place)
 over, lost, hid, n = names_clash()
 check(n == len(e["labels"]) and not over and not lost and not hid, f"every place visited: still so, {n} names {over} {lost} {hid}")
+for side, want in (("SUN", {"Altar of the Sunne", "Lake of the Moone"}), ("MOON", {"Altar of the Moone", "Lake of the Sunne"})):   # (hub 12-21)
+    story.story_flags["alola_version"] = side
+    map_names.NAMED.clear(); map_names._PLACED.clear()
+    over, lost, _hid, _n = names_clash()
+    got = {k for k in map_names.NAMED if "unne" in k or "oone" in k}
+    check(got == want and not over and not lost, f"the {side} side's altar and lake: {sorted(got)} {over} {lost}")
 story.story_flags.clear(); story.story_flags.update(kept)
 m.goal = m.goal_at = None
 check(not [k for k in SECRET if k in dict(m.towns())], "the secret island has no marker till you've been")
