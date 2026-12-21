@@ -2391,8 +2391,19 @@ def write_ready(path, origin, rp, made, lo, hi, lists, flat, solid3, box, grid, 
         d["Fnum"] = np.array([far["W"], far["H"], far["pad"], far["x0"], far["n1"]], "f8")
     os.makedirs(os.path.dirname(rp), exist_ok=True)
     tmp = "%s.%d.part" % (rp, os.getpid())   # (two games open at once don't write over each other)
-    _save_arrays(tmp, d)
-    os.replace(tmp, rp)
+    try:
+        _save_arrays(tmp, d)
+        for left in range(40, -1, -1):   # (12-20: Windows won't replace a file while another thread is reading it - a moment later)
+            try:
+                os.replace(tmp, rp)
+                return
+            except PermissionError:
+                if not left:
+                    raise
+                time.sleep(0.05)
+    finally:
+        if os.path.exists(tmp):   # (never left lying about: these are up to 470 MB)
+            os.remove(tmp)
 
 
 def read_ready(path, origin, rp):
