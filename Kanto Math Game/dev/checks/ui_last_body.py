@@ -272,6 +272,9 @@ st = put(CoopBorrowState(g, Map(g), rows), 3)
 snap("coop_borrow")
 st = put(GameOverState(g), 3)
 snap("game_over")
+no_pic = [k for k in ["METRONOME"] + [b + "_BERRY" for b in ("BABIRI", "CHARTI", "CHILAN", "CHOPLE", "COBA", "COLBUR", "HABAN", "KASIB",
+          "KEBIA", "OCCA", "PASSHO", "PAYAPA", "RINDO", "SHUCA", "TANGA", "WACAN", "YACHE")] if g.assets.get_item_image(k) is None]
+check(not no_pic, f"Platinum's 18 item pictures are in (12-21) {no_pic}")
 print(f"##### {len(fails)} failures")
 for f in fails:
     print("  -", f)
