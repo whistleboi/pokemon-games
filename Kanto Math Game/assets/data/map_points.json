@@ -8443,64 +8443,64 @@
      1144
     ],
     "MOSSUI_TOWN": [
-     1642,
-     488
+     1660,
+     462
     ],
     "KITAKAMI_HALL": [
-     1721,
-     398
+     1727,
+     385
     ],
     "KITAKAMI": [
-     1602,
-     558
+     1626,
+     522
     ],
     "APPLE_HILLS": [
-     1572,
-     489
+     1600,
+     463
     ],
     "KITAKAMI_REVELERS_ROAD": [
-     1724,
-     505
+     1729,
+     477
     ],
     "INFERNAL_PASS": [
-     1495,
-     360
+     1534,
+     353
     ],
     "ONI_MOUNTAIN": [
-     1614,
-     330
+     1636,
+     327
     ],
     "WISTFUL_FIELDS": [
-     1436,
-     466
+     1484,
+     443
     ],
     "MOSSFELL_CONFLUENCE": [
-     1807,
-     502
+     1800,
+     474
     ],
     "FELLHORN_GORGE": [
-     1783,
-     276
+     1780,
+     282
     ],
     "KITAKAMI_PARADISE_BARRENS": [
-     1454,
-     193
+     1499,
+     211
     ],
     "KITAKAMI_TIMELESS_WOODS": [
-     1741,
-     176
+     1744,
+     196
     ],
     "CHILLING_WATERHEAD": [
-     1676,
-     309
+     1689,
+     310
     ],
     "ONIS_MAW": [
-     1590,
-     407
+     1615,
+     393
     ],
     "DREADED_DEN": [
-     1649,
-     383
+     1666,
+     373
     ],
     "TERARIUM_CENTRAL_PLAZA": [
      1620,
@@ -8618,15 +8618,15 @@
     ],
     [
      "Mossui Town",
-     1644,
-     514,
+     1661,
+     488,
      "town",
      null
     ],
     [
      "Kitakami",
-     1602,
-     98,
+     1641,
+     84,
      "land",
      null
     ],
@@ -8681,22 +8681,22 @@
     ],
     [
      "Kitakami Hall",
-     1733,
-     419,
+     1738,
+     405,
      "spot",
      null
     ],
     [
      "Oni Mountain",
-     1543,
-     356,
+     1575,
+     350,
      "spot",
      null
     ],
     [
      "Timeless Woods",
-     1750,
-     199,
+     1752,
+     217,
      "spot",
      null
     ],
@@ -8825,10 +8825,10 @@
      469
     ],
     [
-     1682,
-     362,
-     1740,
-     414
+     1690,
+     347,
+     1748,
+     399
     ],
     [
      1584,

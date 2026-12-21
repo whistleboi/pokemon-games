@@ -947,7 +947,7 @@ def pictures():
 
 def paint(art, names=True):
     """names: written on the picture, to look at. Not on the game's: it writes them itself (src/states/map_names.py)."""
-    rng = np.random.default_rng(12)
+    rng = np.random.default_rng(getattr(R, "SEED", 12))   # (SEED: another scatter of hills and pines, where 12 drops a hill on a landmark)
     global GROUND
     land, hill, snow = masks(art)
     GROUND = grounds(art)
