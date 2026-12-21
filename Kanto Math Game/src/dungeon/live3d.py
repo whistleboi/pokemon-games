@@ -376,7 +376,7 @@ def _context():
 # Where each game's scenes are (12-09, Jordan: one assets/3d/ folder, a folder per region): the scene "kind" (the
 # picture prefix, "b2_ground/...") -> assets/3d/<region>/. Unova two years ago (Pokemon White) is unova_past.
 REGION_3D = {"b2": "unova", "w1": "unova_past", "ss": "johto", "pt": "sinnoh", "xy": "kalos", "sm": "alola",
-             "la": "hisui", "sw": "galar", "sv": "paldea", "or": "hoenn"}
+             "la": "hisui", "sw": "galar", "sv": "paldea", "or": "hoenn", "dc": "decolore"}   # (dc: the Decolore Islands, our own land from Ultra Moon's and X's pieces, 12-20)
 
 
 def scene_dir(root, kind):
@@ -2600,7 +2600,7 @@ def scene_of(game, pic, at=None, screen=False):
     if pic.startswith(("b2_ground/", "w1_ground/")) and name.isdigit():   # (w1: Pokemon White's, Unova two years ago; 11-25)
         kind = pic[:2]
         return scene(game, int(name), kind=kind) if has_scene(game, int(name), kind) else None
-    if pic.startswith(("ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "sv_ground/", "em_ground/", "fr_ground/")) and name:
+    if pic.startswith(("ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "sv_ground/", "em_ground/", "fr_ground/", "dc_ground/")) and name:
         at = "grid" if screen else (int(at[0]), int(at[1])) if at else (0, 0)   # (screen: a room whose grid was moved, Scene.wz)
         kind = pic[:2]   # ("ss" SoulSilver, "pt" Platinum: the same DS format; "xy" Pokemon X's, Kalos 11-29; "sm" Ultra Moon's, Alola 11-30; "la" Legends: Arceus's, Hisui 12-01)
         if kind == "em":   # (12-06 Hoenn pilot: an Emerald place with an Omega Ruby scene beside it, assets/3d/hoenn - kanto_handoff/oras_map_tools; the rest keep the picture)

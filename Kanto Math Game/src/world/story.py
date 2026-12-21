@@ -101,7 +101,7 @@ class StoryManager:
     # their own with their own (a REGION_START "storage_region" would share another's). Money is shared
     # everywhere; Poke Balls live in each region's own Bag.
     LINKED = "LINKED"
-    CARRY_ITEMS = {"SS_TICKET", "MYSTIC_TICKET", "AURORA_TICKET", "GS_BALL"}  # travel tickets go with you between regions' Bags (the far islands' from Lilycove); the GS Ball too, from Ivy in Orange to Kurt in Johto (Journeys, Jordan 11-24)
+    CARRY_ITEMS = {"SS_TICKET", "MYSTIC_TICKET", "AURORA_TICKET", "GS_BALL", "DECOLORE_TICKET"}  # travel tickets go with you between regions' Bags (the far islands' from Lilycove); the GS Ball too, from Ivy in Orange to Kurt in Johto (Journeys, Jordan 11-24)
 
     @property
     def player_team(self):

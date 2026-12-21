@@ -1610,6 +1610,7 @@ for _d in GEO["28"]["doors"]:
                 break
     _ave_edges.setdefault(_ch, (_t, []))[1].extend(_box)
 
+from town_maps.decolore_pier import PIER as _DECOLORE_PIER   # (12-20, D2)
 PRIME_PIER_SCENES = [
     {"trigger": "enter", "condition": ["b2_sailed_castelia", "not:b2_castelia_arrived"], "flag": "b2_castelia_arrived",
      "cast": [{"person": "Pop Roxie", "face": "r", "lines": ["Pop Roxie: Everyone, we've arrived at Castelia City!"]},
@@ -1666,14 +1667,8 @@ CASTELIA = town(
             3: _say("Woman by the water", "That's a strange ship out there. A sailing ship, these days?"),
             4: _say("Man by the rail", "When you just can't take it any more, scream at the ocean!")},
             {}, scenes=PRIME_PIER_SCENES, title="Prime Pier", extra_people=[
-                # (12-10: the Decolore ferry - our own islands, after the Unova title; the walked map's door for the menu's
-                #  "Ferry to the Decolore Islands", which it keeps: the long trip heals the team, as the menu's long_ride)
-                (11, 14, [_say("Decolore ferry sailor", "The ferry to the Decolore Islands only sails for Trainers who've beaten the Champion.",
-                               condition=["not:beat_unova_champion"], _look="sheet:b2_c71.png"),
-                          {"text": "Decolore ferry sailor ", "action": "EVENT", "condition": ["beat_unova_champion"],
-                           "_look": "sheet:b2_c71.png", "event": {
-                               "lines": ["Sailing for the colorful Decolore Islands! All aboard!"], "heal": True,
-                               "travel": "DECOLORE_FERRY"}}])]),
+                # (12-20, D2: the Decolore Queen's Porter and the TV crew's free tickets - town_maps/decolore.py PIER)
+                *_DECOLORE_PIER]),
         "thumb_pier": castelia_room(40, {
             1: _say("Iris ", "Iris: The sewers are right there! Go on!", condition=["b2_iris_thumb", "not:b2_sewers_done"],
                     _look="sheet:b2_c355.png"),

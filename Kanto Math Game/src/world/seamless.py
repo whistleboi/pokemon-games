@@ -18,6 +18,8 @@ behind Options > Gameplay > "Seamless world" (settings "seamless_world"); off, e
     and rooms keep their doors.
   - Kalos (12-18, the same): Pokemon X's towns and routes out of doors where kalos_geo places them; Lumiose's sections
     whose edges don't meet on the grid, the Wild Zones, Hyperspace, caves and rooms keep their doors.
+  - The Decolore Islands (12-20, Jordan: "build with the stitching rule in mind"): each island is one piece of land its areas
+    are cut from, so they meet exactly (kanto_handoff/decolore_map_tools/shape.py); only doors change the screen.
 
 How it goes, on a Paldea route (DungeonState) out of doors:
   - the next areas' scenes - each map's own 3D scene is the ready-made piece of the world - come onto the card while you
@@ -49,7 +51,8 @@ OLD_PREF = "paldea_seamless"   # (12-18's first trial, Paldea only)
 REGIONS = {"PALDEA": ("sv", "paldea", "sv_ground/"), "HISUI": ("la", "hisui", "la_ground/"), "GALAR": ("sw", "galar", "sw_ground/"),
            "ALOLA": ("sm", "alola", "sm_ground/"), "JOHTO": ("ss", "johto", "ss_ground/"),
            "SINNOH": ("pt", "sinnoh", "pt_ground/"), "UNOVA": ("b2", "unova", "b2_ground/"),
-           "KALOS": ("xy", "kalos", "xy_ground/")}
+           "KALOS": ("xy", "kalos", "xy_ground/"),
+           "DECOLORE": ("dc", "decolore", "dc_ground/")}   # (12-20: Unova's islands past the title, on their own world grid - _region)
 SHUT = {"HISUI": ("CAVE", "CAVERN", "_INSIDE"), "GALAR": ("MINE", "TUNNEL"),
         "KALOS": ("WILD_ZONE", "HYPERSPACE")}   # (Kalos: Legends Z-A's places on the same scenes keep their own doors and rules)   # (names of places that keep their mouths)
 
@@ -75,7 +78,10 @@ def on(game):
 
 
 def _region(game):
-    return str(game.story_manager.get_current_region()).upper()
+    r = str(game.story_manager.get_current_region()).upper()
+    if r == "UNOVA" and str((game.story_manager.get_current_area_data() or {}).get("subregion")) == "DECOLORE":   # (its islands: their own scenes)
+        return "DECOLORE"
+    return r
 
 
 def _world(game):
@@ -144,8 +150,8 @@ def _agrees(game, key, at, there, to):
 
 
 _EDGES = {}
-GRID_CHECK = {"ALOLA", "JOHTO", "SINNOH", "UNOVA", "KALOS"}   # (12-18: regions whose edge pairs must agree with the world grid)
-GRID_PAIRS = {"ALOLA", "JOHTO", "SINNOH", "UNOVA", "KALOS"}   # (regions whose unpaired exits are paired on the grid; the others keep their maps' own pairs)
+GRID_CHECK = {"ALOLA", "JOHTO", "SINNOH", "UNOVA", "KALOS", "DECOLORE"}   # (12-18: regions whose edge pairs must agree with the world grid)
+GRID_PAIRS = {"ALOLA", "JOHTO", "SINNOH", "UNOVA", "KALOS", "DECOLORE"}   # (regions whose unpaired exits are paired on the grid; the others keep their maps' own pairs)
 NEAR_EXIT = 4   # (tiles: an exit with no partner given is paired with the next map's nearest exit back, this near on the grid)
 
 

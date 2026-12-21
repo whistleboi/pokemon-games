@@ -847,7 +847,8 @@
             {"text": "Seagallop to Four Island", "door": "harbor", "long_ride": true, "target_area": "FOUR_ISLAND", "condition": "has_item:RAINBOW_PASS", "message": "The Seagallop Ferry speeds far to the south. Next stop: Four Island!"},
             {"text": "S.S. Aqua", "door": "harbor", "target_area": "JOHTO_SS_AQUA", "condition": ["has_item:SS_TICKET", "beat_champion"]},
             {"text": "S.S. Anne", "door": "harbor", "target_area": "KANTO_SS_ANNE", "condition": ["has_item:SS_TICKET", "not:ss_anne_departed"]},
-            {"text": "Blimp to Valencia Island", "door": "harbor", "long_ride": true, "ride": "oi_blimp", "target_area": "VALENCIA_ISLAND", "condition": ["moved_to_orange", "beat_orange_champion"], "message": "The repaired Rocket Blimp floats south over the sea to Valencia Island's airport."}
+            {"text": "Blimp to Valencia Island", "door": "harbor", "long_ride": true, "ride": "oi_blimp", "target_area": "VALENCIA_ISLAND", "condition": ["moved_to_orange", "beat_orange_champion"], "message": "The repaired Rocket Blimp floats south over the sea to Valencia Island's airport."},
+            {"text": "Blimp to the Decolore Queen", "door": "harbor", "long_ride": true, "ride": "oi_blimp", "target_area": "DECOLORE_FERRY", "condition": ["beat_champion", "beat_unova_champion", "dc_ticket"], "message": "You show your Decolore Queen ticket. The blimp climbs over the sea and finds the ship at last. Your Unova team is waiting aboard!"}
         ],
       "explore_options": [
         { "text": "Heal", "action": "HEAL" },
