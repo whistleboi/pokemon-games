@@ -31,5 +31,49 @@
 44
 ],
 "world": "decolore"
+},
+"SCALCHOP_ISLAND": {
+"at": [
+330,
+234
+],
+"size": [
+84,
+52
+],
+"world": "decolore"
+},
+"SCALCHOP_COAST": {
+"at": [
+330,
+190
+],
+"size": [
+84,
+44
+],
+"world": "decolore"
+},
+"GRAND_SPECTRALA_ISLAND": {
+"at": [
+450,
+322
+],
+"size": [
+76,
+54
+],
+"world": "decolore"
+},
+"SPECTRALA_WOODS": {
+"at": [
+450,
+260
+],
+"size": [
+76,
+62
+],
+"world": "decolore"
 }
 }
