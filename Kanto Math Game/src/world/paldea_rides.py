@@ -9,6 +9,9 @@ Koraidon and Miraidon's Abilities", from Jordan's saved pages; the ride itself c
     Climb       the False Dragon Titan              pd_ride_climb   every steep face, up and down (hms.RIDE_FLAGS)
     Fly         Amarys, after The Indigo Disk       pd_ride_fly     Space at whatever bars the way: over it to open ground
 
+By hand all of that starts from its jump (12-20, src/world/paldea_jump.py); a tapped path, the guide's and a step() still cross
+the faces by themselves, as here.
+
 The steep faces are the maps' "/" lines, 1-3 tiles across; their heights: assets/data/paldea_rides.json
 (dev/builders/paldea_rides.py), which also marks the drops you could not walk back from - no gliding off those before the
 ride climbs. In the air (state._air) your feet and your height come from feet() / height() here, not from the ground under
@@ -150,11 +153,15 @@ def part(state, a=None):
 
 
 def feet(state, a):
+    if a.get("soar"):   # (gliding, steered: src/world/paldea_jump.py)
+        return a["x"], a["y"]
     k = part(state, a)
     (x0, y0), (x1, y1) = a["from"], a["to"]
     return x0 + (x1 - x0) * k, y0 + (y1 - y0) * k
 
 
 def height(state, a):
+    if a.get("soar"):
+        return a["z"]
     k = part(state, a)
     return a["h0"] + (a["h1"] - a["h0"]) * k + a["arc"] * math.sin(math.pi * k)

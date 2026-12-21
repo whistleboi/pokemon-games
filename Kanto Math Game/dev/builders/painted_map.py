@@ -20,9 +20,10 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FONT = os.path.join(HERE, "..", "..", "assets", "fonts", "AlegreyaSC-Bold.ttf")
+FONT = os.path.join(HERE, "..", "..", "assets", "fonts", "Fondamento-Regular.ttf")   # (the game's: src/states/map_names.py)
 W = 1920
 R = None   # (the region being painted: use())
+GROUND = None   # (its desert, forest and rock, where its artwork tells them apart: grounds())
 
 INK = (84, 60, 40)            # (Hisui's own colours, sampled from its painting)
 SAND = (228, 199, 137)
@@ -114,6 +115,18 @@ def masks(art):
     return land, shape(hill, 5, 120) & land, shape(snow, 6, 110) & land
 
 
+def grounds(art):
+    """A region whose artwork tells its ground apart (its ground()): desert, forest and bare rock, as soft masks at our size, or None."""
+    if not hasattr(R, "ground"):
+        return None
+    a = np.asarray(art.convert("RGB")).astype(np.float32)
+    out = []
+    for m in R.ground(a[..., 0], a[..., 1], a[..., 2]):
+        im = Image.fromarray((np.pad(m, ((MT, MB), (ML, MR)), mode="edge") * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3))
+        out.append(np.asarray(im.resize((W, H), Image.BICUBIC).filter(ImageFilter.GaussianBlur(9))) / 255)
+    return out
+
+
 def blobs(m):
     """The 4-connected patches of a mask: [(flat indices, touches the edge)]."""
     from collections import deque
@@ -188,6 +201,8 @@ def blend(base, col, a):
 def forest_field():
     """Where the woods are thick: soft patches, painted darker with pines crowded in them (from noise, and the region's
     FORESTS placed by hand: Viridian Forest, Ilex)."""
+    if GROUND:
+        return np.clip(GROUND[1] * 1.6 - .3, 0, 1)
     f = np.clip((noise(31, 110) - .54) * 7, 0, 1)
     if getattr(R, "FORESTS", []):
         yy, xx = np.mgrid[0:H, 0:W]
@@ -224,6 +239,15 @@ def paint_ground(land, hill, snow):
     g = blend(g, (136, 156, 96), np.clip(.95 - st * 2.2, 0, .35))
     fo = forest_field()
     g = blend(g, (112, 140, 84), fo * .75)
+    if GROUND:
+        g = blend(g, np.array((228, 200, 138)) * (.94 + .09 * n1 + .05 * n3)[..., None], np.clip(GROUND[0] * 1.3 - .15, 0, 1) * .92)
+        g = blend(g, (206, 170, 112), np.clip(GROUND[0] * 1.3 - .15, 0, 1) * np.clip(st * 2.4 - 1.2, 0, .5))
+        g = blend(g, np.array((176, 150, 114)) * (.9 + .16 * n2)[..., None], GROUND[2] * .9)
+    if getattr(R, "SANDS", []):   # (deserts and sandbanks: ovals x, y, width, height in the artwork's pixels)
+        yy, xx = np.mgrid[0:H, 0:W]
+        for x, y, w, h in R.SANDS:
+            cx, cy = P(x, y)
+            g = blend(g, (230, 204, 140), np.clip(1.7 - 1.7 * (((xx - cx) / (w * K / 2)) ** 2 + ((yy - cy) / (h * K / 2)) ** 2), 0, .9) * (.85 + .15 * n2))
     hs = np.asarray(Image.fromarray((hill * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(14))) / 255
     g = blend(g, ROCK, hs * (.75 + .25 * n2))
     ss = np.asarray(Image.fromarray((snow * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(18))) / 255
@@ -276,6 +300,8 @@ def peak(d, x, y, s, snowy=False, rng=None, layer=None, cap=False):
         lit_top, lit_foot, dark_top, dark_foot = (246, 246, 240), (186, 190, 178), (196, 206, 220), (130, 140, 140)
     else:
         lit_top, lit_foot, dark_top, dark_foot = (226, 212, 160), (176, 188, 116), (170, 152, 108), (120, 138, 92)
+        if GROUND:   # (a desert's mountains: bare rock)
+            lit_top, lit_foot, dark_top, dark_foot = (234, 214, 172), (208, 182, 136), (172, 142, 110), (152, 124, 96)
     k = np.clip(up * 1.3, 0, 1)[..., None]
     lit = np.array(lit_foot) * (1 - k) + np.array(lit_top) * k
     dark = np.array(dark_foot) * (1 - k) + np.array(dark_top) * k
@@ -288,7 +314,7 @@ def peak(d, x, y, s, snowy=False, rng=None, layer=None, cap=False):
     col *= (.94 + .08 * np.random.default_rng(int(x * 7 + y)).random((h, w)))[..., None]   # (paper grain in the wash)
     tile = Image.fromarray(np.dstack([np.clip(col, 0, 255), np.asarray(m)]).astype(np.uint8), "RGBA")
     td = ImageDraw.Draw(tile)
-    for _ in range(int(s / 14) if not snowy else 0):   # (pines on the lower slopes)
+    for _ in range(int(s / 14) if not snowy and not GROUND else 0):   # (pines on the lower slopes)
         px = ox + rng.uniform(-.6, .6) * s
         py = oy - rng.uniform(.04, .3) * s
         if np.asarray(m)[int(min(h - 1, py)), int(min(w - 1, max(0, px)))] > 200:
@@ -306,6 +332,18 @@ def pine(d, x, y, s):
     d.polygon([(x, y - s), (x - s * .42, y), (x, y)], fill=(104, 138, 78, 255))
     d.line([(x - s * .42, y), (x, y - s), (x + s * .42, y)], fill=INK + (220,), width=2)
     d.line([(x, y), (x, y + s * .2)], fill=INK + (255,), width=2)
+
+
+def palm(d, x, y, s):
+    """A palm, for a region of the south (its TREES = "palm")."""
+    s *= 1.25
+    top = (x + s * .16, y - s * .85)
+    d.line([(x, y), (x + s * .03, y - s * .45), top], fill=INK + (255,), width=4)
+    d.line([(x, y), (x + s * .03, y - s * .45), top], fill=(168, 128, 84, 255), width=2)
+    for dx, dy, c in ((-.62, .12, 0), (.6, .16, 0), (-.42, -.22, 1), (.44, -.2, 1), (-.3, .38, 0), (.34, .4, 0)):
+        tip, mid = (top[0] + dx * s, top[1] + dy * s), (top[0] + dx * s * .55, top[1] + dy * s * .5 - s * .16)
+        d.line([top, mid, tip], fill=INK + (230,), width=5, joint="curve")
+        d.line([top, mid, tip], fill=(116, 152, 80, 255) if c else (84, 122, 68, 255), width=3, joint="curve")
 
 
 def sketch(d, pts, rng, width=2, col=INK + (235,), closed=False, jit=1.2):
@@ -440,6 +478,8 @@ def eave_roof(td, T, Z, rng, cx, y, half, rise, col, gold=None):
 
 
 def landmark(layer, kind, x, y, rng):
+    if kind in getattr(R, "MARKS", {}):   # (a region's own drawings: in its file)
+        return R.MARKS[kind](sys.modules[__name__], layer, x, y, rng)
     if kind == "tin":   # (the Tin Tower: nine dark tiers, gold-edged eaves, a tall finial)
         def fn(td, T, Z):
             td.rectangle([*T(-20, -6), *T(20, 0)], fill=(150, 140, 128, 255))
@@ -549,10 +589,197 @@ def landmark(layer, kind, x, y, rng):
             sp = [T(20 + math.cos(t) * t * 1.3, -4 + math.sin(t) * t * .6) for t in np.linspace(0, 4 * math.pi, 30)]
             sketch(td, sp, rng, Z, (230, 244, 240, 230), jit=Z * .2)
         tile_draw(layer, x, y, 64, 30, fn, rng)
+    elif kind == "silph":   # (Silph Co. HQ: tall 11-story modern glass-and-steel skyscraper in Saffron)
+        def fn(td, T, Z):
+            # Entrance podium
+            box3(td, T, Z, rng, -18, 18, -14, 0, 8, -5, (206, 210, 214), (156, 166, 178), (130, 142, 156))
+            # Main skyscraper shaft
+            box3(td, T, Z, rng, -14, 14, -78, -14, 7, -4, (222, 226, 232), (168, 182, 198), (120, 142, 168))
+            # Blue glass curtain-wall window bands
+            for r in range(8):
+                yy = -20 - r * 7
+                sketch(td, [T(-11, yy), T(11, yy)], rng, Z + 1, (76, 114, 156, 235), jit=Z * .25)
+                sketch(td, [T(15, yy - 1), T(20, yy - 4)], rng, Z, (60, 92, 130, 220), jit=Z * .2)
+            # Crown band and circular Silph emblem
+            td.rectangle([*T(-14, -84), *T(14, -78)], fill=(86, 120, 162, 255))
+            sketch(td, [T(-14, -78), T(-14, -84), T(14, -84), T(14, -78)], rng, Z + 1, INK + (240,), True, Z * .3)
+            td.ellipse([*T(-5, -83), *T(5, -73)], fill=(242, 240, 234, 255), outline=INK + (235,), width=Z)
+            td.pieslice([*T(-5, -83), *T(5, -73)], 180, 360, fill=(210, 74, 68, 255))
+            sketch(td, [T(-5, -78), T(5, -78)], rng, Z, INK + (235,), jit=Z * .2)
+            # Entrance double doors
+            td.rectangle([*T(-5, -8), *T(5, 0)], fill=(70, 94, 120, 255))
+            sketch(td, [T(-5, 0), T(-5, -8), T(5, -8), T(5, 0)], rng, Z, INK + (230,), jit=Z * .25)
+        tile_draw(layer, x, y, 60, 98, fn, rng)
+    elif kind == "celadon_dept":   # (Celadon Department Store: wide 5-story + rooftop shopping mall)
+        def fn(td, T, Z):
+            # Wide cream/tan boxy store body
+            box3(td, T, Z, rng, -26, 26, -34, 0, 10, -6, (232, 222, 198), (192, 182, 160), (168, 188, 174))
+            # Teal-green awning / sign bands between floors
+            for yy in (-28, -20, -12):
+                sketch(td, [T(-25, yy), T(25, yy)], rng, Z + 1, (72, 138, 126, 235), jit=Z * .3)
+                sketch(td, [T(-22, yy - 3), T(22, yy - 3)], rng, Z, (96, 124, 146, 215), jit=Z * .25)
+            # Rooftop terrace parapet & little rooftop shelter
+            box3(td, T, Z, rng, -10, 8, -42, -36, 4, -2, (214, 206, 186), (170, 164, 148), (120, 150, 140))
+            for tx in (-20, 16):
+                px, py = T(tx, -36)
+                pine(td, px, py, 7 * Z)
+            # Double sliding doors
+            td.rectangle([*T(-14, -7), *T(-6, 0)], fill=(78, 110, 124, 255))
+            td.rectangle([*T(6, -7), *T(14, 0)], fill=(78, 110, 124, 255))
+            sketch(td, [T(-26, -34), T(26, -34)], rng, Z + 1, (64, 122, 110, 255), jit=Z * .3)
+        tile_draw(layer, x, y, 76, 60, fn, rng)
+    elif kind == "pokemon_tower":   # (Pokemon Tower: tall somber grey-lavender 7-story memorial tower)
+        def fn(td, T, Z):
+            # Stone stepped plinth
+            td.rectangle([*T(-18, -6), *T(18, 0)], fill=(144, 138, 146, 255))
+            sketch(td, [T(-18, -6), T(18, -6), T(18, 0), T(-18, 0)], rng, Z, INK + (235,), True, Z * .4)
+            yb = -6
+            for i in range(6):
+                bw = 13 - i * 1.1
+                th = 10 - i * 0.4
+                td.rectangle([*T(-bw, yb - th), *T(bw, yb)], fill=(158, 150, 166, 255))
+                sketch(td, [T(-bw, yb), T(-bw, yb - th)], rng, Z, INK + (220,), jit=Z * .35)
+                sketch(td, [T(bw, yb), T(bw, yb - th)], rng, Z, INK + (220,), jit=Z * .35)
+                # Small dark arched window
+                td.rectangle([*T(-2.2, yb - th + 3), *T(2.2, yb - 1)], fill=(68, 60, 74, 255))
+                yb -= th
+                # Flat-tiered somber slate cornice
+                td.rectangle([*T(-bw - 2.5, yb - 2), *T(bw + 2.5, yb + 1)], fill=(104, 98, 114, 255))
+                sketch(td, [T(-bw - 2.5, yb - 2), T(bw + 2.5, yb - 2)], rng, Z + 1, INK + (235,), jit=Z * .3)
+            # Tapered memorial roof & finial
+            roof = [T(-11, yb - 2), T(0, yb - 15), T(11, yb - 2)]
+            td.polygon(roof, fill=(92, 84, 104, 255))
+            sketch(td, roof, rng, Z + 1, INK + (245,), True, Z * .35)
+            sketch(td, [T(0, yb - 15), T(0, yb - 24)], rng, Z + 1, INK + (245,), jit=Z * .2)
+        tile_draw(layer, x, y, 56, 100, fn, rng)
+    elif kind == "power_plant":   # (Power Plant: industrial steel hall with twin red-white smokestacks)
+        def fn(td, T, Z):
+            # Twin smokestacks behind main hall
+            for sx in (-12, 0):
+                td.rectangle([*T(sx - 3.5, -52), *T(sx + 3.5, -20)], fill=(196, 192, 184, 255))
+                td.rectangle([*T(sx - 3.5, -46), *T(sx + 3.5, -40)], fill=(196, 86, 72, 255))
+                td.rectangle([*T(sx - 3.5, -34), *T(sx + 3.5, -29)], fill=(196, 86, 72, 255))
+                sketch(td, [T(sx - 3.5, -20), T(sx - 3.5, -52), T(sx + 3.5, -52), T(sx + 3.5, -20)], rng, Z, INK + (235,), jit=Z * .3)
+                # Little puff of steam
+                td.ellipse([*T(sx - 2, -62), *T(sx + 8, -54)], fill=(238, 232, 218, 200))
+            # Industrial boxy hall
+            box3(td, T, Z, rng, -20, 16, -24, 0, 8, -5, (176, 178, 176), (138, 142, 142), (124, 128, 130))
+            # Vertical corrugated ribs
+            for rx in (-14, -8, -2, 4, 10):
+                sketch(td, [T(rx, -2), T(rx, -22)], rng, Z, (112, 114, 116, 200), jit=Z * .25)
+            # Small dark industrial door
+            td.rectangle([*T(4, -10), *T(12, 0)], fill=(70, 74, 78, 255))
+        tile_draw(layer, x, y, 64, 72, fn, rng)
+    elif kind == "ss_anne":   # (S.S. Anne: classic white luxury cruise liner docked in Vermilion Bay)
+        def fn(td, T, Z):
+            # Hull: dark navy lower hull + red waterline stripe
+            hull = [T(-32, -8), T(28, -8), T(34, -2), T(22, 4), T(-28, 4)]
+            td.polygon(hull, fill=(64, 78, 104, 255))
+            sketch(td, [T(-28, 1), T(27, 1)], rng, Z + 1, (196, 68, 60, 255), jit=Z * .25)
+            sketch(td, hull, rng, Z + 1, INK + (245,), True, Z * .35)
+            # White passenger decks
+            td.polygon([T(-28, -8), T(24, -8), T(20, -18), T(-24, -18)], fill=(238, 234, 224, 255))
+            sketch(td, [T(-28, -8), T(24, -8), T(20, -18), T(-24, -18)], rng, Z + 1, INK + (235,), True, Z * .3)
+            # Portholes / deck windows
+            for wx in (-20, -12, -4, 4, 12):
+                td.ellipse([*T(wx - 2, -15), *T(wx + 2, -11)], fill=(68, 92, 118, 255))
+            # Bridge cabin
+            td.rectangle([*T(-14, -26), *T(12, -18)], fill=(244, 240, 230, 255))
+            sketch(td, [T(-14, -18), T(-14, -26), T(12, -26), T(12, -18)], rng, Z, INK + (235,), True, Z * .3)
+            # Twin red-and-black funnels
+            for fx in (-10, 4):
+                td.polygon([T(fx - 3, -26), T(fx + 3, -26), T(fx + 2, -38), T(fx - 4, -38)], fill=(198, 72, 62, 255))
+                td.polygon([T(fx - 3.5, -35), T(fx + 2.2, -35), T(fx + 2, -38), T(fx - 4, -38)], fill=(54, 48, 46, 255))
+                sketch(td, [T(fx - 3, -26), T(fx + 3, -26), T(fx + 2, -38), T(fx - 4, -38)], rng, Z, INK + (240,), True, Z * .25)
+            # Soft steam & wake ripples
+            td.ellipse([*T(-12, -45), *T(-2, -39)], fill=(240, 236, 224, 195))
+            sketch(td, [T(-32, 6), T(26, 6)], rng, Z, (236, 244, 240, 220), jit=Z * .3)
+        tile_draw(layer, x, y, 82, 60, fn, rng)
+
+    elif kind == "volcano":   # (Mt. Ember: a broad dark cone, its crater glowing, smoke drifting off)
+        def fn(td, T_, Z):
+            def T(px, py):
+                return T_(px * 1.3, py * 1.3)
+            for sx, sy, sr in ((3, -96, 8), (12, -105, 10), (25, -111, 8)):
+                td.ellipse([*T(sx - sr, sy - sr * .7), *T(sx + sr, sy + sr * .7)], fill=(226, 218, 202, 215))
+                sketch(td, [T(sx - sr, sy), T(sx - sr * .5, sy - sr * .7), T(sx + sr * .5, sy - sr * .7), T(sx + sr, sy)], rng, Z, INK + (110,), jit=Z * .4)
+            cone = [T(-62, 0), T(-44, -20), T(-30, -46), T(-17, -80), T(-8, -76), T(3, -79), T(16, -82), T(29, -48), T(46, -19), T(64, 0)]
+            td.polygon(cone, fill=(182, 150, 108, 255))
+            td.polygon([T(4, -79), T(16, -82), T(29, -48), T(46, -19), T(64, 0), T(18, 0), T(10, -38)], fill=(134, 104, 82, 255))
+            td.polygon([T(-62, 0), T(-44, -20), T(-30, -12), T(-8, -18), T(14, -10), T(46, -19), T(64, 0)], fill=(136, 146, 92, 255))
+            td.polygon([T(-17, -80), T(-8, -76), T(3, -79), T(16, -82), T(8, -86), T(-9, -85)], fill=(206, 92, 58, 255))
+            for run in ([(-8, -77), (-11, -62), (-7, -50)], [(4, -78), (7, -60), (3, -44), (8, -34)]):   # (lava down its face)
+                sketch(td, [T(*q) for q in run], rng, Z * 3, (212, 104, 62, 255), jit=Z * .3)
+            for run in ([(-24, -52), (-34, -28)], [(-15, -60), (-20, -30)], [(22, -56), (30, -28)], [(30, -34), (42, -14)], [(14, -44), (18, -18)]):
+                sketch(td, [T(*q) for q in run], rng, Z, INK + (150,), jit=Z * .4)
+            sketch(td, [T(-17, -80), T(-9, -85), T(8, -86), T(16, -82)], rng, Z + 1, INK + (235,), jit=Z * .3)
+            sketch(td, cone, rng, Z + 1, INK + (245,), jit=Z * .5)
+        tile_draw(layer, x, y, 180, 164, fn, rng)
+    elif kind == "crags":   # (a few small peaks, on islands too small for the painted ranges)
+        d = ImageDraw.Draw(layer)
+        for dx, dy, s in ((-15, -7, 30), (17, -5, 27), (1, 0, 34)):
+            peak(d, x + dx, y + dy, s, False, rng, layer)
+    elif kind == "villa":   # (Selphy's house on Resort Gorgeous)
+        house(ImageDraw.Draw(layer), x, y, 18, (196, 110, 150), rng, True)
+    elif kind == "pillar":   # (the Memorial Pillar: a stone on its stepped foot)
+        def fn(td, T, Z):
+            box3(td, T, Z, rng, -13, 11, -5, 0, 6, -4, (196, 188, 170), (156, 148, 132), (212, 204, 186))
+            box3(td, T, Z, rng, -6, 4, -36, -6, 4, -3, (214, 208, 194), (168, 160, 146), (226, 220, 206))
+            sketch(td, [T(-3, -28), T(1, -28)], rng, Z, INK + (170,), jit=Z * .2)
+            sketch(td, [T(-3, -23), T(1, -23)], rng, Z, INK + (170,), jit=Z * .2)
+        tile_draw(layer, x, y, 44, 52, fn, rng)
+    elif kind == "trainer_tower":   # (Trainer Tower: a tall pale tower block, blue window bands and a flat blue roof)
+        def fn(td, T, Z):
+            box3(td, T, Z, rng, -19, 13, -11, 0, 9, -6, (214, 204, 184), (168, 156, 138), (120, 146, 178))
+            box3(td, T, Z, rng, -13, 7, -58, -12, 8, -5, (228, 220, 204), (180, 170, 154), (96, 130, 176))
+            for wy in range(-52, -14, 8):
+                td.rectangle([*T(-10, wy), *T(4, wy + 4)], fill=(108, 146, 184, 255))
+            td.rectangle([*T(-7, -8), *T(1, 0)], fill=(92, 70, 58, 255))
+        tile_draw(layer, x, y, 60, 78, fn, rng)
+
+    elif kind == "snow_peak":   # (one tall snowy mountain: Navel Island's)
+        peak(ImageDraw.Draw(layer), x - 26, y + 1, 36, False, rng, layer)
+        peak(ImageDraw.Draw(layer), x + 6, y + 4, 72, True, rng, layer)
+    elif kind == "great_tree":   # (the Orange Islands' great round trees, as the game's own map draws their woods)
+        def fn(td, T, Z):
+            td.polygon([T(-4, 0), T(-3, -18), T(3, -18), T(5, 0)], fill=(158, 118, 78, 255))
+            sketch(td, [T(-4, 0), T(-3, -18)], rng, Z, INK + (235,), jit=Z * .3)
+            sketch(td, [T(5, 0), T(3, -18)], rng, Z, INK + (235,), jit=Z * .3)
+            crown = [T(math.cos(t) * 21 * (1 + .07 * math.sin(t * 5)), -33 + math.sin(t) * 19 * (1 + .07 * math.sin(t * 5))) for t in np.linspace(0, 2 * math.pi, 26)]
+            td.polygon(crown, fill=(96, 134, 72, 255))
+            td.ellipse([*T(-15, -49), *T(9, -28)], fill=(134, 166, 90, 255))
+            td.ellipse([*T(-10, -47), *T(2, -37)], fill=(164, 188, 108, 255))
+            for px, py in ((-12, -24), (2, -21), (11, -30), (8, -42), (-4, -33)):
+                sketch(td, [T(px - 3, py), T(px, py + 2), T(px + 3, py)], rng, Z, INK + (130,), jit=Z * .3)
+            sketch(td, crown, rng, Z + 1, INK + (240,), jit=Z * .4)
+        tile_draw(layer, x, y, 52, 62, fn, rng)
+    elif kind == "stadium":   # (a League's arena: an oval bowl of stands round its field, flags on the rim)
+        def fn(td, T, Z):
+            td.ellipse([*T(-30, -24), *T(30, 0)], fill=(176, 150, 122, 255))
+            td.rectangle([*T(-30, -22), *T(30, -12)], fill=(176, 150, 122, 255))
+            td.ellipse([*T(-30, -34), *T(30, -10)], fill=(224, 208, 180, 255))
+            td.ellipse([*T(-19, -29), *T(19, -15)], fill=(132, 166, 92, 255))
+            sketch(td, [T(math.cos(t) * 30, -22 + math.sin(t) * 12) for t in np.linspace(0, 2 * math.pi, 30)], rng, Z + 1, INK + (240,), jit=Z * .3)
+            sketch(td, [T(math.cos(t) * 19, -22 + math.sin(t) * 7) for t in np.linspace(0, 2 * math.pi, 24)], rng, Z, INK + (210,), jit=Z * .3)
+            sketch(td, [T(-30, -22)] + [T(-math.cos(t) * 30, -12 + math.sin(t) * 12) for t in np.linspace(0, math.pi, 20)] + [T(30, -22)], rng, Z + 1, INK + (240,), jit=Z * .3)
+            for ax in (-20, -10, 0, 10, 20):   # (arches in the outer wall)
+                td.rectangle([*T(ax - 2, -9 + (10 - abs(ax) * .3) * .3), *T(ax + 2, -3 + (10 - abs(ax) * .3) * .3)], fill=(104, 78, 62, 255))
+            sketch(td, [T(0, -29), T(0, -15)], rng, Z, (236, 232, 214, 230), jit=Z * .2)
+            for fx, fy, c in ((-28, -26, (232, 140, 60)), (0, -34, (206, 78, 62)), (28, -26, (232, 140, 60))):
+                sketch(td, [T(fx, fy), T(fx, fy - 12)], rng, Z, INK + (235,), jit=Z * .2)
+                td.polygon([T(fx, fy - 12), T(fx + 8, fy - 9.5), T(fx, fy - 7)], fill=c + (255,))
+        tile_draw(layer, x, y, 76, 56, fn, rng)
+    elif kind == "whirl":   # (a whirlpool in the open sea)
+        def fn(td, T, Z):
+            for turn in (0, math.pi):
+                pts = [T(math.cos(t + turn) * t * 3.1, -11 + math.sin(t + turn) * t * 1.75) for t in np.linspace(.6, 6.6, 26)]
+                td.line(pts, fill=(232, 240, 226, 235), width=Z * 2, joint="curve")
+                td.line([(a + Z, b + Z) for a, b in pts], fill=(46, 104, 112, 150), width=Z)
+        tile_draw(layer, x, y, 50, 32, fn, rng)
 
 
-def trail(d, pts, sea=False):
-    """A route: a dotted ink trail (over the sea, a dashed lane)."""
+def trail(d, pts, sea=False, land=None):
+    """A route: a dotted ink trail (over the sea, a dashed lane; none of it on the land, given that)."""
     pts = [P(*p) for p in pts]
     step, dash = (14, 8) if sea else (10, 5)
     col = (236, 228, 206, 230) if sea else INK + (230,)
@@ -564,6 +791,9 @@ def trail(d, pts, sea=False):
             a = (x0 + (x1 - x0) * t / L, y0 + (y1 - y0) * t / L)
             e = min(L, t + dash)
             b = (x0 + (x1 - x0) * e / L, y0 + (y1 - y0) * e / L)
+            if land is not None and any(land[int(min(H - 1, max(0, q[1]))), int(min(W - 1, max(0, q[0])))] for q in (a, b)):
+                t += step
+                continue
             if sea:
                 d.line([a, b], fill=col, width=4)
             else:
@@ -577,7 +807,7 @@ def route_report(land):
     """Printed while painting, so sloppy trails are caught: a land route over water, a route end at no town or other
     route, two routes running side by side, and sharp zigzags. Coordinates are in the artwork's pixels."""
     seen = []
-    towns = [(x, y) for _n, x, y, _k in PLACES] + list(POINTS.values()) + [(x, y) for _n, x, y in SPOTS]
+    towns = [(x, y) for _n, x, y, _k in PLACES] + list(POINTS.values()) + [(s[1], s[2]) for s in SPOTS]
     ends = towns
     for i, rt in enumerate(ROUTES):
         others = [p for j, r2 in enumerate(ROUTES + SEA_ROUTES) if j != i for p in r2]
@@ -664,9 +894,29 @@ def label(d, text, x, y, size, font_path, bold=True):
     d.text((tx, ty), text, font=f, fill=(60, 38, 24, 255))
 
 
-def paint(art):
+def labels():
+    """The map's names: [text, x, y, kind, area key or None], (x, y) the middle of the name's top in map pixels."""
+    out = []
+    shift = getattr(R, "SHIFT", {})
+    for name, x, y, kind in PLACES:
+        x, y = P(x, y)
+        dx, dy = shift.get(name, (0, 0))
+        out.append([name, round(x + dx), round(y + 24 + dy), kind, None])
+    for name, x, y, _size in getattr(R, "EXTRA_LABELS", []):   # (a neighbour running on off the edge)
+        x, y = P(x, y)
+        out.append([name, round(x), round(y), "land", None])
+    for name, x, y, *key in SPOTS:   # (a 4th: the area whose name waits till you've been there)
+        x, y = P(x, y)
+        out.append([name, round(x), round(y + 8), "spot", key[0] if key else None])
+    return out
+
+
+def paint(art, names=True):
+    """names: written on the picture, to look at. Not on the game's: it writes them itself (src/states/map_names.py)."""
     rng = np.random.default_rng(12)
+    global GROUND
     land, hill, snow = masks(art)
+    GROUND = grounds(art)
     img = Image.fromarray(np.clip(paint_ground(land, hill, snow), 0, 255).astype(np.uint8)).convert("RGBA")
     over = Image.new("RGBA", (W, H))
     d = ImageDraw.Draw(over)
@@ -684,6 +934,7 @@ def paint(art):
                 near_route[int((y0 + (y1 - y0) * t) // 20), int((x0 + (x1 - x0) * t) // 20)] = True
     clear = np.asarray(Image.fromarray(near_route.astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(3))) > 0
     things = []
+    SF = getattr(R, "SNOWFIELD", False)   # (Sinnoh's north: snow on flat land too, snowy pines on it, peaks only on the highland)
     fo = forest_field()
     caps = [(P(*c), r) for c, r in getattr(R, "CAP_NEAR", [])]
     shore = edge(land, 6)
@@ -691,10 +942,10 @@ def paint(art):
         for gx in range(0, W, 24):
             x, y = gx + rng.uniform(-8, 8), gy + rng.uniform(-6, 6)
             xi, yi = int(min(W - 1, max(0, x))), int(min(H - 1, max(0, y)))
-            if (land[yi, xi] and not hill[yi, xi] and not snow[yi, xi] and not clear[yi // 20, xi // 20]
+            if (land[yi, xi] and not (GROUND and GROUND[0][yi, xi] + GROUND[2][yi, xi] > .3) and not hill[yi, xi] and not (snow[yi, xi] and not SF) and not clear[yi // 20, xi // 20]
                     and rng.random() < (.7 if fo[yi, xi] > .5 else .035) and not shore[yi, xi]
                     and not any(math.hypot(x - P(px, py)[0], y - P(px, py)[1]) < 60 for _n, px, py, _k in PLACES)):
-                things.append((y, "pine", x, rng.uniform(13, 19), False))
+                things.append((y, "pine", x, rng.uniform(13, 19), bool(SF and snow[yi, xi])))
     for gy in range(0, H, 56):
         for gx in range(0, W, 80):
             x, y = gx + rng.uniform(-20, 20), gy + rng.uniform(-14, 14)
@@ -703,7 +954,7 @@ def paint(art):
                 continue
             if any(math.hypot(x - P(px, py)[0], y - P(px, py)[1]) < 70 for _n, px, py, _k in PLACES):
                 continue
-            if hill[yi, xi] or snow[yi, xi]:
+            if hill[yi, xi] or snow[yi, xi] and not SF:
                 s = rng.uniform(72, 130) * (1.3 if snow[yi, xi] else 1)
                 def on_land(s):   # (both ends of the base, and a little below, on land: no slopes in the sea)
                     return all(land[int(min(H - 1, max(0, y + dy))), int(min(W - 1, max(0, x + dx)))]
@@ -717,10 +968,17 @@ def paint(art):
         if kind == "peak":
             peak(d, x, y, s, sn[0], rng, over, sn[1])
         else:
-            pine(d, x, y, s * rng.uniform(.85, 1.1))
+            (palm if getattr(R, "TREES", "") == "palm" else pine)(d, x, y, s * rng.uniform(.85, 1.1))
+            if sn:   # (snow on its boughs)
+                for k in (.95, .6):
+                    d.line([(x - s * .2, y - s * k + s * .16), (x, y - s * k), (x + s * .16, y - s * k + s * .14)], fill=(246, 248, 246, 235), width=3)
+    if getattr(R, "PEAK_BEHIND", False):   # (a great peak with towns at its foot: drawn first, under them and the trails)
+        for at, parts in R.BIG_PEAKS:
+            for dx, dy, sz in parts:
+                peak(d, P(*at)[0] + dx, P(*at)[1] + dy, sz, True, rng, over)
     route_report(land)
     for rt in SEA_ROUTES:
-        trail(d, rt, sea=True)
+        trail(d, rt, True, land if getattr(R, "LANES_AT_SEA", False) else None)
     for rt in ROUTES:
         trail(d, rt)
     for name, x, y, kind in sorted(PLACES, key=lambda t: t[2]):
@@ -730,7 +988,7 @@ def paint(art):
     # a great snowy peak over its range (Johto's Mt. Silver), as Hisui's Coronet stands over its own
     big = Image.new("RGBA", (W, H))
     db = ImageDraw.Draw(big)
-    for at, parts in getattr(R, "BIG_PEAKS", []):
+    for at, parts in [] if getattr(R, "PEAK_BEHIND", False) else getattr(R, "BIG_PEAKS", []):
         for dx, dy, sz in parts:
             peak(db, P(*at)[0] + dx, P(*at)[1] + dy, sz, True, rng, big)
     over = Image.alpha_composite(over, big)
@@ -740,16 +998,8 @@ def paint(art):
     img = Image.alpha_composite(img, cl)
     lab = Image.new("RGBA", (W, H))
     dl = ImageDraw.Draw(lab)
-    shift = getattr(R, "SHIFT", {})
-    for name, x, y, kind in PLACES:
-        x, y = P(x, y)
-        dx, dy = shift.get(name, (0, 0))
-        label(dl, name, x + dx, y + 24 + dy, 32 if kind == "city" else 28, FONT)
-    for name, x, y, size in getattr(R, "EXTRA_LABELS", []):   # (a neighbour running on off the edge)
-        label(dl, name, *P(x, y), size, FONT)
-    for name, x, y in SPOTS:
-        x, y = P(x, y)
-        label(dl, name, x, y + 8, 22, FONT)
+    for name, x, y, kind, _key in labels() if names else ():
+        label(dl, name, x, y, {"city": 46, "town": 42, "land": 52}.get(kind, 34), FONT)
     img = Image.alpha_composite(img, lab)
     # parchment: a paper grain over all, the edges browned
     rgb = np.asarray(img.convert("RGB")).astype(np.float32)
@@ -771,7 +1021,10 @@ def wire(img):
     with open(mp, encoding="utf-8") as f:
         data = json.load(f)
     old = data["region_maps"].get(R.KEY) or {}
-    new = {"file": R.FILE, "look": "painted", "points": {k: [round(v) for v in P(*xy)] for k, xy in POINTS.items()}}
+    new = {"file": R.FILE, "look": "painted", "points": {k: [round(v) for v in P(*xy)] for k, xy in POINTS.items()},
+           "labels": labels()}
+    if getattr(R, "NAME_SIZE", None):
+        new["name_size"] = R.NAME_SIZE
     lost = sorted(set(old.get("points") or {}) - set(new["points"]))
     if lost:
         sys.exit(f"POINTS is missing places the old map had: {lost}")
@@ -785,6 +1038,9 @@ def wire(img):
             if k in old:
                 new[k] = old[k]
     data["region_maps"][R.KEY] = new
+    view = data.get("sub_views", {}).get(R.KEY)
+    if view is not None:   # (a part of another region - Sevii: every place drawn here opens this map, not its region's)
+        view += [k for k in list(POINTS) + getattr(R, "VIEW_KEYS", []) if k not in view]
     with open(mp, "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(data, indent=1, ensure_ascii=False))
     if ROUTE_AT:
@@ -805,7 +1061,7 @@ if __name__ == "__main__":
         Image.fromarray(m).save(out)
         print(out)
         sys.exit()
-    img = paint(art)
+    img = paint(art, names="--wire" not in sys.argv)
     if "--wire" in sys.argv:
         wire(img)
     else:

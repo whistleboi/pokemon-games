@@ -1735,12 +1735,16 @@ def _no_strength():
     return got
 
 
+from src.world import think
+
+
 def _journal(n, flags=(), items=()):
     story.badges["KANTO"] = _BADGES[:n]
     for f in flags:
         story.story_flags[f] = True
     for it in items:
         story.inventory[it] = 1
+    think.frame_begun()   # (12-21, Checks: a new frame, as in play - the Journal's answer is kept for one frame, since 12-18)
     m = _guide.tracked_mission(g)
     return (m or {}).get("id"), _guide.mission_target(g, m) if m else None
 

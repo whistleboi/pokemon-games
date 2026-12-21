@@ -261,7 +261,9 @@ class Pad:
             return [r for r, _cb in s.spots] + [pygame.Rect(b.rect) for b in self.game.ui_manager.elements
                                                 if getattr(b, "callback", None) and getattr(b, "visible", False)]
         if "ZL" in self.held and self.walking():   # (the map's own buttons: the Bag, the party, FISH, MEGA...)
-            return [pygame.Rect(b[0]) for b in s._buttons()]   # (not MENU: that is X)
+            from src.world import journal_news   # (and what's new in the Journal: 12-20)
+            _new = self.game.keyboard.aside = journal_news.rect(s)
+            return [pygame.Rect(b[0]) for b in s._buttons()] + ([_new] if _new else [])   # (not MENU: that is X)
         return None
 
     def _focus(self):
@@ -341,7 +343,7 @@ class Pad:
         if self._text() is not None and not any(t[2] in BACK_WORDS for t in nav._targets()):
             return self._press("B", pygame.K_RETURN)   # (B moves the text on too)
         if self.walking():
-            return self._press("B", pygame.K_b, True)   # (the Rotom Bike's turbo; nothing on foot)
+            return self._press("B", pygame.K_b, True)   # (the Rotom Bike's turbo; Koraidon / Miraidon's jump)
         if name in ("WalkTownState", "DungeonState") and getattr(s, "mode", "MAP") in ("MAP", "CHOICE", "MATH", "SWARM") and not getattr(s, "qp_open", False) \
                 and not any(t[2] in BACK_WORDS for t in nav._targets()):
             return None   # (Esc would open the menu there)
@@ -393,6 +395,10 @@ class Pad:
         if self.minigame() or self._name() == "AthlonState":
             return self._press("+", pygame.K_ESCAPE)
         if self.walking() or self._name() == "Soaring3DState":
+            from src.world import paldea_jump   # (Koraidon / Miraidon: on, or off - 12-20)
+            if self.walking() and paldea_jump.ride_button(self.state):
+                self.ride = False
+                return self._press("+", pygame.K_r, True)
             self.ride = not self.ride
 
     def _r3(self):
@@ -533,6 +539,8 @@ class Pad:
                 keys.update(WAY_KEY[w] for w in ((way[0], 0), (0, way[1])) if w != (0, 0))
         if "A" in self.held and self.sent.get("A"):
             keys.add(self.sent["A"])
+        if "B" in self.held and self.sent.get("B") == pygame.K_b:   # (held: Koraidon / Miraidon flies higher)
+            keys.add(pygame.K_b)
         if (self.dash or self.ride) and self._name() in ("WalkTownState", "DungeonState", "Soaring3DState"):
             keys.add(pygame.K_LSHIFT)
         self.keys = keys

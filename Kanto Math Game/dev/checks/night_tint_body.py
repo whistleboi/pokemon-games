@@ -84,9 +84,12 @@ g.live3d = False
 st = town("MOSSUI_TOWN")
 check(type(st).__name__ != "PlayState" and getattr(st, "area_key", None) == "MOSSUI_TOWN", f"Mossui's walking map ({type(st).__name__})")
 view = st._view()
+_ticks, _t0 = pygame.time.get_ticks, pygame.time.get_ticks()
+pygame.time.get_ticks = lambda: _t0   # (both pictures at one moment: the Journal's marker by the HUD glows and hops, 12-20)
 st.draw(); day = g.screen.copy()
 story.story_flags[FLAG] = True
 st.draw(); nite = g.screen.copy()
+pygame.time.get_ticks = _ticks
 pygame.image.save(day, f"{S}/night_flat_day.png"); pygame.image.save(nite, f"{S}/night_flat_night.png")
 d, n = mean(day, view), mean(nite, view)
 check(sum(n) < 0.6 * sum(d) and n[2] / max(1, sum(n)) > d[2] / max(1, sum(d)), f"flat: the map darker and bluer ({[round(v) for v in d]} -> {[round(v) for v in n]})")

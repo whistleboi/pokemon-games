@@ -3035,7 +3035,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         return tuple(self.run.player)
 
     def _fm_fast(self):
-        return self._may_run() or (skating(self.game) and self._may_skate())
+        return self._may_run() or __import__("src.world.paldea_jump", fromlist=["fast"]).fast(self) or (skating(self.game) and self._may_skate())
 
     def _fm_pace(self):
         return _run_pace(self, self._fm_fast())
@@ -3050,6 +3050,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         return STEP_FRAMES
 
     def _fm_step(self, dx, dy):
+        from src.world import paldea_jump as _pj   # (Koraidon / Miraidon: a steep face takes a jump, 12-20)
+        if _pj.step(self, dx, dy):
+            return
         return self.step(dx, dy)
 
     def _fm_plain(self, dx, dy):
@@ -3064,6 +3067,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 or q in getattr(f, "ice", ()) or q in getattr(f, "current", {}) or q in (getattr(self, "_stones", None) or ()):
             return False
         if bool(self._on_surf(q)) != bool(self._on_surf(here)):
+            return False
+        if __import__("src.world.paldea_jump", fromlist=["wall"]).wall(self, dx, dy):
             return False
         return not (self._level_edge(here, q) or self._height_edge(here, q))
 
@@ -4397,8 +4402,15 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         mega = self._map_mega_button() if hasattr(self, "run") and not self.contest else None
         if mega:  # (as in Legends: Z-A: Mega Evolve the Pokemon following you, right here)
             buttons.append(mega)
-        act = self._act_here() if hasattr(self, "run") else None
-        if act:  # beside water or a tree
+        from src.world import paldea_jump as _pj   # (Koraidon / Miraidon's jump and glide: 12-20)
+        _jb = _pj.button(self) if hasattr(self, "run") else None
+        act = self._act_here() if hasattr(self, "run") and not _pj.up(self) and not _pj.at_wall(self) else None
+        _rb = _pj.ride_button(self) if hasattr(self, "run") else None
+        if _rb:   # (on Koraidon / Miraidon, and off: Jordan 12-20)
+            buttons.append((side[5].move(0, -70), _rb[0], (150, 80, 170), _rb[1], True, "R"))
+        if _jb and not act:
+            buttons.append((side[4], _jb[0], (232, 132, 40), _jb[1], True, "B, or Space"))
+        elif act:  # beside water or a tree
             sub = {"DIVE": "the deep sea here", "SURFACE": "up to the sea above",
                    "FISH": "the water here", "HEADBUTT": "this tree", "TALK": "the clerk",
                    "PLAY SLOTS": "this machine"}.get(act[0])
@@ -4669,6 +4681,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 self._sw_event(e)
 
     def _map_event(self, e):
+        from src.world import paldea_jump as _pj   # (Koraidon / Miraidon's jump and glide: B or Space, 12-20)
+        if hasattr(self, "run") and _pj.event(self, e):
+            return
         if e.type == pygame.KEYDOWN:
             if e.key in self.KEYS and not self._grav_q() and __import__("src.world.free_move", fromlist=["on"]).on(self):
                 self.walk_goal = None   # (free movement: the held arrows walk you each frame - update)
@@ -4695,6 +4710,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 act = self._act_here()
                 if act:
                     act[1]()
+                else:
+                    _pj.act(self, e)
+            elif e.key == pygame.K_j:
+                __import__("src.world.journal_news", fromlist=["event"]).event(self, e)   # (the Journal, at what's new; Jordan 12-20)
             elif e.key == pygame.K_q:
                 __import__("src.world.guide_look", fromlist=["ask"]).ask(self)   # (the way to go: Jordan 12-16)
             elif e.key == pygame.K_h:
@@ -4717,6 +4736,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     action()
                     return
             if self._minimap_rect().collidepoint(e.pos):
+                return
+            if __import__("src.world.journal_news", fromlist=["event"]).event(self, e):
                 return
             if __import__("src.world.guide_arrow", fromlist=["event"]).event(self, e):
                 return
@@ -5789,6 +5810,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def update(self):
         if getattr(self, "run", None) is not None:   # (the seamless trial: the next areas streamed in, 12-18 - src/world/seamless.py)
             __import__("src.world.seamless", fromlist=["tick"]).tick(self)
+            __import__("src.world.wild_near", fromlist=["tick"]).tick(self)   # (big open maps: kept about you, Jordan 12-20)
             self.run.owed_wild()
         if getattr(self, "_spin", 0) and getattr(self, "run", None) is not None:   # (an Orange ring whirlpool spinning you: no moving meanwhile)
             return self._spin_tick()
@@ -5852,7 +5874,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if self.banner > 0:
             self.banner -= 1
         if self.anim > 0:
-            self.anim = max(0, self.anim - _run_pace(self, self._may_run() or (skating(self.game) and self._may_skate())))
+            self.anim = max(0, self.anim - _run_pace(self, self._may_run() or __import__("src.world.paldea_jump", fromlist=["fast"]).fast(self) or (skating(self.game) and self._may_skate())))
         if getattr(self, "_walker", None):
             self._walker_step()
             return
@@ -5875,6 +5897,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             if self.area_key == "ROYAL_UNOVA":   # (the voyage's clock and whistles: src/world/royal_unova.py, 11-21)
                 __import__("src.world.royal_unova", fromlist=["tick"]).tick(self)
             self._phone_check()
+            from src.world import paldea_jump as _pj   # (Koraidon / Miraidon's jump and glide: 12-20)
+            _pj.tick(self) if hasattr(self, "run") else None
             from src.world import free_move as _fm   # (free movement, off the grid: Kalos first - src/world/free_move.py, 12-07)
             _free = hasattr(self, "run") and not self._grav_q() and _fm.on(self)
             if not _free:
@@ -8353,6 +8377,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         return pygame.Rect(16, top, w + 8, h + 8)
 
     def _draw_journal(self, screen):
+        self._draw_mission(screen)
+        from src.world import journal_news
+        journal_news.draw(self, screen)   # (what's new in the Journal: the little book, and its slip over the card; 12-20)
+
+    def _draw_mission(self, screen):
         r = self._journal_rect()
         if r is None:
             return

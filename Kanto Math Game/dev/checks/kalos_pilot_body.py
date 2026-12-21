@@ -109,8 +109,11 @@ play(lambda: flags.get("xy_woke") and idle(), 600)
 check(flags.get("xy_woke"), "a Fletchling wakes you")
 from src.dungeon import live3d as _l3
 _sc = _l3.scene_of(g, "xy_ground/K2.png", at=(0, 0))
-check(_sc is not None and _sc.cam is not None and list(_sc.cam)[:3] == [52.0, 22.0, 30.0],
-      "your house draws from X's own 3D scene, with Jordan's camera")
+_xcam = json.load(open("assets/data/game_cameras.json", encoding="utf-8"))["kalos"]
+check(_sc is not None and _sc.cam is not None and [round(float(v), 3) for v in _sc.cam] == [round(v, 3) for v in _xcam["cam"]]
+      and [round(float(v), 3) for v in _sc.cam[:3]] == [40.74, 14.136, 30.0]
+      and len(_sc.cam_areas) == len(_xcam["areas"]["K2"]) == 3,   # (X's own camera since 12-17, Jordan: "use the real game cameras")
+      f"your house draws from X's own 3D scene, with X's own camera and its 3 camera areas ({_sc is not None and [round(float(v), 2) for v in _sc.cam]})")
 shot("01_bedroom")
 
 print("3) downstairs: Mom; outside: the rival and Shauna")

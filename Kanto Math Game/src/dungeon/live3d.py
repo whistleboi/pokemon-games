@@ -376,7 +376,7 @@ def _context():
 # Where each game's scenes are (12-09, Jordan: one assets/3d/ folder, a folder per region): the scene "kind" (the
 # picture prefix, "b2_ground/...") -> assets/3d/<region>/. Unova two years ago (Pokemon White) is unova_past.
 REGION_3D = {"b2": "unova", "w1": "unova_past", "ss": "johto", "pt": "sinnoh", "xy": "kalos", "sm": "alola",
-             "la": "hisui", "sw": "galar", "sv": "paldea", "or": "hoenn"}
+             "la": "hisui", "sw": "galar", "sv": "paldea", "or": "hoenn", "dc": "decolore"}   # (dc: the Decolore Islands, our own land from Ultra Moon's and X's pieces, 12-20)
 
 
 def scene_dir(root, kind):
@@ -547,7 +547,7 @@ class Scene:
                         _keep_[_a:_b + 1] = False
                     if not _keep_.any():
                         continue
-                    _keep_ = np.repeat(_keep_, 3)
+                    _keep_ = _repeat(_keep_, 3)
                     corner = corner[_keep_] if corner is not None and len(corner) == len(verts) else corner
                     verts = verts[_keep_]
                 pass   # (its ground layers: made on the card below)
@@ -573,7 +573,7 @@ class Scene:
                     self.__dict__.setdefault("_kind1", []).append(verts[:, :3].reshape(-1, 3, 3))
                 _hide = next((h for h in _skips.get("hide") or () if i == (h[0] if isinstance(h, list) else h)), None)
                 if _hide is not None:
-                    _keep_ = np.repeat(verts[:, 2].reshape(-1, 3).max(1) < (_hide[1] if isinstance(_hide, list) else -1e9), 3)
+                    _keep_ = _repeat(verts[:, 2].reshape(-1, 3).max(1) < (_hide[1] if isinstance(_hide, list) else -1e9), 3)
                     if not _keep_.any():
                         continue
                     corner = corner[_keep_] if corner is not None and len(corner) == len(verts) else corner
@@ -591,7 +591,7 @@ class Scene:
                         _keep_[_wd["drop" + i]] = False
                     if not _keep_.any():
                         continue
-                    _keep_ = np.repeat(_keep_, 3)
+                    _keep_ = _repeat(_keep_, 3)
                     corner = corner[_keep_] if corner is not None and len(corner) == len(verts) else corner
                     verts = np.ascontiguousarray(verts[_keep_])
                 corner = (1.0 - np.clip(corner, 0, 1)).astype("f4") if corner is not None and len(corner) == len(verts) else None   # (as darkening)
@@ -868,11 +868,11 @@ class Scene:
                 nx = c1[sp, 0] - c0[sp, 0] + 1
                 nz = c1[sp, 1] - c0[sp, 1] + 1
                 cnt = nx * nz
-                tri = np.repeat(sp, cnt)
-                j = np.arange(int(cnt.sum())) - np.repeat(np.cumsum(cnt) - cnt, cnt)   # (each cell's number within its triangle)
-                nzr = np.repeat(nz, cnt)
-                cx = np.repeat(c0[sp, 0], cnt) + j // nzr
-                cz = np.repeat(c0[sp, 1], cnt) + j % nzr
+                tri = _repeat(sp, cnt)
+                j = np.arange(int(cnt.sum())) - _repeat(np.cumsum(cnt) - cnt, cnt)   # (each cell's number within its triangle)
+                nzr = _repeat(nz, cnt)
+                cx = _repeat(c0[sp, 0], cnt) + j // nzr
+                cz = _repeat(c0[sp, 1], cnt) + j % nzr
                 order = np.lexsort((tri, cz, cx))
                 cx, cz, tri = cx[order], cz[order], tri[order]
                 cut = np.nonzero((np.diff(cx) != 0) | (np.diff(cz) != 0))[0] + 1
@@ -1417,7 +1417,7 @@ class Scene:
             if cells is None:
                 cells = pre[7] = _tri_cells(lo, hi)   # (a few tiles: only the triangles in their cells, and every sliver - the same answer)
             near = [cells[0]] + [cells[1].get((x // HOLE_CELL, y // HOLE_CELL), _NONE) for x, y in tiles] + [np.flatnonzero(flat)]
-            sel = np.unique(np.concatenate(near))
+            sel = _unique_index(np.concatenate(near), len(a))
             a, b, c, lo, hi, flat = a[sel], b[sel], c[sel], lo[sel], hi[sel], flat[sel]
         gx0, gy0 = np.maximum(lo[:, 0], x0), np.maximum(lo[:, 1], y0)
         gx1, gy1 = np.minimum(hi[:, 0], x0 + W - 1), np.minimum(hi[:, 1], y0 + H - 1)
@@ -1433,8 +1433,8 @@ class Scene:
                 tot += int(n[stop])
                 stop += 1
             ii, nn = idx[start:stop], n[start:stop]
-            t = np.repeat(ii, nn)
-            k = np.arange(int(nn.sum())) - np.repeat(np.cumsum(nn) - nn, nn)
+            t = _repeat(ii, nn)
+            k = np.arange(int(nn.sum())) - _repeat(np.cumsum(nn) - nn, nn)
             px = gx0[t] + k % nx[t]
             py = gy0[t] + k // nx[t]
             v0, v1 = c[t] - a[t], b[t] - a[t]
@@ -2061,8 +2061,8 @@ def _tri_cells(lo, hi):
     ii = np.flatnonzero(span <= 16)   # (each triangle once for each cell it touches, all at once)
     nn = span[ii]
     nx = (c1[ii, 0] - c0[ii, 0] + 1)
-    t = np.repeat(np.arange(len(ii)), nn)
-    k = np.arange(int(nn.sum())) - np.repeat(np.cumsum(nn) - nn, nn)
+    t = _repeat(np.arange(len(ii)), nn)
+    k = np.arange(int(nn.sum())) - _repeat(np.cumsum(nn) - nn, nn)
     cx, cy = c0[ii, 0][t] + k % nx[t], c0[ii, 1][t] + k // nx[t]
     ids = ii[t]
     cells = {}
@@ -2074,6 +2074,54 @@ def _tri_cells(lo, hi):
         for s, part in zip(starts, np.split(ids, cut)):
             cells[(int(cx[s]), int(cy[s]))] = part.astype("i8")
     return big.astype("i8"), cells
+
+
+REPEAT_STEP = 1 << 18   # (elements a piece: _repeat)
+
+
+def _repeat(a, n):
+    """np.repeat(a, n) for a 1-D a, in pieces: numpy's repeat keeps Python's lock all along - 30 ms on 8M, every other
+    thread waiting, the game loop's frame too (12-20: the seamless workers' holes(), Mesagoza's 100-200 ms frames)."""
+    a = np.asarray(a)
+    if np.ndim(n) == 0:
+        k = int(n)
+        if len(a) * k <= REPEAT_STEP:
+            return np.repeat(a, k)
+        out = np.empty(len(a) * k, a.dtype)
+        step = max(1, REPEAT_STEP // max(k, 1))
+        for i in range(0, len(a), step):
+            out[i * k:(i + step) * k] = np.repeat(a[i:i + step], k)
+        return out
+    n = np.asarray(n)
+    ends = np.cumsum(n)
+    tot = int(ends[-1]) if len(ends) else 0
+    if tot <= REPEAT_STEP:
+        return np.repeat(a, n)
+    out = np.empty(tot, a.dtype)
+    i = o = 0
+    while i < len(n):
+        j = max(i + 1, int(np.searchsorted(ends, o + REPEAT_STEP, "right")))
+        e = int(ends[j - 1])
+        out[o:e] = np.repeat(a[i:j], n[i:j])
+        i, o = j, e
+    return out
+
+
+def _unique_index(idx, size):
+    """np.unique(idx) for indices below size, as a mask: no sort keeping Python's lock (12-20)."""
+    m = np.zeros(size, bool)
+    m[idx] = True
+    return np.flatnonzero(m)
+
+
+def _colours_over(px, n):
+    """More than n different colours among px's rows (np.unique(axis=0) sorted them all, Python's lock kept, 12-20)."""
+    rest = (px[:, 0].astype("u4") << 16) | (px[:, 1].astype("u4") << 8) | px[:, 2].astype("u4")
+    for _ in range(n + 1):
+        if not len(rest):
+            return False
+        rest = rest[rest != rest[0]]
+    return True
 
 
 def _pace_wait(ev, left):
@@ -2343,8 +2391,19 @@ def write_ready(path, origin, rp, made, lo, hi, lists, flat, solid3, box, grid, 
         d["Fnum"] = np.array([far["W"], far["H"], far["pad"], far["x0"], far["n1"]], "f8")
     os.makedirs(os.path.dirname(rp), exist_ok=True)
     tmp = "%s.%d.part" % (rp, os.getpid())   # (two games open at once don't write over each other)
-    _save_arrays(tmp, d)
-    os.replace(tmp, rp)
+    try:
+        _save_arrays(tmp, d)
+        for left in range(40, -1, -1):   # (12-20: Windows won't replace a file while another thread is reading it - a moment later)
+            try:
+                os.replace(tmp, rp)
+                return
+            except PermissionError:
+                if not left:
+                    raise
+                time.sleep(0.05)
+    finally:
+        if os.path.exists(tmp):   # (never left lying about: these are up to 470 MB)
+            os.remove(tmp)
 
 
 def read_ready(path, origin, rp):
@@ -2478,7 +2537,7 @@ def _fix(kind, rgba, verts, glaze=True):
     a = rgba[..., 3]
     vis = a > 0
     if not vis.any() or vis.all() or int(np.where(vis, rgba[..., :3].min(-1), 255).min()) < 190 or \
-            len(np.unique(rgba[vis][:, :3], axis=0)) > 2:   # (in that order, 12-19: the cheap tests first - a second a big scene)
+            _colours_over(rgba[vis][:, :3], 2):   # (in that order, 12-19: the cheap tests first - a second a big scene)
         if glaze and kind in (0, 1, 5) and len(verts) and float(verts[:, 1].max()) > 6.0:   # (not Galaxy Hall, all of it 10 up: the crest on its carpet; a light sheet is tested first: the piers'
             rgba = _panes(rgba)   # cloud layer, 8 tiles up, had its gaps glazed into one solid white sheet, 11-21)
         return kind, rgba, verts
@@ -2541,7 +2600,7 @@ def scene_of(game, pic, at=None, screen=False):
     if pic.startswith(("b2_ground/", "w1_ground/")) and name.isdigit():   # (w1: Pokemon White's, Unova two years ago; 11-25)
         kind = pic[:2]
         return scene(game, int(name), kind=kind) if has_scene(game, int(name), kind) else None
-    if pic.startswith(("ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "sv_ground/", "em_ground/", "fr_ground/")) and name:
+    if pic.startswith(("ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "sv_ground/", "em_ground/", "fr_ground/", "dc_ground/")) and name:
         at = "grid" if screen else (int(at[0]), int(at[1])) if at else (0, 0)   # (screen: a room whose grid was moved, Scene.wz)
         kind = pic[:2]   # ("ss" SoulSilver, "pt" Platinum: the same DS format; "xy" Pokemon X's, Kalos 11-29; "sm" Ultra Moon's, Alola 11-30; "la" Legends: Arceus's, Hisui 12-01)
         if kind == "em":   # (12-06 Hoenn pilot: an Emerald place with an Omega Ruby scene beside it, assets/3d/hoenn - kanto_handoff/oras_map_tools; the rest keep the picture)

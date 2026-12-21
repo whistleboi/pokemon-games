@@ -42,6 +42,7 @@ def _fix(kind, rgba, verts, **k):
 def _init(self, *a, **k):
     CAP.clear(); _init0(self, *a, **k); self.cap = list(CAP); CAP.clear()
 live3d._fix, live3d.Scene.__init__ = _fix, _init
+live3d.READY_FOLDERS, live3d.ready_file = (), lambda path, *a: ""   # (hub 12-20: every scene built here - one read ready from disk never passes _fix, and its floor went unseen)
 
 PALDEA_SCENE = [False]
 def hits(sc, tiles):

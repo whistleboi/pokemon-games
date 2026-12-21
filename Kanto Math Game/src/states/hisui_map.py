@@ -10,6 +10,7 @@ import os
 import pygame
 
 from src.config import GOLD, GREEN, WHITE
+from src.states import map_names
 
 VIEW = "HISUI"
 INK, PAPER = (70, 52, 38), (250, 240, 214)
@@ -163,7 +164,7 @@ def write(to, font, text, x, y, ink=INK, edge=PAPER):
     if k not in _PICS:
         t, e = font.render(text, True, ink), font.render(text, True, edge)
         s = pygame.Surface((t.get_width() + 4, t.get_height() + 4), pygame.SRCALPHA)
-        for dx, dy in ((0, 2), (4, 2), (2, 0), (2, 4), (1, 1), (3, 3), (1, 3), (3, 1)):
+        for dx, dy in [(a, b) for a in range(5) for b in range(5) if (a - 2) ** 2 + (b - 2) ** 2 <= 5]:
             s.blit(e, (dx, dy))
         s.blit(t, (2, 2))
         _PICS[k] = s
@@ -202,7 +203,7 @@ def draw(m, screen):
         for i, land in enumerate(all_):
             if is_open(game, i):
                 x, y = at(land["mid"])
-                write(screen, fonts["label"], land["name"], x, y, GOLD if i == goal else INK, INK if i == goal else PAPER)
+                write(screen, map_names.font(game, 27), land["name"], x, y, GOLD if i == goal else INK, INK if i == goal else PAPER)
         n = {}
         for i, _p, pid, _k in out:
             x, y = at(all_[i]["mid"])
@@ -226,7 +227,7 @@ def draw(m, screen):
             pygame.draw.circle(screen, GREEN if key == shown else WHITE if key in m.visited else (176, 160, 130), (int(x), int(y)), 4)
         mine = [pygame.Rect(0, 0, 44, 44).move(at(q)[0] - 22, at(q)[1] - 22) for q in [o[1] for o in out if o[0] == m.land] + [me[1] for _ in (1,) if me and me[0] == m.land]]   # (the names: none over another; the one you point at and your goal's come first)
         for key, p in sorted(points, key=lambda t: (t[0] != shown, t[0] != m.goal, t[0] not in m.visited)):
-            text, f = name_of(game, key).replace(" 1F", ""), fonts["label" if key == shown else "caption"]
+            text, f = name_of(game, key).replace(" 1F", ""), map_names.font(game, 23 if key == shown else 19)
             if getattr(m, "fly", False) and key in m.visited:   # (Fly: the camp's own name - src/world/hisui_travel.py, 12-17)
                 text = __import__("src.world.hisui_travel", fromlist=["spots"]).spots(game).get(key, (text,))[0]
             w, h = f.size(text)

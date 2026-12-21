@@ -194,10 +194,10 @@ def put_mark(story, mark, xy):
 
 
 def roamers_on_map(story):
-    """[(species, [x, y])] of Sinnoh's roaming Pokemon where the Town Map shows them (none till they roam)."""
+    """[(species, [x, y])] of Sinnoh's roaming Pokemon where the Poketch's map shows them (none till they roam)."""
     try:
         from src.world import roamers
-        return list(roamers.markers(story, "SINNOH"))
+        return list(roamers.markers(story, "SINNOH", roamers.POKETCH_AT))
     except Exception:
         return []
 

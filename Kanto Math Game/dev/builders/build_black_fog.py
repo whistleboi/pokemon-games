@@ -19,7 +19,7 @@ HAUNTS = {  # file -> haunted areas
     "galar_area_data.json": ["CROWN_OLD_CEMETERY"],
     # (12-10: Paldea's menu-era DALIZAPA_PASSAGE is gone - its Black Fog waits for a walked spot, SKIPPED)
     "sevii_area_data.json": ["LOST_CAVE"],
-    "decolore_area_data.json": ["SPECTRALA_WOODS"],
+    # (12-20: Spectrala Woods' giants are Zoroark's illusions now, as in the anime: dev/builders/town_maps/decolore.py)
 }
 LEVEL_UP = 8  # above the area: a scary, optional fight
 area_levels = json.load(open("assets/data/area_levels.json", encoding="utf-8"))

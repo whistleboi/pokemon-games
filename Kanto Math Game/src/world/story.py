@@ -101,7 +101,7 @@ class StoryManager:
     # their own with their own (a REGION_START "storage_region" would share another's). Money is shared
     # everywhere; Poke Balls live in each region's own Bag.
     LINKED = "LINKED"
-    CARRY_ITEMS = {"SS_TICKET", "MYSTIC_TICKET", "AURORA_TICKET", "GS_BALL"}  # travel tickets go with you between regions' Bags (the far islands' from Lilycove); the GS Ball too, from Ivy in Orange to Kurt in Johto (Journeys, Jordan 11-24)
+    CARRY_ITEMS = {"SS_TICKET", "MYSTIC_TICKET", "AURORA_TICKET", "GS_BALL", "DECOLORE_TICKET"}  # travel tickets go with you between regions' Bags (the far islands' from Lilycove); the GS Ball too, from Ivy in Orange to Kurt in Johto (Journeys, Jordan 11-24)
 
     @property
     def player_team(self):
@@ -615,6 +615,8 @@ class StoryManager:
         if str(f).startswith(("num:", "in:", "has_item:")):
             from src.world.guide import _ok
             return _ok(self, f)
+        if str(f).startswith("feat_") and any(f in v for v in (self.story_flags.get("feats_ready") or {}).values()):
+            return True   # (a Feat reached, its reward still to collect: Hoenn's Safari page; 12-20)
         return bool(self.story_flags.get(f)) and not (mission.get("caught") and self.story_flags.get(f"legend_rematch_{f}"))
 
     def kanto_caught_count(self):
@@ -653,7 +655,7 @@ class StoryManager:
                 self.money += self.CATCH_BONUS
                 lines += [f"Milestone: {n} {region.title()} Pokemon owned!", f"You received a ${self.CATCH_BONUS:,} bonus!"]
         if getattr(self, "game", None):
-            lines += _feats.pay(self)   # the Quest Book's Feats (tiers reached since the last look)
+            _feats.reach(self)   # the Quest Book's Feats: tiers reached wait in the Journal to be collected (12-20)
         return lines
 
     MAX_ITEMS = 999  # the most of one item the Bag holds, as in the games

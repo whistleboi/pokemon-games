@@ -2421,6 +2421,53 @@ EVENTS.update({   # (D2, paldea-2 12-09: after The Teal Mask - Bulbapedia's Kita
     "glitterati_4": {"flag": "pd_gl_4", "heal": True, "lines": ["O'Nare: You again! This time my Persian is ready for you!"], "battle": {"name": "O'Nare", "class": "GLITTERATI", "sprite": "sd_beauty-gen9.png", "team": [53], "levels": [65], "is_boss_battle": True, "rewards": {"balls": 8}, "dialogue": {"player_won": ["O'Nare: Beaten twice! Billy, we must find a better hobby."], "player_lost": ["O'Nare: Ho ho! Money buys a great many things - including training!"]}}},
     "glitterati_7": {"flag": "pd_gl_7", "heal": True, "lines": ["O'Nare: The edge of the Great Crater - what a view for our last battle, darling!"], "battle": {"name": "O'Nare", "class": "GLITTERATI", "sprite": "sd_beauty-gen9.png", "team": [930, 53], "levels": [65, 69], "is_boss_battle": True, "rewards": {"balls": 8}, "dialogue": {"player_won": ["O'Nare: Marvellous! A battle worth every penny."], "player_lost": ["O'Nare: Ho ho! Money buys a great many things - including training!"]}}}
 })
+EVENTS.update({   # (The Decolore Islands, D1 12-20: Honey Island - the "Holo Caster News" crew's prank on Route 24, their Kalos
+    #  Pokemon, and the Beedrill swarm it stirs up; dev/builders/town_maps/decolore.py)
+    "dc_ferry_crew": {"flag": "dc_ferry_crew", "battle": {   # (D2: aboard the fake ferry, off Castelia)
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [677, 667], "levels": [53, 54],
+        "rewards": {"balls": 5}, "is_boss_battle": True,
+        "movesets": {"677": ["PSYBEAM", "FAKE-OUT", "DISARMING-VOICE", "LIGHT-SCREEN"], "667": ["FLAMETHROWER", "HEADBUTT", "NOBLE-ROAR", "WORK-UP"]},
+        "dialogue": {"player_won": ["Assistant: Cut! Cut! To the speedboat! We'll find a better story on the islands!"],
+                     "player_lost": ["Assistant: What a twist! The viewers will cry their eyes out. Want to try that again?"]}}},
+    "dc_sc_crew": {"flag": "dc_sc_crew", "battle": {   # (D3: Scalchop Coast, their remote-controlled scalchops found out)
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [689, 678, 680], "levels": [57, 58, 58],
+        "rewards": {"balls": 5}, "is_boss_battle": True,
+        "movesets": {"689": ["RAZOR-SHELL", "CROSS-CHOP", "NIGHT-SLASH", "ANCIENT-POWER"], "678": ["PSYSHOCK", "FAKE-OUT", "DISARMING-VOICE", "LIGHT-SCREEN"],
+                     "680": ["IRON-HEAD", "SHADOW-SNEAK", "SACRED-SWORD", "SWORDS-DANCE"]},
+        "dialogue": {"player_won": ["Assistant: Cut! Leave the toys! Bring the meter! And not a word to the festival!",
+                                    "(They run for their speedboat. One toy scalchop buzzes round in a circle and falls in the grass.)"],
+                     "player_lost": ["Assistant: And the toys win it! What a show! Again?"]}}},
+    "dc_sp_crew": {"flag": "dc_sp_crew", "battle": {   # (D3: the misty Islet)
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [711, 678, 668], "levels": [59, 59, 60],
+        "rewards": {"balls": 5}, "is_boss_battle": True,
+        "movesets": {"711": ["SEED-BOMB", "PHANTOM-FORCE", "SHADOW-SNEAK", "LEECH-SEED"], "678": ["PSYSHOCK", "FAKE-OUT", "DISARMING-VOICE", "LIGHT-SCREEN"],
+                     "668": ["FLAMETHROWER", "HYPER-VOICE", "CRUNCH", "NOBLE-ROAR"]},
+        "dialogue": {"player_won": ["Assistant: Enough! The fog's ruined my hair, and the film. Send the boss the readings and let's go!",
+                                    "(They hurry off down the path. Between the trees below, a light goes on in a window.)"],
+                     "player_lost": ["Assistant: Now THAT I can use! Want to try it once more, with feeling?"]}}},
+    "dc_sp_zoroark": {"flag": "dc_sp_zoroark", "battle": {   # (D3: the old Pokemon Center; it only guards its Zorua)
+        "name": "Zoroark", "class": "POKEMON", "sprite": "mon:571", "team": [571], "levels": [64],
+        "movesets": {"571": ["NIGHT-DAZE", "FOUL-PLAY", "NIGHT-SLASH", "AGILITY"]}, "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+        "dialogue": {"player_won": ["(The fog fades. Zoroark stands in front of the Zorua, tired out, and still won't move.)",
+                                    "Nurse Joy: Oh, you poor thing! You only wanted people to stay away. This is the little one's home!",
+                                    "Nurse Joy: And you kept the lights on, and the nurse at the desk, as if the Center had never closed...",
+                                    "Nurse Joy: Then let's open it again! You can both live here, and nobody will cut down your wood. What do you say?",
+                                    "(Zoroark looks at her for a long time. Then it nods.)",
+                                    "Nurse Joy: Wonderful! But first, this place needs a good tidy. Would you help me?"],
+                     "player_lost": ["(The room spins. You're standing outside in the fog... No, you're still at the door!)"]}}},
+    "dc_honey_crew": {"flag": "dc_honey_crew", "battle": {
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [677, 667, 679], "levels": [55, 55, 56],
+        "rewards": {"balls": 5}, "is_boss_battle": True,
+        "movesets": {"677": ["PSYBEAM", "FAKE-OUT", "DISARMING-VOICE", "LIGHT-SCREEN"], "667": ["FLAMETHROWER", "HEADBUTT", "NOBLE-ROAR", "CRUNCH"],
+                     "679": ["IRON-HEAD", "SHADOW-SNEAK", "SACRED-SWORD", "SWORDS-DANCE"]},
+        "dialogue": {"player_won": ["Assistant: Cut! CUT! We are NOT using that part!"],
+                     "player_lost": ["Assistant: Wonderful! Our viewers will love it. Want to do another take?"]}}},
+    "dc_honey_swarm": {"flag": "dc_honey_swarm", "battle": {
+        "name": "Beedrill Swarm", "class": "POKEMON", "sprite": "mon:15", "team": [15, 15, 15], "levels": [55, 55, 57],
+        "movesets": {"15": ["POISON-JAB", "TWINEEDLE", "PURSUIT", "FURY-ATTACK"]}, "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+        "dialogue": {"player_won": ["(The Beedrill calm down and drift back into the trees.)",
+                                    "(It's quiet again... Something in the grass gives a weak moo.)"]}}},
+})
 # ---- F8: the Titans' moves by round (Scarlet's own battle table: round one has the first three, the herb brings the fourth),
 # and the Titanic Loyal Three's and the Crystal Pool Milotic's by level.
 for _k in ("klawf", "bombirdier", "orthworm", "great_tusk", "iron_treads"):

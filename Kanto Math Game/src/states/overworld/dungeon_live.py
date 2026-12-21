@@ -158,7 +158,7 @@ class RouteLive:
         self._dl_key, self._dl_got = key, None
         if getattr(self.game, "live3d", True) is False:   # (a checks-only switch; Jordan 11-24: the DS regions are 3D only, no Options choice)
             return None
-        if not pic.startswith(("b2_ground/", "w1_ground/", "ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "sv_ground/", "em_ground/", "fr_ground/")):   # (fr: the event islands in Omega Ruby's look where assets/3d/hoenn/fr_<picture>.npz exists, 12-07)
+        if not pic.startswith(("b2_ground/", "w1_ground/", "ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "sv_ground/", "em_ground/", "fr_ground/", "dc_ground/")):   # (fr: the event islands in Omega Ruby's look where assets/3d/hoenn/fr_<picture>.npz exists, 12-07)
               # (pt: Platinum, 11-23; w1: Pokemon White, 11-25; xy: Pokemon X, 11-29; sm: Ultra Moon, 11-30; la: Legends: Arceus, 12-01; sw: Pokemon Shield, 12-06; sv: Pokemon Scarlet, 12-06; em: an Emerald cave with an Omega Ruby scene beside it, assets/3d/hoenn - the Hoenn pilot 12-07, the rest stay flat)
             return None
         try:   # (any trouble with the card or its libraries: the flat picture, never a crash)
@@ -292,7 +292,7 @@ class RouteLive:
             yaw = float(focus[3])
         self._dl_yaw = yaw
         from src.world import night_tint   # (12-14: the light of the hour, or a story night - cam["night"], live3d keeps lamps and windows lit)
-        _c = live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=(fl or {}).get("fog3d") or m.get("fog3d"), state=self, room=rc, zone=live3d.zone_cam((fl or {}).get("cam") or m.get("cam"), px, pz))   # (a map's fog; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
+        _c = live3d.play_cam(px, py, pz, None if focus else sc, yaw, fog=(fl or {}).get("fog3d") or m.get("fog3d"), state=self, room=rc, zone=(float(focus[4]), float(focus[5])) if focus and len(focus) > 5 else live3d.zone_cam((fl or {}).get("cam") or m.get("cam"), px, pz))   # (a scene's own low, far look: "look": [x, y, None, yaw, pitch, tiles back] - Spectrala's giants, 12-20)   # (a map's fog; eased; the map's own camera angles - 12-06)   # (12-01, Jordan: Hisui's third-person camera the only one, every 3D place - live3d.PLAY_CAM;
         # the scene's own game camera below, its rails, strips and zoom, kept for reference)
         if focus and getattr(sc, "far_walls", False) and sc.clip and "fog" not in _c:   # (a scene's view sees Area Zero's far walls too, 12-17)
             _c["clip"] = (_c["clip"][0], max(_c["clip"][1], sc.clip[1]))
@@ -477,7 +477,15 @@ class RouteLive:
             put(img, fx, fy)
         for a in self._scenes().actors:   # (a scene's cast)
             ax, ay = a["m"].at()
-            put(self._actor_img(a["sheet"], _third.facing(a["m"].facing, getattr(self, "_dl_yaw", None)), a["m"].frame(), native=bool(a.get("native"))), ax, ay)
+            _ai = self._actor_img(a["sheet"], _third.facing(a["m"].facing, getattr(self, "_dl_yaw", None)), a["m"].frame(), native=bool(a.get("native")))
+            from src.world import scene_air as _sa   # (a giant, as in towns: "big" - Spectrala's, 12-20)
+            _ah, _at = _sa.height(a, pygame.time.get_ticks()), _sa.size(a, _ai, LIVE_SPRITE)
+            if _ah is not None and _ai is not None:   # (up in the air: no shadow of its own, as in towns)
+                sprites.append((_ai, (ax + 0.5, _ah, sc.wz(ax, ay) + 0.55), _at or __import__("src.states.overworld.dungeon", fromlist=["live_height"]).live_height(_ai, LIVE_SPRITE)))
+                continue
+            put(_ai, ax, ay, tall=_at)
+            if a["spec"].get("no_shadow") and shadows and _ai is not None and _ai.get_width() > 1:   # (an illusion: a Golurk with no shadow)
+                shadows.pop()
         if self._slope_on():   # (Grusha's slope run: the gates' poles, the Glalie: src/world/slope_run.py)
             from src.world import slope_run as _slope
             for _img, _px, _py, _tall in _slope.sprites(self):
@@ -499,7 +507,8 @@ class RouteLive:
             me = _scenery.grass_hide(self, me)   # (in tall grass: your legs hidden, 12-14)
         finally:
             self.facing = _keep
-        lead = None if getattr(self, "_glide", None) else self.follower()   # (gliding: your Pokemon rides in its Ball)
+        from src.world import paldea_jump as _pj   # (Koraidon / Miraidon's jump: drawn up over your shadow, 12-20)
+        lead = None if getattr(self, "_glide", None) or _pj.soaring(self) else self.follower()   # (gliding: your Pokemon rides in its Ball)
         surfing = self._on_surf() or (self.anim > 0 and self._on_surf(self.anim_from))
         _water = surfing
         from src.world import rides as _rides
@@ -533,7 +542,8 @@ class RouteLive:
                 from src.states.overworld.dungeon import follower_height
                 _tall = follower_height(types.SimpleNamespace(id=149), _ci, LIVE_SPRITE)
             put(_ci, ax + (bx - ax) * k, ay + (by - ay) * k, tall=_tall)
-        put(me, mfx, mfy, hop)
+        _mz, _ml = _pj.drawn(self, h(mfx, mfy))
+        put(me, mfx, mfy, hop + _ml, z=_mz)
         __import__("src.world.scenery", fromlist=["live_sprites"]).live_sprites(self, sprites, h, sc, cam)   # (leaves flying up from the grass, 12-14)
         screen.fill((0, 0, 0), view)
         sc.props = [(_boss_prop, (_boss[0] + 0.5, h(*_boss), sc.wz(*_boss) + 0.5), False)] if _boss_prop is not None else []

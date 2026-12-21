@@ -307,7 +307,7 @@ class WalkTownState(TownWalkUps, CityState):
     # (the Journal's mission under MENU, and the gold marker toward it: as on the route maps, Jordan 11-10)
     _journal_mission = dn.DungeonState._journal_mission
     _journal_rect = dn.DungeonState._journal_rect
-    _draw_journal = dn.DungeonState._draw_journal
+    _draw_journal, _draw_mission = dn.DungeonState._draw_journal, dn.DungeonState._draw_mission
     _exit_label = dn.DungeonState._exit_label
 
     def __init__(self, game):
@@ -1379,7 +1379,7 @@ class WalkTownState(TownWalkUps, CityState):
         return tuple(self.player)
 
     def _fm_fast(self):
-        return self._may_run() or self._may_skate()
+        return self._may_run() or __import__("src.world.paldea_jump", fromlist=["fast"]).fast(self) or self._may_skate()
 
     def _fm_pace(self):
         return dn._run_pace(self, self._fm_fast())
@@ -1397,6 +1397,9 @@ class WalkTownState(TownWalkUps, CityState):
         if self._busy():
             return
         self._key_face = None
+        from src.world import paldea_jump as _pj   # (Koraidon / Miraidon: a steep face takes a jump, 12-20)
+        if _pj.step(self, dx, dy):
+            return
         return self._step_tile(dx, dy)
 
     def _fm_plain(self, dx, dy):
@@ -1885,6 +1888,8 @@ class WalkTownState(TownWalkUps, CityState):
         story.last_center = story.current_area_key
         for p in story.player_team:
             p.heal_full()
+        from src.pokemon import zpower as _zp
+        _zp.recharge(story)   # (Paldea: a Center charges the Tera Orb; 12-21)
         from src.world import feats as _feats
         _feats.note(story, "heals")   # (a rest at a Center: Black 2's Pokemon Center Fan Medal, 11-25)
         if hasattr(self.game, "music"):
@@ -2258,6 +2263,10 @@ class WalkTownState(TownWalkUps, CityState):
                (side[2], theme.pokemon_word("POKEDEX"), theme.BAG, self._open_pokedex)]
         if self._fish_spot():   # (beside the water with a rod, as on the routes)
             out.append((side[1], "FISH", (232, 132, 40), self.fish_here))
+        from src.world import paldea_jump as _pj   # (Koraidon / Miraidon's jump and glide: 12-20)
+        _jb = _pj.button(self)
+        if _jb and (_pj.up(self) or len(out) == 3):
+            out[3:] = [(side[1], _jb[0], (232, 132, 40), _jb[1])]
         from src.world import paldea_picnic as _pic   # (Paldea's fields: a picnic, Scarlet's own set - G8 12-15)
         from src.world import paldea_photos as _pho   # (Perrin's photo survey in the Timeless Woods: G14 12-15)
         if _pho.on(self):
@@ -2266,6 +2275,9 @@ class WalkTownState(TownWalkUps, CityState):
             out.append((side[0], "PICNIC", (90, 160, 90), lambda: _pic.menu(self)))
         elif _pic.can(self):
             out.append((side[0], "PICNIC", (90, 160, 90), lambda: _pic.start(self)))
+        _rb = _pj.ride_button(self)
+        if _rb:   # (on Koraidon / Miraidon, and off: Jordan 12-20)
+            out.append((out[0][0].move(0, -56), _rb[0], (150, 80, 170), _rb[1]))
         from src.world import third_cam as _tc
         if _tc.can_swing(self.game) and self._live():   # (12-06, Jordan: turn the camera N / E / S / W - Hisui, Paldea)
             out.append((dn.camera_rect(self.game), "CAMERA " + _tc.swing_name(self), (90, 110, 150), lambda: _tc.swing(self)))
@@ -2403,7 +2415,10 @@ class WalkTownState(TownWalkUps, CityState):
         events = [e for e in events if not _tcm.mouse(self, self.game, e, self._live())]
         if self._busy():
             return super().handle_events(events)
+        from src.world import paldea_jump as _pj   # (Koraidon / Miraidon's jump and glide: B or Space, 12-20)
         for e in events:
+            if _pj.event(self, e):
+                continue
             if e.type == pygame.KEYDOWN:
                 if e.key in KEYS:
                     self.walk_goal = None
@@ -2434,6 +2449,11 @@ class WalkTownState(TownWalkUps, CityState):
                     elif __import__("src.world.honey_trees", fromlist=["ahead"]).ahead(self):   # (a Honey Tree: Route 205's north one, on Eterna's map)
                         from src.world import honey_trees as _ht
                         _ht.slather(self, _ht.ahead(self))
+                    else:
+                        _pj.act(self, e)
+                elif e.key == pygame.K_j:
+                    __import__("src.world.journal_news", fromlist=["event"]).event(self, e)   # (the Journal, at what's new; Jordan 12-20)
+                    return
                 elif e.key == pygame.K_q:
                     __import__("src.world.guide_look", fromlist=["ask"]).ask(self)   # (the way to go: Jordan 12-16)
                 elif e.key == pygame.K_p:
@@ -2448,6 +2468,8 @@ class WalkTownState(TownWalkUps, CityState):
             elif e.type == pygame.MOUSEBUTTONDOWN and e.button == 1:
                 if any(b.rect.collidepoint(e.pos) for b in self.hud_buttons):
                     continue
+                if __import__("src.world.journal_news", fromlist=["event"]).event(self, e):
+                    return
                 if __import__("src.world.guide_arrow", fromlist=["event"]).event(self, e):
                     continue
                 jr = self._journal_rect()
@@ -2535,12 +2557,14 @@ class WalkTownState(TownWalkUps, CityState):
             from src.world import galar_teacup as _tcup
             if _tcup.tick(self):
                 return
+        from src.world import paldea_jump as _pj   # (Koraidon / Miraidon's jump and glide: 12-20)
+        _pj.tick(self)
         from src.world import free_move as _fm   # (free movement, off the grid: Kalos first - src/world/free_move.py, 12-07)
         _free = _fm.on(self)
         if not _free:
             _fm.off(self)
         if self.anim > 0:
-            self.anim = max(0, self.anim - dn._run_pace(self, self._may_run() or self._may_skate()))   # (Shift held: running, Jordan 11-14;
+            self.anim = max(0, self.anim - dn._run_pace(self, self._may_run() or __import__("src.world.paldea_jump", fromlist=["fast"]).fast(self) or self._may_skate()))   # (Shift held: running, Jordan 11-14;
             #  Kalos's Roller Skates: always, 11-29)
             if not (_free and _fm.gliding(self)):   # (walked onto freely: the step's frames are only your legs and your Pokemon)
                 return
@@ -3222,7 +3246,7 @@ class WalkTownState(TownWalkUps, CityState):
         if getattr(self, "_live_key", None) == key:
             return self._live_got
         self._live_key, self._live_got = key, None
-        if not pic.startswith(("b2_ground/", "w1_ground/", "ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "sv_ground/", "em_ground/", "fr_ground/")):   # (fr: the event islands in Omega Ruby's look where assets/3d/hoenn/fr_<picture>.npz exists, 12-07)
+        if not pic.startswith(("b2_ground/", "w1_ground/", "ss_ground/", "pt_ground/", "xy_ground/", "sm_ground/", "la_ground/", "sw_ground/", "sv_ground/", "em_ground/", "fr_ground/", "dc_ground/")):   # (fr: the event islands in Omega Ruby's look where assets/3d/hoenn/fr_<picture>.npz exists, 12-07)
               # (em: an Emerald place with an Omega Ruby scene, 12-06 Hoenn pilot; pt: Platinum, 11-23; w1: Pokemon White, 11-25; xy: Pokemon X, 11-29; sm: Ultra Moon, 11-30; la: Legends: Arceus, 12-01; sw: Pokemon Shield, 12-06)
             return None
         try:   # (any trouble with the card or its libraries: the baked picture, never a crash)
@@ -3491,10 +3515,10 @@ class WalkTownState(TownWalkUps, CityState):
         sprites, shadows, emotes = [], [], []
         h = self._live_height
 
-        def put(img, fx, fy, tall=None, z=None):
+        def put(img, fx, fy, tall=None, z=None, lift=0.0):
             if img is not None:
                 g = h(fx, fy) if z is None else z   # (z: a height given - your Pokemon on your own path, follow_trail)
-                sprites.append((img, (fx + 0.5, g, sc.wz(fx, fy) + 0.55), tall or dn.live_height(img, LIVE_SPRITE)))   # (a person: one adult height, 11-23)
+                sprites.append((img, (fx + 0.5, g + lift, sc.wz(fx, fy) + 0.55), tall or dn.live_height(img, LIVE_SPRITE)))   # (a person: one adult height, 11-23)
                 shadows.append((fx + 0.5, g, sc.wz(fx, fy) + 0.55))
         people = self._people()
         mos = getattr(self, "motions", {})
@@ -3530,14 +3554,16 @@ class WalkTownState(TownWalkUps, CityState):
             self.facing = _face
         mfx, mfy = self._live_feet()
         pose = self._ride_pose() if getattr(self, "_ride", None) else None
-        lead = None if pose or getattr(self, "_glide", None) else self.follower()   # (gliding: your Pokemon rides in its Ball)
+        from src.world import paldea_jump as _pj   # (Koraidon / Miraidon's jump: drawn up over your shadow, 12-20)
+        lead = None if pose or getattr(self, "_glide", None) or _pj.soaring(self) else self.follower()   # (gliding: your Pokemon rides in its Ball)
         if pose:
             if pose[3] or me is None:
                 me = None
             else:
                 me = dn.same_kind(pygame.transform.smoothscale(me, (max(1, int(me.get_width() * pose[2])), max(1, int(me.get_height() * pose[2])))), me)
                 mfx, mfy = mfx + pose[0], mfy + pose[1]
-        put(me, mfx, mfy)
+        _mz, _ml = _pj.drawn(self, h(mfx, mfy))
+        put(me, mfx, mfy, z=_mz, lift=_ml)
         __import__("src.world.paldea_picnic", fromlist=["sprites"]).sprites(self, put)   # (your team out round a picnic, G8)
         __import__("src.world.paldea_photos", fromlist=["live_sprites"]).live_sprites(self, sprites, sc)   # (Perrin's photo survey: the Pokemon out in the fog, G14)
         __import__("src.world.scenery", fromlist=["live_sprites"]).live_sprites(self, sprites, h, sc, cam)   # (leaves flying up from the grass, 12-14)

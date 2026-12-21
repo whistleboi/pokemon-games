@@ -1,8 +1,28 @@
 {
   "STORY_PROGRESSION": {
+    "DECOLORE_OLD_FERRY": {
+      "area_type": "wild_route",
+      "route_name": "Old Ferry",
+      "region": "UNOVA",
+      "level": 54,
+      "subregion": "DECOLORE",
+      "battle_type": "ocean",
+      "min_rounds": 0,
+      "trainer_pool": [],
+      "route_menu": [
+        {
+          "text": "Castelia City",
+          "action": "EXIT",
+          "target_area": "CASTELIA_CITY",
+          "condition": "can_exit",
+          "color": "RED"
+        }
+      ],
+      "next_area": "CASTELIA_CITY"
+    },
     "DECOLORE_FERRY": {
       "area_type": "wild_route",
-      "route_name": "Decolore Ferry",
+      "route_name": "Decolore Queen",
       "region": "UNOVA",
       "level": 57,
       "subregion": "DECOLORE",
@@ -81,22 +101,6 @@
           "action": "TRAINER",
           "condition": "has_trainers",
           "color": "GREEN"
-        },
-        {
-          "text": "WATCH THE WAVES",
-          "action": "EVENT",
-          "color": "GOLD",
-          "event": {
-            "lines": [
-              "Wingull and Ducklett glide alongside the ferry.",
-              "The captain says the islands' colors change with the seasons. That's why they're called Decolore!"
-            ]
-          }
-        },
-        {
-          "text": "REST IN CABIN",
-          "action": "REST",
-          "color": "BLUE"
         },
         {
           "text": "Honey Island",
@@ -232,8 +236,8 @@
           "event": {
             "lines": [
               "Beekeeper: Our Combee make the sweetest honey in all the islands.",
-              "But the Kakuna in the meadow just evolved, and a swarm of Beedrill is guarding the flowers!",
-              "Be careful out there. They calm down once the honey season starts."
+              "But the Kakuna on the mountain are about to evolve, and the Beedrill guard their trees!",
+              "Take the coast path to the meadow. It's the safe way."
             ]
           }
         },
@@ -273,56 +277,102 @@
           "message": "You board the big ferry for the long trip back to Castelia City."
         },
         {
+          "text": "Route 24",
+          "target_area": "UNOVA_ROUTE_24"
+        },
+        {
           "text": "Honey Meadow",
           "target_area": "HONEY_MEADOW"
         }
       ],
-      "next_area": "DECOLORE_FERRY"
+      "next_area": "DECOLORE_FERRY",
+      "extra_stock": [
+        {
+          "item": "HONEY"
+        },
+        {
+          "item": "NET_BALL"
+        },
+        {
+          "item": "NEST_BALL"
+        }
+      ],
+      "surf_pool_percentages": "DECOLORE_HONEY_SURF_PERCENTAGES",
+      "battle_type": "ocean"
     },
-    "HONEY_MEADOW": {
+    "UNOVA_ROUTE_24": {
       "area_type": "wild_route",
-      "route_name": "Honey Meadow",
+      "route_name": "Route 24",
       "region": "UNOVA",
       "level": 56,
       "subregion": "DECOLORE",
-      "wild_pool_percentages": "DECOLORE_HONEY_MEADOW_PERCENTAGES",
+      "wild_pool_percentages": "DECOLORE_ROUTE_24_PERCENTAGES",
+      "surf_pool_percentages": "DECOLORE_HONEY_SURF_PERCENTAGES",
       "battle_type": "grass",
+      "can_fish": true,
       "min_rounds": 2,
       "trainer_pool": [
         {
-          "name": "Beekeeper Hal",
-          "class": "BEEKEEPER",
-          "sprite": "bug_catcher.png",
+          "name": "Hiker Barrett",
+          "class": "HIKER",
+          "sprite": "b2_hiker.png",
           "team": [
-            415,
-            416,
-            15
+            526,
+            75,
+            185
+          ],
+          "levels": [
+            55,
+            55,
+            56
           ],
           "rewards": {
             "balls": 4
           }
         },
         {
-          "name": "Bug Catcher Wes",
-          "class": "BUG_CATCHER",
-          "sprite": "bug_catcher.png",
+          "name": "Backpacker Nina",
+          "class": "BACKPACKER",
+          "sprite": "b2_backpacker_f.png",
           "team": [
             542,
-            545,
-            637
+            531
+          ],
+          "levels": [
+            56,
+            56
           ],
           "rewards": {
             "balls": 4
           }
         },
         {
-          "name": "Picnicker Lily",
-          "class": "PICNICKER",
-          "sprite": "picnicker.png",
+          "name": "Hiker Osgood",
+          "class": "HIKER",
+          "sprite": "b2_hiker.png",
           "team": [
-            549,
-            547,
-            548
+            217,
+            232
+          ],
+          "levels": [
+            56,
+            57
+          ],
+          "rewards": {
+            "balls": 4
+          }
+        },
+        {
+          "name": "Backpacker Theo",
+          "class": "BACKPACKER",
+          "sprite": "b2_backpacker_m.png",
+          "team": [
+            214,
+            510
+          ],
+          "levels": [
+            56,
+            56
           ],
           "rewards": {
             "balls": 4
@@ -349,6 +399,13 @@
           "color": "GREEN"
         },
         {
+          "text": "Honey Meadow",
+          "action": "EXIT",
+          "target_area": "HONEY_MEADOW",
+          "condition": "can_exit",
+          "color": "RED"
+        },
+        {
           "text": "Honey Island",
           "action": "EXIT",
           "target_area": "HONEY_ISLAND",
@@ -356,7 +413,110 @@
           "color": "RED"
         }
       ],
-      "next_area": "HONEY_ISLAND"
+      "next_area": "HONEY_MEADOW"
+    },
+    "HONEY_MEADOW": {
+      "area_type": "wild_route",
+      "route_name": "Honey Meadow",
+      "region": "UNOVA",
+      "level": 56,
+      "subregion": "DECOLORE",
+      "wild_pool_percentages": "DECOLORE_HONEY_MEADOW_PERCENTAGES",
+      "battle_type": "grass",
+      "min_rounds": 2,
+      "trainer_pool": [
+        {
+          "name": "Beekeeper Hal",
+          "class": "BEEKEEPER",
+          "sprite": "bug_catcher.png",
+          "team": [
+            415,
+            416,
+            15
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            55,
+            55,
+            56
+          ]
+        },
+        {
+          "name": "Bug Catcher Wes",
+          "class": "BUG_CATCHER",
+          "sprite": "bug_catcher.png",
+          "team": [
+            542,
+            545,
+            637
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            55,
+            55,
+            56
+          ]
+        },
+        {
+          "name": "Picnicker Lily",
+          "class": "PICNICKER",
+          "sprite": "picnicker.png",
+          "team": [
+            549,
+            547,
+            548
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            55,
+            56,
+            56
+          ]
+        }
+      ],
+      "route_menu": [
+        {
+          "text": "CATCH WILD PKMN",
+          "action": "CATCH",
+          "condition": "has_balls",
+          "color": "BLUE"
+        },
+        {
+          "text": "BATTLE WILD PKMN",
+          "action": "BATTLE",
+          "condition": "can_battle",
+          "color": "GREEN"
+        },
+        {
+          "text": "BATTLE TRAINER",
+          "action": "TRAINER",
+          "condition": "has_trainers",
+          "color": "GREEN"
+        },
+        {
+          "text": "Route 24",
+          "action": "EXIT",
+          "target_area": "UNOVA_ROUTE_24",
+          "condition": "can_exit",
+          "color": "RED"
+        },
+        {
+          "text": "Honey Island",
+          "action": "EXIT",
+          "target_area": "HONEY_ISLAND",
+          "condition": "can_exit",
+          "color": "RED"
+        }
+      ],
+      "next_area": "HONEY_ISLAND",
+      "can_fish": true,
+      "surf_pool_percentages": "DECOLORE_HONEY_SURF_PERCENTAGES"
     },
     "SCALCHOP_ISLAND": {
       "area_type": "town",
@@ -373,54 +533,6 @@
         {
           "text": "Poke Mart",
           "action": "SHOP"
-        },
-        {
-          "text": "Scalchop Festival",
-          "action": "EVENT",
-          "color": "GOLD",
-          "event": {
-            "lines": [
-              "Every Oshawott on the island is polishing its scalchop for the festival!",
-              "The best scalchop wins. Yours is judged... the shiniest one there!"
-            ],
-            "gift_item": {
-              "balls": 5
-            },
-            "flag": "scalchop_festival",
-            "done": [
-              "The Oshawott are still showing off their scalchops."
-            ]
-          }
-        },
-        {
-          "text": "SCALCHOP KING: CADBURY",
-          "action": "EVENT",
-          "color": "GOLD",
-          "flag_condition": "not decolore_scalchop_king",
-          "event": {
-            "lines": [
-              "Cadbury: My Dewott, Caesar, is the reigning Scalchop King! Can your Pokemon top that?"
-            ],
-            "flag": "decolore_scalchop_king",
-            "battle": {
-              "name": "Scalchop King Cadbury",
-              "class": "TRAINER",
-              "sprite": "school_kid_m.png",
-              "team": [
-                502,
-                501
-              ],
-              "is_boss_battle": true,
-              "rewards": {
-                "balls": 6
-              },
-              "dialogue": {
-                "player_won": [
-                  "Cadbury: Caesar... we'll train harder for next year!"
-                ]
-              }
-            }
-          }
         }
       ],
       "travel_options": [
@@ -435,7 +547,20 @@
           "target_area": "SCALCHOP_COAST"
         }
       ],
-      "next_area": "DECOLORE_FERRY"
+      "next_area": "DECOLORE_FERRY",
+      "battle_type": "ocean",
+      "surf_pool_percentages": "DECOLORE_SCALCHOP_SURF_PERCENTAGES",
+      "extra_stock": [
+        {
+          "item": "DIVE_BALL"
+        },
+        {
+          "item": "NET_BALL"
+        },
+        {
+          "item": "MYSTIC_WATER"
+        }
+      ]
     },
     "SCALCHOP_COAST": {
       "area_type": "wild_route",
@@ -444,7 +569,7 @@
       "level": 58,
       "subregion": "DECOLORE",
       "wild_pool_percentages": "DECOLORE_SCALCHOP_COAST_PERCENTAGES",
-      "battle_type": "ocean",
+      "battle_type": "grass",
       "min_rounds": 2,
       "trainer_pool": [
         {
@@ -458,7 +583,12 @@
           ],
           "rewards": {
             "balls": 4
-          }
+          },
+          "levels": [
+            56,
+            57,
+            58
+          ]
         },
         {
           "name": "Swimmer Nell",
@@ -466,12 +596,17 @@
           "sprite": "swimmer_f.png",
           "team": [
             594,
-            593,
-            321
+            321,
+            593
           ],
           "rewards": {
             "balls": 4
-          }
+          },
+          "levels": [
+            56,
+            57,
+            58
+          ]
         },
         {
           "name": "Black Belt Taro",
@@ -484,7 +619,30 @@
           ],
           "rewards": {
             "balls": 4
-          }
+          },
+          "levels": [
+            57,
+            57,
+            58
+          ]
+        },
+        {
+          "name": "Beauty Marina",
+          "class": "BEAUTY",
+          "sprite": "beauty.png",
+          "team": [
+            370,
+            222,
+            368
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            56,
+            57,
+            58
+          ]
         }
       ],
       "route_menu": [
@@ -514,7 +672,9 @@
           "color": "RED"
         }
       ],
-      "next_area": "SCALCHOP_ISLAND"
+      "next_area": "SCALCHOP_ISLAND",
+      "can_fish": true,
+      "surf_pool_percentages": "DECOLORE_SCALCHOP_SURF_PERCENTAGES"
     },
     "GRAND_SPECTRALA_ISLAND": {
       "area_type": "town",
@@ -523,47 +683,7 @@
       "level": 60,
       "subregion": "DECOLORE",
       "has_gym": false,
-      "explore_options": [
-        {
-          "text": "Pokemon Center",
-          "action": "HEAL"
-        },
-        {
-          "text": "Poke Mart",
-          "action": "SHOP"
-        },
-        {
-          "text": "The Illusion Woods",
-          "action": "EVENT",
-          "color": "GOLD",
-          "event": {
-            "puzzle": "illusion",
-            "lines": [
-              "Behind the last illusion, a little Zorua tumbles out of the bushes, laughing.",
-              "It was playing tricks on visitors all along! It waves and runs back into the woods."
-            ],
-            "puzzle_fail": [
-              "The woods fold back on themselves. You're back where you started."
-            ],
-            "gift_item": {
-              "RARE_CANDY": 1
-            },
-            "flag": "decolore_illusions_solved"
-          },
-          "flag_condition": "not got_chill_drive"
-        },
-        {
-          "text": "Ghost Stories",
-          "action": "EVENT",
-          "color": "GOLD",
-          "event": {
-            "lines": [
-              "Old Man: On foggy nights, the ghosts of Spectrala dance in the old mansion.",
-              "Don't worry. They only play tricks. Mostly."
-            ]
-          }
-        }
-      ],
+      "explore_options": [],
       "travel_options": [
         {
           "text": "Ferry to Castelia City",
@@ -576,7 +696,9 @@
           "target_area": "SPECTRALA_WOODS"
         }
       ],
-      "next_area": "DECOLORE_FERRY"
+      "next_area": "DECOLORE_FERRY",
+      "battle_type": "ocean",
+      "surf_pool_percentages": "DECOLORE_SPECTRALA_SURF_PERCENTAGES"
     },
     "SPECTRALA_WOODS": {
       "area_type": "wild_route",
@@ -591,15 +713,20 @@
         {
           "name": "Ranger Elle",
           "class": "POKEMON_RANGER",
-          "sprite": "ranger_m.png",
+          "sprite": "ranger_f.png",
           "team": [
-            571,
+            549,
             518,
             609
           ],
           "rewards": {
             "balls": 6
-          }
+          },
+          "levels": [
+            58,
+            59,
+            60
+          ]
         },
         {
           "name": "Hiker Boulder",
@@ -607,25 +734,53 @@
           "sprite": "hiker.png",
           "team": [
             525,
-            526,
-            76
+            76,
+            526
           ],
           "rewards": {
             "balls": 4
-          }
+          },
+          "levels": [
+            58,
+            59,
+            60
+          ]
         },
         {
           "name": "Illusionist Ivo",
           "class": "ILLUSIONIST",
           "sprite": "medium.png",
           "team": [
-            570,
-            571,
-            429
+            122,
+            429,
+            571
           ],
           "rewards": {
             "balls": 4
-          }
+          },
+          "levels": [
+            58,
+            59,
+            60
+          ]
+        },
+        {
+          "name": "Hex Maniac Wilma",
+          "class": "HEX_MANIAC",
+          "sprite": "hex_maniac.png",
+          "team": [
+            354,
+            593,
+            94
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            58,
+            59,
+            60
+          ]
         }
       ],
       "route_menu": [
@@ -648,33 +803,6 @@
           "color": "GREEN"
         },
         {
-          "text": "THE BLACK FOG",
-          "action": "BOSS",
-          "color": "PURPLE",
-          "flag_condition": "not black_fog_banished_spectrala_woods",
-          "boss": {
-            "id": 10501,
-            "name": "Black Fog",
-            "level": 68,
-            "no_catch": true,
-            "victory_flag": "black_fog_banished_spectrala_woods",
-            "lines": [
-              "The air turns ice-cold. A black fog pours across the floor...",
-              "Two huge eyes open in the dark. A giant Haunter rises: the Black Fog!",
-              "Long ago people worshipped it as a god. It feeds on dreams. Don't let it get yours!"
-            ],
-            "won": [
-              "The Black Fog is too proud to ever be caught.",
-              "It Self-Destructs in a burst of black mist... and is gone.",
-              "But a cold whisper lingers: it will rise again in another haunted place."
-            ],
-            "rewards": {
-              "balls": 10,
-              "RARE_CANDY": 3
-            }
-          }
-        },
-        {
           "text": "Grand Spectrala Island",
           "action": "EXIT",
           "target_area": "GRAND_SPECTRALA_ISLAND",
@@ -682,7 +810,17 @@
           "color": "RED"
         }
       ],
-      "next_area": "GRAND_SPECTRALA_ISLAND"
+      "next_area": "GRAND_SPECTRALA_ISLAND",
+      "can_fish": true,
+      "surf_pool_percentages": "DECOLORE_SPECTRALA_SURF_PERCENTAGES",
+      "extra_stock": [
+        {
+          "item": "DUSK_BALL"
+        },
+        {
+          "item": "CLEANSE_TAG"
+        }
+      ]
     },
     "TOROM_ISLAND": {
       "area_type": "town",
@@ -1581,6 +1719,476 @@
   },
   "JOURNAL_MISSIONS": [
     {
+      "id": "decolore_m0",
+      "type": "MAIN",
+      "title": "All Aboard",
+      "description": "The Decolore Queen sails from Castelia City's Prime Pier to a string of colorful islands. All you need is a ticket.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "past_hall_of_fame",
+        "flag_not": "visited_HONEY_ISLAND"
+      },
+      "completed_flag": "visited_HONEY_ISLAND",
+      "target": "CASTELIA_CITY",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "CASTELIA_CITY",
+          "room": "prime_pier",
+          "at": [
+            18,
+            17
+          ],
+          "label": "Free VIP tickets",
+          "done": "dc_ferry_lured"
+        },
+        {
+          "area": "DECOLORE_OLD_FERRY",
+          "room": "cabin",
+          "at": [
+            9,
+            5
+          ],
+          "label": "A way out of the cabin",
+          "done": "dc_ferry_free"
+        },
+        {
+          "area": "DECOLORE_OLD_FERRY",
+          "at": [
+            15,
+            15
+          ],
+          "label": "The TV crew",
+          "done": "dc_ferry_crew"
+        },
+        {
+          "area": "DECOLORE_OLD_FERRY",
+          "at": [
+            15,
+            15
+          ],
+          "label": "The ferry's owner",
+          "done": "dc_ticket"
+        },
+        {
+          "area": "CASTELIA_CITY",
+          "room": "prime_pier",
+          "at": [
+            11,
+            14
+          ],
+          "label": "Porter of the Decolore Queen",
+          "done": "visited_DECOLORE_FERRY"
+        },
+        {
+          "area": "DECOLORE_FERRY",
+          "at": [
+            23,
+            74
+          ],
+          "label": "Porter, by the stern rail",
+          "done": "visited_HONEY_ISLAND"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m1",
+      "type": "MAIN",
+      "title": "The Honey Lottery",
+      "description": "A TV crew is running a dessert lottery by the dock on Honey Island. The grand prize is waiting over the mountain, they say.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "visited_HONEY_ISLAND",
+        "flag_not": "dc_honey_swarm"
+      },
+      "completed_flag": "dc_honey_swarm",
+      "target": "UNOVA_ROUTE_24",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "HONEY_ISLAND",
+          "at": [
+            36,
+            40
+          ],
+          "label": "The lottery stall",
+          "done": "dc_honey_lottery"
+        },
+        {
+          "area": "UNOVA_ROUTE_24",
+          "at": [
+            23,
+            39
+          ],
+          "label": "The dessert factory",
+          "done": "dc_honey_crew"
+        },
+        {
+          "area": "UNOVA_ROUTE_24",
+          "at": [
+            23,
+            39
+          ],
+          "label": "The Beedrill swarm",
+          "done": "dc_honey_swarm"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m2",
+      "type": "MAIN",
+      "title": "The Miltank Remedy",
+      "description": "A Miltank is lying paralysed up by Route 24's lookout. Its owner, the beekeeper in Honey Meadow, knows an island remedy made from three Berries.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_honey_swarm",
+        "flag_not": "dc_honey_miltank"
+      },
+      "completed_flag": "dc_honey_miltank",
+      "target": "UNOVA_ROUTE_24",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "HONEY_MEADOW",
+          "at": [
+            9,
+            22
+          ],
+          "label": "The old beekeeper",
+          "done": "dc_honey_asked"
+        },
+        {
+          "area": "HONEY_MEADOW",
+          "at": [
+            5,
+            24
+          ],
+          "label": "Cheri Berry bush",
+          "done": "dc_honey_cheri"
+        },
+        {
+          "area": "HONEY_MEADOW",
+          "at": [
+            16,
+            20
+          ],
+          "label": "Pecha Berry bush",
+          "done": "dc_honey_pecha"
+        },
+        {
+          "area": "HONEY_ISLAND",
+          "at": [
+            39,
+            22
+          ],
+          "label": "Oran Berry bush",
+          "done": "dc_honey_oran"
+        },
+        {
+          "area": "UNOVA_ROUTE_24",
+          "at": [
+            22,
+            35
+          ],
+          "label": "Miltank",
+          "done": "dc_honey_miltank"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m3",
+      "type": "MAIN",
+      "title": "The Honey Buffet",
+      "description": "Miltank is home, and the whole island is invited to a honey buffet at the Pokemon Center.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_honey_miltank",
+        "flag_not": "dc_honey_done"
+      },
+      "completed_flag": "dc_honey_done",
+      "target": "HONEY_ISLAND",
+      "region": "UNOVA",
+      "reward": "Honey, Moomoo Milk + Rare Candies",
+      "steps": [
+        {
+          "area": "HONEY_ISLAND",
+          "room": "center",
+          "at": [
+            10,
+            12
+          ],
+          "label": "The dessert baker",
+          "done": "dc_honey_done"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m5",
+      "type": "MAIN",
+      "title": "The Scalchop Festival",
+      "description": "The next stop is Scalchop Island, where Oshawott from all over compete to be Scalchop King. The festival has room for one more.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_honey_done",
+        "flag_not": "dc_sc_tiles"
+      },
+      "completed_flag": "dc_sc_tiles",
+      "target": "SCALCHOP_ISLAND",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "DECOLORE_FERRY",
+          "at": [
+            23,
+            74
+          ],
+          "label": "Porter, to Scalchop Island",
+          "done": "visited_SCALCHOP_ISLAND"
+        },
+        {
+          "area": "SCALCHOP_ISLAND",
+          "at": [
+            43,
+            23
+          ],
+          "label": "Freddy the Scoop",
+          "done": "dc_sc_in"
+        },
+        {
+          "area": "SCALCHOP_ISLAND",
+          "at": [
+            37,
+            23
+          ],
+          "label": "The beauty show",
+          "done": "dc_sc_beauty"
+        },
+        {
+          "area": "SCALCHOP_ISLAND",
+          "at": [
+            47,
+            23
+          ],
+          "label": "The target throw",
+          "done": "dc_sc_throw"
+        },
+        {
+          "area": "SCALCHOP_ISLAND",
+          "at": [
+            50,
+            24
+          ],
+          "label": "The tile break",
+          "done": "dc_sc_tiles"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m6",
+      "type": "MAIN",
+      "title": "The Masked Contestant",
+      "description": "A masked contestant's scalchops buzz and fly by themselves. Follow them up the hill to the coast.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_sc_tiles",
+        "flag_not": "dc_sc_crew"
+      },
+      "completed_flag": "dc_sc_crew",
+      "target": "SCALCHOP_COAST",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "SCALCHOP_COAST",
+          "at": [
+            42,
+            37
+          ],
+          "label": "The lookout rock",
+          "done": "dc_sc_crew"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m7",
+      "type": "MAIN",
+      "title": "The Scalchop King",
+      "description": "Two events are left: the Aqua Jet show, and a battle with Cadbury on the pontoons.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_sc_crew",
+        "flag_not": "dc_sc_prize"
+      },
+      "completed_flag": "dc_sc_prize",
+      "target": "SCALCHOP_ISLAND",
+      "region": "UNOVA",
+      "reward": "The Golden Scalchop",
+      "steps": [
+        {
+          "area": "SCALCHOP_ISLAND",
+          "at": [
+            33,
+            24
+          ],
+          "label": "The Aqua Jet show",
+          "done": "dc_sc_show"
+        },
+        {
+          "area": "SCALCHOP_ISLAND",
+          "at": [
+            46,
+            15
+          ],
+          "label": "Cadbury, out on the pontoons",
+          "done": "dc_sc_king"
+        },
+        {
+          "area": "SCALCHOP_ISLAND",
+          "at": [
+            43,
+            23
+          ],
+          "label": "Freddy the Scoop",
+          "done": "dc_sc_prize"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m8",
+      "type": "MAIN",
+      "title": "The Island in the Mist",
+      "description": "Hardly anyone lives on Grand Spectrala Island now. They say giants walk about on the Islet, over the sandbar.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_sc_prize",
+        "flag_not": "dc_sp_crew"
+      },
+      "completed_flag": "dc_sp_crew",
+      "target": "SPECTRALA_WOODS",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "DECOLORE_FERRY",
+          "at": [
+            23,
+            74
+          ],
+          "label": "Porter, to Grand Spectrala Island",
+          "done": "visited_GRAND_SPECTRALA_ISLAND"
+        },
+        {
+          "area": "GRAND_SPECTRALA_ISLAND",
+          "room": "restaurant",
+          "at": [
+            9,
+            9
+          ],
+          "label": "The restaurant, till the tide goes out",
+          "done": "dc_tide_low"
+        },
+        {
+          "area": "SPECTRALA_WOODS",
+          "at": [
+            26,
+            44
+          ],
+          "label": "Over the sandbar to the Islet",
+          "done": "dc_sp_giant1"
+        },
+        {
+          "area": "SPECTRALA_WOODS",
+          "at": [
+            21,
+            24
+          ],
+          "label": "The high path",
+          "done": "dc_sp_crew"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m9",
+      "type": "MAIN",
+      "title": "The Vanishing Nurse",
+      "description": "There is a Pokemon Center in the middle of the misty wood. It closed years ago, but its lights are on.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_sp_crew",
+        "flag_not": "dc_sp_zoroark"
+      },
+      "completed_flag": "dc_sp_zoroark",
+      "target": "SPECTRALA_WOODS",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "SPECTRALA_WOODS",
+          "room": "center",
+          "at": [
+            12,
+            17
+          ],
+          "label": "The old Pokemon Center",
+          "done": "dc_sp_zoroark"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m10",
+      "type": "MAIN",
+      "title": "A Center Reopened",
+      "description": "Nurse Joy wants to open the Islet's Pokemon Center again. Help her tidy up.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_sp_zoroark",
+        "flag_not": "dc_sp_done"
+      },
+      "completed_flag": "dc_sp_done",
+      "target": "SPECTRALA_WOODS",
+      "region": "UNOVA",
+      "reward": "Rare Candies + Full Restores",
+      "steps": [
+        {
+          "area": "SPECTRALA_WOODS",
+          "room": "center",
+          "at": [
+            19,
+            20
+          ],
+          "label": "Leaves on the floor",
+          "done": "dc_sp_tidy1"
+        },
+        {
+          "area": "SPECTRALA_WOODS",
+          "room": "center",
+          "at": [
+            10,
+            16
+          ],
+          "label": "The dusty window",
+          "done": "dc_sp_tidy2"
+        },
+        {
+          "area": "SPECTRALA_WOODS",
+          "room": "center",
+          "at": [
+            22,
+            16
+          ],
+          "label": "The old beds",
+          "done": "dc_sp_tidy3"
+        },
+        {
+          "area": "SPECTRALA_WOODS",
+          "room": "center",
+          "at": [
+            17,
+            18
+          ],
+          "label": "Nurse Joy",
+          "done": "dc_sp_done"
+        }
+      ]
+    },
+    {
       "id": "decolore_m4",
       "type": "SIDE",
       "title": "The Paladin Tournament",
@@ -1595,44 +2203,43 @@
     }
   ],
   "DECOLORE_HONEY_MEADOW_PERCENTAGES": {
-    "415": 26,
+    "415": 22,
     "416": 7,
     "15": 8,
-    "548": 16,
+    "548": 12,
     "12": 8,
     "267": 6,
     "420": 10,
     "546": 10,
-    "541": 9
+    "541": 9,
+    "241": 8
   },
   "DECOLORE_SCALCHOP_COAST_PERCENTAGES": {
-    "501": 6,
-    "502": 3,
-    "98": 12,
-    "99": 6,
-    "320": 12,
-    "321": 3,
-    "550": 12,
-    "594": 8,
-    "592": 10,
-    "72": 10,
-    "222": 8,
-    "535": 10
+    "501": 10,
+    "502": 4,
+    "98": 16,
+    "99": 5,
+    "557": 14,
+    "341": 10,
+    "422": 12,
+    "79": 10,
+    "580": 13,
+    "688": 6
   },
   "DECOLORE_SPECTRALA_WOODS_PERCENTAGES": {
-    "570": 6,
-    "571": 4,
     "200": 10,
-    "429": 3,
     "92": 10,
     "93": 6,
-    "94": 2,
     "607": 10,
     "608": 4,
     "562": 10,
     "574": 8,
     "517": 10,
-    "518": 3
+    "518": 3,
+    "590": 8,
+    "285": 9,
+    "708": 6,
+    "710": 6
   },
   "DECOLORE_TOROM_PEAK_PERCENTAGES": {
     "479": 12,
@@ -1720,5 +2327,42 @@
     "621": 10,
     "543": 10,
     "42": 10
+  },
+  "DECOLORE_ROUTE_24_PERCENTAGES": {
+    "14": 20,
+    "15": 12,
+    "216": 14,
+    "217": 6,
+    "70": 14,
+    "71": 4,
+    "415": 10,
+    "214": 6,
+    "127": 6,
+    "274": 8
+  },
+  "DECOLORE_HONEY_SURF_PERCENTAGES": {
+    "223": 45,
+    "278": 25,
+    "72": 15,
+    "226": 10,
+    "224": 5
+  },
+  "DECOLORE_SCALCHOP_SURF_PERCENTAGES": {
+    "550": 20,
+    "320": 16,
+    "321": 3,
+    "594": 12,
+    "592": 15,
+    "72": 14,
+    "222": 14,
+    "690": 6
+  },
+  "DECOLORE_SPECTRALA_SURF_PERCENTAGES": {
+    "592": 35,
+    "72": 20,
+    "73": 10,
+    "90": 15,
+    "170": 12,
+    "690": 8
   }
 }

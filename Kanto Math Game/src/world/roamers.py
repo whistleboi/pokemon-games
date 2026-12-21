@@ -132,21 +132,25 @@ MAP_AT = {
     "JOHTO_ROUTE_43": (1083, 285), "JOHTO_ROUTE_44": (1186, 389), "JOHTO_ROUTE_45": (1281, 522),
     "JOHTO_ROUTE_46": (1234, 712),
 }
-# Kanto's (its own map's 480 x 320 pixels): between the towns each route joins.
-_KT = {"PALLET": (102, 238), "VIRIDIAN": (102, 174), "PEWTER": (110, 57), "CERULEAN": (322, 50), "VERMILION": (322, 192),
-       "LAVENDER": (378, 128), "CELADON": (259, 128), "SAFFRON": (322, 126), "FUCHSIA": (284, 258), "CINNABAR": (102, 296),
-       "LEAGUE": (29, 42)}
-KANTO_AT = {"1": (102, 206), "2": (106, 115), "3": (170, 52), "4": (260, 48), "5": (322, 88), "6": (322, 160), "7": (290, 128),
-            "8": (350, 128), "9": (360, 50), "10": (380, 80), "10_SOUTH": (380, 105), "11": (350, 192), "12": (380, 175),
-            "13": (360, 225), "14": (335, 245), "15": (310, 258), "16": (215, 128), "17": (215, 200), "18": (250, 258),
-            "21": (102, 268), "22": (65, 174), "23": (29, 105), "24": (322, 25), "25": (380, 15)}
+# Kanto's (the painted map, 1920 x 1272 pixels, along each route's trail - dev/builders/painted_maps/kanto.py ROUTE_AT, printed by its --wire).
+KANTO_AT = {"1": (638, 670), "2": (629, 450), "3": (771, 318), "4": (961, 252), "5": (1149, 363), "6": (1198, 562),
+            "7": (1092, 462), "8": (1301, 490), "9": (1234, 280), "10": (1388, 366), "10_SOUTH": (1402, 484), "11": (1318, 678),
+            "12": (1413, 707), "13": (1310, 823), "14": (1244, 892), "15": (1108, 897), "16": (871, 455), "17": (811, 694),
+            "18": (926, 881), "21": (632, 908), "22": (546, 577), "23": (495, 377), "24": (1109, 165), "25": (1206, 130)}
 MAP_AT.update({f"KANTO_ROUTE_{k}": v for k, v in KANTO_AT.items()})
-# Sinnoh's (its map's own pixels, map_points.json "SINNOH"): between the towns each route joins.
-SINNOH_AT = {201: (112, 250), 202: (118, 230), 203: (136, 214), 204: (118, 195), 205: (146, 156), 206: (165, 175),
-             207: (174, 204), 208: (205, 190), 209: (240, 182), 210: (238, 154), 211: (196, 136), 212: (240, 213),
-             213: (300, 240), 214: (300, 195), 215: (273, 163), 216: (200, 90), 217: (184, 70), 218: (96, 209),
-             221: (140, 270), 222: (335, 225)}
+# Sinnoh's: on each route's own square of Platinum's Town Map.
+SINNOH_AT = {   # (on the painted map: painted_map.py sinnoh --wire prints these)
+    201: (506, 1024), 202: (544, 986), 203: (582, 910), 204: (544, 841), 205: (582, 735), 206: (696, 758),
+    207: (727, 872), 208: (841, 872), 209: (985, 872), 210: (1000, 682), 211: (779, 644), 212: (902, 1024),
+    213: (1137, 1005), 214: (1190, 830), 215: (1076, 720), 216: (753, 492), 217: (696, 397), 218: (453, 910),
+    221: (658, 1100), 222: (1267, 948)}
 MAP_AT.update({f"SINNOH_ROUTE_{k}": v for k, v in SINNOH_AT.items()})
+# (the same routes on the game's own pixel map, which the Poketch still shows: map_points.json "pixel_file")
+POKETCH_AT = {f"SINNOH_ROUTE_{k}": v for k, v in {
+    201: (112, 250), 202: (118, 230), 203: (136, 214), 204: (118, 195), 205: (146, 156), 206: (165, 175),
+    207: (174, 204), 208: (205, 190), 209: (240, 182), 210: (238, 154), 211: (196, 136), 212: (240, 213),
+    213: (300, 240), 214: (300, 195), 215: (273, 163), 216: (200, 90), 217: (184, 70), 218: (96, 209),
+    221: (140, 270), 222: (335, 225)}.items()}
 # Hoenn's (map_points.json "HOENN"): between the towns each route joins, out to sea for the water routes.
 HOENN_AT = {101: (107, 211), 102: (90, 194), 103: (115, 170), 104: (60, 160), 105: (45, 215), 106: (55, 260), 107: (110, 272),
             108: (135, 265), 109: (150, 248), 110: (165, 181), 111: (163, 100), 112: (140, 85), 113: (125, 40), 114: (70, 60),
@@ -327,12 +331,14 @@ def flees(battle):
     return [f"Foe {foe.display_name.upper()} fled!"]
 
 
-def markers(story, region):
-    """[(species, map position)] for the Town Map of region (Kanto's shows Johto's two when they roam there)."""
+def markers(story, region, at=None):
+    """[(species, map position)] for the Town Map of region (Kanto's shows Johto's two when they roam there). at: another map's
+    route spots than the Town Map's (POKETCH_AT)."""
+    at = MAP_AT if at is None else at
     owner = FIELDS.get(region)
     if not owner or not field_open(story, region):
         return []
-    return [(pid, MAP_AT[e["area"]]) for pid, e in loose(story, owner).items() if e["area"] in MAP_AT and field_of(e["area"]) == region]
+    return [(pid, at[e["area"]]) for pid, e in loose(story, owner).items() if e["area"] in at and field_of(e["area"]) == region]
 
 
 def event(state_, ev, lines, show):

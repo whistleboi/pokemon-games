@@ -80,6 +80,9 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
      `python -c "import json; print(list(json.load(open('assets/data/map_points.json',encoding='utf-8'))['region_maps']['KANTO']['points']))"`
      `--wire` refuses to run if one is missing. Kanto's FireRed map has 56 points, including routes and caves, so place
      each on its own spot: a route somewhere along its trail, a cave where its entrance is drawn.
+     Set the routes' points last, from the finished `ROUTES`: each at the middle of its own drawn trail, and the same in
+     `ROUTE_AT`. No two places may share a point, or only one of them can be pointed at. Copy Kanto's check
+     (`kanto_painted_map`), which tests this, and never drop a test because the new map fails it.
    - `SPOTS`: small names such as caves, forests and lakes.
    - `ROUTES` / `SEA_ROUTES`: **don't draw them by eye.** Once `POINTS` has the towns, generate them from the game's own
      Town Map grid, which knows every route's true path:
@@ -92,7 +95,10 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
    - `LANDMARKS`: `(kind, x, y)`, with (x, y) the bottom middle of the drawing.
    - `TOWN_STYLE`: `"trad"` (thatched, as in Ecruteak), `"block"` (city blocks, as in Goldenrod), or the default
      houses. Every town gets a red-roofed Pokémon Center and a blue-roofed Mart.
-   - `SHIFT`: nudges a town's label when two labels overlap.
+   - **Names** (12-20, Jordan: "Use Fondamento"): the game writes them itself, in Fondamento, over a picture with none on it
+     (`src/states/map_names.py`), and finds each its own room by its town. `--wire` saves them from `PLACES`, `SPOTS` and
+     `EXTRA_LABELS`; only the preview has them painted on, so names touching there are fine. Leave `SHIFT = {}`. A 4th value
+     in `SPOTS`, an area key, keeps a secret place's name back until you've been there (Kanto's Cerulean Cave).
    - `CLOUDS`: `(x, y, width)` in map pixels. A negative y counts from the bottom. Put them over the places not yet
      reached and in the sea's corners, as Hisui's map does.
    - `BIG_PEAKS` and `CAP_NEAR`: one great snowy mountain, and snowy tops on the peaks near it. Use them only where the
@@ -144,9 +150,61 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
 ## Tips
 
 - A painting takes about 8 seconds. `--masks` is instant, so get `rules()` right first.
-- Labels: city names are 32 px and town names 28. Keep them off the routes' dots and off each other.
+- Names: at most about 30 a map, or they crowd at the size the game shows.
 - Woods come from noise (`forest_field`) plus the region's `FORESTS`. Keep the painter shared: put region things in the
   region's file.
 - Keep the land off the frame where the game has sea: set `COAST_RIGHT`/`COAST_BOTTOM` (and the margins `MR`/`MB`) so a
   shoreline shows. Let land run off an edge only toward a neighbouring region, and name it with `EXTRA_LABELS`.
 - Keep each region's file self-contained. Every region should look like the same artist drew it.
+
+## Lessons from Sevii (12-20): check these on every region
+
+- **Trace real land, not route blocks.** A Town Map that draws routes as coloured bars draws water routes the same way: traced,
+  they become land that isn't there. Use artwork where land and water differ, and compare each island or coast with the game.
+- **Water routes** go in `SEA_ROUTES` (pale dashes), land ones in `ROUTES`. Don't invent ferry lines, least of all to secret places.
+- **The region's famous mountain or building must stand out.** Mt. Ember is a volcano, not a cave mark. Add a landmark kind to
+  `landmark()` if none fits (there: `volcano`, `crags`, `villa`, `pillar`, `trainer_tower`). Nothing may hang off the shore.
+- **Check each name against the area links** in `assets/data/*_area_data.json`: a name on the next island along is easy to miss.
+- **Small islands:** draw them bigger where they are (`GROUPS` in `sevii.py`), or the names crowd over empty sea.
+- **`POINTS` needs every area of the region**, not just its towns. Secret places: a 4th value in `SPOTS` (the name) and the key in
+  `HIDDEN` in `src/states/frlg_map.py` (the marker).
+- **A map that is part of another region** (Sevii, Decolore: `sub_views` in `map_points.json`): `--wire` adds every place in `POINTS`
+  and `VIEW_KEYS` to it, so the Town Map and the Pokedex open there on this map. Check it from an area that isn't a town.
+- Copy `dev/checks/sevii_painted_map_body.py` for islands, `kanto_painted_map_body.py` for a region of land.
+
+## Lessons from Orange (12-20)
+
+- **Look for the source game's own Town Map first.** Our picture may be from another game (Orange's was). A FireRed hack keeps
+  FireRed's place grid at 0x3f2490, so every place and route has its square; the picture may have moved: follow FireRed's pointers.
+  `T()` in `orange.py` turns a square into a spot on the picture, so nothing is placed by eye.
+- **Test placement before showing Jordan:** `python dev/builders/painted_look.py <folder> <art.png> <named.png> <region>`. Every list it
+  prints must be empty (a place that truly has no land, such as a floating town or a dive spot, is the only exception: name it).
+- **Marks and drawings aren't land.** Leave out town squares, trees and hills drawn on the source (`OFF`) and give each town its own
+  ground (`ROOM`), or they become bumps on the coast. Islets closer than about a third of a square run together: part them.
+- New in the painter, off unless a region sets them: `TREES = "palm"`, `LANES_AT_SEA = True` (dashes stop at the shore), `SANDS`
+  (deserts), and the marks `snow_peak`, `great_tree`, `whirl`, `stadium`.
+- **After changing the shared painter, repaint every finished map** and compare it with the file in the game: they must be identical.
+- A name that lands nearer the next island than its own, or over a landmark: move it with `SHIFT`.
+
+## Lessons from Orre (12-20)
+
+- **A 3D game may hold a 3D world map.** XD's is a model on the disc: seen from above it gives the coast, the ground and every place's
+  spot (`kanto_handoff/orre_rom_tools/orre_world_map.py`). Look for one before tracing a picture.
+- **A region where every place has its own landmark** draws them in its own file: `MARKS = {kind: function}` (see `orre.py`, `@mark`), so
+  the shared painter stays as it is. Sketch each from the game's own model or picture.
+- `ground(r, g, b)` in the region's file gives desert, forest and bare rock from the tracing colours. With it, woods stand only in the
+  forest, mountains are bare rock, and no pines grow in the sand.
+- **On a sketch's tile, a see-through pen cuts a hole** and the ground shows through: use solid colours, paler for a lighter line.
+- A place too far out to fit (Citadark Isle) can come closer, but say so in the file.
+
+## Lessons from Sinnoh (12-20)
+
+- **The DS games hold a place grid** (Platinum: `data/tmap_block.dat`, 30 x 30): `g(x, y)` in `sinnoh.py` turns a square into a spot on the
+  picture. Look for the same table in Black 2 before placing anything by eye.
+- **A map cut off at its frame** needs its edges closed: round them into capes with `SEAS`, never leave straight cuts.
+- **A crowded region:** set `NAME_SIZE` (Sinnoh .84), give up printed names for small spots that have a building, and move a town's name
+  with `SHIFT` (towns only; a spot's name moves by its own place in `SPOTS`). Look at the real screen: a name can pass the test and still
+  stand under the next town.
+- `SNOWFIELD = True`: snow on flat land, with snowy pines. `PEAK_BEHIND = True`: a great peak is drawn before the towns at its foot.
+- **Who else uses the old map's spots?** The Poketch keeps the pixel map, so its roaming Pokemon need the old spots (`POKETCH_AT` in
+  `src/world/roamers.py`). Search for `roamers.markers` and `pixel_points` before wiring a region.
