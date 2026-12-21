@@ -102,6 +102,7 @@ def at(flags=(), items=(), badges=0, late=False, drop=()):
     for d_ in drop:
         story.story_flags.pop(d_, None); story.inventory.pop(d_, None)
     story.badges["SINNOH"] = BADGES[:badges]
+    story.story_flags["move_offer_sinnoh"] = True   # (12-21: Mom's "where to move" call to a new Champion has been taken: not what is tested here)
     story.repel_routes = 9999
     story.current_area_key = "TWINLEAF_TOWN"
     said.clear()

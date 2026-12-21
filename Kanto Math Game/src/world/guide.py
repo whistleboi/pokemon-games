@@ -535,7 +535,8 @@ def tracked_mission(game):
     try:
         fl = story.story_flags
         key = (think._BEGUN, id(story), len(fl), sum(1 for v in fl.values() if v), getattr(story, "tracked_mission", None),
-               str(story.current_area_key), str(story.get_current_region()), len(story.inventory or ()))
+               str(story.current_area_key), str(story.get_current_region()), len(story.inventory or ()),
+               sum(len(b) for b in story.badges.values()))   # (12-21: a badge won moves the story on too)
     except Exception:
         key = None
     if key is not None and _TRACKED.get("key") == key:
