@@ -3,7 +3,6 @@ branch on its own String Shot; let go as it swings up toward the next one. An ev
 "minigame": "string_swing" and "win_flag"."""
 import math
 import os
-import random
 
 import pygame
 
@@ -22,7 +21,7 @@ class StringSwing(Minigame):
     in_pool = False
     win_line = "Tree to tree, and never touched the ground! Training done."
     SWINGS, MISSES = 6, 4
-    WIDE, LONG = 0.95, 210             # how far it swings (radians), and how long its string is
+    WIDE, LONG = 0.95, 280             # how far it swings (radians), and how long its string is
 
     def target(self):
         return self.SWINGS
@@ -31,9 +30,11 @@ class StringSwing(Minigame):
         return f"Swing to {self.SWINGS} branches (falls {self.missed}/{self.MISSES})"
 
     def setup(self):
-        if self.backdrop is None:
-            from src.minigames.scenes import Scene
-            self.backdrop = Scene("meadow", self.W, self.H, seed=self.key)
+        folder = os.path.join(self.game.assets.assets_dir, "graphics", "minigames", "string_swing")   # (Wayfarer Island's own 3D
+        self.backdrop = None                                                                          #  scene, rendered: its lookout, and
+        self.bg = pygame.transform.smoothscale(pygame.image.load(os.path.join(folder, "lookout.png")).convert(), (self.W, self.H))   # one of its trees)
+        tree = pygame.image.load(os.path.join(folder, "tree.png")).convert_alpha()
+        self.tree_pic = pygame.transform.smoothscale(tree, (580 * tree.get_width() // tree.get_height(), 580))
         self.missed, self.t, self.fly, self.fell = 0, 0.0, 0, 0
         self._new()
 
@@ -83,13 +84,8 @@ class StringSwing(Minigame):
             self.let_go()
 
     def _tree(self, screen, x, y):
-        """One of the trees it swings from, its crown about (x, y): the meadow scene's own pixel trees, standing nearer."""
-        if not hasattr(self, "tree_pic"):
-            from src.minigames.scenes import LEAF, P, tree
-            surf = pygame.Surface((120, 170), pygame.SRCALPHA)
-            tree(surf, 60, 168, 150, LEAF, random.Random(7))
-            self.tree_pic = pygame.transform.scale(surf, (120 * P, 170 * P))
-        screen.blit(self.tree_pic, self.tree_pic.get_rect(midtop=(x, y - 270)))
+        """One of the trees it swings from, its crown about (x, y)."""
+        screen.blit(self.tree_pic, self.tree_pic.get_rect(midtop=(x, y - 150)))
 
     def render(self, screen):
         if not hasattr(self, "pic"):
