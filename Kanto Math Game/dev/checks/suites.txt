@@ -593,3 +593,4 @@ paldea_ways            paldea   maps    # (12-12: every way between Paldea's, Ki
 canon_species_paldea   paldea   dex   # (12-12, F14: every Paldea dex species (906-1025) in one playthrough, Scarlet and Violet each)
 town_maps              systems  ui                 # (12-17, Systems 2, Jordan: every region's Town Map in its own game's look as Hisui's: from a save, you, the goal and the Fly spots on the map's own points)
 johto_painted_map      johto    ui,look            # (12-17, Sprites, Jordan: Johto's Town Map painted in Hisui's style; from a Johto save: points on its towns, pointing, Fly, the roamers' spots)
+kanto_painted_map      kanto    ui,look            # (12-17, Sprites, Jordan: Kanto's Town Map painted in Hisui's style; from a Kanto save: points on its towns, pointing, Fly, the roamers' spots)

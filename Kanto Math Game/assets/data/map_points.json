@@ -776,24 +776,236 @@
  },
  "region_maps": {
   "KANTO": {
-   "file": "graphics/region_maps/frlg/kanto.png",
-   "look": "frlg",
-   "grid": [
-    8,
-    16,
-    8
-   ],
-   "fly": {
-    "KANTO_ROUTE_3": [
-     8,
-     3
+   "file": "graphics/region_maps/kanto_painted.jpg",
+   "look": "painted",
+   "points": {
+    "BILLS_HOUSE": [
+     1237,
+     131
+    ],
+    "CELADON_CITY": [
+     991,
+     453
+    ],
+    "CELADON_GAME_CORNER": [
+     1011,
+     476
+    ],
+    "CERULEAN_CAVE": [
+     1011,
+     220
+    ],
+    "CERULEAN_CITY": [
+     1098,
+     265
+    ],
+    "CINNABAR_ISLAND": [
+     622,
+     1053
+    ],
+    "CINNABAR_VOLCANO": [
+     636,
+     1033
+    ],
+    "DIGGLETT_CAVE": [
+     698,
+     439
+    ],
+    "FUCHSIA_CITY": [
+     1036,
+     898
+    ],
+    "INDIGO_PLATEAU": [
+     453,
+     248
+    ],
+    "KANTO_POKEMON_TOWER": [
+     1425,
+     515
+    ],
+    "KANTO_ROUTE_1": [
+     640,
+     683
     ],
     "KANTO_ROUTE_10": [
-     18,
-     3
+     1472,
+     310
+    ],
+    "KANTO_ROUTE_10_SOUTH": [
+     1484,
+     428
+    ],
+    "KANTO_ROUTE_11": [
+     1318,
+     664
+    ],
+    "KANTO_ROUTE_12": [
+     1425,
+     645
+    ],
+    "KANTO_ROUTE_13": [
+     1360,
+     791
+    ],
+    "KANTO_ROUTE_14": [
+     1258,
+     833
+    ],
+    "KANTO_ROUTE_15": [
+     1149,
+     876
+    ],
+    "KANTO_ROUTE_16": [
+     895,
+     462
+    ],
+    "KANTO_ROUTE_17": [
+     828,
+     704
+    ],
+    "KANTO_ROUTE_18": [
+     921,
+     881
+    ],
+    "KANTO_ROUTE_19": [
+     1036,
+     971
+    ],
+    "KANTO_ROUTE_2": [
+     640,
+     422
+    ],
+    "KANTO_ROUTE_20": [
+     857,
+     1025
+    ],
+    "KANTO_ROUTE_21": [
+     633,
+     901
+    ],
+    "KANTO_ROUTE_22": [
+     557,
+     571
+    ],
+    "KANTO_ROUTE_23": [
+     467,
+     434
+    ],
+    "KANTO_ROUTE_24": [
+     1106,
+     206
+    ],
+    "KANTO_ROUTE_25": [
+     1206,
+     130
+    ],
+    "KANTO_ROUTE_3": [
+     753,
+     321
+    ],
+    "KANTO_ROUTE_4": [
+     980,
+     296
+    ],
+    "KANTO_ROUTE_5": [
+     1194,
+     363
+    ],
+    "KANTO_ROUTE_6": [
+     1194,
+     571
+    ],
+    "KANTO_ROUTE_7": [
+     1092,
+     459
+    ],
+    "KANTO_ROUTE_8": [
+     1301,
+     484
+    ],
+    "KANTO_ROUTE_9": [
+     1284,
+     276
+    ],
+    "KANTO_SS_ANNE": [
+     1157,
+     664
+    ],
+    "LAVENDER_TOWN": [
+     1405,
+     524
+    ],
+    "MT_MOON": [
+     866,
+     279
+    ],
+    "PALLET_TOWN": [
+     640,
+     763
+    ],
+    "PEWTER_CITY": [
+     645,
+     324
+    ],
+    "POKEMON_LEAGUE_GATE": [
+     515,
+     569
+    ],
+    "POKEMON_MANSION": [
+     611,
+     1053
+    ],
+    "POWER_PLANT": [
+     1537,
+     332
+    ],
+    "ROCKET_HIDEOUT": [
+     1011,
+     479
+    ],
+    "ROCK_TUNNEL": [
+     1374,
+     394
+    ],
+    "SAFARI_ZONE": [
+     1036,
+     850
+    ],
+    "SAFFRON_CITY": [
+     1194,
+     465
+    ],
+    "SEAFOAM_ISLANDS": [
+     857,
+     1025
+    ],
+    "SILPH_CITY": [
+     1194,
+     465
+    ],
+    "UNDERGROUND_PATH": [
+     1194,
+     542
+    ],
+    "VERMILLION_CITY": [
+     1222,
+     656
+    ],
+    "VICTORY_ROAD": [
+     467,
+     349
+    ],
+    "VIRIDIAN_CITY": [
+     640,
+     577
+    ],
+    "VIRIDIAN_FOREST": [
+     640,
+     457
     ]
    },
-   "points": {
+   "pixel_file": "graphics/region_maps/frlg/kanto.png",
+   "pixel_points": {
     "BILLS_HOUSE": [
      140,
      28
@@ -1019,65 +1231,12 @@
      68
     ]
    },
-   "names": {
-    "BILLS_HOUSE": "Bill's House",
-    "CELADON_CITY": "Celadon City",
-    "CELADON_GAME_CORNER": "Game Corner",
-    "CERULEAN_CAVE": "Cerulean Cave",
-    "CERULEAN_CITY": "Cerulean City",
-    "CINNABAR_ISLAND": "Cinnabar Island",
-    "CINNABAR_VOLCANO": "Cinnabar Volcano",
-    "DIGGLETT_CAVE": "Diglett's Cave",
-    "FUCHSIA_CITY": "Fuchsia City",
-    "INDIGO_PLATEAU": "Indigo Plateau",
-    "KANTO_POKEMON_TOWER": "Pokémon Tower",
-    "KANTO_ROUTE_1": "Route 1",
-    "KANTO_ROUTE_10": "Route 10",
-    "KANTO_ROUTE_10_SOUTH": "Route 10",
-    "KANTO_ROUTE_11": "Route 11",
-    "KANTO_ROUTE_12": "Route 12",
-    "KANTO_ROUTE_13": "Route 13",
-    "KANTO_ROUTE_14": "Route 14",
-    "KANTO_ROUTE_15": "Route 15",
-    "KANTO_ROUTE_16": "Route 16",
-    "KANTO_ROUTE_17": "Route 17",
-    "KANTO_ROUTE_18": "Route 18",
-    "KANTO_ROUTE_19": "Route 19",
-    "KANTO_ROUTE_2": "Route 2",
-    "KANTO_ROUTE_20": "Route 20",
-    "KANTO_ROUTE_21": "Route 21",
-    "KANTO_ROUTE_22": "Route 22",
-    "KANTO_ROUTE_23": "Route 23",
-    "KANTO_ROUTE_24": "Route 24",
-    "KANTO_ROUTE_25": "Route 25",
-    "KANTO_ROUTE_3": "Route 3",
-    "KANTO_ROUTE_4": "Route 4",
-    "KANTO_ROUTE_5": "Route 5",
-    "KANTO_ROUTE_6": "Route 6",
-    "KANTO_ROUTE_7": "Route 7",
-    "KANTO_ROUTE_8": "Route 8",
-    "KANTO_ROUTE_9": "Route 9",
-    "KANTO_SS_ANNE": "S.S. Anne",
-    "LAVENDER_TOWN": "Lavender Town",
-    "MT_MOON": "Mt. Moon",
-    "PALLET_TOWN": "Pallet Town",
-    "PEWTER_CITY": "Pewter City",
-    "POKEMON_LEAGUE_GATE": "Pokémon League Gate",
-    "POKEMON_MANSION": "Pokémon Mansion",
-    "POWER_PLANT": "Power Plant",
-    "ROCKET_HIDEOUT": "Rocket Hideout",
-    "ROCK_TUNNEL": "Rock Tunnel",
-    "SAFARI_ZONE": "Safari Zone",
-    "SAFFRON_CITY": "Saffron City",
-    "SEAFOAM_ISLANDS": "Seafoam Islands",
-    "SILPH_CITY": "Silph Co.",
-    "UNDERGROUND_PATH": "Underground Path",
-    "VERMILLION_CITY": "Vermilion City",
-    "VICTORY_ROAD": "Victory Road",
-    "VIRIDIAN_CITY": "Viridian City",
-    "VIRIDIAN_FOREST": "Viridian Forest"
-   },
-   "cells": {
+   "pixel_grid": [
+    8,
+    16,
+    8
+   ],
+   "pixel_cells": {
     "14,1": [
      "KANTO_ROUTE_24",
      null
