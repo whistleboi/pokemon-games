@@ -248,6 +248,11 @@ def paint_ground(land, hill, snow):
         for x, y, w, h in R.SANDS:
             cx, cy = P(x, y)
             g = blend(g, (230, 204, 140), np.clip(1.7 - 1.7 * (((xx - cx) / (w * K / 2)) ** 2 + ((yy - cy) / (h * K / 2)) ** 2), 0, .9) * (.85 + .15 * n2))
+    if getattr(R, "AUTUMN", []):   # (autumn woods: ovals, their grass turned gold)
+        yy, xx = np.mgrid[0:H, 0:W]
+        for x, y, w, h in R.AUTUMN:
+            cx, cy = P(x, y)
+            g = blend(g, (216, 178, 104), np.clip(1.5 - 1.5 * (((xx - cx) / (w * K / 2)) ** 2 + ((yy - cy) / (h * K / 2)) ** 2), 0, .7) * (.8 + .2 * n2))
     hs = np.asarray(Image.fromarray((hill * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(14))) / 255
     g = blend(g, ROCK, hs * (.75 + .25 * n2))
     ss = np.asarray(Image.fromarray((snow * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(18))) / 255
@@ -332,6 +337,15 @@ def pine(d, x, y, s):
     d.polygon([(x, y - s), (x - s * .42, y), (x, y)], fill=(104, 138, 78, 255))
     d.line([(x - s * .42, y), (x, y - s), (x + s * .42, y)], fill=INK + (220,), width=2)
     d.line([(x, y), (x, y + s * .2)], fill=INK + (255,), width=2)
+
+
+def maple(d, x, y, s):
+    """A round tree in autumn's red and gold (a region's AUTUMN: Kalos, round Laverre and by the League)."""
+    lit, dark = [((226, 158, 74), (190, 112, 56)), ((214, 124, 66), (170, 84, 52)), ((230, 186, 92), (196, 140, 64))][int(x * 7 + y * 3) % 3]
+    r = s * .42
+    d.line([(x, y + s * .16), (x, y - s * .3)], fill=INK + (255,), width=3)
+    d.ellipse([x - r, y - s, x + r, y - s * .1], fill=dark + (255,), outline=INK + (225,), width=2)
+    d.ellipse([x - r * .72, y - s * .92, x + r * .34, y - s * .34], fill=lit + (255,))
 
 
 def palm(d, x, y, s):
@@ -913,6 +927,17 @@ def labels():
     return out
 
 
+def pictures():
+    """Each landmark's box [left, top, right, bottom] in map pixels, for a region with CLEAR = True: the game keeps its names off them."""
+    out = []
+    for kind, x, y in LANDMARKS:
+        layer = Image.new("RGBA", (W, H))
+        landmark(layer, kind, *P(x, y), np.random.default_rng(12))
+        if layer.getbbox():
+            out.append(list(layer.getbbox()))
+    return out
+
+
 def paint(art, names=True):
     """names: written on the picture, to look at. Not on the game's: it writes them itself (src/states/map_names.py)."""
     rng = np.random.default_rng(12)
@@ -972,7 +997,8 @@ def paint(art, names=True):
         if kind == "peak":
             peak(d, x, y, s, sn[0], rng, over, sn[1])
         else:
-            (palm if getattr(R, "TREES", "") == "palm" else pine)(d, x, y, s * rng.uniform(.85, 1.1))
+            fall = any((x - P(ax, ay)[0]) ** 2 / (aw * K / 2) ** 2 + (y - P(ax, ay)[1]) ** 2 / (ah * K / 2) ** 2 < 1 for ax, ay, aw, ah in getattr(R, "AUTUMN", []))
+            (maple if fall else palm if getattr(R, "TREES", "") == "palm" else pine)(d, x, y, s * rng.uniform(.85, 1.1))
             if sn:   # (snow on its boughs)
                 for k in (.95, .6):
                     d.line([(x - s * .2, y - s * k + s * .16), (x, y - s * k), (x + s * .16, y - s * k + s * .14)], fill=(246, 248, 246, 235), width=3)
@@ -1029,6 +1055,8 @@ def wire(img):
            "labels": labels()}
     if getattr(R, "NAME_SIZE", None):
         new["name_size"] = R.NAME_SIZE
+    if getattr(R, "CLEAR", False):
+        new["pictures"] = pictures()
     if getattr(R, "ERAS", None):   # (Unova two years ago: the places of that time, shown while you're there)
         new["eras"] = {era: {k: [round(v) for v in P(*xy)] for k, xy in pts.items()} for era, pts in R.ERAS.items()}
     if getattr(R, "SAME", None):   # (a cave's floor: the place it belongs to, where the map shows you)
