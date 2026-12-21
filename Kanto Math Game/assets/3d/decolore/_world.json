@@ -306,5 +306,16 @@
 112
 ],
 "world": "decolore"
+},
+"PALADIN_TOWER_ISLE": {
+"at": [
+2125,
+240
+],
+"size": [
+60,
+58
+],
+"world": "decolore"
 }
 }

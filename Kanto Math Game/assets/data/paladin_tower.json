@@ -1,0 +1,3059 @@
+{
+ "about": "Decolore's Paladin Tower (D11, 12-21): our own trainers, made by dev/builders/make_paladin_tower.py; FireRed's rules and picks.",
+ "climbs": {
+  "SINGLE": [
+   "Single_1",
+   "Single_2",
+   "Single_3",
+   "Single_4",
+   "Single_5",
+   "Single_6",
+   "Single_7",
+   "Single_8"
+  ],
+  "DOUBLE": [
+   "Double_1",
+   "Double_2",
+   "Double_3",
+   "Double_4",
+   "Double_5",
+   "Double_6",
+   "Double_7",
+   "Double_8"
+  ],
+  "KNOCKOUT": [
+   "Knockout_1",
+   "Knockout_2",
+   "Knockout_3",
+   "Knockout_4",
+   "Knockout_5",
+   "Knockout_6",
+   "Knockout_7",
+   "Knockout_8"
+  ],
+  "MIXED": [
+   "Mixed_1",
+   "Mixed_2",
+   "Mixed_3",
+   "Mixed_4",
+   "Mixed_5",
+   "Mixed_6",
+   "Mixed_7",
+   "Mixed_8"
+  ]
+ },
+ "floors": {
+  "Single_1": {
+   "type": "SINGLE",
+   "trainers": [
+    {
+     "name": "Rena",
+     "class": "ACE TRAINER",
+     "sprite": "b2_ace_trainer_f.png",
+     "woman": true,
+     "people": [
+      [
+       "Rena",
+       "b2_ace_trainer_f.png"
+      ]
+     ],
+     "before": "I trained on the beach every morning for this!",
+     "win": "The sea's on my side today!",
+     "lose": "I need more mornings on that beach.",
+     "after": "The stairs are open. Go on!",
+     "mons": [
+      {
+       "id": 130,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 612,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 445,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 628,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 637,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 149,
+       "item": "LIFE_ORB"
+      }
+     ]
+    }
+   ]
+  },
+  "Double_1": {
+   "type": "DOUBLE",
+   "trainers": [
+    {
+     "name": "Ogden & Kenzo",
+     "class": "TWINS",
+     "sprite": "b2_twins.png",
+     "woman": false,
+     "people": [
+      [
+       "Ogden",
+       "b2_twins.png"
+      ],
+      [
+       "Kenzo",
+       "b2_twins.png"
+      ]
+     ],
+     "before": "You came all this way for a tower? So did I!",
+     "win": "Good luck up there!",
+     "lose": "I'll climb faster next time.",
+     "after": "The view gets better every floor.",
+     "mons": [
+      {
+       "id": 298,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 36,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 417,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 183,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 39,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 40,
+       "item": "QUICK_CLAW"
+      }
+     ]
+    },
+    {
+     "name": "Ogden & Kenzo",
+     "class": "TWINS",
+     "sprite": "b2_twins.png",
+     "woman": false,
+     "people": [
+      [
+       "Ogden",
+       "b2_twins.png"
+      ],
+      [
+       "Kenzo",
+       "b2_twins.png"
+      ]
+     ],
+     "before": "Paladins fight fair. Ready?",
+     "win": "A fair fight, and a fair win.",
+     "lose": "A fair fight, and a fair loss.",
+     "after": "Keep your guard up, paladin.",
+     "mons": [
+      {
+       "id": 40,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 35,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 39,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 417,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 25,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 298,
+       "item": "SITRUS_BERRY"
+      }
+     ]
+    }
+   ]
+  },
+  "Knockout_1": {
+   "type": "KNOCKOUT",
+   "trainers": [
+    {
+     "name": "Lumi",
+     "class": "BIKER",
+     "sprite": "b2_biker.png",
+     "woman": true,
+     "people": [
+      [
+       "Lumi",
+       "b2_biker.png"
+      ]
+     ],
+     "before": "You came all this way for a tower? So did I!",
+     "win": "Good luck up there!",
+     "lose": "I'll climb faster next time.",
+     "after": "The view gets better every floor.",
+     "mons": [
+      {
+       "id": 229,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 248,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 262,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 560,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 169,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 89,
+       "item": "BRIGHT_POWDER"
+      }
+     ]
+    },
+    {
+     "name": "Ivo",
+     "class": "BIKER",
+     "sprite": "b2_biker.png",
+     "woman": false,
+     "people": [
+      [
+       "Ivo",
+       "b2_biker.png"
+      ]
+     ],
+     "before": "This floor is mine. Show me how you got here!",
+     "win": "Ha! Back to the lobby with you!",
+     "lose": "Fine, fine. Up you go.",
+     "after": "Say hi to the owner for me.",
+     "mons": [
+      {
+       "id": 89,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 169,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 625,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 435,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 262,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 248,
+       "item": "SHELL_BELL"
+      }
+     ]
+    },
+    {
+     "name": "Odette",
+     "class": "BIKER",
+     "sprite": "b2_biker.png",
+     "woman": true,
+     "people": [
+      [
+       "Odette",
+       "b2_biker.png"
+      ]
+     ],
+     "before": "This floor is mine. Show me how you got here!",
+     "win": "Ha! Back to the lobby with you!",
+     "lose": "Fine, fine. Up you go.",
+     "after": "Say hi to the owner for me.",
+     "mons": [
+      {
+       "id": 229,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 110,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 625,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 89,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 452,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 435,
+       "item": "EXPERT_BELT"
+      }
+     ]
+    }
+   ]
+  },
+  "Single_2": {
+   "type": "SINGLE",
+   "trainers": [
+    {
+     "name": "Sol",
+     "class": "VETERAN",
+     "sprite": "b2_veteran_m.png",
+     "woman": false,
+     "people": [
+      [
+       "Sol",
+       "b2_veteran_m.png"
+      ]
+     ],
+     "before": "Paladins fight fair. Ready?",
+     "win": "A fair fight, and a fair win.",
+     "lose": "A fair fight, and a fair loss.",
+     "after": "Keep your guard up, paladin.",
+     "mons": [
+      {
+       "id": 143,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 3,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 212,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 248,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 589,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 350,
+       "item": "QUICK_CLAW"
+      }
+     ]
+    }
+   ]
+  },
+  "Double_2": {
+   "type": "DOUBLE",
+   "trainers": [
+    {
+     "name": "Corbin & Pip",
+     "class": "ACE TRAINER",
+     "sprite": "b2_ace_trainer_m.png",
+     "woman": false,
+     "people": [
+      [
+       "Corbin",
+       "b2_ace_trainer_m.png"
+      ],
+      [
+       "Pip",
+       "b2_ace_trainer_m.png"
+      ]
+     ],
+     "before": "I trained on the beach every morning for this!",
+     "win": "The sea's on my side today!",
+     "lose": "I need more mornings on that beach.",
+     "after": "The stairs are open. Go on!",
+     "mons": [
+      {
+       "id": 373,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 571,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 130,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 628,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 248,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 612,
+       "item": "LIFE_ORB"
+      }
+     ]
+    },
+    {
+     "name": "Corbin & Pip",
+     "class": "ACE TRAINER",
+     "sprite": "b2_ace_trainer_m.png",
+     "woman": false,
+     "people": [
+      [
+       "Corbin",
+       "b2_ace_trainer_m.png"
+      ],
+      [
+       "Pip",
+       "b2_ace_trainer_m.png"
+      ]
+     ],
+     "before": "This floor is mine. Show me how you got here!",
+     "win": "Ha! Back to the lobby with you!",
+     "lose": "Fine, fine. Up you go.",
+     "after": "Say hi to the owner for me.",
+     "mons": [
+      {
+       "id": 628,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 130,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 553,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 373,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 637,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 571,
+       "item": "SHELL_BELL"
+      }
+     ]
+    }
+   ]
+  },
+  "Knockout_2": {
+   "type": "KNOCKOUT",
+   "trainers": [
+    {
+     "name": "Pia",
+     "class": "SCHOOL KID",
+     "sprite": "b2_school_kid_f.png",
+     "woman": true,
+     "people": [
+      [
+       "Pia",
+       "b2_school_kid_f.png"
+      ]
+     ],
+     "before": "This floor is mine. Show me how you got here!",
+     "win": "Ha! Back to the lobby with you!",
+     "lose": "Fine, fine. Up you go.",
+     "after": "Say hi to the owner for me.",
+     "mons": [
+      {
+       "id": 514,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 34,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 184,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 214,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 31,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 407,
+       "item": "EXPERT_BELT"
+      }
+     ]
+    },
+    {
+     "name": "Max",
+     "class": "SCHOOL KID",
+     "sprite": "b2_school_kid_m.png",
+     "woman": false,
+     "people": [
+      [
+       "Max",
+       "b2_school_kid_m.png"
+      ]
+     ],
+     "before": "Paladins fight fair. Ready?",
+     "win": "A fair fight, and a fair win.",
+     "lose": "A fair fight, and a fair loss.",
+     "after": "Keep your guard up, paladin.",
+     "mons": [
+      {
+       "id": 135,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 121,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 31,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 184,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 214,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 512,
+       "item": "BRIGHT_POWDER"
+      }
+     ]
+    },
+    {
+     "name": "Ria",
+     "class": "SCHOOL KID",
+     "sprite": "b2_school_kid_f.png",
+     "woman": true,
+     "people": [
+      [
+       "Ria",
+       "b2_school_kid_f.png"
+      ]
+     ],
+     "before": "Paladins fight fair. Ready?",
+     "win": "A fair fight, and a fair win.",
+     "lose": "A fair fight, and a fair loss.",
+     "after": "Keep your guard up, paladin.",
+     "mons": [
+      {
+       "id": 516,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 407,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 214,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 512,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 121,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 514,
+       "item": "SHELL_BELL"
+      }
+     ]
+    }
+   ]
+  },
+  "Single_3": {
+   "type": "SINGLE",
+   "trainers": [
+    {
+     "name": "Ada",
+     "class": "BLACK BELT",
+     "sprite": "b2_battle_girl.png",
+     "woman": true,
+     "people": [
+      [
+       "Ada",
+       "b2_battle_girl.png"
+      ]
+     ],
+     "before": "You came all this way for a tower? So did I!",
+     "win": "Good luck up there!",
+     "lose": "I'll climb faster next time.",
+     "after": "The view gets better every floor.",
+     "mons": [
+      {
+       "id": 106,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 539,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 107,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 620,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 68,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 297,
+       "item": "LEFTOVERS"
+      }
+     ]
+    }
+   ]
+  },
+  "Double_3": {
+   "type": "DOUBLE",
+   "trainers": [
+    {
+     "name": "Bo & Hal",
+     "class": "VETERAN",
+     "sprite": "b2_veteran_m.png",
+     "woman": false,
+     "people": [
+      [
+       "Bo",
+       "b2_veteran_m.png"
+      ],
+      [
+       "Hal",
+       "b2_veteran_m.png"
+      ]
+     ],
+     "before": "Paladins fight fair. Ready?",
+     "win": "A fair fight, and a fair win.",
+     "lose": "A fair fight, and a fair loss.",
+     "after": "Keep your guard up, paladin.",
+     "mons": [
+      {
+       "id": 376,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 143,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 212,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 6,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 330,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 248,
+       "item": "QUICK_CLAW"
+      }
+     ]
+    },
+    {
+     "name": "Bo & Hal",
+     "class": "VETERAN",
+     "sprite": "b2_veteran_m.png",
+     "woman": false,
+     "people": [
+      [
+       "Bo",
+       "b2_veteran_m.png"
+      ],
+      [
+       "Hal",
+       "b2_veteran_m.png"
+      ]
+     ],
+     "before": "You came all this way for a tower? So did I!",
+     "win": "Good luck up there!",
+     "lose": "I'll climb faster next time.",
+     "after": "The view gets better every floor.",
+     "mons": [
+      {
+       "id": 3,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 350,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 9,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 468,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 589,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 330,
+       "item": "QUICK_CLAW"
+      }
+     ]
+    }
+   ]
+  },
+  "Knockout_3": {
+   "type": "KNOCKOUT",
+   "trainers": [
+    {
+     "name": "Ivy",
+     "class": "FISHERMAN",
+     "sprite": "b2_fisherman.png",
+     "woman": true,
+     "people": [
+      [
+       "Ivy",
+       "b2_fisherman.png"
+      ]
+     ],
+     "before": "I trained on the beach every morning for this!",
+     "win": "The sea's on my side today!",
+     "lose": "I need more mornings on that beach.",
+     "after": "The stairs are open. Go on!",
+     "mons": [
+      {
+       "id": 340,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 321,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 119,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 130,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 350,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 537,
+       "item": "SITRUS_BERRY"
+      }
+     ]
+    },
+    {
+     "name": "Neo",
+     "class": "FISHERMAN",
+     "sprite": "b2_fisherman.png",
+     "woman": false,
+     "people": [
+      [
+       "Neo",
+       "b2_fisherman.png"
+      ]
+     ],
+     "before": "Paladins fight fair. Ready?",
+     "win": "A fair fight, and a fair win.",
+     "lose": "A fair fight, and a fair loss.",
+     "after": "Keep your guard up, paladin.",
+     "mons": [
+      {
+       "id": 593,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 423,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 130,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 119,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 321,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 537,
+       "item": "LUM_BERRY"
+      }
+     ]
+    },
+    {
+     "name": "Una",
+     "class": "FISHERMAN",
+     "sprite": "b2_fisherman.png",
+     "woman": true,
+     "people": [
+      [
+       "Una",
+       "b2_fisherman.png"
+      ]
+     ],
+     "before": "You came all this way for a tower? So did I!",
+     "win": "Good luck up there!",
+     "lose": "I'll climb faster next time.",
+     "after": "The view gets better every floor.",
+     "mons": [
+      {
+       "id": 423,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 321,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 130,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 224,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 350,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 537,
+       "item": "SHELL_BELL"
+      }
+     ]
+    }
+   ]
+  },
+  "Single_4": {
+   "type": "SINGLE",
+   "trainers": [
+    {
+     "name": "Kai",
+     "class": "PSYCHIC",
+     "sprite": "b2_psychic_m.png",
+     "woman": false,
+     "people": [
+      [
+       "Kai",
+       "b2_psychic_m.png"
+      ]
+     ],
+     "before": "I trained on the beach every morning for this!",
+     "win": "The sea's on my side today!",
+     "lose": "I need more mornings on that beach.",
+     "after": "The stairs are open. Go on!",
+     "mons": [
+      {
+       "id": 437,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 576,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 429,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 282,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 561,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 196,
+       "item": "BRIGHT_POWDER"
+      }
+     ]
+    }
+   ]
+  },
+  "Double_4": {
+   "type": "DOUBLE",
+   "trainers": [
+    {
+     "name": "Lea & Tor",
+     "class": "POKEMON BREEDER",
+     "sprite": "b2_breeder_f.png",
+     "woman": true,
+     "people": [
+      [
+       "Lea",
+       "b2_breeder_f.png"
+      ],
+      [
+       "Tor",
+       "b2_breeder.png"
+      ]
+     ],
+     "before": "This floor is mine. Show me how you got here!",
+     "win": "Ha! Back to the lobby with you!",
+     "lose": "Fine, fine. Up you go.",
+     "after": "Say hi to the owner for me.",
+     "mons": [
+      {
+       "id": 241,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 289,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 508,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 128,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 573,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 242,
+       "item": "SHELL_BELL"
+      }
+     ]
+    },
+    {
+     "name": "Lea & Tor",
+     "class": "POKEMON BREEDER",
+     "sprite": "b2_breeder.png",
+     "woman": false,
+     "people": [
+      [
+       "Lea",
+       "b2_breeder_f.png"
+      ],
+      [
+       "Tor",
+       "b2_breeder.png"
+      ]
+     ],
+     "before": "Paladins fight fair. Ready?",
+     "win": "A fair fight, and a fair win.",
+     "lose": "A fair fight, and a fair loss.",
+     "after": "Keep your guard up, paladin.",
+     "mons": [
+      {
+       "id": 289,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 128,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 241,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 143,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 113,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 573,
+       "item": "CHOICE_SCARF"
+      }
+     ]
+    }
+   ]
+  },
+  "Knockout_4": {
+   "type": "KNOCKOUT",
+   "trainers": [
+    {
+     "name": "Ben",
+     "class": "HARLEQUIN",
+     "sprite": "b2_harlequin.png",
+     "woman": false,
+     "people": [
+      [
+       "Ben",
+       "b2_harlequin.png"
+      ]
+     ],
+     "before": "This floor is mine. Show me how you got here!",
+     "win": "Ha! Back to the lobby with you!",
+     "lose": "Fine, fine. Up you go.",
+     "after": "Say hi to the owner for me.",
+     "mons": [
+      {
+       "id": 571,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 122,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 94,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 237,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 477,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 439,
+       "item": "FOCUS_SASH"
+      }
+     ]
+    },
+    {
+     "name": "Fern",
+     "class": "HARLEQUIN",
+     "sprite": "b2_harlequin.png",
+     "woman": true,
+     "people": [
+      [
+       "Fern",
+       "b2_harlequin.png"
+      ]
+     ],
+     "before": "I trained on the beach every morning for this!",
+     "win": "The sea's on my side today!",
+     "lose": "I need more mornings on that beach.",
+     "after": "The stairs are open. Go on!",
+     "mons": [
+      {
+       "id": 237,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 609,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 477,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 439,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 122,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 571,
+       "item": "LIFE_ORB"
+      }
+     ]
+    },
+    {
+     "name": "Rowan",
+     "class": "HARLEQUIN",
+     "sprite": "b2_harlequin.png",
+     "woman": false,
+     "people": [
+      [
+       "Rowan",
+       "b2_harlequin.png"
+      ]
+     ],
+     "before": "This floor is mine. Show me how you got here!",
+     "win": "Ha! Back to the lobby with you!",
+     "lose": "Fine, fine. Up you go.",
+     "after": "Say hi to the owner for me.",
+     "mons": [
+      {
+       "id": 477,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 571,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 237,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 122,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 609,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 439,
+       "item": "BRIGHT_POWDER"
+      }
+     ]
+    }
+   ]
+  },
+  "Single_5": {
+   "type": "SINGLE",
+   "trainers": [
+    {
+     "name": "Roy",
+     "class": "BACKPACKER",
+     "sprite": "b2_backpacker_m.png",
+     "woman": false,
+     "people": [
+      [
+       "Roy",
+       "b2_backpacker_m.png"
+      ]
+     ],
+     "before": "You came all this way for a tower? So did I!",
+     "win": "Good luck up there!",
+     "lose": "I'll climb faster next time.",
+     "after": "The view gets better every floor.",
+     "mons": [
+      {
+       "id": 530,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 232,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 208,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 598,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 76,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 31,
+       "item": "BRIGHT_POWDER"
+      }
+     ]
+    }
+   ]
+  },
+  "Double_5": {
+   "type": "DOUBLE",
+   "trainers": [
+    {
+     "name": "Dex & Zed",
+     "class": "PSYCHIC",
+     "sprite": "b2_psychic_m.png",
+     "woman": false,
+     "people": [
+      [
+       "Dex",
+       "b2_psychic_m.png"
+      ],
+      [
+       "Zed",
+       "b2_psychic_m.png"
+      ]
+     ],
+     "before": "I trained on the beach every morning for this!",
+     "win": "The sea's on my side today!",
+     "lose": "I need more mornings on that beach.",
+     "after": "The stairs are open. Go on!",
+     "mons": [
+      {
+       "id": 518,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 65,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 437,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 196,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 561,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 606,
+       "item": "BRIGHT_POWDER"
+      }
+     ]
+    },
+    {
+     "name": "Dex & Zed",
+     "class": "PSYCHIC",
+     "sprite": "b2_psychic_m.png",
+     "woman": false,
+     "people": [
+      [
+       "Dex",
+       "b2_psychic_m.png"
+      ],
+      [
+       "Zed",
+       "b2_psychic_m.png"
+      ]
+     ],
+     "before": "This floor is mine. Show me how you got here!",
+     "win": "Ha! Back to the lobby with you!",
+     "lose": "Fine, fine. Up you go.",
+     "after": "Say hi to the owner for me.",
+     "mons": [
+      {
+       "id": 561,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 518,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 437,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 196,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 576,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 606,
+       "item": "SITRUS_BERRY"
+      }
+     ]
+    }
+   ]
+  },
+  "Knockout_5": {
+   "type": "KNOCKOUT",
+   "trainers": [
+    {
+     "name": "Tim",
+     "class": "DANCER",
+     "sprite": "b2_dancer.png",
+     "woman": false,
+     "people": [
+      [
+       "Tim",
+       "b2_dancer.png"
+      ]
+     ],
+     "before": "This floor is mine. Show me how you got here!",
+     "win": "Ha! Back to the lobby with you!",
+     "lose": "Fine, fine. Up you go.",
+     "after": "Say hi to the owner for me.",
+     "mons": [
+      {
+       "id": 297,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 571,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 124,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 315,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 413,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 549,
+       "item": "BRIGHT_POWDER"
+      }
+     ]
+    },
+    {
+     "name": "Mae",
+     "class": "DANCER",
+     "sprite": "b2_dancer.png",
+     "woman": true,
+     "people": [
+      [
+       "Mae",
+       "b2_dancer.png"
+      ]
+     ],
+     "before": "Paladins fight fair. Ready?",
+     "win": "A fair fight, and a fair win.",
+     "lose": "A fair fight, and a fair loss.",
+     "after": "Keep your guard up, paladin.",
+     "mons": [
+      {
+       "id": 407,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 413,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 315,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 124,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 571,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 549,
+       "item": "EXPERT_BELT"
+      }
+     ]
+    },
+    {
+     "name": "Ned",
+     "class": "DANCER",
+     "sprite": "b2_dancer.png",
+     "woman": false,
+     "people": [
+      [
+       "Ned",
+       "b2_dancer.png"
+      ]
+     ],
+     "before": "You came all this way for a tower? So did I!",
+     "win": "Good luck up there!",
+     "lose": "I'll climb faster next time.",
+     "after": "The view gets better every floor.",
+     "mons": [
+      {
+       "id": 538,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 407,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 297,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 413,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 549,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 124,
+       "item": "FOCUS_SASH"
+      }
+     ]
+    }
+   ]
+  },
+  "Single_6": {
+   "type": "SINGLE",
+   "trainers": [
+    {
+     "name": "Gus",
+     "class": "SOCIALITE",
+     "sprite": "b2_gentleman.png",
+     "woman": false,
+     "people": [
+      [
+       "Gus",
+       "b2_gentleman.png"
+      ]
+     ],
+     "before": "You came all this way for a tower? So did I!",
+     "win": "Good luck up there!",
+     "lose": "I'll climb faster next time.",
+     "after": "The view gets better every floor.",
+     "mons": [
+      {
+       "id": 124,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 36,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 421,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 417,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 40,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 241,
+       "item": "QUICK_CLAW"
+      }
+     ]
+    }
+   ]
+  },
+  "Double_6": {
+   "type": "DOUBLE",
+   "trainers": [
+    {
+     "name": "Pike & Rod",
+     "class": "SWIMMER",
+     "sprite": "b2_swimmer_m.png",
+     "woman": false,
+     "people": [
+      [
+       "Pike",
+       "b2_swimmer_m.png"
+      ],
+      [
+       "Rod",
+       "b2_swimmer_m.png"
+      ]
+     ],
+     "before": "Paladins fight fair. Ready?",
+     "win": "A fair fight, and a fair win.",
+     "lose": "A fair fight, and a fair loss.",
+     "after": "Keep your guard up, paladin.",
+     "mons": [
+      {
+       "id": 73,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 9,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 319,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 594,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 350,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 186,
+       "item": "FOCUS_SASH"
+      }
+     ]
+    },
+    {
+     "name": "Pike & Rod",
+     "class": "SWIMMER",
+     "sprite": "b2_swimmer_m.png",
+     "woman": false,
+     "people": [
+      [
+       "Pike",
+       "b2_swimmer_m.png"
+      ],
+      [
+       "Rod",
+       "b2_swimmer_m.png"
+      ]
+     ],
+     "before": "You came all this way for a tower? So did I!",
+     "win": "Good luck up there!",
+     "lose": "I'll climb faster next time.",
+     "after": "The view gets better every floor.",
+     "mons": [
+      {
+       "id": 131,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 319,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 9,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 260,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 73,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 593,
+       "item": "FOCUS_SASH"
+      }
+     ]
+    }
+   ]
+  },
+  "Knockout_6": {
+   "type": "KNOCKOUT",
+   "trainers": [
+    {
+     "name": "Jules",
+     "class": "GENTLEMAN",
+     "sprite": "b2_gentleman.png",
+     "woman": false,
+     "people": [
+      [
+       "Jules",
+       "b2_gentleman.png"
+      ]
+     ],
+     "before": "Paladins fight fair. Ready?",
+     "win": "A fair fight, and a fair win.",
+     "lose": "A fair fight, and a fair loss.",
+     "after": "Keep your guard up, paladin.",
+     "mons": [
+      {
+       "id": 407,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 277,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 503,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 534,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 614,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 128,
+       "item": "EXPERT_BELT"
+      }
+     ]
+    },
+    {
+     "name": "Nia",
+     "class": "GENTLEMAN",
+     "sprite": "b2_lady.png",
+     "woman": true,
+     "people": [
+      [
+       "Nia",
+       "b2_lady.png"
+      ]
+     ],
+     "before": "Paladins fight fair. Ready?",
+     "win": "A fair fight, and a fair win.",
+     "lose": "A fair fight, and a fair loss.",
+     "after": "Keep your guard up, paladin.",
+     "mons": [
+      {
+       "id": 635,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 212,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 59,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 407,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 277,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 534,
+       "item": "CHOICE_SCARF"
+      }
+     ]
+    },
+    {
+     "name": "Coco",
+     "class": "GENTLEMAN",
+     "sprite": "b2_lady.png",
+     "woman": true,
+     "people": [
+      [
+       "Coco",
+       "b2_lady.png"
+      ]
+     ],
+     "before": "This floor is mine. Show me how you got here!",
+     "win": "Ha! Back to the lobby with you!",
+     "lose": "Fine, fine. Up you go.",
+     "after": "Say hi to the owner for me.",
+     "mons": [
+      {
+       "id": 212,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 503,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 59,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 407,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 635,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 277,
+       "item": "QUICK_CLAW"
+      }
+     ]
+    }
+   ]
+  },
+  "Single_7": {
+   "type": "SINGLE",
+   "trainers": [
+    {
+     "name": "Hugo",
+     "class": "POKEMON RANGER",
+     "sprite": "b2_ranger_m.png",
+     "woman": false,
+     "people": [
+      [
+       "Hugo",
+       "b2_ranger_m.png"
+      ]
+     ],
+     "before": "This floor is mine. Show me how you got here!",
+     "win": "Ha! Back to the lobby with you!",
+     "lose": "Fine, fine. Up you go.",
+     "after": "Say hi to the owner for me.",
+     "mons": [
+      {
+       "id": 357,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 254,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 591,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 154,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 465,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 555,
+       "item": "FOCUS_SASH"
+      }
+     ]
+    }
+   ]
+  },
+  "Double_7": {
+   "type": "DOUBLE",
+   "trainers": [
+    {
+     "name": "Basil & Wren",
+     "class": "HIKER",
+     "sprite": "b2_hiker.png",
+     "woman": false,
+     "people": [
+      [
+       "Basil",
+       "b2_hiker.png"
+      ],
+      [
+       "Wren",
+       "b2_hiker.png"
+      ]
+     ],
+     "before": "I trained on the beach every morning for this!",
+     "win": "The sea's on my side today!",
+     "lose": "I need more mornings on that beach.",
+     "after": "The stairs are open. Go on!",
+     "mons": [
+      {
+       "id": 95,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 141,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 112,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 558,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 526,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 232,
+       "item": "EXPERT_BELT"
+      }
+     ]
+    },
+    {
+     "name": "Basil & Wren",
+     "class": "HIKER",
+     "sprite": "b2_hiker.png",
+     "woman": true,
+     "people": [
+      [
+       "Basil",
+       "b2_hiker.png"
+      ],
+      [
+       "Wren",
+       "b2_hiker.png"
+      ]
+     ],
+     "before": "I trained on the beach every morning for this!",
+     "win": "The sea's on my side today!",
+     "lose": "I need more mornings on that beach.",
+     "after": "The stairs are open. Go on!",
+     "mons": [
+      {
+       "id": 95,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 141,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 185,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 232,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 526,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 142,
+       "item": "EXPERT_BELT"
+      }
+     ]
+    }
+   ]
+  },
+  "Knockout_7": {
+   "type": "KNOCKOUT",
+   "trainers": [
+    {
+     "name": "Vic",
+     "class": "SCIENTIST",
+     "sprite": "b2_scientist_m.png",
+     "woman": false,
+     "people": [
+      [
+       "Vic",
+       "b2_scientist_m.png"
+      ]
+     ],
+     "before": "Paladins fight fair. Ready?",
+     "win": "A fair fight, and a fair win.",
+     "lose": "A fair fight, and a fair loss.",
+     "after": "Keep your guard up, paladin.",
+     "mons": [
+      {
+       "id": 462,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 601,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 628,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 476,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 137,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 233,
+       "item": "FOCUS_SASH"
+      }
+     ]
+    },
+    {
+     "name": "Ona",
+     "class": "SCIENTIST",
+     "sprite": "b2_scientist_f.png",
+     "woman": true,
+     "people": [
+      [
+       "Ona",
+       "b2_scientist_f.png"
+      ]
+     ],
+     "before": "Paladins fight fair. Ready?",
+     "win": "A fair fight, and a fair win.",
+     "lose": "A fair fight, and a fair loss.",
+     "after": "Keep your guard up, paladin.",
+     "mons": [
+      {
+       "id": 376,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 628,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 233,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 82,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 474,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 101,
+       "item": "LUM_BERRY"
+      }
+     ]
+    },
+    {
+     "name": "Faye",
+     "class": "SCIENTIST",
+     "sprite": "b2_scientist_f.png",
+     "woman": true,
+     "people": [
+      [
+       "Faye",
+       "b2_scientist_f.png"
+      ]
+     ],
+     "before": "I trained on the beach every morning for this!",
+     "win": "The sea's on my side today!",
+     "lose": "I need more mornings on that beach.",
+     "after": "The stairs are open. Go on!",
+     "mons": [
+      {
+       "id": 101,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 82,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 474,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 137,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 601,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 476,
+       "item": "SITRUS_BERRY"
+      }
+     ]
+    }
+   ]
+  },
+  "Single_8": {
+   "type": "SINGLE",
+   "trainers": [
+    {
+     "name": "Rex",
+     "class": "ACE TRAINER",
+     "sprite": "b2_ace_trainer_m.png",
+     "woman": false,
+     "people": [
+      [
+       "Rex",
+       "b2_ace_trainer_m.png"
+      ]
+     ],
+     "before": "I trained on the beach every morning for this!",
+     "win": "The sea's on my side today!",
+     "lose": "I need more mornings on that beach.",
+     "after": "The stairs are open. Go on!",
+     "mons": [
+      {
+       "id": 637,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 609,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 628,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 149,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 373,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 530,
+       "item": "FOCUS_SASH"
+      }
+     ]
+    }
+   ]
+  },
+  "Double_8": {
+   "type": "DOUBLE",
+   "trainers": [
+    {
+     "name": "Iggy & Lox",
+     "class": "POKEMON RANGER",
+     "sprite": "b2_ranger_m.png",
+     "woman": false,
+     "people": [
+      [
+       "Iggy",
+       "b2_ranger_m.png"
+      ],
+      [
+       "Lox",
+       "b2_ranger_m.png"
+      ]
+     ],
+     "before": "I trained on the beach every morning for this!",
+     "win": "The sea's on my side today!",
+     "lose": "I need more mornings on that beach.",
+     "after": "The stairs are open. Go on!",
+     "mons": [
+      {
+       "id": 497,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 555,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 591,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 3,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 357,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 549,
+       "item": "FOCUS_SASH"
+      }
+     ]
+    },
+    {
+     "name": "Iggy & Lox",
+     "class": "POKEMON RANGER",
+     "sprite": "b2_ranger_m.png",
+     "woman": false,
+     "people": [
+      [
+       "Iggy",
+       "b2_ranger_m.png"
+      ],
+      [
+       "Lox",
+       "b2_ranger_m.png"
+      ]
+     ],
+     "before": "This floor is mine. Show me how you got here!",
+     "win": "Ha! Back to the lobby with you!",
+     "lose": "Fine, fine. Up you go.",
+     "after": "Say hi to the owner for me.",
+     "mons": [
+      {
+       "id": 555,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 591,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 154,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 357,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 465,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 254,
+       "item": "SHELL_BELL"
+      }
+     ]
+    }
+   ]
+  },
+  "Knockout_8": {
+   "type": "KNOCKOUT",
+   "trainers": [
+    {
+     "name": "Ula",
+     "class": "POKEFAN",
+     "sprite": "b2_pokefan_f.png",
+     "woman": true,
+     "people": [
+      [
+       "Ula",
+       "b2_pokefan_f.png"
+      ]
+     ],
+     "before": "You came all this way for a tower? So did I!",
+     "win": "Good luck up there!",
+     "lose": "I'll climb faster next time.",
+     "after": "The view gets better every floor.",
+     "mons": [
+      {
+       "id": 518,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 26,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 184,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 183,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 301,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 428,
+       "item": "SHELL_BELL"
+      }
+     ]
+    },
+    {
+     "name": "Pom",
+     "class": "POKEFAN",
+     "sprite": "b2_pokefan_f.png",
+     "woman": true,
+     "people": [
+      [
+       "Pom",
+       "b2_pokefan_f.png"
+      ]
+     ],
+     "before": "You came all this way for a tower? So did I!",
+     "win": "Good luck up there!",
+     "lose": "I'll climb faster next time.",
+     "after": "The view gets better every floor.",
+     "mons": [
+      {
+       "id": 36,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 587,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 183,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 184,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 301,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 26,
+       "item": "LIFE_ORB"
+      }
+     ]
+    },
+    {
+     "name": "Fifi",
+     "class": "POKEFAN",
+     "sprite": "b2_pokefan_f.png",
+     "woman": true,
+     "people": [
+      [
+       "Fifi",
+       "b2_pokefan_f.png"
+      ]
+     ],
+     "before": "You came all this way for a tower? So did I!",
+     "win": "Good luck up there!",
+     "lose": "I'll climb faster next time.",
+     "after": "The view gets better every floor.",
+     "mons": [
+      {
+       "id": 301,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 184,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 587,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 518,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 26,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 183,
+       "item": "SITRUS_BERRY"
+      }
+     ]
+    }
+   ]
+  },
+  "Mixed_1": {
+   "type": "SINGLE",
+   "trainers": [
+    {
+     "name": "Alma",
+     "class": "VETERAN",
+     "sprite": "b2_veteran_f.png",
+     "woman": true,
+     "people": [
+      [
+       "Alma",
+       "b2_veteran_f.png"
+      ]
+     ],
+     "before": "You came all this way for a tower? So did I!",
+     "win": "Good luck up there!",
+     "lose": "I'll climb faster next time.",
+     "after": "The view gets better every floor.",
+     "mons": [
+      {
+       "id": 330,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 59,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 143,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 3,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 212,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 130,
+       "item": "QUICK_CLAW"
+      }
+     ]
+    }
+   ]
+  },
+  "Mixed_2": {
+   "type": "DOUBLE",
+   "trainers": [
+    {
+     "name": "Moss & Kip",
+     "class": "TWINS",
+     "sprite": "b2_twins.png",
+     "woman": false,
+     "people": [
+      [
+       "Moss",
+       "b2_twins.png"
+      ],
+      [
+       "Kip",
+       "b2_twins.png"
+      ]
+     ],
+     "before": "Paladins fight fair. Ready?",
+     "win": "A fair fight, and a fair win.",
+     "lose": "A fair fight, and a fair loss.",
+     "after": "Keep your guard up, paladin.",
+     "mons": [
+      {
+       "id": 298,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 36,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 184,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 587,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 417,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 25,
+       "item": "SHELL_BELL"
+      }
+     ]
+    },
+    {
+     "name": "Moss & Kip",
+     "class": "TWINS",
+     "sprite": "b2_twins.png",
+     "woman": false,
+     "people": [
+      [
+       "Moss",
+       "b2_twins.png"
+      ],
+      [
+       "Kip",
+       "b2_twins.png"
+      ]
+     ],
+     "before": "You came all this way for a tower? So did I!",
+     "win": "Good luck up there!",
+     "lose": "I'll climb faster next time.",
+     "after": "The view gets better every floor.",
+     "mons": [
+      {
+       "id": 298,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 183,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 184,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 587,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 40,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 36,
+       "item": "LEFTOVERS"
+      }
+     ]
+    }
+   ]
+  },
+  "Mixed_3": {
+   "type": "KNOCKOUT",
+   "trainers": [
+    {
+     "name": "Tess",
+     "class": "DEPOT AGENT",
+     "sprite": "b2_depot_agent.png",
+     "woman": true,
+     "people": [
+      [
+       "Tess",
+       "b2_depot_agent.png"
+      ]
+     ],
+     "before": "I trained on the beach every morning for this!",
+     "win": "The sea's on my side today!",
+     "lose": "I need more mornings on that beach.",
+     "after": "The stairs are open. Go on!",
+     "mons": [
+      {
+       "id": 625,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 462,
+       "item": "LEFTOVERS"
+      },
+      {
+       "id": 376,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 604,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 110,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 89,
+       "item": "BRIGHT_POWDER"
+      }
+     ]
+    },
+    {
+     "name": "Opal",
+     "class": "DEPOT AGENT",
+     "sprite": "b2_depot_agent.png",
+     "woman": true,
+     "people": [
+      [
+       "Opal",
+       "b2_depot_agent.png"
+      ]
+     ],
+     "before": "I trained on the beach every morning for this!",
+     "win": "The sea's on my side today!",
+     "lose": "I need more mornings on that beach.",
+     "after": "The stairs are open. Go on!",
+     "mons": [
+      {
+       "id": 89,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 625,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 208,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 376,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 462,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 76,
+       "item": "SITRUS_BERRY"
+      }
+     ]
+    },
+    {
+     "name": "Rue",
+     "class": "DEPOT AGENT",
+     "sprite": "b2_depot_agent.png",
+     "woman": true,
+     "people": [
+      [
+       "Rue",
+       "b2_depot_agent.png"
+      ]
+     ],
+     "before": "I trained on the beach every morning for this!",
+     "win": "The sea's on my side today!",
+     "lose": "I need more mornings on that beach.",
+     "after": "The stairs are open. Go on!",
+     "mons": [
+      {
+       "id": 376,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 625,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 604,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 601,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 89,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 462,
+       "item": "EXPERT_BELT"
+      }
+     ]
+    }
+   ]
+  },
+  "Mixed_4": {
+   "type": "SINGLE",
+   "trainers": [
+    {
+     "name": "Sid",
+     "class": "PSYCHIC",
+     "sprite": "b2_psychic_m.png",
+     "woman": false,
+     "people": [
+      [
+       "Sid",
+       "b2_psychic_m.png"
+      ]
+     ],
+     "before": "I trained on the beach every morning for this!",
+     "win": "The sea's on my side today!",
+     "lose": "I need more mornings on that beach.",
+     "after": "The stairs are open. Go on!",
+     "mons": [
+      {
+       "id": 429,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 576,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 65,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 606,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 437,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 579,
+       "item": "FOCUS_SASH"
+      }
+     ]
+    }
+   ]
+  },
+  "Mixed_5": {
+   "type": "DOUBLE",
+   "trainers": [
+    {
+     "name": "Gwen & Lark",
+     "class": "SWIMMER",
+     "sprite": "b2_swimmer_f.png",
+     "woman": true,
+     "people": [
+      [
+       "Gwen",
+       "b2_swimmer_f.png"
+      ],
+      [
+       "Lark",
+       "b2_swimmer_f.png"
+      ]
+     ],
+     "before": "You came all this way for a tower? So did I!",
+     "win": "Good luck up there!",
+     "lose": "I'll climb faster next time.",
+     "after": "The view gets better every floor.",
+     "mons": [
+      {
+       "id": 121,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 131,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 365,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 350,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 594,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 9,
+       "item": "EXPERT_BELT"
+      }
+     ]
+    },
+    {
+     "name": "Gwen & Lark",
+     "class": "SWIMMER",
+     "sprite": "b2_swimmer_f.png",
+     "woman": true,
+     "people": [
+      [
+       "Gwen",
+       "b2_swimmer_f.png"
+      ],
+      [
+       "Lark",
+       "b2_swimmer_f.png"
+      ]
+     ],
+     "before": "Paladins fight fair. Ready?",
+     "win": "A fair fight, and a fair win.",
+     "lose": "A fair fight, and a fair loss.",
+     "after": "Keep your guard up, paladin.",
+     "mons": [
+      {
+       "id": 365,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 594,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 260,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 272,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 134,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 350,
+       "item": "LIFE_ORB"
+      }
+     ]
+    }
+   ]
+  },
+  "Mixed_6": {
+   "type": "KNOCKOUT",
+   "trainers": [
+    {
+     "name": "Beau",
+     "class": "PARASOL LADY",
+     "sprite": "b2_parasol_lady.png",
+     "woman": false,
+     "people": [
+      [
+       "Beau",
+       "b2_parasol_lady.png"
+      ]
+     ],
+     "before": "This floor is mine. Show me how you got here!",
+     "win": "Ha! Back to the lobby with you!",
+     "lose": "Fine, fine. Up you go.",
+     "after": "Say hi to the owner for me.",
+     "mons": [
+      {
+       "id": 186,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 419,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 272,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 184,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 593,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 423,
+       "item": "EXPERT_BELT"
+      }
+     ]
+    },
+    {
+     "name": "Tula",
+     "class": "PARASOL LADY",
+     "sprite": "b2_parasol_lady.png",
+     "woman": true,
+     "people": [
+      [
+       "Tula",
+       "b2_parasol_lady.png"
+      ]
+     ],
+     "before": "I trained on the beach every morning for this!",
+     "win": "The sea's on my side today!",
+     "lose": "I need more mornings on that beach.",
+     "after": "The stairs are open. Go on!",
+     "mons": [
+      {
+       "id": 36,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 184,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 186,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 423,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 593,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 272,
+       "item": "QUICK_CLAW"
+      }
+     ]
+    },
+    {
+     "name": "Nell",
+     "class": "PARASOL LADY",
+     "sprite": "b2_parasol_lady.png",
+     "woman": true,
+     "people": [
+      [
+       "Nell",
+       "b2_parasol_lady.png"
+      ]
+     ],
+     "before": "I trained on the beach every morning for this!",
+     "win": "The sea's on my side today!",
+     "lose": "I need more mornings on that beach.",
+     "after": "The stairs are open. Go on!",
+     "mons": [
+      {
+       "id": 419,
+       "item": "QUICK_CLAW"
+      },
+      {
+       "id": 36,
+       "item": "BRIGHT_POWDER"
+      },
+      {
+       "id": 423,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 184,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 593,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 350,
+       "item": "LUM_BERRY"
+      }
+     ]
+    }
+   ]
+  },
+  "Mixed_7": {
+   "type": "SINGLE",
+   "trainers": [
+    {
+     "name": "Dot",
+     "class": "BLACK BELT",
+     "sprite": "b2_battle_girl.png",
+     "woman": true,
+     "people": [
+      [
+       "Dot",
+       "b2_battle_girl.png"
+      ]
+     ],
+     "before": "I trained on the beach every morning for this!",
+     "win": "The sea's on my side today!",
+     "lose": "I need more mornings on that beach.",
+     "after": "The stairs are open. Go on!",
+     "mons": [
+      {
+       "id": 106,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 237,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 107,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 538,
+       "item": "EXPERT_BELT"
+      },
+      {
+       "id": 448,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 297,
+       "item": "BRIGHT_POWDER"
+      }
+     ]
+    }
+   ]
+  },
+  "Mixed_8": {
+   "type": "DOUBLE",
+   "trainers": [
+    {
+     "name": "Remy & Juno",
+     "class": "ACE TRAINER",
+     "sprite": "b2_ace_trainer_m.png",
+     "woman": false,
+     "people": [
+      [
+       "Remy",
+       "b2_ace_trainer_m.png"
+      ],
+      [
+       "Juno",
+       "b2_ace_trainer_f.png"
+      ]
+     ],
+     "before": "Paladins fight fair. Ready?",
+     "win": "A fair fight, and a fair win.",
+     "lose": "A fair fight, and a fair loss.",
+     "after": "Keep your guard up, paladin.",
+     "mons": [
+      {
+       "id": 248,
+       "item": "LIFE_ORB"
+      },
+      {
+       "id": 373,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 553,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 609,
+       "item": "FOCUS_SASH"
+      },
+      {
+       "id": 571,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 635,
+       "item": "SITRUS_BERRY"
+      }
+     ]
+    },
+    {
+     "name": "Remy & Juno",
+     "class": "ACE TRAINER",
+     "sprite": "b2_ace_trainer_f.png",
+     "woman": true,
+     "people": [
+      [
+       "Remy",
+       "b2_ace_trainer_m.png"
+      ],
+      [
+       "Juno",
+       "b2_ace_trainer_f.png"
+      ]
+     ],
+     "before": "Paladins fight fair. Ready?",
+     "win": "A fair fight, and a fair win.",
+     "lose": "A fair fight, and a fair loss.",
+     "after": "Keep your guard up, paladin.",
+     "mons": [
+      {
+       "id": 628,
+       "item": "SITRUS_BERRY"
+      },
+      {
+       "id": 553,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 571,
+       "item": "LUM_BERRY"
+      },
+      {
+       "id": 604,
+       "item": "CHOICE_SCARF"
+      },
+      {
+       "id": 149,
+       "item": "SHELL_BELL"
+      },
+      {
+       "id": 609,
+       "item": "CHOICE_SCARF"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "prizes": {
+  "SINGLE": "PROTECTOR",
+  "DOUBLE": "ELECTIRIZER",
+  "KNOCKOUT": "MAGMARIZER",
+  "MIXED": "DUBIOUS_DISC"
+ },
+ "pick": {
+  "SINGLE": [
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    4
+   ]
+  ],
+  "DOUBLE": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    1,
+    5
+   ]
+  ],
+  "KNOCKOUT": [
+   [
+    0,
+    2,
+    4
+   ],
+   [
+    1,
+    3,
+    5
+   ],
+   [
+    2,
+    3,
+    1
+   ],
+   [
+    3,
+    4,
+    0
+   ],
+   [
+    4,
+    1,
+    2
+   ],
+   [
+    5,
+    0,
+    3
+   ],
+   [
+    0,
+    5,
+    2
+   ],
+   [
+    1,
+    4,
+    5
+   ]
+  ]
+ }
+}
