@@ -2035,8 +2035,682 @@
    ]
   },
   "HOENN": {
-   "file": "graphics/region_maps/hoenn.png",
+   "file": "graphics/region_maps/hoenn_painted.jpg",
+   "look": "painted",
    "points": {
+    "LITTLEROOT_TOWN": [
+     391,
+     833
+    ],
+    "OLDALE_TOWN": [
+     391,
+     712
+    ],
+    "DEWFORD_TOWN": [
+     271,
+     1011
+    ],
+    "LAVARIDGE_TOWN": [
+     450,
+     356
+    ],
+    "FALLARBOR_TOWN": [
+     332,
+     176
+    ],
+    "VERDANTURF_TOWN": [
+     391,
+     534
+    ],
+    "PACIFIDLOG_TOWN": [
+     1164,
+     773
+    ],
+    "PETALBURG_CITY": [
+     211,
+     712
+    ],
+    "SLATEPORT_CITY": [
+     628,
+     803
+    ],
+    "MAUVILLE_CITY": [
+     658,
+     534
+    ],
+    "RUSTBORO_CITY": [
+     152,
+     504
+    ],
+    "FORTREE_CITY": [
+     867,
+     176
+    ],
+    "LILYCOVE_CITY": [
+     1255,
+     356
+    ],
+    "MOSSDEEP_CITY": [
+     1611,
+     475
+    ],
+    "SOOTOPOLIS_CITY": [
+     1403,
+     593
+    ],
+    "EVER_GRANDE_CITY": [
+     1761,
+     682
+    ],
+    "HOENN_ROUTE_101": [
+     391,
+     773
+    ],
+    "HOENN_ROUTE_102": [
+     300,
+     712
+    ],
+    "HOENN_ROUTE_103": [
+     457,
+     649
+    ],
+    "HOENN_ROUTE_104": [
+     152,
+     653
+    ],
+    "HOENN_ROUTE_105": [
+     152,
+     833
+    ],
+    "HOENN_ROUTE_106": [
+     182,
+     981
+    ],
+    "HOENN_ROUTE_107": [
+     391,
+     1011
+    ],
+    "HOENN_ROUTE_108": [
+     545,
+     1011
+    ],
+    "HOENN_ROUTE_109": [
+     628,
+     951
+    ],
+    "HOENN_ROUTE_110": [
+     628,
+     653
+    ],
+    "HOENN_ROUTE_111": [
+     628,
+     325
+    ],
+    "HOENN_ROUTE_112": [
+     539,
+     356
+    ],
+    "HOENN_ROUTE_113": [
+     480,
+     176
+    ],
+    "HOENN_ROUTE_114": [
+     258,
+     176
+    ],
+    "HOENN_ROUTE_115": [
+     152,
+     356
+    ],
+    "HOENN_ROUTE_116": [
+     307,
+     475
+    ],
+    "HOENN_ROUTE_117": [
+     510,
+     534
+    ],
+    "HOENN_ROUTE_118": [
+     777,
+     534
+    ],
+    "HOENN_ROUTE_119": [
+     808,
+     325
+    ],
+    "HOENN_ROUTE_120": [
+     927,
+     283
+    ],
+    "HOENN_ROUTE_121": [
+     1075,
+     356
+    ],
+    "HOENN_ROUTE_122": [
+     1105,
+     478
+    ],
+    "HOENN_ROUTE_123": [
+     986,
+     534
+    ],
+    "HOENN_ROUTE_124": [
+     1433,
+     415
+    ],
+    "HOENN_ROUTE_125": [
+     1611,
+     386
+    ],
+    "HOENN_ROUTE_126": [
+     1403,
+     527
+    ],
+    "HOENN_ROUTE_127": [
+     1581,
+     593
+    ],
+    "HOENN_ROUTE_128": [
+     1620,
+     712
+    ],
+    "HOENN_ROUTE_129": [
+     1611,
+     773
+    ],
+    "HOENN_ROUTE_130": [
+     1463,
+     773
+    ],
+    "HOENN_ROUTE_131": [
+     1285,
+     773
+    ],
+    "HOENN_ROUTE_132": [
+     1075,
+     773
+    ],
+    "HOENN_ROUTE_133": [
+     927,
+     773
+    ],
+    "HOENN_ROUTE_134": [
+     747,
+     773
+    ],
+    "HOENN_ABANDONED_SHIP": [
+     510,
+     1011
+    ],
+    "HOENN_ANCIENT_TOMB": [
+     927,
+     318
+    ],
+    "HOENN_BATTLE_FRONTIER": [
+     1463,
+     909
+    ],
+    "HOENN_CAVE_OF_ORIGIN": [
+     1375,
+     573
+    ],
+    "HOENN_DESERT_RUINS": [
+     628,
+     363
+    ],
+    "HOENN_FIERY_PATH": [
+     576,
+     356
+    ],
+    "HOENN_GRANITE_CAVE": [
+     229,
+     1014
+    ],
+    "HOENN_ISLAND_CAVE": [
+     152,
+     773
+    ],
+    "HOENN_JAGGED_PASS": [
+     569,
+     297
+    ],
+    "HOENN_METEOR_FALLS": [
+     211,
+     297
+    ],
+    "HOENN_MIRAGE_ISLAND": [
+     1416,
+     773
+    ],
+    "HOENN_MT_CHIMNEY": [
+     510,
+     297
+    ],
+    "HOENN_MT_PYRE": [
+     1100,
+     443
+    ],
+    "HOENN_NEW_MAUVILLE": [
+     628,
+     593
+    ],
+    "HOENN_PETALBURG_WOODS": [
+     152,
+     618
+    ],
+    "HOENN_RUSTURF_TUNNEL": [
+     271,
+     475
+    ],
+    "HOENN_SAFARI_ZONE": [
+     1105,
+     297
+    ],
+    "HOENN_SCORCHED_SLAB": [
+     927,
+     176
+    ],
+    "HOENN_SEAFLOOR_CAVERN": [
+     1581,
+     712
+    ],
+    "HOENN_SEALED_CHAMBER": [
+     808,
+     773
+    ],
+    "HOENN_SHOAL_CAVE": [
+     1595,
+     435
+    ],
+    "HOENN_SKY_PILLAR": [
+     1346,
+     717
+    ],
+    "HOENN_SOUTHERN_ISLAND": [
+     867,
+     1011
+    ],
+    "HOENN_TEAM_HIDEOUT": [
+     1292,
+     356
+    ],
+    "HOENN_VICTORY_ROAD": [
+     1761,
+     719
+    ],
+    "HOENN_ALTERING_CAVE": [
+     421,
+     628
+    ],
+    "HOENN_ARTISAN_CAVE": [
+     1461,
+     943
+    ],
+    "HOENN_BATTLE_PYRAMID": [
+     1461,
+     876
+    ],
+    "HOENN_DESERT_UNDERPASS": [
+     291,
+     143
+    ],
+    "HOENN_MAGMA_HIDEOUT": [
+     543,
+     323
+    ],
+    "HOENN_MARINE_CAVE": [
+     152,
+     887
+    ],
+    "HOENN_MIRAGE_TOWER": [
+     628,
+     290
+    ],
+    "HOENN_OCEANIC_MUSEUM": [
+     642,
+     838
+    ],
+    "HOENN_SPACE_CENTER": [
+     1642,
+     464
+    ],
+    "HOENN_TERRA_CAVE": [
+     185,
+     223
+    ],
+    "HOENN_TRAINER_HILL": [
+     635,
+     475
+    ],
+    "HOENN_TRICK_HOUSE": [
+     628,
+     702
+    ],
+    "HOENN_WEATHER_INSTITUTE": [
+     808,
+     283
+    ]
+   },
+   "labels": [
+    [
+     "Littleroot Town",
+     391,
+     857,
+     "town",
+     null
+    ],
+    [
+     "Oldale Town",
+     503,
+     736,
+     "town",
+     null
+    ],
+    [
+     "Dewford Town",
+     271,
+     1035,
+     "town",
+     null
+    ],
+    [
+     "Lavaridge Town",
+     450,
+     380,
+     "town",
+     null
+    ],
+    [
+     "Fallarbor Town",
+     332,
+     200,
+     "town",
+     null
+    ],
+    [
+     "Verdanturf Town",
+     391,
+     558,
+     "town",
+     null
+    ],
+    [
+     "Pacifidlog Town",
+     1164,
+     797,
+     "town",
+     null
+    ],
+    [
+     "Petalburg City",
+     211,
+     736,
+     "city",
+     null
+    ],
+    [
+     "Slateport City",
+     628,
+     827,
+     "city",
+     null
+    ],
+    [
+     "Mauville City",
+     658,
+     558,
+     "city",
+     null
+    ],
+    [
+     "Rustboro City",
+     152,
+     528,
+     "city",
+     null
+    ],
+    [
+     "Fortree City",
+     867,
+     200,
+     "city",
+     null
+    ],
+    [
+     "Lilycove City",
+     1255,
+     380,
+     "city",
+     null
+    ],
+    [
+     "Mossdeep City",
+     1611,
+     499,
+     "city",
+     null
+    ],
+    [
+     "Sootopolis City",
+     1403,
+     617,
+     "city",
+     null
+    ],
+    [
+     "Ever Grande City",
+     1761,
+     706,
+     "city",
+     null
+    ],
+    [
+     "Mt. Chimney",
+     510,
+     305,
+     "spot",
+     null
+    ],
+    [
+     "Mt. Pyre",
+     1105,
+     493,
+     "spot",
+     null
+    ],
+    [
+     "Meteor Falls",
+     211,
+     305,
+     "spot",
+     null
+    ],
+    [
+     "Petalburg Woods",
+     258,
+     622,
+     "spot",
+     null
+    ],
+    [
+     "Sky Pillar",
+     1346,
+     725,
+     "spot",
+     null
+    ],
+    [
+     "Battle Frontier",
+     1463,
+     917,
+     "spot",
+     null
+    ],
+    [
+     "Safari Zone",
+     1105,
+     305,
+     "spot",
+     null
+    ],
+    [
+     "Abandoned Ship",
+     510,
+     1019,
+     "spot",
+     null
+    ],
+    [
+     "Southern Island",
+     867,
+     1019,
+     "spot",
+     "HOENN_SOUTHERN_ISLAND"
+    ],
+    [
+     "Mirage Island",
+     1416,
+     781,
+     "spot",
+     "HOENN_MIRAGE_ISLAND"
+    ],
+    [
+     "Marine Cave",
+     152,
+     895,
+     "spot",
+     "HOENN_MARINE_CAVE"
+    ],
+    [
+     "Terra Cave",
+     178,
+     231,
+     "spot",
+     "HOENN_TERRA_CAVE"
+    ]
+   ],
+   "name_size": 0.8,
+   "pictures": [
+    [
+     1067,
+     395,
+     1140,
+     472
+    ],
+    [
+     1339,
+     551,
+     1467,
+     641
+    ],
+    [
+     1326,
+     638,
+     1371,
+     729
+    ],
+    [
+     1717,
+     634,
+     1805,
+     726
+    ],
+    [
+     1559,
+     432,
+     1651,
+     499
+    ],
+    [
+     609,
+     242,
+     647,
+     297
+    ],
+    [
+     480,
+     981,
+     538,
+     1019
+    ],
+    [
+     585,
+     783,
+     675,
+     837
+    ],
+    [
+     1200,
+     329,
+     1299,
+     386
+    ],
+    [
+     112,
+     472,
+     208,
+     528
+    ],
+    [
+     608,
+     493,
+     696,
+     558
+    ],
+    [
+     1427,
+     870,
+     1497,
+     932
+    ],
+    [
+     1119,
+     747,
+     1209,
+     798
+    ],
+    [
+     805,
+     137,
+     928,
+     204
+    ],
+    [
+     428,
+     344,
+     485,
+     381
+    ],
+    [
+     183,
+     268,
+     239,
+     311
+    ],
+    [
+     182,
+     987,
+     250,
+     1023
+    ],
+    [
+     241,
+     442,
+     309,
+     478
+    ]
+   ],
+   "same": {
+    "FORTREE_CITY_UPPER": "FORTREE_CITY",
+    "HOENN_TRICK_HOUSE_1": "HOENN_TRICK_HOUSE",
+    "HOENN_TRICK_HOUSE_2": "HOENN_TRICK_HOUSE",
+    "HOENN_TRICK_HOUSE_3": "HOENN_TRICK_HOUSE",
+    "HOENN_TRICK_HOUSE_4": "HOENN_TRICK_HOUSE",
+    "HOENN_TRICK_HOUSE_5": "HOENN_TRICK_HOUSE",
+    "HOENN_TRICK_HOUSE_6": "HOENN_TRICK_HOUSE"
+   },
+   "pixel_file": "graphics/region_maps/hoenn.png",
+   "pixel_points": {
     "LITTLEROOT_TOWN": [
      107,
      228

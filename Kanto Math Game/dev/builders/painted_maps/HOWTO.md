@@ -246,3 +246,9 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
 - Many floors under one place (Area Zero): one spot, the rest in `SAME`.
 - A landmark as wide as a town's name (the crater) goes in `OPEN`, so names may stand on it.
 - A region with no map of its own yet: `--wire` makes its `region_maps` entry; check Fly picks and lands.
+
+## Lessons from Hoenn (12-21)
+- Artwork whose land touches its frame leaves thin strips running off the map: cover each such edge with a `SEAS` box.
+- A landmark city (Sootopolis, Fortree) takes `TOWN_STYLE` "none": the drawing is the town, no houses round it.
+- Draw from the game's own map of the place, never from its name; keep it no wider than the island it stands on.
+- Drawings go in the region's own file (`@mark`), never in the shared painter. `ASH` ovals paint volcanic ash.

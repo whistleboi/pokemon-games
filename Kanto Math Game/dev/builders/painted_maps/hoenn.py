@@ -85,7 +85,7 @@ SPOTS = [
     ("Southern Island", 461, 563, "HOENN_SOUTHERN_ISLAND"),
     ("Mirage Island", 775, 427, "HOENN_MIRAGE_ISLAND"),
     ("Marine Cave", 51, 492, "HOENN_MARINE_CAVE"),
-    ("Terra Cave", 84, 114, "HOENN_TERRA_CAVE"),
+    ("Terra Cave", 66, 112, "HOENN_TERRA_CAVE"),
 ]
 
 # Land trails following Emerald's Town Map orange bars: routes 101-104, 110-121, 123
@@ -166,13 +166,13 @@ POINTS = {
     "HOENN_ROUTE_111": (324, 170),
     "HOENN_ROUTE_112": (273, 188),
     "HOENN_ROUTE_113": (239, 85),
-    "HOENN_ROUTE_114": (102, 119),
+    "HOENN_ROUTE_114": (112, 85),
     "HOENN_ROUTE_115": (51, 188),
     "HOENN_ROUTE_116": (140, 256),
     "HOENN_ROUTE_117": (256, 290),
     "HOENN_ROUTE_118": (409, 290),
     "HOENN_ROUTE_119": (427, 170),
-    "HOENN_ROUTE_120": (495, 136),
+    "HOENN_ROUTE_120": (495, 146),
     "HOENN_ROUTE_121": (580, 188),
     "HOENN_ROUTE_122": (597, 258),
     "HOENN_ROUTE_123": (529, 290),
@@ -189,7 +189,7 @@ POINTS = {
     "HOENN_ROUTE_134": (392, 427),
     # Caves, landmarks and sub-areas from hoenn_places.json (moved apart where shared)
     "HOENN_ABANDONED_SHIP": (256, 563),
-    "HOENN_ANCIENT_TOMB": (495, 158),
+    "HOENN_ANCIENT_TOMB": (495, 166),
     "HOENN_BATTLE_FRONTIER": (802, 505),
     "HOENN_CAVE_OF_ORIGIN": (752, 312),   # moved off Sootopolis
     "HOENN_DESERT_RUINS": (324, 192),
@@ -217,16 +217,16 @@ POINTS = {
     "HOENN_ALTERING_CAVE": (205, 344),
     "HOENN_ARTISAN_CAVE": (801, 524),
     "HOENN_BATTLE_PYRAMID": (801, 486),
-    "HOENN_DESERT_UNDERPASS": (128, 92),
+    "HOENN_DESERT_UNDERPASS": (131, 66),
     "HOENN_MAGMA_HIDEOUT": (275, 169),
     "HOENN_MARINE_CAVE": (51, 492),
     "HOENN_MIRAGE_TOWER": (324, 150),
     "HOENN_OCEANIC_MUSEUM": (332, 464),
     "HOENN_SPACE_CENTER": (905, 250),
-    "HOENN_TERRA_CAVE": (84, 114),
+    "HOENN_TERRA_CAVE": (70, 112),
     "HOENN_TRAINER_HILL": (328, 256),
     "HOENN_TRICK_HOUSE": (324, 386),
-    "HOENN_WEATHER_INSTITUTE": (424, 126),
+    "HOENN_WEATHER_INSTITUTE": (427, 146),
 }
 
 # Roaming Latias / Latios: each route's own spot
@@ -236,7 +236,7 @@ ROUTE_AT = {k: POINTS[f"HOENN_ROUTE_{k}"] for k in range(101, 135)}
 SAME = {"FORTREE_CITY_UPPER": "FORTREE_CITY"} | {f"HOENN_TRICK_HOUSE_{k}": "HOENN_TRICK_HOUSE" for k in range(1, 7)}
 
 TOWN_STYLE = {k: "none" for k in ("Sootopolis City", "Fortree City", "Ever Grande City", "Slateport City", "Lilycove City", "Rustboro City", "Mauville City", "Mossdeep City", "Pacifidlog Town")}
-SHIFT = {}
+SHIFT = {"Oldale Town": (112, 0)}   # (off Route 101's marker)
 EXTRA_LABELS = []
 BIG_PEAKS = []
 CAP_NEAR = []
