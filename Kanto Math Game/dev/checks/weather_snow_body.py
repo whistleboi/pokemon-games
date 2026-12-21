@@ -59,6 +59,11 @@ def _flakes(area):
     return float((_np.abs(a - b).sum(2) > 30).mean()) if drawn else 0.0
 
 
+print("0) the Decolore Islands: warm seas")
+_dc = {k: a for k, a in g.loader.area_data["STORY_PROGRESSION"].items() if a.get("subregion") == "DECOLORE"}
+_got = {_se.area_weather(g, k, _dt.date(2026, 1, 1) + _dt.timedelta(d)) for k in _dc for d in range(730)}
+check(len(_dc) > 20 and _got == {None, "RAIN", "SUN"}, f"no Decolore area rolls snow or sand on any day of two years, all four seasons: {len(_dc)} areas, {sorted(map(str, _got))}")
+
 print("1) the weather")
 check(_se.area_weather(g, "UNOVA_ROUTE_7") == "SNOW", "Route 7 in winter: Snow (its season_weather)")
 check(_wf.snowing(g, "UNOVA_ROUTE_7") and _wf.outdoor_area(g, "UNOVA_ROUTE_7"), "...snowing, and under the sky")

@@ -2519,6 +2519,57 @@ EVENTS.update({   # (The Decolore Islands, D1 12-20: Honey Island - the "Holo Ca
     "dc_ca_done": {"flag": "dc_ca_done", "gift_item": {"AMULET_COIN": 1, "COMET_SHARD": 1, "RARE_CANDY": 3}, "heal": True, "lines": [   # (D5b: everybody wakes up)
         "(All over town people stop, and blink, and look at their own hands.)",
         "(Where the ship was, there's a neat round circle in the grass. In the middle lies a coin. A real one, this time.)"]},
+    "dc_de_nido": {"flag": "dc_de_nido", "battle": {   # (D6: the deserted island's wood; the captain's old crew still keep strangers out)
+        "name": "Nidoking", "class": "POKEMON", "sprite": "mon:34", "team": [34], "levels": [65], "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+        "movesets": {"34": ["EARTH-POWER", "MEGAHORN", "POISON-JAB", "THRASH"]},
+        "dialogue": {"player_won": ["(Nidoking sits down with a thump. Then one of the Eevee runs out, and pushes its nose against that big purple foot.)",
+                                    "(\"At the oars,\" you tell it. Nidoking looks up. It hasn't heard those words for a hundred years.)",
+                                    "(It steps aside. The three Eevee look at you, and at the path, and decide to come along.)"],
+                     "player_lost": ["(Nidoking carries you back to the tunnel, quite gently, and puts you down.)"]}}},
+    "dc_de_nine": {"flag": "dc_de_nine", "battle": {   # (D6: the top of the mountain; the captain's little Vulpix, grown up)
+        "name": "Ninetales", "class": "POKEMON", "sprite": "mon:38", "team": [38], "levels": [67], "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+        "movesets": {"38": ["FLAMETHROWER", "EXTRASENSORY", "CONFUSE-RAY", "ENERGY-BALL"]},
+        "dialogue": {"player_won": ["(The fire goes out. Ninetales is breathing hard, and still she stands in front of the little stone.)",
+                                    "(\"You kept the captain's feet warm,\" you say.)", "(All nine tails go still.)"],
+                     "player_lost": ["(When the smoke clears, you're sitting at the foot of the slope, with a warm hat.)"]}}},
+    "dc_de_star": {"flag": "dc_de_star", "cry": 38, "shake": 1400, "heal": True, "lines": [   # (D6: the star fills with water, and the hidden stairs open; the island's map changes)
+        "(Ninetales puts one paw on the stone. The very small stone, made for a very small Vulpix.)",
+        "(Deep in the mountain something goes clunk. Water comes bubbling up, and runs along the star, from point to point to point.)",
+        "(The ground shakes! The fifth stone slides to one side, and behind it the rock opens. There are stairs, going down.)",
+        "(Far below in the bay there's a long, slow groan. The old ship slides off the sand, and floats. After a hundred years, it floats!)"]},
+    "dc_de_crew": {"flag": "dc_de_crew", "battle": {   # (D6: the captain's treasure; they followed you all the way)
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [687, 668, 701, 693], "levels": [64, 64, 65, 65],
+        "rewards": {"balls": 6}, "is_boss_battle": True,
+        "movesets": {"687": ["PSYCHO-CUT", "NIGHT-SLASH", "FOUL-PLAY", "LIGHT-SCREEN"], "668": ["FLAMETHROWER", "HYPER-VOICE", "CRUNCH", "NOBLE-ROAR"],
+                     "701": ["FLYING-PRESS", "ACROBATICS", "X-SCISSOR", "SWORDS-DANCE"], "693": ["WATER-PULSE", "DRAGON-PULSE", "AURA-SPHERE", "DARK-PULSE"]},
+        "dialogue": {"player_won": ["Assistant: Again! AGAIN! I'm going to ask for a desk job!",
+                                    "Malva: Never mind, dear. It's only an old box. Let our young friend open it. I should like to see your face.",
+                                    "(She sits down on a rock and crosses her legs, as if she'd bought a ticket.)"],
+                     "player_lost": ["Malva: Lovely. Once more, for the close-up?"]}}},
+    "dc_de_trio": {"flag": "decolore_eevee_trio", "cry": 133, "lines": [   # (D6: Vaporeon, Jolteon and Flareon; the old menu's flag)
+        "(\"So that each of you can become whoever you like.\" Ninetales pushes the box towards them with her nose.)",
+        "(The first Eevee puts its paw on the blue stone. The second jumps on the yellow one. The third thinks about it for a long time, and then lies down on the red one.)",
+        "(Three lights fill the cave... Vaporeon! Jolteon! Flareon!)",
+        "(There's a new crew on Captain's Island. The flowers never faded after all.)"]},
+    "dc_cv_open": {"flag": "dc_cv_open", "shake": 700, "lines": [   # (D6: the truck shoved out of the cave mouth; the island's map changes)
+        "(CRRRUNCH! The truck pops out like a cork, rolls across the path, and stops in a bush. All its lights come on. So does the radio.)",
+        "Assistant: Into the cave! Guard the gear! Oh, WHY did I sign a contract?",
+        "(The two Dragonite look at each other. One holds out a claw. The other one shakes it.)",
+        "Clair: Well! That's settled. The cave's open. But that hum hurts my teeth. Would you go in and switch it off?"]},
+    "dc_cv_crew": {"flag": "dc_cv_crew", "battle": {   # (D6: Cave Island's great cave, by the biggest of their loudspeakers)
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [715, 695, 707, 681], "levels": [65, 65, 65, 66],
+        "rewards": {"balls": 6}, "is_boss_battle": True,
+        "movesets": {"715": ["BOOMBURST", "AIR-SLASH", "DRAGON-PULSE", "TAILWIND"], "695": ["THUNDERBOLT", "PARABOLIC-CHARGE", "HYPER-VOICE", "VOLT-SWITCH"],
+                     "707": ["PLAY-ROUGH", "FLASH-CANNON", "THUNDER-WAVE", "SPIKES"], "681": ["KINGS-SHIELD", "SHADOW-SNEAK", "IRON-HEAD", "SACRED-SWORD"]},
+        "dialogue": {"player_won": ["Assistant: Take it! Take the whole cave! I'll tell the boss there's nothing here but mud and bad manners!",
+                                    "(They run past you, out into the daylight. The biggest loudspeaker is still humming, all by itself.)"],
+                     "player_lost": ["Assistant: What? I can't hear you losing! Ha!"]}}},
+    "dc_cv_clair": {"flag": "decolore_clair", "battle": {   # (D6: Clair's own battle, from the old menu; on the ledge over the sea)
+        "name": "Clair", "class": "TRAINER", "sprite": "clair.png", "team": [149, 621, 230], "levels": [66, 65, 67], "is_boss_battle": True, "rewards": {"balls": 6},
+        "movesets": {"149": ["DRAGON-CLAW", "HURRICANE", "THUNDER-PUNCH", "ROOST"], "621": ["DRAGON-CLAW", "CRUNCH", "ROCK-SLIDE", "SUCKER-PUNCH"],
+                     "230": ["HYDRO-PUMP", "DRAGON-PULSE", "ICE-BEAM", "RAIN-DANCE"]},
+        "dialogue": {"player_won": ["Clair: You have the spirit of a dragon tamer! Patient, and brave, and just a little bit foolish. That's how it should be."],
+                     "player_lost": ["Clair: You fight well. But dragons don't give up after one try, and neither should you."]}}},
     "dc_honey_crew": {"flag": "dc_honey_crew", "battle": {
         "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [677, 667, 679], "levels": [55, 55, 56],
         "rewards": {"balls": 5}, "is_boss_battle": True,

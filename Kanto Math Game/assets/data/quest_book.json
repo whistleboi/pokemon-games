@@ -480,7 +480,13 @@
       {"mission": "decolore_m21", "title": "A Thousand Years and Seven Days", "say": "Gemma could have wished for anything at all. She wished for rain."},
       {"mission": "decolore_m22", "title": "The Town That Beeped", "say": "It looked like a lucky coin, and it was: it took somebody all the way home to the stars."},
       {"mission": "decolore_m23", "title": "The Shy Photographer", "say": "Black frills, a camera strap, and one patch of sun in the wheat."},
-      {"mission": "decolore_m24", "title": "The Last Harvest Berry", "say": "Ursaring and Beartic fought for three days. It took a child to think of sharing."}
+      {"mission": "decolore_m24", "title": "The Last Harvest Berry", "say": "Ursaring and Beartic fought for three days. It took a child to think of sharing."},
+      {"mission": "decolore_m25", "title": "The Other Half", "say": "Forty years of looking, and the bottle was in the flowers outside the bedroom window."},
+      {"mission": "decolore_m26", "title": "Five Friends on Guard", "say": "Honchkrow, Nidoking, the Shiftry, the Mismagius, and the one who kept his feet warm."},
+      {"mission": "decolore_m27", "title": "The Captain's Treasure", "say": "A spyglass, an old sock, and a box of stones. It was the best treasure in the world."},
+      {"mission": "decolore_m28", "title": "Two Angry Dragonite", "say": "Neither Dragonite had touched the flowers. They shook claws on it."},
+      {"mission": "decolore_m29", "title": "The Cave That Hummed", "say": "Three switches, a lot of patience, and one Oran Berry."},
+      {"mission": "decolore_m30", "title": "The Spirit of a Dragon", "say": "Clair went home with a dragon in rare colours. Alexa went home with an address."}
     ]}
   ],
   "KALOS": [

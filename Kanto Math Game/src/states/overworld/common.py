@@ -1304,6 +1304,15 @@ def _run_story_event(state, key, check, show):
             game.change_state(state)
         string_swing.play(state, ev, back, lambda out: show(_resolve_lines(game, out)), lambda go: _say_then(state, list(lines), go))
         return
+    if ev.get("minigame") == "code_door":   # (the deserted island's stone door, the Decolore Islands: src/minigames/code_door.py, D6 12-21)
+        from src.minigames import code_door
+
+        def back():
+            if hasattr(state, "is_resuming"):
+                state.is_resuming = True
+            game.change_state(state)
+        code_door.play(state, ev, back, lambda out: show(_resolve_lines(game, out)), lambda go: _say_then(state, list(lines), go))
+        return
     if ev.get("minigame") == "pokemon_sumo":   # (Harvest Island's festival ring, the Decolore Islands: src/minigames/pokemon_sumo.py, D5b 12-21)
         from src.minigames import pokemon_sumo
 
