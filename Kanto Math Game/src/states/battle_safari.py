@@ -296,15 +296,17 @@ class SafariState(GameState):
 
     # ---------------------------------------------------------------- drawing
     def _cmd_rects(self):
-        W, H = self.game.width, self.game.height
-        x0, y0 = W - 560, H - 210
-        return [pygame.Rect(x0 + (i % 2) * 270, y0 + (i // 2) * 96, 256, 86) for i in range(4)]
+        from src.utils import Utils   # (12-20: in the battle's bar, where FIGHT / BAG / POKEMON / RUN are)
+        bar = Utils.get_full_dialogue_rect(self.game)
+        bw, bh = 280, (bar.h - 48) // 2
+        return [pygame.Rect(bar.right - 22 - 2 * bw - 14 + (i % 2) * (bw + 14), bar.y + 18 + (i // 2) * (bh + 10), bw, bh) for i in range(4)]
 
     def _answer_rects(self):
-        W, H = self.game.width, self.game.height
-        bw = 230
-        x0 = W // 2 - (3 * bw + 2 * 30) // 2
-        return [pygame.Rect(x0 + i * (bw + 30), int(H * 0.66), bw, 110) for i in range(3)]
+        from src.utils import Utils
+        bar = Utils.get_full_dialogue_rect(self.game)
+        bw = (int(bar.w * 0.56) - 68) // 3
+        x0 = bar.right - 20 - 3 * bw - 28
+        return [pygame.Rect(x0 + i * (bw + 14), bar.y + 20, bw, bar.h - 44) for i in range(3)]
 
     def draw(self):
         screen = self.game.screen
@@ -359,22 +361,28 @@ class SafariState(GameState):
             else:
                 pygame.draw.circle(screen, (90, 160, 60), (bx, by), 16)
         # its name plate (FireRed's top-left box), and the balls left
-        plate = pygame.Rect(40, 40, 420, 92)
-        theme.draw_textbox(screen, plate)
-        theme.shadow_text(screen, f"{mon.display_name.upper()}  Lv{mon.level}", fonts["button"], plate.x + 20, plate.y + 14)
+        from src.ui import rpg
+        from src.ui.widgets import MathAnswerGrid
+        from src.utils import Utils
+        bar = Utils.get_full_dialogue_rect(self.game)
+        plate = pygame.Rect(26, 26, 420, 92)
+        rpg.pointed_box(screen, plate, "right")
+        theme.draw_textbox(screen, bar, flush=True)
+        theme.shadow_text(screen, f"{mon.display_name.upper()}  Lv{mon.level}", fonts["button"], plate.x + 20,
+                          plate.y + 14 if self.fight.angry or self.fight.eating else plate.centery - fonts["button"].get_height() // 2)
         mood = "ANGRY" if self.fight.angry else "EATING" if self.fight.eating else ""
         if mood:
             theme.shadow_text(screen, mood, fonts["label"], plate.x + 20, plate.y + 54,
                               color=theme.FIGHT if mood == "ANGRY" else theme.POKEMON)
         if self.mode != "MATH":
-            balls = pygame.Rect(40, H - 210, 380, 60)
-            theme.draw_textbox(screen, balls)
-            theme.shadow_text(screen, f"SAFARI BALLS  x{int(self.safari.get('balls', 0))}", fonts["label"], balls.x + 20, balls.y + 16)
+            balls = pygame.Rect(26, bar.y - 62, 330, 48)
+            rpg.small_box(screen, balls)
+            theme.shadow_text(screen, f"SAFARI BALLS  x{int(self.safari.get('balls', 0))}", fonts["label"], balls.x + 20,
+                              balls.centery - fonts["label"].get_height() // 2)
         mouse = pygame.mouse.get_pos()
         if self.mode == "MENU":
-            box = pygame.Rect(40, H - 140, W - 620, 110)
-            theme.draw_textbox(screen, box)
-            theme.shadow_text(screen, f"What will {getattr(self.game, 'player_name', None) or 'you'} do?", fonts["button"], box.x + 24, box.y + 34)
+            theme.shadow_text(screen, f"What will {getattr(self.game, 'player_name', None) or 'you'} do?", fonts["dialog"], bar.x + 40,
+                              bar.centery - fonts["dialog"].get_height() // 2)
             from src.core import math_off
             for i, (r, (label, sub, color)) in enumerate(zip(self._cmd_rects(), self.COMMANDS)):
                 ok = i != 0 or int(self.safari.get("balls", 0)) > 0
@@ -383,18 +391,13 @@ class SafariState(GameState):
                                      hover=r.collidepoint(mouse) or self.choice == i, small=fonts["caption"], sub=sub)
         elif self.mode == "MATH":
             problem, correct, options = self.problem
-            q = pygame.Rect(0, 0, max(380, fonts["big"].size(problem)[0] + 120), 92)
-            q.center = (W // 2, int(H * 0.56))
-            theme.draw_textbox(screen, q)
-            theme.math_text(screen, problem, fonts["big"], q.centerx, q.centery)
+            q = pygame.Rect(bar.x + 14, bar.y + 18, int(bar.w * 0.44) - 28, bar.h - 36)
+            rpg.gilded_frame(screen, q, rpg.here(), fill=(26, 19, 17), shadow=False)
+            theme.math_text(screen, problem, fonts["big"] if fonts["big"].size(problem)[0] < q.w - 60 else fonts["num"], q.centerx, q.centery)
             for i, r in enumerate(self._answer_rects()):
-                theme.card(screen, r, hover=r.collidepoint(mouse), accent=theme.RUN)
+                MathAnswerGrid._plate(screen, r, None, r.collidepoint(mouse))
                 theme.answer_text(screen, options[i], fonts["num"], r.centerx, r.centery)
             kk = max(0.0, self.timer / max(1, self.full))
-            track = pygame.Rect(W // 2 - 300, int(H * 0.66) + 126, 600, 14)
-            pygame.draw.rect(screen, (60, 64, 80), track, border_radius=7)
-            pygame.draw.rect(screen, theme.POKEMON if kk > 0.33 else theme.FIGHT, (track.x, track.y, max(8, int(track.w * kk)), track.h), border_radius=7)
+            rpg.meter(screen, (W // 2 - 300, bar.y - 24, 600, 12), kk, theme.POKEMON if kk > 0.33 else theme.FIGHT)
         elif self.mode == "TEXT" and self.lines:
-            box = pygame.Rect(40, H - 140, W - 80, 110)
-            theme.draw_textbox(screen, box)
-            theme.shadow_text(screen, self.lines[0], fonts["button"], box.x + 24, box.y + 34)
+            theme.shadow_text(screen, self.lines[0], fonts["dialog"], bar.x + 40, bar.centery - fonts["dialog"].get_height() // 2)

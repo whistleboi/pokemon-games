@@ -256,7 +256,9 @@ class TripleBattleState(DoubleBattleState):
         from src.ui import theme
         r = self.renderer
         box = self._box_rect(side, k, dx)
-        r._box(screen, box, "left")
+        choosing = self.phase in ("MENU", "MOVE_SELECT", "TARGET_SELECT", "BATTLE", "ANSWER_FEEDBACK") \
+            and k == self._slot_turn and self.game.current_state is self
+        r._box(screen, box, "left", glow=choosing)
         x0, right = box.x + 48, box.right - 20
         r._name_line(screen, mon, x0, box.y + 6, right)
         font = self.game.assets.fonts["label"]
@@ -266,6 +268,3 @@ class TripleBattleState(DoubleBattleState):
         bar = r._hp_bar(screen, ("player", id(mon)), x0 + tag_w, box.y + 41, right - x0 - tag_w - nw, max(0, mon.current_hp),
                         mon.get_max_hp())
         theme.shadow_text(screen, nums, font, right, bar.y - 4, align="right")
-        choosing = self.phase in ("MENU", "MOVE_SELECT", "TARGET_SELECT", "BATTLE", "ANSWER_FEEDBACK")             and k == self._slot_turn and self.game.current_state is self
-        if choosing:
-            pygame.draw.rect(screen, (250, 205, 60), box.inflate(8, 8), 4, border_radius=10)

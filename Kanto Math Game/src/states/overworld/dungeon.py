@@ -8549,15 +8549,14 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 theme.command_button(screen, rect, label, fonts["button"], color,
                                      hover=rect.collidepoint(mouse) or self.choice == i, small=fonts["caption"], sub=small)
         elif self.mode == "MATH":
+            from src.ui import rpg
+            from src.ui.widgets import MathAnswerGrid
             q = pygame.Rect(0, 0, max(380, fonts["big"].size(self.problem_str)[0] + 120), 92)
             q.center = (W // 2, int(H * 0.58))
             theme.draw_textbox(screen, q)
             theme.math_text(screen, self.problem_str, fonts["big"], q.centerx, q.centery)
             for i, rect in enumerate(self._answer_rects()):
-                theme.card(screen, rect, hover=rect.collidepoint(mouse), accent=theme.RUN)
+                MathAnswerGrid._plate(screen, rect, None, rect.collidepoint(mouse))   # (as the battle's answers)
                 theme.answer_text(screen, self.options[i], fonts["num"], rect.centerx, rect.centery)
             k = max(0.0, self.math_timer / self.math_full)
-            track = pygame.Rect(W // 2 - 300, int(H * 0.66) + 126, 600, 14)
-            pygame.draw.rect(screen, (60, 64, 80), track, border_radius=7)
-            pygame.draw.rect(screen, theme.POKEMON if k > 0.33 else theme.FIGHT,
-                             (track.x, track.y, max(8, int(track.w * k)), track.h), border_radius=7)
+            rpg.meter(screen, (W // 2 - 300, int(H * 0.66) + 126, 600, 14), k, theme.POKEMON if k > 0.33 else theme.FIGHT)

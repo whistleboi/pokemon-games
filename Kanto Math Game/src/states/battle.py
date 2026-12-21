@@ -3566,13 +3566,12 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         if getattr(self.opponent_pokemon, "tera_row", None):   # (a Tera Raid's time and shield under them)
             from src.world import paldea_raids
             paldea_raids.draw(self, screen)
-        from src.ui import theme
+        from src.ui import rpg, theme
         from src.minigames.base import icon
         fonts = self.game.assets.fonts
         for k, (name, _sprite, mon) in enumerate(self.raid_allies):
             r = pygame.Rect(16, 150 + k * 62, 300, 56)
-            pygame.draw.rect(screen, (30, 36, 58), r, border_radius=10)
-            pygame.draw.rect(screen, (200, 60, 120), r, 2, border_radius=10)
+            rpg.small_box(screen, r)
             _iid = mon.id   # (a form with no party icon of its own - the crowned Zacian / Zamazenta, G14: its species')
             if not __import__("os").path.exists(__import__("os").path.join(self.game.assets.assets_dir or "", "graphics", "sprites", "icons", f"{int(_iid)}.png")):
                 _iid = getattr(mon, "meta_id", None) or _iid
@@ -3580,7 +3579,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
             screen.blit(img, img.get_rect(center=(r.x + 30, r.centery)))
             theme.shadow_text(screen, name, fonts["caption"], r.x + 60, r.y + 6, color=(255, 255, 255), shadow=(10, 10, 20))
             theme.shadow_text(screen, f"{mon.display_name.upper().split('-')[0]} Lv{mon.level}", fonts["caption"], r.x + 60, r.y + 28,
-                              color=(255, 200, 230), shadow=(10, 10, 20))
+                              color=rpg.GOLD, shadow=(10, 10, 20))
             if self._raid_kos() is not None:   # (a Dynamax Adventure: each partner's HP, carried through the run)
                 share = max(0.0, min(1.0, mon.current_hp / max(1, mon.get_max_hp())))
                 bar = pygame.Rect(r.x + 60, r.bottom - 7, 220, 4)
@@ -3590,8 +3589,7 @@ class TrainerBattleState(ShadowBattle, GimmickEffects, AbilityEffects, MoveMecha
         kos = self._raid_kos()
         if kos is not None and self.raid_allies:   # (and the knockouts left before the den's storm ends the run)
             r = pygame.Rect(16, 150 + len(self.raid_allies) * 62, 300, 34)
-            pygame.draw.rect(screen, (30, 36, 58), r, border_radius=10)
-            pygame.draw.rect(screen, (120, 80, 200), r, 2, border_radius=10)
+            rpg.small_box(screen, r, (170, 130, 240))
             theme.shadow_text(screen, f"STORM: {int(kos.get('left', 0))} KO{'s' if int(kos.get('left', 0)) != 1 else ''} LEFT",
                               fonts["caption"], r.x + 12, r.y + 7, color=(230, 210, 255), shadow=(10, 10, 20))
 
@@ -4721,9 +4719,9 @@ class WildBattleState(TrainerBattleState):
         if self.phase == "CATCH_PROMPT":  # the time left to decide, under YES / NO
             from src.ui import theme
             ratio = max(0.0, min(1.0, self.catch_timer / self.game.story_manager.timer_frames(15)))
-            bar = pygame.Rect(self.btn_yes.rect.x, self.btn_no.rect.bottom + 10, self.btn_yes.rect.w, 8)
-            pygame.draw.rect(screen, (22, 22, 28), bar, border_radius=4)
-            pygame.draw.rect(screen, theme.BAG, (bar.x, bar.y, int(bar.w * ratio), bar.h), border_radius=4)
+            bar = pygame.Rect(self.btn_yes.rect.x, self.btn_no.rect.bottom + 5, self.btn_yes.rect.w, 6)
+            pygame.draw.rect(screen, (22, 14, 10), bar, border_radius=3)
+            pygame.draw.rect(screen, theme.BAG, (bar.x, bar.y, int(bar.w * ratio), bar.h), border_radius=3)
 
         if catching_now or (self.phase == "OUTRO" and self.catch_phase == "CAUGHT"):
             self._draw_catch(screen)
@@ -5012,7 +5010,7 @@ class TrainerIntroState(GameState):
 
     # ------------------------------------------------------------------ drawing
     def _party_bar(self, screen, party, side, k):
-        """A side's party: balls along a line with an arrow (empty slots as rings), sliding in."""
+        """A side's party: its balls on a gilded box (empty slots as rings), sliding in."""
         if k <= 0:
             return
         w, h = self.game.width, self.game.height
@@ -5021,23 +5019,19 @@ class TrainerIntroState(GameState):
         line_w = int(w * 0.40)
         if side == "foe":  # under the foe's box, top left; slides in from the left
             x0 = int(-line_w + (line_w + w * 0.04) * k)
-            line = pygame.Rect(x0, y + 22, line_w, 5)
             balls_x = [x0 + 40 + i * gap for i in range(n)]
-            arrow = [(line.right, line.centery), (line.right - 18, line.y - 7), (line.right - 18, line.bottom + 7)]
         else:  # above your box, bottom right; slides in from the right
             x0 = int(w - (line_w + w * 0.04) * k)
-            line = pygame.Rect(x0, y + 22, line_w, 5)
-            balls_x = [line.right - 40 - (n - 1 - i) * gap for i in range(n)]
-            arrow = [(line.x, line.centery), (line.x + 18, line.y - 7), (line.x + 18, line.bottom + 7)]
-        pygame.draw.rect(screen, (60, 70, 60), line)
-        pygame.draw.polygon(screen, (60, 70, 60), arrow)
+            balls_x = [x0 + line_w - 40 - (n - 1 - i) * gap for i in range(n)]
+        from src.ui import rpg   # (12-20: the balls on a gilded box pointed at the middle, as the HP boxes)
+        rpg.pointed_box(screen, (x0, y - 24, line_w, 52), "right" if side == "foe" else "left")
         order = party + [None] * (n - len(party))
         if side == "foe":
             order = list(reversed(order))
         for x, ok in zip(balls_x, order):
             c = (x + 15, y + 2)
             if ok is None:
-                pygame.draw.circle(screen, (70, 70, 80), c, 12, 2)
+                pygame.draw.circle(screen, rpg.GOLD_DARK, c, 11, 2)
             elif ok:
                 screen.blit(self.ball_icon, self.ball_icon.get_rect(center=c))
             else:  # fainted: a greyed ball
@@ -5133,7 +5127,8 @@ class TrainerVictoryState(GameState):
         self.dialogue_box.update()
 
     def draw(self):
-        self.game.screen.fill(BLACK)
+        from src.ui import rpg
+        rpg.leather_background(self.game.screen, rpg.here())
         if self.trainer_sprite:
             self.game.screen.blit(self.trainer_sprite, self.trainer_sprite.get_rect(center=(self.game.width//2, self.game.height*0.4)))
         self.dialogue_box.draw(self.game.screen)
