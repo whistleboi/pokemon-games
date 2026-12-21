@@ -3003262,6 +3003262,7 @@
      "not:pd_zero_landing"
     ],
     "flag": "pd_zero_landing",
+    "_from_event": "paldea_zero_landing",
     "cast": [
      {
       "sheet": "sheet:pd_nemona.png",
