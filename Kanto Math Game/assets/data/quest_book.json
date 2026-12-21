@@ -475,7 +475,12 @@
       {"mission": "decolore_m16", "title": "The Decolore Coast Guard", "say": "One boat, one stall of snacks, two rows of Berries, and four very sorry faces."},
       {"mission": "decolore_m17", "title": "The Last Caterpie", "say": "Every other Metapod in the meadow has hatched. This one hasn't even stopped napping."},
       {"mission": "decolore_m18", "title": "Growing Up Fast", "say": "Six trees on one string, one very warm brown rock, and a Caterpie that didn't run away."},
-      {"mission": "decolore_m19", "title": "When the Wind Turns", "say": "Hundreds of wings, and one of them looked back."}
+      {"mission": "decolore_m19", "title": "When the Wind Turns", "say": "Hundreds of wings, and one of them looked back."},
+      {"mission": "decolore_m20", "title": "A Bitter Fruit", "say": "A fruit from the sunny side, a bunch of flowers, and two people who both said sorry first."},
+      {"mission": "decolore_m21", "title": "A Thousand Years and Seven Days", "say": "Gemma could have wished for anything at all. She wished for rain."},
+      {"mission": "decolore_m22", "title": "The Town That Beeped", "say": "It looked like a lucky coin, and it was: it took somebody all the way home to the stars."},
+      {"mission": "decolore_m23", "title": "The Shy Photographer", "say": "Black frills, a camera strap, and one patch of sun in the wheat."},
+      {"mission": "decolore_m24", "title": "The Last Harvest Berry", "say": "Ursaring and Beartic fought for three days. It took a child to think of sharing."}
     ]}
   ],
   "KALOS": [

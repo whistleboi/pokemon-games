@@ -100,7 +100,7 @@ for _ in range(20):
 check(flags.get("dc_wa_gone") and "hundreds of wings" in heard(), "the wind turns, and they leave")
 settle(200)
 check(flags.get("dc_wa_done") and story.inventory.get("SILVER_POWDER", 0) == had + 1, "and a heap of silver dust on the grass")
-check(not any(m["id"].startswith("decolore_m") and m["type"] == "MAIN" for m in story.get_active_missions()), "the Journal: Wayfarer Island done")
+journal("decolore_m20", "Porter, to Capacia Island")
 speak(W, "Ursaring")
 check("tiny bites" in heard(), "Ursaring, no hard feelings")
 
