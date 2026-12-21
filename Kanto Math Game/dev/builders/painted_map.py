@@ -224,6 +224,11 @@ def paint_ground(land, hill, snow):
     g = blend(g, (136, 156, 96), np.clip(.95 - st * 2.2, 0, .35))
     fo = forest_field()
     g = blend(g, (112, 140, 84), fo * .75)
+    if getattr(R, "SANDS", []):   # (deserts and sandbanks: ovals x, y, width, height in the artwork's pixels)
+        yy, xx = np.mgrid[0:H, 0:W]
+        for x, y, w, h in R.SANDS:
+            cx, cy = P(x, y)
+            g = blend(g, (230, 204, 140), np.clip(1.7 - 1.7 * (((xx - cx) / (w * K / 2)) ** 2 + ((yy - cy) / (h * K / 2)) ** 2), 0, .9) * (.85 + .15 * n2))
     hs = np.asarray(Image.fromarray((hill * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(14))) / 255
     g = blend(g, ROCK, hs * (.75 + .25 * n2))
     ss = np.asarray(Image.fromarray((snow * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(18))) / 255
@@ -306,6 +311,18 @@ def pine(d, x, y, s):
     d.polygon([(x, y - s), (x - s * .42, y), (x, y)], fill=(104, 138, 78, 255))
     d.line([(x - s * .42, y), (x, y - s), (x + s * .42, y)], fill=INK + (220,), width=2)
     d.line([(x, y), (x, y + s * .2)], fill=INK + (255,), width=2)
+
+
+def palm(d, x, y, s):
+    """A palm, for a region of the south (its TREES = "palm")."""
+    s *= 1.25
+    top = (x + s * .16, y - s * .85)
+    d.line([(x, y), (x + s * .03, y - s * .45), top], fill=INK + (255,), width=4)
+    d.line([(x, y), (x + s * .03, y - s * .45), top], fill=(168, 128, 84, 255), width=2)
+    for dx, dy, c in ((-.62, .12, 0), (.6, .16, 0), (-.42, -.22, 1), (.44, -.2, 1), (-.3, .38, 0), (.34, .4, 0)):
+        tip, mid = (top[0] + dx * s, top[1] + dy * s), (top[0] + dx * s * .55, top[1] + dy * s * .5 - s * .16)
+        d.line([top, mid, tip], fill=INK + (230,), width=5, joint="curve")
+        d.line([top, mid, tip], fill=(116, 152, 80, 255) if c else (84, 122, 68, 255), width=3, joint="curve")
 
 
 def sketch(d, pts, rng, width=2, col=INK + (235,), closed=False, jit=1.2):
@@ -697,9 +714,49 @@ def landmark(layer, kind, x, y, rng):
             td.rectangle([*T(-7, -8), *T(1, 0)], fill=(92, 70, 58, 255))
         tile_draw(layer, x, y, 60, 78, fn, rng)
 
+    elif kind == "snow_peak":   # (one tall snowy mountain: Navel Island's)
+        peak(ImageDraw.Draw(layer), x - 26, y + 1, 36, False, rng, layer)
+        peak(ImageDraw.Draw(layer), x + 6, y + 4, 72, True, rng, layer)
+    elif kind == "great_tree":   # (the Orange Islands' great round trees, as the game's own map draws their woods)
+        def fn(td, T, Z):
+            td.polygon([T(-4, 0), T(-3, -18), T(3, -18), T(5, 0)], fill=(158, 118, 78, 255))
+            sketch(td, [T(-4, 0), T(-3, -18)], rng, Z, INK + (235,), jit=Z * .3)
+            sketch(td, [T(5, 0), T(3, -18)], rng, Z, INK + (235,), jit=Z * .3)
+            crown = [T(math.cos(t) * 21 * (1 + .07 * math.sin(t * 5)), -33 + math.sin(t) * 19 * (1 + .07 * math.sin(t * 5))) for t in np.linspace(0, 2 * math.pi, 26)]
+            td.polygon(crown, fill=(96, 134, 72, 255))
+            td.ellipse([*T(-15, -49), *T(9, -28)], fill=(134, 166, 90, 255))
+            td.ellipse([*T(-10, -47), *T(2, -37)], fill=(164, 188, 108, 255))
+            for px, py in ((-12, -24), (2, -21), (11, -30), (8, -42), (-4, -33)):
+                sketch(td, [T(px - 3, py), T(px, py + 2), T(px + 3, py)], rng, Z, INK + (130,), jit=Z * .3)
+            sketch(td, crown, rng, Z + 1, INK + (240,), jit=Z * .4)
+        tile_draw(layer, x, y, 52, 62, fn, rng)
+    elif kind == "stadium":   # (a League's arena: an oval bowl of stands round its field, flags on the rim)
+        def fn(td, T, Z):
+            td.ellipse([*T(-30, -24), *T(30, 0)], fill=(176, 150, 122, 255))
+            td.rectangle([*T(-30, -22), *T(30, -12)], fill=(176, 150, 122, 255))
+            td.ellipse([*T(-30, -34), *T(30, -10)], fill=(224, 208, 180, 255))
+            td.ellipse([*T(-19, -29), *T(19, -15)], fill=(132, 166, 92, 255))
+            sketch(td, [T(math.cos(t) * 30, -22 + math.sin(t) * 12) for t in np.linspace(0, 2 * math.pi, 30)], rng, Z + 1, INK + (240,), jit=Z * .3)
+            sketch(td, [T(math.cos(t) * 19, -22 + math.sin(t) * 7) for t in np.linspace(0, 2 * math.pi, 24)], rng, Z, INK + (210,), jit=Z * .3)
+            sketch(td, [T(-30, -22)] + [T(-math.cos(t) * 30, -12 + math.sin(t) * 12) for t in np.linspace(0, math.pi, 20)] + [T(30, -22)], rng, Z + 1, INK + (240,), jit=Z * .3)
+            for ax in (-20, -10, 0, 10, 20):   # (arches in the outer wall)
+                td.rectangle([*T(ax - 2, -9 + (10 - abs(ax) * .3) * .3), *T(ax + 2, -3 + (10 - abs(ax) * .3) * .3)], fill=(104, 78, 62, 255))
+            sketch(td, [T(0, -29), T(0, -15)], rng, Z, (236, 232, 214, 230), jit=Z * .2)
+            for fx, fy, c in ((-28, -26, (232, 140, 60)), (0, -34, (206, 78, 62)), (28, -26, (232, 140, 60))):
+                sketch(td, [T(fx, fy), T(fx, fy - 12)], rng, Z, INK + (235,), jit=Z * .2)
+                td.polygon([T(fx, fy - 12), T(fx + 8, fy - 9.5), T(fx, fy - 7)], fill=c + (255,))
+        tile_draw(layer, x, y, 76, 56, fn, rng)
+    elif kind == "whirl":   # (a whirlpool in the open sea)
+        def fn(td, T, Z):
+            for turn in (0, math.pi):
+                pts = [T(math.cos(t + turn) * t * 3.1, -11 + math.sin(t + turn) * t * 1.75) for t in np.linspace(.6, 6.6, 26)]
+                td.line(pts, fill=(232, 240, 226, 235), width=Z * 2, joint="curve")
+                td.line([(a + Z, b + Z) for a, b in pts], fill=(46, 104, 112, 150), width=Z)
+        tile_draw(layer, x, y, 50, 32, fn, rng)
 
-def trail(d, pts, sea=False):
-    """A route: a dotted ink trail (over the sea, a dashed lane)."""
+
+def trail(d, pts, sea=False, land=None):
+    """A route: a dotted ink trail (over the sea, a dashed lane; none of it on the land, given that)."""
     pts = [P(*p) for p in pts]
     step, dash = (14, 8) if sea else (10, 5)
     col = (236, 228, 206, 230) if sea else INK + (230,)
@@ -711,6 +768,9 @@ def trail(d, pts, sea=False):
             a = (x0 + (x1 - x0) * t / L, y0 + (y1 - y0) * t / L)
             e = min(L, t + dash)
             b = (x0 + (x1 - x0) * e / L, y0 + (y1 - y0) * e / L)
+            if land is not None and any(land[int(min(H - 1, max(0, q[1]))), int(min(W - 1, max(0, q[0])))] for q in (a, b)):
+                t += step
+                continue
             if sea:
                 d.line([a, b], fill=col, width=4)
             else:
@@ -882,10 +942,10 @@ def paint(art, names=True):
         if kind == "peak":
             peak(d, x, y, s, sn[0], rng, over, sn[1])
         else:
-            pine(d, x, y, s * rng.uniform(.85, 1.1))
+            (palm if getattr(R, "TREES", "") == "palm" else pine)(d, x, y, s * rng.uniform(.85, 1.1))
     route_report(land)
     for rt in SEA_ROUTES:
-        trail(d, rt, sea=True)
+        trail(d, rt, True, land if getattr(R, "LANES_AT_SEA", False) else None)
     for rt in ROUTES:
         trail(d, rt)
     for name, x, y, kind in sorted(PLACES, key=lambda t: t[2]):
