@@ -934,6 +934,7 @@ def paint(art, names=True):
                 near_route[int((y0 + (y1 - y0) * t) // 20), int((x0 + (x1 - x0) * t) // 20)] = True
     clear = np.asarray(Image.fromarray(near_route.astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(3))) > 0
     things = []
+    SF = getattr(R, "SNOWFIELD", False)   # (Sinnoh's north: snow on flat land too, snowy pines on it, peaks only on the highland)
     fo = forest_field()
     caps = [(P(*c), r) for c, r in getattr(R, "CAP_NEAR", [])]
     shore = edge(land, 6)
@@ -941,10 +942,10 @@ def paint(art, names=True):
         for gx in range(0, W, 24):
             x, y = gx + rng.uniform(-8, 8), gy + rng.uniform(-6, 6)
             xi, yi = int(min(W - 1, max(0, x))), int(min(H - 1, max(0, y)))
-            if (land[yi, xi] and not (GROUND and GROUND[0][yi, xi] + GROUND[2][yi, xi] > .3) and not hill[yi, xi] and not snow[yi, xi] and not clear[yi // 20, xi // 20]
+            if (land[yi, xi] and not (GROUND and GROUND[0][yi, xi] + GROUND[2][yi, xi] > .3) and not hill[yi, xi] and not (snow[yi, xi] and not SF) and not clear[yi // 20, xi // 20]
                     and rng.random() < (.7 if fo[yi, xi] > .5 else .035) and not shore[yi, xi]
                     and not any(math.hypot(x - P(px, py)[0], y - P(px, py)[1]) < 60 for _n, px, py, _k in PLACES)):
-                things.append((y, "pine", x, rng.uniform(13, 19), False))
+                things.append((y, "pine", x, rng.uniform(13, 19), bool(SF and snow[yi, xi])))
     for gy in range(0, H, 56):
         for gx in range(0, W, 80):
             x, y = gx + rng.uniform(-20, 20), gy + rng.uniform(-14, 14)
@@ -953,7 +954,7 @@ def paint(art, names=True):
                 continue
             if any(math.hypot(x - P(px, py)[0], y - P(px, py)[1]) < 70 for _n, px, py, _k in PLACES):
                 continue
-            if hill[yi, xi] or snow[yi, xi]:
+            if hill[yi, xi] or snow[yi, xi] and not SF:
                 s = rng.uniform(72, 130) * (1.3 if snow[yi, xi] else 1)
                 def on_land(s):   # (both ends of the base, and a little below, on land: no slopes in the sea)
                     return all(land[int(min(H - 1, max(0, y + dy))), int(min(W - 1, max(0, x + dx)))]
@@ -968,6 +969,13 @@ def paint(art, names=True):
             peak(d, x, y, s, sn[0], rng, over, sn[1])
         else:
             (palm if getattr(R, "TREES", "") == "palm" else pine)(d, x, y, s * rng.uniform(.85, 1.1))
+            if sn:   # (snow on its boughs)
+                for k in (.95, .6):
+                    d.line([(x - s * .2, y - s * k + s * .16), (x, y - s * k), (x + s * .16, y - s * k + s * .14)], fill=(246, 248, 246, 235), width=3)
+    if getattr(R, "PEAK_BEHIND", False):   # (a great peak with towns at its foot: drawn first, under them and the trails)
+        for at, parts in R.BIG_PEAKS:
+            for dx, dy, sz in parts:
+                peak(d, P(*at)[0] + dx, P(*at)[1] + dy, sz, True, rng, over)
     route_report(land)
     for rt in SEA_ROUTES:
         trail(d, rt, True, land if getattr(R, "LANES_AT_SEA", False) else None)
@@ -980,7 +988,7 @@ def paint(art, names=True):
     # a great snowy peak over its range (Johto's Mt. Silver), as Hisui's Coronet stands over its own
     big = Image.new("RGBA", (W, H))
     db = ImageDraw.Draw(big)
-    for at, parts in getattr(R, "BIG_PEAKS", []):
+    for at, parts in [] if getattr(R, "PEAK_BEHIND", False) else getattr(R, "BIG_PEAKS", []):
         for dx, dy, sz in parts:
             peak(db, P(*at)[0] + dx, P(*at)[1] + dy, sz, True, rng, big)
     over = Image.alpha_composite(over, big)
@@ -1015,6 +1023,8 @@ def wire(img):
     old = data["region_maps"].get(R.KEY) or {}
     new = {"file": R.FILE, "look": "painted", "points": {k: [round(v) for v in P(*xy)] for k, xy in POINTS.items()},
            "labels": labels()}
+    if getattr(R, "NAME_SIZE", None):
+        new["name_size"] = R.NAME_SIZE
     lost = sorted(set(old.get("points") or {}) - set(new["points"]))
     if lost:
         sys.exit(f"POINTS is missing places the old map had: {lost}")

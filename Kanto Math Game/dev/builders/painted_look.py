@@ -11,6 +11,7 @@ class F(dict):
     def get(self,k,d=None): return True
 g=types.SimpleNamespace(assets=types.SimpleNamespace(assets_dir='assets',fonts={}),story_manager=types.SimpleNamespace(story_flags=F()))
 e={"file":sys.argv[4],"labels":pm.labels(),"points":{k:pm.P(*v) for k,v in R.POINTS.items()}}
+if getattr(R,"NAME_SIZE",None): e["name_size"]=R.NAME_SIZE
 k=min(1240/pm.W,516/pm.H); rect=pygame.Rect(4,4,int(pm.W*k),int(pm.H*k))
 out=pygame.Surface((1600,530)); pic=pygame.transform.smoothscale(pygame.image.load(S+'/bare.png'),rect.size)
 for i in (0,1):
@@ -20,7 +21,7 @@ for i in (0,1):
         for x,y in e['points'].values(): pygame.draw.rect(out,(255,255,255),pygame.Rect(r.x+x*k-7,r.y+y*k-7,14,14),3,border_radius=3)
 said=mn.place(g,e,rect,k); b=[r.inflate(-8,-10) for _,r in said]
 print('name overlaps',sum(b[i].colliderect(b[j]) for i in range(len(b)) for j in range(i)))
-tn=[l for l in e['labels'] if l[3]=='town']; at={l[0]:mn.home(l,rect,k) for l in tn}
+tn=[l for l in e['labels'] if l[3] in ('city','town')]; at={l[0]:mn.home(l,rect,k) for l in tn}
 print('lost towns',[n for n in at if min(at,key=lambda o: mn.far(mn.NAMED[n],at[o]))!=n])
 pts=list(e['points'].items()); print('close points',[(a,c,round(math.dist(p,q)*k,1)) for i,(a,p) in enumerate(pts) for c,q in pts[:i] if math.dist(p,q)*k<13])
 land,_,_=pm.masks(art); lanes=[pm.P(x0+(x1-x0)*t/300,y0+(y1-y0)*t/300) for rt in R.SEA_ROUTES for (x0,y0),(x1,y1) in zip(rt,rt[1:]) for t in range(301)]
