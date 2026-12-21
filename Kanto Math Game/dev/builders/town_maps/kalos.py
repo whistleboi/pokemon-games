@@ -3016,6 +3016,14 @@ _PLAZA_ROOMS = LUMIOSE_PLAZAS["rooms"]
 _PLAZA_ROOMS["press"]["people"] = [dict(o, action="EVENT", event={"world": "kalos_story", "cab": CAB, "free": True},
                                         _look="sheet:kx_alexa.png")
                                    if isinstance(o, dict) and o.get("text") == "Alexa" else o for o in _PLAZA_ROOMS["press"]["people"]]
+# (Alexa's first words, if you sailed the Decolore Islands together: "Look me up at the Lumiose Press!" - their D8, 12-21; then her cab, as ever)
+_PLAZA_ROOMS["press"]["people"] = [[{"text": "Alexa", "action": "EVENT", "_look": "sheet:kx_alexa.png", "condition": ["dc_pa_done", "not:xy_alexa_decolore"],
+                                     "event": {"flag": "xy_alexa_decolore", "gift_item": {"RARE_CANDY": 1}, "lines": [
+                                         "Alexa: {player_name}! You came! You found the Lumiose Press! Sit down! No, not there, that's Helioptile's chair.",
+                                         "Alexa: I asked everybody at Holo Caster News about the star reporter's crew. Nobody had ever seen them. Not one of them!",
+                                         "Alexa: Keep asking questions, partner. I'll do the same. Here: for the road!"]}},
+                                    dict(o, condition=["xy_alexa_decolore"]), dict(o, condition=["not:dc_pa_done"])]
+                                   if isinstance(o, dict) and o.get("text") == "Alexa" else o for o in _PLAZA_ROOMS["press"]["people"]]
 
 
 def _staff(rm, who, ev, lines=None):
@@ -4626,6 +4634,14 @@ OUTSIDE.update({244: 243, 245: 243})
 LEAGUE_ROOMS7 = {}
 for _e in E4:
     LEAGUE_ROOMS7[_e[0].lower()], LEAGUE_ROOMS7[_e[0].lower() + "_hall"] = _e4(*_e)
+# Malva, if you met her in the Decolore Islands first (their D8, 12-21: what those islands never say is said here)
+_ML = LEAGUE_ROOMS7["malva"]["people"]
+_ml = next(o for o in _ML if isinstance(o, list) and o[0].get("text") == "Malva") if isinstance(_ML[0], list) else _ML
+_met = json.loads(json.dumps(_ml[0]))
+_met["condition"].append("decolore_malva_finale")
+_met["event"]["lines"] = ["Malva: Well, well. If it isn't my little star from the islands. I did say that I'd be the one smiling.",
+                          "Malva: Holo Caster News, the comet, that pretty stone... You've worked it out by now, haven't you? All of it was for Team Flare."] + _met["event"]["lines"][1:]
+_ml.insert(0, _met)
 # The four chambers' entrances (12-14 gap G2, as X): the lift carries you up from the hall and the chamber comes alive in
 # its keeper's type before they speak - a fade as you rise, a tremor, the view moving in on them. Each time you come in,
 # till they're beaten (X plays it on every challenge; after the title, the rematch round's flag).

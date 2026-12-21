@@ -32,6 +32,11 @@ def _do(text, look, cond, flag, lines, **ev):
             "event": dict({"lines": list(lines), "flag": flag}, **ev)}
 
 
+def _some_left(*flags):
+    """Till every one of them is done: a hint that steps aside once there's something to do (nobody says two things at once)."""
+    return {"any": ["not:" + f for f in flags]}
+
+
 def _bush(berry, item, flag, asked, rose):
     """A Berry bush in a rose bed: picked once asked for; before and after, its roses."""
     said = "(Roses, with %s Berries ripening in between. The Combee love it here.)" % berry
@@ -81,7 +86,7 @@ class Map:
         self.m.setdefault("moves", {})["%d,%d" % (x, y)] = {"m": "face", "d": face, "s": sight}
 
     def ball(self, x, y, item, name, flag):
-        self.person(x, y, {"text": "Poke Ball", "action": "EVENT", "no_tag": True, "flag_condition": "not " + flag,
+        self.person(x, y, {"text": "Poke Ball", "action": "EVENT", "no_tag": True, "_look": "sheet:b2_item_ball.png", "flag_condition": "not " + flag,
                            "event": {"lines": ["You found %s!" % name], "gift_item": {item: 1}, "flag": flag}})
 
     def hide(self, x, y, item):
@@ -115,7 +120,8 @@ class Map:
 def _room(region, town, name, people, title=None, outs=None, keep=None, shut=()):
     """A room already in the game, with our own people: people(rows) -> [(x, y, option(s))]. outs: {letter: (its tiles, where to)}: other
     ways out than the one door. keep: its own people stay (a Pokemon Center's do, unless said). shut: tiles walled off."""
-    src = importlib.import_module("town_maps." + region).MAPS[town]["rooms"][name]
+    src = importlib.import_module("town_maps." + region).MAPS[town]
+    src = src["rooms"][name] if name else dict({k: src[k] for k in ("art", "roofs", "people")}, theme="room", buildings={}, signs=[])   # (no name: a one-room place's own map, D6)
 
     def make(out):
         m = copy.deepcopy(src)
@@ -145,7 +151,8 @@ def _room(region, town, name, people, title=None, outs=None, keep=None, shut=())
 
 def _isle(text, to, after, land=None):
     o = {"text": text, "to": to, "requires": ["visited_" + after] if after else []}
-    if land and to in ("DECOLORE_PIRATE_ISLES", "WAYFARER_ISLAND", "CAPACIA_ISLAND", "HARVEST_ISLAND"):   # (a route: set down on its floor)
+    if land and to in ("DECOLORE_PIRATE_ISLES", "WAYFARER_ISLAND", "CAPACIA_ISLAND", "HARVEST_ISLAND", "FROND_ISLAND", "CAVE_ISLAND", "COMET_ISLAND",
+                       "OBSERVATORY_ISLAND", "EXPLOUD_ISLAND"):   # (a route: set down on its floor)
         o["land_floor"] = [0] + land[1:]
     elif land:
         o["land"] = land
@@ -156,7 +163,10 @@ PI_DONE, CROC = "dc_pi_done", "mon:159"   # (the Pirate Isles' story done, D4)
 COASTS = [("Honey Island", "HONEY_ISLAND", [None, 30, 49]), ("Scalchop Island", "SCALCHOP_ISLAND", [None, 41, 49]),
           ("Grand Spectrala Island", "GRAND_SPECTRALA_ISLAND", [None, 41, 51]), ("Torom Island", "TOROM_ISLAND", [None, 46, 49]),
           ("Pirate Isles", "DECOLORE_PIRATE_ISLES", [None, 23, 89]), ("Wayfarer Island", "WAYFARER_ISLAND", [None, 40, 93]),
-          ("Capacia Island", "CAPACIA_ISLAND", [None, 46, 53]), ("Harvest Island", "HARVEST_ISLAND", [None, 43, 94])]
+          ("Capacia Island", "CAPACIA_ISLAND", [None, 46, 53]), ("Harvest Island", "HARVEST_ISLAND", [None, 43, 94]),
+          ("Frond Island", "FROND_ISLAND", [None, 38, 74]), ("Cave Island", "CAVE_ISLAND", [None, 44, 92]),
+          ("Comet Island", "COMET_ISLAND", [None, 42, 98]), ("Observatory Island", "OBSERVATORY_ISLAND", [None, 44, 97]),
+          ("Exploud Island", "EXPLOUD_ISLAND", [None, 40, 78]), ("Paladin Island", "PALADIN_ISLAND", [None, 46, 91])]
 
 
 def _guard(m, x, y):
@@ -171,7 +181,7 @@ def _guard(m, x, y):
 # The "Holo Caster News" crew's rigged dessert lottery sends you over the mountain (Route 24) to a factory that isn't there:
 # a pit trap, their battle, the Beedrill swarm; the beekeeper's Miltank, paralysed by a Victreebel, needs a remedy of three
 # Berries; Nurse Joy's honey buffet ends it. The coast path up the east beach is the safe way to the meadow, as Joy says.
-CAMERA = "sheet:g5_hoenn_cameraman.png"   # (until the Sprites lane's red and black recolours)
+CAMERA = "sheet:dc_camera.png"   # (the news crew's red and black: kanto_handoff/decolore_map_tools/crew_sheets.py, D8 12-21)
 TICKET, TRAP, CREW_BEAT, SWARM, ASKED = "dc_honey_lottery", "dc_honey_trap", "dc_honey_crew", "dc_honey_swarm", "dc_honey_asked"
 CHERI, PECHA, ORAN = "dc_honey_cheri", "dc_honey_pecha", "dc_honey_oran"
 MILTANK, DONE = "dc_honey_miltank", "dc_honey_done"
@@ -279,7 +289,7 @@ _r24.person(22, 35,
                                                        "(Miltank licks up the remedy... It's on its feet! It rubs its head on you and trots off home.)",
                                                        "(It's heading down to the Pokemon Center with its milk. Better go and tell them!)"]}}}},
             _say("Miltank", "(It still can't move. The remedy needs a Cheri, a Pecha and an Oran Berry.)", _look="mon:241",
-                 condition=[ASKED, "not:" + MILTANK]))   # (the first that shows: with all three Berries, the one above)
+                 condition=[ASKED, "not:" + MILTANK, _some_left(CHERI, PECHA, ORAN)]))   # (the first that shows: with all three Berries, the one above)
 _r24.m["scenes"] = [
     {"trigger": {"zone": [20, 35, 28, 41]}, "condition": [TICKET, "not:" + TRAP], "flag": TRAP, "cast": [
         {"sheet": CREW[6:], "from": [22, 35], "to": "player", "stay": True, "lines": [
@@ -346,8 +356,9 @@ _q.person(23, 74, {"text": "Porter", "action": "EVENT", "_look": STEWARD, "event
         _isle("Grand Spectrala Island", "GRAND_SPECTRALA_ISLAND", "SCALCHOP_ISLAND", [None, 41, 51]), _isle("Torom Island", "TOROM_ISLAND", "GRAND_SPECTRALA_ISLAND", [None, 46, 49]),
         _isle("Pirate Isles", "DECOLORE_PIRATE_ISLES", "TOROM_ISLAND", [None, 23, 89]), _isle("Wayfarer Island", "WAYFARER_ISLAND", "DECOLORE_PIRATE_ISLES", [None, 40, 93]),
         _isle("Capacia Island", "CAPACIA_ISLAND", "WAYFARER_ISLAND", [None, 46, 53]), _isle("Harvest Island", "HARVEST_ISLAND", "CAPACIA_ISLAND", [None, 43, 94]),
-        _isle("Frond Island", "FROND_ISLAND", "HARVEST_ISLAND"), _isle("Cave Island", "CAVE_ISLAND", "FROND_ISLAND"),
-        _isle("Paladin Island", "PALADIN_ISLAND", "CAVE_ISLAND"), _isle("Castelia City", "CASTELIA_CITY", None, ["prime_pier", 12, 15])]}})
+        _isle("Frond Island", "FROND_ISLAND", "HARVEST_ISLAND", [None, 38, 74]), _isle("Cave Island", "CAVE_ISLAND", "FROND_ISLAND", [None, 44, 92]),
+        _isle("Comet Island", "COMET_ISLAND", "CAVE_ISLAND", [None, 42, 98]), _isle("Observatory Island", "OBSERVATORY_ISLAND", "COMET_ISLAND", [None, 44, 97]),
+        _isle("Exploud Island", "EXPLOUD_ISLAND", "OBSERVATORY_ISLAND", [None, 40, 78]), _isle("Paladin Island", "PALADIN_ISLAND", "EXPLOUD_ISLAND", [None, 46, 91]), _isle("Castelia City", "CASTELIA_CITY", None, ["prime_pier", 12, 15])]}})
 _q.trainer(20, 12, "Sailor Moby", "d")
 _q.trainer(28, 44, "Gentleman Percy", "d")
 _q.trainer(16, 52, "Rich Boy Lance", "d")
@@ -385,7 +396,9 @@ _q.door("cabins", "house", "your_cabin", _room("alola", "ALOLA_ROUTE_8", "motel_
     (7, 6, _say("Cabin steward", "Steward: This is your cabin for the whole cruise. The bed's just been made!", _look=STEWARD))],
     title="Your Cabin"))
 _q.m["arrive"] = {"HONEY_ISLAND": [20, 74], "SCALCHOP_ISLAND": [20, 74], "GRAND_SPECTRALA_ISLAND": [20, 74], "TOROM_ISLAND": [20, 74],
-                   "DECOLORE_PIRATE_ISLES": [20, 74], "WAYFARER_ISLAND": [20, 74], "CAPACIA_ISLAND": [20, 74], "CAPACIA_PORT": [20, 74], "HARVEST_ISLAND": [20, 74], "CASTELIA_CITY": [20, 74], "VERMILLION_CITY": [19, 56]}
+                   "DECOLORE_PIRATE_ISLES": [20, 74], "WAYFARER_ISLAND": [20, 74], "CAPACIA_ISLAND": [20, 74], "CAPACIA_PORT": [20, 74], "HARVEST_ISLAND": [20, 74],
+                   "FROND_ISLAND": [20, 74], "CAVE_ISLAND": [20, 74], "COMET_ISLAND": [20, 74], "OBSERVATORY_ISLAND": [20, 74], "EXPLOUD_ISLAND": [20, 74],
+                   "PALADIN_ISLAND": [20, 74], "CASTELIA_CITY": [20, 74], "VERMILLION_CITY": [19, 56]}
 DECOLORE_FERRY = _q.done(route=True, split=True, landings=[[20, 74]])   # (split: the sun deck is up the lounge's stairs)
 
 _o = Map("DECOLORE_OLD_FERRY", scene="OLD_FERRY")
@@ -744,7 +757,7 @@ _wo.door("center", "center", "center", _room("alola", "PO_TOWN", "center", [
         "Nurse Joy: This is from both of us. Thank you!"], gift_item={"RARE_CANDY": 2, "FULL_RESTORE": 3}, heal=True,
             travel="SPECTRALA_WOODS", land_floor=[1, 7, 13]),
         _say("Nurse Joy ", "Nurse Joy: Sweep up the leaves, wipe the window and shake out the beds. Then we'll have a Pokemon Center again!", _look=JOY,
-             condition=[SP_FOX, "not:" + SP_DONE])]),
+             condition=[SP_FOX, "not:" + SP_DONE, _some_left(*TIDY)])]),
     (12, 17, [{"text": "Zoroark", "action": "EVENT", "_look": FOX, "condition": [SP_JOY, "not:" + SP_FOX], "_from_event": "dc_sp_zoroark",
                "event": {"lines": ["(Zoroark growls. The walls ripple like water...)"]}},
               _say("Zoroark", "Zoroark: Zorr...", "(It dips its head to you, very politely.)", _look=FOX, condition=[SP_FOX])]),
@@ -965,7 +978,7 @@ _pi.person(25, 73,
                 "Officer Jenny: And every trail leads to the dark rocks on that very island? But it's on all the maps! ...Of course. Who'd look there?", _look=JENNY,
                 condition=CLUES + ["not:" + PI_GANG]),
            _say("Officer Jenny", "Officer Jenny: The fisherman, the snack seller and the fruit farmer: they're all over the boardwalk, on the resort island.", _look=JENNY,
-                condition=[PI_IN, "not:" + PI_GANG]),
+                condition=[PI_IN, "not:" + PI_GANG, _some_left(*CLUES)]),
            _say("Officer Jenny", "Officer Jenny: That storm's getting worse. I can't take the launch out in this!", _look=JENNY, condition=[PI_GANG, "not:" + PI_STORM]),
            {"text": "Officer Jenny", "action": "EVENT", "_look": JENNY, "condition": [PI_STORM] + GIVEN + ["not:" + PI_DONE], "event": {"lines": [
                "Officer Jenny: The boat, the snacks and the fruit, all returned, with four very sorry faces. Thank you, {player_name}.",
@@ -977,7 +990,7 @@ _pi.person(25, 73,
                "gift_item": {"RARE_CANDY": 3, "NUGGET": 2, "SHELL_BELL": 1}, "heal": True, "flag": PI_DONE}},
            _say("Officer Jenny", "Officer Jenny: I saw it all from the dock! They went out in THAT, for three little Darumaka?",
                 "Officer Jenny: Let them take back everything they stole, and say sorry. Then bring them here. I have an idea.", _look=JENNY,
-                condition=[PI_STORM, "not:" + PI_DONE]),
+                condition=[PI_STORM, "not:" + PI_DONE, _some_left(*GIVEN)]),
            {"text": "Officer Jenny", "action": "EVENT", "_look": JENNY, "condition": [PI_DONE, "not:decolore_officer_jenny"], "event": {
                "lines": ["Officer Jenny: My sea team's in fine shape. Croconaw's been asking for a rematch, you know. Shall we?"], "flag": "decolore_officer_jenny",
                "battle": {"name": "Officer Jenny", "class": "COAST GUARD", "sprite": "officer.png", "team": [580, 224, 184, 159], "levels": [62, 63, 63, 65],
@@ -1016,7 +1029,7 @@ _pi.person(_pi.g["doors"]["cave"][0], _pi.g["doors"]["cave"][1] + 1,
                "(You tell it what you know. Webbed footprints. Ink. A bubbly voice, singing in this very hollow.)",
                "Ducklett: ...Duck.", "(It gulps, drops the corn dog it was hiding behind its back, and runs into the cave.)"]),
            _say("Ducklett", "Ducklett: Duck. Duck-duck.", "(It's standing right in front of the cave, looking very hard at the sky. Nothing to see here, it says.)", _look=DUCK,
-                condition=["not:" + PI_CAVE]), on=True)
+                condition=["not:" + PI_CAVE, _some_left(*CLUES)]), on=True)
 _pi.trainer(44, 30, "Pirate Bart", "r")
 _pi.trainer(68, 20, "Black Belt Reef", "l")
 _pi.trainer(44, 69, "Swimmer Isla", "r")
@@ -1237,7 +1250,7 @@ CA_DUN = ["dc_ca_dun1", "dc_ca_dun2", "dc_ca_dun3"]
 CA_GEMMA, CA_STONE, CA_WAKE, CA_MET, CA_MALVA, CA_WISH = "dc_ca_gemma", "dc_ca_stone", "dc_ca_wake", "dc_ca_met", "dc_ca_malva", "dc_ca_wish"
 CA_PORT, CA_SHIP, CA_PART, CA_DONE = "dc_ca_port", "dc_ca_ship", "dc_ca_part", "dc_ca_done"
 IRIS, CILAN, DUN, GEMMA, JIRACHI, BEHEEYEM = "sheet:b2_c355.png", "sheet:b2_c85.png", "mon:206", "sheet:b2_c21.png", "mon:385", "mon:606"
-MALVA = "sheet:g5_rita.png"   # (a stand-in, until the Sprites lane's recolour)
+MALVA = "sheet:dc_malva.png"
 SHIP = "sheet:dc_beheeyem_ship.png"   # (Megalo Tower's glowing top, rendered: decolore_map_tools/ship_sheet.py)
 
 
@@ -1401,7 +1414,7 @@ def _dry(m):
 
 _was = _dry(CAPACIA_HEIGHTS)
 CAPACIA_HEIGHTS["roofs"]["_picture"]["f"] = "dc_ground/CAPACIA_HEIGHTS_GREEN.png"
-CAPACIA_HEIGHTS = dict(CAPACIA_HEIGHTS, story_maps=[{"when": ["not:" + CA_WISH], "map": _was}])
+CAPACIA_HEIGHTS = dict(CAPACIA_HEIGHTS, story_live=True, story_maps=[{"when": ["not:" + CA_WISH], "map": _was}])
 
 # ---- the port town on the far side
 _cp = Map("CAPACIA_PORT", {"CAPACIA_HEIGHTS": "vx"})
@@ -1487,7 +1500,7 @@ CAPACIA_PORT = _cp.done(split=True)
 # that friendly news crew. Whoever wins the sumo gets the last Harvest Berry - or, as the island's old story has it, half of it.
 HA_IN, HA_CAMERA, HA_BACK, HA_PIE, HA_PIE2 = "dc_ha_in", "dc_ha_camera", "dc_ha_back", "dc_ha_pie", "dc_ha_pie2"
 HA_TREE, HA_R1, HA_R2, HA_R3, HA_SPLIT, HA_DONE = "dc_ha_tree", "dc_ha_round1", "dc_ha_round2", "dc_ha_round3", "dc_ha_split", "dc_ha_done"
-ALEXA = "sheet:g5_rita.png"   # (a stand-in, until the Sprites lane's recolour)
+ALEXA = "sheet:dc_alexa.png"
 RODNEY, MORGAN, ELDER, REF = "sheet:b2_c133.png", "sheet:b2_c22.png", "sheet:b2_c28.png", "sheet:b2_c20.png"
 
 _ha = Map("HARVEST_ISLAND", {})
@@ -1565,7 +1578,7 @@ _ha.person(29, 26,
 _ha.person(27, 27, _real("Rodney  ", RODNEY, "decolore_rodney", [623, 248, 306], [64, 64, 66], "hiker.png",
                         "Rodney: The sumo's for fun. Now for a proper battle, moves and all! Golurk and I are ready.", "Rodney: What a battle for the festival!"),
            _say("Rodney  ", "Rodney: Nice tree. Nice, big, golden... I'm not looking at it! I'm looking at the view.", _look=RODNEY, condition=[HA_R3, "not:" + HA_SPLIT]),
-           _say("Rodney  ", "Rodney: Half a Berry each, and two new trees. Morgan's crying. Don't say I told you!", _look=RODNEY, condition=[HA_SPLIT]))
+           _say("Rodney  ", "Rodney: Half a Berry each, and two new trees. Morgan's crying. Don't say I told you!", _look=RODNEY, condition=[HA_SPLIT, {"any": ["not:" + HA_DONE, "decolore_rodney"]}]))
 _ha.person(32, 29, _do("Alexa ", ALEXA, [HA_DONE], "dc_ha_frond", [
     "Alexa: THAT'S my front page: two halves of a Berry. Hold still... Lovely!",
     "Alexa: And look at this one. The \"Golem\" from the sumo. See the zip? And the label? It says Property of the Studio, Lumiose City.",
@@ -1651,11 +1664,1084 @@ _ha.door("barn", "house", "barn", _room("kalos", "SHALOUR_CITY", "house_berry", 
     (7, 6, _say("Miltank", "Miltank: Mooo.", "(It's watching television. It's the cooking show, and it looks worried.)", _look="mon:241"))], title="Sunnyside Farmhouse"))
 HARVEST_ISLAND = _ha.done(route=True, split=True)
 
+# ================================================================================= 10. Frond Island and the deserted island (BW135, D6 12-21)
+# A pirate museum has half of a coded treasure map. The other half is in a bottle, on the island where the flowers grow tall. Joined, they
+# lead to an island on no map: an old ship, a stone door in nine squares, and a captain's five Pokemon, who are still on guard.
+FR_IN, FR_PROF, FR_CHART, FR_MAP, FR_DONE = "dc_fr_in", "dc_fr_prof", "dc_fr_chart", "dc_fr_map", "dc_fr_done"
+DE_LAND, DE_LOG, DE_DOOR, DE_MIS = "dc_de_land", "dc_de_log", "dc_de_door", "dc_de_mis"
+DE_NIDO, DE_SHIF, DE_NINE, DE_STAR = "dc_de_nido", "dc_de_shif", "dc_de_nine", "dc_de_star"
+DE_CREW, DE_CHEST, DE_TRIO, DE_MALVA = "dc_de_crew", "dc_de_chest", "decolore_eevee_trio", "dc_de_malva"
+PROF, CHEST = "sheet:b2_c104.png", "sheet:orre_object_chest.png"
+
+_fr = Map("FROND_ISLAND", {})
+_dock(_fr, 37, 78, "DECOLORE_FERRY")
+_fr.person(36, 68, _say("Porter", "Porter: Frond Island! A frond is a big leaf, you know. There are two hundred palms here, and I've counted them twice.",
+                        "Porter: The town's up the slope. The museum is on the right: it's the one with the blue roof.", _look=STEWARD))
+_guard(_fr, 43, 68)
+_fr.person(50, 51,
+           _do("Alexa", ALEXA, [], FR_IN, [
+               "Alexa: {player_name}! Over here. You've come just in time.",
+               "Alexa: This is a pirate museum. The professor inside has spent forty years looking for one lost treasure.",
+               "Alexa: And this morning three people with a camera asked to buy the map. All of it! With a suitcase full of money!",
+               "Alexa: The professor said no. Go in and listen to the story. I'll keep an eye on the street."]),
+           _say("Alexa", "Alexa: The professor's in the museum, right behind me. Ask about the captain. Then sit down, because it takes a while.", _look=ALEXA,
+                condition=[FR_IN, "not:" + FR_PROF]),
+           _say("Alexa", "Alexa: A chart in a bottle, where the flowers grow tall? The tallest flowers here are the red ones, on the very top of the hill.", _look=ALEXA,
+                condition=[FR_PROF, "not:" + FR_CHART]),
+           _say("Alexa", "Alexa: You found it? You FOUND it! Quick, take it to the professor before somebody with a suitcase comes by.", _look=ALEXA,
+                condition=[FR_CHART, "not:" + FR_MAP]))
+_fr.person(49, 50, _say("Gogoat", "Gogoat: Gooooat.", "(It has eaten the museum's opening hours.)", _look="mon:673", condition=["not:" + FR_MAP]))
+_fr.person(47, 27,
+           _say("Tall red flowers", "(Red flowers, right up to your chin. The sea wind goes through them like a hand through hair.)", _look="unseen", no_tag=True, condition=["not:" + FR_PROF]),
+           _do("Tall red flowers ", "unseen", [FR_PROF], FR_CHART, [
+               "(Forty holes, and not one of them IN the flowers. You part the tall red stems...)",
+               "(Clink! Your foot has found a bottle. There's a rolled-up paper inside, and it's all in code.)",
+               "Assistant: Hey! What have you got there? Is it a bottle? Is it... just a bottle?",
+               "(You hold up the empty bottle. The paper is already in your pocket.)", "Assistant: Bah! Litter. Keep digging, everyone!"]),
+           _say("Tall red flowers", "(Red flowers, and a dent where a bottle lay for sixty years.)", _look="unseen", no_tag=True, condition=[FR_CHART]), on=True)
+_fr.person(41, 29, _say("Show assistant", "Assistant: We're filming a gardening show! That's why there are forty holes. It's called... Holes With The Stars.", _look=CREW, condition=[FR_PROF, "not:" + FR_MAP]))
+_fr.person(40, 31, _say("Camera operator", "Camera operator: She said dig. I said where. She said EVERYWHERE.", _look=CAMERA, condition=[FR_PROF, "not:" + FR_MAP]))
+_fr.person(72, 51,
+           _say("Boat keeper", "Boat keeper: Boats for hire! Only as far as the rocks, mind. There's a whirlpool out there that never stops.", _look="sheet:b2_c64.png", condition=["not:" + FR_MAP]),
+           {"text": "Alexa ", "action": "EVENT", "_look": ALEXA, "condition": [FR_MAP, "not:" + DE_LAND], "event": {
+               "lines": ["Alexa: I've hired us a boat! The man says nobody comes back from the whirlpool. I told him we'd be home for supper.",
+                         "(The little boat hums out past the last palm. The chart says straight on. There's nothing there but sea.)",
+                         "Alexa: Hold on! Do you see that? The water's going ROUND!",
+                         "(The boat spins once, twice, three times... The chart has a line that goes through the very middle. So that's where you steer.)",
+                         "(All at once it's calm. In front of you is an island that isn't on any map.)"],
+               "travel": "DESERTED_ISLAND", "land_floor": [0, 45, 90]}},
+           {"text": "Boat keeper ", "action": "EVENT", "_look": "sheet:b2_c64.png", "condition": [DE_LAND], "event": {
+               "lines": ["Boat keeper: Back to the place you won't tell me about? I never saw a thing. Mind the whirlpool!"], "travel": "DESERTED_ISLAND", "land_floor": [0, 45, 90]}})
+_fr.trainer(28, 37, "Ghost Pirate", "r")
+_fr.trainer(53, 34, "Swimmer Isla", "l")
+_fr.trainer(17, 42, "Bird Keeper Palmer", "d")
+_fr.trainer(60, 38, "Lass Petal", "u")
+_fr.person(47, 57, {"text": "Coconut stall", "action": "EVENT", "_look": "sheet:b2_c66.png", "event": {"lines": ["Seller: Coconuts! Cool drinks! One pirate hat, slightly chewed!"],
+                    "stock": ["FRESH_WATER", "SODA_POP", "LEMONADE", "LAVA_COOKIE"]}})
+_fr.person(47, 49, {"text": "Treasure stall", "action": "EVENT", "_look": "sheet:b2_c79.png", "event": {"lines": ["Seller: Real treasure! Well, it's shiny, and it's old. Mostly it's shiny."],
+                    "stock": ["PEARL", "STARDUST", "DUSK_BALL", "ESCAPE_ROPE", "MAX_REPEL"]}})
+_fr.person(30, 53, _say("Little pirate", "Arr! I'm a pirate! My mum says I have to be home by six. Arr.", _look="sheet:b2_c10.png"))
+_fr.person(22, 53, _say("Vulpix", "Vulpix: Vul!", "(It smells of paper and glue. Every Vulpix on this island has a paper pirate hat, and this one has just eaten its own.)", _look="mon:37"))
+_fr.person(56, 53, _say("Fisher", "On a clear night you can hear the whirlpool from here. It sounds like somebody stirring soup.", _look="sheet:b2_c44.png"))
+_fr.sign(*_fr.board(41, 70), "FROND ISLAND", "Two hundred palms and one museum.")
+_fr.sign(*_fr.board(41, 46), "TO THE TALL FLOWERS", "Please don't dig. (Somebody has crossed this out.)")
+_fr.sign(*_fr.board(65, 54), "BOATS FOR HIRE", "Whirlpool to the east. We mean it.")
+_fr.sign(*_fr.board(49, 53), "FROND ISLAND PIRATE MUSEUM", "Come in and hear about the captain!")
+_fr.ball(24, 24, "BIG_PEARL", "a Big Pearl", "dc_item_frond_1")
+_fr.ball(56, 30, "LEAF_STONE", "a Leaf Stone", "dc_item_frond_2")
+_fr.ball(13, 63, "MAX_POTION", "a Max Potion", "dc_item_frond_3")
+_fr.hide(31, 34, "TINY_MUSHROOM")
+_fr.hide(63, 62, "PEARL")
+_fr.hide(20, 16, "HEART_SCALE")
+_fr.door("center", "center", "center", _room("unova", "HUMILAU_CITY", "center", [
+    (10, 11, _say("Audino", "Audino: Au!", "(It has a stethoscope, and somebody has drawn an eye patch on its chart.)", _look="mon:531")),
+    (10, 12, _say("Dizzy sailor", "I sailed into the whirlpool by mistake. It spat me out again. I think it's looking for somebody else.", _look="sheet:b2_c64.png")),
+    (4, 15, _say("Cruise passenger", "Everybody here is hunting for treasure. I came for the coconuts.", _look="sheet:b2_c53.png"))]))
+_fr.door("museum", "house", "museum", _room("kalos", "AMBRETTE_TOWN", "fossil_lab", [
+    (9, 4, [
+        _say("Professor", "Professor: Welcome to the Pirate Museum! Forty years I've been... oh, do look round first. It isn't often we get visitors who don't shout.", _look=PROF, condition=["not:" + FR_IN]),
+        _do("Professor", PROF, [FR_IN], FR_PROF, [
+            "Professor: Alexa sent you? Then sit, sit! This is the story of the Captain of Frond Island.",
+            "Professor: He was the kindest pirate who ever sailed. He robbed only other pirates, and gave it all back! His crew were Pokemon. Four of them, and a tiny Vulpix.",
+            "Professor: One day he hid his treasure on an island that's on no map. He asked his crew to guard it till he came home... and then a storm came.",
+            "Professor: He left a chart, all in code, torn in two. I have this half. The other was sold to a sailor on the Pirate Isles, who put it in a bottle and forgot where he threw it!",
+            "Professor: All he remembers is an island where the flowers grow tall."]),
+        _say("Professor", "Professor: The island where the flowers grow tall! It could be anywhere. ...Why are you looking out of the window like that?", _look=PROF, condition=[FR_PROF, "not:" + FR_CHART]),
+        _do("Professor", PROF, [FR_CHART], FR_MAP, [
+            "Professor: The other half! It was on my own hill? Forty years! I can SEE that hill from my bed!",
+            "(You lay the two halves side by side. The torn edges fit, and suddenly the squiggles are a picture: an island, seen from high up.)",
+            "Professor: A bird's view. Honchkrow drew it! And look, there are lines across it, three by three. Nine squares... It must be a key.",
+            "Professor: My knees are too old for whirlpools. You go! Alexa's hiring a boat at the east pier. All I ask is this: tell me if his crew are well."],
+            gift_item={"ESCAPE_ROPE": 2, "FULL_HEAL": 3}),
+        _say("Professor", "Professor: Nine squares, and a picture that must be put right... East pier! Off you go!", _look=PROF, condition=[FR_MAP, "not:" + FR_DONE]),
+        _do("Professor", PROF, [FR_DONE], "dc_fr_thanks", [
+            "Professor: So they waited. All those years. And the little one grew up...",
+            "Professor: No, don't tell me where. I'll put a new card in the case. \"The treasure: found. It was five friends.\"",
+            "Professor: And please take this. The captain would have wanted it to go sailing again."], gift_item={"BIG_NUGGET": 1, "LUXURY_BALL": 5}),
+        _say("Professor", "Professor: Forty years of looking, and I've never been so happy to have nothing to put in the case.", _look=PROF, condition=["dc_fr_thanks"])]),
+    (5, 11, _say("Captain's coat", "(A red coat with gold buttons. The left pocket has been chewed from the inside. By a small Vulpix, says the card.)", _look="unseen", no_tag=True)),
+    (19, 9, _say("Museum helper", "The captain's Pokemon each had a job. Honchkrow kept the lookout, Nidoking rowed, Shiftry filled the sails with their leaves, and Mismagius sang the crew to sleep.",
+                 "And Vulpix? Vulpix kept the captain's feet warm.", _look="sheet:b2_c29.png")),
+    (20, 13, _say("Visitor", "I've read all the cards twice. Why isn't there a gift shop?", _look="sheet:b2_c25.png"))], title="Pirate Museum", keep=False))
+_fr.door("cottage_e", "house", "cottage_e", _room("kalos", "SANTALUNE_CITY", "house_cafe", [
+    (7, 2, _say("Grandmother", "When I was a girl, a black bird came to this window every full moon. It looked in, and flew away east. It wore a tiny silver whistle!", _look="sheet:b2_c26.png")),
+    (4, 4, _say("Treasure hunter", "I've dug up this whole island. I have found nine spoons.", _look="sheet:b2_c57.png"))]))
+_fr.door("cottage_w", "house", "cottage_w", _room("kalos", "COUMARINE_CITY", "house_scarf", [
+    (13, 2, _say("Hat maker", "Pirate hats, paper, for Vulpix! It began as a joke. Now they won't leave the house without one.", _look="sheet:b2_c22.png")),
+    (7, 7, _say("Eevee fan", "Somebody saw three wild Eevee on a floating log, out by the whirlpool! They were waving.", _look="sheet:b2_c8.png"))]))
+_fr.door("cabin", "house", "cabin", _room("kalos", "COUMARINE_CITY", "house_scarf", [
+    (13, 2, _say("Old rower", "The whirlpool's there to keep people OUT, if you ask me. The sea doesn't stir itself for nothing.", _look="sheet:b2_c28.png"))]))
+FROND_ISLAND = _fr.done(route=True, split=True)
+
+
+# ---- the island on no map: the bay, the stone door, the wood above, and the star on the mountain top
+def _desert(scene, open_):
+    """The deserted island, before the star fills with water (the ship still on the sand) and after (its hidden stairs open)."""
+    m = Map("DESERTED_ISLAND", {}, scene=scene)
+    m.person(47, 90,
+             _say("Alexa", "Alexa: Look at that ship! It's been sitting there for a hundred years, and it still has flowers on it.",
+                  "Alexa: Helioptile and I will take pictures down here. Your chart must be for that door in the cliff!", _look=ALEXA, condition=[DE_LAND, "not:" + DE_STAR]),
+             _say("Alexa", "Alexa: The whole island shook, and the ship just... slid off the sand and floated away into the bay! What did you DO up there?", _look=ALEXA,
+                  condition=[DE_STAR, "not:" + DE_MALVA]),
+             {"text": "Alexa ", "action": "EVENT", "_look": ALEXA, "condition": [DE_MALVA, "not:" + FR_DONE], "event": {"flag": FR_DONE, "heal": True, "gift_item": {"RARE_CANDY": 3},
+              "lines": ["Alexa: They came out of the cave, got into a submarine, and left. A TV crew. With a submarine!",
+                        "Alexa: Now, listen. I've got the best story of my whole life in this camera. The ship, the star, the treasure...",
+                        "Alexa: And if I print it, there'll be a thousand people here next week. With spades.",
+                        "(She looks up at the mountain for a while. Then she presses a button. Beep. Beep. Beep.)",
+                        "Alexa: Oops. All gone. How clumsy of me! ...Some places should stay off the map. Shall we go home?",
+                        "Alexa: Clair, the dragon master, is on Cave Island this week. I'd love an interview. Meet you there?"]}},
+             _say("Alexa", "Alexa: No pictures. Just the two of us, and five very good friends. I think that's the best kind of secret.", _look=ALEXA, condition=[FR_DONE]))
+    m.person(49, 91, {"text": "Helioptile", "action": "EVENT", "_look": "mon:694", "condition": [DE_LAND], "event": {
+        "lines": ["(Helioptile is minding the boat. It's looking forward to going home.)"], "ask": "GO BACK?", "cancel": ["(Helioptile shuts its eyes, and opens its frills to the sun.)"],
+        "travel_choices": [{"text": "Frond Island", "to": "FROND_ISLAND", "requires": [], "land_floor": [0, 70, 51]}]}})
+    m.person(43, 87,
+             _do("Old ship", "unseen", ["not:" + DE_STAR], DE_LOG, [
+                 "(An old pirate ship. Roses have climbed right up the mast. In a dry corner there's a book, wrapped in oilcloth.)",
+                 "(\"My crew: Honchkrow, on lookout. Nidoking, at the oars. The Shiftry, for wind. The Mismagius, for songs.\")",
+                 "(\"And little Vulpix, who keeps my feet warm. I've told them: let nobody by who doesn't know you all. I'll be back before the flowers fade.\")",
+                 "(That's the last page.)"]),
+             _say("Old ship", "(\"Honchkrow, on lookout. Nidoking, at the oars. The Shiftry, for wind. The Mismagius, for songs. And little Vulpix, who keeps my feet warm.\")",
+                  _look="unseen", no_tag=True, condition=[DE_LOG, "not:" + DE_STAR]))
+    m.person(42, 81, {"text": "Stone door", "action": "EVENT", "_look": "sheet:dc_code_door.png", "no_tag": True, "condition": ["not:" + DE_DOOR], "event": {
+        "lines": ["(The cave mouth is shut by a wall of stone, cut in nine squares. Each has a bit of a picture on it. They're all muddled up.)", "(You unroll the joined chart...)"],
+        "minigame": "code_door", "win_flag": DE_DOOR, "won": ["(The nine squares slide back, one after another. Cool air comes out of the dark. It smells of roses and old rope.)"]}}, on=True)
+    # the tunnel up through the rock, from the bay to the wood
+    x, y = m.g["doors"]["door"]
+    x2, y2 = m.g["doors"]["top"]
+    make = _room("alola", "VAST_PONI_CANYON", "cave2b", [
+        (17, 9, [_say("Mismagius", "(Two Mismagius float across the tunnel, side by side. They're waiting for something. If only you knew more about them...)", "(Perhaps the old ship on the beach could tell you.)",
+                      _look="mon:429", condition=["not:" + DE_LOG]),
+                 {"text": "Mismagius", "action": "EVENT", "_look": "mon:429", "condition": [DE_LOG, "not:" + DE_MIS], "event": {
+                     "lines": ["(Two Mismagius drift out of the wall. When they sing, you hear a man's voice: kind, and a bit hoarse.)", "Voice: If you're a friend of mine, you'll know this. Who kept my feet warm?"],
+                     "quiz_flag": DE_MIS, "must_be_right": True, "quiz": [{"q": "Who kept the captain's feet warm?", "options": ["Honchkrow", "Shiftry", "Vulpix", "Nidoking"], "right": 2}],
+                     "wrong": ["(The tunnel spins. You walk forward, and come out just where you started. The Mismagius giggle.)"],
+                     "after": ["(The singing stops. The two Mismagius look at one another.)", "(One of them bows. Then they fade into the rock, humming, and the way is clear.)"]}}]),
+        (8, 7, _say("Star stone", "(An old stone with a star on it. Five points, and a name under each. The top one is smaller than the others, and has a paw print.)", _look="unseen", no_tag=True))],
+        title="The Captain's Tunnel", keep=False, shut=[(11, 17)], outs={"v": ([(6, 12)], "OUT:%d,%d" % (x, y)), "z": ([(29, 13), (30, 13)], "OUT:%d,%d" % (x2, y2))})
+
+    def tunnel(out):
+        r = make(out)
+        for k in ("links", "landings", "split", "wild_tables"):
+            r.pop(k, None)
+        return r
+    m.door("door", "house", "tunnel", tunnel)
+    m.rows[y2][x2] = "D"
+    m.m["inside"]["%d,%d" % (x2, y2)] = "tunnel"
+    # the wood on top of the cliffs
+    m.person(40, 58, {"text": "Nidoking", "action": "EVENT", "_look": "mon:34", "condition": ["dc_de_chase", "not:" + DE_NIDO], "_from_event": "dc_de_nido", "event": {
+        "lines": ["Nidoking: NIIIDO!", "(It's standing between you and three very small Eevee.)"]}})
+    m.person(38, 60, _say("Three Eevee", "Eevee: Vee! Vee! Vee!", "(They're all hiding behind one leaf.)", _look="mon:133", no_tag=True, condition=["dc_de_chase", "not:" + DE_NIDO]))
+    m.person(43, 60, _say("Nidoking ", "Nidoking: Nido.", "(It has gone back to its post. It gives you a nod, as one sailor to another.)", _look="mon:34", condition=[DE_NIDO]))
+    for i, (a, b) in enumerate(((48, 58), (50, 59), (49, 61))):
+        m.person(a, b, _say("Eevee" + " " * i, *(["Eevee: Vee!", "(They follow you everywhere now. When you look round, they stop, and pretend to be flowers.)"],
+                            ["Eevee: Veeee?", "(It wants to know what's in your bag. It has already looked twice.)"], ["Eevee: Vee.", "(This one's asleep on the others' tails.)"])[i],
+                            _look="mon:133", condition=[DE_NIDO, "not:" + DE_TRIO]))
+    # the foot of the mountain: three Shiftry, and their wind
+    m.person(60, 55, {"text": "Shiftry", "action": "EVENT", "_look": "mon:275", "condition": [DE_NIDO, "not:" + DE_SHIF], "event": {
+        "lines": ["(Three Shiftry lift their leaf fans. WHOOSH! You slide six steps backwards.)", "(They did this for the captain: they filled his sails. But even the best wind has to stop for breath.)"],
+        "quiz_flag": DE_SHIF, "must_be_right": True, "quiz": [{"q": "How will you get by?", "options": ["Run straight into the wind", "Go when they breathe in", "Shout at them"], "right": 1}],
+        "wrong": ["(WHOOSH! You're back among the trees, with leaves in your hair.)"],
+        "after": ["(Whoosh... whoosh... and then all three breathe in. NOW! You run between them and up the slope.)", "(The Shiftry look at each other. Then they clap, with a sound like rain on leaves.)"]}},
+             _say("Shiftry", "(Three Shiftry stand across the slope like a fence. They won't look at you: something is roaring in the wood.)", _look="mon:275", condition=["not:" + DE_NIDO]), on=True)
+    m.person(59, 55, _say("Shiftry ", "Shiftry: Shiff.", _look="mon:275", no_tag=True, condition=["not:" + DE_SHIF]), on=True)
+    m.person(61, 55, _say("Shiftry  ", "Shiftry: Shiff!", _look="mon:275", no_tag=True, condition=["not:" + DE_SHIF]), on=True)
+    m.person(63, 57, _say("Shiftry ", "(They're sweeping the path with their leaves. It's the tidiest deserted island you've ever seen.)", _look="mon:275", condition=[DE_SHIF]))
+    # the mountain top: four statues, an empty stone, and the star
+    m.person(44, 28,
+             {"text": "Ninetales", "action": "EVENT", "_look": "mon:38", "condition": ["dc_de_top", "not:" + DE_NINE], "_from_event": "dc_de_nine", "event": {
+                 "lines": ["(Nine white tails, and eyes like two lamps. She's standing in front of the empty stone, and she won't let you near it.)"]}},
+             {"text": "Ninetales ", "action": "EVENT", "_look": "mon:38", "condition": [DE_NINE, "not:" + DE_STAR], "_from_event": "dc_de_star", "event": {
+                 "lines": ["(Ninetales walks round you, once. Then she stops in front of the fifth stone. It's very small. It was made for a Vulpix.)"]}},
+             _say("Ninetales ", "Ninetales: Kyuuu...", "(She's looking out over the bay, at the ship. Its mast is full of roses.)", _look="mon:38", condition=[DE_STAR]))
+    m.person(39, 32, _say("Statue of Honchkrow", "(A stone Honchkrow, looking far out to sea. \"On lookout,\" says the stone.)", _look="unseen", no_tag=True))
+    m.person(53, 32, _say("Statue of Shiftry", "(A stone Shiftry, with its leaf fans. \"For wind,\" says the stone.)", _look="unseen", no_tag=True))
+    m.person(41, 40, _say("Statue of Mismagius", "(A stone Mismagius. You could swear that it's humming. \"For songs,\" says the stone.)", _look="unseen", no_tag=True))
+    m.person(50, 40, _say("Statue of Nidoking", "(A stone Nidoking, with big strong arms. \"At the oars,\" says the stone.)", _look="unseen", no_tag=True))
+    m.person(46, 33, _say("Star in the ground", "(A star with five points, cut deep in the earth, and as dry as a bone. Four of its points have a statue. The fifth has only an empty stone.)", _look="unseen", no_tag=True, condition=["not:" + DE_STAR]),
+             _say("Star in the ground", "(Clear water runs round the star, from point to point, and never stops.)", _look="unseen", no_tag=True, condition=[DE_STAR]))
+    if open_:
+        m.door("vault", "house", "vault", _room("kalos", "SEA_SPIRITS_DEN", None, [
+            (9, 4, [
+                {"text": "Captain's chest", "action": "EVENT", "_look": CHEST, "condition": ["not:" + DE_CREW], "_from_event": "dc_de_crew", "event": {"lines": [
+                    "(A sea chest, bound with iron. You put your hand on the lid... and a bright white light goes on behind you.)",
+                    "Malva: And there it is! Hold that pose, darling. You found it, you opened the door, you did all the walking. I couldn't have asked for more.",
+                    "Malva: Now step aside, please. My assistant will take it from here."]}},
+                {"text": "Captain's chest ", "action": "EVENT", "_look": CHEST, "condition": [DE_CREW, "not:" + DE_CHEST], "event": {"flag": DE_CHEST,
+                 "gift_item": {"FIRE_STONE": 1, "WATER_STONE": 1, "THUNDER_STONE": 1, "MOON_STONE": 1, "HOUNDOOMINITE": 1}, "lines": [
+                    "(The lid creaks open. There's no gold. There's a spyglass, a very old sock, and a box of stones that shine in every colour.)",
+                    "(On top lies a note: \"For my crew, so that each of you can become whoever you like. Your friend, the Captain.\")",
+                    "(At the very bottom is one more stone. It's round, black and red, with a twist of light inside. You've never seen anything like it.)"]}},
+                _say("Captain's chest", "(The spyglass, the sock and the note are still here. They belong here.)", _look=CHEST, condition=[DE_CHEST])]),
+            (12, 7, {"text": "Malva", "action": "EVENT", "_look": MALVA, "condition": [DE_CHEST, "not:" + DE_MALVA], "event": {"flag": DE_MALVA, "lines": [
+                "Malva: Rubbish, all of it. Pebbles! ...Except that one. The red and black one. Let me see that.",
+                "Malva: Houndoominite. Under an old sock, at the end of the world. How perfectly funny.",
+                "Malva: You don't know what it is, do you? No. Hardly anybody does, outside Kalos. Name your price. I'm serious.",
+                "(You shake your head. For a moment she isn't smiling at all.)",
+                "Malva: No? Then look after it. One day somebody will show you what it's for. It might even be me.",
+                "(Her heels click away up the stairs. The light goes out.)"]}}),
+            (13, 8, _say("Show assistant", "Assistant: A sock. Three weeks at sea for a SOCK.", _look=CREW, condition=[DE_CREW, "not:" + DE_MALVA])),
+            (7, 7, [
+                {"text": "Three Eevee", "action": "EVENT", "_look": "mon:133", "condition": [DE_CHEST, "not:" + DE_TRIO], "_from_event": "dc_de_trio", "event": {
+                    "lines": ["(The three Eevee have followed you down. They look at the box of stones. Then they look at Ninetales, who has come down behind them.)"]}},
+                _say("Vaporeon", "Vaporeon: Vapooo!", "(It wants to go and swim in the star.)", _look="mon:134", condition=[DE_TRIO])]),
+            (6, 8, _say("Jolteon", "Jolteon: Jolt!", "(All its fur is standing up. It's very proud of that.)", _look="mon:135", condition=[DE_TRIO])),
+            (8, 9, _say("Flareon", "Flareon: Flaaa.", "(It has found the captain's sock, and is keeping it warm.)", _look="mon:136", condition=[DE_TRIO]))],
+            title="The Captain's Treasure", keep=False))
+    m.m["scenes"] = [
+        {"trigger": {"zone": [36, 86, 56, 93]}, "condition": ["not:" + DE_LAND], "flag": DE_LAND, "cast": [
+            {"sheet": ALEXA[6:], "from": [48, 91], "path": [[47, 90]], "face": "l", "stay": True, "look": [38, 88, None, 0, 34, 16], "lines": [
+                "Alexa: Oh... Oh, {player_name}. Look at it.", "(A pirate ship. A real one. It's sitting on the sand as if somebody had only just gone ashore.)"]},
+            {"as": 0, "path": [[47, 90]], "face": "u", "look": [42, 82, None, 0, 26, 12], "lines": [
+                "Alexa: And there's a door in the cliff! Nine squares, just like the chart. Well, treasure hunter? After you!"]}]},
+        {"trigger": {"zone": [28, 54, 36, 62]}, "condition": [DE_MIS, "not:dc_de_chase"], "flag": "dc_de_chase", "cast": [
+            {"sheet": "mon:133", "from": [50, 58], "path": [[38, 60]], "face": "l", "stay": True, "look": [42, 58, None, 0, 34, 16], "lines": ["Eevee: Vee! Vee! VEEE!"]},
+            {"sheet": "mon:34", "from": [54, 58], "path": [[40, 58]], "face": "l", "stay": True, "cry": 34, "shake": 300, "lines": [
+                "Nidoking: NIIIDOOO!", "(Three little Eevee shoot past you and hide behind a leaf. Nidoking has seen you. It has seen a STRANGER.)"]}]},
+        {"trigger": {"zone": [40, 38, 52, 42]}, "condition": [DE_SHIF, "not:dc_de_top"], "flag": "dc_de_top", "cast": [
+            {"sheet": "mon:430", "from": [39, 26], "path": [[46, 31]], "fly": True, "face": "d", "stay": True, "cry": 430, "look": [46, 31, None, 0, 34, 17], "lines": [
+                "Honchkrow: Krow! KROW! KROOOW!", "(A big black bird drops out of the sky, with a tiny silver whistle in its beak. It blows it.)"]},
+            {"sheet": "mon:38", "from": [44, 26], "path": [[44, 28]], "face": "d", "stay": True, "cry": 38, "lines": [
+                "(Something white comes out from behind the empty stone. One tail. Two. Three... NINE.)"]}]}]
+    m.ball(16, 60, "SUN_STONE", "a Sun Stone", "dc_item_deserted_1")
+    m.ball(70, 66, "MAX_ELIXIR", "a Max Elixir", "dc_item_deserted_2")
+    m.ball(28, 81, "PEARL_STRING", "a Pearl String", "dc_item_deserted_3")
+    m.hide(58, 88, "BIG_PEARL")
+    m.hide(42, 66, "RARE_CANDY")
+    m.hide(20, 40, "BIG_MUSHROOM")
+    return m.done(route=True, split=True, landings=[[45, 90]])
+
+
+DESERTED_ISLAND = dict(_desert("DESERTED_ISLAND_STAR", True), story_live=True, story_maps=[{"when": ["not:" + DE_STAR], "map": _desert("DESERTED_ISLAND", False)}])
+
+# ================================================================================= 11. Cave Island (BW136, D6 12-21)
+# Somebody has driven right through the flower meadow, and two Dragonite are blaming each other. The tracks lead to a truck, jammed in the
+# mouth of the great cave: the crew's "sound gear" is inside, and every Pokemon that lived there has fled. All but one, which can't.
+CV_IN, CV_TRACK, CV_FLEE, CV_TELL, CV_OPEN = "dc_cv_in", "dc_cv_track", "dc_cv_flee", "dc_cv_tell", "dc_cv_open"
+CV_S1, CV_S2, CV_CREW, CV_S3, CV_DRUD, CLAIR_WON, CV_DONE = "dc_cv_s1", "dc_cv_s2", "dc_cv_crew", "dc_cv_s3", "dc_cv_drud", "decolore_clair", "dc_cv_done"
+CLAIR, DRUD = "sheet:hg_gsleader8.png", "mon:621:shiny"
+
+
+def _mouth(m, name, letter, to, land):
+    """A cave mouth between two maps: out by its very tile, in by the one in front of the other mouth."""
+    x, y = m.g["doors"][name]
+    m.rows[y][x] = letter
+    m.m["exits"][letter] = to
+    m.m["edge_to"]["%d,%d" % (x, y)] = list(land)
+
+
+def _cave_isle(scene, open_):
+    """Cave Island, with the truck jammed in the cave mouth, and with it shoved aside."""
+    m = Map("CAVE_ISLAND", {}, scene=scene)
+    _dock(m, 43, 96, "DECOLORE_FERRY")
+    if open_:
+        _mouth(m, "mouth", "e", "DECOLORE_GREAT_CAVE", (25, 50))
+        _mouth(m, "ledge", "f", "DECOLORE_GREAT_CAVE", (18, 19))
+    else:
+        for k in ("mouth", "ledge"):
+            m.rows[m.g["doors"][k][1]][m.g["doors"][k][0]] = "c"
+    m.person(42, 85, _say("Porter", "Porter: Cave Island. The cave's very big and very old, and very quiet. It was quiet, I mean. Do you hear that hum?",
+                          "Porter: The path goes up through the wood. The flower meadow's on the right.", _look=STEWARD, condition=["not:" + CV_S3]),
+             _say("Porter", "Porter: Quiet again! I can hear my own watch. It's slow.", _look=STEWARD, condition=[CV_S3]))
+    _guard(m, 48, 85)
+    # ---- the meadow
+    m.person(60, 65,
+             _say("Clair", "Clair: Look at the flat flowers, just there. Whoever drove through here had better have a very good reason.", _look=CLAIR, condition=[CV_IN, "not:" + CV_FLEE]),
+             _do("Clair", CLAIR, [CV_FLEE], CV_TELL, [
+                 "Clair: A truck? They drove a TRUCK through here, and jammed it in the cave?",
+                 "Iris: So it wasn't your Dragonite! And it wasn't mine! Did you hear that, you two?",
+                 "(The two Dragonite look at the tracks. They look at one another. Then they both look towards the cave, and smoke comes out of their noses.)",
+                 "Clair: Oh dear. I'd get there first, if I were you."]),
+             _say("Clair", "Clair: To the cave, quickly! I've never seen two Dragonite agree so fast.", _look=CLAIR, condition=[CV_TELL, "not:" + CV_OPEN]))
+    m.person(63, 66,
+             _say("Iris", "Iris: Dragonite, say sorry! ...No? Then YOU say sorry! Ugh! Dragons are such little kids!", _look=IRIS, condition=[CV_IN, "not:" + CV_TELL]),
+             _say("Iris", "Iris: Go, Dragonite! Not THROUGH the flowers! Go ROUND!", _look=IRIS, condition=[CV_TELL, "not:" + CV_OPEN]),
+             _say("Iris", "Iris: They're planting new flowers together. Well, Clair's is planting, and mine's sitting on them.", _look=IRIS, condition=[CV_OPEN]))
+    m.person(65, 67, _say("Cilan", "Cilan: A clash of two strong flavours! It only wants a pinch of patience. And perhaps a biscuit.", _look=CILAN, condition=["not:" + CV_OPEN]),
+             _say("Cilan", "Cilan: Fire and thunder, and now a hint of garden soil. What a splendid finish!", _look=CILAN, condition=[CV_OPEN]))
+    m.person(60, 60, _say("Clair's Dragonite", "Dragonite: Graaah!", "(It points a claw at the other one, and then at the flowers.)", _look="mon:149", condition=[CV_IN, "not:" + CV_TELL]),
+             _say("Clair's Dragonite", "Dragonite: Drago!", "(It's patting down the earth round a very small flower.)", _look="mon:149", condition=[CV_OPEN]))
+    m.person(64, 60, _say("Iris's Dragonite", "Dragonite: Groooh!", "(It folds its arms, and turns its back.)", _look="mon:149", condition=[CV_IN, "not:" + CV_TELL]),
+             _say("Iris's Dragonite", "Dragonite: Grooo?", "(It's sitting on the watering can.)", _look="mon:149", condition=[CV_OPEN]))
+    m.person(62, 68,
+             _say("Flat flowers", "(The flowers here are squashed quite flat.)", _look="unseen", no_tag=True, condition=["not:" + CV_IN]),
+             {"text": "Flat flowers ", "action": "EVENT", "_look": "unseen", "condition": [CV_IN, "not:" + CV_TRACK], "event": {
+                 "lines": ["(You kneel down. Two long lines go through the flowers, side by side, as straight as a ruler. There's a pattern in the mud.)"], "quiz_flag": CV_TRACK, "must_be_right": True,
+                 "quiz": [{"q": "What made these?", "options": ["Two dragon tails", "Somebody's sledge", "The wheels of a truck"], "right": 2}],
+                 "wrong": ["(No... look at the pattern. Zigzag, zigzag, zigzag. And there's a drop of oil.)"],
+                 "after": ["(Wheels! They come up from the beach, go straight through the meadow, and turn left, into the wood. Towards the cave.)"]}},
+             _say("Flat flowers", "(Wheel marks, and a drop of oil. They lead off into the wood, to the west.)", _look="unseen", no_tag=True, condition=[CV_TRACK, "not:" + CV_OPEN]),
+             _say("New flowers", "(Somebody with very large claws has planted these. They're all a bit crooked, and quite lovely.)", _look="unseen", no_tag=True, condition=[CV_OPEN]))
+    # ---- the cave mouth
+    m.person(40, 52, _say("Show assistant", "Assistant: No entry! We're recording... silence. For a show about silence. You're ruining it!", "(The truck is stuck fast. Something inside the cave goes hummmmm.)",
+                          _look=CREW, condition=[CV_FLEE, "not:" + CV_OPEN]))
+    m.person(46, 51, _say("Camera operator", "Camera operator: I told her it wouldn't fit. I said, that's a cave, not a garage.", _look=CAMERA, condition=[CV_FLEE, "not:" + CV_OPEN]))
+    if not open_:
+        m.person(43, 48, _say("Truck", "(It's jammed right across the cave mouth. You push. It doesn't even wobble.)", _look="unseen", no_tag=True))
+    m.person(33, 57, _say("Woobat", "Woobat: Woo...", "(It's hanging from your sleeve, upside down, with its wings over its ears.)", _look="mon:527", condition=[CV_FLEE, "not:" + CV_S3]))
+    m.person(48, 55, _say("Roggenrola", "Roggenrola: Rog.", "(It's sitting in the grass, looking at its front door.)", _look="mon:524", condition=[CV_FLEE, "not:" + CV_S3]))
+    m.person(28, 58, _say("Foongus", "(It's pretending to be a Poke Ball. It's shaking too much for that.)", _look="mon:590", condition=[CV_FLEE, "not:" + CV_S3]))
+    # ---- the ledge, behind the cave
+    m.person(59, 40, {"text": "Clair ", "action": "EVENT", "_look": CLAIR, "condition": [CV_DRUD, "not:" + CLAIR_WON], "_from_event": "dc_cv_clair", "event": {"lines": [
+        "Clair: So this is where the cave comes out! You can see every island from here.",
+        "Clair: You sat down in front of an angry dragon and WAITED. I know grown dragon masters who can't do that.",
+        "Clair: I'd like to see what else you can do. Show me your dragon spirit!"]}},
+             _say("Clair ", "Clair: Druddigon and I leave for Blackthorn City tomorrow. Come and see us one day. Bring Oran Berries!", _look=CLAIR, condition=[CLAIR_WON]))
+    m.person(63, 40, _say("Druddigon", "Druddigon: Drrr.", "(It looks out over the sea, and stretches its wings. It leans on Clair, very carefully, so as not to squash her.)", _look=DRUD, condition=[CV_DRUD]))
+    m.person(46, 83,
+             _do("Alexa", ALEXA, [CLAIR_WON], CV_DONE, [
+                 "Alexa: I missed it? I MISSED it? Two Dragonite, a truck, a rare Druddigon, and I was on the telephone!",
+                 "Alexa: But listen. That truck was rented, and so was the submarine. I followed the bills, one by one, all the way back to Kalos.",
+                 "Alexa: They aren't paid by the news. They're paid by a laboratory, in Lumiose City. It has no name on the door.",
+                 "Alexa: Who has a laboratory, and a famous reporter, and wants every strange energy in the world? ...I don't know yet. But I'm going to.",
+                 "Alexa: Take these. And if you see that friendly smile again, don't believe it."],
+                 gift_item={"DRAGON_FANG": 1, "RARE_CANDY": 3, "MAX_REVIVE": 2}, heal=True),
+             _say("Alexa", "Alexa: A laboratory with no name... I've got a boat to catch. Take care of yourself, {player_name}!", _look=ALEXA, condition=[CV_DONE]))
+    m.m["scenes"] = [
+        {"trigger": {"zone": [54, 61, 66, 71]}, "condition": ["not:" + CV_IN], "flag": CV_IN, "cast": [
+            {"sheet": "mon:149", "from": [60, 60], "path": [[60, 60]], "face": "r", "stay": True, "cry": 149, "look": [62, 62, None, 0, 32, 14], "lines": ["Dragonite: GRAAAH!"]},
+            {"sheet": "mon:149", "from": [64, 60], "path": [[64, 60]], "face": "l", "stay": True, "cry": 149, "shake": 300, "lines": ["Dragonite: GROOOH!", "(They're nose to nose. The grass between them has started to smoke.)"]},
+            {"sheet": IRIS[6:], "from": [66, 67], "path": [[63, 66]], "face": "l", "stay": True, "lines": ["Iris: YOUR Dragonite squashed the flowers!"]},
+            {"sheet": CLAIR[6:], "from": [57, 65], "path": [[60, 65]], "face": "r", "stay": True, "lines": [
+                "Clair: Mine was asleep all morning. YOURS did it. Look at those feet!",
+                "Clair: ...Forgive me, we have company. I'm Clair, from Blackthorn City. I came to these islands to train with dragons, not to quarrel with one.",
+                "Clair: You have sharp eyes. Look at the flowers, over there. Tell me: which of these two did it?"]}]},
+        {"trigger": {"zone": [32, 49, 47, 56]}, "condition": [CV_TRACK, "not:" + CV_FLEE], "flag": CV_FLEE, "cast": [
+            {"sheet": "mon:527", "from": [47, 50], "path": [[33, 57]], "fly": True, "face": "d", "stay": True, "cry": 527, "look": [43, 49, None, 0, 30, 14], "lines": ["(Woobat, Swoobat, Roggenrola, Foongus... They pour past the truck and out into the wood. Every one of them is running from the noise.)"]},
+            {"sheet": CREW[6:], "from": [44, 50], "path": [[40, 52]], "face": "l", "stay": True, "lines": [
+                "Assistant: Out, out, out! That's it! Every last one! The boss wants that cave EMPTY by tonight.",
+                "Camera operator: What does the boss want with an empty cave?", "Assistant: Energy samples! I mean... atmosphere. For the show. Oh! It's YOU again."]},
+            {"sheet": CAMERA[6:], "from": [47, 51], "path": [[46, 51]], "face": "l", "stay": True, "lines": ["Camera operator: The truck's stuck, by the way. Nobody's getting in. Not even us.", "(You'll need somebody a lot stronger than you are. Two somebodies, perhaps.)"]}]},
+        {"trigger": {"zone": [32, 49, 47, 56]}, "condition": [CV_TELL, "not:" + CV_OPEN], "flag": "dc_cv_shove", "cast": [
+            {"sheet": "mon:149", "from": [58, 60], "path": [[46, 50]], "fly": True, "face": "l", "stay": True, "cry": 149, "look": [43, 49, None, 0, 26, 12], "lines": ["(Something orange comes down out of the sky. And something else orange.)"]},
+            {"sheet": "mon:149", "from": [34, 60], "path": [[41, 50]], "fly": True, "face": "r", "stay": True, "cry": 149, "shake": 900, "lines": [
+                "Assistant: Not the truck! It's RENTED!", "(Two Dragonite put their shoulders to it, side by side. One... two... HEAVE!)"]}], "then": "event:dc_cv_open"}]
+    m.trainer(26, 68, "Hiker Boulder", "r")
+    m.trainer(50, 62, "Ace Trainer Drake", "l")
+    m.trainer(18, 54, "Ranger Hazel", "r")
+    m.trainer(70, 45, "Black Belt Rocco", "l")
+    m.person(37, 81, {"text": "Snack stall", "action": "EVENT", "_look": "sheet:b2_c66.png", "event": {"lines": ["Seller: Cave cakes! They only LOOK like rocks."],
+                      "stock": ["OLD_GATEAU", "MOOMOO_MILK", "FRESH_WATER", "ESCAPE_ROPE", "MAX_REPEL", "HYPER_POTION"]}})
+    m.person(50, 81, _say("Ranger", "The Pokemon in the great cave have lived there longer than there have been people. They never come out by day. So why are they all out?", _look="sheet:b2_c38.png", condition=["not:" + CV_S3]),
+             _say("Ranger", "They've all gone home. I counted. And I got a very hard look from a Boldore.", _look="sheet:b2_c38.png", condition=[CV_S3]))
+    m.sign(*m.board(47, 88), "CAVE ISLAND", "Up through the wood: the Great Cave. Please whisper.")
+    m.sign(*m.board(41, 72), "TWO WAYS", "Left: the Great Cave. Right: the flower meadow.")
+    m.sign(*m.board(59, 73), "THE FLOWER MEADOW", "Look, smell, but don't pick. No sitting, Dragonite. (This has been added in pencil.)")
+    m.sign(*m.board(26, 55), "THE GREAT CAVE", "Mind your head. Mind the Foongus.")
+    m.ball(18, 72, "DRAGON_SCALE", "a Dragon Scale", "dc_item_cave_1")
+    m.ball(72, 56, "PP_UP", "a PP Up", "dc_item_cave_2")
+    m.ball(22, 47, "HYPER_POTION", "a Hyper Potion", "dc_item_cave_3")
+    m.hide(52, 58, "HONEY")
+    m.hide(30, 73, "BALM_MUSHROOM")
+    m.hide(69, 58, "NUGGET")
+    m.door("hut", "house", "hut", _room("kalos", "SANTALUNE_CITY", "house_cafe", [
+        (7, 2, _say("Cave guide", "There's a wind in the great cave that comes from nowhere. Follow it, and you'll come out on the ledge behind, over the sea.", _look="sheet:b2_c57.png")),
+        (4, 4, {"text": "Nurse on holiday", "action": "EVENT", "_look": "sheet:b2_c78.png", "event": {"lines": ["Nurse: I'm on holiday. But I can't help it! Give me those Poke Balls. ...There! All better."], "heal": True}})], title="Cave Guide's Hut"))
+    return m.done(route=True, split=True)
+
+
+CAVE_ISLAND = dict(_cave_isle("CAVE_ISLAND_OPEN", True), story_live=True, story_maps=[{"when": ["not:" + CV_OPEN], "map": _cave_isle("CAVE_ISLAND", False)}])
+
+# ---- the great cave: Resolution Cave seen in a mirror, in this island's colours (decolore_map_tools/greatcave.py)
+_gc = Map("DECOLORE_GREAT_CAVE", {})
+_mouth(_gc, "mouth", "e", "CAVE_ISLAND", (43, 45))
+for _y in range(13, 23):   # (the way out to the ledge: the passage's whole end, and nothing past it)
+    for _x in range(0, 16):
+        if _gc.rows[_y][_x] != "c":
+            _gc.rows[_y][_x] = "f" if _x == 15 else "c"
+            if _x == 15:
+                _gc.m["edge_to"]["15,%d" % _y] = [56, 39]
+_gc.m["exits"]["f"] = "CAVE_ISLAND"
+for _x in (24, 26):   # (the big mouth's whole width is the way out)
+    _gc.rows[48][_x] = "e"
+    _gc.m["edge_to"]["%d,48" % _x] = [43, 45]
+for _y in (45, 46, 47):
+    for _x in (24, 25, 26):
+        _gc.rows[_y][_x] = "c"
+_OFF = "(It's off. There's a sticker on the back: \"Property of the Laboratory. Do not lose!\")"
+
+
+def _gear(x, y, before, wait, flag, hint, q, options, right, wrong, after):
+    """One of the crew's loudspeakers: find the right switch."""
+    _gc.person(x, y, _say("Loudspeaker", wait, _look="unseen", no_tag=True, condition=["not:" + before]),
+               {"text": "Loudspeaker ", "action": "EVENT", "_look": "unseen", "condition": [before, "not:" + flag], "event": {
+                   "lines": [hint], "quiz_flag": flag, "must_be_right": True, "quiz": [{"q": q, "options": options, "right": right}], "wrong": [wrong], "after": after}},
+               _say("Loudspeaker", _OFF, _look="unseen", no_tag=True, condition=[flag]), on=True)
+
+
+_gear(54, 51, CV_OPEN, "(HUMMMMM! It makes your teeth buzz.)", CV_S1, "(HUMMMMM! It makes your teeth buzz. On the back are three knobs, and somebody has written on them.)", "Which one will you turn?",
+      ["VOLUME: up", "BASS: up", "VOLUME: down"], 2, "(HUMMMMMMMMMM! A small stone falls on your hat. Not that one!)",
+      ["(Hummm... hum... click. The first one's quiet. In the dark, something lets out a long breath.)"])
+_gear(33, 39, CV_S1, "(HUMMMMM! There's another one humming down below, by the way in. That one first: you can't hear yourself think.)", CV_S2,
+      "(HUMMMMM! This one has no knobs at all. Just a long red cable, and a plug in a battery.)", "What will you do?",
+      ["Pull out the plug", "Sing louder than it", "Put your hat over it"], 0, "(It doesn't help. A Woobat looks at you with pity.)",
+      ["(Pop! Silence. Two round eyes blink at you from a crack in the wall. Then two more.)"])
+_gc.person(31, 16,
+           _say("Loudspeaker", "(HUMMMMM! It's the biggest one of all.)", _look="unseen", no_tag=True, condition=["not:" + CV_CREW]),
+           _do("Loudspeaker ", "unseen", [CV_CREW], CV_S3, [
+               "(The last one. One big red button. You press it with your elbow.)", "(Click.)",
+               "(It's so quiet that you can hear water dripping, far away. And then, softly at first, a hundred little voices. They're coming home.)"], cry=527),
+           _say("Loudspeaker", _OFF, _look="unseen", no_tag=True, condition=[CV_S3]), on=True)
+_gc.person(33, 18, {"text": "Show assistant", "action": "EVENT", "_look": CREW, "condition": [CV_S2, "not:" + CV_CREW], "_from_event": "dc_cv_crew", "event": {"lines": [
+    "Assistant: You again! You've switched off my bass AND my treble!", "Assistant: The boss needs this cave empty. There's something humming down there in the rock, and it's older than all of us. We only want to... record it."]}},
+           _say("Show assistant", "Assistant: Shh! We're recording!", "(You can't hear a word. The loudspeakers down below are still humming.)", _look=CREW, condition=["not:" + CV_S2]))
+_gc.person(35, 17, _say("Camera operator", "Camera operator: What? WHAT? I can't HEAR you!", _look=CAMERA, condition=["not:" + CV_CREW]))
+_gc.person(27, 52, _say("Clair", "Clair: Go on ahead. Dragonite and I will hold the way open. ...Listen! Under the hum, there's a voice. Something in here is very angry, and very frightened.", _look=CLAIR, condition=["not:" + CV_S3]))
+_gc.person(50, 53, _say("Swoobat", "Swoobat: Swoo!", "(It's back on its own bit of ceiling, and it's thrilled.)", _look="mon:528", condition=[CV_S1]))
+_gc.person(38, 37, _say("Boldore", "Boldore: Bol.", "(It's back. It looks as if it had never left. It looks as if it had never moved in its life.)", _look="mon:525", condition=[CV_S2]))
+_gc.person(40, 22, _say("Foongus", "(A Poke Ball! ...It winks at you. It's a Foongus, and it feels much better.)", _look="mon:590", condition=[CV_S3]))
+_gc.person(21, 18,
+           {"text": "Druddigon", "action": "EVENT", "_look": DRUD, "condition": [CV_S3, "not:dc_cv_calm1"], "event": {
+               "lines": ["Druddigon: DRRRAAAGH!", "(A Druddigon, in colours you've never seen on one! It has a wall at its back, and its claws are up. The noise hurt it, and it couldn't fly out with the others.)"],
+               "quiz_flag": "dc_cv_calm1", "must_be_right": True, "quiz": [{"q": "What will you do?", "options": ["Send out a Pokemon", "Put your Poke Balls on the ground", "Run"], "right": 1}],
+               "wrong": ["(It roars so loudly that dust falls from the roof. That only made it more afraid.)"],
+               "after": ["(You put them down, slowly, one by one. Druddigon watches your hands. The claws come down. A little.)"]}},
+           {"text": "Druddigon ", "action": "EVENT", "_look": DRUD, "condition": ["dc_cv_calm1", "not:dc_cv_calm2"], "event": {
+               "lines": ["(It's holding one wing oddly. There's a scratch on it.)"], "quiz_flag": "dc_cv_calm2", "must_be_right": True,
+               "quiz": [{"q": "And now?", "options": ["Touch the wing", "Sit down and wait", "Shout for Clair"], "right": 1}],
+               "wrong": ["(It snaps at the air, an inch from your nose. Too fast!)"],
+               "after": ["(You sit down on the cold stone. You don't look at it. You hum a little tune. Nothing happens for a long, long time.)", "(Then you feel warm breath on the back of your neck.)"]}},
+           {"text": "Druddigon  ", "action": "EVENT", "_look": DRUD, "condition": ["dc_cv_calm2", "not:" + CV_DRUD], "event": {
+               "lines": ["(It sniffs at your bag. There's an Oran Berry in the side pocket.)"], "quiz_flag": CV_DRUD, "must_be_right": True,
+               "quiz": [{"q": "How will you give it the Berry?", "options": ["Throw it", "Hold out an open hand", "Eat it yourself"], "right": 1}],
+               "wrong": ["(It looks at you. It looks at the Berry. It looks deeply disappointed.)"],
+               "after": ["(You hold out your hand. Very gently, with teeth as long as your fingers, Druddigon takes the Berry.)", "Clair: ...I've been standing here for ten minutes, and I didn't dare to breathe.",
+                         "Clair: A Druddigon in those colours. I've dreamed of meeting one since I was small. Hello, you. Would you like to come and see the mountains where I live?",
+                         "(Druddigon looks at Clair. It sniffs her cape. Then it puts its big heavy head on her shoulder.)",
+                         "Clair: Oh! ...Thank you, {player_name}. Come outside, both of you. The way out is just past this rock, and I believe I owe you a battle."]}}, on=True)
+_gc.trainer(45, 53, "Hiker Gus", "l")
+_gc.trainer(39, 30, "Spelunker Dina", "d")
+_gc.trainer(38, 21, "Ace Trainer Mira", "l")
+_gc.ball(21, 53, "HARD_STONE", "a Hard Stone", "dc_item_gcave_1")
+_gc.ball(31, 40, "DUSK_STONE", "a Dusk Stone", "dc_item_gcave_2")
+_gc.ball(43, 21, "DRACO_PLATE", "a Draco Plate", "dc_item_gcave_3")
+_gc.hide(56, 53, "STAR_PIECE")
+_gc.hide(37, 33, "BIG_MUSHROOM")
+DECOLORE_GREAT_CAVE = _gc.done(route=True, split=True)
+
+# ================================================================================= 12. The comet island (BW137, D7 12-21)
+# Every ten years a comet passes over a ruined castle, and the island's Pokemon dance. Tonight's the night; but the crew have knocked over
+# Conley's statue, his ghosts are angry, and there's a dish on the summit that would drink the comet dry. Malva's last battle in Decolore.
+CO_IN, CO_YARD, CO_GHOST, CO_MEDAL, CO_CALM = "dc_co_in", "dc_co_yard", "dc_co_ghosts", "dc_co_medal", "dc_co_calm"
+MALVA_WON, CO_DONE = "decolore_malva_finale", "dc_co_done"
+CROWN = "sheet:pt_princess.png"
+
+
+def _comet(scene, passed):
+    """The comet island: the dish on the summit and the comet over it, and the night after they've gone."""
+    m = Map("COMET_ISLAND", {}, scene=scene)
+    _dock(m, 41, 107, "DECOLORE_FERRY")
+    _mouth(m, "castle", "e", "CONLEY_HALL", (15, 25))
+    _mouth(m, "lift", "f", "CONLEY_HALL", (15, 4))
+    m.person(40, 92, _say("Porter", "Porter: Nobody lives here now. There's only the old castle, up at the top. People come once every ten years, for the comet.",
+                          "Porter: That's tonight! I've brought a cushion.", _look=STEWARD, condition=["not:" + CO_DONE]),
+             _say("Porter", "Porter: Ten years to the next one. I'll keep the cushion.", _look=STEWARD, condition=[CO_DONE]))
+    _guard(m, 47, 92)
+    m.person(44, 88,
+             _say("Alexa", "Alexa: The path goes round the hill, twice, up to the castle. Conley's statue is in the great hall.",
+                  "Alexa: I'll put my camera up. If those three are about, keep an eye on them for me!", _look=ALEXA, condition=[CO_IN, "not:" + MALVA_WON]),
+             _say("Alexa", "Alexa: I sent my story to Lumiose. They're printing it on PAGE ONE! They cut out the best bits, but still. Page one!",
+                  "Alexa: Come and find me on the next island, {player_name}. There's an observatory. After tonight I want to know every star by name.", _look=ALEXA, condition=[CO_DONE]))
+    m.person(49, 88, {"text": "Nurse with a tent", "action": "EVENT", "_look": "sheet:b2_c78.png", "event": {"lines": [
+        "Nurse: I've waited ten years for tonight, so I'm not missing it! But my tent's open. Give me those Poke Balls. ...There!"], "heal": True}})
+    m.person(35, 86, _say("Stargazer", "You can see it already, even by day. That pale smudge in the north. It'll be right over the castle tonight!", _look="sheet:b2_c33.png", condition=["not:" + CO_DONE]),
+             _say("Stargazer", "I was so busy looking that I forgot to take a picture. So now I have to remember it. I think that's better.", _look="sheet:b2_c33.png", condition=[CO_DONE]))
+    m.person(37, 87, _say("Stargazer's son", "I was minus two years old the last time. I don't remember it at all.", _look="sheet:b2_c10.png"))
+    m.person(32, 78, {"text": "Camp stall", "action": "EVENT", "_look": "sheet:b2_c66.png", "event": {"lines": ["Seller: Hot cocoa! Blankets! Comet biscuits! They've got a tail, look."],
+                      "stock": ["FRESH_WATER", "LEMONADE", "MOOMOO_MILK", "FULL_RESTORE", "REVIVE", "MAX_REPEL", "DUSK_BALL"]}})
+    m.person(51, 62, _say("Historian", "Wild Pokemon attacked this island, long ago. Everybody ran for the boats. One young man walked the other way: Conley.",
+                          "He didn't fight them. He sat down and talked. They became his friends for life. The people built him that ring of stones up there, so that they could all battle for fun.", _look="sheet:b2_c104.png"))
+    # ---- the castle yard
+    m.person(38, 52, _say("Show assistant", "Assistant: I'm not going back in. Something went \"gengar\" in my ear.", "(The great door is open. Cold air is coming out.)", _look=CREW, condition=[CO_YARD, "not:" + CO_CALM]))
+    m.person(36, 53, _say("Camera operator", "Camera operator: We only wanted to see what was under the statue. Now it's under us. I mean... it fell over.", _look=CAMERA, condition=[CO_YARD, "not:" + CO_CALM]))
+    m.person(52, 49, _say("Old stones", "(Half a wall, and a doorstep, worn down in the middle by a great many feet. And paws.)", _look="unseen", no_tag=True))
+    # ---- the summit
+    if not passed:
+        m.person(44, 21, {"text": "Malva", "action": "EVENT", "_look": MALVA, "condition": ["dc_co_top", "not:" + MALVA_WON], "_from_event": "decolore_malva_finale", "event": {"lines": [
+            "Malva: Still here? How very brave. The light's perfect. Shall we?"]}})
+        m.person(39, 19, _say("Show assistant ", "Assistant: It's plugged in. I think it's plugged in. Is it meant to smoke?", _look=CREW, condition=["dc_co_top", "not:" + MALVA_WON]))
+        m.person(45, 19, _say("Camera operator ", "Camera operator: She hasn't blinked for ten minutes. She only does that when it's not for the show.", _look=CAMERA, condition=["dc_co_top", "not:" + MALVA_WON]))
+        m.person(42, 17, _say("Big dish", "(It isn't for television at all. Fat cables run from it to a row of glass jars. The jars are waiting for something.)", _look="unseen", no_tag=True))
+    else:
+        m.person(42, 22, _say("The ring of stones", "(A ring of old stones, and a floor worn smooth by battles. When the wind drops you can almost hear somebody cheering.)", _look="unseen", no_tag=True))
+        m.person(47, 26, _say("Gengar", "Gengar: Geng! Gengar!", "(It wants to dance again. It'll have to wait ten years. It's practising.)", _look="mon:94"))
+    m.m["scenes"] = [
+        {"trigger": {"zone": [36, 86, 48, 91]}, "condition": ["not:" + CO_IN], "flag": CO_IN, "cast": [
+            {"sheet": ALEXA[6:], "from": [46, 84], "path": [[44, 88]], "face": "l", "stay": True, "look": [43, 90, None, 0, 30, 19], "lines": [
+                "Alexa: {player_name}! You made it! Do you know what tonight is?", "Alexa: Every ten years a comet flies right over this island. And when it does, all the Pokemon here dance. ALL of them. It's called the Comet Dance!",
+                "Alexa: They learned it from a man called Conley, hundreds of years ago. It was his castle, up there.",
+                "Alexa: But I'm worried. A great big energy, once in ten years... Who do we know who'd want THAT in a jar?"]}]},
+        {"trigger": {"zone": [35, 47, 50, 53]}, "condition": [CO_IN, "not:" + CO_YARD], "flag": CO_YARD, "cast": [
+            {"sheet": CREW[6:], "from": [42, 46], "path": [[42, 49], [38, 52]], "face": "r", "stay": True, "shake": 250, "look": [42, 51, None, 0, 28, 18], "lines": [
+                "Assistant: AAAAAH! GHOSTS! REAL ONES! With TEETH!"]},
+            {"sheet": CAMERA[6:], "from": [42, 46], "path": [[42, 50], [36, 53]], "face": "r", "stay": True, "lines": [
+                "Camera operator: It wasn't me! The statue was like that when I leaned on it!",
+                "Assistant: Forget the statue. The boss has the dish up on the summit already. And I'm staying HERE."]}]}]
+    if not passed:
+        m.m["scenes"] += [
+            {"trigger": {"zone": [32, 22, 52, 32]}, "condition": [CO_CALM, "not:dc_co_top"], "flag": "dc_co_top", "cast": [
+                {"sheet": MALVA[6:], "from": [42, 18], "path": [[44, 21]], "face": "d", "stay": True, "look": [42, 24, None, 0, 34, 22], "lines": ["Malva: And here's our star, right on time. Look up, darling. Isn't it lovely?"]},
+                {"as": 0, "path": [[44, 21]], "face": "d", "look": [42, 17, None, 0, 3, 14], "lines": [
+                    "Malva: All that power, and it flies away and nobody USES it. Ten years, and nobody has ever thought to bring a jar.",
+                    "(Behind Malva the dish begins to hum. Far above, the comet's tail bends towards it, just a little.)",
+                    "Malva: No cameras tonight. No smiles. You've been in every single one of my pictures, from Honey Island to here. I'd like to know what you're made of."]}],
+             "then": "event:decolore_malva_finale"},
+            {"trigger": {"zone": [30, 18, 54, 33]}, "condition": [MALVA_WON, "not:" + CO_DONE], "flag": "dc_co_dance", "cast": [
+                {"sheet": ALEXA[6:], "from": [42, 31], "path": [[44, 27]], "face": "u", "stay": True, "look": [42, 29, None, 0, 32, 20], "lines": [
+                    "Alexa: I saw it all from the stairs! I've got it on film! She's gone, {player_name}. The dish has stopped. Oh... oh, LOOK!"]},
+                {"sheet": "mon:94", "from": [34, 30], "path": [[38, 24]], "face": "r", "stay": True, "cry": 94, "look": [42, 17, None, 0, 3, 14], "lines": [
+                    "(The comet is right above you. The whole sky's as bright as day, and as blue as deep water.)"]},
+                {"sheet": "mon:354", "from": [50, 30], "path": [[46, 24]], "fly": True, "face": "l", "stay": True, "lines": ["(Gengar holds out a paw to Banette. Banette takes it.)"]},
+                {"sheet": "mon:477", "from": [36, 31], "path": [[42, 21]], "face": "d", "stay": True, "cry": 477, "lines": ["(Dusknoir claps its great big hands: one, two, THREE...)"]},
+                {"sheet": "mon:35", "from": [30, 26], "path": [[35, 21]], "face": "r", "stay": True},
+                {"sheet": "mon:714", "from": [54, 20], "path": [[48, 20]], "fly": True, "face": "l", "stay": True},
+                {"sheet": "mon:607", "from": [53, 29], "path": [[49, 26]], "fly": True, "face": "l", "stay": True, "look": [42, 27, None, 0, 34, 17], "lines": [
+                    "(And they dance. Noibat, Clefairy, Litwick, every Pokemon on the island. Round and round the ring of stones, under the comet.)",
+                    "(Somebody pulls at your sleeve. It's Gengar. It seems that nobody's allowed to just stand and watch.)"]},
+                {"sheet": CROWN[6:], "from": [42, 18], "path": [[42, 19]], "face": "d", "look": [42, 17, None, 0, 6, 13], "lines": [
+                    "(On the far side of the ring stands the woman with the crown. She's laughing. The comet's light goes straight through her.)",
+                    "Woman with a crown: Thank you. Tell them about Conley, won't you? In ten years somebody will need to know the steps."]}],
+             "then": "event:dc_co_done"}]
+    m.trainer(56, 74, "Backpacker Tully", "l")
+    m.trainer(44, 62, "Psychic Vera", "r")
+    m.trainer(26, 64, "Scientist Orbit", "u")
+    m.trainer(30, 49, "Ace Trainer Lyle", "l", 5)
+    m.sign(*m.board(45, 91), "THE COMET ISLAND", "Up the hill: Conley's castle. No fires, please, on the night of the comet.")
+    m.sign(*m.board(56, 78), "CONLEY'S WAY", "He walked up here alone, and came down with a hundred friends.")
+    m.sign(*m.board(30, 54), "CONLEY'S CASTLE", "Please don't touch the statue. (Somebody has drawn a very small arrow, and the word SORRY.)")
+    m.ball(20, 65, "MOON_STONE", "a Moon Stone", "dc_item_comet_1")
+    m.ball(64, 86, "REAPER_CLOTH", "a Reaper Cloth", "dc_item_comet_2")
+    m.ball(63, 42, "TWISTED_SPOON", "a Twisted Spoon", "dc_item_comet_3")
+    m.ball(32, 26, "MAX_ELIXIR", "a Max Elixir", "dc_item_comet_4")
+    m.hide(24, 42, "STARDUST")
+    m.hide(66, 54, "STAR_PIECE")
+    m.hide(17, 80, "BIG_MUSHROOM")
+    return m.done(route=True, split=True)
+
+
+COMET_ISLAND = dict(_comet("COMET_ISLAND_AFTER", True), story_live=True, story_maps=[{"when": ["not:" + CO_DONE], "map": _comet("COMET_ISLAND", False)}])
+
+
+# ---- Conley's Hall: Black 2's ruins under the sands, in this castle's cold grey (decolore_map_tools/hall_and_den.py)
+def _hall(scene, stands):
+    """The great hall, with Conley's statue on its face, and with it back on its stone (and the lift to the summit working)."""
+    m = Map("CONLEY_HALL", {}, scene=scene)
+    for x in range(13, 17):
+        if m.rows[27][x] != "c":
+            m.rows[27][x] = "e"
+            m.m["edge_to"]["%d,27" % x] = [42, 47]
+    m.m["exits"]["e"] = "COMET_ISLAND"
+    if stands:
+        _mouth(m, "back", "f", "COMET_ISLAND", (42, 31))
+        m.person(15, 8, _say("Conley's statue", "(Conley stands in his hall again. Somebody has hung his medal round his neck, and dusted his hat.)",
+                             "(\"He sat down and talked,\" says the stone.)", _look="unseen", no_tag=True), on=True)
+        m.person(11, 9, _say("Gengar", "Gengar: Gengar!", "(It has polished the statue's left boot. Now it's starting on yours.)", _look="mon:94"))
+        m.person(20, 8, _say("Banette", "Banette: Bane!", "(It bows, the way somebody must have taught it, a very long time ago.)", _look="mon:354"))
+        m.person(22, 11, _say("Dusknoir", "Dusknoir: Dusk... noir.", "(It points to the far door, and then up. The lift goes to the summit.)", _look="mon:477"))
+        m.person(17, 14, _say("Words on the floor", "(\"To the one who comes after: the past is a lamp. Carry it.\" There's a small crown carved underneath.)", _look="unseen", no_tag=True))
+    else:
+        m.rows[2][15] = "c"
+        m.person(15, 2, _say("Stone lift", "(A round stone in a doorway, like the floor of a lift. There's a dent in it, the shape of a medal. It doesn't move.)", _look="unseen", no_tag=True), on=True)
+        m.person(14, 9, {"text": "Gengar", "action": "EVENT", "_look": "mon:94", "condition": ["dc_co_boo", "not:" + CO_GHOST], "_from_event": "dc_co_ghosts", "event": {
+            "lines": ["Gengar: Geng...", "(Three ghosts, side by side. They're not going to let you past.)"]}},
+                 _say("Gengar", "Gengar: Gen...", "(It's trying to lift the statue's hand. Its paws go straight through.)", _look="mon:94", condition=[CO_GHOST]))
+        m.person(12, 11, _say("Banette", "Banette: Baaane!", "(It has something in its arms. It's a piece of a stone hat.)", _look="mon:354", condition=["dc_co_boo"]))
+        m.person(21, 11, _say("Dusknoir", "Dusknoir: ...", "(It's standing guard over the statue. Its one red eye is wet.)", _look="mon:477", condition=["dc_co_boo"]))
+        m.person(16, 13, {"text": "Woman with a crown", "action": "EVENT", "_look": CROWN, "condition": [CO_GHOST, "not:" + CO_MEDAL], "event": {"flag": CO_MEDAL, "lines": [
+            "Woman with a crown: Please don't be afraid of them. They're not angry. They're sad. It looks nearly the same, from outside.",
+            "Woman with a crown: Conley was their friend. When he grew old, he asked them to look after his hall. That was four hundred years ago. They've never had a day off.",
+            "Woman with a crown: He wore this the day the Pokemon came down from the hills. Show it to them, and they'll know you're a friend.",
+            "(She puts a small round medal in your hand. It's as cold as snow.)",
+            "Woman with a crown: I carry the past to the people of the future. It's quite a long way. You look like a good place to stop.",
+            "(You look down at the medal. When you look up, there's nobody there.)"]}})
+        m.person(18, 11,
+                 _say("Fallen statue", "(A stone man in a round hat, lying on the floor. There are fresh footprints all round him, and a sweet wrapper.)", _look="unseen", no_tag=True, condition=["not:" + CO_MEDAL]),
+                 {"text": "Fallen statue ", "action": "EVENT", "_look": "unseen", "condition": [CO_MEDAL, "not:" + CO_CALM], "event": {
+                     "lines": ["(You hold up Conley's medal. All three ghosts stop. Nobody makes a sound.)", "(Then Gengar touches the medal, very softly. They're not angry now. But the statue's still on the floor, and it weighs as much as a truck.)"],
+                     "quiz_flag": CO_CALM, "must_be_right": True, "quiz": [{"q": "How will you put Conley back?", "options": ["Push as hard as you can", "Lift it, all four together", "Call the TV crew"], "right": 1}],
+                     "wrong": ["(You push. You pull. You go red in the face. The statue goes nowhere at all.)"],
+                     "after": ["(Dusknoir takes the shoulders. Gengar and Banette take a foot each. You take the hat. One... two... THREE!)",
+                               "(BOOM. Conley's on his feet again. The three ghosts throw their arms round one another, and then round you. It's freezing. It's lovely.)",
+                               "(You hang the medal round the statue's neck. At the back of the hall something goes clunk, and the stone lift lights up.)"]}})
+        m.m["scenes"] = [{"trigger": {"zone": [11, 13, 20, 16]}, "condition": ["not:dc_co_boo"], "flag": "dc_co_boo", "cast": [
+            {"sheet": "mon:477", "from": [21, 7], "path": [[21, 11]], "fly": True, "face": "l", "stay": True, "look": [16, 13, None, 0, 20, 17], "lines": ["(It's very cold in here. A statue is lying on the floor. And the shadows round it are... moving.)"]},
+            {"sheet": "mon:354", "from": [10, 7], "path": [[12, 11]], "fly": True, "face": "r", "stay": True, "cry": 354, "lines": ["Banette: BAAANE!"]},
+            {"sheet": "mon:94", "from": [15, 6], "path": [[14, 9]], "face": "d", "stay": True, "cry": 94, "shake": 400, "lines": ["Gengar: GENGAAAAR!", "(They think that YOU did it!)"]}],
+            "then": "event:dc_co_ghosts"}]
+    m.ball(8, 13, "SPELL_TAG", "a Spell Tag", "dc_item_hall_1")
+    m.hide(24, 6, "NUGGET")
+    return m.done(route=True, split=True)
+
+
+CONLEY_HALL = dict(_hall("CONLEY_HALL", True), story_live=True, story_maps=[{"when": ["not:" + CO_CALM], "map": _hall("CONLEY_HALL_FALLEN", False)}])
+
+# ================================================================================= 13. The observatory island (BW138, D7 12-21)
+# A boy only wanted to touch Alexa's Gogoat's horns; now it has galloped off with him. It can feel what people feel, and he badly wanted to
+# go somewhere: up to the observatory, with a birthday present for his father. But the rope bridge is down.
+OB_IN, OB_ASK, OB_TONY, OB_FOON, OB_LOG = "dc_ob_in", "dc_ob_ask", "dc_ob_tony", "dc_ob_foongus", "dc_ob_log"
+OB_GIFT, OB_STAR, ALEXA_WON, OB_DONE = "dc_ob_gift", "dc_ob_star", "decolore_alexa", "dc_ob_done"
+GOGOAT, TONY, MUM, JENNY, DAD = "mon:673", "sheet:b2_c8.png", "sheet:b2_c53.png", "sheet:b2_c71.png", "sheet:b2_c73.png"
+STOPS = [("Pokemon Center", 57, 87), ("The lookout", 66, 47), ("The observatory", 47, 28), ("The pier", 44, 98)]
+
+
+def _gogoat(m, i, x, y):
+    """Gogoat's rides, once it's a friend: from any of its stops to the others."""
+    m.person(x, y, {"text": "Gogoat" + " " * i, "action": "EVENT", "_look": GOGOAT, "condition": [OB_DONE], "event": {
+        "lines": ["Gogoat: Goooat!", "(You put a hand on its horns. It knows where you want to go. It would like you to say so anyway.)"], "ask": "RIDE WHERE?",
+        "cancel": ["(Gogoat goes on eating the scenery.)"],
+        "travel_choices": [{"text": n, "to": "OBSERVATORY_ISLAND", "requires": [], "land_floor": [0, a, b]} for k, (n, a, b) in enumerate(STOPS) if k != i]}})
+
+
+def _observe(scene, log):
+    """The observatory island, with the rope bridge down, and with a palm across the river."""
+    m = Map("OBSERVATORY_ISLAND", {}, scene=scene)
+    _dock(m, 43, 105, "DECOLORE_FERRY")
+    for x in (45, 46, 47):   # (the doors stand back between the building's two wings)
+        m.rows[25][x] = "."
+    m.person(41, 90, _say("Porter", "Porter: The big blue building is the observatory. You can't miss it. You can't get to it, either: the bridge fell down.", _look=STEWARD, condition=["not:" + OB_LOG]),
+             _say("Porter", "Porter: A goat cut down a tree and made a bridge? And I only went for a sandwich!", _look=STEWARD, condition=[OB_LOG]))
+    _guard(m, 49, 91)
+    m.person(50, 87,
+             _say("Alexa", "Alexa: When you touch Gogoat's horns, it feels what you feel. So where did that boy want to go? And why so FAST?", _look=ALEXA, condition=[OB_IN, "not:" + OB_TONY]))
+    m.person(53, 88,
+             _do("Tony's mother", MUM, [OB_IN], OB_ASK, [
+                 "Tony's mother: That was my Tony! On a GOAT! Oh, he's only seven. He's never even been on a donkey!",
+                 "Officer Jenny: Now, then. What was he wearing?", "Tony's mother: A goat!",
+                 "Officer Jenny: ...I'll take the beach. You take the hill, {player_name}. The path splits at the top: left to the river, right to the lookout. The hoof prints went right."]),
+             _say("Tony's mother", "Tony's mother: He's been so quiet all week. I thought he was ill. He kept asking me what day it was.", _look=MUM, condition=[OB_ASK, "not:" + OB_GIFT]),
+             _say("Tony's mother", "Tony's mother: His father's birthday! And I'D forgotten it. Don't tell anybody.", _look=MUM, condition=[OB_GIFT]))
+    m.person(51, 90, _say("Officer Jenny", "Officer Jenny: One boy, one goat, one bridge down. And I was going to have a quiet week.", _look=JENNY, condition=[OB_IN, "not:" + OB_TONY]))
+    # ---- the lookout
+    m.person(67, 46,
+             _say("Tony", "Tony: Go away! I'm not lost! ...Are you a policeman?", _look=TONY, condition=[OB_IN, "not:" + OB_ASK]),
+             _do("Tony", TONY, [OB_ASK], OB_TONY, [
+                 "Tony: I didn't steal it! I just touched its horns, and it LOOKED at me, and then it was running!",
+                 "Tony: Today's my dad's birthday. He works at the observatory, and he can't come home, because the bridge is broken. I made him a present.",
+                 "Tony: I came up here to see if there's another way. There isn't. I can see his window, though.",
+                 "(Gogoat puts its big warm nose on Tony's head. It looks at you, and then it looks at the river.)",
+                 "Tony: It wants to go down there! It's got an idea! Come on!"]))
+    m.person(65, 45, _say("Gogoat ", "Gogoat: Goooat.", "(It's standing between Tony and the edge. It's a very good goat.)", _look=GOGOAT, condition=[OB_IN, "not:" + OB_TONY]))
+    m.person(70, 48, _say("Telescope", "(You put in no money at all, and it still works. You can see a man in a white coat. He's sitting by himself, next to a very small cake.)", _look="unseen", no_tag=True))
+    # ---- the river
+    if not log:
+        m.person(51, 49, {"text": "Foongus", "action": "EVENT", "_look": "mon:590", "condition": ["dc_ob_pop", "not:" + OB_FOON], "_from_event": "dc_ob_foongus", "event": {
+            "lines": ["Foongus: Foon! Foon!", "(They're all pretending to be Poke Balls again. They're not very good at it.)"]}})
+        m.person(52, 51, _say("Tony ", "Tony: The bridge was HERE. The storm took it. Oh no, what are those?", _look=TONY, condition=[OB_TONY, "not:" + OB_FOON]),
+                 _say("Tony ", "Tony: Look at Gogoat! It's staring at that tall palm. Do you think it's hungry?", _look=TONY, condition=[OB_FOON]))
+        m.person(51, 52, _say("Gogoat  ", "Gogoat: Goooat!", "(It paws the ground. It has seen the Foongus.)", _look=GOGOAT, condition=[OB_TONY, "not:" + OB_FOON]),
+                 {"text": "Gogoat by the river", "action": "EVENT", "_look": GOGOAT, "condition": [OB_FOON, "not:" + OB_LOG], "event": {"flag": OB_LOG, "cry": 673, "shake": 900, "lines": [
+                     "(You touch its horns. You both look at the river. You both look at the tall palm on the bank. And you both have the same idea.)",
+                     "Gogoat: GOOOOAAAT!", "(Vine Whip! Swish... crack... creeeak...)", "(CRASH! The palm falls right across the water, from bank to bank. It's the best bridge you've ever seen.)",
+                     "Tony: YES! Dad! DAD! We're COMING!"]}})
+    else:
+        m.person(50, 53, _say("Bridge builder", "I've come to mend the bridge. But I've walked over that log twice now, and I think it's better than mine.", _look="sheet:b2_c68.png"))
+    # ---- up at the observatory
+    m.person(49, 29, {"text": "Alexa", "action": "EVENT", "_look": ALEXA, "condition": [OB_STAR, "not:" + ALEXA_WON], "_from_event": "decolore_alexa", "event": {"lines": [
+        "Alexa: There you are! I ran over that log in these shoes. I got the whole birthday on film.",
+        "Alexa: You know, I've filmed all your battles, from Honey Island to the comet. I've never been IN one.",
+        "Alexa: Gogoat's in the mood, and so am I. What do you say? No cameras. Well, one camera."]}},
+             _do("Alexa ", ALEXA, [ALEXA_WON], OB_DONE, [
+                 "Alexa: So THAT'S what it feels like! No wonder she kept on losing that smile.",
+                 "Alexa: I rang Lumiose. My story's out. Nobody at that laboratory will say a word, and she's back on the evening news, as if she'd never been away.",
+                 "Alexa: But somebody's reading. I've had one letter. It says, \"Keep looking.\" It isn't signed.",
+                 "Alexa: Anyway! Gogoat has taken a shine to you. As long as you're on this island, it'll carry you wherever you like. Just touch its horns.",
+                 "Alexa: And there's a message from Iris. A picnic, on the next island. She says to bring cake. She's underlined it."],
+                 gift_item={"MIRACLE_SEED": 1, "SITRUS_BERRY": 5, "RARE_CANDY": 3}, heal=True),
+             _say("Alexa ", "Alexa: The next island's just over there. Iris and Cilan are waiting, with a picnic. Be quick: that Emolga of hers eats like a Snorlax.", _look=ALEXA, condition=[OB_DONE]))
+    m.person(43, 29, _say("Gogoat with a hat", "Gogoat: Goooat.", "(Somebody has put a paper party hat on it.)", _look=GOGOAT, condition=[OB_LOG, "not:" + OB_DONE]))
+    for i, (x, y) in enumerate(((55, 88), (64, 47), (42, 28), (46, 97))):
+        _gogoat(m, i, x, y)
+    m.m["scenes"] = [
+        {"trigger": {"zone": [36, 84, 52, 90]}, "condition": ["not:" + OB_IN], "flag": OB_IN, "cast": [
+            {"sheet": ALEXA[6:], "from": [51, 86], "path": [[50, 87]], "face": "l", "stay": True, "look": [49, 89, None, 0, 30, 19], "lines": [
+                "Alexa: And this is the famous little Pokemon Center with the... {player_name}! Perfect. Hold Gogoat for me, will you? It gets bored when I film."]},
+            {"sheet": GOGOAT, "from": [49, 85], "path": [[47, 86]], "face": "l", "stay": True, "cry": 673, "lines": ["Gogoat: Goooat."]},
+            {"sheet": TONY[6:], "from": [40, 82], "path": [[46, 86]], "face": "r", "lines": ["Boy: Whoa! Is that a real Gogoat? Can I touch its horns? Just once?"]},
+            {"as": 1, "path": [[47, 81], [52, 76]], "face": "r", "shake": 250, "cry": 673, "lines": [
+                "Gogoat: GOOOAT!", "(Its eyes go wide. It scoops the boy up on to its back, and away it goes, up the hill!)", "Boy: WAAAAAAH!", "Alexa: Gogoat! Come BACK! ...It's never done that before!"]}]}]
+    if not log:
+        m.m["scenes"] += [{"trigger": {"zone": [50, 47, 56, 54]}, "condition": [OB_TONY, "not:" + OB_FOON], "flag": "dc_ob_pop", "cast": [
+            {"sheet": "mon:590", "from": [51, 47], "path": [[51, 49]], "face": "r", "stay": True, "cry": 590, "look": [48, 54, None, 0, 28, 18], "lines": ["(The rope bridge is gone. There are only two posts, and a lot of cold water. And... four Poke Balls, in the grass?)"]},
+            {"sheet": "mon:591", "from": [50, 54], "path": [[52, 53]], "face": "u", "stay": True, "cry": 591, "shake": 250, "lines": ["Foongus: FOOON!", "(They weren't Poke Balls.)", "Tony: They've got SPORES! Hold your breath!"]}],
+            "then": "event:dc_ob_foongus"}]
+    m.trainer(38, 80, "School Kid Vega", "u")
+    m.trainer(54, 66, "Ranger Fern", "d")
+    m.trainer(30, 47, "Psychic Luna", "r")
+    m.trainer(33, 32, "Scientist Orion", "r")
+    m.sign(*m.board(47, 90), "THE OBSERVATORY ISLAND", "Please keep your lamps low. The stars are shy.")
+    m.sign(*m.board(53, 69), "TWO WAYS", "Left: the river, and the observatory. Right: the lookout.")
+    m.sign(*m.board(59, 57), "THE LOOKOUT", "On a clear day you can see tomorrow.")
+    m.sign(*m.board(51, 53), "ROPE BRIDGE", "One at a time. (There's a second sign: \"None at a time. Sorry.\")")
+    m.sign(*m.board(40, 33), "DECOLORE OBSERVATORY", "Open from sunset. Ring twice, and wake us.")
+    m.ball(16, 62, "SUN_STONE", "a Sun Stone", "dc_item_observe_1")
+    m.ball(72, 74, "WIDE_LENS", "a Wide Lens", "dc_item_observe_2")
+    m.ball(58, 39, "PP_UP", "a PP Up", "dc_item_observe_3")
+    m.ball(20, 46, "BIG_ROOT", "a Big Root", "dc_item_observe_4")
+    m.hide(62, 24, "COMET_SHARD")
+    m.hide(33, 57, "BALM_MUSHROOM")
+    m.hide(34, 85, "STARDUST")
+    m.door("center", "center", "center", _room("unova", "HUMILAU_CITY", "center", [
+        (10, 11, _say("Audino", "Audino: Audiii!", "(It's holding a sign: WELCOME BACK, TONY. It has spelled Tony with a U.)", _look="mon:531")),
+        (4, 15, _say("Astronomer on a break", "I've found nine new stars this year. They won't let me call them all Derek.", _look="sheet:b2_c74.png")),
+        (10, 12, _say("Hiker", "I tried to jump the river. I got a third of the way. It's the easiest third.", _look="sheet:b2_c59.png"))]))
+    m.door("cottage", "house", "cottage", _room("kalos", "COUMARINE_CITY", "house_song", [
+        (7, 6, _say("Star painter", "I paint the sky every night. It never sits still.", _look="sheet:b2_c29.png"))]))
+    m.door("cabin", "house", "cabin", _room("kalos", "ANISTAR_CITY", "house_lonely", [
+        (7, 5, _say("Tony's drawing", "(It's a drawing of a man looking through a long tube, and a boy holding his hand. Over them is a bird, made of stars.)", _look="unseen", no_tag=True))], title="Tony's House"))
+    m.door("observatory", "house", "observatory", _room("alola", "MOUNT_HOKULANI", "observatory", [
+        (9, 5, [
+            _say("Tony's father", "Tony's father: Welcome to the observatory! I'm... rather glad to see somebody. It's been eleven days.", _look=DAD, condition=["not:" + OB_LOG]),
+            _do("Tony's father", DAD, [OB_LOG], OB_GIFT, [
+                "Tony: DAD! Happy birthday!", "Tony's father: Tony? How did you... Is that a log? Is that a GOAT?",
+                "(Tony takes something out of his shirt. It's a bit squashed. It's a drawing of a man, a boy and a bird made of stars.)",
+                "Tony's father: That's the Braviary! You remembered! I showed you those stars when you were three.",
+                "Tony: You said it was OUR one. You said that when you're up here, and I'm down there, we can both look at it.",
+                "(Nobody says anything for a while. Somebody in the room blows their nose. It might be you.)",
+                "Tony's father: Would you like to see it properly? The big telescope's yours. See if you can find the bird!"]),
+            _say("Tony's father", "Tony's father: The Braviary has two wide wings and a crest on its head. Look through the big telescope!", _look=DAD, condition=[OB_GIFT, "not:" + OB_STAR]),
+            _say("Tony's father", "Tony's father: Tony's staying the night. We're going to find him a star of his own. A big one. He won't let me call it Derek.", _look=DAD, condition=[OB_STAR])]),
+        (12, 6, _say("Tony", "Tony: He LIKED it! He's going to put it on the wall, next to the moon!", _look=TONY, condition=[OB_GIFT])),
+        (11, 3, [
+            _say("Big telescope", "(It's as long as a bus. There's a note on it: \"Ask first! D.\")", _look="unseen", no_tag=True, condition=["not:" + OB_GIFT]),
+            {"text": "Big telescope ", "action": "EVENT", "_look": "unseen", "condition": [OB_GIFT, "not:" + OB_STAR], "event": {
+                "lines": ["(Click, click, whirr. The roof slides open. There are more stars than you knew there were.)", "(Some of them are joined up with thin lines, like the pictures in a colouring book.)"],
+                "quiz_flag": OB_STAR, "must_be_right": True, "quiz": [
+                    {"q": "Which one is the Braviary?", "options": ["Seven stars in a long crooked row", "Two wide wings and a crest", "Four stars in a square"], "right": 1}],
+                "wrong": ["Tony: No, no, that one's a frying pan! Look for the wings!"],
+                "after": ["(There! Two wide wings, and a crest on its head. It's flying straight up, towards the top of the sky.)", "Tony: Hello, bird.",
+                          "Tony's father: The brightest star's its eye. Sailors used to steer by it. They said that the Braviary always knows the way home."]}},
+            _say("Big telescope", "(The Braviary has moved a little. It's halfway over the sea by now.)", _look="unseen", no_tag=True, condition=[OB_STAR])])],
+        title="Observatory", keep=False, shut=[(11, 1)]))
+    return m.done(route=True, split=True)
+
+
+OBSERVATORY_ISLAND = dict(_observe("OBSERVATORY_ISLAND_LOG", True), story_live=True, story_maps=[{"when": ["not:" + OB_LOG], "map": _observe("OBSERVATORY_ISLAND", False)}])
+
+# ================================================================================= 14. The Exploud island (BW139, D7 12-21)
+# A picnic with no cakes left: Iris blames Emolga, and Emolga storms off to be somebody else's star. It joins the last of the crew, who are
+# packing up in a tunnel, right next to something very large that's trying to sleep.
+EX_IN, EX_CLUE, EX_STAR, EX_CREW, EX_RUN, EX_DONE = "dc_ex_in", "dc_ex_clue", "dc_ex_star", "dc_ex_crew", "dc_ex_run", "dc_ex_done"
+EMOLGA = "mon:587"
+
+_ex = Map("EXPLOUD_ISLAND", {})
+_dock(_ex, 39, 85, "DECOLORE_FERRY")
+_mouth(_ex, "mouth", "e", "EXPLOUD_DEN", (48, 57))
+_mouth(_ex, "cove", "f", "EXPLOUD_DEN", (45, 13))
+_ex.person(38, 71, _say("Porter", "Porter: Shhh! There's something asleep in the mountain. We tie up the boat with two knots here, in case it snores.", _look=STEWARD))
+_guard(_ex, 43, 72)
+_ex.person(36, 63,
+           _say("Iris", "Iris: Twelve cakes! There were TWELVE! It's always Emolga. It winks at you, and then your lunch is gone!", _look=IRIS, condition=[EX_IN, "not:" + EX_CLUE]),
+           _say("Iris", "Iris: It wasn't Emolga. And I shouted at it, in front of everybody. ...I can't go. It won't want to see me. Would you look for it, {player_name}? Please?", _look=IRIS, condition=[EX_CLUE, "not:" + EX_RUN]))
+_ex.person(33, 62,
+           _say("Cilan", "Cilan: A mystery, with a hint of custard! Look closely at the basket. The truth always leaves crumbs.", _look=CILAN, condition=[EX_IN, "not:" + EX_CLUE]),
+           {"text": "Cilan ", "action": "EVENT", "_look": CILAN, "condition": [EX_CLUE, "not:" + EX_RUN], "event": {"lines": [
+               "Cilan: Emolga flew off towards the cave. Sit down first! There's still soup. ...There. Everybody feels better after soup."], "heal": True}})
+_ex.person(35, 65,
+           _say("Picnic basket", "(A big basket, a blanket, and four plates. It smells wonderful.)", _look="unseen", no_tag=True, condition=["not:" + EX_IN]),
+           {"text": "Picnic basket ", "action": "EVENT", "_look": "unseen", "condition": [EX_IN, "not:" + EX_CLUE], "event": {
+               "lines": ["(The basket's empty. There are crumbs, going up the nearest tree. And something else: long, thin threads, as yellow as butter. They're sticky, and they go bzzt when you touch them.)"],
+               "quiz_flag": EX_CLUE, "must_be_right": True, "quiz": [{"q": "Who took the cakes?", "options": ["Emolga: it was so cross", "Cilan: he baked them", "A Galvantula: look at the threads"], "right": 2}],
+               "wrong": ["Cilan: Hmm. And did they leave sticky yellow threads? I don't believe that I've ever done that."],
+               "after": ["(You look up. High in the tree hangs a fat yellow web, with twelve little cakes in it. Next to them sits a very round, very happy Galvantula.)",
+                         "Cilan: Aha! The secret ingredient!", "Iris: But then... Emolga didn't do it. It TOLD me it didn't do it. And I didn't listen."]}},
+           _say("Picnic basket", "(Somebody has put a new cake in it, with a note: \"For Emolga. ONLY for Emolga. I mean it. Iris.\")", _look="unseen", no_tag=True, condition=[EX_CLUE]))
+_ex.person(31, 60, _say("Galvantula", "Galvantula: Bzzzt... urp.", "(It has come down for a drink of water. It has custard on every one of its eyes.)", _look="mon:596", condition=[EX_CLUE]))
+_ex.person(44, 43, _say("Exploud's door mat", "(Somebody has laid flat stones in front of the cave, and swept them. There's a sign with a picture of a finger on a pair of lips.)", _look="unseen", no_tag=True))
+_ex.person(38, 42, _say("Camera operator", "Camera operator: We found a new star! It does its own stunts. It's got a contract, sunglasses and everything.", "Camera operator: Between you and me, we're out of money. The boss has gone home to Kalos. We're only here to pack.",
+                        _look=CAMERA, condition=[EX_STAR, "not:" + EX_RUN]))
+_ex.person(66, 27, _say("Leaky boat", "(They've left one of their boats behind. There's a hole in it, and a sticker: PROPERTY OF THE... The rest has been scratched off.)", _look="unseen", no_tag=True))
+_ex.person(63, 30,
+           _say("Iris ", "Iris: We're even now, Emolga and I. It ate my hat.", "Iris: Oh! Cilan's had a letter. His brothers are on Paladin Island, and something's wrong. We're taking the next boat. You're coming too, aren't you?", _look=IRIS, condition=[EX_DONE]))
+_ex.person(61, 31, _say("Emolga", "Emolga: Emol!", "(It's still wearing the sunglasses.)", _look=EMOLGA, condition=[EX_DONE]))
+_ex.person(65, 31, _say("Cilan  ", "Cilan: A letter from home. It says \"Come at once,\" and it has no recipe in it at all. That isn't like Chili and Cress.", _look=CILAN, condition=[EX_DONE]))
+_ex.m["scenes"] = [
+    {"trigger": {"zone": [33, 60, 46, 70]}, "condition": ["not:" + EX_IN], "flag": EX_IN, "cast": [
+        {"sheet": IRIS[6:], "from": [35, 63], "path": [[36, 63]], "face": "l", "stay": True, "look": [36, 67, None, 0, 28, 18], "lines": [
+            "Iris: Where are my CAKES?"]},
+        {"sheet": EMOLGA, "from": [34, 61], "path": [[34, 63]], "fly": True, "face": "r", "stay": True, "cry": 587, "lines": ["Emolga: Emo? Emol! Emol-ga!"]},
+        {"sheet": CILAN[6:], "from": [33, 61], "path": [[33, 62]], "face": "r", "stay": True, "lines": [
+            "Cilan: Now, now. Let's have a calm, sensible, well-seasoned chat about this.",
+            "Iris: It's got crumbs on its chin! You ate them ALL, you greedy little... You're the worst Emolga in the whole WORLD!", "(It goes very quiet.)"]},
+        {"as": 1, "path": [[34, 57], [40, 50]], "face": "u", "cry": 587, "lines": [
+            "(Emolga looks at Iris. Its ears go down. It turns round and flies away up the hill, without looking back.)",
+            "Iris: Fine! GO, then! See if I... Oh, hello, {player_name}. Sorry. It's not a very nice picnic."]}]},
+    {"trigger": {"zone": [32, 39, 48, 45]}, "condition": [EX_CLUE, "not:" + EX_STAR], "flag": EX_STAR, "cast": [
+        {"sheet": CREW[6:], "from": [44, 41], "path": [[41, 39]], "face": "l", "stay": True, "look": [41, 43, None, 0, 28, 18], "lines": [
+            "Assistant: Careful with those crates! And make way for our new STAR!"]},
+        {"sheet": EMOLGA, "from": [43, 40], "path": [[40, 40]], "fly": True, "face": "d", "stay": True, "cry": 587, "lines": [
+            "(It's Emolga, in a very small pair of sunglasses. It sees you. It lifts its nose in the air, and signs a leaf.)",
+            "Assistant: No autographs! It's with US now. It said so. Well, it said \"Emol,\" and I said, \"Sign here.\"",
+            "(Emolga takes one quick look back down the hill, towards the picnic. Then it follows them into the cave.)"]}]},
+    {"trigger": {"zone": [58, 25, 76, 36]}, "condition": [EX_RUN, "not:" + EX_DONE], "flag": "dc_ex_cove", "cast": [
+        {"sheet": CREW[6:], "from": [70, 27], "path": [[77, 30]], "face": "r", "look": [69, 33, None, 0, 34, 20], "lines": [
+            "Assistant: Row! ROW! Never mind the boxes!", "Camera operator: I QUIT! I'm going to film WEDDINGS!", "(A small boat goes off over the sea, very fast, in a rather wiggly line. That's the last of the Holo Caster News crew.)"]},
+        {"sheet": IRIS[6:], "from": [60, 34], "path": [[63, 30]], "face": "r", "stay": True, "lines": [
+            "Iris: Emolga! There you are! I ran all the way round the beach!",
+            "Iris: You didn't do it. You said so, and I didn't listen. I shouted at you, and I was wrong. I'm really, really sorry."]},
+        {"sheet": EMOLGA, "from": [66, 26], "path": [[64, 28]], "fly": True, "face": "l", "stay": True, "cry": 587, "lines": [
+            "(Emolga folds its arms. It looks at the sea. It looks at Iris. It looks at the cake in her hand.)"]},
+        {"as": 2, "path": [[63, 29]], "face": "d", "cry": 587, "shake": 200, "lines": [
+            "Emolga: EMOLGA!", "(It zaps her. Just a little one. Iris's hair stands straight up. Then it sits down on top of it, and eats the cake.)", "Iris: Ow! ...That's fair."]},
+        {"sheet": CILAN[6:], "from": [60, 36], "path": [[65, 31]], "face": "l", "stay": True, "lines": [
+            "Cilan: A sharp beginning, and such a sweet finish! What a perfect pairing."]}],
+     "then": "event:dc_ex_done"}]
+_ex.trainer(58, 59, "Guitarist Riff", "l")
+_ex.trainer(26, 57, "Picnicker Tansy", "d")
+_ex.trainer(27, 42, "Ranger Moss", "r")
+_ex.trainer(52, 61, "Lass Cadence", "u")
+_ex.sign(*_ex.board(43, 69), "THE EXPLOUD ISLAND", "Quiet, please! (It's written very, very small.)")
+_ex.sign(*_ex.board(27, 52), "TO THE CAVE", "Tiptoe from here.")
+_ex.sign(*_ex.board(44, 41), "EXPLOUD'S DEN", "No drums. No trumpets. No sneezing.")
+_ex.ball(18, 64, "THUNDER_STONE", "a Thunder Stone", "dc_item_exploud_1")
+_ex.ball(65, 62, "LIECHI_BERRY", "a Liechi Berry", "dc_item_exploud_2")
+_ex.ball(18, 38, "MAX_REVIVE", "a Max Revive", "dc_item_exploud_3")
+_ex.ball(70, 22, "BIG_PEARL", "a Big Pearl", "dc_item_exploud_4")
+_ex.hide(50, 52, "HONEY")
+_ex.hide(31, 68, "TINY_MUSHROOM")
+_ex.hide(74, 40, "PEARL_STRING")
+EXPLOUD_ISLAND = _ex.done(route=True, split=True)
+
+# ---- the Exploud's den: Diglett's Tunnel seen in a mirror (decolore_map_tools/hall_and_den.py)
+_xd = Map("EXPLOUD_DEN", {})
+for _x in range(46, 53):
+    if _xd.rows[60][_x] != "c":
+        _xd.rows[60][_x] = "e"
+        _xd.m["edge_to"]["%d,60" % _x] = [41, 40]
+    for _y in range(61, 66):
+        _xd.rows[_y][_x] = "c"
+for _x in range(42, 49):
+    if _xd.rows[10][_x] != "c":
+        _xd.rows[10][_x] = "f"
+        _xd.m["edge_to"]["%d,10" % _x] = [65, 27]
+    for _y in range(0, 10):
+        _xd.rows[_y][_x] = "c"
+_xd.m["exits"].update(e="EXPLOUD_ISLAND", f="EXPLOUD_ISLAND")
+_xd.person(57, 45, {"text": "Show assistant", "action": "EVENT", "_look": CREW, "condition": ["dc_ex_camp", "not:" + EX_CREW], "_from_event": "dc_ex_crew", "event": {"lines": [
+    "Assistant: Shhh! And I mean that as a threat!"]}},
+           _say("Crates", "(They've dropped everything. Lamps, cables, forty pairs of sunglasses.)", _look="unseen", no_tag=True, condition=[EX_RUN]))
+_xd.person(55, 44, _say("Emolga", "Emolga: Emol!", "(It turns its back on you. Then it peeks over its shoulder, to see if you're still there.)", _look=EMOLGA, condition=["dc_ex_camp", "not:" + EX_RUN]))
+_xd.person(47, 44, _say("Something large", "(It's round, and warm, and purple, and as big as a bus. It goes in, and out, and in, and out. There's a sort of whistle at the end. ...You take a step back, very quietly.)", _look="mon:295", condition=["not:" + EX_RUN]))
+_xd.person(45, 20, _say("Exploud", "Exploud: ...zzzZZZZZ...", "(It has gone back to sleep, across half the tunnel. There's just room to creep round.)", _look="mon:295", condition=[EX_RUN]))
+_xd.person(72, 50, _say("Whismur", "Whismur: Whis...", "(You can hardly hear it. It says that it would like you to whisper too.)", _look="mon:293"))
+_xd.m["scenes"] = [
+    {"trigger": {"zone": [44, 41, 60, 52]}, "condition": [EX_STAR, "not:dc_ex_camp"], "flag": "dc_ex_camp", "cast": [
+        {"sheet": CREW[6:], "from": [59, 45], "path": [[57, 45]], "face": "l", "stay": True, "look": [54, 49, None, 0, 24, 17], "lines": [
+            "Assistant: Quietly, quietly. That's the last crate. Then it's home, and a bath, and a nice job in a post office."]},
+        {"sheet": EMOLGA, "from": [58, 43], "path": [[55, 44]], "fly": True, "face": "l", "stay": True, "cry": 587, "lines": [
+            "(Emolga sees you, and jumps. For a moment it looks very glad. Then it remembers that it isn't.)",
+            "Assistant: YOU! Oh, not again! Everywhere we go! We're not even doing anything bad today! We're PACKING!",
+            "Assistant: ...Shhh! Keep your voice down. Don't you know what sleeps in here? Let's do this QUIETLY."]}],
+     "then": "event:dc_ex_crew"},
+    {"trigger": {"zone": [44, 41, 60, 52]}, "condition": [EX_CREW, "not:" + EX_RUN], "flag": EX_RUN, "cast": [
+        {"sheet": CREW[6:], "from": [57, 45], "path": [[57, 45]], "face": "l", "stay": True, "look": [54, 49, None, 0, 24, 17], "lines": [
+            "Assistant: THAT'S IT! I'VE HAD ENOUGH! I HATE THIS JOB!", "(...enough... job... job... says the cave.)", "Assistant: Oh dear."]},
+        {"sheet": "mon:295", "from": [47, 44], "path": [[50, 45]], "face": "r", "stay": True, "cry": 295, "shake": 1400, "look": [51, 49, None, 0, 24, 17], "lines": [
+            "Exploud: EXPLOOOOOOOUUUUUD!"]},
+        {"as": 0, "path": [[54, 43], [49, 42]], "face": "l", "lines": ["Assistant: RUN! The back way! To the boat!"]},
+        {"as": 1, "path": [[48, 43]], "face": "l", "shake": 600, "lines": ["(Exploud goes after them, shaking the whole tunnel. Boom. Boom. Boom.)"]},
+        {"sheet": EMOLGA, "from": [55, 44], "path": [[53, 45]], "fly": True, "face": "l", "stay": True, "cry": 587, "lines": [
+            "(Emolga takes off its sunglasses. It looks at the crates, and the dark, and at you.)", "Emolga: Emol...",
+            "(You tell it about the web, and the twelve little cakes. Its ears come up, one at a time. Then it's off, down the tunnel towards the daylight. The back way!)"]}]}]
+_xd.trainer(41, 50, "Hiker Echo", "r")
+_xd.trainer(68, 44, "Worker Clem", "l")
+_xd.trainer(42, 28, "Black Belt Hush", "d")
+_xd.ball(55, 49, "HARD_STONE", "a Hard Stone", "dc_item_den_1")
+_xd.ball(88, 48, "MAX_ETHER", "a Max Ether", "dc_item_den_2")
+_xd.ball(82, 22, "EXPERT_BELT", "an Expert Belt", "dc_item_den_3")
+_xd.hide(78, 48, "NUGGET")
+_xd.hide(46, 26, "STARDUST")
+EXPLOUD_DEN = _xd.done(route=True, split=True)
+
+# ================================================================================= 15. Paladin Island and its fields (BW140, D7 12-21)
+# Morana, from Sinnoh, has come to take the Striaton Gym away from Cilan and his brothers. A lighthouse, a battle in the snow, and an old
+# Pansage who knows what kindness is worth. Then the Paladin Tournament: four friends from Unova, one after another. The voyage's end.
+PA_IN, MORANA_WON, PA_LIGHT, PA_SIGN = "dc_pa_in", "decolore_morana", "dc_pa_light", "dc_pa_sign"
+PA_R1, PA_R2, PA_R3, PA_WON, PA_DONE = "dc_pa_r1", "dc_pa_r2", "dc_pa_r3", "paladin_tournament_won", "dc_pa_done"
+CUP, CUP_1, CUP_2, CUP_3, CUP_4 = "dc_cup", "dc_cup_1", "dc_cup_2", "dc_cup_3", "dc_cup_4"   # (the tournament played again: all five put away with the prize)
+CHILI, CRESS, MORANA = "sheet:b2_c179.png", "sheet:b2_c178.png", "sheet:b2_c31.png"
+LENORA, BURGH, ELESA, ALDER = "sheet:b2_c86.png", "sheet:b2_c225.png", "sheet:w1_c88.png", "sheet:b2_c97.png"
+
+
+def _round(m, x, y, name, look, before, flag, words, after, cup, back):
+    """A leader in the ring: their round once it's their turn, a word from the side when it's over. cup: (the flag before, this round's)
+    when the tournament is played again; back: their words that time (D8 12-21, Jordan: "We need to also make the tournament replayable")."""
+    again = [_say(name, back[0], _look=look, condition=[CUP, "not:" + cup[0]]),
+             {"text": name, "action": "EVENT", "_look": look, "condition": [cup[0], "not:" + cup[1]], "_from_event": cup[1], "event": {"lines": back[1:]}}]
+    waits = [_say(name, after[0], _look=look, condition=[PA_SIGN, "not:" + before])] if after[0] else []
+    m.person(x, y, *waits, {"text": name, "action": "EVENT", "_look": look, "condition": [before, "not:" + flag], "_from_event": flag, "event": {"lines": words}},
+             _say(name + " ", after[1], _look=look, condition=[flag, "not:" + CUP]), _say(name + " ", after[1], _look=look, condition=[cup[1]]), *again)
+
+
+_pa = Map("PALADIN_ISLAND", {"PALADIN_FIELDS": "^w"})
+_dock(_pa, 45, 98, "DECOLORE_FERRY")
+_pa.person(43, 82, _say("Porter", "Porter: Paladin Island, the last of the Decolores! There's a tournament at the end of every voyage. The captain never misses it.", _look=STEWARD, condition=["not:" + PA_DONE]),
+           _say("Porter", "Porter: Congratulations, Champion! The Queen sails wherever you like, whenever you like. I'll carry your trophy.", _look=STEWARD, condition=[PA_DONE]))
+_guard(_pa, 51, 83)
+_pa.person(48, 81,
+           _say("Alexa", "Alexa: Two brothers and a letter! Go on up to the lighthouse, on the left. I'll bring the camera.", _look=ALEXA, condition=[PA_IN, "not:" + PA_LIGHT]),
+           _say("Alexa", "Alexa: The ring's just up the path. Four leaders, one after another! I'm taking off my shoes and shouting for you.", _look=ALEXA, condition=[PA_LIGHT, "not:" + PA_WON]),
+           _say("Alexa", "Alexa: I'll see you in Kalos one day, {player_name}. Look me up at the Lumiose Press! And if a man ever tells you that he wants to make the world more beautiful... ask him who for.", _look=ALEXA, condition=[PA_DONE]))
+# ---- the lighthouse
+_pa.person(23, 58, {"text": "Morana", "action": "EVENT", "_look": MORANA, "condition": ["dc_pa_meet", "not:" + MORANA_WON], "_from_event": "decolore_morana", "event": {"lines": [
+    "Morana: You again? I don't give up either. That's the only thing I like about you."]}})
+_pa.person(29, 41, _say("Morana ", "Morana: I thought that being strong was the same as being cold. Abomasnow never told me. It just waited for me to notice.",
+                        "Morana: I'm going home, to build a Gym of my own. In the snow. It'll have a very large fireplace.", _look=MORANA, condition=[PA_LIGHT]))
+_pa.person(31, 42, _say("Abomasnow", "Abomasnow: Bomaaa.", "(It has a small green leaf tucked behind its ear.)", _look="mon:460", condition=[PA_LIGHT]))
+_pa.person(24, 41,
+           _say("Chili", "Chili: She's taken the lighthouse for her \"office\"! I'd melt her, if Cilan would let me!", _look=CHILI, condition=[PA_IN, "not:" + PA_LIGHT]),
+           _say("Chili", "Chili: Did you SEE that Solar Beam? I cried! I'm on FIRE and I cried!", _look=CHILI, condition=[PA_LIGHT]))
+_pa.person(22, 42,
+           _say("Cress", "Cress: Three brothers, one Gym. We should never have told anybody that we were bored.", _look=CRESS, condition=[PA_IN, "not:" + PA_LIGHT]),
+           _say("Cress", "Cress: We've written to the Striaton children. They only want to know one thing: is there still going to be lunch?", _look=CRESS, condition=[PA_LIGHT]))
+_pa.person(26, 43, _say("Cilan", "Cilan: The Gym stays open! And from now on we'll take turns: a month of battles, and a month to see the world.", _look=CILAN, condition=[PA_LIGHT]))
+_pa.person(27, 43, _say("Pansage", "Pansage: Saaage!", "(Some of its leaves are missing. It keeps looking over at Abomasnow, and grinning.)", _look="mon:511", condition=[PA_LIGHT]))
+_pa.person(62, 60, _say("Iris", "Iris: I'm sitting at the front! Emolga's sitting on me! Hit them with everything you've got!", _look=IRIS, condition=[PA_LIGHT, "not:" + PA_DONE]),
+           _say("Iris", "Iris: One day I'm going to be a Dragon Master. And then I'll battle you in a ring just like this one, and I'll WIN. You'll see!", _look=IRIS, condition=[PA_DONE]))
+# ---- the Paladin Tournament, on the paved court
+_pa.person(46, 65,
+           {"text": "Tournament host", "action": "EVENT", "_look": HOST, "condition": [CUP_4], "event": {
+               "gift_item": {"RARE_CANDY": 3, "PP_UP": 1}, "clear": [CUP, CUP_1, CUP_2, CUP_3, CUP_4], "lines": [
+                   "Host: STILL the champion! {player_name}! There's no room left on the cup. We'll have to start on the handles!",
+                   "Host: Here's your prize. Come back whenever you like. We'll be here, and so will they. They don't like losing!"]}},
+           _say("Tournament host", "Host: Round one: Lenora! She's brought a notebook this time!", _look=HOST, condition=[CUP, "not:" + CUP_1]),
+           _say("Tournament host", "Host: Round two: Burgh! Mind the easel!", _look=HOST, condition=[CUP_1, "not:" + CUP_2]),
+           _say("Tournament host", "Host: Round three: Elesa! We've had to buy more light bulbs!", _look=HOST, condition=[CUP_2, "not:" + CUP_3]),
+           _say("Tournament host", "Host: The final, once more! ALDER!", _look=HOST, condition=[CUP_3, "not:" + CUP_4]),
+           {"text": "Tournament host", "action": "EVENT", "_look": HOST, "condition": [PA_DONE, "not:" + CUP], "event": {
+               "lines": ["Host: Welcome back, Champion! The Paladin Tournament is open again, and our four guests have been practising!"],
+               "quiz_flag": CUP, "must_be_right": True, "quiz": [{"q": "Will you defend your cup?", "options": ["Yes, sign me up!", "Not just now"], "right": 0}],
+               "wrong": ["Host: Quite right. Have a hot dog first. The ring's not going anywhere!"], "cancel": ["Host: Quite right. Have a hot dog first. The ring's not going anywhere!"],
+               "after": ["Host: LADIES and GENTLEMEN! The champion is BACK! Four rounds, and our nurse is standing by. Round one: LENORA!"]}},
+           _say("Tournament host", "Host: Welcome to the Paladin Tournament! We begin when all our guests are here. I'm told there's some trouble up at the lighthouse. Snow! On a beach!", _look=HOST, condition=["not:" + PA_LIGHT]),
+           _do("Tournament host", HOST, [PA_LIGHT], PA_SIGN, [
+               "Host: LADIES and GENTLEMEN! Swanna and Spheal! The snow has stopped, the sun's out, and it's time for the PALADIN TOURNAMENT!",
+               "Host: Four of Unova's finest have sailed in to take part. And our challenger is... what's your name? {player_name}!",
+               "Host: Four rounds, no running, and the last one standing wins the cup! Our nurse will look after your team between rounds. Round one: LENORA!"]),
+           _say("Tournament host", "Host: Round one: Lenora, Nacrene's great museum keeper! She's read all about you!", _look=HOST, condition=[PA_SIGN, "not:" + PA_R1]),
+           _say("Tournament host", "Host: Round two: Burgh! He's painted a picture of himself winning. It isn't dry yet!", _look=HOST, condition=[PA_R1, "not:" + PA_R2]),
+           _say("Tournament host", "Host: Round three: the dazzling Elesa! Sunglasses on, everybody!", _look=HOST, condition=[PA_R2, "not:" + PA_R3]),
+           _say("Tournament host", "Host: The FINAL! It's Alder! He's stopped waving to people! He's gone all serious!", _look=HOST, condition=[PA_R3, "not:" + PA_WON]),
+           _say("Tournament host", "Host: The winner of the Paladin Tournament! I've lost my voice. It was worth it.", _look=HOST, condition=[PA_WON, "not:" + PA_DONE]))
+_pa.person(41, 64, {"text": "Tournament nurse", "action": "EVENT", "_look": "sheet:b2_c78.png", "event": {"lines": ["Nurse: Let me see your team! ...Good as new. Now go and drink some water. That's for YOU, not for them."], "heal": True}})
+_round(_pa, 46, 55, "Lenora", LENORA, PA_SIGN, PA_R1, ["Lenora: So here you are! I've got a whole shelf about you, back in Nacrene.", "Lenora: Round one! Let's research how strong you are!"],
+       ["", "Lenora: I'll need a bigger shelf. Go on, honey. Win it!"],
+       (CUP, CUP_1), ["Lenora: Round one, and it's you and me again!", "Lenora: You're back! I've been reading up on you, honey.", "Lenora: Chapter two! Let's see if it's as good as the first."])
+_round(_pa, 43, 54, "Burgh", BURGH, PA_R1, PA_R2, ["Burgh: Ah! The light on this island! The sea! The hot dogs! I've filled three sketch books.", "Burgh: Round two! My Bug Pokemon are a work of art!"],
+       ["Burgh: Shhh. I'm drawing Lenora being magnificent.", "Burgh: I've painted over my picture. It's you, winning. It's my best work."],
+       (CUP_1, CUP_2), ["Burgh: I'm next. I've brought a much bigger canvas.", "Burgh: You again! Wonderful! I still had some of your colour left over.", "Burgh: Let's paint the second one!"])
+_round(_pa, 49, 54, "Elesa", ELESA, PA_R2, PA_R3, ["Elesa: You have good shoes, and you've come a long way in them. I like that.", "Elesa: The semifinal! Let's make it dazzling!"],
+       ["Elesa: I'm not ready for you yet. I have to be dazzling, and that takes a minute.", "Elesa: That sparkle in your eyes. Don't let anybody switch it off."],
+       (CUP_2, CUP_3), ["Elesa: Lenora, then Burgh, then me. The best is worth the wait.", "Elesa: New shoes? No. The same ones. Good. They're lucky.", "Elesa: The lights are brighter tonight, and so am I!"])
+_round(_pa, 46, 50, "Alder", ALDER, PA_R3, PA_WON, ["Alder: Ha ha! I was only going to WATCH, you know. Then I saw you battle, and my feet walked in here all by themselves!",
+                                                 "Alder: The final! The Paladin Tournament crowns the strongest trainer in Unova!"],
+       ["Alder: Hello! Lovely day! Is that your dog? Don't mind me, I'm in the final. Get through the others first!", "Alder: Ha ha! I'll tell this one to my grandson. He won't believe me, so you'll have to come too!"],
+       (CUP_3, CUP_4), ["Alder: Ha ha! Three to go, and then there's me!", "Alder: There you are! I brought my grandson this time. He's the one asleep, over there.",
+                        "Alder: Let's wake him up!"])
+for _i, (_x, _y, _l, _w) in enumerate(((38, 58, "sheet:b2_c20.png", "I got here at six in the morning. I've eaten my sandwiches already."), (38, 61, "sheet:b2_c26.png", "In my day the winner got a turnip. Everybody was very pleased with it."),
+                                       (55, 58, "sheet:b2_c10.png", "ALDER! ALDER! Who are you? Oh. YOU! YOU!"), (55, 61, "sheet:b2_c28.png", "I've seen fifty of these tournaments. My favourite's always the next one."))):
+    _pa.person(_x, _y, _say("Spectator" + " " * _i, _w, _look=_l))
+_pa.person(56, 80, {"text": "Hot dog stall", "action": "EVENT", "_look": "sheet:b2_c66.png", "event": {"lines": ["Seller: Hot dogs! Cold drinks! Flags! Whose flag? They're all the same. You wave it, that's all."],
+                    "stock": ["LAVA_COOKIE", "FRESH_WATER", "SODA_POP", "FULL_RESTORE", "MAX_POTION", "FULL_HEAL", "MAX_REVIVE"]}})
+_pa.person(44, 72, _say("Cup in a glass case", "(A silver cup, as tall as a Lillipup. There are names all round it. There's one space left.)", _look="unseen", no_tag=True, condition=["not:" + PA_WON]),
+           _say("Cup in a glass case", "(A silver cup, as tall as a Lillipup. The last name on it is {player_name}. The engraver is still blowing off the dust.)", _look="unseen", no_tag=True, condition=[PA_WON]))
+_pa.m["scenes"] = [
+    {"trigger": {"zone": [38, 78, 54, 86]}, "condition": ["not:" + PA_IN], "flag": PA_IN, "cast": [
+        {"sheet": CHILI[6:], "from": [40, 79], "path": [[43, 80]], "face": "r", "stay": True, "look": [46, 84, None, 0, 28, 18], "lines": ["Chili: CILAN! You got our letter! It's terrible! It's a DISASTER!"]},
+        {"sheet": CRESS[6:], "from": [40, 81], "path": [[42, 81]], "face": "r", "stay": True, "lines": ["Cress: Good afternoon, Cilan. What he means is that we've got a visitor. Her name's Morana, and she comes from Sinnoh."]},
+        {"sheet": CILAN[6:], "from": [46, 87], "path": [[46, 83]], "face": "u", "stay": True, "lines": [
+            "Cilan: Chili! Cress! Who's looking after the Gym?", "Cress: That's just it. She says that a Gym with three leaders and a lunch menu isn't a Gym. She wants it. She's got a paper from the League.",
+            "Chili: She battled us both, one after the other. It SNOWED. INDOORS. In the RESTAURANT!",
+            "Cilan: ...I see. Then she'd better taste what the third brother can do. Where is she?"]},
+        {"as": 0, "path": [[43, 79]], "face": "l", "lines": ["Chili: Up at the lighthouse. She likes the wind there. She would!", "Cilan: {player_name}, will you come with us? I'd like to have a friend there."]}]},
+    {"trigger": {"zone": [17, 55, 32, 62]}, "condition": [PA_IN, "not:dc_pa_meet"], "flag": "dc_pa_meet", "cast": [
+        {"sheet": MORANA[6:], "from": [25, 53], "path": [[24, 58]], "face": "r", "stay": True, "look": [25, 61, None, 0, 28, 18], "lines": [
+            "Woman in blue: Stop there. The lighthouse is taken. I'm waiting for a Gym Leader, and you aren't one.",
+            "Morana: I'm Morana. In Sinnoh a Gym is a serious place. Nobody serves soup.",
+            "Morana: You came with him? Hmm. You don't look afraid. Then you can be the starter, before the main course. There. I made a joke. It won't happen again."]}],
+     "then": "event:decolore_morana"},
+    {"trigger": {"zone": [20, 38, 34, 45]}, "condition": [MORANA_WON, "not:dc_pa_snow"], "flag": "dc_pa_snow", "cast": [
+        {"sheet": MORANA[6:], "from": [30, 37], "path": [[31, 40]], "face": "l", "stay": True, "look": [27, 44, None, 0, 28, 18], "lines": ["Morana: So. You're the third one. The cook."]},
+        {"sheet": CILAN[6:], "from": [25, 45], "path": [[24, 41]], "face": "r", "stay": True, "lines": ["Cilan: The connoisseur. There's a difference. Pansage, if you please!"]},
+        {"sheet": "mon:511", "from": [24, 42], "path": [[26, 41]], "face": "r", "stay": True, "cry": 511},
+        {"sheet": "mon:460", "from": [32, 38], "path": [[29, 41]], "face": "l", "stay": True, "cry": 460, "shake": 500, "lines": [
+            "Morana: Abomasnow! Blizzard!", "(The whole hill goes white. You can't see your own hands. Pansage is a small green dot, and then it isn't there at all.)",
+            "Chili: It can't use Solar Beam in this! There isn't any SUN!"]},
+        {"as": 1, "path": [[24, 40]], "face": "r", "lines": [
+            "(Cilan shuts his eyes. He sniffs.)", "Cilan: No sun... but what's that? Warm brass. Hot oil. A hint of old glass. Of course!", "Cilan: Pansage! The LIGHTHOUSE! Climb up to the lamp!"]},
+        {"sheet": "mon:511", "from": [27, 34], "path": [[27, 36]], "face": "d", "stay": True, "cry": 511, "shake": 1000, "look": [27, 39, None, 0, 28, 18], "lines": [
+            "(Up on the top the great lamp turns, and turns... and stops. A little green shape stands in front of it, shining like the morning.)", "Pansage: SAAAAAAGE!", "(SOLAR BEAM!)"]}],
+     "then": "event:dc_pa_light"},
+    {"trigger": {"zone": [42, 82, 50, 92]}, "condition": [PA_WON, "not:" + PA_DONE], "flag": "dc_pa_bye", "cast": [
+        {"sheet": ALEXA[6:], "from": [50, 82], "path": [[48, 85]], "face": "l", "stay": True, "look": [46, 89, None, 0, 28, 18], "lines": [
+            "Alexa: And that's a wrap! Fifteen islands, one volcano, two Dragonite, a comet, and a goat.", "Alexa: I came here to film some pretty beaches. I'm going home with a mystery. Kalos is a big place, {player_name}. Come and help me look."]},
+        {"sheet": IRIS[6:], "from": [42, 82], "path": [[44, 84]], "face": "r", "stay": True, "lines": ["Iris: I'm off to Johto, to train with Clair! She said I could. She said, \"If you must.\" That's a yes!"]},
+        {"sheet": CILAN[6:], "from": [42, 84], "path": [[44, 86]], "face": "r", "stay": True, "lines": ["Cilan: And I'm going fishing with my brothers. It's not very exciting. That's the whole recipe."]},
+        {"sheet": ALDER[6:], "from": [46, 80], "path": [[46, 83]], "face": "d", "stay": True, "lines": ["Alder: Is this the goodbye? I'm good at these! Ha ha! ...Something's in my eye. It's sea spray. It's very sprayful."]},
+        {"sheet": "b2_c107.png", "from": [46, 95], "path": [[46, 88]], "face": "u", "stay": True, "lines": [
+            "Captain: All aboard, those who are going aboard! The islands will still be here. They'll only have changed colour."]}],
+     "then": "event:dc_pa_done"}]
+_pa.sign(*_pa.board(51, 71), "THE PALADIN TOURNAMENT", "Four rounds. One cup. All welcome.")
+_pa.sign(*_pa.board(28, 58), "PALADIN LIGHTHOUSE", "Built so that nobody need be lost on the way home.")
+_pa.sign(*_pa.board(73, 64), "TO THE PALADIN FIELDS", "Farm, pond and wild Pokemon. Mind the hay.")
+_pa.ball(20, 25, "LUXURY_BALL", "a Luxury Ball", "dc_item_paladin_1")
+_pa.ball(50, 26, "SHINY_STONE", "a Shiny Stone", "dc_item_paladin_2")
+_pa.ball(66, 29, "PP_MAX", "a PP Max", "dc_item_paladin_3")
+_pa.hide(63, 27, "BIG_PEARL")
+_pa.hide(20, 80, "HEART_SCALE")
+_pa.door("center", "center", "center", _room("unova", "HUMILAU_CITY", "center", [
+    (10, 11, _say("Audino", "Audino: Audi!", "(It's wearing a badge that says I LOVE ALDER. Under it is another badge, that says I LOVE EVERYBODY.)", _look="mon:531")),
+    (10, 12, _say("Fan", "Four Gym Leaders in one place! I've asked them all to sign my arm. I'm never going to wash it. My mum says I am.", _look="sheet:b2_c21.png")),
+    (4, 15, _say("Reporter", "Page one of the Lumiose Press, look! \"WHO WANTS THE COMET?\" by somebody called Alexa. Everyone's talking about it. ...Funny, it's not on the Holo Caster at all.", _look="sheet:b2_c22.png"))]))
+_pa.door("cafe", "house", "cafe", _room("kalos", "CYLLAGE_CITY", "cafe", [
+    (9, 5, {"text": "Cafe owner", "action": "EVENT", "_look": "sheet:b2_c43.png", "event": {"lines": ["Cafe owner: Three brothers came in and changed my whole menu. In ten minutes! It's MUCH better. Try something!"],
+            "stock": ["MOOMOO_MILK", "LEMONADE", "OLD_GATEAU", "CASTELIACONE", "SODA_POP"]}}),
+    (5, 6, _say("Couple", "We come every year for the tournament. We always sit at this table. We've never once seen the tournament.", _look="sheet:b2_c25.png")),
+    (14, 7, _say("Sinnoh tourist", "I know Morana. She once walked for two days through the snow to give a Snover its hat back. She'd never tell you, of course.", _look="sheet:b2_c57.png"))], title="Paladin Cafe", keep=False))
+_pa.door("cottage", "house", "cottage", _room("kalos", "COURIWAY_TOWN", "house_quiz", [
+    (8, 5, _say("Cup polisher", "I polish the cup every day. I can see my face in it. It's a bit rounder than I remember.", _look="sheet:b2_c29.png"))], keep=False))
+_pa.door("cabin", "house", "cabin", _room("kalos", "ANISTAR_CITY", "house_lonely", [
+    (10, 5, [
+        _say("Lighthouse keeper", "She asked if she could borrow my lighthouse. She did say please. Then it started to snow.", _look="sheet:b2_c64.png", condition=["not:" + PA_LIGHT]),
+        _say("Lighthouse keeper", "I'd just lit the lamp when a small green monkey ran up the stairs, and stood in front of it. He SHONE! It was the best night of my life, and it was three in the afternoon.", _look="sheet:b2_c64.png", condition=[PA_LIGHT])])],
+    title="Keeper's House", keep=False))
+_lx, _ly = _pa.g["doors"]["lighthouse"]
+_pa.door("lighthouse", "house", "lamp", _room("johto", "OLIVINE_LIGHTHOUSE", None, [
+    (8, 13, _say("Great lamp", "(The great lamp turns and turns, behind its thick old glass. You can see every one of the Decolore Islands from up here: all the way back to a tiny speck with honey on it.)", _look="unseen", no_tag=True)),
+    (12, 12, _say("Ampharos", "Ampharos: Phaaa.", "(It's on holiday from another lighthouse. It says that it wanted to see how other people do it.)", _look="mon:181"))],
+    title="Lamp Room", keep=False, shut=[(10, 8)], outs={"v": ([(7, 2), (8, 2), (9, 2)], "OUT:%d,%d" % (_lx, _ly))}))
+PALADIN_ISLAND = _pa.done(split=True)
+
+_pf = Map("PALADIN_FIELDS", {"PALADIN_ISLAND": "^w"})
+_pf.trainer(17, 60, "Ace Trainer Rex", "l")
+_pf.trainer(30, 54, "Tourist Joy", "d")
+_pf.trainer(12, 74, "Farmer Barley", "u")
+_pf.trainer(35, 30, "Battle Girl Kestrel", "d")
+_pf.person(22, 77, {"text": "Farm shop", "action": "EVENT", "_look": "sheet:b2_c191.png", "event": {"lines": ["Farmer: Eggs, milk and hay! I don't know who buys the hay. Somebody does."],
+                    "stock": ["MOOMOO_MILK", "ORAN_BERRY", "SITRUS_BERRY", "HONEY", "FRESH_WATER"]}})
+_pf.person(31, 77, _say("Miltank", "Miltank: Mooo.", "(It would like to be brushed. It turns round, so that you can do the other side.)", _look="mon:241"))
+_pf.person(34, 64, _say("Fisher", "Shhh. I've been talking to a Goldeen for an hour. It's a very good listener.", _look="sheet:b2_c44.png"))
+_pf.person(34, 33, _say("Painter", "They call them the Decolore Islands because the colours change. Every time I finish a picture I have to begin again. Isn't it wonderful?", _look="sheet:b2_c22.png"))
+_pf.person(22, 34, _say("Pancham", "Pancham: Cham!", "(It has a leaf in its mouth. It thinks it looks very tough. It does, a little.)", _look="mon:674"))
+_pf.sign(*_pf.board(17, 65), "PALADIN FARM", "Fresh milk. Friendly Miltank. Unfriendly hay (it itches).")
+_pf.sign(*_pf.board(33, 47), "PALADIN HILL", "The last hill in the Decolore Islands. Turn round, and look how far you've come.")
+_pf.ball(8, 26, "LEAF_STONE", "a Leaf Stone", "dc_item_fields_1")
+_pf.ball(38, 37, "PEARL_STRING", "a Pearl String", "dc_item_fields_2")
+_pf.ball(41, 52, "RARE_CANDY", "a Rare Candy", "dc_item_fields_3")
+_pf.hide(10, 78, "BIG_MUSHROOM")
+_pf.hide(9, 43, "BALM_MUSHROOM")
+_pf.hide(36, 20, "STAR_PIECE")
+_pf.door("barn", "house", "barn", _room("kalos", "SHALOUR_CITY", "house_berry", [
+    (13, 2, _say("Farmer's wife", "Morana bought eleven jars of honey for that great snowy beast of hers. She told me it was for \"training.\"", _look="sheet:b2_c23.png")),
+    (7, 6, _say("Mareep", "Mareep: Meeep.", "(It's drying its wool in front of the television. The television has gone all wavy.)", _look="mon:179"))], title="Paladin Farm"))
+PALADIN_FIELDS = _pf.done(route=True, split=True)
+
 MAPS = {"HONEY_ISLAND": HONEY_ISLAND, "UNOVA_ROUTE_24": UNOVA_ROUTE_24, "HONEY_MEADOW": HONEY_MEADOW, "DECOLORE_FERRY": DECOLORE_FERRY,
         "DECOLORE_OLD_FERRY": DECOLORE_OLD_FERRY, "SCALCHOP_ISLAND": SCALCHOP_ISLAND, "SCALCHOP_COAST": SCALCHOP_COAST,
         "GRAND_SPECTRALA_ISLAND": GRAND_SPECTRALA_ISLAND, "SPECTRALA_WOODS": SPECTRALA_WOODS, "TOROM_ISLAND": TOROM_ISLAND, "TOROM_PEAK": TOROM_PEAK,
         "DECOLORE_PIRATE_ISLES": DECOLORE_PIRATE_ISLES, "WAYFARER_ISLAND": WAYFARER_ISLAND, "CAPACIA_ISLAND": CAPACIA_ISLAND,
-        "CAPACIA_HEIGHTS": CAPACIA_HEIGHTS, "CAPACIA_PORT": CAPACIA_PORT, "HARVEST_ISLAND": HARVEST_ISLAND}
+        "CAPACIA_HEIGHTS": CAPACIA_HEIGHTS, "CAPACIA_PORT": CAPACIA_PORT, "HARVEST_ISLAND": HARVEST_ISLAND, "FROND_ISLAND": FROND_ISLAND,
+        "DESERTED_ISLAND": DESERTED_ISLAND, "CAVE_ISLAND": CAVE_ISLAND, "DECOLORE_GREAT_CAVE": DECOLORE_GREAT_CAVE,
+        "COMET_ISLAND": COMET_ISLAND, "CONLEY_HALL": CONLEY_HALL, "OBSERVATORY_ISLAND": OBSERVATORY_ISLAND, "EXPLOUD_ISLAND": EXPLOUD_ISLAND,
+        "EXPLOUD_DEN": EXPLOUD_DEN, "PALADIN_ISLAND": PALADIN_ISLAND, "PALADIN_FIELDS": PALADIN_FIELDS}
 
 
 def _undrawn(o):

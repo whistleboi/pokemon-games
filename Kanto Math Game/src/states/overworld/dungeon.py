@@ -45,6 +45,7 @@ and after a battle the same walk carries on (the battle builds PlayState(game, r
 Headless (the check suites) the old route screen stays, unless game.dungeon_routes is set.
 """
 import json
+import re
 import math
 import os
 from src.core.sprite_paths import char_sheet, in_chars  # (a sheet found in characters/ or a folder under it)
@@ -518,7 +519,7 @@ def _upstairs(rooms, floors, names, where):
             own = {k: v for k, v in room.items() if k not in ("art", "exits", "links", "land", "enter")}
             floors.append(dict(own, art=list(room["art"]), exits={}, links={}, boss_spot=room.get("boss_spot"), parts=True, indoors=True,
                                pool=None if room.get("wild_tables") else "NO_WILD_INDOORS_PERCENTAGES", buildings=room.get("buildings") or {}))
-            names.append(str(room.get("title") or name).title())
+            names.append(re.sub(r"(\w)'S\b", r"\1's", str(room.get("title") or name).title()))
             added.append(name)
             grew = True
     for name in where:   # (pads: to rooms added here, from rooms added here - Team Rocket's Castle's wings, Alola 12-01)
@@ -636,7 +637,7 @@ def with_rooms(m):
         floors.append(dict(own, art=["".join(r) for r in art], exits=keep, links=links, boss_spot=room.get("boss_spot"), parts=True,
                            indoors=True, pool=None if room.get("wild_tables") else "NO_WILD_INDOORS_PERCENTAGES",
                            buildings=room.get("buildings") or {}))   # (a room's own "boss_spot": a Tapu at its shrine's altar)
-        names.append(str(room.get("title") or name).title())
+        names.append(re.sub(r"(\w)'S\b", r"\1's", str(room.get("title") or name).title()))
         for i, d in doors.get(name, []):  # (the door outside: onto the room's mat for it)
             mat = (enter[d][0], enter[d][1] + 1) if d in enter else mats.get(d) or next(iter(mats.values()), None)
             if mat:
@@ -5892,6 +5893,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         if hasattr(self, "run") and self.game.story_manager.story_flags.get("pd_slope_run"):   # (Grusha's Snow Slope Run: its clock, gates and goal, 12-13)
             __import__("src.world.slope_run", fromlist=["tick"]).tick(self)
         if self.mode == "MAP":
+            if hasattr(self, "run") and self._ready() and self._story_live():
+                return
             self._contest_check()
             self._safari_check()
             if self.area_key == "ROYAL_UNOVA":   # (the voyage's clock and whistles: src/world/royal_unova.py, 11-21)
@@ -5952,6 +5955,26 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 m.facing = mo.facing
                 self.facing = (-m.facing[0], -m.facing[1])
                 self._battle_trainer(m)
+
+    def _story_live(self):
+        """The story changed the map you stand on (its "story_maps", and it says "story_live": Decolore's Cave Island, the
+        truck shoved out of the cave's mouth): a fade, and you're on the new one, on the same tile. (Other places' maps
+        change when you next come in.) True: on its way."""
+        from src.states.overworld.walk_town import custom, story_map
+        m = custom(self.game).get(self.area_key) or {}
+        if not m.get("story_live"):
+            return False
+        now = story_map(self.game, self.area_key)
+        was = self.__dict__.setdefault("_story_map_was", now)
+        if was is now:
+            return False
+        self._story_map_was = now
+        from src.states.overworld import AreaTransitionState
+        story = self.game.story_manager
+        story.current_area_key = getattr(story, "last_area_key", None) or story.current_area_key   # (where you came in from stays that)
+        self.game.arrive_floor = (self.area_key, int(self.run.index), [int(v) for v in self.run.player])
+        self.game.change_state(AreaTransitionState(self.game, self.area_key))
+        return True
 
     # ---------------------------------------------------------------- drawing
     tap_mark = None

@@ -200,6 +200,21 @@
     0.58
    ],
    "_why": "Paldea's rift: the other Zero Lab, till its machine is quiet (12-17)"
+  },
+  {
+   "when": [
+    "dc_co_medal",
+    "not:dc_co_done"
+   ],
+   "maps": [
+    "COMET_ISLAND"
+   ],
+   "tint": [
+    0.52,
+    0.6,
+    0.98
+   ],
+   "_why": "Decolore, the comet's night: from the crowned woman's medal till the Comet Dance is over (12-21)"
   }
  ]
 }

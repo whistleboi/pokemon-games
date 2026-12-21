@@ -29,6 +29,8 @@ for a in AREAS:
     for k, (x2, y2) in TM[a]["edge_to"].items():
         x, y = (int(v) for v in k.split(","))
         b = TM[a]["exits"][TM[a]["art"][y][x]]
+        if seamless.scene_name(g, b) not in W:   # (a cave's mouth: a door, not a seam - Cave Island, D6)
+            continue
         bx, by = W[seamless.scene_name(g, b)]["at"]
         n += 1
         if abs(ax + x - bx - x2) + abs(ay + y - by - y2) != 1 or TM[b]["edge_to"].get("%d,%d" % (x2, y2)) != [x, y]:

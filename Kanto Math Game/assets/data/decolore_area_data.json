@@ -18,7 +18,8 @@
           "color": "RED"
         }
       ],
-      "next_area": "CASTELIA_CITY"
+      "next_area": "CASTELIA_CITY",
+      "climate": "ALOLA"
     },
     "DECOLORE_FERRY": {
       "area_type": "wild_route",
@@ -219,7 +220,8 @@
           "color": "RED"
         }
       ],
-      "next_area": "HONEY_ISLAND"
+      "next_area": "HONEY_ISLAND",
+      "climate": "ALOLA"
     },
     "HONEY_ISLAND": {
       "area_type": "town",
@@ -298,7 +300,8 @@
         }
       ],
       "surf_pool_percentages": "DECOLORE_HONEY_SURF_PERCENTAGES",
-      "battle_type": "ocean"
+      "battle_type": "ocean",
+      "climate": "ALOLA"
     },
     "UNOVA_ROUTE_24": {
       "area_type": "wild_route",
@@ -413,7 +416,8 @@
           "color": "RED"
         }
       ],
-      "next_area": "HONEY_MEADOW"
+      "next_area": "HONEY_MEADOW",
+      "climate": "ALOLA"
     },
     "HONEY_MEADOW": {
       "area_type": "wild_route",
@@ -516,7 +520,8 @@
       ],
       "next_area": "HONEY_ISLAND",
       "can_fish": true,
-      "surf_pool_percentages": "DECOLORE_HONEY_SURF_PERCENTAGES"
+      "surf_pool_percentages": "DECOLORE_HONEY_SURF_PERCENTAGES",
+      "climate": "ALOLA"
     },
     "SCALCHOP_ISLAND": {
       "area_type": "town",
@@ -560,7 +565,8 @@
         {
           "item": "MYSTIC_WATER"
         }
-      ]
+      ],
+      "climate": "ALOLA"
     },
     "SCALCHOP_COAST": {
       "area_type": "wild_route",
@@ -674,7 +680,8 @@
       ],
       "next_area": "SCALCHOP_ISLAND",
       "can_fish": true,
-      "surf_pool_percentages": "DECOLORE_SCALCHOP_SURF_PERCENTAGES"
+      "surf_pool_percentages": "DECOLORE_SCALCHOP_SURF_PERCENTAGES",
+      "climate": "ALOLA"
     },
     "GRAND_SPECTRALA_ISLAND": {
       "area_type": "town",
@@ -698,7 +705,8 @@
       ],
       "next_area": "DECOLORE_FERRY",
       "battle_type": "ocean",
-      "surf_pool_percentages": "DECOLORE_SPECTRALA_SURF_PERCENTAGES"
+      "surf_pool_percentages": "DECOLORE_SPECTRALA_SURF_PERCENTAGES",
+      "climate": "ALOLA"
     },
     "SPECTRALA_WOODS": {
       "area_type": "wild_route",
@@ -820,7 +828,8 @@
         {
           "item": "CLEANSE_TAG"
         }
-      ]
+      ],
+      "climate": "ALOLA"
     },
     "TOROM_ISLAND": {
       "area_type": "town",
@@ -864,7 +873,8 @@
         {
           "item": "QUICK_BALL"
         }
-      ]
+      ],
+      "climate": "ALOLA"
     },
     "TOROM_PEAK": {
       "area_type": "wild_route",
@@ -978,315 +988,8 @@
       ],
       "next_area": "TOROM_ISLAND",
       "can_fish": true,
-      "surf_pool_percentages": "DECOLORE_TOROM_SURF_PERCENTAGES"
-    },
-    "PALADIN_ISLAND": {
-      "area_type": "town",
-      "route_name": "Paladin Island",
-      "region": "UNOVA",
-      "level": 64,
-      "subregion": "DECOLORE",
-      "has_gym": false,
-      "explore_options": [
-        {
-          "text": "Pokemon Center",
-          "action": "HEAL"
-        },
-        {
-          "text": "Poke Mart",
-          "action": "SHOP"
-        },
-        {
-          "text": "Paladin Tournament",
-          "action": "GYM",
-          "color": "GOLD"
-        }
-      ],
-      "travel_options": [
-        {
-          "text": "Ferry to Castelia City",
-          "long_ride": true,
-          "target_area": "DECOLORE_FERRY",
-          "message": "You board the big ferry for the long trip back to Castelia City."
-        },
-        {
-          "text": "Paladin Fields",
-          "target_area": "PALADIN_FIELDS"
-        }
-      ],
-      "next_area": "DECOLORE_FERRY",
-      "gym": {
-        "trainers": [
-          {
-            "name": "Lenora",
-            "class": "GYM_LEADER",
-            "sprite": "lenora.png",
-            "team": [
-              508,
-              505,
-              573
-            ],
-            "levels": [
-              62,
-              62,
-              63
-            ],
-            "rewards": {
-              "balls": 5
-            },
-            "dialogue": {
-              "intro": [
-                "Lenora: Round one! Let's research how strong you are!"
-              ]
-            },
-            "movesets": {
-              "505": [
-                "HYPNOSIS",
-                "CONFUSE-RAY",
-                "SUPER-FANG",
-                "FLAIL"
-              ],
-              "573": [
-                "FOCUS-BLAST",
-                "SWIFT",
-                "THUNDERBOLT",
-                "GRASS-KNOT"
-              ]
-            }
-          },
-          {
-            "name": "Burgh",
-            "class": "GYM_LEADER",
-            "sprite": "burgh.png",
-            "team": [
-              542,
-              589,
-              617
-            ],
-            "levels": [
-              63,
-              63,
-              64
-            ],
-            "rewards": {
-              "balls": 5
-            },
-            "dialogue": {
-              "intro": [
-                "Burgh: Round two! My Bug Pokemon are a work of art!"
-              ]
-            },
-            "movesets": {
-              "542": [
-                "SWORDS-DANCE",
-                "AERIAL-ACE",
-                "LEAF-BLADE",
-                "X-SCISSOR"
-              ],
-              "589": [
-                "SWORDS-DANCE",
-                "POISON-JAB",
-                "MEGAHORN",
-                "IRON-HEAD"
-              ],
-              "617": [
-                "GUARD-SPLIT",
-                "FOCUS-BLAST",
-                "BUG-BUZZ",
-                "SPIKES"
-              ]
-            }
-          },
-          {
-            "name": "Elesa",
-            "class": "GYM_LEADER",
-            "sprite": "elesa.png",
-            "team": [
-              523,
-              587,
-              604
-            ],
-            "levels": [
-              64,
-              64,
-              65
-            ],
-            "rewards": {
-              "balls": 5
-            },
-            "dialogue": {
-              "intro": [
-                "Elesa: The semifinal! Let's make it dazzling!"
-              ]
-            },
-            "movesets": {
-              "523": [
-                "WILD-CHARGE",
-                "FLAME-CHARGE",
-                "THRASH",
-                "ME-FIRST"
-              ],
-              "587": [
-                "VOLT-SWITCH",
-                "THUNDER-WAVE",
-                "ACROBATICS",
-                "ATTRACT"
-              ],
-              "604": [
-                "COIL",
-                "ZAP-CANNON",
-                "FLAMETHROWER",
-                "DRAGON-CLAW"
-              ]
-            }
-          }
-        ],
-        "leader": {
-          "name": "Alder",
-          "class": "TOURNAMENT_CHAMPION",
-          "sprite": "alder.png",
-          "is_boss_battle": true,
-          "team": [
-            617,
-            626,
-            621,
-            584,
-            589,
-            637
-          ],
-          "levels": [
-            66,
-            66,
-            66,
-            66,
-            66,
-            68
-          ],
-          "rewards": {
-            "balls": 25,
-            "RARE_CANDY": 5
-          },
-          "victory_flag": "paladin_tournament_won",
-          "dialogue": {
-            "intro": [
-              "Alder: The final! The Paladin Tournament crowns the strongest trainer in Unova!"
-            ],
-            "player_won": [
-              "Alder: Ha ha! What a battle! You're the Paladin Tournament champion!"
-            ],
-            "player_lost": [
-              "Alder: Good fight! The tournament runs every day. Come back!"
-            ]
-          },
-          "movesets": {
-            "617": [
-              "BUG-BUZZ",
-              "FOCUS-BLAST",
-              "ME-FIRST",
-              "ENERGY-BALL"
-            ],
-            "626": [
-              "HEAD-CHARGE",
-              "MEGAHORN",
-              "STONE-EDGE",
-              "EARTHQUAKE"
-            ],
-            "621": [
-              "NIGHT-SLASH",
-              "OUTRAGE",
-              "SUPERPOWER",
-              "PAYBACK"
-            ],
-            "584": [
-              "BLIZZARD",
-              "LIGHT-SCREEN",
-              "FLASH-CANNON",
-              "ACID-ARMOR"
-            ],
-            "589": [
-              "X-SCISSOR",
-              "GIGA-IMPACT",
-              "IRON-HEAD",
-              "AERIAL-ACE"
-            ],
-            "637": [
-              "OVERHEAT",
-              "BUG-BUZZ",
-              "QUIVER-DANCE",
-              "HYPER-BEAM"
-            ]
-          }
-        },
-        "requirements": {
-          "badges": 0
-        }
-      }
-    },
-    "PALADIN_FIELDS": {
-      "area_type": "wild_route",
-      "route_name": "Paladin Fields",
-      "region": "UNOVA",
-      "level": 64,
-      "subregion": "DECOLORE",
-      "wild_pool_percentages": "DECOLORE_PALADIN_FIELDS_PERCENTAGES",
-      "battle_type": "grass",
-      "min_rounds": 2,
-      "trainer_pool": [
-        {
-          "name": "Ace Trainer Rex",
-          "class": "ACE_TRAINER",
-          "sprite": "acetrainer_m.png",
-          "team": [
-            609,
-            612,
-            635
-          ],
-          "rewards": {
-            "balls": 6
-          }
-        },
-        {
-          "name": "Tourist Joy",
-          "class": "TOURIST",
-          "sprite": "pokefan_m.png",
-          "team": [
-            516,
-            512,
-            514
-          ],
-          "rewards": {
-            "balls": 4
-          }
-        }
-      ],
-      "route_menu": [
-        {
-          "text": "CATCH WILD PKMN",
-          "action": "CATCH",
-          "condition": "has_balls",
-          "color": "BLUE"
-        },
-        {
-          "text": "BATTLE WILD PKMN",
-          "action": "BATTLE",
-          "condition": "can_battle",
-          "color": "GREEN"
-        },
-        {
-          "text": "BATTLE TRAINER",
-          "action": "TRAINER",
-          "condition": "has_trainers",
-          "color": "GREEN"
-        },
-        {
-          "text": "Paladin Island",
-          "action": "EXIT",
-          "target_area": "PALADIN_ISLAND",
-          "condition": "can_exit",
-          "color": "RED"
-        }
-      ],
-      "next_area": "PALADIN_ISLAND"
+      "surf_pool_percentages": "DECOLORE_TOROM_SURF_PERCENTAGES",
+      "climate": "ALOLA"
     },
     "DECOLORE_PIRATE_ISLES": {
       "area_type": "wild_route",
@@ -1411,7 +1114,8 @@
         {
           "item": "WATER_STONE"
         }
-      ]
+      ],
+      "climate": "ALOLA"
     },
     "WAYFARER_ISLAND": {
       "area_type": "wild_route",
@@ -1536,7 +1240,8 @@
         {
           "item": "LEAF_STONE"
         }
-      ]
+      ],
+      "climate": "ALOLA"
     },
     "CAPACIA_ISLAND": {
       "area_type": "wild_route",
@@ -1657,7 +1362,8 @@
       ],
       "next_area": "CAPACIA_HEIGHTS",
       "can_fish": true,
-      "surf_pool_percentages": "DECOLORE_CAPACIA_SURF_PERCENTAGES"
+      "surf_pool_percentages": "DECOLORE_CAPACIA_SURF_PERCENTAGES",
+      "climate": "ALOLA"
     },
     "CAPACIA_HEIGHTS": {
       "area_type": "wild_route",
@@ -1778,7 +1484,8 @@
           "color": "RED"
         }
       ],
-      "next_area": "CAPACIA_PORT"
+      "next_area": "CAPACIA_PORT",
+      "climate": "ALOLA"
     },
     "CAPACIA_PORT": {
       "area_type": "town",
@@ -1823,7 +1530,8 @@
           "item": "DUSK_BALL"
         }
       ],
-      "trainer_pool": []
+      "trainer_pool": [],
+      "climate": "ALOLA"
     },
     "HARVEST_ISLAND": {
       "area_type": "wild_route",
@@ -1937,7 +1645,8 @@
       ],
       "next_area": "DECOLORE_FERRY",
       "can_fish": true,
-      "surf_pool_percentages": "DECOLORE_HARVEST_SURF_PERCENTAGES"
+      "surf_pool_percentages": "DECOLORE_HARVEST_SURF_PERCENTAGES",
+      "climate": "ALOLA"
     },
     "FROND_ISLAND": {
       "area_type": "wild_route",
@@ -1962,7 +1671,68 @@
           ],
           "rewards": {
             "balls": 4
-          }
+          },
+          "levels": [
+            63,
+            63,
+            63,
+            63,
+            64
+          ]
+        },
+        {
+          "name": "Swimmer Isla",
+          "class": "SWIMMER",
+          "sprite": "b2_swimmer_f.png",
+          "team": [
+            226,
+            370,
+            592
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            63,
+            63,
+            64
+          ]
+        },
+        {
+          "name": "Bird Keeper Palmer",
+          "class": "BIRD_KEEPER",
+          "sprite": "bird_keeper.png",
+          "team": [
+            279,
+            357,
+            628
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            63,
+            64,
+            64
+          ]
+        },
+        {
+          "name": "Lass Petal",
+          "class": "LASS",
+          "sprite": "b2_lass.png",
+          "team": [
+            549,
+            671,
+            407
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            63,
+            63,
+            64
+          ]
         }
       ],
       "route_menu": [
@@ -1985,18 +1755,6 @@
           "color": "GREEN"
         },
         {
-          "text": "The Deserted Island",
-          "action": "EVENT",
-          "color": "GOLD",
-          "event": {
-            "lines": [
-              "On the little island next door, three Eevee have found stones washed up on the shore...",
-              "Each one evolves: a Vaporeon, a Jolteon and a Flareon! They splash off together."
-            ],
-            "flag": "decolore_eevee_trio"
-          }
-        },
-        {
           "text": "Decolore Ferry",
           "action": "EXIT",
           "target_area": "DECOLORE_FERRY",
@@ -2004,17 +1762,22 @@
           "color": "RED"
         }
       ],
-      "next_area": "DECOLORE_FERRY"
+      "next_area": "DECOLORE_FERRY",
+      "can_fish": true,
+      "surf_pool_percentages": "DECOLORE_FROND_SURF_PERCENTAGES",
+      "climate": "ALOLA"
     },
-    "CAVE_ISLAND": {
-      "area_type": "dungeon",
-      "route_name": "Cave Island",
+    "DESERTED_ISLAND": {
+      "area_type": "wild_route",
+      "route_name": "Captain's Island",
       "region": "UNOVA",
       "subregion": "DECOLORE",
       "level": 65,
-      "battle_type": "cave",
-      "min_rounds": 2,
-      "wild_pool_percentages": "DECOLORE_CAVE_ISLAND_PERCENTAGES",
+      "battle_type": "grass",
+      "min_rounds": 0,
+      "can_fish": true,
+      "wild_pool_percentages": "DECOLORE_DESERTED_ISLAND_PERCENTAGES",
+      "surf_pool_percentages": "DECOLORE_FROND_SURF_PERCENTAGES",
       "trainer_pool": [],
       "route_menu": [
         {
@@ -2030,35 +1793,124 @@
           "color": "GREEN"
         },
         {
-          "text": "BATTLE CLAIR",
-          "action": "EVENT",
-          "color": "GOLD",
-          "flag_condition": "not decolore_clair",
-          "event": {
-            "lines": [
-              "Clair: A trainer exploring the caves? Druddigon and I train here. Show me your dragon spirit!"
-            ],
-            "flag": "decolore_clair",
-            "battle": {
-              "name": "Clair",
-              "class": "TRAINER",
-              "sprite": "clair.png",
-              "team": [
-                149,
-                621,
-                230
-              ],
-              "is_boss_battle": true,
-              "rewards": {
-                "balls": 6
-              },
-              "dialogue": {
-                "player_won": [
-                  "Clair: You have the spirit of a dragon tamer!"
-                ]
-              }
-            }
-          }
+          "text": "Frond Island",
+          "action": "EXIT",
+          "target_area": "FROND_ISLAND",
+          "condition": "can_exit",
+          "color": "RED"
+        }
+      ],
+      "next_area": "FROND_ISLAND",
+      "climate": "ALOLA"
+    },
+    "CAVE_ISLAND": {
+      "area_type": "wild_route",
+      "route_name": "Cave Island",
+      "region": "UNOVA",
+      "subregion": "DECOLORE",
+      "level": 65,
+      "battle_type": "grass",
+      "min_rounds": 2,
+      "wild_pool_percentages": "DECOLORE_CAVE_WOOD_PERCENTAGES",
+      "trainer_pool": [
+        {
+          "name": "Hiker Boulder",
+          "class": "HIKER",
+          "sprite": "hiker.png",
+          "team": [
+            526,
+            76,
+            464
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            64,
+            64,
+            65
+          ]
+        },
+        {
+          "name": "Ace Trainer Drake",
+          "class": "ACE_TRAINER",
+          "sprite": "b2_ace_trainer_m.png",
+          "team": [
+            635,
+            715,
+            612
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            64,
+            65,
+            65
+          ]
+        },
+        {
+          "name": "Ranger Hazel",
+          "class": "POKEMON_RANGER",
+          "sprite": "b2_ranger_f.png",
+          "team": [
+            286,
+            591,
+            545
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            64,
+            64,
+            65
+          ]
+        },
+        {
+          "name": "Black Belt Rocco",
+          "class": "BLACK_BELT",
+          "sprite": "b2_black_belt.png",
+          "team": [
+            534,
+            68,
+            675
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            64,
+            65,
+            65
+          ]
+        }
+      ],
+      "route_menu": [
+        {
+          "text": "CATCH WILD PKMN",
+          "action": "CATCH",
+          "condition": "has_balls",
+          "color": "BLUE"
+        },
+        {
+          "text": "BATTLE WILD PKMN",
+          "action": "BATTLE",
+          "condition": "can_battle",
+          "color": "GREEN"
+        },
+        {
+          "text": "BATTLE TRAINER",
+          "action": "TRAINER",
+          "condition": "has_trainers",
+          "color": "GREEN"
+        },
+        {
+          "text": "The Great Cave",
+          "action": "EXIT",
+          "target_area": "DECOLORE_GREAT_CAVE",
+          "condition": "can_exit",
+          "color": "RED"
         },
         {
           "text": "Decolore Ferry",
@@ -2068,7 +1920,757 @@
           "color": "RED"
         }
       ],
-      "next_area": "DECOLORE_FERRY"
+      "next_area": "DECOLORE_FERRY",
+      "can_fish": true,
+      "surf_pool_percentages": "DECOLORE_CAVE_SURF_PERCENTAGES",
+      "climate": "ALOLA"
+    },
+    "DECOLORE_GREAT_CAVE": {
+      "area_type": "dungeon",
+      "route_name": "Great Cave",
+      "region": "UNOVA",
+      "subregion": "DECOLORE",
+      "level": 65,
+      "battle_type": "cave",
+      "min_rounds": 2,
+      "wild_pool_percentages": "DECOLORE_CAVE_ISLAND_PERCENTAGES",
+      "trainer_pool": [
+        {
+          "name": "Hiker Gus",
+          "class": "HIKER",
+          "sprite": "hiker.png",
+          "team": [
+            185,
+            476,
+            525
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            64,
+            65,
+            65
+          ]
+        },
+        {
+          "name": "Spelunker Dina",
+          "class": "PICNICKER",
+          "sprite": "picnicker.png",
+          "team": [
+            527,
+            302,
+            303
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            64,
+            65,
+            65
+          ]
+        },
+        {
+          "name": "Ace Trainer Mira",
+          "class": "ACE_TRAINER",
+          "sprite": "b2_ace_trainer_f.png",
+          "team": [
+            576,
+            706,
+            609
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            65,
+            65,
+            66
+          ]
+        }
+      ],
+      "route_menu": [
+        {
+          "text": "CATCH WILD PKMN",
+          "action": "CATCH",
+          "condition": "has_balls",
+          "color": "BLUE"
+        },
+        {
+          "text": "BATTLE WILD PKMN",
+          "action": "BATTLE",
+          "condition": "can_battle",
+          "color": "GREEN"
+        },
+        {
+          "text": "BATTLE TRAINER",
+          "action": "TRAINER",
+          "condition": "has_trainers",
+          "color": "GREEN"
+        },
+        {
+          "text": "Cave Island",
+          "action": "EXIT",
+          "target_area": "CAVE_ISLAND",
+          "condition": "can_exit",
+          "color": "RED"
+        }
+      ],
+      "next_area": "CAVE_ISLAND"
+    },
+    "COMET_ISLAND": {
+      "area_type": "wild_route",
+      "route_name": "Comet Island",
+      "region": "UNOVA",
+      "subregion": "DECOLORE",
+      "level": 65,
+      "battle_type": "grass",
+      "min_rounds": 2,
+      "can_fish": true,
+      "wild_pool_percentages": "DECOLORE_COMET_ISLAND_PERCENTAGES",
+      "surf_pool_percentages": "DECOLORE_COMET_SURF_PERCENTAGES",
+      "trainer_pool": [
+        {
+          "name": "Backpacker Tully",
+          "class": "BACKPACKER",
+          "sprite": "b2_backpacker_m.png",
+          "team": [
+            335,
+            510,
+            628
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            64,
+            64,
+            65
+          ]
+        },
+        {
+          "name": "Psychic Vera",
+          "class": "PSYCHIC",
+          "sprite": "b2_psychic_f.png",
+          "team": [
+            606,
+            579,
+            678
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            64,
+            65,
+            65
+          ]
+        },
+        {
+          "name": "Scientist Orbit",
+          "class": "SCIENTIST",
+          "sprite": "b2_scientist_m.png",
+          "team": [
+            337,
+            338,
+            601
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            64,
+            64,
+            65
+          ]
+        },
+        {
+          "name": "Ace Trainer Lyle",
+          "class": "ACE_TRAINER",
+          "sprite": "b2_ace_trainer_m.png",
+          "team": [
+            36,
+            681,
+            609
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            65,
+            65,
+            66
+          ]
+        }
+      ],
+      "route_menu": [
+        {
+          "text": "CATCH WILD PKMN",
+          "action": "CATCH",
+          "condition": "has_balls",
+          "color": "BLUE"
+        },
+        {
+          "text": "BATTLE WILD PKMN",
+          "action": "BATTLE",
+          "condition": "can_battle",
+          "color": "GREEN"
+        },
+        {
+          "text": "BATTLE TRAINER",
+          "action": "TRAINER",
+          "condition": "has_trainers",
+          "color": "GREEN"
+        },
+        {
+          "text": "Decolore Ferry",
+          "action": "EXIT",
+          "target_area": "DECOLORE_FERRY",
+          "condition": "can_exit",
+          "color": "RED"
+        },
+        {
+          "text": "Conley's Hall",
+          "action": "EXIT",
+          "target_area": "CONLEY_HALL",
+          "condition": "can_exit",
+          "color": "RED"
+        }
+      ],
+      "next_area": "DECOLORE_FERRY",
+      "climate": "ALOLA"
+    },
+    "CONLEY_HALL": {
+      "area_type": "dungeon",
+      "route_name": "Conley's Hall",
+      "region": "UNOVA",
+      "subregion": "DECOLORE",
+      "level": 65,
+      "battle_type": "cave",
+      "min_rounds": 0,
+      "wild_pool_percentages": "DECOLORE_CONLEY_HALL_PERCENTAGES",
+      "trainer_pool": [],
+      "route_menu": [
+        {
+          "text": "CATCH WILD PKMN",
+          "action": "CATCH",
+          "condition": "has_balls",
+          "color": "BLUE"
+        },
+        {
+          "text": "BATTLE WILD PKMN",
+          "action": "BATTLE",
+          "condition": "can_battle",
+          "color": "GREEN"
+        },
+        {
+          "text": "BATTLE TRAINER",
+          "action": "TRAINER",
+          "condition": "has_trainers",
+          "color": "GREEN"
+        },
+        {
+          "text": "Comet Island",
+          "action": "EXIT",
+          "target_area": "COMET_ISLAND",
+          "condition": "can_exit",
+          "color": "RED"
+        }
+      ],
+      "next_area": "COMET_ISLAND"
+    },
+    "OBSERVATORY_ISLAND": {
+      "area_type": "wild_route",
+      "route_name": "Observatory Island",
+      "region": "UNOVA",
+      "subregion": "DECOLORE",
+      "level": 65,
+      "battle_type": "grass",
+      "min_rounds": 2,
+      "can_fish": true,
+      "wild_pool_percentages": "DECOLORE_OBSERVATORY_PERCENTAGES",
+      "surf_pool_percentages": "DECOLORE_COMET_SURF_PERCENTAGES",
+      "trainer_pool": [
+        {
+          "name": "School Kid Vega",
+          "class": "SCHOOL_KID",
+          "sprite": "b2_school_kid_m.png",
+          "team": [
+            164,
+            428,
+            573
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            64,
+            65,
+            65
+          ]
+        },
+        {
+          "name": "Ranger Fern",
+          "class": "POKEMON_RANGER",
+          "sprite": "b2_ranger_f.png",
+          "team": [
+            673,
+            542,
+            357
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            65,
+            65,
+            65
+          ]
+        },
+        {
+          "name": "Psychic Luna",
+          "class": "PSYCHIC",
+          "sprite": "b2_psychic_f.png",
+          "team": [
+            337,
+            561,
+            518
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            65,
+            65,
+            65
+          ]
+        },
+        {
+          "name": "Scientist Orion",
+          "class": "SCIENTIST",
+          "sprite": "b2_scientist_m.png",
+          "team": [
+            82,
+            606,
+            181
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            65,
+            65,
+            66
+          ]
+        }
+      ],
+      "route_menu": [
+        {
+          "text": "CATCH WILD PKMN",
+          "action": "CATCH",
+          "condition": "has_balls",
+          "color": "BLUE"
+        },
+        {
+          "text": "BATTLE WILD PKMN",
+          "action": "BATTLE",
+          "condition": "can_battle",
+          "color": "GREEN"
+        },
+        {
+          "text": "BATTLE TRAINER",
+          "action": "TRAINER",
+          "condition": "has_trainers",
+          "color": "GREEN"
+        },
+        {
+          "text": "Decolore Ferry",
+          "action": "EXIT",
+          "target_area": "DECOLORE_FERRY",
+          "condition": "can_exit",
+          "color": "RED"
+        }
+      ],
+      "next_area": "DECOLORE_FERRY",
+      "climate": "ALOLA"
+    },
+    "EXPLOUD_ISLAND": {
+      "area_type": "wild_route",
+      "route_name": "Exploud Island",
+      "region": "UNOVA",
+      "subregion": "DECOLORE",
+      "level": 65,
+      "battle_type": "grass",
+      "min_rounds": 2,
+      "can_fish": true,
+      "wild_pool_percentages": "DECOLORE_EXPLOUD_ISLAND_PERCENTAGES",
+      "surf_pool_percentages": "DECOLORE_COMET_SURF_PERCENTAGES",
+      "trainer_pool": [
+        {
+          "name": "Guitarist Riff",
+          "class": "GUITARIST",
+          "sprite": "b2_guitarist.png",
+          "team": [
+            695,
+            402,
+            604
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            65,
+            65,
+            66
+          ]
+        },
+        {
+          "name": "Picnicker Tansy",
+          "class": "PICNICKER",
+          "sprite": "picnicker.png",
+          "team": [
+            587,
+            547,
+            417
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            65,
+            65,
+            65
+          ]
+        },
+        {
+          "name": "Ranger Moss",
+          "class": "POKEMON_RANGER",
+          "sprite": "b2_ranger_m.png",
+          "team": [
+            521,
+            549,
+            596
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            65,
+            65,
+            66
+          ]
+        },
+        {
+          "name": "Lass Cadence",
+          "class": "LASS",
+          "sprite": "b2_lass.png",
+          "team": [
+            441,
+            671,
+            294
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            65,
+            65,
+            65
+          ]
+        }
+      ],
+      "route_menu": [
+        {
+          "text": "CATCH WILD PKMN",
+          "action": "CATCH",
+          "condition": "has_balls",
+          "color": "BLUE"
+        },
+        {
+          "text": "BATTLE WILD PKMN",
+          "action": "BATTLE",
+          "condition": "can_battle",
+          "color": "GREEN"
+        },
+        {
+          "text": "BATTLE TRAINER",
+          "action": "TRAINER",
+          "condition": "has_trainers",
+          "color": "GREEN"
+        },
+        {
+          "text": "Decolore Ferry",
+          "action": "EXIT",
+          "target_area": "DECOLORE_FERRY",
+          "condition": "can_exit",
+          "color": "RED"
+        },
+        {
+          "text": "Exploud's Den",
+          "action": "EXIT",
+          "target_area": "EXPLOUD_DEN",
+          "condition": "can_exit",
+          "color": "RED"
+        }
+      ],
+      "next_area": "DECOLORE_FERRY",
+      "climate": "ALOLA"
+    },
+    "EXPLOUD_DEN": {
+      "area_type": "dungeon",
+      "route_name": "Exploud's Den",
+      "region": "UNOVA",
+      "subregion": "DECOLORE",
+      "level": 66,
+      "battle_type": "cave",
+      "min_rounds": 2,
+      "wild_pool_percentages": "DECOLORE_EXPLOUD_DEN_PERCENTAGES",
+      "trainer_pool": [
+        {
+          "name": "Hiker Echo",
+          "class": "HIKER",
+          "sprite": "hiker.png",
+          "team": [
+            294,
+            526,
+            530
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            65,
+            65,
+            66
+          ]
+        },
+        {
+          "name": "Worker Clem",
+          "class": "WORKER",
+          "sprite": "b2_worker.png",
+          "team": [
+            534,
+            51,
+            476
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            65,
+            65,
+            66
+          ]
+        },
+        {
+          "name": "Black Belt Hush",
+          "class": "BLACK_BELT",
+          "sprite": "b2_black_belt.png",
+          "team": [
+            538,
+            539,
+            675
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            65,
+            65,
+            66
+          ]
+        }
+      ],
+      "route_menu": [
+        {
+          "text": "CATCH WILD PKMN",
+          "action": "CATCH",
+          "condition": "has_balls",
+          "color": "BLUE"
+        },
+        {
+          "text": "BATTLE WILD PKMN",
+          "action": "BATTLE",
+          "condition": "can_battle",
+          "color": "GREEN"
+        },
+        {
+          "text": "BATTLE TRAINER",
+          "action": "TRAINER",
+          "condition": "has_trainers",
+          "color": "GREEN"
+        },
+        {
+          "text": "Exploud Island",
+          "action": "EXIT",
+          "target_area": "EXPLOUD_ISLAND",
+          "condition": "can_exit",
+          "color": "RED"
+        }
+      ],
+      "next_area": "EXPLOUD_ISLAND"
+    },
+    "PALADIN_ISLAND": {
+      "area_type": "town",
+      "route_name": "Paladin Island",
+      "region": "UNOVA",
+      "level": 66,
+      "subregion": "DECOLORE",
+      "has_gym": false,
+      "explore_options": [
+        {
+          "text": "Pokemon Center",
+          "action": "HEAL"
+        },
+        {
+          "text": "Poke Mart",
+          "action": "SHOP"
+        }
+      ],
+      "travel_options": [
+        {
+          "text": "Ferry to Castelia City",
+          "long_ride": true,
+          "target_area": "DECOLORE_FERRY",
+          "message": "You board the big ferry for the long trip back to Castelia City."
+        },
+        {
+          "text": "Paladin Fields",
+          "target_area": "PALADIN_FIELDS"
+        }
+      ],
+      "next_area": "DECOLORE_FERRY",
+      "climate": "ALOLA",
+      "can_fish": true,
+      "battle_type": "ocean",
+      "surf_pool_percentages": "DECOLORE_PALADIN_SURF_PERCENTAGES",
+      "extra_stock": [
+        {
+          "item": "LUXURY_BALL"
+        },
+        {
+          "item": "DUSK_BALL"
+        },
+        {
+          "item": "HEART_SCALE"
+        }
+      ]
+    },
+    "PALADIN_FIELDS": {
+      "area_type": "wild_route",
+      "route_name": "Paladin Fields",
+      "region": "UNOVA",
+      "level": 66,
+      "subregion": "DECOLORE",
+      "wild_pool_percentages": "DECOLORE_PALADIN_FIELDS_PERCENTAGES",
+      "battle_type": "grass",
+      "min_rounds": 2,
+      "trainer_pool": [
+        {
+          "name": "Ace Trainer Rex",
+          "class": "ACE_TRAINER",
+          "sprite": "acetrainer_m.png",
+          "team": [
+            609,
+            612,
+            635
+          ],
+          "rewards": {
+            "balls": 6
+          },
+          "levels": [
+            65,
+            65,
+            66
+          ]
+        },
+        {
+          "name": "Tourist Joy",
+          "class": "TOURIST",
+          "sprite": "pokefan_m.png",
+          "team": [
+            516,
+            512,
+            514
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            65,
+            65,
+            65
+          ]
+        },
+        {
+          "name": "Farmer Barley",
+          "class": "FARMER",
+          "sprite": "b2_worker.png",
+          "team": [
+            128,
+            181,
+            241
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            65,
+            65,
+            65
+          ]
+        },
+        {
+          "name": "Battle Girl Kestrel",
+          "class": "BATTLE_GIRL",
+          "sprite": "b2_battle_girl.png",
+          "team": [
+            675,
+            701,
+            620
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            65,
+            65,
+            66
+          ]
+        }
+      ],
+      "route_menu": [
+        {
+          "text": "CATCH WILD PKMN",
+          "action": "CATCH",
+          "condition": "has_balls",
+          "color": "BLUE"
+        },
+        {
+          "text": "BATTLE WILD PKMN",
+          "action": "BATTLE",
+          "condition": "can_battle",
+          "color": "GREEN"
+        },
+        {
+          "text": "BATTLE TRAINER",
+          "action": "TRAINER",
+          "condition": "has_trainers",
+          "color": "GREEN"
+        },
+        {
+          "text": "Paladin Island",
+          "action": "EXIT",
+          "target_area": "PALADIN_ISLAND",
+          "condition": "can_exit",
+          "color": "RED"
+        }
+      ],
+      "next_area": "PALADIN_ISLAND",
+      "climate": "ALOLA",
+      "can_fish": true,
+      "surf_pool_percentages": "DECOLORE_PALADIN_SURF_PERCENTAGES"
     }
   },
   "JOURNAL_MISSIONS": [
@@ -2103,7 +2705,27 @@
             9,
             5
           ],
-          "label": "A way out of the cabin",
+          "label": "The old bunk",
+          "done": "dc_ferry_note"
+        },
+        {
+          "area": "DECOLORE_OLD_FERRY",
+          "room": "cabin",
+          "at": [
+            8,
+            7
+          ],
+          "label": "The life ring",
+          "done": "dc_ferry_key"
+        },
+        {
+          "area": "DECOLORE_OLD_FERRY",
+          "room": "cabin",
+          "at": [
+            5,
+            6
+          ],
+          "label": "The cabin door",
           "done": "dc_ferry_free"
         },
         {
@@ -3315,17 +3937,846 @@
       ]
     },
     {
-      "id": "decolore_m4",
-      "type": "SIDE",
-      "title": "The Paladin Tournament",
-      "description": "Gym Leaders from all over Unova battle in the Paladin Tournament. Can you beat Alder in the final?",
+      "id": "decolore_m25",
+      "type": "MAIN",
+      "title": "The Other Half",
+      "description": "Alexa has gone ahead to Frond Island, where a professor has half of a pirate's treasure map.",
       "condition": {
-        "flag": "visited_PALADIN_ISLAND",
-        "flag_not": "paladin_tournament_won",
-        "required_region": "UNOVA"
+        "required_region": "UNOVA",
+        "flag": "dc_ha_done",
+        "flag_not": "dc_fr_map"
       },
-      "reward": "Rare Candy",
-      "region": "UNOVA"
+      "completed_flag": "dc_fr_map",
+      "target": "FROND_ISLAND",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "HARVEST_ISLAND",
+          "at": [
+            32,
+            29
+          ],
+          "label": "Alexa, by the Harvest Tree's hill",
+          "done": "dc_ha_frond"
+        },
+        {
+          "area": "DECOLORE_FERRY",
+          "at": [
+            23,
+            74
+          ],
+          "label": "Porter, to Frond Island",
+          "done": "visited_FROND_ISLAND"
+        },
+        {
+          "area": "FROND_ISLAND",
+          "at": [
+            50,
+            51
+          ],
+          "label": "Alexa, by the pirate museum",
+          "done": "dc_fr_in"
+        },
+        {
+          "area": "FROND_ISLAND",
+          "room": "museum",
+          "at": [
+            9,
+            4
+          ],
+          "label": "The professor in the museum",
+          "done": "dc_fr_prof"
+        },
+        {
+          "area": "FROND_ISLAND",
+          "at": [
+            47,
+            27
+          ],
+          "label": "The tall red flowers, on the hill",
+          "done": "dc_fr_chart"
+        },
+        {
+          "area": "FROND_ISLAND",
+          "room": "museum",
+          "at": [
+            9,
+            4
+          ],
+          "label": "The professor in the museum",
+          "done": "dc_fr_map"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m26",
+      "type": "MAIN",
+      "title": "Five Friends on Guard",
+      "description": "The joined chart shows an island that's on no map. A captain's crew is still waiting there for him to come home.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_fr_map",
+        "flag_not": "dc_de_star"
+      },
+      "completed_flag": "dc_de_star",
+      "target": "DESERTED_ISLAND",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "FROND_ISLAND",
+          "at": [
+            72,
+            51
+          ],
+          "label": "Alexa, at the east pier",
+          "done": "dc_de_land"
+        },
+        {
+          "area": "DESERTED_ISLAND",
+          "at": [
+            43,
+            87
+          ],
+          "label": "The old ship",
+          "done": "dc_de_log"
+        },
+        {
+          "area": "DESERTED_ISLAND",
+          "at": [
+            42,
+            81
+          ],
+          "label": "The stone door",
+          "done": "dc_de_door"
+        },
+        {
+          "area": "DESERTED_ISLAND",
+          "room": "tunnel",
+          "at": [
+            17,
+            9
+          ],
+          "label": "The tunnel behind the door",
+          "done": "dc_de_mis"
+        },
+        {
+          "area": "DESERTED_ISLAND",
+          "at": [
+            40,
+            58
+          ],
+          "label": "The wood on the cliffs",
+          "done": "dc_de_nido"
+        },
+        {
+          "area": "DESERTED_ISLAND",
+          "at": [
+            60,
+            55
+          ],
+          "label": "The foot of the mountain",
+          "done": "dc_de_shif"
+        },
+        {
+          "area": "DESERTED_ISLAND",
+          "at": [
+            44,
+            28
+          ],
+          "label": "The mountain top",
+          "done": "dc_de_nine"
+        },
+        {
+          "area": "DESERTED_ISLAND",
+          "at": [
+            44,
+            28
+          ],
+          "label": "Ninetales, by the empty stone",
+          "done": "dc_de_star"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m27",
+      "type": "MAIN",
+      "title": "The Captain's Treasure",
+      "description": "Behind the fifth stone there are stairs, going down into the dark.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_de_star",
+        "flag_not": "dc_fr_done"
+      },
+      "completed_flag": "dc_fr_done",
+      "target": "DESERTED_ISLAND",
+      "region": "UNOVA",
+      "reward": "A Houndoominite, four evolution stones + Rare Candies",
+      "steps": [
+        {
+          "area": "DESERTED_ISLAND",
+          "room": "vault",
+          "at": [
+            9,
+            4
+          ],
+          "label": "The hidden stairs",
+          "done": "dc_de_crew"
+        },
+        {
+          "area": "DESERTED_ISLAND",
+          "room": "vault",
+          "at": [
+            9,
+            4
+          ],
+          "label": "The captain's chest",
+          "done": "dc_de_chest"
+        },
+        {
+          "area": "DESERTED_ISLAND",
+          "room": "vault",
+          "at": [
+            7,
+            7
+          ],
+          "label": "Three Eevee, in the treasure cave",
+          "done": "decolore_eevee_trio"
+        },
+        {
+          "area": "DESERTED_ISLAND",
+          "room": "vault",
+          "at": [
+            12,
+            7
+          ],
+          "label": "Malva, in the treasure cave",
+          "done": "dc_de_malva"
+        },
+        {
+          "area": "DESERTED_ISLAND",
+          "at": [
+            47,
+            90
+          ],
+          "label": "Alexa, on the beach",
+          "done": "dc_fr_done"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m28",
+      "type": "MAIN",
+      "title": "Two Angry Dragonite",
+      "description": "On Cave Island somebody has flattened the flower meadow. Clair and Iris each have a Dragonite to blame.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_fr_done",
+        "flag_not": "dc_cv_open"
+      },
+      "completed_flag": "dc_cv_open",
+      "target": "CAVE_ISLAND",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "DECOLORE_FERRY",
+          "at": [
+            23,
+            74
+          ],
+          "label": "Porter, to Cave Island",
+          "done": "visited_CAVE_ISLAND"
+        },
+        {
+          "area": "CAVE_ISLAND",
+          "at": [
+            58,
+            68
+          ],
+          "label": "The flower meadow",
+          "done": "dc_cv_in"
+        },
+        {
+          "area": "CAVE_ISLAND",
+          "at": [
+            62,
+            68
+          ],
+          "label": "The flat flowers",
+          "done": "dc_cv_track"
+        },
+        {
+          "area": "CAVE_ISLAND",
+          "at": [
+            43,
+            51
+          ],
+          "label": "The great cave's mouth",
+          "done": "dc_cv_flee"
+        },
+        {
+          "area": "CAVE_ISLAND",
+          "at": [
+            60,
+            65
+          ],
+          "label": "Clair, in the meadow",
+          "done": "dc_cv_tell"
+        },
+        {
+          "area": "CAVE_ISLAND",
+          "at": [
+            43,
+            51
+          ],
+          "label": "The great cave's mouth",
+          "done": "dc_cv_open"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m29",
+      "type": "MAIN",
+      "title": "The Cave That Hummed",
+      "description": "The crew's sound gear has driven every Pokemon out of the great cave. All but one.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_cv_open",
+        "flag_not": "dc_cv_drud"
+      },
+      "completed_flag": "dc_cv_drud",
+      "target": "DECOLORE_GREAT_CAVE",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "DECOLORE_GREAT_CAVE",
+          "at": [
+            54,
+            51
+          ],
+          "label": "The first loudspeaker",
+          "done": "dc_cv_s1"
+        },
+        {
+          "area": "DECOLORE_GREAT_CAVE",
+          "at": [
+            33,
+            39
+          ],
+          "label": "The second loudspeaker",
+          "done": "dc_cv_s2"
+        },
+        {
+          "area": "DECOLORE_GREAT_CAVE",
+          "at": [
+            33,
+            18
+          ],
+          "label": "The TV assistant, up above",
+          "done": "dc_cv_crew"
+        },
+        {
+          "area": "DECOLORE_GREAT_CAVE",
+          "at": [
+            31,
+            16
+          ],
+          "label": "The biggest loudspeaker",
+          "done": "dc_cv_s3"
+        },
+        {
+          "area": "DECOLORE_GREAT_CAVE",
+          "at": [
+            21,
+            18
+          ],
+          "label": "An angry voice, by the way out",
+          "done": "dc_cv_drud"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m30",
+      "type": "MAIN",
+      "title": "The Spirit of a Dragon",
+      "description": "Clair is waiting on the ledge behind the great cave, with a new friend. Then Alexa has news from Kalos.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_cv_drud",
+        "flag_not": "dc_cv_done"
+      },
+      "completed_flag": "dc_cv_done",
+      "target": "CAVE_ISLAND",
+      "region": "UNOVA",
+      "reward": "A Dragon Fang, Max Revives + Rare Candies",
+      "steps": [
+        {
+          "area": "CAVE_ISLAND",
+          "at": [
+            59,
+            40
+          ],
+          "label": "Clair, on the ledge behind the cave",
+          "done": "decolore_clair"
+        },
+        {
+          "area": "CAVE_ISLAND",
+          "at": [
+            46,
+            83
+          ],
+          "label": "Alexa, by the pier",
+          "done": "dc_cv_done"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m31",
+      "type": "MAIN",
+      "title": "The Hall of Conley",
+      "description": "Tonight a comet passes over a ruined castle, as it does every ten years. Alexa has gone ahead to see the island's Pokemon dance.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_cv_done",
+        "flag_not": "dc_co_calm"
+      },
+      "completed_flag": "dc_co_calm",
+      "target": "COMET_ISLAND",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "DECOLORE_FERRY",
+          "at": [
+            23,
+            74
+          ],
+          "label": "Porter, to Comet Island",
+          "done": "visited_COMET_ISLAND"
+        },
+        {
+          "area": "COMET_ISLAND",
+          "at": [
+            42,
+            90
+          ],
+          "label": "The path up from the pier",
+          "done": "dc_co_in"
+        },
+        {
+          "area": "COMET_ISLAND",
+          "at": [
+            42,
+            48
+          ],
+          "label": "The castle's great door",
+          "done": "dc_co_yard"
+        },
+        {
+          "area": "CONLEY_HALL",
+          "at": [
+            15,
+            14
+          ],
+          "label": "The great hall",
+          "done": "dc_co_ghosts"
+        },
+        {
+          "area": "CONLEY_HALL",
+          "at": [
+            16,
+            13
+          ],
+          "label": "A woman with a crown",
+          "done": "dc_co_medal"
+        },
+        {
+          "area": "CONLEY_HALL",
+          "at": [
+            18,
+            11
+          ],
+          "label": "The fallen statue",
+          "done": "dc_co_calm"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m32",
+      "type": "MAIN",
+      "title": "Under the Comet",
+      "description": "Conley's statue stands again, and the old stone lift goes up to the summit. Somebody is waiting there, with a dish and a row of jars.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_co_calm",
+        "flag_not": "dc_co_done"
+      },
+      "completed_flag": "dc_co_done",
+      "target": "COMET_ISLAND",
+      "region": "UNOVA",
+      "reward": "Comet Shards, Star Pieces + Rare Candies",
+      "steps": [
+        {
+          "area": "COMET_ISLAND",
+          "at": [
+            42,
+            28
+          ],
+          "label": "The ring of stones on the summit (by the lift in Conley's Hall)",
+          "done": "decolore_malva_finale"
+        },
+        {
+          "area": "COMET_ISLAND",
+          "at": [
+            42,
+            28
+          ],
+          "label": "The ring of stones",
+          "done": "dc_co_done"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m33",
+      "type": "MAIN",
+      "title": "The Boy on the Goat",
+      "description": "Alexa has sailed on to an island with an observatory, and her Gogoat has gone with her.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_co_done",
+        "flag_not": "dc_ob_log"
+      },
+      "completed_flag": "dc_ob_log",
+      "target": "OBSERVATORY_ISLAND",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "DECOLORE_FERRY",
+          "at": [
+            23,
+            74
+          ],
+          "label": "Porter, to Observatory Island",
+          "done": "visited_OBSERVATORY_ISLAND"
+        },
+        {
+          "area": "OBSERVATORY_ISLAND",
+          "at": [
+            46,
+            88
+          ],
+          "label": "The Pokemon Center",
+          "done": "dc_ob_in"
+        },
+        {
+          "area": "OBSERVATORY_ISLAND",
+          "at": [
+            53,
+            88
+          ],
+          "label": "Tony's mother, by the Center",
+          "done": "dc_ob_ask"
+        },
+        {
+          "area": "OBSERVATORY_ISLAND",
+          "at": [
+            67,
+            46
+          ],
+          "label": "The lookout, to the right",
+          "done": "dc_ob_tony"
+        },
+        {
+          "area": "OBSERVATORY_ISLAND",
+          "at": [
+            53,
+            50
+          ],
+          "label": "The broken bridge",
+          "done": "dc_ob_foongus"
+        },
+        {
+          "area": "OBSERVATORY_ISLAND",
+          "at": [
+            50,
+            52
+          ],
+          "label": "Gogoat, by the river",
+          "done": "dc_ob_log"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m34",
+      "type": "MAIN",
+      "title": "The Bird Made of Stars",
+      "description": "A palm lies across the river, and Tony's father is having a birthday all by himself.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_ob_log",
+        "flag_not": "dc_ob_done"
+      },
+      "completed_flag": "dc_ob_done",
+      "target": "OBSERVATORY_ISLAND",
+      "region": "UNOVA",
+      "reward": "Rides on Gogoat, a Miracle Seed + Rare Candies",
+      "steps": [
+        {
+          "area": "OBSERVATORY_ISLAND",
+          "room": "observatory",
+          "at": [
+            9,
+            5
+          ],
+          "label": "The observatory",
+          "done": "dc_ob_gift"
+        },
+        {
+          "area": "OBSERVATORY_ISLAND",
+          "room": "observatory",
+          "at": [
+            11,
+            3
+          ],
+          "label": "The big telescope",
+          "done": "dc_ob_star"
+        },
+        {
+          "area": "OBSERVATORY_ISLAND",
+          "at": [
+            49,
+            29
+          ],
+          "label": "Alexa, by the observatory",
+          "done": "decolore_alexa"
+        },
+        {
+          "area": "OBSERVATORY_ISLAND",
+          "at": [
+            49,
+            29
+          ],
+          "label": "Alexa, by the observatory",
+          "done": "dc_ob_done"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m35",
+      "type": "MAIN",
+      "title": "Twelve Little Cakes",
+      "description": "Iris and Cilan have asked you to a picnic on the next island. It isn't going very well.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_ob_done",
+        "flag_not": "dc_ex_star"
+      },
+      "completed_flag": "dc_ex_star",
+      "target": "EXPLOUD_ISLAND",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "DECOLORE_FERRY",
+          "at": [
+            23,
+            74
+          ],
+          "label": "Porter, to Exploud Island",
+          "done": "visited_EXPLOUD_ISLAND"
+        },
+        {
+          "area": "EXPLOUD_ISLAND",
+          "at": [
+            38,
+            65
+          ],
+          "label": "The picnic",
+          "done": "dc_ex_in"
+        },
+        {
+          "area": "EXPLOUD_ISLAND",
+          "at": [
+            35,
+            65
+          ],
+          "label": "The picnic basket",
+          "done": "dc_ex_clue"
+        },
+        {
+          "area": "EXPLOUD_ISLAND",
+          "at": [
+            41,
+            40
+          ],
+          "label": "The cave's mouth",
+          "done": "dc_ex_star"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m36",
+      "type": "MAIN",
+      "title": "The Loudest Den",
+      "description": "Emolga has run away to be a star. Its new friends are packing their crates, next to something very large and very much asleep.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_ex_star",
+        "flag_not": "dc_ex_done"
+      },
+      "completed_flag": "dc_ex_done",
+      "target": "EXPLOUD_DEN",
+      "region": "UNOVA",
+      "reward": "A Magnet, Sitrus Berries + Rare Candies",
+      "steps": [
+        {
+          "area": "EXPLOUD_DEN",
+          "at": [
+            53,
+            45
+          ],
+          "label": "The crew's camp, in the den",
+          "done": "dc_ex_crew"
+        },
+        {
+          "area": "EXPLOUD_DEN",
+          "at": [
+            53,
+            45
+          ],
+          "label": "The crew's camp, in the den",
+          "done": "dc_ex_run"
+        },
+        {
+          "area": "EXPLOUD_ISLAND",
+          "at": [
+            65,
+            28
+          ],
+          "label": "The cove, out of the den's back door",
+          "done": "dc_ex_done"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m37",
+      "type": "MAIN",
+      "title": "Three Brothers and a Blizzard",
+      "description": "Chili and Cress have written to Cilan from Paladin Island. Somebody wants to take the Striaton Gym away from them.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_ex_done",
+        "flag_not": "dc_pa_light"
+      },
+      "completed_flag": "dc_pa_light",
+      "target": "PALADIN_ISLAND",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "DECOLORE_FERRY",
+          "at": [
+            23,
+            74
+          ],
+          "label": "Porter, to Paladin Island",
+          "done": "visited_PALADIN_ISLAND"
+        },
+        {
+          "area": "PALADIN_ISLAND",
+          "at": [
+            46,
+            82
+          ],
+          "label": "Paladin Island's pier",
+          "done": "dc_pa_in"
+        },
+        {
+          "area": "PALADIN_ISLAND",
+          "at": [
+            25,
+            58
+          ],
+          "label": "The foot of the lighthouse hill",
+          "done": "decolore_morana"
+        },
+        {
+          "area": "PALADIN_ISLAND",
+          "at": [
+            27,
+            40
+          ],
+          "label": "The lighthouse",
+          "done": "dc_pa_light"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m4",
+      "type": "MAIN",
+      "title": "The Paladin Tournament",
+      "description": "Lenora, Burgh, Elesa and Alder have sailed all the way from Unova. The winner's name goes on the silver cup.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_pa_light",
+        "flag_not": "dc_pa_done"
+      },
+      "completed_flag": "dc_pa_done",
+      "target": "PALADIN_ISLAND",
+      "region": "UNOVA",
+      "reward": "The Paladin Cup, PP Maxes, a Gold Bottle Cap + Rare Candies",
+      "steps": [
+        {
+          "area": "PALADIN_ISLAND",
+          "at": [
+            46,
+            65
+          ],
+          "label": "The tournament's host, by the ring",
+          "done": "dc_pa_sign"
+        },
+        {
+          "area": "PALADIN_ISLAND",
+          "at": [
+            46,
+            55
+          ],
+          "label": "Round one: Lenora",
+          "done": "dc_pa_r1"
+        },
+        {
+          "area": "PALADIN_ISLAND",
+          "at": [
+            43,
+            54
+          ],
+          "label": "Round two: Burgh",
+          "done": "dc_pa_r2"
+        },
+        {
+          "area": "PALADIN_ISLAND",
+          "at": [
+            49,
+            54
+          ],
+          "label": "Round three: Elesa",
+          "done": "dc_pa_r3"
+        },
+        {
+          "area": "PALADIN_ISLAND",
+          "at": [
+            46,
+            50
+          ],
+          "label": "The final: Alder",
+          "done": "paladin_tournament_won"
+        },
+        {
+          "area": "PALADIN_ISLAND",
+          "at": [
+            46,
+            86
+          ],
+          "label": "The pier, to say goodbye",
+          "done": "dc_pa_done"
+        }
+      ]
     }
   ],
   "DECOLORE_HONEY_MEADOW_PERCENTAGES": {
@@ -3452,12 +4903,13 @@
     "92": 5
   },
   "DECOLORE_CAVE_ISLAND_PERCENTAGES": {
-    "590": 25,
-    "524": 25,
+    "590": 20,
+    "524": 20,
     "527": 20,
     "621": 10,
     "543": 10,
-    "42": 10
+    "42": 10,
+    "714": 10
   },
   "DECOLORE_ROUTE_24_PERCENTAGES": {
     "14": 20,
@@ -3554,5 +5006,105 @@
     "129": 25,
     "592": 12,
     "690": 8
+  },
+  "DECOLORE_FROND_SURF_PERCENTAGES": {
+    "72": 25,
+    "278": 20,
+    "279": 10,
+    "222": 15,
+    "170": 15,
+    "690": 8,
+    "692": 7
+  },
+  "DECOLORE_DESERTED_ISLAND_PERCENTAGES": {
+    "200": 16,
+    "37": 14,
+    "274": 18,
+    "198": 16,
+    "33": 8,
+    "30": 8,
+    "133": 6,
+    "357": 14
+  },
+  "DECOLORE_CAVE_WOOD_PERCENTAGES": {
+    "548": 14,
+    "546": 14,
+    "285": 14,
+    "540": 12,
+    "506": 14,
+    "163": 12,
+    "590": 10,
+    "661": 10
+  },
+  "DECOLORE_CAVE_SURF_PERCENTAGES": {
+    "72": 25,
+    "73": 10,
+    "278": 25,
+    "129": 20,
+    "223": 12,
+    "690": 8
+  },
+  "DECOLORE_COMET_ISLAND_PERCENTAGES": {
+    "714": 10,
+    "35": 16,
+    "605": 14,
+    "607": 12,
+    "198": 16,
+    "677": 12,
+    "337": 10,
+    "338": 10
+  },
+  "DECOLORE_CONLEY_HALL_PERCENTAGES": {
+    "92": 30,
+    "355": 25,
+    "353": 25,
+    "607": 20
+  },
+  "DECOLORE_COMET_SURF_PERCENTAGES": {
+    "72": 25,
+    "73": 10,
+    "278": 20,
+    "120": 20,
+    "116": 15,
+    "690": 10
+  },
+  "DECOLORE_OBSERVATORY_PERCENTAGES": {
+    "672": 14,
+    "163": 14,
+    "504": 12,
+    "590": 12,
+    "627": 8,
+    "546": 10,
+    "572": 10,
+    "605": 10,
+    "506": 10
+  },
+  "DECOLORE_EXPLOUD_ISLAND_PERCENTAGES": {
+    "293": 16,
+    "294": 10,
+    "587": 10,
+    "595": 12,
+    "694": 12,
+    "519": 14,
+    "661": 12,
+    "285": 14
+  },
+  "DECOLORE_EXPLOUD_DEN_PERCENTAGES": {
+    "293": 24,
+    "294": 14,
+    "524": 16,
+    "527": 16,
+    "50": 12,
+    "529": 12,
+    "714": 6
+  },
+  "DECOLORE_PALADIN_SURF_PERCENTAGES": {
+    "72": 20,
+    "86": 15,
+    "363": 15,
+    "278": 20,
+    "118": 15,
+    "580": 10,
+    "692": 5
   }
 }

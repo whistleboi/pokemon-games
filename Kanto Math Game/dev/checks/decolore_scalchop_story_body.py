@@ -121,5 +121,5 @@ for cls, how in ((sg.ScalchopThrow, throw), (sg.ScalchopBreak, strike), (sg.Aqua
     check(a.phase == "WON" and b.phase == "LOST", "%s: won by playing well in %d seconds, lost by playing badly" % (a.title, a.seconds()))
     check(cls.key not in __import__("src.minigames", fromlist=["GAMES"]).GAMES, "%s: only at the festival" % a.title)
 words = json.dumps([TM[a] for a in ("SCALCHOP_ISLAND", "SCALCHOP_COAST")])
-check("flare" not in words.lower(), "who the crew really are is never said")
+check("flare" not in words.lower().replace("flareon", ""), "who the crew really are is never said")
 print("##### %d failures" % len(fails))

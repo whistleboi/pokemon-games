@@ -4127,6 +4127,13 @@ class WalkTownState(TownWalkUps, CityState):
         mine = sorted((t for r, t in tiles if r is None), key=lambda t: (t[1], t[0]))
         if len(mine) < 2:
             return tiles
+        _st = guide.current_step(self.game, mission) if mission else None   # (the next place holds the way-point, in one of its
+        if _st and _st.get("area") == hop and not _st.get("room"):   # parts: the ways out that land where it can be walked to -
+            _gt = guide.step_ways(self.game, hop, _st)               # Honey Island's north side, Route 24's lookout; 12-21)
+            _trip = {t: guide.part_trip(self.game, self.area_key, t, hop, hop, goal_tiles=_gt) for t in mine} if _gt else {}
+            _best = min((v for v in _trip.values() if v is not None), default=float("inf"))
+            if _best != float("inf"):
+                return {(r, t) for r, t in tiles if r is not None or _trip.get(t) == _best}
         goal = guide.mission_target(self.game, mission)
         path = guide.path_to(self.game, hop, goal, came=self.area_key) if goal and goal != hop else None
         nxt = path[1] if path and len(path) > 1 else None

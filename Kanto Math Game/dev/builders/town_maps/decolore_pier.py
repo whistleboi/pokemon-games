@@ -1,7 +1,7 @@
 """Castelia's Prime Pier, where the Decolore cruise starts (D2, 12-20): Porter of the Decolore Queen, and the "Holo Caster News"
 assistant whose free VIP tickets are for the wrong boat. In a file of its own because unova.py puts them on the pier and
 decolore.py copies rooms of unova.py's."""
-CREW, STEWARD = "sheet:g5_rita.png", "sheet:b2_c71.png"   # (CREW: until the Sprites lane's red and black recolour)
+CREW, STEWARD = "sheet:dc_crew.png", "sheet:b2_c71.png"
 LURED, PASS = "dc_ferry_lured", "dc_ticket"
 
 

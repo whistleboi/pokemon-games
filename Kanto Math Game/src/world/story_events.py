@@ -2424,13 +2424,13 @@ EVENTS.update({   # (D2, paldea-2 12-09: after The Teal Mask - Bulbapedia's Kita
 EVENTS.update({   # (The Decolore Islands, D1 12-20: Honey Island - the "Holo Caster News" crew's prank on Route 24, their Kalos
     #  Pokemon, and the Beedrill swarm it stirs up; dev/builders/town_maps/decolore.py)
     "dc_ferry_crew": {"flag": "dc_ferry_crew", "battle": {   # (D2: aboard the fake ferry, off Castelia)
-        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [677, 667], "levels": [53, 54],
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "dc_interviewers.png", "team": [677, 667], "levels": [53, 54],
         "rewards": {"balls": 5}, "is_boss_battle": True,
         "movesets": {"677": ["PSYBEAM", "FAKE-OUT", "DISARMING-VOICE", "LIGHT-SCREEN"], "667": ["FLAMETHROWER", "HEADBUTT", "NOBLE-ROAR", "WORK-UP"]},
         "dialogue": {"player_won": ["Assistant: Cut! Cut! To the speedboat! We'll find a better story on the islands!"],
                      "player_lost": ["Assistant: What a twist! The viewers will cry their eyes out. Want to try that again?"]}}},
     "dc_sc_crew": {"flag": "dc_sc_crew", "battle": {   # (D3: Scalchop Coast, their remote-controlled scalchops found out)
-        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [689, 678, 680], "levels": [57, 58, 58],
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "dc_interviewers.png", "team": [689, 678, 680], "levels": [57, 58, 58],
         "rewards": {"balls": 5}, "is_boss_battle": True,
         "movesets": {"689": ["RAZOR-SHELL", "CROSS-CHOP", "NIGHT-SLASH", "ANCIENT-POWER"], "678": ["PSYSHOCK", "FAKE-OUT", "DISARMING-VOICE", "LIGHT-SCREEN"],
                      "680": ["IRON-HEAD", "SHADOW-SNEAK", "SACRED-SWORD", "SWORDS-DANCE"]},
@@ -2438,7 +2438,7 @@ EVENTS.update({   # (The Decolore Islands, D1 12-20: Honey Island - the "Holo Ca
                                     "(They run for their speedboat. One toy scalchop buzzes round in a circle and falls in the grass.)"],
                      "player_lost": ["Assistant: And the toys win it! What a show! Again?"]}}},
     "dc_sp_crew": {"flag": "dc_sp_crew", "battle": {   # (D3: the misty Islet)
-        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [711, 678, 668], "levels": [59, 59, 60],
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "dc_interviewers.png", "team": [711, 678, 668], "levels": [59, 59, 60],
         "rewards": {"balls": 5}, "is_boss_battle": True,
         "movesets": {"711": ["SEED-BOMB", "PHANTOM-FORCE", "SHADOW-SNEAK", "LEECH-SEED"], "678": ["PSYSHOCK", "FAKE-OUT", "DISARMING-VOICE", "LIGHT-SCREEN"],
                      "668": ["FLAMETHROWER", "HYPER-VOICE", "CRUNCH", "NOBLE-ROAR"]},
@@ -2456,7 +2456,7 @@ EVENTS.update({   # (The Decolore Islands, D1 12-20: Honey Island - the "Holo Ca
                                     "Nurse Joy: Wonderful! But first, this place needs a good tidy. Would you help me?"],
                      "player_lost": ["(The room spins. You're standing outside in the fog... No, you're still at the door!)"]}}},
     "dc_to_crew": {"flag": "dc_to_crew", "battle": {   # (D4: Torom Peak, their "lighting rig" unplugged)
-        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [694, 678, 680, 695], "levels": [60, 61, 61, 62],
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "dc_interviewers.png", "team": [694, 678, 680, 695], "levels": [60, 61, 61, 62],
         "rewards": {"balls": 5}, "is_boss_battle": True,
         "movesets": {"694": ["PARABOLIC-CHARGE", "RAZOR-WIND", "QUICK-ATTACK", "THUNDER-WAVE"], "678": ["PSYSHOCK", "FAKE-OUT", "DISARMING-VOICE", "LIGHT-SCREEN"],
                      "680": ["IRON-HEAD", "SHADOW-SNEAK", "SACRED-SWORD", "SWORDS-DANCE"], "695": ["THUNDERBOLT", "PARABOLIC-CHARGE", "HYPER-VOICE", "VOLT-SWITCH"]},
@@ -2480,7 +2480,7 @@ EVENTS.update({   # (The Decolore Islands, D1 12-20: Honey Island - the "Holo Ca
                                     "(You hold out an Oran Berry. Ursaring sniffs it, sits down with a bump, and forgets all about being angry.)"],
                      "player_lost": ["(Ursaring yawns, turns round three times, and goes back to sleep.)"]}}},
     "dc_wa_crew": {"flag": "dc_wa_crew", "battle": {   # (D5a: the lookout; a net for the whole Butterfree flock)
-        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [666, 668, 671, 678], "levels": [62, 62, 63, 64],
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "dc_interviewers.png", "team": [666, 668, 671, 678], "levels": [62, 62, 63, 64],
         "rewards": {"balls": 5}, "is_boss_battle": True,
         "movesets": {"666": ["BUG-BUZZ", "PSYBEAM", "AIR-SLASH", "SLEEP-POWDER"], "668": ["FLAMETHROWER", "HYPER-VOICE", "CRUNCH", "WORK-UP"],
                      "671": ["MOONBLAST", "PETAL-DANCE", "WISH", "MAGICAL-LEAF"], "678": ["PSYCHIC", "FAKE-OUT", "SHADOW-BALL", "LIGHT-SCREEN"]},
@@ -2509,7 +2509,7 @@ EVENTS.update({   # (The Decolore Islands, D1 12-20: Honey Island - the "Holo Ca
         "(Below you the brown hills turn green, all the way to the sea, and the lake fills up with sky.)",
         "Gemma: Jirachi's got six days left before it goes back to sleep. I think it wants to play!"]},
     "dc_ca_crew": {"flag": "dc_ca_part", "battle": {   # (D5b: Capacia Port; the "lucky coin" is a piece of the Beheeyem's ship)
-        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [687, 678, 700, 695], "levels": [63, 63, 64, 64],
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "dc_interviewers.png", "team": [687, 678, 700, 695], "levels": [63, 63, 64, 64],
         "rewards": {"balls": 5}, "is_boss_battle": True,
         "movesets": {"687": ["PSYCHO-CUT", "NIGHT-SLASH", "FOUL-PLAY", "LIGHT-SCREEN"], "678": ["PSYCHIC", "FAKE-OUT", "SHADOW-BALL", "LIGHT-SCREEN"],
                      "700": ["MOONBLAST", "SWIFT", "SHADOW-BALL", "LIGHT-SCREEN"], "695": ["THUNDERBOLT", "PARABOLIC-CHARGE", "HYPER-VOICE", "VOLT-SWITCH"]},
@@ -2519,8 +2519,139 @@ EVENTS.update({   # (The Decolore Islands, D1 12-20: Honey Island - the "Holo Ca
     "dc_ca_done": {"flag": "dc_ca_done", "gift_item": {"AMULET_COIN": 1, "COMET_SHARD": 1, "RARE_CANDY": 3}, "heal": True, "lines": [   # (D5b: everybody wakes up)
         "(All over town people stop, and blink, and look at their own hands.)",
         "(Where the ship was, there's a neat round circle in the grass. In the middle lies a coin. A real one, this time.)"]},
+    "dc_de_nido": {"flag": "dc_de_nido", "battle": {   # (D6: the deserted island's wood; the captain's old crew still keep strangers out)
+        "name": "Nidoking", "class": "POKEMON", "sprite": "mon:34", "team": [34], "levels": [65], "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+        "movesets": {"34": ["EARTH-POWER", "MEGAHORN", "POISON-JAB", "THRASH"]},
+        "dialogue": {"player_won": ["(Nidoking sits down with a thump. Then one of the Eevee runs out, and pushes its nose against that big purple foot.)",
+                                    "(\"At the oars,\" you tell it. Nidoking looks up. It hasn't heard those words for a hundred years.)",
+                                    "(It steps aside. The three Eevee look at you, and at the path, and decide to come along.)"],
+                     "player_lost": ["(Nidoking carries you back to the tunnel, quite gently, and puts you down.)"]}}},
+    "dc_de_nine": {"flag": "dc_de_nine", "battle": {   # (D6: the top of the mountain; the captain's little Vulpix, grown up)
+        "name": "Ninetales", "class": "POKEMON", "sprite": "mon:38", "team": [38], "levels": [67], "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+        "movesets": {"38": ["FLAMETHROWER", "EXTRASENSORY", "CONFUSE-RAY", "ENERGY-BALL"]},
+        "dialogue": {"player_won": ["(The fire goes out. Ninetales is breathing hard, and still she stands in front of the little stone.)",
+                                    "(\"You kept the captain's feet warm,\" you say.)", "(All nine tails go still.)"],
+                     "player_lost": ["(When the smoke clears, you're sitting at the foot of the slope, with a warm hat.)"]}}},
+    "dc_de_star": {"flag": "dc_de_star", "cry": 38, "shake": 1400, "heal": True, "lines": [   # (D6: the star fills with water, and the hidden stairs open; the island's map changes)
+        "(Ninetales puts one paw on the stone. The very small stone, made for a very small Vulpix.)",
+        "(Deep in the mountain something goes clunk. Water comes bubbling up, and runs along the star, from point to point to point.)",
+        "(The ground shakes! The fifth stone slides to one side, and behind it the rock opens. There are stairs, going down.)",
+        "(Far below in the bay there's a long, slow groan. The old ship slides off the sand, and floats. After a hundred years, it floats!)"]},
+    "dc_de_crew": {"flag": "dc_de_crew", "battle": {   # (D6: the captain's treasure; they followed you all the way)
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "dc_interviewers.png", "team": [687, 668, 701, 693], "levels": [64, 64, 65, 65],
+        "rewards": {"balls": 6}, "is_boss_battle": True,
+        "movesets": {"687": ["PSYCHO-CUT", "NIGHT-SLASH", "FOUL-PLAY", "LIGHT-SCREEN"], "668": ["FLAMETHROWER", "HYPER-VOICE", "CRUNCH", "NOBLE-ROAR"],
+                     "701": ["FLYING-PRESS", "ACROBATICS", "X-SCISSOR", "SWORDS-DANCE"], "693": ["WATER-PULSE", "DRAGON-PULSE", "AURA-SPHERE", "DARK-PULSE"]},
+        "dialogue": {"player_won": ["Assistant: Again! AGAIN! I'm going to ask for a desk job!",
+                                    "Malva: Never mind, dear. It's only an old box. Let our young friend open it. I should like to see your face.",
+                                    "(She sits down on a rock and crosses her legs, as if she'd bought a ticket.)"],
+                     "player_lost": ["Malva: Lovely. Once more, for the close-up?"]}}},
+    "dc_de_trio": {"flag": "decolore_eevee_trio", "cry": 133, "lines": [   # (D6: Vaporeon, Jolteon and Flareon; the old menu's flag)
+        "(\"So that each of you can become whoever you like.\" Ninetales pushes the box towards them with her nose.)",
+        "(The first Eevee puts its paw on the blue stone. The second jumps on the yellow one. The third thinks about it for a long time, and then lies down on the red one.)",
+        "(Three lights fill the cave... Vaporeon! Jolteon! Flareon!)",
+        "(There's a new crew on Captain's Island. The flowers never faded after all.)"]},
+    "dc_cv_open": {"flag": "dc_cv_open", "shake": 700, "lines": [   # (D6: the truck shoved out of the cave mouth; the island's map changes)
+        "(CRRRUNCH! The truck pops out like a cork, rolls across the path, and stops in a bush. All its lights come on. So does the radio.)",
+        "Assistant: Into the cave! Guard the gear! Oh, WHY did I sign a contract?",
+        "(The two Dragonite look at each other. One holds out a claw. The other one shakes it.)",
+        "Clair: Well! That's settled. The cave's open. But that hum hurts my teeth. Would you go in and switch it off?"]},
+    "dc_cv_crew": {"flag": "dc_cv_crew", "battle": {   # (D6: Cave Island's great cave, by the biggest of their loudspeakers)
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "dc_interviewers.png", "team": [715, 695, 707, 681], "levels": [65, 65, 65, 66],
+        "rewards": {"balls": 6}, "is_boss_battle": True,
+        "movesets": {"715": ["BOOMBURST", "AIR-SLASH", "DRAGON-PULSE", "TAILWIND"], "695": ["THUNDERBOLT", "PARABOLIC-CHARGE", "HYPER-VOICE", "VOLT-SWITCH"],
+                     "707": ["PLAY-ROUGH", "FLASH-CANNON", "THUNDER-WAVE", "SPIKES"], "681": ["KINGS-SHIELD", "SHADOW-SNEAK", "IRON-HEAD", "SACRED-SWORD"]},
+        "dialogue": {"player_won": ["Assistant: Take it! Take the whole cave! I'll tell the boss there's nothing here but mud and bad manners!",
+                                    "(They run past you, out into the daylight. The biggest loudspeaker is still humming, all by itself.)"],
+                     "player_lost": ["Assistant: What? I can't hear you losing! Ha!"]}}},
+    "dc_cv_clair": {"flag": "decolore_clair", "battle": {   # (D6: Clair's own battle, from the old menu; on the ledge over the sea)
+        "name": "Clair", "class": "TRAINER", "sprite": "clair.png", "team": [149, 621, 230], "levels": [66, 65, 67], "is_boss_battle": True, "rewards": {"balls": 6},
+        "movesets": {"149": ["DRAGON-CLAW", "HURRICANE", "THUNDER-PUNCH", "ROOST"], "621": ["DRAGON-CLAW", "CRUNCH", "ROCK-SLIDE", "SUCKER-PUNCH"],
+                     "230": ["HYDRO-PUMP", "DRAGON-PULSE", "ICE-BEAM", "RAIN-DANCE"]},
+        "dialogue": {"player_won": ["Clair: You have the spirit of a dragon tamer! Patient, and brave, and just a little bit foolish. That's how it should be."],
+                     "player_lost": ["Clair: You fight well. But dragons don't give up after one try, and neither should you."]}}},
+    "dc_co_ghosts": {"flag": "dc_co_ghosts", "battle": {   # (D7: Conley's Hall; three old friends who think you knocked him over)
+        "name": "Conley's ghosts", "class": "POKEMON", "sprite": "mon:94", "team": [354, 477, 94], "levels": [65, 65, 66], "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+        "movesets": {"354": ["SHADOW-CLAW", "SUCKER-PUNCH", "WILL-O-WISP", "KNOCK-OFF"], "477": ["SHADOW-PUNCH", "ICE-PUNCH", "THUNDER-PUNCH", "PAIN-SPLIT"],
+                     "94": ["SHADOW-BALL", "SLUDGE-BOMB", "DAZZLING-GLEAM", "HYPNOSIS"]},
+        "dialogue": {"player_won": ["(The three ghosts fall back. They don't run away. They go and stand round the statue, very close together.)",
+                                    "(They weren't guarding the castle at all. They were guarding HIM.)", "Voice: Oh, well done. You stopped to look."],
+                     "player_lost": ["(Everything goes dark. You wake up on the doorstep, with a cold nose. Somebody has put your hat on straight.)"]}}},
+    "decolore_malva_finale": {"flag": "decolore_malva_finale", "battle": {   # (D7: under the comet; the last of Malva in these islands, and no word of who she works for)
+        "name": "Malva", "class": "STAR REPORTER", "sprite": "malva.png", "team": [324, 663, 609, 229, 668], "levels": [65, 65, 66, 66, 67], "is_boss_battle": True, "rewards": {"balls": 10, "RARE_CANDY": 2},
+        "movesets": {"324": ["LAVA-PLUME", "EARTHQUAKE", "STONE-EDGE", "WILL-O-WISP"], "663": ["BRAVE-BIRD", "FLARE-BLITZ", "STEEL-WING", "TAILWIND"],
+                     "609": ["SHADOW-BALL", "ENERGY-BALL", "FLAMETHROWER", "CONFUSE-RAY"], "229": ["DARK-PULSE", "FLAMETHROWER", "SLUDGE-BOMB", "NASTY-PLOT"],
+                     "668": ["HYPER-VOICE", "FLAMETHROWER", "DARK-PULSE", "NOBLE-ROAR"]},
+        "dialogue": {"player_won": ["(BANG! Every jar in the row goes off like a firework. The dish gives a long sad whistle, and stops. High above, the comet shakes its tail, and flies on.)",
+                                    "Malva: ...Ten years. Well. I look dreadful in blue light anyway.",
+                                    "Assistant: What do we tell the boss, boss?", "Malva: The truth, for once. That it can't be put in a jar.",
+                                    "Malva: There's somebody in Kalos who wants to make a more beautiful world, darling. A world with a good deal more room in it. I used to think that was only a pretty way of talking.",
+                                    "Malva: Keep that little stone. Keep your eyes open. And if you ever do come to Kalos... switch on the news. I'll be the one who's smiling."],
+                     "player_lost": ["Malva: And cut. That was almost beautiful. Again?"]}}},
+    "dc_co_done": {"flag": "dc_co_done", "heal": True, "gift_item": {"COMET_SHARD": 2, "STAR_PIECE": 2, "RARE_CANDY": 3}, "lines": [   # (D7: the Comet Dance, and the morning after; the island's map changes)
+        "(You dance until your feet hurt. Then you dance some more.)", "(Very slowly the light goes over the edge of the sea. One by one the Pokemon go home, still humming.)",
+        "Alexa: I didn't film it. I had the camera in my hand, and I forgot! I was DANCING, {player_name}!",
+        "(Two little pieces of the comet's tail lie on the old stones. They're still warm.)", "(When the sun comes up, the dish is gone, and the jars, and the crew.)"]},
+    "dc_ob_foongus": {"flag": "dc_ob_foongus", "battle": {   # (D7: the river on the observatory's island)
+        "name": "Foongus gang", "class": "POKEMON", "sprite": "mon:591", "team": [590, 590, 591], "levels": [64, 64, 66], "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+        "movesets": {"590": ["CLEAR-SMOG", "GIGA-DRAIN", "STUN-SPORE", "BODY-SLAM"], "591": ["SLUDGE-BOMB", "GIGA-DRAIN", "FOUL-PLAY", "SPORE"]},
+        "dialogue": {"player_won": ["(The Foongus roll away into the long grass. You can still see four round red tops. They think that you can't.)", "Tony: You were GREAT! ...Why's Gogoat looking at that tree?"],
+                     "player_lost": ["(You sneeze. You yawn. You wake up by the path, with grass in your hair.)"]}}},
+    "decolore_alexa": {"flag": "decolore_alexa", "battle": {   # (D7: at the observatory's door; Alexa, at last on the other side of the camera)
+        "name": "Alexa", "class": "REPORTER", "sprite": "dc_alexa.png", "team": [695, 715, 673], "levels": [65, 66, 67], "is_boss_battle": True, "rewards": {"balls": 8},
+        "movesets": {"695": ["THUNDERBOLT", "HYPER-VOICE", "GRASS-KNOT", "VOLT-SWITCH"], "715": ["AIR-SLASH", "DRAGON-PULSE", "BOOMBURST", "ROOST"],
+                     "673": ["HORN-LEECH", "EARTHQUAKE", "ZEN-HEADBUTT", "BULK-UP"]},
+        "dialogue": {"player_won": ["Alexa: Cut! Print it! That was WONDERFUL! ...I lost, didn't I?"],
+                     "player_lost": ["Alexa: Did I win? I WON? Say that again, into the microphone!"]}}},
+    "dc_ex_crew": {"flag": "dc_ex_crew", "battle": {   # (D7: the Exploud's den; the last of the crew, only trying to pack. Quietly)
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "dc_interviewers.png", "team": [676, 685, 689, 687], "levels": [65, 65, 66, 66],
+        "rewards": {"balls": 6}, "is_boss_battle": True,
+        "movesets": {"676": ["RETURN", "SUCKER-PUNCH", "THUNDER-WAVE", "U-TURN"], "685": ["PLAY-ROUGH", "ENERGY-BALL", "COTTON-GUARD", "FLAMETHROWER"],
+                     "689": ["STONE-EDGE", "RAZOR-SHELL", "CROSS-CHOP", "SHELL-SMASH"], "687": ["PSYCHO-CUT", "NIGHT-SLASH", "FOUL-PLAY", "REFLECT"]},
+        "dialogue": {"player_won": ["Assistant: (whispering) No! No, no, no! Not on my LAST DAY!", "Camera operator: (whispering) You're getting louder, boss.", "Assistant: (not whispering) I AM NOT GETTING LOUDER!"],
+                     "player_lost": ["Assistant: (whispering) Hooray. Hooray. A very quiet hooray."]}}},
+    "dc_ex_done": {"flag": "dc_ex_done", "heal": True, "gift_item": {"MAGNET": 1, "SITRUS_BERRY": 5, "RARE_CANDY": 3}, "lines": [   # (D7: the cove; Iris and Emolga make it up)
+        "(From inside the hill comes one last sound. It's not a roar. It's a very large yawn.)", "Cilan: Somebody's going back to bed. Quite right, too. Soup, everybody?",
+        "Iris: This is for you, {player_name}. Emolga chose it. It's a bit sticky."]},
+    "decolore_morana": {"flag": "decolore_morana", "battle": {   # (D7: under Paladin's lighthouse; she wants the Striaton Gym)
+        "name": "Morana", "class": "ACE_TRAINER", "sprite": "b2_ace_trainer_f.png", "team": [362, 473, 460], "levels": [65, 66, 66], "is_boss_battle": True, "rewards": {"balls": 8},
+        "movesets": {"362": ["ICE-BEAM", "CRUNCH", "EARTHQUAKE", "PROTECT"], "473": ["ICICLE-CRASH", "EARTHQUAKE", "STONE-EDGE", "ICE-SHARD"],
+                     "460": ["BLIZZARD", "WOOD-HAMMER", "FOCUS-BLAST", "LEECH-SEED"]},
+        "dialogue": {"player_won": ["Morana: ...Hm. I didn't expect that. You're warm all the way through, aren't you? It's very annoying.", "Morana: Tell your friend to come up. If he's half as good as you, this will be interesting."],
+                     "player_lost": ["Morana: Too warm. Come back when you've cooled down."]}}},
+    "dc_pa_light": {"flag": "dc_pa_light", "shake": 700, "heal": True, "lines": [   # (D7: the light in the snow; Cilan keeps his Gym)
+        "(A beam of green light comes down the hill like a sunrise. The snow stops in the air. Then it's rain. Then it's gone.)", "(Abomasnow is lying on its back in a puddle, looking surprised.)",
+        "Morana: The LIGHTHOUSE? You used a lamp? That's... That was rather clever.", "Morana: Get up, Abomasnow. Please get up. ...Abomasnow?",
+        "(Pansage comes hopping down the hill. It looks at Abomasnow. Then it pulls a big handful of leaves off its own head, and holds them out.)",
+        "Cilan: Pansage's leaves are the best medicine there is. A little bitter, with a warm finish.", "(Abomasnow eats one. It sits up. It picks up Pansage in its huge white arms, and won't put it down.)",
+        "Morana: You won. And then you... Nobody does that, in Sinnoh. At least, I never have. Keep your Gym. Keep your soup. I think that I'd quite like some."]},
+    "dc_pa_r1": {"flag": "dc_pa_r1", "battle": {   # (D7: the Paladin Tournament, round one; the four teams are the old menu's)
+        "name": "Lenora", "class": "GYM_LEADER", "sprite": "lenora.png", "team": [505, 573, 508], "levels": [65, 65, 66], "is_boss_battle": True, "rewards": {"balls": 5},
+        "movesets": {"505": ["HYPNOSIS", "CONFUSE-RAY", "SUPER-FANG", "CRUNCH"], "573": ["FOCUS-BLAST", "SWIFT", "THUNDERBOLT", "GRASS-KNOT"], "508": ["RETURN", "CRUNCH", "PLAY-ROUGH", "WILD-CHARGE"]},
+        "dialogue": {"player_won": ["Lenora: Ha! That's going straight into the museum. Well done, honey!", "Host: LENORA IS OUT! Round two... BURGH!"],
+                     "player_lost": ["Lenora: Back to the books! I'll be here when you've done your homework."]}}},
+    "dc_pa_r2": {"flag": "dc_pa_r2", "battle": {
+        "name": "Burgh", "class": "GYM_LEADER", "sprite": "burgh.png", "team": [589, 617, 542], "levels": [65, 66, 66], "is_boss_battle": True, "rewards": {"balls": 5},
+        "movesets": {"589": ["SWORDS-DANCE", "POISON-JAB", "MEGAHORN", "IRON-HEAD"], "617": ["GUARD-SPLIT", "FOCUS-BLAST", "BUG-BUZZ", "SPIKES"], "542": ["SWORDS-DANCE", "AERIAL-ACE", "LEAF-BLADE", "X-SCISSOR"]},
+        "dialogue": {"player_won": ["Burgh: Oh! The COLOURS! I'm not even sad! Somebody pass me a brush!", "Host: Round three! Put on your sunglasses! It's ELESA!"],
+                     "player_lost": ["Burgh: That was very expressive. A bit blue, though. Try again in yellow."]}}},
+    "dc_pa_r3": {"flag": "dc_pa_r3", "battle": {
+        "name": "Elesa", "class": "GYM_LEADER", "sprite": "elesa.png", "team": [587, 523, 604], "levels": [66, 66, 67], "is_boss_battle": True, "rewards": {"balls": 5},
+        "movesets": {"587": ["VOLT-SWITCH", "THUNDER-WAVE", "ACROBATICS", "ATTRACT"], "523": ["WILD-CHARGE", "FLAME-CHARGE", "THRASH", "ME-FIRST"], "604": ["COIL", "ZAP-CANNON", "FLAMETHROWER", "DRAGON-CLAW"]},
+        "dialogue": {"player_won": ["Elesa: My heart's racing! You were brilliant. I mean that quite literally: I can still see spots.", "Host: One left! The FINAL! Please be quiet for... He's waving at me. Hello, ALDER!"],
+                     "player_lost": ["Elesa: You shone. But I shone longer. Come back and dazzle me."]}}},
+    "paladin_tournament_won": {"flag": "paladin_tournament_won", "battle": {
+        "name": "Alder", "class": "TOURNAMENT_CHAMPION", "sprite": "alder.png", "team": [617, 626, 621, 584, 589, 637], "levels": [66, 66, 67, 67, 67, 68], "is_boss_battle": True, "rewards": {"balls": 25, "RARE_CANDY": 5},
+        "movesets": {"617": ["BUG-BUZZ", "FOCUS-BLAST", "ME-FIRST", "ENERGY-BALL"], "626": ["HEAD-CHARGE", "MEGAHORN", "STONE-EDGE", "EARTHQUAKE"], "621": ["NIGHT-SLASH", "OUTRAGE", "SUPERPOWER", "PAYBACK"],
+                     "584": ["BLIZZARD", "LIGHT-SCREEN", "FLASH-CANNON", "ACID-ARMOR"], "589": ["X-SCISSOR", "GIGA-IMPACT", "IRON-HEAD", "AERIAL-ACE"], "637": ["OVERHEAT", "BUG-BUZZ", "QUIVER-DANCE", "HYPER-BEAM"]},
+        "dialogue": {"player_won": ["Alder: Ha ha! What a battle! You're the Paladin Tournament champion!", "Alder: Do you know what I looked for, when I was Champion? Somebody who still LAUGHS. You laughed three times. I counted.",
+                                    "(They put the silver cup in your arms. It's heavy. All round you people are shouting your name.)"],
+                     "player_lost": ["Alder: Good fight! The tournament runs every day. Come back!"]}}},
+    "dc_pa_done": {"flag": "dc_pa_done", "heal": True, "gift_item": {"PP_MAX": 2, "GOLD_BOTTLE_CAP": 1, "RARE_CANDY": 5}, "lines": [   # (D7: the farewell at the pier: Decolore's story is done)
+        "(Hands to shake, addresses to write down, and one Emolga, who has to be got out of your bag.)", "Porter: From here the Decolore Queen can take you to any island you like. And the blimp on her deck still flies to Vermilion City, in Kanto.",
+        "(Behind you the islands are turning gold. Tomorrow they'll be another colour.)"]},
     "dc_honey_crew": {"flag": "dc_honey_crew", "battle": {
-        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [677, 667, 679], "levels": [55, 55, 56],
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "dc_interviewers.png", "team": [677, 667, 679], "levels": [55, 55, 56],
         "rewards": {"balls": 5}, "is_boss_battle": True,
         "movesets": {"677": ["PSYBEAM", "FAKE-OUT", "DISARMING-VOICE", "LIGHT-SCREEN"], "667": ["FLAMETHROWER", "HEADBUTT", "NOBLE-ROAR", "CRUNCH"],
                      "679": ["IRON-HEAD", "SHADOW-SNEAK", "SACRED-SWORD", "SWORDS-DANCE"]},
@@ -2551,3 +2682,14 @@ for _k, _mv in {
         "kitakami_milotic": ["TWISTER", "WATER-PULSE", "DISARMING-VOICE", "RAIN-DANCE"],
         "kitakami_milotic_strong": ["DRAGON-PULSE", "SURF", "ICE-BEAM", "RAIN-DANCE"]}.items():
     EVENTS[_k]["battle"]["movesets"] = {str(EVENTS[_k]["battle"]["team"][0]): _mv}
+# (D8 12-21, Jordan: "We need to also make the tournament replayable": the Paladin Tournament played again, as often as you like. The same four
+#  guests and teams, six levels up for good - never raised to yours; the host's prize puts the five flags away: town_maps/decolore.py)
+for _n, _first, _won, _lost in (
+        (1, "dc_pa_r1", ["Lenora: Ha! And THAT goes on the next page.", "Host: Lenora is out! Burgh, put the brush down! You're on!"], "Lenora: I've done my homework, you see. Try me again!"),
+        (2, "dc_pa_r2", ["Burgh: Even better than the last one! I'm calling it \"Ouch\".", "Host: Round three! Sunglasses! ELESA!"], "Burgh: Ooh. What a bold use of blue. Once more?"),
+        (3, "dc_pa_r3", ["Elesa: Still sparkling. Good.", "Host: Here we go again! The FINAL! ALDER!"], "Elesa: The spotlight's mine today. Come and take it back."),
+        (4, "paladin_tournament_won", ["Alder: Ha ha! He's awake! He saw the whole thing!", "Alder: Go and see the host. There's a prize, and I'd like to know what it is."],
+         "Alder: Ha ha! Good fight! The tournament runs every day. Come back!")):
+    EVENTS["dc_cup_%d" % _n] = {"flag": "dc_cup_%d" % _n, "battle": dict(
+        EVENTS[_first]["battle"], levels=[_l + 6 for _l in EVENTS[_first]["battle"]["levels"]], rewards={"balls": 5},
+        dialogue={"player_won": _won, "player_lost": [_lost]})}

@@ -6,7 +6,9 @@ Jan/May/Sep = Spring, Feb/Jun/Oct = Summer, Mar/Jul/Nov = Autumn, Apr/Aug/Dec = 
 Every region that has a `climate` in its REGION_START config is seasonal. Its outdoor
 routes roll their weather once a day from the climate's chances for the season, so the
 same route keeps the same weather all day. Areas with a fixed `weather` keep it, and an
-area's `season_weather` ({"WINTER": "SNOW"}) forces weather for that season.
+area's `season_weather` ({"WINTER": "SNOW"}) forces weather for that season. An area's own
+`climate` beats its region's: the same chances by season, or the name of a region whose climate
+it shares (the Decolore Islands belong to Unova's story, but have Alola's warm seas).
 
 Late in the Hoenn story the Weather Institute hands over the WEATHER_DIAL. Once a day the
 player can burn a weather rock to set one route's weather until midnight (or clear the
@@ -88,6 +90,14 @@ def region_climate(game, region):
     return game.loader.area_data.get("REGION_START", {}).get(region or "", {}).get("climate")
 
 
+def area_climate(game, area_key):
+    """The climate an area rolls its weather from: its own ("climate": chances by season, or a region's name), else its region's."""
+    own = _areas(game).get(area_key, {}).get("climate")
+    if isinstance(own, str):
+        return region_climate(game, own)
+    return own or region_climate(game, area_region(game, area_key))
+
+
 def is_seasonal(game, region):
     return bool(region_climate(game, region))
 
@@ -113,8 +123,7 @@ def area_weather(game, area_key, date=None):
     crisis = _hoenn_crisis(game, area_key, area)
     if crisis:
         return crisis
-    region = area_region(game, area_key)
-    climate = region_climate(game, region) or {}
+    climate = area_climate(game, area_key) or {}
     season = current_season(date)
 
     forced = (area.get("season_weather") or {}).get(season)

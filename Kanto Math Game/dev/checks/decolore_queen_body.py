@@ -208,5 +208,5 @@ for a in ("DECOLORE_FERRY", "DECOLORE_OLD_FERRY"):
     bare = [(x, y) for y, r in enumerate(m["art"]) for x, c in enumerate(r) if c != "c" and not sc.covers([(x, y)])]
     check(not bare, "%s: a deck drawn under every open tile %s" % (a, bare[:4]))
 words = json.dumps([TM["DECOLORE_FERRY"], TM["DECOLORE_OLD_FERRY"], TM["CASTELIA_CITY"]["rooms"]["prime_pier"]])
-check("flare" not in words.lower(), "who the crew really are is never said")
+check("flare" not in words.lower().replace("flareon", ""), "who the crew really are is never said")
 print("##### %d failures" % len(fails))
