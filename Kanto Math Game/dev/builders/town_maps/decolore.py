@@ -142,6 +142,29 @@ def _room(region, town, name, people, title=None, outs=None, keep=None, shut=())
     return make
 
 
+def _isle(text, to, after, land=None):
+    o = {"text": text, "to": to, "requires": ["visited_" + after] if after else []}
+    if land and to == "DECOLORE_PIRATE_ISLES":   # (a route: set down on its floor)
+        o["land_floor"] = [0] + land[1:]
+    elif land:
+        o["land"] = land
+    return o
+
+
+PI_DONE, CROC = "dc_pi_done", "mon:159"   # (the Pirate Isles' story done, D4)
+COASTS = [("Honey Island", "HONEY_ISLAND", [None, 30, 49]), ("Scalchop Island", "SCALCHOP_ISLAND", [None, 41, 49]),
+          ("Grand Spectrala Island", "GRAND_SPECTRALA_ISLAND", [None, 41, 51]), ("Torom Island", "TOROM_ISLAND", [None, 46, 49]),
+          ("Pirate Isles", "DECOLORE_PIRATE_ISLES", [None, 23, 89])]
+
+
+def _guard(m, x, y):
+    """Once the pirates are the Coast Guard: a boat ride straight to any island you've seen."""
+    m.person(x, y, {"text": "Coast Guard boat", "action": "EVENT", "_look": CROC, "condition": [PI_DONE], "event": {
+        "lines": ["Croconaw: Croco! Croconaw!", "(It salutes, and points at its boat. A ride with the Coast Guard is free!)"], "ask": "RIDE WHERE?",
+        "cancel": ["(Croconaw salutes, and goes back to polishing its boat.)"],
+        "travel_choices": [_isle(n, to, to, land) for n, to, land in COASTS if to != m.key]}})
+
+
 # ============================================================================================ 1. Honey Island (BW124, D1)
 # The "Holo Caster News" crew's rigged dessert lottery sends you over the mountain (Route 24) to a factory that isn't there:
 # a pit trap, their battle, the Beedrill swarm; the beekeeper's Miltank, paralysed by a Victreebel, needs a remedy of three
@@ -225,6 +248,7 @@ _town.door("cottage_w", "house", "cottage_w", _room("kalos", "COURIWAY_TOWN", "h
                 _look="sheet:b2_c28.png")),
     (6, 6, _say("Girl", "Kakuna are fine if you're quiet. Don't shout, don't stomp, and don't dig holes under their trees!",
                 _look="sheet:b2_c53.png"))]))
+_guard(_town, 33, 42)
 HONEY_ISLAND = _town.done(split=True)   # (split: its west ledge is reached from Route 24)
 
 # ---- Route 24, the mountain path: the pass to the meadow, and the spur up to the lookout, where there is no factory
@@ -312,20 +336,13 @@ HONEY_MEADOW = _mead.done(route=True, split=True)
 NOTE, KEY, FREE, FERRY_CREW = "dc_ferry_note", "dc_ferry_key", "dc_ferry_free", "dc_ferry_crew"
 
 
-def _isle(text, to, after, land=None):
-    o = {"text": text, "to": to, "requires": ["visited_" + after] if after else []}
-    if land:
-        o["land"] = land
-    return o
-
-
 _q = Map("DECOLORE_FERRY", scene="DECOLORE_QUEEN")
 _q.person(23, 74, {"text": "Porter", "action": "EVENT", "_look": STEWARD, "event": {
     "lines": ["Porter: Welcome aboard the Decolore Queen! Where shall we sail?"], "ask": "SAIL WHERE?",
     "cancel": ["Porter: Then enjoy the sea air. The lounge is open all day!"], "travel_choices": [
         _isle("Honey Island", "HONEY_ISLAND", None, [None, 30, 49]), _isle("Scalchop Island", "SCALCHOP_ISLAND", "HONEY_ISLAND", [None, 41, 49]),
-        _isle("Grand Spectrala Island", "GRAND_SPECTRALA_ISLAND", "SCALCHOP_ISLAND", [None, 41, 51]), _isle("Torom Island", "TOROM_ISLAND", "GRAND_SPECTRALA_ISLAND"),
-        _isle("Pirate Isles", "DECOLORE_PIRATE_ISLES", "TOROM_ISLAND"), _isle("Wayfarer Island", "WAYFARER_ISLAND", "DECOLORE_PIRATE_ISLES"),
+        _isle("Grand Spectrala Island", "GRAND_SPECTRALA_ISLAND", "SCALCHOP_ISLAND", [None, 41, 51]), _isle("Torom Island", "TOROM_ISLAND", "GRAND_SPECTRALA_ISLAND", [None, 46, 49]),
+        _isle("Pirate Isles", "DECOLORE_PIRATE_ISLES", "TOROM_ISLAND", [None, 23, 89]), _isle("Wayfarer Island", "WAYFARER_ISLAND", "DECOLORE_PIRATE_ISLES"),
         _isle("Capacia Island", "CAPACIA_ISLAND", "WAYFARER_ISLAND"), _isle("Harvest Island", "HARVEST_ISLAND", "CAPACIA_ISLAND"),
         _isle("Frond Island", "FROND_ISLAND", "HARVEST_ISLAND"), _isle("Cave Island", "CAVE_ISLAND", "FROND_ISLAND"),
         _isle("Paladin Island", "PALADIN_ISLAND", "CAVE_ISLAND"), _isle("Castelia City", "CASTELIA_CITY", None, ["prime_pier", 12, 15])]}})
@@ -365,7 +382,8 @@ _q.door("cabins", "house", "your_cabin", _room("alola", "ALOLA_ROUTE_8", "motel_
         "lines": ["(Your own cabin! You and your Pokemon take a long nap to the sound of the waves...)"], "heal": True}}),
     (7, 6, _say("Cabin steward", "Steward: This is your cabin for the whole cruise. The bed's just been made!", _look=STEWARD))],
     title="Your Cabin"))
-_q.m["arrive"] = {"HONEY_ISLAND": [20, 74], "SCALCHOP_ISLAND": [20, 74], "GRAND_SPECTRALA_ISLAND": [20, 74], "CASTELIA_CITY": [20, 74], "VERMILLION_CITY": [19, 56]}
+_q.m["arrive"] = {"HONEY_ISLAND": [20, 74], "SCALCHOP_ISLAND": [20, 74], "GRAND_SPECTRALA_ISLAND": [20, 74], "TOROM_ISLAND": [20, 74],
+                   "DECOLORE_PIRATE_ISLES": [20, 74], "CASTELIA_CITY": [20, 74], "VERMILLION_CITY": [19, 56]}
 DECOLORE_FERRY = _q.done(route=True, split=True, landings=[[20, 74]])   # (split: the sun deck is up the lounge's stairs)
 
 _o = Map("DECOLORE_OLD_FERRY", scene="OLD_FERRY")
@@ -555,6 +573,7 @@ _sc.door("cottage_w", "house", "cottage_w", _room("kalos", "ANISTAR_CITY", "hous
 _sc.door("cabin", "house", "cabin", _room("kalos", "SHALOUR_CITY", "house_berry", [
     (13, 2, _say("Fisherman", "Binacle on the rocks, Skrelp in the weeds. They're from Kalos! They must have come over on the ships.",
                  _look="sheet:b2_c150.png"))]))
+_guard(_sc, 44, 42)
 SCALCHOP_ISLAND = _sc.done(split=True)
 
 # ---- Scalchop Coast: the fan's rim, the terraces and the beach all round; the crew by the lookout rock
@@ -644,6 +663,7 @@ _sp.door("cabin", "house", "cabin", _room("kalos", "ANISTAR_CITY", "house_lonely
     (10, 6, _say("Map maker", "I've drawn the Islet three times. The trees are never in the same place twice!", _look="sheet:b2_c18.png")),
     (4, 3, {"text": "Poke Ball", "action": "EVENT", "no_tag": True, "flag_condition": "not dc_item_spectrala_3",
             "event": {"lines": ["You found a Spell Tag!"], "gift_item": {"SPELL_TAG": 1}, "flag": "dc_item_spectrala_3"}})]))
+_guard(_sp, 44, 41)
 _LOW = _sp.done(split=True, fog3d=THIN)
 
 
@@ -754,9 +774,346 @@ _OPEN["rooms"]["center"] = _room("unova", "HUMILAU_CITY", "center", [
 _OPEN["rooms"]["center"]["fog3d"] = dict(_MISTY["rooms"]["center"]["fog3d"])
 SPECTRALA_WOODS = dict(_MISTY, story_maps=[{"when": [SP_DONE], "map": _OPEN}])
 
+# ================================================================================ 5. Torom Island and Torom Peak (BW128, D4 12-21)
+# The island of Rotom: so many live here that the town built them a playground of appliances. But the lights go out every day at
+# lunch, and the playground's empty: the TV crew's "lighting rig" up on the peak drinks the power line, and holds a Rotom too.
+# Professor Oak is here to meet one, for his paper on Rotom's forms. Three cables to pull, one battle, and the Rotom come home.
+TO_OAK, TO_PLANT, TO_CREW, TO_DONE = "dc_to_oak", "dc_to_plant", "dc_to_crew", "dc_to_done"
+CABLES = ["dc_to_cable1", "dc_to_cable2", "dc_to_cable3"]
+OAK, CHIEF, WORKER, ROTOM = "sheet:pt_ookido.png", "sheet:b2_c103.png", "sheet:b2_c67.png", "mon:479"
+RED, GREY, BLACK = "The red cable: striped tape from a TV studio", "The grey cable: TOROM POWER", "The black cable: TOROM POWER"
+
+
+def _cable(flag, *which):
+    """One of the crew's clamps on a power line's tower: pull the one that doesn't belong."""
+    return ({"text": "Strange cable", "action": "EVENT", "_look": "unseen", "condition": [TO_PLANT, "not:" + flag], "event": {
+        "lines": ["(Three cables run up this tower, humming. You pull on the rubber gloves.)"], "quiz_flag": flag, "must_be_right": True,
+        "quiz": [{"q": "Which cable doesn't belong here?", "options": list(which), "right": which.index(RED)}],
+        "wrong": ["(That one says TOROM POWER on it. It should stay just where it is!)"],
+        "after": ["(You unclip it. Pop! The humming stops, the red cable goes limp, and down in the town a row of lights comes on.)"]}},
+            _say("Strange cable", "(Three cables run up this tower, humming. One of them doesn't look right... Better not touch it with bare hands!)",
+                 _look="unseen", no_tag=True, condition=["not:" + TO_PLANT]),
+            _say("Power tower", "(It hums softly, just as it should. The red cable lies there like a noodle.)", _look="unseen", no_tag=True, condition=[flag]))
+
+
+_to = Map("TOROM_ISLAND", {"TOROM_PEAK": "^w"})
+_dock(_to, 45, 50, "DECOLORE_FERRY")
+_to.person(43, 42, _say("Porter", "Porter: Torom Island! Mix the letters up, and what do you get? ROTOM!",
+                        "Porter: The Decolore Queen waits at the end of the dock. Her lights work, at least.", _look=STEWARD))
+_to.person(48, 28,
+           _do("Professor Oak", OAK, [], TO_OAK, [
+               "Professor Oak: Well, well! {player_name}! What a place to meet you. I'm here to write a paper on Rotom.",
+               "Professor Oak: Rotom love to slip into machines, and hundreds of them live on this island. So the town built them a playground!",
+               "Professor Oak: Five appliances of their very own, up on the terrace. I came to meet them. But it's empty! And every day at lunch, the lights go out.",
+               "Professor Oak: I don't believe the Rotom are to blame. Would you ask at the power plant? It's the big orange roof up the steps."]),
+           _say("Professor Oak", "Professor Oak: The power plant is up the steps, under the big orange roof. I'll wait here with my notes!", _look=OAK,
+                condition=[TO_OAK, "not:" + TO_PLANT]),
+           _say("Professor Oak", "Professor Oak: Somebody's stealing the electricity? Rotom live on it. They must be getting hungry!",
+                "Professor Oak: One tower stands by the playground, and the others are up on the peak. Do be careful!", _look=OAK,
+                condition=[TO_PLANT, "not:" + TO_CREW]))
+_to.person(65, 13,
+           _say("Playground keeper", "Keeper: A plate for the microwave, one for the fan, the fridge, the washing machine and the mower. The Rotom had them all buzzing!",
+                "Keeper: Then those TV people came to film them, and one Rotom never came back. The rest won't come down from the peak.",
+                _look=WORKER, condition=["not:" + TO_CREW]),
+           _say("Playground keeper", "Keeper: They're all back! Listen to that racket. Isn't it wonderful?",
+                "Keeper: Got a Rotom of your own? Take it to an appliance. They're happy to share!", _look=WORKER, condition=[TO_CREW]))
+_to.person(62, 13,
+           _do("Professor Oak ", OAK, [TO_CREW], TO_DONE, [
+               "Professor Oak: Look at them all! Now, the polite way to meet a Rotom... Excuse me! Would you kindly give me a shock?",
+               "(ZZZAP!)",
+               "Professor Oak: M-m-marvellous! Thank you very much! May I have another?",
+               "(The Rotom you freed giggles so hard that it falls out of the air. Then it slips into the Professor's Poke Ball, all by itself.)",
+               "Professor Oak: Well, bless my soul! It wants to help with the paper. And you've earned my thanks. Take these!"],
+               gift_item={"MAGNET": 1, "RARE_CANDY": 3, "MAX_REVIVE": 2}, heal=True),
+           _say("Professor Oak ", "Professor Oak: Five appliances, five forms, and five kinds of shock. I've tried them all! My hair may never lie flat again.",
+                _look=OAK, condition=[TO_DONE]))
+for _x, _y, _n, _f, _c in ((56, 14, "Microwave", "heat", "red"), (60, 10, "Electric fan", "fan", "yellow"), (65, 8, "Lawn mower", "mow", "purple"),
+                           (69, 10, "Refrigerator", "frost", "blue"), (73, 14, "Washing machine", "wash", "green")):   # (Platinum's bolt plates)
+    _to.person(_x, _y, _say(_n, "(A steel plate with a %s lightning bolt on it.)" % _c,
+                            "(This is the %s's place. It was put away safely when the Rotom left.)" % _n.lower(), _look="unseen", no_tag=True, condition=["not:" + TO_CREW]),
+               {"text": _n, "action": "EVENT", "_look": "mon:479:%s" % _f, "condition": [TO_CREW], "event": {"world": "rotom_room", "form": _f, "none": [
+                   "(A Rotom has moved into the %s. It hums, winks at you, and does a loop.)" % _n.lower(), "(If you had a Rotom with you, it would let it have a go.)"]}}, on=True)
+_to.person(67, 14,
+           {"text": "Rotom", "action": "EVENT", "_look": ROTOM, "condition": [TO_DONE, "not:dc_to_rotom"], "event": {
+               "lines": ["(A small Rotom keeps slipping in and out of your Pokedex. The screen says: LET'S GO!)", "Keeper: That one's taken a shine to you. Off you go, the pair of you!"],
+               "gift_pokemon": 479, "gift_level": 30, "flag": "dc_to_rotom"}},
+           _say("Rotom", "Rotom: Zzzt! Zzz-zzt!", "(It zips round your head three times and back to its friends.)", _look=ROTOM, condition=["dc_to_rotom"]))
+_to.person(72, 7, *_cable(CABLES[0], GREY, BLACK, RED))
+_to.person(38, 14, _say("Truck driver", "I brought new bulbs for the whole town. The bulbs aren't the trouble. It's the power!", _look="sheet:b2_c44.png",
+                        condition=["not:" + TO_CREW]),
+           _say("Truck driver", "Lights on, ovens on, music on. Now everybody wants bulbs!", _look="sheet:b2_c44.png", condition=[TO_CREW]))
+_to.person(30, 28, _say("Townsman", "A Rotom got into our lawn mower once. It mowed the lawn, the carpet and Uncle Pete's hat.", _look="sheet:b2_c12.png"))
+_to.person(52, 35, _say("Girl", "You can hear the peak hum at night. It's the towers! Dad says they carry power to three islands.", _look="sheet:b2_c9.png"))
+_to.person(70, 38, _say("Sunbather", "The rock up there is orange because it's full of iron. Magnemite can't leave it alone!", _look="sheet:b2_c22.png"))
+_to.sign(*_to.board(49, 43), "TOROM ISLAND", "Please be kind to the Rotom. They're only playing.")
+_to.sign(*_to.board(45, 0), "TOROM PEAK", "Danger: high voltage! Ground-type Pokemon welcome.")
+_to.sign(*_to.board(53, 15), "THE APPLIANCE PLAYGROUND", "For Rotom of all ages. Please don't unplug anything!")
+_to.ball(16, 34, "CELL_BATTERY", "a Cell Battery", "dc_item_torom_1")
+_to.ball(74, 21, "PP_UP", "a PP Up", "dc_item_torom_2")
+_to.hide(11, 20, "PEARL")
+_to.hide(60, 43, "STAR_PIECE")
+_to.hide(50, 3, "AIR_BALLOON")
+_to.door("center", "center", "center", _room("unova", "HUMILAU_CITY", "center", [
+    (10, 11, _say("Audino", "Audino: Dino dino!", _look="mon:531")),
+    (10, 12, [_say("Tourist", "The lights went out just as my Pokemon went into the machine. Nurse Joy did the rest by hand. She's amazing!",
+                   _look="sheet:b2_c36.png", condition=["not:" + TO_CREW]),
+              _say("Tourist", "Not one blackout all day! I kind of miss the candles.", _look="sheet:b2_c36.png", condition=[TO_CREW])]),
+    (4, 15, _say("Cruise passenger", "I left my hair dryer plugged in. When I came back, it was drying the curtains and laughing.", _look="sheet:b2_c53.png"))]))
+_to.door("cafe", "house", "diner", _room("kalos", "ANISTAR_CITY", "cafe", [
+    (5, 3, {"text": "Diner owner", "action": "EVENT", "_look": "sheet:b2_c66.png", "event": {
+        "lines": ["Owner: Welcome to the Blackout Diner! It's all cold food. We learned the hard way."],
+        "stock": ["LEMONADE", "SODA_POP", "FRESH_WATER", "MOOMOO_MILK", "CASTELIACONE"]}}),
+    (20, 3, _say("Regular", "Twelve o'clock sharp: click, and out go the lights. I eat lunch by feel.", _look="sheet:b2_c28.png"))], title="Blackout Diner"))
+_to.door("cottage_e", "house", "cottage_e", _room("kalos", "SHALOUR_CITY", "house_bell", [
+    (7, 5, _say("Grandmother", "They say the first Rotom came out of a toy robot, far away in Sinnoh. I leave our old radio on for them.", _look="sheet:b2_c29.png")),
+    (4, 8, _say("Magnemite", "Magnemite: Bzzzt.", "(It's holding up the kitchen spoons.)", _look="mon:81"))]))
+_to.door("cottage_w", "house", "cottage_w", _room("kalos", "CYLLAGE_CITY", "house_sea", [
+    (5, 3, _say("Inventor", "I built the first playground plate from a drawing in an old notebook. The five colours are for the five motors.", _look="sheet:b2_c73.png")),
+    (9, 4, {"text": "Inventor's partner", "action": "EVENT", "_look": "sheet:b2_c74.png", "event": {
+        "lines": ["Partner: We sell what we don't blow up!"], "stock": ["MAGNET", "METAL_COAT", "UP_GRADE", "CELL_BATTERY", "QUICK_BALL", "TIMER_BALL"]}})]))
+_to.door("cabin", "house", "cabin", _room("kalos", "COUMARINE_CITY", "house_song", [
+    (8, 4, _say("Old sailor", "Pirates! They took a whole crate of my dried fish, off the back step. Little wet footprints, all the way to the water.",
+                "They sail out by the two rocky islands. Officer Jenny's been after them for weeks.", _look="sheet:b2_c150.png")),
+    (5, 8, _say("Helioptile", "Helioptile: Helio!", "(It spreads its frills in the window and dozes. The sailor says it came over from Kalos in a crate of lamps.)", _look="mon:694"))]))
+_to.door("plant", "house", "plant", _room("alola", "BLUSH_MOUNTAIN", "plant", [
+    (13, 10, [
+        _do("Plant chief", CHIEF, [TO_OAK], TO_PLANT, [
+            "Chief: You want to know about the blackouts? So do I! We make plenty of power. It just never reaches the town.",
+            "Chief: Look at this. Three strange cables, clipped on to three of our towers! One by the playground, and two up on the peak.",
+            "Chief: My crew can't get near the peak. The wild Pokemon there are starved for a spark. But you look like you can handle yourself.",
+            "Chief: Here, rubber gloves. Pull those cables, and find out what's on the other end!"]),
+        _say("Plant chief", "Chief: Not now, please! Half the town's in the dark, and nobody can tell me why!", _look=CHIEF, condition=["not:" + TO_OAK]),
+        _say("Plant chief", "Chief: One cable by the playground, two up on the peak. Look at the foot of each tower. Wear the gloves!", _look=CHIEF,
+             condition=[TO_PLANT, "not:" + TO_CREW]),
+        _say("Plant chief", "Chief: A lighting rig that eats half an island's power? For a TV show? Hmm. That's an awful lot of light.",
+             "Chief: Anyway, every lamp in town is on. You'd be welcome on my crew any day!", _look=CHIEF, condition=[TO_CREW])]),
+    (7, 8, _say("Engineer", "This hall used to be louder. Then the Rotom left. I never thought I'd miss being laughed at by a toaster.", _look=WORKER)),
+    (16, 12, _say("Electabuzz", "Electabuzz: Buzz-buzz!", "(It's wearing a tiny hard hat.)", _look="mon:125"))], title="Torom Power Plant"))
+_to.m["rooms"]["plant"]["hidden"] = {}
+
+# ---- Torom Peak: orange rock, dry grass and humming towers; the crew's rig on the main mast at the top
+_pk = Map("TOROM_PEAK", {"TOROM_ISLAND": "vw"})
+_pk.trainer(50, 43, "Scientist Volta", "d")
+_pk.trainer(33, 38, "Poke Fan Rita", "d")
+_pk.trainer(68, 33, "Engineer Ohm", "l")
+_pk.trainer(30, 24, "Hiker Grit", "r")
+_pk.person(23, 35, *_cable(CABLES[1], RED, GREY, BLACK))
+_pk.person(61, 30, *_cable(CABLES[2], BLACK, RED, GREY))
+_pk.person(45, 28,
+           {"text": "Show assistant", "action": "EVENT", "_look": CREW, "condition": ["dc_to_caught", "not:" + TO_CREW], "_from_event": "dc_to_crew",
+            "event": {"lines": ["Assistant: Back again? Fine! Lights, camera... Oh, who turned off the lights?"]}},
+           _say("Lighting rig", "(A tangle of cables, a lot of dials, and hardly any lamps. Whatever it was for, it wasn't lighting.)", _look="unseen",
+                no_tag=True, condition=[TO_CREW]))
+_pk.person(47, 28, _say("Camera operator", "Camera operator: Don't look at me. I only carry the heavy things.", _look=CAMERA, condition=["dc_to_caught", "not:" + TO_CREW]),
+           _say("Humming mast", "(Red cables run up the big mast to a strange machine. It's humming. It's far too strong to touch!)",
+                "(Pull the three cables at the towers first.)", _look="unseen", no_tag=True, condition=["not:dc_to_caught"]))
+_pk.m["scenes"] = [{"trigger": {"zone": [36, 20, 44, 28]}, "condition": CABLES + ["not:dc_to_caught"], "flag": "dc_to_caught", "cast": [
+    {"sheet": CREW[6:], "from": [45, 28], "path": [[45, 28]], "face": "u", "stay": True, "look": [44, 31, None, 0, 30, 11], "lines": [
+        "Assistant: No power on one. None on two. None on THREE! Somebody has pulled the plugs on our lighting rig!"]},
+    {"sheet": CAMERA[6:], "from": [47, 28], "path": [[47, 28]], "face": "l", "stay": True, "look": [44, 31, None, 0, 30, 11], "lines": [
+        "Camera operator: And the Rotom in the machine has stopped glowing. We'd nearly got the big reading!",
+        "Camera operator: Enough electricity to wake up something REALLY old, that's what Malva... I mean, what our VIEWERS want."]},
+    {"as": 0, "path": [[45, 28]], "face": "l", "stay": True, "lines": [
+        "(Zzzt! A small Rotom is shut in a glass case on top of the machine. It looks at you with big eyes.)",
+        "Assistant: You! It's always you! That Rotom is a... a guest star! It loves the camera!",
+        "Assistant: Places, everybody! This time, YOU'RE the show!"]}], "then": "event:dc_to_crew"}]
+_pk.person(41, 43, _say("Climber", "Nobody lives up here but Electric types. Rub your shoes on the carpet and you'll make friends for life.", _look="sheet:b2_c64.png"))
+_pk.ball(54, 13, "THUNDER_STONE", "a Thunder Stone", "dc_item_tpeak_1")
+_pk.ball(76, 27, "METAL_COAT", "a Metal Coat", "dc_item_tpeak_2")
+_pk.ball(17, 42, "RARE_CANDY", "a Rare Candy", "dc_item_tpeak_3")
+_pk.hide(38, 21, "NUGGET")
+_pk.hide(70, 24, "ZINC")
+_pk.hide(9, 40, "BIG_PEARL")
+TOROM_PEAK = _pk.done(route=True, split=True)
+
+# ================================================================================= 6. The Pirate Isles (BW129, D4 12-21)
+# Four Pokemon their Trainers left behind have turned pirates: Croconaw, Azumarill, Octillery and Ducklett. Officer Jenny can't find
+# their cove; it's on the resort island everyone knows. A double battle, a promise, the TV crew's job offer turned down with a face
+# full of ink, a storm - and the pirates put to sea to save three Darumaka. They give everything back, and join the Coast Guard,
+# whose boats then sail from every dock.
+PI_IN, PI_CAVE, PI_MET, PI_GANG, PI_OFFER = "dc_pi_in", "dc_pi_cave", "dc_pi_met", "dc_pi_gang", "dc_pi_offer"
+PI_STORM = "dc_pi_storm"
+CLUES, GIVEN = ["dc_pi_clue1", "dc_pi_clue2", "dc_pi_clue3"], ["dc_pi_back1", "dc_pi_back2", "dc_pi_back3"]
+JENNY, FISHER, SNACKS, FARMER = "sheet:oi_66.png", "sheet:b2_c150.png", "sheet:b2_c43.png", "sheet:b2_c49.png"
+AZU, OCTI, DUCK = "mon:184", "mon:224", "mon:580"
+
+
+def _robbed(name, look, clue, back, before, lost, still, thanks, after):
+    """Someone the pirates took from: before you've met Officer Jenny, their clue, and their things brought back."""
+    return (_say(name, before, _look=look, condition=["not:" + PI_IN]),
+            _do(name, look, [PI_IN], clue, lost),
+            _say(name, still, _look=look, condition=[clue, "not:" + PI_STORM]),
+            _do(name, look, [PI_STORM, clue], back, thanks),
+            _say(name, after, _look=look, condition=[back]))
+
+
+_pi = Map("DECOLORE_PIRATE_ISLES")
+_dock(_pi, 22, 90, "DECOLORE_FERRY")
+_pi.person(20, 78, _say("Porter", "Porter: The Pirate Isles! They were only two nice islands with no name, until the pirates came.",
+                        "Porter: They were aboard the Decolore Queen last night. They took the cakes, and nothing but the cakes.", _look=STEWARD, condition=["not:" + PI_DONE]),
+           _say("Porter", "Porter: The pirates are the Coast Guard now? Then the captain can put the cakes back out!", _look=STEWARD, condition=[PI_DONE]))
+_JENNY_ASKS = ["not:" + c for c in CLUES]
+_pi.person(25, 73,
+           _do("Officer Jenny", JENNY, [], PI_IN, [
+               "Officer Jenny: Officer Jenny, Decolore police and Coast Guard! You've come at a bad time, I'm afraid. We have PIRATES.",
+               "Officer Jenny: They've taken a fisherman's boat, a whole stall of beach snacks, and a farmer's fruit. And always such small things!",
+               "Officer Jenny: They have a hidden cove. I've searched every little island on the chart, and it isn't on any of them.",
+               "Officer Jenny: The three who were robbed are all on the resort island, over the boardwalk. Would you ask what they saw?"]),
+           _say("Officer Jenny", "Officer Jenny: Webbed feet? Ink? Berries, picked one by one? What sort of pirates ARE they?",
+                "Officer Jenny: And every trail leads to the dark rocks on that very island? But it's on all the maps! ...Of course. Who'd look there?", _look=JENNY,
+                condition=CLUES + ["not:" + PI_GANG]),
+           _say("Officer Jenny", "Officer Jenny: The fisherman, the snack seller and the fruit farmer: they're all over the boardwalk, on the resort island.", _look=JENNY,
+                condition=[PI_IN, "not:" + PI_GANG]),
+           _say("Officer Jenny", "Officer Jenny: That storm's getting worse. I can't take the launch out in this!", _look=JENNY, condition=[PI_GANG, "not:" + PI_STORM]),
+           {"text": "Officer Jenny", "action": "EVENT", "_look": JENNY, "condition": [PI_STORM] + GIVEN + ["not:" + PI_DONE], "event": {"lines": [
+               "Officer Jenny: The boat, the snacks and the fruit, all returned, with four very sorry faces. Thank you, {player_name}.",
+               "Officer Jenny: And you four! You swim like nobody I've ever seen, and you're not afraid of any sea. My Coast Guard could use you.",
+               "(Croconaw looks at Azumarill. Azumarill looks at Octillery. Ducklett is already wearing the hat.)",
+               "Croconaw: ...Croco? Croconaw!",
+               "Officer Jenny: You'll never be left behind again. That's a promise, from me. Welcome to the Decolore Coast Guard!",
+               "Officer Jenny: They'll have a boat at every dock from now on. If you ever need a ride, just ask! And this is for you."],
+               "gift_item": {"RARE_CANDY": 3, "NUGGET": 2, "SHELL_BELL": 1}, "heal": True, "flag": PI_DONE}},
+           _say("Officer Jenny", "Officer Jenny: I saw it all from the dock! They went out in THAT, for three little Darumaka?",
+                "Officer Jenny: Let them take back everything they stole, and say sorry. Then bring them here. I have an idea.", _look=JENNY,
+                condition=[PI_STORM, "not:" + PI_DONE]),
+           {"text": "Officer Jenny", "action": "EVENT", "_look": JENNY, "condition": [PI_DONE, "not:decolore_officer_jenny"], "event": {
+               "lines": ["Officer Jenny: My sea team's in fine shape. Croconaw's been asking for a rematch, you know. Shall we?"], "flag": "decolore_officer_jenny",
+               "battle": {"name": "Officer Jenny", "class": "COAST GUARD", "sprite": "officer.png", "team": [580, 224, 184, 159], "levels": [62, 63, 63, 65],
+                          "is_boss_battle": True, "rewards": {"balls": 6},
+                          "dialogue": {"player_won": ["Officer Jenny: You'd make a fine officer! Croconaw thinks so too."],
+                                       "player_lost": ["Officer Jenny: The sea's safe tonight! Come back any time."]}}}},
+           _say("Officer Jenny", "Officer Jenny: No pirates, no storms, and somebody's polished my launch. I could get used to this!", _look=JENNY,
+                condition=["decolore_officer_jenny"]))
+_pi.person(56, 70, *_robbed("Fisherman", FISHER, CLUES[0], GIVEN[0],
+    "Fisherman: My boat! It was right here last night. A boat can't just walk off!",
+    ["Fisherman: Somebody took my boat in the night! And they left a Berry on the sand, as if to pay for it.",
+     "Fisherman: I found these, too. Little webbed footprints, no bigger than a cookie. They went north, along the beach."],
+    "Fisherman: Little webbed footprints, going north. What sort of pirate has webbed feet?",
+    ["(Ducklett pulls the boat in by its rope, and bows until its beak is in the sand.)",
+     "Fisherman: My boat! And you've scrubbed it, too? ...It never looked this good. All right. No hard feelings, little one!"],
+    "Fisherman: That Ducklett comes by every morning and helps me with the ropes. I pay it in Berries!"))
+_pi.person(49, 65, *_robbed("Snack seller", SNACKS, CLUES[1], GIVEN[1],
+    "Snack seller: Closed! I've got nothing to sell. Somebody cleaned me out!",
+    ["Snack seller: Every last corn dog! I ran after them, and PFFT! Something squirted me from behind a rock. Look at my apron. Ink!",
+     "Snack seller: By the time I could see again, they were off toward the dark rocks up the hill."],
+    "Snack seller: Ink all over my best apron, and a trail up to the dark rocks. I'm not going up there!",
+    ["(Octillery holds out a clean, white, beautifully folded apron.)", "Snack seller: You washed it? Oh, come here, you silly thing! Next time you're hungry, just ASK."],
+    "Snack seller: The stall's open again! Octillery waves the flag for me at lunchtime. Eight arms, you know."))
+_pi.person(47, 65, {"text": "Snack stall", "action": "EVENT", "_look": "sheet:b2_c66.png", "condition": [GIVEN[1]], "event": {
+    "lines": ["Stall cook: Beach snacks! Get them while they're hot!"], "stock": ["LEMONADE", "SODA_POP", "CASTELIACONE", "MOOMOO_MILK", "SITRUS_BERRY"]}})
+_pi.person(73, 40, *_robbed("Fruit farmer", FARMER, CLUES[2], GIVEN[2],
+    "Fruit farmer: Two rows of Sitrus trees, and not one Berry left. Who does such a thing?",
+    ["Fruit farmer: They picked every Berry I had, and very neatly, too. Only the ripe ones! I'd have hired them, if they'd asked.",
+     "Fruit farmer: I heard them singing on the way down. A bubbly sort of voice. It came from that hollow, in the middle of the rocks."],
+    "Fruit farmer: The singing came from the hollow in the middle of the rocks. There's nothing in there but a cave nobody uses.",
+    ["(Azumarill puts down a basket of Berries, and starts watering the trees without being asked.)",
+     "Fruit farmer: Well, I never! You've picked, you've watered... Can you start on Monday?"],
+    "Fruit farmer: Azumarill sings to the trees. I've never had Berries this big!"))
+_pi.person(_pi.g["doors"]["cave"][0], _pi.g["doors"]["cave"][1] + 1,
+           _do("Ducklett", DUCK, CLUES, PI_CAVE, [
+               "(You tell it what you know. Webbed footprints. Ink. A bubbly voice, singing in this very hollow.)",
+               "Ducklett: ...Duck.", "(It gulps, drops the corn dog it was hiding behind its back, and runs into the cave.)"]),
+           _say("Ducklett", "Ducklett: Duck. Duck-duck.", "(It's standing right in front of the cave, looking very hard at the sky. Nothing to see here, it says.)", _look=DUCK,
+                condition=["not:" + PI_CAVE]), on=True)
+_pi.trainer(44, 30, "Pirate Bart", "r")
+_pi.trainer(68, 20, "Black Belt Reef", "l")
+_pi.trainer(44, 69, "Swimmer Isla", "r")
+_pi.trainer(77, 58, "Sailor Dexter", "l")
+_pi.person(60, 62, _say("Holidaymaker", "I come here every summer. It's on every map, and in every guidebook. What secrets could it have?", _look="sheet:b2_c36.png"))
+_pi.person(13, 79, _say("Launch pilot", "She's the fastest launch in the islands. But not in a storm. Nobody goes out in a Decolore storm!", _look="sheet:b2_c75.png"))
+_pi.sign(*_pi.board(26, 77), "DECOLORE COAST GUARD", "Lost at sea? Shout! East over the boardwalk: the resort.")
+_pi.sign(*_pi.board(56, 66), "THE RESORT ISLAND", "On every map! North: the dark rocks. (Nothing to see there.)")
+_pi.sign(*_pi.board(48, 48), "Somebody has written on this sign, in ink:", "\"NO PIRATS HEER\"")
+_pi.ball(55, 13, "DAMP_ROCK", "a Damp Rock", "dc_item_pirate_1")
+_pi.ball(76, 36, "WAVE_INCENSE", "a Wave Incense", "dc_item_pirate_2")
+_pi.ball(38, 38, "RARE_CANDY", "a Rare Candy", "dc_item_pirate_3")
+_pi.hide(10, 72, "PEARL")
+_pi.hide(62, 34, "NUGGET")
+_pi.hide(80, 45, "BIG_PEARL")
+_pi.door("cabin", "house", "coast_guard", _room("kalos", "CAMPHRIER_TOWN", "treats", [
+    (3, 3, [_say("Coast Guard clerk", "Stolen: one boat, one stall of snacks, two rows of Berries. Left behind: one Berry, one feather, one very small thank-you note.",
+                 _look="sheet:b2_c70.png", condition=["not:" + PI_DONE]),
+            _say("Coast Guard clerk", "Our four new officers eat a lot. But we've had no crime at all since we hired the criminals!", _look="sheet:b2_c70.png", condition=[PI_DONE])]),
+    (9, 8, _say("Herdier", "Herdier: Woof!", "(It's guarding the biscuit tin.)", _look="mon:507"))], title="Coast Guard Station"))
+_pi.door("center", "center", "center", _room("unova", "HUMILAU_CITY", "center", [
+    (7, 10, {"text": "Nurse Joy", "action": "EVENT", "_look": JOY, "event": {"heal": True, "lines": [   # (a route's people know no HEAL)
+        "Nurse Joy: Welcome to the resort's Pokemon Center! Let me look after your Pokemon.", "Nurse Joy: There! All better. Enjoy the beach!"]}}),
+    (4, 4, {"text": "Shop", "action": "SHOP", "_look": "sheet:b2_c79.png"}),
+    (10, 13, _say("Audino", "Audino: Dino dino!", _look="mon:531")),
+    (3, 12, _say("Young traveller", "A Trainer I met left her Pokemon here because it lost a battle. Who DOES that? It was gone by morning, poor thing.", _look="sheet:b2_c13.png")),
+    (4, 15, [_say("Darumaka's Trainer", "Our Darumaka went to play on the beach, all three of them. They wouldn't take a raft out in this weather... would they?",
+                  _look="sheet:b2_c10.png", condition=["not:" + PI_STORM]),
+             _say("Darumaka's Trainer", "Our Darumaka are home! They won't stop doing Croconaw's salute.", _look="sheet:b2_c10.png", condition=[PI_STORM])])], keep=False))
+_pi.door("cottage_e", "house", "cottage_e", _room("kalos", "SNOWBELLE_CITY", "house_trade", [
+    (3, 7, _say("Retired pirate", "I was a pirate myself, once. For a whole weekend! My treasure's still out there. A chart in a bottle, for the island where the flowers grow tall.",
+                _look="sheet:b2_c45.png")),
+    (9, 4, _say("Grandson", "Grandpa's chart is real! He drew it. He just can't remember where he threw the bottle.", _look="sheet:b2_c10.png"))]))
+_pi.door("cottage_w", "house", "cottage_w", _room("kalos", "DENDEMILLE_TOWN", "house_dex", [
+    (4, 4, _say("Resort painter", "The rocks up the hill are nearly purple at sunset. I hear singing up there sometimes. Lovely voice.", _look="sheet:b2_c17.png"))]))
+
+_MEET = {"trigger": "enter", "condition": [PI_CAVE, "not:" + PI_MET], "flag": PI_MET, "cast": [
+    {"sheet": DUCK, "from": [18, 9], "path": [[18, 12], [16, 13]], "face": "r", "stay": True, "look": [19, 14], "lines": ["Ducklett: Duck! Duck-duck-DUCK!"]},
+    {"sheet": CROC, "from": [21, 11], "path": [[19, 11]], "face": "u", "stay": True, "cry": 159, "look": [19, 14], "lines": [
+        "Croconaw: CROCO!", "(So these are the pirates of Decolore! Not one of them comes up to your shoulder.)"]},
+    {"sheet": AZU, "from": [23, 11], "path": [[21, 11]], "face": "l", "stay": True, "look": [19, 14], "lines": [
+        "(Azumarill acts it out: a Trainer. A battle, lost. A dock, and a boat sailing away without them.)",
+        "(Four Pokemon, left behind for four silly reasons. So they made a crew of their own.)"]},
+    {"sheet": OCTI, "from": [18, 13], "path": [[17, 12]], "face": "r", "stay": True, "look": [19, 14], "lines": [
+        "(Croconaw folds its arms. If you win, they'll listen to you. If they win, you wash the dishes. Two against two!)"]}],
+    "then": "event:dc_pi_gang"}
+_OFFER = {"trigger": {"zone": [14, 8, 24, 15]}, "condition": [PI_GANG, "not:" + PI_OFFER, "not:" + PI_STORM], "flag": PI_OFFER, "cast": [   # (the TV crew tries to hire them)
+    {"sheet": CREW[6:], "from": [18, 8], "to": "player", "stay": True, "lines": [
+        "Assistant: Pirates! Real ones! Oh, and you. Well, never mind you.",
+        "Assistant: My dears, how would you like to be on TV? All you can eat! You'd only have to find us a few old stones. The kind that glow.",
+        "Assistant: And if one's under somebody's house, just dig!"]},
+    {"you": [], "look": "you", "cry": 224, "lines": [
+        "(The pirates look at the crew. They look at you. They think of the promise they've only just made.)",
+        "Octillery: Octi... PFFFFT!", "Assistant: My HAIR! My CAMERA! That's INK! Cut! CUT!"]},
+    {"as": 0, "leave": [18, 8], "lines": ["(The Holo Caster News crew runs for it, black from head to foot.)",
+                                          "(Four pirates laugh until they have to sit down. Then, outside, the wind begins to howl...)"]}]}
+
+
+def _cove(out):
+    """The pirates' cove: Ultra Moon's Sandy Cave, whole, its dry north shore walked."""
+    rows = [list("c" * 40) for _ in range(40)]
+    for y, (a, b) in {8: (17, 19), 9: (17, 19), 10: (17, 24), 11: (17, 23), 12: (17, 20), 13: (16, 18), 14: (15, 18), 15: (14, 17)}.items():
+        rows[y][a:b + 1] = "." * (b + 1 - a)
+    rows[7][17:20] = "^^^"
+    gang = lambda look, name, *lines: _say(name, *lines, _look=look, condition=[PI_GANG, "not:" + PI_DONE])
+    people = {
+        (19, 11): [{"text": "Croconaw", "action": "EVENT", "_look": CROC, "condition": [PI_MET, "not:" + PI_GANG], "_from_event": "dc_pi_gang",
+                    "event": {"lines": ["Croconaw: Croco!", "(It slaps its chest. It wants its battle!)"]}},
+                   {"text": "Croconaw", "action": "EVENT", "_look": CROC, "condition": [PI_GANG, "not:" + PI_STORM], "event": {
+                       "lines": ["(Out past the cave mouth, thunder. Then a small voice, and another. Three Darumaka on three little rafts, out in the storm!)",
+                                 "(Croconaw doesn't wait. It dives in, and looks back at you: which way?)"], "minigame": "storm_rescue", "win_flag": PI_STORM,
+                       "won": ["(One, two, three Darumaka, wet and safe on the sand! They cling to Croconaw and won't let go.)",
+                               "(The four pirates look at each other. Then at the boat, the snacks and the fruit piled up behind them.)",
+                               "Croconaw: ...Croco.", "(It wants to give everything back, and say sorry. It would like you to come along.)"]}},
+                   _say("Croconaw", "Croconaw: Croco, croconaw!", "(It's got the boat, the snacks and the fruit all ready. To the fisherman, the snack seller and the farmer!)", _look=CROC,
+                        condition=[PI_STORM, "not:" + PI_DONE])],
+        (21, 11): gang(AZU, "Azumarill", "Azumarill: Maril...", "(It hums a sad little song. Its Trainer went off without it on the day it evolved.)"),
+        (17, 12): gang(OCTI, "Octillery", "Octillery: Octi!", "(It writes on the rock, in ink: LOST ONE BATTLE. LEFT ON BEACH.)"),
+        (16, 13): gang(DUCK, "Ducklett", "Ducklett: Duck!", "(It wouldn't evolve, so it was left on a dock. It's far too proud to say that it still looks for the boat.)"),
+        (23, 10): [_say("Pirate treasure", "(A boat's rope, crates of snacks, baskets of fruit... and a cake with DECOLORE QUEEN on it. Only one slice is gone.)", _look="unseen",
+                        no_tag=True, condition=["not:" + PI_STORM]),
+                   _say("Empty corner", "(Everything's gone back where it belongs. Somebody has swept.)", _look="unseen", no_tag=True, condition=[PI_STORM])]}
+    for x, y in people:
+        rows[y][x] = "N"
+    return {"theme": "room", "title": "Pirates' Cove", "art": ["".join(r) for r in rows], "exits": {"^": out},
+            "people": [people[k] for k in sorted(people, key=lambda q: (q[1], q[0]))], "scenes": [_MEET, _OFFER],
+            "roofs": {"_picture": {"f": "sm_ground/A_SANDY_CAVE.png", "at": [0, 0], "px": 32}, "_buildings_in_picture": True, "_signs_in_picture": True}}
+
+
+_pi.door("cave", "cave", "cove", _cove)
+_guard(_to, 49, 47)
+_guard(_pi, 25, 86)
+TOROM_ISLAND = _to.done(split=True)
+DECOLORE_PIRATE_ISLES = _pi.done(route=True, split=True)
+
 MAPS = {"HONEY_ISLAND": HONEY_ISLAND, "UNOVA_ROUTE_24": UNOVA_ROUTE_24, "HONEY_MEADOW": HONEY_MEADOW, "DECOLORE_FERRY": DECOLORE_FERRY,
         "DECOLORE_OLD_FERRY": DECOLORE_OLD_FERRY, "SCALCHOP_ISLAND": SCALCHOP_ISLAND, "SCALCHOP_COAST": SCALCHOP_COAST,
-        "GRAND_SPECTRALA_ISLAND": GRAND_SPECTRALA_ISLAND, "SPECTRALA_WOODS": SPECTRALA_WOODS}
+        "GRAND_SPECTRALA_ISLAND": GRAND_SPECTRALA_ISLAND, "SPECTRALA_WOODS": SPECTRALA_WOODS, "TOROM_ISLAND": TOROM_ISLAND, "TOROM_PEAK": TOROM_PEAK,
+        "DECOLORE_PIRATE_ISLES": DECOLORE_PIRATE_ISLES}
 
 
 def _undrawn(o):

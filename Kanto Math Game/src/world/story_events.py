@@ -2455,6 +2455,23 @@ EVENTS.update({   # (The Decolore Islands, D1 12-20: Honey Island - the "Holo Ca
                                     "(Zoroark looks at her for a long time. Then it nods.)",
                                     "Nurse Joy: Wonderful! But first, this place needs a good tidy. Would you help me?"],
                      "player_lost": ["(The room spins. You're standing outside in the fog... No, you're still at the door!)"]}}},
+    "dc_to_crew": {"flag": "dc_to_crew", "battle": {   # (D4: Torom Peak, their "lighting rig" unplugged)
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [694, 678, 680, 695], "levels": [60, 61, 61, 62],
+        "rewards": {"balls": 5}, "is_boss_battle": True,
+        "movesets": {"694": ["PARABOLIC-CHARGE", "RAZOR-WIND", "QUICK-ATTACK", "THUNDER-WAVE"], "678": ["PSYSHOCK", "FAKE-OUT", "DISARMING-VOICE", "LIGHT-SCREEN"],
+                     "680": ["IRON-HEAD", "SHADOW-SNEAK", "SACRED-SWORD", "SWORDS-DANCE"], "695": ["THUNDERBOLT", "PARABOLIC-CHARGE", "HYPER-VOICE", "VOLT-SWITCH"]},
+        "dialogue": {"player_won": ["(You open the glass case. The little Rotom shoots out, spins round your head, and dives into the camera!)",
+                                    "Assistant: Give that back! It's filming ME! Turn it off! We're leaving, by the back of the hill!",
+                                    "(From every rock on the peak, Rotom come fizzing out. They race down to the town, and all its lights come on.)"],
+                     "player_lost": ["Assistant: And the lights go down on our hero! Lovely. From the top?"]}}},
+    "dc_pi_gang": {"flag": "dc_pi_gang", "battle": {   # (D4: the Pirates' Cove; four Pokemon left behind by their Trainers. Theirs is a promise, not a catch)
+        "name": "The Pirates of Decolore", "class": "POKEMON", "sprite": "mon:159", "team": [580, 224, 184, 159], "levels": [62, 62, 63, 64],
+        "movesets": {"580": ["AIR-SLASH", "BUBBLE-BEAM", "TAILWIND", "FEATHER-DANCE"], "224": ["OCTAZOOKA", "ICE-BEAM", "FLAMETHROWER", "BULLET-SEED"],
+                     "184": ["AQUA-TAIL", "PLAY-ROUGH", "DOUBLE-EDGE", "AQUA-RING"], "159": ["WATERFALL", "ICE-FANG", "CRUNCH", "SLASH"]},
+        "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True, "battle_options": {"double": True},
+        "dialogue": {"player_won": ["(Croconaw sits down with a bump. Then it holds out a claw. You shake it.)",
+                                    "(You tell them about the fisherman, the snack seller and the farmer. Four heads hang low. No more stealing. It's a promise.)"],
+                     "player_lost": ["(Ducklett hands you a dish brush. It's very serious about it.)"]}}},
     "dc_honey_crew": {"flag": "dc_honey_crew", "battle": {
         "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [677, 667, 679], "levels": [55, 55, 56],
         "rewards": {"balls": 5}, "is_boss_battle": True,

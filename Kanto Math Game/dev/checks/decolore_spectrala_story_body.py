@@ -75,7 +75,7 @@ walked("SPECTRALA_WOODS", (7, 14), 1)
 floor_look("SPECTRALA_WOODS", "Zorua")
 settle(100)
 check(flags.get("dc_sp_zorua") and "ZORUA" in heard().upper(), "Zorua comes along")
-check(not any(m["id"].startswith("decolore_m") and m["type"] == "MAIN" for m in story.get_active_missions()), "the Journal: Grand Spectrala done")
+journal("decolore_m11", "Porter, to Torom Island")
 words = json.dumps([TM[a] for a in ("GRAND_SPECTRALA_ISLAND", "SPECTRALA_WOODS")]) + json.dumps(D["JOURNAL_MISSIONS"])
 from src.world import story_events
 words += json.dumps([v for k, v in story_events.EVENTS.items() if k.startswith("dc_")])

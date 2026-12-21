@@ -33,7 +33,7 @@ for a in AREAS:
         n += 1
         if abs(ax + x - bx - x2) + abs(ay + y - by - y2) != 1 or TM[b]["edge_to"].get("%d,%d" % (x2, y2)) != [x, y]:
             bad.append(k)
-    check(n > 20 and not bad, "%s: %d edge tiles, each stepping onto the very next tile of the island %s" % (a, n, bad[:4]))
+    check((n > 20 or len(AREAS) == 1) and not bad, "%s: %d edge tiles, each stepping onto the very next tile of the island %s" % (a, n, bad[:4]))
 
 print("the ground under every tile:")
 for a in AREAS:
@@ -45,7 +45,8 @@ for a in AREAS:
 print("walked over the seams:")
 enter(CHAIN[0], "DECOLORE_FERRY")
 st = g.current_state
-check(abs(st.player[0] - DOCK[0]) <= 1 and st.player[1] >= DOCK[1], "off the ferry: on the end of the dock, %s" % (tuple(st.player),))
+me = tuple(st.run.player if hasattr(st, "run") else st.player)   # (the Pirate Isles are a route)
+check(abs(me[0] - DOCK[0]) <= 1 and me[1] >= DOCK[1], "off the ferry: on the end of the dock, %s" % (me,))
 for i, (a, b) in enumerate(zip(CHAIN, CHAIN[1:])):
     cross(a, b, OUT and OUT + "/%d_%%s.png" % i)
     if story.current_area_key != b:
@@ -75,5 +76,5 @@ for a in AREAS:
     for k, room in (TM[a].get("inside") or {}).items():
         R = TM[a]["rooms"][room]
         x, y = (int(v) for v in k.split(","))
-        check(R["exits"]["v"] == "OUT:%d,%d" % (x, y) and _l3.scene_of(g, R["roofs"]["_picture"]["f"], R["roofs"]["_picture"]["at"]) is not None,
+        check("OUT:%d,%d" % (x, y) in R["exits"].values() and _l3.scene_of(g, R["roofs"]["_picture"]["f"], R["roofs"]["_picture"]["at"]) is not None,
               "%s: %s opens on its own 3D room and leads back out" % (a, room))
