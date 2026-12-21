@@ -3,14 +3,17 @@
 import pygame
 from src.states.base import GameState
 from src.ui.widgets import Button
-from src.ui.panels import CommandButton
-from src.ui import theme
+from src.ui import rpg, theme
+from src.ui.rpg import RpgButton
 from src.ui.dialogue import ClassicDialogueBox
 from src.utils import Utils
-from src.config import WHITE, BLACK, BLUE, RED
+from src.config import BLACK, BLUE
 from src.pokemon.poffin import BERRY_PRICE
-from src.pokemon.contest import POKEBLOCKS, POKEBLOCK_PRICE, CATEGORIES
+from src.pokemon.contest import POKEBLOCKS, POKEBLOCK_PRICE
 from src.pokemon import items as itemlib
+
+
+ACCENT = (44, 104, 190)
 
 
 # [REF-0034: PokeMart System]
@@ -30,15 +33,6 @@ class PokeMartState(GameState):
         self.pending_cost = 0
 
         self.bottom_rect = Utils.get_full_dialogue_rect(game)
-
-        self.btn_back = Button((20, 20, 100, 50), "EXIT", game.assets.fonts["tiny"], self.exit_shop, bg_color=RED)
-
-        self.btn_prev = Button((self.bottom_rect.left + 10, self.bottom_rect.centery - 25, 50, 50), "<", game.assets.fonts["med"], self.prev_page, visible=False)
-        self.btn_next = Button((self.bottom_rect.right - 60, self.bottom_rect.centery - 25, 50, 50), ">", game.assets.fonts["med"], self.next_page, visible=False)
-
-        cx, cy = game.width // 2, game.height // 2
-        self.btn_yes = CommandButton((cx - 150, cy + 50, 140, 60), "BUY", game.assets.fonts["button"], self.confirm_purchase, bg_color=theme.POKEMON, autosize=False, visible=False)
-        self.btn_no = Button((cx + 30, cy + 50, 120, 60), "CANCEL", game.assets.fonts["small"], self.cancel_purchase, bg_color=RED, autosize=False, visible=False)
 
         self.dialogue_box = ClassicDialogueBox(self.bottom_rect, [], game.assets.fonts["med"], visible=False)
 
@@ -246,57 +240,49 @@ class PokeMartState(GameState):
 
     # ---------------------------------------------------------------- layout
     def _build_ui(self):
-        """The menu frame in the Mart's blue: EXIT, BUY / SELL and the money in the header, the
-        shelf as white item cards, the text box below for what the item under the pointer does
-        (and the clerk's words); the quantity on a card over the shelf."""
+        """The Royal RPG look (UI polish batch 7, 12-20): EXIT, BUY / SELL and the money along the top, the kinds of goods
+        under them with a picture each, the item you're on at the left with what it does, the shelf beside it; the
+        quantity takes the shelf's place. The clerk's words come in the text box."""
         g = self.game
         w = g.width
         fonts = g.assets.fonts
-        H = theme.HEADER_H
         self.mode = "BUY"
         self.qty = 1
-        self.panel = pygame.Rect(24, H + 16, w - 48, self.bottom_rect.top - 12 - H - 16)
+        self.last_on = None
         # Jordan (11-03): the shelf in categories (fewer pages to turn): a row of tabs over it.
         self.category = None
         self.cat_buttons = {}
-        tab_w = (self.panel.w - 10 * (len(self.CATEGORIES) - 1)) // len(self.CATEGORIES)
-        for k, (cat, color) in enumerate(self.CATEGORIES):
-            self.cat_buttons[cat] = CommandButton((self.panel.x + k * (tab_w + 10), self.panel.y, tab_w, 50), cat,
-                                                  fonts["label"], (lambda c=cat: self.set_category(c)),
-                                                  bg_color=theme.TAB_OFF, autosize=False)
-        self.panel = pygame.Rect(self.panel.x, self.panel.y + 62, self.panel.w, self.panel.h - 62)
-        self.btn_back = CommandButton((16, 14, 140, 56), "EXIT", fonts["button"], self.exit_shop,
-                                      bg_color=theme.BACK, autosize=False)
-        self.btn_buy_tab = CommandButton((w // 2 - 170, 14, 160, 56), "BUY", fonts["button"],
-                                         lambda: self.set_mode("BUY"), bg_color=theme.TAB_OFF, autosize=False)
-        self.btn_sell_tab = CommandButton((w // 2 + 10, 14, 160, 56), "SELL", fonts["button"],
-                                          lambda: self.set_mode("SELL"), bg_color=theme.TAB_OFF, autosize=False)
-        foot = self.panel.bottom - 50
-        self.btn_prev = CommandButton((self.panel.x, foot, 80, 50), "<", fonts["button"], self.prev_page,
-                                      bg_color=theme.ACCENT["mart"], autosize=False)
-        self.btn_next = CommandButton((self.panel.right - 80, foot, 80, 50), ">", fonts["button"], self.next_page,
-                                      bg_color=theme.ACCENT["mart"], autosize=False)
-        self.card_h, self.cols = 52, 3  # (three columns of compact cards: fewer pages to turn)
+        gap = 8
+        tab_w = (w - 48 - gap * (len(self.CATEGORIES) - 1)) // len(self.CATEGORIES)
+        for k, (cat, _color) in enumerate(self.CATEGORIES):
+            self.cat_buttons[cat] = RpgButton((24 + k * (tab_w + gap), 84, tab_w, 50), cat, fonts["caption"],
+                                              (lambda c=cat: self.set_category(c)), accent=ACCENT,
+                                              icon=g.assets.get_item_image(self.CATEGORY_ICON[cat]))
+        self.info_rect = pygame.Rect(24, 148, 340, g.height - 172)
+        self.frame_rect = pygame.Rect(378, 148, w - 402, g.height - 172)
+        self.panel = self.frame_rect.inflate(-40, -40)
+        self.btn_back = RpgButton((24, 16, 150, 50), "EXIT", fonts["button"], self.exit_shop)
+        self.btn_buy_tab = RpgButton((190, 16, 120, 50), "BUY", fonts["button"], lambda: self.set_mode("BUY"), accent=ACCENT, gem=False)
+        self.btn_sell_tab = RpgButton((318, 16, 120, 50), "SELL", fonts["button"], lambda: self.set_mode("SELL"), accent=ACCENT, gem=False)
+        foot = self.panel.bottom - 46
+        self.btn_prev = RpgButton((self.panel.centerx - 180, foot, 80, 46), "<", fonts["button"], self.prev_page, accent=ACCENT)
+        self.btn_next = RpgButton((self.panel.centerx + 100, foot, 80, 46), ">", fonts["button"], self.next_page, accent=ACCENT)
+        self.card_h, self.cols = 54, 2
         rows = max(1, (self.panel.h - 62 + 10) // (self.card_h + 10))
         self.items_per_page = rows * self.cols
         self._build_tm_bar(fonts)
-        # the quantity card
-        self.qty_rect = pygame.Rect(0, 0, min(760, w - 60), 380)
-        self.qty_rect.center = (w // 2, (self.panel.top + self.bottom_rect.top) // 2)
-        q = self.qty_rect
-        by = q.y + 150
+        # the quantity
+        self.qty_rect = q = self.frame_rect
         self.qty_buttons = [
-            CommandButton((q.x + 40 + k * 120, by, 110, 56), label, fonts["button"], cb,
-                          bg_color=theme.RUN, autosize=False)
+            RpgButton((q.centerx - 303 + k * 154, q.y + 200, 144, 60), label, fonts["button"], cb, accent=ACCENT, gem=False)
             for k, (label, cb) in enumerate((("-1", lambda: self.change_qty(-1)), ("+1", lambda: self.change_qty(1)),
                                              ("+10", lambda: self.change_qty(10)), ("MAX", self.max_qty)))]
         self.pay = "MONEY"   # (Paldea's shops take League Points too, $1 = 1 LP: Scarlet's; Jordan 12-15)
-        self.btn_pay = CommandButton((q.x + 110, q.y + 96, 420, 44), "PAY WITH: MONEY", fonts["label"], self.toggle_pay,
-                                     bg_color=theme.BAG, autosize=False)
-        self.btn_yes = CommandButton((q.centerx - 230, q.bottom - 76, 210, 60), "BUY", fonts["button"],
-                                     self.confirm_purchase, bg_color=theme.POKEMON, autosize=False)
-        self.btn_no = CommandButton((q.centerx + 20, q.bottom - 76, 210, 60), "CANCEL", fonts["button"],
-                                    self.cancel_purchase, bg_color=theme.BACK, autosize=False)
+        self.btn_pay = RpgButton((q.centerx - 210, q.y + 276, 420, 46), "PAY WITH: MONEY", fonts["label"], self.toggle_pay)
+        self.btn_yes = RpgButton((q.centerx - 270, q.bottom - 96, 260, 66), "BUY", fonts["button"], self.confirm_purchase,
+                                 accent=(60, 150, 70))
+        self.btn_no = RpgButton((q.centerx + 10, q.bottom - 96, 260, 66), "CANCEL", fonts["button"], self.cancel_purchase,
+                                accent=(176, 60, 50))
 
     # ---------------------------------------------------------------- the TM shelf: sort and filter (Jordan, 11-18)
     TM_SORTS = ("NUMBER", "POWER", "TYPE", "KIND")
@@ -315,22 +301,22 @@ class PokeMartState(GameState):
         self.type_open = False
         p, gap = self.panel, 10
         bw = (p.w - 2 * gap) // 3
-        mk = lambda k, cb: CommandButton((p.x + k * (bw + gap), p.y, bw, 46), "", fonts["label"], cb,
-                                         bg_color=theme.TAB_OFF, autosize=False)
+        mk = lambda k, cb: RpgButton((p.x + k * (bw + gap), p.y, bw, 46), "", fonts["label"], cb, accent=ACCENT)
         self.btn_tm_sort = mk(0, self.cycle_tm_sort)
         self.btn_tm_type = mk(1, self.toggle_type_menu)
         self.btn_tm_kind = mk(2, self.cycle_tm_kind)
         from src.states.battle import TrainerBattleState
-        chips = [("ALL", theme.BACK)] + [(t, TrainerBattleState.TYPE_COLORS.get(t, theme.TAB_OFF)) for t in self.TYPES]
+        chips = [("ALL", rpg.GOLD)] + [(t, TrainerBattleState.TYPE_COLORS.get(t, rpg.GOLD)) for t in self.TYPES]
         cols, ch = 6, 50
         cw = (p.w - (cols - 1) * gap) // cols
         top = p.y + self.TM_BAR_H + 8
         self.type_buttons = []
         for k, (t, color) in enumerate(chips):
             r, c = divmod(k, cols)
-            self.type_buttons.append(CommandButton((p.x + c * (cw + gap), top + r * (ch + gap), cw, ch), t,
-                                                   fonts["caption"], (lambda t=t: self.set_tm_type(t)),
-                                                   bg_color=color, autosize=False))
+            chip = RpgButton((p.x + c * (cw + gap), top + r * (ch + gap), cw, ch), t, fonts["caption"],
+                             (lambda t=t: self.set_tm_type(t)), accent=color, gem=False)
+            chip.active = True   # (each in its type's colour)
+            self.type_buttons.append(chip)
         self._label_tm_bar()
 
     def _label_tm_bar(self):
@@ -338,10 +324,10 @@ class PokeMartState(GameState):
         self.btn_tm_sort.text = f"SORT: {self.tm_sort}"
         self.btn_tm_type.text = f"TYPE: {self.tm_type}"
         self.btn_tm_kind.text = f"KIND: {self.tm_kind}"
-        self.btn_tm_sort.bg_color = theme.TAB_OFF if self.tm_sort == "NUMBER" else theme.BAG
-        self.btn_tm_type.bg_color = theme.TAB_OFF if self.tm_type == "ALL" else TrainerBattleState.TYPE_COLORS.get(
-            self.tm_type, theme.BAG)
-        self.btn_tm_kind.bg_color = theme.TAB_OFF if self.tm_kind == "ALL" else theme.BAG
+        self.btn_tm_sort.active = self.tm_sort != "NUMBER"
+        self.btn_tm_type.active = self.tm_type != "ALL"
+        self.btn_tm_type.accent = TrainerBattleState.TYPE_COLORS.get(self.tm_type, ACCENT)
+        self.btn_tm_kind.active = self.tm_kind != "ALL"
         self.game.__dict__["_tm_shelf"] = {"sort": self.tm_sort, "type": self.tm_type, "kind": self.tm_kind}
 
     def _tm_shelf_on(self):
@@ -416,6 +402,8 @@ class PokeMartState(GameState):
 
     CATEGORIES = (("BALLS", theme.RUN), ("MEDICINE", theme.POKEMON), ("BATTLE", theme.FIGHT),
                   ("EVOLUTION", theme.MEGA), ("TMs", theme.BAG), ("OTHER", theme.BACK), ("MATERIALS", theme.POKEMON))
+    CATEGORY_ICON = {"BALLS": "POKE_BALL", "MEDICINE": "POTION", "BATTLE": "X_ATTACK", "EVOLUTION": "FIRE_STONE", "TMs": "TM001",
+                     "OTHER": "REPEL", "MATERIALS": "NUGGET"}
     MATERIAL = "MATERIAL:"   # (a Pokemon material in the SELL list, by its name: Let's Go's, Jordan 12-15 - src/world/paldea_lp.py)
 
     def category_of(self, item):
@@ -468,17 +456,19 @@ class PokeMartState(GameState):
     def refresh_buttons(self):
         ui = self.game.ui_manager
         ui.elements.clear()
-        self.btn_buy_tab.bg_color = theme.BAG if self.mode == "BUY" else theme.TAB_OFF
-        self.btn_sell_tab.bg_color = theme.BAG if self.mode == "SELL" else theme.TAB_OFF
+        self.btn_buy_tab.active = self.mode == "BUY"
+        self.btn_sell_tab.active = self.mode == "SELL"
         for b in (self.btn_back, self.btn_buy_tab, self.btn_sell_tab):
             ui.add_element(b)
         self.shop_buttons = []
         self._list()  # (picks a category with items in it)
         cats = self._categories()
-        for cat, color in self.CATEGORIES:
+        for cat, _color in self.CATEGORIES:
             btn = self.cat_buttons[cat]
             btn.set_visibility(self.phase != "QTY" and cat in cats)
-            btn.bg_color = color if cat == self.category else theme.TAB_OFF
+            btn.active = cat == self.category
+            if cat in cats:   # (side by side, no gaps for what isn't here)
+                btn.rect.x = 24 + cats.index(cat) * (btn.rect.w + 8)
             if btn.visible:
                 ui.add_element(btn)
         if self.phase == "QTY":
@@ -713,34 +703,42 @@ class PokeMartState(GameState):
             screen.blit(self.bg, (0, 0))
             self.game.ui_manager.draw(screen)
             return
-        accent = theme.ACCENT["mart"]
-        theme.menu_background(screen, accent, "POKé MART", fonts["button"], title_x=176)
+        rpg.leather_background(screen, ACCENT)
         story = self.game.story_manager
         purse = f"${story.money:,}"
         if self._takes_lp():   # (money and League Points side by side)
             from src.world import paldea_lp
             purse += f"   {paldea_lp.lp(story):,} LP"
-        purse_font = fonts["button"] if fonts["button"].size(purse)[0] <= w - 48 - self.btn_sell_tab.rect.right else fonts["label"]
-        Utils.draw_text_outline(screen, purse, purse_font, WHITE, w - 24, theme.HEADER_H // 2 - 4,
-                                align="right", outline_color=theme.shade(accent, 0.45), thickness=3)
+        pf = fonts["button"] if fonts["button"].size(purse)[0] <= 260 else fonts["label"]
+        plate = pygame.Rect(0, 18, pf.size(purse)[0] + 64, 46)
+        plate.right = w - 24
+        rpg.ribbon(screen, (self.btn_sell_tab.rect.right + plate.x) // 2, 12, "POKé MART", fonts["button"], ACCENT, min_w=280)
+        rpg.inset(screen, plate, fill=rpg.LEATHER_DARK, line=rpg.GOLD)
+        rpg.coin(screen, (plate.x + 26, plate.centery))
+        rpg.gold_text(screen, purse, pf, plate.right - 16, plate.centery, align="right", color=rpg.GOLD_LIGHT)
         for b in (self.btn_back, self.btn_buy_tab, self.btn_sell_tab):
             b.draw(screen)
         if self.phase != "QTY":
             for b in self.cat_buttons.values():
                 if b.visible:
                     b.draw(screen)
+        rpg.gilded_frame(screen, self.info_rect, ACCENT)
+        rpg.gilded_frame(screen, self.frame_rect, ACCENT)
 
-        hovered = None
         if self.phase == "QTY":
+            self._draw_info(self.pending_item)
             self._draw_qty()
         else:
-            mouse = pygame.mouse.get_pos()
+            on = rpg.pointed(self.shop_buttons)
+            if on is not None:
+                self.last_on = on.item_key
+            shown = [b.item_key for b in self.shop_buttons]
+            self._draw_info(self.last_on if self.last_on in shown else shown[0] if shown else None)
             for btn in self.shop_buttons:
-                self._draw_card(btn)
-                if btn.rect.collidepoint(mouse):
-                    hovered = btn.item_key
+                self._draw_card(btn, btn is on)
             items = self._list()
             pages = max(1, (len(items) + self.items_per_page - 1) // self.items_per_page)
+            note = None
             if self._tm_shelf_on():
                 for b in (self.btn_tm_sort, self.btn_tm_type, self.btn_tm_kind):
                     b.draw(screen)
@@ -749,83 +747,73 @@ class PokeMartState(GameState):
                         b.draw(screen)
                     items, pages = [None], 1
                 elif not items and self._list_unfiltered():
-                    theme.shadow_text(screen, "No TMs match. Change TYPE or KIND.", fonts["s_med"],
-                                      self.panel.centerx, self.panel.centery, color=(200, 206, 222),
-                                      shadow=theme.MENU_BG, align="center")
-                    items = [None]
-            if not items:
-                msg = "Nothing in your Bag to sell." if self.mode == "SELL" else "Sold out!"
-                theme.shadow_text(screen, msg, fonts["s_med"], self.panel.centerx, self.panel.centery,
-                                  color=(200, 206, 222), shadow=theme.MENU_BG, align="center")
+                    note = "No TMs match. Change TYPE or KIND."
+            if note or not items:
+                rpg.ink_text(screen, note or ("Nothing in your Bag to sell." if self.mode == "SELL" else "Sold out!"), fonts["s_med"],
+                             *self.panel.center, align="center", color=rpg.INK_DIM)
             elif pages > 1:
                 self.btn_prev.draw(screen)
                 self.btn_next.draw(screen)
-                Utils.draw_text_outline(screen, f"Page {self.current_page + 1}/{pages}", fonts["label"], WHITE,
-                                        self.panel.centerx, self.btn_prev.rect.centery)
+                rpg.gold_text(screen, f"{self.current_page + 1} / {pages}", fonts["s_med"], self.panel.centerx,
+                              self.btn_prev.rect.centery, align="center")
         if self.dialogue_box.visible:
             self.dialogue_box.draw(screen)
-        else:  # the text box: what the item under the pointer does
-            if hovered:
-                line = (f"{self._name(hovered)}: left by a wild Pokemon you beat." if hovered.startswith(self.MATERIAL)
-                        else f"{self._name(hovered)}: {itemlib.describe(hovered) or 'A useful item.'}")
-            elif self.phase == "QTY":
-                line = "How many? Then BUY." if self.mode == "BUY" else "How many? Then SELL."
-            else:
-                line = "What would you like?" if self.mode == "BUY" else "What would you like to sell?"
-            from src.ui.dialogue import wrap_text
-            rows = wrap_text(line, fonts["dialog"], self.bottom_rect.w - 80)[:2]
-            theme.draw_textbox(screen, self.bottom_rect)
-            lh = int(fonts["dialog"].get_linesize() * 1.2)
-            top = self.bottom_rect.centery - lh * len(rows) // 2
-            for k, row in enumerate(rows):
-                theme.shadow_text(screen, row, fonts["dialog"], self.bottom_rect.x + 40, top + k * lh)
 
-    def _draw_card(self, btn):
+    def _draw_info(self, item):
+        """The left side: the item you're on, what it costs and what it does."""
+        screen, f, r = self.game.screen, self.game.assets.fonts, self.info_rect
+        spot = pygame.Rect(r.x + 22, r.y + 22, r.w - 44, 180)
+        rpg.inset(screen, spot, fill=theme.mix(ACCENT, rpg.LEATHER_DARK, 0.82), line=rpg.GOLD_DARK)
+        rpg.poke_ball(screen, spot.center, 76, rpg.GOLD, 34)
+        if item is None:
+            return
+        icon = self._icon(item, 112)
+        if icon:
+            rpg.shine(screen, spot.center, 70, ACCENT)
+            screen.blit(icon, icon.get_rect(center=spot.center))
+        name = self._name(item)
+        nf = next((x for x in (f["s_med"], f["label"]) if x.size(name)[0] <= r.w - 40), f["caption"])
+        rpg.gold_text(screen, name, nf, r.centerx, spot.bottom + 32, align="center", color=rpg.GOLD_LIGHT)
+        price = self._cash(self._unit_price(item))
+        rpg.ink_text(screen, price if self.mode == "BUY" else f"Sells for {price}", f["label"], r.centerx, spot.bottom + 64, align="center")
+        rpg.ink_text(screen, f"You have {self._have(item)}", f["caption"], r.centerx, spot.bottom + 92, align="center", color=rpg.INK_DIM)
+        rpg.divider(screen, r.x + 36, spot.bottom + 114, r.w - 72, gem=ACCENT)
+        text = ("Left by a wild Pokemon you beat." if item.startswith(self.MATERIAL) else itemlib.describe(item) or "A useful item.")
+        rpg.wrapped(screen, text, f["label"], r.x + 26, spot.bottom + 142, r.w - 52, step=29, rows=6)
+
+    def _draw_card(self, btn, on=False):
         """An item on the shelf: icon, name, how many you have, the price."""
         screen, fonts = self.game.screen, self.game.assets.fonts
         item, r = btn.item_key, btn.rect
-        theme.card(screen, r, hover=r.collidepoint(pygame.mouse.get_pos()), accent=theme.ACCENT["mart"])
-        icon = self._icon(item, 38)
+        rpg.inset(screen, r, fill=theme.mix(ACCENT, rpg.LEATHER, 0.55) if on else rpg.LEATHER, line=rpg.GOLD if on else rpg.GOLD_DARK)
+        if on:
+            pygame.draw.rect(screen, rpg.GOLD, r, 2, border_radius=6)
+        icon = self._icon(item, 40)
         if icon:
-            screen.blit(icon, icon.get_rect(center=(r.x + 30, r.centery)))
-        price = self._unit_price(item)
-        label = f"${price:,}" if self.mode == "BUY" else f"sells ${price:,}"
-        name = self._name(item)  # the name on top, "In Bag" and the price below it
-        room = r.w - 56 - 12
+            screen.blit(icon, icon.get_rect(center=(r.x + 32, r.centery)))
+        price = f"${self._unit_price(item):,}"
+        name = self._name(item)
+        room = r.w - 62 - 28 - fonts["label"].size(price)[0]
         font = fonts["label"] if fonts["label"].size(name)[0] <= room else fonts["caption"]
-        theme.shadow_text(screen, name, font, r.x + 56, r.y + 4)
+        x, low = r.x + 62, r.bottom - 15
+        rpg.ink_text(screen, name, font, x, r.y + 18)
+        rpg.gold_text(screen, price, fonts["label"], r.right - 14, r.centery, align="right")
         from src.pokemon import tms
         if tms.is_tm(item):  # (a TM: its move's type chip, then Physical / Special and the power, or Status)
-            from src.states.battle import TrainerBattleState
             mtype, power, kind = self._tm_move(item)
-            chip = fonts["caption"].render(mtype, True, WHITE)
-            cr = pygame.Rect(r.x + 56, r.bottom - 24, chip.get_width() + 12, 20)
-            pygame.draw.rect(screen, TrainerBattleState.TYPE_COLORS.get(mtype, (120, 120, 120)), cr, border_radius=6)
-            screen.blit(chip, chip.get_rect(center=cr.center))
+            tw = theme.type_tag(screen, mtype, rpg.type_color(mtype), fonts["caption"], x, low - 11, h=22)
             what = "Status" if kind == "STATUS" else f"{kind[:3].title()} {power or '-'}"
-            theme.shadow_text(screen, what, fonts["caption"], cr.right + 8, r.bottom - 22, color=(110, 116, 136))
+            rpg.ink_text(screen, what, fonts["caption"], x + tw + 10, low, color=rpg.INK_DIM)
         else:
-            theme.shadow_text(screen, f"In Bag: {self._have(item)}", fonts["caption"], r.x + 56, r.bottom - 22,
-                              color=(110, 116, 136))
-        theme.shadow_text(screen, label, fonts["caption"], r.right - 14, r.bottom - 22, color=(176, 120, 16),
-                          align="right")
+            rpg.ink_text(screen, f"In Bag: {self._have(item)}", fonts["caption"], x, low, color=rpg.INK_DIM)
 
     def _draw_qty(self):
-        """The quantity card: the item, -1 / +1 / +10 / MAX, the sum, BUY / CANCEL."""
-        screen, fonts = self.game.screen, self.game.assets.fonts
-        q = self.qty_rect
-        item = self.pending_item
-        theme.card(screen, q, selected=True, accent=theme.ACCENT["mart"], radius=16)
-        icon = self._icon(item, 64)
-        if icon:
-            screen.blit(icon, (q.x + 30, q.y + 26))
+        """How many: -1 / +1 / +10 / MAX, what it comes to, BUY / CANCEL."""
+        screen, fonts, q = self.game.screen, self.game.assets.fonts, self.qty_rect
         verb = "BUY" if self.mode == "BUY" else "SELL"
-        theme.shadow_text(screen, f"{verb} {self._name(item).upper()}", fonts["button"], q.x + 110, q.y + 26)
-        price = self._unit_price(item)
-        cash = self._cash
-        theme.shadow_text(screen, f"{cash(price)} each   (you have {self._have(item)})", fonts["label"], q.x + 110,
-                          q.y + 66, color=(110, 116, 136))
-        theme.shadow_text(screen, f"x{self.qty}", fonts["big"], q.right - 40, q.y + 150, align="right")
+        cash, price = self._cash, self._unit_price(self.pending_item)
+        rpg.gold_text(screen, f"{verb} HOW MANY?", fonts["button"], q.centerx, q.y + 46, align="center")
+        rpg.ink_text(screen, f"x{self.qty}", fonts["big"], q.centerx, q.y + 128, align="center")
         for b in self.qty_buttons:
             b.draw(screen)
         if self._takes_lp():
@@ -833,10 +821,12 @@ class PokeMartState(GameState):
         total = price * self.qty
         money = self._purse()
         after = money - total if self.mode == "BUY" else money + total
-        theme.shadow_text(screen, f"{self.qty} x {cash(price)} = {cash(total)}", fonts["s_med"], q.centerx, q.y + 240,
-                          align="center")
-        sign = "-" if self.mode == "BUY" else "+"
-        theme.shadow_text(screen, f"{'League Points' if self._by_lp() else 'Money'}: {cash(money)} {sign} {cash(total)} = {cash(after)}", fonts["label"], q.centerx,
-                          q.y + 272, color=theme.HP_RED if after < 0 else (110, 116, 136), align="center")
+        rpg.divider(screen, q.x + 60, q.y + 342, q.w - 120, gem=ACCENT)
+        for k, (word, value, col) in enumerate((("Total", cash(total), rpg.GOLD_LIGHT),
+                                                ("League Points left" if self._by_lp() else "Money after", cash(after),
+                                                 (255, 120, 100) if after < 0 else rpg.INK))):
+            y = q.y + 376 + 40 * k
+            rpg.ink_text(screen, word, fonts["s_med"], q.centerx - 260, y, color=rpg.INK_DIM)
+            rpg.ink_text(screen, value, fonts["s_med"], q.centerx + 260, y, align="right", color=col)
         self.btn_yes.draw(screen)
         self.btn_no.draw(screen)

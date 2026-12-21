@@ -2,12 +2,71 @@
 
 import pygame
 from src.states.base import GameState
-from src.ui.panels import PartySlotUI, CommandButton
-from src.ui import theme
+from src.ui.panels import PartySlotUI
+from src.ui import rpg, theme
+from src.ui.rpg import RpgButton
+from src.ui.mon_tags import draw_shiny_star, fit_sprite
 from src.ui.dialogue import ClassicDialogueBox
 from src.utils import Utils
-from src.config import WHITE
 from src.states.systems.summary import PokemonDetailState
+
+
+ACCENT = (52, 140, 84)
+TOP = 84
+
+
+class PartyCard(PartySlotUI):
+    """One of your six in the Royal RPG look (UI polish batch 7, 12-20): the Pokemon on a stage in its type's colour,
+    its name, level, types, status, hearts and HP, and what it holds; gold when picked, red when fainted."""
+
+    def draw(self, surface):
+        r, f = self.rect, self.game.assets.fonts
+        p = self.pokemon
+        if not p:
+            rpg.inset(surface, r, fill=rpg.LEATHER_DARK, line=(70, 54, 36), alpha=150)
+            rpg.poke_ball(surface, r.center, r.h // 2 - 22, rpg.GOLD, 16)
+            return
+        egg = getattr(p, "is_egg", False)
+        fainted = not egg and p.current_hp <= 0
+        on = getattr(self, "selected", False) or rpg.pointed([self]) is self
+        color = (150, 44, 44) if fainted else rpg.type_color((p.types or ["Normal"])[0]) if not egg else ACCENT
+        fill = theme.mix((110, 34, 34), rpg.LEATHER, 0.5) if fainted else theme.mix(color, rpg.LEATHER, 0.62 if on else 0.88)
+        rpg.gilded_frame(surface, r, color, fill=fill, gems=on)
+        if getattr(self, "selected", False):
+            pygame.draw.rect(surface, rpg.GOLD_LIGHT, r, 3, border_radius=10)
+        spot = pygame.Rect(r.x + 14, r.y + 14, r.h - 28, r.h - 28)
+        rpg.stage(surface, spot, color)
+        art = p.image or p.sidebar_image
+        if art:
+            spr = fit_sprite(art, spot.w - 6, spot.h - 6)
+            surface.blit(spr, spr.get_rect(center=spot.center))
+        x = spot.right + 18
+        if egg:
+            rpg.gold_text(surface, "Egg", f["s_med"], x, r.centery, color=rpg.GOLD_LIGHT)
+            return
+        name, y = p.display_name.title(), r.y + 32
+        lv = f"Lv {p.level}" + (" MAX" if p.level >= p.MAX_LEVEL else "")
+        nf = f["s_med"] if f["s_med"].size(name)[0] <= r.right - x - 150 else f["label"]
+        nr = rpg.ink_text(surface, name, nf, x, y)
+        from src.pokemon import affection, breeding
+        theme.draw_gender(surface, breeding.gender_of(self.game, p), nr.right + 8, y - 10, 18)
+        if getattr(p, "is_shiny", False):
+            draw_shiny_star(surface, nr.right + 42, y - 1, 9)
+        rpg.gold_text(surface, lv, f["label"], r.right - 20, y, align="right")
+        tx = x
+        for t in (p.types or [])[:2]:
+            tx += theme.type_tag(surface, t.upper(), rpg.type_color(t), f["caption"], tx, r.y + 52, h=24) + 6
+        theme.status_tag(surface, "faint" if fainted else getattr(p, "status", None), f["caption"], tx + 4, r.y + 51)
+        if affection.hearts(p) > 0:  # (Pokemon-Amie hearts, once it has any)
+            from src.ui.hearts import draw_hearts
+            draw_hearts(surface, p, r.right - 62, r.y + 64, size=12)
+        icon = self.game.assets.get_item_image(p.held_item) if getattr(p, "held_item", None) else None
+        if icon:   # (what it holds, in the stage's corner)
+            icon = pygame.transform.scale(icon, (32, 32))
+            surface.blit(icon, icon.get_rect(bottomright=(spot.right + 6, spot.bottom + 6)))
+        by = r.bottom - 52
+        hw = theme.hp_label(surface, x, by - 1, 18)
+        theme.hp_bar(surface, x + hw + 2, by, r.right - 24 - x - hw - 2, p.current_hp, p.get_max_hp(), f["caption"], h=10)
 
 
 # [REF-0020: Party Menu System]
@@ -37,9 +96,9 @@ class PokemonPartyMenuState(GameState):
         self.game.ui_manager.elements.clear()
         self.slots = []
 
-        # The menu frame: a 2 x 3 grid of cards under the header, the text box at the bottom.
-        gap = 14
-        start_y = theme.HEADER_H + 16
+        # A 2 x 3 grid of cards under the title, the message along the bottom.
+        gap = 12
+        start_y = TOP
         slot_w = (self.game.width - 48 - gap) // 2
         slot_h = (self.bottom_rect.top - 12 - start_y - 2 * gap) // 3
         team = getattr(self.game.story_manager, "player_team", [])[:6]
@@ -52,7 +111,7 @@ class PokemonPartyMenuState(GameState):
             slot_rect = pygame.Rect(x, y, slot_w, slot_h)
             pokemon = team[i] if i < len(team) else None
 
-            slot = PartySlotUI(slot_rect, pokemon, i, self._slot_clicked, self.game)
+            slot = PartyCard(slot_rect, pokemon, i, self._slot_clicked, self.game)
             self.slots.append(slot)
             self.game.ui_manager.add_element(slot)
 
@@ -61,28 +120,27 @@ class PokemonPartyMenuState(GameState):
         f = self.game.assets.fonts
         if self.context != "forced_switch":
             w = 200
-            self.cancel_btn = CommandButton((self.bottom_rect.right - w - 28, self.bottom_rect.centery - 36, w, 68),
-                                            "CANCEL", f["button"], self._cancel, bg_color=theme.BACK, autosize=False)
+            self.cancel_btn = RpgButton((self.bottom_rect.right - w - 48, self.bottom_rect.centery - 34, w, 68),
+                                        "CANCEL", f["button"], self._cancel)
             self.game.ui_manager.add_element(self.cancel_btn)
 
         # Tap a Pokemon: a small menu beside it (SUMMARY, MOVE / SWITCH). Tapping anywhere else
         # closes it; tapping another Pokemon opens it there.
         self.popup_rect = pygame.Rect(0, 0, 220, 176)
-        self.btn_summary = CommandButton((0, 0, 196, 54), "SUMMARY", f["label"], self._show_summary,
-                                         bg_color=theme.RUN, visible=False, autosize=False)
-        self.btn_switch = CommandButton((0, 0, 196, 54), "MOVE" if self.context == "normal" else "SWITCH",
-                                        f["label"], self._confirm_switch, bg_color=theme.POKEMON, visible=False,
-                                        autosize=False)
+        self.btn_summary = RpgButton((0, 0, 196, 54), "SUMMARY", f["label"], self._show_summary, accent=theme.RUN,
+                                     visible=False)
+        self.btn_switch = RpgButton((0, 0, 196, 54), "MOVE" if self.context == "normal" else "SWITCH", f["label"],
+                                    self._confirm_switch, accent=ACCENT, visible=False)
 
         # (12-13) a field move it knows - Dig, Teleport, Sweet Scent (src/world/field_moves.py) - one button each,
         # under SUMMARY / MOVE; only on the overworld's own party screen
         from src.world import field_moves
-        self.field_buttons = {m: CommandButton((0, 0, 196, 54), field_moves.LABEL[m], f["label"],
-                                               (lambda m=m: self._field_move(m)), bg_color=theme.MEGA, visible=False,
-                                               autosize=False) for m in field_moves.FIELD}
+        self.field_buttons = {m: RpgButton((0, 0, 196, 54), field_moves.LABEL[m], f["label"],
+                                           (lambda m=m: self._field_move(m)), accent=theme.MEGA, visible=False)
+                              for m in field_moves.FIELD}
         # (12-14, Alola gap G4) Pokemon Refresh, as on Sun / Moon's lower screen - src/states/refresh.py
-        self.btn_refresh = CommandButton((0, 0, 196, 54), "REFRESH", f["label"], self._refresh,
-                                         bg_color=theme.FIGHT, visible=False, autosize=False)
+        self.btn_refresh = RpgButton((0, 0, 196, 54), "REFRESH", f["label"], self._refresh, accent=theme.FIGHT,
+                                     visible=False)
         self.popup_buttons = [self.btn_switch, self.btn_summary, self.btn_refresh] + list(self.field_buttons.values())
         for btn in self.popup_buttons:
             self.game.ui_manager.add_element(btn)
@@ -142,8 +200,8 @@ class PokemonPartyMenuState(GameState):
         moves = self._field_known(index)
         refresh = self._refresh_here(index)
         pr.h = 176 + 62 * (len(moves) + refresh)
-        pr.y = min(max(theme.HEADER_H + 8, slot.centery - pr.h // 2), self.bottom_rect.top - 8 - pr.h)
-        pr.x = slot.right - pr.w - 12 if index % 2 == 0 else slot.left + 12
+        pr.y = min(max(TOP, slot.centery - pr.h // 2), self.bottom_rect.top - 8 - pr.h)
+        pr.x = slot.right - pr.w - 12   # (its picture and name stay in view)
         self.btn_summary.rect.topleft = (pr.x + 12, pr.y + 50)
         self.btn_switch.rect.topleft = (pr.x + 12, pr.y + 112)
         self.btn_switch.set_visibility(True)
@@ -263,14 +321,12 @@ class PokemonPartyMenuState(GameState):
         """A green ABLE or grey NO EFFECT tag at the card's right, under its level."""
         f = self.game.assets.fonts["caption"]
         text = text or ("ABLE" if ok else "NO EFFECT")
-        color = theme.POKEMON if ok else (132, 136, 150)
+        color = (84, 190, 104) if ok else (150, 138, 122)
         tag = pygame.Rect(0, 0, f.size(text)[0] + 24, f.get_height() + 10)
-        tag.topright = (rect.right - 14, rect.y + 48)
-        pygame.draw.rect(screen, theme.shade(color, 0.6), tag.move(0, 3), border_radius=9)
-        pygame.draw.rect(screen, color, tag, border_radius=9)
-        pygame.draw.rect(screen, theme.shade(color, 0.55), tag, 2, border_radius=9)
-        Utils.draw_text_outline(screen, text, f, WHITE, tag.centerx, tag.centery,
-                                outline_color=theme.shade(color, 0.5), thickness=2)
+        tag.topright = (rect.right - 16, rect.y + 50)
+        pygame.draw.rect(screen, theme.mix(color, rpg.LEATHER_DARK, 0.6), tag, border_radius=7)
+        pygame.draw.rect(screen, color, tag, 2, border_radius=7)
+        rpg.ink_text(screen, text, f, tag.centerx, tag.centery, align="center", color=rpg.INK if ok else rpg.INK_DIM)
 
     def _return(self):
         from src.states.overworld import PlayState
@@ -289,14 +345,15 @@ class PokemonPartyMenuState(GameState):
             self.dialogue_box.update()
 
     def draw(self):
-        """The menu frame (src/ui/theme.py) in green: six cards, the message in the text box."""
+        """Six gilded cards, the message along the bottom."""
         screen = self.game.screen
         f = self.game.assets.fonts
-        theme.menu_background(screen, theme.ACCENT["party"], "POKéMON", f["button"], title_x=24)
+        rpg.leather_background(screen, ACCENT)
+        rpg.ribbon(screen, self.game.width // 2, 12, "POKéMON", f["button"], ACCENT)
         if not self.dialogue_box.visible:
-            theme.draw_textbox(screen, self.bottom_rect)
-            theme.shadow_text(screen, self.message, f["dialog"], self.bottom_rect.x + 40,
-                              self.bottom_rect.centery - f["dialog"].get_height() // 2)
+            bar = self.bottom_rect.inflate(-48, -36)
+            rpg.gilded_frame(screen, bar, ACCENT)
+            rpg.ink_text(screen, self.message, f["dialog"], bar.x + 40, bar.centery)
 
         if self.move_swap_index is not None and self.move_swap_index < len(self.slots):
             for slot in self.slots:
@@ -317,7 +374,9 @@ class PokemonPartyMenuState(GameState):
         if self.popup_active:  # the menu over the cards, then its buttons on top
             team = getattr(self.game.story_manager, "player_team", [])
             name = team[self.selected_slot_index].display_name.upper() if 0 <= self.selected_slot_index < len(team) else ""
-            theme.popup_panel(screen, self.popup_rect, name, f["label"])
+            rpg.gilded_frame(screen, self.popup_rect, ACCENT, fill=rpg.LEATHER_DARK)
+            nf = f["label"] if f["label"].size(name)[0] <= self.popup_rect.w - 24 else f["caption"]
+            rpg.gold_text(screen, name, nf, self.popup_rect.centerx, self.popup_rect.y + 28, align="center", color=rpg.GOLD_LIGHT)
             self.btn_summary.draw(screen)
             self.btn_switch.draw(screen)
             if self.btn_refresh.visible:

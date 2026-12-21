@@ -6,11 +6,9 @@ cursor, ENTER / X / SPACE pick, ESC cancels, a tap off it cancels; a long list s
 import pygame
 
 from src.states.base import GameState
-from src.ui import theme
+from src.ui import rpg, theme
 from src.ui.panels import CommandButton
-from src.utils import Utils
 
-ACCENT = (70, 110, 160)
 ROW_H = 40
 PANEL_W = 380
 
@@ -105,29 +103,25 @@ class PickListState(GameState):
         screen, f = self.game.screen, self.game.assets.fonts
         screen.blit(self.backdrop, (0, 0))
         p = self.panel
-        theme.draw_panel(screen, p, radius=12)
-        Utils.draw_text_outline(screen, self.title, f["label"], (255, 214, 64), p.x + 20, p.y + 14, align="left",
-                                outline_color=(14, 14, 18), thickness=2)
-        pygame.draw.line(screen, (255, 255, 255, 60), (p.x + 14, p.y + self.title_h + 6), (p.right - 14, p.y + self.title_h + 6), 1)
+        rpg.gilded_frame(screen, p, rpg.GOLD)
+        rpg.gold_text(screen, self.title, f["label"], p.centerx, p.y + 28, align="center", color=rpg.GOLD_LIGHT)
+        rpg.divider(screen, p.x + 20, p.y + self.title_h + 6, p.w - 40, gem=rpg.GOLD)
         rows = self._all()
         for i, b in enumerate(rows):
             r = b.rect
             if r.x < 0:
                 continue
+            col = (200, 70, 60) if b is self.btn_back else rpg.GOLD
             if i == self.cursor:
-                sel = pygame.Surface(r.size, pygame.SRCALPHA)
-                sel.fill((255, 255, 255, 34))
-                screen.blit(sel, r.topleft)
-                cy = r.centery
-                pygame.draw.polygon(screen, (255, 214, 64), [(r.x + 10, cy - 9), (r.x + 10, cy + 9), (r.x + 22, cy)])
-            col = (200, 70, 70) if b is self.btn_back else theme.theme_color(ACCENT)
-            pygame.draw.rect(screen, col, (r.x + 30, r.centery - 7, 6, 14), border_radius=2)
-            Utils.draw_text_outline(screen, b.text, f["label"], (255, 255, 255), r.x + 46, r.centery - f["label"].get_height() // 2,
-                                    align="left", outline_color=(14, 14, 18), thickness=2)
+                sel = r.inflate(-8, -4)
+                pygame.draw.rect(screen, theme.mix(col, rpg.LEATHER, 0.68), sel, border_radius=6)
+                pygame.draw.rect(screen, rpg.GOLD, sel, 2, border_radius=6)
+            rpg.corner_gem(screen, r.x + 24, r.centery, col, 7 if i == self.cursor else 5)
+            rpg.ink_text(screen, b.text, f["label"], r.x + 44, r.centery, color=rpg.INK if i == self.cursor else (214, 200, 176))
         # (more above / below: small arrows at the panel's edge)
         if self.top > 0:
             cx, y = p.centerx, p.y + self.title_h + 10
-            pygame.draw.polygon(screen, (255, 214, 64), [(cx - 8, y + 6), (cx + 8, y + 6), (cx, y - 2)])
+            pygame.draw.polygon(screen, rpg.GOLD, [(cx - 8, y + 6), (cx + 8, y + 6), (cx, y - 2)])
         if self.top + self.shown < len(rows):
-            cx, y = p.centerx, p.bottom - 8
-            pygame.draw.polygon(screen, (255, 214, 64), [(cx - 8, y - 6), (cx + 8, y - 6), (cx, y + 2)])
+            cx, y = p.centerx, p.bottom - 10
+            pygame.draw.polygon(screen, rpg.GOLD, [(cx - 8, y - 6), (cx + 8, y - 6), (cx, y + 2)])

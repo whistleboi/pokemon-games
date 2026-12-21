@@ -28,19 +28,15 @@ class MainMenuState(GameState):
 
     def __init__(self, game):
         super().__init__(game)
-        from src.ui.panels import CommandButton
-        from src.ui import theme
+        from src.ui import rpg
         f = game.assets.fonts
-        x, w, h, gap = 72, 380, 76, 18
+        x, w, h, gap = 72, 380, 70, 18
         top = game.height // 2 + 10
-        self.btn_new = CommandButton((x, top, w, h), "NEW GAME", f["button"], self.new_game,
-                                     bg_color=theme.POKEMON, autosize=False)
-        self.btn_load = CommandButton((x, top + h + gap, w, h), "LOAD GAME", f["button"], self.load_game,
-                                      bg_color=theme.RUN, autosize=False)
-        self.btn_quit = CommandButton((x, top + 2 * (h + gap), w, h), "QUIT", f["button"], self.quit_game,
-                                      bg_color=theme.BACK, autosize=False)
-        self.btn_join = CommandButton((x + w + 18, top + 2 * (h + gap), 300, h), "JOIN SESSION", f["label"], self.join_session,
-                                      bg_color=theme.MEGA, autosize=False)
+        self.btn_new = rpg.RpgButton((x, top, w, h), "NEW GAME", f["button"], self.new_game, accent=(60, 160, 90))
+        self.btn_load = rpg.RpgButton((x, top + h + gap, w, h), "LOAD GAME", f["button"], self.load_game, accent=(60, 120, 200))
+        self.btn_quit = rpg.RpgButton((x, top + 2 * (h + gap), w, h), "QUIT", f["button"], self.quit_game, accent=(190, 66, 58))
+        self.btn_join = rpg.RpgButton((x + w + 18, top + 2 * (h + gap), 260, h), "JOIN SESSION", f["label"], self.join_session,
+                                      accent=(140, 90, 200))
 
         from src.core import save_slots
         has_saves = bool(os.path.exists(game.data.save_file) and game.data.data.get("story")) \
@@ -128,8 +124,6 @@ class MainMenuState(GameState):
         pass
 
     def draw(self):
-        import math
-        from src.ui import theme
         screen = self.game.screen
         w, h = self.game.width, self.game.height
         t = pygame.time.get_ticks() - self.started
@@ -188,57 +182,89 @@ class MainMenuState(GameState):
         for btn in (self.btn_new, self.btn_load, self.btn_quit, self.btn_join):
             btn.draw(screen)
         hint = "Learn math, catch them all!"
-        theme.shadow_text(screen, hint, self.game.assets.fonts["label"], 72, h - 40, color=(220, 226, 244),
-                          shadow=(10, 16, 36))
+        from src.ui import rpg
+        rpg.ink_text(screen, hint, self.game.assets.fonts["label"], 72, h - 42)
 
 
 def _pick_screen(game, accent, title, step, sprite, name_text, placeholder, arrows, next_label, hint,
-                 footer="Type a name, or keep the one shown."):
-    """Character / rival pick (the menu redesign): a stage card with the sprite and < > at the
-    left, the name card at the right, NEXT in the text box. arrows: (left_rect, right_rect) or None;
-    returns (stage, name_rect, next_rect)."""
-    from src.ui import theme
+                 footer="Type a name, or keep the one shown.", others=None, hits=None):
+    """Character / rival pick (the Royal RPG look): the sprite on a stage with < > at the left, the name card at the right,
+    NEXT in the bar. arrows: (left_rect, right_rect) or None. others: (every sprite, the one picked): small pictures of the ones
+    near it under the name, a tap picks one (hits is filled with [(index, rect)]). Returns (stage, name_rect, next_rect)."""
+    from src.ui import rpg
+    from src.states.systems import fit_sprite
     screen, f = game.screen, game.assets.fonts
     w, h = game.width, game.height
-    theme.menu_background(screen, accent, title, f["button"], title_x=24)
-    Utils.draw_text_outline(screen, step, f["label"], WHITE, w - 24, theme.HEADER_H // 2 - 4, align="right",
-                            outline_color=theme.shade(accent, 0.45), thickness=2)
-    bar = pygame.Rect(16, h - 86, w - 32, 78)
-    stage = pygame.Rect(24, theme.HEADER_H + 16, 560, bar.top - 12 - theme.HEADER_H - 16)
-    theme.card(screen, stage, radius=16)
-    floor = pygame.Rect(0, 0, 380, 70)
-    floor.center = (stage.centerx, stage.bottom - 70)
-    pygame.draw.ellipse(screen, theme.shade(accent, 1.15), floor)
-    pygame.draw.ellipse(screen, theme.shade(accent, 0.7), floor, 4)
+    rpg.leather_background(screen, accent)
+    rpg.ribbon(screen, w // 2, 14, title, f["button"], accent, min_w=420)
+    rpg.ink_text(screen, step, f["label"], w - 28, 40, align="right", color=rpg.INK_DIM)
+    bar = pygame.Rect(20, h - 88, w - 40, 72)
+    stage = pygame.Rect(24, 92, 560, bar.top - 14 - 92)
+    rpg.gilded_frame(screen, stage, accent)
+    inner = stage.inflate(-28, -28)
+    rpg.inset(screen, inner, fill=rpg.theme.mix(accent, rpg.LEATHER_DARK, 0.72), line=rpg.GOLD_DARK)
+    rpg.poke_ball(screen, (stage.centerx, stage.centery - 20), 190, rpg.GOLD, 26)
+    floor = pygame.Rect(0, 0, 360, 60)
+    floor.center = (stage.centerx, stage.bottom - 60)
+    pygame.draw.ellipse(screen, rpg.theme.shade(accent, 0.55), floor)
+    pygame.draw.ellipse(screen, rpg.GOLD, floor, 2)
+    pygame.draw.ellipse(screen, rpg.GOLD_DARK, floor.inflate(-24, -10), 1)
     if sprite:
-        from src.states.systems import fit_sprite
-        img = fit_sprite(sprite, stage.w - 200, stage.h - 70)
-        screen.blit(img, img.get_rect(midbottom=(stage.centerx, floor.centery + 10)))
-    mouse = pygame.mouse.get_pos()
+        img = fit_sprite(sprite, stage.w - 200, stage.h - 80)
+        screen.blit(img, img.get_rect(midbottom=(stage.centerx, floor.centery + 8)))
     if arrows:
         for rect, label in zip(arrows, ("<", ">")):
-            theme.command_button(screen, rect, label, f["button"], accent, hover=rect.collidepoint(mouse))
+            rpg.plate(screen, rect, label, f["button"], accent)
 
-    panel = pygame.Rect(stage.right + 16, stage.y, w - 24 - stage.right - 16, stage.h)
-    theme.card(screen, panel, radius=16)
-    theme.shadow_text(screen, "Name", f["label"], panel.x + 32, panel.y + 40, color=(110, 116, 136))
-    name_rect = pygame.Rect(panel.x + 32, panel.y + 76, panel.w - 64, 70)
-    theme.text_field(screen, name_rect, name_text, f["dialog"], placeholder)
-    from src.ui.dialogue import wrap_text
-    for k, row in enumerate(wrap_text(hint, f["label"], panel.w - 64)):
-        theme.shadow_text(screen, row, f["label"], panel.x + 32, name_rect.bottom + 28 + k * 30,
-                          color=(96, 102, 122))
+    panel = pygame.Rect(stage.right + 14, stage.y, w - 24 - stage.right - 14, stage.h)
+    rpg.gilded_frame(screen, panel, accent)
+    rpg.gold_text(screen, "NAME", f["label"], panel.x + 32, panel.y + 42, color=rpg.GOLD_LIGHT)
+    name_rect = pygame.Rect(panel.x + 32, panel.y + 66, panel.w - 64, 66)
+    rpg.entry_box(screen, name_rect, name_text, f["dialog"])
+    if not name_text:   # (the name you get if you type nothing)
+        rpg.ink_text(screen, placeholder, f["dialog"], name_rect.x + 46, name_rect.centery, color=(140, 122, 100))
+    y = rpg.wrapped(screen, hint, f["label"], panel.x + 32, name_rect.bottom + 38, panel.w - 64, step=30, rows=4, color=rpg.INK_DIM)
+    if hits is not None:
+        hits.clear()
+    if others and len(others[0]) > 1:
+        sprites, at = others
+        n = min(5, len(sprites))
+        first = max(0, min(len(sprites) - n, at - n // 2))
+        cell = (panel.w - 64 - (n - 1) * 10) // max(n, 4)
+        size = (cell, 170)
+        x0, top = panel.centerx - (n * (cell + 10) - 10) // 2, panel.bottom - 34 - size[1]
+        rpg.divider(screen, panel.x + 32, min(top - 42, y + 20), panel.w - 64, gem=accent)
+        rpg.ink_text(screen, f"{at + 1} of {len(sprites)}", f["caption"], panel.centerx, top - 18, align="center", color=rpg.INK_DIM)
+        mouse = pygame.mouse.get_pos()
+        for k in range(n):
+            idx, r = first + k, pygame.Rect(x0 + k * (cell + 10), top, *size)
+            on = idx == at
+            lit = on or r.collidepoint(mouse)
+            rpg.inset(screen, r, fill=rpg.theme.mix(accent, rpg.LEATHER_DARK, 0.6) if lit else rpg.LEATHER_DARK, line=rpg.GOLD_DARK)
+            key = ("pick", id(sprites[idx]), size)
+            small = rpg._CACHE.get(key)
+            if small is None:
+                small = rpg._CACHE[key] = fit_sprite(sprites[idx], size[0] - 14, size[1] - 18)
+            screen.blit(small, small.get_rect(midbottom=(r.centerx, r.bottom - 8)))
+            if lit:
+                pygame.draw.rect(screen, rpg.GOLD, r, 2, border_radius=6)
+            if hits is not None:
+                hits.append((idx, r))
 
-    theme.draw_textbox(screen, bar)
-    next_rect = pygame.Rect(bar.right - 18 - 240, bar.y + 10, 240, bar.h - 26)
-    theme.shadow_text(screen, footer, f["s_med"], bar.x + 32,
-                      bar.centery - f["s_med"].get_height() // 2 - 2)
-    theme.command_button(screen, next_rect, next_label, f["button"], theme.POKEMON,
-                         hover=next_rect.collidepoint(mouse))
+    next_rect = pygame.Rect(bar.right - 24 - 240, bar.y + 10, 240, bar.h - 20)
+    rpg.message_bar(screen, bar, footer, f["s_med"], accent, room=next_rect.x - bar.x)
+    rpg.plate(screen, next_rect, next_label, f["button"], (60, 150, 90), gem=True)
     return stage, name_rect, next_rect
 
 
 # [REF-0056: Character Selection State]
+def _pick_rects(game):
+    """_pick_screen's <, > and NEXT."""
+    mid = (92 + game.height - 102) // 2
+    return (pygame.Rect(52, mid - 36, 64, 72), pygame.Rect(584 - 28 - 64, mid - 36, 64, 72),
+            pygame.Rect(game.width - 20 - 24 - 240, game.height - 78, 240, 52))
+
+
 class CharacterSelectionState(GameState):
     uses_keyboard = True  # its own arrow/Enter/typing handling
 
@@ -268,11 +294,8 @@ class CharacterSelectionState(GameState):
             w = int(front.get_width() * (h / front.get_height()))
             self.sprites.append(pygame.transform.scale(front, (w, h)))
 
-        # (the stage card is x 24-584 under the header; NEXT sits in the text box)
-        mid = (84 + 16 + game.height - 98) // 2
-        self.rect_left = pygame.Rect(44, mid - 40, 70, 80)
-        self.rect_right = pygame.Rect(584 - 20 - 70, mid - 40, 70, 80)
-        self.rect_select = pygame.Rect(game.width - 16 - 18 - 240, game.height - 86 + 10, 240, 52)
+        self.rect_left, self.rect_right, self.rect_select = _pick_rects(game)
+        self.hits = []   # (the small pictures under the name)
 
         threading.Thread(target=self.preload_starters, daemon=True).start()
 
@@ -293,6 +316,8 @@ class CharacterSelectionState(GameState):
                         self.selected_idx + 1) % len(self.char_list)
                 elif self.rect_select.collidepoint(event.pos):
                     self.confirm_selection()
+                else:
+                    self.selected_idx = next((i for i, r in self.hits if r.collidepoint(event.pos)), self.selected_idx)
 
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_BACKSPACE:
@@ -315,19 +340,19 @@ class CharacterSelectionState(GameState):
         pass
 
     def draw(self):
-        from src.ui import theme
         _, self.name_rect, _ = _pick_screen(
-            self.game, theme.ACCENT["party"], "CHOOSE YOUR TRAINER", "Step 1 of 4",
+            self.game, (60, 140, 84), "CHOOSE YOUR TRAINER", "Step 1 of 4",
             self.sprites[self.selected_idx], self.input_name, "TRAINER",
             (self.rect_left, self.rect_right), "NEXT",
-            "Tap < > to pick how you look, then type your name. It's TRAINER if you don't.")
+            "Tap < > to pick how you look, then type your name. It's TRAINER if you don't.",
+            others=(self.sprites, self.selected_idx), hits=self.hits)
 
 
 class RegionSelectionState(GameState):
     """Choose a region: where a new game begins, or (mode="move") where Mom buys the next home."""
     uses_keyboard = True  # its own arrow/Enter/typing handling
 
-    COLS = 3
+    COLS = 3   # (four or five across when there are many: __init__)
     # The side areas each region opens up later (shown on its card).
     SUB_REGIONS = {"KANTO": ("Sevii Islands",),   # (Orre is a region of its own now, with its own card)
                    "UNOVA": ("Decolore Islands",),   # (Hisui: a region of its own from 12-01, its own card)
@@ -362,23 +387,25 @@ class RegionSelectionState(GameState):
                 if self._travel_only(r):
                     self.subtitles[r] = "TRAVEL THERE"
         self.selected_idx = 0
-        self.bar_rect = pygame.Rect(16, game.height - 86, game.width - 32, 78)
-        self.stay_rect = pygame.Rect(self.bar_rect.right - 18 - 240, self.bar_rect.y + 10, 240, self.bar_rect.h - 26)
+        self.bar_rect = pygame.Rect(20, game.height - 80, game.width - 40, 62)
+        self.stay_rect = pygame.Rect(self.bar_rect.right - 22 - 220, self.bar_rect.y + 8, 220, self.bar_rect.h - 16)
 
-        # Picture cards (the region's first town) in the menu frame.
-        rows = (len(self.regions) + self.COLS - 1) // self.COLS
-        gap = 14
-        top = 84 + 16
+        # Picture cards (each region's own Town Map), the last row centred.
+        n = len(self.regions)
+        self.COLS = 5 if n > 8 else 4 if n > 6 else 3
+        rows = (n + self.COLS - 1) // self.COLS
+        gap, top = 14, 92
+        room = self.bar_rect.top - 14 - top
         card_w = (game.width - 48 - gap * (self.COLS - 1)) // self.COLS
-        card_h = (self.bar_rect.top - 12 - top - gap * (rows - 1)) // max(1, rows)
-        grid_w = self.COLS * card_w + (self.COLS - 1) * gap
-        left = (game.width - grid_w) // 2
+        card_h = min(340, (room - gap * (rows - 1)) // max(1, rows))
+        top += (room - rows * card_h - (rows - 1) * gap) // 2
         self._pictures = {}
-        self.rects = [
-            pygame.Rect(left + (i % self.COLS) * (card_w + gap),
-                        top + (i // self.COLS) * (card_h + gap), card_w, card_h)
-            for i in range(len(self.regions))
-        ]
+        self.rects = []
+        for i in range(n):
+            r, c = divmod(i, self.COLS)
+            across = min(self.COLS, n - r * self.COLS)
+            left = (game.width - across * card_w - (across - 1) * gap) // 2
+            self.rects.append(pygame.Rect(left + c * (card_w + gap), top + r * (card_h + gap), card_w, card_h))
 
     @staticmethod
     def new_regions(story):
@@ -391,6 +418,8 @@ class RegionSelectionState(GameState):
     def handle_events(self, events):
         n = len(self.regions)
         for event in events:
+            if event.type == pygame.MOUSEMOTION:   # (the pointer and the arrows move the one highlight)
+                self.selected_idx = next((i for i, r in enumerate(self.rects) if r.collidepoint(event.pos)), self.selected_idx)
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                 if self.mode == "move" and self.stay_rect.collidepoint(event.pos):
                     self.stay()
@@ -470,69 +499,83 @@ class RegionSelectionState(GameState):
         pass
 
     def _picture(self, region, size):
-        """The region's first town (the town backgrounds), cropped to the card's picture."""
+        """The region's own Town Map (its first town without one), cropped to the card, dark toward the foot for the name."""
         key = (region, size)
         if key not in self._pictures:
-            story = self.game.story_manager
-            area = story.get_region_start(region).get("start_area", "")
-            img = (self.game.assets.get_journeys_background("towns", area)
+            from src.states.region_map import region_picture
+            from src.ui import rpg
+            area = self.game.story_manager.get_region_start(region).get("start_area", "")
+            img = (region_picture(self.game, region) or self.game.assets.get_journeys_background("towns", area)
                    or self.game.assets.get_background(f"{area.lower()}.png"))
+            pic = pygame.Surface(size)
+            pic.fill(rpg.theme.shade(rpg.region_color(region), 0.5))
             if img:
                 k = max(size[0] / img.get_width(), size[1] / img.get_height())
                 img = pygame.transform.smoothscale(img, (int(img.get_width() * k) + 1, int(img.get_height() * k) + 1))
-                crop = pygame.Rect(0, 0, *size)
-                crop.center = img.get_rect().center
-                img = img.subsurface(crop).copy()
-            self._pictures[key] = img
+                pic.blit(img, img.get_rect(center=(size[0] // 2, size[1] // 2)))
+            lay, foot = pygame.Surface(size, pygame.SRCALPHA), 96
+            for y in range(foot):
+                pygame.draw.line(lay, (*rpg.LEATHER_DARK, int(245 * min(1, y / (foot * 0.55)))), (0, size[1] - foot + y), (size[0], size[1] - foot + y))
+            pic.blit(lay, (0, 0))
+            self._pictures[key] = pic
         return self._pictures[key]
 
     def draw(self):
-        from src.ui import theme
+        from src.minigames.base import icon
+        from src.ui import rpg
         screen, f = self.game.screen, self.game.assets.fonts
-        title = (self.host.get("title") or "WHERE SHOULD WE MOVE?") if self.mode == "move" else "WHERE WILL YOUR JOURNEY BEGIN?"
-        theme.menu_background(screen, theme.ACCENT["mart"], title, f["button"], title_x=24)
-        if self.mode != "move":
-            Utils.draw_text_outline(screen, "Step 2 of 4", f["label"], WHITE, self.game.width - 24,
-                                    theme.HEADER_H // 2 - 4, align="right",
-                                    outline_color=theme.shade(theme.ACCENT["mart"], 0.45), thickness=2)
-        mouse = pygame.mouse.get_pos()
+        moving = self.mode == "move"
+        title = (self.host.get("title") or "WHERE SHOULD WE MOVE?") if moving else "WHERE WILL YOUR JOURNEY BEGIN?"
+        accent = rpg.region_color(self.regions[self.selected_idx])   # (the whole page in the colour of the region you're on)
+        rpg.leather_background(screen, accent)
+        rpg.ribbon(screen, self.game.width // 2, 14, title, f["button"], accent, min_w=420)
+        if not moving:
+            rpg.ink_text(screen, "Step 2 of 4", f["label"], self.game.width - 28, 40, align="right", color=rpg.INK_DIM)
+        story = self.game.story_manager
         for i, rect in enumerate(self.rects):
-            region = self.regions[i]
-            hover = rect.collidepoint(mouse)
-            sel = self.selected_idx == i
-            theme.card(screen, rect, hover=hover, selected=sel or hover, accent=theme.BAG)
-            pic_rect = pygame.Rect(rect.x + 8, rect.y + 8, rect.w - 16, rect.h - 68)
-            pic = self._picture(region, pic_rect.size)
-            if pic:
-                screen.blit(pic, pic_rect)
-                pygame.draw.rect(screen, theme.TEXTBOX_FRAME, pic_rect, 2)
-            # its sub-regions, as chips along the bottom of the picture
-            cx, cy = pic_rect.x + 6, pic_rect.bottom - 30
+            region, on = self.regions[i], i == self.selected_idx
+            col = rpg.region_color(region)
+            rpg.gilded_frame(screen, rect, col, gems=False)
+            pic_rect = rect.inflate(-8, -8)
+            screen.blit(self._picture(region, pic_rect.size), pic_rect)
+            pygame.draw.rect(screen, rpg.GOLD_LIGHT if on else rpg.GOLD_DARK, pic_rect, 3 if on else 1)
+            pygame.draw.rect(screen, col, (pic_rect.x, pic_rect.bottom - 5, pic_rect.w, 5))
+            for x in (rect.x + 6, rect.right - 7):
+                rpg.corner_gem(screen, x, rect.y + 6, col, 8)
+            # its sub-regions, as chips along the top of the picture
+            cx, cy = pic_rect.x + 12, pic_rect.y + 8
             for sub in self.SUB_REGIONS.get(region, ()):
                 label = "+ " + sub
                 chip = pygame.Rect(cx, cy, f["caption"].size(label)[0] + 16, 24)
-                if chip.right > pic_rect.right - 6:  # no room: a row above
-                    cx, cy = pic_rect.x + 6, cy - 28
+                if chip.right > pic_rect.right - 6:  # no room: a row below
+                    cx, cy = pic_rect.x + 12, cy + 27
                     chip.topleft = (cx, cy)
                 back = pygame.Surface(chip.size, pygame.SRCALPHA)
-                pygame.draw.rect(back, (16, 22, 44, 200), back.get_rect(), border_radius=12)
+                pygame.draw.rect(back, (*rpg.LEATHER_DARK, 215), back.get_rect(), border_radius=6)
                 screen.blit(back, chip)
-                Utils.draw_text_outline(screen, label, f["caption"], (255, 226, 120), chip.centerx, chip.centery,
-                                        outline_color=(16, 22, 44), thickness=1)
+                pygame.draw.rect(screen, rpg.GOLD_DARK, chip, 1, border_radius=6)
+                rpg.ink_text(screen, label, f["caption"], chip.centerx, chip.centery, align="center", color=rpg.GOLD_LIGHT)
                 cx = chip.right + 6
-            theme.shadow_text(screen, region, f["s_med"], rect.x + 14, rect.bottom - 56)
+            rpg.gold_text(screen, region, f["s_med"], pic_rect.x + 12, pic_rect.bottom - 48, color=rpg.GOLD_LIGHT)
             sub = self.subtitles.get(region, "")
-            theme.shadow_text(screen, sub, f["caption"] if f["caption"].size(sub)[0] < rect.w - 24 else f["tiny"],
-                              rect.x + 14, rect.bottom - 26, color=(110, 116, 136))
+            sf = f["caption"] if f["caption"].size(sub)[0] <= pic_rect.w - 13 else f["tiny"]
+            while sf.size(sub)[0] > pic_rect.w - 13 and " / " in sub:   # (too long for its card: its last part goes)
+                sub = sub.rsplit(" / ", 1)[0]
+            rpg.ink_text(screen, sub, sf,
+                         pic_rect.x + 12, pic_rect.bottom - 20, color=rpg.INK)
+            x = pic_rect.right - 8   # (the partners waiting there)
+            room = pic_rect.x + 20 + f["s_med"].size(region)[0]
+            for pid in reversed((story.get_region_start(region).get("starters") or [])[:3]):
+                img = icon(self.game, pid, 34)
+                if img is not None and x - 32 > room:
+                    screen.blit(img, img.get_rect(center=(x - 16, pic_rect.bottom - 52)))
+                    x -= 32
 
-        theme.draw_textbox(screen, self.bar_rect)
-        line = ((self.host.get("prompt") or "Where will Mom's new home be?") if self.mode == "move"
+        line = ((self.host.get("prompt") or "Where will Mom's new home be?") if moving
                 else "Tap a region to begin your journey there.")
-        theme.shadow_text(screen, line, f["s_med"], self.bar_rect.x + 32,
-                          self.bar_rect.centery - f["s_med"].get_height() // 2 - 2)
-        if self.mode == "move":
-            theme.command_button(screen, self.stay_rect, "STAY HERE", f["button"], theme.BACK,
-                                 hover=self.stay_rect.collidepoint(mouse))
+        rpg.message_bar(screen, self.bar_rect, line, f["s_med"], accent, room=self.stay_rect.x - self.bar_rect.x if moving else None)
+        if moving:
+            rpg.plate(screen, self.stay_rect, "STAY HERE", f["button"], (120, 110, 100))
 
 
 # [REF-0057: Rival Selection State]
@@ -565,10 +608,8 @@ class RivalSelectionState(GameState):
         self.sprites = [self._sprite(key) for _, key in self.options]
         self.friend_sprite = None
 
-        mid = (84 + 16 + game.height - 98) // 2
-        self.rect_left = pygame.Rect(44, mid - 40, 70, 80)
-        self.rect_right = pygame.Rect(584 - 20 - 70, mid - 40, 70, 80)
-        self.rect_select = pygame.Rect(game.width - 16 - 18 - 240, game.height - 86 + 10, 240, 52)
+        self.rect_left, self.rect_right, self.rect_select = _pick_rects(game)
+        self.hits = []   # (the small pictures under the name)
 
     def _sprite(self, key):
         img = self.game.assets.get_trainer_image(f"{key}.png") or self.game.assets.get_player_image(key)
@@ -609,6 +650,8 @@ class RivalSelectionState(GameState):
                     self._move(1)
                 elif self.rect_select.collidepoint(event.pos):
                     self.confirm_selection()
+                elif self.step == "rival":
+                    self.selected_idx = next((i for i, r in self.hits if r.collidepoint(event.pos)), self.selected_idx)
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_BACKSPACE:
                     self.input_name = self.input_name[:-1]
@@ -679,7 +722,7 @@ class RivalSelectionState(GameState):
             self.finish(None)
 
     def draw(self):
-        from src.ui import theme
+        from src.ui import rpg
         friend = self.step == "friend"
         title = ("CHOOSE YOUR SECOND RIVAL" if friend and len(self.friend_options) > 1 else "NAME YOUR FRIEND") if friend else             ("CHOOSE YOUR PARTNER" if self.partner else "CHOOSE YOUR RIVAL" if len(self.options) > 1 else "YOUR RIVAL")
         sprite = self.friend_sprite if friend else self.sprites[self.selected_idx]
@@ -692,8 +735,9 @@ class RivalSelectionState(GameState):
             self.input_name = ""
             hint = f"{self.region.title()}: Tap < > to pick your Team MZ partner, then SELECT."
         _, self.name_rect, _ = _pick_screen(
-            self.game, theme.ACCENT["journal"], title, f"{self.region.title()}  -  Step 3 of 4",
-            sprite, self.input_name, self.default_name(), arrows, label, hint,
+            self.game, rpg.region_color(self.region), title, f"{self.region.title()}  -  Step 3 of 4",
+            sprite, self.input_name, self.default_name(), arrows, label, hint, hits=self.hits,
+            others=None if friend else (self.sprites, self.selected_idx),
             **({"footer": "Pick who joins you in Lumiose."} if self.partner else {}))
 
 
@@ -1812,44 +1856,35 @@ class LoadingState(GameState):
             self.game.change_state(self.game.states["play"])
 
     def draw(self):
-        self.game.screen.fill(BLACK)
-        Utils.draw_text_outline(
-            self.game.screen,
-            "LOADING WORLD DATA...",
-            self.game.assets.fonts["med"],
-            WHITE,
-            self.game.width // 2,
-            self.game.height * 0.3,
-        )
+        from src.ui import rpg
+        screen, c = self.game.screen, (self.game.width // 2, self.game.height // 2 + 20)
+        rpg.leather_background(screen, (190, 60, 54))
+        rpg.ribbon(screen, c[0], 120, "LOADING WORLD DATA...", self.game.assets.fonts["button"], (170, 52, 48), min_w=460)
+        for r, col in ((132, rpg.GOLD_DARK), (126, rpg.GOLD), (118, rpg.BRONZE)):
+            pygame.draw.circle(screen, col, c, r, 2)
+        for k in range(8):   # (gems going round the ring as it loads)
+            a = math.radians(k * 45 - self.angle)
+            rpg.corner_gem(screen, int(c[0] + 129 * math.cos(a)), int(c[1] + 129 * math.sin(a)), (196, 58, 52), 8)
         rot_img = pygame.transform.rotate(self.ball_img, self.angle)
-        rect = rot_img.get_rect(center=(self.game.width // 2,
-                                        self.game.height * 0.6))
-        self.game.screen.blit(rot_img, rect)
+        screen.blit(rot_img, rot_img.get_rect(center=c))
 
 
 # [REF-0071: Math Difficulty Selection]
 class DifficultySelectionState(GameState):
     """
-    Lets the player pick how hard the math is. Used in two places:
-      * New Game flow (after choosing a rival, before the starter)
-      * In-game OPTIONS button (Play/City HUD)
+    Lets the player pick how hard the math is, in the New Game flow (after choosing a rival, before the starter). In a game
+    it's the OPTIONS screen's MATH tab (src/states/systems/options.py).
 
-    on_confirm / on_back are callables so the same screen works in both
-    places and can never soft-lock: BACK and ESC always leave.
+    on_confirm / on_back are callables so it can never soft-lock: BACK and ESC always leave.
     """
     uses_keyboard = True  # its own arrow/Enter/typing handling
 
 
-    def __init__(self, game, on_confirm, on_back, title="CHOOSE YOUR MATH LEVEL",
-                 return_state=None):
+    def __init__(self, game, on_confirm, on_back, title="CHOOSE YOUR MATH LEVEL"):
         super().__init__(game)
         self.on_confirm = on_confirm
         self.on_back = on_back
         self.title = title
-        # Opened from the in-game OPTIONS button: also offers AUTOSAVE and QUIT.
-        self.in_game = return_state is not None
-        self.previous_state = return_state  # lets a save pick up the route's ball count
-        self.quit_prompt = False
         self.story = game.story_manager
         self.input_lock = 6  # frames; stops the click that opened us from landing here
 
@@ -1870,87 +1905,58 @@ class DifficultySelectionState(GameState):
 
     # ---------------- layout ----------------
     def _layout(self):
-        """The menu frame (src/ui/theme.py) in purple: BACK, the title and QUIT in the header; the
-        math levels as white cards; the level cap and autosave in a row of setting cards; the
-        example question and CONFIRM in the text box at the bottom."""
-        from src.ui.panels import CommandButton
-        from src.ui import theme
+        """The Royal RPG look: the math levels as cards (each level's own Ball), a row of settings under them (the level cap;
+        EXP Share, the battle style, the speed), the example question and CONFIRM in the bar."""
+        from src.ui import rpg
         w, h = self.game.width, self.game.height
         fonts = self.game.assets.fonts
-        H = theme.HEADER_H
-        self.bar_rect = pygame.Rect(16, h - 86, w - 32, 78)
-        self.settings_rect = pygame.Rect(24, self.bar_rect.top - 12 - 84, w - 48, 84)
-        self.cols = 3 if w >= h else 1
+        self.bar_rect = pygame.Rect(20, h - 80, w - 40, 62)
+        self.settings_rect = pygame.Rect(20, self.bar_rect.top - 12 - 78, w - 40, 78)
+        self.cols = 5
         rows = (len(self.entries) + self.cols - 1) // self.cols
-        top = H + 52
-        bottom = self.settings_rect.top - 14
-        gap = 12
-        card_w = (w - 48 - gap * (self.cols - 1)) // self.cols
-        card_h = min(110, (bottom - top - gap * (rows - 1)) // rows)
-        self.card_rects = []
-        for i in range(len(self.entries)):
-            r, c = divmod(i, self.cols)
-            self.card_rects.append(pygame.Rect(24 + c * (card_w + gap), top + r * (card_h + gap), card_w, card_h))
+        top, gap = 122, 12
+        card_w = (w - 40 - gap * (self.cols - 1)) // self.cols
+        card_h = min(196, (self.settings_rect.top - 12 - top - gap * (rows - 1)) // rows)
+        self.card_rects = [pygame.Rect(20 + (i % self.cols) * (card_w + gap), top + (i // self.cols) * (card_h + gap), card_w, card_h)
+                           for i in range(len(self.entries))]
+        self.balls = []
+        for e in self.entries:   # (AUTO: a Premier Ball; OFF: none)
+            img = self.game.assets.get_item_image("PREMIER_BALL" if e["key"] == "AUTO" else str(e["name"]).replace(" ", "_").replace("\u00c9", "E"))
+            box = img.get_bounding_rect() if img and e["key"] != "OFF" else None
+            k = max(1, 64 // max(box.size)) if box and box.w else 0
+            self.balls.append(pygame.transform.scale(img.subsurface(box), (box.w * k, box.h * k)) if k else None)
 
-        self.btn_back = CommandButton((16, 14, 140, 56), "BACK", fonts["button"], self.go_back,
-                                      bg_color=theme.BACK, autosize=False)
-        self.btn_quit = CommandButton((w - 16 - 140, 14, 140, 56), "QUIT", fonts["button"], self.open_quit_prompt,
-                                      bg_color=theme.FIGHT, autosize=False)
-        self.btn_confirm = CommandButton((self.bar_rect.right - 18 - 240, self.bar_rect.y + 10, 240,
-                                          self.bar_rect.h - 26), "CONFIRM", fonts["button"], self.confirm,
-                                         bg_color=theme.POKEMON, autosize=False)
-        half = (self.settings_rect.w - 14) // 2
+        self.btn_back = rpg.RpgButton((20, 16, 132, 48), "BACK", fonts["button"], self.go_back, gem=False)
+        self.btn_confirm = rpg.RpgButton((self.bar_rect.right - 22 - 230, self.bar_rect.y + 8, 230, self.bar_rect.h - 16), "CONFIRM",
+                                         fonts["button"], self.confirm, accent=(60, 150, 90))
         s = self.settings_rect
-        self.btn_cap = CommandButton((s.x + half - 14 - 250, s.y + 14, 250, s.h - 32), self._cap_label(),
-                                     fonts["label"], self.cycle_cap, bg_color=theme.MEGA, autosize=False)
-        self.btn_autosave = CommandButton((s.right - 14 - 250, s.y + 14, 250, s.h - 32), self._autosave_label(),
-                                          fonts["label"], self.toggle_autosave, bg_color=theme.RUN, autosize=False)
-        self.btn_exp = CommandButton((s.right - 14 - 250 - 14 - 250, s.y + 14, 250, s.h - 32), self._exp_label(),
-                                     fonts["label"], self.toggle_exp_share, bg_color=theme.POKEMON, autosize=False)
-        # SPEED 1x / 2x in the header, beside QUIT (or where QUIT goes, at a new game).
-        self.btn_speed = CommandButton((w - 16 - 140 - 14 - 190 if return_state_in_game(self) else w - 16 - 190, 14,
-                                        190, 56), self._speed_label(), fonts["label"], self.toggle_speed,
-                                       bg_color=self._speed_color(), autosize=False)
-        # BATTLES: TRADITIONAL / REAL-TIME (Jordan, 11-06), beside SPEED
-        self.btn_battles = CommandButton((self.btn_speed.rect.x - 14 - 290, 14, 290, 56), self._battles_label(),
-                                         fonts["label"], self.toggle_battles, bg_color=self._battles_color(), autosize=False)
-        self.btn_coop = CommandButton((self.btn_battles.rect.x - 14 - 170, 14, 170, 56), "CO-OP", fonts["label"],
-                                      self.open_coop, bg_color=theme.MEGA, autosize=False)
-        cx, cy = w // 2, h // 2
-        self.quit_panel = pygame.Rect(cx - 260, cy - 170, 520, 340)
-        self.quit_buttons = [
-            CommandButton((cx - 200, cy - 60, 400, 62), "SAVE & QUIT TO TITLE", fonts["label"],
-                          lambda: self.quit_game(save=True), bg_color=theme.POKEMON, autosize=False),
-            CommandButton((cx - 200, cy + 14, 400, 62), "QUIT TO TITLE (NO SAVE)", fonts["label"],
-                          lambda: self.quit_game(save=False), bg_color=theme.FIGHT, autosize=False),
-            CommandButton((cx - 200, cy + 88, 400, 62), "CANCEL", fonts["label"],
-                          self.close_quit_prompt, bg_color=theme.BACK, autosize=False),
-        ]
+        self.cap_rect = pygame.Rect(s.x, s.y, 470, s.h)
+        self.more_rect = pygame.Rect(self.cap_rect.right + 12, s.y, s.right - self.cap_rect.right - 12, s.h)
+        purple, m = (140, 90, 200), self.more_rect
+        self.btn_cap = rpg.RpgButton((self.cap_rect.right - 16 - 190, s.y + 15, 190, s.h - 30), self._cap_label(), fonts["label"],
+                                     self.cycle_cap, accent=purple, gem=False)
+        bw = (m.w - 32 - 24) // 7
+        self.btn_exp = rpg.RpgButton((m.x + 16, s.y + 15, bw * 2, s.h - 30), self._exp_label(), fonts["label"],
+                                     self.toggle_exp_share, accent=purple, gem=False)
+        self.btn_battles = rpg.RpgButton((self.btn_exp.rect.right + 12, s.y + 15, bw * 3, s.h - 30), self._battles_label(),
+                                         fonts["label"], self.toggle_battles, accent=purple, gem=False)
+        self.btn_speed = rpg.RpgButton((self.btn_battles.rect.right + 12, s.y + 15, bw * 2, s.h - 30), self._speed_label(), fonts["label"],
+                                       self.toggle_speed, accent=purple, gem=False)
 
     def _speed_label(self):
         return "SPEED " + ("2x" if getattr(self.story, "game_speed", 1) == 2 else "1x")
 
-    def _speed_color(self):
-        from src.ui import theme
-        return theme.BAG if getattr(self.story, "game_speed", 1) == 2 else theme.TAB_OFF
-
     def toggle_speed(self):
         self.story.game_speed = 1 if getattr(self.story, "game_speed", 1) == 2 else 2
         self.btn_speed.text = self._speed_label()
-        self.btn_speed.bg_color = self._speed_color()
 
     def _battles_label(self):
         return "BATTLE STYLE: " + ("OVERWORLD" if getattr(self.story, "battle_style", "") == "OVERWORLD" else "CLASSIC")
-
-    def _battles_color(self):
-        from src.ui import theme
-        return theme.MEGA if getattr(self.story, "battle_style", "") == "OVERWORLD" else theme.TAB_OFF
 
     def toggle_battles(self):
         """Trainer battles on the classic battle screen, or drawn right on the map (the same turns and math)."""
         self.story.battle_style = "TRADITIONAL" if getattr(self.story, "battle_style", "") == "OVERWORLD" else "OVERWORLD"
         self.btn_battles.text = self._battles_label()
-        self.btn_battles.bg_color = self._battles_color()
 
     def _exp_label(self):
         return "EXP SHARE: " + ("ON" if getattr(self.story, "exp_share", True) else "OFF")
@@ -1958,25 +1964,6 @@ class DifficultySelectionState(GameState):
     def toggle_exp_share(self):
         self.story.exp_share = not getattr(self.story, "exp_share", True)
         self.btn_exp.text = self._exp_label()
-
-    def _autosave_label(self):
-        return "AUTOSAVE: " + ("ON" if self.story.autosave else "OFF")
-
-    def toggle_autosave(self):
-        self.story.autosave = not self.story.autosave
-        self.btn_autosave.text = self._autosave_label()
-
-    def open_quit_prompt(self):
-        self.quit_prompt = True
-
-    def close_quit_prompt(self):
-        self.quit_prompt = False
-
-    def quit_game(self, save):
-        if save:
-            self.game.update_save_data()
-            self.game.data.save()
-        self.game.change_state(MainMenuState(self.game))
 
     def _cap_label(self):
         from src.world import levels
@@ -2047,22 +2034,8 @@ class DifficultySelectionState(GameState):
     def handle_events(self, events):
         if self.input_lock > 0:
             return
-        if self.quit_prompt:
-            for event in events:
-                if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
-                    self.close_quit_prompt()
-                elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-                    for b in self.quit_buttons:
-                        if b.handle_event(event):
-                            return
-            return
         for event in events:
             if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-                if self.in_game and self.btn_coop.handle_event(event):
-                    continue
-                if self.in_game and (self.btn_quit.handle_event(event)
-                                     or self.btn_autosave.handle_event(event)):
-                    return
                 if self.btn_back.handle_event(event) or self.btn_confirm.handle_event(event):
                     return  # state changed; ignore the rest of this frame
                 if (self.btn_cap.handle_event(event) or self.btn_exp.handle_event(event)
@@ -2091,92 +2064,49 @@ class DifficultySelectionState(GameState):
             self.input_lock -= 1
 
     def draw(self):
-        from src.ui import theme
+        from src.core import math_off
+        from src.ui import rpg
+        from src.ui.dialogue import wrap_text
         from src.world import levels
-        screen = self.game.screen
-        fonts = self.game.assets.fonts
-        w, h = self.game.width, self.game.height
-        accent = theme.ACCENT["options"]
-        title_font = self._fit_font(self.title, w - 360 - 176, ("button", "label"))
-        theme.menu_background(screen, accent, self.title, title_font, title_x=176)
-        sub = "Pick what feels right - you can change it any time from OPTIONS."
-        theme.shadow_text(screen, sub, fonts["label"], 24, theme.HEADER_H + 16, color=(220, 224, 240),
-                          shadow=theme.MENU_BG)
+        screen, fonts, w = self.game.screen, self.game.assets.fonts, self.game.width
+        accent = (120, 80, 176)
+        rpg.leather_background(screen, accent)
+        rpg.ribbon(screen, w // 2, 14, self.title, fonts["button"], accent, min_w=420)
+        rpg.ink_text(screen, "Step 4 of 4", fonts["label"], w - 28, 40, align="right", color=rpg.INK_DIM)
+        rpg.ink_text(screen, "Pick what feels right - you can change it any time from OPTIONS.", fonts["label"], w // 2, 98,
+                     align="center", color=rpg.INK_DIM)
 
         mouse = pygame.mouse.get_pos()
         for i, (entry, rect) in enumerate(zip(self.entries, self.card_rects)):
             selected = i == self.selected_idx
-            theme.card(screen, rect, hover=rect.collidepoint(mouse), selected=selected, accent=accent)
-            inner_w = rect.width - 30
+            lit = selected or rect.collidepoint(mouse)
+            rpg.gilded_frame(screen, rect, accent, fill=rpg.theme.mix(accent, rpg.LEATHER, 0.55) if selected else rpg.LEATHER, gems=lit)
+            c = (rect.centerx, rect.y + 60)
+            rpg.poke_ball(screen, c, 48, rpg.GOLD, 40 if lit else 22)
+            if self.balls[i]:
+                screen.blit(self.balls[i], self.balls[i].get_rect(center=c))
             name = entry["name"] if entry["key"] in ("AUTO", "OFF") else f"{entry['key']}. {entry['name']}"
-            theme.shadow_text(screen, name, self._fit_font(name, inner_w, ("button", "label")), rect.x + 16,
-                              rect.y + 12, color=theme.shade(accent, 0.8) if selected else theme.TEXT)
-            desc = self._entry_desc(entry)
-            theme.shadow_text(screen, desc, self._fit_font(desc, inner_w, ("caption", "tiny")),
-                              rect.x + 16, rect.bottom - 34, color=(96, 102, 122))
-            if selected:  # a tick in the corner
-                pygame.draw.circle(screen, accent, (rect.right - 22, rect.y + 22), 12)
-                pygame.draw.lines(screen, WHITE, False, [(rect.right - 28, rect.y + 22), (rect.right - 23, rect.y + 27),
-                                                         (rect.right - 15, rect.y + 16)], 3)
+            rpg.gold_text(screen, name, self._fit_font(name, rect.w - 24, ("s_med", "label")), rect.centerx, rect.y + 126, align="center",
+                          color=rpg.GOLD_LIGHT if lit else rpg.GOLD)
+            for k, line in enumerate(wrap_text(self._entry_desc(entry), fonts["caption"], rect.w - 24)[:2]):
+                rpg.ink_text(screen, line, fonts["caption"], rect.centerx, rect.y + 154 + k * 20, align="center", color=rpg.INK if lit else rpg.INK_DIM)
 
-        # Settings: the level cap (and autosave, in a game).
-        s = self.settings_rect
-        half = (s.w - 14) // 2
-        left = pygame.Rect(s.x, s.y, half, s.h)
-        theme.card(screen, left)
+        # Settings: the level cap; EXP Share, the battle style, the speed.
+        for r in (self.cap_rect, self.more_rect):
+            rpg.gilded_frame(screen, r, accent, gems=False)
         mode = levels.cap_mode(self.story)
         note = levels.LEVEL_CAP_TEXT[mode][1]
         if mode == "STORY":
             note += f" (now Lv {levels.story_level_cap(self.story)})"
-        from src.ui.dialogue import wrap_text
-        rows = wrap_text(note, fonts["caption"], half - 290)[:3]
+        rows = wrap_text(note, fonts["caption"], self.btn_cap.rect.x - self.cap_rect.x - 34)[:3]
         for k, row in enumerate(rows):
-            theme.shadow_text(screen, row, fonts["caption"], left.x + 16,
-                              left.centery - len(rows) * 11 + k * 22)
-        self.btn_cap.draw(screen)
-        # EXP SHARE (and AUTOSAVE, in a game) on the right card.
-        right = pygame.Rect(s.x + half + 14, s.y, half, s.h)
-        theme.card(screen, right)
-        self.btn_exp.draw(screen)
-        if self.in_game:
-            self.btn_autosave.draw(screen)
-            self.btn_quit.draw(screen)
+            rpg.ink_text(screen, row, fonts["caption"], self.cap_rect.x + 20, self.cap_rect.centery + int((k - (len(rows) - 1) / 2) * 18), color=rpg.INK_DIM)
 
-        # The text box: an example question at this level, and CONFIRM.
-        theme.draw_textbox(screen, self.bar_rect)
-        from src.core import math_off
+        # The bar: an example question at this level, and CONFIRM.
         example = f"Example:  {self.preview}" if self.preview is not None else math_off.TEXT
-        ef = self._fit_font(example, self.btn_confirm.rect.x - self.bar_rect.x - 60, ("dialog", "s_med", "label"))
-        theme.shadow_text(screen, example, ef, self.bar_rect.x + 32, self.bar_rect.centery - ef.get_height() // 2 - 2)
-        self.btn_confirm.draw(screen)
-        self.btn_back.draw(screen)
-        self.btn_speed.draw(screen)
-        self.btn_battles.draw(screen)
-        if self.in_game:
-            self.btn_coop.draw(screen)
-
-        if self.in_game and self.quit_prompt:
-            shade = pygame.Surface((w, h), pygame.SRCALPHA)
-            shade.fill((0, 0, 0, 170))
-            screen.blit(shade, (0, 0))
-            theme.draw_panel(screen, self.quit_panel)
-            ask = "BACK TO THE TITLE SCREEN?"
-            Utils.draw_text_outline(screen, ask, self._fit_font(ask, self.quit_panel.w - 40, ("button", "label")),
-                                    WHITE, self.quit_panel.centerx, self.quit_panel.top + 50)
-            for b in self.quit_buttons:
-                b.draw(screen)
-
-
-def _open_coop(self):
-    from src.states.coop_lobby import CoopState
-    self.game.change_state(CoopState(self.game, self, "host"))
-
-
-DifficultySelectionState.open_coop = _open_coop
-
-
-def return_state_in_game(options):
-    return getattr(options, "in_game", False)
+        rpg.message_bar(screen, self.bar_rect, example, fonts["s_med"], accent, room=self.btn_confirm.rect.x - self.bar_rect.x)
+        for b in (self.btn_cap, self.btn_exp, self.btn_battles, self.btn_speed, self.btn_confirm, self.btn_back):
+            b.draw(screen)
 
 
 def open_difficulty_options(game, return_state):
