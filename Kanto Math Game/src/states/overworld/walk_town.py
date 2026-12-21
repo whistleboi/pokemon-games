@@ -1888,6 +1888,8 @@ class WalkTownState(TownWalkUps, CityState):
         story.last_center = story.current_area_key
         for p in story.player_team:
             p.heal_full()
+        from src.pokemon import zpower as _zp
+        _zp.recharge(story)   # (Paldea: a Center charges the Tera Orb; 12-21)
         from src.world import feats as _feats
         _feats.note(story, "heals")   # (a rest at a Center: Black 2's Pokemon Center Fan Medal, 11-25)
         if hasattr(self.game, "music"):

@@ -41,6 +41,7 @@ region_followers       main     world
 rivals                 main     story
 room_light             main     world
 scene_event            main     world,quick
+route_healers          main     world,quick
 rotom_forms            main     battle
 savename               main     ui,quick
 savespot               main     world
