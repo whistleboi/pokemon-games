@@ -620,3 +620,5 @@ decolore_torom         unova    maps            # (12-21, Decolore D4: Torom Isl
 decolore_torom_story   unova    story           # (12-21, Decolore D4: Professor Oak and the blackouts, three cables, the TV crew's rig, the Rotom playground's five forms, the Rotom that comes along)
 decolore_pirates       unova    maps            # (12-21, Decolore D4: the Pirate Isles, two islands and a boardwalk - ground, reach, rooms, the cove)
 decolore_pirates_story unova    story           # (12-21, Decolore D4: Officer Jenny, three clues, the cove's double battle, the storm rescue by its own rules, the Coast Guard and its boats)
+decolore_wayfarer      unova    maps            # (12-21, Decolore D5a: Wayfarer Island - ground, reach, rooms)
+decolore_wayfarer_story unova   story           # (12-21, Decolore D5a: the last Caterpie, the Oran grove, the String Swing by its own rules, Ursaring, the TV crew's net, the Butterfree migration)

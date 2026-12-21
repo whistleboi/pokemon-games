@@ -144,7 +144,7 @@ def _room(region, town, name, people, title=None, outs=None, keep=None, shut=())
 
 def _isle(text, to, after, land=None):
     o = {"text": text, "to": to, "requires": ["visited_" + after] if after else []}
-    if land and to == "DECOLORE_PIRATE_ISLES":   # (a route: set down on its floor)
+    if land and to in ("DECOLORE_PIRATE_ISLES", "WAYFARER_ISLAND"):   # (a route: set down on its floor)
         o["land_floor"] = [0] + land[1:]
     elif land:
         o["land"] = land
@@ -154,7 +154,7 @@ def _isle(text, to, after, land=None):
 PI_DONE, CROC = "dc_pi_done", "mon:159"   # (the Pirate Isles' story done, D4)
 COASTS = [("Honey Island", "HONEY_ISLAND", [None, 30, 49]), ("Scalchop Island", "SCALCHOP_ISLAND", [None, 41, 49]),
           ("Grand Spectrala Island", "GRAND_SPECTRALA_ISLAND", [None, 41, 51]), ("Torom Island", "TOROM_ISLAND", [None, 46, 49]),
-          ("Pirate Isles", "DECOLORE_PIRATE_ISLES", [None, 23, 89])]
+          ("Pirate Isles", "DECOLORE_PIRATE_ISLES", [None, 23, 89]), ("Wayfarer Island", "WAYFARER_ISLAND", [None, 40, 93])]
 
 
 def _guard(m, x, y):
@@ -342,7 +342,7 @@ _q.person(23, 74, {"text": "Porter", "action": "EVENT", "_look": STEWARD, "event
     "cancel": ["Porter: Then enjoy the sea air. The lounge is open all day!"], "travel_choices": [
         _isle("Honey Island", "HONEY_ISLAND", None, [None, 30, 49]), _isle("Scalchop Island", "SCALCHOP_ISLAND", "HONEY_ISLAND", [None, 41, 49]),
         _isle("Grand Spectrala Island", "GRAND_SPECTRALA_ISLAND", "SCALCHOP_ISLAND", [None, 41, 51]), _isle("Torom Island", "TOROM_ISLAND", "GRAND_SPECTRALA_ISLAND", [None, 46, 49]),
-        _isle("Pirate Isles", "DECOLORE_PIRATE_ISLES", "TOROM_ISLAND", [None, 23, 89]), _isle("Wayfarer Island", "WAYFARER_ISLAND", "DECOLORE_PIRATE_ISLES"),
+        _isle("Pirate Isles", "DECOLORE_PIRATE_ISLES", "TOROM_ISLAND", [None, 23, 89]), _isle("Wayfarer Island", "WAYFARER_ISLAND", "DECOLORE_PIRATE_ISLES", [None, 40, 93]),
         _isle("Capacia Island", "CAPACIA_ISLAND", "WAYFARER_ISLAND"), _isle("Harvest Island", "HARVEST_ISLAND", "CAPACIA_ISLAND"),
         _isle("Frond Island", "FROND_ISLAND", "HARVEST_ISLAND"), _isle("Cave Island", "CAVE_ISLAND", "FROND_ISLAND"),
         _isle("Paladin Island", "PALADIN_ISLAND", "CAVE_ISLAND"), _isle("Castelia City", "CASTELIA_CITY", None, ["prime_pier", 12, 15])]}})
@@ -383,7 +383,7 @@ _q.door("cabins", "house", "your_cabin", _room("alola", "ALOLA_ROUTE_8", "motel_
     (7, 6, _say("Cabin steward", "Steward: This is your cabin for the whole cruise. The bed's just been made!", _look=STEWARD))],
     title="Your Cabin"))
 _q.m["arrive"] = {"HONEY_ISLAND": [20, 74], "SCALCHOP_ISLAND": [20, 74], "GRAND_SPECTRALA_ISLAND": [20, 74], "TOROM_ISLAND": [20, 74],
-                   "DECOLORE_PIRATE_ISLES": [20, 74], "CASTELIA_CITY": [20, 74], "VERMILLION_CITY": [19, 56]}
+                   "DECOLORE_PIRATE_ISLES": [20, 74], "WAYFARER_ISLAND": [20, 74], "CASTELIA_CITY": [20, 74], "VERMILLION_CITY": [19, 56]}
 DECOLORE_FERRY = _q.done(route=True, split=True, landings=[[20, 74]])   # (split: the sun deck is up the lounge's stairs)
 
 _o = Map("DECOLORE_OLD_FERRY", scene="OLD_FERRY")
@@ -1110,10 +1110,126 @@ _guard(_pi, 25, 86)
 TOROM_ISLAND = _to.done(split=True)
 DECOLORE_PIRATE_ISLES = _pi.done(route=True, split=True)
 
+# ================================================================================= 7. Wayfarer Island (BW130, D5a 12-21)
+# The flying Pokemon's rest stop on their long way over the sea. Every Metapod in the meadow is hatching, and when the wind turns the
+# Butterfree leave; one sleepy Caterpie will be left behind. Berries, a swing through the trees, an angry Ursaring - it evolves twice,
+# the second time to free its flock from the TV crew's net - and then it's time to say goodbye.
+WA_IN, WA_FRIEND, WA_SWING, WA_URSA, WA_CREW, WA_DONE = "dc_wa_in", "dc_wa_friend", "dc_wa_swing", "dc_wa_ursa", "dc_wa_crew", "dc_wa_done"
+ORANS = ["dc_wa_berry1", "dc_wa_berry2", "dc_wa_berry3"]
+WATCHER, CATER, METAPOD, FREE = "sheet:b2_c53.png", "mon:10", "mon:11", "mon:12"
+
+_wa = Map("WAYFARER_ISLAND")
+_dock(_wa, 39, 94, "DECOLORE_FERRY")
+_wa.person(37, 82, _say("Porter", "Porter: Wayfarer Island! Everything with wings stops here to rest. Swanna, Swablu, Altaria... and the Butterfree!",
+                        "Porter: They cross the whole ocean, you know. And I complain about the stairs!", _look=STEWARD))
+_guard(_wa, 43, 84)
+_wa.person(39, 63,
+           _do("Migration watcher", WATCHER, [], WA_IN, [
+               "Watcher: Shh! Look at the meadow. Every Metapod on the island is hatching. When the wind turns, the Butterfree all leave together.",
+               "Watcher: But that one down there, by the flowers, is still a Caterpie. It keeps falling asleep! If it doesn't grow up soon, it'll be left behind.",
+               "Watcher: It won't come near me. It's shy, and it's hungry. There are Oran Berries in the grove, over to the east. Three ought to do it!"]),
+           _say("Migration watcher", "Watcher: The Oran grove is east of here, past the yellow flowers. That Caterpie would love three ripe ones.", _look=WATCHER,
+                condition=[WA_IN, "not:" + WA_FRIEND]),
+           _say("Migration watcher", "Watcher: It ate from your hand? It's never done that! It went up to the wood, to the northwest. It wants to show you something.", _look=WATCHER,
+                condition=[WA_FRIEND, "not:" + WA_URSA]),
+           _say("Migration watcher", "Watcher: A Metapod already! And just in time. The flock is up on the lookout, waiting for the wind.",
+                "Watcher: There were some TV people carrying a very big net up there, too. What would they want with a net?", _look=WATCHER,
+                condition=[WA_URSA, "not:" + WA_CREW]),
+           _say("Migration watcher", "Watcher: The wind's turning! Go on, up to the edge of the lookout. You don't want to miss this!", _look=WATCHER,
+                condition=[WA_CREW, "not:" + WA_DONE]),
+           _say("Migration watcher", "Watcher: I've watched them go for twenty years, and I still cry. They'll be back. They always come back.", _look=WATCHER,
+                condition=[WA_DONE]))
+_wa.person(36, 61, _say("Caterpie", "(It peeps out from under a leaf, and ducks back in. Its tummy is rumbling.)", _look=CATER, condition=["not:" + WA_IN]),
+           _say("Caterpie", "(It hides behind a flower. The flower is much too small. If only you had something good to eat...)", _look=CATER,
+                condition=[WA_IN, "not:" + WA_FRIEND, {"any": ["not:" + o for o in ORANS]}]),
+           {"text": "Caterpie", "action": "EVENT", "_look": CATER, "condition": ORANS + ["not:" + WA_FRIEND], "event": {"flag": WA_FRIEND, "lines": [
+               "(You sit down in the flowers, put the three Oran Berries on the grass, and wait. You don't move at all.)",
+               "(One eye. Then two. Then... munch, munch, munch!)", "Caterpie: Cater... pie!",
+               "(It climbs up your sleeve and rubs its cheek on yours. Then it points up the hill, to the wood, and sets off as fast as it can.)"]}})
+for _i, (_x, _y) in enumerate(((58, 51), (63, 51), (68, 51))):   # (three of the grove's own trees)
+    _wa.person(_x, _y, _say("Oran tree", "(An Oran tree, heavy with blue Berries.)", _look="unseen", no_tag=True, condition=["not:" + WA_IN]),
+               _do("Oran tree ", "unseen", [WA_IN], ORANS[_i], [("(You picked a ripe Oran Berry. It's bigger than a Caterpie's head!)",
+                                                                  "(You shook the tree. Three hard ones, two that a Bidoof has nibbled... and one perfect, ripe Oran Berry!)",
+                                                                  "(The best one is right at the top. You climb up, and pick a perfect Oran Berry.)")[_i]]),
+               _say("Oran tree", "(Plenty left for everybody else.)", _look="unseen", no_tag=True, condition=[ORANS[_i]]), on=True)
+_wa.person(31, 34,
+           {"text": "Caterpie", "action": "EVENT", "_look": CATER, "condition": [WA_FRIEND, "not:" + WA_SWING], "event": {
+               "lines": ["(Caterpie shoots a string up to a branch, and hangs there, swinging. It looks at the next tree. Then it looks at you.)", "(It wants to train! Tell it when to let go.)"],
+               "minigame": "string_swing", "win_flag": WA_SWING,
+               "won": ["(Six trees in a row! Caterpie takes a bow, and falls over.)", "(It scampers off up the path, still looking for higher branches...)"]}},
+           _say("Marks in the grass", "(Something very small has been practising something very hard here.)", _look="unseen", no_tag=True, condition=[WA_SWING]))
+_wa.person(27, 27, _say("Clawed tree", "(Claw marks, as long as your arm. This is an Ursaring's wood.)", _look="unseen", no_tag=True))
+_wa.person(24, 23,
+           {"text": "Ursaring", "action": "EVENT", "_look": "mon:217", "condition": ["dc_wa_ursa_met", "not:" + WA_URSA], "_from_event": "dc_wa_ursa",
+            "event": {"lines": ["Ursaring: Grrrr!", "(Caterpie is still behind you, shaking. But it isn't running away.)"]}},
+           _say("Ursaring", "(It's sitting with its back against a rock, eating an Oran Berry in tiny bites. It waves you by.)", _look="mon:217", condition=[WA_URSA]))
+_wa.person(56, 23,
+           {"text": "Show assistant", "action": "EVENT", "_look": CREW, "condition": ["dc_wa_caught", "not:" + WA_CREW], "_from_event": "dc_wa_crew",
+            "event": {"lines": ["Assistant: Back again? Hold the net! Hold the NET! Honestly, do I have to do everything?"]}})
+_wa.person(60, 23, _say("Camera operator", "Camera operator: Two hundred tiny cameras, and I had to put all the batteries in.", _look=CAMERA, condition=["dc_wa_caught", "not:" + WA_CREW]))
+_wa.m["scenes"] = [
+    {"trigger": {"zone": [20, 23, 27, 27]}, "condition": [WA_SWING, "not:dc_wa_ursa_met"], "flag": "dc_wa_ursa_met", "cast": [
+        {"sheet": CATER, "from": [23, 26], "path": [[23, 24]], "face": "u", "stay": True, "lines": [
+            "(Caterpie has climbed on to a big brown rock, to look for the next branch. The rock is warm. The rock is... snoring.)"]},
+        {"sheet": "mon:217", "from": [24, 23], "path": [[24, 23]], "face": "d", "stay": True, "cry": 217, "shake": True, "lines": [
+            "Ursaring: GRRRAAAAR!", "(It's an Ursaring, and somebody has just woken it up!)"]},
+        {"as": 0, "path": [[25, 26]], "face": "u", "stay": True, "lines": ["(Caterpie hides behind your shoe.)"]}], "then": "event:dc_wa_ursa"},
+    {"trigger": {"zone": [52, 20, 62, 27]}, "condition": [WA_URSA, "not:dc_wa_caught"], "flag": "dc_wa_caught", "cast": [
+        {"sheet": CREW[6:], "from": [56, 23], "path": [[56, 23]], "face": "d", "stay": True, "look": [58, 27, None, 0, 30, 11], "lines": [
+            "Assistant: A little higher with the net! We want every single Butterfree. One tiny camera each, and off they go!"]},
+        {"sheet": CAMERA[6:], "from": [60, 23], "path": [[60, 23]], "face": "l", "stay": True, "look": [58, 27, None, 0, 30, 11], "lines": [
+            "Camera operator: Remind me why, Boss?",
+            "Assistant: They fly along something OLD, under the sea. They can feel it. They'll lead us right to where it sleeps... I mean, it's a NATURE show!"]},
+        {"sheet": METAPOD, "from": [58, 25], "path": [[58, 25]], "face": "u", "stay": True, "look": [58, 27, None, 0, 30, 11], "lines": [
+            "(Metapod plants itself in front of the net. It's as hard as a rock, and it isn't going to move.)",
+            "Assistant: What IS that? A bean? Oh, it's YOU again! Drop the net, roll the cameras. Get them!"]}], "then": "event:dc_wa_crew"},
+    {"trigger": {"zone": [50, 15, 63, 21]}, "condition": [WA_CREW, "not:dc_wa_gone"], "flag": "dc_wa_gone", "cast":
+        [{"sheet": FREE, "from": [58, 24], "path": [[58, 20]], "face": "d", "stay": True, "air": 6.4, "cry": 12, "look": [57, 19, None, 0, 24, 13], "lines": [
+            "(The wind turns. Down in the meadow, hundreds of wings open at once.)"]}] +
+        [{"sheet": FREE, "from": [x, y], "path": [[x + dx, 3]], "fly": True, "face": "u", "stay": True, "concurrent": k > 0, "air": [a, a + 4], "no_shadow": True}
+         for k, (x, y, dx, a) in enumerate(((60, 40, -3, 8), (54, 33, 1, 9), (62, 31, -1, 8.4), (66, 36, -2, 9.6), (50, 35, 4, 9.8), (57, 30, 1, 10.4), (56, 38, 3, 7.8), (52, 30, 3, 7.4),
+                                               (64, 40, -3, 10.2), (48, 39, 5, 8.8), (59, 35, 0, 9.4), (53, 41, 2, 10.6), (61, 37, 1, 7.6), (68, 32, -4, 8.8)))] +
+        [{"as": 0, "path": [[58, 20]], "fly": True, "face": "d", "stay": True, "air": 6.4, "look": [57, 19, None, 0, 24, 13], "lines": [
+            "(Butterfree looks up at its flock. Then it looks at you, and doesn't move.)",
+            "(You tell it that it's strong, and brave, and very good at swinging. And that the sky is waiting. Go on!)",
+            "Butterfree: Free... FREE!"]},
+         {"as": 0, "path": [[58, 20], [57, 5]], "fly": True, "face": "u", "stay": True, "air": [6.4, 12], "lines": ["(It flies once round your head, and then up, and up, until you can't tell it from the others.)"]}],
+     "then": "event:dc_wa_done"}]
+_wa.trainer(46, 41, "Bird Keeper Ty", "l")
+_wa.trainer(35, 63, "Bug Catcher Nat", "r")
+_wa.trainer(33, 29, "Ranger Fern", "d")
+_wa.trainer(60, 60, "Backpacker Jo", "u")
+_wa.person(30, 73, _say("Painter", "I've painted this meadow every year since I was six. It's never the same yellow twice.", _look="sheet:b2_c17.png"))
+_wa.person(57, 72, _say("Little girl", "Metapod doesn't DO anything. I've watched it all day. Then I blinked, and it was a Butterfree!", _look="sheet:b2_c9.png"))
+_wa.person(64, 57, _say("Berry picker", "Take what you need, and leave some for the birds. That's the only rule in this grove.", _look="sheet:b2_c49.png"))
+_wa.sign(*_wa.board(44, 83), "WAYFARER ISLAND", "A rest stop for wings of all sizes. Please walk around the Metapod.")
+_wa.sign(*_wa.board(43, 48), "NORTH: the high meadow", "Left: the wood. Right: the lookout.")
+_wa.sign(*_wa.board(34, 34), "URSARING'S WOOD", "It naps at the end of the path. Please, PLEASE don't wake it.")
+_wa.sign(*_wa.board(58, 31), "THE LOOKOUT", "The Butterfree leave from here when the wind turns.")
+_wa.ball(17, 41, "SHINY_STONE", "a Shiny Stone", "dc_item_wayfarer_1")
+_wa.ball(64, 41, "RARE_CANDY", "a Rare Candy", "dc_item_wayfarer_2")
+_wa.ball(44, 13, "LEAF_STONE", "a Leaf Stone", "dc_item_wayfarer_3")
+_wa.hide(27, 24, "BIG_MUSHROOM")
+_wa.hide(62, 17, "STAR_PIECE")
+_wa.hide(16, 72, "PEARL")
+_wa.door("center", "center", "center", _room("unova", "HUMILAU_CITY", "center", [
+    (7, 10, {"text": "Nurse Joy", "action": "EVENT", "_look": JOY, "event": {"heal": True, "lines": [   # (a route's people know no HEAL)
+        "Nurse Joy: Welcome to Wayfarer's Pokemon Center! Wings, wheels or feet, everybody rests here.", "Nurse Joy: There! All better. Fly safely!"]}}),
+    (4, 4, {"text": "Shop", "action": "SHOP", "_look": "sheet:b2_c79.png"}),
+    (10, 13, _say("Swablu", "Swablu: Swa... blu.", "(It's asleep on the counter. Everybody thinks it's a cushion.)", _look="mon:333")),
+    (3, 12, _say("Traveller", "Swanna flew over our ship all night, in a perfect V. The one in front was snoring, I'm sure of it.", _look="sheet:b2_c13.png")),
+    (4, 15, _say("Photographer", "A pink-winged visitor from Kalos landed on my hat this morning. Vivillon! Nobody knows how it got so far from home.", _look="sheet:b2_c20.png"))], keep=False))
+_wa.door("cabin", "house", "hut", _room("kalos", "LAVERRE_CITY", "house_gaddy", [
+    (6, 6, _say("Old watcher", "Forty flocks I've counted out, and forty I've counted in. My logbook's thicker than a Snorlax's lunch.", _look="sheet:b2_c28.png")),
+    (3, 10, _say("Migration logbook", "(Page after page of tiny drawings. At the bottom of every one: \"All safely away.\")", _look="unseen", no_tag=True)),
+    (9, 12, _say("Watcher's grandson", "Grandpa says they fly along a line in the sea that only they can feel. It goes right past the islands, and on to who knows where!", _look="sheet:b2_c8.png"))],
+    title="Migration Hut"))
+WAYFARER_ISLAND = _wa.done(route=True, split=True)
+
 MAPS = {"HONEY_ISLAND": HONEY_ISLAND, "UNOVA_ROUTE_24": UNOVA_ROUTE_24, "HONEY_MEADOW": HONEY_MEADOW, "DECOLORE_FERRY": DECOLORE_FERRY,
         "DECOLORE_OLD_FERRY": DECOLORE_OLD_FERRY, "SCALCHOP_ISLAND": SCALCHOP_ISLAND, "SCALCHOP_COAST": SCALCHOP_COAST,
         "GRAND_SPECTRALA_ISLAND": GRAND_SPECTRALA_ISLAND, "SPECTRALA_WOODS": SPECTRALA_WOODS, "TOROM_ISLAND": TOROM_ISLAND, "TOROM_PEAK": TOROM_PEAK,
-        "DECOLORE_PIRATE_ISLES": DECOLORE_PIRATE_ISLES}
+        "DECOLORE_PIRATE_ISLES": DECOLORE_PIRATE_ISLES, "WAYFARER_ISLAND": WAYFARER_ISLAND}
 
 
 def _undrawn(o):

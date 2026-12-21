@@ -108,5 +108,16 @@
 92
 ],
 "world": "decolore"
+},
+"WAYFARER_ISLAND": {
+"at": [
+800,
+200
+],
+"size": [
+84,
+96
+],
+"world": "decolore"
 }
 }

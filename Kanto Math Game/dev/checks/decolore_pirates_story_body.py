@@ -106,7 +106,7 @@ for who, label, flag in (("Fisherman", "The fisherman", "dc_pi_back1"), ("Snack 
 journal("decolore_m16", "Officer Jenny")
 speak(P, "Officer Jenny")
 check(flags.get("dc_pi_done") and story.inventory.get("SHELL_BELL", 0) >= 1, "the Decolore Coast Guard")
-check(not any(m["id"].startswith("decolore_m") and m["type"] == "MAIN" for m in story.get_active_missions()), "the Journal: the Pirate Isles done")
+journal("decolore_m17", "Porter, to Wayfarer Island")
 speak(P, "Officer Jenny")
 fight([580, 224, 184, 159], "decolore_officer_jenny", "Officer Jenny's sea team")
 
