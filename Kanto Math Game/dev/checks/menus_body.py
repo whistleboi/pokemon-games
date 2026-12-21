@@ -42,7 +42,7 @@ for cls in (PokedexState, JournalState, BagState):
     check(True, f"{cls.__name__} draws")
 dx = PokedexState(g, city); g.change_state(dx); dx.draw()
 from src.states.systems.pokedex import DexEntryState as _DE, DexSearchState as _DS, ROWS_SHOWN as _RS
-check(len(dx.full_dex) >= 1 and _RS == 10 and dx.frame.k > 1, "Pokedex (Journeys' look): a list of 10 rows, scaled up")
+check(len(dx.full_dex) >= 1 and _RS == 10 and dx.frame.k > 1, "Pokedex (the Royal RPG look): a list of 10 rows")
 check(not hasattr(dx, "tab_buttons"), "no MEGA / GMAX / ALT / BOSS / UNOWN tabs any more")
 _seen = next((k for k, e in enumerate(dx.full_dex) if e.get("status", 0) > 0), None)
 if _seen is not None:
@@ -86,13 +86,13 @@ _story.visited_region_set = _old_vis
 if _seen is not None:
     _e = _DE(g, dx, _seen)
     _e.page = 1
-    tap(_e, _e.frame.r(312, 4, 30, 26).center)
+    _e.draw(); tap(_e, _e.hits[">"].center)
     check(_e.page == 2, "an entry's right arrow: the next page")
-    tap(_e, _e.frame.r(14, 4, 30, 26).center)
-    tap(_e, _e.frame.r(14, 4, 30, 26).center)
+    tap(_e, _e.hits["<"].center)
+    tap(_e, _e.hits["<"].center)
     check(_e.page == 3, "its left arrow: back, round to FORMS")
 if len(dx.full_dex) > 10:
-    tap(dx, dx.frame.r(468, 346, 40, 30).center)
+    tap(dx, dx.hits["down"].center)
     check(dx.top == 10, "the scroll bar's down arrow: the next 10")
 tap(dx, dx._row_rect(dx.top + 1).center)
 check(dx.index == dx.top + 1, "tapping a row picks it")

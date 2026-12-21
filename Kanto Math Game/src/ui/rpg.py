@@ -155,6 +155,42 @@ def gold_text(surface, text, font, x, cy, align="left", color=GOLD):
 
 
 # ---------------------------------------------------------------- controls
+def pointed(buttons):
+    """The button you're on: the keyboard's or controller's highlight, else the one under the pointer; None."""
+    kb = getattr(theme.GAME, "keyboard", None)
+    if kb and kb.active and kb.focus:
+        on = next((b for b in buttons if id(b) == kb.focus[0]), None)
+        if on is not None:
+            return on
+    pos = pygame.mouse.get_pos()
+    return next((b for b in buttons if b.rect.collidepoint(pos)), None)
+
+
+def poke_ball(surface, center, r, color, alpha=40):
+    """A faint Poke Ball behind a Pokemon or an item."""
+    key = ("ball", r, tuple(color), alpha)
+    lay = _CACHE.get(key)
+    if lay is None:
+        lay = pygame.Surface((2 * r, 2 * r), pygame.SRCALPHA)
+        c, w = (*color, alpha), max(3, r // 14)
+        pygame.draw.circle(lay, c, (r, r), r, w)
+        pygame.draw.line(lay, c, (w, r), (r - r // 3, r), w)
+        pygame.draw.line(lay, c, (r + r // 3, r), (2 * r - w, r), w)
+        pygame.draw.circle(lay, c, (r, r), r // 3, w)
+        pygame.draw.circle(lay, c, (r, r), r // 6)
+        _CACHE[key] = lay
+    surface.blit(lay, lay.get_rect(center=center))
+
+
+def wrapped(surface, text, font, x, y, width, step=26, rows=9, color=INK):
+    """Text wrapped to width, its first line's middle at y. Returns the y after it."""
+    from src.ui.dialogue import wrap_text
+    for row in wrap_text(str(text), font, width)[:rows]:
+        ink_text(surface, row, font, x, y, color=color)
+        y += step
+    return y
+
+
 class RpgButton(CommandButton):
     """A gilded button: leather plate, gold rim, the region gem on the left; hovered it lights in the region's colour.
     A Button underneath (src/ui/widgets.py), so taps, the keyboard highlight and a controller all work as before."""

@@ -508,7 +508,8 @@ class ContestState(GameState):
         rpg.gilded_frame(screen, self.box_rect.inflate(-8, -8), accent)
         if not self.move_buttons:
             return
-        on = next((i for i, b in enumerate(self.move_buttons) if b.rect.collidepoint(pygame.mouse.get_pos())), 0)
+        on = rpg.pointed(self.move_buttons)
+        on = self.move_buttons.index(on) if on else 0
         name, cat = self.moves[on]
         hearts, text = self.move_note(name)
         info = pygame.Rect(self.move_buttons[0].rect.x + 2 * 346 + 8, self.box_rect.y + 24, 0, self.box_rect.h - 48)
