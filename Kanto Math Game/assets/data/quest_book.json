@@ -486,7 +486,15 @@
       {"mission": "decolore_m27", "title": "The Captain's Treasure", "say": "A spyglass, an old sock, and a box of stones. It was the best treasure in the world."},
       {"mission": "decolore_m28", "title": "Two Angry Dragonite", "say": "Neither Dragonite had touched the flowers. They shook claws on it."},
       {"mission": "decolore_m29", "title": "The Cave That Hummed", "say": "Three switches, a lot of patience, and one Oran Berry."},
-      {"mission": "decolore_m30", "title": "The Spirit of a Dragon", "say": "Clair went home with a dragon in rare colours. Alexa went home with an address."}
+      {"mission": "decolore_m30", "title": "The Spirit of a Dragon", "say": "Clair went home with a dragon in rare colours. Alexa went home with an address."},
+      {"mission": "decolore_m31", "title": "The Hall of Conley", "say": "Three ghosts weren't angry after all. They only wanted their friend back on his feet."},
+      {"mission": "decolore_m32", "title": "Under the Comet", "say": "It couldn't be put in a jar. So everybody danced under it instead."},
+      {"mission": "decolore_m33", "title": "The Boy on the Goat", "say": "A goat, a palm tree and one very good idea."},
+      {"mission": "decolore_m34", "title": "The Bird Made of Stars", "say": "Two wide wings and a crest. The Braviary always knows the way home."},
+      {"mission": "decolore_m35", "title": "Twelve Little Cakes", "say": "It was the Galvantula in the tree, with custard on its chin."},
+      {"mission": "decolore_m36", "title": "The Loudest Den", "say": "The last of the news crew left by sea, rather quickly. Iris said sorry, and meant it."},
+      {"mission": "decolore_m37", "title": "Three Brothers and a Blizzard", "say": "A small Pansage lit up a whole lighthouse, and then gave away its leaves."},
+      {"mission": "decolore_m4", "title": "The Paladin Tournament", "say": "Four rounds, one silver cup, and a goodbye at the pier. The islands had already changed colour."}
     ]}
   ],
   "KALOS": [
