@@ -533,8 +533,8 @@ class OverworldView:
         edge, tip = (x0, x0 + w) if mine else (x0 + w, x0)
         pts = [(edge, by), (tip - out * 12, by), (tip, by + bh // 2), (tip - out * 12, by + bh), (edge, by + bh)]
         theme.alpha_poly(screen, (0, 0, 0), [(px, py + 3) for px, py in pts], 110)
-        pygame.draw.polygon(screen, (26, 28, 38), pts)
-        pygame.draw.polygon(screen, (236, 238, 246), pts, 2)
+        pygame.draw.polygon(screen, (34, 26, 24), pts)
+        pygame.draw.polygon(screen, (232, 196, 110), pts, 2)   # (12-20: gold, as the other battle boxes)
         k = max(0.0, min(1.0, hp / max(1, top)))
         col = theme.HP_GREEN if k > 0.5 else theme.HP_YELLOW if k > 0.2 else theme.HP_RED
         lab = fonts["caption"].render("HP", False, (120, 230, 120))

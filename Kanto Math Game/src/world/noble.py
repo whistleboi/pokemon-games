@@ -217,22 +217,20 @@ def draw(battle, screen):
         if d.tick():
             battle._noble_said = False
             _dodge_over(battle)
-    from src.ui import theme
+    from src.ui import rpg, theme
     f = battle.game.assets.fonts
     w, h, gap = 34, 14, 6
     total = nb["max"] * (w + gap) - gap
     x0 = 48 + 96   # (under the Noble's own HP box, top left: "FRENZY" then its bars)
     y0 = 142
-    label = f["label"].render("FRENZY", True, (255, 236, 200))
-    screen.blit(label, (48, y0 - 3))
+    stun = "STUNNED x%d" % nb["stunned"] if nb.get("stunned") else ""   # (stunned: its turns left)
+    rpg.small_box(screen, (26, y0 - 11, x0 + total + (f["label"].size(stun)[0] + 14 if stun else 0) - 26 + 16, 36))
+    theme.shadow_text(screen, "FRENZY", f["label"], 40, y0 + 7 - f["label"].get_height() // 2, color=rpg.GOLD)
     for i in range(nb["max"]):
         r = pygame.Rect(x0 + i * (w + gap), y0, w, h)
-        pygame.draw.rect(screen, (40, 28, 24), r.inflate(4, 4), border_radius=4)
-        pygame.draw.rect(screen, (232, 120, 40) if i < nb["gauge"] else (70, 60, 56), r, border_radius=3)
-    if nb.get("stunned"):   # (stunned: its turns left)
-        t = f["label"].render("STUNNED x%d" % nb["stunned"], True, (255, 220, 90))
-        screen.blit(t, (x0 + total + 14, y0 - 3))
-    _ = theme
+        rpg.meter(screen, r, 1.0 if i < nb["gauge"] else 0.0, (232, 120, 40))
+    if stun:
+        theme.shadow_text(screen, stun, f["label"], x0 + total + 14, y0 + 7 - f["label"].get_height() // 2, color=(255, 220, 90))
 
 
 def overworld(game, back, battle):

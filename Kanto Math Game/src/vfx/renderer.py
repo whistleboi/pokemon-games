@@ -5,13 +5,13 @@ from src.vfx.move_anim import tinted
 import math
 from src.utils import Utils
 from src.config import WHITE, BLACK
-from src.ui import theme
+from src.ui import rpg, theme
 
 
 # [REF-0023: Battle Renderer]
 class BattleRenderer:
     """The battle scene, in the games' layout (redesign, see src/ui/theme.py): the foe's info box
-    top left, yours bottom right above the text box; light boxes with dark text, an "HP" label,
+    top left, yours bottom right above the text box; gilded leather boxes (12-20), an "HP" label,
     an HP bar that drains at a steady speed (the battle text waits for it), your HP numbers and
     EXP bar. Attacks lunge and the target blinks (src/vfx/animations.py)."""
 
@@ -97,9 +97,8 @@ class BattleRenderer:
         text, color = tag
         font = self.game.assets.fonts["label"]
         rect = pygame.Rect(x, y, font.size(text)[0] + 18, 26)
-        pygame.draw.rect(screen, color, rect, border_radius=7)
-        pygame.draw.rect(screen, theme.INFOBOX_FRAME, rect, 2, border_radius=7)
-        Utils.draw_text_outline(screen, text, font, WHITE, rect.centerx, rect.centery, outline_color=color, thickness=1)
+        rpg.enamel(screen, rect, theme.mix(color, (255, 255, 255), 0.12))
+        Utils.draw_text_outline(screen, text, font, WHITE, rect.centerx, rect.centery, outline_color=theme.shade(color, 0.4), thickness=1)
         return rect.w + 8
 
     def _hp_bar(self, screen, key, x, y, w, hp, max_hp):
@@ -107,42 +106,17 @@ class BattleRenderer:
         self.hp_share(key, hp, max_hp)   # (tick() slides it)
         shown, ghost, _ = self._hp_bars[key]
         font = self.game.assets.fonts["label"]
-        pill = pygame.Rect(x, y - 3, 42, 22)
-        pygame.draw.rect(screen, (232, 152, 40), pill, border_radius=6)
-        Utils.draw_text_outline(screen, "HP", font, WHITE, pill.centerx, pill.centery, outline_color=(150, 80, 20),
-                                thickness=1)
-        bar = pygame.Rect(pill.right + 6, y, w - 48, 16)
-        pygame.draw.rect(screen, theme.INFOBOX_FRAME, bar.inflate(6, 6), border_radius=6)
-        pygame.draw.rect(screen, (88, 88, 96), bar, border_radius=4)
-        if ghost > shown:
-            pygame.draw.rect(screen, (248, 168, 160), (bar.x, bar.y, int(bar.w * ghost), bar.h), border_radius=4)
-        color = theme.HP_GREEN if shown > 0.5 else theme.HP_YELLOW if shown > 0.2 else theme.HP_RED
-        if shown > 0:
-            fill = pygame.Rect(bar.x, bar.y, max(3, int(bar.w * shown)), bar.h)
-            pygame.draw.rect(screen, color, fill, border_radius=4)
-            pygame.draw.rect(screen, tuple(min(255, c + 60) for c in color), (fill.x + 2, fill.y + 2,
-                                                                              max(1, fill.w - 4), 4), border_radius=2)
+        pill = pygame.Rect(x, y - 3, 40, 22)
+        pygame.draw.rect(screen, (150, 88, 24), pill, border_radius=5)
+        pygame.draw.rect(screen, rpg.GOLD, pill, 1, border_radius=5)
+        Utils.draw_text_outline(screen, "HP", font, rpg.GOLD_LIGHT, pill.centerx, pill.centery, outline_color=(80, 42, 8), thickness=1)
+        bar = pygame.Rect(pill.right + 8, y, w - 48, 16)
+        rpg.meter(screen, bar, shown, theme.HP_GREEN if shown > 0.5 else theme.HP_YELLOW if shown > 0.2 else theme.HP_RED, ghost)
         return bar
 
-    def _box(self, screen, rect, slant):
-        """An info box with one slanted side ('right' for the foe's, 'left' for yours)."""
-        x, y, w, h = rect
-        cut = 34
-        if slant == "right":
-            pts = [(x, y), (x + w - cut, y), (x + w, y + h // 2), (x + w - cut, y + h), (x, y + h)]
-        else:
-            pts = [(x + cut, y), (x + w, y), (x + w, y + h), (x + cut, y + h), (x, y + h // 2)]
-        shadow = [(px + 6, py + 6) for px, py in pts]
-        # (the shadow on a surface just its own size, not the whole screen's: the same pixels, drawn many times
-        #  faster - Checks C4, 11-24: the full-screen one was most of a battle frame's time)
-        sx, sy = min(p[0] for p in shadow), min(p[1] for p in shadow)
-        sh = pygame.Surface((max(p[0] for p in shadow) - sx + 1, max(p[1] for p in shadow) - sy + 1), pygame.SRCALPHA)
-        pygame.draw.polygon(sh, (0, 0, 0, 90), [(px - sx, py - sy) for px, py in shadow])
-        screen.blit(sh, (sx, sy))
-        pygame.draw.polygon(screen, theme.INFOBOX, pts)
-        band = pygame.Rect(x + (cut if slant == "left" else 8), y + h - 14, w - cut - 8, 8)
-        pygame.draw.rect(screen, theme.INFOBOX_ACCENT, band, border_radius=4)
-        pygame.draw.polygon(screen, theme.INFOBOX_FRAME, pts, 4)
+    def _box(self, screen, rect, slant, glow=False):
+        """An info box pointed at one end ('right' for the foe's, 'left' for yours): the Royal RPG's (src/ui/rpg.py)."""
+        rpg.pointed_box(screen, rect, slant, glow=glow)
 
     def _name_line(self, screen, pokemon, x, y, right):
         fonts, label = self.game.assets.fonts, self.game.assets.fonts["label"]
@@ -304,10 +278,7 @@ class BattleRenderer:
         if abs(target - self._xp_bar_shown) < 0.002:
             self._xp_bar_shown = target
         label = self.game.assets.fonts["tiny"]
-        Utils.draw_text_outline(screen, "EXP", label, theme.EXP_BLUE, x, y - 2, align="left",
+        Utils.draw_text_outline(screen, "EXP", label, (150, 210, 255), x, y - 2, align="left",
                                 outline_color=theme.INFOBOX_FRAME, thickness=1)
         bar = pygame.Rect(x + 36, y, w - 36, 8)
-        pygame.draw.rect(screen, (72, 72, 84), bar, border_radius=3)
-        if self._xp_bar_shown > 0:
-            pygame.draw.rect(screen, (240, 200, 40) if maxed else theme.EXP_BLUE,
-                             (bar.x, bar.y, int(bar.w * self._xp_bar_shown), bar.h), border_radius=3)
+        rpg.meter(screen, bar.inflate(0, -2), self._xp_bar_shown, (240, 200, 40) if maxed else theme.EXP_BLUE)

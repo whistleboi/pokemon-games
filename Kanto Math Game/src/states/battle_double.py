@@ -1113,7 +1113,9 @@ class DoubleBattleState(TrainerBattleState):
             return r.draw_foe_box(screen, mon, mon.current_hp, mon.get_max_hp(), dx)
         box = self._box_rect(side, k, dx)
         mine = side == "player"
-        r._box(screen, box, "left" if mine else "right")
+        choosing = self.phase in ("MENU", "MOVE_SELECT", "TARGET_SELECT", "BATTLE", "ANSWER_FEEDBACK") \
+            and mine and k == self._slot_turn and self.game.current_state is self
+        r._box(screen, box, "left" if mine else "right", glow=choosing)   # (a gold ring: the Pokemon whose action you're picking)
         x0 = box.x + (48 if mine else 20)
         right = box.right - (20 if mine else 44)
         r._name_line(screen, mon, x0, box.y + 8, right)
@@ -1123,10 +1125,6 @@ class DoubleBattleState(TrainerBattleState):
         if mine:
             theme.shadow_text(screen, f"{max(0, int(mon.current_hp))}/{mon.get_max_hp()}", self.game.assets.fonts["label"],
                               bar.right, bar.bottom + 4, align="right")
-        choosing = self.phase in ("MENU", "MOVE_SELECT", "TARGET_SELECT", "BATTLE", "ANSWER_FEEDBACK") \
-            and mine and k == self._slot_turn and self.game.current_state is self
-        if choosing:   # (the Pokemon whose action you're picking)
-            pygame.draw.rect(screen, (250, 205, 60), box.inflate(8, 8), 4, border_radius=10)
 
     def draw_side(self, screen, side, dx=0, sprites=True):
         """One side's Pokemon and boxes (the trainer intro draws each side as it comes out)."""

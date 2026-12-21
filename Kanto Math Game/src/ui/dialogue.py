@@ -212,4 +212,4 @@ class ClassicDialogueBox(UIElement):
             pts = [(x - 12, y - 8), (x + 12, y - 8), (x, y + 8)]
             from src.ui import theme
             pygame.draw.polygon(surface, theme.TEXT_SHADOW, [(px + 2, py + 2) for px, py in pts])
-            pygame.draw.polygon(surface, theme.TEXT_ARROW if more else theme.TEXTBOX_FRAME, pts)
+            pygame.draw.polygon(surface, theme.TEXT_ARROW if more else (150, 112, 60), pts)

@@ -97,7 +97,7 @@ class Button(UIElement):
 
 
 class Backdrop(UIElement):
-    """The white text box behind a set of buttons (the battle's move list)."""
+    """The message box behind a set of buttons (the battle's move list)."""
 
     def __init__(self, rect):
         super().__init__(rect, None, visible=True)
@@ -183,9 +183,8 @@ class MoveButton(Button):
             pygame.draw.line(surface, WHITE, (cx + 5, cy - 5), (cx - 5, cy + 5), 3)
 
     def draw(self, surface):
-        """Elite Battle's move buttons (Jordan's pick, 11-21): a charcoal body with cut ends in the
-        move type's colour, its type tag, the name and the PP left. The one you're on fills with
-        its type colour; a same-type move has a gold line inside the frame. Power, accuracy and how
+        """A gilded card tinted with the move type's colour (12-20, the Royal RPG look): its type tag, the name and the
+        PP left. The one you're on fills with its type colour; a same-type move has a bright line inside the frame. Power, accuracy and how
         well it works are in MoveInfoPanel beside them (when the screen has one); without one, the
         power and accuracy go under the name."""
         if not self.visible:
@@ -194,16 +193,11 @@ class MoveButton(Button):
         r = self.rect
         on = self.is_on()
         col = tuple(self.type_color)[:3]
-        c = max(8, min(18, r.h // 3))
-        pts = theme.chamfer(r, c)
-        theme.alpha_poly(surface, (0, 0, 0), theme.chamfer(r.move(4, 4), c), 120)
-        body = theme.mix((34, 34, 40), col, 0.55 if on else 0.14)
-        pygame.draw.polygon(surface, body, pts)
-        for k in range(r.x + c, r.right - c, 8):  # the fine lines of Elite Battle's buttons
-            pygame.draw.line(surface, theme.mix(body, (255, 255, 255), 0.06), (k, r.y + 6), (k, r.bottom - 7))
-        pygame.draw.polygon(surface, (255, 255, 255) if on else col, pts, 3)
-        if self.stab:  # same type as the user: a gold line inside the frame
-            pygame.draw.polygon(surface, GOLD, theme.chamfer(r.inflate(-10, -10), max(4, c - 4)), 2)
+        from src.ui import rpg
+        c = 12
+        rpg.enamel(surface, r, theme.mix(col, rpg.LEATHER, 0.0 if on else 0.35), on)
+        if self.stab:  # same type as the user: a bright gold line inside the frame
+            pygame.draw.polygon(surface, rpg.GOLD_LIGHT, theme.chamfer(r.inflate(-12, -12), 5), 2)
         small = self.small_font
         two_rows = not getattr(self, "info_panel", False) and r.h >= 2 * small.get_height() + 30
         tag_h = small.get_height() + 8
@@ -261,14 +255,11 @@ class MoveInfoPanel(UIElement):
         moves = [b for b in self.buttons if isinstance(b, MoveButton) and b.visible]
         cur = next((b for b in moves if b.is_on()), None) or self.last or (moves[0] if moves else None)
         self.last = cur
-        pts = theme.chamfer(r, 12, tl=False, br=True, tr=False, bl=False)
-        theme.alpha_poly(surface, (0, 0, 0), [(x + 4, y + 4) for x, y in pts], 110)
-        pygame.draw.polygon(surface, (24, 24, 30), pts)
+        from src.ui import rpg
+        rpg.inset(surface, r, fill=(26, 19, 17), line=rpg.GOLD_DARK)
         if cur is None:
-            pygame.draw.polygon(surface, theme.PANEL_BORDER, pts, 3)
             return
-        col = tuple(cur.type_color)[:3]
-        pygame.draw.polygon(surface, col, pts, 3)
+        pygame.draw.rect(surface, tuple(cur.type_color)[:3], r.inflate(-4, -4), 2, border_radius=5)
         small = self.small
         lh = small.get_height() + 6
         y = r.y + 10
@@ -300,7 +291,7 @@ class MoveInfoPanel(UIElement):
             fit = max(1, (r.h - top - small.get_height() - 6 + lh - small.get_height()) // lh)
             rows = rows[:fit]
         for label, value in rows:
-            theme.shadow_text(surface, label, small, r.x + 14, y, color=theme.TEXT_LABEL)
+            theme.shadow_text(surface, label, small, r.x + 14, y, color=rpg.GOLD)
             theme.shadow_text(surface, value, small, r.right - 14, y, align="right")
             y += lh
         if eff:
@@ -314,7 +305,7 @@ class MoveInfoPanel(UIElement):
 
 # [REF-0010: Math Battle UI]
 class MathAnswerGrid(UIElement):
-    """The four answers: big white buttons with dark numbers (clear digits come first in a math
+    """The four answers: big gilded plates with white numbers (clear digits come first in a math
     game), 2 x 2 in the right part of the bottom bar."""
 
     def __init__(self, rect, options, font, callback, small_font=None):
@@ -360,8 +351,6 @@ class MathAnswerGrid(UIElement):
         for i, r in enumerate(self.button_rects):
             fill = (marks or {}).get(i)
             hover = fill is None and r.collidepoint(mouse)
-            # (the 11-21 look: charcoal answer plates with cut corners, big white digits; the right
-            # answer fills green, a wrong pick red)
             if theme.FLOAT:   # (a battle on the map: its arrow-ended cards)
                 theme.float_card(surface, r, (255, 255, 255) if hover else (150, 196, 255) if not fill else theme.shade(fill, 0.5),
                                  hover, fill=fill)
@@ -382,14 +371,9 @@ class MathAnswerGrid(UIElement):
 
     @staticmethod
     def _plate(surface, r, fill, hover):
-        """An answer's plate (the 11-21 look): charcoal with cut corners; the right answer green, a wrong pick red."""
-        from src.ui import theme
-        pts = theme.chamfer(r, 14)
-        theme.alpha_poly(surface, (0, 0, 0), theme.chamfer(r.move(4, 5), 14), 120)
-        pygame.draw.polygon(surface, fill or ((62, 62, 74) if hover else (44, 44, 52)), pts)
-        pygame.draw.line(surface, (255, 255, 255) if fill else (84, 84, 98), (r.x + 14, r.y + 3), (r.right - 15, r.y + 3), 2)
-        pygame.draw.polygon(surface, (255, 255, 255) if hover else theme.TEXTBOX_ACCENT if not fill else theme.shade(fill, 0.5),
-                            pts, 3)
+        """An answer's plate: leather in a gold rim, warm while you're on it; the right answer green, a wrong pick red."""
+        from src.ui import rpg
+        rpg.enamel(surface, r, fill or ((176, 120, 44) if hover else (84, 80, 78)), bool(fill or hover))
 
 
 # [REF-0048: Math Battle UI with Integrated Answer Grid and Problem Display]
@@ -459,9 +443,8 @@ class MathBattleUI(UIElement):
         if theme.FLOAT:   # (a battle on the map: its arrow-ended card)
             theme.float_card(surface, card, (240, 196, 60))
         else:
-            pygame.draw.polygon(surface, (22, 22, 28), theme.chamfer(card, 14, tl=False))
-            pygame.draw.polygon(surface, theme.TEXTBOX_ACCENT, theme.chamfer(card, 14, tl=False), 3)
-            theme.slashes(surface, card.x + 12, card.y + 10, 12, theme.TEXTBOX_ACCENT)
+            from src.ui import rpg
+            rpg.gilded_frame(surface, card, rpg.here(), fill=(26, 19, 17), shadow=False)
         if self.feedback:
             self._draw_feedback(surface, card)
             return

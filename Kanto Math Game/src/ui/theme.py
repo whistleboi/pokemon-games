@@ -117,23 +117,13 @@ ACCENT_TAB = (40, 150, 232)
 
 
 def draw_textbox(surface, rect, radius=14, flush=False):
-    """The message box (Solar Eclipse / Elite Battle style): near black, a light inner line, a
-    yellow line along the top, two corners cut. flush (a battle's box, Sinnoh 11-24): set right
-    against the field above it - no shadow, no dark band over the inner line, which runs along the top."""
+    """The message box, everywhere: the Royal RPG's lit leather in a gilded frame (src/ui/rpg.py text_box, 12-20).
+    flush (a battle's box, Sinnoh 11-24): set right against the field above it - no shadow."""
     rect = pygame.Rect(rect)
     if FLOAT:   # (a battle on the map: the box floats over it, see-through)
         return float_panel(surface, rect)
-    c = _cut(radius)
-    if not flush:
-        _shadow(surface, rect, radius)
-    pts = chamfer(rect, c, tl=False, br=True, tr=False, bl=False)
-    pygame.draw.polygon(surface, TEXTBOX, pts)
-    if rect.h > 26 and rect.w > 40:
-        inner = rect.inflate(-10, -10) if not flush else pygame.Rect(rect.x + 5, rect.y + 2, rect.w - 10, rect.h - 7)
-        pygame.draw.polygon(surface, (62, 62, 72), chamfer(inner, max(3, c - 5), tl=False, tr=False, bl=False), 2)
-    pygame.draw.polygon(surface, TEXTBOX_FRAME, pts, 3)
-    if rect.w > 120 and rect.h > 40:
-        pygame.draw.line(surface, TEXTBOX_ACCENT, (rect.x + 3, rect.y + 2), (rect.x + min(rect.w // 3, 260), rect.y + 2), 3)
+    from src.ui import rpg
+    rpg.text_box(surface, rect, flush=flush)
 
 
 FLOAT = False   # set while a battle on the map (OVERWORLD style) draws its boxes: src/states/overworld/overworld_battle.py
@@ -145,10 +135,11 @@ def float_panel(surface, rect, inset=(14, 8, 14, 10)):
     r = pygame.Rect(rect)
     r = pygame.Rect(r.x + inset[0], r.y + inset[1], r.w - inset[0] - inset[2], r.h - inset[1] - inset[3])
     body = pygame.Surface(r.size, pygame.SRCALPHA)
-    body.fill((22, 24, 34, 205))
+    body.fill((34, 26, 24, 210))
     surface.blit(body, r)
-    pygame.draw.rect(surface, (14, 14, 20), r, 3)
-    pygame.draw.rect(surface, (150, 156, 176), r.inflate(-6, -6), 2)
+    pygame.draw.rect(surface, (30, 20, 12), r, 4)
+    pygame.draw.rect(surface, (232, 196, 110), r.inflate(-4, -4), 2)   # (12-20: gold, as the other battle boxes)
+    pygame.draw.rect(surface, (120, 86, 40), r.inflate(-14, -14), 1)
     return r
 
 
@@ -172,7 +163,7 @@ def float_card(surface, rect, color, hover=False, fill=None):
     else:
         alpha_poly(surface, mix((20, 22, 30), color, 0.35 if hover else 0.08), pts, 235)
     pygame.draw.polygon(surface, color, pts, 3)
-    pygame.draw.polygon(surface, mix(color, (255, 255, 255), 0.55), arrow_pts(r.inflate(-12, -10), max(4, min(18, r.h // 3) - 5)), 1)
+    pygame.draw.polygon(surface, mix(color, (255, 214, 130), 0.65), arrow_pts(r.inflate(-12, -10), max(4, min(18, r.h // 3) - 5)), 1)
     if hover:
         m, n = 6, 14
         for cx, cy, sx, sy in ((r.x - m, r.y - m, 1, 1), (r.right + m, r.y - m, -1, 1),
@@ -268,11 +259,8 @@ def math_text(surface, text, font, x, y, color=TEXT, shadow=TEXT_SHADOW):
 
 
 def command_button(surface, rect, label, font, color, hover=False, small=None, sub=None):
-    """A button (battle commands FIGHT / BAG / POKEMON / RUN, and every other button).
-
-    Wide buttons: a dark body with fine lines and a colour wedge on the right (Elite Battle's
-    command buttons). Narrow ones (BACK, tabs, YES/NO): the colour itself, both ends cut.
-    The frame turns white while the pointer or the keys are on it."""
+    """A button (battle commands FIGHT / BAG / POKEMON / RUN, and every other button not a rpg.RpgButton): enamel of its
+    colour in a gold rim, brighter while the pointer or the keys are on it."""
     rect = pygame.Rect(rect)
     from src.utils import Utils
     color = tuple(color)[:3]
@@ -283,43 +271,14 @@ def command_button(surface, rect, label, font, color, hover=False, small=None, s
         if sub and small:
             Utils.draw_text_outline(surface, sub, small, TEXT_DIM, rect.centerx, rect.bottom - 16, outline_color=(16, 16, 20), thickness=1)
         return
-    c = max(4, min(12, rect.h // 4))
-    wide = rect.w >= 200 and rect.h >= 44
-    pts = chamfer(rect, c)
-    alpha_poly(surface, (0, 0, 0), chamfer(rect.move(4, 4), c), 110)
-    if wide:
-        pygame.draw.polygon(surface, (48, 48, 56) if hover else (38, 38, 44), pts)
-        wedge = max(56, rect.w // 4)
-        for k in range(rect.x + 12, rect.right - wedge - 16, 8):
-            pygame.draw.line(surface, (60, 60, 68) if hover else (50, 50, 58), (k, rect.y + 7), (k, rect.bottom - 8))
-        wx = rect.right - wedge
-        pygame.draw.polygon(surface, mix(color, (255, 255, 255), 0.15) if hover else color,
-                            [(wx, rect.y), (rect.right - 1 - c, rect.y), (rect.right - 1, rect.y + c),
-                             (rect.right - 1, rect.bottom - 1 - c), (rect.right - 1 - c, rect.bottom - 1),
-                             (wx - rect.h // 3, rect.bottom - 1)])
-        pygame.draw.polygon(surface, (255, 255, 255) if hover else color, pts, 3 if hover else 2)
-        cx = rect.x + (rect.w - wedge) // 2 + 4
-        cy = rect.centery - (8 if sub and small else 0)
-        Utils.draw_text_outline(surface, label, font, (255, 255, 255), cx, cy, outline_color=(16, 16, 20), thickness=2)
-        if sub and small:
-            Utils.draw_text_outline(surface, sub, small, TEXT_DIM, cx, rect.bottom - 16, outline_color=(16, 16, 20),
-                                    thickness=1)
-        return
-    body = mix(color, (255, 255, 255), 0.14) if hover else color
-    pygame.draw.polygon(surface, shade(color, 0.55), chamfer(rect.move(0, 3), c))
-    pygame.draw.polygon(surface, body, pts)
-    pygame.draw.line(surface, mix(body, (255, 255, 255), 0.35), (rect.x + c, rect.y + 2), (rect.right - 1 - c, rect.y + 2), 2)
-    pygame.draw.polygon(surface, (255, 255, 255) if hover else shade(color, 0.45), pts, 3 if hover else 2)
-    cy = rect.centery - (8 if sub and small else 0)
-    if lum(color) > 165:
-        Utils.draw_text_outline(surface, label, font, (40, 30, 6), rect.centerx, cy,
-                                outline_color=mix(color, (255, 255, 255), 0.3), thickness=1)
-    else:
-        Utils.draw_text_outline(surface, label, font, (255, 255, 255), rect.centerx, cy,
-                                outline_color=shade(color, 0.35), thickness=2)
+    from src.ui import rpg   # (12-20: enamel of its colour in a gold rim, the Royal RPG look)
+    rpg.enamel(surface, rect, color, hover)
+    tight = rect.h < 76
+    cy = rect.centery - ((12 if tight else 8) if sub and small else 0)
+    edge = shade(mix(color, (30, 20, 16), 0.5), 0.45)
+    Utils.draw_text_outline(surface, label, font, (255, 248, 230), rect.centerx, cy, outline_color=edge, thickness=2)
     if sub and small:
-        Utils.draw_text_outline(surface, sub, small, (255, 255, 255), rect.centerx, rect.bottom - 16,
-                                outline_color=shade(color, 0.35), thickness=1)
+        Utils.draw_text_outline(surface, sub, small, (255, 236, 200), rect.centerx, rect.bottom - (14 if tight else 16), outline_color=edge, thickness=1)
 
 
 # ---------------------------------------------------------------- menus (Pokedex, PC, Journal, Bag)

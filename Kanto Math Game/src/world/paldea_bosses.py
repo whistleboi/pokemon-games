@@ -100,18 +100,15 @@ def shield_up(battle):
 
 def draw_bar(renderer, screen, mon, hp, max_hp, dx=0):
     """The boss's bar: its title over a wide HP bar along the top, a shield over the part it covers, the Tera Orb's charge."""
-    from src.ui import theme
+    from src.ui import rpg, theme
     battle, fonts = renderer.boss, renderer.game.assets.fonts
     w = renderer.game.width
     box = pygame.Rect(int(w * 0.15) + int(dx), 12, int(w * 0.70), 78)
-    plate = pygame.Surface(box.size, pygame.SRCALPHA)
-    pygame.draw.rect(plate, (18, 20, 34, 205), plate.get_rect(), border_radius=12)
-    screen.blit(plate, box)
-    pygame.draw.rect(screen, (236, 92, 140), box, 3, border_radius=12)
+    rpg.text_box(screen, box)
     title, font = str(battle.boss_title), fonts["s_med"]
     if font.size(title)[0] > box.w - 40:
         font = fonts["label"]
-    theme.shadow_text(screen, title, font, box.centerx, box.y + 26, color=(255, 255, 255), shadow=(10, 10, 20), align="center")
+    theme.shadow_text(screen, title, font, box.centerx, box.y + 26, color=rpg.GOLD_LIGHT, shadow=(10, 10, 20), align="center")
     tag_w = renderer._status_tag(screen, mon, box.x + 18, box.bottom - 32)
     bar = renderer._hp_bar(screen, ("opp", id(mon)), box.x + 18 + tag_w, box.bottom - 28, box.w - 36 - tag_w, max(0, hp), max_hp)
     r = rules(battle, "terapagos")
@@ -131,12 +128,11 @@ def draw_bar(renderer, screen, mon, hp, max_hp, dx=0):
 
 def _draw_orb(renderer, screen, box, r):
     """The Tera Orb's charge, under the bar: a dot a hit."""
-    from src.ui import theme
+    from src.ui import rpg, theme
     top = CHARGE if r["kind"] == "terapagos" else ORB_TURNS
     have = min(top, r["charge"])
     tag = pygame.Rect(box.x, box.bottom + 6, 190, 30)
-    pygame.draw.rect(screen, (30, 36, 58), tag, border_radius=10)
-    pygame.draw.rect(screen, (236, 92, 140) if have >= top else (110, 116, 140), tag, 2, border_radius=10)
+    rpg.small_box(screen, tag, (255, 150, 200) if have >= top else rpg.GOLD_DARK)
     theme.shadow_text(screen, "TERA ORB", renderer.game.assets.fonts["caption"], tag.x + 12, tag.y + 6, color=(255, 255, 255),
                       shadow=(10, 10, 20))
     for i in range(top):

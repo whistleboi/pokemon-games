@@ -18,7 +18,7 @@ class CommandButton(Button):
 
 
 class CommandMenu(UIElement):
-    """The bottom bar shared by battles and towns: the games' white text box with a prompt on the
+    """The bottom bar shared by battles and towns: the message box with a prompt on the
     left ("What will PIKACHU do?", "Welcome to Viridian City!") and four coloured commands on the
     right. Same size and place on every screen (Utils.get_full_dialogue_rect)."""
 
