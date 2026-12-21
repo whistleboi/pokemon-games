@@ -225,6 +225,34 @@ _pace.busy(False)
 sys.path.remove(_md)
 __import__("shutil").rmtree(_md, ignore_errors=True)
 check(_mn in sys.modules and _im < 1.5, "a worker never pauses in the middle of an import, its lock held (%.2f s)" % _im)
+_rg = np.random.default_rng(3)
+_same = True
+for _sz in (0, 7, 300000, 3000000):
+    _a, _n = _rg.integers(0, 99, _sz), _rg.integers(0, 9, _sz)
+    _same &= np.array_equal(live3d._repeat(_a, _n), np.repeat(_a, _n)) and np.array_equal(live3d._repeat(_a > 50, 3), np.repeat(_a > 50, 3))
+    _ix = _rg.integers(0, max(_sz, 1), _sz)
+    _same &= np.array_equal(live3d._unique_index(_ix, max(_sz, 1)), np.unique(_ix))
+for _k in range(1, 6):
+    _px = _rg.integers(0, 256, (5, 3))[_rg.integers(0, _k, 5000)].astype("u1")
+    _same &= live3d._colours_over(_px, 2) == (len(np.unique(_px, axis=0)) > 2)
+check(_same, "repeat, unique and the colour count in pieces: numpy's own answers")
+_wk, _stop = [0.0], [False]
+def _sleeper():
+    while not _stop[0]:
+        t = time.perf_counter()
+        time.sleep(0.0005)
+        _wk[0] = max(_wk[0], time.perf_counter() - t)
+_sw = sys.getswitchinterval()
+sys.setswitchinterval(0.001)
+_sl = _thr.Thread(target=_sleeper, daemon=True)
+_sl.start()
+time.sleep(0.03)
+_wk[0] = 0.0
+live3d._repeat(np.arange(1000000), _rg.integers(1, 16, 1000000))
+_stop[0] = True
+_sl.join(2)
+sys.setswitchinterval(_sw)
+check(_wk[0] < 0.012, "an 8M repeat lets another thread in along the way (%.1f ms its longest wait)" % (_wk[0] * 1000))
 
 print("files read ahead, cold or not (12-20):")
 _wp = os.path.join("assets", "3d", "paldea", "P_WEST_SEA_1.npz")
@@ -264,6 +292,8 @@ _fig = _dn.sprite_map(g).get("figures") or {}
 _on[0] = False
 _sm._region = _reg
 check(not _opened and _cd._UP["PALDEA"] and len(_dn._DEX_H) > 1000 and _fig, "a walk's data files are in memory before a step asks for them (%s)" % (_opened or "none opened"))
+
+check(sys.platform != "win32" or _sm.prefetch_code(), "the game's program code asked into memory (Windows' PrefetchVirtualMemory)")
 
 print("every ready file on disk still matches its scene file:")
 stale = []
