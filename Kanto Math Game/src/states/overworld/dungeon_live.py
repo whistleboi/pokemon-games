@@ -499,7 +499,8 @@ class RouteLive:
             me = _scenery.grass_hide(self, me)   # (in tall grass: your legs hidden, 12-14)
         finally:
             self.facing = _keep
-        lead = None if getattr(self, "_glide", None) else self.follower()   # (gliding: your Pokemon rides in its Ball)
+        from src.world import paldea_jump as _pj   # (Koraidon / Miraidon's jump: drawn up over your shadow, 12-20)
+        lead = None if getattr(self, "_glide", None) or _pj.soaring(self) else self.follower()   # (gliding: your Pokemon rides in its Ball)
         surfing = self._on_surf() or (self.anim > 0 and self._on_surf(self.anim_from))
         _water = surfing
         from src.world import rides as _rides
@@ -533,7 +534,8 @@ class RouteLive:
                 from src.states.overworld.dungeon import follower_height
                 _tall = follower_height(types.SimpleNamespace(id=149), _ci, LIVE_SPRITE)
             put(_ci, ax + (bx - ax) * k, ay + (by - ay) * k, tall=_tall)
-        put(me, mfx, mfy, hop)
+        _mz, _ml = _pj.drawn(self, h(mfx, mfy))
+        put(me, mfx, mfy, hop + _ml, z=_mz)
         __import__("src.world.scenery", fromlist=["live_sprites"]).live_sprites(self, sprites, h, sc, cam)   # (leaves flying up from the grass, 12-14)
         screen.fill((0, 0, 0), view)
         sc.props = [(_boss_prop, (_boss[0] + 0.5, h(*_boss), sc.wz(*_boss) + 0.5), False)] if _boss_prop is not None else []
