@@ -2423,6 +2423,12 @@ EVENTS.update({   # (D2, paldea-2 12-09: after The Teal Mask - Bulbapedia's Kita
 })
 EVENTS.update({   # (The Decolore Islands, D1 12-20: Honey Island - the "Holo Caster News" crew's prank on Route 24, their Kalos
     #  Pokemon, and the Beedrill swarm it stirs up; dev/builders/town_maps/decolore.py)
+    "dc_ferry_crew": {"flag": "dc_ferry_crew", "battle": {   # (D2: aboard the fake ferry, off Castelia)
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [677, 667], "levels": [53, 54],
+        "rewards": {"balls": 5}, "is_boss_battle": True,
+        "movesets": {"677": ["PSYBEAM", "FAKE-OUT", "DISARMING-VOICE", "LIGHT-SCREEN"], "667": ["FLAMETHROWER", "HEADBUTT", "NOBLE-ROAR", "WORK-UP"]},
+        "dialogue": {"player_won": ["Assistant: Cut! Cut! To the speedboat! We'll find a better story on the islands!"],
+                     "player_lost": ["Assistant: What a twist! The viewers will cry their eyes out. Want to try that again?"]}}},
     "dc_honey_crew": {"flag": "dc_honey_crew", "battle": {
         "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [677, 667, 679], "levels": [55, 55, 56],
         "rewards": {"balls": 5}, "is_boss_battle": True,

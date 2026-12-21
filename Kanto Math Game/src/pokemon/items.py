@@ -1112,6 +1112,7 @@ STORY_TEXT = {
     "MYSTIC_TICKET": "A ticket for a ship to Navel Rock.",
     "OLD_SEA_MAP": "An old map of the sea, showing a lonely island.",
     "SS_TICKET": "A ticket for the ship.",
+    "DECOLORE_TICKET": "A first-class ticket for the Decolore Queen, the cruise ship to the Decolore Islands.",
     "PASS": "A pass for the Magnet Train.",
     "RAINBOW_PASS": "A pass for the ferry between the islands.",
     "TRI_PASS": "A pass for the ferry to the first three islands.",
