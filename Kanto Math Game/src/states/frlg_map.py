@@ -14,7 +14,7 @@ from src.config import GOLD, GREEN, WHITE
 LOOK = "frlg"
 HIDDEN = {"CERULEAN_CAVE", "NAVEL_ROCK", "BIRTH_ISLAND", "XD_CITADARK_ISLE", "FULLMOON_ISLAND", "NEWMOON_ISLAND", 
           "FLOWER_PARADISE", "SENDOFF_SPRING", "TURNBACK_CAVE", "SPEAR_PILLAR", "NATURE_PRESERVE", "N_CASTLE", "PAST_N_CASTLE",
-          "PLASMA_FRIGATE", "CAVE_OF_BEING", "SEA_SPIRITS_DEN", "UNKNOWN_DUNGEON", "POKEMON_VILLAGE", "GEOSENGE_FLARE_HQ"}   # (places the map shows only once you've been: Sevii's secret two, Orre's fortress, Sinnoh's legendary places, Unova's and Kalos's secrets)
+          "PLASMA_FRIGATE", "CAVE_OF_BEING", "SEA_SPIRITS_DEN", "UNKNOWN_DUNGEON", "POKEMON_VILLAGE", "GEOSENGE_FLARE_HQ", "EXEGGUTOR_ISLAND"}   # (places the map shows only once you've been: Sevii's secret two, Orre's fortress, Sinnoh's legendary places, Unova's and Kalos's secrets, Alola's far island)
 _PICS = {}
 
 

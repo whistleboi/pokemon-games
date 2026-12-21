@@ -4455,8 +4455,783 @@
    }
   },
   "ALOLA": {
-   "file": "graphics/region_maps/alola.png",
+   "file": "graphics/region_maps/alola_painted.jpg",
+   "look": "painted",
    "points": {
+    "IKI_TOWN": [
+     361,
+     289
+    ],
+    "HAUOLI_CITY": [
+     277,
+     394
+    ],
+    "HAUOLI_OUTSKIRTS": [
+     504,
+     417
+    ],
+    "MAHALO_TRAIL": [
+     391,
+     265
+    ],
+    "MAHALO_BRIDGE": [
+     405,
+     230
+    ],
+    "RUINS_OF_CONFLICT": [
+     386,
+     197
+    ],
+    "MELEMELE_MEADOW": [
+     449,
+     264
+    ],
+    "SEAWARD_CAVE": [
+     442,
+     197
+    ],
+    "KALAE_BAY": [
+     512,
+     232
+    ],
+    "MELEMELE_SEA": [
+     643,
+     511
+    ],
+    "VERDANT_CAVERN": [
+     332,
+     195
+    ],
+    "HAUOLI_CEMETERY": [
+     187,
+     254
+    ],
+    "BIG_WAVE_BEACH": [
+     133,
+     195
+    ],
+    "SANDY_CAVE": [
+     159,
+     230
+    ],
+    "TEN_CARAT_HILL": [
+     525,
+     463
+    ],
+    "FARTHEST_HOLLOW": [
+     531,
+     510
+    ],
+    "HEAHEA_CITY": [
+     934,
+     520
+    ],
+    "HEAHEA_BEACH": [
+     859,
+     468
+    ],
+    "PANIOLA_TOWN": [
+     1021,
+     391
+    ],
+    "PANIOLA_RANCH": [
+     1034,
+     342
+    ],
+    "ROYAL_AVENUE": [
+     1139,
+     415
+    ],
+    "HANO_GRAND_RESORT": [
+     1139,
+     513
+    ],
+    "HANO_BEACH": [
+     1189,
+     567
+    ],
+    "KONIKONI_CITY": [
+     842,
+     629
+    ],
+    "BROOKLET_HILL": [
+     947,
+     333
+    ],
+    "WELA_VOLCANO_PARK": [
+     1152,
+     232
+    ],
+    "LUSH_JUNGLE": [
+     1069,
+     175
+    ],
+    "DIGLETTS_TUNNEL": [
+     962,
+     581
+    ],
+    "AKALA_OUTSKIRTS": [
+     1019,
+     691
+    ],
+    "MEMORIAL_HILL": [
+     951,
+     698
+    ],
+    "RUINS_OF_LIFE": [
+     1010,
+     625
+    ],
+    "DIVIDING_PEAK_TUNNEL": [
+     1139,
+     164
+    ],
+    "PIKACHU_VALLEY": [
+     979,
+     433
+    ],
+    "MALIE_CITY": [
+     1608,
+     841
+    ],
+    "MALIE_GARDEN": [
+     1669,
+     828
+    ],
+    "MOUNT_HOKULANI": [
+     1516,
+     833
+    ],
+    "HOKULANI_OBSERVATORY": [
+     1500,
+     758
+    ],
+    "BLUSH_MOUNTAIN": [
+     1712,
+     1016
+    ],
+    "ULAULA_BEACH": [
+     1800,
+     1129
+    ],
+    "HAINA_DESERT": [
+     1599,
+     1026
+    ],
+    "RUINS_OF_ABUNDANCE": [
+     1598,
+     953
+    ],
+    "TAPU_VILLAGE": [
+     1481,
+     1169
+    ],
+    "THRIFTY_MEGAMART": [
+     1516,
+     1232
+    ],
+    "AETHER_HOUSE": [
+     1442,
+     1122
+    ],
+    "ULAULA_MEADOW": [
+     1323,
+     915
+    ],
+    "LAKE_OF_THE_SUNNE_MOONE": [
+     1396,
+     891
+    ],
+    "PO_TOWN": [
+     1354,
+     675
+    ],
+    "MOUNT_LANAKILA": [
+     1485,
+     1090
+    ],
+    "ALOLA_POKEMON_LEAGUE": [
+     1485,
+     990
+    ],
+    "SEAFOLK_VILLAGE": [
+     364,
+     1239
+    ],
+    "PONI_WILDS": [
+     384,
+     1137
+    ],
+    "ANCIENT_PONI_PATH": [
+     464,
+     1201
+    ],
+    "PONI_BREAKER_COAST": [
+     559,
+     1229
+    ],
+    "RUINS_OF_HOPE": [
+     604,
+     1218
+    ],
+    "PONI_GROVE": [
+     546,
+     1181
+    ],
+    "PONI_PLAINS": [
+     628,
+     1150
+    ],
+    "PONI_MEADOW": [
+     611,
+     1050
+    ],
+    "PONI_COAST": [
+     663,
+     1037
+    ],
+    "PONI_GAUNTLET": [
+     585,
+     963
+    ],
+    "RESOLUTION_CAVE": [
+     553,
+     1011
+    ],
+    "BATTLE_TREE": [
+     451,
+     919
+    ],
+    "VAST_PONI_CANYON": [
+     493,
+     1070
+    ],
+    "ALTAR_SUNNE_MOONE": [
+     445,
+     995
+    ],
+    "EXEGGUTOR_ISLAND": [
+     201,
+     1211
+    ],
+    "AETHER_PARADISE": [
+     951,
+     950
+    ],
+    "ALOLA_ROUTE_1": [
+     490,
+     341
+    ],
+    "ALOLA_ROUTE_2": [
+     216,
+     295
+    ],
+    "ALOLA_ROUTE_3": [
+     412,
+     152
+    ],
+    "ALOLA_ROUTE_4": [
+     974,
+     473
+    ],
+    "ALOLA_ROUTE_5": [
+     1056,
+     285
+    ],
+    "ALOLA_ROUTE_6": [
+     1071,
+     450
+    ],
+    "ALOLA_ROUTE_7": [
+     1244,
+     206
+    ],
+    "ALOLA_ROUTE_8": [
+     1108,
+     115
+    ],
+    "ALOLA_ROUTE_9": [
+     895,
+     709
+    ],
+    "ALOLA_ROUTE_10": [
+     1485,
+     927
+    ],
+    "ALOLA_ROUTE_11": [
+     1651,
+     913
+    ],
+    "ALOLA_ROUTE_12": [
+     1800,
+     972
+    ],
+    "ALOLA_ROUTE_13": [
+     1592,
+     1182
+    ],
+    "ALOLA_ROUTE_14": [
+     1461,
+     1236
+    ],
+    "ALOLA_ROUTE_15": [
+     1341,
+     1114
+    ],
+    "ALOLA_ROUTE_16": [
+     1330,
+     981
+    ],
+    "ALOLA_ROUTE_17": [
+     1381,
+     776
+    ]
+   },
+   "labels": [
+    [
+     "Iki Town",
+     370,
+     307,
+     "town",
+     null
+    ],
+    [
+     "Hau'oli City",
+     277,
+     422,
+     "city",
+     null
+    ],
+    [
+     "Heahea City",
+     934,
+     544,
+     "city",
+     null
+    ],
+    [
+     "Paniola Town",
+     1021,
+     415,
+     "town",
+     null
+    ],
+    [
+     "Konikoni City",
+     842,
+     653,
+     "city",
+     null
+    ],
+    [
+     "Malie City",
+     1608,
+     865,
+     "city",
+     null
+    ],
+    [
+     "Tapu Village",
+     1481,
+     1193,
+     "town",
+     null
+    ],
+    [
+     "Po Town",
+     1354,
+     699,
+     "town",
+     null
+    ],
+    [
+     "Seafolk Village",
+     364,
+     1277,
+     "town",
+     null
+    ],
+    [
+     "Melemele Island",
+     367,
+     31,
+     "land",
+     null
+    ],
+    [
+     "Akala Island",
+     1466,
+     216,
+     "land",
+     null
+    ],
+    [
+     "Ula'ula Island",
+     1649,
+     583,
+     "land",
+     null
+    ],
+    [
+     "Poni Island",
+     646,
+     854,
+     "land",
+     null
+    ],
+    [
+     "Verdant Cavern",
+     332,
+     207,
+     "spot",
+     null
+    ],
+    [
+     "Ten Carat Hill",
+     530,
+     537,
+     "spot",
+     null
+    ],
+    [
+     "Big Wave Beach",
+     141,
+     212,
+     "spot",
+     null
+    ],
+    [
+     "Melemele Meadow",
+     464,
+     287,
+     "spot",
+     null
+    ],
+    [
+     "Brooklet Hill",
+     943,
+     367,
+     "spot",
+     null
+    ],
+    [
+     "Lush Jungle",
+     1069,
+     198,
+     "spot",
+     null
+    ],
+    [
+     "Wela Volcano Park",
+     1152,
+     288,
+     "spot",
+     null
+    ],
+    [
+     "Royal Avenue",
+     1139,
+     441,
+     "spot",
+     null
+    ],
+    [
+     "Hano Grand Resort",
+     1152,
+     563,
+     "spot",
+     null
+    ],
+    [
+     "Memorial Hill",
+     956,
+     716,
+     "spot",
+     null
+    ],
+    [
+     "Mount Hokulani",
+     1512,
+     849,
+     "spot",
+     null
+    ],
+    [
+     "Mount Lanakila",
+     1485,
+     1012,
+     "spot",
+     null
+    ],
+    [
+     "Haina Desert",
+     1609,
+     1102,
+     "spot",
+     null
+    ],
+    [
+     "Blush Mountain",
+     1765,
+     998,
+     "spot",
+     null
+    ],
+    [
+     "Lake of the Sunne",
+     1396,
+     928,
+     "spot",
+     null
+    ],
+    [
+     "Vast Poni Canyon",
+     497,
+     1115,
+     "spot",
+     null
+    ],
+    [
+     "Altar of the Sunne",
+     442,
+     1019,
+     "spot",
+     null
+    ],
+    [
+     "Battle Tree",
+     451,
+     949,
+     "spot",
+     null
+    ],
+    [
+     "Aether Paradise",
+     951,
+     958,
+     "spot",
+     null
+    ],
+    [
+     "Exeggutor Island",
+     201,
+     1230,
+     "spot",
+     "EXEGGUTOR_ISLAND"
+    ]
+   ],
+   "name_size": 0.8,
+   "pictures": [
+    [
+     345,
+     226,
+     401,
+     267
+    ],
+    [
+     436,
+     252,
+     491,
+     276
+    ],
+    [
+     454,
+     1051,
+     554,
+     1097
+    ],
+    [
+     280,
+     485,
+     344,
+     513
+    ],
+    [
+     484,
+     481,
+     576,
+     532
+    ],
+    [
+     362,
+     154,
+     418,
+     202
+    ],
+    [
+     301,
+     160,
+     361,
+     201
+    ],
+    [
+     912,
+     321,
+     973,
+     362
+    ],
+    [
+     1085,
+     182,
+     1229,
+     298
+    ],
+    [
+     1027,
+     145,
+     1111,
+     193
+    ],
+    [
+     1106,
+     393,
+     1170,
+     435
+    ],
+    [
+     1106,
+     485,
+     1190,
+     541
+    ],
+    [
+     800,
+     553,
+     840,
+     613
+    ],
+    [
+     1008,
+     315,
+     1071,
+     350
+    ],
+    [
+     925,
+     674,
+     978,
+     705
+    ],
+    [
+     984,
+     591,
+     1040,
+     639
+    ],
+    [
+     810,
+     496,
+     874,
+     524
+    ],
+    [
+     1463,
+     717,
+     1537,
+     771
+    ],
+    [
+     1646,
+     777,
+     1708,
+     836
+    ],
+    [
+     1454,
+     931,
+     1516,
+     991
+    ],
+    [
+     1363,
+     883,
+     1429,
+     915
+    ],
+    [
+     1308,
+     643,
+     1399,
+     705
+    ],
+    [
+     1410,
+     1103,
+     1458,
+     1135
+    ],
+    [
+     1677,
+     930,
+     1737,
+     976
+    ],
+    [
+     1569,
+     917,
+     1625,
+     965
+    ],
+    [
+     1567,
+     1034,
+     1657,
+     1078
+    ],
+    [
+     1724,
+     860,
+     1788,
+     888
+    ],
+    [
+     406,
+     962,
+     476,
+     1027
+    ],
+    [
+     415,
+     886,
+     487,
+     952
+    ],
+    [
+     304,
+     1201,
+     427,
+     1265
+    ],
+    [
+     572,
+     1177,
+     628,
+     1225
+    ],
+    [
+     173,
+     1188,
+     213,
+     1224
+    ],
+    [
+     206,
+     1160,
+     246,
+     1196
+    ],
+    [
+     876,
+     849,
+     1026,
+     953
+    ]
+   ],
+   "same": {
+    "LAKE_OF_THE_MOONE": "LAKE_OF_THE_SUNNE_MOONE"
+   },
+   "pixel_file": "graphics/region_maps/alola.png",
+   "pixel_points": {
     "IKI_TOWN": [
      170,
      55
