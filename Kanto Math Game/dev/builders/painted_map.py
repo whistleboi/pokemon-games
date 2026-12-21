@@ -421,6 +421,8 @@ def block(layer, x, y, s, rng, roofc):
 def town(layer, name, x, y, kind, rng):
     d = ImageDraw.Draw(layer)
     style = TOWN_STYLE.get(name, "house")
+    if style == "none":   # (a city all of its own drawing: Castelia, a landmark in its region's file)
+        return
     clearing(d, x, y + 2, 44 if kind == "city" else 32, rng)
     if kind == "city":
         spots = [(-24, 14), (22, 16), (-30, -8), (26, -6), (0, 24), (-6, -16)]
@@ -938,13 +940,15 @@ def paint(art, names=True):
     fo = forest_field()
     caps = [(P(*c), r) for c, r in getattr(R, "CAP_NEAR", [])]
     shore = edge(land, 6)
+    bare = [(P(x, y), w * K / 2, h * K / 2) for x, y, w, h in getattr(R, "BARE", [])]   # (ovals no pine grows in: Unova's desert)
     for gy in range(0, H, 22):
         for gx in range(0, W, 24):
             x, y = gx + rng.uniform(-8, 8), gy + rng.uniform(-6, 6)
             xi, yi = int(min(W - 1, max(0, x))), int(min(H - 1, max(0, y)))
             if (land[yi, xi] and not (GROUND and GROUND[0][yi, xi] + GROUND[2][yi, xi] > .3) and not hill[yi, xi] and not (snow[yi, xi] and not SF) and not clear[yi // 20, xi // 20]
                     and rng.random() < (.7 if fo[yi, xi] > .5 else .035) and not shore[yi, xi]
-                    and not any(math.hypot(x - P(px, py)[0], y - P(px, py)[1]) < 60 for _n, px, py, _k in PLACES)):
+                    and not any(math.hypot(x - P(px, py)[0], y - P(px, py)[1]) < 60 for _n, px, py, _k in PLACES)
+                    and not any(((x - c[0]) / a) ** 2 + ((y - c[1]) / b) ** 2 < 1 for c, a, b in bare)):
                 things.append((y, "pine", x, rng.uniform(13, 19), bool(SF and snow[yi, xi])))
     for gy in range(0, H, 56):
         for gx in range(0, W, 80):
@@ -1025,6 +1029,10 @@ def wire(img):
            "labels": labels()}
     if getattr(R, "NAME_SIZE", None):
         new["name_size"] = R.NAME_SIZE
+    if getattr(R, "ERAS", None):   # (Unova two years ago: the places of that time, shown while you're there)
+        new["eras"] = {era: {k: [round(v) for v in P(*xy)] for k, xy in pts.items()} for era, pts in R.ERAS.items()}
+    if getattr(R, "SAME", None):   # (a cave's floor: the place it belongs to, where the map shows you)
+        new["same"] = R.SAME
     lost = sorted(set(old.get("points") or {}) - set(new["points"]))
     if lost:
         sys.exit(f"POINTS is missing places the old map had: {lost}")

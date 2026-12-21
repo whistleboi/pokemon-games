@@ -13,7 +13,8 @@ from src.config import GOLD, GREEN, WHITE
 
 LOOK = "frlg"
 HIDDEN = {"CERULEAN_CAVE", "NAVEL_ROCK", "BIRTH_ISLAND", "XD_CITADARK_ISLE", "FULLMOON_ISLAND", "NEWMOON_ISLAND", 
-          "FLOWER_PARADISE", "SENDOFF_SPRING", "TURNBACK_CAVE", "SPEAR_PILLAR"}   # (places the map shows only once you've been: Sevii's secret two, Orre's fortress, Sinnoh's legendary places)
+          "FLOWER_PARADISE", "SENDOFF_SPRING", "TURNBACK_CAVE", "SPEAR_PILLAR", "NATURE_PRESERVE", "N_CASTLE", "PAST_N_CASTLE",
+          "PLASMA_FRIGATE", "CAVE_OF_BEING"}   # (places the map shows only once you've been: Sevii's secret two, Orre's fortress, Sinnoh's legendary places, Unova's secrets)
 _PICS = {}
 
 
@@ -57,6 +58,9 @@ def key_at(m, pos):
 
 
 def shown(m, key):
+    from src.world import unova_city
+    if not unova_city.standing(m.game.story_manager, key):   # (Black City or White Forest: only the one that stands now)
+        return False
     return key not in HIDDEN or key in m.visited or m.game.story_manager.story_flags.get(f"visited_{key}")
 
 

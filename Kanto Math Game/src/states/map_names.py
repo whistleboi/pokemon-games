@@ -47,12 +47,16 @@ def place(game, entry, rect, scale, shrink=1.0):
     """[(picture, rect)] of every name that shows, none over another where there's room (towns first)."""
     flags = game.story_manager.story_flags
     labels = [l for l in entry.get("labels") or [] if not l[4] or flags.get(f"visited_{l[4]}")]
-    points = entry.get("points") or {}
+    from src.world import unova_city
+    labels = [[unova_city.map_name(game.story_manager, l[0])] + l[1:] for l in labels]   # (Black City or White Forest, whichever stands)
+    points = dict(entry.get("points") or {})
+    for then in (entry.get("eras") or {}).values():   # (Unova two years ago: the same spots, under that time's own keys)
+        points.update(then)
     tight = entry.get("name_size")   # (a crowded region, Sinnoh: smaller names, kept off other towns' houses)
     shrink *= tight or 1
     towns = [l for l in labels if l[3] in ("city", "town")]
     pinned = [p for q, p in points.items() if flags.get(f"visited_{q}") or any(abs(l[1] - p[0]) < 90 and 0 < l[2] - p[1] < 50 for l in towns)]
-    k = (entry["file"], tuple(rect), shrink, len(labels), len(pinned))
+    k = (entry["file"], tuple(rect), shrink, tuple(l[0] for l in labels), len(pinned))
     if _PLACED.get("key") != k:
         order = {"city": 0, "town": 1, "land": 2, "spot": 3}
         pins = [pygame.Rect(round(rect.x + x * scale) - 6, round(rect.y + y * scale) - 6, 12, 12) for x, y in pinned]   # (the markers)

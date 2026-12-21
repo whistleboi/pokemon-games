@@ -25,6 +25,22 @@ def white(story):
     return mine != (swaps % 2 == 1)
 
 
+def standing(story, key):
+    """Does this place stand now (the Town Map, 12-21)? Any but the one of the two that's away. Two years ago your version's
+    other one stood (a Black 2 player's past is White's)."""
+    if key in ("BLACK_CITY", "WHITE_FOREST"):
+        return (key == "WHITE_FOREST") == white(story)
+    if key in ("PAST_BLACK_CITY", "PAST_WHITE_FOREST"):
+        return (key == "PAST_WHITE_FOREST") == (str(story.story_flags.get("unova_version") or "BLACK_2").upper() != "WHITE_2")
+    return True
+
+
+def map_name(story, name):
+    """The name the Town Map writes there now: Black City's, or White Forest's."""
+    key = "PAST_BLACK_CITY" if str(story.current_area_key).startswith("PAST_") else "BLACK_CITY"
+    return "White Forest" if name == "Black City" and not standing(story, key) else name
+
+
 def tower(story, which):
     t = story.story_flags.setdefault("b2_tower", {})
     return t.setdefault(which, {"cleared": 0})

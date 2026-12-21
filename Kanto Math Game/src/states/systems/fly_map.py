@@ -38,6 +38,9 @@ def fly_ok(game, key):
     here = (game.loader.area_data.get("STORY_PROGRESSION", {}) or {}).get(game.story_manager.current_area_key) or {}
     if (data.get("era") or "") != (here.get("era") or ""):   # (Unova two years ago, the Memory Link: Fly stays in the era you're
         return False                                        #  in - you go back the way you came; 11-25)
+    from src.world import unova_city
+    if not unova_city.standing(game.story_manager, key):   # (Black City or White Forest, whichever is away now)
+        return False
     if data.get("fly_island"):
         return True
     region = str(data.get("region") or "KANTO").upper()
