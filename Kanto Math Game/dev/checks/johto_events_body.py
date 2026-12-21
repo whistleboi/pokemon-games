@@ -304,7 +304,7 @@ _ro.on_arrive(story, "KANTO_ROUTE_2")
 check(all(e["area"] in _ro.ROUTES["KANTO"] for e in _l.values()), f"Johto's Champion in Kanto: they come along to Kanto's routes ({[e['area'] for e in _l.values()]})")
 _was = dict((k, e["area"]) for k, e in _l.items()); _ro.on_arrive(story, "KANTO_ROUTE_3")
 check(all(_l[k]["area"] in _ro.NEXT[_was[k]] for k in _l), "then they hop to a neighbouring Kanto route as you travel, as in Johto")
-_l[243]["area"] = "KANTO_ROUTE_3"
+_l[243]["area"] = "KANTO_ROUTE_3"; _l[244]["area"] = "KANTO_ROUTE_1"   # (12-21: it may have hopped to Route 3 itself)
 check([p for p, _e in _ro.here(story, "KANTO_ROUTE_3")] == [243] and len(_ro.markers(story, "KANTO")) == 2 and _ro.markers(story, "JOHTO") == [],
       "on its Kanto route it can turn up; Kanto's Town Map shows them (Johto's doesn't)")
 story.story_flags["roamers"]["_last"] = None

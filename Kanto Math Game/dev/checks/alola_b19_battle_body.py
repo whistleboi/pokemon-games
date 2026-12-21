@@ -209,7 +209,7 @@ check("ALOLA_CHAMPION" not in story.player_team[-1].ribbons, "only the first tim
 print("4) the Battle Tree: Super courses, its ribbons, Rada")
 for _k in [k for k in story.story_flags if k.startswith("frontier_tree") or k.startswith("al_tree_")]:
     story.story_flags.pop(_k, None)
-story.story_flags.update(beat_alola_champion=True, al_tree_met=True)
+story.story_flags.update(beat_alola_champion=True, move_offer_alola=True, al_tree_met=True)
 story.player_team = [mk(724), mk(745), mk(784)]
 for _p in story.player_team:
     _p.level = 70; _p.current_hp = _p.get_max_hp()
