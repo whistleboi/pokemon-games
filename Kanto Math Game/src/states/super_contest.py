@@ -5,11 +5,12 @@ import pygame
 
 from src.states.base import GameState
 from src.ui.dialogue import ClassicDialogueBox
-from src.ui.widgets import Button, MathBattleUI
+from src.ui import rpg, show_art
+from src.ui.theme import mix
 from src.utils import Utils
-from src.config import WHITE, BLACK, GOLD, GRAY, RED
+from src.config import GOLD, GRAY, RED
 from src.pokemon.contest import CATEGORY_COLOR
-from src.states.contest import draw_stage, draw_heart
+from src.states.contest import draw_plate, draw_stage, draw_wrapped, plate_rects
 from src.world import super_contest as sc
 from src.world import accessories as acc
 
@@ -49,7 +50,7 @@ class SuperContestHallState(GameState):
                     "Johanna: First the Visual round - condition and dress-up. Then the Acting round.",
                     "In Acting, pick a move and a Judge. A move that suits the contest raises that Judge's Voltage.",
                     "Fill the fifth star for a big bonus! And a Judge nobody else picked gives more hearts.",
-                    "Every appeal needs a right answer. Good luck!"]
+                    "Good luck!"]
         return ["Welcome to the Super Contest!", "Would you like to enter today?"]
 
     # -- menus ----------------------------------------------------------
@@ -67,8 +68,8 @@ class SuperContestHallState(GameState):
             total = len(row) * (width + 16) - 16
             x = self.game.width // 2 - total // 2
             for i, (text, cb, color) in enumerate(row):
-                btn = Button((x + i * (width + 16), self.box_rect.top + 30 + r * 80, width, 64), text,
-                             self.game.assets.fonts["caption"], cb, autosize=False, bg_color=color or (60, 90, 200))
+                btn = rpg.RpgButton((x + i * (width + 16), self.box_rect.top + 30 + r * 80, width, 64), text,
+                                    self.game.assets.fonts["caption"], cb, accent=color or (60, 90, 200))
                 self.menu_buttons.append(btn)
                 self.game.ui_manager.add_element(btn)
 
@@ -137,9 +138,8 @@ class SuperContestHallState(GameState):
         self.dialogue_box.update()
 
     def draw(self):
-        draw_stage(self.game.screen, self.game.width, self.box_rect.top)
-        Utils.draw_text_outline(self.game.screen, "SUPER CONTEST", self.game.assets.fonts["big"], GOLD,
-                                self.game.width // 2, 70)
+        draw_stage(self.game.screen, self.game.width, self.box_rect.top, game=self.game)
+        rpg.ribbon(self.game.screen, self.game.width // 2, 14, "SUPER CONTEST", self.game.assets.fonts["button"], (190, 60, 110), min_w=420)
         if not self.dialogue_box.visible:
             Utils.draw_textbox(self.game.screen, *self.box_rect)
         self.game.ui_manager.draw(self.game.screen)
@@ -152,7 +152,7 @@ class SuperContestState(GameState):
         self.story = game.story_manager
         self.box_rect = Utils.get_full_dialogue_rect(game)
         self.dialogue_box = ClassicDialogueBox(self.box_rect, [], game.assets.fonts["med"], visible=False)
-        self.buttons, self.math_ui = [], None
+        self.buttons = []
         self.started = False
         self.phase = "INTRO"
         self.player = sc.Entry(game.player_name or "YOU", mon, moves, sc.condition_score(mon, category), True)
@@ -201,9 +201,8 @@ class SuperContestState(GameState):
         per = 12
         pages = max(1, (len(owned) + per - 1) // per)
         self.page %= pages
-        w, h, gap = 250, 46, 8
-        x0 = self.game.width // 2 - (3 * (w + gap)) // 2 - 150
-        y0 = 120
+        w, h, gap = 242, 50, 10
+        x0, y0 = 24 + (self.game.width - 480 - 3 * w - 2 * gap) // 2, 128
         for i, (name, have) in enumerate(owned[self.page * per:(self.page + 1) * per]):
             used = self.player.dress.count(name)
             ok = used < have and len(self.player.dress) < sc.slots(self.rank)
@@ -240,7 +239,7 @@ class SuperContestState(GameState):
     # -- the Dance round (G8-3) -----------------------------------------
     def start_dance(self):
         self.dance_order = sc.dance_order(self.contest)
-        self.measure, self.dance_ok, self.moving, self.measure_got = 0, True, {}, {}
+        self.measure, self.moving, self.measure_got = 0, {}, {}
         self.next_measure()
 
     def next_measure(self):
@@ -260,17 +259,11 @@ class SuperContestState(GameState):
         first = self.measure == 0 or self.dance_order[self.measure - 1] is not self.lead
         if first and self.lead.is_player:
             self.say([f"Your turn to lead! {self.player.mon_name()} sets the steps - up to {sc.dance_steps(self.rank)} "
-                      "in the first half. Answer right to dance them sharp!"], lambda: self.ask_math(self._dance_math))
+                      "in the first half, on the beat!", "Ready... and!"], self.begin_measure)
         elif first:
             self.say([f"{self.lead.name}'s {self.lead.mon_name()} leads! Watch, then copy its steps."], self.begin_measure)
         else:
             self.begin_measure()
-
-    def _dance_math(self, correct):
-        self.dance_ok = correct
-        self.phase = "DANCE_READY"
-        self.say(["Right! Lead the dance!" if correct else "Not quite... your steps will only be Good this time.",
-                  "Ready... and!"], self.begin_measure)
 
     def begin_measure(self):
         self.phase = "DANCE"
@@ -307,7 +300,7 @@ class SuperContestState(GameState):
         if self.lead.is_player:
             lead = sc.lead_from_taps(self.taps, self.category, self.rank)
             self.pattern = [(a, st) for a, st, _ in lead]
-            lead_grades = [g if self.dance_ok else min(g, 1) for _, _, g in lead]
+            lead_grades = [g for _, _, g in lead]
             copies = {e: c[:len(self.pattern)] for e, c in self.rival_copies.items()}
         else:
             lead_grades = [2] * len(self.pattern)
@@ -343,62 +336,30 @@ class SuperContestState(GameState):
         self.phase = "MOVE"
         self.dialogue_box.set_visibility(False)
         self._clear_buttons()
-        w, h, gap = 360, 64, 12
-        x0 = self.game.width // 2 - (2 * w + 20) // 2
-        y0 = self.box_rect.top + 14
+        w, h, gap = 330, 62, 12
+        x0, y0 = self.box_rect.x + 24, self.box_rect.centery - h - gap // 2
         for i, move in enumerate(self.player.moves):
-            cat, eff, base, _ = sc.move_info(move)
             ok = self.player.usable(move)
-            label = f"{move.replace('-', ' ')}  {cat.title()} {'♥' * base}"
-            self._button((x0 + (i % 2) * (w + 20), y0 + (i // 2) * (h + gap), w, h), label,
-                         (lambda m=move: self.pick_move(m)) if ok else (lambda: None),
-                         CATEGORY_COLOR[cat] if ok else GRAY)
+            self._button((x0 + (i % 2) * (w + 16), y0 + (i // 2) * (h + gap), w, h), move.replace("-", " "),
+                         (lambda m=move: self.pick_move(m)) if ok else None, CATEGORY_COLOR[sc.move_info(move)[0]])
 
     def pick_move(self, move):
         self.move = move
         self.phase = "JUDGE"
         self._clear_buttons()
-        w = 240
-        x0 = self.game.width // 2 - (3 * w + 40) // 2
+        w = 210
+        x0 = self.box_rect.x + 24
         for j, name in enumerate(sc.JUDGES):
             n = self.taken.count(j)
-            self._button((x0 + j * (w + 20), self.box_rect.top + 30, w, 64), f"{name} ({n})" if n else name,
+            self._button((x0 + j * (w + 16), self.box_rect.top + 28, w, 62), f"{name} ({n})" if n else name,
                          lambda j=j: self.pick_judge(j), JUDGE_COLOR[j])
-        self._button((x0, self.box_rect.top + 110, w, 50), "BACK", self.show_moves, GRAY)
+        self._button((x0, self.box_rect.top + 102, w, 50), "BACK", self.show_moves, GRAY)
 
     def pick_judge(self, judge):
         self.judge = judge
-        self.after_math = self.player_pick
         self._clear_buttons()
-        self.phase = "MATH"
-        play = self.game.states["play"]
-        self.problem, self.answer, self.options = play.generate_math_set(0, num_options=4)
-        if self.math_ui and self.math_ui in self.game.ui_manager.elements:
-            self.game.ui_manager.elements.remove(self.math_ui)
-        self.math_ui = MathBattleUI(self.game, self.problem, self.options, self.on_answer)
-        self.game.ui_manager.add_element(self.math_ui)
-
-    def ask_math(self, then):
-        """A sum; then(correct)."""
-        self._clear_buttons()
-        self.dialogue_box.set_visibility(False)
-        self.phase = "MATH"
-        self.after_math = then
-        play = self.game.states["play"]
-        self.problem, self.answer, self.options = play.generate_math_set(0, num_options=4)
-        if self.math_ui and self.math_ui in self.game.ui_manager.elements:
-            self.game.ui_manager.elements.remove(self.math_ui)
-        self.math_ui = MathBattleUI(self.game, self.problem, self.options, self.on_answer)
-        self.game.ui_manager.add_element(self.math_ui)
-
-    def on_answer(self, index):
-        self.math_ui.set_visibility(False)
-        then, self.after_math = getattr(self, "after_math", None) or self.player_pick, None
-        then(self.options[index] == self.answer)
-
-    def player_pick(self, correct):
-        self.picks.append((self.player, self.move, self.judge, correct))
-        self.taken.append(self.judge)
+        self.picks.append((self.player, self.move, judge, True))
+        self.taken.append(judge)
         self._rivals_until_player()
 
     def perform(self):
@@ -458,7 +419,7 @@ class SuperContestState(GameState):
 
     # -- helpers --------------------------------------------------------
     def _button(self, rect, text, cb, color):
-        btn = Button(rect, text, self.game.assets.fonts["caption"], cb, autosize=False, bg_color=color)
+        btn = rpg.RpgButton(rect, text, self.game.assets.fonts["caption"], cb, accent=color)
         self.buttons.append(btn)
         self.game.ui_manager.add_element(btn)
 
@@ -506,41 +467,40 @@ class SuperContestState(GameState):
         elif self.phase == "DANCE_SCORE" and self._now() >= self.score_until:
             self.next_measure()
 
-    def _draw_dance(self, screen, W, font, small):
-        """The staff (lead half, copy half), the bouncing beat, the steps, and the four dancers."""
+    def _draw_dance(self, screen, W, f):
+        """Platinum's staff (blue: the lead's half, pink: the copies'), the bouncing beat, the steps, and the four dancers."""
         half = self.beats / 2
-        staff = pygame.Rect(W // 2 - 520, 300, 1040, 70)
-        pygame.draw.rect(screen, (40, 30, 55), staff, border_radius=10)
-        lead_part = staff.copy(); lead_part.width //= 2
-        pygame.draw.rect(screen, (70, 50, 90), lead_part, border_radius=10)
-        pygame.draw.rect(screen, BLACK, staff, 2, border_radius=10)
-        px = lambda b: staff.x + 20 + (staff.width - 40) * b / self.beats
+        staff = pygame.Rect(W // 2 - 512, 176, 1024, 120)
+        rpg.gilded_frame(screen, staff.inflate(20, 20), CATEGORY_COLOR[self.category])
+        img = show_art.pic(self.game, "contest/staff", 4)
+        if img:
+            screen.blit(img, staff, (0, 16, staff.w, staff.h))
+        lane = pygame.Rect(staff.x + 34, staff.y, staff.w - 68, staff.h)     # (the staff's bars, inside its heart edging)
+        px = lambda b: lane.x + lane.w * b / self.beats
         for k in range(self.beats + 1):
-            pygame.draw.line(screen, (120, 110, 140), (px(k), staff.y + 10), (px(k), staff.bottom - 10), 2 if k % 4 else 3)
+            pygame.draw.line(screen, (255, 255, 255), (px(k), staff.y + 26), (px(k), staff.bottom - 8), 5 if k % 4 == 0 else 2)
         b = self.beat() if self.phase == "DANCE" else self.beats
         shown = []
         if self.pattern:
             for at, step in self.pattern:
                 if self.lead.is_player or b >= at:
-                    shown += [(at, step, 14), (at + half, step, 9)]
+                    shown += [(at, step, 0.5), (at + half, step, 0.5)]
         if self.lead.is_player:
             for t, step in self.taps:
                 if t < half:
-                    shown += [(t, step, 14), (t + half, step, 9)]
+                    shown += [(t, step, 0.5), (t + half, step, 0.5)]
         else:
-            shown += [(t, step, 6) for t, step in self.taps]
-        for at, step, r in shown:
-            pygame.draw.circle(screen, sc.STEP_COLOR[step], (int(px(at)), staff.centery), r)
-            pygame.draw.circle(screen, BLACK, (int(px(at)), staff.centery), r, 2)
+            shown += [(t, step, 0.5) for t, step in self.taps]
+        for at, step, size in shown:
+            show_art.blit(screen, show_art.castanet(self.game, step, size), center=(int(px(at)), staff.centery + 10))
         if 0 <= b <= self.beats:
             hop = abs(math.sin(math.pi * b)) * 26
-            pygame.draw.circle(screen, (250, 170, 200), (int(px(b)), int(staff.y - 12 - hop)), 12)
-            pygame.draw.circle(screen, BLACK, (int(px(b)), int(staff.y - 12 - hop)), 12, 2)
-        Utils.draw_text_outline(screen, "LEAD" if b < half else "COPY", small, GOLD, staff.x + 40, staff.y - 18)
+            show_art.blit(screen, show_art.pic(self.game, "contest/heart", 1), center=(int(px(b)), int(staff.y - 2 - hop)))
+        rpg.gold_text(screen, "LEAD" if b < half else "COPY", f["label"], W // 2, staff.bottom + 28, align="center", color=rpg.GOLD_LIGHT)
         # the dancers
         n = len(self.contest.entries)
         for i, e in enumerate(self.contest.entries):
-            x, y = W // 2 + (i - (n - 1) / 2) * 220, self.box_rect.top - 40
+            x, y = W // 2 + (i - (n - 1) / 2) * 230, self.box_rect.top - 30
             step, at = self.moving.get(e, (None, -9))
             dt = b - at
             if step and dt < 0.4:
@@ -550,84 +510,99 @@ class SuperContestState(GameState):
                 x, y = x + dx * k, y + dy * k
             img = self.icons.get(e)
             if img:
-                big = pygame.transform.smoothscale(img, (140, 140) if e is self.lead else (110, 110))
+                big = pygame.transform.smoothscale(img, (150, 150) if e is self.lead else (120, 120))
                 screen.blit(big, big.get_rect(midbottom=(int(x), int(y))))
-            Utils.draw_text_outline(screen, f"{e.dance}", small, (214, 70, 110), int(x), int(y) + 14)
+            show_art.blit(screen, show_art.pic(self.game, "contest/heart_small", 2), midright=(int(x) - 2, self.box_rect.top - 16))
+            Utils.draw_text_outline(screen, str(e.dance), f["label"], (255, 255, 255), int(x) + 20, self.box_rect.top - 16)
         if self.phase == "DANCE_SCORE":
             words = {2: "Excellent!", 1: "Good", 0: "Miss"}
-            Utils.draw_text_outline(screen, "  ".join(words[g] for g in self.my_grades) or "No steps!", font, GOLD,
-                                    W // 2, 270)
+            Utils.draw_text_outline(screen, "  ".join(words[g] for g in self.my_grades) or "No steps!", f["label"], GOLD,
+                                    W // 2, staff.bottom + 58)
 
-    def _draw_board(self, screen, W, font, small):
-        from src.ui import theme
+    def _draw_board(self, screen, W, f):
+        accent = CATEGORY_COLOR[self.category]
         # The three Judges and their Voltage.
-        jw = 300
-        jx = W // 2 - (3 * jw + 40) // 2
+        jw = 232
         for j, name in enumerate(sc.JUDGES):
-            rect = pygame.Rect(jx + j * (jw + 20), 30, jw, 70)
-            theme.card(screen, rect, accent=JUDGE_COLOR[j])
-            theme.shadow_text(screen, name, font, rect.x + 12, rect.y + 8, color=JUDGE_COLOR[j])
+            rect = pygame.Rect(W // 2 - (3 * jw + 24) // 2 + j * (jw + 12), 74, jw, 84)
+            rpg.gilded_frame(screen, rect, JUDGE_COLOR[j], gems=False)
+            show_art.blit(screen, show_art.pic(self.game, f"contest/judge{(1, 0, 2)[j]}", 3), midbottom=(rect.x + 34, rect.bottom - 4))
+            rpg.gold_text(screen, name, f["caption"], rect.x + 70, rect.y + 24, color=mix(JUDGE_COLOR[j], (255, 255, 255), 0.45))
             for k in range(sc.VOLTAGE_MAX):
-                cx, cy = rect.x + 24 + k * 34, rect.y + 50
-                on = k < self.contest.voltage[j]
-                pts = [(cx + 11 * math.cos(a) * (1 if i % 2 == 0 else 0.45), cy + 11 * math.sin(a) * (1 if i % 2 == 0 else 0.45))
-                       for i, a in enumerate(-math.pi / 2 + n * math.pi / 5 for n in range(10))]
-                pygame.draw.polygon(screen, GOLD if on else (70, 60, 80), pts)
-                pygame.draw.polygon(screen, BLACK, pts, 1)
+                star = show_art.pic(self.game, "contest/star", 2)
+                at = (rect.x + 82 + k * 30, rect.y + 56)
+                pygame.draw.circle(screen, rpg.LEATHER_DARK, at, 13)
+                pygame.draw.circle(screen, rpg.BRONZE, at, 13, 1)
+                if k < self.contest.voltage[j]:
+                    show_art.blit(screen, star, center=at)
         # The four contestants, in this turn's order.
         order = self.contest.order or self.contest.entries
-        cw, gap = 270, 16
-        x0 = W // 2 - (4 * cw + 3 * gap) // 2
-        for i, e in enumerate(order):
-            rect = pygame.Rect(x0 + i * (cw + gap), 120, cw, 150)
-            theme.card(screen, rect, selected=e.is_player, accent=theme.BAG)
-            if self.icons.get(e):
-                screen.blit(self.icons[e], (rect.x + 6, rect.y + 30))
-            theme.shadow_text(screen, e.name, font, rect.x + 12, rect.y + 8,
-                              color=(170, 120, 20) if e.is_player else theme.TEXT)
-            theme.shadow_text(screen, e.mon_name(), font, rect.x + 108, rect.y + 44)
-            draw_heart(screen, rect.x + 108, rect.y + 80, 24)
-            theme.shadow_text(screen, str(e.acting), small, rect.x + 142, rect.y + 74, color=(214, 70, 110))
-            got = self.last_hearts.get(e)
-            if got:
-                theme.shadow_text(screen, f"+{got}", small, rect.x + 108, rect.y + 112, color=(170, 120, 20))
-        label = f"{self.rank} RANK {self.category}  -  ACTING {min(self.contest.turn + (self.phase != 'ACT'), sc.TURNS)}/{sc.TURNS}"
-        Utils.draw_text_outline(screen, label, font, WHITE, W // 2, 296)
+        for i, (e, rect) in enumerate(zip(order, plate_rects(W, self.box_rect.top))):
+            draw_plate(screen, rect, e.name, e.mon_name(), self.icons.get(e), e.acting, self.last_hearts.get(e), f, self.game, accent,
+                       e.is_player, i + 1 if self.contest.order else None)
+
+    def _draw_choice(self, screen, f):
+        """The panel under the stage: your moves, or the Judges; and what the move does."""
+        rpg.gilded_frame(screen, self.box_rect.inflate(-8, -8), CATEGORY_COLOR[self.category])
+        if self.phase == "MOVE":
+            on = next((i for i, b in enumerate(self.buttons) if b.rect.collidepoint(pygame.mouse.get_pos())), 0)
+            move = self.player.moves[min(on, len(self.player.moves) - 1)]
+        else:
+            move = self.move
+        cat, _, hearts, text = sc.move_info(move)
+        info = pygame.Rect(self.box_rect.x + 724, self.box_rect.y + 24, 0, self.box_rect.h - 48)
+        info.width = self.box_rect.right - 28 - info.x
+        rpg.inset(screen, info, fill=rpg.LEATHER_DARK, line=rpg.GOLD_DARK)
+        rpg.gold_text(screen, move.replace("-", " "), f["label"], info.x + 18, info.y + 26, color=rpg.GOLD_LIGHT)
+        rpg.ink_text(screen, cat.title(), f["caption"], info.right - 18, info.y + 26, align="right", color=mix(CATEGORY_COLOR[cat], (255, 255, 255), 0.35))
+        for k in range(hearts):
+            show_art.blit(screen, show_art.pic(self.game, "contest/heart_small", 2), midleft=(info.x + 18 + k * 32, info.y + 60))
+        draw_wrapped(screen, text, f["caption"], info.x + 18, info.y + 92, info.w - 36)
 
     def draw(self):
-        screen, W = self.game.screen, self.game.width
-        draw_stage(screen, W, self.box_rect.top, CATEGORY_COLOR[self.category])
-        font, small = self.game.assets.fonts["caption"], self.game.assets.fonts["label"]
-        from src.ui import theme
+        screen, W, f = self.game.screen, self.game.width, self.game.assets.fonts
+        accent = CATEGORY_COLOR[self.category]
+        draw_stage(screen, W, self.box_rect.top, accent, self.game)
         if self.phase in ("DANCE", "DANCE_SCORE"):
-            self._draw_dance(screen, W, font, small)
+            title = "DANCE"
+        elif self.phase == "DRESS":
+            title = "THEME: THE " + str(self.contest.theme).upper()
+        elif self.contest.turn or self.phase in ("MOVE", "JUDGE", "ACT"):
+            title = f"ACTING {min(self.contest.turn + (self.phase != 'ACT'), sc.TURNS)} / {sc.TURNS}"
+        else:
+            title = f"{self.rank} RANK {self.category}"
+        rpg.ribbon(screen, W // 2, 10, title, f["button"], accent, min_w=420)
+        if self.phase in ("DANCE", "DANCE_SCORE"):
+            self._draw_dance(screen, W, f)
         elif self.phase != "DRESS":
-            self._draw_board(screen, W, font, small)
-        if self.phase == "DRESS":
-            dress = self.player.dress or []
-            Utils.draw_text_outline(screen, f"Theme: The {self.contest.theme}  -  {len(dress)}/{sc.slots(self.rank)} on",
-                                    font, GOLD, W // 2, 96)
-            for i, name in enumerate(dress):
-                a = -math.pi / 2 + i * 2 * math.pi / max(5, len(dress))
-                cx, cy = W - 230 + int(150 * math.cos(a)), self.box_rect.top - 170 + int(110 * math.sin(a))
-                chip = small.render(name, False, WHITE)
-                r = chip.get_rect(center=(cx, cy)).inflate(14, 8)
-                pygame.draw.rect(screen, (150, 60, 120), r, border_radius=8)
-                pygame.draw.rect(screen, BLACK, r, 2, border_radius=8)
-                screen.blit(chip, chip.get_rect(center=(cx, cy)))
-        if self.phase == "MOVE":
-            Utils.draw_text_outline(screen, "Pick a move", font, GOLD, W // 2, self.box_rect.top - 24)
-        elif self.phase == "JUDGE":
-            _, _, _, text = sc.move_info(self.move)
-            Utils.draw_text_outline(screen, f"{self.move.replace('-', ' ')}: {text}  Now pick a Judge.", small, GOLD,
-                                    W // 2, self.box_rect.top - 24)
+            self._draw_board(screen, W, f)
+        else:
+            self._draw_dress(screen, W, f)
         mon = self.player.mon
         img = getattr(mon, "image", None)
         if img and not self.phase.startswith("DANCE"):
-            big = pygame.transform.smoothscale(img, (200, 200))
+            big = pygame.transform.smoothscale(img, (220, 220))
             bob = int(6 * math.sin(pygame.time.get_ticks() / 300))
             mx = W - 230 if self.phase == "DRESS" else W // 2
-            screen.blit(big, big.get_rect(midbottom=(mx, self.box_rect.top - 70 + bob)))
-        if not self.dialogue_box.visible and self.phase != "MATH":
-            Utils.draw_textbox(screen, *self.box_rect)
+            screen.blit(big, big.get_rect(midbottom=(mx, self.box_rect.top - (90 if self.phase == "DRESS" else 14) + bob)))
+        if self.phase in ("MOVE", "JUDGE") and not self.dialogue_box.visible:
+            self._draw_choice(screen, f)
+        elif not self.dialogue_box.visible:
+            rpg.gilded_frame(screen, self.box_rect.inflate(-8, -8), accent)
         self.game.ui_manager.draw(screen)
+        if self.phase == "DANCE":
+            for btn, step in zip(self.buttons, sc.STEPS):
+                show_art.blit(screen, show_art.castanet(self.game, step, 1), center=(btn.rect.x + 52, btn.rect.centery))
+
+    def _draw_dress(self, screen, W, f):
+        dress = self.player.dress or []
+        accent = CATEGORY_COLOR[self.category]
+        rpg.gilded_frame(screen, pygame.Rect(24, 84, W - 480, self.box_rect.top - 100), accent)
+        side = pygame.Rect(W - 440, 84, 416, self.box_rect.top - 100)
+        rpg.gilded_frame(screen, side, accent)
+        rpg.gold_text(screen, f"{len(dress)} / {sc.slots(self.rank)} on", f["label"], side.centerx, side.y + 28, align="center", color=rpg.GOLD_LIGHT)
+        for i, name in enumerate(dress):
+            r = pygame.Rect(side.x + 14 + (i % 2) * 196, side.y + 52 + (i // 2) * 32, 190, 28)
+            rpg.inset(screen, r, fill=rpg.LEATHER_DARK, line=rpg.GOLD_DARK)
+            font = f["caption"] if f["caption"].size(name)[0] <= r.w - 12 else f["tiny"]
+            rpg.ink_text(screen, name, font, r.centerx, r.centery, align="center")

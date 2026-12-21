@@ -262,7 +262,7 @@ check(_d["recipe"] == "perfect" and _d["stars"] == 1 and _dn.zone_for(g, _d) == 
 _r = _dn.bake(["CHERI_BERRY", "PECHA_BERRY", "ASPEAR_BERRY"])
 check(_r["recipe"] == "rainbow" and _r["bonus_seconds"] == 30, "a Rainbow donut: 30 more seconds (three times that in its rift)")
 check(_dn.zone_for(g, _dn.bake(["CHESTO_BERRY"] * 3)) is None and
-      _dn.zone_for(g, _dn.bake(["CHESTO_BERRY", "NANAB_BERRY", "CHESTO_BERRY"], burnt=False) | {"stars": 2}) == "HYPERSPACE_FROST",
+      _dn.zone_for(g, _dn.bake(["CHESTO_BERRY", "NANAB_BERRY", "CHESTO_BERRY"]) | {"stars": 2}) == "HYPERSPACE_FROST",
       "the Frost Rift needs 2 stars (star berries)")
 story.player_team = [mk(4)]
 story.player_team[0].level = 10  # (under the level cap: the win's XP shows)

@@ -1,6 +1,9 @@
 # Hoenn G9 (12-14): Omega Ruby / Alpha Sapphire's Contest Spectaculars (src/world/spectacular.py, src/states/spectacular.py;
 # move data kanto_handoff/hoenn_rom_tools/h_g9_contest_moves.py).
 #   cat dev/checks/harness_head.py dev/checks/hoenn_contest_body.py > dev/checks/out/check_hoenn_contest.py
+import sys as _sysL
+_sysL.path.insert(0, "dev/checks")
+import cook_play_lib as _LB
 import os
 import random as _r
 from src.world import spectacular as sp
@@ -112,8 +115,7 @@ while g.current_state is st and guard < 400:
         if st.turn == 3:
             shot("contest_talent")
         st.choose_move(st.turn % len(st.moves))
-        seen.append("MATH")
-        st.on_answer(st.options.index(st.answer))
+        seen.append("MOVE")
     else:
         cb = st.dialogue_box.callback
         st.dialogue_box.callback = None
@@ -121,8 +123,8 @@ while g.current_state is st and guard < 400:
             break
         cb()
 me = next(e for e in st.entries.values() if e.is_player)
-check(hall.region == "HOENN" and st.talent.turn == 5 and seen.count("MATH") == 5 and me.hearts > 0,
-      f"five Talent turns, each a move and a sum ({st.talent.turn} turns, {me.hearts} hearts, phases {sorted(drawn)})")
+check(hall.region == "HOENN" and st.talent.turn == 5 and seen.count("MOVE") == 5 and me.hearts > 0,
+      f"five Talent turns, each just a move, no math ({st.talent.turn} turns, {me.hearts} hearts, phases {sorted(drawn)})")
 check(set(m for m, _ in st.moves) == {"THUNDERBOLT", "SPARK", "QUICK-ATTACK", "AGILITY"}, "it appeals with the moves it knows")
 check(all(len(e.moves) >= 1 and all(m in D["moves"] for m in e.moves) for e in st.entries.values() if not e.is_player),
       "the rivals' moves are ORAS moves from their own learnsets")
@@ -302,14 +304,11 @@ check(type(_bl).__name__ == "BerryBlenderState", f"...reading one opens the Blen
 frames(2)
 _before = {k: v for k, v in story.inventory.items() if "POKEBLOCK" in k}
 _bl.chose("CHERI_BERRY")
-_asked, _guard = 0, 0
+_guard = 0
 while g.current_state is _bl and _guard < 60:
     _guard += 1
-    if _bl.math_ui is not None and getattr(_bl.math_ui, "visible", True) and _bl.asked == _asked:
-        if _asked == 1:
-            _bl.dialogue_box.set_visibility(False); frames(1); shot("contest_blender_sum")
-        _asked += 1
-        _bl.on_answer(_bl.options.index(_bl.answer))
+    if _bl.game_on is not None:
+        _game = _LB.cook_play(_bl, each=lambda gm, n: n == 100 and (frames(1), shot("contest_blender_spin")))
     elif _bl.dialogue_box.callback is not None:
         _cb = _bl.dialogue_box.callback; _bl.dialogue_box.callback = None
         _cb()
@@ -317,8 +316,8 @@ while g.current_state is _bl and _guard < 60:
         break
 _after = {k: v for k, v in story.inventory.items() if "POKEBLOCK" in k}
 _new = [k for k in _after if _after[k] > _before.get(k, 0)]
-check(_asked == 3 and len(_new) == 1 and _new[0].endswith("_PLUS") and "CHERI_BERRY" not in story.inventory,
-      f"...your Berry and three partners', three quick sums, all right: a + Pokeblock ({_asked}, {_new})")
+check(_game.passes >= 6 and _game.right() == 3 and len(_new) == 1 and _new[0].endswith("_PLUS") and "CHERI_BERRY" not in story.inventory,
+      f"...your Berry and three partners', pressing as the arrow comes round: a + Pokeblock ({_game.points} points in {_game.passes} turns, {_new})")
 story.player_team = []
 story.story_flags.pop(sp.COSPLAY_GOT, None)
 sp.give_cosplay(g)

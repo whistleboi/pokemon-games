@@ -244,7 +244,6 @@ class AmieState(_MenuState):
     # -- the rest -------------------------------------------------------------
     def leave(self):
         self.set_buttons([])
-        self.drop_problem()
         self.game.data.save()
         self.game.change_state(self.previous_state)
 

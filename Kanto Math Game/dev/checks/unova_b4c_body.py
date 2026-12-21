@@ -76,7 +76,7 @@ inv0 = story.inventory.get("TM277", 0)
 talk(st, "Woman by the posters")
 check(story.inventory.get("TM277", 0) == inv0 + 1, "TM49 Echoed Voice (our TM277) from the woman by the posters")
 
-print("3) a Musical: pick, Dress Up (snap to spots), the show with math spotlights, the review")
+print("3) a Musical: pick, Dress Up (snap to spots), the show and your turns in the spotlight, the review")
 from src.states.musical import MusicalState
 talk(st, "Musical receptionist")
 ms = until(("MusicalState",), 300)
@@ -106,8 +106,9 @@ if type(ms).__name__ == "MusicalState":
     for _ in range(4000):
         ms.show_t += 50
         ms.update()
-        if ms.math_ui is not None:
-            ms._answer(ms.options.index(ms.answer)); right += 1
+        if ms.moment:   # (your turn: the first two taken, the third let go)
+            if right < 2:
+                ms._appeal(0); right += 1
         ms.draw()
         if 3000 <= ms.show_t < 3050:
             check(len(ms.appeal_btns) == 1, "a Prop in an arm: an APPEAL button in the dance")
@@ -124,7 +125,8 @@ if type(ms).__name__ == "MusicalState":
     check(appealed, "your appeal: the spotlight on your Pokemon")
     check(stolen and ms.performers[0].applause >= 1 and ms.performers[1].applause >= 1,
           f"applause for an appeal nobody stole; a rival's appeal steals yours ({ms.performers[0].applause}, {ms.performers[1].applause})")
-    check(right == 3 and ms.performers[0].spot == 3, f"three spotlight questions, each right answer a spotlight ({right})")
+    check(right == 2 and ms.performers[0].spot == 2 and ms.performers[1].spot == 1,
+          f"your three turns in the spotlight: a Prop used wins it; the one let go, a rival's Prop steals ({ms.performers[0].spot}, {ms.performers[1].spot})")
     check(ms.stage == "photo" and ms.photo is not None, "the curtain falls: the photo")
     ms._next()
     check(ms.stage == "review" and any("Dress Up was very" in l for l in ms.review), "the owner's review")

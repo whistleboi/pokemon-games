@@ -42,7 +42,6 @@ SHARE_BONUS = {1: 3, 2: 2, 3: 1, 4: 0}   # a Judge's bonus to each Pokemon that 
 AVOID = {"NORMAL": 0.9, "GREAT": 0.5, "ULTRA": 0.2, "MASTER": 0.0}   # chance a rival keeps off a Judge already picked
 RIVAL_CONDITION = {"NORMAL": (20, 70), "GREAT": (100, 200), "ULTRA": (190, 340), "MASTER": (340, 560)}   # (condition scores, by the hearts table)
 RIVAL_FIT = {"NORMAL": 0.4, "GREAT": 0.55, "ULTRA": 0.7, "MASTER": 0.85}   # chance a rival picks a move of the category
-RIVAL_RIGHT = {"NORMAL": 0.75, "GREAT": 0.82, "ULTRA": 0.9, "MASTER": 0.95}  # chance a rival's appeal works
 
 # A category clashes with the two that aren't beside it on the wheel Cool-Beauty-Cute-Smart-Tough.
 _NEIGHBOURS = {c: {CATEGORIES[(i - 1) % 5], CATEGORIES[(i + 1) % 5]} for i, c in enumerate(CATEGORIES)}
@@ -229,8 +228,7 @@ class Contest:
         move = self.rng.choice(fit if fit and self.rng.random() < RIVAL_FIT[self.rank] else moves)
         free = [j for j in range(3) if j not in taken]
         judge = self.rng.choice(free) if free and self.rng.random() < AVOID[self.rank] else self.rng.randrange(3)
-        ok = self.rng.random() < RIVAL_RIGHT[self.rank]
-        return move, judge, ok
+        return move, judge, True
 
     def play_turn(self, picks):
         """picks: [(entry, move, judge, ok)] in this turn's order. Returns (lines, {entry: hearts}).

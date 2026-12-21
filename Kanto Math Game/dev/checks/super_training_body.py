@@ -73,7 +73,7 @@ check([b.text for b in sc.buttons][0].startswith("LEVEL 1") and len(sc.buttons) 
 sc.begin(1)
 while sc.dialogue_box.visible:
     sc.dialogue_box.advance(); sc.update()
-check(sc.phase == "PLAY" and sc.math_ui is None, "the regimen: a shooting game, no problems asked (12-20)")
+check(sc.phase == "PLAY" and getattr(sc, "math_ui", None) is None, "the regimen: a shooting game, no problems asked (12-20)")
 _now = [pygame.time.get_ticks()]
 pygame.time.get_ticks = lambda: _now[0]
 sc.started = sc.last_land = _now[0]

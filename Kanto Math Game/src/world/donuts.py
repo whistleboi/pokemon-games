@@ -27,23 +27,20 @@ def taste(berry):
     return PLAIN.get(berry) or STAR.get(berry)
 
 
-def bake(berries, burnt=False):
-    """The donut 3 berries make: {"taste", "stars", "recipe", "name", "bonus_seconds"}. burnt (a wrong
-    answer while baking): it still works, without a recipe's bonus."""
+def bake(berries):
+    """The donut 3 berries make: {"taste", "stars", "recipe", "name", "bonus_seconds"}."""
     tastes = [taste(b) for b in berries]
     counts = {t: tastes.count(t) for t in tastes}
     main = max(counts, key=lambda t: (counts[t], -tastes.index(t)))  # most, then the first added
     stars = sum(1 for b in berries if b in STAR)
     recipe = "plain"
-    if not burnt and len(counts) == 1:
+    if len(counts) == 1:
         recipe, stars = "perfect", stars + 1
-    elif not burnt and len(counts) == len(berries) == 3:
+    elif len(counts) == len(berries) == 3:
         recipe = "rainbow"
     stars = min(3, stars)
     word = main.title()
     name = {"perfect": f"Perfect {word} Donut", "rainbow": "Rainbow Donut"}.get(recipe, f"{word} Donut")
-    if burnt:
-        name = f"Toasty {word} Donut"
     return {"taste": main, "stars": stars, "recipe": recipe, "name": name,
             "bonus_seconds": RAINBOW_SECONDS if recipe == "rainbow" else 0, "berries": list(berries)}
 

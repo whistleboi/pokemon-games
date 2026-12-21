@@ -1,12 +1,12 @@
-"""The Donut Shop in Hyperspace Lumiose (Jordan, 11-06): pick 3 berries, answer a math question to bake,
-and the donut opens a Hyperspace zone (its taste picks which; its stars how deep: src/world/donuts.py).
+"""The Donut Shop in Hyperspace Lumiose (Jordan, 11-06): pick 3 berries and bake them
+(12-20: no math), and the donut opens a Hyperspace zone (its taste picks which; its stars how deep: src/world/donuts.py).
 Plain berries come free from the basket; star berries are the ones you found in Hyperspace."""
 import math
 
 import pygame
 
 from src.states.poffin import _MenuState, _button_row
-from src.ui.widgets import MathBattleUI
+from src.ui import rpg
 from src.utils import Utils
 from src.config import GOLD, GREEN, RED
 from src.world import donuts
@@ -43,7 +43,6 @@ class DonutShopState(_MenuState):
         super().__init__(game, town)
         self.town = town
         self.selected = []
-        self.math_ui = None
         self.phase = "PICK"
         self.donut = self.story.story_flags.get(donuts.FLAG) or None
         first = not self.story.story_flags.get("donut_shop_met")
@@ -102,20 +101,6 @@ class DonutShopState(_MenuState):
 
     # -- baking
     def bake(self):
-        self.phase = "BAKE"
-        self.set_buttons([])
-        play = self.game.states["play"]
-        self.problem, self.answer, self.options = play.generate_math_set(0, num_options=3)
-        if self.math_ui and self.math_ui in self.game.ui_manager.elements:
-            self.game.ui_manager.elements.remove(self.math_ui)
-        self.math_ui = MathBattleUI(self.game, self.problem, self.options, self.on_answer)
-        self.game.ui_manager.add_element(self.math_ui)
-
-    def on_answer(self, index):
-        if self.phase != "BAKE":
-            return
-        right = self.options[index] == self.answer
-        self.math_ui.set_visibility(False)
         inv = self.story.inventory
         for b in self.selected:  # (the star berries are used up; the basket's are free)
             if b in donuts.STAR:
@@ -123,8 +108,8 @@ class DonutShopState(_MenuState):
                 if inv[b] <= 0:
                     del inv[b]
         from src.world import kalos_mega_dimension as zmd   # (Ansha's special donuts for the legends' distortions, Kalos G12)
-        sp = zmd.special(self.story, self.selected) if right else None
-        self.donut = sp or donuts.bake(self.selected, burnt=not right)
+        sp = zmd.special(self.story, self.selected)
+        self.donut = sp or donuts.bake(self.selected)
         self.story.story_flags[donuts.FLAG] = self.donut
         self.selected = []
         self.phase = "DONE"
@@ -133,7 +118,7 @@ class DonutShopState(_MenuState):
                       f"Take it to {zmd.FOR[sp['special']]} and feed it to Hoopa there."], self.show_pick)
             return
         zone = donuts.zone_for(self.game, self.donut)
-        lines = ["Ding! The donut is ready!" if right else "Oops, it got a little toasty! It still works."]
+        lines = ["Ding! The donut is ready!"]
         lines.append(f"You made a {self.donut['name']}" + (f" with {self.donut['stars']} star{'s' * (self.donut['stars'] != 1)}!" if self.donut["stars"] else "!"))
         if self.donut["recipe"] == "perfect":
             lines.append("A PERFECT donut! It earned an extra star!")
@@ -170,40 +155,43 @@ class DonutShopState(_MenuState):
 
     def draw(self):
         screen, W = self.game.screen, self.game.width
-        top = self.box_rect.top
-        screen.fill((44, 26, 60))
-        for y in range(0, top, 6):  # a purple Hyperspace shimmer behind the counter
-            k = 0.5 + 0.5 * math.sin(y / 30 + pygame.time.get_ticks() / 700)
-            pygame.draw.line(screen, (44 + int(30 * k), 26 + int(10 * k), 60 + int(50 * k)), (0, y), (W, y), 6)
-        pygame.draw.rect(screen, (150, 100, 70), (0, top - 120, W, 120))
-        Utils.draw_text_outline(screen, "DONUT SHOP", self.game.assets.fonts["big"], GOLD, W // 2, 52)
-        # the bowl: the 3 berries picked so far
-        bowl = pygame.Rect(0, 0, 420, 120)
-        bowl.center = (W // 2 - 260, 190)
-        pygame.draw.ellipse(screen, (230, 230, 240), bowl)
-        pygame.draw.ellipse(screen, (120, 120, 140), bowl, 4)
+        pink = (170, 90, 190)
+        rpg.leather_background(screen, pink)
+        rpg.ribbon(screen, W // 2, 10, "DONUT SHOP", self.game.assets.fonts["button"], (170, 90, 190), min_w=360)
+        # the tray: the 3 berries picked so far, and what they'll make
+        f = self.game.assets.fonts
+        tray = pygame.Rect(40, 78, W // 2 - 60, 204)
+        rpg.gilded_frame(screen, tray, pink)
+        rpg.gold_text(screen, "YOUR BERRIES", f["caption"], tray.centerx, tray.y + 24, align="center")
         for i in range(3):
-            slot = (bowl.x + 80 + i * 130, bowl.centery)
-            pygame.draw.circle(screen, (200, 200, 214), slot, 34, 3)
+            slot = pygame.Rect(0, 0, 92, 92)
+            slot.center = (tray.centerx + (i - 1) * 118, tray.y + 92)
+            rpg.inset(screen, slot, fill=rpg.LEATHER_DARK, line=rpg.GOLD_DARK)
             if i < len(self.selected):
                 img = self.game.assets.get_item_image(self.selected[i].lower().replace("_", "-"))
                 if img:
-                    img = pygame.transform.scale(img, (60, 60))
-                    screen.blit(img, img.get_rect(center=slot))
-        if len(self.selected) == 3 and self.phase == "PICK":  # what it will make
+                    img = pygame.transform.scale(img, (72, 72))
+                    screen.blit(img, img.get_rect(center=slot.center))
+        words = "Pick 3 Berries to bake."
+        if len(self.selected) == 3 and self.phase == "PICK":
             from src.world import kalos_mega_dimension as zmd
             preview = zmd.special(self.story, self.selected) or donuts.bake(self.selected)
-            Utils.draw_text_outline(screen, preview["name"] + f"  ({preview['stars']} star{'s' * (preview['stars'] != 1)})",
-                                    self.game.assets.fonts["caption"], (255, 255, 255), bowl.centerx, bowl.bottom + 22)
-        if self.donut:  # the donut you have
-            draw_donut(screen, (W // 2 + 300, 190), 80, self.donut)
+            words = preview["name"] + f"  ({preview['stars']} star{'s' * (preview['stars'] != 1)})"
+        rpg.ink_text(screen, words, f["caption"], tray.centerx, tray.bottom - 34, align="center")
+        # the donut you have
+        box = pygame.Rect(W // 2 + 20, 78, W // 2 - 60, 204)
+        rpg.gilded_frame(screen, box, pink)
+        rpg.gold_text(screen, "YOUR DONUT", f["caption"], box.centerx, box.y + 24, align="center")
+        if self.donut:
+            draw_donut(screen, (box.centerx, box.y + 98), 58, self.donut)
             zone = donuts.zone_for(self.game, self.donut)
-            where = self.game.loader.area_data["STORY_PROGRESSION"][zone]["route_name"] if zone else "needs more stars"
+            where = donuts.themes(self.game)[zone]["route_name"] if zone else "needs more stars"
             if self.donut.get("special"):   # (Ansha's special donut: for its legend's distortion - Kalos G12)
                 from src.world import kalos_mega_dimension as zmd
                 where = "for " + zmd.FOR[self.donut["special"]]
-            Utils.draw_text_outline(screen, f"{self.donut['name']}: {where}", self.game.assets.fonts["caption"],
-                                    (255, 255, 255), W // 2 + 300, 292)
-        if not self.dialogue_box.visible and self.phase != "BAKE":
+            rpg.ink_text(screen, f"{self.donut['name']}: {where}", f["caption"], box.centerx, box.bottom - 26, align="center")
+        else:
+            rpg.ink_text(screen, "None baked yet.", f["caption"], box.centerx, box.centery + 10, align="center", color=rpg.INK_DIM)
+        if not self.dialogue_box.visible:
             Utils.draw_textbox(screen, *self.box_rect)
         self.game.ui_manager.draw(screen)

@@ -47,10 +47,11 @@ BERRY_PRICE = 200
 MAX_BERRIES_PER_POFFIN = 3
 MAX_POFFINS = 100
 
-# Cooking: three stirring stages, two stirs each, with less time as the batter thickens.
-COOK_STAGES = (("The batter is runny. Stir gently!", 10000),
-               ("The batter is thickening. Stir faster!", 8000),
-               ("Almost done! Stir as fast as you can!", 6000))
+# Cooking: three stages, two stretches of stirring each; (what's said, the right speeds in turns a second)
+COOK_STAGES = (("The batter is runny. Stir gently!", (0.35, 1.1)),
+               ("The batter is thickening. Stir faster!", (0.7, 1.7)),
+               ("Almost done! Stir as fast as you can!", (1.1, 2.7)))
+STIR_MS = 4000
 STIRS_PER_STAGE = 2
 MILD_LEVEL = 50
 
@@ -66,8 +67,8 @@ def berry_label(item):
 
 def cook(berries, good, quick, mistakes):
     """
-    berries: berry item keys used. good: stirs answered right in time.
-    quick: of those, how many were fast. mistakes: spills (wrong) + burns (too slow).
+    berries: berry item keys used. good: stretches stirred well (0-6).
+    quick: of those, how many were perfect. mistakes: spills (too fast) + burns (too slow).
     Returns a poffin dict {name, flavors, smooth, level}.
     """
     if len(set(berries)) < len(berries):
