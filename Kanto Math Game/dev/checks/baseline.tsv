@@ -357,6 +357,7 @@ paldea_centers	2	2026-12-12
 paldea_lp	37	2026-12-12
 paldea_raids	48	2026-12-17
 canon_species_paldea	2	2026-12-12
+journal_news	38	2026-12-20
 journal_paldea	44	2026-12-19
 paldea_bosses	56	2026-12-12
 paldea_ways	34	2026-12-15
@@ -447,6 +448,6 @@ unova_seamless	194	2026-12-18
 kalos_seamless	138	2026-12-18
 seamless_real_save	66	2026-12-19
 scene_ready	70	2026-12-20
-ui_polish	92	2026-12-20
+ui_polish	99	2026-12-20
 kanto_painted_map	19	2026-12-20
 sevii_painted_map	22	2026-12-20

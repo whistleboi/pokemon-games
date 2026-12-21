@@ -16,7 +16,6 @@ import pygame
 from src.config import FPS
 from src.states.systems.home_menu import HomeMenuState
 from src.ui import theme
-from src.ui.panels import CommandButton
 
 RISE, SINK = int(FPS * 0.45), int(FPS * 0.25)   # (frames up, and down again)
 LOOK = 0.24                                     # (how far you look down: this much of the view's top is out of sight)
@@ -264,11 +263,7 @@ class DeviceMenuState(HomeMenuState):
         if not full:
             screen.blit(to, (0, int(screen.get_height() * (1 - k))))
         if self.quitting:
-            shade = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
-            shade.fill((0, 0, 0, 170))
-            screen.blit(shade, (0, 0))
-            for b in self.quit_buttons:
-                b.draw(screen)
+            self._draw_quit()
 
     def _fit(self, text, font, w):
         text = str(text)
@@ -324,41 +319,24 @@ class DeviceMenuState(HomeMenuState):
             col = (196, 78, 78) if b is self.btn_close else theme.theme_color(b.bg_color)
             pygame.draw.rect(to, col, (b.rect.x + 2, b.rect.y + 2, 5, b.rect.h - 4), border_radius=2)
             tx = b.rect.x + 14
-            if b is not self.btn_close:
+            mid = (b.rect.x + 14 + (b.rect.h - 12) // 2, b.rect.centery)
+            if b is self.btn_close:   # (a cross)
+                k = max(4, b.rect.h // 6)
+                for a in (1, -1):
+                    pygame.draw.line(to, (226, 92, 86), (mid[0] - k, mid[1] - k * a), (mid[0] + k, mid[1] + k * a), max(3, b.rect.h // 11))
+            else:
                 ic = self._icon(b, b.rect.h - 12)
-                to.blit(ic, ic.get_rect(center=(b.rect.x + 14 + (b.rect.h - 12) // 2, b.rect.centery)))
-                tx += b.rect.h - 4
+                to.blit(ic, ic.get_rect(center=mid))
+            tx += b.rect.h - 4
             font = f["label"] if not d.get("small") and f["label"].size(b.label)[0] <= b.rect.right - tx - 4 else f["caption"]
             self._text(to, b.label, font, tx, b.rect.centery - font.get_height() // 2, d["ink"])
 
     def _panel(self, to, r, hot):
         d = self.dev
         pygame.draw.rect(to, theme.shade(d["card"], 1.35) if hot else d["card"], r, border_radius=6)
+        pygame.draw.rect(to, theme.shade(d["card"], 1.5 if hot else 1.14), (r.x + 2, r.y + 2, r.w - 4, min(24, r.h // 2)),   # (light along its top)
+                         border_top_left_radius=5, border_top_right_radius=5)
         pygame.draw.rect(to, d["lit"] if hot else d["line"], r, 2, border_radius=6)
-
-    def _icon(self, b, size):
-        key = ("icon", b.label, size)
-        if key not in self._parts:
-            from src.states.menu_grid import _glyph
-            ic = self._own_icon(b.label) or _glyph(b.label, 56, self.game)
-            if b.label == "STATS":   # (its bars' ink is too dark on the device)
-                ic.fill((70, 70, 70, 0), special_flags=pygame.BLEND_RGBA_ADD)
-            ic = ic.subsurface(ic.get_bounding_rect())
-            k = size / max(ic.get_size())
-            self._parts[key] = pygame.transform.smoothscale(ic, (max(1, int(ic.get_width() * k)), max(1, int(ic.get_height() * k))))
-        return self._parts[key]
-
-    def _own_icon(self, label):
-        """A picture from the game for what the MENU's drawn icons leave out, or None."""
-        how = ICONS.get(label)
-        if isinstance(how, int):   # (a Pokemon's party icon)
-            from src.minigames.base import icon_frames
-            return icon_frames(self.game, how, 56)[0].copy()
-        if str(how).endswith(".png"):   # (the device itself)
-            pic = _pic(self.game, how)
-            return pygame.transform.smoothscale(pic.subsurface(pic.get_bounding_rect()), (56, 36))
-        img = self.game.assets.get_item_image(how) if how else None
-        return img.copy() if img else None
 
     # ---------------------------------------------------------------- what the device does
     def _card_map(self, to, r):

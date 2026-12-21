@@ -12,8 +12,8 @@ from importlib import import_module
 import pygame
 
 from src.states.poffin import _MenuState, _button_row
+from src.ui import rpg
 from src.utils import Utils
-from src.config import WHITE, GOLD
 
 WATCHES = "{legend} watches over your story."
 # "hello": before the pick; "bye": after it ({title}: as on the button, {name}: "Pokemon X", and the version's own words);
@@ -86,21 +86,21 @@ class VersionState(_MenuState):
         self.game.change_state(self.next_state_factory())
 
     def draw(self):
-        screen = self.game.screen
+        screen, f = self.game.screen, self.game.assets.fonts
         w = self.game.width
-        screen.fill((20, 20, 30))
+        rpg.leather_background(screen, rpg.region_color(self.region))
+        rpg.ribbon(screen, w // 2, 14, "CHOOSE YOUR STORY", f["button"], rpg.region_color(self.region), min_w=420)
         half = w // 2
-        for i, colour in enumerate(self.screen_of["back"]):
-            pygame.draw.rect(screen, colour, (i * half, 0, w - half if i else half, self.box_rect.top))
-        Utils.draw_text_outline(screen, "CHOOSE YOUR STORY", self.game.assets.fonts["big"], GOLD, half, 50)
         for i, (key, v) in enumerate(self.versions.items()):
-            cx = half // 2 + i * half
+            card = pygame.Rect(24 + i * half - (10 if i else 0), 92, half - 34, self.box_rect.top - 92 - 16)
+            rpg.gilded_frame(screen, card, v["accent"])
+            rpg.stage(screen, pygame.Rect(card.x + 18, card.y + 18, card.w - 36, card.h - 124), self.screen_of["back"][i])
             img = self.art.get(key)
             if img is not None:
-                screen.blit(img, img.get_rect(center=(cx, 250)))
-            Utils.draw_text_outline(screen, v["title"], self.game.assets.fonts["label"], WHITE, cx, 410)
-            Utils.draw_text_outline(screen, self.screen_of.get("caption", "{legend}").format(**v),
-                                    self.game.assets.fonts["caption"], WHITE, cx, 455)
+                screen.blit(img, img.get_rect(center=(card.centerx, card.y + 18 + (card.h - 124) // 2)))
+            rpg.gold_text(screen, v["title"], f["s_med"], card.centerx, card.bottom - 74, align="center", color=rpg.GOLD_LIGHT)
+            words = self.screen_of.get("caption", "{legend}").format(**v)
+            rpg.ink_text(screen, words, f["label"], card.centerx, card.bottom - 38, align="center", color=rpg.INK_DIM)
         if not self.dialogue_box.visible:
             Utils.draw_textbox(screen, *self.box_rect)
         self.game.ui_manager.draw(screen)

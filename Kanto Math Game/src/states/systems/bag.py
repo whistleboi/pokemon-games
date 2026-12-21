@@ -1525,9 +1525,7 @@ class BagState(GameState):
         purse = pygame.Rect(0, 18, f["button"].size(money)[0] + 64, 46)
         purse.right = W - 24
         rpg.inset(screen, purse, fill=rpg.LEATHER_DARK, line=rpg.GOLD)
-        pygame.draw.circle(screen, rpg.GOLD_DARK, (purse.x + 26, purse.centery), 13)
-        pygame.draw.circle(screen, rpg.GOLD, (purse.x + 26, purse.centery), 10)
-        pygame.draw.circle(screen, rpg.GOLD_LIGHT, (purse.x + 26, purse.centery), 6, 2)
+        rpg.coin(screen, (purse.x + 26, purse.centery))
         rpg.gold_text(screen, money, f["button"], purse.right - 16, purse.centery, align="right", color=rpg.GOLD_LIGHT)
         rpg.gilded_frame(screen, self.panel_rect, ACCENT)
         self._draw_info(screen, f)

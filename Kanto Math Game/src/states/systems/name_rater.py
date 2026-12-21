@@ -5,11 +5,13 @@ evolution (Pokemon.display_name) and saved (story._pokemon_record)."""
 import pygame
 
 from src.states.base import GameState
-from src.ui import theme
-from src.ui.panels import CommandButton
+from src.ui import rpg
+from src.ui.mon_tags import fit_sprite
+from src.ui.rpg import RpgButton
 from src.utils import Utils
 
 MAX_LEN = 12
+ACCENT = (52, 140, 84)
 
 
 def start(state, intro_lines, show, own=None):
@@ -70,13 +72,11 @@ class NameRaterState(GameState):
         self.previous_state, self.pokemon, self.show = previous_state, pokemon, show
         self.own = own or {}
         self.text = pokemon.nickname or ""
-        w, h = game.width, game.height
-        self.box = pygame.Rect(w // 2 - 260, int(h * 0.52), 520, 70)
+        w = game.width
+        self.box = pygame.Rect(w // 2 - 260, 450, 520, 70)
         fonts = game.assets.fonts
-        self.btn_ok = CommandButton((w // 2 - 270, int(h * 0.70), 250, 70), "OK", fonts["button"], self.confirm,
-                                    bg_color=theme.ACCENT["party"], autosize=False)
-        self.btn_cancel = CommandButton((w // 2 + 20, int(h * 0.70), 250, 70), "CANCEL", fonts["button"], self.cancel,
-                                        bg_color=theme.BACK, autosize=False)
+        self.btn_ok = RpgButton((w // 2 - 260, 576, 250, 66), "OK", fonts["button"], self.confirm, accent=(60, 150, 70))
+        self.btn_cancel = RpgButton((w // 2 + 10, 576, 250, 66), "CANCEL", fonts["button"], self.cancel, accent=(176, 60, 50))
 
     def start(self):
         for b in (self.btn_ok, self.btn_cancel):
@@ -131,18 +131,18 @@ class NameRaterState(GameState):
 
     def draw(self):
         screen, fonts = self.game.screen, self.game.assets.fonts
-        theme.menu_background(screen, theme.ACCENT["party"], "NAME RATER", fonts["button"], title_x=24)
-        w, h = self.game.width, self.game.height
-        img = getattr(self.pokemon, "image", None)
-        if img is not None:
-            k = min(1.0, (h * 0.30) / max(1, img.get_height()))
-            pic = pygame.transform.smoothscale(img, (int(img.get_width() * k), int(img.get_height() * k)))
-            screen.blit(pic, pic.get_rect(midbottom=(w // 2, int(h * 0.44))))
-        theme.shadow_text(screen, f"Now: {self.pokemon.display_name.upper()}  ({self.pokemon.species_name.upper()})", fonts["med"],
-                          w // 2, int(h * 0.455), align="center")
-        theme.draw_textbox(screen, self.box)
-        shown = self.text + ("_" if (pygame.time.get_ticks() // 400) % 2 == 0 else " ")
-        theme.shadow_text(screen, shown, fonts["button"], self.box.x + 20, self.box.y + 14)
-        theme.shadow_text(screen, "Type a new name. Leave it empty for its species' name.", fonts["small"],
-                          w // 2, self.box.bottom + 8, align="center")
+        cx, p = self.game.width // 2, self.pokemon
+        rpg.leather_background(screen, ACCENT)
+        rpg.ribbon(screen, cx, 14, "NAME RATER", fonts["button"], ACCENT)
+        rpg.gilded_frame(screen, pygame.Rect(cx - 400, 88, 800, 590), ACCENT)
+        spot = pygame.Rect(cx - 160, 112, 320, 260)
+        rpg.stage(screen, spot, rpg.type_color((p.types or ["Normal"])[0]))
+        if getattr(p, "image", None) is not None:
+            pic = fit_sprite(p.image, spot.w - 40, spot.h - 30)
+            screen.blit(pic, pic.get_rect(center=spot.center))
+        now, kind = p.display_name.upper(), p.species_name.upper()
+        rpg.gold_text(screen, f"Now: {now}" + (f"  ({kind})" if kind != now else ""), fonts["s_med"], cx, 410, align="center", color=rpg.GOLD_LIGHT)
+        rpg.entry_box(screen, self.box, self.text, fonts["button"])
+        rpg.ink_text(screen, "Type a new name. Leave it empty for its species' name.", fonts["label"], cx, self.box.bottom + 28,
+                     align="center", color=rpg.INK_DIM)
         self.game.ui_manager.draw(screen)

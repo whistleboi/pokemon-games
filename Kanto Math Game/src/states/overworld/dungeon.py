@@ -4695,6 +4695,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 act = self._act_here()
                 if act:
                     act[1]()
+            elif e.key == pygame.K_j:
+                __import__("src.world.journal_news", fromlist=["event"]).event(self, e)   # (the Journal, at what's new; Jordan 12-20)
             elif e.key == pygame.K_q:
                 __import__("src.world.guide_look", fromlist=["ask"]).ask(self)   # (the way to go: Jordan 12-16)
             elif e.key == pygame.K_h:
@@ -4717,6 +4719,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                     action()
                     return
             if self._minimap_rect().collidepoint(e.pos):
+                return
+            if __import__("src.world.journal_news", fromlist=["event"]).event(self, e):
                 return
             if __import__("src.world.guide_arrow", fromlist=["event"]).event(self, e):
                 return
@@ -8344,6 +8348,11 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         return pygame.Rect(16, top, w + 8, h + 8)
 
     def _draw_journal(self, screen):
+        self._draw_mission(screen)
+        from src.world import journal_news
+        journal_news.draw(self, screen)   # (what's new in the Journal: the little book, and its slip over the card; 12-20)
+
+    def _draw_mission(self, screen):
         r = self._journal_rect()
         if r is None:
             return

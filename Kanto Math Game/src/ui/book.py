@@ -491,6 +491,8 @@ def strip(surface, rect, label, words, game, colour):
     sh = rect.move(0, 3)
     pygame.draw.rect(surface, (40, 26, 16), sh, border_radius=6)
     pygame.draw.rect(surface, (239, 224, 189), rect, border_radius=6)
+    pygame.draw.rect(surface, BRASS, rect, 2, border_radius=6)
+    pygame.draw.rect(surface, mix(BRASS, PARCH, 0.5), rect.inflate(-10, -10), 1, border_radius=4)
     cy = rect.centery
     pygame.draw.circle(surface, colour, (rect.x + 26, cy), 10, 3)
     pygame.draw.circle(surface, colour, (rect.x + 26, cy), 3)
@@ -604,12 +606,23 @@ class TabButton(Button):
         pygame.draw.rect(surface, mix(c, (0, 0, 0), 0.35), r.move(0, 4), border_top_right_radius=12,
                          border_bottom_right_radius=12)
         pygame.draw.rect(surface, c, r, border_top_right_radius=12, border_bottom_right_radius=12)
+        pygame.draw.lines(surface, GOLD if self.on or hover else mix(c, GOLD, 0.45), False,   # (gilt stitched round its edge)
+                          [(r.x, r.y + 5), (r.right - 12, r.y + 5), (r.right - 6, r.y + 11), (r.right - 6, r.bottom - 12),
+                           (r.right - 12, r.bottom - 6), (r.x, r.bottom - 6)], 2 if self.on else 1)
         f = caps(self.game, 22)
         text(surface, self.text.title(), f, r.x + 22, r.centery - f.get_height() // 2, (248, 233, 200))
+        n = getattr(self, "news", 0)
+        if n:   # (what's waiting on it: src/world/journal_news.py)
+            at = (self.rect.x + 14, self.rect.y + 4)
+            pygame.draw.circle(surface, (206, 48, 44), at, 13)
+            pygame.draw.circle(surface, (255, 246, 226), at, 13, 2)
+            nf = caps(self.game, 18)
+            w = nf.render(str(n) if n < 10 else "9+", True, (255, 255, 255))
+            surface.blit(w, w.get_rect(center=at))
 
 
 class SealButton(Button):
-    """GUIDE ME as a wax seal; GUIDING in gold."""
+    """GUIDE ME as a wax seal; GUIDING in gold; COLLECT (a Feat's reward) in green."""
 
     def __init__(self, rect, game, callback):
         super().__init__(rect, "GUIDE ME", None, callback, autosize=False)
@@ -620,7 +633,7 @@ class SealButton(Button):
             return
         r = self.rect
         on = self.text == "GUIDING"
-        base = (176, 132, 40) if on else self.colour
+        base = (176, 132, 40) if on else (52, 122, 62) if self.text == "COLLECT" else self.colour
         if r.collidepoint(pygame.mouse.get_pos()):
             base = mix(base, (255, 255, 255), 0.12)
         cx, cy, rad = r.centerx, r.centery, r.w // 2
@@ -672,8 +685,9 @@ class CloseButton(Button):
             return
         r = self.rect
         hover = r.collidepoint(pygame.mouse.get_pos())
-        pygame.draw.rect(surface, (78, 52, 32) if hover else (58, 37, 22), r, border_radius=r.h // 2)
-        pygame.draw.rect(surface, (232, 215, 168), r, 2, border_radius=r.h // 2)
+        pygame.draw.rect(surface, (0, 0, 0), r.move(3, 4), border_radius=8)
+        pygame.draw.rect(surface, (78, 52, 32) if hover else (36, 26, 22), r, border_radius=8)
+        pygame.draw.rect(surface, (232, 196, 110) if hover else BRASS, r, 2, border_radius=8)
         f = caps(self.game, 20)
         text(surface, "Close", f, r.x + 18, r.centery - f.get_height() // 2, PARCH)
         x, y = r.right - 30, r.centery

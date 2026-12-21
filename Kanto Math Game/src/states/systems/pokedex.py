@@ -190,16 +190,6 @@ def dex_color(view):
     return rpg.region_color(SUB_DEXES[view][0] if view in SUB_DEXES else view, (176, 44, 44))
 
 
-def stage(screen, rect, color):
-    """Where a Pokemon stands: a lit panel in the dex's colour, a faint Poke Ball behind."""
-    rpg.inset(screen, rect, fill=theme.mix(color, rpg.LEATHER_DARK, 0.76), line=rpg.GOLD_DARK)
-    r = min(rect.w, rect.h) // 2 - 14
-    rpg.poke_ball(screen, rect.center, r, rpg.GOLD, 30)
-    floor = pygame.Surface((int(r * 1.5), int(r * 0.36)), pygame.SRCALPHA)
-    pygame.draw.ellipse(floor, (0, 0, 0, 70), floor.get_rect())
-    screen.blit(floor, floor.get_rect(center=(rect.centerx, rect.centery + int(r * 0.72))))
-
-
 def shiny_star(screen, center, r, on):
     Utils.draw_star(screen, GOLD if on else (120, 108, 92), center, r)
 
@@ -623,7 +613,7 @@ class PokedexState(GameState):
     def _draw_mon(self, screen, fr, f, accent):
         """The left panel: the Pokemon you're on, and how far you are."""
         cur = self.full_dex[self.index] if 0 <= self.index < len(self.full_dex) else None
-        stage(screen, STAGE, accent)
+        rpg.stage(screen, STAGE, accent)
         self.selected_pkmn_id = None
         if cur and cur.get("status", 0) > 0:
             self.selected_pkmn_id = cur["id"]
@@ -915,7 +905,7 @@ class DexEntryState(GameState):
         rpg.gilded_frame(screen, left, self.accent)
         rpg.gilded_frame(screen, right, self.accent)
         spot = left.inflate(-48, -48)
-        stage(screen, spot, self.accent)
+        rpg.stage(screen, spot, self.accent)
         self.hits["cry"] = spot
         img = fit(self.game.assets.get_pokemon_image(self.pid, self.entry.get("form", "normal"), self.entry.get("shiny", False)),
                   spot.w - 40, spot.h - 90)
@@ -1077,7 +1067,7 @@ class DexEntryState(GameState):
             r = pygame.Rect(x, 124, W // 2 - 31, 424)
             rpg.gilded_frame(screen, r, self.accent)
             spot = r.inflate(-44, -44)
-            stage(screen, spot, self.accent)
+            rpg.stage(screen, spot, self.accent)
             pic = fit(mon[i], spot.w - 40, spot.h - 20) if mon else None
             if pic is not None:
                 screen.blit(pic, pic.get_rect(center=spot.center))

@@ -92,7 +92,7 @@ check(story.autosave != was, "autosave changes from its row")
 op.draw()
 newgame = DifficultySelectionState(g, lambda: None, lambda: None)
 newgame.draw()
-check(not newgame.in_game, "new-game difficulty screen has no quit button")
+check(not hasattr(newgame, "btn_quit"), "new-game difficulty screen has no quit button")
 
 print("4) autosave on travel")
 saves = []

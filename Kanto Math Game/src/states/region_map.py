@@ -44,6 +44,21 @@ def view_of(game, area_key):
     return region if region in data.get("views", {}) else None
 
 
+def region_picture(game, region):
+    """A region's own town map as a picture (its part of the world map without one), or None: the region cards."""
+    data = map_data(game)
+    entry = (data.get("region_maps") or {}).get(region)
+    path = entry["file"] if entry else data.get("map", "graphics/region_maps/world_map.png")
+    box = None if entry else data.get("views", {}).get(region)
+    if not entry and not box:
+        return None
+    try:
+        img = pygame.image.load(os.path.join(game.assets.assets_dir, path)).convert()
+    except (pygame.error, FileNotFoundError):
+        return None
+    return img.subsurface((box[0], box[1], box[2] - box[0], box[3] - box[1])).copy() if box else img
+
+
 class RegionMapState(GameState):
     TOP = 84 + 10   # under the menu frame's header (src/ui/theme.py)
     PAD = 16

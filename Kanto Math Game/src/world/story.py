@@ -615,6 +615,8 @@ class StoryManager:
         if str(f).startswith(("num:", "in:", "has_item:")):
             from src.world.guide import _ok
             return _ok(self, f)
+        if str(f).startswith("feat_") and any(f in v for v in (self.story_flags.get("feats_ready") or {}).values()):
+            return True   # (a Feat reached, its reward still to collect: Hoenn's Safari page; 12-20)
         return bool(self.story_flags.get(f)) and not (mission.get("caught") and self.story_flags.get(f"legend_rematch_{f}"))
 
     def kanto_caught_count(self):
@@ -653,7 +655,7 @@ class StoryManager:
                 self.money += self.CATCH_BONUS
                 lines += [f"Milestone: {n} {region.title()} Pokemon owned!", f"You received a ${self.CATCH_BONUS:,} bonus!"]
         if getattr(self, "game", None):
-            lines += _feats.pay(self)   # the Quest Book's Feats (tiers reached since the last look)
+            _feats.reach(self)   # the Quest Book's Feats: tiers reached wait in the Journal to be collected (12-20)
         return lines
 
     MAX_ITEMS = 999  # the most of one item the Bag holds, as in the games

@@ -182,6 +182,35 @@ def poke_ball(surface, center, r, color, alpha=40):
     surface.blit(lay, lay.get_rect(center=center))
 
 
+def stage(surface, rect, color):
+    """Where a Pokemon stands: a lit panel in the colour given, a faint Poke Ball behind, its shadow on the floor."""
+    inset(surface, rect, fill=theme.mix(color, LEATHER_DARK, 0.76), line=GOLD_DARK)
+    r = min(rect.w, rect.h) // 2 - 14
+    poke_ball(surface, rect.center, r, GOLD, 30)
+    floor = pygame.Surface((int(r * 1.5), int(r * 0.36)), pygame.SRCALPHA)
+    pygame.draw.ellipse(floor, (0, 0, 0, 70), floor.get_rect())
+    surface.blit(floor, floor.get_rect(center=(rect.centerx, rect.centery + int(r * 0.72))))
+
+
+def type_color(t, default=(120, 120, 120)):
+    from src.states.battle import TrainerBattleState
+    return TrainerBattleState.TYPE_COLORS.get(t, default)
+
+
+def coin(surface, center):
+    """The little gold coin beside your money."""
+    pygame.draw.circle(surface, GOLD_DARK, center, 13)
+    pygame.draw.circle(surface, GOLD, center, 10)
+    pygame.draw.circle(surface, GOLD_LIGHT, center, 6, 2)
+
+
+def entry_box(surface, rect, text, font):
+    """A box you type in: a gilded inset with the words and a blinking line."""
+    inset(surface, rect, fill=LEATHER_DARK, line=GOLD)
+    pygame.draw.rect(surface, GOLD, rect, 2, border_radius=6)
+    ink_text(surface, text + ("_" if (pygame.time.get_ticks() // 400) % 2 == 0 else " "), font, rect.x + 22, rect.centery)
+
+
 def wrapped(surface, text, font, x, y, width, step=26, rows=9, color=INK):
     """Text wrapped to width, its first line's middle at y. Returns the y after it."""
     from src.ui.dialogue import wrap_text
@@ -226,6 +255,35 @@ class RpgButton(CommandButton):
         col = INK if self.callback is not None else (130, 120, 108)
         f = self.font if self.font.size(str(self.text))[0] <= r.w - room else theme.readable_font(self.font, str(self.text), r.inflate(-room, 0))
         ink_text(surface, str(self.text), f, x, r.centery, align="center", color=col)
+
+
+def plate(surface, rect, text, font, accent=GOLD, gem=False, active=False):
+    """A gilded button's look where the screen reads the tap itself (a plain rect of its own)."""
+    key = ("plate", tuple(rect), text, tuple(accent), gem, id(font))
+    b = _CACHE.get(key)
+    if b is None:
+        b = _CACHE[key] = RpgButton(rect, text, font, lambda: None, accent=accent, gem=gem)
+    b.active = active
+    b.draw(surface)
+
+
+def message_bar(surface, rect, text, font, accent=None, room=None):
+    """The gilded bar along the bottom and its line (smaller if it's too long for room)."""
+    gilded_frame(surface, rect, accent, radius=10)
+    room = (room or rect.w) - 60
+    if font.size(text)[0] > room:
+        font = theme.readable_font(font, text, pygame.Rect(0, 0, room, rect.h))
+    ink_text(surface, text, font, rect.x + 30, rect.centery)
+
+
+def ask_box(surface, rect, title, font, accent):
+    """The map dimmed and a gilded box over it, its question at the top (the buttons are the screen's own)."""
+    dim = pygame.Surface(surface.get_size(), pygame.SRCALPHA)
+    dim.fill((0, 0, 0, 160))
+    surface.blit(dim, (0, 0))
+    gilded_frame(surface, rect, accent, radius=14)
+    gold_text(surface, title, font, rect.centerx, rect.y + 42, align="center", color=GOLD_LIGHT)
+    divider(surface, rect.x + 40, rect.y + 70, rect.w - 80, gem=accent)
 
 
 def hint_chips(surface, hints, font, y=None, right=None):

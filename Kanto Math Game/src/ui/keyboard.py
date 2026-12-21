@@ -37,6 +37,7 @@ class KeyboardNav:
         self.game = game
         self.focus = None      # (key, rect) of the highlighted target
         self.active = False    # only show the highlight once the keyboard is being used
+        self.aside = None      # (of those, one the highlight never starts on: the Journal's little book)
         self.only = None       # a controller's: rects drawn on the screen that the highlight keeps to (src/core/pad.py)
 
     # ---------------------------------------------------------------- finding targets
@@ -165,7 +166,7 @@ class KeyboardNav:
             return False   # (nothing to highlight: the key is the screen's, a minigame's)
         cur = self._current(targets) if self.active else None
         if cur is None:
-            pick = min(targets, key=lambda t: (t[1].top // 20, t[1].left))
+            pick = min(targets, key=lambda t: (t[1] == self.aside, t[1].top // 20, t[1].left))
         else:
             cx, cy = cur[1].center
             best, best_score = None, None
