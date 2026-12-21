@@ -2424,13 +2424,13 @@ EVENTS.update({   # (D2, paldea-2 12-09: after The Teal Mask - Bulbapedia's Kita
 EVENTS.update({   # (The Decolore Islands, D1 12-20: Honey Island - the "Holo Caster News" crew's prank on Route 24, their Kalos
     #  Pokemon, and the Beedrill swarm it stirs up; dev/builders/town_maps/decolore.py)
     "dc_ferry_crew": {"flag": "dc_ferry_crew", "battle": {   # (D2: aboard the fake ferry, off Castelia)
-        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [677, 667], "levels": [53, 54],
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "dc_interviewers.png", "team": [677, 667], "levels": [53, 54],
         "rewards": {"balls": 5}, "is_boss_battle": True,
         "movesets": {"677": ["PSYBEAM", "FAKE-OUT", "DISARMING-VOICE", "LIGHT-SCREEN"], "667": ["FLAMETHROWER", "HEADBUTT", "NOBLE-ROAR", "WORK-UP"]},
         "dialogue": {"player_won": ["Assistant: Cut! Cut! To the speedboat! We'll find a better story on the islands!"],
                      "player_lost": ["Assistant: What a twist! The viewers will cry their eyes out. Want to try that again?"]}}},
     "dc_sc_crew": {"flag": "dc_sc_crew", "battle": {   # (D3: Scalchop Coast, their remote-controlled scalchops found out)
-        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [689, 678, 680], "levels": [57, 58, 58],
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "dc_interviewers.png", "team": [689, 678, 680], "levels": [57, 58, 58],
         "rewards": {"balls": 5}, "is_boss_battle": True,
         "movesets": {"689": ["RAZOR-SHELL", "CROSS-CHOP", "NIGHT-SLASH", "ANCIENT-POWER"], "678": ["PSYSHOCK", "FAKE-OUT", "DISARMING-VOICE", "LIGHT-SCREEN"],
                      "680": ["IRON-HEAD", "SHADOW-SNEAK", "SACRED-SWORD", "SWORDS-DANCE"]},
@@ -2438,7 +2438,7 @@ EVENTS.update({   # (The Decolore Islands, D1 12-20: Honey Island - the "Holo Ca
                                     "(They run for their speedboat. One toy scalchop buzzes round in a circle and falls in the grass.)"],
                      "player_lost": ["Assistant: And the toys win it! What a show! Again?"]}}},
     "dc_sp_crew": {"flag": "dc_sp_crew", "battle": {   # (D3: the misty Islet)
-        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [711, 678, 668], "levels": [59, 59, 60],
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "dc_interviewers.png", "team": [711, 678, 668], "levels": [59, 59, 60],
         "rewards": {"balls": 5}, "is_boss_battle": True,
         "movesets": {"711": ["SEED-BOMB", "PHANTOM-FORCE", "SHADOW-SNEAK", "LEECH-SEED"], "678": ["PSYSHOCK", "FAKE-OUT", "DISARMING-VOICE", "LIGHT-SCREEN"],
                      "668": ["FLAMETHROWER", "HYPER-VOICE", "CRUNCH", "NOBLE-ROAR"]},
@@ -2456,7 +2456,7 @@ EVENTS.update({   # (The Decolore Islands, D1 12-20: Honey Island - the "Holo Ca
                                     "Nurse Joy: Wonderful! But first, this place needs a good tidy. Would you help me?"],
                      "player_lost": ["(The room spins. You're standing outside in the fog... No, you're still at the door!)"]}}},
     "dc_to_crew": {"flag": "dc_to_crew", "battle": {   # (D4: Torom Peak, their "lighting rig" unplugged)
-        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [694, 678, 680, 695], "levels": [60, 61, 61, 62],
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "dc_interviewers.png", "team": [694, 678, 680, 695], "levels": [60, 61, 61, 62],
         "rewards": {"balls": 5}, "is_boss_battle": True,
         "movesets": {"694": ["PARABOLIC-CHARGE", "RAZOR-WIND", "QUICK-ATTACK", "THUNDER-WAVE"], "678": ["PSYSHOCK", "FAKE-OUT", "DISARMING-VOICE", "LIGHT-SCREEN"],
                      "680": ["IRON-HEAD", "SHADOW-SNEAK", "SACRED-SWORD", "SWORDS-DANCE"], "695": ["THUNDERBOLT", "PARABOLIC-CHARGE", "HYPER-VOICE", "VOLT-SWITCH"]},
@@ -2480,7 +2480,7 @@ EVENTS.update({   # (The Decolore Islands, D1 12-20: Honey Island - the "Holo Ca
                                     "(You hold out an Oran Berry. Ursaring sniffs it, sits down with a bump, and forgets all about being angry.)"],
                      "player_lost": ["(Ursaring yawns, turns round three times, and goes back to sleep.)"]}}},
     "dc_wa_crew": {"flag": "dc_wa_crew", "battle": {   # (D5a: the lookout; a net for the whole Butterfree flock)
-        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [666, 668, 671, 678], "levels": [62, 62, 63, 64],
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "dc_interviewers.png", "team": [666, 668, 671, 678], "levels": [62, 62, 63, 64],
         "rewards": {"balls": 5}, "is_boss_battle": True,
         "movesets": {"666": ["BUG-BUZZ", "PSYBEAM", "AIR-SLASH", "SLEEP-POWDER"], "668": ["FLAMETHROWER", "HYPER-VOICE", "CRUNCH", "WORK-UP"],
                      "671": ["MOONBLAST", "PETAL-DANCE", "WISH", "MAGICAL-LEAF"], "678": ["PSYCHIC", "FAKE-OUT", "SHADOW-BALL", "LIGHT-SCREEN"]},
@@ -2509,7 +2509,7 @@ EVENTS.update({   # (The Decolore Islands, D1 12-20: Honey Island - the "Holo Ca
         "(Below you the brown hills turn green, all the way to the sea, and the lake fills up with sky.)",
         "Gemma: Jirachi's got six days left before it goes back to sleep. I think it wants to play!"]},
     "dc_ca_crew": {"flag": "dc_ca_part", "battle": {   # (D5b: Capacia Port; the "lucky coin" is a piece of the Beheeyem's ship)
-        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [687, 678, 700, 695], "levels": [63, 63, 64, 64],
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "dc_interviewers.png", "team": [687, 678, 700, 695], "levels": [63, 63, 64, 64],
         "rewards": {"balls": 5}, "is_boss_battle": True,
         "movesets": {"687": ["PSYCHO-CUT", "NIGHT-SLASH", "FOUL-PLAY", "LIGHT-SCREEN"], "678": ["PSYCHIC", "FAKE-OUT", "SHADOW-BALL", "LIGHT-SCREEN"],
                      "700": ["MOONBLAST", "SWIFT", "SHADOW-BALL", "LIGHT-SCREEN"], "695": ["THUNDERBOLT", "PARABOLIC-CHARGE", "HYPER-VOICE", "VOLT-SWITCH"]},
@@ -2538,7 +2538,7 @@ EVENTS.update({   # (The Decolore Islands, D1 12-20: Honey Island - the "Holo Ca
         "(The ground shakes! The fifth stone slides to one side, and behind it the rock opens. There are stairs, going down.)",
         "(Far below in the bay there's a long, slow groan. The old ship slides off the sand, and floats. After a hundred years, it floats!)"]},
     "dc_de_crew": {"flag": "dc_de_crew", "battle": {   # (D6: the captain's treasure; they followed you all the way)
-        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [687, 668, 701, 693], "levels": [64, 64, 65, 65],
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "dc_interviewers.png", "team": [687, 668, 701, 693], "levels": [64, 64, 65, 65],
         "rewards": {"balls": 6}, "is_boss_battle": True,
         "movesets": {"687": ["PSYCHO-CUT", "NIGHT-SLASH", "FOUL-PLAY", "LIGHT-SCREEN"], "668": ["FLAMETHROWER", "HYPER-VOICE", "CRUNCH", "NOBLE-ROAR"],
                      "701": ["FLYING-PRESS", "ACROBATICS", "X-SCISSOR", "SWORDS-DANCE"], "693": ["WATER-PULSE", "DRAGON-PULSE", "AURA-SPHERE", "DARK-PULSE"]},
@@ -2557,7 +2557,7 @@ EVENTS.update({   # (The Decolore Islands, D1 12-20: Honey Island - the "Holo Ca
         "(The two Dragonite look at each other. One holds out a claw. The other one shakes it.)",
         "Clair: Well! That's settled. The cave's open. But that hum hurts my teeth. Would you go in and switch it off?"]},
     "dc_cv_crew": {"flag": "dc_cv_crew", "battle": {   # (D6: Cave Island's great cave, by the biggest of their loudspeakers)
-        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [715, 695, 707, 681], "levels": [65, 65, 65, 66],
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "dc_interviewers.png", "team": [715, 695, 707, 681], "levels": [65, 65, 65, 66],
         "rewards": {"balls": 6}, "is_boss_battle": True,
         "movesets": {"715": ["BOOMBURST", "AIR-SLASH", "DRAGON-PULSE", "TAILWIND"], "695": ["THUNDERBOLT", "PARABOLIC-CHARGE", "HYPER-VOICE", "VOLT-SWITCH"],
                      "707": ["PLAY-ROUGH", "FLASH-CANNON", "THUNDER-WAVE", "SPIKES"], "681": ["KINGS-SHIELD", "SHADOW-SNEAK", "IRON-HEAD", "SACRED-SWORD"]},
@@ -2598,13 +2598,13 @@ EVENTS.update({   # (The Decolore Islands, D1 12-20: Honey Island - the "Holo Ca
         "dialogue": {"player_won": ["(The Foongus roll away into the long grass. You can still see four round red tops. They think that you can't.)", "Tony: You were GREAT! ...Why's Gogoat looking at that tree?"],
                      "player_lost": ["(You sneeze. You yawn. You wake up by the path, with grass in your hair.)"]}}},
     "decolore_alexa": {"flag": "decolore_alexa", "battle": {   # (D7: at the observatory's door; Alexa, at last on the other side of the camera)
-        "name": "Alexa", "class": "REPORTER", "sprite": "pt_interviewers.png", "team": [695, 715, 673], "levels": [65, 66, 67], "is_boss_battle": True, "rewards": {"balls": 8},
+        "name": "Alexa", "class": "REPORTER", "sprite": "dc_alexa.png", "team": [695, 715, 673], "levels": [65, 66, 67], "is_boss_battle": True, "rewards": {"balls": 8},
         "movesets": {"695": ["THUNDERBOLT", "HYPER-VOICE", "GRASS-KNOT", "VOLT-SWITCH"], "715": ["AIR-SLASH", "DRAGON-PULSE", "BOOMBURST", "ROOST"],
                      "673": ["HORN-LEECH", "EARTHQUAKE", "ZEN-HEADBUTT", "BULK-UP"]},
         "dialogue": {"player_won": ["Alexa: Cut! Print it! That was WONDERFUL! ...I lost, didn't I?"],
                      "player_lost": ["Alexa: Did I win? I WON? Say that again, into the microphone!"]}}},
     "dc_ex_crew": {"flag": "dc_ex_crew", "battle": {   # (D7: the Exploud's den; the last of the crew, only trying to pack. Quietly)
-        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [676, 685, 689, 687], "levels": [65, 65, 66, 66],
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "dc_interviewers.png", "team": [676, 685, 689, 687], "levels": [65, 65, 66, 66],
         "rewards": {"balls": 6}, "is_boss_battle": True,
         "movesets": {"676": ["RETURN", "SUCKER-PUNCH", "THUNDER-WAVE", "U-TURN"], "685": ["PLAY-ROUGH", "ENERGY-BALL", "COTTON-GUARD", "FLAMETHROWER"],
                      "689": ["STONE-EDGE", "RAZOR-SHELL", "CROSS-CHOP", "SHELL-SMASH"], "687": ["PSYCHO-CUT", "NIGHT-SLASH", "FOUL-PLAY", "REFLECT"]},
@@ -2651,7 +2651,7 @@ EVENTS.update({   # (The Decolore Islands, D1 12-20: Honey Island - the "Holo Ca
         "(Hands to shake, addresses to write down, and one Emolga, who has to be got out of your bag.)", "Porter: From here the Decolore Queen can take you to any island you like. And the blimp on her deck still flies to Vermilion City, in Kanto.",
         "(Behind you the islands are turning gold. Tomorrow they'll be another colour.)"]},
     "dc_honey_crew": {"flag": "dc_honey_crew", "battle": {
-        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [677, 667, 679], "levels": [55, 55, 56],
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "dc_interviewers.png", "team": [677, 667, 679], "levels": [55, 55, 56],
         "rewards": {"balls": 5}, "is_boss_battle": True,
         "movesets": {"677": ["PSYBEAM", "FAKE-OUT", "DISARMING-VOICE", "LIGHT-SCREEN"], "667": ["FLAMETHROWER", "HEADBUTT", "NOBLE-ROAR", "CRUNCH"],
                      "679": ["IRON-HEAD", "SHADOW-SNEAK", "SACRED-SWORD", "SWORDS-DANCE"]},
@@ -2682,3 +2682,14 @@ for _k, _mv in {
         "kitakami_milotic": ["TWISTER", "WATER-PULSE", "DISARMING-VOICE", "RAIN-DANCE"],
         "kitakami_milotic_strong": ["DRAGON-PULSE", "SURF", "ICE-BEAM", "RAIN-DANCE"]}.items():
     EVENTS[_k]["battle"]["movesets"] = {str(EVENTS[_k]["battle"]["team"][0]): _mv}
+# (D8 12-21, Jordan: "We need to also make the tournament replayable": the Paladin Tournament played again, as often as you like. The same four
+#  guests and teams, six levels up for good - never raised to yours; the host's prize puts the five flags away: town_maps/decolore.py)
+for _n, _first, _won, _lost in (
+        (1, "dc_pa_r1", ["Lenora: Ha! And THAT goes on the next page.", "Host: Lenora is out! Burgh, put the brush down! You're on!"], "Lenora: I've done my homework, you see. Try me again!"),
+        (2, "dc_pa_r2", ["Burgh: Even better than the last one! I'm calling it \"Ouch\".", "Host: Round three! Sunglasses! ELESA!"], "Burgh: Ooh. What a bold use of blue. Once more?"),
+        (3, "dc_pa_r3", ["Elesa: Still sparkling. Good.", "Host: Here we go again! The FINAL! ALDER!"], "Elesa: The spotlight's mine today. Come and take it back."),
+        (4, "paladin_tournament_won", ["Alder: Ha ha! He's awake! He saw the whole thing!", "Alder: Go and see the host. There's a prize, and I'd like to know what it is."],
+         "Alder: Ha ha! Good fight! The tournament runs every day. Come back!")):
+    EVENTS["dc_cup_%d" % _n] = {"flag": "dc_cup_%d" % _n, "battle": dict(
+        EVENTS[_first]["battle"], levels=[_l + 6 for _l in EVENTS[_first]["battle"]["levels"]], rewards={"balls": 5},
+        dialogue={"player_won": _won, "player_lost": [_lost]})}
