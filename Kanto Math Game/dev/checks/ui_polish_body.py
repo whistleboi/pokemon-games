@@ -463,6 +463,13 @@ dx = PokedexState(g, town); g.change_state(dx); dx.set_dex_view("HOENN")
 dx.index = next(i for i, e in enumerate(dx.full_dex) if e["id"] == 262); snap(dx, "dex_seen")
 en = DexEntryState(g, dx, dx.index); g.change_state(en); en.page = 2; snap(en, "dex_area")
 check(en.areas and en.area_region, "Mightyena's area page has places")
+from src.states import map_names
+kept_ = en.areas, en.area_region
+for r_, k_, town_ in (("KANTO", "KANTO_ROUTE_1", "Celadon City"), ("JOHTO", "JOHTO_ROUTE_29", "Ecruteak City")):   # (the painted maps: names written over them)
+    en.areas, en.area_region = [(r_, k_)], r_
+    map_names.NAMED.clear(); snap(en, f"dex_area_{r_.lower()}")
+    check(town_ in map_names.NAMED and en._spot(k_, en._area_map(r_)[1]), f"{r_}'s area page: its towns named, the place marked")
+en.areas, en.area_region = kept_
 en.page = 1; snap(en, "dex_entry_seen")
 dx = PokedexState(g, town); g.change_state(dx)
 dx.dex_views = lambda: ["KANTO", "ORANGE", "JOHTO", "HOENN", "SINNOH", "UNOVA", "KALOS", "ALOLA", "GALAR", "HISUI", "PALDEA", "NATIONAL"]
