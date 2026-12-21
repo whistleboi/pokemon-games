@@ -2671,6 +2671,28 @@
       "climate": "ALOLA",
       "can_fish": true,
       "surf_pool_percentages": "DECOLORE_PALADIN_SURF_PERCENTAGES"
+    },
+    "PALADIN_TOWER_ISLE": {
+      "area_type": "town",
+      "route_name": "Paladin Tower",
+      "region": "UNOVA",
+      "level": 66,
+      "subregion": "DECOLORE",
+      "has_gym": false,
+      "travel_options": [
+        {
+          "text": "Ferry to Castelia City",
+          "long_ride": true,
+          "target_area": "DECOLORE_FERRY",
+          "message": "You board the big ferry for the long trip back to Castelia City."
+        }
+      ],
+      "next_area": "DECOLORE_FERRY",
+      "climate": "ALOLA",
+      "can_fish": true,
+      "battle_type": "ocean",
+      "surf_pool_percentages": "DECOLORE_PALADIN_SURF_PERCENTAGES",
+      "explore_options": []
     }
   },
   "JOURNAL_MISSIONS": [
@@ -4878,6 +4900,41 @@
           ],
           "label": "Alexa, on the beach",
           "done": "dc_ks_done"
+        }
+      ]
+    },
+    {
+      "id": "decolore_s_tower",
+      "type": "SIDE",
+      "title": "The Paladin Tower",
+      "description": "A tower on its own little island, east of Paladin. Trainers wait on eight floors, and the clock runs until you reach the owner on the roof.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_pa_done"
+      },
+      "completed_flag": "pt_cleared",
+      "target": "PALADIN_TOWER_ISLE",
+      "region": "UNOVA",
+      "reward": "A prize from the owner",
+      "steps": [
+        {
+          "area": "DECOLORE_FERRY",
+          "at": [
+            23,
+            74
+          ],
+          "label": "Porter, to the Paladin Tower",
+          "done": "visited_PALADIN_TOWER_ISLE"
+        },
+        {
+          "area": "PALADIN_TOWER_ISLE",
+          "room": "lobby",
+          "at": [
+            11,
+            3
+          ],
+          "label": "The Paladin Tower's desk",
+          "done": "pt_cleared"
         }
       ]
     }

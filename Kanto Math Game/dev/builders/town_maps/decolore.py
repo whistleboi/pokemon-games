@@ -358,7 +358,8 @@ _q.person(23, 74, {"text": "Porter", "action": "EVENT", "_look": STEWARD, "event
         _isle("Capacia Island", "CAPACIA_ISLAND", "WAYFARER_ISLAND", [None, 46, 53]), _isle("Harvest Island", "HARVEST_ISLAND", "CAPACIA_ISLAND", [None, 43, 94]),
         _isle("Frond Island", "FROND_ISLAND", "HARVEST_ISLAND", [None, 38, 74]), _isle("Cave Island", "CAVE_ISLAND", "FROND_ISLAND", [None, 44, 92]),
         _isle("Comet Island", "COMET_ISLAND", "CAVE_ISLAND", [None, 42, 98]), _isle("Observatory Island", "OBSERVATORY_ISLAND", "COMET_ISLAND", [None, 44, 97]),
-        _isle("Exploud Island", "EXPLOUD_ISLAND", "OBSERVATORY_ISLAND", [None, 40, 78]), _isle("Paladin Island", "PALADIN_ISLAND", "EXPLOUD_ISLAND", [None, 46, 91]), _isle("Castelia City", "CASTELIA_CITY", None, ["prime_pier", 12, 15])]}})
+        _isle("Exploud Island", "EXPLOUD_ISLAND", "OBSERVATORY_ISLAND", [None, 40, 78]), _isle("Paladin Island", "PALADIN_ISLAND", "EXPLOUD_ISLAND", [None, 46, 91]),
+        {"text": "Paladin Tower", "to": "PALADIN_TOWER_ISLE", "requires": ["dc_pa_done"], "land": [None, 30, 49]}, _isle("Castelia City", "CASTELIA_CITY", None, ["prime_pier", 12, 15])]}})
 _q.trainer(20, 12, "Sailor Moby", "d")
 _q.trainer(28, 44, "Gentleman Percy", "d")
 _q.trainer(16, 52, "Rich Boy Lance", "d")
@@ -2784,6 +2785,83 @@ _pf.door("barn", "house", "barn", _room("kalos", "SHALOUR_CITY", "house_berry", 
     (7, 6, _say("Mareep", "Mareep: Meeep.", "(It's drying its wool in front of the television. The television has gone all wavy.)", _look="mon:179"))], title="Paladin Farm"))
 PALADIN_FIELDS = _pf.done(route=True, split=True)
 
+# ================================================================================ 15. The Paladin Tower (D11, 12-21)
+# Jordan: "add a few optional areas and a Trainer Tower" - "Own islet", "Yes, build the Paladin Tower". FireRed's Trainer Tower rules
+# (src/world/paladin_tower.py), on an islet east of Paladin that the Queen sails to once the tournament is won. X's Battle Maison is
+# the tower: its lobby the Maison's, its eight floors the Maison's battle hall, its roof the Battle Chateau's tower room. Who stands on a
+# floor is whoever that climb puts there (pt_here_<name>, set at the counter); the stairs up open once the floor's Trainers are beaten.
+PT_SHEETS = json.load(open(os.path.join("assets", "data", "dungeon_sprites.json"), encoding="utf-8"))["trainers_UNOVA"]
+PT = json.load(open(os.path.join("assets", "data", "paladin_tower.json"), encoding="utf-8"))
+PT_SPOTS = [(16, 4), (15, 5), (17, 5)]   # (in front of the stairs up: one trainer, two side by side, or three in a row)
+
+
+def _pt_trainers(n):
+    """Floor n's people: on each spot, the one each climb puts there."""
+    spots = [[], [], []]
+    for c, floors in PT["climbs"].items():
+        f = PT["floors"][floors[n - 1]]
+        ts = f["trainers"]
+        who = [(ts[0], ts[0]["people"][0]), (ts[1], ts[1]["people"][1])] if f["type"] == "DOUBLE" else [(t, t["people"][0]) for t in ts]
+        for i, (t, (nm, pic)) in enumerate(who):
+            spots[i].append({"text": t["name"] if f["type"] != "DOUBLE" else nm, "action": "EVENT", "_look": "sheet:" + PT_SHEETS[pic],
+                             "condition": ["pt_here_" + nm.strip().replace(" ", "_")],   # (a Double pair: each their own name)
+                             "event": {"world": "paladin_tower", "tt": "trainer", "name": t["name"]}})
+    for opts in spots:   # (only one climb at a time, so only one of them stands there: said so, for the voices check)
+        for i, o in enumerate(opts):
+            o["condition"] += ["not:" + q["condition"][0] for q in opts[:i]]
+    return [(x, y, opts if len(opts) > 1 else opts[0]) for (x, y), opts in zip(PT_SPOTS, spots) if opts]
+
+
+def _pt_room(town, name, people, outs, bars=(), title=None):
+    def make(out):
+        m = _room("kalos", town, name, people, title=title)(out)
+        rows = [list(r) for r in m["art"]]
+        for y, r in enumerate(rows):
+            for x, c in enumerate(r):
+                if c in "^v":
+                    rows[y][x] = "c"
+        m["exits"] = {}
+        for ch, (tiles, to) in outs.items():
+            for x, y in tiles:
+                rows[y][x] = ch
+            m["exits"][ch] = out if to == "OUT" else to
+        m["art"] = ["".join(r) for r in rows]
+        if bars:
+            m["barred"] = [{"tiles": [list(t) for t in tiles], "until": {"condition": [cond]}, "lines": list(lines)} for tiles, cond, lines in bars]
+        return m
+    return make
+
+
+_pti = Map("PALADIN_TOWER_ISLE")
+_dock(_pti, 29, 56, "DECOLORE_FERRY")
+_pti.door("tower", "house", "lobby", _pt_room("KILOUDE_CITY", "maison", [
+    (11, 3, {"text": "Receptionist", "action": "EVENT", "_look": "sheet:b2_c53.png", "event": {"world": "paladin_tower", "tt": "desk"}}),
+    (6, 2, {"text": "Nurse", "action": "EVENT", "_look": "sheet:b2_c51.png", "event": {
+        "lines": ["Nurse: I'll restore your Pokemon to full health.", "Your Pokemon are all healed."], "heal": True}}),
+    (16, 2, {"text": "Clerk", "action": "EVENT", "_look": "sheet:b2_c52.png", "event": {
+        "lines": ["Clerk: Welcome! How may I help you?"],
+        "stock": ["ULTRA_BALL", "DUSK_BALL", "FULL_RESTORE", "MAX_POTION", "HYPER_POTION", "REVIVE", "FULL_HEAL", "MAX_REPEL"]}}),
+    (4, 13, _say("Sailor", "Sailor: The captain built this place for the paladins who lost in the first round. Now everybody climbs it!",
+                 "Sailor: Eight floors and the roof. The owner keeps everybody's best time on a board up there.", _look="sheet:b2_c62.png")),
+    (18, 10, _say("Lady", "Lady: The trainers upstairs are as strong as your strongest Pokemon. Bring a good team, not just one star!", _look="sheet:b2_c17.png"))],
+    {"v": ([(10, 17), (11, 17), (12, 17)], "OUT"), "^": ([(10, 0), (11, 0), (12, 0)], "ROOM:f1")},
+    [([(10, 0), (11, 0), (12, 0)], "pt_on", ["Receptionist: The stairs are for challengers! Please sign up at the counter first."])],
+    title="Paladin Tower"))
+for _n in range(1, 9):
+    _pti.m["rooms"]["f%d" % _n] = _pt_room("KILOUDE_CITY", "maison_hall", _pt_trainers(_n), {
+        "v": ([(15, 28), (16, 28), (17, 28)], "ROOM:" + ("lobby" if _n == 1 else "f%d" % (_n - 1))),
+        "^": ([(15, 0), (16, 0), (17, 0)], "ROOM:" + ("roof" if _n == 8 else "f%d" % (_n + 1)))},
+        [([(15, 0), (16, 0), (17, 0)], "pt_floor_%d" % _n, ["The way up opens once this floor's Trainers are beaten."])],
+        title="Paladin Tower %dF" % _n)(None)
+_pti.m["rooms"]["roof"] = _pt_room("BATTLE_CHATEAU", "tower", [
+    (6, 7, {"text": "Owner", "action": "EVENT", "_look": "sheet:b2_c32.png", "event": {"world": "paladin_tower", "tt": "owner"}}),
+    (9, 9, {"text": "Lift attendant", "action": "EVENT", "_look": "sheet:b2_c53.png", "event": {
+        "lift": [["Down to the lobby", "lobby", 11, 15]], "ask": "THE LIFT"}})],
+    {"v": ([(6, 0)], "ROOM:f8")}, title="Paladin Tower roof")(None)
+_pti.person(33, 45, _say("Sailor", "Sailor: That's the Paladin Tower. The captain says every paladin needs somewhere to keep getting stronger!",
+                         _look="sheet:b2_c62.png"))
+PALADIN_TOWER_ISLE = _pti.done()
+
 MAPS = {"HONEY_ISLAND": HONEY_ISLAND, "UNOVA_ROUTE_24": UNOVA_ROUTE_24, "HONEY_MEADOW": HONEY_MEADOW, "DECOLORE_FERRY": DECOLORE_FERRY,
         "DECOLORE_OLD_FERRY": DECOLORE_OLD_FERRY, "SCALCHOP_ISLAND": SCALCHOP_ISLAND, "SCALCHOP_COAST": SCALCHOP_COAST,
         "GRAND_SPECTRALA_ISLAND": GRAND_SPECTRALA_ISLAND, "SPECTRALA_WOODS": SPECTRALA_WOODS, "TOROM_ISLAND": TOROM_ISLAND, "TOROM_PEAK": TOROM_PEAK,
@@ -2791,7 +2869,8 @@ MAPS = {"HONEY_ISLAND": HONEY_ISLAND, "UNOVA_ROUTE_24": UNOVA_ROUTE_24, "HONEY_M
         "CAPACIA_HEIGHTS": CAPACIA_HEIGHTS, "CAPACIA_PORT": CAPACIA_PORT, "HARVEST_ISLAND": HARVEST_ISLAND, "FROND_ISLAND": FROND_ISLAND,
         "DESERTED_ISLAND": DESERTED_ISLAND, "CAVE_ISLAND": CAVE_ISLAND, "DECOLORE_GREAT_CAVE": DECOLORE_GREAT_CAVE,
         "COMET_ISLAND": COMET_ISLAND, "CONLEY_HALL": CONLEY_HALL, "OBSERVATORY_ISLAND": OBSERVATORY_ISLAND, "EXPLOUD_ISLAND": EXPLOUD_ISLAND,
-        "EXPLOUD_DEN": EXPLOUD_DEN, "PALADIN_ISLAND": PALADIN_ISLAND, "PALADIN_FIELDS": PALADIN_FIELDS}
+        "EXPLOUD_DEN": EXPLOUD_DEN, "PALADIN_ISLAND": PALADIN_ISLAND, "PALADIN_FIELDS": PALADIN_FIELDS,
+        "PALADIN_TOWER_ISLE": PALADIN_TOWER_ISLE}
 
 
 def _undrawn(o):

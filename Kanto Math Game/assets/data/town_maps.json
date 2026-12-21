@@ -3144133,6 +3144133,18 @@
        ]
       },
       {
+       "text": "Paladin Tower",
+       "to": "PALADIN_TOWER_ISLE",
+       "requires": [
+        "dc_pa_done"
+       ],
+       "land": [
+        null,
+        30,
+        49
+       ]
+      },
+      {
        "text": "Castelia City",
        "to": "CASTELIA_CITY",
        "requires": [],
@@ -3189550,5 +3189562,1880 @@
    "Farmer Barley"
   ],
   "split": true
+ },
+ "PALADIN_TOWER_ISLE": {
+  "art": [
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooocccoooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooocccoooooooo",
+   "ooooooooooooooooooooooooooooooooooooooooooooooooocccoooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooossssssssssssssssssoooooooooooooooooooo",
+   "oooooooooooooooooooosssssssssssssssssssssssooooooooooooooooo",
+   "ooooooooooooooooosssssssssssssssssssssssssssoooooooooooooooo",
+   "oooooooooooooooossssssssssssccsssssssssssssssssooooooooooooo",
+   "ooooooooooooooossssssscccccc..cccccccccssssssssssooooooooooo",
+   "ooooooooooooossssssscc....c............cccssssssssoooooooooo",
+   "oooooooooooosssssscc............c.........ccsssssssooooooooo",
+   "ooooooooooossssssc..........................ccsssssooooooooo",
+   "ooooooooooosssscc..c..........................csssssoooooooo",
+   "occcccoooossssc........................c.......cssssoooooooo",
+   "occcccoooosssc.................................csssssooooooo",
+   "occcccooossssc..................................cssssooooooo",
+   "occcccoossssc................................c..cssssooooooo",
+   "occcccosssssc.........ccccccccccccccccc....ccccccsssssoooooo",
+   "ooooooossssc...c......ccccccccccccccccc....cccccccssssoooooo",
+   "ooooooossssc..........ccccccccccccccccc....cccccccssssoooooo",
+   "ooooooossssc..........ccccccccccccccccc....cccccccsssssooooo",
+   "oooooosssscc..........ccccccccccccccccc....cccccccsssssooooo",
+   "oooooossssc..ccc......ccccccccccccccccc...c.......cssssooooo",
+   "oooooossssc..ccc......ccccccccccccccccc...........cssssooooo",
+   "oooooossssc..cccc.....cccccccADAccccccc...........cssssooooo",
+   "oooooossssc.........cccc............cccc..........cssssooooo",
+   "oooooossssc.........cccc............cccc.........ccssssooooo",
+   "oooooossssc.........cccc............cccc..........cssssooooo",
+   "oooooossssc.c.............c......c................cssssooooo",
+   "oooooossssc.......................................cssssooooo",
+   "ooooooosssc......................................cssssoooooo",
+   "ooooooosssc......................................cssssoooooo",
+   "ooooooosssc......c.........................c.....cssssoooooo",
+   "ooooooosssc......................................cssssoooooo",
+   "ooooooosssc.....................................cssssooooooo",
+   "oooooooossscc...................................cssssooooooo",
+   "oooooooosssc...................................csssssooooooo",
+   "oooooooossssc...c.........c......c............csssssoooooooo",
+   "ooooooooosssc.................................csssssoooooooo",
+   "ooooooooossssc...............................cssssssoooooooo",
+   "oooooooooossssc..c........................c.cssssssoooocccoo",
+   "oooccccccoossssc.................c........ccsssssssoooocccoo",
+   "oooccccccoosssssccc.....................ccsssssssoooooocccoo",
+   "oooccccccooossssssscccc..........N.cccccssssssssoooooooooooo",
+   "oooccccccoooossssssssssccccc....cccsscssssssssssoooooooooooo",
+   "oooccccccooooossssssssssssssc..csssssssssssssssooooooooooooo",
+   "ooooooooooooooosssssssssssss....ssssssssssssssoooooooooooooo",
+   "oooooooooooooooooossssssssss....ssssssssssoooooooooooooooooo",
+   "ooooooooooooooooooooossssssss...sssssssooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooo...oooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooo...oooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooo...oooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooo...oooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooo...oooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooovvvoooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooocccoooooooooooooooooooooooooooo"
+  ],
+  "signs": [],
+  "people": [
+   {
+    "text": "Sailor",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Sailor: That's the Paladin Tower. The captain says every paladin needs somewhere to keep getting stronger!"
+     ]
+    },
+    "_look": "sheet:b2_c62.png"
+   }
+  ],
+  "roofs": {
+   "_picture": {
+    "f": "dc_ground/PALADIN_TOWER_ISLE.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "exits": {
+   "v": "DECOLORE_FERRY"
+  },
+  "edge_to": {},
+  "buildings": {
+   "A": "house"
+  },
+  "rooms": {
+   "lobby": {
+    "theme": "room",
+    "art": [
+     "cccccccccc^^^cccccccccc",
+     "cccc...............cccc",
+     "cccc..N.........N..cccc",
+     "cccc.......N.......cccc",
+     "cc...................cc",
+     "cc....................c",
+     "cc...................cc",
+     "ccccc...ccccccc...ccccc",
+     "c...c...ccccccc...c...c",
+     "c...c...c.....c...c...c",
+     "c.......c.....c...N...c",
+     "c.......cc...cc.......c",
+     "c.....................c",
+     "cc..N................cc",
+     "ccc.................ccc",
+     "cccc...............cccc",
+     "ccccc.............ccccc",
+     "ccccccccccvvvcccccccccc",
+     "ccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:30,26",
+     "^": "ROOM:f1"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K241.png",
+      "at": [
+       4,
+       3
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Nurse",
+      "action": "EVENT",
+      "_look": "sheet:b2_c51.png",
+      "event": {
+       "lines": [
+        "Nurse: I'll restore your Pokemon to full health.",
+        "Your Pokemon are all healed."
+       ],
+       "heal": true
+      }
+     },
+     {
+      "text": "Clerk",
+      "action": "EVENT",
+      "_look": "sheet:b2_c52.png",
+      "event": {
+       "lines": [
+        "Clerk: Welcome! How may I help you?"
+       ],
+       "stock": [
+        "ULTRA_BALL",
+        "DUSK_BALL",
+        "FULL_RESTORE",
+        "MAX_POTION",
+        "HYPER_POTION",
+        "REVIVE",
+        "FULL_HEAL",
+        "MAX_REPEL"
+       ]
+      }
+     },
+     {
+      "text": "Receptionist",
+      "action": "EVENT",
+      "_look": "sheet:b2_c53.png",
+      "event": {
+       "world": "paladin_tower",
+       "tt": "desk"
+      }
+     },
+     {
+      "text": "Lady",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Lady: The trainers upstairs are as strong as your strongest Pokemon. Bring a good team, not just one star!"
+       ]
+      },
+      "_look": "sheet:b2_c17.png"
+     },
+     {
+      "text": "Sailor",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Sailor: The captain built this place for the paladins who lost in the first round. Now everybody climbs it!",
+        "Sailor: Eight floors and the roof. The owner keeps everybody's best time on a board up there."
+       ]
+      },
+      "_look": "sheet:b2_c62.png"
+     }
+    ],
+    "barred": [
+     {
+      "tiles": [
+       [
+        10,
+        0
+       ],
+       [
+        11,
+        0
+       ],
+       [
+        12,
+        0
+       ]
+      ],
+      "until": {
+       "condition": [
+        "pt_on"
+       ]
+      },
+      "lines": [
+       "Receptionist: The stairs are for challengers! Please sign up at the counter first."
+      ]
+     }
+    ],
+    "title": "Paladin Tower"
+   },
+   "f1": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccc^^^ccccccccccccccc",
+     "c...............................c",
+     "c...............................c",
+     "c...............................c",
+     "c...............N...............c",
+     "c..............N.N..............c",
+     "c...............................c",
+     "c...............................c",
+     "c....cc...cccc.....ccccccccc....c",
+     "c....cc...cccc.....cccc....c....c",
+     "c....cc......cc...cc.......c....c",
+     "c....cc.................c..c....c",
+     "c....cc...cccccccccccc...c.c....c",
+     "c....cc...cc.........c..c..c....c",
+     "c....cc...ccc........c.....c....c",
+     "c....cc..............c.....c....c",
+     "c....cc..............c..c..c....c",
+     "c.....c..............c...c......c",
+     "c....cccccccc........c..c..c....c",
+     "c....c.....c.........c.....c....c",
+     "c....c.....cccc...cccc.....c....c",
+     "c...............................c",
+     "c....c...cc................c....c",
+     "c....c...cc................c....c",
+     "c....c......cc.......cc....c....c",
+     "c...........cc.......cc.........c",
+     "c....c.....................c....c",
+     "c....c........c............c....c",
+     "cccccccccccccccvvvccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:lobby",
+     "^": "ROOM:f2"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K242.png",
+      "at": [
+       4,
+       3
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Rena",
+       "action": "EVENT",
+       "_look": "sheet:b2_c31.png",
+       "condition": [
+        "pt_here_Rena"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Rena"
+       }
+      },
+      {
+       "text": "Ogden",
+       "action": "EVENT",
+       "_look": "sheet:b2_c9.png",
+       "condition": [
+        "pt_here_Ogden",
+        "not:pt_here_Rena"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Ogden & Kenzo"
+       }
+      },
+      {
+       "text": "Lumi",
+       "action": "EVENT",
+       "_look": "sheet:b2_c62.png",
+       "condition": [
+        "pt_here_Lumi",
+        "not:pt_here_Rena",
+        "not:pt_here_Ogden"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Lumi"
+       }
+      },
+      {
+       "text": "Alma",
+       "action": "EVENT",
+       "_look": "sheet:b2_c33.png",
+       "condition": [
+        "pt_here_Alma",
+        "not:pt_here_Rena",
+        "not:pt_here_Ogden",
+        "not:pt_here_Lumi"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Alma"
+       }
+      }
+     ],
+     [
+      {
+       "text": "Kenzo",
+       "action": "EVENT",
+       "_look": "sheet:b2_c9.png",
+       "condition": [
+        "pt_here_Kenzo"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Ogden & Kenzo"
+       }
+      },
+      {
+       "text": "Ivo",
+       "action": "EVENT",
+       "_look": "sheet:b2_c62.png",
+       "condition": [
+        "pt_here_Ivo",
+        "not:pt_here_Kenzo"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Ivo"
+       }
+      }
+     ],
+     {
+      "text": "Odette",
+      "action": "EVENT",
+      "_look": "sheet:b2_c62.png",
+      "condition": [
+       "pt_here_Odette"
+      ],
+      "event": {
+       "world": "paladin_tower",
+       "tt": "trainer",
+       "name": "Odette"
+      }
+     }
+    ],
+    "title": "Paladin Tower 1F",
+    "barred": [
+     {
+      "tiles": [
+       [
+        15,
+        0
+       ],
+       [
+        16,
+        0
+       ],
+       [
+        17,
+        0
+       ]
+      ],
+      "until": {
+       "condition": [
+        "pt_floor_1"
+       ]
+      },
+      "lines": [
+       "The way up opens once this floor's Trainers are beaten."
+      ]
+     }
+    ]
+   },
+   "f2": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccc^^^ccccccccccccccc",
+     "c...............................c",
+     "c...............................c",
+     "c...............................c",
+     "c...............N...............c",
+     "c..............N.N..............c",
+     "c...............................c",
+     "c...............................c",
+     "c....cc...cccc.....ccccccccc....c",
+     "c....cc...cccc.....cccc....c....c",
+     "c....cc......cc...cc.......c....c",
+     "c....cc.................c..c....c",
+     "c....cc...cccccccccccc...c.c....c",
+     "c....cc...cc.........c..c..c....c",
+     "c....cc...ccc........c.....c....c",
+     "c....cc..............c.....c....c",
+     "c....cc..............c..c..c....c",
+     "c.....c..............c...c......c",
+     "c....cccccccc........c..c..c....c",
+     "c....c.....c.........c.....c....c",
+     "c....c.....cccc...cccc.....c....c",
+     "c...............................c",
+     "c....c...cc................c....c",
+     "c....c...cc................c....c",
+     "c....c......cc.......cc....c....c",
+     "c...........cc.......cc.........c",
+     "c....c.....................c....c",
+     "c....c........c............c....c",
+     "cccccccccccccccvvvccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:f1",
+     "^": "ROOM:f3"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K242.png",
+      "at": [
+       4,
+       3
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Sol",
+       "action": "EVENT",
+       "_look": "sheet:b2_c32.png",
+       "condition": [
+        "pt_here_Sol"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Sol"
+       }
+      },
+      {
+       "text": "Corbin",
+       "action": "EVENT",
+       "_look": "sheet:b2_c30.png",
+       "condition": [
+        "pt_here_Corbin",
+        "not:pt_here_Sol"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Corbin & Pip"
+       }
+      },
+      {
+       "text": "Pia",
+       "action": "EVENT",
+       "_look": "sheet:b2_c16.png",
+       "condition": [
+        "pt_here_Pia",
+        "not:pt_here_Sol",
+        "not:pt_here_Corbin"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Pia"
+       }
+      },
+      {
+       "text": "Moss",
+       "action": "EVENT",
+       "_look": "sheet:b2_c9.png",
+       "condition": [
+        "pt_here_Moss",
+        "not:pt_here_Sol",
+        "not:pt_here_Corbin",
+        "not:pt_here_Pia"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Moss & Kip"
+       }
+      }
+     ],
+     [
+      {
+       "text": "Pip",
+       "action": "EVENT",
+       "_look": "sheet:b2_c30.png",
+       "condition": [
+        "pt_here_Pip"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Corbin & Pip"
+       }
+      },
+      {
+       "text": "Max",
+       "action": "EVENT",
+       "_look": "sheet:b2_c12.png",
+       "condition": [
+        "pt_here_Max",
+        "not:pt_here_Pip"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Max"
+       }
+      },
+      {
+       "text": "Kip",
+       "action": "EVENT",
+       "_look": "sheet:b2_c9.png",
+       "condition": [
+        "pt_here_Kip",
+        "not:pt_here_Pip",
+        "not:pt_here_Max"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Moss & Kip"
+       }
+      }
+     ],
+     {
+      "text": "Ria",
+      "action": "EVENT",
+      "_look": "sheet:b2_c16.png",
+      "condition": [
+       "pt_here_Ria"
+      ],
+      "event": {
+       "world": "paladin_tower",
+       "tt": "trainer",
+       "name": "Ria"
+      }
+     }
+    ],
+    "title": "Paladin Tower 2F",
+    "barred": [
+     {
+      "tiles": [
+       [
+        15,
+        0
+       ],
+       [
+        16,
+        0
+       ],
+       [
+        17,
+        0
+       ]
+      ],
+      "until": {
+       "condition": [
+        "pt_floor_2"
+       ]
+      },
+      "lines": [
+       "The way up opens once this floor's Trainers are beaten."
+      ]
+     }
+    ]
+   },
+   "f3": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccc^^^ccccccccccccccc",
+     "c...............................c",
+     "c...............................c",
+     "c...............................c",
+     "c...............N...............c",
+     "c..............N.N..............c",
+     "c...............................c",
+     "c...............................c",
+     "c....cc...cccc.....ccccccccc....c",
+     "c....cc...cccc.....cccc....c....c",
+     "c....cc......cc...cc.......c....c",
+     "c....cc.................c..c....c",
+     "c....cc...cccccccccccc...c.c....c",
+     "c....cc...cc.........c..c..c....c",
+     "c....cc...ccc........c.....c....c",
+     "c....cc..............c.....c....c",
+     "c....cc..............c..c..c....c",
+     "c.....c..............c...c......c",
+     "c....cccccccc........c..c..c....c",
+     "c....c.....c.........c.....c....c",
+     "c....c.....cccc...cccc.....c....c",
+     "c...............................c",
+     "c....c...cc................c....c",
+     "c....c...cc................c....c",
+     "c....c......cc.......cc....c....c",
+     "c...........cc.......cc.........c",
+     "c....c.....................c....c",
+     "c....c........c............c....c",
+     "cccccccccccccccvvvccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:f2",
+     "^": "ROOM:f4"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K242.png",
+      "at": [
+       4,
+       3
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Ada",
+       "action": "EVENT",
+       "_look": "sheet:b2_c47.png",
+       "condition": [
+        "pt_here_Ada"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Ada"
+       }
+      },
+      {
+       "text": "Bo",
+       "action": "EVENT",
+       "_look": "sheet:b2_c32.png",
+       "condition": [
+        "pt_here_Bo",
+        "not:pt_here_Ada"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Bo & Hal"
+       }
+      },
+      {
+       "text": "Ivy",
+       "action": "EVENT",
+       "_look": "sheet:b2_c63.png",
+       "condition": [
+        "pt_here_Ivy",
+        "not:pt_here_Ada",
+        "not:pt_here_Bo"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Ivy"
+       }
+      },
+      {
+       "text": "Tess",
+       "action": "EVENT",
+       "_look": "sheet:b2_c68.png",
+       "condition": [
+        "pt_here_Tess",
+        "not:pt_here_Ada",
+        "not:pt_here_Bo",
+        "not:pt_here_Ivy"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Tess"
+       }
+      }
+     ],
+     [
+      {
+       "text": "Hal",
+       "action": "EVENT",
+       "_look": "sheet:b2_c32.png",
+       "condition": [
+        "pt_here_Hal"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Bo & Hal"
+       }
+      },
+      {
+       "text": "Neo",
+       "action": "EVENT",
+       "_look": "sheet:b2_c63.png",
+       "condition": [
+        "pt_here_Neo",
+        "not:pt_here_Hal"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Neo"
+       }
+      },
+      {
+       "text": "Opal",
+       "action": "EVENT",
+       "_look": "sheet:b2_c68.png",
+       "condition": [
+        "pt_here_Opal",
+        "not:pt_here_Hal",
+        "not:pt_here_Neo"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Opal"
+       }
+      }
+     ],
+     [
+      {
+       "text": "Una",
+       "action": "EVENT",
+       "_look": "sheet:b2_c63.png",
+       "condition": [
+        "pt_here_Una"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Una"
+       }
+      },
+      {
+       "text": "Rue",
+       "action": "EVENT",
+       "_look": "sheet:b2_c68.png",
+       "condition": [
+        "pt_here_Rue",
+        "not:pt_here_Una"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Rue"
+       }
+      }
+     ]
+    ],
+    "title": "Paladin Tower 3F",
+    "barred": [
+     {
+      "tiles": [
+       [
+        15,
+        0
+       ],
+       [
+        16,
+        0
+       ],
+       [
+        17,
+        0
+       ]
+      ],
+      "until": {
+       "condition": [
+        "pt_floor_3"
+       ]
+      },
+      "lines": [
+       "The way up opens once this floor's Trainers are beaten."
+      ]
+     }
+    ]
+   },
+   "f4": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccc^^^ccccccccccccccc",
+     "c...............................c",
+     "c...............................c",
+     "c...............................c",
+     "c...............N...............c",
+     "c..............N.N..............c",
+     "c...............................c",
+     "c...............................c",
+     "c....cc...cccc.....ccccccccc....c",
+     "c....cc...cccc.....cccc....c....c",
+     "c....cc......cc...cc.......c....c",
+     "c....cc.................c..c....c",
+     "c....cc...cccccccccccc...c.c....c",
+     "c....cc...cc.........c..c..c....c",
+     "c....cc...ccc........c.....c....c",
+     "c....cc..............c.....c....c",
+     "c....cc..............c..c..c....c",
+     "c.....c..............c...c......c",
+     "c....cccccccc........c..c..c....c",
+     "c....c.....c.........c.....c....c",
+     "c....c.....cccc...cccc.....c....c",
+     "c...............................c",
+     "c....c...cc................c....c",
+     "c....c...cc................c....c",
+     "c....c......cc.......cc....c....c",
+     "c...........cc.......cc.........c",
+     "c....c.....................c....c",
+     "c....c........c............c....c",
+     "cccccccccccccccvvvccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:f3",
+     "^": "ROOM:f5"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K242.png",
+      "at": [
+       4,
+       3
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Kai",
+       "action": "EVENT",
+       "_look": "sheet:b2_c183.png",
+       "condition": [
+        "pt_here_Kai"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Kai"
+       }
+      },
+      {
+       "text": "Lea",
+       "action": "EVENT",
+       "_look": "sheet:b2_c35.png",
+       "condition": [
+        "pt_here_Lea",
+        "not:pt_here_Kai"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Lea & Tor"
+       }
+      },
+      {
+       "text": "Ben",
+       "action": "EVENT",
+       "_look": "sheet:b2_c54.png",
+       "condition": [
+        "pt_here_Ben",
+        "not:pt_here_Kai",
+        "not:pt_here_Lea"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Ben"
+       }
+      },
+      {
+       "text": "Sid",
+       "action": "EVENT",
+       "_look": "sheet:b2_c183.png",
+       "condition": [
+        "pt_here_Sid",
+        "not:pt_here_Kai",
+        "not:pt_here_Lea",
+        "not:pt_here_Ben"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Sid"
+       }
+      }
+     ],
+     [
+      {
+       "text": "Tor",
+       "action": "EVENT",
+       "_look": "sheet:b2_c34.png",
+       "condition": [
+        "pt_here_Tor"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Lea & Tor"
+       }
+      },
+      {
+       "text": "Fern",
+       "action": "EVENT",
+       "_look": "sheet:b2_c54.png",
+       "condition": [
+        "pt_here_Fern",
+        "not:pt_here_Tor"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Fern"
+       }
+      }
+     ],
+     {
+      "text": "Rowan",
+      "action": "EVENT",
+      "_look": "sheet:b2_c54.png",
+      "condition": [
+       "pt_here_Rowan"
+      ],
+      "event": {
+       "world": "paladin_tower",
+       "tt": "trainer",
+       "name": "Rowan"
+      }
+     }
+    ],
+    "title": "Paladin Tower 4F",
+    "barred": [
+     {
+      "tiles": [
+       [
+        15,
+        0
+       ],
+       [
+        16,
+        0
+       ],
+       [
+        17,
+        0
+       ]
+      ],
+      "until": {
+       "condition": [
+        "pt_floor_4"
+       ]
+      },
+      "lines": [
+       "The way up opens once this floor's Trainers are beaten."
+      ]
+     }
+    ]
+   },
+   "f5": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccc^^^ccccccccccccccc",
+     "c...............................c",
+     "c...............................c",
+     "c...............................c",
+     "c...............N...............c",
+     "c..............N.N..............c",
+     "c...............................c",
+     "c...............................c",
+     "c....cc...cccc.....ccccccccc....c",
+     "c....cc...cccc.....cccc....c....c",
+     "c....cc......cc...cc.......c....c",
+     "c....cc.................c..c....c",
+     "c....cc...cccccccccccc...c.c....c",
+     "c....cc...cc.........c..c..c....c",
+     "c....cc...ccc........c.....c....c",
+     "c....cc..............c.....c....c",
+     "c....cc..............c..c..c....c",
+     "c.....c..............c...c......c",
+     "c....cccccccc........c..c..c....c",
+     "c....c.....c.........c.....c....c",
+     "c....c.....cccc...cccc.....c....c",
+     "c...............................c",
+     "c....c...cc................c....c",
+     "c....c...cc................c....c",
+     "c....c......cc.......cc....c....c",
+     "c...........cc.......cc.........c",
+     "c....c.....................c....c",
+     "c....c........c............c....c",
+     "cccccccccccccccvvvccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:f4",
+     "^": "ROOM:f6"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K242.png",
+      "at": [
+       4,
+       3
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Roy",
+       "action": "EVENT",
+       "_look": "sheet:b2_c48.png",
+       "condition": [
+        "pt_here_Roy"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Roy"
+       }
+      },
+      {
+       "text": "Dex",
+       "action": "EVENT",
+       "_look": "sheet:b2_c183.png",
+       "condition": [
+        "pt_here_Dex",
+        "not:pt_here_Roy"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Dex & Zed"
+       }
+      },
+      {
+       "text": "Tim",
+       "action": "EVENT",
+       "_look": "sheet:b2_c55.png",
+       "condition": [
+        "pt_here_Tim",
+        "not:pt_here_Roy",
+        "not:pt_here_Dex"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Tim"
+       }
+      },
+      {
+       "text": "Gwen",
+       "action": "EVENT",
+       "_look": "sheet:b2_c41.png",
+       "condition": [
+        "pt_here_Gwen",
+        "not:pt_here_Roy",
+        "not:pt_here_Dex",
+        "not:pt_here_Tim"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Gwen & Lark"
+       }
+      }
+     ],
+     [
+      {
+       "text": "Zed",
+       "action": "EVENT",
+       "_look": "sheet:b2_c183.png",
+       "condition": [
+        "pt_here_Zed"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Dex & Zed"
+       }
+      },
+      {
+       "text": "Mae",
+       "action": "EVENT",
+       "_look": "sheet:b2_c55.png",
+       "condition": [
+        "pt_here_Mae",
+        "not:pt_here_Zed"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Mae"
+       }
+      },
+      {
+       "text": "Lark",
+       "action": "EVENT",
+       "_look": "sheet:b2_c41.png",
+       "condition": [
+        "pt_here_Lark",
+        "not:pt_here_Zed",
+        "not:pt_here_Mae"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Gwen & Lark"
+       }
+      }
+     ],
+     {
+      "text": "Ned",
+      "action": "EVENT",
+      "_look": "sheet:b2_c55.png",
+      "condition": [
+       "pt_here_Ned"
+      ],
+      "event": {
+       "world": "paladin_tower",
+       "tt": "trainer",
+       "name": "Ned"
+      }
+     }
+    ],
+    "title": "Paladin Tower 5F",
+    "barred": [
+     {
+      "tiles": [
+       [
+        15,
+        0
+       ],
+       [
+        16,
+        0
+       ],
+       [
+        17,
+        0
+       ]
+      ],
+      "until": {
+       "condition": [
+        "pt_floor_5"
+       ]
+      },
+      "lines": [
+       "The way up opens once this floor's Trainers are beaten."
+      ]
+     }
+    ]
+   },
+   "f6": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccc^^^ccccccccccccccc",
+     "c...............................c",
+     "c...............................c",
+     "c...............................c",
+     "c...............N...............c",
+     "c..............N.N..............c",
+     "c...............................c",
+     "c...............................c",
+     "c....cc...cccc.....ccccccccc....c",
+     "c....cc...cccc.....cccc....c....c",
+     "c....cc......cc...cc.......c....c",
+     "c....cc.................c..c....c",
+     "c....cc...cccccccccccc...c.c....c",
+     "c....cc...cc.........c..c..c....c",
+     "c....cc...ccc........c.....c....c",
+     "c....cc..............c.....c....c",
+     "c....cc..............c..c..c....c",
+     "c.....c..............c...c......c",
+     "c....cccccccc........c..c..c....c",
+     "c....c.....c.........c.....c....c",
+     "c....c.....cccc...cccc.....c....c",
+     "c...............................c",
+     "c....c...cc................c....c",
+     "c....c...cc................c....c",
+     "c....c......cc.......cc....c....c",
+     "c...........cc.......cc.........c",
+     "c....c.....................c....c",
+     "c....c........c............c....c",
+     "cccccccccccccccvvvccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:f5",
+     "^": "ROOM:f7"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K242.png",
+      "at": [
+       4,
+       3
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Gus",
+       "action": "EVENT",
+       "_look": "sheet:b2_c44.png",
+       "condition": [
+        "pt_here_Gus"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Gus"
+       }
+      },
+      {
+       "text": "Pike",
+       "action": "EVENT",
+       "_look": "sheet:b2_c40.png",
+       "condition": [
+        "pt_here_Pike",
+        "not:pt_here_Gus"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Pike & Rod"
+       }
+      },
+      {
+       "text": "Jules",
+       "action": "EVENT",
+       "_look": "sheet:b2_c44.png",
+       "condition": [
+        "pt_here_Jules",
+        "not:pt_here_Gus",
+        "not:pt_here_Pike"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Jules"
+       }
+      },
+      {
+       "text": "Beau",
+       "action": "EVENT",
+       "_look": "sheet:b2_c84.png",
+       "condition": [
+        "pt_here_Beau",
+        "not:pt_here_Gus",
+        "not:pt_here_Pike",
+        "not:pt_here_Jules"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Beau"
+       }
+      }
+     ],
+     [
+      {
+       "text": "Rod",
+       "action": "EVENT",
+       "_look": "sheet:b2_c40.png",
+       "condition": [
+        "pt_here_Rod"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Pike & Rod"
+       }
+      },
+      {
+       "text": "Nia",
+       "action": "EVENT",
+       "_look": "sheet:b2_c17.png",
+       "condition": [
+        "pt_here_Nia",
+        "not:pt_here_Rod"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Nia"
+       }
+      },
+      {
+       "text": "Tula",
+       "action": "EVENT",
+       "_look": "sheet:b2_c84.png",
+       "condition": [
+        "pt_here_Tula",
+        "not:pt_here_Rod",
+        "not:pt_here_Nia"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Tula"
+       }
+      }
+     ],
+     [
+      {
+       "text": "Coco",
+       "action": "EVENT",
+       "_look": "sheet:b2_c17.png",
+       "condition": [
+        "pt_here_Coco"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Coco"
+       }
+      },
+      {
+       "text": "Nell",
+       "action": "EVENT",
+       "_look": "sheet:b2_c84.png",
+       "condition": [
+        "pt_here_Nell",
+        "not:pt_here_Coco"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Nell"
+       }
+      }
+     ]
+    ],
+    "title": "Paladin Tower 6F",
+    "barred": [
+     {
+      "tiles": [
+       [
+        15,
+        0
+       ],
+       [
+        16,
+        0
+       ],
+       [
+        17,
+        0
+       ]
+      ],
+      "until": {
+       "condition": [
+        "pt_floor_6"
+       ]
+      },
+      "lines": [
+       "The way up opens once this floor's Trainers are beaten."
+      ]
+     }
+    ]
+   },
+   "f7": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccc^^^ccccccccccccccc",
+     "c...............................c",
+     "c...............................c",
+     "c...............................c",
+     "c...............N...............c",
+     "c..............N.N..............c",
+     "c...............................c",
+     "c...............................c",
+     "c....cc...cccc.....ccccccccc....c",
+     "c....cc...cccc.....cccc....c....c",
+     "c....cc......cc...cc.......c....c",
+     "c....cc.................c..c....c",
+     "c....cc...cccccccccccc...c.c....c",
+     "c....cc...cc.........c..c..c....c",
+     "c....cc...ccc........c.....c....c",
+     "c....cc..............c.....c....c",
+     "c....cc..............c..c..c....c",
+     "c.....c..............c...c......c",
+     "c....cccccccc........c..c..c....c",
+     "c....c.....c.........c.....c....c",
+     "c....c.....cccc...cccc.....c....c",
+     "c...............................c",
+     "c....c...cc................c....c",
+     "c....c...cc................c....c",
+     "c....c......cc.......cc....c....c",
+     "c...........cc.......cc.........c",
+     "c....c.....................c....c",
+     "c....c........c............c....c",
+     "cccccccccccccccvvvccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:f6",
+     "^": "ROOM:f8"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K242.png",
+      "at": [
+       4,
+       3
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Hugo",
+       "action": "EVENT",
+       "_look": "sheet:b2_c36.png",
+       "condition": [
+        "pt_here_Hugo"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Hugo"
+       }
+      },
+      {
+       "text": "Basil",
+       "action": "EVENT",
+       "_look": "sheet:b2_c64.png",
+       "condition": [
+        "pt_here_Basil",
+        "not:pt_here_Hugo"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Basil & Wren"
+       }
+      },
+      {
+       "text": "Vic",
+       "action": "EVENT",
+       "_look": "sheet:b2_c73.png",
+       "condition": [
+        "pt_here_Vic",
+        "not:pt_here_Hugo",
+        "not:pt_here_Basil"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Vic"
+       }
+      },
+      {
+       "text": "Dot",
+       "action": "EVENT",
+       "_look": "sheet:b2_c47.png",
+       "condition": [
+        "pt_here_Dot",
+        "not:pt_here_Hugo",
+        "not:pt_here_Basil",
+        "not:pt_here_Vic"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Dot"
+       }
+      }
+     ],
+     [
+      {
+       "text": "Wren",
+       "action": "EVENT",
+       "_look": "sheet:b2_c64.png",
+       "condition": [
+        "pt_here_Wren"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Basil & Wren"
+       }
+      },
+      {
+       "text": "Ona",
+       "action": "EVENT",
+       "_look": "sheet:b2_c74.png",
+       "condition": [
+        "pt_here_Ona",
+        "not:pt_here_Wren"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Ona"
+       }
+      }
+     ],
+     {
+      "text": "Faye",
+      "action": "EVENT",
+      "_look": "sheet:b2_c74.png",
+      "condition": [
+       "pt_here_Faye"
+      ],
+      "event": {
+       "world": "paladin_tower",
+       "tt": "trainer",
+       "name": "Faye"
+      }
+     }
+    ],
+    "title": "Paladin Tower 7F",
+    "barred": [
+     {
+      "tiles": [
+       [
+        15,
+        0
+       ],
+       [
+        16,
+        0
+       ],
+       [
+        17,
+        0
+       ]
+      ],
+      "until": {
+       "condition": [
+        "pt_floor_7"
+       ]
+      },
+      "lines": [
+       "The way up opens once this floor's Trainers are beaten."
+      ]
+     }
+    ]
+   },
+   "f8": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccc^^^ccccccccccccccc",
+     "c...............................c",
+     "c...............................c",
+     "c...............................c",
+     "c...............N...............c",
+     "c..............N.N..............c",
+     "c...............................c",
+     "c...............................c",
+     "c....cc...cccc.....ccccccccc....c",
+     "c....cc...cccc.....cccc....c....c",
+     "c....cc......cc...cc.......c....c",
+     "c....cc.................c..c....c",
+     "c....cc...cccccccccccc...c.c....c",
+     "c....cc...cc.........c..c..c....c",
+     "c....cc...ccc........c.....c....c",
+     "c....cc..............c.....c....c",
+     "c....cc..............c..c..c....c",
+     "c.....c..............c...c......c",
+     "c....cccccccc........c..c..c....c",
+     "c....c.....c.........c.....c....c",
+     "c....c.....cccc...cccc.....c....c",
+     "c...............................c",
+     "c....c...cc................c....c",
+     "c....c...cc................c....c",
+     "c....c......cc.......cc....c....c",
+     "c...........cc.......cc.........c",
+     "c....c.....................c....c",
+     "c....c........c............c....c",
+     "cccccccccccccccvvvccccccccccccccc",
+     "ccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:f7",
+     "^": "ROOM:roof"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K242.png",
+      "at": [
+       4,
+       3
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Rex",
+       "action": "EVENT",
+       "_look": "sheet:b2_c30.png",
+       "condition": [
+        "pt_here_Rex"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Rex"
+       }
+      },
+      {
+       "text": "Iggy",
+       "action": "EVENT",
+       "_look": "sheet:b2_c36.png",
+       "condition": [
+        "pt_here_Iggy",
+        "not:pt_here_Rex"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Iggy & Lox"
+       }
+      },
+      {
+       "text": "Ula",
+       "action": "EVENT",
+       "_look": "sheet:b2_c26.png",
+       "condition": [
+        "pt_here_Ula",
+        "not:pt_here_Rex",
+        "not:pt_here_Iggy"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Ula"
+       }
+      },
+      {
+       "text": "Remy",
+       "action": "EVENT",
+       "_look": "sheet:b2_c30.png",
+       "condition": [
+        "pt_here_Remy",
+        "not:pt_here_Rex",
+        "not:pt_here_Iggy",
+        "not:pt_here_Ula"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Remy & Juno"
+       }
+      }
+     ],
+     [
+      {
+       "text": "Lox",
+       "action": "EVENT",
+       "_look": "sheet:b2_c36.png",
+       "condition": [
+        "pt_here_Lox"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Iggy & Lox"
+       }
+      },
+      {
+       "text": "Pom",
+       "action": "EVENT",
+       "_look": "sheet:b2_c26.png",
+       "condition": [
+        "pt_here_Pom",
+        "not:pt_here_Lox"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Pom"
+       }
+      },
+      {
+       "text": "Juno",
+       "action": "EVENT",
+       "_look": "sheet:b2_c31.png",
+       "condition": [
+        "pt_here_Juno",
+        "not:pt_here_Lox",
+        "not:pt_here_Pom"
+       ],
+       "event": {
+        "world": "paladin_tower",
+        "tt": "trainer",
+        "name": "Remy & Juno"
+       }
+      }
+     ],
+     {
+      "text": "Fifi",
+      "action": "EVENT",
+      "_look": "sheet:b2_c26.png",
+      "condition": [
+       "pt_here_Fifi"
+      ],
+      "event": {
+       "world": "paladin_tower",
+       "tt": "trainer",
+       "name": "Fifi"
+      }
+     }
+    ],
+    "title": "Paladin Tower 8F",
+    "barred": [
+     {
+      "tiles": [
+       [
+        15,
+        0
+       ],
+       [
+        16,
+        0
+       ],
+       [
+        17,
+        0
+       ]
+      ],
+      "until": {
+       "condition": [
+        "pt_floor_8"
+       ]
+      },
+      "lines": [
+       "The way up opens once this floor's Trainers are beaten."
+      ]
+     }
+    ]
+   },
+   "roof": {
+    "theme": "room",
+    "art": [
+     "ccccccvcccccc",
+     "cccc.....cccc",
+     "cccc.....cccc",
+     "ccc.......ccc",
+     "c...........c",
+     "cc.........cc",
+     "cc.........cc",
+     "cc....N....cc",
+     "c...........c",
+     "c........N..c",
+     "ccc.......ccc",
+     "ccc.......ccc",
+     "ccccccccccccc"
+    ],
+    "exits": {
+     "v": "ROOM:f8"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K331.png",
+      "at": [
+       10,
+       10
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Owner",
+      "action": "EVENT",
+      "_look": "sheet:b2_c32.png",
+      "event": {
+       "world": "paladin_tower",
+       "tt": "owner"
+      }
+     },
+     {
+      "text": "Lift attendant",
+      "action": "EVENT",
+      "_look": "sheet:b2_c53.png",
+      "event": {
+       "lift": [
+        [
+         "Down to the lobby",
+         "lobby",
+         11,
+         15
+        ]
+       ],
+       "ask": "THE LIFT"
+      }
+     }
+    ],
+    "title": "Paladin Tower roof"
+   }
+  },
+  "inside": {
+   "30,26": "lobby"
+  }
  }
 }
