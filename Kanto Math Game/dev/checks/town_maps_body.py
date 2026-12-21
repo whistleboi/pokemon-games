@@ -138,9 +138,10 @@ def marked(mm, k, want):
     return False
 
 
-from src.config import RED, GOLD
-check(marked(m, "VERMILLION_CITY", RED), "you: the red marker blinks on Vermilion")
-check(not marked(m, "PEWTER_CITY", RED), "...and on no other town (Pewter)")
+from src.config import GOLD
+from src.ui.rpg import GOLD as YOU   # (12-20, UI polish 10: your face over your spot, on a gold pointer; it was a red marker)
+check(marked(m, "VERMILLION_CITY", YOU), "you: your face's pointer on Vermilion")
+check(not marked(m, "PEWTER_CITY", YOU), "...and on no other town (Pewter)")
 check(m.goal in e["points"] and marked(m, m.goal, GOLD), f"the goal's gold marker on its own place ({m.goal})")
 shot("kanto_after")
 
@@ -183,7 +184,7 @@ print("5) On Route 17, you are on Cycling Road's trail")
 story.story_flags["visited_KANTO_ROUTE_17"] = True
 r = walk_in("KANTO_ROUTE_17")
 mm = town_map(r)
-check(mm.view == "KANTO" and marked(mm, "KANTO_ROUTE_17", RED), f"the red marker on Route 17 ({type(r).__name__})")
+check(mm.view == "KANTO" and marked(mm, "KANTO_ROUTE_17", YOU), f"your pointer on Route 17 ({type(r).__name__})")
 shot("kanto_route17")
 
 print("6) The Pokedex's and the device's maps still find Kanto's places")

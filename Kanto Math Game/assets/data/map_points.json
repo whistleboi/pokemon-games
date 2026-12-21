@@ -2104,8 +2104,572 @@
    }
   },
   "SINNOH": {
-   "file": "graphics/region_maps/sinnoh.png",
+   "file": "graphics/region_maps/sinnoh_painted.jpg",
+   "look": "painted",
    "points": {
+    "TWINLEAF_TOWN": [
+     468,
+     1062
+    ],
+    "SANDGEM_TOWN": [
+     544,
+     1024
+    ],
+    "JUBILIFE_CITY": [
+     525,
+     929
+    ],
+    "CANALAVE_CITY": [
+     392,
+     891
+    ],
+    "OREBURGH_CITY": [
+     681,
+     917
+    ],
+    "FLOAROMA_TOWN": [
+     544,
+     777
+    ],
+    "ETERNA_CITY": [
+     712,
+     656
+    ],
+    "HEARTHOME_CITY": [
+     905,
+     853
+    ],
+    "SOLACEON_TOWN": [
+     1019,
+     796
+    ],
+    "CELESTIC_TOWN": [
+     886,
+     644
+    ],
+    "VEILSTONE_CITY": [
+     1171,
+     739
+    ],
+    "PASTORIA_CITY": [
+     1061,
+     1009
+    ],
+    "SUNYSHORE_CITY": [
+     1362,
+     929
+    ],
+    "SNOWPOINT_CITY": [
+     772,
+     283
+    ],
+    "FIGHT_AREA": [
+     1095,
+     530
+    ],
+    "SURVIVAL_AREA": [
+     1114,
+     416
+    ],
+    "RESORT_AREA": [
+     1305,
+     568
+    ],
+    "SINNOH_POKEMON_LEAGUE": [
+     1343,
+     682
+    ],
+    "LAKE_VERITY": [
+     408,
+     1002
+    ],
+    "VERITY_LAKEFRONT": [
+     446,
+     1028
+    ],
+    "LAKE_VALOR": [
+     1160,
+     922
+    ],
+    "VALOR_LAKEFRONT": [
+     1190,
+     952
+    ],
+    "LAKE_ACUITY": [
+     708,
+     276
+    ],
+    "ACUITY_LAKEFRONT": [
+     731,
+     309
+    ],
+    "MT_CORONET_BASE": [
+     772,
+     834
+    ],
+    "SPEAR_PILLAR": [
+     826,
+     568
+    ],
+    "ETERNA_FOREST": [
+     605,
+     656
+    ],
+    "ETERNA_FOREST_OUTSKIRTS": [
+     589,
+     689
+    ],
+    "OLD_CHATEAU": [
+     636,
+     629
+    ],
+    "FLOAROMA_MEADOW": [
+     529,
+     746
+    ],
+    "FUEGO_IRONWORKS": [
+     532,
+     705
+    ],
+    "VALLEY_WINDWORKS": [
+     636,
+     796
+    ],
+    "RAVAGED_PATH": [
+     513,
+     869
+    ],
+    "OREBURGH_GATE": [
+     620,
+     933
+    ],
+    "OREBURGH_MINE": [
+     689,
+     964
+    ],
+    "WAYWARD_CAVE": [
+     731,
+     773
+    ],
+    "ETERNA_GALACTIC_BUILDING": [
+     727,
+     621
+    ],
+    "GALACTIC_WAREHOUSE": [
+     1137,
+     713
+    ],
+    "TEAM_GALACTIC_HQ": [
+     1190,
+     705
+    ],
+    "MANIAC_TUNNEL": [
+     1225,
+     796
+    ],
+    "LOST_TOWER": [
+     1031,
+     850
+    ],
+    "SOLACEON_RUINS": [
+     1057,
+     789
+    ],
+    "TROPHY_GARDEN": [
+     864,
+     941
+    ],
+    "GREAT_MARSH": [
+     1057,
+     960
+    ],
+    "SENDOFF_SPRING": [
+     1244,
+     857
+    ],
+    "TURNBACK_CAVE": [
+     1270,
+     834
+    ],
+    "VICTORY_ROAD_SINNOH": [
+     1343,
+     727
+    ],
+    "SNOWPOINT_TEMPLE": [
+     772,
+     241
+    ],
+    "IRON_ISLAND": [
+     468,
+     606
+    ],
+    "FULLMOON_ISLAND": [
+     392,
+     340
+    ],
+    "NEWMOON_ISLAND": [
+     506,
+     340
+    ],
+    "FLOWER_PARADISE": [
+     1419,
+     264
+    ],
+    "STARK_MOUNTAIN": [
+     1229,
+     302
+    ],
+    "SINNOH_BATTLE_FRONTIER": [
+     1145,
+     492
+    ],
+    "SINJOH_CABIN": [
+     886,
+     705
+    ],
+    "SINNOH_ROUTE_201": [
+     506,
+     1024
+    ],
+    "SINNOH_ROUTE_202": [
+     544,
+     986
+    ],
+    "SINNOH_ROUTE_203": [
+     582,
+     910
+    ],
+    "SINNOH_ROUTE_204": [
+     544,
+     841
+    ],
+    "SINNOH_ROUTE_205": [
+     582,
+     735
+    ],
+    "SINNOH_ROUTE_206": [
+     696,
+     758
+    ],
+    "SINNOH_ROUTE_207": [
+     727,
+     872
+    ],
+    "SINNOH_ROUTE_208": [
+     841,
+     872
+    ],
+    "SINNOH_ROUTE_209": [
+     985,
+     872
+    ],
+    "SINNOH_ROUTE_210": [
+     1000,
+     682
+    ],
+    "SINNOH_ROUTE_211": [
+     779,
+     644
+    ],
+    "SINNOH_ROUTE_212": [
+     902,
+     1024
+    ],
+    "SINNOH_ROUTE_213": [
+     1137,
+     1005
+    ],
+    "SINNOH_ROUTE_214": [
+     1190,
+     830
+    ],
+    "SINNOH_ROUTE_215": [
+     1076,
+     720
+    ],
+    "SINNOH_ROUTE_216": [
+     753,
+     492
+    ],
+    "SINNOH_ROUTE_217": [
+     696,
+     397
+    ],
+    "SINNOH_ROUTE_218": [
+     453,
+     910
+    ],
+    "SINNOH_ROUTE_219": [
+     544,
+     1062
+    ],
+    "SINNOH_ROUTE_220": [
+     570,
+     1100
+    ],
+    "SINNOH_ROUTE_221": [
+     658,
+     1100
+    ],
+    "SINNOH_ROUTE_222": [
+     1267,
+     948
+    ],
+    "SINNOH_ROUTE_223": [
+     1343,
+     815
+    ],
+    "SINNOH_ROUTE_224": [
+     1403,
+     640
+    ],
+    "SINNOH_ROUTE_225": [
+     1076,
+     461
+    ],
+    "SINNOH_ROUTE_226": [
+     1183,
+     416
+    ],
+    "SINNOH_ROUTE_227": [
+     1229,
+     362
+    ],
+    "SINNOH_ROUTE_228": [
+     1267,
+     473
+    ],
+    "SINNOH_ROUTE_229": [
+     1274,
+     530
+    ],
+    "SINNOH_ROUTE_230": [
+     1190,
+     530
+    ]
+   },
+   "labels": [
+    [
+     "Twinleaf Town",
+     468,
+     1086,
+     "town",
+     null
+    ],
+    [
+     "Sandgem Town",
+     662,
+     1034,
+     "town",
+     null
+    ],
+    [
+     "Jubilife City",
+     525,
+     953,
+     "city",
+     null
+    ],
+    [
+     "Canalave City",
+     392,
+     915,
+     "city",
+     null
+    ],
+    [
+     "Oreburgh City",
+     765,
+     907,
+     "city",
+     null
+    ],
+    [
+     "Floaroma Town",
+     544,
+     801,
+     "town",
+     null
+    ],
+    [
+     "Eterna City",
+     712,
+     680,
+     "city",
+     null
+    ],
+    [
+     "Hearthome City",
+     905,
+     877,
+     "city",
+     null
+    ],
+    [
+     "Solaceon Town",
+     1019,
+     820,
+     "town",
+     null
+    ],
+    [
+     "Celestic Town",
+     886,
+     668,
+     "town",
+     null
+    ],
+    [
+     "Veilstone City",
+     1171,
+     763,
+     "city",
+     null
+    ],
+    [
+     "Pastoria City",
+     1061,
+     1033,
+     "city",
+     null
+    ],
+    [
+     "Sunyshore City",
+     1362,
+     953,
+     "city",
+     null
+    ],
+    [
+     "Snowpoint City",
+     772,
+     307,
+     "town",
+     null
+    ],
+    [
+     "Fight Area",
+     1095,
+     554,
+     "town",
+     null
+    ],
+    [
+     "Survival Area",
+     1114,
+     440,
+     "town",
+     null
+    ],
+    [
+     "Resort Area",
+     1305,
+     592,
+     "town",
+     null
+    ],
+    [
+     "Pokémon League",
+     1343,
+     697,
+     "spot",
+     null
+    ],
+    [
+     "Lake Verity",
+     411,
+     1017,
+     "spot",
+     null
+    ],
+    [
+     "Lake Valor",
+     1160,
+     941,
+     "spot",
+     null
+    ],
+    [
+     "Lake Acuity",
+     712,
+     287,
+     "spot",
+     null
+    ],
+    [
+     "Mt. Coronet",
+     826,
+     598,
+     "spot",
+     null
+    ],
+    [
+     "Eterna Forest",
+     605,
+     667,
+     "spot",
+     null
+    ],
+    [
+     "Iron Island",
+     468,
+     614,
+     "spot",
+     null
+    ],
+    [
+     "Great Marsh",
+     1057,
+     963,
+     "spot",
+     null
+    ],
+    [
+     "Stark Mountain",
+     1229,
+     310,
+     "spot",
+     null
+    ],
+    [
+     "Battle Frontier",
+     1190,
+     474,
+     "spot",
+     null
+    ],
+    [
+     "Fullmoon Island",
+     392,
+     348,
+     "spot",
+     "FULLMOON_ISLAND"
+    ],
+    [
+     "Newmoon Island",
+     506,
+     348,
+     "spot",
+     "NEWMOON_ISLAND"
+    ],
+    [
+     "Flower Paradise",
+     1419,
+     272,
+     "spot",
+     "FLOWER_PARADISE"
+    ],
+    [
+     "Sendoff Spring",
+     1327,
+     816,
+     "spot",
+     "SENDOFF_SPRING"
+    ]
+   ],
+   "name_size": 0.84,
+   "pixel_file": "graphics/region_maps/sinnoh.png",
+   "pixel_points": {
     "TWINLEAF_TOWN": [
      103,
      257

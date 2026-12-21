@@ -12,7 +12,8 @@ import pygame
 from src.config import GOLD, GREEN, WHITE
 
 LOOK = "frlg"
-HIDDEN = {"CERULEAN_CAVE", "NAVEL_ROCK", "BIRTH_ISLAND", "XD_CITADARK_ISLE"}   # (places the map shows only once you've been: Sevii's secret two, Orre's fortress)
+HIDDEN = {"CERULEAN_CAVE", "NAVEL_ROCK", "BIRTH_ISLAND", "XD_CITADARK_ISLE", "FULLMOON_ISLAND", "NEWMOON_ISLAND", 
+          "FLOWER_PARADISE", "SENDOFF_SPRING", "TURNBACK_CAVE", "SPEAR_PILLAR"}   # (places the map shows only once you've been: Sevii's secret two, Orre's fortress, Sinnoh's legendary places)
 _PICS = {}
 
 
@@ -170,14 +171,9 @@ def place_line(m, e, key):
 
 
 def _notes(m, screen, e, me):
-    """Beside the map: where you are, your goal and the square you point at (its place and its dungeon), in words."""
-    from src.ui import theme
-    from src.ui.dialogue import wrap_text
+    """Beside the map (its panel): where you are, your goal and the square you point at (its place and its dungeon), in words."""
     from src.world.unova_story import female
-    game, fonts = m.game, m.game.assets.fonts
-    x, w = m.map_rect.right + 26, m.game.width - 16 - m.map_rect.right - 26
-    if w < 160:
-        return
+    game = m.game
     rows = []
     here_key = game.story_manager.current_area_key
     if here_key in e["points"]:
@@ -194,18 +190,4 @@ def _notes(m, screen, e, me):
     if m.fly:
         n = len(fly_spots(m, e))
         rows.append((icon(game, "icon_fly", 2), "FLY", f"{n} town{'s' if n != 1 else ''} to fly to"))
-    y, f, lh = m.map_rect.y, fonts["caption"], fonts["caption"].get_height()
-    for img, word, text in rows:
-        lines = wrap_text(text, f, w - 72)[:3]
-        r = pygame.Rect(x, y, w, max(58, lh * (1 + len(lines)) + 16))
-        if r.bottom > m.map_rect.bottom + 8:
-            break
-        theme.card(screen, r, radius=10)
-        if img:
-            screen.blit(img, img.get_rect(center=(r.x + 32, r.centery)))
-        else:
-            pygame.draw.circle(screen, GOLD, (r.x + 32, r.centery), 13, 4)
-        theme.shadow_text(screen, word, f, r.x + 62, r.y + 7, color=GOLD)
-        for n, line in enumerate(lines):
-            theme.shadow_text(screen, line, f, r.x + 62, r.y + 7 + lh * (n + 1))
-        y = r.bottom + 8
+    m.draw_side(screen, rows)

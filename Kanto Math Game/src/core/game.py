@@ -494,6 +494,9 @@ class Game:
         wipe = getattr(self, "area_wipe", None)   # (a door's or an area's wipe: no one moves till the new place shows)
         if wipe is not None:
             events = [e for e in events if e.type not in (pygame.KEYDOWN, pygame.MOUSEBUTTONDOWN, getattr(pygame, "FINGERDOWN", -1))]
+        fly = getattr(self, "fly_arrival", None)   # (Fly's landing over the new map: src/states/systems/fly_scene.py)
+        if fly is not None:
+            events = fly.events(events)
         # Arrow keys / Enter / Esc drive the on-screen buttons (see src/ui/keyboard.py).
         events = [e for e in events if not self.keyboard.handle(e)]
         # Capture current state to detect changes mid-loop
@@ -530,7 +533,8 @@ class Game:
                 events, lambda: self.current_state is not frame_start_state)
             if remaining and self.current_state is frame_start_state:
                 self.current_state.handle_events(remaining)
-        if wipe is None or not wipe.holding():   # (the old place fading out: everything waits)
+        fly = getattr(self, "fly_arrival", None)
+        if (wipe is None or not wipe.holding()) and not (fly is not None and fly.holding()):   # (the old place fading out: everything waits)
             self.current_state.update()
         if getattr(self, "coop_host", None) and not getattr(self.current_state, "coop_ticks", False):
             from src.coop import world as coop_world
@@ -541,11 +545,13 @@ class Game:
         if hasattr(self, "music"):
             self.music.update()  # a fanfare that ended lets the music carry on
         if not self.__dict__.pop("hold_draw", False):   # (a seamless step: the new place shows from the next frame - area_transition)
-            self.current_state.draw()
+            fly = getattr(self, "fly_arrival", None)   # (set down over the new map: it draws the map itself)
+            if fly is None or not fly.draw():
+                self.current_state.draw()
         think.frame_over()   # (no search at work: its hold on the garbage collector ends)
         from src.ui import challenge_clock   # (a facility's clock on the map: FireRed's Trainer Tower, 11-23)
         challenge_clock.draw(self)
-        if getattr(self, "coop_host", None):
+        if getattr(self, "coop_host", None) and not (getattr(self, "fly_arrival", None) is not None and self.fly_arrival.holding()):
             from src.coop import world as coop_world
             coop_world.draw(self)
         self.keyboard.draw(self.screen)

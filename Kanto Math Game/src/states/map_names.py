@@ -64,7 +64,7 @@ def place(game, entry, rect, scale, shrink=1.0):
             best, town = None, kind in ("city", "town")
             own = home((text, x, y), rect, scale)
             for step in range(-5, 6):   # (the nearest room round its place: under it best, then over it, then aside)
-                for dy in range(-h - 34, 27, 4):
+                for dy in range(-h - 34, 43 if tight else 27, 4):
                     dx = step * w * .16
                     r = img.get_rect(midtop=(round(rect.x + x * scale + dx), round(rect.y + y * scale + dy - 4)))
                     r.clamp_ip(rect)

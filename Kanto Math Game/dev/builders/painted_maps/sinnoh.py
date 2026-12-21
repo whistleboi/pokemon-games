@@ -42,7 +42,7 @@ PLACES = [(n, *g(x, y), k) for n, x, y, k in TOWNS]
 # (names for the places the story turns on; the Windworks, Ironworks and Lost Tower have their buildings, and their names when pointed at)
 SPOTS = [(n, *g(x, y), *key) for n, x, y, *key in (
     ("Pok\u00e9mon League", 26, 17.2), ("Lake Verity", 1.5, 25.6), ("Lake Valor", 21.2, 23.6), ("Lake Acuity", 9.4, 6.4), ("Mt. Coronet", 12.4, 14.6), ("Eterna Forest", 6.6, 16.4),
-    ("Iron Island", 3, 15), ("Great Marsh", 18.5, 24.2), ("Stark Mountain", 23, 7), ("Battle Frontier", 22.7, 11.7),
+    ("Iron Island", 3, 15), ("Great Marsh", 18.5, 24.2), ("Stark Mountain", 23, 7), ("Battle Frontier", 22, 11.3),
     ("Fullmoon Island", 1, 8, "FULLMOON_ISLAND"), ("Newmoon Island", 4, 8, "NEWMOON_ISLAND"),
     ("Flower Paradise", 28, 6, "FLOWER_PARADISE"), ("Sendoff Spring", 25.6, 20.3, "SENDOFF_SPRING"))]
 
@@ -95,7 +95,7 @@ SNOWFIELD = True   # (the north's snow lies on flat land too, with snowy pines: 
 CLOUDS = [(150, 60, 360), (980, 30, 300), (1800, 70, 360), (170, -70, 400), (1240, -40, 300), (1780, -90, 420), (40, 640, 200)]
 TOWN_STYLE = {"Jubilife City": "block", "Veilstone City": "block", "Celestic Town": "trad"}
 NAME_SIZE = .84   # (18 towns on narrow land)
-SHIFT = {}
+SHIFT = {"Sandgem Town": (118, -14), "Oreburgh City": (84, -34)}   # (beside their houses: Twinleaf's name needs the room below)
 EXTRA_LABELS = []
 BIG_PEAKS = [(g(12.5, 14.9), [(-118, -30, 96), (124, -26, 104), (0, 0, 196)])]   # (Mt. Coronet)
 PEAK_BEHIND = True
