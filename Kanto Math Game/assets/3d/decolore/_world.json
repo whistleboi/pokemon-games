@@ -119,5 +119,60 @@
 96
 ],
 "world": "decolore"
+},
+"CAPACIA_ISLAND": {
+"at": [
+900,
+298
+],
+"size": [
+96,
+60
+],
+"world": "decolore"
+},
+"CAPACIA_HEIGHTS": {
+"at": [
+900,
+247
+],
+"size": [
+96,
+51
+],
+"world": "decolore"
+},
+"CAPACIA_PORT": {
+"at": [
+900,
+200
+],
+"size": [
+96,
+47
+],
+"world": "decolore"
+},
+"CAPACIA_HEIGHTS_GREEN": {
+"at": [
+900,
+247
+],
+"size": [
+96,
+51
+],
+"world": "decolore"
+},
+"HARVEST_ISLAND": {
+"at": [
+1010,
+200
+],
+"size": [
+88,
+100
+],
+"world": "decolore"
 }
 }

@@ -10,6 +10,7 @@ import importlib
 import json
 import os
 
+from src.world import story_events
 from town_maps.decolore_pier import CREW, LURED, PASS, STEWARD
 
 GEO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "decolore_geo.json"), encoding="utf-8"))
@@ -144,7 +145,7 @@ def _room(region, town, name, people, title=None, outs=None, keep=None, shut=())
 
 def _isle(text, to, after, land=None):
     o = {"text": text, "to": to, "requires": ["visited_" + after] if after else []}
-    if land and to in ("DECOLORE_PIRATE_ISLES", "WAYFARER_ISLAND"):   # (a route: set down on its floor)
+    if land and to in ("DECOLORE_PIRATE_ISLES", "WAYFARER_ISLAND", "CAPACIA_ISLAND", "HARVEST_ISLAND"):   # (a route: set down on its floor)
         o["land_floor"] = [0] + land[1:]
     elif land:
         o["land"] = land
@@ -154,7 +155,8 @@ def _isle(text, to, after, land=None):
 PI_DONE, CROC = "dc_pi_done", "mon:159"   # (the Pirate Isles' story done, D4)
 COASTS = [("Honey Island", "HONEY_ISLAND", [None, 30, 49]), ("Scalchop Island", "SCALCHOP_ISLAND", [None, 41, 49]),
           ("Grand Spectrala Island", "GRAND_SPECTRALA_ISLAND", [None, 41, 51]), ("Torom Island", "TOROM_ISLAND", [None, 46, 49]),
-          ("Pirate Isles", "DECOLORE_PIRATE_ISLES", [None, 23, 89]), ("Wayfarer Island", "WAYFARER_ISLAND", [None, 40, 93])]
+          ("Pirate Isles", "DECOLORE_PIRATE_ISLES", [None, 23, 89]), ("Wayfarer Island", "WAYFARER_ISLAND", [None, 40, 93]),
+          ("Capacia Island", "CAPACIA_ISLAND", [None, 46, 53]), ("Harvest Island", "HARVEST_ISLAND", [None, 43, 94])]
 
 
 def _guard(m, x, y):
@@ -343,7 +345,7 @@ _q.person(23, 74, {"text": "Porter", "action": "EVENT", "_look": STEWARD, "event
         _isle("Honey Island", "HONEY_ISLAND", None, [None, 30, 49]), _isle("Scalchop Island", "SCALCHOP_ISLAND", "HONEY_ISLAND", [None, 41, 49]),
         _isle("Grand Spectrala Island", "GRAND_SPECTRALA_ISLAND", "SCALCHOP_ISLAND", [None, 41, 51]), _isle("Torom Island", "TOROM_ISLAND", "GRAND_SPECTRALA_ISLAND", [None, 46, 49]),
         _isle("Pirate Isles", "DECOLORE_PIRATE_ISLES", "TOROM_ISLAND", [None, 23, 89]), _isle("Wayfarer Island", "WAYFARER_ISLAND", "DECOLORE_PIRATE_ISLES", [None, 40, 93]),
-        _isle("Capacia Island", "CAPACIA_ISLAND", "WAYFARER_ISLAND"), _isle("Harvest Island", "HARVEST_ISLAND", "CAPACIA_ISLAND"),
+        _isle("Capacia Island", "CAPACIA_ISLAND", "WAYFARER_ISLAND", [None, 46, 53]), _isle("Harvest Island", "HARVEST_ISLAND", "CAPACIA_ISLAND", [None, 43, 94]),
         _isle("Frond Island", "FROND_ISLAND", "HARVEST_ISLAND"), _isle("Cave Island", "CAVE_ISLAND", "FROND_ISLAND"),
         _isle("Paladin Island", "PALADIN_ISLAND", "CAVE_ISLAND"), _isle("Castelia City", "CASTELIA_CITY", None, ["prime_pier", 12, 15])]}})
 _q.trainer(20, 12, "Sailor Moby", "d")
@@ -383,7 +385,7 @@ _q.door("cabins", "house", "your_cabin", _room("alola", "ALOLA_ROUTE_8", "motel_
     (7, 6, _say("Cabin steward", "Steward: This is your cabin for the whole cruise. The bed's just been made!", _look=STEWARD))],
     title="Your Cabin"))
 _q.m["arrive"] = {"HONEY_ISLAND": [20, 74], "SCALCHOP_ISLAND": [20, 74], "GRAND_SPECTRALA_ISLAND": [20, 74], "TOROM_ISLAND": [20, 74],
-                   "DECOLORE_PIRATE_ISLES": [20, 74], "WAYFARER_ISLAND": [20, 74], "CASTELIA_CITY": [20, 74], "VERMILLION_CITY": [19, 56]}
+                   "DECOLORE_PIRATE_ISLES": [20, 74], "WAYFARER_ISLAND": [20, 74], "CAPACIA_ISLAND": [20, 74], "CAPACIA_PORT": [20, 74], "HARVEST_ISLAND": [20, 74], "CASTELIA_CITY": [20, 74], "VERMILLION_CITY": [19, 56]}
 DECOLORE_FERRY = _q.done(route=True, split=True, landings=[[20, 74]])   # (split: the sun deck is up the lounge's stairs)
 
 _o = Map("DECOLORE_OLD_FERRY", scene="OLD_FERRY")
@@ -1226,10 +1228,434 @@ _wa.door("cabin", "house", "hut", _room("kalos", "LAVERRE_CITY", "house_gaddy", 
     title="Migration Hut"))
 WAYFARER_ISLAND = _wa.done(route=True, split=True)
 
+# ================================================================================= 8. Capacia Island (BW131-133, D5b 12-21)
+# The largest island: one long path from port to port. In the southern meadow two friends have quarrelled over a bitter fruit and a shy
+# Dunsparce. On the parched heights Gemma is looking for Jirachi, who can bring the lake back; the star reporter herself, Malva, wants
+# that wish for her story. And in the far port everybody has gone very strange: a ship from the stars has lost one small round part.
+CA_IN, CA_IRIS, CA_FRUIT, CA_SORRY = "dc_ca_in", "dc_ca_iris", "dc_ca_fruit", "dc_ca_sorry"
+CA_DUN = ["dc_ca_dun1", "dc_ca_dun2", "dc_ca_dun3"]
+CA_GEMMA, CA_STONE, CA_WAKE, CA_MET, CA_MALVA, CA_WISH = "dc_ca_gemma", "dc_ca_stone", "dc_ca_wake", "dc_ca_met", "dc_ca_malva", "dc_ca_wish"
+CA_PORT, CA_SHIP, CA_PART, CA_DONE = "dc_ca_port", "dc_ca_ship", "dc_ca_part", "dc_ca_done"
+IRIS, CILAN, DUN, GEMMA, JIRACHI, BEHEEYEM = "sheet:b2_c355.png", "sheet:b2_c85.png", "mon:206", "sheet:b2_c21.png", "mon:385", "mon:606"
+MALVA = "sheet:g5_rita.png"   # (a stand-in, until the Sprites lane's recolour)
+SHIP = "sheet:dc_beheeyem_ship.png"   # (Megalo Tower's glowing top, rendered: decolore_map_tools/ship_sheet.py)
+
+
+def _sneak(n, before, hint, q, options, right, wrong, after):
+    """One of the Dunsparce's hiding places: get closer the right way, or it's off with a Screech."""
+    return {"text": "Dunsparce", "action": "EVENT", "_look": DUN, "condition": [before, "not:" + CA_DUN[n]], "event": {
+        "lines": [hint], "quiz_flag": CA_DUN[n], "must_be_right": True, "quiz": [{"q": q, "options": options, "right": options.index(right)}],
+        "wrong": [wrong], "after": after}}
+
+
+# ---- the southern dock and the meadow
+_ca = Map("CAPACIA_ISLAND", {"CAPACIA_HEIGHTS": "^w"})
+_dock(_ca, 45, 58, "DECOLORE_FERRY")
+_ca.person(43, 45, _say("Porter", "Porter: Capacia Island, the largest of them all! One long path runs from this port to the other.",
+                        "Porter: The Decolore Queen will sail round and meet you there. I do so love a head start.", _look=STEWARD,
+                        condition=["not:" + CA_SORRY]),
+           _say("Porter", "Porter: Two people came down here to say they're friends again. I hadn't asked! But I was very glad to hear it.", _look=STEWARD, condition=[CA_SORRY]))
+_guard(_ca, 50, 50)
+_ca.person(33, 28,
+           _do("Cilan", CILAN, [], CA_IN, [
+               "Cilan: Good evening, or morning! Forgive me. Without company, all the hours taste the same.",
+               "Cilan: Iris and I were walking to the far port together. Then a shy little Dunsparce came out of the flowers, and I ran up to greet it.",
+               "Cilan: It used Screech, and it was gone! She said I'd scared it. So I gave her a fruit to say sorry... and it was BITTER. She thinks I did it on purpose!",
+               "Cilan: Now she's in the flower meadow, over to the east, and she won't speak to me."]),
+           _say("Cilan", "Cilan: Iris is in the meadow, to the east. I'd go myself, but I seem to make things worse. A bitter aftertaste!", _look=CILAN,
+                condition=[CA_IN, "not:" + CA_IRIS]),
+           _say("Cilan", "Cilan: She misses me too? Then it must be the perfect fruit this time. It's this tree here... but which branch did that bitter one come from?", _look=CILAN,
+                condition=[CA_IRIS, "not:" + CA_FRUIT]),
+           _do("Cilan", CILAN, [CA_FRUIT], CA_SORRY, [
+               "Cilan: From the sunny side! Of course. The ones in the shade weren't ripe yet. What a lovely, simple answer!",
+               "(You walk over to the meadow together. Cilan holds out the fruit. At the very same moment, Iris holds out a bunch of flowers.)",
+               "Iris: I'm sorry I...", "Cilan: I'm sorry I...", "(They both start to laugh. The Dunsparce wakes up, looks at them, and goes back to sleep.)",
+               "Iris: It's sweet! It's the sweetest thing I've ever eaten! Here, {player_name}, you have some too.",
+               "Cilan: Friendship: tart at first, with a sweet, sweet finish! Do walk the whole path, my friend. The heights are dry these days, but the view is still superb."],
+               gift_item={"SITRUS_BERRY": 5, "LUM_BERRY": 3, "RARE_CANDY": 2}, heal=True),
+           _say("Cilan", "Cilan: My brothers will be on Paladin Island later on. I shall bring them a basket from the sunny side.", _look=CILAN, condition=[CA_SORRY]))
+_ca.person(59, 29,
+           _say("Iris", "Iris: Shh! I'm waiting for a Dunsparce. I saw it! It was so cute, with its tiny little wings.", _look=IRIS, condition=["not:" + CA_IN]),
+           _say("Iris", "Iris: Cilan sent you? Hmph! He ran straight at that Dunsparce, and then he gave me a bitter fruit. What a little kid!",
+                "Iris: It's still here in the flowers somewhere. If somebody could get close to it QUIETLY...", _look=IRIS, condition=[CA_IN, "not:" + CA_DUN[2]]),
+           _do("Iris", IRIS, [CA_DUN[2]], CA_IRIS, [
+               "(The Dunsparce has followed you. It sniffs at Iris's shoes, climbs into her lap, and goes to sleep.)",
+               "Iris: Ohhh! It's so warm! ...I wish Cilan could see this.",
+               "Iris: He's always there, you know? He cooks, and he talks too much, and... it's no fun being cross all by myself.",
+               "Iris: But I'm not going to say sorry FIRST!"]),
+           _say("Iris", "Iris: I picked him some flowers. That's not saying sorry! They were just... there.", _look=IRIS, condition=[CA_IRIS, "not:" + CA_SORRY]))
+_ca.person(35, 29, _say("Iris ", "Iris: We're going to walk the rest of the way together. Slowly, so that Dunsparce can come too!", _look=IRIS, condition=[CA_SORRY]))
+_ca.person(61, 29, _say("Dunsparce", "Dunsparce: Zzz... sparce...", "(It's fast asleep. Its tiny wings twitch.)", _look=DUN, condition=[CA_DUN[2], "not:" + CA_SORRY]))
+_ca.person(36, 30, _say("Dunsparce ", "Dunsparce: Duuun!", "(It isn't a bit shy any more.)", _look=DUN, condition=[CA_SORRY]))
+_ca.person(62, 19, _sneak(0, CA_IN, "(Two round eyes look out of the yellow flowers. It hasn't seen you yet.)", "How will you get closer?",
+                          ["Run at it!", "On tiptoe", "Call its name"], "On tiptoe", "Dunsparce: SCREEEEECH! (You hold your ears. When you look again, it has only gone a little way.)",
+                          ["(One step. Then one more. A twig goes snap! Dunsparce flutters off, but this time it didn't screech.)"]))
+_ca.person(71, 27, _sneak(1, CA_DUN[0], "(There it is! The wind is blowing from you to the Dunsparce, and its nose is twitching.)", "It can smell you. What now?",
+                          ["Go round, against the wind", "Wave your arms", "Hide in the open"], "Go round, against the wind",
+                          "Dunsparce: SCREEEEECH! (Every bird on the island takes off. Dunsparce hides in the same flowers again.)",
+                          ["(You go the long way round. You're nearly there... and then you sneeze. Dunsparce jumps! But it looks back at you.)"]))
+_ca.person(57, 38, _sneak(2, CA_DUN[1], "(It's right in front of you, watching. If you take one more step, it'll be gone.)", "What will you do?",
+                          ["Grab it, quick!", "Shout hello", "Sit down and wait"], "Sit down and wait",
+                          "Dunsparce: SCREEEEECH! (Your hat blows off. Dunsparce waits for you to find it. It's rather polite, really.)",
+                          ["(You sit down in the flowers. Nothing happens for a long, long time.)", "(Then something warm bumps against your knee. Dunsparce looks up at you, and flaps its tiny wings.)"]))
+_ca.person(30, 26,
+           _say("Fruit tree", "(A big old fruit tree. Half of it stands in the sun, and half in the shade.)", _look="unseen", no_tag=True, condition=["not:" + CA_IRIS]),
+           {"text": "Fruit tree ", "action": "EVENT", "_look": "unseen", "condition": [CA_IRIS, "not:" + CA_FRUIT], "event": {
+               "lines": ["(Every branch is full of fruit. Which one is ripe and sweet?)"], "quiz_flag": CA_FRUIT, "must_be_right": True,
+               "quiz": [{"q": "Pick a branch.", "options": ["The low one, in deep shade", "The sunny one, fruit all gold", "The one with hard green fruit"], "right": 1}],
+               "wrong": ["(You take a tiny bite. Bleurgh! BITTER! So that's how it happened.)"],
+               "after": ["(You take a tiny bite. It tastes like honey and sunshine! You pick the best one, and wrap it in a leaf.)"]}},
+           _say("Fruit tree", "(Sunny side: sweet. Shady side: wait a week.)", _look="unseen", no_tag=True, condition=[CA_FRUIT]), on=True)
+_ca.trainer(46, 24, "Backpacker Miles", "l")
+_ca.trainer(28, 16, "Bug Catcher Leaf", "r")
+_ca.trainer(66, 38, "Picnicker Posy", "u")
+_ca.trainer(57, 8, "Ranger Dale", "l")
+_ca.person(40, 38, _say("Hiker", "Port to port in one day! I started last week. There are a lot of good naps along this path.", _look="sheet:b2_c64.png"))
+_ca.sign(*_ca.board(49, 50), "CAPACIA ISLAND", "North: the heights, and the far port. It's a long walk. Bring lunch!")
+_ca.sign(*_ca.board(49, 11), "TO THE HEIGHTS", "The lake is dry. Please carry your own water.")
+_ca.ball(20, 24, "MIRACLE_SEED", "a Miracle Seed", "dc_item_capacia_1")
+_ca.ball(76, 14, "PP_UP", "a PP Up", "dc_item_capacia_2")
+_ca.ball(70, 36, "SUN_STONE", "a Sun Stone", "dc_item_capacia_3")
+_ca.hide(24, 40, "TINY_MUSHROOM")
+_ca.hide(78, 20, "PEARL")
+CAPACIA_ISLAND = _ca.done(route=True, split=True)
+
+# ---- the heights: the dry lake, the two shrines and the wish
+_ch = Map("CAPACIA_HEIGHTS", {"CAPACIA_ISLAND": "vw", "CAPACIA_PORT": "^x"})
+_ch.person(61, 37,
+           _do("Gemma", GEMMA, [], CA_GEMMA, [
+               "Gemma: Careful on the bank! There used to be water here. I learned to swim in this lake.",
+               "Gemma: It hasn't rained up here for two years. First the flowers went, and then the lake, and then the Pokemon left.",
+               "Gemma: But Grandma told me about Jirachi! It sleeps for a thousand years, and when it wakes up, it can make a wish come true.",
+               "Gemma: This is the Shrine of the Lake. The star on the stone does SOMETHING. I've been pushing it all week! Will you try?"]),
+           _say("Gemma", "Gemma: Try the star stone! Grandma's rhyme goes: Touch the star for every day, Jirachi stays awake to play.", _look=GEMMA,
+                condition=[CA_GEMMA, "not:" + CA_STONE]),
+           _say("Gemma", "Gemma: The stone's glowing! And there's something on the step... It's so SMALL. Go on. You woke it, so you say hello!", _look=GEMMA,
+                condition=[CA_STONE, "not:" + CA_WAKE]),
+           _say("Gemma", "Gemma: Jirachi has to go up to the Shrine of the Mountain, on the very top. That's where wishes are made! I'll be right behind you.",
+                _look=GEMMA, condition=[CA_WAKE, "not:" + CA_MET]))
+_ch.person(64, 33,
+           _say("Star stone", "(A tall old stone with a star in it. Seven little notches run round the edge.)", _look="unseen", no_tag=True, condition=["not:" + CA_GEMMA]),
+           {"text": "Star stone ", "action": "EVENT", "_look": "unseen", "condition": [CA_GEMMA, "not:" + CA_STONE], "event": {
+               "lines": ["(Words are cut into the stone: \"A thousand years I sleep. One week I play.\")", "(The star moves when you touch it.)"],
+               "quiz_flag": CA_STONE, "must_be_right": True, "quiz": [{"q": "How many times will you touch the star?", "options": ["1 time", "7 times", "10 times", "1,000 times"], "right": 1}],
+               "wrong": ["(The star gives a dull little clunk. That isn't it. How many days are there in a week?)"],
+               "after": ["(One... two... three... four... five... six... SEVEN!)", "(Light runs round the star and down into the step. Something is lying there, wrapped in yellow ribbons.)"]}},
+           _say("Star stone", "(The star shines softly, even in daylight.)", _look="unseen", no_tag=True, condition=[CA_STONE]), on=True)
+_ch.person(64, 36,
+           {"text": "Jirachi", "action": "EVENT", "_look": JIRACHI, "condition": [CA_STONE, "not:" + CA_WAKE], "event": {"flag": CA_WAKE, "cry": 385, "lines": [
+               "(It's no bigger than a loaf of bread. It yawns, stretches, and opens its eyes.)", "Jirachi: Ji... ra... chiii?",
+               "Gemma: It's real! Oh, it's REAL! Jirachi, please, will you help us? We have to go up to the Shrine of the Mountain.",
+               "(Jirachi looks at the dry lake for a long time. Then it nods, and flies off up the mountain path.)"]}})
+_ch.person(30, 14, {"text": "Malva", "action": "EVENT", "_look": MALVA, "condition": [CA_MET, "not:" + CA_MALVA], "_from_event": "dc_ca_malva", "event": {
+    "lines": ["Malva: You again! I do admire persistence. It makes such good television."]}})
+_ch.person(35, 15, _say("Camera operator", "Camera operator: Is it time for lunch yet, Miss Malva?", _look=CAMERA, condition=[CA_MET, "not:" + CA_MALVA]))
+_ch.person(33, 16,
+           {"text": "Gemma ", "action": "EVENT", "_look": GEMMA, "condition": [CA_MALVA, "not:" + CA_WISH], "_from_event": "dc_ca_wish", "event": {"lines": ["Gemma: Are you ready? I've been practising this wish for two years!"]}},
+           _say("Gemma ", "Gemma: Look at it! Just LOOK at it! There's a lake, and it's got a sky in it!", "Gemma: Grandma's bringing the whole family up. We're going to swim until our toes go wrinkly!",
+                _look=GEMMA, condition=[CA_WISH]))
+_ch.person(32, 13,
+           _say("Jirachi ", "(Jirachi floats over the old stone step, humming.)", _look=JIRACHI, condition=[CA_MET, "not:" + CA_WISH]),
+           {"text": "Jirachi  ", "action": "BOSS", "color": "PURPLE", "_look": JIRACHI, "condition": [CA_WISH, "not:decolore_jirachi"],
+            "boss": {"id": 385, "name": "Jirachi", "level": 60, "victory_flag": "decolore_jirachi",
+                     "lines": ["(Jirachi has six days left before it sleeps again. It flies round and round your head.)", "(It wants to play. It wants to play with YOU!)"]}},
+           _say("Shrine step", "(A little yellow ribbon is tied to the stone. Seven days in a thousand years... See you then!)", _look="unseen", no_tag=True, condition=["decolore_jirachi"]))
+_ch.m["scenes"] = [
+    {"trigger": {"zone": [27, 13, 37, 16]}, "condition": [CA_WAKE, "not:" + CA_MET], "flag": CA_MET, "cast": [
+        {"sheet": JIRACHI, "from": [32, 13], "path": [[32, 13]], "face": "d", "stay": True, "cry": 385, "look": [32, 16, None, 0, 34, 12], "lines": [
+            "(Jirachi is waiting at the Shrine of the Mountain. It isn't alone.)"]},
+        {"sheet": MALVA[6:], "from": [28, 14], "path": [[30, 14]], "face": "r", "stay": True, "lines": [
+            "Reporter: And there it is! A thousand years asleep, and it wakes up for MY camera. Darling, you're a star.",
+            "Malva: Oh! We have company. Malva, Holo Caster News. You'll have seen me. Everybody in Kalos has."]},
+        {"sheet": CAMERA[6:], "from": [36, 15], "path": [[35, 15]], "face": "l", "stay": True, "lines": ["Camera operator: Rolling, Miss Malva! Shall I get the big box for it?",
+            "Malva: Not on air, dear. He means its... dressing room."]},
+        {"sheet": GEMMA[6:], "from": [35, 18], "path": [[35, 17], [34, 17]], "face": "u", "stay": True, "lines": [
+            "Gemma: Stop! That wish is for the lake!",
+            "Malva: A lake? One wish, and she wants a LAKE. Do you know what that power could really do, in the right hands?",
+            "Malva: ...For our viewers, I mean. This is an exclusive! I'm afraid I'll have to ask you two to leave my set."]}], "then": "event:dc_ca_malva"}]
+_ch.trainer(48, 34, "Hiker Dusty", "d")
+_ch.trainer(23, 26, "Veteran Orla", "r")
+_ch.trainer(70, 10, "Nature Scout Finn", "l")
+_ch.trainer(54, 12, "Scientist Moon", "d")
+_ch.person(43, 45, _say("Old farmer", "Two years without a drop! My Mudbray's forgotten what mud is.", _look="sheet:b2_c44.png", condition=["not:" + CA_WISH]),
+           _say("Old farmer", "Mud! Beautiful, sticky, wonderful MUD!", _look="sheet:b2_c44.png", condition=[CA_WISH]))
+_ch.person(74, 34, _say("Birdwatcher", "I came to count the Ducklett on the lake. So far: none. And no lake.", _look="sheet:b2_c38.png", condition=["not:" + CA_WISH]),
+           _say("Birdwatcher", "Forty-one Ducklett! And one Psyduck, who thinks it's a Ducklett. I haven't the heart to tell it.", _look="sheet:b2_c38.png", condition=[CA_WISH]))
+_ch.sign(*_ch.board(48, 39), "THE HEIGHTS OF CAPACIA", "Right: the Shrine of the Lake. Left: the Shrine of the Mountain. North: the port.")
+_ch.sign(*_ch.board(36, 31), "TO THE SHRINE OF THE MOUNTAIN", "Legend says: bring Jirachi to the top, and make your wish.")
+_ch.ball(20, 6, "MOON_STONE", "a Moon Stone", "dc_item_heights_1")
+_ch.ball(78, 24, "MAX_REVIVE", "a Max Revive", "dc_item_heights_2")
+_ch.ball(17, 45, "HEAT_ROCK", "a Heat Rock", "dc_item_heights_3")
+_ch.hide(38, 14, "STAR_PIECE")
+_ch.hide(40, 24, "STARDUST")
+_ch.hide(66, 6, "HARD_STONE")
+CAPACIA_HEIGHTS = _ch.done(route=True, split=True)
+
+
+def _dry(m):
+    """The heights before the wish: the lake is only cracked mud, and its bank too steep to climb down."""
+    m = copy.deepcopy(m)
+    m["art"] = [r.replace("~", "c") for r in m["art"]]
+    return m
+
+
+_was = _dry(CAPACIA_HEIGHTS)
+CAPACIA_HEIGHTS["roofs"]["_picture"]["f"] = "dc_ground/CAPACIA_HEIGHTS_GREEN.png"
+CAPACIA_HEIGHTS = dict(CAPACIA_HEIGHTS, story_maps=[{"when": ["not:" + CA_WISH], "map": _was}])
+
+# ---- the port town on the far side
+_cp = Map("CAPACIA_PORT", {"CAPACIA_HEIGHTS": "vx"})
+
+
+def _dazed(x, y, name, word, look, *lines):
+    """One of the townspeople: under the Beheeyem's spell until their ship is whole again."""
+    _cp.person(x, y, _say(name, "%s: ... ... ... %s" % (name, word), "(They look just like a Beheeyem. They don't seem to see you.)", _look=BEHEEYEM, condition=["not:" + CA_DONE]),
+               _say(name, *lines, _look=look, condition=[CA_DONE]))
+
+
+_cp.person(58, 42,
+           _do("Porter", STEWARD, [], CA_PORT, [
+               "Porter: Psst! Over here! Don't look anybody in the eye. The whole town has gone very, very odd.",
+               "Porter: A light fell out of the sky last night, over in the west field. I was asleep in the engine room. This morning everybody else was... like THAT.",
+               "Porter: They walk up and down, looking at the ground, and beeping. I believe they've lost something. Would you go and see? I'll guard this barrel."]),
+           _say("Porter", "Porter: It came down in the west field. I'd come with you, but this barrel won't guard itself!", _look=STEWARD, condition=[CA_PORT, "not:" + CA_SHIP]),
+           _say("Porter", "Porter: A round gold thing with a hole in it? I saw one! That TV assistant picked it up off the pier. She said it was her lucky coin!",
+                _look=STEWARD, condition=[CA_SHIP, "not:" + CA_PART]),
+           _say("Porter", "Porter: You've got it! Quick, give it back to them. I'd like my captain to stop beeping.", _look=STEWARD, condition=[CA_PART, "not:" + CA_DONE]),
+           _say("Porter", "Porter: The captain remembers nothing. He says he had a wonderful dream about buttons. The Decolore Queen is ready when you are!", _look=STEWARD,
+                condition=[CA_DONE]))
+_cp.person(76, 35, {"text": "Ship's officer", "action": "EVENT", "_look": "sheet:b2_c107.png", "condition": [CA_DONE], "event": {
+    "lines": ["Officer: The Decolore Queen is tied up just round the point. Shall I row you over?"], "ask": "GO ABOARD?", "cancel": ["Officer: Take your time! We won't sail without you."],
+    "travel_choices": [{"text": "Yes, please", "to": "DECOLORE_FERRY"}]}},
+           _say("Ship's officer", "Officer: ... ... ... bweep.", "(The officer looks just like a Beheeyem. Better not ask for a ride just now.)", _look=BEHEEYEM, condition=["not:" + CA_DONE]))
+_guard(_cp, 78, 37)
+_cp.person(25, 40, {"text": "Beheeyem's ship", "action": "EVENT", "_look": SHIP, "big": 2, "no_tag": True, "condition": ["not:dc_ca_lift", "not:" + CA_DONE],
+                    "event": {"lines": ["(It hums and flickers. On the side there's a round hole, just big enough for a coin.)"]}})
+for _x in (23, 24, 26, 27):   # (its sides: you can't walk through it)
+    _cp.person(_x, 40, _say("Beheeyem's ship ", "(The metal is warm, and it tickles.)", _look="unseen", no_tag=True, condition=["not:" + CA_DONE]), on=True)
+_cp.person(30, 42,
+           _do("Beheeyem", BEHEEYEM, [CA_PORT], CA_SHIP, [
+               "(Its lights blink: green, yellow, red. Pictures open in your head, like a book.)",
+               "(Stars. A long, dark road. A BUMP. Something small and gold, round, with a hole in the middle, spinning away towards the sea...)",
+               "Beheeyem: ... ... find?", "(They've sent the whole town out to look for it. They didn't know how else to ask!)"]),
+           _say("Beheeyem", "(It draws a circle in the grass, and a smaller circle in the middle. It looks up at you.)", _look=BEHEEYEM, condition=[CA_SHIP, "not:" + CA_PART]),
+           _say("Beheeyem", "(It blinks: green, green, green.)", _look=BEHEEYEM, condition=["not:" + CA_PORT]))
+_cp.person(21, 41, _say("Beheeyem engineer", "(It's holding two wires, and looking from one to the other.)", _look=BEHEEYEM, condition=["not:" + CA_DONE]))
+_cp.person(71, 38,
+           {"text": "Show assistant", "action": "EVENT", "_look": CREW, "condition": [CA_SHIP, "not:" + CA_PART], "_from_event": "dc_ca_crew", "event": {"lines": [
+               "Assistant: Everyone in town's asleep on their feet, and the camera can't tell! Best story of the year.", "Assistant: This? It's my lucky coin. It hums! The boss will want it for... Oh, no. It's you."]}},
+           _say("Show assistant", "Assistant: Don't mind us! Just filming a very quiet town.", _look=CREW, condition=["not:" + CA_SHIP]))
+_cp.m["scenes"] = [
+    {"trigger": {"zone": [20, 38, 34, 46]}, "condition": [CA_PART, "not:dc_ca_fly"], "flag": "dc_ca_fly", "cast": [
+        {"sheet": BEHEEYEM, "from": [30, 42], "path": [[29, 41]], "face": "l", "stay": True, "cry": 606, "set_flag": "dc_ca_lift", "lines": [
+            "(You hold out the gold ring. Every light on every Beheeyem turns green at once.)", "(Click! It fits.)"]},
+        {"sheet": SHIP, "from": [25, 40], "path": [[25, 39], [25, 38]], "face": "d", "stay": True, "big": 2, "air": [1.8, 5], "no_shadow": True, "look": [28, 40, None, 0, 22, 17], "shake": True, "lines": [
+            "(The ship hums, and lifts off the grass, as light as a feather.)", "(A picture opens in your head: you, standing in the grass, waving. It's a very nice picture. That's how they say thank you.)"]},
+        {"as": 1, "path": [[27, 32], [32, 18], [38, 2]], "fly": True, "face": "d", "stay": True, "big": 2, "air": [5, 16], "look": [30, 36, 7, 0, 3, 20], "lines": [
+            "(It wobbles once round the harbour, and then - whoosh! - it's one more star.)"]}], "then": "event:dc_ca_done"}]
+_dazed(44, 35, "Shopkeeper", "bweep.", "sheet:b2_c66.png", "Good morning! Is it morning? Why am I holding a potato?")
+_dazed(50, 34, "Fisherman", "bip. bip.", "sheet:b2_c63.png", "I dreamed I was pushing buttons. Hundreds of lovely buttons.")
+_dazed(38, 38, "Jogger", "bwoooop.", "sheet:b2_c18.png", "My legs ache! I must have walked round this square a thousand times.")
+_dazed(63, 38, "Schoolgirl", "bidi-bip.", "sheet:b2_c16.png", "Did I miss school? I missed SCHOOL! Hooray!")
+_dazed(33, 33, "Gardener", "bweeeep.", "sheet:b2_c35.png", "Somebody has watered all my flowers in a perfect circle. How odd!")
+_cp.sign(*_cp.board(57, 40), "CAPACIA PORT", "The end of the long path. Well walked!")
+_cp.ball(20, 32, "COMET_SHARD", "a Comet Shard", "dc_item_caport_1")
+_cp.ball(68, 23, "ELIXIR", "an Elixir", "dc_item_caport_2")
+_cp.hide(46, 18, "BIG_PEARL")
+_cp.hide(72, 44, "STARDUST")
+_cp.door("center", "center", "center", _room("unova", "HUMILAU_CITY", "center", [
+    (10, 11, _say("Audino", "Audino: Dino?", "(It's the only one in here that isn't beeping.)", _look="mon:531", condition=["not:" + CA_DONE])),
+    (10, 12, [_say("Guest", "... ... ... bip.", _look=BEHEEYEM, condition=["not:" + CA_DONE]), _say("Guest", "I feel wonderfully rested. And I know the name of every star. Is that usual?", _look="sheet:b2_c36.png", condition=[CA_DONE])]),
+    (4, 15, _say("Sailor", "I slept in my bunk with my hat over my eyes. When I got up, my whole crew was beeping!", _look="sheet:b2_c53.png"))]))
+_cp.door("cafe", "house", "diner", _room("kalos", "ANISTAR_CITY", "cafe", [
+    (5, 3, {"text": "Diner owner", "action": "EVENT", "_look": "sheet:b2_c65.png", "event": {
+        "lines": ["Owner: I've been in the cellar since last night, counting jars. Has anything happened?"], "stock": ["LEMONADE", "SODA_POP", "FRESH_WATER", "MOOMOO_MILK", "CASTELIACONE"]}}),
+    (20, 3, [_say("Regular", "... ... ... bweep. (There's a very neat circle of sugar on the table.)", _look=BEHEEYEM, condition=["not:" + CA_DONE]),
+             _say("Regular", "I only came in for one lemonade. Why is it Tuesday?", _look="sheet:b2_c25.png", condition=[CA_DONE])])]))
+_cp.door("cottage_e", "house", "cottage_e", _room("kalos", "LAVERRE_CITY", "house_gaddy", [
+    (6, 6, _say("Grandma", "Two years I told Gemma that rhyme, and she never forgot a word. Her lake! Well, well, well.", _look="sheet:b2_c45.png", condition=[CA_WISH])),
+    (3, 10, _say("Old photograph", "(A blue lake, high in the hills. A little girl is jumping in, with her shoes still on.)", _look="unseen", no_tag=True))]))
+_cp.door("cottage_w", "house", "cottage_w", _room("kalos", "COURIWAY_TOWN", "house_quiz", [
+    (4, 4, _say("Stargazer", "Mystery lights over the west field! Everybody said it was only the lighthouse. We haven't got a lighthouse!", _look="sheet:b2_c74.png")),
+    (10, 11, _say("Stargazer's son", "Dad wears tin foil under his hat. He's the only one who didn't start beeping. I think he's going to be unbearable about it.", _look="sheet:b2_c8.png"))]))
+_cp.door("cabin", "house", "cabin", _room("kalos", "ANISTAR_CITY", "house_lonely", [
+    (10, 6, _say("Boat builder", "A ship with no sails, no oars and no rudder, and it FLIES. I'd give my best hammer to see it again.", _look="sheet:b2_c67.png"))]))
+CAPACIA_PORT = _cp.done(split=True)
+
+# ================================================================================= 9. Harvest Island (BW134, D5b 12-21)
+# The Grand Harvest Festival: wheat, pies and Pokemon Sumo. Alexa, a journalist from Kalos, has lost her camera, and has a question about
+# that friendly news crew. Whoever wins the sumo gets the last Harvest Berry - or, as the island's old story has it, half of it.
+HA_IN, HA_CAMERA, HA_BACK, HA_PIE, HA_PIE2 = "dc_ha_in", "dc_ha_camera", "dc_ha_back", "dc_ha_pie", "dc_ha_pie2"
+HA_TREE, HA_R1, HA_R2, HA_R3, HA_SPLIT, HA_DONE = "dc_ha_tree", "dc_ha_round1", "dc_ha_round2", "dc_ha_round3", "dc_ha_split", "dc_ha_done"
+ALEXA = "sheet:g5_rita.png"   # (a stand-in, until the Sprites lane's recolour)
+RODNEY, MORGAN, ELDER, REF = "sheet:b2_c133.png", "sheet:b2_c22.png", "sheet:b2_c28.png", "sheet:b2_c20.png"
+
+_ha = Map("HARVEST_ISLAND", {})
+_dock(_ha, 42, 98, "DECOLORE_FERRY")
+_guard(_ha, 47, 83)
+
+
+def _bout(who, look, needs, flag, lines, rival, won):
+    """A round of Pokemon Sumo, asked for by whoever you'll wrestle."""
+    return {"text": who, "action": "EVENT", "_look": look, "condition": list(needs) + ["not:" + flag],
+            "event": {"lines": lines, "minigame": "pokemon_sumo", "win_flag": flag, "rival": rival, "won": won}}
+
+
+def _real(who, look, flag, team, levels, sprite, ask, won):
+    """Rodney's and Morgan's own battles (the old menu's), once the festival's over."""
+    return {"text": who, "action": "EVENT", "_look": look, "condition": [HA_DONE, "not:" + flag], "event": {"lines": [ask], "flag": flag, "battle": {
+        "name": who.strip(), "class": "TRAINER", "sprite": sprite, "team": team, "levels": levels, "is_boss_battle": True, "rewards": {"balls": 6}, "dialogue": {"player_won": [won]}}}}
+
+
+_ha.person(41, 85, _say("Porter", "Porter: The Grand Harvest Festival! Wheat, pies, and very large Pokemon shoving each other. My favourite day of the whole cruise.",
+                        "Porter: The town's just up the road. The farm is on the left, and the festival green is up the hill on the right.", _look=STEWARD))
+_ha.person(46, 77,
+           _do("Alexa", ALEXA, [], HA_IN, [
+               "Alexa: Oh! Have you seen a camera walk past? With legs?",
+               "Alexa: I'm Alexa. I write for a magazine in Kalos, and I'm here for the festival. My Helioptile carries my camera, but it's terribly shy. All these people! It ran.",
+               "Alexa: My Gogoat found tracks going up to the farm. But if Gogoat walks into that wheat, there won't BE any wheat. Would you look?"]),
+           _say("Alexa", "Alexa: The big wheat field at the farm, up the road and to the left. It's small and yellow... and so is wheat. Sorry!", _look=ALEXA, condition=[HA_IN, "not:" + HA_CAMERA]),
+           _do("Alexa", ALEXA, [HA_CAMERA], HA_BACK, [
+               "Alexa: Helioptile! And my camera! You're wonderful, both of you.",
+               "Alexa: Let me take your picture. ...Another news crew? Here? Reporter, assistant, camera operator... Holo Caster News?",
+               "Alexa: That's odd. I know Malva. Everyone in Kalos does, she's on every evening. But I rang her office before I sailed, to share a boat.",
+               "Alexa: They told me she's on holiday. They have NO crew in these islands. None at all.",
+               "Alexa: So who's paying for all those nets and cages? Hmm! Keep it to yourself for now. If they're here, they'll be at the sumo ring. So will I."],
+               gift_item={"QUICK_BALL": 5, "FULL_RESTORE": 2}, heal=True))
+_ha.person(47, 77, _say("Gogoat", "Gogoat: Gooooat.", "(It's chewing the corner of a festival map.)", _look="mon:673", condition=["not:" + HA_BACK]))
+_ha.person(37, 44,
+           _say("Rustling wheat", "(Something is rustling in the wheat. Only the wind?)", _look="unseen", no_tag=True, condition=["not:" + HA_IN]),
+           {"text": "Rustling wheat ", "action": "EVENT", "_look": "mon:694", "no_tag": True, "condition": [HA_IN, "not:" + HA_CAMERA], "event": {
+               "lines": ["(Two black frills stick up out of the wheat. There's a camera strap round them.)", "(It's trembling. You're between it and the sun.)"],
+               "quiz_flag": HA_CAMERA, "must_be_right": True, "quiz": [{"q": "What will you do?", "options": ["Grab the camera", "Step out of its light", "Clap your hands"], "right": 1}],
+               "wrong": ["(Helioptile runs! It races three times round the field, and comes back to the only sunny spot.)"],
+               "after": ["(You step aside. The sun falls on Helioptile. Slowly its frills open, like two little fans.)", "(It climbs up your arm, and settles round your neck, camera and all.)"]}})
+# ---- the farm
+_ha.person(29, 51, _say("Farmer", "This wheat? It'll be bread by tomorrow, and pie by the day after.", _look="sheet:b2_c78.png"))
+_ha.person(14, 48, _say("Mudbray", "Mudbray: Brayyy!", "(It has carried hay all morning, and would like you to know it.)", _look="mon:749"))
+_ha.trainer(29, 43, "Farmer Hugh", "r")
+_ha.trainer(20, 57, "Rancher Nell", "r")
+_ha.trainer(44, 24, "Berry Picker Wren", "l")
+_ha.trainer(68, 51, "Baker Tom", "d")
+# ---- the last tree's hill
+_ha.person(31, 27,
+           _say("Elder", "Elder: This is the last Harvest Tree. One tree, and one Berry a year. The winner of the sumo gets it!", _look=ELDER, condition=["not:" + HA_PIE2]),
+           _do("Elder", ELDER, [HA_PIE2], HA_TREE, [
+               "Elder: Sit down, sit down! There's a story that goes with this tree.",
+               "Elder: Long ago everybody took more than they needed, and the Berry trees dried up. One was left, with one Berry on it. Ursaring wanted it, and so did Beartic. They pushed and shoved for three days and three nights.",
+               "Elder: And while they were pushing, a small child walked up, broke the Berry in two, and gave them half each.",
+               "Elder: They were so surprised that they sat down! They ate, they shook paws, and in spring there were trees everywhere.",
+               "Elder: That's why we have a sumo every year. Nobody seems to remember the END of the story, though. Off you go, they're starting!"]),
+           _say("Elder", "Elder: The ring is on the festival green. Push fair, and don't fall on the pies.", _look=ELDER, condition=[HA_TREE, "not:" + HA_R3]),
+           _say("Elder", "Elder: Well? You've won it. It's up in the branches, right over the roots there.", _look=ELDER, condition=[HA_R3, "not:" + HA_SPLIT]),
+           _do("Elder", ELDER, [HA_SPLIT], HA_DONE, [
+               "Elder: Half each! You remembered how the story ends. Nobody has, in all my years on this hill.",
+               "Elder: Two halves, two seeds, two new trees. Here, this is the champion's prize. It ought to belong to somebody who knows when to stop pushing."],
+               gift_item={"FOCUS_BAND": 1, "RARE_CANDY": 3, "SITRUS_BERRY": 5}, heal=True),
+           _say("Elder", "Elder: Two halves, two seeds, two new trees. You remembered the end of the story!", _look=ELDER, condition=[HA_DONE]))
+_ha.person(29, 26,
+           _say("Harvest Tree", "(One big golden Berry hangs from the highest branch.)", _look="unseen", no_tag=True, condition=["not:" + HA_R3]),
+           {"text": "Harvest Tree ", "action": "EVENT", "_look": "unseen", "condition": [HA_R3, "not:" + HA_SPLIT], "event": {
+               "lines": ["(The golden Berry is as big as your head. Rodney is looking at the tree, and trying hard not to.)"], "quiz_flag": HA_SPLIT, "must_be_right": True,
+               "quiz": [{"q": "What will you do with it?", "options": ["Break it in two", "Eat it all", "Leave it"], "right": 0}],
+               "wrong": ["(You think about Ursaring and Beartic, three days and three nights... How did that story end?)"],
+               "after": ["(Crack! Two halves. You hold one out to Rodney.)", "Rodney: For ME? But you won! ...Friend, that's the best thing anybody's ever done for me. And I've been given a PIE.",
+                         "(You eat it under the tree. It tastes like the whole summer. You each plant a seed.)"]}},
+           _say("Harvest Tree", "(Two little shoots are coming up between the roots.)", _look="unseen", no_tag=True, condition=[HA_SPLIT]), on=True)
+_ha.person(27, 27, _real("Rodney  ", RODNEY, "decolore_rodney", [623, 248, 306], [64, 64, 66], "hiker.png",
+                        "Rodney: The sumo's for fun. Now for a proper battle, moves and all! Golurk and I are ready.", "Rodney: What a battle for the festival!"),
+           _say("Rodney  ", "Rodney: Nice tree. Nice, big, golden... I'm not looking at it! I'm looking at the view.", _look=RODNEY, condition=[HA_R3, "not:" + HA_SPLIT]),
+           _say("Rodney  ", "Rodney: Half a Berry each, and two new trees. Morgan's crying. Don't say I told you!", _look=RODNEY, condition=[HA_SPLIT]))
+_ha.person(32, 29, _do("Alexa ", ALEXA, [HA_DONE], "dc_ha_frond", [
+    "Alexa: THAT'S my front page: two halves of a Berry. Hold still... Lovely!",
+    "Alexa: And look at this one. The \"Golem\" from the sumo. See the zip? And the label? It says Property of the Studio, Lumiose City.",
+    "Alexa: So they DO come from Kalos. But who sent them, if it wasn't the news? I'm going to make some calls.",
+    "Alexa: I'm sailing ahead to Frond Island. There's a professor there I'd like to talk to. Come and find me when you get there!"]),
+           _say("Alexa ", "Alexa: Frond Island next! Helioptile is already packed.", _look=ALEXA, condition=["dc_ha_frond"]))
+# ---- the festival green: the pies, then the ring
+_ha.person(52, 48,
+           _do("Rodney", RODNEY, [HA_BACK], HA_PIE, [
+               "Rodney: MORGAN! You ate my Harvest Pie!", "Morgan: I did NOT! You ate MINE!", "Rodney: I waited a whole YEAR for that pie!",
+               "Rodney: You there, friend! You've got an honest face. Somebody took two pies off this table. Find out who, before I say something I'll be sorry for!"]),
+           _say("Rodney", "Rodney: Two pies! Gone! And there are crumbs all along the green, over to the right, by the hay...", _look=RODNEY, condition=[HA_PIE, "not:" + HA_PIE2]),
+           _say("Rodney", "Rodney: The sumo starts soon! Nobody has ever pushed my Golurk out of the ring. Nobody!", _look=RODNEY, condition=["not:" + HA_BACK]))
+_ha.person(55, 47,
+           _say("Morgan", "Morgan: I'd never touch his pie. ...I did touch it a little bit. With one finger.", _look=MORGAN, condition=[HA_PIE, "not:" + HA_PIE2]),
+           _say("Morgan", "Morgan: Beartic and I train all year for this festival. It's all in the hips.", _look=MORGAN, condition=["not:" + HA_PIE]),
+           _real("Morgan  ", MORGAN, "decolore_morgan", [614, 289, 473], [64, 64, 66], "acetrainer_m.png",
+                 "Morgan: A real battle this time! Beartic and I have never lost one on Harvest Island.", "Morgan: Well, there's a first time for everything."),
+           _say("Morgan  ", "Morgan: Beartic's asleep. It ate nine pies. PAID for, all nine!", _look=MORGAN, condition=["decolore_morgan"]))
+_ha.person(69, 39,
+           {"text": "Crumbs", "action": "EVENT", "_look": "mon:446", "condition": [HA_PIE, "not:" + HA_PIE2], "event": {"flag": HA_PIE2, "cry": 446, "gift_item": {"LEFTOVERS": 1}, "lines": [
+               "(The crumbs go round the hay... and there sits a Munchlax, with a pie dish on its head, and another in its lap.)", "Munchlax: Munch! ...lax?",
+               "Rodney: It wasn't you! Oh, Morgan, I'm sorry.", "Morgan: I'm sorry too! Let's settle it the proper way: in the ring. And you, friend, are coming in with us!",
+               "Rodney: Ask the Elder about it first, up on the hill behind the farm. No one gets into the ring without hearing the story.",
+               "(Munchlax holds something out to you. It's what's left of the pie.)"]}},
+           _say("Munchlax", "Munchlax: Lax...", "(It's asleep in the hay, and smells of pie.)", _look="mon:446", condition=[HA_PIE2]))
+_ha.person(52, 33,
+           _say("Referee", "Referee: Pokemon Sumo! No moves, no items: only pushing. The first one out of the ring loses.", _look=REF, condition=["not:" + HA_TREE]),
+           _say("Referee", "Referee: Your first rival is up on the ring. It's... a very round one.", _look=REF, condition=[HA_TREE, "not:" + HA_R1]),
+           _say("Referee", "Referee: Next bout: Morgan and Beartic! Push when they're open, and step aside when they charge.", _look=REF, condition=[HA_R1, "not:" + HA_R2]),
+           _say("Referee", "Referee: The FINAL! Rodney and Golurk, nine years unbeaten!", _look=REF, condition=[HA_R2, "not:" + HA_R3]),
+           {"text": "Referee ", "action": "EVENT", "_look": REF, "condition": [HA_R3], "event": {
+               "lines": ["Referee: Champion! Fancy a friendly bout, just for fun? Rodney's Golurk is warmed up."],
+               "minigame": "pokemon_sumo", "win_flag": HA_R3, "rival": {"id": 623, "name": "Golurk", "level": 3, "tall": 250}, "won": ["Referee: Still the champion!"]}})
+_ha.person(60, 33,
+           _bout("Round Golem", "mon:76", [HA_TREE], HA_R1, [
+               "(It's a Golem. A very, VERY round Golem. It has a zip.)", "Golem: Go! Lem! I am a real Golem, and I would like to win the Berry, please.",
+               "Voice inside: Stop TALKING! Golem don't say please!", "Referee: Ready? PUSH!"], {"id": 76, "name": "the round Golem", "level": 0}, [
+               "(You barely touch it. It rolls out of the ring, down the hill, and through a pie stall.)", "(A shoe comes off. Then a head comes off. Inside is the assistant, with a microphone.)",
+               "Assistant: The boss WANTED that Berry! Run! No, I can't run, I'm ROUND!", "(Click! Click! Click! Alexa has her camera up. Helioptile looks very pleased.)"]),
+           _bout("Morgan ", MORGAN, [HA_R1], HA_R2, [
+               "Morgan: That was the silliest thing I've ever seen. Now for a real one!", "Morgan: Beartic is slow, but when it charges, you'd better not be there. Ready?"],
+               {"id": 614, "name": "Beartic", "level": 1}, ["Morgan: Out! Oh, well pushed! Beartic wants to shake your hand. Mind your fingers, they'll freeze.", "Morgan: Now you've got Rodney. Don't let Golurk frighten you."]),
+           _bout("Rodney ", RODNEY, [HA_R2], HA_R3, [
+               "Rodney: So it's you and me! Golurk's gears are oiled, and I've had half a pie. We've never felt better!", "Referee: The final! For the last Harvest Berry! Ready... PUSH!"],
+               {"id": 623, "name": "Golurk", "level": 3, "tall": 250}, ["(Golurk takes one step back. Then another. Then it sits down on the grass, with a sound like a falling church bell.)",
+                "Rodney: Nine years! Ha! HA! That was the best bout of my life!", "Rodney: The Berry's yours. Come on, up to the tree. I'll... I'll just watch."]))
+_ha.person(53, 38, _say("Festival singer", "Push, push, push for the Harvest Berry! ...That's the whole song. We sing it for two hours.", _look="sheet:b2_c56.png"))
+_ha.person(66, 33, _say("Sumo fan", "My money's on the big one. They're ALL the big one!", _look="sheet:b2_c25.png"))
+_ha.person(64, 39, _say("Little girl", "I pushed my brother out of the ring this morning. He's two.", _look="sheet:b2_c9.png"))
+_ha.person(52, 47, {"text": "Pie stall", "action": "EVENT", "_look": "sheet:b2_c66.png", "event": {"lines": ["Cook: Hot from the oven! Well, warm from the sun."],
+                    "stock": ["CASTELIACONE", "OLD_GATEAU", "MOOMOO_MILK", "LEMONADE"]}})
+_ha.person(65, 47, {"text": "Berry stall", "action": "EVENT", "_look": "sheet:b2_c79.png", "event": {"lines": ["Seller: The harvest was good this year! One tree's worth of everything."],
+                    "stock": ["SITRUS_BERRY", "LUM_BERRY", "ORAN_BERRY", "LEPPA_BERRY"]}})
+_ha.sign(*_ha.board(46, 90), "HARVEST ISLAND", "Welcome to the Grand Harvest Festival!")
+_ha.sign(*_ha.board(46, 63), "UP THE HILL", "Left: the farm, and the last Harvest Tree. Right: the festival green.")
+_ha.sign(*_ha.board(60, 51), "THE SUMO RING", "No moves. No items. No biting.")
+_ha.sign(*_ha.board(32, 38), "THE LAST HARVEST TREE", "One tree, one Berry a year. Please don't shake it.")
+_ha.sign(*_ha.board(26, 53), "SUNNYSIDE FARM", "Beware of the Mudbray. It's bored.")
+_ha.ball(52, 16, "PP_MAX", "a PP Max", "dc_item_harvest_1")
+_ha.ball(16, 63, "BIG_MUSHROOM", "a Big Mushroom", "dc_item_harvest_2")
+_ha.ball(70, 57, "MAX_ELIXIR", "a Max Elixir", "dc_item_harvest_3")
+_ha.hide(36, 47, "NUGGET")
+_ha.hide(28, 84, "HONEY")
+_ha.hide(64, 81, "RARE_CANDY")
+_ha.door("center", "center", "center", _room("unova", "HUMILAU_CITY", "center", [
+    (10, 11, _say("Audino", "Audino: Dino!", "(It's wearing a wheat crown.)", _look="mon:531")),
+    (10, 12, _say("Sore wrestler", "I was in the first round. It was against a Snorlax. That's all I remember.", _look="sheet:b2_c57.png")),
+    (4, 15, _say("Cruise passenger", "I've had pie for breakfast, pie for lunch, and I'm here because of the pie.", _look="sheet:b2_c53.png"))]))
+_ha.door("cafe", "house", "bakery", _room("kalos", "CYLLAGE_CITY", "cafe", [
+    (5, 3, {"text": "Baker", "action": "EVENT", "_look": "sheet:b2_c65.png", "event": {
+        "lines": ["Baker: Forty Harvest Pies since sunrise! What can I get you?"], "stock": ["OLD_GATEAU", "CASTELIACONE", "MOOMOO_MILK", "FRESH_WATER", "SODA_POP"]}}),
+    (20, 3, _say("Pie judge", "Pie number twelve: crisp. Pie number thirteen: also crisp. I love my job.", _look="sheet:b2_c44.png"))], title="Harvest Bakery"))
+_ha.door("cottage_e", "house", "cottage_e", _room("kalos", "SANTALUNE_CITY", "house_cafe", [
+    (7, 2, _say("Wrestler's mother", "Morgan and Rodney have been shoving each other since they were three. I had to screw the table to the floor.", _look="sheet:b2_c29.png")),
+    (4, 4, {"text": "Quilt maker", "action": "EVENT", "_look": "sheet:b2_c26.png", "event": {
+        "lines": ["Quilt maker: Festival things for wrestlers! Belts, scarves, all hand made."], "stock": ["BLACK_BELT", "SILK_SCARF", "MUSCLE_BAND", "SOFT_SAND", "HEAVY_BALL"]}})]))
+_ha.door("cottage_w", "house", "cottage_w", _room("kalos", "COUMARINE_CITY", "house_scarf", [
+    (13, 2, _say("Old wrestler", "In my day the ring was mud. When you lost, you had to be dug out!", _look="sheet:b2_c24.png")),
+    (7, 7, _say("Granddaughter", "Grandpa still practises. He pushed the fridge into the garden.", _look="sheet:b2_c8.png"))]))
+_ha.door("barn", "house", "barn", _room("kalos", "SHALOUR_CITY", "house_berry", [
+    (13, 2, _say("Farmhand", "Miltank give more milk when you sing to them. They don't like my singing. They like my brother's.", _look="sheet:b2_c68.png")),
+    (7, 6, _say("Miltank", "Miltank: Mooo.", "(It's watching television. It's the cooking show, and it looks worried.)", _look="mon:241"))], title="Sunnyside Farmhouse"))
+HARVEST_ISLAND = _ha.done(route=True, split=True)
+
 MAPS = {"HONEY_ISLAND": HONEY_ISLAND, "UNOVA_ROUTE_24": UNOVA_ROUTE_24, "HONEY_MEADOW": HONEY_MEADOW, "DECOLORE_FERRY": DECOLORE_FERRY,
         "DECOLORE_OLD_FERRY": DECOLORE_OLD_FERRY, "SCALCHOP_ISLAND": SCALCHOP_ISLAND, "SCALCHOP_COAST": SCALCHOP_COAST,
         "GRAND_SPECTRALA_ISLAND": GRAND_SPECTRALA_ISLAND, "SPECTRALA_WOODS": SPECTRALA_WOODS, "TOROM_ISLAND": TOROM_ISLAND, "TOROM_PEAK": TOROM_PEAK,
-        "DECOLORE_PIRATE_ISLES": DECOLORE_PIRATE_ISLES, "WAYFARER_ISLAND": WAYFARER_ISLAND}
+        "DECOLORE_PIRATE_ISLES": DECOLORE_PIRATE_ISLES, "WAYFARER_ISLAND": WAYFARER_ISLAND, "CAPACIA_ISLAND": CAPACIA_ISLAND,
+        "CAPACIA_HEIGHTS": CAPACIA_HEIGHTS, "CAPACIA_PORT": CAPACIA_PORT, "HARVEST_ISLAND": HARVEST_ISLAND}
 
 
 def _undrawn(o):
@@ -1240,4 +1666,15 @@ def _undrawn(o):
         o["draw"] = "none"
 
 
+def _again(o):
+    """Whoever stands for a story event ("_from_event") gets the event itself, after their own words: a battle you lost can be fought again
+    (D5b 12-21: they only spoke, so losing one left its story stuck)."""
+    for v in o.values() if isinstance(o, dict) else o if isinstance(o, list) else ():
+        _again(v)
+    if isinstance(o, dict) and o.get("_from_event") and "flag" not in o["event"]:
+        ev = json.loads(json.dumps(story_events.EVENTS[o["_from_event"]]))
+        o["event"] = dict(ev, lines=o["event"]["lines"] + (ev.get("lines") or []))
+
+
+_again(MAPS)
 _undrawn(MAPS)
