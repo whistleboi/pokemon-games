@@ -60,6 +60,8 @@ def place(game, entry, rect, scale, shrink=1.0):
     if _PLACED.get("key") != k:
         order = {"city": 0, "town": 1, "land": 2, "spot": 3}
         pins = [pygame.Rect(round(rect.x + x * scale) - 6, round(rect.y + y * scale) - 6, 12, 12) for x, y in pinned]   # (the markers)
+        pics = [pygame.Rect(round(rect.x + a * scale), round(rect.y + b * scale), round((c - a) * scale), round((d - b) * scale))
+                for a, b, c, d in entry.get("pictures") or []]   # (the landmarks a region keeps its names off: Kalos on)
         homes = [home(l, rect, scale) for l in towns]
         taken, out = [], []
         for text, x, y, kind, _key in sorted(labels, key=lambda l: order.get(l[3], 3)):
@@ -76,6 +78,7 @@ def place(game, entry, rect, scale, shrink=1.0):
                     cost = abs(dx) * (1.7 if town else 1) + abs(dy) * 1.2 + (24 if -h - 14 < dy < -3 and abs(dx) < w * .6 else 0)
                     cost += sum(200 + c.w * c.h for c in (body.clip(t) for t in taken) if c.w and c.h) * 10
                     cost += sum(c.w * c.h for c in (body.clip(t) for t in pins)) * (.15 if town else .6)
+                    cost += sum(c.w * c.h for c in (body.clip(t) for t in pics)) * .35
                     if tight:
                         cost += sum(4 for t in homes if t != own and body.inflate(16, 12).collidepoint(t)) * 60
                     if town and any(far(r, t) < far(r, own) + 8 for t in homes if t != own):   # (nearest its own town, never another)

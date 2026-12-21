@@ -3711,8 +3711,679 @@
    }
   },
   "KALOS": {
-   "file": "graphics/region_maps/kalos.png",
+   "file": "graphics/region_maps/kalos_painted.jpg",
+   "look": "painted",
    "points": {
+    "VANIVILLE_TOWN": [
+     1227,
+     1047
+    ],
+    "AQUACORDE_TOWN": [
+     1227,
+     922
+    ],
+    "SANTALUNE_CITY": [
+     1146,
+     715
+    ],
+    "LUMIOSE_CITY": [
+     972,
+     492
+    ],
+    "CAMPHRIER_TOWN": [
+     787,
+     726
+    ],
+    "CYLLAGE_CITY": [
+     379,
+     720
+    ],
+    "AMBRETTE_TOWN": [
+     466,
+     932
+    ],
+    "GEOSENGE_TOWN": [
+     232,
+     612
+    ],
+    "SHALOUR_CITY": [
+     336,
+     481
+    ],
+    "COUMARINE_CITY": [
+     673,
+     411
+    ],
+    "LAVERRE_CITY": [
+     972,
+     201
+    ],
+    "DENDEMILLE_TOWN": [
+     1266,
+     411
+    ],
+    "ANISTAR_CITY": [
+     1603,
+     503
+    ],
+    "COURIWAY_TOWN": [
+     1695,
+     590
+    ],
+    "SNOWBELLE_CITY": [
+     1548,
+     704
+    ],
+    "KILOUDE_CITY": [
+     1380,
+     1123
+    ],
+    "KALOS_POKEMON_LEAGUE": [
+     1352,
+     568
+    ],
+    "KALOS_LEAGUE_GATE": [
+     1352,
+     631
+    ],
+    "VICTORY_ROAD_KALOS": [
+     1352,
+     693
+    ],
+    "PARFUM_PALACE": [
+     586,
+     579
+    ],
+    "BATTLE_CHATEAU": [
+     635,
+     674
+    ],
+    "GLITTERING_CAVE": [
+     705,
+     927
+    ],
+    "FROST_CAVERN": [
+     1336,
+     329
+    ],
+    "REFLECTION_CAVE": [
+     262,
+     536
+    ],
+    "CONNECTING_CAVE": [
+     461,
+     720
+    ],
+    "TERMINUS_CAVE": [
+     1744,
+     498
+    ],
+    "KALOS_POWER_PLANT": [
+     744,
+     530
+    ],
+    "LOST_HOTEL": [
+     1108,
+     362
+    ],
+    "SANTALUNE_FOREST": [
+     1227,
+     802
+    ],
+    "POKEBALL_FACTORY": [
+     972,
+     130
+    ],
+    "AZURE_BAY": [
+     597,
+     340
+    ],
+    "SEA_SPIRITS_DEN": [
+     510,
+     275
+    ],
+    "POKEMON_VILLAGE": [
+     1478,
+     927
+    ],
+    "UNKNOWN_DUNGEON": [
+     1524,
+     954
+    ],
+    "GEOSENGE_FLARE_HQ": [
+     192,
+     579
+    ],
+    "KALOS_ROUTE_1": [
+     1227,
+     981
+    ],
+    "KALOS_ROUTE_2": [
+     1227,
+     859
+    ],
+    "KALOS_ROUTE_3": [
+     1179,
+     758
+    ],
+    "KALOS_ROUTE_4": [
+     1075,
+     623
+    ],
+    "KALOS_ROUTE_5": [
+     863,
+     633
+    ],
+    "KALOS_ROUTE_6": [
+     678,
+     644
+    ],
+    "KALOS_ROUTE_7": [
+     618,
+     723
+    ],
+    "KALOS_ROUTE_8": [
+     423,
+     835
+    ],
+    "KALOS_ROUTE_9": [
+     586,
+     932
+    ],
+    "KALOS_ROUTE_10": [
+     303,
+     666
+    ],
+    "KALOS_ROUTE_11": [
+     249,
+     570
+    ],
+    "KALOS_ROUTE_12": [
+     499,
+     443
+    ],
+    "KALOS_ROUTE_13": [
+     803,
+     449
+    ],
+    "KALOS_ROUTE_14": [
+     972,
+     329
+    ],
+    "KALOS_ROUTE_15": [
+     1124,
+     302
+    ],
+    "KALOS_ROUTE_16": [
+     1140,
+     449
+    ],
+    "KALOS_ROUTE_17": [
+     1434,
+     454
+    ],
+    "KALOS_ROUTE_18": [
+     1652,
+     546
+    ],
+    "KALOS_ROUTE_19": [
+     1624,
+     650
+    ],
+    "KALOS_ROUTE_20": [
+     1516,
+     824
+    ],
+    "KALOS_ROUTE_21": [
+     1445,
+     699
+    ],
+    "KALOS_ROUTE_22": [
+     1255,
+     704
+    ]
+   },
+   "labels": [
+    [
+     "Vaniville Town",
+     1227,
+     1071,
+     "town",
+     null
+    ],
+    [
+     "Aquacorde Town",
+     1227,
+     946,
+     "town",
+     null
+    ],
+    [
+     "Santalune City",
+     1146,
+     739,
+     "city",
+     null
+    ],
+    [
+     "Lumiose City",
+     972,
+     578,
+     "city",
+     null
+    ],
+    [
+     "Camphrier Town",
+     787,
+     750,
+     "town",
+     null
+    ],
+    [
+     "Cyllage City",
+     379,
+     744,
+     "city",
+     null
+    ],
+    [
+     "Ambrette Town",
+     466,
+     956,
+     "town",
+     null
+    ],
+    [
+     "Geosenge Town",
+     232,
+     636,
+     "town",
+     null
+    ],
+    [
+     "Shalour City",
+     381,
+     505,
+     "city",
+     null
+    ],
+    [
+     "Coumarine City",
+     673,
+     435,
+     "city",
+     null
+    ],
+    [
+     "Laverre City",
+     972,
+     225,
+     "city",
+     null
+    ],
+    [
+     "Dendemille Town",
+     1266,
+     435,
+     "town",
+     null
+    ],
+    [
+     "Anistar City",
+     1603,
+     527,
+     "city",
+     null
+    ],
+    [
+     "Couriway Town",
+     1695,
+     614,
+     "town",
+     null
+    ],
+    [
+     "Snowbelle City",
+     1548,
+     728,
+     "city",
+     null
+    ],
+    [
+     "Kiloude City",
+     1380,
+     1147,
+     "city",
+     null
+    ],
+    [
+     "Pokémon League",
+     1352,
+     582,
+     "spot",
+     null
+    ],
+    [
+     "Victory Road",
+     1352,
+     704,
+     "spot",
+     null
+    ],
+    [
+     "Parfum Palace",
+     586,
+     592,
+     "spot",
+     null
+    ],
+    [
+     "Battle Chateau",
+     646,
+     696,
+     "spot",
+     null
+    ],
+    [
+     "Glittering Cave",
+     705,
+     940,
+     "spot",
+     null
+    ],
+    [
+     "Frost Cavern",
+     1336,
+     342,
+     "spot",
+     null
+    ],
+    [
+     "Reflection Cave",
+     396,
+     573,
+     "spot",
+     null
+    ],
+    [
+     "Connecting Cave",
+     461,
+     734,
+     "spot",
+     null
+    ],
+    [
+     "Terminus Cave",
+     1744,
+     508,
+     "spot",
+     null
+    ],
+    [
+     "Power Plant",
+     744,
+     544,
+     "spot",
+     null
+    ],
+    [
+     "Lost Hotel",
+     1108,
+     375,
+     "spot",
+     null
+    ],
+    [
+     "Santalune Forest",
+     1244,
+     810,
+     "spot",
+     null
+    ],
+    [
+     "Poké Ball Factory",
+     972,
+     138,
+     "spot",
+     null
+    ],
+    [
+     "Azure Bay",
+     597,
+     342,
+     "spot",
+     null
+    ],
+    [
+     "Pokémon Village",
+     1478,
+     940,
+     "spot",
+     "POKEMON_VILLAGE"
+    ]
+   ],
+   "name_size": 0.84,
+   "pictures": [
+    [
+     872,
+     400,
+     1070,
+     547
+    ],
+    [
+     242,
+     317,
+     308,
+     417
+    ],
+    [
+     536,
+     540,
+     634,
+     610
+    ],
+    [
+     624,
+     629,
+     678,
+     680
+    ],
+    [
+     710,
+     646,
+     766,
+     699
+    ],
+    [
+     1190,
+     334,
+     1236,
+     392
+    ],
+    [
+     1002,
+     160,
+     1072,
+     231
+    ],
+    [
+     942,
+     92,
+     1000,
+     145
+    ],
+    [
+     703,
+     492,
+     782,
+     550
+    ],
+    [
+     142,
+     598,
+     201,
+     633
+    ],
+    [
+     248,
+     655,
+     307,
+     690
+    ],
+    [
+     1533,
+     411,
+     1585,
+     474
+    ],
+    [
+     1703,
+     568,
+     1779,
+     621
+    ],
+    [
+     1299,
+     489,
+     1405,
+     602
+    ],
+    [
+     405,
+     891,
+     455,
+     925
+    ],
+    [
+     1071,
+     696,
+     1121,
+     732
+    ],
+    [
+     1081,
+     334,
+     1130,
+     378
+    ],
+    [
+     1448,
+     921,
+     1506,
+     947
+    ],
+    [
+     671,
+     911,
+     738,
+     949
+    ],
+    [
+     1302,
+     308,
+     1369,
+     348
+    ],
+    [
+     1405,
+     1089,
+     1463,
+     1132
+    ],
+    [
+     486,
+     255,
+     532,
+     288
+    ],
+    [
+     694,
+     353,
+     749,
+     395
+    ],
+    [
+     1179,
+     774,
+     1275,
+     827
+    ],
+    [
+     228,
+     517,
+     296,
+     553
+    ],
+    [
+     426,
+     704,
+     494,
+     740
+    ],
+    [
+     1712,
+     481,
+     1780,
+     517
+    ],
+    [
+     1318,
+     680,
+     1386,
+     716
+    ]
+   ],
+   "same": {
+    "LUMIOSE_SOUTH_WEST": "LUMIOSE_CITY",
+    "LUMIOSE_NORTH": "LUMIOSE_CITY",
+    "LUMIOSE_NORTH_EAST": "LUMIOSE_CITY",
+    "LUMIOSE_PLAZAS": "LUMIOSE_CITY",
+    "LUMIOSE_PLAZAS_SOUTH": "LUMIOSE_CITY",
+    "LUMIOSE_CENTRICO": "LUMIOSE_CITY",
+    "LYSANDRE_LABS": "LUMIOSE_CITY",
+    "XEROSIC_HIDEOUT": "LUMIOSE_CITY",
+    "LUMIOSE_GATE_SOUTH": "LUMIOSE_CITY",
+    "LUMIOSE_GATE_WEST": "LUMIOSE_CITY",
+    "LUMIOSE_GATE_R13": "LUMIOSE_CITY",
+    "LUMIOSE_GATE_R14": "LUMIOSE_CITY",
+    "LUMIOSE_GATE_R16": "LUMIOSE_CITY",
+    "HYPERSPACE_LUMIOSE": "LUMIOSE_CITY",
+    "HYPERSPACE_LUMIOSE_CITY": "LUMIOSE_CITY",
+    "HYPERSPACE_LUMIOSE_SOUTH_WEST": "LUMIOSE_CITY",
+    "HYPERSPACE_LUMIOSE_NORTH": "LUMIOSE_CITY",
+    "HYPERSPACE_LUMIOSE_NORTH_EAST": "LUMIOSE_CITY",
+    "HYPERSPACE_LUMIOSE_PLAZAS": "LUMIOSE_CITY",
+    "HYPERSPACE_LUMIOSE_PLAZAS_SOUTH": "LUMIOSE_CITY",
+    "HYPERSPACE_LUMIOSE_CENTRICO": "LUMIOSE_CITY",
+    "WILD_ZONE_1": "LUMIOSE_CITY",
+    "WILD_ZONE_2": "LUMIOSE_CITY",
+    "WILD_ZONE_3": "LUMIOSE_CITY",
+    "WILD_ZONE_4": "LUMIOSE_CITY",
+    "WILD_ZONE_5": "LUMIOSE_CITY",
+    "WILD_ZONE_6": "LUMIOSE_CITY",
+    "WILD_ZONE_7": "LUMIOSE_CITY",
+    "WILD_ZONE_8": "LUMIOSE_CITY",
+    "WILD_ZONE_9": "LUMIOSE_CITY",
+    "WILD_ZONE_10": "LUMIOSE_CITY",
+    "WILD_ZONE_11": "LUMIOSE_CITY",
+    "WILD_ZONE_12": "LUMIOSE_CITY",
+    "WILD_ZONE_13": "LUMIOSE_CITY",
+    "WILD_ZONE_14": "LUMIOSE_CITY",
+    "WILD_ZONE_15": "LUMIOSE_CITY",
+    "WILD_ZONE_16": "LUMIOSE_CITY",
+    "WILD_ZONE_17": "LUMIOSE_CITY",
+    "WILD_ZONE_18": "LUMIOSE_CITY",
+    "WILD_ZONE_19": "LUMIOSE_CITY",
+    "WILD_ZONE_20": "LUMIOSE_CITY",
+    "AMBRETTE_GATE": "KALOS_ROUTE_9",
+    "DENDEMILLE_GATE_WEST": "DENDEMILLE_TOWN",
+    "DENDEMILLE_GATE_EAST": "DENDEMILLE_TOWN",
+    "ANISTAR_GATE_WEST": "ANISTAR_CITY",
+    "TERMINUS_DEPTHS": "TERMINUS_CAVE",
+    "FRIEND_SAFARI": "KILOUDE_CITY"
+   },
+   "pixel_file": "graphics/region_maps/kalos.png",
+   "pixel_points": {
     "LUMIOSE_CITY": [
      245,
      139
