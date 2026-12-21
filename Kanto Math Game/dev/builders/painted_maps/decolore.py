@@ -1,6 +1,7 @@
 """The Decolore Islands, painted in Hisui's style. No game or show ever mapped them: these are our own islands, each in the true shape it
-is walked in (its coast, high ground and buildings are its plan's: kanto_handoff/decolore_map_tools/<island>.py, in tiles). They lie in the
-order the Decolore Queen calls at them, from Unova's side in the north-east to Paladin Island on Kanto's in the south-west. The tracing copy stays outside the repo:
+is walked in (its coast, high ground and buildings are its plan's: kanto_handoff/decolore_map_tools/<island>.py, in tiles). They lie in a
+ring the show and its fans never drew either (its one view of them, in the ending "Summerly Slope", is of wooded islands scattered round open
+water, islets beside them): Jordan 12-21, "more circular would be more interesting". Paladin Island and its Tournament lie in the middle. The tracing copy stays outside the repo:
     python dev/builders/painted_maps/decolore.py "<sources>/maps/decolore_1024.png"
     python dev/builders/painted_map.py decolore "<sources>/maps/decolore_1024.png" [out.png | --wire]
 """
@@ -24,7 +25,7 @@ TREES = "palm"
 LANES_AT_SEA = True
 NAME_SIZE = .84
 CLEAR = True
-Z = 1.42   # (tracing pixels to a tile)
+Z = 1.3   # (tracing pixels to a tile)
 
 def mark(w, h, scale=1.0):
     return _mark(w, h, scale * 1.5)   # (small islands, big sketches: an old sailor's map)
@@ -32,49 +33,49 @@ def mark(w, h, scale=1.0):
 
 # island: its middle on the map, its size in tiles, its coast (and islets), its high rock, its water
 ISLES = {
-    "honey": (938, 112, 68, 96,
+    "honey": (948, 212, 68, 96,
         [[(53.5, 66), (51.5, 73), (49, 80), (44, 84), (38, 86), (30, 86.5), (22, 85), (17, 81), (14, 75), (13, 66), (13.5, 58), (12, 51), (9, 44), (6, 36), (5, 26), (7, 16), (12, 8), (20, 5), (30, 6), (38, 7.5), (46, 5), (54, 6), (60, 10), (63, 18), (63, 28), (60, 36), (57, 43), (55.5, 50), (55, 58)]],
         [[(17.5, 50), (14, 42), (12, 34), (11.5, 24), (14.5, 15), (21, 11), (28, 11.5), (32, 16), (32, 24), (32.5, 33), (35.5, 40), (38, 47), (37.5, 56.5), (36, 59), (28, 59.5), (20, 59.5), (18, 57)]], []),
-    "scalchop": (768, 98, 84, 96,
+    "scalchop": (812, 104, 84, 96,
         [[(6.5, 65), (5, 62), (3, 58.5), (2, 55), (1.5, 52), (1, 48.5), (1.5, 45), (2, 42.5), (3, 39.5), (4.5, 37), (6.5, 35), (8.5, 33), (10.5, 31), (12, 27.5), (13.5, 24), (15, 21), (17.5, 18), (20, 15.5), (23, 13.5), (26, 12), (29, 11.5), (32.5, 11), (36, 11), (39, 11.5), (42.5, 12), (46, 11), (49, 11), (52.5, 11), (56, 11.5), (59, 12.5), (62, 14.5), (65, 16.5), (67, 19), (69.5, 22), (71, 25), (72.5, 28.5), (74, 32), (76, 33.5), (78, 35.5), (80, 38), (81.5, 40.5), (82.5, 43), (83, 46), (83, 49.5), (82.5, 53), (81.5, 56), (80.5, 59.5), (78.5, 63), (58, 75), (55, 82), (50, 86.5), (34, 86.5), (29, 82), (26, 75)]],
         [[(19.5, 43), (21, 39.5), (23.5, 36.5), (26.5, 33.5), (30, 31), (33.5, 29.5), (37, 28.5), (41, 28), (45, 28), (49, 29), (52.5, 30.5), (56, 32.5), (59, 35), (61.5, 38), (64, 41), (64, 44.5), (61, 43), (58, 42), (55, 41), (52, 40), (49, 39.5), (46, 39), (43, 39), (39.5, 39), (36.5, 39.5), (33.5, 40), (30.5, 40.5), (27.5, 41.5), (24.5, 42.5), (21.5, 44)]], []),
-    "spectrala": (590, 112, 76, 116,
+    "spectrala": (948, 410, 76, 116,
         [[(26.5, 60), (18, 58.5), (10, 53), (6, 44), (5, 33), (8, 22), (14, 13), (23, 7), (34, 5), (46, 6), (57, 10), (65, 18), (69, 28), (68, 40), (62, 50), (52, 56.5), (42, 59), (35, 60.5), (33.5, 63.5), (33, 67), (33.5, 70.5), (36.5, 74), (46, 74.5), (56, 77.5), (64, 84), (66, 92), (61, 100), (52, 105.5), (42, 107), (31, 106.5), (20, 103), (11, 96), (9, 88), (13, 80), (21, 75), (26.5, 73), (29, 70.5), (29, 67), (29, 63.5)]],
         [[(51, 18.5), (56.5, 24), (57.5, 32), (54, 36), (52.5, 28), (50, 22)]], []),
-    "torom": (414, 98, 92, 104,
+    "torom": (652, 86, 92, 104,
         [[(46, 98.5), (34, 98), (22, 95), (12, 88), (7, 78), (6, 66), (8.5, 56), (6.5, 46), (7, 34), (12, 22), (20, 13), (31, 7), (44, 5), (57, 6.5), (69, 12), (78, 21), (84, 33), (84.5, 46), (82, 56), (85.5, 66), (84.5, 78), (79, 88), (69, 95), (57, 98)]],
         [[(12.5, 36), (13, 44), (20, 48.5), (33, 49), (46, 47.5), (60, 49), (72, 48), (78, 42), (78, 33), (72, 23), (64, 16), (54, 12), (42, 11), (30, 13), (20, 20)]], []),
-    "pirates": (238, 104, 88, 92,
+    "pirates": (322, 92, 88, 92,
         [[(48, 74), (41, 66), (38.5, 56), (36, 45), (36.5, 32), (41, 20), (49, 11), (60, 7), (71, 10), (79, 19), (82, 31), (81, 45), (78.5, 56), (72, 66), (62, 73), (55, 75.5)], [(9, 73), (11, 65), (18, 60.5), (28, 60.5), (35.5, 66), (37.5, 73), (33, 80), (24, 83.5), (14, 81.5)]],
         [[(47, 34), (47.5, 25), (53, 18), (61, 15), (68, 17.5), (73, 24), (74, 33), (71, 38), (65, 35), (66, 29), (62, 25), (55, 25.5), (52.5, 30), (52, 37)]], []),
-    "wayfarer": (84, 232, 84, 96,
+    "wayfarer": (166, 140, 84, 96,
         [[(41, 86), (30, 85.5), (19, 81), (11, 73), (7, 62), (8, 50), (6.5, 38), (8, 26), (14, 15), (24, 8.5), (36, 6.5), (48, 6), (60, 8.5), (70, 15), (76, 26), (77, 38), (74.5, 50), (76.5, 60), (73, 71), (64, 79.5), (53, 84.5)]],
         [[(46, 27), (47, 19), (53, 14.5), (60, 15.5), (66, 21), (68, 29), (64.5, 34.5), (57, 35.5), (50, 33)]], []),
-    "capacia": (262, 330, 96, 158,
+    "capacia": (76, 344, 96, 158,
         [[(46, 152), (33, 150), (22, 145), (13, 136), (9, 124), (11, 112), (8, 100), (10, 86), (7, 72), (9, 58), (13, 46), (11, 34), (17, 22), (28, 14), (42, 10), (56, 11), (68, 16), (77, 25), (80, 36), (78, 46), (84, 58), (87, 72), (85, 86), (88, 100), (86, 114), (82, 128), (74, 140), (60, 149)]],
         [[(16, 64), (17, 56), (27, 51), (40, 51), (47, 57), (47.5, 67), (42, 73), (30, 74), (19, 71)]], [[(56, 65), (62, 61), (71, 61.5), (76, 67), (75, 74), (68, 78), (60, 77), (55, 72)]]),
-    "harvest": (424, 316, 88, 100,
+    "harvest": (212, 540, 88, 100,
         [[(43, 94), (31, 92.5), (20, 88), (12, 79), (8, 68), (9, 56), (6.5, 44), (8, 31), (14, 19), (24, 11), (36, 7.5), (49, 7), (61, 9.5), (72, 16), (79, 27), (81, 40), (78.5, 52), (81, 64), (77, 76), (68, 86), (56, 92)]],
         [[(17, 32), (22, 24), (30, 18.5), (37, 19), (40, 25), (38, 32), (29, 36), (20, 37)]], []),
-    "frond": (578, 334, 78, 80,
+    "frond": (686, 562, 78, 80,
         [[(38, 73), (28, 72), (18, 67), (10, 58), (7, 46), (8, 33), (13, 22), (22, 13), (34, 9), (47, 9.5), (58, 15), (66, 24), (69.5, 36), (69, 48), (63, 60), (52, 69)]],
         [], []),
-    "deserted": (736, 318, 84, 110,
+    "deserted": (822, 520, 84, 110,
         [[(14, 100), (8, 88), (6, 70), (7, 52), (9, 36), (15, 22), (26, 12), (40, 8), (55, 9), (68, 16), (76, 28), (78, 44), (78, 62), (77, 80), (73, 95), (65, 101), (60, 96), (57, 93.5), (49, 95), (38, 95), (30, 93), (27, 97), (21, 102)]],
         [[(12, 93), (10, 74), (19, 70), (24, 80), (23, 93), (18, 97.5)]], []),
-    "caveisle": (908, 330, 88, 98,
+    "caveisle": (536, 560, 88, 98,
         [[(44, 91), (33, 90), (22, 85), (13, 76), (8, 63), (7, 50), (9, 36), (14, 24), (23, 14), (36, 9), (50, 8), (63, 12), (73, 20), (79, 32), (81, 46), (80, 60), (75, 72), (66, 83), (55, 89)]],
         [[(18, 40), (20, 28), (28, 20), (38, 17), (50, 16), (60, 20), (68, 28), (71, 40), (66, 45), (56, 43.5), (48, 42.5), (40, 42.5), (28, 44)]], []),
-    "cometisle": (926, 536, 84, 114,
+    "cometisle": (482, 96, 84, 114,
         [[(16, 101), (9, 90), (5, 74), (6, 56), (7, 38), (12, 20), (22, 9), (40, 4), (56, 6), (70, 14), (77, 28), (79, 46), (79, 64), (77, 82), (70, 96), (58, 102), (46, 104), (34, 104)]],
         [[(14, 68), (13, 54), (15, 36), (21, 21), (30, 13), (42, 9.5), (54, 11), (64, 19), (70, 32), (71, 48), (71, 64), (62, 71), (48, 72), (34, 72), (22, 72)]], []),
-    "observatory": (756, 552, 88, 112,
+    "observatory": (372, 552, 88, 112,
         [[(18, 99), (10, 88), (6, 72), (7, 54), (9, 36), (15, 20), (27, 10), (44, 6), (60, 9), (73, 19), (80, 34), (82, 52), (81, 72), (77, 88), (68, 97), (56, 100), (44, 102), (30, 102)]],
         [[(14.5, 58), (15, 38), (21, 24), (31, 15), (44, 11.5), (57, 14), (68, 23), (74, 36), (75, 52), (71, 61), (58, 62.5), (42, 63), (26, 63)]], []),
-    "exploud": (576, 548, 84, 92,
+    "exploud": (312, 316, 84, 92,
         [[(16, 78), (8, 66), (6, 50), (8, 34), (14, 20), (26, 11), (42, 8), (56, 9), (69, 13), (78, 24), (79, 36), (76, 44), (76, 58), (71, 71), (60, 79), (46, 82), (30, 82)]],
         [[(16, 46), (15, 36), (21, 24), (31, 16), (43, 13), (53, 14), (55, 24), (56, 36), (50, 44), (42, 47), (28, 48)]], []),
-    "paladin": (340, 558, 140, 104,
+    "paladin": (556, 326, 140, 104,
         [[(20, 92), (11, 82), (7, 66), (6, 50), (8, 34), (15, 22), (28, 13), (46, 10), (66, 11), (86, 8), (106, 9), (122, 16), (132, 30), (134, 48), (131, 66), (122, 80), (108, 88), (92, 90), (76, 91), (62, 94), (46, 95), (30, 95)]],
         [], []),
 }
@@ -92,7 +93,7 @@ PLACES = [(n, *T(i, x, y), kind) for n, i, x, y, kind in (
     ("Capacia Island", "capacia", 47, 144, "town"), ("Harvest Island", "harvest", 46, 84, "town"), ("Frond Island", "frond", 40, 64, "town"),
     ("Cave Island", "caveisle", 44, 82, "town"), ("Comet Island", "cometisle", 42, 98, "town"), ("Observatory Island", "observatory", 44, 90, "town"),
     ("Exploud Island", "exploud", 42, 76, "town"), ("Paladin Island", "paladin", 60, 84, "city"))]
-SPOTS = [("Captain's Island", *T("deserted", 42, 107), "DESERTED_ISLAND"), ("Decolore Queen", 142, 606)]
+SPOTS = [("Captain's Island", *T("deserted", 42, 107), "DESERTED_ISLAND"), ("Decolore Queen", 752, 352)]
 POINTS = {k: T(i, x, y) for k, i, x, y in (
     ("HONEY_ISLAND", "honey", 31, 74), ("UNOVA_ROUTE_24", "honey", 22, 34), ("HONEY_MEADOW", "honey", 49, 22), ("SCALCHOP_ISLAND", "scalchop", 42, 72),
     ("SCALCHOP_COAST", "scalchop", 42, 26), ("GRAND_SPECTRALA_ISLAND", "spectrala", 40, 92), ("SPECTRALA_WOODS", "spectrala", 37, 34),
@@ -100,26 +101,25 @@ POINTS = {k: T(i, x, y) for k, i, x, y in (
     ("CAPACIA_ISLAND", "capacia", 47, 126), ("CAPACIA_HEIGHTS", "capacia", 42, 74), ("CAPACIA_PORT", "capacia", 50, 32), ("HARVEST_ISLAND", "harvest", 46, 74),
     ("FROND_ISLAND", "frond", 38, 52), ("DESERTED_ISLAND", "deserted", 44, 66), ("CAVE_ISLAND", "caveisle", 44, 70), ("DECOLORE_GREAT_CAVE", "caveisle", 44, 40),
     ("COMET_ISLAND", "cometisle", 42, 78), ("CONLEY_HALL", "cometisle", 42, 48), ("OBSERVATORY_ISLAND", "observatory", 48, 76), ("EXPLOUD_ISLAND", "exploud", 42, 62),
-    ("EXPLOUD_DEN", "exploud", 42, 36), ("PALADIN_ISLAND", "paladin", 46, 64), ("PALADIN_FIELDS", "paladin", 104, 60))} | {"DECOLORE_FERRY": (142, 598)}
+    ("EXPLOUD_DEN", "exploud", 42, 36), ("PALADIN_ISLAND", "paladin", 46, 64), ("PALADIN_FIELDS", "paladin", 104, 60))} | {"DECOLORE_FERRY": (752, 344)}
 SAME = {"DECOLORE_OLD_FERRY": "DECOLORE_FERRY"}
 ROUTES = []
-# the Queen's course, island to island
-_D = {"honey": (30, 100), "scalchop": (42, 100), "spectrala": (62, 112), "torom": (46, 106), "pirates": (62, 84), "wayfarer": (42, 100), "capacia": (46, 162), "harvest": (44, 104), "frond": (40, 82),
-      "caveisle": (44, 102), "cometisle": (42, 116), "observatory": (44, 106), "exploud": (42, 90), "paladin": (124, 96)}
+# the Queen's course: once round the lagoon
 def _course(*stops):
     """A smooth line through the stops."""
-    p = [T(n, *_D[n]) if isinstance(n, str) else n for n in stops]; p = [p[0]] + p + [p[-1]]; out = []
+    p = list(stops); p = [p[0]] + p + [p[-1]]; out = []
     for a, b, c, d in zip(p, p[1:], p[2:], p[3:]):
-        for t in np.linspace(0, 1, 9)[:-1]:
+        for t in np.linspace(0, 1, 4)[:-1]:
             out.append(tuple(round(.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3), 1) for k in (0, 1)))
     return out + [p[-1]]
 
 
-SEA_ROUTES = [_course((1030, 214), "honey", (858, 196), "scalchop", (676, 186), "spectrala", (502, 196), "torom", (326, 186), "pirates", (150, 128), "wayfarer"),
-              _course("wayfarer", (150, 330), (172, 440), "capacia", (352, 436), "harvest", (504, 404), "frond", (652, 414), (736, 420), (826, 416), "caveisle"),
-              _course("caveisle", (846, 440), "cometisle"), _course("cometisle", (846, 634), "observatory", (664, 632), "exploud", (490, 600), "paladin"), _course((240, 612), (150, 596), (60, 616), (-4, 606))]
+_LOOP = [(512 + math.copysign(abs(math.cos(a)) ** .8, math.cos(a)) * 338, 322 + math.copysign(abs(math.sin(a)) ** .8, math.sin(a)) * 128) for a in np.linspace(0, 2 * math.pi, 31)]
+SEA_ROUTES = [[(round(x, 1), round(y, 1)) for x, y in _LOOP], _course((1034, 312), (940, 308), (850, 322)), _course((174, 330), (160, 420), (110, 494), (50, 524), (-6, 530)), _course((720, 226), (690, 270), (654, 312)), _course((372, 330), (420, 338), (456, 332))]
 RIVERS = []
 HILLS = SNOWS = []
+ISLETS = ((880, 196, 8, 6), (1000, 300, 7, 5), (736, 150, 7, 5), (728, 30, 9, 6), (566, 34, 8, 6), (404, 40, 7, 5), (398, 54, 4, 3), (240, 196, 9, 6), (252, 208, 4, 3), (90, 86, 10, 7), (104, 98, 4, 3), (22, 206, 7, 5), (150, 440, 8, 6), (292, 486, 7, 5),
+          (452, 474, 8, 6), (612, 486, 8, 5), (756, 480, 7, 5), (890, 594, 10, 7), (904, 606, 4, 3), (1004, 520, 8, 6), (420, 268, 9, 6), (408, 276, 4, 3), (664, 392, 8, 6), (236, 362, 8, 6), (380, 384, 5, 4))   # (x, y, half width, half height)
 WOODS = (("honey", 26, 14, 34, 20), ("honey", 46, 44, 18, 26), ("scalchop", 72, 46, 14, 18), ("scalchop", 12, 46, 14, 18), ("spectrala", 38, 30, 66, 52), ("torom", 74, 62, 18, 30), ("torom", 16, 74, 14, 26),
          ("pirates", 58, 14, 34, 12), ("pirates", 48, 56, 14, 22), ("wayfarer", 60, 24, 36, 30), ("wayfarer", 20, 32, 24, 34), ("capacia", 30, 116, 34, 40), ("capacia", 66, 112, 24, 34), ("capacia", 66, 52, 30, 16), ("harvest", 24, 22, 36, 26), ("harvest", 68, 56, 24, 20),
          ("frond", 38, 24, 48, 24), ("frond", 64, 40, 16, 24), ("deserted", 24, 66, 28, 30), ("deserted", 64, 66, 26, 34), ("deserted", 44, 16, 44, 12), ("caveisle", 22, 64, 28, 40), ("caveisle", 68, 66, 24, 36), ("cometisle", 16, 82, 18, 34), ("cometisle", 68, 82, 18, 34),
@@ -128,7 +128,7 @@ TOWN_STYLE = {n: "none" for n, *_ in PLACES}
 SHIFT = {}
 EXTRA_LABELS = []
 BIG_PEAKS = []
-CLOUDS = [(60, 30, 260), (1890, 10, 160), (40, -70, 260), (1890, -20, 180), (90, 830, 200)]
+CLOUDS = [(60, 40, 260), (1880, 30, 220), (60, -50, 260), (1880, -60, 230)]
 ROUTE_AT = {}
 
 
@@ -165,6 +165,8 @@ def trace(out):
         for shapes, c in ((rock, (150, 130, 90)), (water, (60, 120, 200))):
             for pts in shapes:
                 d.polygon([tuple(v * big for v in T(k, *p)) for p in pts], fill=c)
+    for n, (x, y, w, h) in enumerate(ISLETS):
+        d.polygon([tuple(v * big for v in p) for p in ((x + math.cos(a) * w * 1.6 * (1 + .2 * math.sin(3 * a + n)), y + math.sin(a) * h * 1.6 * (1 + .2 * math.cos(2 * a + n))) for a in np.linspace(0, 6.1, 22))], fill=(110, 170, 90))
     x0, y0 = T("spectrala", 32, 52); x1, y1 = T("spectrala", 44, 76)   # (the sandbar: wide enough to see)
     d.rectangle([v * big for v in (x0, y0, x1, y1)], fill=(110, 170, 90))
     im.resize(ART, Image.LANCZOS).save(out); print(out)
@@ -435,7 +437,7 @@ _PUT = (("crags", "honey", 24, 40), ("meadow", "honey", 49, 28), ("honeytown", "
         ("star", "deserted", 45, 46), ("wreck", "deserted", 42, 96), ("greatcave", "caveisle", 43, 48), ("cavehut", "caveisle", 47, 84), ("comet", "cometisle", 42, 64), ("dome", "observatory", 46, 42),
         ("obstown", "observatory", 43, 90), ("den", "exploud", 38, 50), ("picnic", "exploud", 46, 76), ("light", "paladin", 26, 44), ("arena", "paladin", 62, 64), ("palatown", "paladin", 48, 88), ("fields", "paladin", 107, 76))
 MARKS = {k: globals()[k] for k, *_ in _PUT} | {"queen": queen}
-LANDMARKS = [(k, *T(i, x, y)) for k, i, x, y in _PUT] + [("queen", 142, 598)]
+LANDMARKS = [(k, *T(i, x, y)) for k, i, x, y in _PUT] + [("queen", 752, 344)]
 
 if __name__ == "__main__":
     trace(sys.argv[1])
