@@ -656,6 +656,47 @@ def landmark(layer, kind, x, y, rng):
             sketch(td, [T(-32, 6), T(26, 6)], rng, Z, (236, 244, 240, 220), jit=Z * .3)
         tile_draw(layer, x, y, 82, 60, fn, rng)
 
+    elif kind == "volcano":   # (Mt. Ember: a broad dark cone, its crater glowing, smoke drifting off)
+        def fn(td, T_, Z):
+            def T(px, py):
+                return T_(px * 1.3, py * 1.3)
+            for sx, sy, sr in ((3, -96, 8), (12, -105, 10), (25, -111, 8)):
+                td.ellipse([*T(sx - sr, sy - sr * .7), *T(sx + sr, sy + sr * .7)], fill=(226, 218, 202, 215))
+                sketch(td, [T(sx - sr, sy), T(sx - sr * .5, sy - sr * .7), T(sx + sr * .5, sy - sr * .7), T(sx + sr, sy)], rng, Z, INK + (110,), jit=Z * .4)
+            cone = [T(-62, 0), T(-44, -20), T(-30, -46), T(-17, -80), T(-8, -76), T(3, -79), T(16, -82), T(29, -48), T(46, -19), T(64, 0)]
+            td.polygon(cone, fill=(182, 150, 108, 255))
+            td.polygon([T(4, -79), T(16, -82), T(29, -48), T(46, -19), T(64, 0), T(18, 0), T(10, -38)], fill=(134, 104, 82, 255))
+            td.polygon([T(-62, 0), T(-44, -20), T(-30, -12), T(-8, -18), T(14, -10), T(46, -19), T(64, 0)], fill=(136, 146, 92, 255))
+            td.polygon([T(-17, -80), T(-8, -76), T(3, -79), T(16, -82), T(8, -86), T(-9, -85)], fill=(206, 92, 58, 255))
+            for run in ([(-8, -77), (-11, -62), (-7, -50)], [(4, -78), (7, -60), (3, -44), (8, -34)]):   # (lava down its face)
+                sketch(td, [T(*q) for q in run], rng, Z * 3, (212, 104, 62, 255), jit=Z * .3)
+            for run in ([(-24, -52), (-34, -28)], [(-15, -60), (-20, -30)], [(22, -56), (30, -28)], [(30, -34), (42, -14)], [(14, -44), (18, -18)]):
+                sketch(td, [T(*q) for q in run], rng, Z, INK + (150,), jit=Z * .4)
+            sketch(td, [T(-17, -80), T(-9, -85), T(8, -86), T(16, -82)], rng, Z + 1, INK + (235,), jit=Z * .3)
+            sketch(td, cone, rng, Z + 1, INK + (245,), jit=Z * .5)
+        tile_draw(layer, x, y, 180, 164, fn, rng)
+    elif kind == "crags":   # (a few small peaks, on islands too small for the painted ranges)
+        d = ImageDraw.Draw(layer)
+        for dx, dy, s in ((-15, -7, 30), (17, -5, 27), (1, 0, 34)):
+            peak(d, x + dx, y + dy, s, False, rng, layer)
+    elif kind == "villa":   # (Selphy's house on Resort Gorgeous)
+        house(ImageDraw.Draw(layer), x, y, 18, (196, 110, 150), rng, True)
+    elif kind == "pillar":   # (the Memorial Pillar: a stone on its stepped foot)
+        def fn(td, T, Z):
+            box3(td, T, Z, rng, -13, 11, -5, 0, 6, -4, (196, 188, 170), (156, 148, 132), (212, 204, 186))
+            box3(td, T, Z, rng, -6, 4, -36, -6, 4, -3, (214, 208, 194), (168, 160, 146), (226, 220, 206))
+            sketch(td, [T(-3, -28), T(1, -28)], rng, Z, INK + (170,), jit=Z * .2)
+            sketch(td, [T(-3, -23), T(1, -23)], rng, Z, INK + (170,), jit=Z * .2)
+        tile_draw(layer, x, y, 44, 52, fn, rng)
+    elif kind == "trainer_tower":   # (Trainer Tower: a tall pale tower block, blue window bands and a flat blue roof)
+        def fn(td, T, Z):
+            box3(td, T, Z, rng, -19, 13, -11, 0, 9, -6, (214, 204, 184), (168, 156, 138), (120, 146, 178))
+            box3(td, T, Z, rng, -13, 7, -58, -12, 8, -5, (228, 220, 204), (180, 170, 154), (96, 130, 176))
+            for wy in range(-52, -14, 8):
+                td.rectangle([*T(-10, wy), *T(4, wy + 4)], fill=(108, 146, 184, 255))
+            td.rectangle([*T(-7, -8), *T(1, 0)], fill=(92, 70, 58, 255))
+        tile_draw(layer, x, y, 60, 78, fn, rng)
+
 
 def trail(d, pts, sea=False):
     """A route: a dotted ink trail (over the sea, a dashed lane)."""
