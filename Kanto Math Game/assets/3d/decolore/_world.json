@@ -75,5 +75,38 @@
 62
 ],
 "world": "decolore"
+},
+"TOROM_ISLAND": {
+"at": [
+560,
+212
+],
+"size": [
+92,
+52
+],
+"world": "decolore"
+},
+"TOROM_PEAK": {
+"at": [
+560,
+160
+],
+"size": [
+92,
+52
+],
+"world": "decolore"
+},
+"DECOLORE_PIRATE_ISLES": {
+"at": [
+690,
+170
+],
+"size": [
+88,
+92
+],
+"world": "decolore"
 }
 }

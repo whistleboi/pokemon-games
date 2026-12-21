@@ -837,18 +837,6 @@
         {
           "text": "Poke Mart",
           "action": "SHOP"
-        },
-        {
-          "text": "Professor Oak's Visit",
-          "action": "EVENT",
-          "color": "GOLD",
-          "event": {
-            "lines": [
-              "Professor Oak is here, chasing a Rotom that slips in and out of every machine on the island!",
-              "Oak: Rotom take over appliances and change form. Torom Peak is full of them!"
-            ],
-            "flag": "decolore_met_oak"
-          }
         }
       ],
       "travel_options": [
@@ -863,7 +851,20 @@
           "target_area": "TOROM_PEAK"
         }
       ],
-      "next_area": "DECOLORE_FERRY"
+      "next_area": "DECOLORE_FERRY",
+      "battle_type": "ocean",
+      "surf_pool_percentages": "DECOLORE_TOROM_SURF_PERCENTAGES",
+      "extra_stock": [
+        {
+          "item": "THUNDER_STONE"
+        },
+        {
+          "item": "MAGNET"
+        },
+        {
+          "item": "QUICK_BALL"
+        }
+      ]
     },
     "TOROM_PEAK": {
       "area_type": "wild_route",
@@ -886,7 +887,12 @@
           ],
           "rewards": {
             "balls": 4
-          }
+          },
+          "levels": [
+            60,
+            60,
+            61
+          ]
         },
         {
           "name": "Poke Fan Rita",
@@ -899,7 +905,12 @@
           ],
           "rewards": {
             "balls": 4
-          }
+          },
+          "levels": [
+            60,
+            60,
+            61
+          ]
         },
         {
           "name": "Engineer Ohm",
@@ -912,7 +923,30 @@
           ],
           "rewards": {
             "balls": 4
-          }
+          },
+          "levels": [
+            60,
+            61,
+            61
+          ]
+        },
+        {
+          "name": "Hiker Grit",
+          "class": "HIKER",
+          "sprite": "hiker.png",
+          "team": [
+            553,
+            76,
+            530
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            61,
+            61,
+            62
+          ]
         }
       ],
       "route_menu": [
@@ -942,7 +976,9 @@
           "color": "RED"
         }
       ],
-      "next_area": "TOROM_ISLAND"
+      "next_area": "TOROM_ISLAND",
+      "can_fish": true,
+      "surf_pool_percentages": "DECOLORE_TOROM_SURF_PERCENTAGES"
     },
     "PALADIN_ISLAND": {
       "area_type": "town",
@@ -1257,7 +1293,7 @@
       "route_name": "Pirate Isles",
       "region": "UNOVA",
       "subregion": "DECOLORE",
-      "level": 61,
+      "level": 63,
       "battle_type": "water",
       "min_rounds": 2,
       "wild_pool_percentages": "DECOLORE_DECOLORE_PIRATE_ISLES_PERCENTAGES",
@@ -1269,11 +1305,70 @@
           "team": [
             554,
             554,
-            554
+            555
           ],
           "rewards": {
             "balls": 3
-          }
+          },
+          "levels": [
+            61,
+            61,
+            63
+          ]
+        },
+        {
+          "name": "Black Belt Reef",
+          "class": "BLACK_BELT",
+          "sprite": "blackbelt.png",
+          "team": [
+            62,
+            560,
+            538
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            62,
+            62,
+            63
+          ]
+        },
+        {
+          "name": "Swimmer Isla",
+          "class": "SWIMMER",
+          "sprite": "swimmer_f.png",
+          "team": [
+            593,
+            131,
+            121
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            62,
+            62,
+            63
+          ]
+        },
+        {
+          "name": "Sailor Dexter",
+          "class": "SAILOR",
+          "sprite": "sailor.png",
+          "team": [
+            99,
+            581,
+            565
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            62,
+            62,
+            63
+          ]
         }
       ],
       "route_menu": [
@@ -1296,38 +1391,6 @@
           "color": "GREEN"
         },
         {
-          "text": "BATTLE OFFICER JENNY",
-          "action": "EVENT",
-          "color": "GOLD",
-          "flag_condition": "not decolore_officer_jenny",
-          "event": {
-            "lines": [
-              "Officer Jenny: Pirates have been raiding the islands. Help me test my sea team before we go after them!"
-            ],
-            "flag": "decolore_officer_jenny",
-            "battle": {
-              "name": "Officer Jenny",
-              "class": "TRAINER",
-              "sprite": "officer.png",
-              "team": [
-                159,
-                184,
-                224,
-                580
-              ],
-              "is_boss_battle": true,
-              "rewards": {
-                "balls": 6
-              },
-              "dialogue": {
-                "player_won": [
-                  "Officer Jenny: You'd make a fine officer!"
-                ]
-              }
-            }
-          }
-        },
-        {
           "text": "Decolore Ferry",
           "action": "EXIT",
           "target_area": "DECOLORE_FERRY",
@@ -1335,7 +1398,20 @@
           "color": "RED"
         }
       ],
-      "next_area": "DECOLORE_FERRY"
+      "next_area": "DECOLORE_FERRY",
+      "can_fish": true,
+      "surf_pool_percentages": "DECOLORE_PIRATE_SURF_PERCENTAGES",
+      "extra_stock": [
+        {
+          "item": "NET_BALL"
+        },
+        {
+          "item": "DIVE_BALL"
+        },
+        {
+          "item": "WATER_STONE"
+        }
+      ]
     },
     "WAYFARER_ISLAND": {
       "area_type": "wild_route",
@@ -2189,6 +2265,287 @@
       ]
     },
     {
+      "id": "decolore_m11",
+      "type": "MAIN",
+      "title": "Lights Out at Lunch",
+      "description": "On Torom Island the lights go out every day at noon, and the island's playful Rotom have vanished. An old friend is looking into it.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_sp_done",
+        "flag_not": "dc_to_plant"
+      },
+      "completed_flag": "dc_to_plant",
+      "target": "TOROM_ISLAND",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "DECOLORE_FERRY",
+          "at": [
+            23,
+            74
+          ],
+          "label": "Porter, to Torom Island",
+          "done": "visited_TOROM_ISLAND"
+        },
+        {
+          "area": "TOROM_ISLAND",
+          "at": [
+            48,
+            28
+          ],
+          "label": "Professor Oak",
+          "done": "dc_to_oak"
+        },
+        {
+          "area": "TOROM_ISLAND",
+          "room": "plant",
+          "at": [
+            13,
+            10
+          ],
+          "label": "The power plant's chief",
+          "done": "dc_to_plant"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m12",
+      "type": "MAIN",
+      "title": "Three Strange Cables",
+      "description": "Somebody has clipped cables on to three of the island's power towers: one by the playground, two on Torom Peak.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_to_plant",
+        "flag_not": "dc_to_crew"
+      },
+      "completed_flag": "dc_to_crew",
+      "target": "TOROM_PEAK",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "TOROM_ISLAND",
+          "at": [
+            72,
+            7
+          ],
+          "label": "The tower by the playground",
+          "done": "dc_to_cable1"
+        },
+        {
+          "area": "TOROM_PEAK",
+          "at": [
+            23,
+            35
+          ],
+          "label": "The west tower",
+          "done": "dc_to_cable2"
+        },
+        {
+          "area": "TOROM_PEAK",
+          "at": [
+            61,
+            30
+          ],
+          "label": "The east tower",
+          "done": "dc_to_cable3"
+        },
+        {
+          "area": "TOROM_PEAK",
+          "at": [
+            45,
+            28
+          ],
+          "label": "The big mast at the top",
+          "done": "dc_to_crew"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m13",
+      "type": "MAIN",
+      "title": "The Appliance Playground",
+      "description": "The power is back, and so are the Rotom. Professor Oak is waiting for you at the playground.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_to_crew",
+        "flag_not": "dc_to_done"
+      },
+      "completed_flag": "dc_to_done",
+      "target": "TOROM_ISLAND",
+      "region": "UNOVA",
+      "reward": "A Magnet, Rare Candies + Max Revives",
+      "steps": [
+        {
+          "area": "TOROM_ISLAND",
+          "at": [
+            62,
+            13
+          ],
+          "label": "Professor Oak, at the playground",
+          "done": "dc_to_done"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m14",
+      "type": "MAIN",
+      "title": "The Pirates of Decolore",
+      "description": "Pirates have robbed the Decolore Queen of its cakes, and three islanders of much more. Officer Jenny can't find their cove.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_to_done",
+        "flag_not": "dc_pi_cave"
+      },
+      "completed_flag": "dc_pi_cave",
+      "target": "DECOLORE_PIRATE_ISLES",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "DECOLORE_FERRY",
+          "at": [
+            23,
+            74
+          ],
+          "label": "Porter, to the Pirate Isles",
+          "done": "visited_DECOLORE_PIRATE_ISLES"
+        },
+        {
+          "area": "DECOLORE_PIRATE_ISLES",
+          "at": [
+            25,
+            73
+          ],
+          "label": "Officer Jenny",
+          "done": "dc_pi_in"
+        },
+        {
+          "area": "DECOLORE_PIRATE_ISLES",
+          "at": [
+            56,
+            70
+          ],
+          "label": "The fisherman",
+          "done": "dc_pi_clue1"
+        },
+        {
+          "area": "DECOLORE_PIRATE_ISLES",
+          "at": [
+            49,
+            65
+          ],
+          "label": "The snack seller",
+          "done": "dc_pi_clue2"
+        },
+        {
+          "area": "DECOLORE_PIRATE_ISLES",
+          "at": [
+            73,
+            40
+          ],
+          "label": "The fruit farmer",
+          "done": "dc_pi_clue3"
+        },
+        {
+          "area": "DECOLORE_PIRATE_ISLES",
+          "at": [
+            59,
+            28
+          ],
+          "label": "The hollow in the dark rocks",
+          "done": "dc_pi_cave"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m15",
+      "type": "MAIN",
+      "title": "The Hidden Cove",
+      "description": "The pirates are four Pokemon that nobody came back for. Their captain, a Croconaw, wants a battle, two against two.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_pi_cave",
+        "flag_not": "dc_pi_storm"
+      },
+      "completed_flag": "dc_pi_storm",
+      "target": "DECOLORE_PIRATE_ISLES",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "DECOLORE_PIRATE_ISLES",
+          "room": "cove",
+          "at": [
+            19,
+            11
+          ],
+          "label": "Croconaw, in the cove",
+          "done": "dc_pi_gang"
+        },
+        {
+          "area": "DECOLORE_PIRATE_ISLES",
+          "room": "cove",
+          "at": [
+            19,
+            11
+          ],
+          "label": "Croconaw, and the three Darumaka out at sea",
+          "done": "dc_pi_storm"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m16",
+      "type": "MAIN",
+      "title": "Sorry, and Thank You",
+      "description": "The pirates want to give back everything they took. Then Officer Jenny has something to ask them.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_pi_storm",
+        "flag_not": "dc_pi_done"
+      },
+      "completed_flag": "dc_pi_done",
+      "target": "DECOLORE_PIRATE_ISLES",
+      "region": "UNOVA",
+      "reward": "Coast Guard boat rides, Rare Candies + Nuggets",
+      "steps": [
+        {
+          "area": "DECOLORE_PIRATE_ISLES",
+          "at": [
+            56,
+            70
+          ],
+          "label": "The fisherman",
+          "done": "dc_pi_back1"
+        },
+        {
+          "area": "DECOLORE_PIRATE_ISLES",
+          "at": [
+            49,
+            65
+          ],
+          "label": "The snack seller",
+          "done": "dc_pi_back2"
+        },
+        {
+          "area": "DECOLORE_PIRATE_ISLES",
+          "at": [
+            73,
+            40
+          ],
+          "label": "The fruit farmer",
+          "done": "dc_pi_back3"
+        },
+        {
+          "area": "DECOLORE_PIRATE_ISLES",
+          "at": [
+            25,
+            73
+          ],
+          "label": "Officer Jenny",
+          "done": "dc_pi_done"
+        }
+      ]
+    },
+    {
       "id": "decolore_m4",
       "type": "SIDE",
       "title": "The Paladin Tournament",
@@ -2244,18 +2601,19 @@
   "DECOLORE_TOROM_PEAK_PERCENTAGES": {
     "479": 12,
     "81": 10,
-    "82": 6,
+    "82": 5,
     "462": 2,
-    "125": 8,
+    "125": 7,
     "466": 2,
-    "100": 10,
+    "100": 9,
     "101": 5,
-    "599": 10,
+    "599": 9,
     "600": 4,
-    "602": 8,
-    "587": 10,
-    "595": 10,
-    "596": 4
+    "602": 7,
+    "587": 9,
+    "595": 9,
+    "596": 4,
+    "694": 6
   },
   "DECOLORE_PALADIN_FIELDS_PERCENTAGES": {
     "25": 8,
@@ -2272,14 +2630,14 @@
     "587": 5
   },
   "DECOLORE_DECOLORE_PIRATE_ISLES_PERCENTAGES": {
-    "554": 20,
-    "223": 20,
-    "224": 10,
+    "554": 25,
     "98": 15,
     "99": 5,
     "580": 15,
-    "131": 5,
-    "90": 10
+    "557": 12,
+    "183": 10,
+    "278": 12,
+    "688": 6
   },
   "DECOLORE_WAYFARER_ISLAND_PERCENTAGES": {
     "10": 20,
@@ -2363,6 +2721,23 @@
     "73": 10,
     "90": 15,
     "170": 12,
+    "690": 8
+  },
+  "DECOLORE_TOROM_SURF_PERCENTAGES": {
+    "170": 30,
+    "171": 8,
+    "72": 20,
+    "592": 20,
+    "320": 12,
+    "690": 10
+  },
+  "DECOLORE_PIRATE_SURF_PERCENTAGES": {
+    "223": 25,
+    "224": 10,
+    "90": 20,
+    "131": 5,
+    "72": 20,
+    "592": 12,
     "690": 8
   }
 }
