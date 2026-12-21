@@ -1,25 +1,39 @@
 """The trading screen (12-15; the rules are src/world/trading.py's): the day's Wonder Trade, and the Version Trade where wild
-Pokemon go by version. It opens off the MENU's TRADE in the device's own colours, or from Hisui's notice board in wood and
+Pokemon go by version. It opens off the MENU's TRADE in gold and leather, or from Hisui's notice board in wood and
 paper. The boxes, the picking and the trade itself are the PSS's (src/states/kalos_pss.py)."""
 import pygame
 
 from src.states.base import GameState
-from src.states.kalos_pss import BLUE, GREEN, PURPLE, RED, WHITE, PssButton, PssState, _across
+from src.states.kalos_pss import BLUE, GREEN, PURPLE, RED, PssButton, PssState
+from src.ui import rpg
 from src.world import kalos_pss as pss
 from src.world import trading
 
 SIZE = (940, 560)
-PLAIN = {"back": (16, 32, 52), "card": (26, 48, 76), "line": (72, 118, 166), "ink": (236, 242, 250), "dim": (150, 176, 206)}
+PLAIN = {"back": rpg.LEATHER, "card": rpg.LEATHER_DARK, "line": rpg.GOLD_DARK, "ink": rpg.INK, "dim": rpg.INK_DIM}   # (Royal: 12-21)
 WOOD = {"back": (104, 70, 42), "card": (240, 226, 192), "line": (66, 42, 24), "ink": (58, 38, 24), "dim": (120, 92, 64)}
 
 
+class TradeButton(PssButton):
+    """The PSS's button in gold and leather."""
+    def draw(self, to):
+        if self.visible:
+            rpg.plate(to, self.rect, self.text, self.font, self.bg_color, gem=self.rect.w > 200)
+
+
 class TradeState(PssState):
+    Button, box_ink = TradeButton, rpg.INK
+
+    def _box_back(self, to, r):
+        rpg.gilded_frame(to, r, self.accent, radius=14)
+
     def __init__(self, game, back, field):
         GameState.__init__(self, game)
         self.back_to, self.field = back, field   # (where BACK goes; the map itself)
         self.region = trading.region_of(game.story_manager)
         self.board = self.region == "HISUI"
-        self.look = WOOD if self.board else {**PLAIN, **{k: v for k, v in (getattr(back, "dev", None) or {}).items() if k in PLAIN}}
+        self.look = WOOD if self.board else PLAIN
+        self.accent = rpg.region_color(self.region)
         self.backdrop = getattr(back, "backdrop", None) or game.screen.copy()
         self.glass = pygame.Rect((game.width - SIZE[0]) // 2, (game.height - SIZE[1]) // 2, *SIZE)
         self.ask = self.trade = None
@@ -44,12 +58,12 @@ class TradeState(PssState):
         c = self.cards[0]
         out = []
         if not self.rec["wonder"]:
-            out.append(PssButton((c.x + 40, c.bottom - 62, c.w - 80, 46), "PIN UP A NOTICE" if self.board else "SEND A POKEMON", f["label"], self.wonder, PURPLE))
+            out.append(TradeButton((c.x + 40, c.bottom - 62, c.w - 80, 46), "PIN UP A NOTICE" if self.board else "SEND A POKEMON", f["label"], self.wonder, PURPLE))
         if self.tally is not None and self.rec["offer"]:
             c = self.cards[1]
-            out.append(PssButton((c.x + 40, c.bottom - 62, c.w - 80, 46), "MAKE THIS TRADE", f["label"], self.offer, BLUE))
-        out.append(PssButton((g.x + 18, g.bottom - 52, 130, 38), "BACK", f["label"], self.back, (70, 92, 132)))
-        out.append(PssButton((g.right - 148, g.bottom - 52, 130, 38), "HELP", f["label"], self.help, (70, 92, 132)))
+            out.append(TradeButton((c.x + 40, c.bottom - 62, c.w - 80, 46), "MAKE THIS TRADE", f["label"], self.offer, BLUE))
+        out.append(TradeButton((g.x + 18, g.bottom - 52, 130, 38), "BACK", f["label"], self.back, self.accent))
+        out.append(TradeButton((g.right - 148, g.bottom - 52, 130, 38), "HELP", f["label"], self.help, self.accent))
         self.buttons = out
         self._pics = {k: self._pic(species=self.rec["offer"][k]) for k in ("want", "give")} if self.rec["offer"] else {}
         self._show()
@@ -110,14 +124,11 @@ class TradeState(PssState):
         shade = pygame.Surface(to.get_size(), pygame.SRCALPHA)
         shade.fill((8, 12, 22, 150))
         to.blit(shade, (0, 0))
-        pygame.draw.rect(to, look["line"], g.inflate(16, 16), border_radius=18)
-        pygame.draw.rect(to, look["back"], g, border_radius=12)
+        rpg.gilded_frame(to, g.inflate(20, 20), self.accent, radius=14)
         if self.board:   # (its planks)
-            for y in range(g.y + 70, g.bottom - 10, 70):
-                pygame.draw.line(to, look["line"], (g.x + 4, y), (g.right - 4, y), 2)
+            to.blit(rpg.material(g.size, "wood", look["back"]), g)
         title, under = trading.NAMES[self.region]
-        light = WHITE if self.board else look["ink"]
-        self._text(to, title, f["button"], g.x + 22, g.y + 12, light)
+        rpg.gold_text(to, title, f["button"], g.x + 22, g.y + 28, color=rpg.GOLD_LIGHT)
         self._text(to, under, f["caption"], g.x + 24, g.y + 46, (226, 206, 170) if self.board else look["dim"])
         if self.tally is not None:
             word = "Other version's caught: %d / %d" % self.tally
@@ -134,15 +145,18 @@ class TradeState(PssState):
             self._box(to, f) if self.ask else self._trade(to, f)
 
     def _sheet(self, to, f, r, title, col):
-        pygame.draw.rect(to, self.look["line"], r.move(0, 3), border_radius=12)
-        pygame.draw.rect(to, self.look["card"], r, border_radius=12)
         if self.board:
+            pygame.draw.rect(to, (40, 24, 12), r.move(4, 6), border_radius=4)
+            to.blit(rpg.material(r.size, "paper", self.look["card"]), r)
+            pygame.draw.rect(to, (176, 150, 104), r, 2)
             for x in (r.x + 16, r.right - 16):
                 pygame.draw.circle(to, (186, 52, 44), (x, r.y + 14), 6)
             self._text(to, title, f["label"], r.centerx, r.y + 10, self.look["ink"], mid=True)
         else:
-            to.blit(_across((r.w - 24, 34), col, tuple(min(255, c + 50) for c in col)), (r.x + 12, r.y + 10))
-            self._text(to, title, f["label"], r.centerx, r.y + 15, WHITE, mid=True)
+            rpg.gilded_frame(to, r, col, fill=rpg.LEATHER_DARK, shadow=False)
+            band = pygame.Rect(r.x + 18, r.y + 14, r.w - 36, 38)
+            rpg.enamel(to, band, col)
+            rpg.ink_text(to, title, f["label"], band.centerx, band.centery, align="center")
 
     def _rows(self, to, f, lines, r, y, color):
         from src.ui.dialogue import wrap_text

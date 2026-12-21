@@ -460,7 +460,22 @@
       {"mission": "decolore_m0", "title": "All Aboard", "say": "A cruise to the Decolore Islands. But Prime Pier has one boat too many, and the free tickets are for the wrong one."},
       {"mission": "decolore_m1", "title": "The Sweetest Prize", "say": "The first stop of the Decolore cruise smells of honey. A TV crew by the dock is handing out lottery tickets, and yours is a winner."},
       {"mission": "decolore_m2", "title": "Three Berries and a Jar of Honey", "say": "The crew ran, the swarm is gone, and a Miltank can't move. Somebody down in the meadow must be missing it."},
-      {"mission": "decolore_m3", "title": "The Honey Buffet", "say": "Honey cake, honey pudding, honey soda. The Pokemon Center has never smelled this good."}
+      {"mission": "decolore_m3", "title": "The Honey Buffet", "say": "Honey cake, honey pudding, honey soda. The Pokemon Center has never smelled this good."},
+      {"mission": "decolore_m5", "title": "Five Events and an Oshawott", "say": "The whole of Scalchop Island is polishing its shells. The festival has five events, and it will lend anyone an Oshawott."},
+      {"mission": "decolore_m6", "title": "Scalchops That Buzz", "say": "Five scalchops flew over the pool with nobody throwing them. The masked contestant ran for the hills."},
+      {"mission": "decolore_m7", "title": "The Scalchop King", "say": "The toys are switched off and the band is tuning up. Cadbury and Caesar have won three years running."},
+      {"mission": "decolore_m8", "title": "Giants in the Mist", "say": "Grand Spectrala is nearly empty. Between it and the Islet there is only sea, until the tide goes out."},
+      {"mission": "decolore_m9", "title": "The Nurse Who Isn't There", "say": "The giants were only fog. But who switches on the lights in a Center that closed years ago?"},
+      {"mission": "decolore_m10", "title": "The Lights Come On", "say": "A Zoroark, a Zorua and a Nurse Joy, all under one leaky roof. All it needs is a good tidy."},
+      {"mission": "decolore_m11", "title": "Lights Out at Lunch", "say": "Click, and Torom Island goes dark. Professor Oak has come a long way to meet a Rotom, and there isn't one to be found."},
+      {"mission": "decolore_m12", "title": "Three Strange Cables", "say": "Two cables on each tower say TOROM POWER. The third is wrapped in striped tape from a TV studio."},
+      {"mission": "decolore_m13", "title": "Everybody Plugged In", "say": "The microwave hums, the fan spins, and the mower is chasing its own tail. The Rotom are home."},
+      {"mission": "decolore_m14", "title": "The Pirates of Decolore", "say": "Webbed footprints, a squirt of ink, a bubbly voice in the rocks. What sort of pirates are these?"},
+      {"mission": "decolore_m15", "title": "Left on the Dock", "say": "A battle lost, a day too late to evolve. Four Pokemon were left behind for four silly reasons, so they made a crew of their own."},
+      {"mission": "decolore_m16", "title": "The Decolore Coast Guard", "say": "One boat, one stall of snacks, two rows of Berries, and four very sorry faces."},
+      {"mission": "decolore_m17", "title": "The Last Caterpie", "say": "Every other Metapod in the meadow has hatched. This one hasn't even stopped napping."},
+      {"mission": "decolore_m18", "title": "Growing Up Fast", "say": "Six trees on one string, one very warm brown rock, and a Caterpie that didn't run away."},
+      {"mission": "decolore_m19", "title": "When the Wind Turns", "say": "Hundreds of wings, and one of them looked back."}
     ]}
   ],
   "KALOS": [

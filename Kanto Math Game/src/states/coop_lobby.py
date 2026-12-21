@@ -8,8 +8,7 @@ from src.coop import session as sess
 from src.coop import world
 from src.net import discovery
 from src.states.base import GameState
-from src.ui import theme
-from src.ui.panels import CommandButton
+from src.ui import rpg, theme
 
 WHY = {"invalid": "That name or password didn't match.", "full": "That session is full.",
        "closed": "That session isn't taking new players.", "denied": "The host said no.",
@@ -46,18 +45,18 @@ class CoopState(GameState):
         self.entered = False
         self._found = None
         w = game.width
-        self.btn_back = CommandButton((16, 14, 140, 56), "BACK", f["button"], self.go_back, bg_color=theme.BACK, autosize=False)
+        self.btn_back = rpg.back_button(game, self.go_back)
         label = "OPEN SESSION" if mode == "host" else "JOIN"
-        self.btn_go = CommandButton((440, y + 12, 300, 66), label, f["label"], self.go, bg_color=theme.POKEMON, autosize=False)
-        self.btn_reveal = CommandButton((960, 202, 170, 54), "REVEAL", f["label"], self.toggle_reveal, bg_color=theme.RUN, autosize=False)
-        self.btn_close = CommandButton((w - 340, 620, 300, 66), "CLOSE SESSION" if mode == "host" else "LEAVE",
-                                       f["label"], self.end, bg_color=theme.FIGHT, autosize=False)
+        self.btn_go = rpg.RpgButton((440, y + 12, 300, 66), label, f["label"], self.go, accent=theme.POKEMON)
+        self.btn_reveal = rpg.RpgButton((960, 202, 170, 54), "REVEAL", f["label"], self.toggle_reveal, accent=theme.RUN)
+        self.btn_close = rpg.RpgButton((w - 340, 620, 300, 66), "CLOSE SESSION" if mode == "host" else "LEAVE",
+                                       f["label"], self.end, accent=theme.FIGHT)
         self.players = 2
-        self.btn_seats = CommandButton((960, 130, 240, 54), "PLAYERS: 2", f["label"], self.more_players, bg_color=theme.RUN, autosize=False)
+        self.btn_seats = rpg.RpgButton((960, 130, 240, 54), "PLAYERS: 2", f["label"], self.more_players, accent=theme.RUN)
         self.char_index = 0
-        self.btn_char = CommandButton((960, 274, 240, 54), "LOOK: RED", f["label"], self.next_char, bg_color=theme.RUN, autosize=False)
-        self.btn_allow = CommandButton((640, 330, 170, 60), "ALLOW", f["label"], lambda: self.answer(True), bg_color=theme.POKEMON, autosize=False)
-        self.btn_deny = CommandButton((830, 330, 170, 60), "DENY", f["label"], lambda: self.answer(False), bg_color=theme.FIGHT, autosize=False)
+        self.btn_char = rpg.RpgButton((960, 274, 240, 54), "LOOK: RED", f["label"], self.next_char, accent=theme.RUN)
+        self.btn_allow = rpg.RpgButton((640, 330, 170, 60), "ALLOW", f["label"], lambda: self.answer(True), accent=theme.POKEMON)
+        self.btn_deny = rpg.RpgButton((830, 330, 170, 60), "DENY", f["label"], lambda: self.answer(False), accent=theme.FIGHT)
 
     # ------------------------------------------------------------------ typing
     def text_input_rect(self):  # (a phone's keyboard opens on a tap: src/core/android.py)
@@ -234,16 +233,16 @@ class CoopState(GameState):
                 self.game.change_state(CoopWorldState(self.game, self.link, self))
 
     # ------------------------------------------------------------------ the screen
-    def _say(self, text, x, y, font=None, color=(255, 255, 255)):
-        theme.shadow_text(self.game.screen, text, font or self.text, x, y, color=color, shadow=(16, 20, 36))
+    def _say(self, text, x, y, font=None, color=rpg.INK):
+        font = font or self.text
+        rpg.ink_text(self.game.screen, text, font, x, y + font.get_height() // 2, color=color)
 
     def draw(self):
         screen = self.game.screen
-        screen.fill((28, 36, 62))
-        theme.draw_panel(screen, pygame.Rect(40, 86, self.game.width - 80, 610))
+        accent = rpg.here()
+        rpg.page(screen, accent, "OPEN A CO-OP SESSION" if self.mode == "host" else "JOIN A CO-OP SESSION", self.game.assets.fonts["button"])
+        rpg.gilded_frame(screen, (40, 86, self.game.width - 80, 610), accent)
         self.btn_back.draw(screen)
-        title = "CO-OP: OPEN A SESSION" if self.mode == "host" else "JOIN A SESSION"
-        theme.shadow_text(screen, title, self.title, self.game.width // 2, 20, color=(255, 255, 255), shadow=(16, 20, 36), align="center")
         if self._form_showing():
             self._draw_form()
         elif self.mode == "host":
@@ -251,18 +250,20 @@ class CoopState(GameState):
         else:
             self._draw_guest()
         if self.message:
-            theme.shadow_text(screen, self.message, self.text, self.game.width // 2, 640, color=(255, 214, 110), shadow=(16, 20, 36), align="center")
+            rpg.gold_text(screen, self.message, self.text, self.game.width // 2, 654, align="center", color=rpg.GOLD_LIGHT)
 
     def _draw_form(self):
         screen = self.game.screen
         for i, f in enumerate(self.fields):
             r = f["rect"]
-            self._say(f["label"], 90, r.y + 12)
-            pygame.draw.rect(screen, (24, 24, 30), r, border_radius=8)
-            pygame.draw.rect(screen, theme.RUN if i == self.active else theme.TEXTBOX_FRAME, r, 4, border_radius=8)
+            wide = self.text.size(f["label"])[0] > r.x - 110
+            self._say(f["label"], 90, r.y + (16 if wide else 12), self.small if wide else None)
+            rpg.inset(screen, r, fill=rpg.LEATHER_DARK, line=rpg.GOLD_DARK)
+            if i == self.active:
+                pygame.draw.rect(screen, rpg.GOLD_LIGHT, r, 3, border_radius=6)
             shown = "*" * len(f["text"]) if f["key"] == "password" and not self.reveal else f["text"]
             cursor = "_" if i == self.active and pygame.time.get_ticks() // 500 % 2 == 0 else ""
-            theme.shadow_text(screen, shown + cursor, self.text, r.x + 14, r.y + 12)
+            rpg.ink_text(screen, shown + cursor, self.text, r.x + 16, r.centery)
         if getattr(getattr(self.game, "android", None), "typing", False):  # (the phone's keyboard may cover the box)
             f = self.fields[self.active]
             shown = "*" * len(f["text"]) if f["key"] == "password" and not self.reveal else f["text"]
@@ -285,7 +286,7 @@ class CoopState(GameState):
         where = ", ".join(f"{ip}:{host.port}" for ip in ips) or "no network found"
         self._say(f"Host address: {where}", 90, 160)
         self._say("If a friend can't find you, they can type this address. On a PC, allow the game through the firewall.",
-                  90, 200, self.small, (200, 214, 240))
+                  90, 200, self.small, rpg.INK_DIM)
         waiting = host.waiting()
         if waiting:
             self._say(f"{waiting[0][1]} wants to join (name not verified)", 90, 345)
@@ -304,8 +305,7 @@ class CoopState(GameState):
         for row, pid in enumerate(host.guests):
             if self._held(pid):
                 r = self._take_back_rect(row)
-                pygame.draw.rect(self.game.screen, theme.RUN, r, border_radius=8)
-                self._say("TAKE BACK", r.x + 34, r.y + 8, self.small)
+                rpg.plate(self.game.screen, r, "TAKE BACK", self.small, theme.RUN)
 
     def _draw_guest(self):
         if self.busy or not self.link:
@@ -317,7 +317,7 @@ class CoopState(GameState):
             ms = f"{self.link.ms} ms" if self.link.ms is not None else "measuring..."
             self._say(f"Connected to {self.link.session}!", 90, 200)
             self._say(f"Link speed: {ms}", 90, 250)
-            self._say("The shared map is on its way. For now this proves your devices can talk.", 90, 300, self.small, (200, 214, 240))
+            self._say("The shared map is on its way. For now this proves your devices can talk.", 90, 300, self.small, rpg.INK_DIM)
         else:
             self._say("Connecting...", 90, 200)
         self.btn_close.draw(self.game.screen)

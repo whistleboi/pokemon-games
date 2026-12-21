@@ -249,7 +249,7 @@ class RpgButton(CommandButton):
             surface.blit(self.icon, self.icon.get_rect(midleft=(r.x + 10, r.centery)))
             room = self.icon.get_width() + 28
             x = r.centerx + self.icon.get_width() // 2 + 2
-        elif self.gem and r.w > 90:
+        elif self.gem and r.w > 90 and self.font.size(str(self.text))[0] <= r.w - 58:
             corner_gem(surface, r.x + 18, r.centery, self.accent if self.callback else (110, 100, 90), 7)
             x = r.centerx + 9
         col = INK if self.callback is not None else (130, 120, 108)
@@ -274,6 +274,17 @@ def message_bar(surface, rect, text, font, accent=None, room=None):
     if font.size(text)[0] > room:
         font = theme.readable_font(font, text, pygame.Rect(0, 0, room, rect.h))
     ink_text(surface, text, font, rect.x + 30, rect.centery)
+
+
+def page(surface, accent, title, font, min_w=380):
+    """A whole page: the leather backdrop and its title on a ribbon at the top."""
+    leather_background(surface, accent)
+    ribbon(surface, surface.get_width() // 2, 14, title, font, accent, min_w=min_w)
+
+
+def back_button(game, callback, text="BACK"):
+    """A page's BACK, top left."""
+    return RpgButton((16, 14, 140, 52), text, game.assets.fonts["label"], callback, accent=here())
 
 
 def ask_box(surface, rect, title, font, accent):

@@ -12,11 +12,11 @@ The buttons follow Pokemon Scarlet and Violet's default controls.
 | Right stick | Turn the camera (Kalos, Alola, Galar, Hisui, Paldea); elsewhere a pointer | Pointer (A taps) | Pointer |
 | Right stick pressed in | The camera's distance, in the same regions (the mouse wheel on a computer) | | |
 | A | Talk, look, pick up | Confirm | Confirm |
-| B | Turbo on the Rotom Bike | Back; moves text on | Back; moves text on |
+| B | Koraidon / Miraidon's jump in Paldea (at a steep face: climbs; again in the air: glides, once it can); turbo on the Rotom Bike | Back; moves text on | Back; moves text on |
 | X | Menu | Close the menu; letters, at a name box | The Bag; the next Ball when catching |
 | Y | Map | Closes the map | |
 | - | Pokedex | Closes the Pokedex | |
-| + | Run or ride till pressed again | | |
+| + | Run or ride till pressed again (Paldea: on or off Koraidon / Miraidon, R on a keyboard) | | |
 | L | Camera back behind you | Page or tab back | |
 | R | Let's Go: your Pokemon out, or back | Page or tab on | Tera, Mega, Z-Move or Dynamax |
 | ZR | The guide arrow: the way to the Journal's next stop (Q on a keyboard) | | |

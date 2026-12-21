@@ -533,54 +533,6 @@
         {
           "text": "Poke Mart",
           "action": "SHOP"
-        },
-        {
-          "text": "Scalchop Festival",
-          "action": "EVENT",
-          "color": "GOLD",
-          "event": {
-            "lines": [
-              "Every Oshawott on the island is polishing its scalchop for the festival!",
-              "The best scalchop wins. Yours is judged... the shiniest one there!"
-            ],
-            "gift_item": {
-              "balls": 5
-            },
-            "flag": "scalchop_festival",
-            "done": [
-              "The Oshawott are still showing off their scalchops."
-            ]
-          }
-        },
-        {
-          "text": "SCALCHOP KING: CADBURY",
-          "action": "EVENT",
-          "color": "GOLD",
-          "flag_condition": "not decolore_scalchop_king",
-          "event": {
-            "lines": [
-              "Cadbury: My Dewott, Caesar, is the reigning Scalchop King! Can your Pokemon top that?"
-            ],
-            "flag": "decolore_scalchop_king",
-            "battle": {
-              "name": "Scalchop King Cadbury",
-              "class": "TRAINER",
-              "sprite": "school_kid_m.png",
-              "team": [
-                502,
-                501
-              ],
-              "is_boss_battle": true,
-              "rewards": {
-                "balls": 6
-              },
-              "dialogue": {
-                "player_won": [
-                  "Cadbury: Caesar... we'll train harder for next year!"
-                ]
-              }
-            }
-          }
         }
       ],
       "travel_options": [
@@ -595,7 +547,20 @@
           "target_area": "SCALCHOP_COAST"
         }
       ],
-      "next_area": "DECOLORE_FERRY"
+      "next_area": "DECOLORE_FERRY",
+      "battle_type": "ocean",
+      "surf_pool_percentages": "DECOLORE_SCALCHOP_SURF_PERCENTAGES",
+      "extra_stock": [
+        {
+          "item": "DIVE_BALL"
+        },
+        {
+          "item": "NET_BALL"
+        },
+        {
+          "item": "MYSTIC_WATER"
+        }
+      ]
     },
     "SCALCHOP_COAST": {
       "area_type": "wild_route",
@@ -604,7 +569,7 @@
       "level": 58,
       "subregion": "DECOLORE",
       "wild_pool_percentages": "DECOLORE_SCALCHOP_COAST_PERCENTAGES",
-      "battle_type": "ocean",
+      "battle_type": "grass",
       "min_rounds": 2,
       "trainer_pool": [
         {
@@ -618,7 +583,12 @@
           ],
           "rewards": {
             "balls": 4
-          }
+          },
+          "levels": [
+            56,
+            57,
+            58
+          ]
         },
         {
           "name": "Swimmer Nell",
@@ -626,12 +596,17 @@
           "sprite": "swimmer_f.png",
           "team": [
             594,
-            593,
-            321
+            321,
+            593
           ],
           "rewards": {
             "balls": 4
-          }
+          },
+          "levels": [
+            56,
+            57,
+            58
+          ]
         },
         {
           "name": "Black Belt Taro",
@@ -644,7 +619,30 @@
           ],
           "rewards": {
             "balls": 4
-          }
+          },
+          "levels": [
+            57,
+            57,
+            58
+          ]
+        },
+        {
+          "name": "Beauty Marina",
+          "class": "BEAUTY",
+          "sprite": "beauty.png",
+          "team": [
+            370,
+            222,
+            368
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            56,
+            57,
+            58
+          ]
         }
       ],
       "route_menu": [
@@ -674,7 +672,9 @@
           "color": "RED"
         }
       ],
-      "next_area": "SCALCHOP_ISLAND"
+      "next_area": "SCALCHOP_ISLAND",
+      "can_fish": true,
+      "surf_pool_percentages": "DECOLORE_SCALCHOP_SURF_PERCENTAGES"
     },
     "GRAND_SPECTRALA_ISLAND": {
       "area_type": "town",
@@ -683,47 +683,7 @@
       "level": 60,
       "subregion": "DECOLORE",
       "has_gym": false,
-      "explore_options": [
-        {
-          "text": "Pokemon Center",
-          "action": "HEAL"
-        },
-        {
-          "text": "Poke Mart",
-          "action": "SHOP"
-        },
-        {
-          "text": "The Illusion Woods",
-          "action": "EVENT",
-          "color": "GOLD",
-          "event": {
-            "puzzle": "illusion",
-            "lines": [
-              "Behind the last illusion, a little Zorua tumbles out of the bushes, laughing.",
-              "It was playing tricks on visitors all along! It waves and runs back into the woods."
-            ],
-            "puzzle_fail": [
-              "The woods fold back on themselves. You're back where you started."
-            ],
-            "gift_item": {
-              "RARE_CANDY": 1
-            },
-            "flag": "decolore_illusions_solved"
-          },
-          "flag_condition": "not got_chill_drive"
-        },
-        {
-          "text": "Ghost Stories",
-          "action": "EVENT",
-          "color": "GOLD",
-          "event": {
-            "lines": [
-              "Old Man: On foggy nights, the ghosts of Spectrala dance in the old mansion.",
-              "Don't worry. They only play tricks. Mostly."
-            ]
-          }
-        }
-      ],
+      "explore_options": [],
       "travel_options": [
         {
           "text": "Ferry to Castelia City",
@@ -736,7 +696,9 @@
           "target_area": "SPECTRALA_WOODS"
         }
       ],
-      "next_area": "DECOLORE_FERRY"
+      "next_area": "DECOLORE_FERRY",
+      "battle_type": "ocean",
+      "surf_pool_percentages": "DECOLORE_SPECTRALA_SURF_PERCENTAGES"
     },
     "SPECTRALA_WOODS": {
       "area_type": "wild_route",
@@ -751,15 +713,20 @@
         {
           "name": "Ranger Elle",
           "class": "POKEMON_RANGER",
-          "sprite": "ranger_m.png",
+          "sprite": "ranger_f.png",
           "team": [
-            571,
+            549,
             518,
             609
           ],
           "rewards": {
             "balls": 6
-          }
+          },
+          "levels": [
+            58,
+            59,
+            60
+          ]
         },
         {
           "name": "Hiker Boulder",
@@ -767,25 +734,53 @@
           "sprite": "hiker.png",
           "team": [
             525,
-            526,
-            76
+            76,
+            526
           ],
           "rewards": {
             "balls": 4
-          }
+          },
+          "levels": [
+            58,
+            59,
+            60
+          ]
         },
         {
           "name": "Illusionist Ivo",
           "class": "ILLUSIONIST",
           "sprite": "medium.png",
           "team": [
-            570,
-            571,
-            429
+            122,
+            429,
+            571
           ],
           "rewards": {
             "balls": 4
-          }
+          },
+          "levels": [
+            58,
+            59,
+            60
+          ]
+        },
+        {
+          "name": "Hex Maniac Wilma",
+          "class": "HEX_MANIAC",
+          "sprite": "hex_maniac.png",
+          "team": [
+            354,
+            593,
+            94
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            58,
+            59,
+            60
+          ]
         }
       ],
       "route_menu": [
@@ -808,33 +803,6 @@
           "color": "GREEN"
         },
         {
-          "text": "THE BLACK FOG",
-          "action": "BOSS",
-          "color": "PURPLE",
-          "flag_condition": "not black_fog_banished_spectrala_woods",
-          "boss": {
-            "id": 10501,
-            "name": "Black Fog",
-            "level": 68,
-            "no_catch": true,
-            "victory_flag": "black_fog_banished_spectrala_woods",
-            "lines": [
-              "The air turns ice-cold. A black fog pours across the floor...",
-              "Two huge eyes open in the dark. A giant Haunter rises: the Black Fog!",
-              "Long ago people worshipped it as a god. It feeds on dreams. Don't let it get yours!"
-            ],
-            "won": [
-              "The Black Fog is too proud to ever be caught.",
-              "It Self-Destructs in a burst of black mist... and is gone.",
-              "But a cold whisper lingers: it will rise again in another haunted place."
-            ],
-            "rewards": {
-              "balls": 10,
-              "RARE_CANDY": 3
-            }
-          }
-        },
-        {
           "text": "Grand Spectrala Island",
           "action": "EXIT",
           "target_area": "GRAND_SPECTRALA_ISLAND",
@@ -842,7 +810,17 @@
           "color": "RED"
         }
       ],
-      "next_area": "GRAND_SPECTRALA_ISLAND"
+      "next_area": "GRAND_SPECTRALA_ISLAND",
+      "can_fish": true,
+      "surf_pool_percentages": "DECOLORE_SPECTRALA_SURF_PERCENTAGES",
+      "extra_stock": [
+        {
+          "item": "DUSK_BALL"
+        },
+        {
+          "item": "CLEANSE_TAG"
+        }
+      ]
     },
     "TOROM_ISLAND": {
       "area_type": "town",
@@ -859,18 +837,6 @@
         {
           "text": "Poke Mart",
           "action": "SHOP"
-        },
-        {
-          "text": "Professor Oak's Visit",
-          "action": "EVENT",
-          "color": "GOLD",
-          "event": {
-            "lines": [
-              "Professor Oak is here, chasing a Rotom that slips in and out of every machine on the island!",
-              "Oak: Rotom take over appliances and change form. Torom Peak is full of them!"
-            ],
-            "flag": "decolore_met_oak"
-          }
         }
       ],
       "travel_options": [
@@ -885,7 +851,20 @@
           "target_area": "TOROM_PEAK"
         }
       ],
-      "next_area": "DECOLORE_FERRY"
+      "next_area": "DECOLORE_FERRY",
+      "battle_type": "ocean",
+      "surf_pool_percentages": "DECOLORE_TOROM_SURF_PERCENTAGES",
+      "extra_stock": [
+        {
+          "item": "THUNDER_STONE"
+        },
+        {
+          "item": "MAGNET"
+        },
+        {
+          "item": "QUICK_BALL"
+        }
+      ]
     },
     "TOROM_PEAK": {
       "area_type": "wild_route",
@@ -908,7 +887,12 @@
           ],
           "rewards": {
             "balls": 4
-          }
+          },
+          "levels": [
+            60,
+            60,
+            61
+          ]
         },
         {
           "name": "Poke Fan Rita",
@@ -921,7 +905,12 @@
           ],
           "rewards": {
             "balls": 4
-          }
+          },
+          "levels": [
+            60,
+            60,
+            61
+          ]
         },
         {
           "name": "Engineer Ohm",
@@ -934,7 +923,30 @@
           ],
           "rewards": {
             "balls": 4
-          }
+          },
+          "levels": [
+            60,
+            61,
+            61
+          ]
+        },
+        {
+          "name": "Hiker Grit",
+          "class": "HIKER",
+          "sprite": "hiker.png",
+          "team": [
+            553,
+            76,
+            530
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            61,
+            61,
+            62
+          ]
         }
       ],
       "route_menu": [
@@ -964,7 +976,9 @@
           "color": "RED"
         }
       ],
-      "next_area": "TOROM_ISLAND"
+      "next_area": "TOROM_ISLAND",
+      "can_fish": true,
+      "surf_pool_percentages": "DECOLORE_TOROM_SURF_PERCENTAGES"
     },
     "PALADIN_ISLAND": {
       "area_type": "town",
@@ -1279,7 +1293,7 @@
       "route_name": "Pirate Isles",
       "region": "UNOVA",
       "subregion": "DECOLORE",
-      "level": 61,
+      "level": 63,
       "battle_type": "water",
       "min_rounds": 2,
       "wild_pool_percentages": "DECOLORE_DECOLORE_PIRATE_ISLES_PERCENTAGES",
@@ -1291,11 +1305,70 @@
           "team": [
             554,
             554,
-            554
+            555
           ],
           "rewards": {
             "balls": 3
-          }
+          },
+          "levels": [
+            61,
+            61,
+            63
+          ]
+        },
+        {
+          "name": "Black Belt Reef",
+          "class": "BLACK_BELT",
+          "sprite": "blackbelt.png",
+          "team": [
+            62,
+            560,
+            538
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            62,
+            62,
+            63
+          ]
+        },
+        {
+          "name": "Swimmer Isla",
+          "class": "SWIMMER",
+          "sprite": "swimmer_f.png",
+          "team": [
+            593,
+            131,
+            121
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            62,
+            62,
+            63
+          ]
+        },
+        {
+          "name": "Sailor Dexter",
+          "class": "SAILOR",
+          "sprite": "sailor.png",
+          "team": [
+            99,
+            581,
+            565
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            62,
+            62,
+            63
+          ]
         }
       ],
       "route_menu": [
@@ -1318,38 +1391,6 @@
           "color": "GREEN"
         },
         {
-          "text": "BATTLE OFFICER JENNY",
-          "action": "EVENT",
-          "color": "GOLD",
-          "flag_condition": "not decolore_officer_jenny",
-          "event": {
-            "lines": [
-              "Officer Jenny: Pirates have been raiding the islands. Help me test my sea team before we go after them!"
-            ],
-            "flag": "decolore_officer_jenny",
-            "battle": {
-              "name": "Officer Jenny",
-              "class": "TRAINER",
-              "sprite": "officer.png",
-              "team": [
-                159,
-                184,
-                224,
-                580
-              ],
-              "is_boss_battle": true,
-              "rewards": {
-                "balls": 6
-              },
-              "dialogue": {
-                "player_won": [
-                  "Officer Jenny: You'd make a fine officer!"
-                ]
-              }
-            }
-          }
-        },
-        {
           "text": "Decolore Ferry",
           "action": "EXIT",
           "target_area": "DECOLORE_FERRY",
@@ -1357,14 +1398,27 @@
           "color": "RED"
         }
       ],
-      "next_area": "DECOLORE_FERRY"
+      "next_area": "DECOLORE_FERRY",
+      "can_fish": true,
+      "surf_pool_percentages": "DECOLORE_PIRATE_SURF_PERCENTAGES",
+      "extra_stock": [
+        {
+          "item": "NET_BALL"
+        },
+        {
+          "item": "DIVE_BALL"
+        },
+        {
+          "item": "WATER_STONE"
+        }
+      ]
     },
     "WAYFARER_ISLAND": {
       "area_type": "wild_route",
       "route_name": "Wayfarer Island",
       "region": "UNOVA",
       "subregion": "DECOLORE",
-      "level": 61,
+      "level": 63,
       "battle_type": "field",
       "min_rounds": 2,
       "wild_pool_percentages": "DECOLORE_WAYFARER_ISLAND_PERCENTAGES",
@@ -1380,7 +1434,66 @@
           ],
           "rewards": {
             "balls": 3
-          }
+          },
+          "levels": [
+            62,
+            62,
+            63
+          ]
+        },
+        {
+          "name": "Bug Catcher Nat",
+          "class": "BUG_CATCHER",
+          "sprite": "bug_catcher.png",
+          "team": [
+            12,
+            542,
+            617
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            62,
+            62,
+            63
+          ]
+        },
+        {
+          "name": "Ranger Fern",
+          "class": "POKEMON_RANGER",
+          "sprite": "ranger_f.png",
+          "team": [
+            586,
+            217,
+            549
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            62,
+            63,
+            63
+          ]
+        },
+        {
+          "name": "Backpacker Jo",
+          "class": "BACKPACKER",
+          "sprite": "b2_backpacker_f.png",
+          "team": [
+            521,
+            426,
+            531
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            62,
+            63,
+            63
+          ]
         }
       ],
       "route_menu": [
@@ -1403,18 +1516,6 @@
           "color": "GREEN"
         },
         {
-          "text": "The Butterfree Migration",
-          "action": "EVENT",
-          "color": "GOLD",
-          "event": {
-            "lines": [
-              "Hundreds of Butterfree rise over the island and set off across the sea together.",
-              "The Caterpie and Metapod here will join them next year."
-            ],
-            "flag": "decolore_butterfree_migration"
-          }
-        },
-        {
           "text": "Decolore Ferry",
           "action": "EXIT",
           "target_area": "DECOLORE_FERRY",
@@ -1422,7 +1523,20 @@
           "color": "RED"
         }
       ],
-      "next_area": "DECOLORE_FERRY"
+      "next_area": "DECOLORE_FERRY",
+      "can_fish": true,
+      "surf_pool_percentages": "DECOLORE_WAYFARER_SURF_PERCENTAGES",
+      "extra_stock": [
+        {
+          "item": "NET_BALL"
+        },
+        {
+          "item": "QUICK_BALL"
+        },
+        {
+          "item": "LEAF_STONE"
+        }
+      ]
     },
     "CAPACIA_ISLAND": {
       "area_type": "wild_route",
@@ -1945,6 +2059,692 @@
       ]
     },
     {
+      "id": "decolore_m5",
+      "type": "MAIN",
+      "title": "The Scalchop Festival",
+      "description": "The next stop is Scalchop Island, where Oshawott from all over compete to be Scalchop King. The festival has room for one more.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_honey_done",
+        "flag_not": "dc_sc_tiles"
+      },
+      "completed_flag": "dc_sc_tiles",
+      "target": "SCALCHOP_ISLAND",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "DECOLORE_FERRY",
+          "at": [
+            23,
+            74
+          ],
+          "label": "Porter, to Scalchop Island",
+          "done": "visited_SCALCHOP_ISLAND"
+        },
+        {
+          "area": "SCALCHOP_ISLAND",
+          "at": [
+            43,
+            23
+          ],
+          "label": "Freddy the Scoop",
+          "done": "dc_sc_in"
+        },
+        {
+          "area": "SCALCHOP_ISLAND",
+          "at": [
+            37,
+            23
+          ],
+          "label": "The beauty show",
+          "done": "dc_sc_beauty"
+        },
+        {
+          "area": "SCALCHOP_ISLAND",
+          "at": [
+            47,
+            23
+          ],
+          "label": "The target throw",
+          "done": "dc_sc_throw"
+        },
+        {
+          "area": "SCALCHOP_ISLAND",
+          "at": [
+            50,
+            24
+          ],
+          "label": "The tile break",
+          "done": "dc_sc_tiles"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m6",
+      "type": "MAIN",
+      "title": "The Masked Contestant",
+      "description": "A masked contestant's scalchops buzz and fly by themselves. Follow them up the hill to the coast.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_sc_tiles",
+        "flag_not": "dc_sc_crew"
+      },
+      "completed_flag": "dc_sc_crew",
+      "target": "SCALCHOP_COAST",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "SCALCHOP_COAST",
+          "at": [
+            42,
+            37
+          ],
+          "label": "The lookout rock",
+          "done": "dc_sc_crew"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m7",
+      "type": "MAIN",
+      "title": "The Scalchop King",
+      "description": "Two events are left: the Aqua Jet show, and a battle with Cadbury on the pontoons.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_sc_crew",
+        "flag_not": "dc_sc_prize"
+      },
+      "completed_flag": "dc_sc_prize",
+      "target": "SCALCHOP_ISLAND",
+      "region": "UNOVA",
+      "reward": "The Golden Scalchop",
+      "steps": [
+        {
+          "area": "SCALCHOP_ISLAND",
+          "at": [
+            33,
+            24
+          ],
+          "label": "The Aqua Jet show",
+          "done": "dc_sc_show"
+        },
+        {
+          "area": "SCALCHOP_ISLAND",
+          "at": [
+            46,
+            15
+          ],
+          "label": "Cadbury, out on the pontoons",
+          "done": "dc_sc_king"
+        },
+        {
+          "area": "SCALCHOP_ISLAND",
+          "at": [
+            43,
+            23
+          ],
+          "label": "Freddy the Scoop",
+          "done": "dc_sc_prize"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m8",
+      "type": "MAIN",
+      "title": "The Island in the Mist",
+      "description": "Hardly anyone lives on Grand Spectrala Island now. They say giants walk about on the Islet, over the sandbar.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_sc_prize",
+        "flag_not": "dc_sp_crew"
+      },
+      "completed_flag": "dc_sp_crew",
+      "target": "SPECTRALA_WOODS",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "DECOLORE_FERRY",
+          "at": [
+            23,
+            74
+          ],
+          "label": "Porter, to Grand Spectrala Island",
+          "done": "visited_GRAND_SPECTRALA_ISLAND"
+        },
+        {
+          "area": "GRAND_SPECTRALA_ISLAND",
+          "room": "restaurant",
+          "at": [
+            9,
+            9
+          ],
+          "label": "The restaurant, till the tide goes out",
+          "done": "dc_tide_low"
+        },
+        {
+          "area": "SPECTRALA_WOODS",
+          "at": [
+            26,
+            44
+          ],
+          "label": "Over the sandbar to the Islet",
+          "done": "dc_sp_giant1"
+        },
+        {
+          "area": "SPECTRALA_WOODS",
+          "at": [
+            21,
+            24
+          ],
+          "label": "The high path",
+          "done": "dc_sp_crew"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m9",
+      "type": "MAIN",
+      "title": "The Vanishing Nurse",
+      "description": "There is a Pokemon Center in the middle of the misty wood. It closed years ago, but its lights are on.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_sp_crew",
+        "flag_not": "dc_sp_zoroark"
+      },
+      "completed_flag": "dc_sp_zoroark",
+      "target": "SPECTRALA_WOODS",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "SPECTRALA_WOODS",
+          "room": "center",
+          "at": [
+            12,
+            17
+          ],
+          "label": "The old Pokemon Center",
+          "done": "dc_sp_zoroark"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m10",
+      "type": "MAIN",
+      "title": "A Center Reopened",
+      "description": "Nurse Joy wants to open the Islet's Pokemon Center again. Help her tidy up.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_sp_zoroark",
+        "flag_not": "dc_sp_done"
+      },
+      "completed_flag": "dc_sp_done",
+      "target": "SPECTRALA_WOODS",
+      "region": "UNOVA",
+      "reward": "Rare Candies + Full Restores",
+      "steps": [
+        {
+          "area": "SPECTRALA_WOODS",
+          "room": "center",
+          "at": [
+            19,
+            20
+          ],
+          "label": "Leaves on the floor",
+          "done": "dc_sp_tidy1"
+        },
+        {
+          "area": "SPECTRALA_WOODS",
+          "room": "center",
+          "at": [
+            10,
+            16
+          ],
+          "label": "The dusty window",
+          "done": "dc_sp_tidy2"
+        },
+        {
+          "area": "SPECTRALA_WOODS",
+          "room": "center",
+          "at": [
+            22,
+            16
+          ],
+          "label": "The old beds",
+          "done": "dc_sp_tidy3"
+        },
+        {
+          "area": "SPECTRALA_WOODS",
+          "room": "center",
+          "at": [
+            17,
+            18
+          ],
+          "label": "Nurse Joy",
+          "done": "dc_sp_done"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m11",
+      "type": "MAIN",
+      "title": "Lights Out at Lunch",
+      "description": "On Torom Island the lights go out every day at noon, and the island's playful Rotom have vanished. An old friend is looking into it.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_sp_done",
+        "flag_not": "dc_to_plant"
+      },
+      "completed_flag": "dc_to_plant",
+      "target": "TOROM_ISLAND",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "DECOLORE_FERRY",
+          "at": [
+            23,
+            74
+          ],
+          "label": "Porter, to Torom Island",
+          "done": "visited_TOROM_ISLAND"
+        },
+        {
+          "area": "TOROM_ISLAND",
+          "at": [
+            48,
+            28
+          ],
+          "label": "Professor Oak",
+          "done": "dc_to_oak"
+        },
+        {
+          "area": "TOROM_ISLAND",
+          "room": "plant",
+          "at": [
+            13,
+            10
+          ],
+          "label": "The power plant's chief",
+          "done": "dc_to_plant"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m12",
+      "type": "MAIN",
+      "title": "Three Strange Cables",
+      "description": "Somebody has clipped cables on to three of the island's power towers: one by the playground, two on Torom Peak.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_to_plant",
+        "flag_not": "dc_to_crew"
+      },
+      "completed_flag": "dc_to_crew",
+      "target": "TOROM_PEAK",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "TOROM_ISLAND",
+          "at": [
+            72,
+            7
+          ],
+          "label": "The tower by the playground",
+          "done": "dc_to_cable1"
+        },
+        {
+          "area": "TOROM_PEAK",
+          "at": [
+            23,
+            35
+          ],
+          "label": "The west tower",
+          "done": "dc_to_cable2"
+        },
+        {
+          "area": "TOROM_PEAK",
+          "at": [
+            61,
+            30
+          ],
+          "label": "The east tower",
+          "done": "dc_to_cable3"
+        },
+        {
+          "area": "TOROM_PEAK",
+          "at": [
+            45,
+            28
+          ],
+          "label": "The big mast at the top",
+          "done": "dc_to_crew"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m13",
+      "type": "MAIN",
+      "title": "The Appliance Playground",
+      "description": "The power is back, and so are the Rotom. Professor Oak is waiting for you at the playground.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_to_crew",
+        "flag_not": "dc_to_done"
+      },
+      "completed_flag": "dc_to_done",
+      "target": "TOROM_ISLAND",
+      "region": "UNOVA",
+      "reward": "A Magnet, Rare Candies + Max Revives",
+      "steps": [
+        {
+          "area": "TOROM_ISLAND",
+          "at": [
+            62,
+            13
+          ],
+          "label": "Professor Oak, at the playground",
+          "done": "dc_to_done"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m14",
+      "type": "MAIN",
+      "title": "The Pirates of Decolore",
+      "description": "Pirates have robbed the Decolore Queen of its cakes, and three islanders of much more. Officer Jenny can't find their cove.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_to_done",
+        "flag_not": "dc_pi_cave"
+      },
+      "completed_flag": "dc_pi_cave",
+      "target": "DECOLORE_PIRATE_ISLES",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "DECOLORE_FERRY",
+          "at": [
+            23,
+            74
+          ],
+          "label": "Porter, to the Pirate Isles",
+          "done": "visited_DECOLORE_PIRATE_ISLES"
+        },
+        {
+          "area": "DECOLORE_PIRATE_ISLES",
+          "at": [
+            25,
+            73
+          ],
+          "label": "Officer Jenny",
+          "done": "dc_pi_in"
+        },
+        {
+          "area": "DECOLORE_PIRATE_ISLES",
+          "at": [
+            56,
+            70
+          ],
+          "label": "The fisherman",
+          "done": "dc_pi_clue1"
+        },
+        {
+          "area": "DECOLORE_PIRATE_ISLES",
+          "at": [
+            49,
+            65
+          ],
+          "label": "The snack seller",
+          "done": "dc_pi_clue2"
+        },
+        {
+          "area": "DECOLORE_PIRATE_ISLES",
+          "at": [
+            73,
+            40
+          ],
+          "label": "The fruit farmer",
+          "done": "dc_pi_clue3"
+        },
+        {
+          "area": "DECOLORE_PIRATE_ISLES",
+          "at": [
+            59,
+            28
+          ],
+          "label": "The hollow in the dark rocks",
+          "done": "dc_pi_cave"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m15",
+      "type": "MAIN",
+      "title": "The Hidden Cove",
+      "description": "The pirates are four Pokemon that nobody came back for. Their captain, a Croconaw, wants a battle, two against two.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_pi_cave",
+        "flag_not": "dc_pi_storm"
+      },
+      "completed_flag": "dc_pi_storm",
+      "target": "DECOLORE_PIRATE_ISLES",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "DECOLORE_PIRATE_ISLES",
+          "room": "cove",
+          "at": [
+            19,
+            11
+          ],
+          "label": "Croconaw, in the cove",
+          "done": "dc_pi_gang"
+        },
+        {
+          "area": "DECOLORE_PIRATE_ISLES",
+          "room": "cove",
+          "at": [
+            19,
+            11
+          ],
+          "label": "Croconaw, and the three Darumaka out at sea",
+          "done": "dc_pi_storm"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m16",
+      "type": "MAIN",
+      "title": "Sorry, and Thank You",
+      "description": "The pirates want to give back everything they took. Then Officer Jenny has something to ask them.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_pi_storm",
+        "flag_not": "dc_pi_done"
+      },
+      "completed_flag": "dc_pi_done",
+      "target": "DECOLORE_PIRATE_ISLES",
+      "region": "UNOVA",
+      "reward": "Coast Guard boat rides, Rare Candies + Nuggets",
+      "steps": [
+        {
+          "area": "DECOLORE_PIRATE_ISLES",
+          "at": [
+            56,
+            70
+          ],
+          "label": "The fisherman",
+          "done": "dc_pi_back1"
+        },
+        {
+          "area": "DECOLORE_PIRATE_ISLES",
+          "at": [
+            49,
+            65
+          ],
+          "label": "The snack seller",
+          "done": "dc_pi_back2"
+        },
+        {
+          "area": "DECOLORE_PIRATE_ISLES",
+          "at": [
+            73,
+            40
+          ],
+          "label": "The fruit farmer",
+          "done": "dc_pi_back3"
+        },
+        {
+          "area": "DECOLORE_PIRATE_ISLES",
+          "at": [
+            25,
+            73
+          ],
+          "label": "Officer Jenny",
+          "done": "dc_pi_done"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m17",
+      "type": "MAIN",
+      "title": "The Last Caterpie",
+      "description": "On Wayfarer Island the Butterfree are about to cross the sea. One sleepy Caterpie may be left behind.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_pi_done",
+        "flag_not": "dc_wa_friend"
+      },
+      "completed_flag": "dc_wa_friend",
+      "target": "WAYFARER_ISLAND",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "DECOLORE_FERRY",
+          "at": [
+            23,
+            74
+          ],
+          "label": "Porter, to Wayfarer Island",
+          "done": "visited_WAYFARER_ISLAND"
+        },
+        {
+          "area": "WAYFARER_ISLAND",
+          "at": [
+            39,
+            63
+          ],
+          "label": "The migration watcher",
+          "done": "dc_wa_in"
+        },
+        {
+          "area": "WAYFARER_ISLAND",
+          "at": [
+            58,
+            51
+          ],
+          "label": "An Oran tree in the grove",
+          "done": "dc_wa_berry1"
+        },
+        {
+          "area": "WAYFARER_ISLAND",
+          "at": [
+            63,
+            51
+          ],
+          "label": "A second Oran tree",
+          "done": "dc_wa_berry2"
+        },
+        {
+          "area": "WAYFARER_ISLAND",
+          "at": [
+            68,
+            51
+          ],
+          "label": "A third Oran tree",
+          "done": "dc_wa_berry3"
+        },
+        {
+          "area": "WAYFARER_ISLAND",
+          "at": [
+            36,
+            61
+          ],
+          "label": "Caterpie, by the flowers",
+          "done": "dc_wa_friend"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m18",
+      "type": "MAIN",
+      "title": "Growing Up Fast",
+      "description": "Caterpie wants to train in the wood up the hill. The sign says not to wake the Ursaring.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_wa_friend",
+        "flag_not": "dc_wa_ursa"
+      },
+      "completed_flag": "dc_wa_ursa",
+      "target": "WAYFARER_ISLAND",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "WAYFARER_ISLAND",
+          "at": [
+            31,
+            34
+          ],
+          "label": "Caterpie, in the wood",
+          "done": "dc_wa_swing"
+        },
+        {
+          "area": "WAYFARER_ISLAND",
+          "at": [
+            24,
+            23
+          ],
+          "label": "The end of the wood path",
+          "done": "dc_wa_ursa"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m19",
+      "type": "MAIN",
+      "title": "When the Wind Turns",
+      "description": "The flock is waiting on the lookout, and so is somebody with a very big net.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_wa_ursa",
+        "flag_not": "dc_wa_done"
+      },
+      "completed_flag": "dc_wa_done",
+      "target": "WAYFARER_ISLAND",
+      "region": "UNOVA",
+      "reward": "A Silver Powder, Rare Candies + a Big Nugget",
+      "steps": [
+        {
+          "area": "WAYFARER_ISLAND",
+          "at": [
+            56,
+            23
+          ],
+          "label": "The lookout",
+          "done": "dc_wa_crew"
+        },
+        {
+          "area": "WAYFARER_ISLAND",
+          "at": [
+            57,
+            19
+          ],
+          "label": "The edge of the lookout",
+          "done": "dc_wa_done"
+        }
+      ]
+    },
+    {
       "id": "decolore_m4",
       "type": "SIDE",
       "title": "The Paladin Tournament",
@@ -1971,49 +2771,48 @@
     "241": 8
   },
   "DECOLORE_SCALCHOP_COAST_PERCENTAGES": {
-    "501": 6,
-    "502": 3,
-    "98": 12,
-    "99": 6,
-    "320": 12,
-    "321": 3,
-    "550": 12,
-    "594": 8,
-    "592": 10,
-    "72": 10,
-    "222": 8,
-    "535": 10
+    "501": 10,
+    "502": 4,
+    "98": 16,
+    "99": 5,
+    "557": 14,
+    "341": 10,
+    "422": 12,
+    "79": 10,
+    "580": 13,
+    "688": 6
   },
   "DECOLORE_SPECTRALA_WOODS_PERCENTAGES": {
-    "570": 6,
-    "571": 4,
     "200": 10,
-    "429": 3,
     "92": 10,
     "93": 6,
-    "94": 2,
     "607": 10,
     "608": 4,
     "562": 10,
     "574": 8,
     "517": 10,
-    "518": 3
+    "518": 3,
+    "590": 8,
+    "285": 9,
+    "708": 6,
+    "710": 6
   },
   "DECOLORE_TOROM_PEAK_PERCENTAGES": {
     "479": 12,
     "81": 10,
-    "82": 6,
+    "82": 5,
     "462": 2,
-    "125": 8,
+    "125": 7,
     "466": 2,
-    "100": 10,
+    "100": 9,
     "101": 5,
-    "599": 10,
+    "599": 9,
     "600": 4,
-    "602": 8,
-    "587": 10,
-    "595": 10,
-    "596": 4
+    "602": 7,
+    "587": 9,
+    "595": 9,
+    "596": 4,
+    "694": 6
   },
   "DECOLORE_PALADIN_FIELDS_PERCENTAGES": {
     "25": 8,
@@ -2030,25 +2829,27 @@
     "587": 5
   },
   "DECOLORE_DECOLORE_PIRATE_ISLES_PERCENTAGES": {
-    "554": 20,
-    "223": 20,
-    "224": 10,
+    "554": 25,
     "98": 15,
     "99": 5,
     "580": 15,
-    "131": 5,
-    "90": 10
+    "557": 12,
+    "183": 10,
+    "278": 12,
+    "688": 6
   },
   "DECOLORE_WAYFARER_ISLAND_PERCENTAGES": {
-    "10": 20,
-    "11": 15,
-    "12": 15,
-    "581": 10,
-    "580": 10,
+    "10": 16,
+    "11": 12,
+    "12": 14,
+    "581": 8,
+    "580": 6,
     "333": 10,
-    "334": 5,
+    "334": 6,
     "277": 10,
-    "276": 5
+    "276": 6,
+    "216": 6,
+    "666": 6
   },
   "DECOLORE_CAPACIA_ISLAND_PERCENTAGES": {
     "605": 30,
@@ -2104,5 +2905,48 @@
     "72": 15,
     "226": 10,
     "224": 5
+  },
+  "DECOLORE_SCALCHOP_SURF_PERCENTAGES": {
+    "550": 20,
+    "320": 16,
+    "321": 3,
+    "594": 12,
+    "592": 15,
+    "72": 14,
+    "222": 14,
+    "690": 6
+  },
+  "DECOLORE_SPECTRALA_SURF_PERCENTAGES": {
+    "592": 35,
+    "72": 20,
+    "73": 10,
+    "90": 15,
+    "170": 12,
+    "690": 8
+  },
+  "DECOLORE_TOROM_SURF_PERCENTAGES": {
+    "170": 30,
+    "171": 8,
+    "72": 20,
+    "592": 20,
+    "320": 12,
+    "690": 10
+  },
+  "DECOLORE_PIRATE_SURF_PERCENTAGES": {
+    "223": 25,
+    "224": 10,
+    "90": 20,
+    "131": 5,
+    "72": 20,
+    "592": 12,
+    "690": 8
+  },
+  "DECOLORE_WAYFARER_SURF_PERCENTAGES": {
+    "580": 25,
+    "581": 15,
+    "278": 20,
+    "279": 10,
+    "72": 20,
+    "690": 10
   }
 }

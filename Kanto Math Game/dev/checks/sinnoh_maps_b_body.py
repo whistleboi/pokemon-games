@@ -1213,6 +1213,7 @@ _sv, _team = dict(story.story_flags), list(story.player_team)
 for _k in [k for k in story.story_flags if k.startswith(("fight_area_", "stark_", "r227_", "battleground_"))]:
     story.story_flags.pop(_k)
 story.story_flags["beat_sinnoh_champion"] = True
+story.story_flags["move_offer_sinnoh"] = True   # (12-21: Mom's "where to move" call to a new Champion has been taken)
 story.player_team = [mk(392)]; story.player_team[0].level = 70
 t = town("FIGHT_AREA", "SNOWPOINT_CITY"); frames(t, 3)
 _fa = {str(o.get("text")): s for s, o in t._people().items()}

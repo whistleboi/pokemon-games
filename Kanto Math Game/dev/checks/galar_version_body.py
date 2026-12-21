@@ -72,7 +72,7 @@ check(_gv.needs_choice(_S()) and _gv.version(_S()) == "SHIELD", "a new Galar gam
 fl["gl_woke"] = True
 check(not _gv.needs_choice(_S()) and fl.get("galar_version") == "SHIELD", "a Galar save from before the pick: Shield, no question")
 st = VersionState(g, "GALAR", lambda: g.current_state)
-check(set(st.art) == {"SWORD", "SHIELD"} and all(v is not None for v in st.art.values()), "the screen: Zacian and Zamazenta")
+check(set(st.versions) == {"SWORD", "SHIELD"} and len(st.page.cards) == 2 and all(c["img"] is not None for c in st.page.cards), "the screen: Zacian and Zamazenta")
 check(_gv.VERSIONS["SWORD"]["legend_id"] == 888 and _gv.VERSIONS["SHIELD"]["legend_id"] == 889, "Sword's Zacian, Shield's Zamazenta")
 
 print("41) Sword: Bea at Stow-on-Side (her hall, Gym Trainers, team, the Fighting Badge, TM42 Revenge)")

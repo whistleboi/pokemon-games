@@ -17,7 +17,7 @@ Which ride, by what you're doing (active()):
   Stoutland while Stoutland Search is on (the MENU's STOUTLAND, once Mallow registers it: stoutland_on; gap G6, 12-14) -
   it sniffs out hidden items (src/world/itemfinder.py's panel).
 - Paldea: Koraidon / Miraidon (src/world/paldea_rides.py; DarkusShadow's riding poses, 12-12): out in the wild while you run,
-  in the air, and on the water.
+  jumping, gliding and climbing (src/world/paldea_jump.py), and on the water.
 - Kanto: the Pokemon behind you, if it's one of Let's Go's 18 (PARTNERS; Jordan 12-12), out in the wild while you run; on
   the water Gyarados or Lapras, and for the Champion Aerodactyl, Charizard or Dragonite. Its shiny colours if it's shiny.
 - Hoenn: on the water, the first Wailmer, Sharpedo or Kyogre on your team (ORAS's own Surf pictures).
@@ -158,12 +158,12 @@ def partner(state):
 
 
 def on_partner(state):
-    """You're on the Pokemon that walks behind you: none follows."""
+    """None follows: you're on the Pokemon that walks behind you (Kanto), or on Koraidon / Miraidon (Jordan 12-20)."""
     name = active(state)
     if not name:
         return False
     try:
-        return str(state.game.story_manager.get_current_region()).upper() == "KANTO"
+        return str(state.game.story_manager.get_current_region()).upper() in ("KANTO", "PALDEA")
     except Exception:
         return False
 
@@ -216,7 +216,8 @@ def active(state):
         if water:
             return name + "_water"
         outdoors = _area(state).get("area_type") == "wild_route" and str(_area(state).get("battle_type") or "") != "cave"
-        return name if paldea_rides.air(state) or (outdoors and _running()) else None
+        from src.world import paldea_jump   # (its jump, glide and climb: 12-20)
+        return name if paldea_rides.air(state) or paldea_jump.up(state) or paldea_jump.riding(state) or (outdoors and _running()) else None
     if region == "ORANGE":   # (12-13, Jordan's card: Lapras carries you over the sea, as in 5.7 and the anime)
         return "lapras" if water and _flag(story, "orange_got_lapras") else None
     if region == "ALOLA":

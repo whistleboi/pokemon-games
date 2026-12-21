@@ -248,6 +248,30 @@ class RouteActions:
             CampState = GalarCampState   # noqa: N806
         self.game.change_state(CampState(self.game, self))
 
+    def action_heal(self, item):
+        """Someone who heals your team where you stand: a Pokemon Center's nurse on a route, a camp, a Breeder with words of
+        their own ("lines"). As the towns' nurse (WalkTownState._heal_here)."""
+        from src.states.overworld.area_transition import heal_team
+        from src.world import feats
+        story = self.game.story_manager
+        self.is_progression_paused = True
+        self.hide_menu_buttons()
+        heal_team(self.game)
+        feats.note(story, "heals")
+        if story.area_has_center(story.current_area_key):   # (a whiteout goes only where a Center is known to be)
+            story.last_center = story.current_area_key
+        if hasattr(self.game, "music"):
+            self.game.music.jingle("pokemon_healed")
+        name = str(item.get("text") or "").strip()
+        if item.get("lines"):
+            lines = list(item["lines"])
+        elif "center" in name.lower() or name.lower() == "nurse":
+            from src.pokemon import pokerus
+            lines = ["Welcome to the Pokémon Center!", "We've restored your team to full health."] + pokerus.nurse_lines(story)
+        else:
+            lines = ["Your team had a good rest. Everyone is back to full health!"]
+        self.show_dialogue(lines, callback=self.show_progression_menu)
+
     def action_rest_in_cabin(self):
         """REST IN CABIN on a long ride: the whole team is healed, like a Pokemon Center."""
         from src.states.overworld.area_transition import CABIN_REST_LINES, heal_team

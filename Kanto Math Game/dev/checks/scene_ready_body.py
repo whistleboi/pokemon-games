@@ -134,6 +134,41 @@ for _ in range(1200):
 check(bool(live3d.read_ready(_path, _org, _rp)), "and its ready file made again")
 _old.release()
 
+print("a ready file someone is reading when it's made again (12-20: Windows refuses the swap till they're done):")
+_z = live3d._load_arrays(_rp)
+_z["sig"] = np.frombuffer(b"an older export", np.uint8)
+live3d._save_arrays(_rp, _z)
+live3d._NPZ.clear()
+_replace, _refused = os.replace, []
+_reader = open(_rp, "rb")
+
+
+def _swap(a, b, *k, **kw):   # (the reader done half a second after the first refusal)
+    try:
+        return _replace(a, b, *k, **kw)
+    except PermissionError:
+        if not _refused:
+            import threading
+            threading.Timer(0.5, _reader.close).start()
+        _refused.append(b)
+        raise
+
+
+os.replace = _swap
+try:
+    build(_path, _org).release()
+    _t = time.perf_counter()
+    while time.perf_counter() - _t < 60 and not _refused:
+        time.sleep(0.05)
+    time.sleep(3.0)   # (nobody else reading it meanwhile: the reader above is the only one)
+finally:
+    os.replace = _replace
+    _reader.close()
+check(bool(live3d.read_ready(_path, _org, _rp)), "made again once they're done (%d swaps refused)" % len(_refused))
+if os.name == "nt":
+    check(len(_refused) > 0, "the swap was refused while it was read")
+check(not os.path.exists("%s.%d.part" % (_rp, os.getpid())), "no stray copy left beside it")
+
 print("a scene built with no origin leaves the ready file alone:")
 _sp = os.path.join("assets", "3d", "paldea", "P_WEST_SEA_1.npz")
 live3d._NPZ.clear()

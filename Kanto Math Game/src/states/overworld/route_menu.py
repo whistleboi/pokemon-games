@@ -401,6 +401,8 @@ class RouteMenu:
         if action == "CENTER":  # a Pokemon Center on a walked route (Mt. Moon's, on Route 3)
             from src.states.overworld.pokecenter import PokeCenterState
             return lambda: self.game.change_state(PokeCenterState(self.game, self))
+        if action == "HEAL":  # a nurse, a camp or someone kind on a route, in a cave or in one of their rooms (12-21: they did nothing)
+            return lambda it=item: self.action_heal(it)
         if action == "REST":  # a long ride's cabin (the Decolore ferry): a free full heal
             return self.action_rest_in_cabin
         if action == "HOENN_EVENT":

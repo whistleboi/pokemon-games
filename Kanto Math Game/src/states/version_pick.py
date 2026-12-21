@@ -9,10 +9,9 @@ Hoenn's, Sinnoh's and Orange's starts are screens of their own (hoenn.py, sinnoh
 """
 from importlib import import_module
 
-import pygame
-
-from src.states.poffin import _MenuState, _button_row
-from src.ui import rpg
+from src.states.poffin import _MenuState
+from src.ui import spot_stage
+from src.ui.story_page import StoryPage
 from src.utils import Utils
 
 WATCHES = "{legend} watches over your story."
@@ -59,10 +58,16 @@ class VersionState(_MenuState):
         self.region, self.screen_of = region, SCREENS[region]
         self.versions = _module(region).VERSIONS
         self.next_state_factory = next_state_factory
-        self.art = {}
-        for key, v in self.versions.items():
-            img = game.assets.get_pokemon_image(v["legend_id"], "normal", False)
-            self.art[key] = pygame.transform.scale(img, (260, 260)) if img is not None else None
+        cards = []
+        for (key, v), back in zip(self.versions.items(), self.screen_of["back"]):
+            night = region == "ALOLA" and "MOON" in key.upper()   # (Moon's story is lit by night)
+            cards.append({"accent": v["accent"], "title": v["title"], "caption": self.screen_of.get("caption", "{legend}").format(**v),
+                          "img": game.assets.get_pokemon_image(v["legend_id"], "normal", False), "back": back,
+                          "place": spot_stage.STORY.get(region), "tint": spot_stage.NIGHT if night else None})
+        self.page = StoryPage(game, region, "CHOOSE YOUR STORY", cards)
+
+    def loading(self):
+        return self.page.loading()
 
     def start(self):
         self.game.ui_manager.add_element(self.dialogue_box)
@@ -70,8 +75,7 @@ class VersionState(_MenuState):
 
     def show_choices(self):
         self.dialogue_box.set_visibility(False)
-        specs = [(v["title"], (lambda k=key: self.choose(k)), v["accent"], None) for key, v in self.versions.items()]
-        self.set_buttons(_button_row(self.game, specs, self.box_rect.top + 40, width=320, height=70))
+        self.set_buttons(self.page.buttons([(v["title"], (lambda k=key: self.choose(k))) for key, v in self.versions.items()]))
 
     def choose(self, key):
         self.game.story_manager.story_flags[self.region.lower() + "_version"] = key
@@ -83,24 +87,12 @@ class VersionState(_MenuState):
 
     def finish(self):
         self.set_buttons([])
+        self.page.release()
         self.game.change_state(self.next_state_factory())
 
     def draw(self):
-        screen, f = self.game.screen, self.game.assets.fonts
-        w = self.game.width
-        rpg.leather_background(screen, rpg.region_color(self.region))
-        rpg.ribbon(screen, w // 2, 14, "CHOOSE YOUR STORY", f["button"], rpg.region_color(self.region), min_w=420)
-        half = w // 2
-        for i, (key, v) in enumerate(self.versions.items()):
-            card = pygame.Rect(24 + i * half - (10 if i else 0), 92, half - 34, self.box_rect.top - 92 - 16)
-            rpg.gilded_frame(screen, card, v["accent"])
-            rpg.stage(screen, pygame.Rect(card.x + 18, card.y + 18, card.w - 36, card.h - 124), self.screen_of["back"][i])
-            img = self.art.get(key)
-            if img is not None:
-                screen.blit(img, img.get_rect(center=(card.centerx, card.y + 18 + (card.h - 124) // 2)))
-            rpg.gold_text(screen, v["title"], f["s_med"], card.centerx, card.bottom - 74, align="center", color=rpg.GOLD_LIGHT)
-            words = self.screen_of.get("caption", "{legend}").format(**v)
-            rpg.ink_text(screen, words, f["label"], card.centerx, card.bottom - 38, align="center", color=rpg.INK_DIM)
+        screen = self.game.screen
+        self.page.draw(screen)
         if not self.dialogue_box.visible:
             Utils.draw_textbox(screen, *self.box_rect)
         self.game.ui_manager.draw(screen)
