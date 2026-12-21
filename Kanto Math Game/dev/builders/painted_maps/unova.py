@@ -3,6 +3,7 @@ rivers, mountains, desert and landmarks, shapes and places only), and every town
 29 x 27: kanto_handoff/unova_map_tools/unova_town_map.py prints it and draws the tracing picture from LAND below). p(x, y) is a spot on that artwork.
     python dev/builders/painted_map.py unova "<sources>/maps/unova_1024.png" [out.png | --wire]
 """
+import json
 import math
 import os
 import sys
@@ -59,19 +60,42 @@ AT = {
     "ASPERTIA_CITY": (48, 606), "FLOCCESY_TOWN": (110, 556), "FLOCCESY_RANCH": (146, 500), "VIRBANK_CITY": (254, 528), "VIRBANK_COMPLEX": (226, 576), "POKESTAR_STUDIOS": (266, 494),
     "CASTELIA_CITY": (530, 592), "NIMBASA_CITY": (520, 412), "DRIFTVEIL_CITY": (290, 402), "PWT": (294, 446), "MISTRALTON_CITY": (92, 306), "ICIRRUS_CITY": (322, 186), "OPELUCID_CITY": (492, 212),
     "LACUNOSA_TOWN": (816, 214), "UNDELLA_TOWN": (868, 324), "UNDELLA_BAY": (946, 332), "SEASIDE_CAVE": (946, 288), "HUMILAU_CITY": (966, 250), "LENTIMAS_TOWN": (712, 318), "STRANGE_HOUSE": (740, 304),
-    "REVERSAL_MOUNTAIN": (800, 304), "BLACK_CITY": (746, 394), "WHITE_FOREST": (782, 372), "NACRENE_CITY": (786, 494), "STRIATON_CITY": (905, 458), "ACCUMULA_TOWN": (902, 530),
+    "REVERSAL_MOUNTAIN": (800, 304), "BLACK_CITY": (746, 394), "WHITE_FOREST": (746, 394), "NACRENE_CITY": (786, 494), "STRIATON_CITY": (905, 458), "ACCUMULA_TOWN": (902, 530),
     "NUVEMA_TOWN": (936, 626), "ANVILLE_TOWN": (62, 158), "UNOVA_POKEMON_LEAGUE": (618, 104), "VICTORY_ROAD_UNOVA": (690, 136), "N_CASTLE": (590, 86), "DRAGONSPIRAL_TOWER": (228, 146),
     "MOOR_OF_ICIRRUS": (308, 150), "TWIST_MOUNTAIN": (262, 214), "CELESTIAL_TOWER": (98, 256), "CHARGESTONE_CAVE": (152, 352), "MISTRALTON_CAVE": (196, 352), "ENTRALINK": (518, 336),
     "DESERT_RESORT": (456, 478), "RELIC_CASTLE": (426, 496), "JOIN_AVENUE": (521, 446), "LOSTLORN_FOREST": (604, 392), "PINWHEEL_FOREST": (752, 520), "DREAMYARD": (942, 462),
     "WELLSPRING_CAVE": (828, 446), "GIANT_CHASM": (880, 182), "ABUNDANT_SHRINE": (806, 352), "LIBERTY_GARDEN": (284, 610), "UNITY_TOWER": (353, 660), "P2_LABORATORY": (828, 627),
     "SKYARROW_BRIDGE": (684, 550), "DRIFTVEIL_DRAWBRIDGE": (378, 412), "TUBELINE_BRIDGE": (402, 214), "VILLAGE_BRIDGE": (604, 212), "MARVELOUS_BRIDGE": (678, 412), "PLEDGE_GROVE": (152, 474),
-    "MARINE_TUBE": (916, 300), "PLASMA_FRIGATE": (880, 156), "CLAY_TUNNEL": (256, 384), "CASTELIA_SEWERS": (500, 618), "NATURE_PRESERVE": (470, 118), "ABYSSAL_RUINS": (980, 356)}
+    "MARINE_TUBE": (916, 300), "PLASMA_FRIGATE": (880, 156), "CLAY_TUNNEL": (256, 384), "CASTELIA_SEWERS": (500, 618), "NATURE_PRESERVE": (470, 118), "CHALLENGERS_CAVE": (456, 184), "CAVE_OF_BEING": (170, 562), "ABYSSAL_RUINS": (980, 356)}
 ROUTE = {1: (918, 584), 2: (904, 494), 3: (850, 476), 4: (524, 500), 5: (444, 412), 6: (212, 388), 7: (124, 268), 8: (362, 188), 9: (446, 214), 11: (552, 214), 12: (714, 216), 13: (862, 262),
          14: (836, 366), 15: (712, 424), 16: (596, 418), 17: (856, 640), 18: (780, 657), 19: (78, 584), 20: (184, 536), 21: (950, 312 - 8), 22: (920, 208), 23: (776, 134)}
 AT["UNDELLA_BAY"] = (924, 346)
 ROUTE[21] = (962, 274)
 POINTS = {k: p(*v) for k, v in AT.items()} | {f"UNOVA_ROUTE_{k}": p(*v) for k, v in ROUTE.items()}
 ROUTE_AT = {}
+
+
+def _eras():
+    """(ERAS, SAME): the places as they were two years ago (the Memory Link's own PAST_ areas) on today's spots, and the place each floor
+    of a cave or tower belongs to, from the game's own list of Unova's areas."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "assets", "data", "unova_area_data.json"), encoding="utf-8") as f:
+        areas = json.load(f)["STORY_PROGRESSION"]
+    then = {"PAST_COLD_STORAGE": p(294, 446), "PAST_UNOVA_ROUTE_10": p(538, 160), "PAST_POKEMON_LEAGUE": POINTS["UNOVA_POKEMON_LEAGUE"], "PAST_VICTORY_ROAD": POINTS["VICTORY_ROAD_UNOVA"]}
+    then |= {k: POINTS[k[5:]] for k in areas if k.startswith("PAST_") and k[5:] in POINTS}
+    same = {"UNDERGROUND_RUINS": "CLAY_TUNNEL", "GUIDANCE_CHAMBER": "MISTRALTON_CAVE", "CASTELIA_EMPTY_LOT": "CASTELIA_CITY", "ROYAL_UNOVA": "CASTELIA_CITY", "RELIC_PASSAGE": "CASTELIA_SEWERS",
+            "RELIC_PASSAGE_MIDDLE": "RELIC_CASTLE", "RELIC_PASSAGE_NORTH": "PWT"}   # (the Royal Unova sails from Castelia; the Relic Passage: Castelia's sewers to the PWT)
+    for k in areas:
+        if k in POINTS or k in then or k in same:
+            continue
+        home = then if k.startswith("PAST_") else POINTS
+        stem = k
+        while stem and stem not in home:
+            stem = stem.rpartition("_")[0]
+        same[k] = stem or ("VICTORY_ROAD_UNOVA" if k.startswith("VICTORY_ROAD_") else sys.exit(f"no place for {k}"))
+    return {"past": then}, same
+
+
+ERAS, SAME = _eras()
 
 path = lambda *pts: [p(*q) for q in pts]
 ROUTES = [

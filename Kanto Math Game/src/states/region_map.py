@@ -45,6 +45,34 @@ def view_of(game, area_key):
     return region if region in data.get("views", {}) else None
 
 
+def era_of(game):
+    """The time you're in ("past": Unova two years ago, the Memory Link), or ""."""
+    prog = game.loader.area_data.get("STORY_PROGRESSION", {})
+    return (prog.get(game.story_manager.current_area_key) or {}).get("era") or ""
+
+
+def points_of(entry, era=""):
+    """A region map's places: {area: [x, y]}, those of the time you're in."""
+    return (entry.get("eras") or {}).get(era) or entry.get("points") or {}
+
+
+def all_points(entry):
+    """Every area's spot on a region's map, each time's and each cave floor's too."""
+    out = dict(entry.get("points") or {})
+    for then in (entry.get("eras") or {}).values():
+        out.update(then)
+    out.update({k: out[home] for k, home in (entry.get("same") or {}).items() if home in out})
+    return out
+
+
+def place_of(game, key):
+    """The place on the map an area belongs to: itself, or the cave or tower it's a floor of."""
+    for entry in (map_data(game).get("region_maps") or {}).values():
+        if key in (entry.get("same") or {}):
+            return entry["same"][key]
+    return key
+
+
 def region_picture(game, region):
     """A region's own town map as a picture (its part of the world map without one), or None: the region cards."""
     data = map_data(game)
@@ -75,7 +103,7 @@ class RegionMapState(GameState):
         prog = game.loader.area_data.get("STORY_PROGRESSION", {})
         self.names = {k: (a.get("fly_point") or {}).get("name") or a.get("route_name") or k.replace("_", " ").title()
                       for k, a in prog.items()}   # (a route's own town by its name: Desert Town on Route 64)
-        _own = {k for e in (data.get("region_maps") or {}).values() for k in (e.get("points") or {})}   # (a region's own town map's points too: Orange's)
+        _own = {k for e in (data.get("region_maps") or {}).values() for k in all_points(e)}   # (a region's own town map's points too: Orange's)
         self.visited = {k for k in set(data["points"]) | _own if story.story_flags.get(f"visited_{k}")}
         if fly:   # (Orange, Jordan 11-17: only islands with a Pokemon Center)
             from src.states.systems.fly_map import fly_ok
@@ -102,6 +130,9 @@ class RegionMapState(GameState):
             self.world = None
         from src.world import guide
         self.goal = guide.goal_area(game)  # the active mission's town (gold marker), or None
+        self.goal_at = place_of(game, self.goal)   # (a cave's floor: the cave's own spot - Unova 12-21)
+        self.here_at = place_of(game, story.current_area_key)
+        self.era = era_of(game)
 
         from src.ui import rpg, theme
         fonts = game.assets.fonts
@@ -143,7 +174,7 @@ class RegionMapState(GameState):
             except (pygame.error, FileNotFoundError):
                 _IMAGES[entry["file"]] = None
         img = _IMAGES[entry["file"]]
-        return (img, entry["points"]) if img else None
+        return (img, points_of(entry, self.era)) if img else None
 
     def _layout(self):
         """Scale this region's map (its own, or its part of the world map) to fit under the title bar."""
@@ -359,7 +390,7 @@ class RegionMapState(GameState):
                 land = hisui_map.lands(self.game)[i]
                 return land["name"], (self.map_rect.x + land["mid"][0] * self.scale, self.map_rect.y + land["mid"][1] * self.scale), None
         at = dict(self.towns())
-        key = next((k for k in (self.selected, self.hover, here, self.goal) if k and k in at), None)
+        key = next((k for k in (self.selected, self.hover, self.here_at, self.goal_at) if k and k in at), None)
         if key is None:
             return None
         if self.view == hisui_map.VIEW:
@@ -503,7 +534,7 @@ class RegionMapState(GameState):
     def _draw_marks(self, screen):
         """A region's own town map: the towns you've been to, your goal, the legends on the move and you."""
         from src.ui import rpg
-        here = self.game.story_manager.current_area_key
+        here = self.here_at
         size = max(14, int(self.scale * 5))
         beat = (self.frame // 15) % 2 == 0
         towns = self.towns()
@@ -511,7 +542,7 @@ class RegionMapState(GameState):
         for key, (x, y) in towns:
             rect = pygame.Rect(0, 0, size, size)
             rect.center = (x, y)
-            if key == self.goal:  # the active mission's town
+            if key == self.goal_at:  # the active mission's town
                 pygame.draw.circle(screen, rpg.LEATHER_DARK, (x, y), size // 2 + 11 + 2 * beat, 6)
                 pygame.draw.circle(screen, GOLD, (x, y), size // 2 + 10 + 2 * beat, 4)
             if key in self.visited:
@@ -536,8 +567,8 @@ class RegionMapState(GameState):
             if self.fly and shown not in self.visited:
                 name += " (not visited)"
             self._label(screen, name, at[shown], GREEN if shown == self.selected else WHITE)
-        elif self.goal in at and view_of(self.game, self.goal) == self.view:
-            self._label(screen, "GOAL: " + self.names.get(self.goal, self.goal).upper(), at[self.goal], GOLD)
+        elif self.goal_at in at and view_of(self.game, self.goal) == self.view:
+            self._label(screen, "GOAL: " + self.names.get(self.goal, self.goal).upper(), at[self.goal_at], GOLD)
 
     def _hint(self):
         """The words under the map."""

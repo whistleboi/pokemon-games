@@ -1029,6 +1029,10 @@ def wire(img):
            "labels": labels()}
     if getattr(R, "NAME_SIZE", None):
         new["name_size"] = R.NAME_SIZE
+    if getattr(R, "ERAS", None):   # (Unova two years ago: the places of that time, shown while you're there)
+        new["eras"] = {era: {k: [round(v) for v in P(*xy)] for k, xy in pts.items()} for era, pts in R.ERAS.items()}
+    if getattr(R, "SAME", None):   # (a cave's floor: the place it belongs to, where the map shows you)
+        new["same"] = R.SAME
     lost = sorted(set(old.get("points") or {}) - set(new["points"]))
     if lost:
         sys.exit(f"POINTS is missing places the old map had: {lost}")

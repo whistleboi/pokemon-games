@@ -963,7 +963,7 @@ class DexEntryState(GameState):
 
     def _area_map(self, region):
         """(the map picture, {area key: (x, y) on it}) for a region: its town map, else its part of the world's."""
-        from src.states.region_map import map_data
+        from src.states.region_map import all_points, map_data
         data = map_data(self.game)
         own = data.get("region_maps", {}).get(region)
         cache = _MAPS
@@ -973,7 +973,7 @@ class DexEntryState(GameState):
                     cache[own["file"]] = pygame.image.load(os.path.join(self.game.assets.assets_dir, own["file"])).convert()
                 except (pygame.error, FileNotFoundError):
                     cache[own["file"]] = None
-            return cache[own["file"]], dict(own["points"])
+            return cache[own["file"]], all_points(own)
         box = data.get("views", {}).get(region)
         if not box:
             return None, {}

@@ -208,3 +208,12 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
 - `SNOWFIELD = True`: snow on flat land, with snowy pines. `PEAK_BEHIND = True`: a great peak is drawn before the towns at its foot.
 - **Who else uses the old map's spots?** The Poketch keeps the pixel map, so its roaming Pokemon need the old spots (`POKETCH_AT` in
   `src/world/roamers.py`). Search for `roamers.markers` and `pixel_points` before wiring a region.
+
+## Lessons from Unova (12-21)
+
+- **No Town Map in the file?** Trace the land from the games' own artwork as polygons in the region's file (`LANDS`, `SEAS`), and compare
+  the towns with the game's world grid. Say in the file's first lines what it was traced from.
+- **Every area needs a spot.** A cave's floors go in `SAME` (floor -> its cave: the map shows you there); places of another time go in
+  `ERAS` (Unova two years ago), shown only while you're there. `region_map.all_points` gives every area's spot.
+- `TOWN_STYLE "none"`: a city drawn wholly as a landmark (Castelia). `BARE`: ground with no pines (the desert).
+- Two places on one spot (Black City / White Forest): `unova_city.standing` says which one shows.

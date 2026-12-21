@@ -2749,8 +2749,889 @@
    }
   },
   "UNOVA": {
-   "file": "graphics/region_maps/unova.png",
+   "file": "graphics/region_maps/unova_painted.jpg",
+   "look": "painted",
    "points": {
+    "ASPERTIA_CITY": [
+     150,
+     1004
+    ],
+    "FLOCCESY_TOWN": [
+     255,
+     919
+    ],
+    "FLOCCESY_RANCH": [
+     316,
+     824
+    ],
+    "VIRBANK_CITY": [
+     500,
+     872
+    ],
+    "VIRBANK_COMPLEX": [
+     452,
+     953
+    ],
+    "POKESTAR_STUDIOS": [
+     520,
+     814
+    ],
+    "CASTELIA_CITY": [
+     968,
+     980
+    ],
+    "NIMBASA_CITY": [
+     952,
+     675
+    ],
+    "DRIFTVEIL_CITY": [
+     561,
+     658
+    ],
+    "PWT": [
+     568,
+     732
+    ],
+    "MISTRALTON_CITY": [
+     224,
+     494
+    ],
+    "ICIRRUS_CITY": [
+     615,
+     291
+    ],
+    "OPELUCID_CITY": [
+     904,
+     335
+    ],
+    "LACUNOSA_TOWN": [
+     1454,
+     338
+    ],
+    "UNDELLA_TOWN": [
+     1543,
+     525
+    ],
+    "UNDELLA_BAY": [
+     1638,
+     562
+    ],
+    "SEASIDE_CAVE": [
+     1675,
+     464
+    ],
+    "HUMILAU_CITY": [
+     1709,
+     399
+    ],
+    "LENTIMAS_TOWN": [
+     1278,
+     515
+    ],
+    "STRANGE_HOUSE": [
+     1325,
+     491
+    ],
+    "REVERSAL_MOUNTAIN": [
+     1427,
+     491
+    ],
+    "BLACK_CITY": [
+     1336,
+     644
+    ],
+    "WHITE_FOREST": [
+     1336,
+     644
+    ],
+    "NACRENE_CITY": [
+     1403,
+     814
+    ],
+    "STRIATON_CITY": [
+     1606,
+     753
+    ],
+    "ACCUMULA_TOWN": [
+     1601,
+     875
+    ],
+    "NUVEMA_TOWN": [
+     1658,
+     1038
+    ],
+    "ANVILLE_TOWN": [
+     173,
+     243
+    ],
+    "UNOVA_POKEMON_LEAGUE": [
+     1118,
+     151
+    ],
+    "VICTORY_ROAD_UNOVA": [
+     1240,
+     206
+    ],
+    "N_CASTLE": [
+     1070,
+     121
+    ],
+    "DRAGONSPIRAL_TOWER": [
+     455,
+     223
+    ],
+    "MOOR_OF_ICIRRUS": [
+     591,
+     229
+    ],
+    "TWIST_MOUNTAIN": [
+     513,
+     338
+    ],
+    "CELESTIAL_TOWER": [
+     234,
+     409
+    ],
+    "CHARGESTONE_CAVE": [
+     326,
+     573
+    ],
+    "MISTRALTON_CAVE": [
+     401,
+     573
+    ],
+    "ENTRALINK": [
+     948,
+     545
+    ],
+    "DESERT_RESORT": [
+     843,
+     787
+    ],
+    "RELIC_CASTLE": [
+     792,
+     817
+    ],
+    "JOIN_AVENUE": [
+     953,
+     732
+    ],
+    "LOSTLORN_FOREST": [
+     1094,
+     641
+    ],
+    "PINWHEEL_FOREST": [
+     1346,
+     858
+    ],
+    "DREAMYARD": [
+     1669,
+     760
+    ],
+    "WELLSPRING_CAVE": [
+     1475,
+     732
+    ],
+    "GIANT_CHASM": [
+     1563,
+     284
+    ],
+    "ABUNDANT_SHRINE": [
+     1437,
+     573
+    ],
+    "LIBERTY_GARDEN": [
+     551,
+     1011
+    ],
+    "UNITY_TOWER": [
+     668,
+     1096
+    ],
+    "P2_LABORATORY": [
+     1475,
+     1040
+    ],
+    "SKYARROW_BRIDGE": [
+     1230,
+     909
+    ],
+    "DRIFTVEIL_DRAWBRIDGE": [
+     710,
+     675
+    ],
+    "TUBELINE_BRIDGE": [
+     751,
+     338
+    ],
+    "VILLAGE_BRIDGE": [
+     1094,
+     335
+    ],
+    "MARVELOUS_BRIDGE": [
+     1220,
+     675
+    ],
+    "PLEDGE_GROVE": [
+     326,
+     780
+    ],
+    "MARINE_TUBE": [
+     1624,
+     484
+    ],
+    "PLASMA_FRIGATE": [
+     1563,
+     240
+    ],
+    "CLAY_TUNNEL": [
+     503,
+     627
+    ],
+    "CASTELIA_SEWERS": [
+     918,
+     1025
+    ],
+    "NATURE_PRESERVE": [
+     867,
+     175
+    ],
+    "CHALLENGERS_CAVE": [
+     843,
+     287
+    ],
+    "CAVE_OF_BEING": [
+     357,
+     929
+    ],
+    "ABYSSAL_RUINS": [
+     1733,
+     579
+    ],
+    "UNOVA_ROUTE_1": [
+     1628,
+     967
+    ],
+    "UNOVA_ROUTE_2": [
+     1604,
+     814
+    ],
+    "UNOVA_ROUTE_3": [
+     1512,
+     783
+    ],
+    "UNOVA_ROUTE_4": [
+     958,
+     824
+    ],
+    "UNOVA_ROUTE_5": [
+     822,
+     675
+    ],
+    "UNOVA_ROUTE_6": [
+     428,
+     634
+    ],
+    "UNOVA_ROUTE_7": [
+     279,
+     430
+    ],
+    "UNOVA_ROUTE_8": [
+     683,
+     294
+    ],
+    "UNOVA_ROUTE_9": [
+     826,
+     338
+    ],
+    "UNOVA_ROUTE_11": [
+     1006,
+     338
+    ],
+    "UNOVA_ROUTE_12": [
+     1281,
+     342
+    ],
+    "UNOVA_ROUTE_13": [
+     1533,
+     420
+    ],
+    "UNOVA_ROUTE_14": [
+     1488,
+     596
+    ],
+    "UNOVA_ROUTE_15": [
+     1278,
+     695
+    ],
+    "UNOVA_ROUTE_16": [
+     1081,
+     685
+    ],
+    "UNOVA_ROUTE_17": [
+     1522,
+     1062
+    ],
+    "UNOVA_ROUTE_18": [
+     1393,
+     1091
+    ],
+    "UNOVA_ROUTE_19": [
+     200,
+     967
+    ],
+    "UNOVA_ROUTE_20": [
+     381,
+     885
+    ],
+    "UNOVA_ROUTE_21": [
+     1703,
+     440
+    ],
+    "UNOVA_ROUTE_22": [
+     1631,
+     328
+    ],
+    "UNOVA_ROUTE_23": [
+     1386,
+     202
+    ]
+   },
+   "labels": [
+    [
+     "Aspertia City",
+     150,
+     1028,
+     "city",
+     null
+    ],
+    [
+     "Floccesy Town",
+     255,
+     943,
+     "town",
+     null
+    ],
+    [
+     "Virbank City",
+     500,
+     896,
+     "city",
+     null
+    ],
+    [
+     "Castelia City",
+     968,
+     1004,
+     "city",
+     null
+    ],
+    [
+     "Nimbasa City",
+     952,
+     699,
+     "city",
+     null
+    ],
+    [
+     "Driftveil City",
+     561,
+     682,
+     "city",
+     null
+    ],
+    [
+     "Mistralton City",
+     224,
+     518,
+     "city",
+     null
+    ],
+    [
+     "Icirrus City",
+     615,
+     315,
+     "city",
+     null
+    ],
+    [
+     "Opelucid City",
+     904,
+     359,
+     "city",
+     null
+    ],
+    [
+     "Lacunosa Town",
+     1454,
+     362,
+     "town",
+     null
+    ],
+    [
+     "Undella Town",
+     1561,
+     549,
+     "town",
+     null
+    ],
+    [
+     "Humilau City",
+     1743,
+     331,
+     "town",
+     null
+    ],
+    [
+     "Lentimas Town",
+     1278,
+     539,
+     "town",
+     null
+    ],
+    [
+     "Black City",
+     1336,
+     668,
+     "city",
+     null
+    ],
+    [
+     "Nacrene City",
+     1403,
+     838,
+     "city",
+     null
+    ],
+    [
+     "Striaton City",
+     1606,
+     777,
+     "city",
+     null
+    ],
+    [
+     "Accumula Town",
+     1705,
+     865,
+     "town",
+     null
+    ],
+    [
+     "Nuvema Town",
+     1658,
+     1062,
+     "town",
+     null
+    ],
+    [
+     "Anville Town",
+     173,
+     267,
+     "town",
+     null
+    ],
+    [
+     "Pokémon League",
+     1118,
+     159,
+     "spot",
+     null
+    ],
+    [
+     "Victory Road",
+     1240,
+     214,
+     "spot",
+     null
+    ],
+    [
+     "Dragonspiral Tower",
+     455,
+     241,
+     "spot",
+     null
+    ],
+    [
+     "Twist Mountain",
+     462,
+     407,
+     "spot",
+     null
+    ],
+    [
+     "Celestial Tower",
+     234,
+     414,
+     "spot",
+     null
+    ],
+    [
+     "Chargestone Cave",
+     326,
+     587,
+     "spot",
+     null
+    ],
+    [
+     "Entralink",
+     948,
+     553,
+     "spot",
+     null
+    ],
+    [
+     "Desert Resort",
+     826,
+     798,
+     "spot",
+     null
+    ],
+    [
+     "Reversal Mountain",
+     1434,
+     479,
+     "spot",
+     null
+    ],
+    [
+     "Giant Chasm",
+     1563,
+     295,
+     "spot",
+     null
+    ],
+    [
+     "Pinwheel Forest",
+     1332,
+     866,
+     "spot",
+     null
+    ],
+    [
+     "Skyarrow Bridge",
+     1217,
+     927,
+     "spot",
+     null
+    ],
+    [
+     "Liberty Garden",
+     551,
+     1022,
+     "spot",
+     null
+    ],
+    [
+     "Unity Tower",
+     668,
+     1111,
+     "spot",
+     null
+    ],
+    [
+     "Pokéstar Studios",
+     523,
+     815,
+     "spot",
+     null
+    ]
+   ],
+   "name_size": 0.84,
+   "eras": {
+    "past": {
+     "PAST_COLD_STORAGE": [
+      568,
+      732
+     ],
+     "PAST_UNOVA_ROUTE_10": [
+      982,
+      246
+     ],
+     "PAST_POKEMON_LEAGUE": [
+      1118,
+      151
+     ],
+     "PAST_VICTORY_ROAD": [
+      1240,
+      206
+     ],
+     "PAST_NUVEMA_TOWN": [
+      1658,
+      1038
+     ],
+     "PAST_ACCUMULA_TOWN": [
+      1601,
+      875
+     ],
+     "PAST_STRIATON_CITY": [
+      1606,
+      753
+     ],
+     "PAST_NACRENE_CITY": [
+      1403,
+      814
+     ],
+     "PAST_CASTELIA_CITY": [
+      968,
+      980
+     ],
+     "PAST_SKYARROW_BRIDGE": [
+      1230,
+      909
+     ],
+     "PAST_UNOVA_ROUTE_4": [
+      958,
+      824
+     ],
+     "PAST_DESERT_RESORT": [
+      843,
+      787
+     ],
+     "PAST_RELIC_CASTLE": [
+      792,
+      817
+     ],
+     "PAST_NIMBASA_CITY": [
+      952,
+      675
+     ],
+     "PAST_UNOVA_ROUTE_5": [
+      822,
+      675
+     ],
+     "PAST_DRIFTVEIL_DRAWBRIDGE": [
+      710,
+      675
+     ],
+     "PAST_DRIFTVEIL_CITY": [
+      561,
+      658
+     ],
+     "PAST_UNOVA_ROUTE_6": [
+      428,
+      634
+     ],
+     "PAST_CHARGESTONE_CAVE": [
+      326,
+      573
+     ],
+     "PAST_MISTRALTON_CITY": [
+      224,
+      494
+     ],
+     "PAST_UNOVA_ROUTE_7": [
+      279,
+      430
+     ],
+     "PAST_CELESTIAL_TOWER": [
+      234,
+      409
+     ],
+     "PAST_TWIST_MOUNTAIN": [
+      513,
+      338
+     ],
+     "PAST_ICIRRUS_CITY": [
+      615,
+      291
+     ],
+     "PAST_DRAGONSPIRAL_TOWER": [
+      455,
+      223
+     ],
+     "PAST_UNOVA_ROUTE_8": [
+      683,
+      294
+     ],
+     "PAST_MOOR_OF_ICIRRUS": [
+      591,
+      229
+     ],
+     "PAST_TUBELINE_BRIDGE": [
+      751,
+      338
+     ],
+     "PAST_UNOVA_ROUTE_9": [
+      826,
+      338
+     ],
+     "PAST_OPELUCID_CITY": [
+      904,
+      335
+     ],
+     "PAST_N_CASTLE": [
+      1070,
+      121
+     ],
+     "PAST_UNOVA_ROUTE_11": [
+      1006,
+      338
+     ],
+     "PAST_VILLAGE_BRIDGE": [
+      1094,
+      335
+     ],
+     "PAST_UNOVA_ROUTE_12": [
+      1281,
+      342
+     ],
+     "PAST_LACUNOSA_TOWN": [
+      1454,
+      338
+     ],
+     "PAST_UNOVA_ROUTE_13": [
+      1533,
+      420
+     ],
+     "PAST_UNDELLA_TOWN": [
+      1543,
+      525
+     ],
+     "PAST_UNDELLA_BAY": [
+      1638,
+      562
+     ],
+     "PAST_UNOVA_ROUTE_14": [
+      1488,
+      596
+     ],
+     "PAST_ABUNDANT_SHRINE": [
+      1437,
+      573
+     ],
+     "PAST_UNOVA_ROUTE_15": [
+      1278,
+      695
+     ],
+     "PAST_BLACK_CITY": [
+      1336,
+      644
+     ],
+     "PAST_WHITE_FOREST": [
+      1336,
+      644
+     ],
+     "PAST_UNOVA_ROUTE_16": [
+      1081,
+      685
+     ],
+     "PAST_LOSTLORN_FOREST": [
+      1094,
+      641
+     ],
+     "PAST_UNOVA_ROUTE_17": [
+      1522,
+      1062
+     ],
+     "PAST_UNOVA_ROUTE_18": [
+      1393,
+      1091
+     ],
+     "PAST_P2_LABORATORY": [
+      1475,
+      1040
+     ],
+     "PAST_LIBERTY_GARDEN": [
+      551,
+      1011
+     ],
+     "PAST_GIANT_CHASM": [
+      1563,
+      284
+     ],
+     "PAST_DREAMYARD": [
+      1669,
+      760
+     ],
+     "PAST_WELLSPRING_CAVE": [
+      1475,
+      732
+     ],
+     "PAST_PINWHEEL_FOREST": [
+      1346,
+      858
+     ],
+     "PAST_UNOVA_ROUTE_1": [
+      1628,
+      967
+     ],
+     "PAST_UNOVA_ROUTE_2": [
+      1604,
+      814
+     ],
+     "PAST_UNOVA_ROUTE_3": [
+      1512,
+      783
+     ]
+    }
+   },
+   "same": {
+    "UNDERGROUND_RUINS": "CLAY_TUNNEL",
+    "GUIDANCE_CHAMBER": "MISTRALTON_CAVE",
+    "CASTELIA_EMPTY_LOT": "CASTELIA_CITY",
+    "ROYAL_UNOVA": "CASTELIA_CITY",
+    "RELIC_PASSAGE": "CASTELIA_SEWERS",
+    "RELIC_PASSAGE_MIDDLE": "RELIC_CASTLE",
+    "RELIC_PASSAGE_NORTH": "PWT",
+    "CHALLENGERS_CAVE_B1F": "CHALLENGERS_CAVE",
+    "CHALLENGERS_CAVE_B2F": "CHALLENGERS_CAVE",
+    "SEASIDE_CAVE_B1F": "SEASIDE_CAVE",
+    "REVERSAL_MOUNTAIN_INSIDE": "REVERSAL_MOUNTAIN",
+    "REVERSAL_MOUNTAIN_SOUTH": "REVERSAL_MOUNTAIN",
+    "REVERSAL_MOUNTAIN_ENTRY": "REVERSAL_MOUNTAIN",
+    "FLOCCESY_RANCH_OUTSIDE": "FLOCCESY_RANCH",
+    "VIRBANK_COMPLEX_OUTSIDE": "VIRBANK_COMPLEX",
+    "PAST_DESERT_RESORT_ENTRANCE": "PAST_DESERT_RESORT",
+    "PAST_CHARGESTONE_CAVE_ENTRANCE": "PAST_CHARGESTONE_CAVE",
+    "PAST_CHARGESTONE_CAVE_B1F": "PAST_CHARGESTONE_CAVE",
+    "PAST_CHARGESTONE_CAVE_B2F": "PAST_CHARGESTONE_CAVE",
+    "PAST_CELESTIAL_TOWER_2F": "PAST_CELESTIAL_TOWER",
+    "PAST_CELESTIAL_TOWER_3F": "PAST_CELESTIAL_TOWER",
+    "PAST_CELESTIAL_TOWER_4F": "PAST_CELESTIAL_TOWER",
+    "PAST_CELESTIAL_TOWER_ROOF": "PAST_CELESTIAL_TOWER",
+    "PAST_TWIST_MOUNTAIN_ENTRANCE": "PAST_TWIST_MOUNTAIN",
+    "PAST_TWIST_MOUNTAIN_MIDDLE": "PAST_TWIST_MOUNTAIN",
+    "PAST_TWIST_MOUNTAIN_UPPER": "PAST_TWIST_MOUNTAIN",
+    "PAST_TWIST_MOUNTAIN_NORTH": "PAST_TWIST_MOUNTAIN",
+    "TWIST_MOUNTAIN_MIDDLE": "TWIST_MOUNTAIN",
+    "TWIST_MOUNTAIN_UPPER": "TWIST_MOUNTAIN",
+    "TWIST_MOUNTAIN_NORTH": "TWIST_MOUNTAIN",
+    "TWIST_MOUNTAIN_DEPTHS": "TWIST_MOUNTAIN",
+    "CLAY_TUNNEL_WEST": "CLAY_TUNNEL",
+    "CLAY_TUNNEL_DEPTHS": "CLAY_TUNNEL",
+    "PAST_GIANT_CHASM_CAVE": "PAST_GIANT_CHASM",
+    "PAST_GIANT_CHASM_FOREST": "PAST_GIANT_CHASM",
+    "PAST_DREAMYARD_B1F": "PAST_DREAMYARD",
+    "DREAMYARD_B1F": "DREAMYARD",
+    "PAST_WELLSPRING_CAVE_B1F": "PAST_WELLSPRING_CAVE",
+    "WELLSPRING_CAVE_B1F": "WELLSPRING_CAVE",
+    "PAST_PINWHEEL_FOREST_OUTSIDE": "PAST_PINWHEEL_FOREST",
+    "PINWHEEL_FOREST_OUTSIDE": "PINWHEEL_FOREST",
+    "DESERT_RESORT_ENTRANCE": "DESERT_RESORT",
+    "RELIC_CASTLE_DEPTHS": "RELIC_CASTLE",
+    "CHARGESTONE_CAVE_ENTRANCE": "CHARGESTONE_CAVE",
+    "CHARGESTONE_CAVE_B1F": "CHARGESTONE_CAVE",
+    "CHARGESTONE_CAVE_B2F": "CHARGESTONE_CAVE",
+    "MISTRALTON_CAVE_2F": "MISTRALTON_CAVE",
+    "TWIST_MOUNTAIN_ENTRANCE": "TWIST_MOUNTAIN",
+    "GIANT_CHASM_FOREST": "GIANT_CHASM",
+    "GIANT_CHASM_CAVE": "GIANT_CHASM",
+    "VICTORY_ROAD_CAVE_1F": "VICTORY_ROAD_UNOVA",
+    "VICTORY_ROAD_GROVE": "VICTORY_ROAD_UNOVA",
+    "VICTORY_ROAD_RIVER": "VICTORY_ROAD_UNOVA",
+    "VICTORY_ROAD_CAVE_2F": "VICTORY_ROAD_UNOVA",
+    "VICTORY_ROAD_2F_BACK": "VICTORY_ROAD_UNOVA",
+    "VICTORY_ROAD_MOUNTAINSIDE": "VICTORY_ROAD_UNOVA",
+    "VICTORY_ROAD_3F": "VICTORY_ROAD_UNOVA",
+    "VICTORY_ROAD_TUNNEL": "VICTORY_ROAD_UNOVA",
+    "CELESTIAL_TOWER_2F": "CELESTIAL_TOWER",
+    "CELESTIAL_TOWER_3F": "CELESTIAL_TOWER",
+    "CELESTIAL_TOWER_4F": "CELESTIAL_TOWER",
+    "CELESTIAL_TOWER_ROOF": "CELESTIAL_TOWER"
+   },
+   "pixel_file": "graphics/region_maps/unova.png",
+   "pixel_points": {
     "NUVEMA_TOWN": [
      410,
      285
