@@ -143,7 +143,7 @@ class OverworldBattles:
         r = self._mega_rect()
         if mega_clock.active(self.game):
             return (r, "MEGA", (200, 70, 160), self._map_mega, False, f"{(m['left'] + FPS - 1) // FPS}s left")
-        form = forms.player_form(self.game.assets, lead, story.inventory, False)
+        form = forms.player_form(self.game.assets, lead, story.inventory, False, forms.place_of(story))
         if form is None:
             return None
         if mega_clock.cooling(self.game):
@@ -154,7 +154,7 @@ class OverworldBattles:
         lead = self.lead()
         if not lead or mega_clock.active(self.game) or mega_clock.cooling(self.game):
             return
-        two = forms.player_forms(self.game.assets, lead, self.game.story_manager.inventory, False)
+        two = forms.player_forms(self.game.assets, lead, self.game.story_manager.inventory, False, forms.place_of(self.game.story_manager))
         if not two:
             return
         if form is None and len(two) > 1:   # (both its stones: which one? 12-12)

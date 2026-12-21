@@ -494,7 +494,10 @@
       {"mission": "decolore_m35", "title": "Twelve Little Cakes", "say": "It was the Galvantula in the tree, with custard on its chin."},
       {"mission": "decolore_m36", "title": "The Loudest Den", "say": "The last of the news crew left by sea, rather quickly. Iris said sorry, and meant it."},
       {"mission": "decolore_m37", "title": "Three Brothers and a Blizzard", "say": "A small Pansage lit up a whole lighthouse, and then gave away its leaves."},
-      {"mission": "decolore_m4", "title": "The Paladin Tournament", "say": "Four rounds, one silver cup, and a goodbye at the pier. The islands had already changed colour."}
+      {"mission": "decolore_m4", "title": "The Paladin Tournament", "say": "Four rounds, one silver cup, and a goodbye at the pier. The islands had already changed colour."},
+      {"mission": "decolore_m38", "title": "A Stone With No Key", "say": "Two pages of the captain's log had stuck together, round a pressed rose."},
+      {"mission": "decolore_m39", "title": "The Captain's Song", "say": "A Meloetta had sung for his crew for a hundred years, where nobody could see her."},
+      {"mission": "decolore_m40", "title": "The Old Key Stone", "say": "A little grey stone on a camera strap. It only knows one song, and only on these islands."}
     ]}
   ],
   "KALOS": [

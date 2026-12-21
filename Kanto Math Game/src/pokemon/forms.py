@@ -18,6 +18,10 @@ import os
 import pygame
 
 KEY_STONES = ("MEGA_BRACELET", "MEGA_RING")
+# A Key Stone that wakes only one Mega Stone, and only in one place: {item: (its Mega Stone, the subregion)}. Decolore's Old Key Stone,
+# from the captain's singer (12-21, Jordan: "only allow the Houndoom to Mega in the islands, and also disallow early Mega Evolution in
+# Kalos ... a unique Keystone that only works for the Houndoom one, A Primitive version").
+LOCAL_KEY_STONES = {"OLD_KEY_STONE": ("HOUNDOOMINITE", "DECOLORE")}
 RAYQUAZA = 384
 # Pokemon that bring extreme weather in their battle form.
 FORM_WEATHER = {(383, "primal"): "HARSH_SUN", (382, "primal"): "HEAVY_RAIN", (384, "mega"): "STRONG_WINDS"}
@@ -74,19 +78,32 @@ def has_key_stone(inventory):
     return any(inventory.get(k, 0) > 0 for k in KEY_STONES)
 
 
-def player_forms(assets, pokemon, inventory, form_used):
+def place_of(story):
+    """Where the player is, for LOCAL_KEY_STONES: the area's subregion ("DECOLORE"), or ""."""
+    try:
+        return str((story.get_current_area_data() or {}).get("subregion") or "")
+    except Exception:
+        return ""
+
+
+def _local_key(inventory, item, place):
+    return any(inventory.get(k, 0) > 0 and stone == item and place and where == place for k, (stone, where) in LOCAL_KEY_STONES.items())
+
+
+def player_forms(assets, pokemon, inventory, form_used, place=""):
     """Every form the player's Pokemon can change into right now: two with both its stones (Charizard X and Y,
-    Lucario and Lucario Z), a button each (12-12)."""
+    Lucario and Lucario Z), a button each (12-12). place: place_of(story), for a Key Stone that only works there."""
     if form_used or is_changed(pokemon) or not _can_change(assets, pokemon):
         return []
     return [f for f in forms_for(assets, _species(pokemon))
             if (inventory.get(f["item"], 0) > 0 if f["form"] == "primal" else
-                has_key_stone(inventory) and (pokemon.id == RAYQUAZA or inventory.get(f["item"], 0) > 0))]
+                has_key_stone(inventory) and (pokemon.id == RAYQUAZA or inventory.get(f["item"], 0) > 0)
+                or inventory.get(f["item"], 0) > 0 and _local_key(inventory, f["item"], place))]
 
 
-def player_form(assets, pokemon, inventory, form_used):
+def player_form(assets, pokemon, inventory, form_used, place=""):
     """The form the player's Pokemon can change into right now (MEGA/PRIMAL button), or None."""
-    return next(iter(player_forms(assets, pokemon, inventory, form_used)), None)
+    return next(iter(player_forms(assets, pokemon, inventory, form_used, place)), None)
 
 
 def button_label(form):
