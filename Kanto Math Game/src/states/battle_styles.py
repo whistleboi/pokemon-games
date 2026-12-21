@@ -288,12 +288,16 @@ def draw_order(battle, screen):
     who = next_up(battle)
     if not who:
         return
-    from src.ui import theme
+    from src.minigames.base import icon
+    from src.ui import rpg, theme
     font = battle.game.assets.fonts["caption"]
-    x, y = battle.game.width - 210, 12
-    theme.shadow_text(screen, "NEXT", font, x, y, color=(255, 255, 255), shadow=(10, 10, 20))
+    w = 74 + len(who) * 44
+    x, y = battle.game.width - 16 - w, 10
+    rpg.small_box(screen, (x, y, w, 46))
+    theme.shadow_text(screen, "NEXT", font, x + 14, y + 14, color=rpg.GOLD, shadow=(10, 10, 20))
     for i, mon in enumerate(who):
         mine = mon is battle.player_pokemon
-        r = pygame.Rect(x + 50 + i * 38, y - 2, 34, 26)
-        pygame.draw.rect(screen, (60, 130, 220) if mine else (210, 70, 70), r, border_radius=6)
-        theme.shadow_text(screen, mon.display_name[:2].upper(), font, r.x + 5, r.y + 2, color=(255, 255, 255), shadow=(10, 10, 20))
+        r = pygame.Rect(x + 66 + i * 44, y + 5, 40, 36)
+        rpg.enamel(screen, r, (60, 130, 220) if mine else (210, 70, 70))   # (blue: yours, red: the foe's)
+        img = icon(battle.game, mon.id, 34)
+        screen.blit(img, img.get_rect(center=(r.centerx, r.centery - 1)))

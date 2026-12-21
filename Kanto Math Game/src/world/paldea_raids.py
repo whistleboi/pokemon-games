@@ -345,7 +345,7 @@ def draw(battle, screen):
     st = state(battle)
     if st is None:
         return
-    from src.ui import theme
+    from src.ui import rpg, theme
     font = battle.game.assets.fonts["caption"]
     y = 150 + len(getattr(battle, "raid_allies", None) or []) * 62
     bars = [("TIME", max(0, st["time"]) / TIME, (110, 200, 240))]
@@ -353,11 +353,9 @@ def draw(battle, screen):
         bars.append(("SHIELD", st["shield"] / st["top"], (200, 150, 250)))
     for text, share, color in bars:
         r = pygame.Rect(16, y, 300, 30)
-        pygame.draw.rect(screen, (30, 36, 58), r, border_radius=10)
-        theme.shadow_text(screen, text, font, r.x + 12, r.y + 5, color=(255, 255, 255), shadow=(10, 10, 20))
-        bar = pygame.Rect(r.x + 100, r.y + 10, 186, 10)
-        pygame.draw.rect(screen, (60, 60, 70), bar, border_radius=5)
-        pygame.draw.rect(screen, color, (bar.x, bar.y, max(2, int(bar.w * share)), bar.h), border_radius=5)
+        rpg.small_box(screen, r)
+        theme.shadow_text(screen, text, font, r.x + 12, r.y + 7, color=rpg.GOLD, shadow=(10, 10, 20))
+        rpg.meter(screen, (r.x + 100, r.y + 10, 186, 10), share, color)
         y += 36
     on = [t for k, t in (("atk", "ATTACK UP"), ("def", "DEFENSE UP")) if st[k] > 0]
     if on:

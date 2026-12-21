@@ -959,8 +959,9 @@ class WildWalkUps:
             head = f"STAR BARRAGE  {_bl[0]}/{_bl[1]}   {_bl[2] // 60}:{_bl[2] % 60:02d}"
         tag = fonts["label"].render(head, True, (255, 255, 255))
         hr = tag.get_rect(midtop=(self._view().centerx, 70)).inflate(24, 10)
-        pygame.draw.rect(screen, (30, 36, 58), hr, border_radius=10)
-        pygame.draw.rect(screen, theme.FIGHT, hr, 2, border_radius=10)
+        from src.ui import rpg
+        from src.ui.widgets import MathAnswerGrid
+        rpg.small_box(screen, hr)
         screen.blit(tag, tag.get_rect(center=hr.center))
         if self._wu_talking():
             return
@@ -970,13 +971,11 @@ class WildWalkUps:
             theme.draw_textbox(screen, q)
             theme.math_text(screen, self.problem_str, fonts["big"], q.centerx, q.centery)
             for i, r in enumerate(self._sw_answer_rects()):
-                theme.card(screen, r, hover=r.collidepoint(mouse), accent=theme.FIGHT)
+                MathAnswerGrid._plate(screen, r, None, r.collidepoint(mouse))   # (as the battle's answers)
                 theme.answer_text(screen, self.options[i], fonts["num"], r.centerx, r.centery)
             k = max(0.0, self.math_timer / max(1, self.math_full))
             track = pygame.Rect(q.x, q.bottom + 10, self._sw_answer_rects()[-1].right - q.x, 10)
-            pygame.draw.rect(screen, (60, 64, 80), track, border_radius=5)
-            pygame.draw.rect(screen, theme.POKEMON if k > 0.33 else theme.FIGHT,
-                             (track.x, track.y, max(6, int(track.w * k)), track.h), border_radius=5)
+            rpg.meter(screen, track, k, theme.POKEMON if k > 0.33 else theme.FIGHT)
         elif sw["phase"] == "PICK":
             can = self._sw_can_catch()
             ball = catching.label(catching.selected(self.game.story_manager)).title()

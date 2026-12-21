@@ -286,6 +286,150 @@ def ask_box(surface, rect, title, font, accent):
     divider(surface, rect.x + 40, rect.y + 70, rect.w - 80, gem=accent)
 
 
+# ---------------------------------------------------------------- battles (batch 9, 12-20): kept as pictures, drawn every frame
+def here():
+    """The colour of the region you're in."""
+    story = getattr(theme.GAME, "story_manager", None)
+    now = pygame.time.get_ticks()
+    if story is not None and now >= _CACHE.get("here_until", 0):
+        try:
+            _CACHE["here"] = region_color(story.get_current_region())
+        except Exception:   # (no area yet: the title, a check)
+            _CACHE["here"] = region_color(None)
+        _CACHE["here_until"] = now + 500
+    return _CACHE.get("here") or region_color(None)
+
+
+def _kept(key, size, paint):
+    """The picture paint(surface) makes, made once."""
+    if len(_CACHE) > 900:   # (sliding or growing boxes: never without end)
+        _CACHE.clear()
+    s = _CACHE.get(key)
+    if s is None:
+        s = pygame.Surface(size, pygame.SRCALPHA)
+        paint(s)
+        _CACHE[key] = s
+    return s
+
+
+def _shaped(s, pts, top, bot):
+    """A polygon filled from top's colour down to bot's."""
+    mask = pygame.Surface(s.get_size(), pygame.SRCALPHA)
+    pygame.draw.polygon(mask, (255, 255, 255, 255), pts)
+    mask.blit(_vgrad(s.get_size(), top, bot), (0, 0), special_flags=pygame.BLEND_RGB_MULT)
+    s.blit(mask, (0, 0))
+
+
+def _round_pts(w, h, c):
+    """A box's outline with small cut corners."""
+    return [(c, 0), (w - 1 - c, 0), (w - 1, c), (w - 1, h - 1 - c), (w - 1 - c, h - 1), (c, h - 1), (0, h - 1 - c), (0, c)]
+
+
+def text_box(surface, rect, accent=None, flush=False):
+    """The message box: lit leather in a gilded double frame, a gem of the region at each corner. flush: a battle's, set
+    right under the field - no shadow over it."""
+    rect = pygame.Rect(rect)
+    accent = tuple(accent or here())
+    big = rect.h >= 80 and rect.w >= 200
+
+    def paint(s):
+        w, h = rect.size
+        c = 0 if flush else min(10, h // 5)
+        pts = _round_pts(w, h, c) if c else [(0, 0), (w - 1, 0), (w - 1, h - 1), (0, h - 1)]
+        _shaped(s, pts, (52, 38, 32), (24, 18, 17))
+        pygame.draw.polygon(s, GOLD_DARK, pts, 6)
+        pygame.draw.polygon(s, GOLD, [(max(2, min(w - 3, x)), max(2, min(h - 3, y))) for x, y in pts], 2)
+        if big:
+            pygame.draw.rect(s, BRONZE, pygame.Rect(9, 9, w - 18, h - 18), 1)
+            for x, y in ((9, 9), (w - 10, 9), (9, h - 10), (w - 10, h - 10)):
+                corner_gem(s, x, y, accent, 8)
+    if not flush:
+        theme._shadow(surface, rect, 10)
+    surface.blit(_kept(("tbox", rect.size, accent, flush), rect.size, paint), rect)
+
+
+def enamel(surface, rect, color, lit=False):
+    """A button's plate: enamel of its colour in a gold rim (greys: plain leather); lit, brighter with a pale rim."""
+    rect = pygame.Rect(rect)
+    color = tuple(int(c) for c in tuple(color)[:3])
+
+    def paint(s):
+        w, h = rect.size
+        plain = max(color) - min(color) < 45
+        base = theme.mix(LEATHER, color, 0.22) if plain else theme.mix(color, LEATHER_DARK, 0.18)
+        if lit:
+            base = theme.mix(base, (255, 255, 255), 0.16)
+        c = max(4, min(10, h // 5))
+        pts = _round_pts(w, h, c)
+        _shaped(s, pts, theme.mix(base, (255, 255, 255), 0.14), theme.mix(base, (0, 0, 0), 0.38))
+        pygame.draw.polygon(s, (30, 20, 12), pts, 5)
+        rim = [(max(1, min(w - 2, x)), max(1, min(h - 2, y))) for x, y in pts]
+        pygame.draw.polygon(s, GOLD_LIGHT if lit else GOLD, rim, 3 if lit else 2)
+        if h >= 40 and w >= 60:
+            pygame.draw.polygon(s, theme.mix(base, GOLD, 0.45), [(x + 6, y + 6) for x, y in _round_pts(w - 12, h - 12, max(2, c - 3))], 1)
+    theme.alpha_poly(surface, (0, 0, 0), theme.chamfer(rect.move(3, 4), 8), 110)
+    surface.blit(_kept(("enamel", rect.size, color, bool(lit)), rect.size, paint), rect)
+
+
+def pointed_box(surface, rect, slant, accent=None, glow=False):
+    """A battle's HP box: lit leather in a gold double frame, one end pointed toward the Pokemon ("right" for the foe's,
+    "left" for yours) with the region's gem in the point. glow: a warm ring round it (the one whose turn it is to choose)."""
+    rect = pygame.Rect(rect)
+    accent = tuple(accent or here())
+    m = 12
+
+    def paint(s):
+        w, h = rect.size
+        cut = min(34, h // 2)
+        if slant == "right":
+            pts = [(0, 0), (w - cut, 0), (w - 1, h // 2), (w - cut, h - 1), (0, h - 1)]
+        else:
+            pts = [(cut, 0), (w - 1, 0), (w - 1, h - 1), (cut, h - 1), (0, h // 2)]
+        pts = [(x + m, y + m) for x, y in pts]
+        pygame.draw.polygon(s, (0, 0, 0, 95), [(x + 5, y + 6) for x, y in pts])
+        mx, my = m + w / 2, m + h / 2
+        if glow:
+            for k, col in ((9, (120, 60, 0, 150)), (7, (255, 176, 32, 255)), (3, (*GOLD_LIGHT, 255))):
+                pygame.draw.polygon(s, col, [(mx + (x - mx) * (1 + 2 * k / w), my + (y - my) * (1 + 2 * k / h)) for x, y in pts])
+        _shaped(s, pts, (58, 42, 35), (24, 18, 17))
+        pygame.draw.polygon(s, GOLD_DARK, pts, 5)
+        ins = [(mx + (x - mx) * (1 - 5 / w), my + (y - my) * (1 - 5 / h)) for x, y in pts]
+        pygame.draw.polygon(s, GOLD, ins, 2)
+        ins = [(mx + (x - mx) * (1 - 16 / w), my + (y - my) * (1 - 14 / h)) for x, y in pts]
+        pygame.draw.polygon(s, BRONZE, ins, 1)
+        corner_gem(s, m + (w - 17 if slant == "right" else 16), m + h // 2, accent, 8 if h >= 60 else 6)
+    size = (rect.w + 2 * m, rect.h + 2 * m)
+    surface.blit(_kept(("pbox", rect.size, slant, accent, bool(glow)), size, paint), (rect.x - m, rect.y - m))
+
+
+def small_box(surface, rect, line=GOLD):
+    """A battle's little plate (a raid partner, a gauge, who acts next): leather and one gold line."""
+    rect = pygame.Rect(rect)
+
+    def paint(s):
+        w, h = rect.size
+        pts = _round_pts(w, h, 5)
+        _shaped(s, pts, (50, 37, 31), (24, 18, 17))
+        pygame.draw.polygon(s, (30, 20, 12), pts, 4)
+        pygame.draw.polygon(s, line, [(max(1, min(w - 2, x)), max(1, min(h - 2, y))) for x, y in pts], 2)
+    surface.blit(_kept(("sbox", rect.size, tuple(line)), rect.size, paint), rect)
+
+
+def meter(surface, rect, share, color, ghost=0.0):
+    """A bar in a gold rim: its colour up to share, what was just lost (ghost) paler behind it."""
+    rect = pygame.Rect(rect)
+    pygame.draw.rect(surface, (22, 14, 10), rect.inflate(6, 6), border_radius=5)
+    pygame.draw.rect(surface, GOLD, rect.inflate(6, 6), 1, border_radius=5)
+    pygame.draw.rect(surface, (74, 60, 52), rect, border_radius=3)
+    if ghost > share:
+        pygame.draw.rect(surface, (248, 178, 160), (rect.x, rect.y, int(rect.w * ghost), rect.h), border_radius=3)
+    if share > 0:
+        fill = pygame.Rect(rect.x, rect.y, max(3, int(rect.w * min(1.0, share))), rect.h)
+        pygame.draw.rect(surface, theme.shade(color, 0.72), fill, border_radius=3)
+        pygame.draw.rect(surface, color, (fill.x, fill.y, fill.w, max(2, fill.h * 2 // 3)), border_radius=3)
+        pygame.draw.rect(surface, theme.mix(color, (255, 255, 255), 0.45), (fill.x + 1, fill.y + 1, max(1, fill.w - 2), max(1, fill.h // 5)))
+
+
 def hint_chips(surface, hints, font, y=None, right=None):
     """Button hints along the bottom right: [(key, words)], each key in a small gold chip."""
     W = surface.get_width()
