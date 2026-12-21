@@ -178,6 +178,7 @@ for area, came, who, flags_, items_, day, flag in (
 print("8) Elm's aide's Egg (a story step since 11-23): Violet's Center, after the Zephyr Badge")
 story.story_flags.pop("got_togepi_egg", None)
 johto(badges=1, flags=("elm_received_egg",))
+story.story_flags["move_offer_johto"] = True   # (7)'s title: Mom's call has come - Feats no longer speak up first and put it off, 12-20)
 team(158, level=12)
 t = town("VIOLET_CITY", "JOHTO_ROUTE_31")
 meet(t, "Elm's aide", picks=[True])

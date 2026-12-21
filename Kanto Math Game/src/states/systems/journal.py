@@ -546,8 +546,8 @@ class JournalState(GameState):
             if n:
                 at = (b.rect.right - 8, b.rect.y + 6)
                 pygame.draw.circle(screen, (206, 48, 44), at, 13)
-                pygame.draw.circle(screen, WHITE, at, 13, 2)
-                w = self.game.assets.fonts["caption"].render(str(n) if n < 10 else "9+", True, WHITE)
+                pygame.draw.circle(screen, (255, 255, 255), at, 13, 2)
+                w = self.game.assets.fonts["caption"].render(str(n) if n < 10 else "9+", True, (255, 255, 255))
                 screen.blit(w, w.get_rect(center=at))
 
     def _pda_feat(self, screen, d, row, accent):
