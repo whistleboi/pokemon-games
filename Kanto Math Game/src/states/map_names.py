@@ -47,8 +47,8 @@ def place(game, entry, rect, scale, shrink=1.0):
     """[(picture, rect)] of every name that shows, none over another where there's room (towns first)."""
     flags = game.story_manager.story_flags
     labels = [l for l in entry.get("labels") or [] if not l[4] or flags.get(f"visited_{l[4]}")]
-    from src.world import unova_city
-    labels = [[unova_city.map_name(game.story_manager, l[0])] + l[1:] for l in labels]   # (Black City or White Forest, whichever stands)
+    from src.world import alola_version, unova_city
+    labels = [[alola_version.map_name(game.story_manager, unova_city.map_name(game.story_manager, l[0]))] + l[1:] for l in labels]   # (Black City or White Forest, whichever stands)
     points = dict(entry.get("points") or {})
     for then in (entry.get("eras") or {}).values():   # (Unova two years ago: the same spots, under that time's own keys)
         points.update(then)

@@ -22,6 +22,7 @@ g.live3d_headless = True; g.dungeon_routes = True; g.walk_towns = True
 story.starting_region = "ALOLA"
 _tm = json.load(open("assets/data/town_maps.json", encoding="utf-8"))
 flags = story.story_flags
+flags["move_offer_alola"] = True   # (hub 12-21: the call that asks a new Champion where to go next is another suite's; it opened over Mr. Hyper)
 from src.pokemon.data import Pokemon
 from src.world import alola_gaps
 
