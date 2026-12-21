@@ -7920,6 +7920,10 @@
      1123,
      635
     ],
+    "PALADIN_TOWER_ISLE": [
+     1297,
+     678
+    ],
     "DECOLORE_FERRY": [
      1405,
      649
@@ -8228,6 +8232,12 @@
      677
     ],
     [
+     1262,
+     580,
+     1331,
+     686
+    ],
+    [
      1340,
      582,
      1468,
@@ -8235,7 +8245,7 @@
     ]
    ],
    "same": {
-    "DECOLORE_OLD_FERRY": "DECOLORE_FERRY", "PALADIN_TOWER_ISLE": "PALADIN_FIELDS"
+    "DECOLORE_OLD_FERRY": "DECOLORE_FERRY"
    },
    "pixel_file": "graphics/region_maps/decolore.png",
    "pixel_points": {
