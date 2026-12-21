@@ -472,7 +472,10 @@
       {"mission": "decolore_m13", "title": "Everybody Plugged In", "say": "The microwave hums, the fan spins, and the mower is chasing its own tail. The Rotom are home."},
       {"mission": "decolore_m14", "title": "The Pirates of Decolore", "say": "Webbed footprints, a squirt of ink, a bubbly voice in the rocks. What sort of pirates are these?"},
       {"mission": "decolore_m15", "title": "Left on the Dock", "say": "A battle lost, a day too late to evolve. Four Pokemon were left behind for four silly reasons, so they made a crew of their own."},
-      {"mission": "decolore_m16", "title": "The Decolore Coast Guard", "say": "One boat, one stall of snacks, two rows of Berries, and four very sorry faces."}
+      {"mission": "decolore_m16", "title": "The Decolore Coast Guard", "say": "One boat, one stall of snacks, two rows of Berries, and four very sorry faces."},
+      {"mission": "decolore_m17", "title": "The Last Caterpie", "say": "Every other Metapod in the meadow has hatched. This one hasn't even stopped napping."},
+      {"mission": "decolore_m18", "title": "Growing Up Fast", "say": "Six trees on one string, one very warm brown rock, and a Caterpie that didn't run away."},
+      {"mission": "decolore_m19", "title": "When the Wind Turns", "say": "Hundreds of wings, and one of them looked back."}
     ]}
   ],
   "KALOS": [

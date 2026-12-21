@@ -2472,6 +2472,25 @@ EVENTS.update({   # (The Decolore Islands, D1 12-20: Honey Island - the "Holo Ca
         "dialogue": {"player_won": ["(Croconaw sits down with a bump. Then it holds out a claw. You shake it.)",
                                     "(You tell them about the fisherman, the snack seller and the farmer. Four heads hang low. No more stealing. It's a promise.)"],
                      "player_lost": ["(Ducklett hands you a dish brush. It's very serious about it.)"]}}},
+    "dc_wa_ursa": {"flag": "dc_wa_ursa", "battle": {   # (D5a: Wayfarer Island's wood; Caterpie grows up in the middle of it)
+        "name": "Ursaring", "class": "POKEMON", "sprite": "mon:217", "team": [217], "levels": [65], "rewards": {"balls": 0}, "is_boss_battle": True, "no_catch": True,
+        "movesets": {"217": ["SLASH", "PLAY-ROUGH", "THRASH", "HAMMER-ARM"]},
+        "dialogue": {"player_won": ["(Ursaring swings one last paw - and it won't move. It's wrapped in string! Caterpie has crept out from behind your shoe.)",
+                                    "(Caterpie is glowing... It evolved into Metapod!)",
+                                    "(You hold out an Oran Berry. Ursaring sniffs it, sits down with a bump, and forgets all about being angry.)"],
+                     "player_lost": ["(Ursaring yawns, turns round three times, and goes back to sleep.)"]}}},
+    "dc_wa_crew": {"flag": "dc_wa_crew", "battle": {   # (D5a: the lookout; a net for the whole Butterfree flock)
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [666, 668, 671, 678], "levels": [62, 62, 63, 64],
+        "rewards": {"balls": 5}, "is_boss_battle": True,
+        "movesets": {"666": ["BUG-BUZZ", "PSYBEAM", "AIR-SLASH", "SLEEP-POWDER"], "668": ["FLAMETHROWER", "HYPER-VOICE", "CRUNCH", "WORK-UP"],
+                     "671": ["MOONBLAST", "PETAL-DANCE", "WISH", "MAGICAL-LEAF"], "678": ["PSYCHIC", "FAKE-OUT", "SHADOW-BALL", "LIGHT-SCREEN"]},
+        "dialogue": {"player_won": ["Assistant: The net! Never mind the battle, take the net and RUN!",
+                                    "(Metapod is glowing. Its shell splits, and two white wings unfold... It evolved into Butterfree!)",
+                                    "(One Psybeam, and the net falls to pieces. Two hundred tiny cameras roll away down the hill, with the crew running after them.)"],
+                     "player_lost": ["Assistant: And that's a wrap! Now, where did we put those little cameras?"]}}},
+    "dc_wa_done": {"flag": "dc_wa_done", "gift_item": {"SILVER_POWDER": 1, "RARE_CANDY": 3, "BIG_NUGGET": 1}, "heal": True, "lines": [   # (D5a: the goodbye)
+        "(The sky is quiet again. On the grass, where Butterfree was, something is shining: a little heap of silver dust.)",
+        "(And one Oran Berry, only a bit nibbled. That's its way of saying thank you.)"]},
     "dc_honey_crew": {"flag": "dc_honey_crew", "battle": {
         "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [677, 667, 679], "levels": [55, 55, 56],
         "rewards": {"balls": 5}, "is_boss_battle": True,
