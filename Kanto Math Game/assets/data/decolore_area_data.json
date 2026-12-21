@@ -1418,7 +1418,7 @@
       "route_name": "Wayfarer Island",
       "region": "UNOVA",
       "subregion": "DECOLORE",
-      "level": 61,
+      "level": 63,
       "battle_type": "field",
       "min_rounds": 2,
       "wild_pool_percentages": "DECOLORE_WAYFARER_ISLAND_PERCENTAGES",
@@ -1434,7 +1434,66 @@
           ],
           "rewards": {
             "balls": 3
-          }
+          },
+          "levels": [
+            62,
+            62,
+            63
+          ]
+        },
+        {
+          "name": "Bug Catcher Nat",
+          "class": "BUG_CATCHER",
+          "sprite": "bug_catcher.png",
+          "team": [
+            12,
+            542,
+            617
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            62,
+            62,
+            63
+          ]
+        },
+        {
+          "name": "Ranger Fern",
+          "class": "POKEMON_RANGER",
+          "sprite": "ranger_f.png",
+          "team": [
+            586,
+            217,
+            549
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            62,
+            63,
+            63
+          ]
+        },
+        {
+          "name": "Backpacker Jo",
+          "class": "BACKPACKER",
+          "sprite": "b2_backpacker_f.png",
+          "team": [
+            521,
+            426,
+            531
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            62,
+            63,
+            63
+          ]
         }
       ],
       "route_menu": [
@@ -1457,18 +1516,6 @@
           "color": "GREEN"
         },
         {
-          "text": "The Butterfree Migration",
-          "action": "EVENT",
-          "color": "GOLD",
-          "event": {
-            "lines": [
-              "Hundreds of Butterfree rise over the island and set off across the sea together.",
-              "The Caterpie and Metapod here will join them next year."
-            ],
-            "flag": "decolore_butterfree_migration"
-          }
-        },
-        {
           "text": "Decolore Ferry",
           "action": "EXIT",
           "target_area": "DECOLORE_FERRY",
@@ -1476,7 +1523,20 @@
           "color": "RED"
         }
       ],
-      "next_area": "DECOLORE_FERRY"
+      "next_area": "DECOLORE_FERRY",
+      "can_fish": true,
+      "surf_pool_percentages": "DECOLORE_WAYFARER_SURF_PERCENTAGES",
+      "extra_stock": [
+        {
+          "item": "NET_BALL"
+        },
+        {
+          "item": "QUICK_BALL"
+        },
+        {
+          "item": "LEAF_STONE"
+        }
+      ]
     },
     "CAPACIA_ISLAND": {
       "area_type": "wild_route",
@@ -2546,6 +2606,145 @@
       ]
     },
     {
+      "id": "decolore_m17",
+      "type": "MAIN",
+      "title": "The Last Caterpie",
+      "description": "On Wayfarer Island the Butterfree are about to cross the sea. One sleepy Caterpie may be left behind.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_pi_done",
+        "flag_not": "dc_wa_friend"
+      },
+      "completed_flag": "dc_wa_friend",
+      "target": "WAYFARER_ISLAND",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "DECOLORE_FERRY",
+          "at": [
+            23,
+            74
+          ],
+          "label": "Porter, to Wayfarer Island",
+          "done": "visited_WAYFARER_ISLAND"
+        },
+        {
+          "area": "WAYFARER_ISLAND",
+          "at": [
+            39,
+            63
+          ],
+          "label": "The migration watcher",
+          "done": "dc_wa_in"
+        },
+        {
+          "area": "WAYFARER_ISLAND",
+          "at": [
+            58,
+            51
+          ],
+          "label": "An Oran tree in the grove",
+          "done": "dc_wa_berry1"
+        },
+        {
+          "area": "WAYFARER_ISLAND",
+          "at": [
+            63,
+            51
+          ],
+          "label": "A second Oran tree",
+          "done": "dc_wa_berry2"
+        },
+        {
+          "area": "WAYFARER_ISLAND",
+          "at": [
+            68,
+            51
+          ],
+          "label": "A third Oran tree",
+          "done": "dc_wa_berry3"
+        },
+        {
+          "area": "WAYFARER_ISLAND",
+          "at": [
+            36,
+            61
+          ],
+          "label": "Caterpie, by the flowers",
+          "done": "dc_wa_friend"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m18",
+      "type": "MAIN",
+      "title": "Growing Up Fast",
+      "description": "Caterpie wants to train in the wood up the hill. The sign says not to wake the Ursaring.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_wa_friend",
+        "flag_not": "dc_wa_ursa"
+      },
+      "completed_flag": "dc_wa_ursa",
+      "target": "WAYFARER_ISLAND",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "WAYFARER_ISLAND",
+          "at": [
+            31,
+            34
+          ],
+          "label": "Caterpie, in the wood",
+          "done": "dc_wa_swing"
+        },
+        {
+          "area": "WAYFARER_ISLAND",
+          "at": [
+            24,
+            23
+          ],
+          "label": "The end of the wood path",
+          "done": "dc_wa_ursa"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m19",
+      "type": "MAIN",
+      "title": "When the Wind Turns",
+      "description": "The flock is waiting on the lookout, and so is somebody with a very big net.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_wa_ursa",
+        "flag_not": "dc_wa_done"
+      },
+      "completed_flag": "dc_wa_done",
+      "target": "WAYFARER_ISLAND",
+      "region": "UNOVA",
+      "reward": "A Silver Powder, Rare Candies + a Big Nugget",
+      "steps": [
+        {
+          "area": "WAYFARER_ISLAND",
+          "at": [
+            56,
+            23
+          ],
+          "label": "The lookout",
+          "done": "dc_wa_crew"
+        },
+        {
+          "area": "WAYFARER_ISLAND",
+          "at": [
+            57,
+            19
+          ],
+          "label": "The edge of the lookout",
+          "done": "dc_wa_done"
+        }
+      ]
+    },
+    {
       "id": "decolore_m4",
       "type": "SIDE",
       "title": "The Paladin Tournament",
@@ -2640,15 +2839,17 @@
     "688": 6
   },
   "DECOLORE_WAYFARER_ISLAND_PERCENTAGES": {
-    "10": 20,
-    "11": 15,
-    "12": 15,
-    "581": 10,
-    "580": 10,
+    "10": 16,
+    "11": 12,
+    "12": 14,
+    "581": 8,
+    "580": 6,
     "333": 10,
-    "334": 5,
+    "334": 6,
     "277": 10,
-    "276": 5
+    "276": 6,
+    "216": 6,
+    "666": 6
   },
   "DECOLORE_CAPACIA_ISLAND_PERCENTAGES": {
     "605": 30,
@@ -2739,5 +2940,13 @@
     "72": 20,
     "592": 12,
     "690": 8
+  },
+  "DECOLORE_WAYFARER_SURF_PERCENTAGES": {
+    "580": 25,
+    "581": 15,
+    "278": 20,
+    "279": 10,
+    "72": 20,
+    "690": 10
   }
 }
