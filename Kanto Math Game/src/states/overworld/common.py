@@ -1277,6 +1277,15 @@ def _run_story_event(state, key, check, show):
                 show(_resolve_lines(game, (ev.get("won") or []) + out))
         _say_then(state, list(lines), lambda: game.change_state(TargetPractice(game, thrown)))
         return
+    if str(ev.get("minigame") or "").startswith("scalchop_"):   # (Scalchop Island's festival events, the Decolore Islands:
+        from src.minigames import scalchop   #  src/minigames/scalchop.py; "win_flag" set and "won" said on a win, D3 12-20)
+
+        def back():
+            if hasattr(state, "is_resuming"):
+                state.is_resuming = True
+            game.change_state(state)
+        scalchop.play(state, ev, back, lambda out: show(_resolve_lines(game, out)), lambda go: _say_then(state, list(lines), go))
+        return
     if ev.get("minigame") == "poke_finder":   # (the Rotom Dex's camera at a USUM photo spot: src/minigames/poke_finder.py;
         from src.minigames.poke_finder import PokeFinder   #  Alola after closing, A5)
 
