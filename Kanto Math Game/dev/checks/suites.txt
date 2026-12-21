@@ -633,6 +633,7 @@ galar_painted_map      galar    ui,look            # (12-21, Sprites: Galar's To
 paldea_painted_map     paldea   ui,look            # (12-21, Sprites: Paldea's Town Map painted from Scarlet's own, Kitakami and the Terarium at sea; from Jordan's frozen save: every area's spot, names off the landmarks, Fly)
 world_map              main     ui,look            # (12-21, Sprites: the Town Map's last page, every region painted together; you on it, a tap opens a region you've been to)
 hoenn_painted_map      hoenn    ui,look            # (12-21, Sprites: Hoenn's Town Map painted from Emerald's own; from a Hoenn save: every area's spot, the hidden islands and caves, names off the landmarks, the roaming Eon Pokemon, the sky's own map kept, Fly)
+decolore_painted_map   unova    ui,look            # (12-21, Sprites: Decolore's Town Map painted, the islands in a ring; every area's spot on its island, pointing, Fly)
 decolore_scalchop       unova    maps            # (12-20, Decolore D3: Scalchop Island and Scalchop Coast cut from one shell-shaped island - edges, seams, ground, reach, rooms)
 decolore_scalchop_story unova    story           # (12-20, Decolore D3: the Scalchop King festival's five events in order, the TV crew's remote-controlled scalchops, Cadbury, the Golden Scalchop, the borrowed Oshawott; the three played events by their own rules)
 decolore_spectrala      unova    maps            # (12-20, Decolore D3: Grand Spectrala and its Islet over the sandbar - edges, seams, ground, reach, rooms, low tide and high)
