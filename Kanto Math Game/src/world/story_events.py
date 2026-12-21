@@ -2491,6 +2491,34 @@ EVENTS.update({   # (The Decolore Islands, D1 12-20: Honey Island - the "Holo Ca
     "dc_wa_done": {"flag": "dc_wa_done", "gift_item": {"SILVER_POWDER": 1, "RARE_CANDY": 3, "BIG_NUGGET": 1}, "heal": True, "lines": [   # (D5a: the goodbye)
         "(The sky is quiet again. On the grass, where Butterfree was, something is shining: a little heap of silver dust.)",
         "(And one Oran Berry, only a bit nibbled. That's its way of saying thank you.)"]},
+    "dc_ca_malva": {"flag": "dc_ca_malva", "battle": {   # (D5b: Capacia's Shrine of the Mountain; the star reporter wants Jirachi's wish. Still all smiles)
+        "name": "Malva", "class": "STAR REPORTER", "sprite": "malva.png", "team": [324, 229, 663, 668], "levels": [63, 63, 64, 65],
+        "rewards": {"balls": 6}, "is_boss_battle": True,
+        "movesets": {"324": ["LAVA-PLUME", "EARTH-POWER", "BODY-SLAM", "PROTECT"], "229": ["FLAMETHROWER", "DARK-PULSE", "SLUDGE-BOMB", "WILL-O-WISP"],
+                     "663": ["BRAVE-BIRD", "ACROBATICS", "STEEL-WING", "ROOST"], "668": ["FLAMETHROWER", "HYPER-VOICE", "NOBLE-ROAR", "CRUNCH"]},
+        "dialogue": {"player_won": ["Malva: Well, well. You burn quite brightly, for somebody so small.",
+                                    "Malva: Cut! We'll do the weather instead. Pack up the... dressing room.",
+                                    "Malva: I never forget a face, darling. Do look out for mine.",
+                                    "(She walks off down the hill without hurrying at all. The camera operator hurries for both of them.)"],
+                     "player_lost": ["Malva: And that's how a professional does it. Do come back when you've rehearsed!"]}}},
+    "dc_ca_wish": {"flag": "dc_ca_wish", "cry": 385, "heal": True, "lines": [   # (D5b: the lake comes back; the heights' map turns green)
+        "Gemma: Jirachi, please... I wish the lake had water in it again. That's all. Just the lake.",
+        "(Jirachi closes its eyes. The third eye, the one on its tummy, opens. For a moment you can see the stars, in the middle of the day.)",
+        "(Then something taps you on the nose. Something wet.)",
+        "Gemma: It's raining. It's RAINING! {player_name}, it's raining!",
+        "(Below you the brown hills turn green, all the way to the sea, and the lake fills up with sky.)",
+        "Gemma: Jirachi's got six days left before it goes back to sleep. I think it wants to play!"]},
+    "dc_ca_crew": {"flag": "dc_ca_part", "battle": {   # (D5b: Capacia Port; the "lucky coin" is a piece of the Beheeyem's ship)
+        "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [687, 678, 700, 695], "levels": [63, 63, 64, 64],
+        "rewards": {"balls": 5}, "is_boss_battle": True,
+        "movesets": {"687": ["PSYCHO-CUT", "NIGHT-SLASH", "FOUL-PLAY", "LIGHT-SCREEN"], "678": ["PSYCHIC", "FAKE-OUT", "SHADOW-BALL", "LIGHT-SCREEN"],
+                     "700": ["MOONBLAST", "SWIFT", "SHADOW-BALL", "LIGHT-SCREEN"], "695": ["THUNDERBOLT", "PARABOLIC-CHARGE", "HYPER-VOICE", "VOLT-SWITCH"]},
+        "dialogue": {"player_won": ["Assistant: Take it, then! It isn't lucky at all! I've lost every single battle since we got to these islands!",
+                                    "(She throws you a small gold ring, with a hole in the middle. It hums in your hand.)"],
+                     "player_lost": ["Assistant: See? LUCKY coin! Told you so."]}}},
+    "dc_ca_done": {"flag": "dc_ca_done", "gift_item": {"AMULET_COIN": 1, "COMET_SHARD": 1, "RARE_CANDY": 3}, "heal": True, "lines": [   # (D5b: everybody wakes up)
+        "(All over town people stop, and blink, and look at their own hands.)",
+        "(Where the ship was, there's a neat round circle in the grass. In the middle lies a coin. A real one, this time.)"]},
     "dc_honey_crew": {"flag": "dc_honey_crew", "battle": {
         "name": "Holo Caster News Crew", "class": "TV CREW", "sprite": "pt_interviewers.png", "team": [677, 667, 679], "levels": [55, 55, 56],
         "rewards": {"balls": 5}, "is_boss_battle": True,

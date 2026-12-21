@@ -70,6 +70,21 @@ for a in AREAS:
     far = [w for w in want if not any((w[0] + dx, w[1] + dy) in seen for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)))]
     check(not far, "%s: %d people, trainers, signs, doors and items, all beside ground you can walk to %s" % (a, len(want), far[:4]))
 
+print("a battle you lost can be fought again:")
+from src.world import story_events as _sev
+
+
+def _froms(o):
+    if isinstance(o, dict) and o.get("_from_event"):
+        yield o
+    for v in o.values() if isinstance(o, dict) else o if isinstance(o, list) else ():
+        yield from _froms(v)
+
+
+_f = [o for a in AREAS for o in _froms(TM[a])]
+check(all(o["event"].get("flag") == _sev.EVENTS[o["_from_event"]]["flag"] and ("battle" in o["event"]) == ("battle" in _sev.EVENTS[o["_from_event"]]) for o in _f),
+      "%d people who stand for a story event carry it whole" % len(_f))
+
 print("the rooms:")
 import pygame
 for a in AREAS:

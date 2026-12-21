@@ -3202,7 +3202,7 @@ from src.world import story_events as _se12   # noqa: E402
 _LS = _se12.EVENTS["paldea_zero_landing"]["lines"]
 _LTR = sorted(_tr)
 ZU.setdefault("scenes", []).append({
-    "trigger": "enter", "condition": ["pd_zero_gate", "not:pd_zero_landing"], "flag": "pd_zero_landing",
+    "trigger": "enter", "condition": ["pd_zero_gate", "not:pd_zero_landing"], "flag": "pd_zero_landing", "_from_event": "paldea_zero_landing",
     "cast": [_cast(ZU, NEMONA, LANDING, [_LS[0]], to=list(_LTR[1]), emote=True),
              _cast(ZU, PENNY, LANDING, [_LS[1]], to=list(_LTR[0])),
              _cast(ZU, ARVEN, LANDING, list(_LS[2:]), to=list(_LTR[2]))]})

@@ -637,3 +637,7 @@ decolore_pirates       unova    maps            # (12-21, Decolore D4: the Pirat
 decolore_pirates_story unova    story           # (12-21, Decolore D4: Officer Jenny, three clues, the cove's double battle, the storm rescue by its own rules, the Coast Guard and its boats)
 decolore_wayfarer      unova    maps            # (12-21, Decolore D5a: Wayfarer Island - ground, reach, rooms)
 decolore_wayfarer_story unova   story           # (12-21, Decolore D5a: the last Caterpie, the Oran grove, the String Swing by its own rules, Ursaring, the TV crew's net, the Butterfree migration)
+decolore_capacia       unova    maps            # (12-21, Decolore D5b: Capacia Island, port to port - seams, ground, reach, rooms, the heights dry and green)
+decolore_capacia_story unova    story           # (12-21, Decolore D5b: the bitter fruit, the shy Dunsparce, Gemma and Jirachi's wish, Malva, the Beheeyem's ship)
+decolore_harvest       unova    maps            # (12-21, Decolore D5b: Harvest Island - ground, reach, rooms)
+decolore_harvest_story unova    story           # (12-21, Decolore D5b: Alexa's camera, the pies, three bouts of Pokemon Sumo and their own rules, the shared Berry)

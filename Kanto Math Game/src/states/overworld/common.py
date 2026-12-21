@@ -1304,6 +1304,15 @@ def _run_story_event(state, key, check, show):
             game.change_state(state)
         string_swing.play(state, ev, back, lambda out: show(_resolve_lines(game, out)), lambda go: _say_then(state, list(lines), go))
         return
+    if ev.get("minigame") == "pokemon_sumo":   # (Harvest Island's festival ring, the Decolore Islands: src/minigames/pokemon_sumo.py, D5b 12-21)
+        from src.minigames import pokemon_sumo
+
+        def back():
+            if hasattr(state, "is_resuming"):
+                state.is_resuming = True
+            game.change_state(state)
+        pokemon_sumo.play(state, ev, back, lambda out: show(_resolve_lines(game, out)), lambda go: _say_then(state, list(lines), go))
+        return
     if ev.get("minigame") == "poke_finder":   # (the Rotom Dex's camera at a USUM photo spot: src/minigames/poke_finder.py;
         from src.minigames.poke_finder import PokeFinder   #  Alola after closing, A5)
 

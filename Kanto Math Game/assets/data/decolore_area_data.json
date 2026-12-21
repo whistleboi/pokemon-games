@@ -1549,17 +1549,76 @@
       "wild_pool_percentages": "DECOLORE_CAPACIA_ISLAND_PERCENTAGES",
       "trainer_pool": [
         {
-          "name": "Scientist Moon",
-          "class": "SCIENTIST",
-          "sprite": "scientist.png",
+          "name": "Backpacker Miles",
+          "class": "BACKPACKER",
+          "sprite": "b2_backpacker_m.png",
           "team": [
-            606,
-            178,
-            358
+            521,
+            419,
+            210
           ],
           "rewards": {
-            "balls": 3
-          }
+            "balls": 4
+          },
+          "levels": [
+            62,
+            62,
+            63
+          ]
+        },
+        {
+          "name": "Bug Catcher Leaf",
+          "class": "BUG_CATCHER",
+          "sprite": "bug_catcher.png",
+          "team": [
+            15,
+            666,
+            49
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            62,
+            62,
+            63
+          ]
+        },
+        {
+          "name": "Picnicker Posy",
+          "class": "PICNICKER",
+          "sprite": "picnicker.png",
+          "team": [
+            549,
+            315,
+            671
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            62,
+            62,
+            63
+          ]
+        },
+        {
+          "name": "Ranger Dale",
+          "class": "POKEMON_RANGER",
+          "sprite": "ranger_m.png",
+          "team": [
+            357,
+            398,
+            206
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            62,
+            63,
+            64
+          ]
         }
       ],
       "route_menu": [
@@ -1582,19 +1641,11 @@
           "color": "GREEN"
         },
         {
-          "text": "SEARCHING FOR A WISH: JIRACHI",
-          "action": "BOSS",
-          "color": "PURPLE",
-          "boss": {
-            "id": 385,
-            "name": "Jirachi",
-            "victory_flag": "decolore_jirachi",
-            "lines": [
-              "The comet streaks over Capacia Island. On the hilltop, a small star-shaped Pokemon wakes up...",
-              "Jirachi floats down to meet you!"
-            ]
-          },
-          "condition": "not:decolore_jirachi"
+          "text": "Heights of Capacia",
+          "action": "EXIT",
+          "target_area": "CAPACIA_HEIGHTS",
+          "condition": "can_exit",
+          "color": "RED"
         },
         {
           "text": "Decolore Ferry",
@@ -1604,7 +1655,175 @@
           "color": "RED"
         }
       ],
-      "next_area": "DECOLORE_FERRY"
+      "next_area": "CAPACIA_HEIGHTS",
+      "can_fish": true,
+      "surf_pool_percentages": "DECOLORE_CAPACIA_SURF_PERCENTAGES"
+    },
+    "CAPACIA_HEIGHTS": {
+      "area_type": "wild_route",
+      "route_name": "Heights of Capacia",
+      "region": "UNOVA",
+      "subregion": "DECOLORE",
+      "level": 63,
+      "battle_type": "mountain",
+      "min_rounds": 2,
+      "wild_pool_percentages": "DECOLORE_CAPACIA_HEIGHTS_PERCENTAGES",
+      "surf_pool_percentages": "DECOLORE_CAPACIA_LAKE_SURF_PERCENTAGES",
+      "can_fish": true,
+      "trainer_pool": [
+        {
+          "name": "Hiker Dusty",
+          "class": "HIKER",
+          "sprite": "hiker.png",
+          "team": [
+            450,
+            526,
+            324
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            62,
+            63,
+            63
+          ]
+        },
+        {
+          "name": "Veteran Orla",
+          "class": "VETERAN",
+          "sprite": "b2_veteran_f.png",
+          "team": [
+            330,
+            637,
+            668
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            63,
+            63,
+            64
+          ]
+        },
+        {
+          "name": "Nature Scout Finn",
+          "class": "RANGER",
+          "sprite": "ranger_m.png",
+          "team": [
+            28,
+            553,
+            227
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            62,
+            63,
+            63
+          ]
+        },
+        {
+          "name": "Scientist Moon",
+          "class": "SCIENTIST",
+          "sprite": "scientist.png",
+          "team": [
+            606,
+            178,
+            358
+          ],
+          "rewards": {
+            "balls": 3
+          },
+          "levels": [
+            63,
+            63,
+            64
+          ]
+        }
+      ],
+      "route_menu": [
+        {
+          "text": "CATCH WILD PKMN",
+          "action": "CATCH",
+          "condition": "has_balls",
+          "color": "BLUE"
+        },
+        {
+          "text": "BATTLE WILD PKMN",
+          "action": "BATTLE",
+          "condition": "can_battle",
+          "color": "GREEN"
+        },
+        {
+          "text": "BATTLE TRAINER",
+          "action": "TRAINER",
+          "condition": "has_trainers",
+          "color": "GREEN"
+        },
+        {
+          "text": "Capacia Island",
+          "action": "EXIT",
+          "target_area": "CAPACIA_ISLAND",
+          "condition": "can_exit",
+          "color": "RED"
+        },
+        {
+          "text": "Capacia Port",
+          "action": "EXIT",
+          "target_area": "CAPACIA_PORT",
+          "condition": "can_exit",
+          "color": "RED"
+        }
+      ],
+      "next_area": "CAPACIA_PORT"
+    },
+    "CAPACIA_PORT": {
+      "area_type": "town",
+      "route_name": "Capacia Port",
+      "region": "UNOVA",
+      "level": 63,
+      "subregion": "DECOLORE",
+      "has_gym": false,
+      "explore_options": [
+        {
+          "text": "Pokemon Center",
+          "action": "HEAL"
+        },
+        {
+          "text": "Poke Mart",
+          "action": "SHOP"
+        }
+      ],
+      "travel_options": [
+        {
+          "text": "Ferry to Castelia City",
+          "long_ride": true,
+          "target_area": "DECOLORE_FERRY",
+          "message": "You board the big ferry for the long trip back to Castelia City."
+        },
+        {
+          "text": "Heights of Capacia",
+          "target_area": "CAPACIA_HEIGHTS"
+        }
+      ],
+      "next_area": "DECOLORE_FERRY",
+      "battle_type": "ocean",
+      "surf_pool_percentages": "DECOLORE_CAPACIA_SURF_PERCENTAGES",
+      "extra_stock": [
+        {
+          "item": "MOON_STONE"
+        },
+        {
+          "item": "SUN_STONE"
+        },
+        {
+          "item": "DUSK_BALL"
+        }
+      ],
+      "trainer_pool": []
     },
     "HARVEST_ISLAND": {
       "area_type": "wild_route",
@@ -1627,7 +1846,66 @@
           ],
           "rewards": {
             "balls": 3
-          }
+          },
+          "levels": [
+            63,
+            63,
+            64
+          ]
+        },
+        {
+          "name": "Rancher Nell",
+          "class": "POKEMON_BREEDER",
+          "sprite": "b2_breeder_f.png",
+          "team": [
+            241,
+            128,
+            673
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            63,
+            63,
+            64
+          ]
+        },
+        {
+          "name": "Berry Picker Wren",
+          "class": "PICNICKER",
+          "sprite": "picnicker.png",
+          "team": [
+            548,
+            217,
+            357
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            63,
+            63,
+            64
+          ]
+        },
+        {
+          "name": "Baker Tom",
+          "class": "CHEF",
+          "sprite": "b2_baker.png",
+          "team": [
+            143,
+            684,
+            555
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            63,
+            63,
+            64
+          ]
         }
       ],
       "route_menu": [
@@ -1650,68 +1928,6 @@
           "color": "GREEN"
         },
         {
-          "text": "BATTLE RODNEY",
-          "action": "EVENT",
-          "color": "GOLD",
-          "flag_condition": "not decolore_rodney",
-          "event": {
-            "lines": [
-              "Rodney: The harvest festival battles are the best on the islands. Golurk and I are ready!"
-            ],
-            "flag": "decolore_rodney",
-            "battle": {
-              "name": "Rodney",
-              "class": "TRAINER",
-              "sprite": "hiker.png",
-              "team": [
-                623,
-                248,
-                306
-              ],
-              "is_boss_battle": true,
-              "rewards": {
-                "balls": 6
-              },
-              "dialogue": {
-                "player_won": [
-                  "Rodney: What a battle for the festival!"
-                ]
-              }
-            }
-          }
-        },
-        {
-          "text": "BATTLE MORGAN",
-          "action": "EVENT",
-          "color": "GOLD",
-          "flag_condition": "not decolore_morgan",
-          "event": {
-            "lines": [
-              "Morgan: Beartic and I have never lost on Harvest Island!"
-            ],
-            "flag": "decolore_morgan",
-            "battle": {
-              "name": "Morgan",
-              "class": "TRAINER",
-              "sprite": "acetrainer_m.png",
-              "team": [
-                614,
-                289,
-                473
-              ],
-              "is_boss_battle": true,
-              "rewards": {
-                "balls": 6
-              },
-              "dialogue": {
-                "player_won": [
-                  "Morgan: Well, there's a first time for everything."
-                ]
-              }
-            }
-          }
-        },
-        {
           "text": "Decolore Ferry",
           "action": "EXIT",
           "target_area": "DECOLORE_FERRY",
@@ -1719,7 +1935,9 @@
           "color": "RED"
         }
       ],
-      "next_area": "DECOLORE_FERRY"
+      "next_area": "DECOLORE_FERRY",
+      "can_fish": true,
+      "surf_pool_percentages": "DECOLORE_HARVEST_SURF_PERCENTAGES"
     },
     "FROND_ISLAND": {
       "area_type": "wild_route",
@@ -2745,6 +2963,358 @@
       ]
     },
     {
+      "id": "decolore_m20",
+      "type": "MAIN",
+      "title": "A Bitter Fruit",
+      "description": "On Capacia Island, the largest of them all, two good friends aren't speaking. It began with a shy Dunsparce.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_wa_done",
+        "flag_not": "dc_ca_sorry"
+      },
+      "completed_flag": "dc_ca_sorry",
+      "target": "CAPACIA_ISLAND",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "DECOLORE_FERRY",
+          "at": [
+            23,
+            74
+          ],
+          "label": "Porter, to Capacia Island",
+          "done": "visited_CAPACIA_ISLAND"
+        },
+        {
+          "area": "CAPACIA_ISLAND",
+          "at": [
+            33,
+            28
+          ],
+          "label": "Cilan, by the fruit tree",
+          "done": "dc_ca_in"
+        },
+        {
+          "area": "CAPACIA_ISLAND",
+          "at": [
+            62,
+            19
+          ],
+          "label": "A Dunsparce in the yellow flowers",
+          "done": "dc_ca_dun1"
+        },
+        {
+          "area": "CAPACIA_ISLAND",
+          "at": [
+            71,
+            27
+          ],
+          "label": "Dunsparce, further along",
+          "done": "dc_ca_dun2"
+        },
+        {
+          "area": "CAPACIA_ISLAND",
+          "at": [
+            57,
+            38
+          ],
+          "label": "Dunsparce, in the southern flowers",
+          "done": "dc_ca_dun3"
+        },
+        {
+          "area": "CAPACIA_ISLAND",
+          "at": [
+            59,
+            29
+          ],
+          "label": "Iris, in the meadow",
+          "done": "dc_ca_iris"
+        },
+        {
+          "area": "CAPACIA_ISLAND",
+          "at": [
+            30,
+            26
+          ],
+          "label": "The fruit tree",
+          "done": "dc_ca_fruit"
+        },
+        {
+          "area": "CAPACIA_ISLAND",
+          "at": [
+            33,
+            28
+          ],
+          "label": "Cilan, with the sweet fruit",
+          "done": "dc_ca_sorry"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m21",
+      "type": "MAIN",
+      "title": "A Thousand Years and Seven Days",
+      "description": "The lake on the heights has been dry for two years. Gemma knows an old rhyme about a star that grants wishes.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_ca_sorry",
+        "flag_not": "dc_ca_wish"
+      },
+      "completed_flag": "dc_ca_wish",
+      "target": "CAPACIA_HEIGHTS",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "CAPACIA_HEIGHTS",
+          "at": [
+            61,
+            37
+          ],
+          "label": "Gemma, by the dry lake",
+          "done": "dc_ca_gemma"
+        },
+        {
+          "area": "CAPACIA_HEIGHTS",
+          "at": [
+            64,
+            33
+          ],
+          "label": "The star stone",
+          "done": "dc_ca_stone"
+        },
+        {
+          "area": "CAPACIA_HEIGHTS",
+          "at": [
+            64,
+            36
+          ],
+          "label": "The one on the step",
+          "done": "dc_ca_wake"
+        },
+        {
+          "area": "CAPACIA_HEIGHTS",
+          "at": [
+            34,
+            16
+          ],
+          "label": "The Shrine of the Mountain",
+          "done": "dc_ca_met"
+        },
+        {
+          "area": "CAPACIA_HEIGHTS",
+          "at": [
+            30,
+            14
+          ],
+          "label": "Malva, the star reporter",
+          "done": "dc_ca_malva"
+        },
+        {
+          "area": "CAPACIA_HEIGHTS",
+          "at": [
+            33,
+            16
+          ],
+          "label": "Gemma, at the top",
+          "done": "dc_ca_wish"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m22",
+      "type": "MAIN",
+      "title": "The Town That Beeped",
+      "description": "In the port at the end of the path nobody says good morning any more. They only beep.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_ca_wish",
+        "flag_not": "dc_ca_done"
+      },
+      "completed_flag": "dc_ca_done",
+      "target": "CAPACIA_PORT",
+      "region": "UNOVA",
+      "reward": "An Amulet Coin, a Comet Shard + Rare Candies",
+      "steps": [
+        {
+          "area": "CAPACIA_PORT",
+          "at": [
+            58,
+            42
+          ],
+          "label": "Porter, in Capacia Port",
+          "done": "dc_ca_port"
+        },
+        {
+          "area": "CAPACIA_PORT",
+          "at": [
+            30,
+            42
+          ],
+          "label": "The west field",
+          "done": "dc_ca_ship"
+        },
+        {
+          "area": "CAPACIA_PORT",
+          "at": [
+            71,
+            38
+          ],
+          "label": "The TV assistant, by the pier",
+          "done": "dc_ca_part"
+        },
+        {
+          "area": "CAPACIA_PORT",
+          "at": [
+            27,
+            43
+          ],
+          "label": "The ship in the west field",
+          "done": "dc_ca_done"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m23",
+      "type": "MAIN",
+      "title": "The Shy Photographer",
+      "description": "Harvest Island is holding its Grand Harvest Festival, and a journalist from Kalos has lost her camera. It ran away.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_ca_done",
+        "flag_not": "dc_ha_back"
+      },
+      "completed_flag": "dc_ha_back",
+      "target": "HARVEST_ISLAND",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "DECOLORE_FERRY",
+          "at": [
+            23,
+            74
+          ],
+          "label": "Porter, to Harvest Island",
+          "done": "visited_HARVEST_ISLAND"
+        },
+        {
+          "area": "HARVEST_ISLAND",
+          "at": [
+            45,
+            77
+          ],
+          "label": "Alexa, in the township",
+          "done": "dc_ha_in"
+        },
+        {
+          "area": "HARVEST_ISLAND",
+          "at": [
+            37,
+            44
+          ],
+          "label": "The wheat field by the farm",
+          "done": "dc_ha_camera"
+        },
+        {
+          "area": "HARVEST_ISLAND",
+          "at": [
+            45,
+            77
+          ],
+          "label": "Alexa, waiting for her camera",
+          "done": "dc_ha_back"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m24",
+      "type": "MAIN",
+      "title": "The Last Harvest Berry",
+      "description": "Two pies are missing, and one golden Berry is waiting for whoever wins the Pokemon Sumo.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_ha_back",
+        "flag_not": "dc_ha_done"
+      },
+      "completed_flag": "dc_ha_done",
+      "target": "HARVEST_ISLAND",
+      "region": "UNOVA",
+      "reward": "A Focus Band, Rare Candies + Berries",
+      "steps": [
+        {
+          "area": "HARVEST_ISLAND",
+          "at": [
+            52,
+            48
+          ],
+          "label": "Rodney, on the festival green",
+          "done": "dc_ha_pie"
+        },
+        {
+          "area": "HARVEST_ISLAND",
+          "at": [
+            69,
+            39
+          ],
+          "label": "A trail of crumbs",
+          "done": "dc_ha_pie2"
+        },
+        {
+          "area": "HARVEST_ISLAND",
+          "at": [
+            31,
+            27
+          ],
+          "label": "The Elder, by the Harvest Tree",
+          "done": "dc_ha_tree"
+        },
+        {
+          "area": "HARVEST_ISLAND",
+          "at": [
+            60,
+            33
+          ],
+          "label": "The sumo ring: a very round Golem",
+          "done": "dc_ha_round1"
+        },
+        {
+          "area": "HARVEST_ISLAND",
+          "at": [
+            60,
+            33
+          ],
+          "label": "The sumo ring: Morgan",
+          "done": "dc_ha_round2"
+        },
+        {
+          "area": "HARVEST_ISLAND",
+          "at": [
+            60,
+            33
+          ],
+          "label": "The sumo ring: Rodney",
+          "done": "dc_ha_round3"
+        },
+        {
+          "area": "HARVEST_ISLAND",
+          "at": [
+            29,
+            26
+          ],
+          "label": "The Harvest Tree",
+          "done": "dc_ha_split"
+        },
+        {
+          "area": "HARVEST_ISLAND",
+          "at": [
+            31,
+            27
+          ],
+          "label": "The Elder, by the Harvest Tree",
+          "done": "dc_ha_done"
+        }
+      ]
+    },
+    {
       "id": "decolore_m4",
       "type": "SIDE",
       "title": "The Paladin Tournament",
@@ -2852,12 +3422,14 @@
     "666": 6
   },
   "DECOLORE_CAPACIA_ISLAND_PERCENTAGES": {
-    "605": 30,
-    "606": 10,
-    "433": 15,
+    "433": 14,
     "358": 10,
-    "177": 20,
-    "178": 15
+    "177": 16,
+    "178": 12,
+    "206": 10,
+    "590": 12,
+    "549": 12,
+    "546": 14
   },
   "DECOLORE_HARVEST_ISLAND_PERCENTAGES": {
     "506": 20,
@@ -2948,5 +3520,39 @@
     "279": 10,
     "72": 20,
     "690": 10
+  },
+  "DECOLORE_CAPACIA_HEIGHTS_PERCENTAGES": {
+    "605": 22,
+    "606": 12,
+    "177": 12,
+    "178": 10,
+    "449": 14,
+    "450": 8,
+    "328": 12,
+    "667": 10
+  },
+  "DECOLORE_CAPACIA_SURF_PERCENTAGES": {
+    "72": 25,
+    "73": 10,
+    "278": 20,
+    "279": 10,
+    "458": 15,
+    "592": 12,
+    "692": 8
+  },
+  "DECOLORE_CAPACIA_LAKE_SURF_PERCENTAGES": {
+    "580": 40,
+    "581": 15,
+    "54": 25,
+    "55": 5,
+    "60": 15
+  },
+  "DECOLORE_HARVEST_SURF_PERCENTAGES": {
+    "72": 25,
+    "278": 20,
+    "279": 10,
+    "129": 25,
+    "592": 12,
+    "690": 8
   }
 }
