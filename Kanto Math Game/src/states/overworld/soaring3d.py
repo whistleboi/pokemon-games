@@ -273,7 +273,7 @@ class Level:
 
 class Tiled:
     """A ground picture too big to keep whole on a phone (the world's finest two): 512-pixel tiles
-    (assets/graphics/soaring3d/world/<name>_<col>_<row>.png), read when the flight first needs them, clouded as they're read,
+    (assets/graphics/soaring3d/<ground>/<name>_<col>_<row>.jpg), read when the flight first needs them, clouded as they're read,
     and dropped again once far away."""
     KEEP = 20
 
