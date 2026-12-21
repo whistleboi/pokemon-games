@@ -225,3 +225,9 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
 - `AUTUMN`: ovals of gold ground with round orange trees. `SNOWFIELD`: a whole district under snow.
 - A city of many parts (Lumiose's streets, gates, Wild Zones): every part in `SAME`, so the map shows you at the city.
 - A place in `frlg_map.HIDDEN` still shows while the story sends you there.
+
+## Lessons from Alola (12-21)
+
+- **The important landmarks are enough** (Jordan): not every place needs a picture or a name.
+- **A place that isn't on the region's map gets no spot** (Festival Plaza, Ultra Space: nobody flies there). The map still opens on the region from there. This goes before "every area needs a spot".
+- Islands: lay the game's own island pictures out larger and closer, so the sea isn't empty; `lane()` in `alola.py` bends ferry lanes round the land.
