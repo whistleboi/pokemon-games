@@ -444,51 +444,46 @@ class FossilRevivalState(GameState):
         self.previous_state = previous_state
         self.phase = "START"
         self.timer = 60
-        self.scale = 1.0
-        self.alpha = 255
-
         self.fossil_img = game.assets.get_item_image(fossil_name)
         if self.fossil_img:
             self.fossil_img = pygame.transform.scale(self.fossil_img, (160, 160))
 
         raw = self.game.loader.fetch_specific(pokemon_id)
         self.evolved_pokemon_obj = Pokemon(raw, self.game.assets, size_mult=3.0).max_ivs()  # a revived fossil: a gift
-        from src.ui.scene_backdrop import SceneBackdrop
-        self.backdrop = SceneBackdrop((game.width, game.height))  # (one of a few, at random)
+        from src.ui import change_show, spot_stage
+        types = [str(t).upper() for t in (self.evolved_pokemon_obj.types or ["ROCK"])]
+        self.show = change_show.ChangeShow(game, self.fossil_img or self.evolved_pokemon_obj.image, rpg.type_color(types[0]), types,
+                                           place=spot_stage.EVOLVE["lab"], here=False)   # (a fossil lab's own work: indoors)
+        self.show.after = change_show.trimmed(self.evolved_pokemon_obj.image)
+
+    LONG = {"START": 60, "GROW": 80, "FLASH": 14, "REVEAL": 50, "END": 90}   # (frames)
 
     def handle_events(self, events):
         pass
 
     def update(self):
-        self.backdrop.update()
+        if not self.show.update():
+            return
         self.timer -= 1
-        if self.phase == "START" and self.timer <= 0:
+        if self.timer > 0:
+            return
+        if self.phase == "START":
             self.phase = "GROW"
-            self.timer = 50
         elif self.phase == "GROW":
-            self.scale += 0.06
-            self.alpha = max(0, self.alpha - 12)
-            if self.timer <= 0:
-                self.phase = "FLASH"
-                self.timer = 20
+            self.phase = "FLASH"
         elif self.phase == "FLASH":
-            if self.timer <= 0:
-                self.phase = "REVEAL"
-                self.timer = 60
-                if self.evolved_pokemon_obj.cry:
-                    self.evolved_pokemon_obj.cry.play()
-                self.scale = 4.0
-                self.alpha = 0
-        elif self.phase == "REVEAL":
-            self.scale = max(1.0, self.scale - 0.15)
-            self.alpha = min(255, self.alpha + 20)
-            if self.timer <= 0:  # once, when the reveal ends (these ran every frame before)
-                self.phase = "END"
-                self.timer = 60
-                self._finalize_revival()
-        elif self.phase == "END" and self.timer <= 0:
+            self.phase = "REVEAL"
+            if self.evolved_pokemon_obj.cry:
+                self.evolved_pokemon_obj.cry.play()
+        elif self.phase == "REVEAL":  # once, when the reveal ends
+            self.phase = "END"
+            self._finalize_revival()
+        else:
             pygame.event.clear()
+            self.show.release()
             self.game.change_state(self.previous_state)
+            return
+        self.timer = self.LONG[self.phase]
 
     def _finalize_revival(self):
         story = self.game.story_manager
@@ -521,30 +516,14 @@ class FossilRevivalState(GameState):
             self.previous_state.show_message(msg)
 
     def draw(self):
+        from src.ui import change_show
         screen = self.game.screen
-        cx, cy = self.game.width // 2, self.game.height // 2
-        self.backdrop.draw(screen, (cx, cy))
-        band = pygame.Rect(cx - 380, int(self.game.height * 0.85) - 42, 760, 84)
-        rpg.text_box(screen, band)
-
-        if self.phase in ["START", "GROW"]:
-            if self.fossil_img:
-                img = pygame.transform.rotozoom(self.fossil_img, 0, self.scale)
-                img.set_alpha(self.alpha)
-                screen.blit(img, img.get_rect(center=(cx, cy)))
-            rpg.ink_text(screen, "The fossil is stirring...", self.game.assets.fonts["med"], *band.center, align="center")
-
-        elif self.phase == "FLASH":
-            screen.fill(WHITE)
-
-        elif self.phase in ["REVEAL", "END"]:
-            if self.evolved_pokemon_obj.image:
-                img = pygame.transform.rotozoom(self.evolved_pokemon_obj.image, 0, self.scale)
-                img.set_alpha(self.alpha)
-                screen.blit(img, img.get_rect(center=(cx, cy)))
-                rpg.gold_text(screen, f"{self.evolved_pokemon_obj.display_name} came back to life!", self.game.assets.fonts["med"], *band.center,
-                              align="center", color=rpg.GOLD_LIGHT)
-
+        self.show.draw(screen, self.phase, self.timer, self.LONG[self.phase])
+        if self.phase in ("START", "GROW"):
+            change_show.words(screen, self.game, "The fossil is stirring...")
+        elif self.phase != "FLASH":
+            change_show.name_card(screen, self.game, self.evolved_pokemon_obj)
+            change_show.words(screen, self.game, f"{self.evolved_pokemon_obj.display_name} came back to life!")
         self.game.ui_manager.draw(screen)
 
 

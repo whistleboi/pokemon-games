@@ -187,9 +187,9 @@ class MainMenuState(GameState):
 
 
 def _pick_screen(game, accent, title, step, sprite, name_text, placeholder, arrows, next_label, hint,
-                 footer="Type a name, or keep the one shown.", others=None, hits=None):
+                 footer="Type a name, or keep the one shown.", others=None, hits=None, place=None):
     """Character / rival pick (the Royal RPG look): the sprite on a stage with < > at the left, the name card at the right,
-    NEXT in the bar. arrows: (left_rect, right_rect) or None. others: (every sprite, the one picked): small pictures of the ones
+    NEXT in the bar. place(size): the picture of where they are, behind them (None: a plain stage). arrows: (left_rect, right_rect) or None. others: (every sprite, the one picked): small pictures of the ones
     near it under the name, a tap picks one (hits is filled with [(index, rect)]). Returns (stage, name_rect, next_rect)."""
     from src.ui import rpg
     from src.states.systems import fit_sprite
@@ -203,12 +203,20 @@ def _pick_screen(game, accent, title, step, sprite, name_text, placeholder, arro
     rpg.gilded_frame(screen, stage, accent)
     inner = stage.inflate(-28, -28)
     rpg.inset(screen, inner, fill=rpg.theme.mix(accent, rpg.LEATHER_DARK, 0.72), line=rpg.GOLD_DARK)
-    rpg.poke_ball(screen, (stage.centerx, stage.centery - 20), 190, rpg.GOLD, 26)
     floor = pygame.Rect(0, 0, 360, 60)
     floor.center = (stage.centerx, stage.bottom - 60)
-    pygame.draw.ellipse(screen, rpg.theme.shade(accent, 0.55), floor)
-    pygame.draw.ellipse(screen, rpg.GOLD, floor, 2)
-    pygame.draw.ellipse(screen, rpg.GOLD_DARK, floor.inflate(-24, -10), 1)
+    scene = place(inner.size) if place else None
+    if scene is not None:
+        screen.blit(scene, inner)
+        pygame.draw.rect(screen, rpg.GOLD_DARK, inner, 2)
+        shade = pygame.Surface((220, 34), pygame.SRCALPHA)
+        pygame.draw.ellipse(shade, (0, 0, 0, 90), shade.get_rect())
+        screen.blit(shade, shade.get_rect(center=(floor.centerx, floor.centery + 2)))
+    else:
+        rpg.poke_ball(screen, (stage.centerx, stage.centery - 20), 190, rpg.GOLD, 26)
+        pygame.draw.ellipse(screen, rpg.theme.shade(accent, 0.55), floor)
+        pygame.draw.ellipse(screen, rpg.GOLD, floor, 2)
+        pygame.draw.ellipse(screen, rpg.GOLD_DARK, floor.inflate(-24, -10), 1)
     if sprite:
         img = fit_sprite(sprite, stage.w - 200, stage.h - 80)
         screen.blit(img, img.get_rect(midbottom=(stage.centerx, floor.centery + 8)))
@@ -610,6 +618,8 @@ class RivalSelectionState(GameState):
 
         self.rect_left, self.rect_right, self.rect_select = _pick_rects(game)
         self.hits = []   # (the small pictures under the name)
+        from src.ui import spot_stage
+        self.place = spot_stage.Still(game, self.region)   # (where your story starts, behind them: Jordan 12-20)
 
     def _sprite(self, key):
         img = self.game.assets.get_trainer_image(f"{key}.png") or self.game.assets.get_player_image(key)
@@ -690,6 +700,7 @@ class RivalSelectionState(GameState):
             go()
 
     def finish(self, rival_name, friend_name=None):
+        self.place.release()
         story = self.game.story_manager
         if rival_name is not None:   # (None: a region whose games have no rival - Orre - goes straight on)
             char_key = self.options[self.selected_idx][1]
@@ -737,7 +748,7 @@ class RivalSelectionState(GameState):
         _, self.name_rect, _ = _pick_screen(
             self.game, rpg.region_color(self.region), title, f"{self.region.title()}  -  Step 3 of 4",
             sprite, self.input_name, self.default_name(), arrows, label, hint, hits=self.hits,
-            others=None if friend else (self.sprites, self.selected_idx),
+            others=None if friend else (self.sprites, self.selected_idx), place=self.place.picture,
             **({"footer": "Pick who joins you in Lumiose."} if self.partner else {}))
 
 
@@ -808,18 +819,7 @@ class StarterSelectionState(GameState):
         self.math_buttons_ready = False
 
         self.region_cfg = self.game.story_manager.get_region_start(self.region)
-        background_raw = None
-        for bg_name in (self.region_cfg.get("starter_bg"),
-                        f"starter_{self.region.lower()}.png", "starter_bg.png"):
-            background_raw = self.game.assets.get_background(bg_name)
-            if background_raw:
-                break
-        if background_raw:
-            self.background = pygame.transform.scale(
-                background_raw, (self.game.width, self.game.height)
-            )
-        else:
-            self.background = None
+        self.background = None   # (Ivy's lab, below; everywhere else the place is 3D: src/ui/partner_pick.py, Jordan 12-20)
         # (Jordan 11-29) A region whose partner waits in the professor's own room ("starter_room": Ivy's lab, Orange):
         # the room's picture, three closed Poke Balls on the table; tap one to see who is in it, again to choose it.
         self.room = self.region_cfg.get("starter_room") or None
@@ -832,20 +832,10 @@ class StarterSelectionState(GameState):
                 print(f"Starter room: {e}")
                 self.room = None
 
-        self.player_back_sprite = None
-        char_key = getattr(self.game, "player_character", "red")
-        img = self.game.assets.get_player_image(char_key, back=True)
-        if img:
-            h = int(self.game.height * 0.45)
-            w = int(img.get_width() * (h / img.get_height()))
-            self.player_back_sprite = pygame.transform.scale(img, (w, h))
-
-        box_height = int(self.game.height * 0.25)
-        main_rect = pygame.Rect(
-            0, self.game.height - box_height, self.game.width, box_height
-        )
+        from src.ui.partner_pick import PartnerPick
+        self.look = PartnerPick(self)
         self.dialogue_box = ClassicDialogueBox(
-            main_rect,
+            self.look.panel,
             self.game.assets.get_text("loading_starters"),
             self.game.assets.fonts["med"],
         )
@@ -874,26 +864,30 @@ class StarterSelectionState(GameState):
         self.ball_img = pygame.transform.scale(cell, (int(cell.get_width() * k), int(cell.get_height() * k)))
         self.ball_rects = [self.ball_img.get_rect(center=(int((x - cx) * k), int((y - cy) * k))) for x, y in room["balls"]]
 
-    def _room_line(self, p):
-        types = "/".join(str(t).title() for t in (getattr(p, "types", None) or [])) or "?"
-        name = str(getattr(p, "display_name", "") or p.name).title()
-        return [f"{name}, the {types}-type Pokémon!", f"Tap {name}'s Poké Ball again to choose it, or look in another one."]
-
-    def _room_click(self, pos):
-        """A tap in the room: a ball opened to see who's inside, the same one again chosen."""
-        hit = next((i for i, r in enumerate(self.ball_rects) if r.inflate(r.w // 2, r.h // 2).collidepoint(pos)), -1)
+    def _tap(self, pos):
+        """A tap on a partner (or its Poke Ball): a closer look first, the same one again - or CHOOSE - takes it."""
+        if self.preview_idx != -1 and self.look.choose.collidepoint(pos):
+            hit = self.preview_idx
+        elif self.room:
+            hit = next((i for i, r in enumerate(self.ball_rects) if r.inflate(r.w // 2, r.h // 2).collidepoint(pos)), -1)
+        else:
+            hit = self.look.hit(pos)
         if hit < 0 or hit >= len(self.starters):
-            return
+            return False
         if hit == self.preview_idx:
             self.dialogue_box.reset("")
             self.selected_idx = hit
             self._ask_for_pick()
-            return
+            return True
         self.preview_idx = hit
         p = self.starters[hit]
         if getattr(p, "cry", None):
             p.cry.play()
-        self.dialogue_box.reset(self._room_line(p))
+        return True
+
+    def nav_rects(self):
+        """What the arrows and a controller stop on."""
+        return self.look.nav_rects()
 
     def start(self):
         pass
@@ -977,15 +971,7 @@ class StarterSelectionState(GameState):
 
     def update_answer_buttons(self):
         self.math_buttons_ready = True
-        box_rect = self.dialogue_box.rect
-        # The battle's math layout: the question at the left of the text box, the three answers as
-        # white cards at the right.
-        right = pygame.Rect(box_rect.x + int(box_rect.w * 0.46), box_rect.y, int(box_rect.w * 0.54), box_rect.h)
-        pad, gap = 22, 14
-        btn_w = (right.w - pad * 2 - gap * 2) // 3
-        btn_h = box_rect.h - pad * 2 - 6
-        for i in range(3):
-            self.answer_btn_rects[i] = pygame.Rect(right.x + pad + i * (btn_w + gap), right.y + pad, btn_w, btn_h)
+        self.answer_btn_rects = self.look.answer_rects()
 
     def handle_events(self, events):
         if not self.starters:
@@ -1032,37 +1018,11 @@ class StarterSelectionState(GameState):
             if buttons_handled:
                 continue
 
-            if self.room and event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-                if self.selected_idx == -1:
-                    self._room_click(event.pos)
+            if self.selected_idx == -1:
+                if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and self._tap(event.pos):
                     continue
-            if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and not self.room:
-                if self.selected_idx == -1:
-                    clicked_idx = -1
-                    for i, p in enumerate(self.starters):
-                        hover_y = (
-                            math.sin(
-                                pygame.time.get_ticks() * p.bob_speed
-                                + p.bob_offset
-                            )
-                            * p.bob_amount
-                        )
-                        base_pos = self.get_pos(i)
-                        draw_pos = (base_pos[0], base_pos[1] + hover_y)
-
-                        full_rect = p.image.get_rect(center=draw_pos)
-                        hitbox = full_rect.inflate(
-                            -full_rect.width * 0.4, -full_rect.height * 0.4
-                        )
-
-                        if hitbox.collidepoint(event.pos):
-                            clicked_idx = i
-
-                    if clicked_idx != -1:
-                        self.dialogue_box.reset("")
-                        self.selected_idx = clicked_idx
-                        self._ask_for_pick()
-
+                if self.preview_idx != -1:   # (its card is up in place of the words)
+                    continue
             self.dialogue_box.handle_event(event)
 
     def complete_selection(self):
@@ -1181,6 +1141,7 @@ class StarterSelectionState(GameState):
         self.dialogue_box.callback = self.start_rival_battle
 
     def start_rival_battle(self):
+        self.look.release()
         if self.on_route:  # back onto the route, where the wild Pokemon is still waiting
             from src.states.overworld import AreaTransitionState
             self.game.change_state(AreaTransitionState(self.game, self.game.story_manager.current_area_key))
@@ -1272,6 +1233,7 @@ class StarterSelectionState(GameState):
 
     def update(self):
         self.dialogue_box.update()
+        self.look.update()
         if self.feedback_timer > 0:
             self.feedback_timer -= 1
 
@@ -1293,100 +1255,13 @@ class StarterSelectionState(GameState):
             img = p.image.subsurface(box) if box.w and box.h else p.image
             screen.blit(img, img.get_rect(midbottom=(r.centerx, r.top + r.h // 3 + bob)))
 
-    def get_pos(self, i):
-        return (
-            self.game.width * 0.75 + (i - 1) * (self.game.width // 9),
-            self.game.height * 0.35,
-        )
-
     def draw(self):
-        if self.background:
-            if self.room:
-                self.game.screen.fill(BLACK)
-            self.game.screen.blit(self.background, (0, 0))
-        else:
+        if self.room:
             self.game.screen.fill(BLACK)
-        if self.room and self.starters and not self.selection_complete:
-            self._draw_room()
-
-        self.dialogue_box.draw(self.game.screen)
-
-        if not self.starters:
-            return
-
-        if self.selection_complete:
-            return
-
-        if self.player_back_sprite and not self.room:
-            sprite_rect = self.player_back_sprite.get_rect(
-                midbottom=(self.game.width * 0.25, self.dialogue_box.rect.top)
-            )
-            self.game.screen.blit(self.player_back_sprite, sprite_rect)
-
-        for i, p in enumerate([] if self.room else self.starters):
-            pos = self.get_pos(i)
-            if self.selected_idx != -1 and i != self.selected_idx:
-                p.image.set_alpha(100)
-            else:
-                p.image.set_alpha(255)
-
-            hover_y = (
-                math.sin(pygame.time.get_ticks() * p.bob_speed + p.bob_offset)
-                * p.bob_amount
-            )
-            draw_pos = (pos[0], pos[1] + hover_y)
-            self.game.screen.blit(p.image, p.image.get_rect(center=draw_pos))
-
-            if self.game.debug_mode:
-                full_rect = p.image.get_rect(center=draw_pos)
-                hitbox = full_rect.inflate(
-                    -full_rect.width * 0.4, -full_rect.height * 0.4
-                )
-                pygame.draw.rect(self.game.screen, RED, hitbox, 2)
-
-        if (
-            self.selected_idx != -1
-            and self.questions_correct < self.questions_needed
-        ):
-            msg = self.game.assets.get_text(
-                "starter_befriend",
-                n=self.questions_needed,
-                name=self.starters[self.selected_idx].name,
-            )
-            if "Answer" in msg and len(msg) > 30:
-                starter_name = self.starters[self.selected_idx].name
-                msg = (
-                    f"Answer {self.questions_needed} Qs to "
-                    f"befriend {starter_name}!"
-                )
-
-            from src.ui import theme
-            screen, fonts, box = self.game.screen, self.game.assets.fonts, self.dialogue_box.rect
-            theme.draw_textbox(screen, box)
-            card = pygame.Rect(box.x + 16, box.y + 16, int(box.w * 0.46) - 16, box.h - 32)
-            pygame.draw.rect(screen, (24, 24, 30), card, border_radius=14)
-            pygame.draw.rect(screen, theme.TEXTBOX_ACCENT, card, 3, border_radius=14)
-            theme.shadow_text(screen, msg, fonts["label"] if fonts["label"].size(msg)[0] < card.w - 30 else fonts["caption"],
-                              card.centerx, card.y + 28, color=(96, 102, 122), align="center")
-            theme.math_text(screen, self.problem_str, fonts["big"], card.centerx, card.centery + 16)
-            if self.answer_btn_rects[0].w == 0:
-                self.update_answer_buttons()
-            mouse = pygame.mouse.get_pos()
-            for i in range(3):
-                btn_rect = self.answer_btn_rects[i]
-                txt = str(self.options[i])
-                theme.card(screen, btn_rect, hover=btn_rect.collidepoint(mouse), accent=theme.RUN, radius=14)
-                theme.answer_text(screen, txt, fonts["num"], btn_rect.centerx, btn_rect.centery)
-
-        if self.feedback_timer > 0:
-            Utils.draw_text_outline(
-                self.game.screen,
-                self.feedback_text,
-                self.game.assets.fonts["s_med"],
-                GOLD,
-                self.game.width // 2,
-                self.game.height * 0.5,
-            )
+            self.game.screen.blit(self.background, (0, 0))
+            if self.starters and not self.selection_complete:
+                self._draw_room()
+        self.look.draw(self.game.screen)
 
 
 # [REF-0033: Load Game State]
