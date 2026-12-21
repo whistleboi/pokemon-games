@@ -1,8 +1,8 @@
-# Helpers the Decolore Islands' D6 story checks share (12-21; exec'd by decolore_frond_story, decolore_deserted_story and decolore_cave_story): the body
+# Helpers the Decolore Islands' D6 and D7 story checks share (12-21; exec'd by decolore_frond_story to decolore_paladin_story): the body
 # sets AREA (whose Journal it reads) and BEFORE (the number of its first Journal chapter); every chapter before it counts as done.
 import json as _json
 
-_done = [m for m in _json.load(open("assets/data/decolore_area_data.json", encoding="utf-8"))["JOURNAL_MISSIONS"] if m["id"].startswith("decolore_m") and int(m["id"][10:]) < BEFORE]
+_done = [m for m in _json.load(open("assets/data/decolore_area_data.json", encoding="utf-8"))["JOURNAL_MISSIONS"] if m["id"].startswith("decolore_m") and m["id"] != "decolore_m4" and int(m["id"][10:]) < BEFORE]   # (m4, the old tournament's number, is the last chapter)
 FLAGS = tuple(s["done"] for m in _done for s in m.get("steps", ())) + tuple(m["completed_flag"] for m in _done if m.get("completed_flag")) + tuple(globals().get("ALSO", ()))
 exec(open("dev/checks/decolore_story_lib.py", encoding="utf-8").read())
 _RAW = dict(TM)
@@ -31,8 +31,13 @@ def nearest(area, text, flag, answer=None):
     x, y = next(q for q, o in zip(ps, m["people"]) for v in (o if isinstance(o, list) else [o])
                 if v["text"] == text and flag in (ev(v).get("flag"), ev(v).get("win_flag"), ev(v).get("quiz_flag"), ev(v).get("travel")))
     a = next((x + i, y + j) for i, j in ((0, 1), (1, 0), (-1, 0), (0, -1)) if m["art"][y + j][x + i] in '."s')
-    st = walked(area, a)
-    st.step(x - a[0], y - a[1])
+    if D["STORY_PROGRESSION"][area]["area_type"] == "town":
+        st = town(area, a, face=(x - a[0], y - a[1]))
+        said.clear()
+        st._talk((x, y))
+    else:
+        st = walked(area, a)
+        st.step(x - a[0], y - a[1])
     settle(80)
     if answer is not None:
         pick(answer)
@@ -50,8 +55,8 @@ def ask(area, text, flag, wrong, right, what):
 def scene(area, at, way, flag, what):
     """Walk into the place where a scene plays, and watch it to its end."""
     look(area)
-    st = walked(area, at)
-    st.step(*way)
+    st = town(area, at) if D["STORY_PROGRESSION"][area]["area_type"] == "town" else walked(area, at)
+    go(*way, 1, 20)   # (not a bare step: a wild Pokemon met on the way is let go and the step taken again - decolore_cave_story, once, 12-21)
     for _ in range(25):
         if flags.get(flag):
             break
@@ -68,9 +73,9 @@ def inside(area, room, at):
     return n
 
 
-def quiet():
+def quiet(areas=("FROND_ISLAND", "DESERTED_ISLAND", "CAVE_ISLAND", "DECOLORE_GREAT_CAVE")):
     """Nobody ever says who the crew really are."""
-    words = json.dumps([_RAW[a] for a in ("FROND_ISLAND", "DESERTED_ISLAND", "CAVE_ISLAND", "DECOLORE_GREAT_CAVE")]) + json.dumps(D["JOURNAL_MISSIONS"])
+    words = json.dumps([_RAW[a] for a in areas]) + json.dumps(D["JOURNAL_MISSIONS"])
     from src.world import story_events as _se
-    words += json.dumps({k: v for k, v in _se.EVENTS.items() if k.startswith("dc_")})
-    check("flare" not in words.lower().replace("flareon", ""), "who the crew really are is never said")
+    words += json.dumps({k: v for k, v in _se.EVENTS.items() if k.startswith(("dc_", "decolore_"))})
+    check("flare" not in words.lower().replace("flareon", "").replace("flare-blitz", ""), "who the crew really are is never said")

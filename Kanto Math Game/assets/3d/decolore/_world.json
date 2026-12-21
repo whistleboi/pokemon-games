@@ -229,5 +229,82 @@
 110
 ],
 "world": "decolore"
+},
+"EXPLOUD_ISLAND": {
+"at": [
+1840,
+120
+],
+"size": [
+84,
+92
+],
+"world": "decolore"
+},
+"OBSERVATORY_ISLAND": {
+"at": [
+1700,
+230
+],
+"size": [
+88,
+112
+],
+"world": "decolore"
+},
+"COMET_ISLAND": {
+"at": [
+1560,
+110
+],
+"size": [
+84,
+114
+],
+"world": "decolore"
+},
+"PALADIN_ISLAND": {
+"at": [
+1970,
+220
+],
+"size": [
+78,
+104
+],
+"world": "decolore"
+},
+"PALADIN_FIELDS": {
+"at": [
+2048,
+220
+],
+"size": [
+62,
+104
+],
+"world": "decolore"
+},
+"COMET_ISLAND_AFTER": {
+"at": [
+1560,
+110
+],
+"size": [
+84,
+114
+],
+"world": "decolore"
+},
+"OBSERVATORY_ISLAND_LOG": {
+"at": [
+1700,
+230
+],
+"size": [
+88,
+112
+],
+"world": "decolore"
 }
 }
