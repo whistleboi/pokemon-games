@@ -32,6 +32,11 @@ def _do(text, look, cond, flag, lines, **ev):
             "event": dict({"lines": list(lines), "flag": flag}, **ev)}
 
 
+def _some_left(*flags):
+    """Till every one of them is done: a hint that steps aside once there's something to do (nobody says two things at once)."""
+    return {"any": ["not:" + f for f in flags]}
+
+
 def _bush(berry, item, flag, asked, rose):
     """A Berry bush in a rose bed: picked once asked for; before and after, its roses."""
     said = "(Roses, with %s Berries ripening in between. The Combee love it here.)" % berry
@@ -176,7 +181,7 @@ def _guard(m, x, y):
 # The "Holo Caster News" crew's rigged dessert lottery sends you over the mountain (Route 24) to a factory that isn't there:
 # a pit trap, their battle, the Beedrill swarm; the beekeeper's Miltank, paralysed by a Victreebel, needs a remedy of three
 # Berries; Nurse Joy's honey buffet ends it. The coast path up the east beach is the safe way to the meadow, as Joy says.
-CAMERA = "sheet:g5_hoenn_cameraman.png"   # (until the Sprites lane's red and black recolours)
+CAMERA = "sheet:dc_camera.png"   # (the news crew's red and black: kanto_handoff/decolore_map_tools/crew_sheets.py, D8 12-21)
 TICKET, TRAP, CREW_BEAT, SWARM, ASKED = "dc_honey_lottery", "dc_honey_trap", "dc_honey_crew", "dc_honey_swarm", "dc_honey_asked"
 CHERI, PECHA, ORAN = "dc_honey_cheri", "dc_honey_pecha", "dc_honey_oran"
 MILTANK, DONE = "dc_honey_miltank", "dc_honey_done"
@@ -284,7 +289,7 @@ _r24.person(22, 35,
                                                        "(Miltank licks up the remedy... It's on its feet! It rubs its head on you and trots off home.)",
                                                        "(It's heading down to the Pokemon Center with its milk. Better go and tell them!)"]}}}},
             _say("Miltank", "(It still can't move. The remedy needs a Cheri, a Pecha and an Oran Berry.)", _look="mon:241",
-                 condition=[ASKED, "not:" + MILTANK]))   # (the first that shows: with all three Berries, the one above)
+                 condition=[ASKED, "not:" + MILTANK, _some_left(CHERI, PECHA, ORAN)]))   # (the first that shows: with all three Berries, the one above)
 _r24.m["scenes"] = [
     {"trigger": {"zone": [20, 35, 28, 41]}, "condition": [TICKET, "not:" + TRAP], "flag": TRAP, "cast": [
         {"sheet": CREW[6:], "from": [22, 35], "to": "player", "stay": True, "lines": [
@@ -752,7 +757,7 @@ _wo.door("center", "center", "center", _room("alola", "PO_TOWN", "center", [
         "Nurse Joy: This is from both of us. Thank you!"], gift_item={"RARE_CANDY": 2, "FULL_RESTORE": 3}, heal=True,
             travel="SPECTRALA_WOODS", land_floor=[1, 7, 13]),
         _say("Nurse Joy ", "Nurse Joy: Sweep up the leaves, wipe the window and shake out the beds. Then we'll have a Pokemon Center again!", _look=JOY,
-             condition=[SP_FOX, "not:" + SP_DONE])]),
+             condition=[SP_FOX, "not:" + SP_DONE, _some_left(*TIDY)])]),
     (12, 17, [{"text": "Zoroark", "action": "EVENT", "_look": FOX, "condition": [SP_JOY, "not:" + SP_FOX], "_from_event": "dc_sp_zoroark",
                "event": {"lines": ["(Zoroark growls. The walls ripple like water...)"]}},
               _say("Zoroark", "Zoroark: Zorr...", "(It dips its head to you, very politely.)", _look=FOX, condition=[SP_FOX])]),
@@ -973,7 +978,7 @@ _pi.person(25, 73,
                 "Officer Jenny: And every trail leads to the dark rocks on that very island? But it's on all the maps! ...Of course. Who'd look there?", _look=JENNY,
                 condition=CLUES + ["not:" + PI_GANG]),
            _say("Officer Jenny", "Officer Jenny: The fisherman, the snack seller and the fruit farmer: they're all over the boardwalk, on the resort island.", _look=JENNY,
-                condition=[PI_IN, "not:" + PI_GANG]),
+                condition=[PI_IN, "not:" + PI_GANG, _some_left(*CLUES)]),
            _say("Officer Jenny", "Officer Jenny: That storm's getting worse. I can't take the launch out in this!", _look=JENNY, condition=[PI_GANG, "not:" + PI_STORM]),
            {"text": "Officer Jenny", "action": "EVENT", "_look": JENNY, "condition": [PI_STORM] + GIVEN + ["not:" + PI_DONE], "event": {"lines": [
                "Officer Jenny: The boat, the snacks and the fruit, all returned, with four very sorry faces. Thank you, {player_name}.",
@@ -985,7 +990,7 @@ _pi.person(25, 73,
                "gift_item": {"RARE_CANDY": 3, "NUGGET": 2, "SHELL_BELL": 1}, "heal": True, "flag": PI_DONE}},
            _say("Officer Jenny", "Officer Jenny: I saw it all from the dock! They went out in THAT, for three little Darumaka?",
                 "Officer Jenny: Let them take back everything they stole, and say sorry. Then bring them here. I have an idea.", _look=JENNY,
-                condition=[PI_STORM, "not:" + PI_DONE]),
+                condition=[PI_STORM, "not:" + PI_DONE, _some_left(*GIVEN)]),
            {"text": "Officer Jenny", "action": "EVENT", "_look": JENNY, "condition": [PI_DONE, "not:decolore_officer_jenny"], "event": {
                "lines": ["Officer Jenny: My sea team's in fine shape. Croconaw's been asking for a rematch, you know. Shall we?"], "flag": "decolore_officer_jenny",
                "battle": {"name": "Officer Jenny", "class": "COAST GUARD", "sprite": "officer.png", "team": [580, 224, 184, 159], "levels": [62, 63, 63, 65],
@@ -1024,7 +1029,7 @@ _pi.person(_pi.g["doors"]["cave"][0], _pi.g["doors"]["cave"][1] + 1,
                "(You tell it what you know. Webbed footprints. Ink. A bubbly voice, singing in this very hollow.)",
                "Ducklett: ...Duck.", "(It gulps, drops the corn dog it was hiding behind its back, and runs into the cave.)"]),
            _say("Ducklett", "Ducklett: Duck. Duck-duck.", "(It's standing right in front of the cave, looking very hard at the sky. Nothing to see here, it says.)", _look=DUCK,
-                condition=["not:" + PI_CAVE]), on=True)
+                condition=["not:" + PI_CAVE, _some_left(*CLUES)]), on=True)
 _pi.trainer(44, 30, "Pirate Bart", "r")
 _pi.trainer(68, 20, "Black Belt Reef", "l")
 _pi.trainer(44, 69, "Swimmer Isla", "r")
@@ -1245,7 +1250,7 @@ CA_DUN = ["dc_ca_dun1", "dc_ca_dun2", "dc_ca_dun3"]
 CA_GEMMA, CA_STONE, CA_WAKE, CA_MET, CA_MALVA, CA_WISH = "dc_ca_gemma", "dc_ca_stone", "dc_ca_wake", "dc_ca_met", "dc_ca_malva", "dc_ca_wish"
 CA_PORT, CA_SHIP, CA_PART, CA_DONE = "dc_ca_port", "dc_ca_ship", "dc_ca_part", "dc_ca_done"
 IRIS, CILAN, DUN, GEMMA, JIRACHI, BEHEEYEM = "sheet:b2_c355.png", "sheet:b2_c85.png", "mon:206", "sheet:b2_c21.png", "mon:385", "mon:606"
-MALVA = "sheet:g5_rita.png"   # (a stand-in, until the Sprites lane's recolour)
+MALVA = "sheet:dc_malva.png"
 SHIP = "sheet:dc_beheeyem_ship.png"   # (Megalo Tower's glowing top, rendered: decolore_map_tools/ship_sheet.py)
 
 
@@ -1409,7 +1414,7 @@ def _dry(m):
 
 _was = _dry(CAPACIA_HEIGHTS)
 CAPACIA_HEIGHTS["roofs"]["_picture"]["f"] = "dc_ground/CAPACIA_HEIGHTS_GREEN.png"
-CAPACIA_HEIGHTS = dict(CAPACIA_HEIGHTS, story_maps=[{"when": ["not:" + CA_WISH], "map": _was}])
+CAPACIA_HEIGHTS = dict(CAPACIA_HEIGHTS, story_live=True, story_maps=[{"when": ["not:" + CA_WISH], "map": _was}])
 
 # ---- the port town on the far side
 _cp = Map("CAPACIA_PORT", {"CAPACIA_HEIGHTS": "vx"})
@@ -1495,7 +1500,7 @@ CAPACIA_PORT = _cp.done(split=True)
 # that friendly news crew. Whoever wins the sumo gets the last Harvest Berry - or, as the island's old story has it, half of it.
 HA_IN, HA_CAMERA, HA_BACK, HA_PIE, HA_PIE2 = "dc_ha_in", "dc_ha_camera", "dc_ha_back", "dc_ha_pie", "dc_ha_pie2"
 HA_TREE, HA_R1, HA_R2, HA_R3, HA_SPLIT, HA_DONE = "dc_ha_tree", "dc_ha_round1", "dc_ha_round2", "dc_ha_round3", "dc_ha_split", "dc_ha_done"
-ALEXA = "sheet:g5_rita.png"   # (a stand-in, until the Sprites lane's recolour)
+ALEXA = "sheet:dc_alexa.png"
 RODNEY, MORGAN, ELDER, REF = "sheet:b2_c133.png", "sheet:b2_c22.png", "sheet:b2_c28.png", "sheet:b2_c20.png"
 
 _ha = Map("HARVEST_ISLAND", {})
@@ -1573,7 +1578,7 @@ _ha.person(29, 26,
 _ha.person(27, 27, _real("Rodney  ", RODNEY, "decolore_rodney", [623, 248, 306], [64, 64, 66], "hiker.png",
                         "Rodney: The sumo's for fun. Now for a proper battle, moves and all! Golurk and I are ready.", "Rodney: What a battle for the festival!"),
            _say("Rodney  ", "Rodney: Nice tree. Nice, big, golden... I'm not looking at it! I'm looking at the view.", _look=RODNEY, condition=[HA_R3, "not:" + HA_SPLIT]),
-           _say("Rodney  ", "Rodney: Half a Berry each, and two new trees. Morgan's crying. Don't say I told you!", _look=RODNEY, condition=[HA_SPLIT]))
+           _say("Rodney  ", "Rodney: Half a Berry each, and two new trees. Morgan's crying. Don't say I told you!", _look=RODNEY, condition=[HA_SPLIT, {"any": ["not:" + HA_DONE, "decolore_rodney"]}]))
 _ha.person(32, 29, _do("Alexa ", ALEXA, [HA_DONE], "dc_ha_frond", [
     "Alexa: THAT'S my front page: two halves of a Berry. Hold still... Lovely!",
     "Alexa: And look at this one. The \"Golem\" from the sumo. See the zip? And the label? It says Property of the Studio, Lumiose City.",
@@ -1906,7 +1911,7 @@ def _desert(scene, open_):
     return m.done(route=True, split=True, landings=[[45, 90]])
 
 
-DESERTED_ISLAND = dict(_desert("DESERTED_ISLAND_STAR", True), story_maps=[{"when": ["not:" + DE_STAR], "map": _desert("DESERTED_ISLAND", False)}])
+DESERTED_ISLAND = dict(_desert("DESERTED_ISLAND_STAR", True), story_live=True, story_maps=[{"when": ["not:" + DE_STAR], "map": _desert("DESERTED_ISLAND", False)}])
 
 # ================================================================================= 11. Cave Island (BW136, D6 12-21)
 # Somebody has driven right through the flower meadow, and two Dragonite are blaming each other. The tracks lead to a truck, jammed in the
@@ -2034,7 +2039,7 @@ def _cave_isle(scene, open_):
     return m.done(route=True, split=True)
 
 
-CAVE_ISLAND = dict(_cave_isle("CAVE_ISLAND_OPEN", True), story_maps=[{"when": ["not:" + CV_OPEN], "map": _cave_isle("CAVE_ISLAND", False)}])
+CAVE_ISLAND = dict(_cave_isle("CAVE_ISLAND_OPEN", True), story_live=True, story_maps=[{"when": ["not:" + CV_OPEN], "map": _cave_isle("CAVE_ISLAND", False)}])
 
 # ---- the great cave: Resolution Cave seen in a mirror, in this island's colours (decolore_map_tools/greatcave.py)
 _gc = Map("DECOLORE_GREAT_CAVE", {})
@@ -2213,7 +2218,7 @@ def _comet(scene, passed):
     return m.done(route=True, split=True)
 
 
-COMET_ISLAND = dict(_comet("COMET_ISLAND_AFTER", True), story_maps=[{"when": ["not:" + CO_DONE], "map": _comet("COMET_ISLAND", False)}])
+COMET_ISLAND = dict(_comet("COMET_ISLAND_AFTER", True), story_live=True, story_maps=[{"when": ["not:" + CO_DONE], "map": _comet("COMET_ISLAND", False)}])
 
 
 # ---- Conley's Hall: Black 2's ruins under the sands, in this castle's cold grey (decolore_map_tools/hall_and_den.py)
@@ -2267,7 +2272,7 @@ def _hall(scene, stands):
     return m.done(route=True, split=True)
 
 
-CONLEY_HALL = dict(_hall("CONLEY_HALL", True), story_maps=[{"when": ["not:" + CO_CALM], "map": _hall("CONLEY_HALL_FALLEN", False)}])
+CONLEY_HALL = dict(_hall("CONLEY_HALL", True), story_live=True, story_maps=[{"when": ["not:" + CO_CALM], "map": _hall("CONLEY_HALL_FALLEN", False)}])
 
 # ================================================================================= 13. The observatory island (BW138, D7 12-21)
 # A boy only wanted to touch Alexa's Gogoat's horns; now it has galloped off with him. It can feel what people feel, and he badly wanted to
@@ -2409,7 +2414,7 @@ def _observe(scene, log):
     return m.done(route=True, split=True)
 
 
-OBSERVATORY_ISLAND = dict(_observe("OBSERVATORY_ISLAND_LOG", True), story_maps=[{"when": ["not:" + OB_LOG], "map": _observe("OBSERVATORY_ISLAND", False)}])
+OBSERVATORY_ISLAND = dict(_observe("OBSERVATORY_ISLAND_LOG", True), story_live=True, story_maps=[{"when": ["not:" + OB_LOG], "map": _observe("OBSERVATORY_ISLAND", False)}])
 
 # ================================================================================= 14. The Exploud island (BW139, D7 12-21)
 # A picnic with no cakes left: Iris blames Emolga, and Emolga storms off to be somebody else's star. It joins the last of the crew, who are
@@ -2551,15 +2556,19 @@ EXPLOUD_DEN = _xd.done(route=True, split=True)
 # Pansage who knows what kindness is worth. Then the Paladin Tournament: four friends from Unova, one after another. The voyage's end.
 PA_IN, MORANA_WON, PA_LIGHT, PA_SIGN = "dc_pa_in", "decolore_morana", "dc_pa_light", "dc_pa_sign"
 PA_R1, PA_R2, PA_R3, PA_WON, PA_DONE = "dc_pa_r1", "dc_pa_r2", "dc_pa_r3", "paladin_tournament_won", "dc_pa_done"
+CUP, CUP_1, CUP_2, CUP_3, CUP_4 = "dc_cup", "dc_cup_1", "dc_cup_2", "dc_cup_3", "dc_cup_4"   # (the tournament played again: all five put away with the prize)
 CHILI, CRESS, MORANA = "sheet:b2_c179.png", "sheet:b2_c178.png", "sheet:b2_c31.png"
 LENORA, BURGH, ELESA, ALDER = "sheet:b2_c86.png", "sheet:b2_c225.png", "sheet:w1_c88.png", "sheet:b2_c97.png"
 
 
-def _round(m, x, y, name, look, before, flag, words, after):
-    """A leader in the ring: their round once it's their turn, a word from the side when it's over."""
+def _round(m, x, y, name, look, before, flag, words, after, cup, back):
+    """A leader in the ring: their round once it's their turn, a word from the side when it's over. cup: (the flag before, this round's)
+    when the tournament is played again; back: their words that time (D8 12-21, Jordan: "We need to also make the tournament replayable")."""
+    again = [_say(name, back[0], _look=look, condition=[CUP, "not:" + cup[0]]),
+             {"text": name, "action": "EVENT", "_look": look, "condition": [cup[0], "not:" + cup[1]], "_from_event": cup[1], "event": {"lines": back[1:]}}]
     waits = [_say(name, after[0], _look=look, condition=[PA_SIGN, "not:" + before])] if after[0] else []
     m.person(x, y, *waits, {"text": name, "action": "EVENT", "_look": look, "condition": [before, "not:" + flag], "_from_event": flag, "event": {"lines": words}},
-             _say(name + " ", after[1], _look=look, condition=[flag]))
+             _say(name + " ", after[1], _look=look, condition=[flag, "not:" + CUP]), _say(name + " ", after[1], _look=look, condition=[cup[1]]), *again)
 
 
 _pa = Map("PALADIN_ISLAND", {"PALADIN_FIELDS": "^w"})
@@ -2589,6 +2598,19 @@ _pa.person(62, 60, _say("Iris", "Iris: I'm sitting at the front! Emolga's sittin
            _say("Iris", "Iris: One day I'm going to be a Dragon Master. And then I'll battle you in a ring just like this one, and I'll WIN. You'll see!", _look=IRIS, condition=[PA_DONE]))
 # ---- the Paladin Tournament, on the paved court
 _pa.person(46, 65,
+           {"text": "Tournament host", "action": "EVENT", "_look": HOST, "condition": [CUP_4], "event": {
+               "gift_item": {"RARE_CANDY": 3, "PP_UP": 1}, "clear": [CUP, CUP_1, CUP_2, CUP_3, CUP_4], "lines": [
+                   "Host: STILL the champion! {player_name}! There's no room left on the cup. We'll have to start on the handles!",
+                   "Host: Here's your prize. Come back whenever you like. We'll be here, and so will they. They don't like losing!"]}},
+           _say("Tournament host", "Host: Round one: Lenora! She's brought a notebook this time!", _look=HOST, condition=[CUP, "not:" + CUP_1]),
+           _say("Tournament host", "Host: Round two: Burgh! Mind the easel!", _look=HOST, condition=[CUP_1, "not:" + CUP_2]),
+           _say("Tournament host", "Host: Round three: Elesa! We've had to buy more light bulbs!", _look=HOST, condition=[CUP_2, "not:" + CUP_3]),
+           _say("Tournament host", "Host: The final, once more! ALDER!", _look=HOST, condition=[CUP_3, "not:" + CUP_4]),
+           {"text": "Tournament host", "action": "EVENT", "_look": HOST, "condition": [PA_DONE, "not:" + CUP], "event": {
+               "lines": ["Host: Welcome back, Champion! The Paladin Tournament is open again, and our four guests have been practising!"],
+               "quiz_flag": CUP, "must_be_right": True, "quiz": [{"q": "Will you defend your cup?", "options": ["Yes, sign me up!", "Not just now"], "right": 0}],
+               "wrong": ["Host: Quite right. Have a hot dog first. The ring's not going anywhere!"], "cancel": ["Host: Quite right. Have a hot dog first. The ring's not going anywhere!"],
+               "after": ["Host: LADIES and GENTLEMEN! The champion is BACK! Four rounds, and our nurse is standing by. Round one: LENORA!"]}},
            _say("Tournament host", "Host: Welcome to the Paladin Tournament! We begin when all our guests are here. I'm told there's some trouble up at the lighthouse. Snow! On a beach!", _look=HOST, condition=["not:" + PA_LIGHT]),
            _do("Tournament host", HOST, [PA_LIGHT], PA_SIGN, [
                "Host: LADIES and GENTLEMEN! Swanna and Spheal! The snow has stopped, the sun's out, and it's time for the PALADIN TOURNAMENT!",
@@ -2598,17 +2620,22 @@ _pa.person(46, 65,
            _say("Tournament host", "Host: Round two: Burgh! He's painted a picture of himself winning. It isn't dry yet!", _look=HOST, condition=[PA_R1, "not:" + PA_R2]),
            _say("Tournament host", "Host: Round three: the dazzling Elesa! Sunglasses on, everybody!", _look=HOST, condition=[PA_R2, "not:" + PA_R3]),
            _say("Tournament host", "Host: The FINAL! It's Alder! He's stopped waving to people! He's gone all serious!", _look=HOST, condition=[PA_R3, "not:" + PA_WON]),
-           _say("Tournament host", "Host: The winner of the Paladin Tournament! I've lost my voice. It was worth it.", _look=HOST, condition=[PA_WON]))
+           _say("Tournament host", "Host: The winner of the Paladin Tournament! I've lost my voice. It was worth it.", _look=HOST, condition=[PA_WON, "not:" + PA_DONE]))
 _pa.person(41, 64, {"text": "Tournament nurse", "action": "EVENT", "_look": "sheet:b2_c78.png", "event": {"lines": ["Nurse: Let me see your team! ...Good as new. Now go and drink some water. That's for YOU, not for them."], "heal": True}})
 _round(_pa, 46, 55, "Lenora", LENORA, PA_SIGN, PA_R1, ["Lenora: So here you are! I've got a whole shelf about you, back in Nacrene.", "Lenora: Round one! Let's research how strong you are!"],
-       ["", "Lenora: I'll need a bigger shelf. Go on, honey. Win it!"])
+       ["", "Lenora: I'll need a bigger shelf. Go on, honey. Win it!"],
+       (CUP, CUP_1), ["Lenora: Round one, and it's you and me again!", "Lenora: You're back! I've been reading up on you, honey.", "Lenora: Chapter two! Let's see if it's as good as the first."])
 _round(_pa, 43, 54, "Burgh", BURGH, PA_R1, PA_R2, ["Burgh: Ah! The light on this island! The sea! The hot dogs! I've filled three sketch books.", "Burgh: Round two! My Bug Pokemon are a work of art!"],
-       ["Burgh: Shhh. I'm drawing Lenora being magnificent.", "Burgh: I've painted over my picture. It's you, winning. It's my best work."])
+       ["Burgh: Shhh. I'm drawing Lenora being magnificent.", "Burgh: I've painted over my picture. It's you, winning. It's my best work."],
+       (CUP_1, CUP_2), ["Burgh: I'm next. I've brought a much bigger canvas.", "Burgh: You again! Wonderful! I still had some of your colour left over.", "Burgh: Let's paint the second one!"])
 _round(_pa, 49, 54, "Elesa", ELESA, PA_R2, PA_R3, ["Elesa: You have good shoes, and you've come a long way in them. I like that.", "Elesa: The semifinal! Let's make it dazzling!"],
-       ["Elesa: I'm not ready for you yet. I have to be dazzling, and that takes a minute.", "Elesa: That sparkle in your eyes. Don't let anybody switch it off."])
+       ["Elesa: I'm not ready for you yet. I have to be dazzling, and that takes a minute.", "Elesa: That sparkle in your eyes. Don't let anybody switch it off."],
+       (CUP_2, CUP_3), ["Elesa: Lenora, then Burgh, then me. The best is worth the wait.", "Elesa: New shoes? No. The same ones. Good. They're lucky.", "Elesa: The lights are brighter tonight, and so am I!"])
 _round(_pa, 46, 50, "Alder", ALDER, PA_R3, PA_WON, ["Alder: Ha ha! I was only going to WATCH, you know. Then I saw you battle, and my feet walked in here all by themselves!",
                                                  "Alder: The final! The Paladin Tournament crowns the strongest trainer in Unova!"],
-       ["Alder: Hello! Lovely day! Is that your dog? Don't mind me, I'm in the final. Get through the others first!", "Alder: Ha ha! I'll tell this one to my grandson. He won't believe me, so you'll have to come too!"])
+       ["Alder: Hello! Lovely day! Is that your dog? Don't mind me, I'm in the final. Get through the others first!", "Alder: Ha ha! I'll tell this one to my grandson. He won't believe me, so you'll have to come too!"],
+       (CUP_3, CUP_4), ["Alder: Ha ha! Three to go, and then there's me!", "Alder: There you are! I brought my grandson this time. He's the one asleep, over there.",
+                        "Alder: Let's wake him up!"])
 for _i, (_x, _y, _l, _w) in enumerate(((38, 58, "sheet:b2_c20.png", "I got here at six in the morning. I've eaten my sandwiches already."), (38, 61, "sheet:b2_c26.png", "In my day the winner got a turnip. Everybody was very pleased with it."),
                                        (55, 58, "sheet:b2_c10.png", "ALDER! ALDER! Who are you? Oh. YOU! YOU!"), (55, 61, "sheet:b2_c28.png", "I've seen fifty of these tournaments. My favourite's always the next one."))):
     _pa.person(_x, _y, _say("Spectator" + " " * _i, _w, _look=_l))

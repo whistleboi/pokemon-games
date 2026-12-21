@@ -2705,7 +2705,27 @@
             9,
             5
           ],
-          "label": "A way out of the cabin",
+          "label": "The old bunk",
+          "done": "dc_ferry_note"
+        },
+        {
+          "area": "DECOLORE_OLD_FERRY",
+          "room": "cabin",
+          "at": [
+            8,
+            7
+          ],
+          "label": "The life ring",
+          "done": "dc_ferry_key"
+        },
+        {
+          "area": "DECOLORE_OLD_FERRY",
+          "room": "cabin",
+          "at": [
+            5,
+            6
+          ],
+          "label": "The cabin door",
           "done": "dc_ferry_free"
         },
         {
@@ -3959,9 +3979,10 @@
         },
         {
           "area": "FROND_ISLAND",
+          "room": "museum",
           "at": [
-            53,
-            48
+            9,
+            4
           ],
           "label": "The professor in the museum",
           "done": "dc_fr_prof"
@@ -3977,9 +3998,10 @@
         },
         {
           "area": "FROND_ISLAND",
+          "room": "museum",
           "at": [
-            53,
-            48
+            9,
+            4
           ],
           "label": "The professor in the museum",
           "done": "dc_fr_map"
@@ -4029,9 +4051,10 @@
         },
         {
           "area": "DESERTED_ISLAND",
+          "room": "tunnel",
           "at": [
-            42,
-            80
+            17,
+            9
           ],
           "label": "The tunnel behind the door",
           "done": "dc_de_mis"
@@ -4091,36 +4114,40 @@
       "steps": [
         {
           "area": "DESERTED_ISLAND",
+          "room": "vault",
           "at": [
-            46,
-            25
+            9,
+            4
           ],
           "label": "The hidden stairs",
           "done": "dc_de_crew"
         },
         {
           "area": "DESERTED_ISLAND",
+          "room": "vault",
           "at": [
-            46,
-            25
+            9,
+            4
           ],
           "label": "The captain's chest",
           "done": "dc_de_chest"
         },
         {
           "area": "DESERTED_ISLAND",
+          "room": "vault",
           "at": [
-            46,
-            25
+            7,
+            7
           ],
           "label": "Three Eevee, in the treasure cave",
           "done": "decolore_eevee_trio"
         },
         {
           "area": "DESERTED_ISLAND",
+          "room": "vault",
           "at": [
-            46,
-            25
+            12,
+            7
           ],
           "label": "Malva, in the treasure cave",
           "done": "dc_de_malva"
@@ -4494,18 +4521,20 @@
       "steps": [
         {
           "area": "OBSERVATORY_ISLAND",
+          "room": "observatory",
           "at": [
-            46,
-            24
+            9,
+            5
           ],
           "label": "The observatory",
           "done": "dc_ob_gift"
         },
         {
           "area": "OBSERVATORY_ISLAND",
+          "room": "observatory",
           "at": [
-            46,
-            24
+            11,
+            3
           ],
           "label": "The big telescope",
           "done": "dc_ob_star"

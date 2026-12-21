@@ -2498529,92 +2498529,203 @@
       },
       "_look": "sheet:kx_veteran_f.png"
      },
-     {
-      "text": "Alexa",
-      "action": "EVENT",
-      "event": {
-       "world": "kalos_story",
-       "cab": [
-        [
-         "South Blvd. Pokemon Center",
-         "LUMIOSE_CITY",
-         27,
-         52
-        ],
-        [
-         "Sycamore Pokemon Lab",
-         "LUMIOSE_CITY",
-         46,
-         73
-        ],
-        [
-         "Cafe Soleil",
-         "LUMIOSE_SOUTH_WEST",
-         48,
-         85
-        ],
-        [
-         "North Blvd. Pokemon Center",
-         "LUMIOSE_NORTH_EAST",
-         9,
-         23
-        ],
-        [
-         "Hotel Richissime",
-         "LUMIOSE_NORTH_EAST",
-         33,
-         17
-        ],
-        [
-         "Lysandre Cafe",
-         "LUMIOSE_PLAZAS",
-         64,
-         89
-        ],
-        [
-         "Vernal Avenue",
-         "LUMIOSE_PLAZAS_SOUTH",
-         129,
-         76
-        ],
-        [
-         "Prism Tower",
-         "LUMIOSE_CENTRICO",
-         55,
-         79
-        ],
-        [
-         "Route 4 Gate",
-         "LUMIOSE_CITY",
-         132,
-         64
-        ],
-        [
-         "Route 5 Gate",
-         "LUMIOSE_SOUTH_WEST",
-         42,
-         130
-        ],
-        [
-         "Route 13 Gate",
-         "LUMIOSE_NORTH",
-         5,
-         103
-        ],
-        [
-         "Route 16 Gate",
-         "LUMIOSE_NORTH_EAST",
-         86,
-         78
-        ]
+     [
+      {
+       "text": "Alexa",
+       "action": "EVENT",
+       "_look": "sheet:kx_alexa.png",
+       "condition": [
+        "dc_pa_done",
+        "not:xy_alexa_decolore",
+        "not:world:kalos_story:za_mode"
        ],
-       "free": true
+       "event": {
+        "flag": "xy_alexa_decolore",
+        "gift_item": {
+         "RARE_CANDY": 1
+        },
+        "lines": [
+         "Alexa: {player_name}! You came! You found the Lumiose Press! Sit down! No, not there, that's Helioptile's chair.",
+         "Alexa: I asked everybody at Holo Caster News about the star reporter's crew. Nobody had ever seen them. Not one of them!",
+         "Alexa: Keep asking questions, partner. I'll do the same. Here: for the road!"
+        ]
+       }
       },
-      "_look": "sheet:kx_alexa.png",
-      "condition": [
-       "not:world:kalos_story:za_mode"
-      ]
-     },
+      {
+       "text": "Alexa",
+       "action": "EVENT",
+       "event": {
+        "world": "kalos_story",
+        "cab": [
+         [
+          "South Blvd. Pokemon Center",
+          "LUMIOSE_CITY",
+          27,
+          52
+         ],
+         [
+          "Sycamore Pokemon Lab",
+          "LUMIOSE_CITY",
+          46,
+          73
+         ],
+         [
+          "Cafe Soleil",
+          "LUMIOSE_SOUTH_WEST",
+          48,
+          85
+         ],
+         [
+          "North Blvd. Pokemon Center",
+          "LUMIOSE_NORTH_EAST",
+          9,
+          23
+         ],
+         [
+          "Hotel Richissime",
+          "LUMIOSE_NORTH_EAST",
+          33,
+          17
+         ],
+         [
+          "Lysandre Cafe",
+          "LUMIOSE_PLAZAS",
+          64,
+          89
+         ],
+         [
+          "Vernal Avenue",
+          "LUMIOSE_PLAZAS_SOUTH",
+          129,
+          76
+         ],
+         [
+          "Prism Tower",
+          "LUMIOSE_CENTRICO",
+          55,
+          79
+         ],
+         [
+          "Route 4 Gate",
+          "LUMIOSE_CITY",
+          132,
+          64
+         ],
+         [
+          "Route 5 Gate",
+          "LUMIOSE_SOUTH_WEST",
+          42,
+          130
+         ],
+         [
+          "Route 13 Gate",
+          "LUMIOSE_NORTH",
+          5,
+          103
+         ],
+         [
+          "Route 16 Gate",
+          "LUMIOSE_NORTH_EAST",
+          86,
+          78
+         ]
+        ],
+        "free": true
+       },
+       "_look": "sheet:kx_alexa.png",
+       "condition": [
+        "xy_alexa_decolore",
+        "not:world:kalos_story:za_mode"
+       ]
+      },
+      {
+       "text": "Alexa",
+       "action": "EVENT",
+       "event": {
+        "world": "kalos_story",
+        "cab": [
+         [
+          "South Blvd. Pokemon Center",
+          "LUMIOSE_CITY",
+          27,
+          52
+         ],
+         [
+          "Sycamore Pokemon Lab",
+          "LUMIOSE_CITY",
+          46,
+          73
+         ],
+         [
+          "Cafe Soleil",
+          "LUMIOSE_SOUTH_WEST",
+          48,
+          85
+         ],
+         [
+          "North Blvd. Pokemon Center",
+          "LUMIOSE_NORTH_EAST",
+          9,
+          23
+         ],
+         [
+          "Hotel Richissime",
+          "LUMIOSE_NORTH_EAST",
+          33,
+          17
+         ],
+         [
+          "Lysandre Cafe",
+          "LUMIOSE_PLAZAS",
+          64,
+          89
+         ],
+         [
+          "Vernal Avenue",
+          "LUMIOSE_PLAZAS_SOUTH",
+          129,
+          76
+         ],
+         [
+          "Prism Tower",
+          "LUMIOSE_CENTRICO",
+          55,
+          79
+         ],
+         [
+          "Route 4 Gate",
+          "LUMIOSE_CITY",
+          132,
+          64
+         ],
+         [
+          "Route 5 Gate",
+          "LUMIOSE_SOUTH_WEST",
+          42,
+          130
+         ],
+         [
+          "Route 13 Gate",
+          "LUMIOSE_NORTH",
+          5,
+          103
+         ],
+         [
+          "Route 16 Gate",
+          "LUMIOSE_NORTH_EAST",
+          86,
+          78
+         ]
+        ],
+        "free": true
+       },
+       "_look": "sheet:kx_alexa.png",
+       "condition": [
+        "not:dc_pa_done",
+        "not:world:kalos_story:za_mode"
+       ]
+      }
+     ],
      {
       "text": "Pokemon Ranger",
       "action": "EVENT",
@@ -2538617,6 +2538728,76 @@
     },
     "people": [
      [
+      {
+       "text": "Malva",
+       "action": "EVENT",
+       "_look": "sheet:kx_malva.png",
+       "condition": [
+        "not:beat_kalos_champion",
+        "not:xy_e4_malva",
+        "decolore_malva_finale"
+       ],
+       "event": {
+        "lines": [
+         "Malva: Well, well. If it isn't my little star from the islands. I did say that I'd be the one smiling.",
+         "Malva: Holo Caster News, the comet, that pretty stone... You've worked it out by now, haven't you? All of it was for Team Flare.",
+         "Malva: My flames will reduce your hopes to ash. Come."
+        ],
+        "flag": "xy_e4_malva",
+        "battle": {
+         "name": "Elite Four Malva",
+         "class": "ELITE_FOUR",
+         "sprite": "malva.png",
+         "team": [
+          668,
+          324,
+          609,
+          663
+         ],
+         "levels": [
+          63,
+          63,
+          63,
+          65
+         ],
+         "movesets": {
+          "668": [
+           "HYPER-VOICE",
+           "FLAMETHROWER",
+           "WILD-CHARGE",
+           "NOBLE-ROAR"
+          ],
+          "324": [
+           "CURSE",
+           "EARTHQUAKE",
+           "STONE-EDGE",
+           "FLAME-WHEEL"
+          ],
+          "609": [
+           "FLAMETHROWER",
+           "SHADOW-BALL",
+           "CONFUSE-RAY",
+           "CONFIDE"
+          ],
+          "663": [
+           "BRAVE-BIRD",
+           "QUICK-ATTACK",
+           "FLARE-BLITZ",
+           "FLAIL"
+          ]
+         },
+         "is_boss_battle": true,
+         "rewards": {
+          "balls": 6
+         },
+         "dialogue": {
+          "player_won": [
+           "Malva: ...I lost. Even I won't deny it."
+          ]
+         }
+        }
+       }
+      },
       {
        "text": "Malva",
        "action": "EVENT",
@@ -3140693,7 +3140874,7 @@
     {
      "text": "Show assistant",
      "action": "EVENT",
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_crew.png",
      "condition": [
       "not:dc_honey_lottery"
      ],
@@ -3140715,7 +3140896,7 @@
        "Assistant: Smile when you get there, okay? ...No reason!"
       ]
      },
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_crew.png",
      "condition": [
       "dc_honey_lottery",
       "not:dc_honey_trap"
@@ -3140749,7 +3140930,7 @@
       "Camera operator: Don't mind me. Just filming the island for a show!"
      ]
     },
-    "_look": "sheet:g5_hoenn_cameraman.png",
+    "_look": "sheet:dc_camera.png",
     "condition": [
      "not:dc_honey_trap"
     ]
@@ -3142518,7 +3142699,14 @@
      "_look": "mon:241",
      "condition": [
       "dc_honey_asked",
-      "not:dc_honey_miltank"
+      "not:dc_honey_miltank",
+      {
+       "any": [
+        "not:dc_honey_cheri",
+        "not:dc_honey_pecha",
+        "not:dc_honey_oran"
+       ]
+      }
      ]
     }
    ],
@@ -3142581,7 +3142769,7 @@
       "Camera operator: Still rolling!"
      ]
     },
-    "_look": "sheet:g5_hoenn_cameraman.png",
+    "_look": "sheet:dc_camera.png",
     "condition": [
      "dc_honey_trap",
      "not:dc_honey_crew"
@@ -3142594,14 +3142782,14 @@
      "dc_honey_trap",
      "not:dc_honey_crew"
     ],
-    "_look": "sheet:g5_rita.png",
+    "_look": "sheet:dc_crew.png",
     "_from_event": "dc_honey_crew",
     "event": {
      "flag": "dc_honey_crew",
      "battle": {
       "name": "Holo Caster News Crew",
       "class": "TV CREW",
-      "sprite": "pt_interviewers.png",
+      "sprite": "dc_interviewers.png",
       "team": [
        677,
        667,
@@ -3142917,7 +3143105,7 @@
     "flag": "dc_honey_trap",
     "cast": [
      {
-      "sheet": "g5_rita.png",
+      "sheet": "dc_crew.png",
       "from": [
        22,
        35
@@ -3144316,7 +3144504,7 @@
       "Camera operator: Still rolling!"
      ]
     },
-    "_look": "sheet:g5_hoenn_cameraman.png",
+    "_look": "sheet:dc_camera.png",
     "condition": [
      "dc_ferry_free",
      "not:dc_ferry_crew"
@@ -3144330,14 +3144518,14 @@
       "dc_ferry_free",
       "not:dc_ferry_crew"
      ],
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_crew.png",
      "_from_event": "dc_ferry_crew",
      "event": {
       "flag": "dc_ferry_crew",
       "battle": {
        "name": "Holo Caster News Crew",
        "class": "TV CREW",
-       "sprite": "pt_interviewers.png",
+       "sprite": "dc_interviewers.png",
        "team": [
         677,
         667
@@ -3147027,7 +3147215,7 @@
     "flag": "dc_sc_fishy",
     "cast": [
      {
-      "sheet": "g5_rita.png",
+      "sheet": "dc_crew.png",
       "from": [
        42,
        18
@@ -3147164,7 +3147352,7 @@
     {
      "text": "Show assistant",
      "action": "EVENT",
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_crew.png",
      "condition": [
       "dc_sc_caught",
       "not:dc_sc_crew"
@@ -3147175,7 +3147363,7 @@
       "battle": {
        "name": "Holo Caster News Crew",
        "class": "TV CREW",
-       "sprite": "pt_interviewers.png",
+       "sprite": "dc_interviewers.png",
        "team": [
         689,
         678,
@@ -3147249,7 +3147437,7 @@
       "Camera operator: Shh! I'm getting a reading. I mean, a recording!"
      ]
     },
-    "_look": "sheet:g5_hoenn_cameraman.png",
+    "_look": "sheet:dc_camera.png",
     "condition": [
      "dc_sc_fishy",
      "not:dc_sc_crew"
@@ -3147601,7 +3147789,7 @@
     "flag": "dc_sc_caught",
     "cast": [
      {
-      "sheet": "g5_rita.png",
+      "sheet": "dc_crew.png",
       "from": [
        42,
        35
@@ -3149454,7 +3149642,7 @@
       "Camera operator: I filmed a giant! Then I played it back, and there's only fog."
      ]
     },
-    "_look": "sheet:g5_hoenn_cameraman.png",
+    "_look": "sheet:dc_camera.png",
     "condition": [
      "not:dc_sp_crew"
     ]
@@ -3149462,7 +3149650,7 @@
    {
     "text": "Show assistant",
     "action": "EVENT",
-    "_look": "sheet:g5_rita.png",
+    "_look": "sheet:dc_crew.png",
     "condition": [
      "dc_sp_caught",
      "not:dc_sp_crew"
@@ -3149473,7 +3149661,7 @@
      "battle": {
       "name": "Holo Caster News Crew",
       "class": "TV CREW",
-      "sprite": "pt_interviewers.png",
+      "sprite": "dc_interviewers.png",
       "team": [
        711,
        678,
@@ -3150110,7 +3150298,14 @@
        "_look": "sheet:b2_c78.png",
        "condition": [
         "dc_sp_zoroark",
-        "not:dc_sp_done"
+        "not:dc_sp_done",
+        {
+         "any": [
+          "not:dc_sp_tidy1",
+          "not:dc_sp_tidy2",
+          "not:dc_sp_tidy3"
+         ]
+        }
        ]
       }
      ],
@@ -3150378,7 +3150573,7 @@
     "flag": "dc_sp_caught",
     "cast": [
      {
-      "sheet": "g5_rita.png",
+      "sheet": "dc_crew.png",
       "from": [
        21,
        23
@@ -3150542,7 +3150737,7 @@
          "Camera operator: I filmed a giant! Then I played it back, and there's only fog."
         ]
        },
-       "_look": "sheet:g5_hoenn_cameraman.png",
+       "_look": "sheet:dc_camera.png",
        "condition": [
         "not:dc_sp_crew"
        ]
@@ -3150550,7 +3150745,7 @@
       {
        "text": "Show assistant",
        "action": "EVENT",
-       "_look": "sheet:g5_rita.png",
+       "_look": "sheet:dc_crew.png",
        "condition": [
         "dc_sp_caught",
         "not:dc_sp_crew"
@@ -3150561,7 +3150756,7 @@
         "battle": {
          "name": "Holo Caster News Crew",
          "class": "TV CREW",
-         "sprite": "pt_interviewers.png",
+         "sprite": "dc_interviewers.png",
          "team": [
           711,
           678,
@@ -3151946,7 +3152141,7 @@
        "flag": "dc_sp_caught",
        "cast": [
         {
-         "sheet": "g5_rita.png",
+         "sheet": "dc_crew.png",
          "from": [
           21,
           23
@@ -3154436,7 +3154631,7 @@
     {
      "text": "Show assistant",
      "action": "EVENT",
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_crew.png",
      "condition": [
       "dc_to_caught",
       "not:dc_to_crew"
@@ -3154447,7 +3154642,7 @@
       "battle": {
        "name": "Holo Caster News Crew",
        "class": "TV CREW",
-       "sprite": "pt_interviewers.png",
+       "sprite": "dc_interviewers.png",
        "team": [
         694,
         678,
@@ -3154531,7 +3154726,7 @@
        "Camera operator: Don't look at me. I only carry the heavy things."
       ]
      },
-     "_look": "sheet:g5_hoenn_cameraman.png",
+     "_look": "sheet:dc_camera.png",
      "condition": [
       "dc_to_caught",
       "not:dc_to_crew"
@@ -3155028,7 +3155223,7 @@
     "flag": "dc_to_caught",
     "cast": [
      {
-      "sheet": "g5_rita.png",
+      "sheet": "dc_crew.png",
       "from": [
        45,
        28
@@ -3155054,7 +3155249,7 @@
       ]
      },
      {
-      "sheet": "g5_hoenn_cameraman.png",
+      "sheet": "dc_camera.png",
       "from": [
        47,
        28
@@ -3155287,7 +3155482,14 @@
      },
      "_look": "mon:580",
      "condition": [
-      "not:dc_pi_cave"
+      "not:dc_pi_cave",
+      {
+       "any": [
+        "not:dc_pi_clue1",
+        "not:dc_pi_clue2",
+        "not:dc_pi_clue3"
+       ]
+      }
      ]
     }
    ],
@@ -3155624,7 +3155826,14 @@
      "_look": "sheet:oi_66.png",
      "condition": [
       "dc_pi_in",
-      "not:dc_pi_gang"
+      "not:dc_pi_gang",
+      {
+       "any": [
+        "not:dc_pi_clue1",
+        "not:dc_pi_clue2",
+        "not:dc_pi_clue3"
+       ]
+      }
      ]
     },
     {
@@ -3155682,7 +3155891,14 @@
      "_look": "sheet:oi_66.png",
      "condition": [
       "dc_pi_storm",
-      "not:dc_pi_done"
+      "not:dc_pi_done",
+      {
+       "any": [
+        "not:dc_pi_back1",
+        "not:dc_pi_back2",
+        "not:dc_pi_back3"
+       ]
+      }
      ]
     },
     {
@@ -3157391,7 +3157607,7 @@
       "flag": "dc_pi_offer",
       "cast": [
        {
-        "sheet": "g5_rita.png",
+        "sheet": "dc_crew.png",
         "from": [
          18,
          8
@@ -3157687,7 +3157903,7 @@
    {
     "text": "Show assistant",
     "action": "EVENT",
-    "_look": "sheet:g5_rita.png",
+    "_look": "sheet:dc_crew.png",
     "condition": [
      "dc_wa_caught",
      "not:dc_wa_crew"
@@ -3157698,7 +3157914,7 @@
      "battle": {
       "name": "Holo Caster News Crew",
       "class": "TV CREW",
-      "sprite": "pt_interviewers.png",
+      "sprite": "dc_interviewers.png",
       "team": [
        666,
        668,
@@ -3157765,7 +3157981,7 @@
       "Camera operator: Two hundred tiny cameras, and I had to put all the batteries in."
      ]
     },
-    "_look": "sheet:g5_hoenn_cameraman.png",
+    "_look": "sheet:dc_camera.png",
     "condition": [
      "dc_wa_caught",
      "not:dc_wa_crew"
@@ -3159392,7 +3159608,7 @@
     "flag": "dc_wa_caught",
     "cast": [
      {
-      "sheet": "g5_rita.png",
+      "sheet": "dc_crew.png",
       "from": [
        56,
        23
@@ -3159418,7 +3159634,7 @@
       ]
      },
      {
-      "sheet": "g5_hoenn_cameraman.png",
+      "sheet": "dc_camera.png",
       "from": [
        60,
        23
@@ -3161164,7 +3161380,7 @@
    {
     "text": "Malva",
     "action": "EVENT",
-    "_look": "sheet:g5_rita.png",
+    "_look": "sheet:dc_malva.png",
     "condition": [
      "dc_ca_met",
      "not:dc_ca_malva"
@@ -3161243,7 +3161459,7 @@
       "Camera operator: Is it time for lunch yet, Miss Malva?"
      ]
     },
-    "_look": "sheet:g5_hoenn_cameraman.png",
+    "_look": "sheet:dc_camera.png",
     "condition": [
      "dc_ca_met",
      "not:dc_ca_malva"
@@ -3162241,7 +3162457,7 @@
       ]
      },
      {
-      "sheet": "g5_rita.png",
+      "sheet": "dc_malva.png",
       "from": [
        28,
        14
@@ -3162260,7 +3162476,7 @@
       ]
      },
      {
-      "sheet": "g5_hoenn_cameraman.png",
+      "sheet": "dc_camera.png",
       "from": [
        36,
        15
@@ -3162335,6 +3162551,7 @@
    "Hiker Dusty"
   ],
   "split": true,
+  "story_live": true,
   "story_maps": [
    {
     "when": [
@@ -3162475,7 +3162692,7 @@
       {
        "text": "Malva",
        "action": "EVENT",
-       "_look": "sheet:g5_rita.png",
+       "_look": "sheet:dc_malva.png",
        "condition": [
         "dc_ca_met",
         "not:dc_ca_malva"
@@ -3162554,7 +3162771,7 @@
          "Camera operator: Is it time for lunch yet, Miss Malva?"
         ]
        },
-       "_look": "sheet:g5_hoenn_cameraman.png",
+       "_look": "sheet:dc_camera.png",
        "condition": [
         "dc_ca_met",
         "not:dc_ca_malva"
@@ -3163552,7 +3163769,7 @@
          ]
         },
         {
-         "sheet": "g5_rita.png",
+         "sheet": "dc_malva.png",
          "from": [
           28,
           14
@@ -3163571,7 +3163788,7 @@
          ]
         },
         {
-         "sheet": "g5_hoenn_cameraman.png",
+         "sheet": "dc_camera.png",
          "from": [
           36,
           15
@@ -3164115,7 +3164332,7 @@
     {
      "text": "Show assistant",
      "action": "EVENT",
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_crew.png",
      "condition": [
       "dc_ca_ship",
       "not:dc_ca_part"
@@ -3164126,7 +3164343,7 @@
       "battle": {
        "name": "Holo Caster News Crew",
        "class": "TV CREW",
-       "sprite": "pt_interviewers.png",
+       "sprite": "dc_interviewers.png",
        "team": [
         687,
         678,
@@ -3164193,7 +3164410,7 @@
        "Assistant: Don't mind us! Just filming a very quiet town."
       ]
      },
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_crew.png",
      "condition": [
       "not:dc_ca_ship"
      ]
@@ -3166279,7 +3166496,13 @@
      },
      "_look": "sheet:b2_c133.png",
      "condition": [
-      "dc_ha_split"
+      "dc_ha_split",
+      {
+       "any": [
+        "not:dc_ha_done",
+        "decolore_rodney"
+       ]
+      }
      ]
     }
    ],
@@ -3166384,7 +3166607,7 @@
     {
      "text": "Alexa ",
      "action": "EVENT",
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "dc_ha_done",
       "not:dc_ha_frond"
@@ -3166407,7 +3166630,7 @@
        "Alexa: Frond Island next! Helioptile is already packed."
       ]
      },
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "dc_ha_frond"
      ]
@@ -3166934,7 +3167157,7 @@
     {
      "text": "Alexa",
      "action": "EVENT",
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "not:dc_ha_in"
      ],
@@ -3166955,7 +3167178,7 @@
        "Alexa: The big wheat field at the farm, up the road and to the left. It's small and yellow... and so is wheat. Sorry!"
       ]
      },
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "dc_ha_in",
       "not:dc_ha_camera"
@@ -3166964,7 +3167187,7 @@
     {
      "text": "Alexa",
      "action": "EVENT",
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "dc_ha_camera",
       "not:dc_ha_back"
@@ -3168551,7 +3168774,7 @@
       "Assistant: We're filming a gardening show! That's why there are forty holes. It's called... Holes With The Stars."
      ]
     },
-    "_look": "sheet:g5_rita.png",
+    "_look": "sheet:dc_crew.png",
     "condition": [
      "dc_fr_prof",
      "not:dc_fr_map"
@@ -3168581,7 +3168804,7 @@
       "Camera operator: She said dig. I said where. She said EVERYWHERE."
      ]
     },
-    "_look": "sheet:g5_hoenn_cameraman.png",
+    "_look": "sheet:dc_camera.png",
     "condition": [
      "dc_fr_prof",
      "not:dc_fr_map"
@@ -3168622,7 +3168845,7 @@
     {
      "text": "Alexa",
      "action": "EVENT",
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "not:dc_fr_in"
      ],
@@ -3168644,7 +3168867,7 @@
        "Alexa: The professor's in the museum, right behind me. Ask about the captain. Then sit down, because it takes a while."
       ]
      },
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "dc_fr_in",
       "not:dc_fr_prof"
@@ -3168658,7 +3168881,7 @@
        "Alexa: A chart in a bottle, where the flowers grow tall? The tallest flowers here are the red ones, on the very top of the hill."
       ]
      },
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "dc_fr_prof",
       "not:dc_fr_chart"
@@ -3168672,7 +3168895,7 @@
        "Alexa: You found it? You FOUND it! Quick, take it to the professor before somebody with a suitcase comes by."
       ]
      },
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "dc_fr_chart",
       "not:dc_fr_map"
@@ -3168696,7 +3168919,7 @@
     {
      "text": "Alexa ",
      "action": "EVENT",
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "dc_fr_map",
       "not:dc_de_land"
@@ -3170915,7 +3171138,7 @@
        "Alexa: Helioptile and I will take pictures down here. Your chart must be for that door in the cliff!"
       ]
      },
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "dc_de_land",
       "not:dc_de_star"
@@ -3170929,7 +3171152,7 @@
        "Alexa: The whole island shook, and the ship just... slid off the sand and floated away into the bay! What did you DO up there?"
       ]
      },
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "dc_de_star",
       "not:dc_de_malva"
@@ -3170938,7 +3171161,7 @@
     {
      "text": "Alexa ",
      "action": "EVENT",
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "dc_de_malva",
       "not:dc_fr_done"
@@ -3170967,7 +3171190,7 @@
        "Alexa: No pictures. Just the two of us, and five very good friends. I think that's the best kind of secret."
       ]
      },
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "dc_fr_done"
      ]
@@ -3171199,7 +3171422,7 @@
         "battle": {
          "name": "Holo Caster News Crew",
          "class": "TV CREW",
-         "sprite": "pt_interviewers.png",
+         "sprite": "dc_interviewers.png",
          "team": [
           687,
           668,
@@ -3171338,7 +3171561,7 @@
      {
       "text": "Malva",
       "action": "EVENT",
-      "_look": "sheet:g5_rita.png",
+      "_look": "sheet:dc_malva.png",
       "condition": [
        "dc_de_chest",
        "not:dc_de_malva"
@@ -3171377,7 +3171600,7 @@
         "Assistant: A sock. Three weeks at sea for a SOCK."
        ]
       },
-      "_look": "sheet:g5_rita.png",
+      "_look": "sheet:dc_crew.png",
       "condition": [
        "dc_de_crew",
        "not:dc_de_malva"
@@ -3171433,7 +3171656,7 @@
     "flag": "dc_de_land",
     "cast": [
      {
-      "sheet": "g5_rita.png",
+      "sheet": "dc_alexa.png",
       "from": [
        48,
        91
@@ -3171620,6 +3171843,7 @@
     90
    ]
   ],
+  "story_live": true,
   "story_maps": [
    {
     "when": [
@@ -3172241,7 +3172465,7 @@
           "Alexa: Helioptile and I will take pictures down here. Your chart must be for that door in the cliff!"
          ]
         },
-        "_look": "sheet:g5_rita.png",
+        "_look": "sheet:dc_alexa.png",
         "condition": [
          "dc_de_land",
          "not:dc_de_star"
@@ -3172255,7 +3172479,7 @@
           "Alexa: The whole island shook, and the ship just... slid off the sand and floated away into the bay! What did you DO up there?"
          ]
         },
-        "_look": "sheet:g5_rita.png",
+        "_look": "sheet:dc_alexa.png",
         "condition": [
          "dc_de_star",
          "not:dc_de_malva"
@@ -3172264,7 +3172488,7 @@
        {
         "text": "Alexa ",
         "action": "EVENT",
-        "_look": "sheet:g5_rita.png",
+        "_look": "sheet:dc_alexa.png",
         "condition": [
          "dc_de_malva",
          "not:dc_fr_done"
@@ -3172293,7 +3172517,7 @@
           "Alexa: No pictures. Just the two of us, and five very good friends. I think that's the best kind of secret."
          ]
         },
-        "_look": "sheet:g5_rita.png",
+        "_look": "sheet:dc_alexa.png",
         "condition": [
          "dc_fr_done"
         ]
@@ -3172505,7 +3172729,7 @@
        "flag": "dc_de_land",
        "cast": [
         {
-         "sheet": "g5_rita.png",
+         "sheet": "dc_alexa.png",
          "from": [
           48,
           91
@@ -3172934,7 +3173158,7 @@
       "Camera operator: I told her it wouldn't fit. I said, that's a cave, not a garage."
      ]
     },
-    "_look": "sheet:g5_hoenn_cameraman.png",
+    "_look": "sheet:dc_camera.png",
     "condition": [
      "dc_cv_flee",
      "not:dc_cv_open"
@@ -3172949,7 +3173173,7 @@
       "(The truck is stuck fast. Something inside the cave goes hummmmm.)"
      ]
     },
-    "_look": "sheet:g5_rita.png",
+    "_look": "sheet:dc_crew.png",
     "condition": [
      "dc_cv_flee",
      "not:dc_cv_open"
@@ -3173344,7 +3173568,7 @@
     {
      "text": "Alexa",
      "action": "EVENT",
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "decolore_clair",
       "not:dc_cv_done"
@@ -3173374,7 +3173598,7 @@
        "Alexa: A laboratory with no name... I've got a boat to catch. Take care of yourself, {player_name}!"
       ]
      },
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "dc_cv_done"
      ]
@@ -3173831,7 +3174055,7 @@
       ]
      },
      {
-      "sheet": "g5_rita.png",
+      "sheet": "dc_crew.png",
       "from": [
        44,
        50
@@ -3173851,7 +3174075,7 @@
       ]
      },
      {
-      "sheet": "g5_hoenn_cameraman.png",
+      "sheet": "dc_camera.png",
       "from": [
        47,
        51
@@ -3173969,6 +3174193,7 @@
    "Hiker Boulder"
   ],
   "split": true,
+  "story_live": true,
   "story_maps": [
    {
     "when": [
@@ -3174224,7 +3174449,7 @@
          "Camera operator: I told her it wouldn't fit. I said, that's a cave, not a garage."
         ]
        },
-       "_look": "sheet:g5_hoenn_cameraman.png",
+       "_look": "sheet:dc_camera.png",
        "condition": [
         "dc_cv_flee",
         "not:dc_cv_open"
@@ -3174239,7 +3174464,7 @@
          "(The truck is stuck fast. Something inside the cave goes hummmmm.)"
         ]
        },
-       "_look": "sheet:g5_rita.png",
+       "_look": "sheet:dc_crew.png",
        "condition": [
         "dc_cv_flee",
         "not:dc_cv_open"
@@ -3174634,7 +3174859,7 @@
        {
         "text": "Alexa",
         "action": "EVENT",
-        "_look": "sheet:g5_rita.png",
+        "_look": "sheet:dc_alexa.png",
         "condition": [
          "decolore_clair",
          "not:dc_cv_done"
@@ -3174664,7 +3174889,7 @@
           "Alexa: A laboratory with no name... I've got a boat to catch. Take care of yourself, {player_name}!"
          ]
         },
-        "_look": "sheet:g5_rita.png",
+        "_look": "sheet:dc_alexa.png",
         "condition": [
          "dc_cv_done"
         ]
@@ -3175110,7 +3175335,7 @@
          ]
         },
         {
-         "sheet": "g5_rita.png",
+         "sheet": "dc_crew.png",
          "from": [
           44,
           50
@@ -3175130,7 +3175355,7 @@
          ]
         },
         {
-         "sheet": "g5_hoenn_cameraman.png",
+         "sheet": "dc_camera.png",
          "from": [
           47,
           51
@@ -3175396,7 +3175621,7 @@
       "Camera operator: What? WHAT? I can't HEAR you!"
      ]
     },
-    "_look": "sheet:g5_hoenn_cameraman.png",
+    "_look": "sheet:dc_camera.png",
     "condition": [
      "not:dc_cv_crew"
     ]
@@ -3175512,7 +3175737,7 @@
     {
      "text": "Show assistant",
      "action": "EVENT",
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_crew.png",
      "condition": [
       "dc_cv_s2",
       "not:dc_cv_crew"
@@ -3175523,7 +3175748,7 @@
       "battle": {
        "name": "Holo Caster News Crew",
        "class": "TV CREW",
-       "sprite": "pt_interviewers.png",
+       "sprite": "dc_interviewers.png",
        "team": [
         715,
         695,
@@ -3175591,7 +3175816,7 @@
        "(You can't hear a word. The loudspeakers down below are still humming.)"
       ]
      },
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_crew.png",
      "condition": [
       "not:dc_cv_s2"
      ]
@@ -3176115,7 +3176340,7 @@
       "(The great door is open. Cold air is coming out.)"
      ]
     },
-    "_look": "sheet:g5_rita.png",
+    "_look": "sheet:dc_crew.png",
     "condition": [
      "dc_co_yard",
      "not:dc_co_calm"
@@ -3176129,7 +3176354,7 @@
       "Camera operator: We only wanted to see what was under the statue. Now it's under us. I mean... it fell over."
      ]
     },
-    "_look": "sheet:g5_hoenn_cameraman.png",
+    "_look": "sheet:dc_camera.png",
     "condition": [
      "dc_co_yard",
      "not:dc_co_calm"
@@ -3176245,7 +3176470,7 @@
        "Alexa: I'll put my camera up. If those three are about, keep an eye on them for me!"
       ]
      },
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "dc_co_in",
       "not:decolore_malva_finale"
@@ -3176260,7 +3176485,7 @@
        "Alexa: Come and find me on the next island, {player_name}. There's an observatory. After tonight I want to know every star by name."
       ]
      },
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "dc_co_done"
      ]
@@ -3176532,7 +3176757,7 @@
     "flag": "dc_co_in",
     "cast": [
      {
-      "sheet": "g5_rita.png",
+      "sheet": "dc_alexa.png",
       "from": [
        46,
        84
@@ -3176578,7 +3176803,7 @@
     "flag": "dc_co_yard",
     "cast": [
      {
-      "sheet": "g5_rita.png",
+      "sheet": "dc_crew.png",
       "from": [
        42,
        46
@@ -3176609,7 +3176834,7 @@
       ]
      },
      {
-      "sheet": "g5_hoenn_cameraman.png",
+      "sheet": "dc_camera.png",
       "from": [
        42,
        46
@@ -3176663,6 +3176888,7 @@
    "Backpacker Tully"
   ],
   "split": true,
+  "story_live": true,
   "story_maps": [
    {
     "when": [
@@ -3176820,7 +3177046,7 @@
          "Assistant: It's plugged in. I think it's plugged in. Is it meant to smoke?"
         ]
        },
-       "_look": "sheet:g5_rita.png",
+       "_look": "sheet:dc_crew.png",
        "condition": [
         "dc_co_top",
         "not:decolore_malva_finale"
@@ -3176834,7 +3177060,7 @@
          "Camera operator: She hasn't blinked for ten minutes. She only does that when it's not for the show."
         ]
        },
-       "_look": "sheet:g5_hoenn_cameraman.png",
+       "_look": "sheet:dc_camera.png",
        "condition": [
         "dc_co_top",
         "not:decolore_malva_finale"
@@ -3176843,7 +3177069,7 @@
       {
        "text": "Malva",
        "action": "EVENT",
-       "_look": "sheet:g5_rita.png",
+       "_look": "sheet:dc_malva.png",
        "condition": [
         "dc_co_top",
         "not:decolore_malva_finale"
@@ -3176978,7 +3177204,7 @@
          "(The great door is open. Cold air is coming out.)"
         ]
        },
-       "_look": "sheet:g5_rita.png",
+       "_look": "sheet:dc_crew.png",
        "condition": [
         "dc_co_yard",
         "not:dc_co_calm"
@@ -3176992,7 +3177218,7 @@
          "Camera operator: We only wanted to see what was under the statue. Now it's under us. I mean... it fell over."
         ]
        },
-       "_look": "sheet:g5_hoenn_cameraman.png",
+       "_look": "sheet:dc_camera.png",
        "condition": [
         "dc_co_yard",
         "not:dc_co_calm"
@@ -3177108,7 +3177334,7 @@
           "Alexa: I'll put my camera up. If those three are about, keep an eye on them for me!"
          ]
         },
-        "_look": "sheet:g5_rita.png",
+        "_look": "sheet:dc_alexa.png",
         "condition": [
          "dc_co_in",
          "not:decolore_malva_finale"
@@ -3177123,7 +3177349,7 @@
           "Alexa: Come and find me on the next island, {player_name}. There's an observatory. After tonight I want to know every star by name."
          ]
         },
-        "_look": "sheet:g5_rita.png",
+        "_look": "sheet:dc_alexa.png",
         "condition": [
          "dc_co_done"
         ]
@@ -3177395,7 +3177621,7 @@
        "flag": "dc_co_in",
        "cast": [
         {
-         "sheet": "g5_rita.png",
+         "sheet": "dc_alexa.png",
          "from": [
           46,
           84
@@ -3177441,7 +3177667,7 @@
        "flag": "dc_co_yard",
        "cast": [
         {
-         "sheet": "g5_rita.png",
+         "sheet": "dc_crew.png",
          "from": [
           42,
           46
@@ -3177472,7 +3177698,7 @@
          ]
         },
         {
-         "sheet": "g5_hoenn_cameraman.png",
+         "sheet": "dc_camera.png",
          "from": [
           42,
           46
@@ -3177512,7 +3177738,7 @@
        "flag": "dc_co_top",
        "cast": [
         {
-         "sheet": "g5_rita.png",
+         "sheet": "dc_malva.png",
          "from": [
           42,
           18
@@ -3177579,7 +3177805,7 @@
        "flag": "dc_co_dance",
        "cast": [
         {
-         "sheet": "g5_rita.png",
+         "sheet": "dc_alexa.png",
          "from": [
           42,
           31
@@ -3177947,6 +3178173,7 @@
   },
   "trainer_spots": [],
   "split": true,
+  "story_live": true,
   "story_maps": [
    {
     "when": [
@@ -3178540,7 +3178767,7 @@
     {
      "text": "Alexa",
      "action": "EVENT",
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "dc_ob_star",
       "not:decolore_alexa"
@@ -3178551,7 +3178778,7 @@
       "battle": {
        "name": "Alexa",
        "class": "REPORTER",
-       "sprite": "pt_interviewers.png",
+       "sprite": "dc_alexa.png",
        "team": [
         695,
         715,
@@ -3178605,7 +3178832,7 @@
     {
      "text": "Alexa ",
      "action": "EVENT",
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "decolore_alexa",
       "not:dc_ob_done"
@@ -3178635,7 +3178862,7 @@
        "Alexa: The next island's just over there. Iris and Cilan are waiting, with a picnic. Be quick: that Emolga of hers eats like a Snorlax."
       ]
      },
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "dc_ob_done"
      ]
@@ -3178835,7 +3179062,7 @@
       "Alexa: When you touch Gogoat's horns, it feels what you feel. So where did that boy want to go? And why so FAST?"
      ]
     },
-    "_look": "sheet:g5_rita.png",
+    "_look": "sheet:dc_alexa.png",
     "condition": [
      "dc_ob_in",
      "not:dc_ob_tony"
@@ -3180433,7 +3180660,7 @@
     "flag": "dc_ob_in",
     "cast": [
      {
-      "sheet": "g5_rita.png",
+      "sheet": "dc_alexa.png",
       "from": [
        51,
        86
@@ -3180548,6 +3180775,7 @@
    "School Kid Vega"
   ],
   "split": true,
+  "story_live": true,
   "story_maps": [
    {
     "when": [
@@ -3180760,7 +3180988,7 @@
        {
         "text": "Alexa",
         "action": "EVENT",
-        "_look": "sheet:g5_rita.png",
+        "_look": "sheet:dc_alexa.png",
         "condition": [
          "dc_ob_star",
          "not:decolore_alexa"
@@ -3180771,7 +3180999,7 @@
          "battle": {
           "name": "Alexa",
           "class": "REPORTER",
-          "sprite": "pt_interviewers.png",
+          "sprite": "dc_alexa.png",
           "team": [
            695,
            715,
@@ -3180825,7 +3181053,7 @@
        {
         "text": "Alexa ",
         "action": "EVENT",
-        "_look": "sheet:g5_rita.png",
+        "_look": "sheet:dc_alexa.png",
         "condition": [
          "decolore_alexa",
          "not:dc_ob_done"
@@ -3180855,7 +3181083,7 @@
           "Alexa: The next island's just over there. Iris and Cilan are waiting, with a picnic. Be quick: that Emolga of hers eats like a Snorlax."
          ]
         },
-        "_look": "sheet:g5_rita.png",
+        "_look": "sheet:dc_alexa.png",
         "condition": [
          "dc_ob_done"
         ]
@@ -3181172,7 +3181400,7 @@
          "Alexa: When you touch Gogoat's horns, it feels what you feel. So where did that boy want to go? And why so FAST?"
         ]
        },
-       "_look": "sheet:g5_rita.png",
+       "_look": "sheet:dc_alexa.png",
        "condition": [
         "dc_ob_in",
         "not:dc_ob_tony"
@@ -3182770,7 +3182998,7 @@
        "flag": "dc_ob_in",
        "cast": [
         {
-         "sheet": "g5_rita.png",
+         "sheet": "dc_alexa.png",
          "from": [
           51,
           86
@@ -3183160,7 +3183388,7 @@
       "Camera operator: Between you and me, we're out of money. The boss has gone home to Kalos. We're only here to pack."
      ]
     },
-    "_look": "sheet:g5_hoenn_cameraman.png",
+    "_look": "sheet:dc_camera.png",
     "condition": [
      "dc_ex_star",
      "not:dc_ex_run"
@@ -3183691,7 +3183919,7 @@
     "flag": "dc_ex_star",
     "cast": [
      {
-      "sheet": "g5_rita.png",
+      "sheet": "dc_crew.png",
       "from": [
        44,
        41
@@ -3183756,7 +3183984,7 @@
     "flag": "dc_ex_cove",
     "cast": [
      {
-      "sheet": "g5_rita.png",
+      "sheet": "dc_crew.png",
       "from": [
        70,
        27
@@ -3184037,7 +3184265,7 @@
     {
      "text": "Show assistant",
      "action": "EVENT",
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_crew.png",
      "condition": [
       "dc_ex_camp",
       "not:dc_ex_crew"
@@ -3184048,7 +3184276,7 @@
       "battle": {
        "name": "Holo Caster News Crew",
        "class": "TV CREW",
-       "sprite": "pt_interviewers.png",
+       "sprite": "dc_interviewers.png",
        "team": [
         676,
         685,
@@ -3184235,7 +3184463,7 @@
     "flag": "dc_ex_camp",
     "cast": [
      {
-      "sheet": "g5_rita.png",
+      "sheet": "dc_crew.png",
       "from": [
        59,
        45
@@ -3184301,7 +3184529,7 @@
     "flag": "dc_ex_run",
     "cast": [
      {
-      "sheet": "g5_rita.png",
+      "sheet": "dc_crew.png",
       "from": [
        57,
        45
@@ -3184835,8 +3185063,125 @@
      },
      "_look": "sheet:b2_c97.png",
      "condition": [
-      "paladin_tournament_won"
+      "paladin_tournament_won",
+      "not:dc_cup"
      ]
+    },
+    {
+     "text": "Alder ",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Alder: Ha ha! I'll tell this one to my grandson. He won't believe me, so you'll have to come too!"
+      ]
+     },
+     "_look": "sheet:b2_c97.png",
+     "condition": [
+      "dc_cup_4"
+     ]
+    },
+    {
+     "text": "Alder",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Alder: Ha ha! Three to go, and then there's me!"
+      ]
+     },
+     "_look": "sheet:b2_c97.png",
+     "condition": [
+      "dc_cup",
+      "not:dc_cup_3"
+     ]
+    },
+    {
+     "text": "Alder",
+     "action": "EVENT",
+     "_look": "sheet:b2_c97.png",
+     "condition": [
+      "dc_cup_3",
+      "not:dc_cup_4"
+     ],
+     "_from_event": "dc_cup_4",
+     "event": {
+      "flag": "dc_cup_4",
+      "battle": {
+       "name": "Alder",
+       "class": "TOURNAMENT_CHAMPION",
+       "sprite": "alder.png",
+       "team": [
+        617,
+        626,
+        621,
+        584,
+        589,
+        637
+       ],
+       "levels": [
+        72,
+        72,
+        73,
+        73,
+        73,
+        74
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 5
+       },
+       "movesets": {
+        "617": [
+         "BUG-BUZZ",
+         "FOCUS-BLAST",
+         "ME-FIRST",
+         "ENERGY-BALL"
+        ],
+        "626": [
+         "HEAD-CHARGE",
+         "MEGAHORN",
+         "STONE-EDGE",
+         "EARTHQUAKE"
+        ],
+        "621": [
+         "NIGHT-SLASH",
+         "OUTRAGE",
+         "SUPERPOWER",
+         "PAYBACK"
+        ],
+        "584": [
+         "BLIZZARD",
+         "LIGHT-SCREEN",
+         "FLASH-CANNON",
+         "ACID-ARMOR"
+        ],
+        "589": [
+         "X-SCISSOR",
+         "GIGA-IMPACT",
+         "IRON-HEAD",
+         "AERIAL-ACE"
+        ],
+        "637": [
+         "OVERHEAT",
+         "BUG-BUZZ",
+         "QUIVER-DANCE",
+         "HYPER-BEAM"
+        ]
+       },
+       "dialogue": {
+        "player_won": [
+         "Alder: Ha ha! He's awake! He saw the whole thing!",
+         "Alder: Go and see the host. There's a prize, and I'd like to know what it is."
+        ],
+        "player_lost": [
+         "Alder: Ha ha! Good fight! The tournament runs every day. Come back!"
+        ]
+       }
+      },
+      "lines": [
+       "Alder: There you are! I brought my grandson this time. He's the one asleep, over there.",
+       "Alder: Let's wake him up!"
+      ]
+     }
     }
    ],
    [
@@ -3184929,8 +3185274,101 @@
      },
      "_look": "sheet:b2_c225.png",
      "condition": [
-      "dc_pa_r2"
+      "dc_pa_r2",
+      "not:dc_cup"
      ]
+    },
+    {
+     "text": "Burgh ",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Burgh: I've painted over my picture. It's you, winning. It's my best work."
+      ]
+     },
+     "_look": "sheet:b2_c225.png",
+     "condition": [
+      "dc_cup_2"
+     ]
+    },
+    {
+     "text": "Burgh",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Burgh: I'm next. I've brought a much bigger canvas."
+      ]
+     },
+     "_look": "sheet:b2_c225.png",
+     "condition": [
+      "dc_cup",
+      "not:dc_cup_1"
+     ]
+    },
+    {
+     "text": "Burgh",
+     "action": "EVENT",
+     "_look": "sheet:b2_c225.png",
+     "condition": [
+      "dc_cup_1",
+      "not:dc_cup_2"
+     ],
+     "_from_event": "dc_cup_2",
+     "event": {
+      "flag": "dc_cup_2",
+      "battle": {
+       "name": "Burgh",
+       "class": "GYM_LEADER",
+       "sprite": "burgh.png",
+       "team": [
+        589,
+        617,
+        542
+       ],
+       "levels": [
+        71,
+        72,
+        72
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 5
+       },
+       "movesets": {
+        "589": [
+         "SWORDS-DANCE",
+         "POISON-JAB",
+         "MEGAHORN",
+         "IRON-HEAD"
+        ],
+        "617": [
+         "GUARD-SPLIT",
+         "FOCUS-BLAST",
+         "BUG-BUZZ",
+         "SPIKES"
+        ],
+        "542": [
+         "SWORDS-DANCE",
+         "AERIAL-ACE",
+         "LEAF-BLADE",
+         "X-SCISSOR"
+        ]
+       },
+       "dialogue": {
+        "player_won": [
+         "Burgh: Even better than the last one! I'm calling it \"Ouch\".",
+         "Host: Round three! Sunglasses! ELESA!"
+        ],
+        "player_lost": [
+         "Burgh: Ooh. What a bold use of blue. Once more?"
+        ]
+       }
+      },
+      "lines": [
+       "Burgh: You again! Wonderful! I still had some of your colour left over.",
+       "Burgh: Let's paint the second one!"
+      ]
+     }
     }
    ],
    [
@@ -3185023,8 +3185461,101 @@
      },
      "_look": "sheet:w1_c88.png",
      "condition": [
-      "dc_pa_r3"
+      "dc_pa_r3",
+      "not:dc_cup"
      ]
+    },
+    {
+     "text": "Elesa ",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Elesa: That sparkle in your eyes. Don't let anybody switch it off."
+      ]
+     },
+     "_look": "sheet:w1_c88.png",
+     "condition": [
+      "dc_cup_3"
+     ]
+    },
+    {
+     "text": "Elesa",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Elesa: Lenora, then Burgh, then me. The best is worth the wait."
+      ]
+     },
+     "_look": "sheet:w1_c88.png",
+     "condition": [
+      "dc_cup",
+      "not:dc_cup_2"
+     ]
+    },
+    {
+     "text": "Elesa",
+     "action": "EVENT",
+     "_look": "sheet:w1_c88.png",
+     "condition": [
+      "dc_cup_2",
+      "not:dc_cup_3"
+     ],
+     "_from_event": "dc_cup_3",
+     "event": {
+      "flag": "dc_cup_3",
+      "battle": {
+       "name": "Elesa",
+       "class": "GYM_LEADER",
+       "sprite": "elesa.png",
+       "team": [
+        587,
+        523,
+        604
+       ],
+       "levels": [
+        72,
+        72,
+        73
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 5
+       },
+       "movesets": {
+        "587": [
+         "VOLT-SWITCH",
+         "THUNDER-WAVE",
+         "ACROBATICS",
+         "ATTRACT"
+        ],
+        "523": [
+         "WILD-CHARGE",
+         "FLAME-CHARGE",
+         "THRASH",
+         "ME-FIRST"
+        ],
+        "604": [
+         "COIL",
+         "ZAP-CANNON",
+         "FLAMETHROWER",
+         "DRAGON-CLAW"
+        ]
+       },
+       "dialogue": {
+        "player_won": [
+         "Elesa: Still sparkling. Good.",
+         "Host: Here we go again! The FINAL! ALDER!"
+        ],
+        "player_lost": [
+         "Elesa: The spotlight's mine today. Come and take it back."
+        ]
+       }
+      },
+      "lines": [
+       "Elesa: New shoes? No. The same ones. Good. They're lucky.",
+       "Elesa: The lights are brighter tonight, and so am I!"
+      ]
+     }
     }
    ],
    [
@@ -3185103,8 +3185634,101 @@
      },
      "_look": "sheet:b2_c86.png",
      "condition": [
-      "dc_pa_r1"
+      "dc_pa_r1",
+      "not:dc_cup"
      ]
+    },
+    {
+     "text": "Lenora ",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Lenora: I'll need a bigger shelf. Go on, honey. Win it!"
+      ]
+     },
+     "_look": "sheet:b2_c86.png",
+     "condition": [
+      "dc_cup_1"
+     ]
+    },
+    {
+     "text": "Lenora",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Lenora: Round one, and it's you and me again!"
+      ]
+     },
+     "_look": "sheet:b2_c86.png",
+     "condition": [
+      "dc_cup",
+      "not:dc_cup"
+     ]
+    },
+    {
+     "text": "Lenora",
+     "action": "EVENT",
+     "_look": "sheet:b2_c86.png",
+     "condition": [
+      "dc_cup",
+      "not:dc_cup_1"
+     ],
+     "_from_event": "dc_cup_1",
+     "event": {
+      "flag": "dc_cup_1",
+      "battle": {
+       "name": "Lenora",
+       "class": "GYM_LEADER",
+       "sprite": "lenora.png",
+       "team": [
+        505,
+        573,
+        508
+       ],
+       "levels": [
+        71,
+        71,
+        72
+       ],
+       "is_boss_battle": true,
+       "rewards": {
+        "balls": 5
+       },
+       "movesets": {
+        "505": [
+         "HYPNOSIS",
+         "CONFUSE-RAY",
+         "SUPER-FANG",
+         "CRUNCH"
+        ],
+        "573": [
+         "FOCUS-BLAST",
+         "SWIFT",
+         "THUNDERBOLT",
+         "GRASS-KNOT"
+        ],
+        "508": [
+         "RETURN",
+         "CRUNCH",
+         "PLAY-ROUGH",
+         "WILD-CHARGE"
+        ]
+       },
+       "dialogue": {
+        "player_won": [
+         "Lenora: Ha! And THAT goes on the next page.",
+         "Host: Lenora is out! Burgh, put the brush down! You're on!"
+        ],
+        "player_lost": [
+         "Lenora: I've done my homework, you see. Try me again!"
+        ]
+       }
+      },
+      "lines": [
+       "Lenora: You're back! I've been reading up on you, honey.",
+       "Lenora: Chapter two! Let's see if it's as good as the first."
+      ]
+     }
     }
    ],
    {
@@ -3185255,6 +3185879,122 @@
     {
      "text": "Tournament host",
      "action": "EVENT",
+     "_look": "sheet:b2_c132.png",
+     "condition": [
+      "dc_cup_4"
+     ],
+     "event": {
+      "gift_item": {
+       "RARE_CANDY": 3,
+       "PP_UP": 1
+      },
+      "clear": [
+       "dc_cup",
+       "dc_cup_1",
+       "dc_cup_2",
+       "dc_cup_3",
+       "dc_cup_4"
+      ],
+      "lines": [
+       "Host: STILL the champion! {player_name}! There's no room left on the cup. We'll have to start on the handles!",
+       "Host: Here's your prize. Come back whenever you like. We'll be here, and so will they. They don't like losing!"
+      ]
+     }
+    },
+    {
+     "text": "Tournament host",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Host: Round one: Lenora! She's brought a notebook this time!"
+      ]
+     },
+     "_look": "sheet:b2_c132.png",
+     "condition": [
+      "dc_cup",
+      "not:dc_cup_1"
+     ]
+    },
+    {
+     "text": "Tournament host",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Host: Round two: Burgh! Mind the easel!"
+      ]
+     },
+     "_look": "sheet:b2_c132.png",
+     "condition": [
+      "dc_cup_1",
+      "not:dc_cup_2"
+     ]
+    },
+    {
+     "text": "Tournament host",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Host: Round three: Elesa! We've had to buy more light bulbs!"
+      ]
+     },
+     "_look": "sheet:b2_c132.png",
+     "condition": [
+      "dc_cup_2",
+      "not:dc_cup_3"
+     ]
+    },
+    {
+     "text": "Tournament host",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Host: The final, once more! ALDER!"
+      ]
+     },
+     "_look": "sheet:b2_c132.png",
+     "condition": [
+      "dc_cup_3",
+      "not:dc_cup_4"
+     ]
+    },
+    {
+     "text": "Tournament host",
+     "action": "EVENT",
+     "_look": "sheet:b2_c132.png",
+     "condition": [
+      "dc_pa_done",
+      "not:dc_cup"
+     ],
+     "event": {
+      "lines": [
+       "Host: Welcome back, Champion! The Paladin Tournament is open again, and our four guests have been practising!"
+      ],
+      "quiz_flag": "dc_cup",
+      "must_be_right": true,
+      "quiz": [
+       {
+        "q": "Will you defend your cup?",
+        "options": [
+         "Yes, sign me up!",
+         "Not just now"
+        ],
+        "right": 0
+       }
+      ],
+      "wrong": [
+       "Host: Quite right. Have a hot dog first. The ring's not going anywhere!"
+      ],
+      "cancel": [
+       "Host: Quite right. Have a hot dog first. The ring's not going anywhere!"
+      ],
+      "after": [
+       "Host: LADIES and GENTLEMEN! The champion is BACK! Four rounds, and our nurse is standing by. Round one: LENORA!"
+      ]
+     }
+    },
+    {
+     "text": "Tournament host",
+     "action": "EVENT",
      "event": {
       "lines": [
        "Host: Welcome to the Paladin Tournament! We begin when all our guests are here. I'm told there's some trouble up at the lighthouse. Snow! On a beach!"
@@ -3185348,7 +3186088,8 @@
      },
      "_look": "sheet:b2_c132.png",
      "condition": [
-      "paladin_tournament_won"
+      "paladin_tournament_won",
+      "not:dc_pa_done"
      ]
     }
    ],
@@ -3185412,7 +3186153,7 @@
        "Alexa: Two brothers and a letter! Go on up to the lighthouse, on the left. I'll bring the camera."
       ]
      },
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "dc_pa_in",
       "not:dc_pa_light"
@@ -3185426,7 +3186167,7 @@
        "Alexa: The ring's just up the path. Four leaders, one after another! I'm taking off my shoes and shouting for you."
       ]
      },
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "dc_pa_light",
       "not:paladin_tournament_won"
@@ -3185440,7 +3186181,7 @@
        "Alexa: I'll see you in Kalos one day, {player_name}. Look me up at the Lumiose Press! And if a man ever tells you that he wants to make the world more beautiful... ask him who for."
       ]
      },
-     "_look": "sheet:g5_rita.png",
+     "_look": "sheet:dc_alexa.png",
      "condition": [
       "dc_pa_done"
      ]
@@ -3187555,7 +3188296,7 @@
     "flag": "dc_pa_bye",
     "cast": [
      {
-      "sheet": "g5_rita.png",
+      "sheet": "dc_alexa.png",
       "from": [
        50,
        82
