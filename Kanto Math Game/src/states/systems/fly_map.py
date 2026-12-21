@@ -4,11 +4,10 @@ import pygame
 import os
 from src.states.base import GameState
 from src.ui.widgets import Button
-from src.ui.panels import CommandButton
-from src.ui import theme
+from src.ui import rpg, theme
 from src.ui.dialogue import ClassicDialogueBox
 from src.utils import Utils
-from src.config import WHITE, BLACK, RED, GOLD
+from src.config import BLACK, RED
 from src.ui.mon_tags import fit_sprite
 
 
@@ -105,13 +104,11 @@ class FlyState(GameState):
         self.previous_state = previous_state
         story = game.story_manager
         fonts = game.assets.fonts
-        self.btn_back = CommandButton((16, 14, 140, 56), "BACK", fonts["button"], self.go_back,
-                                      bg_color=theme.BACK, autosize=False)
+        self.btn_back = rpg.RpgButton((16, 14, 140, 52), "BACK", fonts["label"], self.go_back)
         x = game.width - self.RIGHT + 15
-        self.btn_up = Button((x, self.TOP, 60, 60), "UP", fonts["tiny"], lambda: self.scroll_by(-1),
-                             autosize=False)
-        self.btn_down = Button((x, game.height - self.BOTTOM_PAD - 60, 60, 60), "DN", fonts["tiny"],
-                               lambda: self.scroll_by(1), autosize=False)
+        self.btn_up = rpg.RpgButton((x, self.TOP, 60, 60), "UP", fonts["label"], lambda: self.scroll_by(-1), gem=False)
+        self.btn_down = rpg.RpgButton((x, game.height - self.BOTTOM_PAD - 60, 60, 60), "DN", fonts["label"],
+                                      lambda: self.scroll_by(1), gem=False)
 
         cities = []
         prog = game.loader.area_data.get("STORY_PROGRESSION", {})
@@ -182,14 +179,16 @@ class FlyState(GameState):
         self.cell_buttons = []
         width = self.game.width - self.LEFT - self.RIGHT
         cell_w = (width - (self.COLS - 1) * 16) // self.COLS
+        color = next((rpg.region_color(d) for k, d in reversed(self.rows[:self.first_row + 1]) if k == "heading"), rpg.GOLD)
         for n, (kind, data) in enumerate(self.rows[self.first_row:self.first_row + self.visible_rows]):
             if kind != "towns":
+                color = rpg.region_color(data)
                 continue
             y = self.TOP + n * self.ROW_H
             for i, (key, name) in enumerate(data):
                 rect = (self.LEFT + i * (cell_w + 16), y, cell_w, self.CELL_H)
-                btn = Button(rect, name.upper(), self.game.assets.fonts["small"],
-                             lambda k=key: self.fly_to(k), autosize=False)
+                btn = rpg.RpgButton(rect, name.upper(), self.game.assets.fonts["label"],
+                                    lambda k=key: self.fly_to(k), accent=color)
                 self.cell_buttons.append(btn)
                 ui.add_element(btn)
         self.btn_up.set_visibility(self.first_row > 0)
@@ -210,25 +209,30 @@ class FlyState(GameState):
     def draw(self):
         screen = self.game.screen
         fonts = self.game.assets.fonts
-        title = "FLY"
-        theme.menu_background(screen, theme.ACCENT["map"], title, fonts["button"], title_x=176)
+        accent = rpg.here()
+        rpg.leather_background(screen, accent)
+        rpg.ribbon(screen, self.game.width // 2, 12, "FLY", fonts["button"], accent, min_w=300, h=50)
         if not self.cities:
-            theme.shadow_text(screen, "You haven't visited any towns yet.", fonts["s_med"], self.game.width // 2,
-                              self.game.height // 2, color=WHITE, shadow=theme.MENU_BG, align="center")
+            rpg.gilded_frame(screen, (self.game.width // 2 - 300, self.game.height // 2 - 60, 600, 120), accent)
+            rpg.ink_text(screen, "You haven't visited any towns yet.", fonts["s_med"], self.game.width // 2,
+                         self.game.height // 2, align="center")
         for n, (kind, data) in enumerate(self.rows[self.first_row:self.first_row + self.visible_rows]):
             if kind == "heading":
-                y = self.TOP + n * self.ROW_H + self.CELL_H // 2
-                head = Utils.draw_text_outline(screen, data.upper(), fonts["button"], WHITE, self.LEFT, y,
-                                               align="left", outline_color=theme.PANEL_BORDER, thickness=3)
-                pygame.draw.line(screen, theme.PANEL_EDGE, (self.LEFT + 240, y), (self.game.width - self.RIGHT, y), 3)
+                y = self.TOP + n * self.ROW_H + self.CELL_H // 2 + 6
+                color = rpg.region_color(data)
+                rpg.corner_gem(screen, self.LEFT + 10, y, color, 10)
+                rpg.gold_text(screen, data.upper(), fonts["button"], self.LEFT + 32, y, color=rpg.GOLD_LIGHT)
+                x = self.LEFT + 32 + fonts["button"].size(data.upper())[0] + 24
+                rpg.divider(screen, x, y, self.game.width - self.RIGHT - x, gem=color)
         if self.max_first_row:  # where you are in the list
             track = pygame.Rect(self.game.width - self.RIGHT + 40, self.TOP + 75, 10,
                                 self.game.height - self.TOP - self.BOTTOM_PAD - 150)
-            pygame.draw.rect(screen, (60, 60, 90), track, border_radius=5)
+            pygame.draw.rect(screen, rpg.LEATHER_DARK, track.inflate(4, 4), border_radius=7)
+            pygame.draw.rect(screen, rpg.GOLD_DARK, track.inflate(4, 4), 1, border_radius=7)
             share = self.visible_rows / len(self.rows)
             h = max(30, int(track.height * share))
             y = track.y + int((track.height - h) * self.first_row / self.max_first_row)
-            pygame.draw.rect(screen, GOLD, (track.x, y, track.width, h), border_radius=5)
+            pygame.draw.rect(screen, rpg.GOLD, (track.x, y, track.width, h), border_radius=5)
         self.game.ui_manager.draw(screen)
 
 
@@ -316,6 +320,12 @@ class MapState(GameState):
         self.game.ui_manager.draw(self.game.screen)
 
 
+def types_of(game, pid):
+    """A species' types."""
+    sets = game.assets.movesets
+    return [t.upper() for t in (sets.get(str(pid)) or {}).get("types", [])]
+
+
 class PokeNavState(GameState):
     """HUD extension that displays exact route encounter rates and completion status."""
     def __init__(self, game, previous_state):
@@ -325,8 +335,7 @@ class PokeNavState(GameState):
         self.pool_key = self.area_data.get("wild_pool_percentages")
         self.pool = game.loader.area_data.get(self.pool_key, {}) if self.pool_key else {}
         
-        self.btn_back = CommandButton((16, 14, 140, 56), "BACK", game.assets.fonts["button"], self.go_back,
-                                      bg_color=theme.BACK, autosize=False)
+        self.btn_back = rpg.RpgButton((16, 14, 140, 52), "BACK", game.assets.fonts["label"], self.go_back)
 
     def go_back(self):
         from src.states.overworld import PlayState
@@ -344,24 +353,26 @@ class PokeNavState(GameState):
         pass
 
     def draw(self):
-        """The menu frame: the area's wild Pokemon as white rows (sprite, name, caught ball, how often
+        """The area's wild Pokemon as gilded rows (sprite, name, caught ball, how often
         it appears), in two columns. Rare ones (< 5%) stay hidden without the Devon Scope."""
         screen = self.game.screen
         f = self.game.assets.fonts
-        accent = theme.ACCENT["tool"]
+        accent = rpg.here()
         route_name = self.area_data.get("route_name", "Unknown Area")
         nav = "DEXNAV" if self.game.story_manager.get_current_region() == "HOENN" else "POKENAV"  # (ORAS's DexNav: Hoenn, from Route 101)
-        theme.menu_background(screen, accent, f"{nav}: {route_name.upper()}", f["button"], title_x=176)
+        rpg.leather_background(screen, accent)
+        rpg.ribbon(screen, self.game.width // 2 + 60, 12, f"{nav}  -  {route_name.upper()}", f["button"], accent, h=50)
         if not self.pool:
-            theme.shadow_text(screen, "No wild Pokemon data for this area.", f["s_med"], self.game.width // 2,
-                              self.game.height // 2, color=WHITE, shadow=theme.MENU_BG, align="center")
+            rpg.gilded_frame(screen, (self.game.width // 2 - 300, self.game.height // 2 - 60, 600, 120), accent)
+            rpg.ink_text(screen, "No wild Pokémon seen here.", f["s_med"], self.game.width // 2,
+                         self.game.height // 2, align="center")
             self.game.ui_manager.draw(screen)
             return
         has_devon_scope = self.game.story_manager.inventory.get("DEVON_SCOPE", 0) > 0
         caught_data = self.game.data.data.get("pokedex", {})
         caught_ids = {int(v.get("id", -1)) for v in caught_data.values() if isinstance(v, dict)}
         rows = sorted(self.pool.items(), key=lambda x: x[1], reverse=True)
-        top, gap, rh = theme.HEADER_H + 16, 10, 64
+        top, gap, rh = 92, 12, 88
         per_col = max(1, (self.game.height - 16 - top + gap) // (rh + gap))
         cw = (self.game.width - 48 - 16) // 2
         for i, (p_id_str, chance) in enumerate(rows[:per_col * 2]):
@@ -370,19 +381,26 @@ class PokeNavState(GameState):
             rect = pygame.Rect(24 + col * (cw + 16), top + row * (rh + gap), cw, rh)
             rare = chance < 5
             hidden = rare and not has_devon_scope
-            theme.card(screen, rect, selected=rare and has_devon_scope, accent=theme.BAG, radius=10)
+            kinds = types_of(self.game, p_id)
+            tone = rpg.type_color(kinds[0]) if kinds and not hidden else (96, 84, 72)
+            rpg.gilded_frame(screen, rect, gems=False, radius=8)
+            if rare and has_devon_scope:
+                pygame.draw.rect(screen, rpg.GOLD_LIGHT, rect.inflate(4, 4), 2, border_radius=10)
+            box = pygame.Rect(rect.x + 10, rect.y + 9, 92, rh - 18)
+            rpg.inset(screen, box, fill=theme.mix(tone, rpg.LEATHER_DARK, 0.7), line=rpg.GOLD_DARK)
+            rpg.poke_ball(screen, box.center, 28, rpg.GOLD, 34)
             if not hidden:
                 img = self.game.assets.get_pokemon_image(p_id, "normal", False)
                 if img:
-                    spr = fit_sprite(img, 52, 52)
-                    screen.blit(spr, spr.get_rect(center=(rect.x + 36, rect.centery)))
+                    spr = fit_sprite(img, 66, 66)
+                    screen.blit(spr, spr.get_rect(center=box.center))
+            else:
+                rpg.gold_text(screen, "?", f["button"], box.centerx, box.centery, align="center")
             name = "???" if hidden else self.game.assets.pokemon_names.get(str(p_id), "???").title()
-            theme.shadow_text(screen, name, f["label"], rect.x + 74, rect.y + 10)
+            rpg.ink_text(screen, name, f["label"], box.right + 16, rect.y + 28)
             if p_id in caught_ids and self.game.assets.ui_ball:
-                screen.blit(pygame.transform.scale(self.game.assets.ui_ball, (20, 20)), (rect.right - 34, rect.y + 10))
-            bar = pygame.Rect(rect.x + 74, rect.bottom - 20, rect.w - 74 - 90, 10)
-            pygame.draw.rect(screen, (22, 22, 28), bar, border_radius=5)
-            pygame.draw.rect(screen, theme.BAG if rare else theme.POKEMON,
-                             (bar.x, bar.y, max(4, int(bar.w * min(1.0, chance / 50))), bar.h), border_radius=5)
-            theme.shadow_text(screen, f"{chance}%", f["label"], rect.right - 16, rect.bottom - 30, align="right")
+                screen.blit(pygame.transform.scale(self.game.assets.ui_ball, (24, 24)), (rect.right - 42, rect.y + 16))
+            bar = pygame.Rect(box.right + 18, rect.bottom - 34, rect.right - 100 - box.right - 18, 12)
+            rpg.meter(screen, bar, min(1.0, chance / 50), theme.BAG if rare else theme.POKEMON)
+            rpg.gold_text(screen, f"{chance}%", f["label"], rect.right - 20, bar.centery, align="right", color=rpg.GOLD_LIGHT)
         self.game.ui_manager.draw(screen)

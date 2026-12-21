@@ -10,7 +10,8 @@ assets/data/map_points.json puts them (dev/builders/build_map_points.py).
 - KANTO (12-17): FireRed's own Town Map, its places square by square (src/states/frlg_map.py).
 - JOHTO (12-17): HGSS's Johto painted in Hisui's style (dev/builders/painted_map.py, "look": "painted"; every region to follow).
 - FLY: tap a town you've visited, then FLY. LIST opens the town list (FlyState) instead.
-Tabs switch between the regions you've been to."""
+The arrows turn between the regions you've been to. The look (UI polish 10, 12-20): the Royal RPG one, the map in its
+gilded frame and a panel beside it with the place you point at up close, where you are, your goal and FLY."""
 import json
 import os
 
@@ -18,7 +19,7 @@ import pygame
 
 from src.states import frlg_map, hisui_map
 from src.states.base import GameState
-from src.config import WHITE, GOLD, RED, GREEN
+from src.config import WHITE, GOLD, GREEN
 
 _DATA = {}
 _IMAGES = {}  # the region maps, loaded once
@@ -61,9 +62,10 @@ def region_picture(game, region):
 
 
 class RegionMapState(GameState):
-    TOP = 84 + 10   # under the menu frame's header (src/ui/theme.py)
-    PAD = 16
-    BAR_H = 78
+    TOP = 88        # under the ribbon and the buttons
+    PAD = 20
+    BAR_H = 44      # the line of words along the bottom
+    SIDE_W = 300    # the panel beside the map
 
     def __init__(self, game, previous_state, fly=False):
         super().__init__(game)
@@ -102,25 +104,22 @@ class RegionMapState(GameState):
         from src.world import guide
         self.goal = guide.goal_area(game)  # the active mission's town (gold marker), or None
 
-        from src.ui.panels import CommandButton
-        from src.ui import theme
+        from src.ui import rpg, theme
         fonts = game.assets.fonts
         W, H = game.width, game.height
-        self.bar_rect = pygame.Rect(16, H - 86, W - 32, self.BAR_H)
-        self.btn_back = CommandButton((16, 14, 140, 56), "BACK", fonts["button"], self.go_back, bg_color=theme.BACK,
-                                      autosize=False)
-        self.btn_fly = CommandButton((self.bar_rect.right - 18 - 200, self.bar_rect.y + 10, 200, self.bar_rect.h - 26),
-                                     "FLY", fonts["button"], self.fly_now, bg_color=theme.POKEMON, autosize=False,
-                                     visible=False)
-        self.btn_list = CommandButton((W - 16 - 130, 14, 130, 56), "LIST", fonts["button"], self.open_list,
-                                      bg_color=theme.RUN, autosize=False, visible=fly)
+        self.bar_rect = pygame.Rect(16, H - 14 - self.BAR_H, W - 32, self.BAR_H)
+        self.side_rect = pygame.Rect(W - 16 - self.SIDE_W, self.TOP, self.SIDE_W, self.bar_rect.y - 12 - self.TOP)
+        self.btn_back = rpg.RpgButton((16, 14, 140, 52), "BACK", fonts["label"], self.go_back)
+        self.btn_fly = rpg.RpgButton((self.side_rect.x + 20, self.side_rect.bottom - 78, self.SIDE_W - 40, 58),
+                                     "FLY", fonts["button"], self.fly_now, accent=theme.POKEMON, visible=False)
+        self.btn_list = rpg.RpgButton((W - 16 - 130, 14, 130, 52), "LIST", fonts["label"], self.open_list, visible=fly)
         right = W - 16 - (146 if fly else 0)
-        self.btn_next = CommandButton((right - 64, 14, 64, 56), ">", fonts["button"], lambda: self.turn(1),
-                                      bg_color=theme.TAB_OFF, autosize=False, visible=len(self.views) > 1)
-        self.btn_prev = CommandButton((right - 64 - 10 - 64, 14, 64, 56), "<", fonts["button"], lambda: self.turn(-1),
-                                      bg_color=theme.TAB_OFF, autosize=False, visible=len(self.views) > 1)
-        self.btn_whole = CommandButton((right - 64 - 10 - 64 - 10 - 196, 14, 196, 56), "ALL HISUI",
-                                       fonts["button"], self.open_land, bg_color=theme.TAB_OFF, autosize=False, visible=False)
+        self.btn_next = rpg.RpgButton((right - 64, 14, 64, 52), ">", fonts["button"], lambda: self.turn(1),
+                                      gem=False, visible=len(self.views) > 1)
+        self.btn_prev = rpg.RpgButton((right - 64 - 10 - 64, 14, 64, 52), "<", fonts["button"], lambda: self.turn(-1),
+                                      gem=False, visible=len(self.views) > 1)
+        self.btn_whole = rpg.RpgButton((right - 64 - 10 - 64 - 10 - 170, 14, 170, 52), "ALL HISUI",
+                                       fonts["label"], self.open_land, visible=False)
         self._layout()
 
     # ---------------------------------------------------------------- layout
@@ -150,7 +149,7 @@ class RegionMapState(GameState):
     def _layout(self):
         """Scale this region's map (its own, or its part of the world map) to fit under the title bar."""
         self.map_img, self.map_rect, self.scale = None, pygame.Rect(0, 0, 0, 0), 1.0
-        area_w = self.game.width - 2 * self.PAD
+        area_w = self.game.width - self.SIDE_W - 64   # (the panel stands beside it)
         area_h = self.game.height - self.TOP - self.BAR_H - 2 * self.PAD
         own = self._region_map()
         if own:
@@ -169,7 +168,7 @@ class RegionMapState(GameState):
         painted = self.view == hisui_map.VIEW or (map_data(self.game).get("region_maps", {}).get(self.view) or {}).get("look") == "painted"
         grow = pygame.transform.smoothscale if painted else pygame.transform.scale
         self.map_img = grow(crop, (w, h))  # crisp pixel art, like the games (Hisui's and Johto's are paintings - 12-17)
-        self.map_rect = self.map_img.get_rect(center=(self.game.width // 2, self.TOP + area_h // 2))
+        self.map_rect = self.map_img.get_rect(center=((self.side_rect.x - 8) // 2 + 4, self.TOP + 8 + area_h // 2))
         self.origin = (x0, y0)
         hisui = self.view == hisui_map.VIEW
         self.btn_whole.set_visibility(hisui and self.land is not None)
@@ -289,15 +288,15 @@ class RegionMapState(GameState):
 
     # ---------------------------------------------------------------- drawing
     def _label(self, screen, text, pos, color=WHITE):
-        """A town's name in a small white card above it (its frame in the given colour)."""
-        from src.ui import theme
+        """A town's name on a little leather plate above it (its line in the given colour)."""
+        from src.ui import rpg
         font = self.game.assets.fonts["label"]
         w, h = font.size(text)
-        rect = pygame.Rect(0, 0, w + 28, h + 14)
+        rect = pygame.Rect(0, 0, w + 30, h + 12)
         rect.midbottom = (pos[0], pos[1] - 18)
-        rect.clamp_ip(self.map_rect)
-        theme.card(screen, rect, selected=color != WHITE, accent=color, radius=10)
-        theme.shadow_text(screen, text, font, rect.centerx, rect.centery, align="center")
+        rect.clamp_ip(self.map_rect.inflate(-8, -8))
+        rpg.small_box(screen, rect, line=rpg.GOLD if color == WHITE else color)
+        rpg.ink_text(screen, text, font, rect.centerx, rect.centery, align="center")
 
     def _draw_roamers(self, screen):
         """Where the roaming legends are now (HGSS's Pokegear map: Raikou, Entei; src/world/roamers.py)."""
@@ -323,69 +322,218 @@ class RegionMapState(GameState):
             else:
                 pygame.draw.circle(screen, GOLD, (int(sx), int(sy)), size // 3)
 
+    # ---------------------------------------------------------------- the panel beside the map
+    def color(self):
+        from src.ui import rpg
+        return rpg.region_color(self.view.title() if self.view else None)
+
+    def _you(self, size):
+        """Your own face in a gold ring: where you are."""
+        from src.coop import world
+        from src.ui import rpg
+        key = f"_you_{getattr(self.game, 'player_character', '')}_{size}"
+        if key not in _IMAGES:
+            s = pygame.Surface((size, size), pygame.SRCALPHA)
+            pygame.draw.circle(s, self.color(), (size // 2, size // 2), size // 2 - 1)
+            img = world.person_img(self.game, getattr(self.game, "player_character", "") or "red", (0, 1))
+            if img:
+                img = img.subsurface(img.get_bounding_rect())
+                head = img.subsurface((0, 0, img.get_width(), max(1, int(img.get_height() * 0.72))))
+                k = (size - 8) / max(head.get_size())
+                head = pygame.transform.scale(head, (max(1, round(head.get_width() * k)), max(1, round(head.get_height() * k))))
+                s.blit(head, head.get_rect(center=(size // 2, size // 2)))
+            pygame.draw.circle(s, rpg.LEATHER_DARK, (size // 2, size // 2), size // 2, 1)
+            pygame.draw.circle(s, rpg.GOLD, (size // 2, size // 2), size // 2 - 1, 3)
+            _IMAGES[key] = s
+        return _IMAGES[key]
+
+    def _picked(self):
+        """(name, (x, y) on the screen, area key) of the place the panel shows: picked, pointed at, else where you are."""
+        here = self.game.story_manager.current_area_key
+        if self.view == hisui_map.VIEW:
+            if self.land is None:
+                i = self.hover_land if self.hover_land is not None else hisui_map.land_of(self.game, here)
+                if i is None or not hisui_map.is_open(self.game, i):
+                    return None
+                land = hisui_map.lands(self.game)[i]
+                return land["name"], (self.map_rect.x + land["mid"][0] * self.scale, self.map_rect.y + land["mid"][1] * self.scale), None
+        at = dict(self.towns())
+        key = next((k for k in (self.selected, self.hover, here, self.goal) if k and k in at), None)
+        if key is None:
+            return None
+        if self.view == hisui_map.VIEW:
+            name = hisui_map.name_of(self.game, key)
+        else:
+            name = frlg_map.name_of(self, key) if frlg_map.entry(self) else self.names.get(key, key)
+        return name, at[key], key
+
+    def _facts(self, key):
+        """What's at a place, in a word or two each."""
+        from src.states.systems.fly_map import has_center
+        a = self.game.loader.area_data.get("STORY_PROGRESSION", {}).get(key) or {}
+        out = []
+        if has_center(self.game, key):
+            out.append("Pokémon Center")
+        leader = ((a.get("gym") or {}).get("leader") or {}).get("name") if a.get("area_type") == "town" else None
+        if leader:
+            out.append(f"Gym: {str(leader).title() if str(leader).isupper() else leader}")
+        return out
+
+    def _close_up(self, screen, rect, at):
+        """The map around a place, twice as near."""
+        k = 2.2
+        w, h = int(rect.w / k), int(rect.h / k)
+        box = pygame.Rect(0, 0, min(w, self.map_rect.w), min(h, self.map_rect.h))
+        box.center = (int(at[0] - self.map_rect.x), int(at[1] - self.map_rect.y))
+        box.clamp_ip(self.map_img.get_rect())
+        key = (id(self.map_img), tuple(box), rect.size)
+        if getattr(self, "_near", (None,))[0] != key:
+            self._near = (key, pygame.transform.smoothscale(self.map_img.subsurface(box), rect.size))
+        screen.blit(self._near[1], rect)
+        x = rect.x + (at[0] - self.map_rect.x - box.x) * rect.w / box.w
+        y = rect.y + (at[1] - self.map_rect.y - box.y) * rect.h / box.h
+        return int(x), int(y)
+
+    def draw_side(self, screen, rows):
+        """The panel: the place you point at up close, then rows of (icon or None: the goal's ring, word, text)."""
+        from src.ui import rpg
+        from src.ui.dialogue import wrap_text
+        fonts, s = self.game.assets.fonts, self.side_rect
+        rpg.gilded_frame(screen, s, self.color())
+        pic = pygame.Rect(s.x + 20, s.y + 20, s.w - 40, 132)
+        y, got = pic.bottom + 24, self._picked()
+        if got:
+            name, at, key = got
+            x0, y0 = self._close_up(screen, pic, at)
+            if key:
+                pygame.draw.circle(screen, rpg.LEATHER_DARK, (x0, y0), 21, 5)
+                pygame.draw.circle(screen, rpg.GOLD_LIGHT, (x0, y0), 20, 3)
+            pygame.draw.rect(screen, rpg.GOLD_DARK, pic.inflate(6, 6), 3, border_radius=4)
+            pygame.draw.rect(screen, rpg.GOLD, pic.inflate(2, 2), 1)
+            f = fonts["s_med"]
+            for line in wrap_text(name, f, s.w - 40)[:2]:
+                rpg.gold_text(screen, line, f, s.centerx, y, align="center", color=rpg.GOLD_LIGHT)
+                y += f.get_height()
+            facts = self._facts(key) if key and self.view != hisui_map.VIEW else []
+            if key and self.fly and key not in self.visited:
+                facts = ["Not visited yet"]
+            for line in facts:
+                rpg.ink_text(screen, line, fonts["caption"], s.centerx, y, align="center", color=rpg.INK_DIM)
+                y += fonts["caption"].get_height() + 2
+        else:
+            rpg.stage(screen, pic, self.color())
+        y += 6
+        rpg.divider(screen, s.x + 24, y, s.w - 48, gem=self.color())
+        y += 14
+        end = self.btn_fly.rect.y - 8 if self.btn_fly.visible else s.bottom - 14
+        f, lh = fonts["caption"], fonts["caption"].get_height()
+        for img, word, text in rows:
+            lines = wrap_text(text, f, s.w - 100)[:3]
+            h = max(48, lh * (1 + len(lines)) + 8)
+            if y + h > end:
+                break
+            c = (s.x + 42, y + h // 2)
+            if img:
+                screen.blit(img, img.get_rect(center=c))
+            else:
+                pygame.draw.circle(screen, GOLD, c, 13, 4)
+            top = y + (h - lh * (1 + len(lines))) // 2 + lh // 2
+            rpg.gold_text(screen, word, f, s.x + 76, top)
+            for n, line in enumerate(lines):
+                rpg.ink_text(screen, line, f, s.x + 76, top + lh * (n + 1))
+            y += h + 6
+
+    def _rows(self):
+        """The panel's rows for a region's own town map: you, your goal, the legends on the move, the towns to fly to."""
+        story, rows = self.game.story_manager, []
+        here = story.current_area_key
+        if view_of(self.game, here) == self.view:
+            rows.append((self._you(38), "YOU", self.names.get(here, here)))
+        if self.goal and view_of(self.game, self.goal) == self.view:
+            rows.append((None, "GOAL", self.names.get(self.goal, self.goal)))
+        if self.fly:
+            n = sum(k in self.visited for k, _p in self.towns())
+            rows.append((frlg_map.icon(self.game, "icon_fly", 2), "FLY", f"{n} town{'s' if n != 1 else ''} to fly to"))
+        elif self._region_map():
+            from src.world import roamers
+            for pid, _at in roamers.markers(story, self.view):
+                rows.append((hisui_map.mon_icon(self.game, pid, 40), "ROAMING", self.game.assets.pokemon_names.get(str(pid), "").title()))
+        return rows
+
+    # ---------------------------------------------------------------- the page
     def draw(self):
         screen = self.game.screen
         fonts = self.game.assets.fonts
-        from src.ui import theme
-        title = "FLY" if self.fly else "TOWN MAP"
-        if self.view:
-            title += f"  -  {self.view.upper()}"
-            if self.view == hisui_map.VIEW and self.land is not None:
-                title = hisui_map.lands(self.game)[self.land]["name"].upper()
-        theme.menu_background(screen, theme.ACCENT["map"], title, fonts["button"], title_x=176)
-        theme.draw_textbox(screen, self.bar_rect)
+        from src.ui import rpg
+        accent = self.color()
+        title = f"FLY  -  {self.view.upper()}" if self.fly and self.view else "FLY" if self.fly else self.view.upper() if self.view else "TOWN MAP"
+        if self.view == hisui_map.VIEW and self.land is not None:
+            title = hisui_map.lands(self.game)[self.land]["name"].upper()
+        rpg.leather_background(screen, accent)
+        right = min(b.rect.x for b in (self.btn_list, self.btn_prev, self.btn_whole) if b.visible) if any(
+            b.visible for b in (self.btn_list, self.btn_prev, self.btn_whole)) else self.game.width
+        cx = max(156 + 40 + 190, min(self.game.width // 2, (196 + right - 40) // 2)) if right < self.game.width // 2 + 230 else self.game.width // 2
+        rpg.ribbon(screen, cx, 12, title, fonts["button"], accent, min_w=300, h=50)
         if not self.map_img:
-            theme.shadow_text(screen, "No map for this place yet.", fonts["s_med"], self.game.width // 2,
-                              self.game.height // 2, color=WHITE, shadow=theme.MENU_BG, align="center")
+            rpg.gilded_frame(screen, (self.game.width // 2 - 260, self.game.height // 2 - 60, 520, 120), accent)
+            rpg.ink_text(screen, "Nowhere to fly to yet." if self.fly else "No map for this place yet.", fonts["s_med"], self.game.width // 2,
+                         self.game.height // 2, align="center")
             self.game.ui_manager.draw(screen)
             return
-        theme.draw_panel(screen, self.map_rect.inflate(16, 16), radius=10)
+        rpg.gilded_frame(screen, self.map_rect.inflate(18, 18), accent)
         screen.blit(self.map_img, self.map_rect)
 
         if self.view == hisui_map.VIEW:
+            words = hisui_map.hint(self)
             hisui_map.draw(self, screen)
-            f = fonts["s_med"]
-            theme.shadow_text(screen, hisui_map.hint(self), f, self.bar_rect.x + 32, self.bar_rect.centery - f.get_height() // 2 - 2)
-            self.game.ui_manager.draw(screen)
-            return
-
-        if frlg_map.entry(self):
+        elif frlg_map.entry(self):
+            words = self._hint()
             frlg_map.draw(self, screen)
-            f = fonts["s_med"]
-            theme.shadow_text(screen, self._hint(), f, self.bar_rect.x + 32, self.bar_rect.centery - f.get_height() // 2 - 2)
-            self.game.ui_manager.draw(screen)
-            return
+        else:
+            words = self._hint()
+            self._draw_marks(screen)
+            self.draw_side(screen, self._rows())
+        rpg.message_bar(screen, self.bar_rect, words, fonts["label"], accent)
+        self.game.ui_manager.draw(screen)
+
+    def _draw_marks(self, screen):
+        """A region's own town map: the towns you've been to, your goal, the legends on the move and you."""
+        from src.ui import rpg
         here = self.game.story_manager.current_area_key
         size = max(14, int(self.scale * 5))
-        for key, (x, y) in self.towns():
+        beat = (self.frame // 15) % 2 == 0
+        towns = self.towns()
+        wing = frlg_map.icon(self.game, "icon_fly", 2) if self.fly else None
+        for key, (x, y) in towns:
             rect = pygame.Rect(0, 0, size, size)
             rect.center = (x, y)
             if key == self.goal:  # the active mission's town
-                pygame.draw.rect(screen, GOLD, rect.inflate(10, 10), 4, border_radius=4)
+                pygame.draw.circle(screen, rpg.LEATHER_DARK, (x, y), size // 2 + 11 + 2 * beat, 6)
+                pygame.draw.circle(screen, GOLD, (x, y), size // 2 + 10 + 2 * beat, 4)
             if key in self.visited:
-                pygame.draw.rect(screen, WHITE, rect, 3, border_radius=3)
+                pygame.draw.rect(screen, rpg.LEATHER_DARK, rect.inflate(4, 4), 5, border_radius=4)
+                pygame.draw.rect(screen, rpg.GOLD_LIGHT, rect, 3, border_radius=3)
+                if wing:
+                    screen.blit(wing, wing.get_rect(center=(x + size // 2 + 4, y - size // 2 - 4)))
             if key == self.selected:
+                pygame.draw.rect(screen, (20, 60, 20), rect.inflate(18, 18), 6, border_radius=6)
                 pygame.draw.rect(screen, GREEN, rect.inflate(16, 16), 4, border_radius=6)
-        self._draw_roamers(screen)
-        for key, (x, y) in self.towns():  # you are here (blinks)
-            if key == here and (self.frame // 15) % 2 == 0:
-                pygame.draw.circle(screen, RED, (x, y), size // 2 + 4)
-                pygame.draw.circle(screen, WHITE, (x, y), size // 2 + 4, 3)
+        if not self.fly:
+            self._draw_roamers(screen)
+        at = dict(towns)
+        if here in at:   # you are here: your face, over your spot
+            x, y = at[here]
+            face = self._you(44)
+            pygame.draw.polygon(screen, rpg.GOLD, [(x - 8, y - 14), (x + 8, y - 14), (x, y - 2)])
+            screen.blit(face, face.get_rect(midbottom=(x, y - 9 - (3 if beat else 0))))
         shown = self.selected or self.hover
-        if shown:
-            pos = dict(self.towns()).get(shown)
-            if pos:
-                name = self.names.get(shown, shown).upper()
-                if self.fly and shown not in self.visited:
-                    name += " (not visited)"
-                self._label(screen, name, pos, GREEN if shown == self.selected else WHITE)
-        if self.goal and view_of(self.game, self.goal) == self.view and not shown:
-            pos = dict(self.towns()).get(self.goal)
-            if pos:
-                self._label(screen, "GOAL: " + self.names.get(self.goal, self.goal).upper(), pos, GOLD)
-        f = fonts["s_med"]
-        theme.shadow_text(screen, self._hint(), f, self.bar_rect.x + 32, self.bar_rect.centery - f.get_height() // 2 - 2)
-        self.game.ui_manager.draw(screen)
+        if shown in at:
+            name = self.names.get(shown, shown).upper()
+            if self.fly and shown not in self.visited:
+                name += " (not visited)"
+            self._label(screen, name, at[shown], GREEN if shown == self.selected else WHITE)
+        elif self.goal in at and view_of(self.game, self.goal) == self.view:
+            self._label(screen, "GOAL: " + self.names.get(self.goal, self.goal).upper(), at[self.goal], GOLD)
 
     def _hint(self):
         """The words under the map."""

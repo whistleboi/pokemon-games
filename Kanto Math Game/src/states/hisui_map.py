@@ -263,15 +263,8 @@ def draw(m, screen):
 
 
 def _notes(m, screen, me, goal, out):
-    """Beside a land's map: where you are, your goal and the outbreaks, in words."""
-    if m.land is None:
-        return
-    from src.ui import theme
-    from src.ui.dialogue import wrap_text
-    game, fonts = m.game, m.game.assets.fonts
-    x, w = m.map_rect.right + 26, m.game.width - 16 - m.map_rect.right - 26
-    if w < 160:
-        return
+    """Beside the map (its panel): where you are, your goal and the outbreaks, in words."""
+    game = m.game
     rows = []
     if me:
         rows.append((icon(game, "icon_you.png", 30), "YOU", name_of(game, game.story_manager.current_area_key)
@@ -280,21 +273,7 @@ def _notes(m, screen, me, goal, out):
         rows.append((None, "GOAL", name_of(game, m.goal) + ("" if goal == m.land else ", " + lands(game)[goal]["name"])))
     for i, _p, pid, key in out:
         rows.append((mon_icon(game, pid, 40), "OUTBREAK", f"{mon_name(game, pid)}: " + (name_of(game, key) if i == m.land else lands(game)[i]["name"])))
-    y, f, lh = m.map_rect.y, fonts["caption"], fonts["caption"].get_height()
-    for img, word, text in rows:
-        lines = wrap_text(text, f, w - 72)[:3]
-        r = pygame.Rect(x, y, w, max(58, lh * (1 + len(lines)) + 16))
-        if r.bottom > m.map_rect.bottom + 8:
-            break
-        theme.card(screen, r, radius=10)
-        if img:
-            screen.blit(img, img.get_rect(center=(r.x + 32, r.centery)))
-        else:
-            pygame.draw.circle(screen, GOLD, (r.x + 32, r.centery), 13, 4)
-        theme.shadow_text(screen, word, f, r.x + 62, r.y + 7, color=GOLD)
-        for n, line in enumerate(lines):
-            theme.shadow_text(screen, line, f, r.x + 62, r.y + 7 + lh * (n + 1))
-        y = r.bottom + 8
+    m.draw_side(screen, rows)
 
 
 def mon_name(game, pid):

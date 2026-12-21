@@ -281,6 +281,8 @@ def _base_id(state, pid):
 
 def draw_follower(game, state, lead, x, y, facing, ox, oy):
     """Someone's lead Pokemon, walking behind them. lead: [id, form, shiny]."""
+    if getattr(game, "fly_lift", None):
+        return
     mon = types.SimpleNamespace(id=lead[0], meta_id=_base_id(state, lead[0]), form=lead[1], is_shiny=lead[2], gender=lead[3] if len(lead) > 3 else None)
     img = state._icon(mon, TILE, facing=tuple(facing))
     if img is not None:
@@ -315,6 +317,8 @@ def person_img(game, char, facing, height=TILE + 22, frame=0):
 
 def draw_person(game, char, name, sx, sy, facing=(0, 1), frame=0):
     """A player at the tile whose top-left is (sx, sy) on screen, with their name above."""
+    if getattr(game, "fly_lift", None):   # (Fly's scene: everyone's on the rope)
+        return
     screen = game.screen
     img = person_img(game, char, facing, frame=frame)
     if img is not None:

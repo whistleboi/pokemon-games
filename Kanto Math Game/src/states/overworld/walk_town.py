@@ -2627,6 +2627,8 @@ class WalkTownState(TownWalkUps, CityState):
         """The Pokemon walking behind you: the rowdy Pikachu whenever it's in the party (Yellow), else your lead."""
         if getattr(self, "_picnic", None):   # (out at the picnic with the rest: Paldea, 12-15)
             return None
+        if getattr(self.game, "fly_lift", None):   # (in its Ball while Fly's scene carries you)
+            return None
         from src.pokemon import rowdy
         if getattr(self, "teacup", None):   # (riding Stow-on-Side Gym's teacup alone: none behind you, as in Shield - 12-09)
             from src.world import galar_teacup as _tcup
@@ -2982,6 +2984,8 @@ class WalkTownState(TownWalkUps, CityState):
             _dark.set_alpha(int(255 * max(0.0, 1.0 - abs(_sc.fade_left - half) / half)))
             screen.blit(_dark, view.topleft)
         dn.draw_frame(screen, view)
+        if getattr(self.game, "fly_bare", False):   # (Fly's scene: the map alone - src/states/systems/fly_scene.py)
+            return
         self._draw_hud(screen, fonts)
         from src.world import funfest as _ff
         _ff.hud(self.game, screen)   # (a Funfest Mission's name, score and time)
@@ -3675,6 +3679,8 @@ class WalkTownState(TownWalkUps, CityState):
     def _draw_tags(self, screen, view, fonts, at, people, centre):
         """Over the map: the buildings' names, the ways out, who people are, gates, the dark, the weather, the guide (at(tile):
         where a tile is on screen: the flat picture's, or the live camera's)."""
+        if getattr(self.game, "fly_bare", False):   # (Fly's scene: no words on the map)
+            return
         _quiet = getattr(self, "no_tags", False)   # (drawn as a flashback's backdrop, story_scene: no tags or marker over the memory)
         # the buildings' names over their doors, who the people are, where the ways out go
         _named = []   # (a building with several door tiles, the Dept. Store's two: its name once)
