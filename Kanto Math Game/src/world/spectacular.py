@@ -79,9 +79,9 @@ def combo(lead, follow):
 
 class Entry:
     """One contestant in the Talent Round."""
-    def __init__(self, name, mon, intro, moves, mega=False, is_player=False, skill=0.8):
+    def __init__(self, name, mon, intro, moves, mega=False, is_player=False):
         self.name, self.mon, self.intro, self.moves = name, mon, intro, list(moves)
-        self.mega, self.is_player, self.skill = mega, is_player, skill
+        self.mega, self.is_player = mega, is_player
         self.hearts = 0          # Talent Round hearts so far
         self.stars = 0           # pumped up
         self.last = None         # last move used (repeat / combo)

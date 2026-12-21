@@ -179,11 +179,16 @@ class RpgButton(CommandButton):
         pygame.draw.rect(surface, GOLD if lit else GOLD_DARK, r, 2, border_radius=8)
         pygame.draw.rect(surface, BRONZE, r.inflate(-8, -8), 1, border_radius=6)
         x = r.centerx
-        if self.gem and r.w > 90:
+        room = 40
+        if self.icon:
+            surface.blit(self.icon, self.icon.get_rect(midleft=(r.x + 10, r.centery)))
+            room = self.icon.get_width() + 28
+            x = r.centerx + self.icon.get_width() // 2 + 2
+        elif self.gem and r.w > 90:
             corner_gem(surface, r.x + 18, r.centery, self.accent if self.callback else (110, 100, 90), 7)
             x = r.centerx + 9
         col = INK if self.callback is not None else (130, 120, 108)
-        f = self.font if self.font.size(str(self.text))[0] <= r.w - 40 else theme.readable_font(self.font, str(self.text), r.inflate(-40, 0))
+        f = self.font if self.font.size(str(self.text))[0] <= r.w - room else theme.readable_font(self.font, str(self.text), r.inflate(-room, 0))
         ink_text(surface, str(self.text), f, x, r.centery, align="center", color=col)
 
 

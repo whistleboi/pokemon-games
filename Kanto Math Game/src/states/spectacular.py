@@ -1,11 +1,14 @@
 """Hoenn's Contest Spectacular on screen (Hoenn canon gap G9, 12-14): the shared contest screen (src/states/contest.py)
 with Omega Ruby / Alpha Sapphire's rules (src/world/spectacular.py) - the Introduction Round, then five turns of the
 Talent Round with each move's own condition and effect, combinations, the excitement meter and Spectacular Talents.
-Your Pokemon appeals with the moves it knows (as in ORAS); each appeal still needs a right answer."""
+Your Pokemon appeals with the moves it knows (as in ORAS); the move you pick is the appeal (12-20: no math)."""
 import random
 
-from src.states.contest import ContestState, Contestant, CATEGORY_COLOR
+import pygame
+
+from src.states.contest import ContestState, Contestant
 from src.pokemon.contest import SCARVES
+from src.ui import cook_games, rpg
 from src.world import spectacular as sp
 
 # Rivals' Introduction Round points by rank (ours: across the rank's heart table)
@@ -49,8 +52,7 @@ class SpectacularState(ContestState):
                 moves = self._rival_moveset(c.pokemon)
             c.condition = pts
             self.entries[c] = sp.Entry(c.name, c.pokemon.display_name.upper(), pts, moves,
-                                       mega=_mega(game, c.pokemon), is_player=c.is_player,
-                                       skill=0.95 if c in self.star_moves else (c.skill or (0.8, 0))[0])
+                                       mega=_mega(game, c.pokemon), is_player=c.is_player)
         self.talent = sp.Talent(category, list(self.entries.values()), self.rng)
 
     def _add_stars(self):
@@ -64,7 +66,7 @@ class SpectacularState(ContestState):
             mon.gender = gender
             if held:
                 mon.held_item = held
-            star = Contestant(who, mon, old.condition, skill=(0.95, 0.9))
+            star = Contestant(who, mon, old.condition)
             self.contestants[self.contestants.index(old)] = star
             self.star_moves[star] = moves
 
@@ -98,22 +100,19 @@ class SpectacularState(ContestState):
         lines.append("Now, the Talent Round! Five turns. Fill the excitement meter for a Spectacular Talent!")
         self.say(lines, self.next_turn)
 
-    def on_answer(self, index):
-        correct = self.options[index] == self.answer
-        self.math_ui.set_visibility(False)
-        choices = {}
-        for c, e in self.entries.items():
-            if c.is_player:
-                choices[e] = (self.chosen[0], correct)
-            else:
-                choices[e] = (sp.pick_move(e, self.talent, self.rng), self.rng.random() < e.skill)
+    def move_note(self, name):
+        _, effect, hearts, _ = sp.move_info(name)
+        return hearts, sp.data()["effects"].get(effect, [0, 0, ""])[2]
+
+    def appeal(self):
+        choices = {e: (self.chosen[0] if c.is_player else sp.pick_move(e, self.talent, self.rng), True) for c, e in self.entries.items()}
         lines = self.talent.play_turn(choices)
         for c, e in self.entries.items():
             c.hearts, c.last_gain, c.last_move = e.hearts, e.turn_gain, e.last
         self.crowd = self.talent.excite
         mine = next(e for e in self.entries.values() if e.is_player)
         lines.append(f"{mine.mon}: {mine.turn_gain:+d} hearts this turn.")
-        if correct and self._start_move_anim(self.chosen[0], lambda: self.say(lines[1:], self.next_turn)):
+        if self._start_move_anim(self.chosen[0], lambda: self.say(lines[1:], self.next_turn)):
             self.say(lines[:1], self._play_move_anim)
         else:
             self.say(lines, self.next_turn)
@@ -123,7 +122,7 @@ class SpectacularState(ContestState):
         if self.turn + 1 <= sp.TURNS and (mine.out_for_good or mine.skip_next):
             # (can't appeal this turn: the others go on without it)
             self.turn += 1
-            choices = {e: (sp.pick_move(e, self.talent, self.rng), self.rng.random() < e.skill)
+            choices = {e: (sp.pick_move(e, self.talent, self.rng), True)
                        for c, e in self.entries.items() if not c.is_player}
             lines = self.talent.play_turn(choices)
             for c, e in self.entries.items():
@@ -157,18 +156,18 @@ class SpectacularState(ContestState):
 
 
 # ---- the Berry Blender (G9 part 4, 12-14): the blenders at the lobby's tables (Emerald's Lilycove lobby, which our four
-# halls share). You put in a Berry and three blend partners add theirs; then the blender spins - three quick sums, as our
-# game does it in place of Emerald's timed presses. The blend's colour follows ORAS's Kit (src/states/berry_patch.py
-# blocks_from, Rainbow from four colours); each right answer is a better chance of a "+" block, all three: sure.
+# halls share). You put in a Berry and three blend partners add theirs; then the blender spins, and you press as its arrow
+# points at you (Emerald's timed presses, src/ui/cook_games.py BlendGame; 12-20: no math). The blend's colour follows ORAS's Kit (src/states/berry_patch.py
+# blocks_from, Rainbow from four colours); the better the timing (0-3), the better the chance of a "+" block; 3: sure.
 from src.states.berry_patch import _BerryPick, berry_colour, _COLOUR_BLOCK   # noqa: E402
 
-BLEND_SUMS = 3
+BLEND_BEST = 3
 BLEND_PARTNERS = ("Blend partner", "Old blender", "Young blender")
 PARTNER_BERRIES = ["CHERI_BERRY", "CHESTO_BERRY", "PECHA_BERRY", "RAWST_BERRY", "ASPEAR_BERRY", "ORAN_BERRY", "PERSIM_BERRY"]
 
 
 def blend(mine, partners, right, rng=None):
-    """The block you get: (key, [colours]). right: sums answered right (0-3)."""
+    """The block you get: (key, [colours]). right: how good the timing was (0-3)."""
     rng = rng or random.Random()
     cols = [berry_colour(b)[0] for b in [mine] + list(partners)]
     counts = {}
@@ -180,20 +179,19 @@ def blend(mine, partners, right, rng=None):
         top = max(counts.values())
         mine_col = cols[0]   # (a tie: your own Berry's colour wins)
         block = _COLOUR_BLOCK[mine_col if counts[mine_col] == top else rng.choice(sorted(c for c, n in counts.items() if n == top))]
-    plus = right >= BLEND_SUMS or rng.random() < right / (BLEND_SUMS + 1)
+    plus = right >= BLEND_BEST or rng.random() < right / (BLEND_BEST + 1)
     return block + ("_PLUS" if plus else ""), cols
 
 
 class BerryBlenderState(_BerryPick):
     @property
     def title(self):
-        return "BERRY BLENDER: it's spinning - answer quickly!" if self.mine else "BERRY BLENDER: choose a Berry to put in"
+        return "PRESS WHEN THE ARROW POINTS AT YOU!" if self.mine else "BERRY BLENDER: CHOOSE A BERRY"
 
     def __init__(self, game, previous_state, rng=None):
         super().__init__(game, previous_state)
         self.rng = rng or random.Random()
-        self.mine, self.partners, self.right, self.asked = None, [], 0, 0
-        self.math_ui = None
+        self.mine, self.partners = None, []
 
     def show(self):
         from src.states.poffin import _button_row
@@ -216,36 +214,32 @@ class BerryBlenderState(_BerryPick):
         self.mine = berry
         self.partners = [self.rng.choice(PARTNER_BERRIES) for _ in BLEND_PARTNERS]
         lines = [f"You put in a {berry_name(berry)}."] + [f"{who} put in a {berry_name(b)}." for who, b in zip(BLEND_PARTNERS, self.partners)]
-        self.say(lines + ["The blender is spinning! Answer quickly to keep it going!"], self.ask)
+        self.say(lines + ["The blender is spinning! Press as the arrow points at you!"], self.spin)
 
-    def ask(self):
-        from src.ui.widgets import MathBattleUI
-        self.set_buttons([])
-        play = self.game.states["play"]
-        self.problem, self.answer, self.options = play.generate_math_set(0, num_options=4)
-        if self.math_ui and self.math_ui in self.game.ui_manager.elements:
-            self.game.ui_manager.elements.remove(self.math_ui)
-        self.math_ui = MathBattleUI(self.game, self.problem, self.options, self.on_answer)
-        self.game.ui_manager.add_element(self.math_ui)
+    def spin(self):
+        self.play_game(cook_games.BlendGame(self.rng), self.blended)
 
-    def on_answer(self, index):
-        self.math_ui.set_visibility(False)
-        good = self.options[index] == self.answer
-        self.right += 1 if good else 0
-        self.asked += 1
-        say = "Perfect timing! The blender spins faster!" if good else "Oops! The blender slowed down..."
-        if self.asked < BLEND_SUMS:
-            self.say([say], self.ask)
-            return
-        block, _ = blend(self.mine, self.partners, self.right, self.rng)
+    def blended(self):
+        right = self.game_on.right()
+        block, _ = blend(self.mine, self.partners, right, self.rng)
         inv = self.story.inventory
         inv[block] = inv.get(block, 0) + 1
         name = block.replace("_", " ").title().replace("Pokeblock", "Pokéblock").replace(" Plus", " +")
         self.game.data.save()
-        self.mine, self.partners, self.right, self.asked = None, [], 0, 0
+        self.mine, self.partners = None, []
+        say = ("It clogged up a little...", "Not bad! It's blended.", "Good timing! A smooth blend!", "Perfect timing! The smoothest blend yet!")[right]
         self.say([say, f"The blending is done! You got a {name}!"], self.show if self.owned() else self.back)
 
-    def back(self):
-        if self.math_ui and self.math_ui in self.game.ui_manager.elements:
-            self.game.ui_manager.elements.remove(self.math_ui)
-        super().back()
+    def draw(self):
+        super().draw()
+        if self.game_on:
+            from src.pokemon.poffin import berry_name
+            f = self.game.assets.fonts
+            berries = [berry_name(b).replace(" Berry", "") for b in self.partners]
+            self.game_on.draw(self.game.screen, (self.game.width // 2, 292), 162, f["label"], [berries[0], berries[1], "YOU", berries[2]])
+            bar = self.box_rect.inflate(-32, -40)
+            rpg.gilded_frame(self.game.screen, bar, (190, 60, 110))
+            rpg.ink_text(self.game.screen, "Speed", f["label"], bar.x + 32, bar.centery)
+            fill = pygame.Rect(bar.x + 170, bar.centery - 16, bar.w - 210, 32)
+            rpg.inset(self.game.screen, fill, fill=rpg.LEATHER_DARK, line=rpg.GOLD_DARK)
+            pygame.draw.rect(self.game.screen, rpg.GOLD, (fill.x + 5, fill.y + 5, int((fill.w - 10) * self.game_on.speed / 1.5), 22), border_radius=4)

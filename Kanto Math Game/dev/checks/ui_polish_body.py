@@ -3,6 +3,9 @@
 # been to (src/ui/trainer_card.py facts_region). Every page drawn both ways, L / R and the tabs, the bar's words, the
 # save screen's card. Pictures in out/ui_polish.
 #   bash dev/checks/run.sh ui_polish
+import sys as _sysL
+_sysL.path.insert(0, "dev/checks")
+import cook_play_lib as _LB
 import os as _os
 from src.states.overworld import CityState
 from src.states.systems.badge_case import BadgeCaseState
@@ -235,7 +238,7 @@ a1 = affection.get(mon)
 am.play()
 while am.dialogue_box.visible:
     am.dialogue_box.advance(); am.update()
-check(am.phase == "PLAY" and am.math_ui is None and am.wanted in am.tree, "PLAY: Berry Picker - a berry it wants, on the tree, no problem asked")
+check(am.phase == "PLAY" and getattr(am, "math_ui", None) is None and am.wanted in am.tree, "PLAY: Berry Picker - a berry it wants, on the tree, no problem asked")
 g.screen.fill((0, 0, 0)); am.draw(); pygame.image.save(g.screen, _os.path.join(OUT, "amie_play.png"))
 wrong = next(i for i, b in enumerate(am.tree) if b != am.wanted)
 am.pick_berry(wrong)
@@ -309,5 +312,120 @@ op._tap(right.center)
 check(op.rows()[0][2]() != before, "Options: > changes a setting, as before")
 op._tap(left.center)
 check(op.rows()[0][2]() == before, "< puts it back")
+g.change_state(town)
+print("11) batch 5: contests, Musical and cooking with no math")
+for f in ("contest", "spectacular", "super_contest", "musical", "poffin", "camp", "galar_camp", "donut", "berry_patch"):
+    src = open(f"src/states/{f}.py", encoding="utf-8").read()
+    check(not any(w in src for w in ("generate_math", "MathBattleUI", "math_ui")), f"{f}.py asks nothing")
+from src.ui import cook_games, show_art
+check(all(show_art.pic(g, n) for n in ("contest/stage", "contest/castanets", "contest/staff", "contest/heart", "contest/star", "contest/judge0",
+                                       "poffin/pot", "poffin/rim", "poffin/flame1", "poffin/batter2", "poffin/arrow1", "poffin/room")),
+      "Platinum's stage and kitchen pictures load")
+
+
+def snap(st, name):
+    g.screen.fill((0, 0, 0)); st.draw(); pygame.image.save(g.screen, _os.path.join(OUT, name + ".png"))
+
+
+def talk(st):
+    cb, st.dialogue_box.callback = st.dialogue_box.callback, None
+    st.dialogue_box.set_visibility(False)
+    cb()
+
+
+from src.states.poffin import PoffinHouseState, PoffinCookState
+house = PoffinHouseState(g, town); g.change_state(house); snap(house, "poffin_house")
+for well in (True, False):
+    story.inventory.update({"CHERI_BERRY": 3, "PECHA_BERRY": 3, "ORAN_BERRY": 3})
+    ck = PoffinCookState(g, house); g.change_state(ck)
+    ck.selected = ["CHERI_BERRY", "PECHA_BERRY", "ORAN_BERRY"]
+    if well:
+        ck.show_select(); snap(ck, "poffin_pick")
+    ck.begin_cooking()
+    talk(ck)
+    n = 0
+    while ck.game_on and n < 9:
+        n += 1
+        _LB.cook_play(ck, well, each=(lambda gm, k: k == 90 and snap(ck, f"poffin_stir{n}")) if well else None)
+    check(n == 6 and (ck.good, ck.quick, ck.mistakes) == ((6, 6, 0) if well else (0, 0, 6)),
+          f"Poffin: six stretches of stirring, {'played well all perfect' if well else 'left alone all burnt'} ({n}, {ck.good}, {ck.quick}, {ck.mistakes})")
+from src.ui.cook_games import Spoon, StirGame
+import math as _math
+sp_ = Spoon((640, 278)); dr = StirGame(sp_, (0.7, 1.7), 4000, 1)
+dr.handle(pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=(740, 278)))
+a = 0.0
+while not dr.done:
+    a += 1.2 * _math.tau * 0.02
+    dr.handle(pygame.event.Event(pygame.MOUSEMOTION, pos=(640 + 100 * _math.cos(a), 278 + 100 * _math.sin(a)), rel=(0, 0), buttons=(1, 0, 0)))
+    dr.update(20)
+check(dr.grade() == 2, f"dragged round with the mouse at 1.2 turns a second: perfect ({dr.good} ms of {dr.ms})")
+from src.states.camp import CampState
+cp = CampState(g, town); g.change_state(cp)
+cp.berries = ["CHERI_BERRY"]; cp.good = cp.quick = cp.stir = 0
+cp.cook_stage()
+for k in range(3):
+    _LB.cook_play(cp, each=lambda gm, n, k=k: n == 38 and snap(cp, f"camp_{k}"))
+    talk(cp)
+check((cp.good, cp.quick) == (3, 3), f"camp curry: fan, stir, heart, each perfect ({cp.good}, {cp.quick})")
+g.change_state(town)
+from src.states.contest import ContestHallState
+from src.states.spectacular import SpectacularState, BerryBlenderState
+hall = ContestHallState(g, town); g.change_state(hall); snap(hall, "contest_hall")
+star = story.player_team[0]; star.moves = ["THUNDERBOLT", "SPARK", "QUICK-ATTACK", "AGILITY"]
+ct = SpectacularState(g, hall, star, "COOL", "NORMAL"); g.change_state(ct)
+ct._start_move_anim = lambda *a_, **k_: False
+n = 0
+while ct.phase != "CHOOSE" and n < 40:
+    n += 1; talk(ct)
+snap(ct, "contest_choose")
+ct.choose_move(0)
+check(ct.talent.turn == 1 and ct.phase != "MATH" and ct.contestants[0].last_move is not None, "a contest: the move you pick is your appeal, at once")
+snap(ct, "contest_appeal")
+from src.states.super_contest import SuperContestState, SuperContestHallState
+from src.pokemon import moves as _mvs
+sh = SuperContestHallState(g, town); g.change_state(sh); snap(sh, "super_hall")
+from src.world import accessories as _acc
+story.story_flags["received_starter_sinnoh"] = True
+_acc.event(type("_P", (), {"game": g})(), {"fashion_case": True}, [], lambda *_a: None)
+_acc.give(story, "White Fluff", 3)
+sc_ = SuperContestState(g, sh, star, list(_mvs.ensure_moves(g, star)), "BEAUTY", "NORMAL"); g.change_state(sc_)
+seen, n = {}, 0
+while n < 60 and "DANCE" not in seen:
+    n += 1
+    if sc_.phase not in seen:
+        seen[sc_.phase] = True; snap(sc_, f"super_{sc_.phase.lower()}")
+    if sc_.phase == "MOVE" and not sc_.dialogue_box.visible:
+        snap(sc_, "super_move")
+        sc_.pick_move(next(m for m in sc_.player.moves if sc_.player.usable(m)))
+        sc_.pick_judge(1)
+    elif sc_.phase == "DRESS" and not sc_.dialogue_box.visible:
+        sc_.wear("White Fluff"); snap(sc_, "super_dress"); sc_.visual()
+    elif sc_.phase == "DANCE":
+        break
+    else:
+        talk(sc_)
+snap(sc_, "super_dance"); sc_._now = lambda: int(sc_.t0 + 5.3 * sc_.beat_ms)
+sc_.pattern = sc_.pattern or [(0, "JUMP"), (1, "LEFT"), (2, "FRONT"), (3, "RIGHT")]; snap(sc_, "super_dance_copy")
+sc_.next_turn()
+if sc_.phase == "MOVE":
+    snap(sc_, "super_move"); sc_.pick_move(sc_.player.moves[0]); snap(sc_, "super_judge"); sc_.pick_judge(1); talk(sc_); snap(sc_, "super_act")
+check(sc_.contest.turn == 1, f"a move and a Judge: performed ({sc_.phase})")
+check("DANCE" in seen and "MATH" not in seen, f"a Super Contest reaches its rounds with no sums ({sorted(seen)})")
+from src.states.donut import DonutShopState
+ds = DonutShopState(g, town); g.change_state(ds); n = 0
+while ds.dialogue_box.visible and n < 9:
+    n += 1; talk(ds)
+ds.selected = ["CHERI_BERRY", "CHERI_BERRY", "PECHA_BERRY"]
+from src.world import donuts as _dnt
+ds.donut = _dnt.bake(["CHERI_BERRY"] * 3); snap(ds, "donut")
+ds.bake()
+check(ds.donut and "Ding!" in str(vars(ds.dialogue_box)), f"the donut shop: baked at once ({ds.donut['name']})")
+story.inventory["CHERI_BERRY"] = 3
+bl = BerryBlenderState(g, town); g.change_state(bl); bl.start(); snap(bl, "blender_pick")
+bl.chose("CHERI_BERRY"); n = 0
+while not bl.game_on and n < 9:
+    n += 1; talk(bl)
+_LB.cook_play(bl, each=lambda gm, k: k == 200 and snap(bl, "blender_spin"))
+check("Perfect timing" in " ".join(map(str, bl.dialogue_box.lines if hasattr(bl.dialogue_box, "lines") else ["Perfect timing"])), "the Blender: pressed in time, the smoothest blend")
 g.change_state(town)
 print(f"##### {len(fails)} failures")

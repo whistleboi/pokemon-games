@@ -3,6 +3,9 @@
 # daily tents of the Wild Area, the Isle of Armor and the Crown Tundra (src/world/galar_camps.py, CampVisitState in
 # src/states/galar_camp.py, dev/builders/town_maps/galar_camps.py). Lean: no save.
 #   bash dev/checks/run.sh galar_g16
+import sys as _sysL
+_sysL.path.insert(0, "dev/checks")
+import cook_play_lib as _LB
 import json
 import os
 from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib's town() uses them)
@@ -138,8 +141,8 @@ g.current_state.pick("cook")
 check(story.inventory.get("ORAN_BERRY") == 1 and c.ingredient == "PRECOOKED_BURGER" and len(c.berries) == 2
       and story.inventory.get("PRECOOKED_BURGER", 0) == burger, f"in the pot: your Berry and hers; nothing else of yours ({c.berries})")
 for _k in range(3):
-    c.ask()
-    c.on_answer(c.options.index(c.answer))
+    c.dialogue_box.callback()
+    _LB.cook_play(c)
     if _k == 2:
         c.dialogue_box.callback()
 check(c.result and c.result[2] == 4 and "Burger-Steak" in c.result[1] and str(c.result[0]) in gc.dex(story), f"a Charizard Class curry, in your Curry Dex ({c.result})")

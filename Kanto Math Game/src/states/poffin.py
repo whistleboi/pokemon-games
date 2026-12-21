@@ -1,20 +1,21 @@
 # [REF-0073: Poffin House and Poffin Case]
 """
 Hearthome's Poffin House: pick up to three different berries, then stir the
-batter through three stages by answering math problems before the timer runs
-out. Right answers stir, wrong ones spill and slow ones burn; the result sets
-the Poffin's level and smoothness. The Poffin Case feeds Poffins to Pokemon.
+batter through its three stages as in Platinum (12-20: no math): follow the
+arrow, slowly while it's runny (too fast spills) and faster as it thickens (too
+slow burns). How well it's stirred sets the Poffin's level and smoothness. The Poffin Case feeds Poffins to Pokemon.
 """
 import math
+import random
 import pygame
 
 from src.states.base import GameState
 from src.ui.dialogue import ClassicDialogueBox
-from src.ui.widgets import Button, MathBattleUI
+from src.ui import cook_games, rpg, show_art
 from src.utils import Utils
-from src.config import WHITE, BLACK, GOLD, GRAY, RED, GREEN
+from src.config import WHITE, GOLD, GRAY, RED, GREEN
 from src.pokemon.poffin import (
-    BERRIES, FLAVORS, FLAVOR_COLOR, COOK_STAGES, STIRS_PER_STAGE, MAX_BERRIES_PER_POFFIN, MAX_POFFINS,
+    BERRIES, FLAVORS, FLAVOR_COLOR, COOK_STAGES, STIRS_PER_STAGE, STIR_MS, MAX_BERRIES_PER_POFFIN, MAX_POFFINS,
     BASIC_BERRIES, berry_name, berry_label, cook, poffin_label, poffin_color, feed_poffin,
 )
 
@@ -27,6 +28,22 @@ def _kitchen(surface, width, height):
     pygame.draw.rect(surface, (230, 210, 170), (0, 0, width, 30))
 
 
+POT_Y, POT_SCALE = 278, 3
+
+
+def _cloth(game, surface):
+    """Platinum's checked tablecloth over the whole screen."""
+    img = show_art.pic(game, "poffin/pot", POT_SCALE)
+    if img is None:
+        return surface.fill((250, 214, 160))
+    n = 16 * POT_SCALE
+    tile = img.subsurface((0, 0, n, n))
+    ox, oy = (surface.get_width() // 2 - img.get_width() // 2) % n - n, (POT_Y - img.get_height() // 2) % n - n
+    for y in range(oy, surface.get_height(), n):
+        for x in range(ox, surface.get_width(), n):
+            surface.blit(tile, (x, y))
+
+
 def _button_row(game, specs, top, width=230, height=60, per_row=4):
     """specs: (text, callback, color, icon). Returns the Buttons laid out centred in rows."""
     buttons = []
@@ -35,16 +52,17 @@ def _button_row(game, specs, top, width=230, height=60, per_row=4):
         total = len(row) * (width + 14) - 14
         x = game.width // 2 - total // 2
         for i, (text, cb, color, icon) in enumerate(row):
-            buttons.append(Button((x + i * (width + 14), top + (r // per_row) * (height + 10), width, height),
-                                  text, game.assets.fonts["caption"], cb, autosize=False,
-                                  bg_color=color or (60, 90, 200), icon=icon))
+            buttons.append(rpg.RpgButton((x + i * (width + 14), top + (r // per_row) * (height + 10), width, height),
+                                         text, game.assets.fonts["caption"], cb, accent=color or (60, 90, 200), icon=icon))
     return buttons
 
 
 class _MenuState(GameState):
-    """Shared plumbing: a dialogue box plus a set of menu buttons, and a problem to answer in their place."""
+    """Shared plumbing: a dialogue box plus a set of menu buttons, and a mini-game played in their place."""
 
-    math_ui = None
+    game_on = None      # (the mini-game being played: src/ui/cook_games.py)
+    game_then = None
+    own_arrows = property(lambda self: "enter" if self.game_on else None)   # (its arrows and Enter stir and press)
 
     def __init__(self, game, previous_state):
         super().__init__(game)
@@ -67,30 +85,37 @@ class _MenuState(GameState):
         self.dialogue_box.reset(lines)
         self.dialogue_box.callback = then
 
-    def put_problem(self, problem, phase):
-        """Asks a problem (the text, its answer, the options) with the battle's answer buttons, which call on_answer(index)."""
+    def play_game(self, game, then):
+        """Plays a mini-game in the menu's place; then() runs when it's done."""
         self.dialogue_box.set_visibility(False)
         self.set_buttons([])
-        self.problem, self.answer, self.options = problem
-        self.drop_problem()
-        self.math_ui = MathBattleUI(self.game, self.problem, self.options, self.on_answer)
-        self.game.ui_manager.add_element(self.math_ui)
-        self.asked_at = pygame.time.get_ticks()
-        self.phase = phase
+        self.game_on, self.game_then = game, then
+        self.clock = pygame.time.get_ticks()
 
-    def drop_problem(self):
-        if self.math_ui and self.math_ui in self.game.ui_manager.elements:
-            self.game.ui_manager.elements.remove(self.math_ui)
+    def tick_game(self, ms):
+        """The mini-game goes on by ms."""
+        self.game_on.update(ms)
+        if self.game_on.done:
+            then, self.game_then = self.game_then, None
+            then()
+            if self.game_then is None:
+                self.game_on = None
 
     def icon(self, item):
         img = self.game.assets.get_item_image(item)
         return pygame.transform.scale(img, (32, 32)) if img else None
 
     def handle_events(self, events):
-        pass
+        if self.game_on:
+            for e in events:
+                self.game_on.handle(e)
 
     def update(self):
         self.dialogue_box.update()
+        if self.game_on:
+            now = pygame.time.get_ticks()
+            ms, self.clock = min(100, now - self.clock), now
+            self.tick_game(ms)
 
 
 # ---------------------------------------------------------------------------
@@ -110,7 +135,7 @@ class PoffinHouseState(_MenuState):
                  "Poffins are treats cooked from berries. Pokemon adore them!",
                  "Each flavor raises a contest condition: Spicy for Cool, Dry for Beauty,",
                  "Sweet for Cute, Bitter for Smart and Sour for Tough.",
-                 "Stir by answering quickly and correctly. Slow stirs burn, wrong ones spill!",
+                 "Stir round the way the arrow points. Too fast spills it, too slow burns it!",
                  "And never use the same berry twice in one batch. It turns out foul!",
                  "Here, take this POFFIN CASE to keep your Poffins in."]
         if not flags.get("has_berry_pouch"):
@@ -158,9 +183,11 @@ class PoffinHouseState(_MenuState):
             self.show_menu()
 
     def draw(self):
-        _kitchen(self.game.screen, self.game.width, self.box_rect.top)
-        Utils.draw_text_outline(self.game.screen, "POFFIN HOUSE", self.game.assets.fonts["big"], GOLD,
-                                self.game.width // 2, 80)
+        room = show_art.pic(self.game, "poffin/room", 5)
+        self.game.screen.fill((255, 211, 160))
+        if room:
+            self.game.screen.blit(room, (0, -100))
+        rpg.ribbon(self.game.screen, self.game.width // 2, 14, "POFFIN HOUSE", self.game.assets.fonts["button"], (200, 110, 60), min_w=380)
         if self.npc_sprite:
             img = pygame.transform.smoothscale(self.npc_sprite, (240, 240))
             self.game.screen.blit(img, img.get_rect(midbottom=(self.game.width // 2, self.box_rect.top - 10)))
@@ -177,7 +204,6 @@ class PoffinCookState(_MenuState):
         self.phase = "SELECT"
         self.selected = []
         self.page = 0
-        self.math_ui = None
 
     # -- choosing berries -------------------------------------------------
     def owned_berries(self):
@@ -233,62 +259,39 @@ class PoffinCookState(_MenuState):
         self.stir = 0
         self.good = self.quick = self.mistakes = 0
         self.last_result = ""
+        self.spoon = cook_games.Spoon((self.game.width // 2, POT_Y))
+        self.way = 1
         self.phase = "COOK"
         names = ", ".join(berry_name(b) for b in self.berries)
-        self.say([f"Into the pot: {names}!", COOK_STAGES[0][0]], self.ask)
+        self.say([f"Into the pot: {names}!", "Drag round the pot (or hold an arrow key) the way the arrow points!",
+                  COOK_STAGES[0][0]], self.next_stir)
 
     def stage(self):
         return min(self.stir // STIRS_PER_STAGE, len(COOK_STAGES) - 1)
 
-    def ask(self):
-        self.dialogue_box.set_visibility(False)
-        play = self.game.states["play"]
-        self.problem, self.answer, self.options = play.generate_math_set(0, num_options=4)
-        if self.math_ui and self.math_ui in self.game.ui_manager.elements:
-            self.game.ui_manager.elements.remove(self.math_ui)
-        self.math_ui = MathBattleUI(self.game, self.problem, self.options, self.on_answer)
-        self.game.ui_manager.add_element(self.math_ui)
-        self.limit = COOK_STAGES[self.stage()][1]
-        self.asked_at = pygame.time.get_ticks()
+    def next_stir(self):
+        """The next stretch of stirring; the arrow may turn round (Platinum's does)."""
+        if self.stir:
+            self.way = random.choice((1, -1))
         self.phase = "STIR"
+        self.play_game(cook_games.StirGame(self.spoon, COOK_STAGES[self.stage()][1], STIR_MS, self.way), self.stirred)
 
-    def time_left(self):
-        return max(0, self.limit - (pygame.time.get_ticks() - self.asked_at))
-
-    def on_answer(self, index):
-        if self.phase != "STIR":
-            return
-        elapsed = pygame.time.get_ticks() - self.asked_at
-        from src.core import math_off
-        if math_off.on(self.game):   # (math OFF: a plain right answer, not a quick one - 12-17)
-            elapsed = self.limit * 3 // 4
-        if self.options[index] != self.answer:
+    def stirred(self):
+        g = self.game_on
+        grade = g.grade()
+        if grade == 0:
             self.mistakes += 1
-            msg = "Oops! Some batter spilled out!"
-        elif elapsed > self.limit:
-            self.mistakes += 1
-            msg = "Too slow... the batter burned a little!"
+            self.last_result = "Oops! Some batter spilled out!" if g.spilled() else "Too slow... the batter burned a little!"
         else:
             self.good += 1
-            if elapsed <= self.limit / 2:
-                self.quick += 1
-                msg = "Perfect stir!"
-            else:
-                msg = "Nice stir!"
-        self._next_stir(msg)
-
-    def _next_stir(self, msg):
-        self.math_ui.set_visibility(False)
-        self.phase = "COOK"
-        self.last_result = msg
-        before = self.stage()
+            self.quick += grade == 2
+            self.last_result = "Perfect stirring!" if grade == 2 else "Nice stirring!"
         self.stir += 1
         if self.stir >= STIRS_PER_STAGE * len(COOK_STAGES):
-            self.say([msg], self.finish)
-        elif self.stage() != before:
-            self.say([msg, COOK_STAGES[self.stage()][0]], self.ask)
+            self.phase = "COOK"
+            self.say([self.last_result, "Done! The Poffin is ready!"], self.finish)
         else:
-            self.say([msg], self.ask)
+            self.next_stir()
 
     def finish(self):
         poffin = cook(self.berries, self.good, self.quick, self.mistakes)
@@ -309,13 +312,6 @@ class PoffinCookState(_MenuState):
         self.game.data.save()
         self.say(lines, self.show_select if self.owned_berries() else self.back)
 
-    def update(self):
-        super().update()
-        if self.phase == "STIR" and self.time_left() <= 0:
-            self.mistakes += 1
-            self.phase = "COOK"
-            self._next_stir("Too slow... the batter burned a little!")
-
     def start(self):
         self.game.ui_manager.add_element(self.dialogue_box)
         if self.phase == "SELECT":
@@ -323,47 +319,52 @@ class PoffinCookState(_MenuState):
 
     def draw(self):
         screen = self.game.screen
-        top = self.box_rect.top
-        _kitchen(screen, self.game.width, top)
-        cx, cy = self.game.width // 2, int(top * 0.52)
-        # Pot and batter (mixed from the chosen berries' flavors).
-        pygame.draw.ellipse(screen, (40, 40, 45), (cx - 230, cy - 120, 460, 260))
-        pygame.draw.ellipse(screen, (90, 90, 100), (cx - 210, cy - 105, 420, 220), 6)
-        berries = self.berries if self.phase in ("COOK", "STIR") else self.selected
-        if berries:
-            cols = [FLAVOR_COLOR[max(BERRIES[b], key=BERRIES[b].get)] for b in berries]
-            mix = tuple(sum(c[i] for c in cols) // len(cols) for i in range(3))
-            pygame.draw.ellipse(screen, mix, (cx - 190, cy - 90, 380, 190))
-            # Spoon swirls faster as the batter thickens.
-            speed = 1 + self.stage() if self.phase in ("COOK", "STIR") else 0.5
-            ang = pygame.time.get_ticks() / 1000 * speed * 2
-            sx, sy = cx + int(120 * math.cos(ang)), cy + int(55 * math.sin(ang))
-            pygame.draw.line(screen, (200, 170, 120), (sx, sy), (sx + 40, sy - 170), 10)
-            pygame.draw.circle(screen, (200, 170, 120), (sx, sy), 14)
-        font = self.game.assets.fonts["caption"]
+        cx, f = self.game.width // 2, self.game.assets.fonts
+        _cloth(self.game, screen)
+        cooking = self.phase in ("COOK", "STIR")
+        berries = self.berries if cooking else self.selected
+        batter = self.stage() if cooking else 0
+        cook_games.draw_pot(self.game, screen, (cx, POT_Y), batter, batter, self.spoon if cooking else None, POT_SCALE, cloth=False)
+        for i, b in enumerate(berries if not cooking or self.stir == 0 else ()):   # (the berries, till they've melted in)
+            a = i * math.tau / max(1, len(berries)) - math.pi / 2 + (self.spoon.angle * 0.6 if cooking else 0)
+            img = self.game.assets.get_item_image(b)
+            if img:
+                img = pygame.transform.scale(img, (72, 72))
+                screen.blit(img, img.get_rect(center=(cx + int(90 * math.cos(a)), POT_Y + int(90 * math.sin(a)))))
         if self.phase == "SELECT":
-            msg = f"Choose up to {MAX_BERRIES_PER_POFFIN} different berries, then COOK!"
-            Utils.draw_text_outline(screen, msg, self.game.assets.fonts["label"], WHITE, cx, 60)
+            rpg.ribbon(screen, cx, 14, "CHOOSE UP TO %d BERRIES" % MAX_BERRIES_PER_POFFIN, f["button"], (200, 110, 60))
             if self.selected:
                 text = "In the pot: " + ", ".join(f"{berry_name(b)} ({berry_label(b)})" for b in self.selected)
-                Utils.draw_text_outline(screen, text, font, GOLD, cx, 100)
+                box = pygame.Rect(0, 0, f["caption"].size(text)[0] + 60, 44)
+                box.midtop = (cx, 82)
+                rpg.gilded_frame(screen, box, (200, 110, 60), gems=False)
+                rpg.ink_text(screen, text, f["caption"], cx, box.centery, align="center")
         else:
-            stage_no = self.stage() + 1
-            Utils.draw_text_outline(screen, f"STAGE {stage_no}/{len(COOK_STAGES)}", self.game.assets.fonts["label"],
-                                    WHITE, cx, 60)
-            if self.phase == "STIR":
-                ratio = self.time_left() / self.limit
-                bar = pygame.Rect(cx - 250, 95, 500, 22)
-                pygame.draw.rect(screen, BLACK, bar, border_radius=8)
-                fill = bar.copy()
-                fill.width = int(bar.width * ratio)
-                color = GREEN if ratio > 0.5 else GOLD if ratio > 0.25 else RED
-                pygame.draw.rect(screen, color, fill, border_radius=8)
-            score = f"Stirs {self.good}   Perfect {self.quick}   Spills/Burns {self.mistakes}"
-            Utils.draw_text_outline(screen, score, font, WHITE, cx, top - 30)
+            rpg.ribbon(screen, cx, 14, "STAGE %d / %d" % (self.stage() + 1, len(COOK_STAGES)), f["button"], (200, 110, 60))
+            side = pygame.Rect(24, 96, 250, 176)
+            rpg.gilded_frame(screen, side, (200, 110, 60))
+            for k, (name, n) in enumerate((("Good", self.good), ("Perfect", self.quick), ("Spills, burns", self.mistakes))):
+                rpg.ink_text(screen, name, f["caption"], side.x + 24, side.y + 40 + k * 46)
+                rpg.gold_text(screen, str(n), f["label"], side.right - 24, side.y + 40 + k * 46, align="right")
+            if self.game_on:
+                cook_games.draw_way(self.game, screen, (cx, POT_Y - 10), self.way, 3)
+                self._draw_gauge(screen, f)
         if not self.dialogue_box.visible and self.phase != "STIR":
             Utils.draw_textbox(screen, *self.box_rect)
         self.game.ui_manager.draw(screen)
+
+    def _draw_gauge(self, screen, f):
+        bar = self.box_rect.inflate(-32, -20)
+        rpg.gilded_frame(screen, bar, (200, 110, 60))
+        words = {"good": ("Just right!", rpg.GOLD_LIGHT), "slow": ("Stir faster!", (150, 190, 250)), "fast": ("Slow down!", (250, 140, 110))}
+        word, col = words[self.game_on.state()]
+        if self.spoon.spin * self.way < -0.15:
+            word, col = "The other way!", (250, 140, 110)
+        rpg.ink_text(screen, COOK_STAGES[self.stage()][0], f["label"], bar.x + 32, bar.y + 36)
+        rpg.gold_text(screen, word, f["label"], bar.right - 32, bar.y + 36, align="right", color=col)
+        self.game_on.draw_bar(screen, pygame.Rect(bar.x + 32, bar.y + 66, bar.w - 64, 34))
+        if self.last_result:
+            rpg.ink_text(screen, self.last_result, f["caption"], bar.centerx, bar.bottom - 26, align="center", color=rpg.INK_DIM)
 
 
 # ---------------------------------------------------------------------------

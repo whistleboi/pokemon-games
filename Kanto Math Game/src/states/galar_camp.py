@@ -2,7 +2,7 @@
 
 The menu-era camp (src/states/camp.py) keeps its tent and REST; in Galar its COOK CURRY takes a key ingredient (or
 none) and one to ten Berries, cooks in Shield's three stages - Fan the Flames!, Give It a Good Stirring!, Put Your Heart
-into It! - each a timed sum here (as the camp's stirs were), and the CURRY DEX lists every kind made.
+into It! - played as mini-games (src/ui/cook_games.py, 12-20), and the CURRY DEX lists every kind made.
 Batch 2 (12-15): opened from the MENU on a walked route (Shield's X-menu Camp: src/world/galar_curry.menu_camp); the camp
 is a 3D stage - the route's own live scene where you stand, Shield's tent, pot and firebase models stood in it
 (kanto_handoff/galar_rom_tools/swcampprop.py -> assets/3d/unova/prop_gl_camp_*.npz), your party's walking sprites round
@@ -13,13 +13,12 @@ join you (galar_curry.gift / joiner).
 import math
 import pygame
 
-from src.states.camp import CampState, STIR_TIME_MS
+from src.states.camp import CampState, STAGES
 from src.states.poffin import _button_row
 from src.config import RED, GRAY, GOLD
 from src.world import galar_curry as gc
+from src.ui import rpg
 from src.utils import Utils
-
-STAGES = ("Fan the Flames!", "Give It a Good Stirring!", "Put Your Heart into It!")
 
 
 def _pick(state, title, rows, chose):
@@ -135,15 +134,7 @@ class GalarCampState(CampState):
         self.phase = "COOK"
         what = ("The %s and " % self._label(self.ingredient) if self.ingredient else "") + \
             "%d Berr%s went into the pot!" % (len(self.berries), "y" if len(self.berries) == 1 else "ies")
-        self.say([what, STAGES[0]], self.ask)
-
-    def _next(self, msg):
-        self.math_ui.set_visibility(False)
-        self.phase = "COOK"
-        self.stir += 1
-        if self.stir >= len(STAGES):
-            return self.say([msg], self.finish)
-        self.say([msg, STAGES[self.stir]], self.ask)
+        self.say([what], self.cook_stage)
 
     def finish(self):
         cls = gc.rating(self.good + self.quick, 2 * len(STAGES))
@@ -292,17 +283,9 @@ class GalarCampState(CampState):
             return self._draw_flat()
         cx = self.game.width // 2
         fonts = self.game.assets.fonts
-        Utils.draw_text_outline(screen, self.title(), fonts["big"], GOLD, cx, 50)
-        if self.phase == "STIR":
-            from src.config import BLACK, GREEN, RED as _R
-            ratio = max(0.0, min(1.0, self.time_left() / float(STIR_TIME_MS)))
-            bar = pygame.Rect(cx - 250, 95, 500, 22)
-            pygame.draw.rect(screen, BLACK, bar, border_radius=8)
-            fill = bar.copy()
-            fill.width = int(bar.width * ratio)
-            pygame.draw.rect(screen, GREEN if ratio > 0.5 else GOLD if ratio > 0.25 else _R, fill, border_radius=8)
-        if self.phase == "STIR" and self.stir < len(STAGES):
-            Utils.draw_text_outline(screen, STAGES[self.stir], fonts["label"], GOLD, cx, 140)
+        rpg.ribbon(screen, cx, 14, self.title(), fonts["button"], (70, 150, 90))
+        if self.game_on:
+            self.draw_cooking(screen)
         if self.result and self.phase == "COOK":   # (the curry, served: Shield's picture of it)
             pic = self._curry_pic(self.result[0])
             if pic is not None:
@@ -316,9 +299,6 @@ class GalarCampState(CampState):
     def _draw_flat(self):
         super().draw()
         screen = self.game.screen
-        if self.phase == "STIR" and self.stir < len(STAGES):
-            Utils.draw_text_outline(screen, STAGES[self.stir], self.game.assets.fonts["label"], GOLD,
-                                    self.game.width // 2, 180)
         if self.result and self.phase == "COOK":
             pic = self._curry_pic(self.result[0], 220)
             if pic is not None:
@@ -457,7 +437,7 @@ class CampVisitState(GalarCampState):
         for name, bs in self.theirs:
             kinds = sorted(set(bs), key=bs.index)
             what.append("%s added %s!" % (name, " and ".join("%d %s" % (bs.count(b), self._label(b)) for b in kinds)))
-        self.say(what + [STAGES[0]], self.ask)
+        self.say(what, self.cook_stage)
 
     def more(self):
         from src.world import galar_camps as cs

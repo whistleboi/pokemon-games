@@ -2,6 +2,9 @@
 # Berries, Bulbapedia's 151 kinds and rarity rules, the taste ratings, the Curry Dex; the Galar camp cooks it
 # (src/world/galar_curry.py, src/states/galar_camp.py). Lean: no save.
 #   bash dev/checks/run.sh galar_g15
+import sys as _sysL
+_sysL.path.insert(0, "dev/checks")
+import cook_play_lib as _LB
 from src.states.overworld import CityState, PlayState   # noqa: F401 (unova_lib's town() uses them)
 from src.world import galar_curry as gc
 
@@ -57,11 +60,11 @@ for _ in range(2):
 g.current_state.pick("cook")
 check(story.inventory.get("SAUSAGES", 0) == 0 and story.inventory.get("PECHA_BERRY") == 1 and c.phase == "COOK",
       "the ingredient and two Berries go in the pot")
-for _k in range(3):   # (the three stages, each answered at once)
-    c.ask()
-    c.on_answer(c.options.index(c.answer))
+for _k in range(3):   # (Shield's three stages, played well: fan, stir, heart)
+    c.dialogue_box.callback()
+    _LB.cook_play(c)
 c.dialogue_box.callback()   # (the last line said: the curry's ready)
-check(c.result and c.result[0] == 10 and c.result[2] == 4, f"three quick stages: Sweet Sausage Curry, Charizard Class ({c.result})")
+check(c.result and c.result[0] == 10 and c.result[2] == 4, f"three stages played perfectly: Sweet Sausage Curry, Charizard Class ({c.result})")
 check(p.current_hp == p.get_max_hp() and not p.status, "everyone healed and cured")
 check(gc.dex(story).get("10", {}).get("best") == c.result[2] and gc.dex(story)["10"]["with"] == 812, "into the Curry Dex, with your Pokemon")
 c.show_menu()

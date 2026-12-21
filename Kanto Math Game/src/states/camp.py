@@ -2,24 +2,27 @@
 """
 Galar camping: SET UP CAMP on a Galar route or in the Wild Area.
   REST        heals the whole party and cures status (once per day at each spot)
-  COOK CURRY  up to 3 berries go in the pot, then three timed math stirs. The
+  COOK CURRY  up to 3 berries go in the pot, then Shield's three stages (12-20: no
+              math): fan the flames, stir, put your heart into it. The
               curry's class (Koffing to Charizard) sets the bonus: every class heals
               and cures, better ones also give XP and a little affection.
 """
 import datetime
 import math
-import random
 import pygame
 
 from src.states.poffin import _MenuState, _button_row
+from src.ui import cook_games, rpg, show_art
 from src.utils import Utils
-from src.config import WHITE, BLACK, GOLD, RED, GREEN, GRAY
+from src.config import WHITE, RED, GREEN, GRAY
 from src.pokemon.poffin import BERRIES, berry_name
 from src.pokemon import moves as movelib, affection, items
 from src.world import levels
 
-STIRS = 3
-STIR_TIME_MS = 7000
+STAGES = ("Fan the Flames!", "Give It a Good Stirring!", "Put Your Heart into It!")
+STAGE_HOW = ("Press again and again! Keep the fire in the green.",
+             "Drag in circles, or hold an arrow key. Keep it in the green.", "Press as the ring meets the heart!")
+STIR_BAND, STIR_MS = (0.6, 1.6), 6000
 MAX_BERRIES = 3
 # (name, points needed, share of a level in XP, affection)
 CURRY_CLASSES = (("Koffing", 0, 0.0, 0), ("Wobbuffet", 2, 0.25, 2), ("Milcery", 4, 0.5, 4),
@@ -31,6 +34,7 @@ def curry_class(points):
 
 
 class CampState(_MenuState):
+    scenery = None
     def __init__(self, game, previous_state):
         super().__init__(game, previous_state)
         self.area = self.story.current_area_key
@@ -111,39 +115,43 @@ class CampState(_MenuState):
         self.phase = "COOK"
         added = (", ".join(berry_name(b) for b in self.berries) + " went into the pot!") if self.berries \
             else "No berries... it'll be a plain curry."
-        self.say([added, "Fan the flames and stir! Answer fast for a better curry."], self.ask)
+        self.say([added], self.cook_stage)
 
-    def ask(self):
-        self.put_problem(self.game.states["play"].generate_math_set(0, num_options=4), "STIR")
+    def cook_stage(self):
+        """Shield's next stage: fan, stir or heart."""
+        self.phase = "STIR"
+        self.spoon = cook_games.Spoon((self.game.width // 2, self.box_rect.top // 2 + 40))
+        self.play_game((cook_games.FanGame, lambda: cook_games.StirGame(self.spoon, STIR_BAND, STIR_MS), cook_games.HeartGame)[self.stir](),
+                  self.cooked)
 
-    def time_left(self):
-        return max(0, STIR_TIME_MS - (pygame.time.get_ticks() - self.asked_at))
-
-    def on_answer(self, index):
-        if self.phase != "STIR":
-            return
-        elapsed = pygame.time.get_ticks() - self.asked_at
-        from src.core import math_off
-        if math_off.on(self.game):   # (math OFF: a plain right answer, not a quick one - 12-17)
-            elapsed = STIR_TIME_MS * 3 // 4
-        if self.options[index] != self.answer:
-            msg = "The curry splattered a bit!"
-        elif elapsed > STIR_TIME_MS:
-            msg = "The bottom scorched a little..."
-        else:
-            self.good += 1
-            if elapsed <= STIR_TIME_MS / 2:
-                self.quick += 1
-                msg = "Perfect stir! It smells amazing!"
-            else:
-                msg = "Nice stir!"
-        self._next(msg)
-
-    def _next(self, msg):
-        self.math_ui.set_visibility(False)
+    def cooked(self):
+        g = self.game_on
+        grade = g.grade()
+        self.good += grade > 0
+        self.quick += grade == 2
+        msg = ("Perfect! It smells amazing!" if grade == 2 else "Nice! It's coming along." if grade else
+               ("The fire got away from you...", "The curry splattered a bit!" if self.stir == 1 and g.spilled() else
+                "The bottom scorched a little...", "Your heart wasn't quite in it...")[self.stir])
         self.phase = "COOK"
         self.stir += 1
-        self.say([msg], self.finish if self.stir >= STIRS else self.ask)
+        self.say([msg], self.finish if self.stir >= len(STAGES) else self.cook_stage)
+
+    def draw_cooking(self, screen):
+        """The stage being played, over the camp."""
+        f, g, k = self.game.assets.fonts, self.game_on, self.stir
+        cx = self.game.width // 2
+        rpg.ribbon(screen, cx, 84, STAGES[k], f["button"], (210, 120, 40), min_w=460)
+        bar = self.box_rect.inflate(-32, -20)
+        rpg.gilded_frame(screen, bar, (210, 120, 40))
+        rpg.ink_text(screen, STAGE_HOW[k], f["label"], bar.centerx, bar.y + 36, align="center")
+        if k < 2:
+            g.draw_bar(screen, pygame.Rect(bar.x + 32, bar.y + 76, bar.w - 64, 38))
+        else:
+            g.draw(screen, (cx, self.box_rect.top // 2 + 60), show_art.pic(self.game, "contest/heart", 4))
+        if k == 1:
+            cook_games.draw_way(self.game, screen, self.spoon.center, 1, 3)
+            a = self.spoon.angle
+            pygame.draw.circle(screen, rpg.GOLD_LIGHT, (int(self.spoon.center[0] + 128 * math.cos(a)), int(self.spoon.center[1] + 128 * math.sin(a))), 14)
 
     def finish(self):
         name, _, share, love = curry_class(self.good + self.quick + len(self.berries))
@@ -175,15 +183,9 @@ class CampState(_MenuState):
 
     def leave(self):
         self.set_buttons([])
-        self.drop_problem()
         if hasattr(self.previous_state, "is_resuming"):
             self.previous_state.is_resuming = True
         self.game.change_state(self.previous_state)
-
-    def update(self):
-        super().update()
-        if self.phase == "STIR" and self.time_left() <= 0:
-            self._next("The bottom scorched a little...")
 
     def start(self):
         self.game.ui_manager.add_element(self.dialogue_box)
@@ -193,46 +195,38 @@ class CampState(_MenuState):
         screen = self.game.screen
         top = self.box_rect.top
         w = self.game.width
-        screen.fill((25, 35, 70))
-        rnd = random.Random(7)
-        for _ in range(60):
-            pygame.draw.circle(screen, (230, 230, 255), (rnd.randrange(w), rnd.randrange(int(top * 0.5))), 1)
-        pygame.draw.rect(screen, (50, 95, 55), (0, int(top * 0.55), w, top))
-        # Tent
-        tx, ty = int(w * 0.25), int(top * 0.75)
-        pygame.draw.polygon(screen, (210, 80, 60), [(tx - 150, ty), (tx + 150, ty), (tx, ty - 190)])
-        pygame.draw.polygon(screen, (60, 30, 30), [(tx - 35, ty), (tx + 35, ty), (tx, ty - 90)])
-        # Campfire with a flickering flame and the pot
-        fx, fy = w // 2, int(top * 0.8)
-        for i in range(3):
-            pygame.draw.line(screen, (110, 70, 40), (fx - 50, fy + 10 - i * 4), (fx + 50, fy - 10 + i * 4), 8)
-        flick = 6 * math.sin(pygame.time.get_ticks() / 90)
-        pygame.draw.polygon(screen, (255, 140, 30), [(fx - 35, fy), (fx + 35, fy), (fx, fy - 80 - flick)])
-        pygame.draw.polygon(screen, (255, 220, 80), [(fx - 18, fy), (fx + 18, fy), (fx, fy - 45 - flick)])
+        if self.scenery is None:   # (the route's own battle scenery, by the time of day)
+            bg = self.game.assets.get_random_battle_background("outdoor", self.story.current_area_key or "")
+            self.scenery = pygame.transform.smoothscale(bg, (w, top)) if bg else pygame.Surface((w, top))
+            if not bg:
+                self.scenery.fill((50, 95, 55))
+        screen.blit(self.scenery, (0, 0))
+        # Shield's own tent, fire and pot (kanto_handoff/unova_map_tools/camp_art.py)
+        ground = top - 60
+        show_art.blit(screen, show_art.pic(self.game, "camp/tent"), midbottom=(int(w * 0.2), ground))
+        fx = w // 2
+        glow = pygame.Surface((240, 110), pygame.SRCALPHA)
+        flick = int(26 * math.sin(pygame.time.get_ticks() / 110))
+        pygame.draw.ellipse(glow, (255, 150, 40, 90 + flick), glow.get_rect())
+        pygame.draw.ellipse(glow, (255, 210, 90, 100 + flick), glow.get_rect().inflate(-90, -44))
+        screen.blit(glow, glow.get_rect(center=(fx, ground - 34)))
+        show_art.blit(screen, show_art.pic(self.game, "camp/fire"), midbottom=(fx, ground))
         if self.phase in ("COOK", "STIR"):
-            pygame.draw.ellipse(screen, (40, 40, 45), (fx - 90, fy - 150, 180, 90))
-            pygame.draw.ellipse(screen, (200, 130, 40), (fx - 75, fy - 140, 150, 50))
+            show_art.blit(screen, show_art.pic(self.game, "camp/pot", 2), midbottom=(fx, ground + 6))
         # The party around the fire
         team = [p for p in self.story.player_team if p and p.image]
         for i, p in enumerate(team):
-            img = pygame.transform.scale(p.image, (110, 110))
+            img = pygame.transform.scale(p.image, (120, 120))
             x = int(w * 0.62) + (i % 3) * 120
-            y = int(top * 0.5) + (i // 3) * 110 + int(4 * math.sin(pygame.time.get_ticks() / 300 + i))
+            y = ground - 210 + (i // 3) * 100 + int(4 * math.sin(pygame.time.get_ticks() / 300 + i))
             screen.blit(img, (x, y))
         cx = w // 2
-        Utils.draw_text_outline(screen, "CAMP", self.game.assets.fonts["big"], GOLD, cx, 50)
+        rpg.ribbon(screen, cx, 14, "CAMP", self.game.assets.fonts["button"], (70, 150, 90))
         if self.phase == "BERRIES":
             msg = f"Add up to {MAX_BERRIES} berries (or none), then COOK!"
             Utils.draw_text_outline(screen, msg, self.game.assets.fonts["label"], WHITE, cx, 100)
-        if self.phase == "STIR":
-            ratio = self.time_left() / STIR_TIME_MS
-            bar = pygame.Rect(cx - 250, 95, 500, 22)
-            pygame.draw.rect(screen, BLACK, bar, border_radius=8)
-            fill = bar.copy()
-            fill.width = int(bar.width * ratio)
-            pygame.draw.rect(screen, GREEN if ratio > 0.5 else GOLD if ratio > 0.25 else RED, fill, border_radius=8)
-            Utils.draw_text_outline(screen, f"STIR {self.stir + 1}/{STIRS}", self.game.assets.fonts["label"],
-                                    WHITE, cx, 140)
+        if self.game_on:
+            self.draw_cooking(screen)
         if not self.dialogue_box.visible and self.phase != "STIR":
             Utils.draw_textbox(screen, *self.box_rect)
         self.game.ui_manager.draw(screen)
