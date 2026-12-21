@@ -7,6 +7,9 @@ Orre and the far north) is ours.
 
     python dev/builders/painted_world.py "<sources>/maps" [out.png]
 
+    python dev/builders/painted_world.py "<sources>/maps" --wire   (into the game: assets/graphics/region_maps/world_painted.jpg and
+        map_points.json's "world": each region's boxes on it and how its own Town Map's spots carry over, for src/states/world_map.py)
+
 Reading a region's shape from its tracing takes a few seconds each: they are kept in <sources>/maps/world/<region>.npy
 (delete one after its tracing or colour rules change).
 """
@@ -127,6 +130,11 @@ CLOUDS = [(1800, 190, 130), (2470, 60, 200), (700, 60, 170), (1230, 1380, 170), 
 BEASTS = [(321, 735, 900, 100, .30), (249, 735, 482, 88, .30), (130, 870, 1335, 84, .34), (131, 1790, 1090, 70, .34), (279, 1690, 330, 66, .30), (226, 2290, 765, 60, .3), (382, 90, 1240, 96, .3)]
 
 
+BOXES = {"PALDEA": [[1368, 238, 1626, 456]]}   # (filled by world(); Kitakami's land is ours, under the regions)
+# how a spot on a region's own Town Map (its 1920-wide picture) carries over here: [box on that map or None, scale, a point there, where it goes]
+PARTS = {"PALDEA": [[[0, 0, 1330, 1364], *AT["paldea"]], [[1330, 0, 1920, 700], .345, (1633, 341), (1497, 355)], [[1330, 700, 1920, 1364], .2, (1640, 1000), (2448, 778)]]}
+
+
 def classes(name, maps):
     """Each spot of a region's painted map, at half its size: sea, land, highland, snow, wood, desert or bare rock."""
     kept = os.path.join(maps, "world", name + ".npy")
@@ -202,6 +210,9 @@ def world(maps):
         X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(w, x0 + tw), min(h, y0 + th)
         part = pick[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0]
         dst = c[Y0:Y1, X0:X1]
+        ys, xs = np.nonzero(part > 0)
+        if len(xs):   # (where the region lies: a tap there opens its own map)
+            BOXES.setdefault("PALDEA" if box else n.upper(), []).append([round((X0 + xs.min()) / Z), round((Y0 + ys.min()) / Z), round((X0 + xs.max()) / Z), round((Y0 + ys.max()) / Z)])
         if n in ("unova", "orre") and not box:   # (its bays and rivers too: the land between runs up to its edges)
             dst[:] = part
         else:
@@ -440,5 +451,25 @@ def paint(maps):
     return Image.alpha_composite(img, title).convert("RGB").resize((W, H), Image.LANCZOS)
 
 
+def wire(img):
+    """Into the game: the picture, and map_points.json's "world" entry."""
+    import json
+    assets = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets")
+    img.save(os.path.join(assets, "graphics", "region_maps", "world_painted.jpg"), quality=90)
+    mp = os.path.join(assets, "data", "map_points.json")
+    with open(mp, encoding="utf-8") as f:
+        data = json.load(f)
+    files = {k: e.get("file") for k, e in data["region_maps"].items()}
+    parts = {n.upper(): [[None, s, list(at), list(to)]] for n, (s, at, to) in AT.items()} | {k: [[b, s, list(at), list(to)] for b, s, at, to in v] for k, v in PARTS.items()}
+    data["world"] = {"file": "graphics/region_maps/world_painted.jpg", "size": [W, H], "boxes": BOXES,
+                     "parts": {k: {"file": files.get(k), "parts": v} for k, v in parts.items()}, "same": {"HISUI": "SINNOH"}}
+    with open(mp, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(data, indent=1, ensure_ascii=False))
+
+
 if __name__ == "__main__":
-    paint(sys.argv[1]).save(sys.argv[2] if len(sys.argv) > 2 else "world_painted.png")
+    img = paint(sys.argv[1])
+    if "--wire" in sys.argv:
+        wire(img)
+    else:
+        img.save(sys.argv[2] if len(sys.argv) > 2 else "world_painted.png")

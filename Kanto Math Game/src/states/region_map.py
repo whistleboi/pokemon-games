@@ -6,6 +6,7 @@ assets/data/map_points.json puts them (dev/builders/build_map_points.py).
 
 - TOWN MAP: where you are (a blinking marker), the towns you've visited, and the town your
   active Journal mission points to (a gold marker, see src/world/guide.py).
+- WORLD (12-21): the last page, every region painted together (src/states/world_map.py); a tap opens a region you've been to.
 - HISUI (12-15): Legends: Arceus's own maps, the whole region and each land's (src/states/hisui_map.py).
 - KANTO, JOHTO (12-17): each region's own shape painted in Hisui's style (dev/builders/painted_map.py, "look": "painted"; every region to follow).
 - FLY: tap a town you've visited, then FLY. LIST opens the town list (FlyState) instead.
@@ -16,7 +17,7 @@ import os
 
 import pygame
 
-from src.states import frlg_map, hisui_map, map_names
+from src.states import frlg_map, hisui_map, map_names, world_map
 from src.states.base import GameState
 from src.config import WHITE, GOLD, GREEN
 
@@ -119,6 +120,9 @@ class RegionMapState(GameState):
         self.hover_land = None
         order = list(data.get("views", {}))
         self.views = sorted((v for v in views if v), key=lambda v: (v != here_view, order.index(v)))
+        if world_map.ready(game) and len(self.views) > 1:   # (the whole world, after every region's own page, once there are two)
+            self.views.append(world_map.VIEW)
+        self.hover_region = None
         self.view_idx = 0
         self.selected = None
         self.hover = None
@@ -160,6 +164,8 @@ class RegionMapState(GameState):
     def _region_map(self):
         """This region's own town map: (image, {area: [x, y]}), or None (it uses the world map)."""
         entry = map_data(self.game).get("region_maps", {}).get(self.view) if self.view else None
+        if self.view == world_map.VIEW:
+            entry = world_map.entry(self.game)
         if self.view == hisui_map.VIEW and entry:
             if self.land is None:
                 img = hisui_map.whole(self.game)
@@ -174,7 +180,7 @@ class RegionMapState(GameState):
             except (pygame.error, FileNotFoundError):
                 _IMAGES[entry["file"]] = None
         img = _IMAGES[entry["file"]]
-        return (img, points_of(entry, self.era)) if img else None
+        return (img, {} if self.view == world_map.VIEW else points_of(entry, self.era)) if img else None
 
     def _layout(self):
         """Scale this region's map (its own, or its part of the world map) to fit under the title bar."""
@@ -195,7 +201,7 @@ class RegionMapState(GameState):
         if own and frlg_map.entry(self) and self.scale >= 1:   # (a game's own pixel map: whole pixels)
             self.scale = int(self.scale)
         w, h = int((x1 - x0) * self.scale), int((y1 - y0) * self.scale)
-        painted = self.view == hisui_map.VIEW or (map_data(self.game).get("region_maps", {}).get(self.view) or {}).get("look") == "painted"
+        painted = self.view in (hisui_map.VIEW, world_map.VIEW) or (map_data(self.game).get("region_maps", {}).get(self.view) or {}).get("look") == "painted"
         grow = pygame.transform.smoothscale if painted else pygame.transform.scale
         self.map_img = grow(crop, (w, h))  # crisp pixel art, like the games (Hisui's and Johto's are paintings - 12-17)
         self.map_rect = self.map_img.get_rect(center=((self.side_rect.x - 8) // 2 + 4, self.TOP + 8 + area_h // 2))
@@ -243,7 +249,7 @@ class RegionMapState(GameState):
                 return
         self.land = None   # (a land opened by a tap in Fly closes as you turn the page)
         self.view_idx = (self.view_idx + step) % len(self.views)
-        self.selected = self.hover = self.hover_land = None
+        self.selected = self.hover = self.hover_land = self.hover_region = None
         self.btn_fly.set_visibility(False)
         self._layout()
 
@@ -297,7 +303,13 @@ class RegionMapState(GameState):
                 self.hover = self._hit(event.pos)
                 self.hover_pos = event.pos
                 self.hover_land = self._land_under(event.pos)
+                self.hover_region = world_map.under(self, event.pos) if self.view == world_map.VIEW else None
             elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                if self.view == world_map.VIEW:
+                    self.hover_region = world_map.under(self, event.pos)
+                    if world_map.tap(self, event.pos):
+                        return
+                    continue
                 land = self._land_under(event.pos)
                 if land is not None:
                     self.hover_land = land
@@ -382,6 +394,8 @@ class RegionMapState(GameState):
     def _picked(self):
         """(name, (x, y) on the screen, area key) of the place the panel shows: picked, pointed at, else where you are."""
         here = self.game.story_manager.current_area_key
+        if self.view == world_map.VIEW:
+            return world_map.picked(self)
         if self.view == hisui_map.VIEW:
             if self.land is None:
                 i = self.hover_land if self.hover_land is not None else hisui_map.land_of(self.game, here)
@@ -518,7 +532,11 @@ class RegionMapState(GameState):
         if entry.get("labels"):
             map_names.draw(self.game, screen, entry, self.map_rect, self.scale)
 
-        if self.view == hisui_map.VIEW:
+        if self.view == world_map.VIEW:
+            words = world_map.hint(self)
+            world_map.draw(self, screen)
+            self.draw_side(screen, world_map.rows(self))
+        elif self.view == hisui_map.VIEW:
             words = hisui_map.hint(self)
             hisui_map.draw(self, screen)
         elif frlg_map.entry(self):
