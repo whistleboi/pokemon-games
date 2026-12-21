@@ -20,7 +20,10 @@ PRESS = 25.0                          # (ms at the press of the button itself, b
 
 def _here(state):
     run = getattr(state, "run", None)
-    return (state.area_key, run.index if run is not None else getattr(state, "room", None))
+    if run is not None:
+        return (state.area_key, run.index)
+    return (state.area_key, getattr(state, "room", None), id(getattr(state, "town_map", None)))   # (the map too: a town that
+    #  changes to another of its maps - Shamouti's storm breaking - left a search half done on the old one's rooms, 12-20)
 
 
 def _key(state):
@@ -101,6 +104,9 @@ def finish(state):
         return
     d = state.__dict__
     d["_look_job"] = None
+    if d["_look_here"] != _here(state):   # (begun in another room, or on another of the town's maps, 12-20)
+        job.stop()
+        return
     job.run()
     d["_look_hit"], d["_look_at"] = (d["_look_here"], d["_look_stamp"], job.value), pygame.time.get_ticks()   # (kept: Q uses it)
 
