@@ -25,6 +25,123 @@ LEVEL_STEP = 1.5     # (tiles: more than this between two neighbours' ground is 
 LIFT_STEP = 10.0     # (tiles: more than this is a lift carrying you, not a drop: 11-22, as walk_town)
 
 
+def ground(sc, f, grid, cam, art, key=None):
+    """The ground's heights over a route floor's open tiles (RouteLive._dl_height's, worked out once a visit; 12-18 its own
+    function, so the seamless trial can work out the next area's on a worker thread while you walk - src/world/seamless.py).
+    The same answer is kept on the scene for the same tiles (sc._wh_kept), so coming back or arriving finds it ready."""
+    lift, k = cam.get("lift") or [], float(cam.get("lift_k") or 1.0) or 1.0
+    base = float(cam.get("base") or 0.0)
+    near = lambda a, b: float(lift[b][a]) / k + base if 0 <= b < len(lift) and 0 <= a < len(lift[b]) else None
+    _g = grid
+    _ch = lambda t: _g[t[1]][t[0]] if t[1] < len(_g) and t[0] < len(_g[t[1]]) else "."
+    _sea = "o~x" + "".join(art.get("surf_exits") or ())   # (12-09: a map's sea ways out are water too - Paldea's seas; else the baked heights didn't match and were worked out again)
+    _wet = {tuple(t) for t in art.get("wet") or ()}   # (people in the water)
+    mine = key   # (by the place, its grid compared: each visit's grid is a copy of the map's - the worker's too)
+    tiles, exs = [r[:f.w] for r in f.tiles[:f.h]], tuple(sorted(f.exits))
+    whole = _WHOLE.get(mine)
+    if (whole is not None and whole[0] == tiles and whole[1] == exs and whole[2] == (_sea, frozenset(_wet))
+            and (whole[4] is grid or whole[4] == grid)):   # (the floor as
+        _ts, high, low, hk = whole[3]   # it was last time, the worker's or a visit's: its tiles and their key as they were -
+    else:                               #  12-18, Galar's Wild Area: 80,000 tiles listed and hashed again on the step in)
+        _ts, high, low = _open_rows(f, _ch, _sea, _wet, mine, grid)
+        hk = (hash(tuple(_ts)), hash(tuple(high)), hash(tuple(low)))
+        if len(_WHOLE) > 16 and mine not in _WHOLE:
+            _WHOLE.pop(next(iter(_WHOLE)))
+        _WHOLE[mine] = (tiles, exs, (_sea, frozenset(_wet)), (_ts, high, low, hk), grid)
+    kk = "%s|%s|%d|%d|%d|%d" % (key[0] if key else "", key[1] if key else "", hk[0], hk[1], hk[2], len(lift))
+    kept = sc.__dict__.get("_wh_kept")
+    if kept is None:
+        kept = sc._wh_kept = _baked_ground(sc)
+    if kk not in kept:
+        kept[kk] = _patched(sc, kept, kk, _ts, near, high, low) or sc.walk_heights(_ts, near, high=high, low=low)
+    return kept[kk]
+
+
+_WHOLE = {}   # ((grid, area) -> (tiles, ways out, (sea, wet), (open, high, low, their hashes))): ground()'s last answer whole
+_ROWS = {}   # ((grid, area) -> [(row, its exits, (open, high, low))]: ground()'s tiles row by row, kept)
+
+
+def _open_rows(f, _ch, sea, wet, mine, grid=None):
+    """ground()'s open tiles (f.walkable's own test, or a way out), the bridge decks and the water among them, in reading order.
+    Kept row by row for the place: a floor made again with a gate opened reads only that row again (12-18, Jordan "cut
+    pauses": Galar's Wild Area, 80,000 tiles, 50 ms on the step in)."""
+    from src.dungeon.core import WALL as _W, WATER as _A
+    _ex = f.exits
+    ex_rows = {}
+    for (x, y) in _ex:
+        ex_rows.setdefault(y, []).append(x)
+    old, was = _ROWS.get(mine) or ([], None)
+    if was is not grid and was != grid:   # (another grid: nothing of it holds)
+        old = []
+    rows, ts, high, low = [], [], [], []
+    for y, row in enumerate(f.tiles[:f.h]):
+        row = row[:f.w]
+        ey = tuple(sorted(ex_rows.get(y, ())))
+        got = old[y] if y < len(old) and old[y][0] == row and old[y][1] == ey else None
+        if got is None:
+            eys = set(ey)
+            o = [(x, y) for x, c in enumerate(row) if (c != _W and c != _A) or x in eys]
+            got = (row, ey, (o, [t for t in o if _ch(t) in "|;"], [t for t in o if _ch(t) in sea or t in wet]))
+        rows.append(got)
+        ts += got[2][0]
+        high += got[2][1]
+        low += got[2][2]
+    if len(_ROWS) > 16 and mine not in _ROWS:
+        _ROWS.pop(next(iter(_ROWS)))
+    _ROWS[mine] = (rows, grid)
+    return ts, high, low
+
+
+def _patched(sc, kept, kk, ts, near, high, low, most=64):
+    """The heights of a floor a few tiles off one kept for the same place (a gate opened, a rock gone, after the floor was
+    made: the copy worked out ahead on the way in had them shut - 12-18, Jordan "cut pauses"; a whole route again took up
+    to a second on the step in): the kept one's, and the new tiles worked out with their neighbours round them. None:
+    nothing near enough kept."""
+    head = kk.split("|")[:2]
+    if (getattr(sc, "_pre", None) or {}).get("pre_wh") is not None:   # (its heights stored a tile at a time: any number
+        most = 2000                                                   #  patched is exact - Paldea's road was 74 off, 12-20)
+    have = set(ts)
+    best, miss = None, None
+    for k, v in list(kept.items()):
+        if k == kk or k.split("|")[:2] != head or not isinstance(v, dict):
+            continue
+        m = [t for t in ts if t not in v]
+        if len(m) <= most and (miss is None or len(m) < len(miss)) and len(v) <= len(have) + most:
+            best, miss = v, m
+    if best is None:
+        return None
+    out = {t: best[t] for t in ts if t in best}
+    if miss:
+        ring = {(x + dx, y + dy) for x, y in miss for dx in range(-2, 3) for dy in range(-2, 3)} & have
+        hs, ls = set(high), set(low)
+        got = sc.walk_heights(sorted(ring, key=lambda t: (t[1], t[0])), near,
+                              high=[t for t in ring if t in hs], low=[t for t in ring if t in ls])
+        for t in miss:
+            if t in got:
+                out[t] = got[t]
+    return out
+
+
+def _baked_ground(sc):
+    """ground()'s answers worked out ahead by dev/tools/seamless_ground_bake.py (Hisui's and Galar's routes, 3-4 s each
+    time you came in): assets/3d/<region>/_ground/<scene>.npz, one entry per (area, floor, tiles asked). A map changed
+    since asks other tiles: its entry isn't found and the heights are worked out as before."""
+    import os
+    out = {}
+    from src.dungeon import live3d
+    p = live3d.ground_file(sc)
+    if os.path.exists(p):
+        try:
+            import numpy as np
+            d = np.load(p, allow_pickle=False)
+            for i, kk in enumerate(str(d["keys"]).split("\n")):
+                t, h = d["t%d" % i], d["h%d" % i]
+                out[kk] = {(int(a), int(b)): float(v) for (a, b), v in zip(t.tolist(), h.tolist())}
+        except Exception:
+            out = {}
+    return out
+
+
 class RouteLive:
     # ------------------------------------------------------------------ the scene
     def _dl_live(self):
@@ -54,7 +171,12 @@ class RouteLive:
         if sc is None or sc.cam is None:
             return None
         f = self.run.floor
-        if not sc.covers([(x, int(round(sc.wz(x, y)))) for y in range(f.h) for x in range(f.w) if f.walkable(x, y)]):   # (wz: a Johto room's moved grid, 11-21)
+        if sc.zshift is None:   # (no moved grid: the tiles row by row, as f.walkable's own test - 12-18, quicker)
+            from src.dungeon.core import WALL as _W, WATER as _A
+            _ts = [(x, y) for y, row in enumerate(f.tiles[:f.h]) for x, c in enumerate(row[:f.w]) if c != _W and c != _A]
+        else:
+            _ts = [(x, int(round(sc.wz(x, y)))) for y in range(f.h) for x in range(f.w) if f.walkable(x, y)]
+        if not sc.covers(_ts):   # (wz: a Johto room's moved grid, 11-21)
             return None
         self._dl_got = (sc, roofs.get("_cam") or {})
         self._dl_yaw = None
@@ -103,15 +225,11 @@ class RouteLive:
         memo = self.__dict__.setdefault("_dl_ground", {})
         mk = (id(sc), self.area_key, self.run.index)
         if mk not in memo:
-            f = self.run.floor
-            near = lambda a, b: float(lift[b][a]) / k + base if 0 <= b < len(lift) and 0 <= a < len(lift[b]) else None
-            _g = getattr(self, "_live_grid", None) or []
-            _ch = lambda t: _g[t[1]][t[0]] if t[1] < len(_g) and t[0] < len(_g[t[1]]) else "."
-            _ts = [(x, y) for y in range(f.h) for x in range(f.w) if f.walkable(x, y) or (x, y) in f.exits]
-            from src.states.overworld.dungeon import recipe_for as _rf
-            _sea = "o~x" + "".join(((_rf(self.game, self.area_key).get("art") or {}).get("surf_exits")) or ())   # (12-09: a map's sea ways out are water too - Paldea's seas; else the baked heights didn't match and were worked out again)
-            _wet = {tuple(t) for t in (_rf(self.game, self.area_key).get("art") or {}).get("wet") or ()}   # (people in the water)
-            memo[mk] = sc.walk_heights(_ts, near, high=[t for t in _ts if _ch(t) in "|;"], low=[t for t in _ts if _ch(t) in _sea or t in _wet])   # (a bridge's deck, the water: 11-22)
+            _rc = getattr(self, "recipe", None)
+            if not isinstance(_rc, dict) or _rc.get("seed") != self.area_key:   # (the state's own recipe: worked out once, 0.3 s on Paldea)
+                from src.states.overworld.dungeon import recipe_for as _rf
+                _rc = _rf(self.game, self.area_key)
+            memo[mk] = ground(sc, self.run.floor, getattr(self, "_live_grid", None) or [], cam, _rc.get("art") or {}, (self.area_key, self.run.index))
         G = memo[mk]
         x, y = int(round(fx)), int(round(fy))
         own = G.get((x, y))
@@ -276,11 +394,12 @@ class RouteLive:
         h = self._dl_height
         sprites, shadows, emotes = [], [], []
 
-        def put(img, fx, fy, lift=0.0, tall=None):
+        def put(img, fx, fy, lift=0.0, tall=None, z=None):
             if img is not None and img.get_width() > 1:   # (1 x 1: a spot with nobody drawn - no shadow either, 12-15)
                 from src.states.overworld.dungeon import live_height
-                sprites.append((img, (fx + 0.5, h(fx, fy) + lift, sc.wz(fx, fy) + 0.55), tall or live_height(img, LIVE_SPRITE)))   # (a person: one adult height, 11-23)
-                shadows.append((fx + 0.5, h(fx, fy), sc.wz(fx, fy) + 0.55))
+                g = h(fx, fy) if z is None else z   # (z: a height given - your Pokemon on your own path, follow_trail)
+                sprites.append((img, (fx + 0.5, g + lift, sc.wz(fx, fy) + 0.55), tall or live_height(img, LIVE_SPRITE)))   # (a person: one adult height, 11-23)
+                shadows.append((fx + 0.5, g, sc.wz(fx, fy) + 0.55))
         for (x, y), what in core.marked_decor(f.decor):   # (Chargestone's stones: the game's model at each one's middle, as on the flat map)
             if str(what).startswith("stone:") and str(what).split(":")[2] == f"{x},{y}" and (x, y) in f.seen:
                 from src.dungeon import art as _art_s
@@ -395,18 +514,14 @@ class RouteLive:
                 put(ride, mfx, mfy - 0.02, 0.03 * math.sin(pygame.time.get_ticks() / 180))
                 hop += 0.3
             lead = None
-        if lead and self.partner != self.run.player and me is not None and not self._backdrop:
-            (ax, ay), (bx, by) = self.partner_from, self.partner
-            way = (self.run.player[0] - bx, self.run.player[1] - by)
-            way = (max(-1, min(1, way[0])), 0) if way[0] else (0, max(-1, min(1, way[1])) or 1)
-            _fx, _fy = ax + (bx - ax) * k, ay + (by - ay) * k
-            _dx, _dy = _fx - mfx, _fy - mfy   # (12-06, Jordan: a tile further back in 3D - right behind you it stood
-            _dn = math.hypot(_dx, _dy)        #  between you and the camera; drawn only, the trail itself unchanged)
-            if _dn > 0.1:
-                _fx, _fy = _fx + _dx / _dn, _fy + _dy / _dn
-            _li = self._icon(lead, TILE, flip=(self.run.player[0] > bx), facing=way)
+        from src.world import follow_trail as _ftr
+        _ftr.note(self, mfx, mfy, h(mfx, mfy))   # (your path, for your Pokemon to walk: 12-17)
+        _fs = _ftr.spot(self) if lead and me is not None and not self._backdrop else None
+        if _fs:   # (12-17, Jordan: off the grid as you are, on the ground you stood on - never up a stair top's cliff)
+            _fx, _fy, _fz, way = _fs
+            _li = self._icon(lead, TILE, flip=way[0] > 0, facing=_third.facing(way, getattr(self, "_dl_yaw", None)) or way)
             from src.states.overworld.dungeon import follower_height
-            put(_li, _fx, _fy, tall=follower_height(lead, _li, LIVE_SPRITE))   # (by its real height beside you, 12-06)
+            put(_li, _fx, _fy, tall=follower_height(lead, _li, LIVE_SPRITE), z=_fz)   # (by its real height beside you, 12-06)
         # whoever walks with you (Lance and Dragonite, Platinum's five, Hugh...): behind your Pokemon, as on the flat map (12-12)
         for _who, (ax, ay), (bx, by), _ahead in (self._companion_spots() if me is not None and not self._backdrop and not _water else ()):
             way = (_ahead[0] - bx, _ahead[1] - by)

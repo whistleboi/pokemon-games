@@ -344,6 +344,19 @@ if ok_ow:
                             trainer_name="Amy & Liv", area_name="KANTO_ROUTE_1", options={"double": True})
     bo.overworld = OverworldView(dst, mover)
     g.change_state(bo)
+    # (Jordan 12-17: a small thrown ball for each send-out - in a double battle each of the four comes out of its own,
+    #  hidden till it opens: OverworldView._draw_dsendouts)
+    _ds, _flew, _snap = set(), set(), False
+    for _i in range(60):
+        bo.update(); bo.draw()
+        for _k, _t in list(bo.overworld.throws.items()):
+            if isinstance(_k, tuple):
+                _ds.add(_k[1])
+                if _t < bo.overworld.FLY:
+                    _flew.add((_k[1], bo.overworld._hidden(_k)))
+                if not _snap and _t == bo.overworld.FLY // 2:
+                    _snap = True; shot("06_overworld_sendout.png")
+    check(len(_ds) == 4 and all(h for _m, h in _flew), f"four send-outs on the map, each from a thrown ball, hidden till it opens ({len(_ds)})")
     run(bo)
     shot("07_overworld_menu.png")
     fight(bo, "ICE-BEAM", "ZUBAT")

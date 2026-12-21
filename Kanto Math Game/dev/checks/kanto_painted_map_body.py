@@ -104,6 +104,26 @@ check(len(kr) == 24 and not off, f"the roamers' 24 route spots on the painting {
 near = sorted(kr, key=lambda k: abs(roamers.MAP_AT[k][0] - e["points"]["PALLET_TOWN"][0]) + abs(roamers.MAP_AT[k][1] - e["points"]["PALLET_TOWN"][1]))
 check(near[0] in ("KANTO_ROUTE_1", "KANTO_ROUTE_21"), f"Route 1 or 21's spot by Pallet, as the trail runs ({near[0]})")
 
+import importlib.util as iu
+spec = iu.spec_from_file_location("painted_kanto", os.path.join(g.assets.assets_dir, "..", "dev", "builders", "painted_maps", "kanto.py"))
+data = iu.module_from_spec(spec); spec.loader.exec_module(data)
+KK = W / (data.ART[0] + data.ML + data.MR)
+trails = [[((x + data.ML) * KK, (y + data.MT) * KK) for x, y in t] for t in data.ROUTES + data.SEA_ROUTES]
+
+
+def from_trail(p):
+    best = 1e9
+    for t in trails:
+        for (ax, ay), (bx, by) in zip(t, t[1:]):
+            dx, dy = bx - ax, by - ay
+            u = max(0, min(1, ((p[0] - ax) * dx + (p[1] - ay) * dy) / ((dx * dx + dy * dy) or 1)))
+            best = min(best, ((p[0] - ax - u * dx) ** 2 + (p[1] - ay - u * dy) ** 2) ** .5)
+    return best
+
+
+off = [k for k, p in e["points"].items() if k.startswith("KANTO_ROUTE_") and max(from_trail(p), from_trail(roamers.MAP_AT.get(k, p))) > 6]
+check(not off, f"each route's point, and its roamers' spot, on a drawn trail {off}")
+
 print("2) From a save: the map opens painted, pointing and Fly")
 name = load("kanto_playthrough", "k_ssanne")
 check(name is not None, f"a Kanto save loads ({name})")

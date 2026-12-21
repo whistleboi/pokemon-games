@@ -80,6 +80,9 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
      `python -c "import json; print(list(json.load(open('assets/data/map_points.json',encoding='utf-8'))['region_maps']['KANTO']['points']))"`
      `--wire` refuses to run if one is missing. Kanto's FireRed map has 56 points, including routes and caves, so place
      each on its own spot: a route somewhere along its trail, a cave where its entrance is drawn.
+     Set the routes' points last, from the finished `ROUTES`: each at the middle of its own drawn trail, and the same in
+     `ROUTE_AT`. No two places may share a point, or only one of them can be pointed at. Copy Kanto's check
+     (`kanto_painted_map`), which tests this, and never drop a test because the new map fails it.
    - `SPOTS`: small names such as caves, forests and lakes.
    - `ROUTES` / `SEA_ROUTES`: **don't draw them by eye.** Once `POINTS` has the towns, generate them from the game's own
      Town Map grid, which knows every route's true path:

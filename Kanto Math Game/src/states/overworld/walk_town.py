@@ -116,6 +116,69 @@ def _flags_hold(game, when):
     return all(one(c) for c in (when or []))
 
 
+def _cleared_of(game):
+    """What stands in the way till you have the move for it, cleared now: small trees (Cut), cracked rocks (Rock Smash),
+    muddy slopes (the Bicycle) - their letters."""
+    from src.world.hms import usable as _usable
+    return "".join(c for c, item in (("2", "HM_CUT"), ("0", "HM_ROCK_SMASH")) if _usable(game.story_manager, item)) \
+        + ("7" if __import__("src.world.bikes", fromlist=["can"]).can(game.story_manager, "slope") else "")   # (Hoenn: the Mach Bike, G5b)
+
+
+def _pic_key(m):
+    from src.dungeon import art
+    _pic = (m.get("roofs") or {}).get("_picture")
+    if _pic and (_pic.get("until") or _pic.get("when") or _pic.get("by_version")):
+        return "|pic:" + art._version_file(_pic)  # (a picture that changes with a flag: Mauville Gym's barriers, flipped by its switches)
+    return ""
+
+
+_AHEAD_PICS = set()
+
+
+def picture_ahead(game, key, sc):
+    """The seamless world, walking up to a town whose 3D scene sc may have holes where you walk (then it's drawn flat: Sinnoh's
+    Pokemon League on a late save): its flat picture drawn on a worker thread now, kept where WalkTownState looks for it -
+    not on the step in (0.11 s; 12-18, Jordan "cut pauses"). Holes looked for over every tile that could be open (the
+    town's own test, _live, asks fewer: none here, none there). A map with rocks broken one by one, or past BIG_MAP: as before."""
+    m = story_map(game, key)
+    if not isinstance(m, dict) or not m.get("art") or m.get("smash_wild") or m.get("floors"):
+        return
+    cleared = _cleared_of(game)
+    ck = key + ("|" + cleared if cleared else "") + _pic_key(m)
+    cache = game.__dict__.setdefault("_walk_town_imgs", {})
+    if ck in cache or ck in _AHEAD_PICS:
+        return
+    grid = m["art"]
+    for c in cleared:
+        grid = [row.replace(c, ".") for row in grid]
+    if max(len(grid), len(grid[0])) > WalkTownState.BIG_MAP:
+        return
+    _AHEAD_PICS.add(ck)
+    _p = (m.get("roofs") or {}).get("_picture") or {}
+
+    def run():
+        try:
+            from src.dungeon import art
+            could = [(x, int(round(sc.wz(x, y)))) for y, row in enumerate(grid) for x, c in enumerate(row) if c in ".o$/2"]
+            whole = not sc.holes(could)
+            sc.holes(could[:1])   # (its triangles' cell index made here too: a few tiles asked on the step in)
+            if whole:   # (the town's own test, _live's covers, then answered from this set: no tile asked on the step in)
+                got = sc.__dict__.setdefault("_covered", [])
+                got.append(frozenset(could))
+                del got[:-4]
+            if _p.get("f") and not (m.get("roofs") or {}).get("_screen") and whole:   # (whole: walked in 3D, no flat picture)
+                return
+            img = art.surface(grid, m.get("buildings", {}), TILE, m.get("roofs"), m.get("theme"))
+            if ck not in cache:
+                while len(cache) >= WalkTownState.TOWN_PICTURES:
+                    cache.pop(next(iter(cache)))
+                cache[ck] = img
+            _AHEAD_PICS.discard(ck)   # (drawn: in the pictures kept; tried again once let go of. Whole: never asked again)
+        except Exception:
+            _AHEAD_PICS.discard(ck)
+    __import__("src.world.seamless", fromlist=["background"]).background(run)
+
+
 def story_map(game, key):
     """The map an area is walked on now (Orange 5.7, 11-18): its own, or the one its "story_maps" [{"when": [flag,
     "not:flag", ...], "map": {a whole map}}] swaps in while those flags stand, the first that does. The swapped-in map
@@ -314,10 +377,7 @@ class WalkTownState(TownWalkUps, CityState):
         from src.dungeon import art
         grid = m["art"]
         # what stands in the way till you have the move for it, as on the routes: small trees (Cut), cracked rocks (Rock Smash), muddy slopes (the Bicycle)
-        _inv = self.game.story_manager.inventory
-        from src.world.hms import usable as _usable
-        self._cleared = "".join(c for c, item in (("2", "HM_CUT"), ("0", "HM_ROCK_SMASH")) if _usable(self.game.story_manager, item)) \
-            + ("7" if __import__("src.world.bikes", fromlist=["can"]).can(self.game.story_manager, "slope") else "")   # (Hoenn: the Mach Bike, G5b)
+        self._cleared = _cleared_of(self.game)
         # (a map with "smash_wild": its cracked rocks stay till you break each one by walking into it, and some hide a wild
         #  Pokemon - HGSS's Cianwood, as the routes' dungeon._smash; Johto 11-24)
         self._smash_map = bool(m.get("smash_wild")) and "0" in self._cleared
@@ -362,7 +422,7 @@ class WalkTownState(TownWalkUps, CityState):
         self._bar_list = m.get("barred", [])
         # (ground crossed on a ride, {ride: [[x, y], ...]} - Route 12's rough ground on Mudsdale: rides.active, 12-09)
         self._ride_tiles = {k: {tuple(t) for t in v} for k, v in (m.get("ride_ground") or {}).items()}
-        self._edge_to = m.get("edge_to") or {}  # (out by this edge tile: in at its partner on the next map, Emerald's own connection)
+        self._edge_to = __import__("src.world.seamless", fromlist=["edges"]).edges(self.game, self.area_key, m)  # (out by this edge tile: in at its partner on the next map, Emerald's own connection)
         self.slide_ice = m.get("slide_ice")  # (its "%" floor is ice you slide across till something stops you; a "smash" bar you slide into breaks: Snowpoint Gym's snowballs, Platinum)
         self._slide = None
         # (12-13, Pokemon White's Icirrus Gym: "flips" {"x,y": {"flag", "lines"}} - step on it and its flag flips (a switch
@@ -419,9 +479,8 @@ class WalkTownState(TownWalkUps, CityState):
             _ck += "|smash:" + ",".join(f"{x}.{y}" for x, y in sorted(self._smashed_here()))
         if getattr(self, "room", None):
             _ck += "|room:" + self.room  # (a room inside one of its buildings: its own picture)
+        _ck += _pic_key(m)
         _pic = (m.get("roofs") or {}).get("_picture")
-        if _pic and (_pic.get("until") or _pic.get("when") or _pic.get("by_version")):
-            _ck += "|pic:" + art._version_file(_pic)  # (a picture that changes with a flag: Mauville Gym's barriers, flipped by its switches)
         def _make(_ck=_ck, grid=grid, kinds=kinds, m=m):
             if _ck not in cache:
                 while len(cache) >= self.TOWN_PICTURES:   # (the oldest goes: a town and the building you're in stay drawn, so in and back
@@ -443,8 +502,11 @@ class WalkTownState(TownWalkUps, CityState):
                     pc["at"] = [a0[0] + x0, a0[1] + y0]; r["_picture"] = pc
                 return art.surface([row[x0:x0 + w] for row in _g[y0:y0 + h]], _b, TILE, r or None, _t)
             self.__dict__["_map_win"] = _win
-        else:
+        elif _ck in cache:
             self.map_img = _make()
+        else:   # (12-18, Jordan "cut pauses": drawn the first time the flat view asks - in live 3D it never does, and drawing it
+            self.map_img = None                       #  took 0.1-0.35 s of a seamless step into a town)
+            self.__dict__["_map_img_make"] = _make
         self.overheads = [(o, *art.overhead(o, TILE)) for o in m.get("overheads", [])]
         self._pic_now = art._version_file(_pic) if _pic else None
         # seen as the DS camera sees it (B2W2's towns: src/dungeon/camera3d.py): the ground lifted by height, leaning buildings
@@ -1292,7 +1354,7 @@ class WalkTownState(TownWalkUps, CityState):
             self._key_face = None
             hold = getattr(self, "_tp_hold", None)   # (held down: the way it meant when pressed - holding left doesn't circle)
             if not hold or hold[0] != (dx, dy):   # (a town or a room: the camera looks north, the arrows go by the screen)
-                hold = self._tp_hold = ((dx, dy), third_cam.fixed_way(self, self.game, (dx, dy)) if self._tp_fixed() else third_cam.key_way(third_cam.face8(self), (dx, dy)))
+                hold = self._tp_hold = ((dx, dy), third_cam.fixed_way(self, self.game, (dx, dy)) if self._tp_fixed() or third_cam.game_cam(self.game) else third_cam.key_way(third_cam.face8(self), (dx, dy)))
             wx, wy = hold[1]
             if wx and wy:   # (two arrows: the diagonal between them, 12-06 - or, where it can't be walked, the straight step)
                 if self._diag_ok(wx, wy):
@@ -1876,8 +1938,15 @@ class WalkTownState(TownWalkUps, CityState):
                                       lambda: self._go(_to, "ROOM:" + (self.room or "MAIN")))
             self._room_sign(_to is None)
             return out
+        _up = None if getattr(self, "room", None) else getattr(self, "_edge_to", {}).get(f"{self.player[0]},{self.player[1]}")
+        _no = _up and __import__("src.world.cliff_drops", fromlist=["shut"]).shut(self.game.story_manager, self.area_key, self.player, target, _up)
+        if _no:   # (a cliff between two maps: you drop off the high side, never walk up it - Paldea 12-18, Jordan)
+            self.flash(_no)
+            return self._step_back()
         opt = self._travel_option(target)
-        if opt is None or not self._shown(opt):
+        if opt is None and __import__("src.world.seamless", fromlist=["joined"]).joined(self.game, self.area_key, target):
+            opt = {"text": target, "target_area": target}   # (12-18: an edge the open world joins is a way out, listed or not -
+        if opt is None or not self._shown(opt):             #  Paldea's towns list few of theirs: Mesagoza none)
             here = self.player
             self.flash(self.locked.get(target) or ("The water's deep here. You'll need Surf to cross it!"
                        if here in self.water_exits else "You can't go that way yet."))
@@ -2317,7 +2386,7 @@ class WalkTownState(TownWalkUps, CityState):
         from src.world import third_cam   # (facing a diagonal: the tile that way, 12-06)
         f = third_cam.face8(self)
         ahead = (self.player[0] + f[0], self.player[1] + f[1])
-        if self._live() and third_cam.free(self):   # (off the grid, at any angle: someone or something a little to one side will do)
+        if self._live() and third_cam.free_walk(self):   # (off the grid, at any angle: someone or something a little to one side will do)
             there = lambda t: t in self._people() or t in self.signs or t in self.doors
             if not there(ahead):
                 side = [(f[0], 0), (0, f[1])] if f[0] and f[1] else [(f[0] or i, f[1] or i) for i in (-1, 1)]
@@ -2422,7 +2491,8 @@ class WalkTownState(TownWalkUps, CityState):
 
     def update(self):
         from src.states.overworld import stream_overlay as _so
-        _so.tick(self)   # (a livestream over the map - Iono's Gym Test: its chat moves on, even while someone talks)
+        _so.tick(self)
+        __import__("src.world.seamless", fromlist=["tick"]).tick(self)   # (the seamless trial: Galar's town edges, 12-18)   # (a livestream over the map - Iono's Gym Test: its chat moves on, even while someone talks)
         if self.npc_active:
             return super().update()
         self._npc_tick()
@@ -3207,8 +3277,15 @@ class WalkTownState(TownWalkUps, CityState):
                 near = lambda a, b: float(lift[b][a]) / k + float(cam.get("base") or 0.0) if 0 <= b < len(lift) and 0 <= a < len(lift[b]) else None
                 _ts = [(a, b) for b in range(self.h) for a in range(self.w) if self.rows[b][a] != "#" or (a, b) in self.people]
                 _sea = "o~x" + "".join(((getattr(self, "town_map", None) or {}).get("surf_exits") or ()) if isinstance(getattr(self, "town_map", None), dict) else ())
-                memo[(id(sc), getattr(self, "room", None))] = sc.walk_heights(_ts, near, high=[t for t in _ts if self._art_char(t) in "|;"],
-                                                                                  low=[t for t in _ts if self._art_char(t) in _sea])   # (a bridge's deck, the water: 11-22; 12-09 a map's sea ways out are water too - Paldea's coast, else its baked heights didn't match and were worked out again, minutes on Casseroya)
+                _hi, _lo = [t for t in _ts if self._art_char(t) in "|;"], [t for t in _ts if self._art_char(t) in _sea]   # (a bridge's deck, the water: 11-22; 12-09 a map's sea ways out are water too - Paldea's coast, else its baked heights didn't match and were worked out again, minutes on Casseroya)
+                _kk = "town|%s|%s|%d|%d|%d|%d" % (self.area_key, getattr(self, "room", None) or "", hash(tuple(_ts)), hash(tuple(_hi)), hash(tuple(_lo)), len(lift))
+                _kept = sc.__dict__.get("_wh_kept")   # (12-18, "cut pauses": kept on the scene as a route's are - worked out ahead
+                if _kept is None:                     #  by dev/tools/seamless_ground_bake.py, or once, then free on the way back)
+                    from src.states.overworld.dungeon_live import _baked_ground
+                    _kept = sc._wh_kept = _baked_ground(sc)
+                if _kk not in _kept:
+                    _kept[_kk] = sc.walk_heights(_ts, near, high=_hi, low=_lo)
+                memo[(id(sc), getattr(self, "room", None))] = _kept[_kk]
                 _tm0 = self.town_map if isinstance(getattr(self, "town_map", None), dict) else {}
                 _wh = (((_tm0.get("rooms") or {}).get(self.room) if getattr(self, "room", None) else _tm0) or {}).get("walk_h")
                 if _wh:   # (a map's "walk_h" {"x,y": height}: tiles walked at their own height - a stage on stilts and its
@@ -3410,10 +3487,11 @@ class WalkTownState(TownWalkUps, CityState):
         sprites, shadows, emotes = [], [], []
         h = self._live_height
 
-        def put(img, fx, fy, tall=None):
+        def put(img, fx, fy, tall=None, z=None):
             if img is not None:
-                sprites.append((img, (fx + 0.5, h(fx, fy), sc.wz(fx, fy) + 0.55), tall or dn.live_height(img, LIVE_SPRITE)))   # (a person: one adult height, 11-23)
-                shadows.append((fx + 0.5, h(fx, fy), sc.wz(fx, fy) + 0.55))
+                g = h(fx, fy) if z is None else z   # (z: a height given - your Pokemon on your own path, follow_trail)
+                sprites.append((img, (fx + 0.5, g, sc.wz(fx, fy) + 0.55), tall or dn.live_height(img, LIVE_SPRITE)))   # (a person: one adult height, 11-23)
+                shadows.append((fx + 0.5, g, sc.wz(fx, fy) + 0.55))
         people = self._people()
         mos = getattr(self, "motions", {})
         by_pos = {mo.pos: mo for mo in mos.values() if not mo.gone}
@@ -3464,23 +3542,19 @@ class WalkTownState(TownWalkUps, CityState):
                 _nb = next(((a, b) for a, b in ((_bx, _by + 1), (_bx, _by - 1), (_bx - 1, _by), (_bx + 1, _by))
                             if 0 <= b < self.h and 0 <= a < self.w and self.rows[b][a] != "#"), (_bx, _by))
                 sprites.append((_plant, (_bx + 0.5, h(*_nb), sc.wz(_bx, _by) + 0.5), dn.live_height(_plant, LIVE_SPRITE)))
-        if lead and self.partner != self.player:
+        from src.world import follow_trail as _ftr
+        _ftr.note(self, mfx, mfy, h(mfx, mfy))   # (your path, for your Pokemon to walk: 12-17)
+        _fs = _ftr.spot(self) if lead and me is not None else None
+        if lead and (_fs or self.partner != self.player):
             k = 1 - self.anim / STEP if self.anim > 0 else 1
             if getattr(self, "_air", None):   # (in the air on Paldea's ride)
                 from src.world import paldea_rides as _prd
                 k = _prd.part(self) if _prd.air(self) else k
-            (ax, ay), (bx, by) = self.partner_from, self.partner
-            tx, ty = self.player
-            way = (tx - bx, ty - by)
-            way = (max(-1, min(1, way[0])), 0) if way[0] else (0, max(-1, min(1, way[1])) or 1)
-            way = self._live_face(way)
-            _fx, _fy = ax + (bx - ax) * k, ay + (by - ay) * k
-            _dx, _dy = _fx - mfx, _fy - mfy   # (12-06, Jordan: a tile further back in 3D - right behind you it stood
-            _dn = math.hypot(_dx, _dy)        #  between you and the camera; drawn only, the trail itself unchanged)
-            if _dn > 0.1:
-                _fx, _fy = _fx + _dx / _dn, _fy + _dy / _dn
-            _li = self._icon(lead, TILE, flip=(way[0] > 0) if way[0] else (tx > bx), facing=way)
-            put(_li, _fx, _fy, tall=dn.follower_height(lead, _li, LIVE_SPRITE))   # (by its real height beside you, 12-06)
+            if _fs:   # (12-17, Jordan: off the grid as you are, on the ground you stood on - never up a stair top's cliff)
+                _fx, _fy, _fz, way = _fs
+                way = self._live_face(way)
+                _li = self._icon(lead, TILE, flip=way[0] > 0, facing=way)
+                put(_li, _fx, _fy, tall=dn.follower_height(lead, _li, LIVE_SPRITE), z=_fz)   # (by its real height beside you, 12-06)
             for _sp, _x, _y, _way in self._trail_spots(k, back=1):   # (Artazon's Sunflora in a line behind it)
                 _ti = self._mon_img(_sp, self._live_face(_way))
                 if _ti is not None:
@@ -3756,6 +3830,8 @@ class WalkTownState(TownWalkUps, CityState):
         key = (room, getattr(self, "_cleared", ""), self._has("HM_SURF"), self._has_waterfall(), id(self.town_map), self._car_floor(room), self._has("HM_ROCK_CLIMB"))
         if key in cache:
             return cache[key]
+        from src.world import think   # (12-18, "cut pauses": a big place's rooms, read one by one, each a turn of the look - think.py)
+        think.tick()
         m = self.town_map["rooms"][room] if room else self.town_map
         grid = m["art"]
         for c in getattr(self, "_cleared", ""):
@@ -3929,8 +4005,10 @@ class WalkTownState(TownWalkUps, CityState):
         """{room: (how many passages from where you are, the passage of this room that starts the way)}."""
         here = getattr(self, "room", None)
         seen, q = {here: (0, None)}, deque([here])
+        from src.world import think
         while q:
             cur = q.popleft()
+            think.tick()
             for t, to, kind in self._guide_passages(cur):
                 if to not in seen:
                     seen[to] = (seen[cur][0] + 1, seen[cur][1] or (to, kind) if cur != here else (to, kind))
@@ -3953,7 +4031,9 @@ class WalkTownState(TownWalkUps, CityState):
         reach = self._guide_rooms()
         px, py = self.player
         near = lambda t: abs(t[0] - px) + abs(t[1] - py)
+        from src.world import think
         for room in sorted(reach, key=lambda r: (reach[r][0], str(r))):
+            think.tick()
             part = self._guide_part(room)
             people = self._people() if room == here else \
                 {t: (next((o for o in opt["any"] if self._shown(o)), None) if "any" in opt else opt)
@@ -4004,6 +4084,10 @@ class WalkTownState(TownWalkUps, CityState):
         east). Ways out to a town pair up with its ways back here in reading order, as _arrive does; the part you land in
         is flooded over its plain ground. All of them when that can't be told."""
         from src.world import guide
+        _cd = __import__("src.world.cliff_drops", fromlist=["shut"])   # (not a cliff up from below, while another way is open: Paldea 12-18)
+        _up = {(r, t) for r, t in tiles if r is None and _cd.shut(self.game.story_manager, self.area_key, t, hop)}
+        if _up and len(_up) < len(tiles):
+            tiles = {w for w in tiles if w not in _up}
         if not getattr(self, "room", None) and any(r is not None for r, t in tiles):   # (11-30, Kalos: a way out in a corner of the street you
             me = self._part_of(self.player)                                           #  can't walk to - Ambrette's to Route 8's Cyllage half - when a
             if me is not None:                                                        #  building's way out is there instead: the Aquarium's back door)

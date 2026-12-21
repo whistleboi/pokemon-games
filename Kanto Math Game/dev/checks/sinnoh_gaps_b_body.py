@@ -308,9 +308,6 @@ _clk8 = [0]
 def _dance8(st):
     """Dance phases, played perfectly on a made-up clock (the real one would take minutes)."""
     st._now = lambda: _clk8[0]
-    if st.phase == "MATH" and getattr(st.after_math, "__name__", "") == "_dance_math":
-        st.on_answer(st.options.index(st.answer))
-        return True
     if st.phase == "DANCE":
         half = st.beats / 2
         steps = [(k * 2, s) for k, s in enumerate(_sc.STEPS[:_sc.dance_steps(st.rank)])] if st.lead.is_player else \
@@ -340,10 +337,8 @@ while g.current_state is _st and _guard < 300:
         _st.draw()
     if _st.phase == "MOVE" and not _st.dialogue_box.visible:
         _st.pick_move(next(m for m in _st.player.moves if _st.player.usable(m)))
+        _seen8.append("MOVE")
         _st.pick_judge(_guard % 3)
-        _seen8.append(_st.phase)
-        _st.math_ui.set_visibility(False)
-        _st.player_pick(True)
     else:
         _cb = _st.dialogue_box.callback; _st.dialogue_box.callback = None
         _seen8.append(_st.phase)
@@ -353,9 +348,9 @@ _rib8 = "SC_COOL_NORMAL" in _mon8.ribbons
 if not _won8:
     _rw8 = _st.rewards()
     _won8 = _rib8 = "SC_COOL_NORMAL" in _mon8.ribbons and any("Great Rank Cool is now open" in x for x in _rw8)
-check(type(_hall).__name__ == "SuperContestHallState" and _c8 and _st.contest.turn == 4 and "MATH" in _seen8
+check(type(_hall).__name__ == "SuperContestHallState" and _c8 and _st.contest.turn == 4 and "MATH" not in _seen8 and _seen8.count("MOVE") == 4
       and type(g.current_state).__name__ == "SuperContestHallState" and _won8 == _rib8 and len(_mon8.ribbons) <= 1,
-      f"Hearthome's Contest Hall is the Super Contest: a whole Normal contest plays - 4 Acting turns, each a move, a Judge and a sum; a win gives the ribbon ({_st.player.acting} pts, won {bool(_won8)}; {type(_hall).__name__}, {type(g.current_state).__name__}, {_st.contest.turn}, {sorted(set(_seen8))}, {_mon8.ribbons})")
+      f"Hearthome's Contest Hall is the Super Contest: a whole Normal contest plays - 4 Acting turns, each a move and a Judge, no math; a win gives the ribbon ({_st.player.acting} pts, won {bool(_won8)}; {type(_hall).__name__}, {type(g.current_state).__name__}, {_st.contest.turn}, {sorted(set(_seen8))}, {_mon8.ribbons})")
 _hc = _TMJ["HEARTHOME_CITY"]["rooms"]["contest"]["people"]
 check(not any("five appeals" in str(x) for x in _hc), "the hall's people talk about Platinum's rounds, not the old five appeals")
 
@@ -452,8 +447,6 @@ while g.current_state is _st9 and _guard < 300:
     elif _st9.phase == "MOVE" and not _st9.dialogue_box.visible:
         _st9.pick_move(next(m for m in _st9.player.moves if _st9.player.usable(m)))
         _st9.pick_judge(0)
-        _st9.math_ui.set_visibility(False)
-        _st9.player_pick(True)
     else:
         _cb = _st9.dialogue_box.callback; _st9.dialogue_box.callback = None
         _cb()
@@ -485,9 +478,9 @@ _got10 = _sc.score_measure(_c10, _c10.entries[0], [], [], {})
 check(len(_sc.dance_order(_c10)) == 8 and all(v == 0 for v in _got10.values()) and _st9.player.dance == 48
       and max(e.dance for e in _st9.contest.entries if not e.is_player) < 48,
       f"each Pokemon leads two measures (8 in all); a lead with no steps scores nobody anything; a perfect dance at Normal is 48 ({[e.dance for e in _st9.contest.entries]})")
-# your lead after a wrong answer, and a copy with one wrong castanet, on the screen
+# your own lead on the beat, and a copy with one wrong castanet, on the screen
 _st9._now = lambda: _clk8[0]
-_st9.lead, _st9.dance_ok = _st9.player, False
+_st9.lead = _st9.player
 _st9.begin_measure()
 _clk8[0] = _st9.t0; _st9.tap("JUMP")
 _clk8[0] = _st9.t0 + _st9.beats * _st9.beat_ms; _st9.update()
@@ -501,8 +494,8 @@ for _at, _s in ((9.05, "JUMP"), (11, "RIGHT")):
 _st9.draw()
 _clk8[0] = _st9.t0 + _st9.beats * _st9.beat_ms; _st9.update()
 _st9.draw()
-check(_g1 == [1] and _st9.my_grades == [2, 0] and _st9.measure_got[_riv] == 4 and _st9.phase == "DANCE_SCORE",
-      f"on the stage: a wrong sum before you lead leaves your steps Good; copying, the right castanet on the beat is Excellent and the wrong one a Miss ({_g1}, {_st9.my_grades})")
+check(_g1 == [2] and _st9.my_grades == [2, 0] and _st9.measure_got[_riv] == 4 and _st9.phase == "DANCE_SCORE",
+      f"on the stage: your own step on the beat is Excellent, no sum first; copying, the right castanet on the beat is Excellent and the wrong one a Miss ({_g1}, {_st9.my_grades})")
 
 # ---- G8-4, Master Rank guests, Johanna's outfit, and the Ribbon Case (12-14)
 story.story_flags.pop("beat_sinnoh_champion", None)

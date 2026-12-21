@@ -15,6 +15,13 @@ back, that is ok"; Legends Z-A's and Legends: Arceus's over-the-shoulder views a
   diagonal one (face8) - while the map's facing, and the sprite, is the side view of it (turn8).
 - The open-world regions (Hisui, Galar, Paldea, Alola, Kalos: free() below, 12-16) are different: the camera is yours everywhere, turned,
   tipped and drawn back by you and by nothing else, and the arrows go by the screen at whatever angle it stands.
+- 12-17, Jordan: "could we use the real game cameras for Johto, sinnoh, unova, kalos, alola? the only modification is scroll
+  wheel distance and angle control. don't do auto moving with the camera. instead do the semi-transparent view that the
+  player can be seen from." and "have unova, sinnoh, routes copy the town's camera. ditch that over the shoulder deal." So
+  in GAME_CAM_REGIONS the camera is each scene's own game camera (Scene.cam: its pitch, distance, field of view, look
+  offset), in towns, routes and rooms alike, never behind your back, never pulled in or raised by what's in the way (you
+  show through it, faint: live3d's YOU_ALPHA); turned, tipped and drawn back only by you (the same wheel, drag and button
+  as free()), and kept where you leave it. Off-grid walking is its own switch (WALK_REGIONS: free_walk()).
 Used by walk_town (towns, Hisui's and Kalos's areas) and dungeon_live (routes and caves)."""
 import math
 
@@ -118,18 +125,35 @@ def facing(face, yaw_deg):
 # stick (Scarlet's field_camera: RotationTurn 90 degrees a second, kanto_handoff/paldea_rom_tools/svbfbs.py cameras); here a
 # button (or C) turns it a quarter at a time, clockwise. In a town or a room (fixed()) the camera looks that way and the
 # arrows go by the screen, up away from the camera; on a route it stays behind you, turned by that much more.
-SWING_REGIONS = {"HISUI", "PALDEA", "GALAR", "ALOLA", "KALOS"}   # (THE switch: free camera + off-grid walking, a region at a time.
+WALK_REGIONS = {"HISUI", "PALDEA", "GALAR", "ALOLA", "KALOS"}   # (off-grid walking, a region at a time: free_move.on.
 #  Galar 12-10, Jordan: "add the same camera function to galar"; 12-16: "Do that camera for alola too", "Yes kalos free camera")
+GAME_CAM_REGIONS = {"JOHTO", "SINNOH", "UNOVA", "KALOS", "ALOLA"}   # (12-17: the game's own camera, yours to turn, tip and draw back)
+SWING_REGIONS = WALK_REGIONS | GAME_CAM_REGIONS   # (the camera is yours: turned, tipped and drawn back by you)
 SWING_EASE = 0.22   # (how far the shown turn moves toward the chosen one each frame)
 SWING_NAMES = {0: "N", 270: "E", 180: "S", 90: "W"}   # (a yaw of -90 looks east: goal((1, 0)))
 
 
-def can_swing(game):
-    """The camera can be turned here (an open-world Switch region: SWING_REGIONS)."""
+def region(game):
     try:
-        return str(game.story_manager.get_current_region()).upper() in SWING_REGIONS
+        return str(game.story_manager.get_current_region()).upper()
     except AttributeError:
-        return False
+        return ""
+
+
+def can_swing(game):
+    """The camera can be turned here (SWING_REGIONS: the open-world regions, and the game-camera ones)."""
+    return region(game) in SWING_REGIONS
+
+
+def game_cam(game):
+    """The scene's own game camera here (GAME_CAM_REGIONS, 12-17): never behind your back, never moved by itself. The
+    seamless world keeps it (12-18, Jordan: "keep their camera settings we made yesterday, but have the maps be seamless")."""
+    return region(game) in GAME_CAM_REGIONS
+
+
+def free_walk(state):
+    """Off-grid walking here (WALK_REGIONS), where the camera is yours (no forced view)."""
+    return region(getattr(state, "game", None)) in WALK_REGIONS and not locked(state)
 
 
 # 12-16, Jordan: "moving on routes is almost impossible on open world game routes ... have free camera control in all
@@ -179,6 +203,8 @@ def recall(state, game):
 
 def home(state):
     """Where the camera starts, and goes back to (the pad's L): behind you out of doors, a room's own view in one."""
+    if game_cam(state.game):   # (12-17: the game's own way, looking north as its camera does)
+        return 0.0
     return goal(face8(state)) % 360 if _place(state) == "out" and not fixed(state.game, getattr(state, "area_key", None)) else 0.0
 
 

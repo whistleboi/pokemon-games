@@ -13,8 +13,10 @@ see-through; a light sheet (a lamp's glow, the piers' clouds: one pale colour on
 the DS and its glow is a quarter circle mirrored into a whole one (its UVs run 0..2), so it is drawn mirrored, faint, after
 everything solid (kind 3).
 """
+import json
 import math
 import os
+import time
 
 import pygame
 
@@ -26,6 +28,7 @@ except ImportError:
 _CTX = {}
 _SCENES = {}
 _GROUPS = {}   # (G6 12-11: area key -> the scene keys used there, most recently used area last: _keep)
+CHUNK = 1 << 20   # (12-18, streamed scenes: bytes onto the card a step at most)
 KEEP_AREAS = 3   # (the scenes of this many areas stay loaded - the one you're in, rooms and all, and the two before it)
 
 
@@ -190,6 +193,11 @@ uniform vec3 w_shal;
 uniform vec3 w_eye;
 uniform float w_t;         // (seconds)
 uniform float w_clear;     // (12-17: how much of the bed shows through, straight down - the Crystal Pool; 0: none)
+uniform int nb_on;         // (12-18, the seamless trial: a next map's scene drawn beside this one's - Scene.draw_beside)
+uniform sampler2D nb_me;   // (where it covers: its far file's "own" tiles, over nb_me_box; w 0: everywhere)
+uniform sampler2D nb_cur;  // (where the map you're on covers: not drawn there)
+uniform vec4 nb_me_box;
+uniform vec4 nb_cur_box;
 out vec4 frag_out;
 vec4 color;
 void sea() {
@@ -271,6 +279,16 @@ void base() {
     color = vec4(c.rgb * (1.0 - v_dark) * tint, alpha);
 }
 void main() {
+    if (nb_on == 1) {
+        if (nb_me_box.z > 0.0) {
+            vec2 q = (v_wp - nb_me_box.xy) / nb_me_box.zw;
+            if (q != clamp(q, 0.0, 1.0) || texture(nb_me, q).r < 0.5) discard;
+        }
+        if (nb_cur_box.z > 0.0) {
+            vec2 q = (v_wp - nb_cur_box.xy) / nb_cur_box.zw;
+            if (q == clamp(q, 0.0, 1.0) && texture(nb_cur, q).r > 0.5) discard;
+        }
+    }
     if (far_on > 0 && far_box.z > 0.0) {
         vec2 q = (v_wp - far_box.xy) / far_box.zw;
         if (q == clamp(q, 0.0, 1.0) && texture(splat_a, q).r > 0.5) discard;
@@ -403,6 +421,12 @@ def _water(rgba, verts, flat=True):
     return b > r + 40 and b > g + 10
 
 
+def _flat(verts):
+    """Every triangle level (_water's flat test)."""
+    ys = verts[:, 1].reshape(-1, 3)
+    return len(ys) > 0 and float((ys.max(1) - ys.min(1)).max()) <= 0.05
+
+
 def is_water_sheet(rgba):
     """A part drawn in the Paldea export's water blue (64, 120, 160), plain or with its drawn ripples (svexport3d): shader
     water in Scarlet, so it takes the water pass where its scene folder has one (Scene._load_water, 12-15)."""
@@ -420,9 +444,52 @@ _WATER_PIC = {}   # (a scene folder's water pictures on the card, shared by its 
 class Scene:
     """One zone's models on the card."""
 
-    def __init__(self, path, origin=None):
+    def __init__(self, path, origin=None, stream=False):
+        """stream (12-18, the seamless Paldea trial - src/world/seamless.py): built a little at a time by step(), so a
+        neighbour's scene comes onto the card between frames; else all at once, as before."""
+        self._stream = bool(stream)
+        self._gen = self._build(path, origin)
+        if not stream:
+            for _ in self._gen:
+                pass
+            self._gen = None
+
+    @property
+    def ready(self):
+        return self._gen is None
+
+    def step(self, budget=0.006):
+        """Build on for about budget seconds (a part at a time); True once the scene is whole."""
+        if self._gen is None:
+            return True
+        end = time.perf_counter() + budget
+        for v in self._gen:
+            left = end - time.perf_counter()
+            if left <= 0:
+                return False
+            if v is not None and not _pace_wait(v, left):   # (waiting on its worker: asleep till it's done, for what's left of the
+                return False                          #  budget - spinning here held up the very work it waited on, and
+                #                                        stopping at each wait made a scene's 700 small jobs 700 frames; 12-18)
+        self._gen = None
+        return True
+
+    def _build(self, path, origin):
         ctx, prog, mgl = _context(), _CTX["prog"], _CTX["mgl"]
-        data = np.load(path)
+        _rd = {}   # (12-19: its parts worked out ahead and saved - ready_file(); {} when there's none, or it's out of date)
+        _rp = ready_file(path)
+        _tg = self.__dict__.get("_tag")
+        if os.path.exists(_rp):   # (built at once too: arriving by Fly, a door)
+            _two = _work(lambda: prefetch(path, light=True), True, _tg) if self._stream else None   # (its other files
+            _ev = next(_two, None) if _two is not None else None                                    #  side by side with it)
+            yield from _work(lambda: _rd.update(read_ready(path, origin, _rp)), self._stream, _tg)
+            if _ev is not None:
+                yield _ev
+                yield from _two
+        if self._stream and not _rd:   # (its files read and its pictures unpacked off the main thread - its parts' too, not ready)
+            with _NPZ_LOCK:
+                _NPZ.pop(path, None)   # (read without its parts just now, for a ready file that turned out out of date)
+            yield from _work(lambda: prefetch(path), True, _tg)
+        data = _npz(path)
         self.path = path
         self.zshift = None
         if origin == "grid":   # (a Johto room whose walk grid was moved to fit its baked picture: the export says how to put it
@@ -454,102 +521,161 @@ class Scene:
         self.parts = []
         _skips = _skip_index(os.path.join(os.path.dirname(os.path.abspath(path)), "_skip.json")).get(os.path.splitext(os.path.basename(path))[0]) or {}
         _wp = os.path.join(os.path.dirname(os.path.abspath(path)), "water", os.path.basename(path))
-        _wd = np.load(_wp) if os.path.exists(_wp) else None   # (12-15, Paldea: its water - _load_water)
+        _wd = _npz(_wp) if os.path.exists(_wp) else None   # (12-15, Paldea: its water - _load_water)
         _mp = _wp[:-4] + ".mist.npz"
-        _md = np.load(_mp) if os.path.exists(_mp) else None   # (Area Zero's cloud layer as haze: _load_mist, for its flat sheet)
+        _md = _npz(_mp) if os.path.exists(_mp) else None   # (Area Zero's cloud layer as haze: _load_mist, for its flat sheet)
         solid, cam_solid = [], []
         _leaves = os.path.basename(os.path.dirname(os.path.abspath(path))) in ("unova", "unova_past")
         _room_ = "indoor" in data.files and int(data["indoor"]) and os.path.basename(os.path.dirname(os.path.abspath(path))) == "hisui"
         lo, hi = np.full(3, 1e9, np.float32), np.full(3, -1e9, np.float32)
-        for i in sorted({k[1:] for k in data.files if k[:1] in ("v", "q") and k[1:].isdigit()}):
-            verts, corner, rgba0 = _part(data, i)
-            _cut = _skips.get(i)
-            if _cut and _cut[0] * 3 == len(verts):   # (a count that doesn't fit: the scene was exported again since)
-                _keep_ = np.ones(_cut[0], bool)
-                for _a, _b in _cut[1:]:
-                    _keep_[_a:_b + 1] = False
-                if not _keep_.any():
-                    continue
-                _keep_ = np.repeat(_keep_, 3)
-                corner = corner[_keep_] if corner is not None and len(corner) == len(verts) else corner
-                verts = verts[_keep_]
-            terr = self._terrain_part(data, i, ox, oz) if "tsa" + i in data.files else None
-            if ox or oz:
-                verts[:, 0] -= ox
-                verts[:, 2] -= oz
-            lo, hi = np.minimum(lo, verts[:, :3].min(0)), np.maximum(hi, verts[:, :3].max(0))
-            kind, rgba, verts = _fix(int(data["k" + i]), rgba0, verts, glaze=not _room_)
-            if kind in (0, 1):
-                solid.append(verts[:, :3].reshape(-1, 3, 3))
-            if kind in (0, 1, 5):   # (what the camera behind you keeps out of and stays above: ground, buildings, scenery -
-                cam_solid.append(verts[:, :3].reshape(-1, 3, 3))   # Galar's hills are scenery, 12-06)
-            if kind in (0, 5) and _water(rgba, verts, False):   # (12-17: any blue sheet, sloping or not - what you surf on: walk_heights)
-                self.__dict__.setdefault("_swim", []).append(verts[:, :3].reshape(-1, 3, 3))
-            if kind in (0, 5) and _water(rgba, verts):   # (the sea, a flat blue sheet: stood on only where there's nothing above it,
-                self.__dict__.setdefault("_water", []).append(verts[:, :3].reshape(-1, 3, 3))   # Liberty Garden's runs under the island)
-                # (kind 5 too, 12-02: Hisui's seas and lakes - a water mesh whose origin is off the map's crop was exported as
-                #  scenery, yet it lies under the map: you surf on its top, not on the bed under it)
-            elif kind == 0 and not (_leaves and (rgba[..., 3] > 100).mean() < 0.05):   # (12-17: nearly all air, no floor: White
-                self.__dict__.setdefault("_kind0", []).append(verts[:, :3].reshape(-1, 3, 3))   # Forest's leaves in the light, 17 over its path)
-            elif kind == 1:   # (stairs, pier ramps: walked on where there's no ground of the block's own)
-                self.__dict__.setdefault("_kind1", []).append(verts[:, :3].reshape(-1, 3, 3))
-            _hide = next((h for h in _skips.get("hide") or () if i == (h[0] if isinstance(h, list) else h)), None)
-            if _hide is not None:
-                _keep_ = np.repeat(verts[:, 2].reshape(-1, 3).max(1) < (_hide[1] if isinstance(_hide, list) else -1e9), 3)
-                if not _keep_.any():
-                    continue
-                corner = corner[_keep_] if corner is not None and len(corner) == len(verts) else corner
-                verts = np.ascontiguousarray(verts[_keep_])
-            if _wd is not None and "drop" + i in _wd.files:   # (beige plates where the water's own model is drawn)
-                _keep_ = np.ones(len(verts) // 3, bool)
-                if _cut and _cut[0] != len(_keep_):   # (numbered before _skip.json took its faces out)
-                    _all = np.zeros(_cut[0], bool)
-                    _all[_wd["drop" + i]] = True
-                    _left = np.ones(_cut[0], bool)
+        made = []   # (each part worked out: (i, kind, rgba, verts, corner, wet, leaf, glass) - 12-18, on a worker thread when streamed)
+
+        def prep():
+            nonlocal lo, hi
+            if _rd:
+                made.extend(_rd["made"])
+                lo, hi = _rd["lo"], _rd["hi"]
+                for a_, v_ in _rd["lists"].items():
+                    self.__dict__[a_] = v_
+                return
+            for i in sorted({k[1:] for k in data.files if k[:1] in ("v", "q") and k[1:].isdigit()}):
+                verts, corner, rgba0 = _part(data, i)
+                _cut = _skips.get(i)
+                if _cut and _cut[0] * 3 == len(verts):   # (a count that doesn't fit: the scene was exported again since)
+                    _keep_ = np.ones(_cut[0], bool)
                     for _a, _b in _cut[1:]:
-                        _left[_a:_b + 1] = False
-                    _keep_ = ~_all[_left]
-                else:
-                    _keep_[_wd["drop" + i]] = False
-                if not _keep_.any():
-                    continue
-                _keep_ = np.repeat(_keep_, 3)
-                corner = corner[_keep_] if corner is not None and len(corner) == len(verts) else corner
-                verts = np.ascontiguousarray(verts[_keep_])
-            tex = ctx.texture((rgba.shape[1], rgba.shape[0]), 4, np.ascontiguousarray(rgba).tobytes())
+                        _keep_[_a:_b + 1] = False
+                    if not _keep_.any():
+                        continue
+                    _keep_ = _repeat(_keep_, 3)
+                    corner = corner[_keep_] if corner is not None and len(corner) == len(verts) else corner
+                    verts = verts[_keep_]
+                pass   # (its ground layers: made on the card below)
+                if ox or oz:
+                    verts[:, 0] -= ox
+                    verts[:, 2] -= oz
+                lo, hi = np.minimum(lo, verts[:, :3].min(0)), np.maximum(hi, verts[:, :3].max(0))
+                kind, rgba, verts = _fix(int(data["k" + i]), rgba0, verts, glaze=not _room_)
+                if kind in (0, 1):
+                    solid.append(verts[:, :3].reshape(-1, 3, 3))
+                if kind in (0, 1, 5):   # (what the camera behind you keeps out of and stays above: ground, buildings, scenery -
+                    cam_solid.append(verts[:, :3].reshape(-1, 3, 3))   # Galar's hills are scenery, 12-06)
+                _wa = kind in (0, 5) and _water(rgba, verts, False)   # (blue: worked out once, 12-19 - flat or not below)
+                if _wa:   # (12-17: any blue sheet, sloping or not - what you surf on: walk_heights)
+                    self.__dict__.setdefault("_swim", []).append(verts[:, :3].reshape(-1, 3, 3))
+                if _wa and _flat(verts):   # (the sea, a flat blue sheet: stood on only where there's nothing above it,
+                    self.__dict__.setdefault("_water", []).append(verts[:, :3].reshape(-1, 3, 3))   # Liberty Garden's runs under the island)
+                    # (kind 5 too, 12-02: Hisui's seas and lakes - a water mesh whose origin is off the map's crop was exported as
+                    #  scenery, yet it lies under the map: you surf on its top, not on the bed under it)
+                elif kind == 0 and not (_leaves and (rgba[..., 3] > 100).mean() < 0.05):   # (12-17: nearly all air, no floor: White
+                    self.__dict__.setdefault("_kind0", []).append(verts[:, :3].reshape(-1, 3, 3))   # Forest's leaves in the light, 17 over its path)
+                elif kind == 1:   # (stairs, pier ramps: walked on where there's no ground of the block's own)
+                    self.__dict__.setdefault("_kind1", []).append(verts[:, :3].reshape(-1, 3, 3))
+                _hide = next((h for h in _skips.get("hide") or () if i == (h[0] if isinstance(h, list) else h)), None)
+                if _hide is not None:
+                    _keep_ = _repeat(verts[:, 2].reshape(-1, 3).max(1) < (_hide[1] if isinstance(_hide, list) else -1e9), 3)
+                    if not _keep_.any():
+                        continue
+                    corner = corner[_keep_] if corner is not None and len(corner) == len(verts) else corner
+                    verts = np.ascontiguousarray(verts[_keep_])
+                if _wd is not None and "drop" + i in _wd.files:   # (beige plates where the water's own model is drawn)
+                    _keep_ = np.ones(len(verts) // 3, bool)
+                    if _cut and _cut[0] != len(_keep_):   # (numbered before _skip.json took its faces out)
+                        _all = np.zeros(_cut[0], bool)
+                        _all[_wd["drop" + i]] = True
+                        _left = np.ones(_cut[0], bool)
+                        for _a, _b in _cut[1:]:
+                            _left[_a:_b + 1] = False
+                        _keep_ = ~_all[_left]
+                    else:
+                        _keep_[_wd["drop" + i]] = False
+                    if not _keep_.any():
+                        continue
+                    _keep_ = _repeat(_keep_, 3)
+                    corner = corner[_keep_] if corner is not None and len(corner) == len(verts) else corner
+                    verts = np.ascontiguousarray(verts[_keep_])
+                corner = (1.0 - np.clip(corner, 0, 1)).astype("f4") if corner is not None and len(corner) == len(verts) else None   # (as darkening)
+                made.append((i, kind, rgba, verts, corner, kind in (0, 1, 5) and is_water_sheet(rgba),
+                             kind in (1, 5) and os.path.basename(os.path.dirname(os.path.abspath(path))) == "paldea" and (rgba[..., 3] < 100).mean() > 0.05,
+                             kind in (0, 1, 5) and (rgba[..., 3] == GLASS[3]).any()))
+        yield from _work(prep, self._stream, self.__dict__.get("_tag"))
+        _keep = list(made) if not _rd and bakes(path) else None   # (saved once built: write_ready)
+        for i, kind, rgba, verts, corner, wet_, leaf_, glass_ in made:
+            yield   # (stream: a part a step)
+            terr = None
+            if "tsa" + i in data.files:   # (streamed: a layer onto the card a step - 12-18, Hisui's ground took 0.1 s at once)
+                box = {}
+                for _ in self._terrain_steps(data, i, ox, oz, box):
+                    if self._stream:
+                        yield
+                terr = box["out"]
+            if self._stream and rgba.nbytes > CHUNK:   # (a big picture onto the card in bands, a band a step: no hitch)
+                tex = ctx.texture((rgba.shape[1], rgba.shape[0]), 4)
+                rows = max(1, CHUNK // (rgba.shape[1] * 4))
+                for r0 in range(0, rgba.shape[0], rows):
+                    yield
+                    band = np.ascontiguousarray(rgba[r0:r0 + rows])
+                    tex.write(band.tobytes(), viewport=(0, r0, rgba.shape[1], band.shape[0]))
+            else:
+                tex = ctx.texture((rgba.shape[1], rgba.shape[0]), 4, np.ascontiguousarray(rgba).tobytes())
             tex.filter = (mgl.NEAREST, mgl.NEAREST)
             tex.repeat_x = tex.repeat_y = True
-            vbo = ctx.buffer(verts.tobytes())
-            bufs = [(vbo, "3f 2f", "pos", "uv")]
-            if corner is not None and len(corner) == len(verts):   # (a corner's colour: Kalos's 3d/kalos, X's vertex colours, 11-29)
-                bufs.append((ctx.buffer((1.0 - np.clip(corner, 0, 1)).astype("f4").tobytes()), "3f", "dark"))
+            _b = []
+            yield from _buffer(ctx, verts, self._stream, _b)   # (so too a big mesh)
+            bufs = [(_b[0], "3f 2f", "pos", "uv")]
+            if corner is not None:   # (a corner's colour: Kalos's 3d/kalos, X's vertex colours, 11-29)
+                yield from _buffer(ctx, corner, self._stream, _b)
+                bufs.append((_b[1], "3f", "dark"))
+            if self._stream:
+                yield
             vao = ctx.vertex_array(prog, bufs)
             self.__dict__.setdefault("_gl", []).extend([vao, tex] + [b_[0] for b_ in bufs])   # (release(): the card's copies freed)
             if terr is not None:
                 self.__dict__.setdefault("_terr", {})[id(vao)] = terr
             self.parts.append((kind, tex, vao))
-            if kind in (0, 1, 5) and is_water_sheet(rgba):
+            if wet_:
                 self.__dict__.setdefault("_wet", set()).add(id(vao))
-            if kind in (1, 5) and os.path.basename(os.path.dirname(os.path.abspath(path))) == "paldea" and (rgba[..., 3] < 100).mean() > 0.05:
+            if leaf_:
                 self.__dict__.setdefault("_leaf", set()).add(id(vao))   # (cut-out pictures: leaves, grass, rails)
             if "f" + i in data.files:   # (12-11: a part whose picture slides, pictures a second - a waterfall's sheet)
                 self.__dict__.setdefault("_flow", {})[id(vao)] = tuple(float(v) for v in data["f" + i])
             if "ta" + i in data.files or "tp" + i in data.files or "tm" + i in data.files:   # (12-14, Johto: a prop moving by itself, frame by frame at the
                 self._anim_part(ctx, mgl, data, i, vao)          #  game's 30 a second - jexport3d / j_anims)
-            if kind in (0, 1, 5) and (rgba[..., 3] == GLASS[3]).any():
+            if glass_:
                 self.__dict__.setdefault("_glass", []).append((tex, vao))
+        made = None
+
+        def solids():
+            if _rd:
+                self._flat, self._solid3, self._solid_box = _rd["flat"], _rd["solid3"], _rd["box"]
+                if _rd["grid"] is not None:
+                    self._solid_grid = _rd["grid"]
+                return
+            self._flat = np.concatenate(solid)[:, :, [0, 2]] if solid else np.zeros((0, 3, 2), "f4")
+            self._solid3 = np.concatenate(cam_solid).astype("f8") if cam_solid else np.zeros((0, 3, 3))   # (clip_eye: the camera kept out of walls)
+            self._solid_box = (self._solid3.min(1), self._solid3.max(1))   # (seen from above: for covers())
+            if self._stream and len(self._solid3):   # (the camera's wall grid too, off the main thread)
+                self._make_solid_grid()
+        yield from _work(solids, self._stream, self.__dict__.get("_tag"))
+        if _keep is not None:   # (worked out from the scene file: saved for next time - at the end, its far land's plan too)
+            _lists = {a_: self.__dict__[a_] for a_ in READY_LISTS if a_ in self.__dict__}
+            _keep = (path, origin, _rp, _keep, lo, hi, _lists, self._flat, self._solid3, self._solid_box,
+                     self.__dict__.get("_solid_grid"))
+        yield
         self._load_water(ctx, mgl, prog, ox, oz, _wd)
         if _md is not None:
             self._load_mist(ctx, mgl, prog, ox, oz, _md)
         self.parts.sort(key=lambda p: (p[0] == 2) + 2 * (p[0] == 3))   # (shadow sheets after the solid, light sheets last)
-        self._flat = np.concatenate(solid)[:, :, [0, 2]] if solid else np.zeros((0, 3, 2), "f4")
-        self._solid3 = np.concatenate(cam_solid).astype("f8") if cam_solid else np.zeros((0, 3, 3))   # (clip_eye: the camera kept out of walls)
-        self._solid_box = (self._solid3.min(1), self._solid3.max(1))   # (seen from above: for covers())
         self._covers = {}
         self._pre = {k: data[k] for k in ("pre_hit", "pre_wh", "pre_low") if k in data.files}   # (12-07, Paldea: the arrival
         #  work stored at export - svexport3d.prebake; holes() and walk_heights() use it when asked exactly what was stored)
         self.lo, self.hi = lo, hi
         self.cam = np.array(data["cam"], "f4") if "cam" in data.files else None   # (export3d.camera: Black 2's camera here)
+        self.cam_areas = ()
+        _gc = game_cams().get(os.path.basename(os.path.dirname(os.path.abspath(path))))
+        if _gc and self.cam is not None:   # (12-17: the game's own camera read from the game file - assets/data/game_cameras.json:
+            self.cam = np.array(_gc["cam"], "f4")   #  Pokemon X's base view, and this map's own camera areas over it)
+            self.cam_areas = tuple(tuple(a) for a in (_gc.get("areas") or {}).get(os.path.splitext(os.path.basename(path))[0], ()))
         self.raised = data["raise"] if "raise" in data.files else None   # (jexport3d.raise_grid)
         self.far_walls = "far_from" in data.files   # (scenery far past the map: Area Zero's crater, paldea_rom_tools/crater_far.py)
         self.clip = [float(v) for v in data["clip"]] if "clip" in data.files else None   # (the game's own near and far cut, tiles)
@@ -563,7 +689,18 @@ class Scene:
         self.far = None
         if not self.indoor:   # (12-16: the rest of the land behind this map, where the folder has it - Paldea's mainland)
             from src.dungeon import far_land
-            far_land.load(self, ctx, mgl, prog, ox, oz)
+            yield
+            _L = far_land.land_for(self, ctx, mgl, prog)
+            if _L is not None:   # (worked out off the main thread when streamed; onto the card here)
+                _fp = {"p": _rd.get("far")} if _rd.get("far") is not None else {}
+                if not _fp:
+                    yield from _work(lambda: _fp.update(p=far_land.plan(self, _L, ox, oz)), self._stream, self.__dict__.get("_tag"))
+                yield
+                far_land.upload(self, ctx, mgl, prog, ox, oz, _fp["p"])
+                if _keep is not None:
+                    _keep = _keep + (_fp["p"],)
+        if _keep is not None:   # (on a scene worker: write_ready)
+            _submit(lambda a=_keep: write_ready(*a), None)
 
     def _load_water(self, ctx, mgl, prog, ox, oz, data):
         """(12-15, Paldea's looks) The scene's water drawn as Scarlet's shader draws it: its ripple and foam pictures sliding
@@ -677,6 +814,11 @@ class Scene:
         near = self._solid_near(np.array((x, 0.0, z)), np.array((x, 0.0, z)))
         if not len(near):
             return None
+        b0, b1 = self._solid_box   # (only the triangles whose box holds the point: a Galar cell has tens of thousands -
+        e = 1e-3
+        near = near[(b0[near, 0] <= x + e) & (b1[near, 0] >= x - e) & (b0[near, 2] <= z + e) & (b1[near, 2] >= z - e)]   # 12-18 "cut pauses")
+        if not len(near):
+            return None
         P = T[near]
         a, b, c = P[:, 0], P[:, 1], P[:, 2]
         n = np.cross(b - a, c - a)
@@ -699,6 +841,16 @@ class Scene:
         """Indices of the solid triangles whose box meets the cells of the box (lo, hi) (x, z only)."""
         grid = self.__dict__.get("_solid_grid")
         if grid is None:
+            grid = self._make_solid_grid()
+        out = [grid[(cx, cz)] for cx in range(int(np.floor(lo[0] / self.CELL)), int(np.floor(hi[0] / self.CELL)) + 1)
+               for cz in range(int(np.floor(lo[2] / self.CELL)), int(np.floor(hi[2] / self.CELL)) + 1) if (cx, cz) in grid]
+        if len(out) == 1:   # (one cell, its own list has no twice-listed triangle: no sort - 12-18, Galar's cells hold
+            return out[0]   #  tens of thousands; ground_under asks a point, 50 ms each the camera looked)
+        return np.unique(np.concatenate(out)) if out else np.zeros(0, int)
+
+    def _make_solid_grid(self):
+        """_solid_near's grid, built once (12-18: on the worker thread when the scene is streamed in)."""
+        if True:
             grid = {}
             b0, b1 = self._solid_box
             c0 = np.floor(b0[:, [0, 2]] / self.CELL).astype(int)
@@ -710,16 +862,27 @@ class Scene:
                 ks, ids = c0[ids][order], ids[order]
                 cut = np.nonzero(np.any(np.diff(ks, axis=0) != 0, axis=1))[0] + 1
                 for k, part in zip(ks[np.r_[0, cut]], np.split(ids, cut)):
-                    grid[(int(k[0]), int(k[1]))] = list(part)
-            for i in np.nonzero(~one)[0]:
-                for cx in range(c0[i, 0], c1[i, 0] + 1):
-                    for cz in range(c0[i, 1], c1[i, 1] + 1):
-                        grid.setdefault((cx, cz), []).append(int(i))
-            grid = {k: np.array(v, int) for k, v in grid.items()}
+                    grid[(int(k[0]), int(k[1]))] = part
+            sp = np.nonzero(~one)[0]   # (the spanning ones: every cell each covers, all at once - 12-19, one by one in
+            if len(sp):                #  Python it was most of a second on Galar's and Paldea's big scenes)
+                nx = c1[sp, 0] - c0[sp, 0] + 1
+                nz = c1[sp, 1] - c0[sp, 1] + 1
+                cnt = nx * nz
+                tri = _repeat(sp, cnt)
+                j = np.arange(int(cnt.sum())) - _repeat(np.cumsum(cnt) - cnt, cnt)   # (each cell's number within its triangle)
+                nzr = _repeat(nz, cnt)
+                cx = _repeat(c0[sp, 0], cnt) + j // nzr
+                cz = _repeat(c0[sp, 1], cnt) + j % nzr
+                order = np.lexsort((tri, cz, cx))
+                cx, cz, tri = cx[order], cz[order], tri[order]
+                cut = np.nonzero((np.diff(cx) != 0) | (np.diff(cz) != 0))[0] + 1
+                starts = np.r_[0, cut]
+                for x_, z_, v in zip(cx[starts].tolist(), cz[starts].tolist(), np.split(tri, cut)):
+                    k = (x_, z_)
+                    grid[k] = np.concatenate([grid[k], v]) if k in grid else v
+            grid = {k: np.asarray(v, int) for k, v in grid.items()}
             self._solid_grid = grid
-        out = [grid[(cx, cz)] for cx in range(int(np.floor(lo[0] / self.CELL)), int(np.floor(hi[0] / self.CELL)) + 1)
-               for cz in range(int(np.floor(lo[2] / self.CELL)), int(np.floor(hi[2] / self.CELL)) + 1) if (cx, cz) in grid]
-        return np.unique(np.concatenate(out)) if out else np.zeros(0, int)
+        return grid
 
     def clip_eye(self, target, eye, margin=0.35):
         """eye, brought in toward target where the scene's walls, hills or buildings stand between them: the camera
@@ -802,6 +965,13 @@ class Scene:
         return dx, dz
 
     def _terrain_part(self, data, i, ox, oz):
+        box = {}
+        for _ in self._terrain_steps(data, i, ox, oz, box):
+            pass
+        return box["out"]
+
+    def _terrain_steps(self, data, i, ox, oz, box):
+        """_terrain_part a piece at a time (a generator; its answer in box["out"])."""
         """A terrain part (12-01, Hisui's ground): its splat weights (tsa / tsb: PNG, 8 layers' weights in RGBA + RGBA over
         the part's own UV square), its layers' pictures (tl<i>_<k>: JPEG, one a layer, made a mip-mapped array) and how
         often each repeats (tr<i>, metres), and where the part's tiles sit in the world (to<i>: x, z metres of tile 0,
@@ -814,13 +984,18 @@ class Scene:
             t.filter = (mgl.LINEAR, mgl.LINEAR)
             t.repeat_x = t.repeat_y = False
             out[unit] = t
+            yield
         n = 0
         pics = []
         while ("tl%s_%d" % (i, n)) in data.files and n < 8:
             pics.append(_picture(data["tl%s_%d" % (i, n)])[..., :3])
             n += 1
         w, h = pics[0].shape[1], pics[0].shape[0]
-        arr = ctx.texture_array((w, h, n), 3, b"".join(np.ascontiguousarray(p[:h, :w]).tobytes() for p in pics))
+        arr = ctx.texture_array((w, h, n), 3)
+        for k, p in enumerate(pics):
+            yield
+            arr.write(np.ascontiguousarray(p[:h, :w]).tobytes(), viewport=(0, 0, k, w, h, 1))
+        yield
         arr.build_mipmaps()
         arr.filter = (mgl.LINEAR_MIPMAP_LINEAR, mgl.LINEAR)
         arr.repeat_x = arr.repeat_y = True
@@ -830,7 +1005,7 @@ class Scene:
         to = np.asarray(data["to" + i], "f4")
         out["reps"], out["n"] = reps.tobytes(), n
         out["wofs"] = (float(to[0] + ox * to[2]), float(to[1] + oz * to[2]), float(to[2]))
-        return out
+        box["out"] = out
 
     def wz(self, fx, fy):
         """Where grid position (fx, fy) stands in the scene, north-south (tiles): fy itself, but in a room whose walk grid
@@ -1145,9 +1320,33 @@ class Scene:
         exported with holes where you walk would show the sky there and drop you through it (11-21)."""
         if ALLOW_HOLES:
             return True
+        for S in self.__dict__.get("_covered") or ():   # (a set found whole: only the tiles past it asked, nothing sorted -
+            e = [t for t in tiles if t not in S]        #  12-18, Galar's Wild Area sorted 80,000 tiles on the step in)
+            if len(e) <= 64:
+                return all(self._own_floor(*t) for t in self.holes(e)) if e else True
         key = hash(tuple(sorted(tiles)))
         if key not in self._covers:
-            self._covers[key] = all(self._own_floor(*t) for t in self.holes(tiles))
+            baked = self.__dict__.get("_covers_baked")
+            if baked is None:   # (12-18, Jordan "cut pauses": the answers worked out ahead - dev/tools/seamless_ground_bake.py -
+                baked = self._covers_baked = _baked_covers(self)   # Galar's routes took over a second on the step in)
+            whole = self.__dict__.setdefault("_covered", [])
+            if key in baked:
+                self._covers[key] = baked[key]
+                if baked[key]:
+                    whole.append(frozenset(tiles))
+                    del whole[:-4]
+            else:   # (tile sets found whole: a floor a few tiles off one of
+                extra = None                                        #  them - a gate opened since - asks only those tiles)
+                for S in whole:
+                    e = [t for t in tiles if t not in S]
+                    if len(e) <= 64:
+                        extra = e
+                        break
+                ok = all(self._own_floor(*t) for t in self.holes(tiles if extra is None else extra)) if extra != [] else True
+                self._covers[key] = ok
+                if ok and extra is None:
+                    whole.append(frozenset(tiles))
+                    del whole[:-4]
         return self._covers[key]
 
     def _own_floor(self, x, y):
@@ -1204,10 +1403,22 @@ class Scene:
         x0, y0 = int(xs.min()), int(ys.min())
         W, H = int(xs.max()) - x0 + 1, int(ys.max()) - y0 + 1
         hit = np.zeros(H * W, bool)
-        a, b, c = tris[:, 0].astype("f4"), tris[:, 1].astype("f4"), tris[:, 2].astype("f4")   # (32-bit, as the old test: its rounding
-        #  counts a sliver of floor along a seam as ground, and the maps were checked with that)
-        lo = np.floor(tris.min(1) - 0.5 - 1e-3).astype("i8")
-        hi = np.ceil(tris.max(1) - 0.5 + 1e-3).astype("i8")
+        pre = self.__dict__.get("_holes_pre")
+        if pre is None or pre[0] is not tris:   # (the triangles' corners and boxes made once a scene: 12-18, a few tiles asked
+            a, b, c = tris[:, 0].astype("f4"), tris[:, 1].astype("f4"), tris[:, 2].astype("f4")   #  took 5-15 ms each time)
+            lo = np.floor(tris.min(1) - 0.5 - 1e-3).astype("i8")   # (32-bit, as the old test: its rounding counts a sliver
+            hi = np.ceil(tris.max(1) - 0.5 + 1e-3).astype("i8")    #  of floor along a seam as ground, and the maps were checked with that)
+            e1, e2 = b - a, c - a
+            cross = np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0])
+            edge = np.maximum((e1 * e1).sum(1), (e2 * e2).sum(1))
+            pre = self.__dict__["_holes_pre"] = [tris, a, b, c, lo, hi, (cross < 1e-3) | (cross < 1e-2 * edge), None]
+        _t, a, b, c, lo, hi, flat, cells = pre
+        if len(tiles) <= FEW_HOLES:
+            if cells is None:
+                cells = pre[7] = _tri_cells(lo, hi)   # (a few tiles: only the triangles in their cells, and every sliver - the same answer)
+            near = [cells[0]] + [cells[1].get((x // HOLE_CELL, y // HOLE_CELL), _NONE) for x, y in tiles] + [np.flatnonzero(flat)]
+            sel = _unique_index(np.concatenate(near), len(a))
+            a, b, c, lo, hi, flat = a[sel], b[sel], c[sel], lo[sel], hi[sel], flat[sel]
         gx0, gy0 = np.maximum(lo[:, 0], x0), np.maximum(lo[:, 1], y0)
         gx1, gy1 = np.minimum(hi[:, 0], x0 + W - 1), np.minimum(hi[:, 1], y0 + H - 1)
         nx, ny = gx1 - gx0 + 1, gy1 - gy0 + 1
@@ -1222,8 +1433,8 @@ class Scene:
                 tot += int(n[stop])
                 stop += 1
             ii, nn = idx[start:stop], n[start:stop]
-            t = np.repeat(ii, nn)
-            k = np.arange(int(nn.sum())) - np.repeat(np.cumsum(nn) - nn, nn)
+            t = _repeat(ii, nn)
+            k = np.arange(int(nn.sum())) - _repeat(np.cumsum(nn) - nn, nn)
             px = gx0[t] + k % nx[t]
             py = gy0[t] + k // nx[t]
             v0, v1 = c[t] - a[t], b[t] - a[t]
@@ -1241,11 +1452,8 @@ class Scene:
             hit[(py[ins] - y0) * W + (px[ins] - x0)] = True
             start = stop
         # (flat slivers along seams - zero area, a triangle in name only: the old test's 32-bit rounding counted them as
-        #  ground under tiles far from them too, and every map was checked that way. Kept: those few against every tile.)
-        e1, e2 = b - a, c - a
-        cross = np.abs(e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0])
-        edge = np.maximum((e1 * e1).sum(1), (e2 * e2).sum(1))
-        flat = (cross < 1e-3) | (cross < 1e-2 * edge)   # (no area, or long and thin: rounding's playground)
+        #  ground under tiles far from them too, and every map was checked that way. Kept: those few against every tile.
+        #  flat: no area, or long and thin - rounding's playground; worked out with the corners above)
         left = ~hit[(ys - y0) * W + (xs - x0)]
         if flat.any() and left.any():
             P = np.stack([xs[left] + 0.5, ys[left] + 0.5], 1).astype("f4")
@@ -1404,18 +1612,21 @@ class Scene:
     def _sprite(self, surf):
         """A pygame Surface as a texture (cached by the surface itself: the same frame, the same texture)."""
         key = id(surf)
-        got = self._sprites.get(key)
+        shared = _CTX.setdefault("sprite_tex", {})   # (one card, one set for every scene: 12-18, Jordan "cut pauses" - each
+        got = shared.get(key)                        #  scene sent everyone's pictures to the card again on the step in)
         if got is not None and got[0] is surf:
             return got[1]
         ctx, mgl = _context(), _CTX["mgl"]
         raw = pygame.image.tobytes(surf, "RGBA", False)
         tex = ctx.texture(surf.get_size(), 4, raw)
         tex.filter = (mgl.NEAREST, mgl.NEAREST)
-        if len(self._sprites) > 400:
-            for _k, (_s, t) in list(self._sprites.items())[:200]:
+        if len(shared) > 1200:
+            for _k, (_s, t) in list(shared.items())[:400]:
                 t.release()
-                self._sprites.pop(_k, None)
-        self._sprites[key] = (surf, tex)
+                shared.pop(_k, None)
+        if got is not None:   # (the same id, another surface: the old one's gone)
+            got[1].release()
+        shared[key] = (surf, tex)
         return tex
 
     def render(self, size, cam, sprites=(), sky=(150, 190, 235), shadows=(), you=None, backdrop=True):
@@ -1487,65 +1698,13 @@ class Scene:
         if cut:
             _uset(prog, "cut_cn", (float(cut["c"][0]), float(cut["c"][1]), float(cut["n"][0]), float(cut["n"][1])))
             _uset(prog, "cut_rl", (float(cut["r"]), float(cut["lo"])))
-        light = []
-        self._anim_use(prog, None, 0)   # (every part's picture as it is, unless a moving prop's frame says otherwise)
+        light = self._draw_parts(ctx, prog, cam)
         _an = self.__dict__.get("_anim")
         _af = int((float(cam["t"]) if "t" in cam else pygame.time.get_ticks() / 1000.0) * 30) if _an else 0
-        _leaf = self.__dict__.get("_leaf") or ()
-        if _leaf:
-            _uset(prog, "leaf_eye", tuple(float(v) for v in cam["eye"]))
-            _uset(prog, "leaf_at", tuple(float(v) for v in cam["target"]))
-        _wet = self.__dict__.get("_wet") or ()
-        if _wet:
-            self._water_on(prog, cam)
-        _clear = self._sea.get("clear", 0.0) if _wet else 0.0
-        for kind, tex, vao in (sorted(self.parts, key=lambda p: id(p[2]) in _wet) if _clear else self.parts):   # (clear water last: what's under it is there to see)
-            if kind == 3:
-                light.append((tex, vao))
-                continue
-            if kind == 2:
-                ctx.depth_mask = False
-            tex.use(0)
-            if _an and id(vao) in _an:
-                self._anim_use(prog, _an[id(vao)], _af)
-            prog["kind"].value = 1 if kind in (4, 5) else kind   # (backdrop and scenery: drawn as a building's pieces)
-            if kind == 4:   # (the backdrop past a street's edges: one-sided, seen only from inside, 11-21)
-                ctx.enable(_CTX["mgl"].CULL_FACE)
-            terr = self.__dict__.get("_terr", {}).get(id(vao))
-            if terr is not None:   # (the ground from the game's own layers: Scene._terrain_part)
-                for unit in (1, 2, 3):
-                    terr[unit].use(unit)
-                prog["terrain"].value, prog["nlayers"].value = 1, terr["n"]
-                prog["reps"].write(terr["reps"])
-                prog["wofs"].value = terr["wofs"]
-            if id(vao) in _wet:
-                _uset(prog, "water", 1)
-                _uset(prog, "w_lift", self._sea["lift"])
-                if _clear and _clear < 1:   # (12-17: all the water's depth first, then each sheet where it is the nearest)
-                    _uset(prog, "w_clear", 9.0)
-                    for _p in self.parts:
-                        if id(_p[2]) in _wet:
-                            _p[2].render()
-                    ctx.depth_func, _clear = "<=", _clear + 2
-                _uset(prog, "w_clear", _clear - 2 if _clear else 0.0)
-            if id(vao) in _leaf:
-                _uset(prog, "leaf_on", 1)
-            vao.render()
-            if id(vao) in _leaf:
-                _uset(prog, "leaf_on", 0)
-            if id(vao) in _wet:
-                _uset(prog, "water", 0)
-                _uset(prog, "w_lift", 0.0)
-                _uset(prog, "w_clear", 0.0)
-            if _an and id(vao) in _an:
-                self._anim_use(prog, None, 0)
-            if terr is not None:
-                prog["terrain"].value = 0
-            if kind == 4:
-                ctx.disable(_CTX["mgl"].CULL_FACE)
-            ctx.depth_mask = True
-        if _clear > 1:
-            ctx.depth_func = "<"
+        for nb, ndx, ndz in getattr(self, "neighbours", ()) or ():   # (12-18, the seamless trial: the next maps' own scenes
+            nb.draw_beside(self, ndx, ndz, ctx, prog, size, cam)        #  past this one's, where it draws nothing - src/world/seamless.py)
+        if getattr(self, "neighbours", None):
+            prog["mvp"].write(mvp.T.astype("f4").tobytes())
         if far_:
             far_land.draw(self, ctx, prog, cam, _uset)
         _uset(prog, "cut_on", 0)   # (the cut is the scene's own: not props, sprites or glows)
@@ -1637,6 +1796,103 @@ class Scene:
         if self.gap and not (self.indoor or cam.get("indoor")):   # (12-02: a hairline seam between two of the game's blocks, seen by the
             raw = _close_seams(raw, size, sky)                #  higher camera - Solaceon's: filled from the pixels beside it)
         return pygame.transform.flip(pygame.image.frombuffer(raw, size, "RGB"), False, True)
+
+    def draw_beside(self, here, dx, dz, ctx, prog, size, cam):
+        """(12-18, the seamless Paldea trial) This scene drawn into here's picture, its (0, 0) at (dx, dz) in here's tiles:
+        its own parts and glows where it covers and here doesn't (each one's far file "own" tiles), seen from the same camera
+        moved into its tiles - so its water, leaves and haze work as on its own map. Not yet whole (streaming): nothing."""
+        if not self.ready:
+            return
+        sh = lambda p: (float(p[0]) - dx, float(p[1]), float(p[2]) - dz)
+        c2 = dict(cam, eye=sh(cam["eye"]), target=sh(cam["target"]))
+        prog["mvp"].write(_mvp(size, c2).T.astype("f4").tobytes())
+        _uset(prog, "cut_on", 0)
+        _uset(prog, "nb_on", 1)
+        _uset(prog, "nb_me", 8)
+        _uset(prog, "nb_cur", 9)
+        mine, theirs = (s.far["masks"][0] if s.far else _white(ctx) if getattr(s, "seam_box", None) else None for s in (self, here))
+        if mine is not None:   # (no far file - Hisui, Galar: its map's box, src/world/seamless._box)
+            mine.use(8)
+        if theirs is not None:
+            theirs.use(9)
+        box = lambda s: s.far["box"] if s.far else s.seam_box
+        _uset(prog, "nb_me_box", box(self) if mine is not None else (0.0, 0.0, 0.0, 0.0))
+        b = box(here) if theirs is not None else (0.0, 0.0, 0.0, 0.0)
+        _uset(prog, "nb_cur_box", (b[0] - dx, b[1] - dz, b[2], b[3]))
+        light = self._draw_parts(ctx, prog, c2)
+        if light:   # (its lamps' glow, at night)
+            ctx.depth_mask = False
+            prog["kind"].value, prog["alpha"].value = 3, LIGHT_ALPHA
+            for tex, vao in light:
+                tex.use(0)
+                vao.render()
+            prog["alpha"].value = 1.0
+            ctx.depth_mask = True
+        _uset(prog, "nb_on", 0)
+
+    def _draw_parts(self, ctx, prog, cam):
+        """The scene's own parts (not its light sheets: returned, drawn after the people). mvp written already."""
+        light = []
+        self._anim_use(prog, None, 0)   # (every part's picture as it is, unless a moving prop's frame says otherwise)
+        _an = self.__dict__.get("_anim")
+        _af = int((float(cam["t"]) if "t" in cam else pygame.time.get_ticks() / 1000.0) * 30) if _an else 0
+        _leaf = self.__dict__.get("_leaf") or ()
+        if _leaf:
+            _uset(prog, "leaf_eye", tuple(float(v) for v in cam["eye"]))
+            _uset(prog, "leaf_at", tuple(float(v) for v in cam["target"]))
+        _wet = self.__dict__.get("_wet") or ()
+        if _wet:
+            self._water_on(prog, cam)
+        _clear = self._sea.get("clear", 0.0) if _wet else 0.0
+        for kind, tex, vao in (sorted(self.parts, key=lambda p: id(p[2]) in _wet) if _clear else self.parts):   # (clear water last: what's under it is there to see)
+            if kind == 3:
+                light.append((tex, vao))
+                continue
+            if kind == 2:
+                ctx.depth_mask = False
+            tex.use(0)
+            if _an and id(vao) in _an:
+                self._anim_use(prog, _an[id(vao)], _af)
+            prog["kind"].value = 1 if kind in (4, 5, 6) else kind   # (backdrop, scenery and small decor: drawn as a building's pieces;
+            #  6, 12-17: Kalos's tall grass, X's own tufts - never floor, wall or a camera stop: kalos_map_tools/xgrass.py)
+            if kind == 4:   # (the backdrop past a street's edges: one-sided, seen only from inside, 11-21)
+                ctx.enable(_CTX["mgl"].CULL_FACE)
+            terr = self.__dict__.get("_terr", {}).get(id(vao))
+            if terr is not None:   # (the ground from the game's own layers: Scene._terrain_part)
+                for unit in (1, 2, 3):
+                    terr[unit].use(unit)
+                prog["terrain"].value, prog["nlayers"].value = 1, terr["n"]
+                prog["reps"].write(terr["reps"])
+                prog["wofs"].value = terr["wofs"]
+            if id(vao) in _wet:
+                _uset(prog, "water", 1)
+                _uset(prog, "w_lift", self._sea["lift"])
+                if _clear and _clear < 1:   # (12-17: all the water's depth first, then each sheet where it is the nearest)
+                    _uset(prog, "w_clear", 9.0)
+                    for _p in self.parts:
+                        if id(_p[2]) in _wet:
+                            _p[2].render()
+                    ctx.depth_func, _clear = "<=", _clear + 2
+                _uset(prog, "w_clear", _clear - 2 if _clear else 0.0)
+            if id(vao) in _leaf:
+                _uset(prog, "leaf_on", 1)
+            vao.render()
+            if id(vao) in _leaf:
+                _uset(prog, "leaf_on", 0)
+            if id(vao) in _wet:
+                _uset(prog, "water", 0)
+                _uset(prog, "w_lift", 0.0)
+                _uset(prog, "w_clear", 0.0)
+            if _an and id(vao) in _an:
+                self._anim_use(prog, None, 0)
+            if terr is not None:
+                prog["terrain"].value = 0
+            if kind == 4:
+                ctx.disable(_CTX["mgl"].CULL_FACE)
+            ctx.depth_mask = True
+        if _clear > 1:
+            ctx.depth_func = "<"
+        return light
 
     def _draw_sprites(self, ctx, prog, cam, sprites, kind=1):
         eye, target = np.array(cam["eye"], "f4"), np.array(cam["target"], "f4")
@@ -1736,9 +1992,470 @@ class Scene:
 def _picture(raw):
     """A part's picture stored as PNG / JPEG bytes (the compact scenes) -> (h, w, 4) uint8."""
     import io
+    if getattr(raw, "ndim", 1) == 3:   # (unpacked already: prefetch())
+        return raw
     surf = pygame.image.load(io.BytesIO(np.asarray(raw, np.uint8).tobytes()))
     w, h = surf.get_size()
     return np.frombuffer(pygame.image.tobytes(surf, "RGBA"), np.uint8).reshape(h, w, 4).copy()
+
+
+_WHITE = {}
+
+
+def _white(ctx):
+    """A one-texel all-covering mask (Scene.draw_beside, a scene with no far file)."""
+    t = _WHITE.get(id(ctx))
+    if t is None:
+        t = _WHITE[id(ctx)] = ctx.texture((1, 1), 4, b"\xff\xff\xff\xff")
+    return t
+
+
+def _buffer(ctx, arr, stream, out):
+    """A generator: arr onto the card as a buffer, appended to out - a band a step when streamed and big."""
+    raw = np.ascontiguousarray(arr).tobytes()
+    if not stream or len(raw) <= CHUNK:
+        out.append(ctx.buffer(raw))
+        return
+    b = ctx.buffer(reserve=len(raw))
+    for b0 in range(0, len(raw), CHUNK):
+        yield
+        b.write(raw[b0:b0 + CHUNK], offset=b0)
+    out.append(b)
+
+
+def ground_file(sc):
+    """The scene's baked walk heights and covers: assets/3d/<region>/_ground/<scene>.npz - one for all of Unova's seasons (a
+    season's file is the same ground in its own colours: 1234_winter.npz -> 1234.npz)."""
+    name = os.path.basename(sc.path)
+    stem, ext = os.path.splitext(name)
+    for s in ("_summer", "_autumn", "_winter"):
+        if stem.endswith(s) and stem[:-len(s)].isdigit():
+            name = stem[:-len(s)] + ext
+    return os.path.join(os.path.dirname(os.path.abspath(sc.path)), "_ground", name)
+
+
+def _baked_covers(sc):
+    """Scene.covers' answers kept with the scene's baked walk heights (assets/3d/<region>/_ground/<scene>.npz "covers": rows
+    of (the tiles' hash, 0/1)); {} if none."""
+    p = ground_file(sc)
+    if not os.path.exists(p):
+        return {}
+    try:
+        d = np.load(p, allow_pickle=False)
+        return {int(h): bool(v) for h, v in d["covers"].tolist()} if "covers" in d.files else {}
+    except Exception:
+        return {}
+
+
+HOLE_CELL = 8     # (tiles a side of holes()'s triangle index)
+FEW_HOLES = 256   # (tiles asked at most for holes() to use it)
+_NONE = np.zeros(0, "i8")
+
+
+def _tri_cells(lo, hi):
+    """(triangles spanning many cells, {cell: its triangles}) for holes(): a triangle in every HOLE_CELL square its box
+    touches (12-18, Jordan "cut pauses": a few tiles asked swept every triangle of a route, 5-20 ms on the step in)."""
+    c0, c1 = lo // HOLE_CELL, hi // HOLE_CELL
+    span = (c1[:, 0] - c0[:, 0] + 1) * (c1[:, 1] - c0[:, 1] + 1)
+    big = np.flatnonzero(span > 16)
+    ii = np.flatnonzero(span <= 16)   # (each triangle once for each cell it touches, all at once)
+    nn = span[ii]
+    nx = (c1[ii, 0] - c0[ii, 0] + 1)
+    t = _repeat(np.arange(len(ii)), nn)
+    k = np.arange(int(nn.sum())) - _repeat(np.cumsum(nn) - nn, nn)
+    cx, cy = c0[ii, 0][t] + k % nx[t], c0[ii, 1][t] + k // nx[t]
+    ids = ii[t]
+    cells = {}
+    if len(ids):
+        order = np.lexsort((cy, cx))
+        cx, cy, ids = cx[order], cy[order], ids[order]
+        cut = np.flatnonzero((np.diff(cx) != 0) | (np.diff(cy) != 0)) + 1
+        starts = np.r_[0, cut]
+        for s, part in zip(starts, np.split(ids, cut)):
+            cells[(int(cx[s]), int(cy[s]))] = part.astype("i8")
+    return big.astype("i8"), cells
+
+
+REPEAT_STEP = 1 << 18   # (elements a piece: _repeat)
+
+
+def _repeat(a, n):
+    """np.repeat(a, n) for a 1-D a, in pieces: numpy's repeat keeps Python's lock all along - 30 ms on 8M, every other
+    thread waiting, the game loop's frame too (12-20: the seamless workers' holes(), Mesagoza's 100-200 ms frames)."""
+    a = np.asarray(a)
+    if np.ndim(n) == 0:
+        k = int(n)
+        if len(a) * k <= REPEAT_STEP:
+            return np.repeat(a, k)
+        out = np.empty(len(a) * k, a.dtype)
+        step = max(1, REPEAT_STEP // max(k, 1))
+        for i in range(0, len(a), step):
+            out[i * k:(i + step) * k] = np.repeat(a[i:i + step], k)
+        return out
+    n = np.asarray(n)
+    ends = np.cumsum(n)
+    tot = int(ends[-1]) if len(ends) else 0
+    if tot <= REPEAT_STEP:
+        return np.repeat(a, n)
+    out = np.empty(tot, a.dtype)
+    i = o = 0
+    while i < len(n):
+        j = max(i + 1, int(np.searchsorted(ends, o + REPEAT_STEP, "right")))
+        e = int(ends[j - 1])
+        out[o:e] = np.repeat(a[i:j], n[i:j])
+        i, o = j, e
+    return out
+
+
+def _unique_index(idx, size):
+    """np.unique(idx) for indices below size, as a mask: no sort keeping Python's lock (12-20)."""
+    m = np.zeros(size, bool)
+    m[idx] = True
+    return np.flatnonzero(m)
+
+
+def _colours_over(px, n):
+    """More than n different colours among px's rows (np.unique(axis=0) sorted them all, Python's lock kept, 12-20)."""
+    rest = (px[:, 0].astype("u4") << 16) | (px[:, 1].astype("u4") << 8) | px[:, 2].astype("u4")
+    for _ in range(n + 1):
+        if not len(rest):
+            return False
+        rest = rest[rest != rest[0]]
+    return True
+
+
+def _pace_wait(ev, left):
+    from src.core import pace
+    return pace.wait(ev, left)
+
+
+POOL = 4   # (scene workers, started once: 12-19 - a thread started for each piece made the main thread wait till the
+#              system first ran it, 50-80 ms on a busy machine: the rare slow step over a seam)
+_POOL = {"q": None, "idle": 0, "n": 0}
+_POOL_LOCK = __import__("threading").Condition()
+
+
+def _held(tag):
+    from src.core import pace
+    return pace._RUSH[0] and tag is not None and tag in pace._RUSH[1]
+
+
+def _pool_worker():
+    from src.core import pace
+    pace.polite()   # (in the game loop's spare time: src/core/pace.py)
+    q = _POOL["q"]
+    while True:
+        with _POOL_LOCK:
+            _POOL["idle"] += 1
+            while not q:
+                _POOL_LOCK.wait()
+            i = next((k for k, (t, _r) in enumerate(q) if _held(t)), 0)   # (a held step's work first)
+            job = q.pop(i)[1]
+            _POOL["idle"] -= 1
+        try:
+            job()
+        except BaseException:
+            pass
+
+
+def _grow(n=1):
+    import threading
+    for _ in range(n):
+        _POOL["n"] += 1
+        threading.Thread(target=_pool_worker, daemon=True, name="scene-worker").start()
+
+
+def warm_pool():
+    """The scene workers started (once, before any step over a seam needs them)."""
+    with _POOL_LOCK:
+        if _POOL["q"] is None:
+            _POOL["q"] = []
+            _grow(POOL)
+
+
+def _submit(run, tag):
+    """run() on a scene worker; a step held for tag's area goes first, and gets a worker of its own if all are busy (the
+    others' work stands aside meanwhile: pace.rush)."""
+    warm_pool()
+    with _POOL_LOCK:
+        _POOL["q"].append((tag, run))
+        _POOL_LOCK.notify()
+    kick()
+
+
+def kick():
+    """A held step's work waiting with every scene worker busy (the others' work standing aside: pace.rush): one more."""
+    with _POOL_LOCK:
+        if _POOL["q"] and _POOL["idle"] == 0 and any(_held(t) for t, _r in _POOL["q"]):
+            _grow()
+            _POOL_LOCK.notify()
+
+
+def _work(fn, stream, tag=None):
+    """A generator: fn() run - on a worker thread when streamed, yielding till it's done (its error raised here); else
+    at once. Only numpy and file work goes there: nothing that touches the card. tag: what it's for (pace.tag - the
+    seamless world's area: another area's work stands aside while a step is held for one, 12-19)."""
+    if not stream:
+        fn()
+        return
+    import threading
+    box = {}
+
+    def run():
+        from src.core import pace
+        pace.tag(tag)
+        try:
+            fn()
+        except BaseException as e:   # (handed back to the main thread)
+            box["err"] = e
+        pace.tag(None)
+        box["ev"].set()
+    ev = box["ev"] = threading.Event()
+    _submit(run, tag)
+    while not ev.is_set():
+        yield ev
+    if "err" in box:
+        raise box["err"]
+
+
+class _Read(dict):
+    """A scene file read whole ahead of time (np.load's arrays, its pictures already decoded): .files as np.load's."""
+    @property
+    def files(self):
+        return list(self.keys())
+
+
+_NPZ = {}   # (path -> _Read, read by prefetch() on a worker thread; taken once by the scene that needs it)
+_NPZ_LOCK = __import__("threading").Lock()
+
+
+READY_DIR = "_ready"   # (12-19: assets/3d/<folder>/_ready/<scene>.npz - a scene's parts worked out ahead; not kept in git,
+#                         made by dev/tools/scene_ready.py or by the game itself the first time it builds the scene)
+READY_FOLDERS = ("galar", "paldea", "hisui")   # (the open worlds whose scenes took 1-2 s to work out on a held step)
+READY_VERSION = 1   # (raise when what prep() or solids() work out changes: every ready file is then out of date)
+READY_LISTS = ("_swim", "_water", "_kind0", "_kind1")   # (the scene's lists of triangles prep() fills)
+
+
+def ready_file(path):
+    return os.path.join(os.path.dirname(os.path.abspath(path)), READY_DIR, os.path.basename(path))
+
+
+def bakes(path):
+    """A scene the game saves ready (its folder's one of READY_FOLDERS; not a single model)."""
+    return (os.path.basename(os.path.dirname(os.path.abspath(path))) in READY_FOLDERS
+            and not os.path.basename(path).startswith("prop_"))
+
+
+def _part_key(k):
+    """A key of the scene file only prep() reads (a part's corners, colours or picture)."""
+    return len(k) > 1 and k[0] in "vctjpqsuxyg" and k[1:].isdigit()
+
+
+def _zip_mark(path):
+    """An .npz's size and the checksum of its own index, which lists every array's checksum: any change inside shows,
+    and only the file's end is read. None: no such file."""
+    import zlib
+    try:
+        with open(path, "rb") as fh:
+            size = fh.seek(0, 2)
+            fh.seek(max(0, size - 22))
+            end = fh.read(22)   # (the zip's closing record, no comment: numpy writes none)
+            n, at = int.from_bytes(end[12:16], "little"), int.from_bytes(end[16:20], "little")
+            fh.seek(at)
+            return [size, zlib.crc32(fh.read(n))]
+    except FileNotFoundError:
+        return None
+
+
+def ready_sig(path, origin):
+    """What a ready file was worked out from: the scene file, its water and its far land (_zip_mark), its _skip.json entry,
+    the map's origin, READY_VERSION. A scene exported again, or its skips changed, doesn't match: worked out afresh."""
+    d = os.path.dirname(os.path.abspath(path))
+    wp = os.path.join(d, "water", os.path.basename(path))
+    skips = _skip_index(os.path.join(d, "_skip.json")).get(os.path.splitext(os.path.basename(path))[0]) or {}
+    fp, lp = os.path.join(d, "far", os.path.basename(path)), os.path.join(d, "far", "_land.npz")   # (the far land's: its plan)
+    return json.dumps([READY_VERSION, _zip_mark(path), _zip_mark(wp), skips, [_zip_mark(q) for q in (fp, lp)],
+                       origin if isinstance(origin, str) else list(origin or (0, 0))], sort_keys=True)   # (none is
+    #  (0, 0), as _build takes it: a scene built with none wrote over a good file, its mark another - the hub's find, 12-20)
+
+
+def _save_arrays(fn, arrays):
+    """arrays {name: ndarray} to one file: a JSON head (name -> dtype, shape, where), then each array's bytes, 64-aligned
+    - read back whole in one read and used in place, no copy (_load_arrays)."""
+    head, at = {}, 0
+    for k, v in arrays.items():
+        v = np.ascontiguousarray(v)
+        arrays[k] = v
+        head[k] = [v.dtype.str, list(v.shape), at]
+        at += -(-v.nbytes // 64) * 64
+    hb = json.dumps(head).encode("utf-8")
+    pad = -(-(16 + len(hb)) // 64) * 64
+    with open(fn, "wb") as fh:
+        fh.write(b"PMREADY1" + len(hb).to_bytes(8, "little") + hb + b"\0" * (pad - 16 - len(hb)))
+        for k, v in arrays.items():
+            fh.write(v.tobytes())
+            fh.write(b"\0" * (-(-v.nbytes // 64) * 64 - v.nbytes))
+
+
+READ_STEP = 1 << 20   # (bytes a read: read_file)
+
+
+def read_file(fn):
+    """A big file's bytes as a uint8 array, read a little at a time through one small buffer. (12-20, the hub's find: read
+    in one go into new memory, the first time after starting the PC, Windows held the game's memory still till the disk was
+    done - another thread wanting memory meanwhile, Python's lock in hand, stopped the picture 150-740 ms.)"""
+    with open(fn, "rb", buffering=0) as fh:
+        size = os.fstat(fh.fileno()).st_size
+        buf = np.empty(size, np.uint8)   # (not a bytearray: clearing 200 MB first holds Python's lock, the picture stops)
+        tmp = np.empty(min(READ_STEP, max(size, 1)), np.uint8)
+        view, at = memoryview(tmp), 0
+        while at < size:
+            n = fh.readinto(view)
+            if not n:
+                raise ValueError("cut short")
+            n = min(n, size - at)
+            np.copyto(buf[at:at + n], tmp[:n])
+            at += n
+    return buf
+
+
+class _Bytes:
+    """read_file()'s array as an open file for np.load: nothing copied but what is read (io.BytesIO copies it all first)."""
+
+    def __init__(self, buf):
+        self.buf, self.at = buf, 0
+
+    def read(self, n=-1):
+        end = len(self.buf) if n is None or n < 0 else min(len(self.buf), self.at + n)
+        got = self.buf[self.at:end].tobytes()
+        self.at = max(self.at, end)
+        return got
+
+    def seek(self, to, whence=0):
+        self.at = max(0, to + (0, self.at, len(self.buf))[whence])
+        return self.at
+
+    def tell(self):
+        return self.at
+
+    def seekable(self):
+        return True
+
+    def close(self):
+        pass
+
+
+def _load_arrays(fn):
+    buf = read_file(fn)
+    if buf[:8].tobytes() != b"PMREADY1":
+        raise ValueError("not a ready file")
+    n = int.from_bytes(buf[8:16].tobytes(), "little")
+    head = json.loads(buf[16:16 + n].tobytes().decode("utf-8"))
+    base = -(-(16 + n) // 64) * 64
+    out = {}
+    for k, (dt, shape, at) in head.items():
+        dt = np.dtype(dt)
+        cnt = int(np.prod(shape)) if shape else 1
+        out[k] = np.frombuffer(buf, dt, cnt, base + at).reshape(shape)
+    return out
+
+
+FAR_KEYS = ("ground", "models", "wv", "deep", "own", "near")   # (far_land.plan's arrays; the rest of it are numbers)
+
+
+def write_ready(path, origin, rp, made, lo, hi, lists, flat, solid3, box, grid, far=None):
+    """Save what prep() and solids() worked out, as _save_arrays: what is f8 only for the arithmetic later (the camera's
+    walls and their boxes, worked out from f4 corners) kept as f4 and widened back on reading - the same numbers."""
+    d = {"sig": np.frombuffer(ready_sig(path, origin).encode("utf-8"), np.uint8),
+         "ids": np.frombuffer("\n".join(m[0] for m in made).encode("utf-8"), np.uint8),
+         "meta": np.array([[m[1], m[5], m[6], m[7]] for m in made], "i4").reshape(-1, 4), "lo": lo, "hi": hi,
+         "flat": flat, "solid3": solid3.astype("f4"), "box0": box[0].astype("f4"), "box1": box[1].astype("f4")}
+    for k, m in enumerate(made):
+        d["r%d" % k], d["v%d" % k] = m[2], m[3]
+        if m[4] is not None:
+            d["c%d" % k] = m[4]
+    for a, v in lists.items():
+        d["L" + a] = np.concatenate(v) if v else np.zeros((0, 3, 3), "f4")
+        d["N" + a] = np.array([len(x) for x in v], np.int64)
+    if grid is None and len(solid3):   # (built at once, its wall grid wasn't made: made here, off the main thread)
+        sh = type("_Walls", (), {"CELL": Scene.CELL, "_solid_box": box})()
+        grid = Scene._make_solid_grid(sh)
+    if grid is not None:
+        ks = sorted(grid)
+        d["gk"] = np.array(ks, np.int64).reshape(-1, 2)
+        d["gn"] = np.array([len(grid[k]) for k in ks], np.int64)
+        d["gi"] = (np.concatenate([grid[k] for k in ks]) if ks else np.zeros(0, np.int64)).astype(np.int32)
+    if far is not None:
+        for k in FAR_KEYS:
+            d["F" + k] = far[k]
+        d["Fnum"] = np.array([far["W"], far["H"], far["pad"], far["x0"], far["n1"]], "f8")
+    os.makedirs(os.path.dirname(rp), exist_ok=True)
+    tmp = "%s.%d.part" % (rp, os.getpid())   # (two games open at once don't write over each other)
+    _save_arrays(tmp, d)
+    os.replace(tmp, rp)
+
+
+def read_ready(path, origin, rp):
+    """A ready file read back, as prep() and solids() would have left it; {} if it's out of date or unreadable."""
+    try:
+        z = _load_arrays(rp)
+        if z["sig"].tobytes().decode("utf-8") != ready_sig(path, origin):
+            return {}
+        ids = z["ids"].tobytes().decode("utf-8").split("\n") if len(z["ids"]) else []
+        meta = z["meta"]
+        made = [(i, int(meta[k, 0]), z["r%d" % k], z["v%d" % k], z.get("c%d" % k),
+                 bool(meta[k, 1]), bool(meta[k, 2]), bool(meta[k, 3])) for k, i in enumerate(ids)]
+        lists = {}
+        for a in READY_LISTS:
+            if "L" + a in z:
+                # (copied: the scene keeps these, and a view would keep the whole file in memory with them)
+                lists[a] = list(np.split(z["L" + a].copy(), np.cumsum(z["N" + a])[:-1])) if len(z["N" + a]) else []
+        grid = None
+        if "gk" in z:
+            gk = z["gk"]
+            gi = z["gi"].astype(np.int64)
+            parts = np.split(gi, np.cumsum(z["gn"])[:-1]) if len(gk) else []
+            grid = {(int(a), int(b)): v for (a, b), v in zip(gk.tolist(), parts)}
+        far = None
+        if "Fnum" in z:
+            W, H, pad, x0, n1 = z["Fnum"].tolist()
+            far = {k: z["F" + k] for k in FAR_KEYS}
+            far.update(W=int(W), H=int(H), pad=int(pad), x0=x0, n1=n1)
+        return {"made": made, "lo": z["lo"].copy(), "hi": z["hi"].copy(), "lists": lists, "flat": z["flat"].copy(),
+                "solid3": z["solid3"].astype("f8"), "box": (z["box0"].astype("f8"), z["box1"].astype("f8")), "grid": grid,
+                "far": far}
+    except Exception:
+        return {}
+
+
+def prefetch(path, light=False):
+    """Read a scene's files from disk and unpack its pictures (12-18, the seamless trial: on a worker thread, so a
+    neighbour's scene only has its card work left for the main thread). Its water, mist and far files too."""
+    base = os.path.dirname(os.path.abspath(path))
+    name = os.path.basename(path)
+    paths = [path, os.path.join(base, "water", name), os.path.join(base, "water", name)[:-4] + ".mist.npz", os.path.join(base, "far", name)]
+    for p in paths:
+        with _NPZ_LOCK:
+            if p in _NPZ:
+                continue
+        if not os.path.exists(p):
+            continue
+        d = np.load(_Bytes(read_file(p)))   # (the whole file first, 12-19: np.load's many small reads each waited its turn for
+        #                                      Python's lock behind the other threads - 3 s on a held step, not 0.3)
+        r = _Read({k: d[k] for k in d.files if not (light and p == path and _part_key(k))})   # (light: its parts are ready)
+        if p == path:
+            for k in [k for k in r if k[:1] in ("j", "p") and k[1:].isdigit()]:
+                r["t" + k[1:]] = _picture(r.pop(k))
+            for k in [k for k in r if k[:3] in ("tsa", "tsb") or (k[:2] == "tl" and "_" in k)]:   # (a terrain part's pictures)
+                r[k] = _picture(r[k])
+        with _NPZ_LOCK:
+            _NPZ[p] = r
+
+
+def _npz(path):
+    with _NPZ_LOCK:
+        got = _NPZ.pop(path, None)
+    return got if got is not None else np.load(path)
 
 
 def _part(data, i):
@@ -1771,7 +2488,7 @@ def _panes(rgba, reach=12):
     texel (not the atlas's key colour) with the picture's own frame within `reach` texels on all four sides, so a
     railing's gaps, a tree's edge and unused space stay open."""
     a = rgba[..., 3] > 0
-    hole = ~a & ~np.all(rgba[..., :3] == KEY, axis=-1)
+    hole = ~a & ~_is_key(rgba)
     if not hole.any():
         return rgba
     h, w = a.shape
@@ -1790,15 +2507,26 @@ def _panes(rgba, reach=12):
     return rgba
 
 
+def _is_key(rgba):
+    """Where an RGBA picture shows the atlas's key colour (KEY), any alpha - one compare of whole texels (12-19: channel
+    by channel took a third of a second over a Galar town's pictures)."""
+    if rgba.ndim == 3 and rgba.shape[-1] == 4 and rgba.dtype == np.uint8 and rgba.flags.c_contiguous:
+        k = np.array([KEY[0], KEY[1], KEY[2], 0], np.uint8).view(np.uint32)[0]
+        m = np.array([255, 255, 255, 0], np.uint8).view(np.uint32)[0]
+        return (rgba.view(np.uint32)[..., 0] & m) == k
+    return np.all(rgba[..., :3] == KEY, axis=-1)
+
+
 def _fix(kind, rgba, verts, glaze=True):
     """(kind, picture, corners) with what the export left out put back (see the top)."""
     rgba = np.array(rgba, dtype=np.uint8)
-    rgba[np.all(rgba[..., :3] == KEY, axis=-1), 3] = 0
+    rgba[_is_key(rgba), 3] = 0
     if kind == 2:
         return kind, rgba, verts
     a = rgba[..., 3]
-    seen = rgba[a > 0][:, :3]
-    if not len(seen) or not (a == 0).any() or seen.min() < 190 or len(np.unique(seen, axis=0)) > 2:
+    vis = a > 0
+    if not vis.any() or vis.all() or int(np.where(vis, rgba[..., :3].min(-1), 255).min()) < 190 or \
+            _colours_over(rgba[vis][:, :3], 2):   # (in that order, 12-19: the cheap tests first - a second a big scene)
         if glaze and kind in (0, 1, 5) and len(verts) and float(verts[:, 1].max()) > 6.0:   # (not Galaxy Hall, all of it 10 up: the crest on its carpet; a light sheet is tested first: the piers'
             rgba = _panes(rgba)   # cloud layer, 8 tiles up, had its gaps glazed into one solid white sheet, 11-21)
         return kind, rgba, verts
@@ -2006,6 +2734,10 @@ def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, z
     t = THIRD
     indoor = bool(indoor or getattr(sc, "indoor", False))
     rc = room if indoor and room else None
+    if state is not None and sc is not None and getattr(sc, "cam", None) is not None and not rc:
+        from src.world import third_cam as _tc
+        if _tc.game_cam(getattr(state, "game", None)):   # (12-17, Jordan: the real game cameras - game_view)
+            return game_view(px, py, pz, sc, yaw, fog, indoor, state)
     base, dist = ((float(rc.get("pitch", INDOOR["pitch"])), float(rc.get("dist", INDOOR["dist"]))) if rc else
                   (INDOOR["pitch"], INDOOR["dist"]) if indoor else (t["pitch"], t["dist"]))
     lift, ahead = (float(rc.get("lift", t["lift"])), 0.0) if rc else (t["lift"], t["ahead"])
@@ -2103,6 +2835,92 @@ def play_cam(px, py, pz, sc=None, yaw=0.0, fog=None, indoor=False, state=None, z
             cam["clip"] = (0.25, min(THIRD["far"], far + 1.0))
         except (TypeError, ValueError, AttributeError):
             pass   # (nothing drawn past the horizon's haze: a low camera sees a long way, 12-06)
+    return cam
+
+
+_GAME_CAMS = None
+
+
+def game_cams():
+    """assets/data/game_cameras.json: {scene folder: {"cam": [pitch, distance, fov, look x, y, z], "areas": {scene:
+    [[x0, y0, x1, y1, pitch, distance, fov, look height, turn, ease frames], ...]}}} - read from the games' own files
+    (kanto_handoff/kalos_map_tools/xcamera.py: Pokemon X)."""
+    global _GAME_CAMS
+    if _GAME_CAMS is None:
+        p = os.path.join("assets", "data", "game_cameras.json")
+        try:
+            with open(p, encoding="utf-8") as fh:
+                _GAME_CAMS = json.load(fh)
+        except (OSError, ValueError):
+            _GAME_CAMS = {}
+    return _GAME_CAMS
+
+
+def _area_cam(sc, state, c):
+    """The camera (pitch, distance, fov, look height, turn) where you stand: the map's own camera area you're in, else its
+    base camera; eased toward it over the area's own frames, as the game does (Scene.cam_areas, 12-17)."""
+    goal, ease = (c[0], c[1], c[2], c[4] if len(c) > 4 else 0.0, 0.0), 15
+    if sc.cam_areas and state is not None:
+        feet = getattr(state, "_dl_feet", None) or getattr(state, "_live_feet", None)
+        try:
+            fx, fy = feet() if callable(feet) else (None, None)
+        except Exception:
+            fx = fy = None
+        if fx is not None:
+            tx, ty = int(round(fx)), int(round(fy))
+            for a in sc.cam_areas:
+                if a[0] <= tx <= a[2] and a[1] <= ty <= a[3]:
+                    goal, ease = (a[4], a[5], a[6], a[7], a[8]), a[9]
+                    break
+    if state is None:
+        return goal
+    cur = state.__dict__.get("_game_cam")
+    g = getattr(state, "game", None)
+    if cur is None and g is not None and g.__dict__.pop("_game_cam_carry", False):   # (over a seamless edge: on from the camera
+        cur = g.__dict__.get("_game_cam_last")   # of the area you left, easing into this one's - 12-18, Kalos: Vaniville's edge
+        if cur is not None:                       # turned 32.5, Route 1's way in 10, and the view snapped between them)
+            state.__dict__["_game_cam_sc"] = sc
+    if cur is None or state.__dict__.get("_game_cam_sc") is not sc:
+        cur = goal
+    else:
+        k = 1.0 if ease <= 0 else min(1.0, 2.0 / ease)
+        cur = tuple(a + (b - a) * k if abs(b - a) > 1e-3 else b for a, b in zip(cur, goal))
+    state.__dict__["_game_cam"], state.__dict__["_game_cam_sc"] = cur, sc
+    if g is not None:
+        g.__dict__["_game_cam_last"] = cur
+    return cur
+
+
+def game_view(px, py, pz, sc, yaw=0.0, fog=None, indoor=False, state=None):
+    """The scene's own game camera on you at (px, py, pz) (12-17, Jordan: "use the real game cameras for Johto, sinnoh,
+    unova, kalos, alola ... the only modification is scroll wheel distance and angle control. don't do auto moving"):
+    Scene.cam's pitch, distance, field of view and look offset, as the export took them from the game; turned by yaw (yours
+    only: third_cam.swung), tipped by your drag and drawn back by your wheel. Never pulled in, raised or swung by what
+    stands between it and you - you show through that, faint (YOU_ALPHA). Its near and far cut: the scene's own (render)."""
+    c = [float(v) for v in sc.cam]
+    pitch, dist, fov, _lift, _turn = _area_cam(sc, state, c)   # (a camera area of the map's own where you stand - Kalos)
+    if _turn:   # (an area turned to frame its spot: the view's yaw - arrows by the screen, everyone faced to it)
+        yaw += _turn
+        if state is not None:
+            setattr(state, "_dl_yaw" if hasattr(state, "run") else "_live_yaw", yaw)
+    off = (c[3] if len(c) > 3 else 0.0, _lift, c[5] if len(c) > 5 else 0.0)
+    if state is not None:
+        from src.world import third_cam as _tc
+        pitch = max(4.0, min(85.0, pitch + _tc.tilt(state)))
+        dist *= _tc.distance(state, indoor)
+    a = math.radians(yaw)
+    ox, oz = off[0] * math.cos(a) + off[2] * math.sin(a), -off[0] * math.sin(a) + off[2] * math.cos(a)
+    cam = follow(px + ox, py + off[1], pz + oz, pitch, dist, yaw, fov)
+    cam["sky"] = not indoor
+    if indoor:
+        cam["indoor"] = True
+    if fog:
+        try:
+            col = tuple(int(v) for v in fog.get("color", (200, 200, 205)))[:3]
+            near, far = float(fog.get("near", 6)), float(fog.get("far", 22))
+            cam["fog"] = (col, near, max(near + 0.5, far))
+        except (TypeError, ValueError, AttributeError):
+            pass
     return cam
 
 

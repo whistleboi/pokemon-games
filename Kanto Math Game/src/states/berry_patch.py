@@ -7,7 +7,8 @@ import pygame
 
 from src.states.poffin import _MenuState, _button_row
 from src.pokemon.poffin import BERRIES, FLAVOR_COLOR, berry_name, berry_label
-from src.config import WHITE, GOLD, GRAY, RED, GREEN
+from src.config import WHITE, GRAY, RED, GREEN
+from src.ui import rpg
 from src.utils import Utils
 
 BLOCK_OF = {"SPICY": "RED_POKEBLOCK", "DRY": "BLUE_POKEBLOCK", "SWEET": "PINK_POKEBLOCK",
@@ -113,8 +114,8 @@ class _BerryPick(_MenuState):
         veil = pygame.Surface((self.game.width, self.game.height), pygame.SRCALPHA)
         veil.fill((0, 0, 0, 120))
         self.game.screen.blit(veil, (0, 0))
-        Utils.draw_text_outline(self.game.screen, self.title, self.game.assets.fonts["label"], GOLD, self.game.width // 2, 60)
-        if not self.dialogue_box.visible:
+        rpg.ribbon(self.game.screen, self.game.width // 2, 14, self.title, self.game.assets.fonts["label"], (190, 60, 110), min_w=480)
+        if not self.dialogue_box.visible and not self.game_on:
             Utils.draw_textbox(self.game.screen, *self.box_rect)
         self.game.ui_manager.draw(self.game.screen)
 

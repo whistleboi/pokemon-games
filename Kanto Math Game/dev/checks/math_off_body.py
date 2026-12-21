@@ -104,6 +104,39 @@ stub._throw_hooks = lambda: {}
 _dg.DungeonState._start_math(stub)
 check(stub.mode == "THROW" and stub.throw_result in ("caught", "broke"), f"a walked map: thrown at once ({stub.mode}, {getattr(stub, 'throw_result', None)})")
 
+print("3b) QUICK CATCH (Jordan 12-17): a sneak throw, no battle - the ball's own odds on an unhurt Pokemon, a quarter of the Exp.")
+from src.world import lets_go
+from src.pokemon import growth, affection
+from src.pokemon.items import xp_held_mult
+from src.pokemon.evolution import base_id
+from src.world import meals as _meals
+qm = kanto("KANTO_ROUTE_1")
+ww, _ = beside(qm, "wild")
+qm._meet_wild(ww)
+qm.draw(); shot("quick_catch.png")
+check(qm.mode == "CHOICE" and qm.choice == 0, "a wild one met: the choice, QUICK CATCH picked first")
+qp, lead = ww.payload, qm.lead()
+seen_odds = []
+_wt = catching.window_throw
+catching.window_throw = lambda game, mon, ball, **k: (seen_odds.append((k.get("hp"), k.get("max_hp"))), (True,) + tuple(_wt(game, mon, ball, **k))[1:])[1]
+try:
+    balls = catching.total_balls(story)
+    qm._pick(0)
+finally:
+    catching.window_throw = _wt
+check(qm.mode == "THROW" and catching.total_balls(story) == balls - 1 and seen_odds and seen_odds[0][0] == seen_odds[0][1] == qp.get_max_hp(),
+      f"QUICK CATCH: a ball at once, no question, at full HP odds ({seen_odds})")
+base = g.assets.movesets.get(str(base_id(qp)), {}).get("base_xp") or 100
+want = max(1, int(growth.battle_xp(base, qp.level, lead.level) * affection.xp_mult(lead) * xp_held_mult(lead) * lets_go.EXP * _meals.exp_mult(g, qp)))
+xp0 = lead.xp if hasattr(lead, "xp") else None
+qm.throw_result = "caught"
+qm._resolve_throw()
+said = " ".join(qm.dialogue_box.text_lines)
+check(f"gained {want} XP" in said, f"caught: {want} XP, a quarter of a battle's (lets_go.EXP {lets_go.EXP}): '{said[-90:]}'")
+for _ in range(90):
+    qm.dialogue_box.update()
+qm.draw(); shot("quick_catch_caught.png")
+
 print("4) minigames and care screens")
 got = []
 ui = MathBattleUI(g, *g.math.generate(1, 4)[::2], got.append)
@@ -145,11 +178,11 @@ from src.states.super_training import SuperTrainingState
 tr = SuperTrainingState(g, g.current_state); tr.start()
 tr.mon, tr.stat = story.player_team[0], "SPEED"; story.player_team[0].evs = {}
 tr.begin(1)
-for _ in range(40):
+for _ in range(10):
     if tr.dialogue_box.visible:
         tr.dialogue_box.advance()
     tr.update(); g.ui_manager.draw(g.screen)
-check(tr.right >= 1, f"Super Training: the regimen runs itself ({tr.right} right)")
+check(tr.phase == "PLAY" and getattr(tr, "math_ui", None) is None, f"Super Training: no problems at all, a shooting game (12-20: {tr.phase})")
 
 print("5) co-op: each player follows their own setting")
 check(math_off.coop_setting("OFF", "AUTO") == "OFF", "a guest with OFF, a host with math: the guest stays OFF")

@@ -88,12 +88,17 @@ def _glide(ds):
     if a and getattr(ds, "anim", 0) > 0 and a.get("kind") == "glide":
         if not a.get("_hisui"):
             n = hisui_rides.glide_frames(a["from"], a["to"])
-            if n > a["n"]:
-                ds.anim += n - a["n"]
+            if n != a["n"]:   # (12-17: faster now - shorter, too)
+                ds.anim = max(1, ds.anim + n - a["n"])
                 a["n"] = n
             a["_hisui"] = True
-            a["arc"] = 0.25   # (a long, flat glide: hardly a rise)
+            a["arc"] = 0.15   # (a long, flat glide: hardly a rise)
             story.story_flags[hisui_rides.GLIDING] = True
+        elif ds.anim > 1:   # (12-17: the arrows held steer it - up is away from the camera, as on foot)
+            from src.world import third_cam
+            way = third_cam.screen_way(getattr(ds, "KEYS", {}) or {})
+            if way:
+                hisui_rides.steer(ds, a, third_cam.by_screen(way, third_cam.view_yaw(ds)))
     elif story.story_flags.get(hisui_rides.GLIDING):
         story.story_flags.pop(hisui_rides.GLIDING, None)
 

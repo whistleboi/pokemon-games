@@ -6,6 +6,7 @@ import os
 import random
 from src.pokemon import super_training as st, pokerus
 from src.states.super_training import SuperTrainingState
+_tick = pygame.time.get_ticks
 from src.states.systems import home_menu
 
 SHOTS = os.path.join(S, "super_training")
@@ -72,17 +73,26 @@ check([b.text for b in sc.buttons][0].startswith("LEVEL 1") and len(sc.buttons) 
 sc.begin(1)
 while sc.dialogue_box.visible:
     sc.dialogue_box.advance(); sc.update()
-for i in range(3):
-    check(sc.phase == "PLAY", f"problem {i + 1} asked") if i == 0 else None
-    sc.draw()
-    if i == 0:
-        pygame.image.save(g.screen, os.path.join(SHOTS, "play.png"))
-    sc.on_answer(sc.options.index(sc.answer))
-    for _ in range(10):
-        if sc.dialogue_box.visible:
-            sc.dialogue_box.advance(); sc.update()
+check(sc.phase == "PLAY" and getattr(sc, "math_ui", None) is None, "the regimen: a shooting game, no problems asked (12-20)")
+_now = [pygame.time.get_ticks()]
+pygame.time.get_ticks = lambda: _now[0]
+sc.started = sc.last_land = _now[0]
+_now[0] += 400
+(bx, by), br = sc.balloon()
+sc.shoot((bx, by)); _now[0] += 500; sc.update()
+check(sc.right == 0 and sc.marks and sc.marks[-1][2] == "Blocked!", "a ball into the balloon is blocked")
+sc.draw(); pygame.image.save(g.screen, os.path.join(SHOTS, "play.png"))
+for i in range(12):
+    if sc.phase != "PLAY":
+        break
+    _now[0] += 400; sc.update()
+    sc.shoot(sc.goal_spot()); _now[0] += 500; sc.update()
+for _ in range(10):
+    if sc.dialogue_box.visible:
+        sc.dialogue_box.advance(); sc.update()
+pygame.time.get_ticks = _tick
 check(mon.evs.get("ATTACK") == 4 * (2 if pokerus.doubles(mon) else 1) and sc.phase == "WITH",
-      f"three right: Attack +4, back to its chart ({mon.evs})")
+      f"four goals: Attack +4, back to its chart ({mon.evs})")
 check(st.open_levels(story, "ATTACK") == [1, 2], "level 2 open")
 sc.leave()
 check(g.current_state is not sc, "LEAVE goes back")

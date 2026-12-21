@@ -167,6 +167,8 @@ def tick(ds, now=None, rng=None):
                                                    and not getattr(m.payload, "_hisui_distortion", None))]
     tod, wx = time_index(), weather_index(ds.game, ds.area_key)
     px, py = run.player
+    one = not first   # (walking about: one new Pokemon a look over them all, the rest on the next looks - a group made at
+    #                    once held a frame 20 ms and more, 12-20; arriving, each group whole)
     for i, sp in enumerate(spawners):
         d = max(abs(sp["at"][0] - px), abs(sp["at"][1] - py))
         live = _live(f, i)
@@ -179,14 +181,23 @@ def tick(ds, now=None, rng=None):
         if d > ACTIVE:
             continue
         want = st["want"].get(i)
+        if one is None:   # (this look's is out)
+            continue
         if want is None:   # (come into reach: its whole group, never right beside you)
             want = st["want"][i] = rng.randint(int(sp["n"][0]), int(sp["n"][1]))
-            for _ in range(want - len(live)):
+            n = want - len(live)
+            if one or "wild_owed" in f.__dict__:   # (a floor come into over a seamless edge too: 12-18, Jordan "cut pauses")
+                n = min(n, 1)
+            if one and n > 0:
+                one = None
+            for _ in range(n):
                 if _put(ds, i, sp, rng, tod, wx, 3 if first else NEAR_YOU) is None:
                     break
             continue
         if len(live) < want and now >= st["next"].get(i, 0.0):
             _put(ds, i, sp, rng, tod, wx, NEAR_YOU)
+            if one:
+                one = None
 
 def gone(ds, mover):
     """A wild battle over (beaten, caught, run from): its spawner waits RESPAWN before filling the place."""

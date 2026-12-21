@@ -125,10 +125,23 @@ m = town_map(w)
 check(m.view == "KANTO" and m.map_img is not None, f"the Town Map opens on Kanto ({m.view})")
 area_h = g.height - m.TOP - m.BAR_H - 2 * m.PAD
 check(m.scale < 1 and abs(m.map_rect.h - area_h) <= 2, f"the whole painting fills the space under the title ({m.scale:.2f}, {m.map_rect.size})")
-check("VERMILLION_CITY" in e["points"] and (m.goal is None or m.goal in e["points"]), f"you and the goal have points on the map ({m.goal})")
-want = [k for k in e["points"] if story.story_flags.get(f"visited_{k}") and fly_ok(g, k)]
-check("PALLET_TOWN" in want and "VERMILLION_CITY" in want, f"Fly includes towns you can fly to ({len(want)})")
-check("LAVENDER_TOWN" not in want, "...and not one you haven't been to")
+at = lambda mm, k: (round(mm.map_rect.x + e["points"][k][0] * mm.scale), round(mm.map_rect.y + e["points"][k][1] * mm.scale))
+
+
+def marked(mm, k, want):
+    """Over a blink, the screen shows a marker of this colour on the place."""
+    x, y = at(mm, k)
+    for _ in range(32):
+        frame()
+        if any(tuple(g.screen.get_at((x + dx, y + dy))[:3]) == tuple(want[:3]) for dx in range(-14, 15) for dy in range(-14, 15)):
+            return True
+    return False
+
+
+from src.config import RED, GOLD
+check(marked(m, "VERMILLION_CITY", RED), "you: the red marker blinks on Vermilion")
+check(not marked(m, "PEWTER_CITY", RED), "...and on no other town (Pewter)")
+check(m.goal in e["points"] and marked(m, m.goal, GOLD), f"the goal's gold marker on its own place ({m.goal})")
 shot("kanto_after")
 
 print("3) Pointing names a place")
@@ -137,6 +150,14 @@ move(pt("KANTO_ROUTE_6"))
 check(m.hover == "KANTO_ROUTE_6", f"Route 6 under the pointer ({m.hover})")
 move(pt("MT_MOON"))
 check(m.hover == "MT_MOON", f"Mt. Moon under the pointer ({m.hover})")
+hid = "CERULEAN_CAVE"
+check(hid not in m.visited and m._hit(pt(hid)) != hid, "Cerulean Cave can't be pointed at before you've been in")
+story.story_flags["visited_CERULEAN_CAVE"] = True
+check(town_map(w)._hit(pt(hid)) == hid, "...and can once you have")
+story.story_flags.pop("visited_CERULEAN_CAVE")
+m = town_map(w)
+wrong = [(k, m._hit(pt(k))) for k in e["points"] if k != hid and m._hit(pt(k)) != k]
+check(not wrong, f"every other place, pointed at, names itself (Seafoam not Route 20) {wrong}")
 move(pt("CELADON_CITY"))
 shot("kanto_after_point")
 tap(pt("CELADON_CITY"))
@@ -144,17 +165,20 @@ check(m.selected == "CELADON_CITY" and "Celadon" in m._hint(), f"a tap picks the
 
 print("4) Fly: only towns you've been to")
 f = town_map(w, fly=True)
+want = {k for k in e["points"] if story.story_flags.get(f"visited_{k}") and fly_ok(g, k)}
+got = {k for k in e["points"] if f._hit(pt(k)) == k}
+check(got == want and {"PALLET_TOWN", "VERMILLION_CITY"} <= got and "LAVENDER_TOWN" not in got, f"the map lets you pick just the towns you can fly to {sorted(got ^ want)} ({len(got)})")
 tap(pt("PALLET_TOWN"))
 check(f.selected == "PALLET_TOWN" and f.btn_fly.visible, f"Pallet picked, FLY shown ({f.selected})")
 tap(pt("LAVENDER_TOWN"))
 check(f.selected == "PALLET_TOWN", f"Lavender (not been) can't be picked ({f.selected})")
 shot("kanto_fly")
 
-print("5) On a long route, Kanto still maps Route 17")
+print("5) On Route 17, you are on Cycling Road's trail")
 story.story_flags["visited_KANTO_ROUTE_17"] = True
 r = walk_in("KANTO_ROUTE_17")
 mm = town_map(r)
-check(mm.view == "KANTO" and "KANTO_ROUTE_17" in e["points"], f"Route 17 opens Kanto's painted map ({type(r).__name__})")
+check(mm.view == "KANTO" and marked(mm, "KANTO_ROUTE_17", RED), f"the red marker on Route 17 ({type(r).__name__})")
 shot("kanto_route17")
 
 print("6) The Pokedex's and the device's maps still find Kanto's places")

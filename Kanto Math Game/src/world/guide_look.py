@@ -3,6 +3,8 @@
 same search and the same answer, but no stop while you walk. While it looks, the last answer stands.
 
 _guide_spot itself still answers at once (the checks, a door gone through): whatever was being worked out is finished first."""
+import time
+
 import pygame
 
 from src.world import think
@@ -10,13 +12,18 @@ from src.world.think import Job
 
 EACH, FIRST, ASKED = 3.0, 10.0, 12.0   # (ms a frame: walking; at most, nothing found here yet; the guide arrow waited for)
 _LAST, _WARM = None, set()
+QUIET = 12   # (tiles from a seamless edge within which the search waits, unless asked)
+CALM = 1.0   # (s after a seamless step the search keeps to EACH a frame)
 REST = 400                            # (ms between one answer and the next look, while you walk on)
 PRESS = 25.0                          # (ms at the press of the button itself, before the last answer is taken)
 
 
 def _here(state):
     run = getattr(state, "run", None)
-    return (state.area_key, run.index if run is not None else getattr(state, "room", None))
+    if run is not None:
+        return (state.area_key, run.index)
+    return (state.area_key, getattr(state, "room", None), id(getattr(state, "town_map", None)))   # (the map too: a town that
+    #  changes to another of its maps - Shamouti's storm breaking - left a search half done on the old one's rooms, 12-20)
 
 
 def _key(state):
@@ -69,6 +76,16 @@ def frame(state):
         from src.world import guide
         guide.place_groups(state.game, state.area_key)
     hit = d.get("_look_hit")
+    from src.world import seamless
+    if not d.get("_look_ask") and (seamless.edge_near(QUIET) or
+                                   time.perf_counter() - float(state.game.__dict__.get("_seam_at", -9.0)) < CALM):
+        return   # (12-19: near a seamless edge and just over one, no search unless the arrow's asked for - a frame's share
+        #          ran 30-55 ms over on a busy machine, the rare slow step over a seam; the last answer stands meanwhile)
+    if time.perf_counter() - float(state.game.__dict__.get("_seam_at", -9.0)) < CALM:   # (just over a seamless edge: its
+        _run(state, ASKED if d.get("_look_ask") else EACH)                       #  small share, the frames there are full - 12-18)
+        if d.get("_look_ask"):
+            _answer(state)
+        return
     _run(state, ASKED if d.get("_look_ask") else EACH if hit and hit[0] == _here(state) else think.spare(EACH, FIRST))
     if d.get("_look_ask"):
         _answer(state)
@@ -87,6 +104,9 @@ def finish(state):
         return
     d = state.__dict__
     d["_look_job"] = None
+    if d["_look_here"] != _here(state):   # (begun in another room, or on another of the town's maps, 12-20)
+        job.stop()
+        return
     job.run()
     d["_look_hit"], d["_look_at"] = (d["_look_here"], d["_look_stamp"], job.value), pygame.time.get_ticks()   # (kept: Q uses it)
 

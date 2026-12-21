@@ -7,8 +7,7 @@ assets/data/map_points.json puts them (dev/builders/build_map_points.py).
 - TOWN MAP: where you are (a blinking marker), the towns you've visited, and the town your
   active Journal mission points to (a gold marker, see src/world/guide.py).
 - HISUI (12-15): Legends: Arceus's own maps, the whole region and each land's (src/states/hisui_map.py).
-- KANTO (12-17): FireRed's own Town Map, its places square by square (src/states/frlg_map.py).
-- JOHTO (12-17): HGSS's Johto painted in Hisui's style (dev/builders/painted_map.py, "look": "painted"; every region to follow).
+- KANTO, JOHTO (12-17): each region's own shape painted in Hisui's style (dev/builders/painted_map.py, "look": "painted"; every region to follow).
 - FLY: tap a town you've visited, then FLY. LIST opens the town list (FlyState) instead.
 Tabs switch between the regions you've been to."""
 import json
@@ -70,6 +69,8 @@ class RegionMapState(GameState):
         if fly and not hisui_travel.open_(game):   # (no Fly in Hisui till its title and a second one; then its camps - 12-17)
             views.discard(hisui_map.VIEW)
         self.land = hisui_map.land_of(game, story.current_area_key)   # (Hisui: the land whose own map is up; None: all of it)
+        if fly:   # (Fly, Jordan 12-17: only the whole of Hisui is a page; tap a land for its camps)
+            self.land = None
         self.hover_land = None
         order = list(data.get("views", {}))
         self.views = sorted((v for v in views if v), key=lambda v: (v != here_view, order.index(v)))
@@ -168,6 +169,8 @@ class RegionMapState(GameState):
             points = [(k, p) for k, p in map_data(self.game)["points"].items() if view_of(self.game, k) == self.view]
         out = []
         for key, (x, y) in points:
+            if not frlg_map.shown(self, key):   # (Cerulean Cave: only once you've been in, as FireRed's map)
+                continue
             sx = self.map_rect.x + (x - self.origin[0]) * self.scale
             sy = self.map_rect.y + (y - self.origin[1]) * self.scale
             out.append((key, (int(sx), int(sy))))
@@ -186,13 +189,14 @@ class RegionMapState(GameState):
 
     # ---------------------------------------------------------------- actions
     def turn(self, step):
-        if self.view == hisui_map.VIEW:   # (all of Hisui, then each land that's open; past the last, the next region)
+        if self.view == hisui_map.VIEW and not self.fly:   # (all of Hisui, then each land that's open; past the last, the next
+            #  region. Fly, Jordan 12-17: "don't show those sub-maps in the normal rotation" - a land opens by a tap only)
             stops = [None] + [i for i in range(len(hisui_map.lands(self.game))) if hisui_map.is_open(self.game, i)]
             j = stops.index(self.land) + step if self.land in stops else 0
             if 0 <= j < len(stops) or len(self.views) == 1:
                 self.open_land(stops[j % len(stops)])
                 return
-            self.land = None
+        self.land = None   # (a land opened by a tap in Fly closes as you turn the page)
         self.view_idx = (self.view_idx + step) % len(self.views)
         self.selected = self.hover = self.hover_land = None
         self.btn_fly.set_visibility(False)

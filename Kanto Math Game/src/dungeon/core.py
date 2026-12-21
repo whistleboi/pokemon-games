@@ -417,7 +417,6 @@ def _far_spots(floor, rng, start, min_dist):
 def _free_tile(floor, rng, room=None, avoid=(), prefer_grass=False, far_from=None, min_dist=0):
     if prefer_grass and far_from is not None and not room and not avoid and floor.w * floor.h >= 4000:
         return _far_spots(floor, rng, far_from, min_dist)
-    tiles = room.tiles() if room else [(x, y) for y in range(floor.h) for x in range(floor.w)]
     # (what floor.occupied asks, gathered once: it looked through every mover for every tile - millions of checks on a
     #  big route, 11-24; the same tiles come out, in the same order, so the same rng picks the same one)
     taken = set(floor.exits) | set(floor.items) | set(floor.tm_spots)
@@ -425,7 +424,21 @@ def _free_tile(floor, rng, room=None, avoid=(), prefer_grass=False, far_from=Non
         k = getattr(m, "size", 1)
         taken.update((m.x + dx, m.y + dy) for dx in range(k) for dy in range(k))
     avoid = set(avoid)
-    ok = [t for t in tiles if t not in taken and t not in avoid and t != floor.start and floor.walkable(*t)]
+    if "_free_base" in floor.__dict__ and not room and far_from is None and not prefer_grass:
+        return _free_fast(floor, rng, taken | avoid)
+    if room:
+        ok = [t for t in room.tiles() if t not in taken and t not in avoid and t != floor.start and floor.walkable(*t)]
+    elif floor.__dict__.get("_free_base") and far_from is not None and not prefer_grass and len(floor.__dict__["_free_base"][0]) > 4000:
+        return _far_fast(floor, rng, taken | avoid, far_from, min_dist)
+    elif floor.__dict__.get("_free_base"):   # (the list made once: the same tiles in the same order)
+        st = floor.start
+        _tl = floor.tiles
+        ok = [t for t in floor.__dict__["_free_base"][0] if t not in taken and t not in avoid and t != st
+              and _tl[t[1]][t[0]] not in (WALL, WATER)]
+    else:   # (12-18: the grid read row by row - floor.walkable's own test, the same tiles in the same order; a whole Paldea
+        bad, st = (WALL, WATER), floor.start   #  area asked walkable() a million times, 0.7 s each time you came in)
+        ok = [(x, y) for y, row in enumerate(floor.tiles[:floor.h]) for x, c in enumerate(row[:floor.w])
+              if c not in bad and (x, y) not in taken and (x, y) not in avoid and (x, y) != st]
     if far_from is not None:
         ok = [t for t in ok if abs(t[0] - far_from[0]) + abs(t[1] - far_from[1]) >= min_dist]
     if prefer_grass:
@@ -435,8 +448,144 @@ def _free_tile(floor, rng, room=None, avoid=(), prefer_grass=False, far_from=Non
     return rng.choice(ok) if ok else None
 
 
+OWED_FIRST, OWED_EVERY = 45, 15   # (frames)
+WILD_LATER = False   # (12-18, "cut pauses": set over a seamless step - a floor's wild Pokemon come one a frame after, not at once)
+_PARSED = {}   # (a drawn floor's text read once: its plan's sig -> (Floor, exits) - 12-18, Jordan "cut pauses": a route
+PARSED_KEEP = 24   #  read again on every step in took 0.1 s on Galar's Wild Area; worked out ahead by the seamless world)
+_SIGS = {}     # (id(plan) -> (plan, sig): the plan held so its id isn't reused)
+_BASES = {}    # ((sig, floor) -> free_base, worked out ahead)
+_BASE_NP = {}  # (id(a free_base list) -> (it, xs, ys): _far_fast)
+_FIGS = {}     # (a route's person's spot on a drawn floor, by everything it was picked from)
+_REACH = {}    # ((sig, floor, ways out) -> the tiles walked to from the ways in: Run.enter_floor's loot reach)
+_KEEP_LOCK = __import__("threading").Lock()   # (the seamless world reads ahead on a worker thread)
+
+
+def _keep(d, k, v):
+    with _KEEP_LOCK:
+        while len(d) >= PARSED_KEEP:
+            d.pop(next(iter(d)))
+        d[k] = v
+
+
+def plan_sig(recipe, index):
+    """What makes a drawn floor's text: its rows, legends and style (copies of a recipe share it)."""
+    plan = recipe["layout"][index]
+    got = _SIGS.get(id(plan))
+    if got is not None and got[0] is plan:
+        return got[1]
+    sig = hash((tuple(plan["map"]), repr(recipe.get("legend")), repr(plan.get("legend")), recipe.get("style", "building")))
+    with _KEEP_LOCK:
+        if len(_SIGS) > 400:
+            _SIGS.clear()
+        _SIGS[id(plan)] = (plan, sig)
+    return sig
+
+
+def clone_floor(f):
+    """A floor read from text, copied for its own use: the tiles row by row, every container its own (a drawn floor's own
+    marks and queues are popped and changed as it's walked)."""
+    out = Floor.__new__(Floor)
+    for k, v in f.__dict__.items():
+        if k == "tiles":
+            v = [r[:] for r in v]
+        elif isinstance(v, Decor):
+            d = Decor.__new__(Decor)
+            dict.update(d, v)
+            d.__dict__["marked_keys"] = set(v._m())
+            v = d
+        elif isinstance(v, dict):
+            v = {kk: (list(x) if isinstance(x, list) else x) for kk, x in v.items()}
+        elif isinstance(v, (list, set)):
+            v = type(v)(v)
+        out.__dict__[k] = v
+    return out
+
+
+def parse_floor(recipe, index):
+    """(Floor, exits) of a drawn floor's text, read once and kept (PARSED_KEEP of them): copies to use."""
+    sig = (plan_sig(recipe, index), index)
+    got = _PARSED.get(sig)
+    if got is None:
+        got = _read_floor(recipe, index)
+        _keep(_PARSED, sig, got)
+    return clone_floor(got[0]), dict(got[1])
+
+
+def free_base(floor):
+    """(every tile not wall or water, row by row; tile -> its place): _free_fast's list (worked out ahead for a drawn
+    floor by the seamless world - _BASES)."""
+    bad = (WALL, WATER)
+    base = [(x, y) for y, row in enumerate(floor.tiles[:floor.h]) for x, c in enumerate(row[:floor.w]) if c not in bad]
+    return base, {t: i for i, t in enumerate(base)}
+
+
+def base_ahead(recipe, index):
+    """free_base of a drawn floor's text, kept for when it's walked into (the seamless world's worker thread)."""
+    key = (plan_sig(recipe, index), index)
+    if key not in _BASES:
+        f, _ex = parse_floor(recipe, index)
+        _keep(_BASES, key, free_base(f))
+
+
+def _far_fast(floor, rng, out, far_from, min_dist):
+    """_free_tile's pick at least min_dist from far_from on a big floor, from its open tiles listed once (numpy: the same list,
+    the same rng draw, the same tile - 12-18, Jordan "cut pauses": each of a route's people read 80,000 tiles on the step in)."""
+    import numpy as np
+    base, at = floor.__dict__["_free_base"]
+    arr = _BASE_NP.get(id(base))
+    if arr is None or arr[0] is not base:
+        xy = np.array(base, "i4").reshape(-1, 2)
+        arr = _BASE_NP[id(base)] = (base, xy[:, 0], xy[:, 1])
+        while len(_BASE_NP) > 32:
+            _BASE_NP.pop(next(iter(_BASE_NP)))
+    _b, bx, by = arr
+    valid = floor.__dict__.get("_free_valid")
+    if valid is None:   # (the floor as it is now: a list made ahead may have tiles built over since)
+        t = np.array([row[:floor.w] for row in floor.tiles[:floor.h]], "i1")
+        valid = floor.__dict__["_free_valid"] = (t[by, bx] != WALL) & (t[by, bx] != WATER)
+    mask = valid & (np.abs(bx - far_from[0]) + np.abs(by - far_from[1]) >= min_dist)
+    for t in set(out) | {floor.start}:
+        i = at.get(t)
+        if i is not None:
+            mask[i] = False
+    ok = np.flatnonzero(mask)
+    return base[int(rng.choice(ok))] if len(ok) else None
+
+
+def _free_fast(floor, rng, out):
+    """_free_tile's pick with no room, distance or grass asked: the same tile for the same rng, from the floor's open tiles
+    listed once (floor._free_base, while Run.enter_floor places loot - 12-18, Jordan "cut pauses": up to 24 tries an item,
+    each reading all 80,000 tiles of Galar's Wild Area)."""
+    got = floor.__dict__.get("_free_base")
+    if got is None:
+        got = floor.__dict__["_free_base"] = free_base(floor)
+    base, at = got
+    gone = sorted(at[t] for t in set(out) | {floor.start} if t in at)
+    n = len(base) - len(gone)
+    if n <= 0:
+        return None
+    j = rng.choice(range(n))   # (as rng.choice(ok): the same draw)
+    for e in gone:
+        if e <= j:
+            j += 1
+        else:
+            break
+    x, y = base[j]
+    if floor.tiles[y][x] in (WALL, WATER):   # (a list made ahead, the floor built on since: made again from it as it is)
+        floor.__dict__["_free_base"] = free_base(floor)
+        floor.__dict__.pop("_free_valid", None)
+        return _free_fast(floor, rng, out)
+    return base[j]
+
+
 def drawn_floor(recipe, index, entrance=None, figures=()):
     """A floor drawn in text (recipe "layout": [{"map": [rows], "legend": {...}}, ...])."""
+    floor, exits = parse_floor(recipe, index)
+    h, w = floor.h, floor.w
+    return _drawn_floor_on(recipe, index, floor, exits, w, h, entrance, figures)
+
+
+def _read_floor(recipe, index):
     plan = recipe["layout"][index]
     rows = plan["map"]
     legend = dict(recipe.get("legend") or {}, **(plan.get("legend") or {}))
@@ -469,6 +618,24 @@ def drawn_floor(recipe, index, entrance=None, figures=()):
                 floor.__dict__.setdefault("spot_queue", {}).setdefault(fig, []).append((x, y))   # (several trainers of one name: each its own spot, in reading order)
             for _w in what.get("who") or ():
                 floor.__dict__.setdefault("spot_who", []).append((_w, (x, y)))
+    if floor.start == (1, 1) and not floor.walkable(1, 1):
+        floor._middle = _middle(floor, exits)
+    return floor, exits
+
+
+def _middle(floor, exits):
+    """A map with no "@": its middle, on open ground."""
+    w, h = floor.w, floor.h
+    cx, cy = w // 2, h // 2
+    return min(((x, y) for y in range(h) for x in range(w) if floor.walkable(x, y) and (x, y) not in exits),
+               key=lambda t: abs(t[0] - cx) + abs(t[1] - cy), default=(1, 1))
+
+
+def _drawn_floor_on(recipe, index, floor, exits, w, h, entrance=None, figures=()):
+    plan = recipe["layout"][index]
+    _fb = _BASES.get((plan_sig(recipe, index), index))
+    if _fb is not None and "_free_base" not in floor.__dict__:   # (its open tiles listed ahead: the figures placed below)
+        floor.__dict__["_free_base"] = _fb
     for t in map(tuple, plan.get("exit_order") or ()):  # (several mouths to one place that pair up out of reading order: these come last, in this order: Mt. Mortar's four)
         if t in exits:
             exits[t] = exits.pop(t)
@@ -504,11 +671,12 @@ def drawn_floor(recipe, index, entrance=None, figures=()):
             if not (inward(door) or beside(door)):
                 door = min((d for d in doors if beside(d)), key=lambda d: abs(d[0] - door[0]) + abs(d[1] - door[1]), default=door)
             floor.start = inward(door) or beside(door) or floor.start
-    if floor.start == (1, 1) and not floor.walkable(1, 1):  # (no "@": a real map's middle, on open ground)
-        cx, cy = w // 2, h // 2
-        floor.start = min(((x, y) for y in range(h) for x in range(w)
-                           if floor.walkable(x, y) and (x, y) not in exits),
-                          key=lambda t: abs(t[0] - cx) + abs(t[1] - cy), default=(1, 1))
+    if floor.start == (1, 1) and not floor.walkable(1, 1):  # (no "@": a real map's middle, on open ground - worked out
+        mid = floor.__dict__.pop("_middle", None)              #  once with the text: _read_floor)
+        if mid is None:
+            mid = _middle(floor, exits)
+        floor.start = mid
+    floor.__dict__.pop("_middle", None)
     _who = getattr(floor, "spot_who", None) or []
     for payload in figures:
         _key = payload.get("text") if isinstance(payload, dict) else payload
@@ -518,7 +686,16 @@ def drawn_floor(recipe, index, entrance=None, figures=()):
             spot = next((xy for w, xy in _who if w == _me), spot)       #  on its own tile, not all on the first; Alola 12-01)
         if spot is None and (recipe.get("image") or recipe.get("art")):  # (the route's people: on open ground)
             name = payload.get("text") if isinstance(payload, dict) else str(payload)
-            spot = _free_tile(floor, random.Random(f"{recipe.get('seed')}:{name}"), far_from=floor.start, min_dist=4)
+            fk = (plan_sig(recipe, index), index, recipe.get("seed"), name, floor.start, frozenset(floor.exits),
+                  frozenset(floor.items), frozenset(floor.tm_spots), tuple((m.x, m.y, getattr(m, "size", 1)) for m in floor.movers))
+            if fk in _FIGS:   # (the same floor, the same people before: the same spot - worked out by the seamless world's
+                spot = _FIGS[fk]   # worker as it made the floor ahead; 12-18, each took 15 ms on Galar's Wild Area)
+            else:
+                spot = _free_tile(floor, random.Random(f"{recipe.get('seed')}:{name}"), far_from=floor.start, min_dist=4)
+                with _KEEP_LOCK:
+                    if len(_FIGS) > 4000:
+                        _FIGS.clear()
+                    _FIGS[fk] = spot
         if spot:
             floor.movers.append(Mover("figure", spot[0], spot[1], payload))
     floor.seen = set()
@@ -786,16 +963,29 @@ class Run:
         indoors = self._indoors(index)  # (a room on a route map: nothing wild, nothing lying about. The Safari Zone's rest houses)
         if indoors and not (self.recipe.get("layout") or [])[index].get("wild_tables"):   # (unless the room has its own wild
             lo = hi = 0                                                                    #  Pokemon: Relic Castle's Baltoy rooms)
-        for _ in range(self.rng.randint(lo, hi)):  # (a drawn map is one room: away from you is enough)
+        _n = self.rng.randint(lo, hi)
+        if WILD_LATER and self.recipe.get("layout"):   # (a seamless step: they wander in one a frame, out of sight - owed_wild)
+            floor.__dict__["wild_owed"] = _n
+            _n = 0
+        for _ in range(_n):  # (a drawn map is one room: away from you is enough)
             self._spawn_wild(floor, None if self.recipe.get("layout") else start_room)
-        reach = distances(floor, floor.start)  # (loot lands where you can walk to it from here: never out on the water)
+        if not (self.recipe.get("layout") and floor.exits):   # (12-18: only where it's used - a drawn floor's is below)
+            reach = distances(floor, floor.start)  # (loot lands where you can walk to it from here: never out on the water)
         if self.recipe.get("layout") and floor.exits:
             # (a drawn floor: where you can walk from the side its ways in set you down, never through a pad. A floor made
             #  before you get there - the Journal's marker plans over every floor - starts at a corner that may be out past
             #  the walls: Relic Cave's inner cave, Citadark's Dome 2F; Orre R6 11-29)
-            lands = [next(((e[0] + dx, e[1] + dy) for dx, dy in beside_order(floor, e) if floor.walkable(e[0] + dx, e[1] + dy)), None)
-                     for e in floor.exits]
-            reach = _walk_from_ways(floor, [t for t in lands if t])
+            rk = (plan_sig(self.recipe, index), index, tuple(sorted(floor.exits)))
+            reach = _REACH.get(rk)   # (the same text, the same ways out: the same reach - 12-18, kept)
+            if reach is None:
+                lands = [next(((e[0] + dx, e[1] + dy) for dx, dy in beside_order(floor, e) if floor.walkable(e[0] + dx, e[1] + dy)), None)
+                         for e in floor.exits]
+                reach = _walk_from_ways(floor, [t for t in lands if t])
+                _keep(_REACH, rk, reach)
+        _fb = _BASES.get((plan_sig(self.recipe, index), index)) if self.recipe.get("layout") else None
+        floor.__dict__.pop("_free_valid", None)
+        floor.__dict__["_free_base"] = _fb   # (the open tiles listed once for all
+        #  the loot and TMs below - _free_tile; worked out ahead over a seamless edge: base_ahead)
         for item in ([] if indoors else self.loot_for(self.rng)):
             spot = next((s for s in (_free_tile(floor, self.rng) for _ in range(24)) if s in reach
                          and not any((s[0] + dx, s[1] + dy) in floor.exits for dx, dy in DIRS)), None)   # (never beside a ladder or pad: you'd come out on its wrong side, the Pokemon Tower's 5F; 11-17)
@@ -805,12 +995,25 @@ class Run:
             spot = _free_tile(floor, self.rng, far_from=floor.start, min_dist=6)
             if spot:
                 floor.tm_spots[spot] = spot_id
+        floor.__dict__.pop("_free_base", None)
+        floor.__dict__.pop("_free_valid", None)
         self.reveal()
 
     def _indoors(self, index):
         """A drawn floor marked "indoors": a room (a house on a route, the Safari Zone's rest houses)."""
         lay = self.recipe.get("layout") or []
         return bool(index < len(lay) and isinstance(lay[index], dict) and lay[index].get("indoors"))
+
+    def owed_wild(self):
+        """Once a frame: a wild Pokemon owed to this floor since a seamless step (WILD_LATER) wanders in, away from you."""
+        f = self.floor
+        n = f.__dict__.get("wild_owed")
+        if n:
+            t = f.__dict__["wild_wait"] = f.__dict__.get("wild_wait", OWED_FIRST) - 1
+            if t <= 0:   # (one every OWED_EVERY frames, the first a little after the step: not on top of the step's own work)
+                f.wild_wait = OWED_EVERY
+                f.wild_owed = n - 1
+                self._spawn_wild(f, far=True)
 
     def _spawn_wild(self, floor, avoid_room=None, far=False):
         spot = _free_tile(floor, self.rng, avoid=avoid_room.tiles() if avoid_room else (), prefer_grass=True,

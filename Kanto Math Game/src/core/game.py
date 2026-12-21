@@ -11,6 +11,7 @@ from src.config import FPS, MUSIC_ENDED_EVENT, LOGICAL_W, LOGICAL_H
 # [FIX] Import necessary modules
 from src.utils import Utils
 from src.core.assets import AssetManager
+from src.core import pace
 from src.core.data import DataManager
 from src.core.math_engine import MathEngine
 from src.core.music import MusicManager
@@ -381,6 +382,16 @@ class Game:
             area_memory.left(self, old_state, self.current_state)
         except Exception:
             pass
+        if not getattr(self, "seamless_step", False):   # (12-18: the Journal's table of places in parts, read at a screen change)
+            try:
+                from src.world import guide
+                guide.preload(self)
+            except Exception:
+                pass
+        if getattr(self, "save_owed", False) and not getattr(self, "seamless_step", False):   # (12-18: a seamless step's autosave,
+            self.save_owed = False                                                            #  kept for the next screen change)
+            from src.states.overworld.area_transition import autosave
+            autosave(self)
         if hasattr(new_state, "ui_elements"):
             self.ui_manager.elements = new_state.ui_elements
 
@@ -409,6 +420,7 @@ class Game:
                 self.pad.let_go()
                 pygame.time.wait(100)
                 continue
+            pace.busy(True)   # (threads working ahead wait while a frame is worked out: src/core/pace.py, 12-18)
             try:
                 self._frame()
             except SystemExit:
@@ -419,6 +431,7 @@ class Game:
                 pygame.display.flip()
             except pygame.error:  # the screen can be lost for a moment while the window comes back
                 pass
+            pace.busy(False)
             self.clock.tick(FPS * self.speed())
             story = getattr(self, "story_manager", None)
             if story is not None:  # time played (the Trainer Card on the save screen)
@@ -527,7 +540,8 @@ class Game:
             mega_clock.tick(self)
         if hasattr(self, "music"):
             self.music.update()  # a fanfare that ended lets the music carry on
-        self.current_state.draw()
+        if not self.__dict__.pop("hold_draw", False):   # (a seamless step: the new place shows from the next frame - area_transition)
+            self.current_state.draw()
         think.frame_over()   # (no search at work: its hold on the garbage collector ends)
         from src.ui import challenge_clock   # (a facility's clock on the map: FireRed's Trainer Tower, 11-23)
         challenge_clock.draw(self)

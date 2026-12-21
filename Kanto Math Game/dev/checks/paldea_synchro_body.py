@@ -223,8 +223,10 @@ for a in ROUTES:
                 n += 1
                 if to not in home:
                     out.append((t, to))
-    check(land == main and set(f.exits) <= main and not out,
-          f"{a}: yourself, its ground is one piece, climbing its steep faces; {n} glides, none off it ({len(sea - home)} tiles of sea out of reach) {out[:3]}")
+    # (12-18, Paldea lockdown batch 1: ground the export walked under Scarlet's own sea is water now - Coastal, Polar, a river
+    #  bed in Canyon - so some land is an island you swim to, as in the game: one piece on foot or swimming)
+    check(land <= home and set(f.exits) <= home and not out,
+          f"{a}: yourself, its ground is one piece, climbing its steep faces and swimming ({len(land - main)} tiles of it only by water); {n} glides, none off it ({len(sea - home)} tiles of sea out of reach) {out[:3]}")
 
 story.current_area_key = A
 pel = mon(279)   # (Pelipper: it flies and swims)

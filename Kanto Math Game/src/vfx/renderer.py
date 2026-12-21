@@ -26,6 +26,9 @@ class BattleRenderer:
         self.font_small = game.assets.fonts["small"]
         self.font_tiny = game.assets.fonts["tiny"]
         self._hp_bars = {}
+        self._hp_abs = {}   # (each bar's HP at its last rest and now: the number a blow shows - Jordan 12-17)
+        self.pops = []      # ([text, (x, y), frames left]: damage numbers floating up from the one hit)
+        self.exp_hold = False   # (the Exp. bar waits: the battle sets it till the fainted Pokemon has fallen)
         try:
             ball_raw = game.assets.ball_imgs[0] if game.assets.ball_imgs else None
             self.pokeball_icon = pygame.transform.scale(ball_raw, (24, 24)) if ball_raw else None
@@ -52,6 +55,40 @@ class BattleRenderer:
                 shown = min(target, shown + self.HP_SPEED)
             ghost = max(shown, ghost - self.HP_SPEED * 0.6) if ghost > shown else shown
             self._hp_bars[key] = (shown, ghost, target)
+            if shown == target and key in self._hp_abs:
+                self._hp_abs[key][0] = self._hp_abs[key][1]
+
+    def hp_share(self, key, hp, max_hp):
+        """A bar's share shown now (0..1), its HP set to hp: the bar slides there only as tick() moves it."""
+        target = max(0.0, min(1.0, hp / max_hp)) if max_hp else 0.0
+        shown, ghost, _ = self._hp_bars.get(key, (target, target, target))
+        self._hp_bars[key] = (shown, ghost, target)
+        self._hp_abs.setdefault(key, [hp, hp])[1] = hp
+        return shown
+
+    def hits(self):
+        """[(bar key, HP lost)]: every bar about to drain - a blow has landed on it and not shown yet."""
+        out = []
+        for key, (shown, _ghost, target) in self._hp_bars.items():
+            rest, now = self._hp_abs.get(key, (0, 0))
+            if shown > target + 0.002 and rest - now >= 0.5:
+                out.append((key, int(round(rest - now))))
+        return out
+
+    def pop(self, text, at, color=(255, 255, 255)):
+        """A damage number at the moment of impact, beside the Pokemon hit (it floats up and fades)."""
+        self.pops.append([text, (int(at[0]), int(at[1])), self.POP_FRAMES, color])
+
+    POP_FRAMES = 36
+
+    def draw_pops(self, screen):
+        font = self.game.assets.fonts["med"]
+        for p in self.pops:
+            text, (x, y), left, color = p
+            lift = (self.POP_FRAMES - left) * 1.5
+            theme.shadow_text(screen, text, font, x, int(y - lift), color=color, shadow=(20, 20, 30), align="center")
+            p[2] -= 1
+        self.pops = [p for p in self.pops if p[2] > 0]
 
     def _status_tag(self, screen, pokemon, x, y):
         tag = self.STATUS_TAGS.get(getattr(pokemon, "status", None))
@@ -67,9 +104,8 @@ class BattleRenderer:
 
     def _hp_bar(self, screen, key, x, y, w, hp, max_hp):
         """'HP' label, then the bar: green / yellow / red, sliding to its new value."""
-        target = max(0.0, min(1.0, hp / max_hp)) if max_hp else 0.0
-        shown, ghost, _ = self._hp_bars.get(key, (target, target, target))
-        self._hp_bars[key] = (shown, ghost, target)  # tick() slides it
+        self.hp_share(key, hp, max_hp)   # (tick() slides it)
+        shown, ghost, _ = self._hp_bars[key]
         font = self.game.assets.fonts["label"]
         pill = pygame.Rect(x, y - 3, 42, 22)
         pygame.draw.rect(screen, (232, 152, 40), pill, border_radius=6)
@@ -133,6 +169,8 @@ class BattleRenderer:
              anim_ctrl=None, fainting_side=None, trainer_x_offset=0, hide_opponent=False, show_fainted=False,
              move_anim=None, keep_battlers=False):
         w, h = self.game.width, self.game.height
+        keep_opp, keep_me = keep_battlers if isinstance(keep_battlers, tuple) else (keep_battlers, keep_battlers)   # (each side:
+        #  a Pokemon knocked out stays standing till its own fall - Jordan 12-17)
         screen.fill(BLACK)
         if background:
             screen.blit(background, (0, 0))
@@ -150,7 +188,7 @@ class BattleRenderer:
         # The foe.
         # (show_fainted: a knocked-out wild Pokemon stays in view for the catch window; both stay while a
         # move's text, animation and HP drop play: the blow lands before it faints)
-        if fainting_side != "opponent" and not hide_opponent and (opponent_pokemon.current_hp > 0 or show_fainted or keep_battlers) \
+        if fainting_side != "opponent" and not hide_opponent and (opponent_pokemon.current_hp > 0 or show_fainted or keep_opp) \
                 and (not anim_ctrl or anim_ctrl.hit_visible("opponent")):
             img = battle_sprite(opponent_pokemon, "opponent")
             ox, oy = 0, 0
@@ -176,7 +214,7 @@ class BattleRenderer:
                 self._shadow_fog(screen, opponent_pokemon, rect)
 
         # Your Pokemon.
-        if fainting_side not in ("player", "player_switch") and (player_pokemon.current_hp > 0 or keep_battlers) \
+        if fainting_side not in ("player", "player_switch") and (player_pokemon.current_hp > 0 or keep_me) \
                 and (not anim_ctrl or anim_ctrl.hit_visible("player")):
             img = battle_sprite(player_pokemon, "player")
             px, py = 0, 0
@@ -202,6 +240,7 @@ class BattleRenderer:
             screen.blit(trainer_img, trainer_img.get_rect(center=(w * 0.78 + trainer_x_offset, h * 0.26)))
         if move_anim:
             move_anim.draw(screen)
+        self.draw_pops(screen)
 
         self.draw_foe_box(screen, opponent_pokemon, opp_hp, opp_max_hp)
         self.draw_my_box(screen, player_pokemon, player_hp, player_max_hp)
@@ -246,7 +285,9 @@ class BattleRenderer:
         tag_w = self._status_tag(screen, player_pokemon, box.x + 52, box.y + 56)
         bar = self._hp_bar(screen, ("player", id(player_pokemon)), box.x + 52 + tag_w, box.y + 59,
                            bw - 74 - tag_w, player_hp, player_max_hp)
-        theme.shadow_text(screen, f"{int(player_hp)}/{int(player_max_hp)}", self.game.assets.fonts["label"],
+        _sh = self._hp_bars.get(("player", id(player_pokemon)))   # (the numbers drain with the bar)
+        _now = int(round(_sh[0] * player_max_hp)) if _sh and abs(_sh[0] - _sh[2]) > 0.002 else int(player_hp)
+        theme.shadow_text(screen, f"{_now}/{int(player_max_hp)}", self.game.assets.fonts["label"],
                           bar.right, bar.bottom + 6, align="right")
         self._exp_bar(screen, player_pokemon, box.x + 52, box.bottom - 24, bw - 74)
 
@@ -255,6 +296,8 @@ class BattleRenderer:
         maxed = pokemon.level >= pokemon.MAX_LEVEL
         target = pokemon.level_progress
         key = (id(pokemon), pokemon.level)
+        if self.exp_hold and getattr(self, "_xp_bar_key", (None,))[0] == id(pokemon):   # (Exp. after the faint: the bar waits)
+            key, target, maxed = self._xp_bar_key, self._xp_bar_shown, False
         if getattr(self, "_xp_bar_key", None) != key:
             self._xp_bar_key, self._xp_bar_shown = key, target
         self._xp_bar_shown += (target - self._xp_bar_shown) * 0.08

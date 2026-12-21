@@ -468,14 +468,15 @@ def sprite_map(game):
         path = os.path.join(game.assets.assets_dir or "", "data", "dungeon_sprites.json")
         try:
             with open(path, encoding="utf-8-sig") as f:
-                _sprite_map["all"] = json.load(f)
+                got = json.load(f)
         except (OSError, ValueError):
-            _sprite_map["all"] = {}
+            got = {}
         try:   # (an overlay's own looks: Hoenn's ORAS items and the people who give them, assets/data/hoenn_oras.json "FIGURES")
             with open(os.path.join(game.assets.assets_dir or "", "data", "hoenn_oras.json"), encoding="utf-8") as f:
-                _sprite_map["all"].setdefault("figures", {}).update(json.load(f).get("FIGURES") or {})
+                got.setdefault("figures", {}).update(json.load(f).get("FIGURES") or {})
         except (OSError, ValueError):
             pass
+        _sprite_map["all"] = got   # (whole, then kept: a worker may be the one reading it - seamless._read_data, 12-20)
     return _sprite_map["all"]
 
 
@@ -885,6 +886,9 @@ def recipe_for(game, area_key):
     (a cave, a building, the sea...), ponds where you can fish, a smaller map for a small place.
     A route with a real map (Jordan, 11-06: Route 1 first) is walked on it: its picture, its grass, its
     ways out, wide open."""
+    _pre = __import__("src.world.seamless", fromlist=["take_recipe"]).take_recipe(game, area_key)   # (worked out ahead on a
+    if _pre is not None:                                                                       #  worker thread: the seamless trial, 12-18)
+        return _pre
     all_ = recipes(game)
     recipe = dict(all_.get("DEFAULT", {}))
     from src.states.overworld.walk_town import custom, story_map
@@ -1047,6 +1051,66 @@ SET_ADULT = (("pm_", 63), ("hg_", 24), ("pt_", 24), ("b2_", 28), ("g5_hoenn_", 2
 # picture, so a person's picture is remembered here as it's made, and stands LIVE_PERSON tiles tall for a PERSON_H adult in
 # the world, whatever its set (Black 2's people stood exactly that tall before; the DS shows people about 1.5 tiles).
 PERSON_FRAMES = weakref.WeakSet()
+_SHEET_FILES = {}   # (a character sheet's path -> its picture, read once)
+_JUMBO_AT = {}      # ((area, floor, x, y) of a Max Raid den's figure -> where its 2 x 2 stands, or None: _fit_jumbo)
+JUMBO_REACH = 12    # (tiles round a den's figure looked at for open, level ground)
+_JUMBO_FRAME = [None]   # (the tick a den was last fitted on)
+_SHEET_RAW = {}     # (a sheet's path -> its picture read from disk on a worker, not yet converted for the screen)
+
+
+def sheets_ahead(game, key, m):
+    """On a worker thread: the sheets a town's people are drawn from, read from disk before you walk in (12-18, Jordan "cut
+    pauses": Wedgehurst's people each read their sheet on the first frame there). Their own looks, the area's figures in
+    the sprite table, and the townsperson's; whatever they turn out to be, the step in only converts and cuts them."""
+    names = set()
+    for who in (m or {}).get("people") or ():
+        for w in (who if isinstance(who, list) else [who]):
+            look = str(w.get("_look") or "") if isinstance(w, dict) else ""
+            if look.startswith("sheet:"):
+                names.add(look[6:])
+    sm = sprite_map(game)
+    for k, spec in (sm.get("figures") or {}).items():
+        if k.startswith(key + ":") and isinstance(spec, dict) and spec.get("sheet"):
+            names.add(spec["sheet"])
+    names.add(sm.get("townsperson") or "NPC 17.png")
+    lead = (sm.get("players") or {}).get("male")   # (what followers are measured by: _trainer_scale)
+    if isinstance(lead, str):
+        names.add(lead)
+    for mon in list(getattr(getattr(game, "story_manager", None), "player_team", None) or ())[:6]:   # (who walks with you: whichever leads)
+        try:
+            path = next((p for p in region_sheet_paths(game, follower_names(game, mon), bool(getattr(mon, "is_shiny", False)))
+                         if os.path.isfile(p)), None)
+            if path and path not in _SHEET_FILES and path not in _SHEET_RAW:
+                _SHEET_RAW[path] = pygame.image.load(path)
+        except Exception:
+            pass
+    for n in names:
+        try:
+            s = scene_sheet(game, n) or n
+            if "+" in str(s) or "mon:" in str(s):
+                continue
+            path = char_sheet(game, s)
+            if path in _SHEET_FILES or path in _SHEET_RAW or not os.path.exists(path):
+                continue
+            _SHEET_RAW[path] = pygame.image.load(path)
+            while len(_SHEET_RAW) > 200:
+                _SHEET_RAW.pop(next(iter(_SHEET_RAW)))
+        except Exception:
+            pass
+def sheet_file(path):
+    """A walking sheet's picture, read once (or read ahead: sheets_ahead), ready for the screen."""
+    img = _SHEET_FILES.get(path)
+    if img is None:
+        raw = _SHEET_RAW.pop(path, None)
+        img = (raw if raw is not None else pygame.image.load(path)).convert_alpha()
+        if len(_SHEET_FILES) > 400:
+            _SHEET_FILES.clear()
+        _SHEET_FILES[path] = img
+    return img
+
+
+SHARED_SPRITES = ("sheet", "sheet_pair", "item", "pic")   # (made from files alone: kept for the whole game, not each map -
+#  12-18, Jordan "cut pauses": a town's people were cut from their sheets again on every step into it)
 LIVE_PERSON = 1.5
 
 
@@ -1061,17 +1125,23 @@ def live_height(img, live_sprite):
 _DEX_H = {}
 
 
-def follower_height(mon, img, live_sprite):
-    """Your lead Pokemon's height in the 3D world, in tiles: by its real height (dex_info, metres) beside a person
-    LIVE_PERSON tall (about 1.6 m), held between 0.35 and 1.4 of a person so small ones stay seen and big ones don't
-    fill the view; the picture's empty margin above the Pokemon counted in (12-06, Jordan: Galar's Scorbunny stood
-    near twice your height - the picture's own size was used). Unknown species: by the picture, as before."""
+def heights():
+    """Every species' real height in metres (dex_info), read once."""
     if not _DEX_H:
         try:
             with open(os.path.join("assets", "data", "dex_info.json"), encoding="utf-8") as f:
                 _DEX_H.update({int(k): float(v.get("height") or 0) for k, v in json.load(f).items() if isinstance(v, dict)})
         except Exception:
             _DEX_H[0] = 0.0
+    return _DEX_H
+
+
+def follower_height(mon, img, live_sprite):
+    """Your lead Pokemon's height in the 3D world, in tiles: by its real height (dex_info, metres) beside a person
+    LIVE_PERSON tall (about 1.6 m), held between 0.35 and 1.4 of a person so small ones stay seen and big ones don't
+    fill the view; the picture's empty margin above the Pokemon counted in (12-06, Jordan: Galar's Scorbunny stood
+    near twice your height - the picture's own size was used). Unknown species: by the picture, as before."""
+    heights()
     try:   # (a form or colour variant past 1025: its species, when it carries one; else by the picture)
         pid = int(getattr(mon, "id", 0) or 0)
         base = int(getattr(mon, "meta_id", 0) or getattr(mon, "species_id", 0) or 0)
@@ -3445,10 +3515,17 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.say((self.area_data.get("area_boss") or {}).get("blocked_lines")   # (its own words: the Pokemon Tower's ghost)
                      or [f"A {name} is sound asleep, right in the way!", "It won't budge. Maybe a sound would wake it..."])
             return
+        _sw_edges = __import__("src.world.seamless", fromlist=["edges"]).edges(self.game, self.area_key, self._here_art() or {})   # (+ partners on the world's grid: the seamless trial)
+        _up = _sw_edges.get("%d,%d" % tuple(self.run.player))
+        _no = _up and __import__("src.world.cliff_drops", fromlist=["shut"]).shut(self.game.story_manager, self.area_key, self.run.player, target, _up)
+        if _no:   # (a cliff between two maps: you drop off the high side, never walk up it - Paldea 12-18, Jordan)
+            self._step_back()
+            self.say([_no])
+            return
         same = [t for t, v in self.run.floor.exits.items() if v == target]
         _hit = __import__("src.world.guide_look", fromlist=["spot"]).spot(self) if self.__dict__.get("_look_job") else getattr(self, "_guide_hit", None)   # (did the Journal's marker point this way? None: there was no marker; 11-21)
         self.game.story_manager._guide_left = (self.area_key, target, None if not _hit else tuple(_hit[0]) in same)
-        _to = (self._here_art() or {}).get("edge_to", {}).get("%d,%d" % tuple(self.run.player))
+        _to = _sw_edges.get("%d,%d" % tuple(self.run.player))
         self.game.arrive_edge = (self.area_key, target, tuple(_to)) if _to else None  # (out by an edge tile: in at its partner there)
         core.ENTRANCE_INDEX = same.index(tuple(self.run.player)) if tuple(self.run.player) in same else 0
         core.ENTRANCE_COUNT = len(same)  # (how many tiles that way out has here: the far side takes the matching place along its own)
@@ -3731,8 +3808,18 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         self.problem_str, self.correct_ans, self.options = self.generate_math_set(self.total_caught, num_options=3)
         self.math_timer = self.math_full = self.game.story_manager.timer_frames(MATH_SECONDS)
         from src.core import math_off
-        if math_off.on(self.game):   # (12-17, math OFF: the ball goes at once, with its usual odds - a right answer, not a quick one)
+        if math_off.on(self.game):   # (12-17, math OFF: QUICK CATCH - the ball goes at once, a sneak throw: _quick_catch)
+            self._quick_throw = True
             self._answer(math_off.right(self.options, self.correct_ans), quick=False)
+
+    # QUICK CATCH (math OFF; Jordan 12-17: "in line with the later-gen features of sneak catching"): Legends: Arceus's and
+    # Scarlet's catch without a battle - the ball's own odds on an unhurt Pokemon (a region's sneak bonuses still count:
+    # Hisui's from behind), and caught, the reduced Exp. of Scarlet's Let's Go (lets_go.EXP, a quarter of a battle's).
+    def _quick_exp(self, p):
+        if self.contest or getattr(self, "safari", None):   # (no Exp. in a contest or the Safari Zone, as in the games)
+            return []
+        from src.world import lets_go
+        return self._sw_exp(p, lets_go.EXP, auto=True)
 
     def _answer(self, idx, quick=None):
         if self.mode != "MATH" or idx >= len(self.options):
@@ -3758,7 +3845,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 quick = (self.math_full - self.math_timer) < QUICK_SECONDS * FPS
             max_hp = p.get_max_hp()
             roll = catching.window_throw(self.game, p, ball, guaranteed=balance.is_legendary(p.id) or shiny_pass,
-                                         hp=1 if quick else max(1, max_hp // 4), max_hp=max_hp,
+                                         hp=1 if quick else (max_hp if getattr(self, "_quick_throw", False) else max(1, max_hp // 4)), max_hp=max_hp,
                                          terrain=self.area_data.get("battle_type", ""), **self._throw_hooks())
             self.throw_result = "caught" if roll[0] else "broke"
         else:
@@ -3784,6 +3871,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         _dexnav.ended(self.game, p, "caught" if self.throw_result == "caught" else self.throw_result)
         name = p.display_name.upper()
         self.run.remove(mover)
+        quick_throw, self._quick_throw = getattr(self, "_quick_throw", False), False
         if getattr(p, "snack_visitor", None):   # (a Poke Spot's snack visitor: caught or gone - Orre batch 8d)
             from src.world import poke_snacks as _snacks
             _snacks.visitor_gone(self.game, p.snack_visitor)
@@ -3805,7 +3893,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             self.pause_timer = 0
             self.p_data = [None] * 3
             evolve = self.dialogue_box.callback  # (the route checks for a catch evolution after)
-            self.say(self.dialogue_box.text_lines, then=evolve)
+            self.say(list(self.dialogue_box.text_lines) + (self._quick_exp(p) if quick_throw else []), then=evolve)
             return
         self.mode = "MAP"
         if self.throw_result == "broke":
@@ -5699,6 +5787,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     # ---------------------------------------------------------------- each frame
     def update(self):
+        if getattr(self, "run", None) is not None:   # (the seamless trial: the next areas streamed in, 12-18 - src/world/seamless.py)
+            __import__("src.world.seamless", fromlist=["tick"]).tick(self)
+            self.run.owed_wild()
         if getattr(self, "_spin", 0) and getattr(self, "run", None) is not None:   # (an Orange ring whirlpool spinning you: no moving meanwhile)
             return self._spin_tick()
         if getattr(self, "_climb", None):   # (up or down the lighthouse's ladder, in sight: src/world/ladder_climb.py)
@@ -5873,7 +5964,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             if self._floor_theme == "distortion":   # (12-07, sky batch: the void is see-through - Platinum's own backdrop behind it, _draw_world)
                 _make0 = _make
                 _make = lambda: _art.see_through_void(_make0())
-            if max(len(grid), len(grid[0]) if grid else 0) > self.BIG_MAP:   # (12-07, Paldea's whole-area routes: 512 tiles a side is a
+            _sw = __import__("src.world.seamless", fromlist=["open_world"])   # (12-18, the seamless trial: an open-world map is seen in 3D -
+            _lazy = _sw.on(self.game) and _sw.open_world(self.game, self.area_key)   #  its flat picture, 2 s for the Wild Area, waits too)
+            if _lazy or max(len(grid), len(grid[0]) if grid else 0) > self.BIG_MAP:   # (12-07, Paldea's whole-area routes: 512 tiles a side is a
                 self._floor_surf = None                                      #  flat picture of gigabytes; made only if the flat view
                 self.__dict__["_floor_make"] = _make                         #  ever draws it - in live 3D it never does)
                 _r0 = own_roofs or m.get("roofs") or {}
@@ -5995,6 +6088,17 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
 
     def _sprite(self, key, make):
         sprites = self.__dict__.setdefault("_sprites", {})
+        if key not in sprites and isinstance(key, tuple) and key and key[0] in SHARED_SPRITES:
+            shared = self.game.__dict__.setdefault("_shared_sprites", {})
+            if key not in shared:
+                try:
+                    got = make()
+                except (pygame.error, OSError, ValueError, TypeError):
+                    got = None
+                if len(shared) > 6000:
+                    shared.clear()
+                shared[key] = got
+            sprites[key] = shared[key]
         if key not in sprites:
             try:
                 self._sprites[key] = make()
@@ -6021,7 +6125,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 players = sprite_map(self.game).get("players") or {}
                 sheet = players.get("male") or next(iter(v for v in players.values() if isinstance(v, str)), None)
                 if sheet:
-                    img = pygame.image.load(char_sheet(self.game, sheet))
+                    img = sheet_file(char_sheet(self.game, sheet))
                     cell = img.subsurface((0, 0, img.get_width() // 4, img.get_height() // 4))
                     h = cell.get_bounding_rect().h or cell.get_height()
                     self._t_scale = max(1, round((TILE + 22) / max(1, h)))
@@ -6052,7 +6156,7 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             names = follower_names(self.game, pokemon)  # (a form's own sheet first: 12_pinkan, 2055 Paldean Tauros)
             for path in region_sheet_paths(self.game, names, shiny):   # (the region's own sheet first, Jordan 11-23)
                 if os.path.isfile(path):
-                    img = pygame.image.load(path).convert_alpha()
+                    img = sheet_file(path)   # (kept: read again on every step into an area, 12-20)
                     cw, ch = img.get_width() // 4, img.get_height() // 4
                     box = None  # (the same box for every frame, so it doesn't jitter)
                     for c in range(4):
@@ -6115,7 +6219,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             return self._sprite(("sheet_pair", sheet, facing, col, frame, height, scale), make_pair)
 
         def make():
-            img = pygame.image.load(char_sheet(self.game, sheet)).convert_alpha()
+            path = char_sheet(self.game, sheet)
+            img = sheet_file(path)   # (the sheet read once: each of its sixteen cells cut from it - 12-18)
             cw, ch = img.get_width() // 4, img.get_height() // 4
             cell = img.subsurface(((frame if col is None else col) * cw, FACING_ROW.get(facing, 0) * ch, cw, ch))
             box = cell.get_bounding_rect()
@@ -6462,6 +6567,14 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         """A Max Raid den's figure takes up 2 x 2 tiles: moved, once, to where all four are free."""
         if getattr(m, "size", 1) > 1 or not isinstance(m.payload, dict) or m.payload.get("action") != "MAX_RAID":
             return
+        if m.__dict__.get("_fit_tried"):   # (12-18: one with nowhere to fit was searched for again every frame - 250 ms each,
+            return                         #  Paldea's South Province road; it stands where it is)
+        import time as _t
+        now = _t.perf_counter()
+        if now - getattr(self.game, "_seam_at", -9.0) < 0.1 or _JUMBO_FRAME[0] == pygame.time.get_ticks():
+            return   # (not on a seamless step's first frames, and one den a frame: 12-18, "cut pauses")
+        _JUMBO_FRAME[0] = pygame.time.get_ticks()
+        m.__dict__["_fit_tried"] = True
         f = self.run.floor
         px, py = self.run.player
 
@@ -6485,9 +6598,15 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
                 return True
             hs = [float(hgt(*t)) for t in block]
             return max(hs) - min(hs) < 0.6
-        spots = sorted(((x, y) for x in range(1, f.w - 2) for y in range(1, f.h - 2)),
-                       key=lambda t: abs(t[0] - m.x) + abs(t[1] - m.y))
-        spot = next((t for t in spots[:2500] if clear(*t)), None) or next((t for t in spots[:400] if fits(*t)), None)
+        key = (getattr(self, "area_key", None), getattr(self.run, "index", 0), m.x, m.y)
+        if key in _JUMBO_AT:   # (worked out on an earlier visit)
+            spot = _JUMBO_AT[key]
+        else:   # (12-18, "cut pauses": the nearest spots only, ring by ring - every tile of the floor sorted and 2500 tried took
+            spots = [(m.x + dx, m.y + dy) for r in range(JUMBO_REACH + 1) for dx in range(-r, r + 1)   # 130-250 ms on the
+                     for dy in ((r - abs(dx),) if abs(dx) == r else (r - abs(dx), abs(dx) - r))]      # step into Paldea's fields)
+            spots = [t for t in spots if 1 <= t[0] < f.w - 2 and 1 <= t[1] < f.h - 2]
+            spot = next((t for t in spots if clear(*t)), None) or next((t for t in spots[:400] if fits(*t)), None)
+            _JUMBO_AT[key] = spot
         if spot:
             m.x, m.y = spot
             m.size = 2
@@ -7509,6 +7628,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         _good = guide.good_ways(self.game, self.area_key, [(x, y) for f_, x, y in tiles if f_ == 0], hop, nxt) if nxt and _best is None else None
         if _good:   # (place by place, when part by part can't be told)
             tiles = [t for t in tiles if t[0] != 0 or (t[1], t[2]) in _good]
+        _cd = __import__("src.world.cliff_drops", fromlist=["shut"])   # (not a cliff up from below, while another way is open: Paldea 12-18)
+        _open = [t for t in tiles if t[0] != 0 or not _cd.shut(self.game.story_manager, self.area_key, (t[1], t[2]), hop)]
+        tiles = _open or tiles
         return self._guide_route(start, frozenset(tiles), self._exit_label(hop))
 
     def _guide_route(self, start, goals, label):
@@ -8163,22 +8285,43 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         return pygame.Rect(16, 126, FRAME_LEFT - 32, 106)  # (in the left band, beside the map)
 
     def _mini_ground(self, f, s):
-        """A big floor's seen open ground for the mini-map, as a picture: only tiles newly seen are painted on."""
+        """A floor's seen open ground for the mini-map, as a picture: only tiles newly seen, or changed since (a gate
+        opened), are painted on."""
         if s < 1:   # (drawn at one pixel a tile, then scaled down)
             full = self._mini_ground(f, 1)
             d = self.__dict__.get("_mini_down")
-            if not d or d[0] is not full or d[1:3] != [s, len(f.seen)]:
-                d = self._mini_down = [full, s, len(f.seen), mini_shrunk(full, s)]
-            return d[3]
+            mark = [s, len(f.seen), self._mini_cache[5]]
+            if not d or d[0] is not full or d[1] != mark:
+                d = self._mini_down = [full, mark, mini_shrunk(full, s)]
+            return d[2]
         c = self.__dict__.get("_mini_cache")
-        if not c or c[0] is not f or c[1] != s:
-            c = self._mini_cache = [f, s, pygame.Surface((f.w * s, f.h * s), pygame.SRCALPHA), set()]
+        if not c or c[0] is not f or c[1] != s or len(c[3]) > len(f.seen):   # (seen: forgotten again, the floor made anew)
+            c = self._mini_cache = [f, s, pygame.Surface((f.w * s, f.h * s), pygame.SRCALPHA), set(), [list(r) for r in f.tiles], 0]
             c[2].fill((150, 190, 230, 0))   # (clear, in the ground's own colour: scaled down, its edges don't darken)
+        for y, row in enumerate(f.tiles):   # ([4]: its tiles as painted, [5]: how often some changed)
+            if c[4][y] != row:
+                for x, (a, b) in enumerate(zip(c[4][y], row)):
+                    if a != b and (x, y) in c[3]:
+                        c[2].fill((150, 190, 230) if f.walkable(x, y) else (150, 190, 230, 0), (x * s, y * s, s, s))
+                c[4][y] = list(row)
+                c[5] += 1
         if len(c[3]) != len(f.seen):
-            new = f.seen - c[3]
-            for (x, y) in new:
-                if f.walkable(x, y):
-                    c[2].fill((150, 190, 230), (x * s, y * s, s, s))
+            new = f.seen - c[3] if c[3] else set(f.seen)
+            if len(new) > 2000:   # (a whole route seen at once, on the step in: all in one go, 12-20)
+                import numpy as np
+                t = np.array([r[:f.w] for r in f.tiles[:f.h]]).T   # (f.walkable's own test, every tile at once)
+                on = (t != core.WALL) & (t != core.WATER)
+                if len(new) < f.w * f.h:
+                    seen = np.zeros((f.w, f.h), bool)
+                    seen[tuple(np.array([p for p in new if f.inside(*p)]).T)] = True
+                    on &= seen
+                a = pygame.surfarray.pixels_alpha(c[2])   # (its colour's there already, clear)
+                a[np.repeat(np.repeat(on, s, 0), s, 1)] = 255
+                del a
+            else:
+                for (x, y) in new:
+                    if f.walkable(x, y):
+                        c[2].fill((150, 190, 230), (x * s, y * s, s, s))
             c[3] |= new
         return c[2]
 
@@ -8304,12 +8447,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         screen.blit(panel, mm.topleft)
         s = self._mini_scale()
         mark = lambda x, y, grow=0: pygame.Rect(mini_mark(x, y, s, grow)).move(mm.x + 4, mm.y + 4)
-        if s < 1 or max(f.w, f.h) > self.BIG_MAP:   # (12-07, Paldea's whole-area routes: 100,000s of seen tiles - painted once each, kept)
-            screen.blit(self._mini_ground(f, s), (mm.x + 4, mm.y + 4))
-        else:
-            for (x, y) in f.seen:
-                if f.walkable(x, y):
-                    screen.fill((150, 190, 230), (mm.x + 4 + x * s, mm.y + 4 + y * s, s, s))
+        screen.blit(self._mini_ground(f, s), (mm.x + 4, mm.y + 4))   # (painted once a tile, kept - 12-07 for Paldea's biggest
+        #  routes; every map 12-20: 17,000 tiles painted again each frame took 20 ms, a whole frame and more)
         for (x, y), target in f.exits.items():
             if (x, y) in f.seen:
                 screen.fill((250, 200, 60), mark(x, y, 1) if s >= 1 else mark(x, y))
@@ -8375,7 +8514,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         theme.shadow_text(screen, f"A wild {p.display_name.upper()} (Lv{p.level}) appeared!", fonts["button"],
                           card.centerx, card.centery - 18, align="center")
         if self.mode == "CHOICE":
-            sub = "Pick MATH to try a quick catch, or BATTLE." if self._can_catch() else "Pick BATTLE."
+            _qc = __import__("src.core.math_off", fromlist=["on"]).on(self.game)
+            sub = ("Pick QUICK CATCH to sneak a ball, or BATTLE." if _qc else "Pick MATH to try a quick catch, or BATTLE.") \
+                if self._can_catch() else "Pick BATTLE."
             sub = getattr(self, "_choice_note", None) or sub   # (a region's own word on the meeting: Hisui's sneaking up, G5)
         elif self.mode == "MATH":
             sub = "Answer right to throw a ball!"
@@ -8400,7 +8541,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         mouse = pygame.mouse.get_pos()
         if self.mode == "CHOICE":
             can = self._can_catch()
-            labels = [("MATH", "1 question: catch it!" if can else "No balls / no Pokedex", theme.RUN if can else theme.BACK),
+            _qc = __import__("src.core.math_off", fromlist=["on"]).on(self.game)   # (math OFF: QUICK CATCH, a sneak throw)
+            labels = [("QUICK CATCH" if _qc else "MATH", ("Throw a ball: less Exp." if _qc else "1 question: catch it!") if can
+                       else "No balls / no Pokedex", theme.RUN if can else theme.BACK),
                       ("BATTLE", "Fight it in a battle", theme.FIGHT)]
             for i, (rect, (label, small, color)) in enumerate(zip(self._choice_rects(), labels)):
                 theme.command_button(screen, rect, label, fonts["button"], color,

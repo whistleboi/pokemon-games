@@ -332,17 +332,22 @@ class HomeMenuState(MenuGridState):
                 theme.shadow_text(screen, row, f["small"], x, y3 + 88 + k * 24, color=(96, 102, 122))
 
 
-OPS = (("add", "Add"), ("sub", "Subtract"), ("mul", "Multiply"), ("div", "Divide"))
+# The records the Stats screen keeps (12-20, UI polish, Jordan: "I don't want to have math stats in the stats screen"): what
+# the Quest Book's Feats count as you play (src/world/feats.py), every region added up - like the games' own record pages.
+RECORDS = (("trainers", "Trainers beaten"), ("caught", "Pokemon caught"), ("eggs", "Eggs hatched"), ("evolved", "Pokemon evolved"),
+           ("steps", "Steps walked"), ("fish", "Pokemon fished"), ("finds", "Items found"), ("berries", "Berries picked"),
+           ("contest_wins", "Contests won"))
 
 
 class StatsState(GameState):
-    """Math Stats and Journal progress, region by region."""
+    """Trainer records and each region's progress (the Royal RPG look, src/ui/rpg.py)."""
 
     def __init__(self, game, back):
         super().__init__(game)
+        from src.ui import rpg
         self.back = back
         f = game.assets.fonts
-        self.btn_back = CommandButton((16, 14, 140, 56), "BACK", f["button"], lambda: game.change_state(back), bg_color=theme.BACK, autosize=False)
+        self.btn_back = rpg.RpgButton((20, 16, 132, 48), "BACK", f["button"], lambda: game.change_state(back), gem=False)
 
     def handle_events(self, events):
         for e in events:
@@ -354,53 +359,82 @@ class StatsState(GameState):
     def update(self):
         pass
 
-    @staticmethod
-    def _bar(screen, x, y, w, right, wrong):
-        pygame.draw.rect(screen, (88, 88, 96), (x, y, w, 12), border_radius=6)
-        total = right + wrong
-        if total:
-            pygame.draw.rect(screen, theme.POKEMON, (x, y, int(w * right / total), 12), border_radius=6)
-
     def _regions(self, story):
         seen = [r for r, b in story.badges.items() if b]
         here = story.get_current_region()
         return ([here] if here not in seen else []) + seen
 
+    def records(self):
+        """[(name, total)]: each record added up over every region."""
+        counts = getattr(self.game.story_manager, "feat_counts", None) or {}
+        return [(name, sum(int((c or {}).get(key, 0) or 0) for c in counts.values())) for key, name in RECORDS]
+
     def draw(self):
+        from src.ui import rpg
+        from src.ui.trainer_card import facts_live
         screen, f, story = self.game.screen, self.game.assets.fonts, self.game.story_manager
-        theme.menu_background(screen, theme.ACCENT["journal"], "MATH STATS", f["button"], title_x=176)
+        W, H = self.game.width, self.game.height
+        accent = (150, 110, 190)
+        rpg.leather_background(screen, accent)
+        rpg.ribbon(screen, W // 2, 14, "TRAINER RECORDS", f["button"], accent, min_w=400)
         self.btn_back.draw(screen)
-        H, w, h = theme.HEADER_H, self.game.width, self.game.height
-        left, right = pygame.Rect(16, H + 16, 620, h - H - 32), pygame.Rect(648, H + 16, w - 664, h - H - 32)
-        theme.card(screen, left)
-        theme.card(screen, right)
-        s = story.math_stats
-        total, x = s["right"] + s["wrong"], left.x + 20
-        acc = f"{round(100 * s['right'] / total)}%" if total else "-"
-        for k, (label, value) in enumerate((("Answered", f"{total:,}"), ("Accuracy", acc), ("Best streak", str(s["best"])), ("Quick answers", f"{s['quick']:,}"))):
-            col, row = k % 2, k // 2
-            theme.shadow_text(screen, label, f["caption"], x + col * 300, left.y + 14 + row * 66)
-            theme.shadow_text(screen, value, f["label"], x + col * 300, left.y + 40 + row * 66)
-        y = left.y + 156
-        def line(name, pair, yy):
-            r, wr = pair
-            theme.shadow_text(screen, name, f["small"], x, yy - 6)
-            self._bar(screen, x + 200, yy, 260, r, wr)
-            pct = f"{round(100 * r / (r + wr))}%" if r + wr else "-"
-            theme.shadow_text(screen, pct, f["small"], x + 480, yy - 6)
-        for k, (key, name) in enumerate(OPS):
-            line(name, s["ops"].get(key, [0, 0]), y + k * 34)
-        y += 4 * 34 + 10
-        for k, lv in enumerate(self.game.math.levels[:8]):
-            line(lv["name"].title(), s["levels"].get(str(lv["id"]), [0, 0]), y + k * 30) if y + k * 30 < left.bottom - 12 else None
-        x2 = right.x + 20
-        theme.shadow_text(screen, "Journal progress", f["label"], x2, right.y + 14)
-        for k, region in enumerate(self._regions(story)[:9]):
+        left = pygame.Rect(32, 96, 600, H - 96 - 32)
+        right = pygame.Rect(left.right + 16, 96, W - 32 - left.right - 16, H - 96 - 32)
+        facts = facts_live(self.game)
+        # the big four: play time, Pokedex, badges, money
+        secs = int(facts.get("seconds", 0))
+        tiles = (("PLAY TIME", f"{secs // 3600}:{secs // 60 % 60:02d}"), ("POKEDEX", f"{facts.get('dex', 0):,}"),
+                 ("BADGES", str(story.get_total_badges())), ("MONEY", f"${story.money:,}"))
+        tw = (left.w - 3 * 12) // 4
+        for k, (label, value) in enumerate(tiles):
+            r = pygame.Rect(left.x + k * (tw + 12), left.y, tw, 96)
+            rpg.gilded_frame(screen, r, accent, fill=rpg.LEATHER, gems=False, radius=10)
+            rpg.gold_text(screen, label, f["caption"], r.centerx, r.y + 26, align="center", color=rpg.GOLD_LIGHT)
+            vf = f["s_med"] if f["s_med"].size(value)[0] < r.w - 16 else f["label"]
+            rpg.ink_text(screen, value, vf, r.centerx, r.y + 64, align="center")
+        book = pygame.Rect(left.x, left.y + 112, left.w, left.bottom - left.y - 112)
+        rpg.gilded_frame(screen, book, accent, fill=rpg.LEATHER)
+        rpg.gold_text(screen, "RECORDS", f["label"], book.x + 24, book.y + 28, color=rpg.GOLD_LIGHT)
+        titles = facts.get("titles", 0)
+        rpg.ink_text(screen, f"Champion titles  {titles}", f["caption"], book.right - 24, book.y + 28, align="right",
+                     color=rpg.INK_DIM)
+        rpg.divider(screen, book.x + 20, book.y + 50, book.w - 40, gem=accent)
+        rows = self.records()
+        rh = (book.h - 70) // len(rows)
+        for k, (name, n) in enumerate(rows):
+            cy = book.y + 64 + k * rh + rh // 2
+            if k % 2 == 0:
+                band = pygame.Surface((book.w - 40, rh - 4), pygame.SRCALPHA)
+                band.fill((255, 255, 255, 10))
+                screen.blit(band, (book.x + 20, cy - rh // 2 + 2))
+            rpg.corner_gem(screen, book.x + 34, cy, accent if n else rpg.BRONZE, 5)
+            rpg.ink_text(screen, name, f["label"], book.x + 52, cy)
+            rpg.gold_text(screen, f"{n:,}", f["label"], book.right - 32, cy, align="right", color=rpg.GOLD_LIGHT if n else rpg.INK_DIM)
+        # each region: its badges, its Journal
+        rpg.gilded_frame(screen, right, accent, fill=rpg.LEATHER)
+        rpg.gold_text(screen, "REGIONS", f["label"], right.x + 24, right.y + 28, color=rpg.GOLD_LIGHT)
+        rpg.divider(screen, right.x + 20, right.y + 50, right.w - 40, gem=accent)
+        from src.ui.trainer_card import _earned
+        regions = self._regions(story)   # (more than eight: slimmer rows, everything on one line)
+        rh = min(76, (right.h - 70) // max(1, len(regions)))
+        for k, region in enumerate(regions):
+            col = rpg.region_color(region)
+            y = right.y + 62 + k * rh
+            row = pygame.Rect(right.x + 18, y, right.w - 36, rh - 8)
+            pygame.draw.rect(screen, rpg.LEATHER_DARK, row, border_radius=8)
+            pygame.draw.rect(screen, col, (row.x, row.y, 6, row.h), border_top_left_radius=8, border_bottom_left_radius=8)
+            slim = rh < 60
+            top = row.y + (row.h - 6) // 2 if slim else row.y + 20
+            rpg.ink_text(screen, region.title(), f["label"], row.x + 20, top)
+            earned = len(_earned(story.badges, story.story_flags, region) or [])
+            real = (story.get_region_start(region) or {}).get("ranks") or story.get_region_gym_badges(region)
+            gems = max(earned, len(real or []) or 8)   # (as the Badge Case counts them; Hisui its ranks)
+            for b in range(gems):
+                rpg.corner_gem(screen, row.right - 20 - (gems - 1 - b) * 18, top, col if b < earned else rpg.BRONZE, 6)
             done, n = journal_progress(story, region)
-            yy = right.y + 60 + k * 58
-            theme.shadow_text(screen, region.title(), f["caption"], x2, yy)
-            theme.shadow_text(screen, f"{done}/{n}", f["caption"], right.right - 90, yy)
-            bar = pygame.Rect(x2, yy + 30, right.w - 40, 12)
-            pygame.draw.rect(screen, (88, 88, 96), bar, border_radius=6)
+            bar = pygame.Rect(row.x + 20, row.bottom - 8, row.w - 34, 5) if slim else pygame.Rect(row.x + 20, row.bottom - 22, row.w - 120, 10)
+            pygame.draw.rect(screen, rpg.LEATHER, bar, border_radius=4)
             if n:
-                pygame.draw.rect(screen, theme.ACCENT["journal"], (bar.x, bar.y, int(bar.w * done / n), 12), border_radius=6)
+                pygame.draw.rect(screen, col, (bar.x, bar.y, int(bar.w * done / n), bar.h), border_radius=4)
+            rpg.ink_text(screen, f"Journal {done}/{n}", f["tiny"], row.right - (26 + max(8, gems) * 18 if slim else 14), top if slim else bar.centery,
+                         align="right", color=rpg.INK_DIM)

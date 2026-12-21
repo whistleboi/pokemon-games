@@ -16,6 +16,7 @@ the overworld's person size reads swapped(name) too, so the new sheet is sized b
 is removed (Jordan 12-10: Hoenn's 50 em_<n> files, once their Gen 5 ones were in); its name stays here as the key.
 """
 import os
+import time
 
 # Hoenn's people in the Black 2 style (Jordan 12-10): WesleyFG's sheets for Emerald's own (dev/builders/import_hoenn_bw_sheets.py).
 # The trainer classes Emerald drew with a shared sheet get theirs in dungeon_sprites.json trainers_HOENN instead. The player's
@@ -65,6 +66,8 @@ def swapped(name):
     return SWAP.get(str(name), name)
 
 _INDEX = {}   # characters folder -> {name: full path}
+_SCANNED = {}   # (characters folder -> when it was last walked)
+RESCAN_S = 600.0   # (a sheet added while the game runs: the dev tools)
 _MISSED = set()   # (root, name) already looked for after a rescan: not rescanned again
 
 
@@ -84,7 +87,15 @@ def _scan(root):
         for f in files:
             found.setdefault(f, os.path.join(here, f))
     _INDEX[root] = found
+    _SCANNED[root] = time.monotonic()
     return found
+
+
+def scan_ahead(where):
+    """The characters folder's index made on a worker thread before a town first needs it (12-18, "cut pauses")."""
+    root = char_dir(where)
+    if root not in _INDEX:
+        _scan(root)
 
 
 def char_sheet(where, name):
@@ -95,8 +106,9 @@ def char_sheet(where, name):
     if "/" in name or "\\" in name or os.path.exists(flat):
         return flat
     idx = _INDEX.get(root)
-    if idx is None or (name not in idx and (root, name) not in _MISSED):
-        idx = _scan(root)
+    if idx is None or (name not in idx and (root, name) not in _MISSED
+                       and time.monotonic() - _SCANNED.get(root, 0.0) > RESCAN_S):   # (12-18, Jordan "cut pauses": a folder
+        idx = _scan(root)                                                         #  walk for each missing name, at most every RESCAN_S)
         if name not in idx:
             _MISSED.add((root, name))
     return idx.get(name, flat)

@@ -31,3 +31,6 @@ Kanto Math Game/dev/builders/out/
 # save backups and one-off probe pictures (local only)
 **/game_data*.json.bak_*
 Kanto Math Game/probe.png
+
+# Scenes worked out ahead (12-19: src/dungeon/live3d.py READY_DIR; dev/tools/scene_ready.py makes them)
+**/assets/3d/*/_ready/

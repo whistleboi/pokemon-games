@@ -356,6 +356,8 @@ class OverworldView:
         self.last = {}    # each side's HP last frame (a drop: a hit landed)
         self.anim_seen = None
         self.atk = None   # the move playing: src/vfx/map_attacks.py (a lunge, a beam, a ring)
+        self.mover, self.den = mover, den
+        self.throws = {}    # a send-out: side ("me" / "foe") -> frames since its ball left the hand (_draw_sendouts)
 
     # ---------------------------------------------------------------- where the battle stands (Jordan 11-24)
     # Side by side first: a battle up and down the screen is hard to see. If the two can't stand side by side where they
@@ -579,7 +581,7 @@ class OverworldView:
             key = (side, id(poke))
             was = self.last.get(key)
             self.last[key] = hp
-            if was is not None and hp < was - 0.5:
+            if was is not None and hp < was - 0.5 and not _standing(battle):   # (a move's blow: its number at impact - battle._impact)
                 self.fx.append([side, f"-{int(round(was - hp))}", (255, 255, 255) if side == "foe" else (255, 140, 130),
                                 int(FPS * 0.9)])
         anim = getattr(battle, "move_anim", None)
@@ -768,6 +770,131 @@ class OverworldView:
         k = hpx / max(1, img.get_height())
         return pygame.transform.scale(img, (max(1, int(img.get_width() * k)), max(1, int(img.get_height() * k))))
 
+    # ---------------------------------------------------------------- a send-out (Jordan 12-17: "a small thrown pokeball when
+    # people swap pokemon in overworld"): each time a Pokemon is sent out - a swap, after a knockout, the first one - a small
+    # Poke Ball (the one it was caught in, the game's own item picture) flies from its trainer to its spot and pops open, and
+    # the Pokemon grows out of it. A wild Pokemon has no ball: it's simply there.
+    FLY, POP = int(FPS * 0.45), int(FPS * 0.25)
+
+    def _sendout_tick(self, battle):
+        """A new Pokemon on a side (the battle's first, a swap, one after a knockout): its ball is thrown."""
+        now = {"me": battle.player_pokemon, "foe": battle.opponent_pokemon}
+        was = self.__dict__.setdefault("_out", {})
+        for side, mon in now.items():
+            if mon is None or was.get(side) is mon:
+                continue
+            was[side] = mon
+            if side == "me" or (getattr(self.mover, "kind", "") != "wild" and not self.den):
+                self.throws[side] = 0
+        for side in list(self.throws):
+            self.throws[side] += 1
+            if self.throws[side] > self.FLY + self.POP:
+                del self.throws[side]
+
+    def _hidden(self, side):
+        """Still in its ball (in the air): not drawn yet."""
+        t = self.throws.get(side)
+        return t is not None and t < self.FLY
+
+    def _pop(self, side, img):
+        """Growing out of the ball just after it opened."""
+        t = self.throws.get(side)
+        if t is None or img is None or t < self.FLY:
+            return img
+        k = 0.25 + 0.75 * min(1.0, (t - self.FLY) / max(1, self.POP))
+        return pygame.transform.smoothscale(img, (max(1, int(img.get_width() * k)), max(1, int(img.get_height() * k))))
+
+    def _screen_tile(self, x, y):
+        play = self.play
+        if self._live():
+            r = self._live_rect(x, y)
+            if r is not None:
+                return r
+        play._focus, play._backdrop = self.focus, True
+        try:
+            return play._tile_rect(x, y)
+        finally:
+            play._backdrop = False
+
+    def _ball_pic(self, mon, size=26):
+        assets = self.play.game.assets
+        name = getattr(mon, "caught_ball", None) or "POKE_BALL"
+        cache = self.__dict__.setdefault("_ball_pics", {})
+        if name not in cache:
+            img = None
+            try:
+                img = assets.get_item_image(name)
+            except Exception:
+                img = None
+            if img is None:
+                img = assets.ball_imgs[0]
+            box = img.get_bounding_rect()   # (just the ball: the item pictures have room round them)
+            if box.w and box.h:
+                img = img.subsurface(box)
+            cache[name] = pygame.transform.smoothscale(img, (size, size))
+        return cache[name]
+
+    def _draw_sendouts(self, screen, battle, mr, fr):
+        import math
+        for side, t in self.throws.items():
+            mine = side == "me"
+            mon = battle.player_pokemon if mine else battle.opponent_pokemon
+            if mine:
+                frm = self._screen_tile(*self.play.run.player)
+            else:
+                frm = self._screen_tile(self.mover.x, self.mover.y)
+            to = mr if mine else fr
+            a = (frm.centerx, frm.centery - 10)
+            b = (to.centerx, to.bottom - 18)
+            if t < self.FLY:
+                k = t / max(1, self.FLY)
+                x = a[0] + (b[0] - a[0]) * k
+                y = a[1] + (b[1] - a[1]) * k - math.sin(k * math.pi) * 70
+                pic = pygame.transform.rotate(self._ball_pic(mon), -k * 540)
+                screen.blit(pic, pic.get_rect(center=(int(x), int(y))))
+            else:   # (it opens: a white flash where it landed)
+                k = (t - self.FLY) / max(1, self.POP)
+                r = int(10 + 34 * k)
+                glow = pygame.Surface((2 * r + 2, 2 * r + 2), pygame.SRCALPHA)
+                pygame.draw.circle(glow, (255, 255, 255, int(220 * (1 - k))), (r + 1, r + 1), r)
+                screen.blit(glow, glow.get_rect(center=b))
+
+    def _dsendout_tick(self, battle):
+        """A double battle on the map: each slot's new Pokemon (the first two, a swap, one after a knockout) comes out of its
+        own thrown ball (key ("d", id of the Pokemon)); a wild pair has none."""
+        was = self.__dict__.setdefault("_dout", {})
+        wild = getattr(self.mover, "kind", "") == "wild" or self.den
+        for mine, slots in ((True, battle.p_slots), (False, battle.o_slots)):
+            for k, mon in enumerate(slots):
+                if mon is None or was.get((mine, k)) is mon:
+                    continue
+                was[(mine, k)] = mon
+                if mine or not wild:
+                    self.throws[("d", id(mon))] = 0
+        for key in [t for t in self.throws if isinstance(t, tuple)]:
+            self.throws[key] += 1
+            if self.throws[key] > self.FLY + self.POP:
+                del self.throws[key]
+
+    def _draw_dsendouts(self, screen, spots):
+        import math
+        for key, t in self.throws.items():
+            if not isinstance(key, tuple) or key[1] not in spots:
+                continue
+            to, mine, mon = spots[key[1]]
+            frm = self._screen_tile(*(self.play.run.player if mine else (self.mover.x, self.mover.y)))
+            a, b = (frm.centerx, frm.centery - 10), (to.centerx, to.bottom - 18)
+            if t < self.FLY:
+                k = t / max(1, self.FLY)
+                pic = pygame.transform.rotate(self._ball_pic(mon), -k * 540)
+                screen.blit(pic, pic.get_rect(center=(int(a[0] + (b[0] - a[0]) * k), int(a[1] + (b[1] - a[1]) * k - math.sin(k * math.pi) * 70))))
+            else:
+                k = (t - self.FLY) / max(1, self.POP)
+                r = int(10 + 34 * k)
+                glow = pygame.Surface((2 * r + 2, 2 * r + 2), pygame.SRCALPHA)
+                pygame.draw.circle(glow, (255, 255, 255, int(220 * (1 - k))), (r + 1, r + 1), r)
+                screen.blit(glow, glow.get_rect(center=b))
+
     def _back_tile(self):
         """A tile further back from you than the foe's own (a giant stands there)."""
         bx, by = self.spot[0] - self.mine[0], self.spot[1] - self.mine[1]
@@ -780,14 +907,19 @@ class OverworldView:
         play = self.play
         self._draw_map(screen)
         self._watch(battle)
+        self._sendout_tick(battle)
         fonts = play.game.assets.fonts
         fr, mr = self.catch_points()[::-1]  # (on the same camera as the map behind them)
         foe, me = battle.opponent_pokemon, battle.player_pokemon
-        summoning_foe = battle.phase == "ENEMY_SUMMON"
+        summoning_foe = battle.phase == "ENEMY_SUMMON" and "foe" not in self.throws
         fainting = battle.fainting_side if battle.phase in ("FAINT_ANIM_RUNNING", "RETRACT_ANIM") else None
-        kept = getattr(battle, "_ow_ko", False)  # (a knocked-out wild Pokemon stays while you decide to catch it)
+        kept = getattr(battle, "_ow_ko", False) or _standing(battle, foe)  # (a knocked-out wild Pokemon stays while you decide to catch
+        #  it; one knocked out stands till its bar is empty and it falls - Jordan 12-17)
+        falls = getattr(battle, "faint_anim", None) if fainting in ("opponent", "player") and battle.faint_anim.active else None
+        if foe is not None and falls is not None and fainting == "opponent":   # (it slumps into the ground and fades)
+            self._fall(screen, play._icon(foe, TILE + 8, facing=self._face(self.spot, self.mine)), fr, falls)
         if foe is not None and not summoning_foe and not getattr(battle, "_ow_hide", False) \
-                and (kept or not (fainting == "opponent" or foe.current_hp <= 0 and battle.opponent_hp <= 0)):
+                and fainting != "opponent" and (kept or not (foe.current_hp <= 0 and battle.opponent_hp <= 0)):
             img = play._icon(foe, TILE + 8, facing=self._face(self.spot, self.mine))
             from src.states.overworld.dungeon import is_giant, GIANT_H
             giant = img is not None and is_giant(foe)
@@ -802,19 +934,23 @@ class OverworldView:
                     fr = fr.move(((bx > 0) - (bx < 0)) * TILE, ((by > 0) - (by < 0)) * TILE)
             elif img is not None and self._live():
                 img = self._live_sized(img, foe, *self.spot)
-            if img is not None:
-                at, img = self._moved(fr, foe, img)
+            if img is not None and not self._hidden("foe") and _hit_shown(battle, "opponent"):   # (still in its ball: only its banner yet)
+                at, img = self._moved(fr.move(*self._knock(battle, "opponent", fr, mr)), foe, self._pop("foe", img))
                 screen.blit(img, img.get_rect(midbottom=(at.centerx, at.bottom + 4)))
-            self.banner(screen, foe, battle.opponent_hp, battle.opp_max_hp, False)
-        if me is not None and battle.phase != "PLAYER_SUMMON" and not (fainting == "player" or me.current_hp <= 0 and battle.player_hp <= 0):
+            self.banner(screen, foe, _shown_hp(battle, "opp", foe, battle.opponent_hp, battle.opp_max_hp), battle.opp_max_hp, False)
+        if me is not None and falls is not None and fainting == "player":
+            self._fall(screen, play._icon(me, TILE + 8, flip=self.spot[0] > self.mine[0], facing=self._face(self.mine, self.spot)), mr, falls)
+        if me is not None and not (battle.phase == "PLAYER_SUMMON" and "me" not in self.throws) and fainting != "player" \
+                and (_standing(battle, me) or not (me.current_hp <= 0 and battle.player_hp <= 0)):
             img = play._icon(me, TILE + 8, flip=self.spot[0] > self.mine[0], facing=self._face(self.mine, self.spot))
             if img is not None and self._live():
                 img = self._live_sized(img, me, *self.mine)
-            if img is not None:
-                at, img = self._moved(mr, me, img)
+            if img is not None and not self._hidden("me") and _hit_shown(battle, "player"):
+                at, img = self._moved(mr.move(*self._knock(battle, "player", mr, fr)), me, self._pop("me", img))
                 screen.blit(img, img.get_rect(midbottom=(at.centerx, at.bottom + 4)))
-            self.banner(screen, me, battle.player_hp, battle.player_max_hp, True)
+            self.banner(screen, me, _shown_hp(battle, "player", me, battle.player_hp, battle.player_max_hp), battle.player_max_hp, True)
         self._draw_raid_team(screen, battle, mr, fr)
+        self._draw_sendouts(screen, battle, mr, fr)
         if self.atk is not None:   # (the move: its beam, its type's sprites)
             self.atk.draw(screen)
         for s in self.shots:  # an attack: an orb of the attacker's type's colour, flying across
@@ -834,6 +970,30 @@ class OverworldView:
                               shadow=(20, 20, 30), align="center")  # (beside it, clear of its name)
             f[3] -= 1
         self.fx = [f for f in self.fx if f[3] > 0]
+
+    @staticmethod
+    def _knock(battle, side, mine, other):
+        """The hit Pokemon's knock-back (battle.anim_ctrl, as the classic screen): a little push away from its attacker."""
+        ctrl = getattr(battle, "anim_ctrl", None)
+        push = ctrl.knockback(side) if ctrl is not None else 0
+        if not push:
+            return 0, 0
+        dx, dy = mine.centerx - other.centerx, mine.centery - other.centery
+        n = max(1.0, (dx * dx + dy * dy) ** 0.5)
+        return int(push * dx / n), int(push * dy / n)
+
+    @staticmethod
+    def _fall(screen, img, rect, anim):
+        """A fainted Pokemon sinks into the ground and fades (the battle's FaintAnimation, on the map)."""
+        if img is None:
+            return
+        h = img.get_height()
+        cut = min(h, int(anim.y_offset * h / max(1, anim.sprite.get_height() if anim.sprite else h)))
+        if cut >= h:
+            return
+        part = img.subsurface((0, 0, img.get_width(), h - cut)).copy()
+        part.set_alpha(anim.alpha)
+        screen.blit(part, part.get_rect(bottomleft=(rect.centerx - img.get_width() // 2, rect.bottom + 4)))
 
     # ---------------------------------------------------------------- a double battle on the map (battle_double.py)
     def _double_rects(self, battle):
@@ -860,7 +1020,7 @@ class OverworldView:
             hp = mon.current_hp
             was = self.last.get(key)
             self.last[key] = hp
-            if was is not None and hp < was - 0.5:
+            if was is not None and hp < was - 0.5 and not _standing(battle):
                 self.fx.append([key, f"-{int(round(was - hp))}", (255, 140, 130) if mine else (255, 255, 255),
                                 int(FPS * 0.9)])
         actor, hit = getattr(battle, "_d_actor", None), list(getattr(battle, "_d_hit", None) or [])
@@ -872,13 +1032,18 @@ class OverworldView:
             self.shots.append([id(actor), TYPE_COLOR.get(kind, (255, 255, 255)), 0, id(hit[0])])
         self.anim_seen = now
         foe_face, my_face = self._face(self.spot, self.mine), self._face(self.mine, self.spot)
+        self._dsendout_tick(battle)
         for key, (r, mine, mon) in spots.items():
             if not battle._shown(mon):
                 continue
+            if self._hidden(("d", key)):   # (still in its ball, in the air: _draw_dsendouts)
+                continue
             img = play._icon(mon, TILE + 8, flip=mine and self.spot[0] > self.mine[0], facing=my_face if mine else foe_face)
-            if img is not None:
+            side = "player" if mine else "opponent"
+            if img is not None and (not battle._has(getattr(battle, "_d_hit", None) or [], mon) or _hit_shown(battle, side)):
                 at, img = self._moved(r, mon, img)
                 screen.blit(img, img.get_rect(midbottom=(at.centerx, at.bottom + 4)))
+        self._draw_dsendouts(screen, spots)
         if self.atk is not None:   # (the move: its beam, its type's sprites)
             self.atk.draw(screen)
         for s in self.shots:
@@ -907,7 +1072,30 @@ class OverworldView:
         for mine, slots in ((False, battle.o_slots), (True, battle.p_slots)):   # (each side's two banners, one under the other)
             for k, mon in enumerate(slots):
                 if mon is not None and battle._shown(mon):
-                    self.banner(screen, mon, mon.current_hp, mon.get_max_hp(), mine, row=k)
+                    self.banner(screen, mon, _shown_hp(battle, "player" if mine else "opp", mon, mon.current_hp, mon.get_max_hp()),
+                                mon.get_max_hp(), mine, row=k)
+
+
+def _standing(battle, mon=None):
+    """A move is playing, or a Pokemon it knocked out hasn't fallen yet (battle.ko_standing / battle.standing(mon))."""
+    if mon is not None and getattr(battle, "standing", None) and mon.current_hp <= 0:
+        return bool(battle.standing(mon))
+    f = getattr(battle, "ko_standing", None)
+    return bool(f()) if f else bool(getattr(battle, "_move_seq", None))
+
+
+def _hit_shown(battle, side):
+    """False on the blink frames of the Pokemon just hit (battle.anim_ctrl)."""
+    ctrl = getattr(battle, "anim_ctrl", None)
+    return ctrl is None or ctrl.hit_visible(side)
+
+
+def _shown_hp(battle, kind, mon, hp, top):
+    """HP as its bar shows it: it drains after the blow, with the battle's own bar (src/vfx/renderer.py)."""
+    r = getattr(battle, "renderer", None)
+    if r is None or not hasattr(r, "hp_share"):
+        return hp
+    return r.hp_share((kind, id(mon)), hp, top) * top
 
 
 # ---------------------------------------------------------------- the FIGHT menu on the map (Jordan 11-29, his GIF)

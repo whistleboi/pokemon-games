@@ -162,7 +162,8 @@ for _kind, _z in (("b2", 427), ("w1", 389)):
     _fl = _s.render((96, 64), _cam, backdrop=False)
     _fp = [tuple(_fl.get_at((x, y)))[:3] for x in range(0, 96, 2) for y in range(0, 16, 2)]
     check(_s.sky_pic and os.path.basename(os.path.dirname(_s.sky_pic)) == live3d.REGION_3D[_kind]
-          and sum(1 for q in _px if q[2] > 180 and q[2] > q[0] + 50) > 20 and (150, 190, 235) not in _px and (150, 190, 235) in _fp,
+          and sum(1 for q in _px if q[2] > 180 and q[2] > q[0] + 50) > 10 and   # (10, as unova_live3d since 12-17: Aspertia's skyline stands 2 higher, its model's joints counted; 14 of 384 here)
+          (150, 190, 235) not in _px and (150, 190, 235) in _fp,
           f"{_kind}: the game's own sky picture behind the live view, the flat colour with backdrop=False")
 
 # people aren't squashed (12-12, Johto's find): Unova's scenes carry no heights, so figures stood upright under the rooms'

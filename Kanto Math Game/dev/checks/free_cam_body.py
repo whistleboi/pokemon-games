@@ -253,9 +253,9 @@ for region, key in (("ALOLA", "ALOLA_ROUTE_1"), ("KALOS", "LUMIOSE_CITY"), ("HIS
     st._cam_focus = None; g._cam_far = 1.0
     check(turned < 0.2, f"{key}: a scene's own view stays put while you drag and wheel ({turned:.2f})")
 _reg = story.get_current_region
-for name, walks in (("KANTO", False), ("HOENN", False), ("SINNOH", False), ("UNOVA", False)):
-    story.get_current_region = lambda: name
-    check(third_cam.can_swing(g) == walks and not free_move.on(st), f"{name}: its own camera, tile by tile")
+for name, walks in (("KANTO", False), ("HOENN", False), ("SINNOH", True), ("UNOVA", True), ("JOHTO", True)):
+    story.get_current_region = lambda: name   # (12-17: Johto, Sinnoh, Unova - the game's own camera, yours to turn and draw back: game_cameras)
+    check(third_cam.can_swing(g) == walks and third_cam.game_cam(g) == walks and not free_move.on(st), f"{name}: its own camera, tile by tile")
 story.get_current_region = _reg
 
 print("6) places that were shown flat till 12-16 are drawn live (the flat pictures have no camera)")

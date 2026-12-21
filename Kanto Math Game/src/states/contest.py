@@ -1,15 +1,10 @@
 # [REF-0071: Pokemon Contests]
 """
-Contest Hall lobby and the contest itself.
+Contest Hall lobby and the contest's stage.
 
-A contest has two rounds, as in Ruby/Sapphire/Emerald:
-  1. Condition judging: the Pokemon's condition in the contest's category
-     (raised with Pokeblocks) earns opening hearts.
-  2. Five appeal turns: pick one of four moves, then answer a math problem.
-     A right answer makes the appeal; a quick one earns a bonus, a move that
-     suits the contest pleases the crowd, and repeating a move bores the judges.
-     Filling the shared crowd meter sets off a Spectacular Talent bonus.
-The highest total wins a ribbon; winning a rank opens the next one.
+The rules are Omega Ruby / Alpha Sapphire's (src/states/spectacular.py): this
+is what's shared - the stage, the four contestants, picking a move, the move's
+animation, the prizes. No math (12-20): the move you pick is your appeal.
 """
 import math
 import random
@@ -17,27 +12,19 @@ import pygame
 
 from src.states.base import GameState
 from src.ui.dialogue import ClassicDialogueBox
-from src.ui.widgets import Button, MathBattleUI
+from src.ui import rpg, show_art
+from src.ui.theme import mix
 from src.utils import Utils
-from src.config import WHITE, BLACK, GOLD, GRAY, RED
+from src.config import WHITE, GRAY, RED
 from src.pokemon.data import Pokemon
 from src.pokemon.contest import (
     CATEGORIES, RANKS, RANK_BADGES, RANK_PRIZE, CATEGORY_COLOR, TYPE_CATEGORY, POKEBLOCKS,
-    move_category, ribbon_id, ribbon_label,
+    ribbon_id, ribbon_label,
 )
 
 APPEAL_TURNS = 5
 CROWD_MAX = 5
-SPECTACULAR_BONUS = 4
-QUICK_ANSWER_MS = 6000
 
-# Rival strength per rank: condition range, chance of a good appeal, chance of a fitting move.
-RIVAL_SKILL = {
-    "NORMAL": ((20, 60), 0.55, 0.45),
-    "SUPER": ((60, 110), 0.65, 0.55),
-    "HYPER": ((110, 170), 0.75, 0.65),
-    "MASTER": ((160, 230), 0.85, 0.75),
-}
 COORDINATORS = ["Lady Mia", "Tuber Kai", "Beauty Ana", "Pokefan Jo", "Ace Rin", "Lass Ivy",
                 "Artist Paz", "Expert Lu", "Idol Mae", "Parasol Vi", "Coord. Ren", "Coord. Sol"]
 
@@ -58,38 +45,54 @@ def rank_status(story, region, category, rank):
     return True, ""
 
 
-def draw_stage(surface, width, height, tint=(120, 60, 160)):
-    """Contest stage: dark hall, red curtains, spotlights and a lit floor."""
-    t = pygame.time.get_ticks() / 1000
-    surface.fill((18, 10, 30))
-    floor = pygame.Rect(0, int(height * 0.62), width, height - int(height * 0.62))
-    pygame.draw.rect(surface, (60, 40, 30), floor)
-    pygame.draw.ellipse(surface, (110, 80, 50), floor.inflate(-width * 0.2, -floor.height * 0.3))
-    glow = pygame.Surface((width, height), pygame.SRCALPHA)
-    for i, base_x in enumerate((0.25, 0.5, 0.75)):
-        x = int(width * (base_x + 0.04 * math.sin(t * 0.8 + i * 2)))
-        pygame.draw.polygon(glow, (*tint, 45), [(x - 30, 0), (x + 30, 0), (x + 170, int(height * 0.8)),
-                                                  (x - 170, int(height * 0.8))])
-    surface.blit(glow, (0, 0))
-    curtain_w = int(width * 0.09)
-    for side in (0, width - curtain_w):
-        pygame.draw.rect(surface, (140, 20, 30), (side, 0, curtain_w, height))
-        for k in range(4):
-            fx = side + k * curtain_w // 4
-            pygame.draw.line(surface, (100, 10, 20), (fx, 0), (fx, height), 3)
-    pygame.draw.rect(surface, (160, 30, 40), (0, 0, width, 28))
+def draw_stage(surface, width, height, tint=None, game=None):
+    """Platinum's contest stage: the audience, the drape, the backdrop and the floor; the contest's colour lights it."""
+    img = show_art.pic(game, "contest/stage", 3) if game else None
+    if img is None:
+        surface.fill((60, 40, 110))
+    else:
+        surface.blit(img, (width // 2 - img.get_width() // 2, 0))
+    if tint:
+        t = pygame.time.get_ticks() / 1000
+        glow = pygame.Surface((width, height), pygame.SRCALPHA)
+        for i, base_x in enumerate((0.3, 0.7)):
+            x = int(width * (base_x + 0.05 * math.sin(t * 0.8 + i * 2)))
+            pygame.draw.polygon(glow, (*mix(tint, (255, 255, 255), 0.5), 60), [(x - 24, 0), (x + 24, 0), (width // 2 + 190, height - 20),
+                                                                              (width // 2 - 190, height - 20)])
+        surface.blit(glow, (0, 0))
 
 
-def _hearts_text(n):
-    return f"{n} hearts"
+def draw_plate(surface, rect, name, mon, icon, hearts, gain, fonts, game, accent, you=False, order=None):
+    """One contestant: the Pokemon, who's showing it, its hearts so far and what it just won."""
+    rpg.gilded_frame(surface, rect, accent, fill=mix(accent, rpg.LEATHER, 0.62) if you else rpg.LEATHER, gems=you, radius=10)
+    if icon:
+        surface.blit(icon, icon.get_rect(center=(rect.x + 58, rect.centery + 6)))
+    x = rect.x + 114
+    rpg.gold_text(surface, name, fonts["caption"], x, rect.y + 24, color=rpg.GOLD_LIGHT if you else rpg.GOLD)
+    rpg.ink_text(surface, mon, fonts["caption"], x, rect.y + 50)
+    show_art.blit(surface, show_art.pic(game, "contest/heart_small", 2), midleft=(x, rect.y + 84))
+    rpg.ink_text(surface, str(hearts), fonts["label"], x + 38, rect.y + 84)
+    if gain:
+        rpg.gold_text(surface, f"{gain:+d}", fonts["label"], rect.right - 16, rect.y + 84, align="right", color=rpg.GOLD_LIGHT)
+    if order:
+        rpg.ink_text(surface, str(order), fonts["caption"], rect.x + 16, rect.y + 20, color=rpg.INK_DIM)
 
 
-def draw_heart(surface, x, y, size, color=(255, 110, 150)):
-    """A small filled heart with its top-left at (x, y)."""
-    r = size // 4
-    pygame.draw.circle(surface, color, (x + r, y + r), r)
-    pygame.draw.circle(surface, color, (x + 3 * r, y + r), r)
-    pygame.draw.polygon(surface, color, [(x, y + r), (x + size, y + r), (x + size // 2, y + size)])
+def draw_wrapped(surface, text, font, x, y, width, step=24):
+    line = ""
+    for w in str(text).split() + [None]:
+        if w is None or font.size(line + " " + w)[0] > width:
+            rpg.ink_text(surface, line, font, x, y, color=rpg.INK_DIM)
+            line, y = w or "", y + step
+        else:
+            line = (line + " " + w).strip()
+
+
+def plate_rects(width, top):
+    """The four contestants' plates, two each side of the stage."""
+    w, h, gap = 290, 112, 14
+    y = top - 2 * h - gap - 16
+    return [pygame.Rect(14 if i < 2 else width - w - 14, y + (i % 2) * (h + gap), w, h) for i in range(4)]
 
 
 # ---------------------------------------------------------------------------
@@ -121,7 +124,7 @@ class ContestHallState(GameState):
                 lines = ["Hi there! I'm LISIA, the Contest Idol!",
                          "Pokemon Contests are where Pokemon show off how Cool, Beautiful,",
                          "Cute, Smart or Tough they are!",
-                         "Each appeal is powered by a quick, correct answer. Think fast!",
+                         "Pick a move for each appeal, and watch what the others do!",
                          "Here's a CONTEST PASS and a POKeBLOCK CASE with a few Pokeblocks!",
                          "Feed Pokeblocks from your Bag to raise a Pokemon's condition.",
                          "Oh! And a FEEBAS that's beautiful enough turns into MILOTIC...",
@@ -158,9 +161,8 @@ class ContestHallState(GameState):
             total = len(row) * (width + 16) - 16
             x = self.game.width // 2 - total // 2
             for i, (text, cb, color) in enumerate(row):
-                btn = Button((x + i * (width + 16), y + r * 80, width, 64), text,
-                             self.game.assets.fonts["caption"], cb, autosize=False,
-                             bg_color=color or (60, 90, 200))
+                btn = rpg.RpgButton((x + i * (width + 16), y + r * 80, width, 64), text,
+                                    self.game.assets.fonts["caption"], cb, accent=color or (60, 90, 200))
                 self.menu_buttons.append(btn)
                 self.game.ui_manager.add_element(btn)
 
@@ -200,11 +202,8 @@ class ContestHallState(GameState):
         def picked(index):
             team = self.story.player_team
             if index < len(team):
-                if self.region == "HOENN":   # (Hoenn: Omega Ruby / Alpha Sapphire's Contest Spectacular - G9, 12-14)
-                    from src.states.spectacular import SpectacularState
-                    self.game.change_state(SpectacularState(self.game, self, team[index], category, rank))
-                    return
-                self.game.change_state(ContestState(self.game, self, team[index], category, rank))
+                from src.states.spectacular import SpectacularState   # (Omega Ruby / Alpha Sapphire's - G9, 12-14)
+                self.game.change_state(SpectacularState(self.game, self, team[index], category, rank))
 
         def cancel():
             self.game.change_state(self)
@@ -247,12 +246,11 @@ class ContestHallState(GameState):
         self.dialogue_box.update()
 
     def draw(self):
-        draw_stage(self.game.screen, self.game.width, self.box_rect.top)
+        draw_stage(self.game.screen, self.game.width, self.box_rect.top, game=self.game)
         if self.npc_sprite:
             img = pygame.transform.smoothscale(self.npc_sprite, (260, 260))
             self.game.screen.blit(img, img.get_rect(midbottom=(self.game.width // 2, self.box_rect.top - 10)))
-        Utils.draw_text_outline(self.game.screen, "CONTEST HALL", self.game.assets.fonts["big"], GOLD,
-                                self.game.width // 2, 70)
+        rpg.ribbon(self.game.screen, self.game.width // 2, 14, "CONTEST HALL", self.game.assets.fonts["button"], (190, 60, 110), min_w=400)
         if not self.dialogue_box.visible:
             Utils.draw_textbox(self.game.screen, *self.box_rect)
         self.game.ui_manager.draw(self.game.screen)
@@ -260,12 +258,11 @@ class ContestHallState(GameState):
 
 # ---------------------------------------------------------------------------
 class Contestant:
-    def __init__(self, name, pokemon, condition, is_player=False, skill=None):
+    def __init__(self, name, pokemon, condition, is_player=False):
         self.name = name
         self.pokemon = pokemon
         self.condition = condition
         self.is_player = is_player
-        self.skill = skill
         self.hearts = 0
         self.last_gain = 0
         self.last_move = None
@@ -283,7 +280,6 @@ class ContestState(GameState):
         self.box_rect = Utils.get_full_dialogue_rect(game)
         self.dialogue_box = ClassicDialogueBox(self.box_rect, [], game.assets.fonts["med"], visible=False)
         self.move_buttons = []
-        self.math_ui = None
         self.turn = 0
         self.crowd = 0
         self.phase = "INTRO"
@@ -293,11 +289,10 @@ class ContestState(GameState):
         me = Contestant(game.player_name or "YOU", pokemon, scarf_condition(pokemon, category), is_player=True)
         self.contestants = [me] + self._make_rivals()
         self.player = me
-        self.moves = self._pick_moves(pokemon)
+        self.moves = []      # [(move, its condition)]
 
     # -- setup ----------------------------------------------------------
     def _make_rivals(self):
-        cond_range, good, fit = RIVAL_SKILL[self.rank]
         wanted_types = [t for t, c in TYPE_CATEGORY.items() if c == self.category]
         movesets = self.game.assets.movesets
         lo, hi = 252, 386
@@ -314,7 +309,7 @@ class ContestState(GameState):
         rivals = []
         for name, pid in zip(random.sample(COORDINATORS, 3), random.sample(candidates, 3)):
             mon = Pokemon(self.game.loader.fetch_specific(pid), self.game.assets, size_mult=3.0)
-            rivals.append(Contestant(name, mon, random.randint(*cond_range), skill=(good, fit)))
+            rivals.append(Contestant(name, mon, 0))
         return rivals
 
     def _stages_for_rank(self):
@@ -343,69 +338,11 @@ class ContestState(GameState):
         rng = cfg.get("dex_range")
         return tuple(rng) if rng and len(rng) == 2 else None
 
-    def _pick_moves(self, pokemon):
-        """Four different moves: up to two that suit this contest, the rest from other categories."""
-        moves = self.game.assets.movesets.get(str(getattr(pokemon, "meta_id", pokemon.id)), {}).get("moves", [])
-        seen, pool = set(), []
-        for m in moves:
-            name = (m.get("name") or "").upper()
-            if name and name not in seen:
-                seen.add(name)
-                pool.append((name, move_category(m.get("type"))))
-        random.shuffle(pool)
-        fitting = [m for m in pool if m[1] == self.category][:2]
-        others, used = [], {c for _, c in fitting}
-        for m in pool:
-            if len(fitting) + len(others) >= 4:
-                break
-            if m in fitting or m in others:
-                continue
-            if m[1] not in used or len(pool) <= 4:
-                others.append(m)
-                used.add(m[1])
-        chosen = fitting + others
-        for m in pool:  # top up if the categories ran out
-            if len(chosen) >= 4:
-                break
-            if m not in chosen:
-                chosen.append(m)
-        return chosen or [("TACKLE", "CUTE")]
-
     # -- flow -----------------------------------------------------------
     def say(self, lines, then):
         self._hide_moves()
         self.dialogue_box.reset(lines)
         self.dialogue_box.callback = then
-
-    def intro(self):
-        rank, cat = self.rank.title(), self.category.title()
-        lines = [f"Welcome to the {rank} Rank {cat} Contest!"]
-        for c in self.contestants:
-            who = "And our challenger" if c.is_player else "Entering"
-            lines.append(f"{who}: {c.name} and {c.pokemon.display_name.upper()}!")
-        self.say(lines, self.condition_round)
-
-    def condition_round(self):
-        lines = [f"Round 1: the judges look over each Pokemon's {self.category.title()} condition!"]
-        for c in self.contestants:
-            gain = c.condition // 16
-            c.hearts += gain
-            c.last_gain = gain
-            lines.append(f"{c.pokemon.display_name.upper()}: {self._condition_word(c.condition)} (+{gain})")
-        lines.append("Round 2: the appeals! Five turns, so make every answer count!")
-        self.say(lines, self.next_turn)
-
-    @staticmethod
-    def _condition_word(value):
-        if value >= 200:
-            return "simply dazzling!"
-        if value >= 140:
-            return "really striking!"
-        if value >= 80:
-            return "nicely polished."
-        if value >= 30:
-            return "looking good."
-        return "could use some Pokeblocks."
 
     def next_turn(self):
         self.turn += 1
@@ -416,18 +353,17 @@ class ContestState(GameState):
         self.dialogue_box.set_visibility(False)
         self._show_moves()
 
+    def move_note(self, name):
+        """(hearts, what the move does) for the move you're looking at."""
+        return 0, ""
+
     def _show_moves(self):
         self._hide_moves()
-        w, h, gap = 320, 60, 12
-        cols = 2
-        x0 = self.box_rect.centerx - (cols * (w + 20) - 20) // 2
-        y0 = self.box_rect.centery - h - gap // 2
+        w, h, gap = 330, 62, 12
+        x0, y0 = self.box_rect.x + 24, self.box_rect.centery - 62 - gap // 2
         for i, (name, cat) in enumerate(self.moves):
-            x = x0 + (i % cols) * (w + 20)
-            y = y0 + (i // cols) * (h + gap)
-            label = f"{name.replace('-', ' ')}  [{cat.title()}]"
-            btn = Button((x, y, w, h), label, self.game.assets.fonts["caption"],
-                         lambda i=i: self.choose_move(i), autosize=False, bg_color=CATEGORY_COLOR[cat])
+            btn = rpg.RpgButton((x0 + (i % 2) * (w + 16), y0 + (i // 2) * (h + gap), w, h), name.replace("-", " "),
+                                self.game.assets.fonts["label"], lambda i=i: self.choose_move(i), accent=CATEGORY_COLOR[cat])
             self.move_buttons.append(btn)
             self.game.ui_manager.add_element(btn)
 
@@ -440,28 +376,8 @@ class ContestState(GameState):
     def choose_move(self, index):
         self._hide_moves()
         self.chosen = self.moves[index]
-        self.phase = "MATH"
-        play = self.game.states["play"]
-        self.problem, self.answer, self.options = play.generate_math_set(0, num_options=4)
-        if self.math_ui and self.math_ui in self.game.ui_manager.elements:
-            self.game.ui_manager.elements.remove(self.math_ui)
-        self.math_ui = MathBattleUI(self.game, self.problem, self.options, self.on_answer)
-        self.game.ui_manager.add_element(self.math_ui)
-        self.asked_at = pygame.time.get_ticks()
-
-    def on_answer(self, index):
-        correct = self.options[index] == self.answer
-        from src.core import math_off
-        quick = pygame.time.get_ticks() - self.asked_at <= QUICK_ANSWER_MS and not math_off.on(self.game)   # (math OFF: a plain right answer, not a quick one - 12-17)
-        self.math_ui.set_visibility(False)
-        lines = self._player_appeal(correct, quick)
-        rest = lines[1:]
-        for rival in self.contestants[1:]:
-            rest.extend(self._rival_appeal(rival))
-        if correct and self._start_move_anim(self.chosen[0], lambda: self.say(rest, self.next_turn)):
-            self.say(lines[:1], self._play_move_anim)  # "X appealed with Y!", then the move, then the rest
-        else:
-            self.say(lines[:1] + rest, self.next_turn)
+        self.phase = "APPEAL"
+        self.appeal()
 
     # -- the move's animation (Jordan, 11-06): the battle's own (src/vfx/move_anim.py). We see the Pokemon
     # from the front, as a foe is seen in battle, so it plays the foe's version, aimed out at the crowd.
@@ -485,81 +401,6 @@ class ContestState(GameState):
         self.phase = "ANIM"
         self.move_anim, self._anim_next = self._anim_next, None
         self.dialogue_box.set_visibility(False)
-
-    # -- scoring --------------------------------------------------------
-    def _appeal(self, contestant, move, good, quick=False):
-        """Apply one appeal. Returns the lines describing it."""
-        name, cat = move
-        mon = contestant.pokemon.display_name.upper()
-        prefix = "" if contestant.is_player else f"{contestant.name}'s "
-        lines = [f"{prefix}{mon} appealed with {name.replace('-', ' ')}!"]
-        gain = 0
-        if not good:
-            lines.append(f"{mon} got nervous... the appeal fell flat." if contestant.is_player
-                         else "It didn't go over well.")
-        else:
-            gain = 2
-            notes = []
-            if cat == self.category:
-                gain += 1
-                notes.append("The crowd loves it!")
-                self.crowd += 1
-            if quick:
-                gain += 1
-                notes.append("Perfect timing!")
-            if contestant.last_move == name:
-                gain -= 1
-                notes.append("The judges have seen that move already...")
-            if self.crowd >= CROWD_MAX:
-                gain += SPECTACULAR_BONUS
-                self.crowd = 0
-                notes.append(f"SPECTACULAR TALENT! The crowd goes wild! (+{SPECTACULAR_BONUS})")
-            gain = max(0, gain)
-            lines.extend(notes)
-        contestant.last_move = name
-        contestant.hearts += gain
-        contestant.last_gain = gain
-        if contestant.is_player:
-            lines.append(f"+{gain} hearts!")
-        return lines
-
-    def _player_appeal(self, correct, quick):
-        return self._appeal(self.player, self.chosen, correct, quick and correct)
-
-    def _rival_appeal(self, rival):
-        good_chance, fit_chance = rival.skill
-        options = self.rival_moves(rival)
-        fitting = [m for m in options if m[1] == self.category]
-        if fitting and random.random() < fit_chance:
-            move = random.choice(fitting)
-        else:
-            move = random.choice(options)
-        if move[0] == rival.last_move and len(options) > 1:
-            move = random.choice([m for m in options if m[0] != rival.last_move])
-        good = random.random() < good_chance
-        quick = good and random.random() < good_chance * 0.5
-        return self._appeal(rival, move, good, quick)
-
-    def rival_moves(self, rival):
-        if not hasattr(rival, "moves"):
-            rival.moves = self._pick_moves(rival.pokemon)
-        return rival.moves
-
-    def results(self):
-        self.phase = "RESULTS"
-        order = sorted(self.contestants, key=lambda c: (c.hearts, c.condition, c.is_player), reverse=True)
-        lines = ["The results are in!"]
-        for place, c in reversed(list(enumerate(order, start=1))):
-            lines.append(f"#{place}: {c.name} and {c.pokemon.display_name.upper()} - {_hearts_text(c.hearts)}")
-        won = order[0] is self.player
-        from src.world import feats as _feats
-        _feats.note(self.story, "contests")   # (Feats: contests entered, and won)
-        if won:
-            _feats.note(self.story, "contest_wins")
-        self.outcome_lines = self._rewards(won) if won else [
-            f"{self.player.pokemon.display_name.upper()} placed #{order.index(self.player) + 1}.",
-            "Feed it Pokeblocks and answer quickly to win next time!"]
-        self.say(lines + self.outcome_lines, self.finish)
 
     def _rewards(self, won):
         story, flags = self.story, self.story.story_flags
@@ -617,39 +458,28 @@ class ContestState(GameState):
                     then()
 
     def draw(self):
-        screen = self.game.screen
-        draw_stage(screen, self.game.width, self.box_rect.top, CATEGORY_COLOR[self.category])
+        screen, f = self.game.screen, self.game.assets.fonts
+        W, top, accent = self.game.width, self.box_rect.top, CATEGORY_COLOR[self.category]
+        draw_stage(screen, W, top, accent, self.game)
         anim = getattr(self, "move_anim", None)
         if anim is not None:
             anim.draw_back(screen)
-        font, small = self.game.assets.fonts["caption"], self.game.assets.fonts["label"]
+        rpg.ribbon(screen, W // 2, 10, f"{self.rank} RANK {self.category}", f["button"], accent, min_w=420)
+        for c, rect in zip(self.contestants, plate_rects(W, top)):
+            draw_plate(screen, rect, c.name, c.pokemon.display_name.upper(), c.icon, c.hearts, c.last_gain, f, self.game, accent, c.is_player)
 
-        # Contestant cards along the top.
-        card_w, gap = 270, 16
-        x0 = self.game.width // 2 - (4 * card_w + 3 * gap) // 2
-        for i, c in enumerate(self.contestants):
-            rect = pygame.Rect(x0 + i * (card_w + gap), 40, card_w, 150)
-            from src.ui import theme
-            theme.card(screen, rect, selected=c.is_player, accent=theme.BAG)  # the menu redesign's cards
-            if c.icon:
-                screen.blit(c.icon, (rect.x + 6, rect.y + 30))
-            theme.shadow_text(screen, c.name, font, rect.x + 12, rect.y + 8,
-                              color=(170, 120, 20) if c.is_player else theme.TEXT)
-            theme.shadow_text(screen, c.pokemon.display_name.upper(), font, rect.x + 108, rect.y + 44)
-            draw_heart(screen, rect.x + 108, rect.y + 80, 24)
-            theme.shadow_text(screen, str(c.hearts), small, rect.x + 142, rect.y + 74, color=(214, 70, 110))
-            if c.last_gain:
-                theme.shadow_text(screen, f"{c.last_gain:+d}", small, rect.x + 108, rect.y + 112, color=(170, 120, 20))
-
-        # Crowd meter and turn counter.
-        meter_y = 210
-        label = f"{self.rank} RANK {self.category}  -  TURN {min(self.turn, APPEAL_TURNS)}/{APPEAL_TURNS}"
-        Utils.draw_text_outline(screen, label, font, WHITE, self.game.width // 2, meter_y)
+        # The excitement meter and the turn.
+        meter = pygame.Rect(0, 0, 360, 78)
+        meter.midtop = (W // 2, 78)
+        rpg.gilded_frame(screen, meter, accent, gems=False, alpha=225)
+        rpg.ink_text(screen, f"TURN {max(1, min(self.turn, APPEAL_TURNS))} / {APPEAL_TURNS}", f["caption"], meter.x + 18, meter.centery)
+        heart = show_art.pic(self.game, "contest/heart", 1)
         for k in range(CROWD_MAX):
-            cx = self.game.width // 2 - (CROWD_MAX - 1) * 22 + k * 44
-            color = CATEGORY_COLOR[self.category] if k < self.crowd else (60, 50, 70)
-            pygame.draw.circle(screen, color, (cx, meter_y + 36), 16)
-            pygame.draw.circle(screen, BLACK, (cx, meter_y + 36), 16, 2)
+            at = (meter.x + 152 + k * 42, meter.centery)
+            pygame.draw.circle(screen, rpg.LEATHER_DARK, at, 19)
+            pygame.draw.circle(screen, rpg.GOLD_DARK, at, 19, 2)
+            if k < self.crowd:
+                show_art.blit(screen, heart, center=(at[0], at[1] + 1))
 
         # The player's Pokemon on stage.
         mon = self.player.pokemon
@@ -667,9 +497,30 @@ class ContestState(GameState):
         if anim is not None:
             anim.draw(screen)
 
-        if not self.dialogue_box.visible and self.phase != "MATH":
+        if self.phase == "CHOOSE" and not self.dialogue_box.visible:
+            self._draw_choice(screen, f, accent)
+        elif not self.dialogue_box.visible:
             Utils.draw_textbox(screen, *self.box_rect)
         self.game.ui_manager.draw(screen)
+
+    def _draw_choice(self, screen, f, accent):
+        """The moves' panel, and beside them what the one you're on does."""
+        rpg.gilded_frame(screen, self.box_rect.inflate(-8, -8), accent)
+        if not self.move_buttons:
+            return
+        on = rpg.pointed(self.move_buttons)
+        on = self.move_buttons.index(on) if on else 0
+        name, cat = self.moves[on]
+        hearts, text = self.move_note(name)
+        info = pygame.Rect(self.move_buttons[0].rect.x + 2 * 346 + 8, self.box_rect.y + 24, 0, self.box_rect.h - 48)
+        info.width = self.box_rect.right - 28 - info.x
+        rpg.inset(screen, info, fill=rpg.LEATHER_DARK, line=rpg.GOLD_DARK)
+        rpg.gold_text(screen, f"{name.replace('-', ' ')}", f["label"], info.x + 18, info.y + 26, color=rpg.GOLD_LIGHT)
+        rpg.ink_text(screen, cat.title(), f["caption"], info.right - 18, info.y + 26, align="right", color=mix(CATEGORY_COLOR[cat], (255, 255, 255), 0.35))
+        small = show_art.pic(self.game, "contest/heart_small", 2)
+        for k in range(hearts):
+            show_art.blit(screen, small, midleft=(info.x + 18 + k * 32, info.y + 60))
+        draw_wrapped(screen, text, f["caption"], info.x + 18, info.y + 92, info.w - 36)
 
 
 def museum_lines(story):

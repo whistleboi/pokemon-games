@@ -1,14 +1,17 @@
 """The Pokétch screen (Platinum's Pokémon Watch; Sinnoh G5, 12-14; the rules in src/world/poketch.py). The watch drawn
 in code (no decoded Pokétch pictures in our sources): a dark case, its green four-shade screen at the DS lower screen's
 256 x 192 (scaled up), the red button on the right for the next app. Tap the screen to use the app showing.
-Keys: Left / Right the app before / after, Esc back."""
+Keys: Left / Right the app before / after, Esc back.
+
+12-20 (UI polish, Jordan: "have the poketch screen play on the pokenav plus screen"): the watch now plays on the PokeNav
+Plus (assets/graphics/devices/pokenav.png, the device picture the device menus already use): the green Pokétch screen on the
+left of its glass, the apps listed on the right with NEXT (the old red button), the hints along the bottom."""
 import os
 
 import pygame
 
 from src.states.base import GameState
-from src.ui import theme
-from src.ui.panels import CommandButton
+from src.ui import rpg, theme
 from src.world import poketch as pk
 
 # (the screen's four greens, darkest first: Platinum's Pokétch look)
@@ -41,14 +44,18 @@ class PoketchState(GameState):
         self.world = pk.world_of(previous_state)
         f = game.assets.fonts
         w, h = game.width, game.height
-        self.btn_back = CommandButton((16, 14, 140, 56), "BACK", f["button"], self.go_back, bg_color=theme.BACK,
-                                      autosize=False)
-        self.screen_rect = pygame.Rect(0, 0, 576, 432)   # (the DS lower screen's 256 x 192, 2.25 times)
-        self.case = pygame.Rect(0, 0, 576 + 64 + 70, 432 + 56)
-        self.case.midtop = (w // 2, theme.HEADER_H + 14)
-        self.screen_rect.topleft = (self.case.x + 32, self.case.y + 32)
-        self.button = pygame.Rect(self.screen_rect.right + 22, self.screen_rect.y + 110, 42, 200)
+        self.btn_back = rpg.RpgButton((20, 12, 132, 48), "BACK", f["button"], self.go_back, gem=False)
+        self.screen_rect = pygame.Rect(0, 0, 576, 432)   # (the app's own screen: the DS lower screen's 256 x 192, 2.25 times)
+        # The PokeNav Plus: its picture fills the window; its glass (246, 150)-(1034, 576) at 1280 x 720.
+        kx, ky = w / 1280, h / 720
+        self.glass = pygame.Rect(int(246 * kx), int(150 * ky), int(788 * kx), int(426 * ky))
+        lh = self.glass.h - 20
+        self.lcd = pygame.Rect(self.glass.x + 12, self.glass.y + 10, lh * 4 // 3, lh)   # (where the screen shows, scaled)
+        self.side = pygame.Rect(self.lcd.right + 12, self.glass.y + 10, self.glass.right - 12 - self.lcd.right - 12, lh)
+        self.button = pygame.Rect(self.side.x + 8, self.side.bottom - 60, self.side.w - 16, 52)   # (NEXT: the next app)
+        self.case = self.glass
         self.bar = pygame.Rect(16, h - 74, w - 32, 66)
+        self._device = None
         self.apps = pk.unlocked(self.story)
         want = self.story.story_flags.get("poketch_app")
         self.app = want if want in self.apps else self.apps[0]
@@ -93,8 +100,13 @@ class PoketchState(GameState):
                     self.notes.pop(0)
                 elif self.button.collidepoint(e.pos):
                     self.switch(1)
-                elif self.screen_rect.collidepoint(e.pos):
-                    self.tap(e.pos[0] - self.screen_rect.x, e.pos[1] - self.screen_rect.y)
+                elif self.lcd.collidepoint(e.pos):
+                    k = self.screen_rect.w / self.lcd.w
+                    self.tap(int((e.pos[0] - self.lcd.x) * k), int((e.pos[1] - self.lcd.y) * k))
+                else:
+                    for key, r in self._app_rows():
+                        if r.collidepoint(e.pos):
+                            self.switch(self.apps.index(key) - self.apps.index(self.app))
 
     def update(self):
         self.t += 1
@@ -304,25 +316,64 @@ class PoketchState(GameState):
                 pygame.draw.rect(s, INK, r, 2, border_radius=8)
                 self._shape(s, m, r.center, 16, INK)
 
+    def _app_rows(self):
+        top = self.side.y + 54
+        rh = min(44, (self.button.y - 10 - top) // max(1, len(self.apps)))
+        return [(k, pygame.Rect(self.side.x + 6, top + i * rh, self.side.w - 12, rh - 4)) for i, k in enumerate(self.apps)]
+
     def draw(self):
         screen = self.game.screen
         f = self.game.assets.fonts
-        theme.menu_background(screen, ACCENT, "POKETCH", f["button"], title_x=176)
-        pygame.draw.rect(screen, CASE_EDGE, self.case.move(0, 6), border_radius=40)
-        pygame.draw.rect(screen, CASE, self.case, border_radius=40)
-        pygame.draw.rect(screen, CASE_EDGE, self.case, 4, border_radius=40)
-        pygame.draw.rect(screen, CASE_EDGE, self.screen_rect.inflate(16, 16), border_radius=10)
-        b = self.button   # (the red button: the next app)
-        pygame.draw.rect(screen, theme.shade(BUTTON, 0.5), b.move(0, 5), border_radius=16)
-        pygame.draw.rect(screen, BUTTON, b, border_radius=16)
-        pygame.draw.rect(screen, CASE_EDGE, b, 3, border_radius=16)
+        W, H = self.game.width, self.game.height
+        rpg.leather_background(screen, (30, 140, 140))
+        if self._device is None:
+            path = os.path.join(self.game.assets.assets_dir, "graphics", "devices", "pokenav.png")
+            try:
+                self._device = pygame.transform.smoothscale(pygame.image.load(path).convert_alpha(), (W, H))
+            except (pygame.error, FileNotFoundError):
+                self._device = False
+        if self._device:
+            screen.blit(self._device, (0, 0))
+        g = self.glass   # (the glass, cleared of the picture's own screens)
+        pygame.draw.rect(screen, (14, 28, 36), g, border_radius=10)
+        sheen = pygame.Surface(g.size, pygame.SRCALPHA)
+        for y in range(g.h):
+            pygame.draw.line(sheen, (60, 170, 180, int(30 * (1 - y / g.h))), (0, y), (g.w, y))
+        screen.blit(sheen, g.topleft)
         s = pygame.Surface(self.screen_rect.size)
         s.fill(PAPER)
         self.draw_app(s)
-        screen.blit(s, self.screen_rect)
-        theme.shadow_text(screen, pk.NAMES.get(self.app, ""), f["label"], self.case.centerx, self.case.bottom + 16,
-                          align="center")
-        text = self.notes[0] if self.notes else self.line or "Tap the screen to use the app; the red button for the next one."
-        theme.draw_textbox(screen, self.bar)
-        theme.shadow_text(screen, text, f["s_med"], self.bar.x + 28, self.bar.centery - f["s_med"].get_height() // 2)
+        pygame.draw.rect(screen, (4, 10, 14), self.lcd.inflate(8, 8), border_radius=8)
+        screen.blit(pygame.transform.scale(s, self.lcd.size), self.lcd)
+        text = self.notes[0] if self.notes else self.line
+        if text:   # (a message along the bottom of the screen)
+            from src.ui.dialogue import wrap_text
+            lines = wrap_text(text, f["label"], self.lcd.w - 32)[:2]
+            strip = pygame.Rect(self.lcd.x, self.lcd.bottom - 18 - 30 * len(lines), self.lcd.w, 18 + 30 * len(lines))
+            lay = pygame.Surface(strip.size, pygame.SRCALPHA)
+            lay.fill((*INK, 225))
+            screen.blit(lay, strip)
+            for k, ln in enumerate(lines):
+                theme.shadow_text(screen, ln, f["label"], strip.x + 16, strip.y + 9 + k * 30, color=PAPER)
+        # the side: POKETCH, the apps, NEXT
+        sd = self.side
+        pygame.draw.rect(screen, (20, 44, 54), sd, border_radius=8)
+        pygame.draw.rect(screen, (60, 170, 180), sd, 1, border_radius=8)
+        theme.shadow_text(screen, "POKETCH", f["button"], sd.centerx, sd.y + 26, align="center", color=(150, 235, 230))
+        for key, r in self._app_rows():
+            on = key == self.app
+            if on:
+                pygame.draw.rect(screen, (40, 120, 120), r, border_radius=6)
+                pygame.draw.rect(screen, (150, 235, 230), r, 1, border_radius=6)
+            name = pk.NAMES.get(key, key)
+            font = f["caption"] if f["caption"].size(name)[0] < r.w - 14 else f["tiny"]
+            theme.shadow_text(screen, name, font, r.x + 10, r.centery - font.get_height() // 2,
+                              color=(240, 255, 250) if on else (150, 190, 190))
+        b = self.button
+        lit = b.collidepoint(pygame.mouse.get_pos())
+        pygame.draw.rect(screen, (0, 0, 0), b.move(0, 4), border_radius=10)
+        pygame.draw.rect(screen, (232, 74, 64) if lit else BUTTON, b, border_radius=10)
+        pygame.draw.rect(screen, (255, 200, 190), b, 2, border_radius=10)
+        theme.shadow_text(screen, "NEXT  >", f["button"], b.centerx, b.centery, align="center")
+        rpg.hint_chips(screen, [("TAP", "Use"), ("<  >", "App"), ("ESC", "Back")], f["caption"], y=H - 11)
         self.game.ui_manager.draw(screen)

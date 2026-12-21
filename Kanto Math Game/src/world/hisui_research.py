@@ -555,42 +555,41 @@ def mark(story, sid):
     return "complete" if complete(story, sid) else None
 
 
-def list_mark(dex, screen, fr, e, y):
-    """The Pokedex list (Hisui's view): the game's Complete / Perfect ball beside an entry."""
+def list_mark(dex, screen, e, center):
+    """The Pokedex list (Hisui's view): the game's Complete / Perfect ball beside an entry, its middle at center."""
     if getattr(dex, "dex_view", None) != REGION or e.get("status", 0) != 2:
         return
     story = dex.game.story_manager
     m = mark(story, dex._species(e["id"]))
-    img = icon("icon_list_" + m, int(24 * fr.k)) if m else None
+    img = icon("icon_list_" + m, 38) if m else None
     if img is not None:
-        screen.blit(img, fr.p(430, y + 4))
+        screen.blit(img, img.get_rect(center=center))
 
 
 def tasks_button(entry):
     """The entry page's TASKS button (Hisui's view only): its research tasks (src/states/systems/hisui_research_screen.py)."""
     if getattr(entry.dex, "dex_view", None) != REGION or not tasks(entry.species):
         return None
-    from src.ui.panels import CommandButton
-    from src.ui import theme
-    side = max(110, int(entry.frame.ox) - 20)
+    from src.ui.rpg import RpgButton
 
     def _open():
         from src.states.systems.hisui_research_screen import HisuiResearchState
         entry.game.change_state(HisuiResearchState(entry.game, entry, entry.species, entry.name))
-    return CommandButton((10, 108, side, 56), "TASKS", entry.game.assets.fonts["button"], _open,
-                         bg_color=theme.POKEMON, autosize=False)
+    return RpgButton((188, 16, 150, 50), "TASKS", entry.game.assets.fonts["button"], _open, accent=(46, 70, 120))
 
 
-def entry_mark(entry, screen):
+def entry_mark(entry, screen, at):
     """The entry's INFO page (Hisui's view): its research level and the game's Complete / Perfect mark."""
     if getattr(entry.dex, "dex_view", None) != REGION or entry.page != 1 or not entry.owned or not tasks(entry.species):
         return
-    fr, story = entry.frame, entry.game.story_manager
+    from src.ui import rpg
+    story, (x, y) = entry.game.story_manager, at
     lv = level_of(story, entry.species, paid=True)
     m = mark(story, entry.species)
     fonts = entry.game.assets.fonts
-    entry.frame.text(screen, "Research Level %d%s" % (lv, {"perfect": "  Perfect!", "complete": "  Complete!"}.get(m, "")),
-                     480, 92, 1, font=fonts.get("label", fonts["button"]))
-    img = icon("icon_list_" + m, int(34 * fr.k)) if m else None
+    img = icon("icon_list_" + m, 44) if m else None
     if img is not None:
-        screen.blit(img, fr.p(448, 30))
+        screen.blit(img, img.get_rect(midleft=(x, y)))
+        x += img.get_width() + 14
+    rpg.gold_text(screen, "Research Level %d%s" % (lv, {"perfect": "  Perfect!", "complete": "  Complete!"}.get(m, "")),
+                  fonts.get("label", fonts["button"]), x, y)

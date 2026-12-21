@@ -1,0 +1,646 @@
+{
+"P_ACADEMY": {
+"at": [
+1149.0,
+-999.0
+],
+"world": "paldea"
+},
+"P_ALFORNADA": {
+"at": [
+320.0,
+-588.0
+],
+"world": "paldea"
+},
+"P_ALFORNADA_CAVERN": {
+"at": [
+308.0,
+-733.0
+],
+"world": "paldea"
+},
+"P_APPLE_HILLS": {
+"at": [
+337.0,
+-340.0
+],
+"world": "kitakami"
+},
+"P_AREA_FIVE": {
+"at": [
+1253.0,
+-909.0
+],
+"world": "paldea"
+},
+"P_AREA_FOUR": {
+"at": [
+532.0,
+-820.0
+],
+"world": "paldea"
+},
+"P_AREA_ONE_EAST": {
+"at": [
+1270.0,
+-588.0
+],
+"world": "paldea"
+},
+"P_AREA_ONE_NORTH": {
+"at": [
+1125.0,
+-720.0
+],
+"world": "paldea"
+},
+"P_AREA_ONE_ROAD": {
+"at": [
+1145.0,
+-618.0
+],
+"world": "paldea"
+},
+"P_AREA_THREE": {
+"at": [
+1226.0,
+-1028.0
+],
+"world": "paldea"
+},
+"P_AREA_TWO": {
+"at": [
+566.0,
+-1166.0
+],
+"world": "paldea"
+},
+"P_AREA_ZERO_DEPTHS": {
+"at": [
+983.0,
+-1366.0
+],
+"world": "paldea"
+},
+"P_AREA_ZERO_LOWER": {
+"at": [
+969.0,
+-1415.0
+],
+"world": "paldea"
+},
+"P_AREA_ZERO_UPPER": {
+"at": [
+918.0,
+-1513.0
+],
+"world": "paldea"
+},
+"P_ARTAZON": {
+"at": [
+1804.0,
+-974.0
+],
+"world": "paldea"
+},
+"P_ASADO_DESERT": {
+"at": [
+174.0,
+-1590.0
+],
+"world": "paldea"
+},
+"P_CABO_POCO": {
+"at": [
+1124.0,
+-404.0
+],
+"world": "paldea"
+},
+"P_CANYON_BIOME": {
+"at": [
+0.0,
+-500.0
+],
+"world": "terarium"
+},
+"P_CAPH_BASE": {
+"at": [
+2071.0,
+-1897.0
+],
+"world": "paldea"
+},
+"P_CASCARRAFA": {
+"at": [
+682.0,
+-1512.0
+],
+"world": "paldea"
+},
+"P_CASSEROYA": {
+"at": [
+206.0,
+-2400.0
+],
+"world": "paldea"
+},
+"P_CHARGESTONE_CAVERN": {
+"at": [
+209.0,
+-658.0
+],
+"world": "terarium"
+},
+"P_CHILLING_WATERHEAD": {
+"at": [
+569.0,
+-593.5
+],
+"world": "kitakami"
+},
+"P_COASTAL_BIOME": {
+"at": [
+500.0,
+-1000.0
+],
+"world": "terarium"
+},
+"P_CRYSTAL_CHAMBER": {
+"at": [
+-21.0,
+-21.0
+],
+"world": "paldea"
+},
+"P_DALIZAPA": {
+"at": [
+1023.0,
+-1720.0
+],
+"world": "paldea"
+},
+"P_DREADED_DEN": {
+"at": [
+555.5,
+-459.0
+],
+"world": "kitakami"
+},
+"P_EAST_ONE": {
+"at": [
+1448.0,
+-1396.0
+],
+"world": "paldea"
+},
+"P_EAST_SEA_1": {
+"at": [
+2012.0,
+-1242.0
+],
+"world": "paldea"
+},
+"P_EAST_SEA_2": {
+"at": [
+2166.0,
+-1956.0
+],
+"world": "paldea"
+},
+"P_EAST_THREE": {
+"at": [
+1506.0,
+-1748.0
+],
+"world": "paldea"
+},
+"P_EAST_TWO": {
+"at": [
+1610.0,
+-1470.0
+],
+"world": "paldea"
+},
+"P_FELLHORN_GORGE": {
+"at": [
+689.0,
+-629.0
+],
+"world": "kitakami"
+},
+"P_GLASEADO": {
+"at": [
+1083.0,
+-2085.0
+],
+"world": "paldea"
+},
+"P_GLASEADO_NORTH": {
+"at": [
+776.0,
+-2460.0
+],
+"world": "paldea"
+},
+"P_INFERNAL_PASS": {
+"at": [
+283.0,
+-668.0
+],
+"world": "kitakami"
+},
+"P_INLET_GROTTO": {
+"at": [
+1203.0,
+-506.0
+],
+"world": "paldea"
+},
+"P_KITAKAMI_HALL": {
+"at": [
+650.0,
+-450.0
+],
+"world": "kitakami"
+},
+"P_KITAKAMI_ROAD": {
+"at": [
+284.0,
+-302.0
+],
+"world": "kitakami"
+},
+"P_KITAKAMI_WILDS": {
+"at": [
+377.0,
+-1000.0
+],
+"world": "kitakami"
+},
+"P_LEAGUE": {
+"at": [
+900.0,
+-1132.0
+],
+"world": "paldea"
+},
+"P_LEAGUE_ROOF": {
+"at": [
+935.0,
+-1098.0
+],
+"world": "paldea"
+},
+"P_LEVINCIA": {
+"at": [
+1982.0,
+-1418.0
+],
+"world": "paldea"
+},
+"P_LOS_PLATOS": {
+"at": [
+1155.0,
+-608.0
+],
+"world": "paldea"
+},
+"P_MEDALI": {
+"at": [
+943.0,
+-1648.0
+],
+"world": "paldea"
+},
+"P_MESAGOZA_EAST": {
+"at": [
+1226.0,
+-1012.0
+],
+"world": "paldea"
+},
+"P_MESAGOZA_PLAZA": {
+"at": [
+1167.0,
+-880.0
+],
+"world": "paldea"
+},
+"P_MESAGOZA_WEST": {
+"at": [
+1078.0,
+-1012.0
+],
+"world": "paldea"
+},
+"P_MONTENEVERA": {
+"at": [
+1329.0,
+-2084.0
+],
+"world": "paldea"
+},
+"P_MOSSFELL_CONFLUENCE": {
+"at": [
+737.0,
+-415.0
+],
+"world": "kitakami"
+},
+"P_MOSSUI_TOWN": {
+"at": [
+531.0,
+-302.0
+],
+"world": "kitakami"
+},
+"P_NAVI_BASE": {
+"at": [
+1480.0,
+-1656.0
+],
+"world": "paldea"
+},
+"P_NORTH_ONE": {
+"at": [
+1512.0,
+-2410.0
+],
+"world": "paldea"
+},
+"P_NORTH_SEA_1": {
+"at": [
+1788.0,
+-2350.0
+],
+"world": "paldea"
+},
+"P_NORTH_SEA_2": {
+"at": [
+1228.0,
+-2608.0
+],
+"world": "paldea"
+},
+"P_NORTH_SEA_3": {
+"at": [
+512.0,
+-2632.0
+],
+"world": "paldea"
+},
+"P_NORTH_SEA_4": {
+"at": [
+98.0,
+-2484.0
+],
+"world": "paldea"
+},
+"P_NORTH_THREE": {
+"at": [
+892.0,
+-2482.0
+],
+"world": "paldea"
+},
+"P_NORTH_TWO": {
+"at": [
+1850.0,
+-2205.0
+],
+"world": "paldea"
+},
+"P_ONIS_MAW": {
+"at": [
+432.5,
+-473.0
+],
+"world": "kitakami"
+},
+"P_ONI_MOUNTAIN": {
+"at": [
+209.0,
+-722.0
+],
+"world": "kitakami"
+},
+"P_ONI_MOUNTAIN_CAVE": {
+"at": [
+469.0,
+-507.5
+],
+"world": "kitakami"
+},
+"P_ONI_MOUNTAIN_CAVE_MIDDLE": {
+"at": [
+469.0,
+-507.5
+],
+"world": "kitakami"
+},
+"P_ONI_MOUNTAIN_CAVE_TOP": {
+"at": [
+469.0,
+-507.5
+],
+"world": "kitakami"
+},
+"P_PARADISE_BARRENS": {
+"at": [
+0.0,
+-1001.0
+],
+"world": "kitakami"
+},
+"P_POCO_PATH": {
+"at": [
+1119.0,
+-477.0
+],
+"world": "paldea"
+},
+"P_POLAR_BIOME": {
+"at": [
+0.0,
+-1000.0
+],
+"world": "terarium"
+},
+"P_PORTO_MARINADA": {
+"at": [
+188.0,
+-1587.5
+],
+"world": "paldea"
+},
+"P_REVELERS_ROAD": {
+"at": [
+569.0,
+-448.0
+],
+"world": "kitakami"
+},
+"P_RUCHBAH_BASE": {
+"at": [
+1042.0,
+-2456.0
+],
+"world": "paldea"
+},
+"P_SAVANNA_BIOME": {
+"at": [
+500.0,
+-500.0
+],
+"world": "terarium"
+},
+"P_SCHEDAR_BASE": {
+"at": [
+1716.0,
+-1078.0
+],
+"world": "paldea"
+},
+"P_SEGIN_BASE": {
+"at": [
+643.0,
+-1331.0
+],
+"world": "paldea"
+},
+"P_SOCARRAT_TRAIL": {
+"at": [
+350.0,
+-2372.0
+],
+"world": "paldea"
+},
+"P_SOUTH_SEA_1": {
+"at": [
+148.0,
+-724.0
+],
+"world": "paldea"
+},
+"P_SOUTH_SEA_2": {
+"at": [
+684.0,
+-438.0
+],
+"world": "paldea"
+},
+"P_SOUTH_SEA_3": {
+"at": [
+1228.0,
+-462.0
+],
+"world": "paldea"
+},
+"P_SOUTH_SEA_4": {
+"at": [
+1678.0,
+-790.0
+],
+"world": "paldea"
+},
+"P_SOUTH_SIX": {
+"at": [
+233.0,
+-746.0
+],
+"world": "paldea"
+},
+"P_TAGTREE": {
+"at": [
+1482.0,
+-1812.0
+],
+"world": "paldea"
+},
+"P_TERARIUM_PLAZA": {
+"at": [
+428.0,
+-580.0
+],
+"world": "terarium"
+},
+"P_TORCHLIT_LABYRINTH": {
+"at": [
+536.0,
+-666.0
+],
+"world": "terarium"
+},
+"P_UNDERDEPTHS_LOWER": {
+"at": [
+-118.0,
+-239.0
+],
+"world": "paldea"
+},
+"P_UNDERDEPTHS_UPPER": {
+"at": [
+-118.0,
+-240.0
+],
+"world": "paldea"
+},
+"P_WEST_ONE_NORTH": {
+"at": [
+104.0,
+-1567.0
+],
+"world": "paldea"
+},
+"P_WEST_ONE_SOUTH": {
+"at": [
+104.0,
+-1131.0
+],
+"world": "paldea"
+},
+"P_WEST_SEA_1": {
+"at": [
+-8.0,
+-1876.0
+],
+"world": "paldea"
+},
+"P_WEST_SEA_2": {
+"at": [
+8.0,
+-1242.0
+],
+"world": "paldea"
+},
+"P_WEST_THREE": {
+"at": [
+720.0,
+-2004.0
+],
+"world": "paldea"
+},
+"P_WEST_TWO": {
+"at": [
+164.0,
+-1726.0
+],
+"world": "paldea"
+},
+"P_WISTFUL_FIELDS": {
+"at": [
+0.0,
+-671.0
+],
+"world": "kitakami"
+},
+"P_ZAPAPICO": {
+"at": [
+1510.0,
+-1458.0
+],
+"world": "paldea"
+}
+}

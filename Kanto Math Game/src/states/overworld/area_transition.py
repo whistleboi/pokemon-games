@@ -41,6 +41,7 @@ def heal_team(game):
 
 
 RIDE_FRAMES = 150  # Orre's motorbike ride: about two and a half seconds
+HOLD_MAX = 600     # (frames a seamless step waits on its next area at most: past that it goes on, the rest made on arrival)
 
 
 def _ride_pictures():
@@ -135,6 +136,16 @@ class AreaTransitionState(GameState):
         from src.vfx import area_changes
         self.quick = area_changes.quick(self.game, self.game.story_manager.current_area_key, self.next_area_key,
                                         initial_message, heal, ride, travel_lines)
+        from src.world import seamless   # (12-18, the seamless Paldea trial: one step in the open world - no wipe, no screen)
+        self.seamless = not (initial_message or heal or ride or travel_lines) and \
+            seamless.crossing(self.game, self.game.story_manager.current_area_key, self.next_area_key)
+        if self.seamless and not self.quick:
+            self.quick = ("seamless", None, False)
+        self._facing = getattr(self.game.current_state, "facing", None) if self.seamless else None   # (kept on the far side)
+        self._hold_from, self._hold_n = None, 0   # (12-18, Jordan met screens running and riding: an area not in yet is held
+        if self.seamless and not seamless.ready(self.game, self.next_area_key):   # for - the one you leave still drawn, the
+            self._hold_from = self.game.current_state                             # next brought in flat out; never a wipe)
+            seamless.STATS["held"] += 1
         self.game.__dict__.pop("area_leave", None)
         if self.quick:
             self.snapshot = self.game.screen.copy() if getattr(self.game, "screen", None) is not None else None
@@ -146,7 +157,8 @@ class AreaTransitionState(GameState):
             self.dialogue_box.visible = False
             self.npc_sprite, self.npc_pos_x = None, -300
             kind, key, cave_from = self.quick
-            area_changes.start(self.game, kind, key, snap=self.snapshot, cave_from=cave_from)
+            if not self.seamless:
+                area_changes.start(self.game, kind, key, snap=self.snapshot, cave_from=cave_from)
             return
         if travel_lines:
             self.wait_for_dialogue = True
@@ -212,6 +224,15 @@ class AreaTransitionState(GameState):
     def update(self):
         from src.states.overworld.route import PlayState
         from src.states.overworld.town import CityState
+        if getattr(self, "_hold_from", None) is not None:   # (a seamless step held for its next area: seamless.hurry)
+            from src.world import seamless
+            self._hold_n += 1
+            self.game._fade_left = 0   # (no crossfade: the same place, still)
+            if not (seamless.hurry(self._hold_from, self.next_area_key, self._hold_n) or self._hold_n > HOLD_MAX):
+                return
+            from src.core import pace
+            pace.rush(False)
+            self._hold_from = None
         if not getattr(self, "quick", None):
             self.dialogue_box.update()
         if self.scene:
@@ -244,16 +265,35 @@ class AreaTransitionState(GameState):
             )
             area_type = new_area_data.get("area_type", "wild_route")
 
-            if area_type == "town":
-                self.game.states["city"] = CityState(self.game)
-                self.game.change_state(self.game.states["city"])
-            else:
-                self.game.states["play"] = PlayState(self.game)
-                self.game.change_state(self.game.states["play"])
-            if getattr(self, "quick", None) and getattr(self.game, "screen", None) is not None:
+            self.game.seamless_step = bool(getattr(self, "seamless", False))   # (12-18, Jordan "cut pauses": no screen change -
+            self.game.__dict__["_game_cam_carry"] = self.game.seamless_step
+            if self.game.seamless_step:
+                self.game.__dict__["_seam_at"] = __import__("time").perf_counter()   # (the guide's search kept small a while: guide_look)   # (the game camera eases on, not snapping: live3d._area_cam)
+            from src.dungeon import core as _core                               # what can wait for one waits: area_memory, the save;
+            _core.WILD_LATER = self.game.seamless_step                          # the wild Pokemon wander in after, one a frame)
+            try:
+                if area_type == "town":
+                    self.game.states["city"] = CityState(self.game)
+                    self.game.change_state(self.game.states["city"])
+                else:
+                    self.game.states["play"] = PlayState(self.game)
+                    self.game.change_state(self.game.states["play"])
+            finally:
+                self.game.seamless_step = False
+                _core.WILD_LATER = False
+            if getattr(self, "seamless", False):
+                self.game._fade_left = 0   # (the seamless trial: no crossfade either)
+                self.game.hold_draw = True   # (the new place drawn from the next frame: the step's work and its first picture
+                #                               - each up to a frame - not both in one; this frame shows the last again)
+                if self._facing and hasattr(self.game.current_state, "facing"):
+                    self.game.current_state.facing = self._facing   # (still walking the way you were)
+            elif getattr(self, "quick", None) and getattr(self.game, "screen", None) is not None:
                 self.game.screen.fill(BLACK)   # (the map you left isn't left showing round the new one's frame)
             if self.game.story_manager.autosave:
-                autosave(self.game)
+                if getattr(self, "seamless", False):   # (a seamless step: saved once you stand still, or at the next screen
+                    self.game.save_owed = True         #  change - src/world/seamless.py tick; 12-18 "cut pauses")
+                else:
+                    autosave(self.game)
             # A trip: the Day Care counts towards an Egg, Eggs in the party towards hatching (11-03).
             from src.pokemon import breeding, pokerus
             pokerus.tick(self.game)   # (the party's Pokerus: cured once its days are up - 12-13)
@@ -323,6 +363,12 @@ class AreaTransitionState(GameState):
         self.game.screen.blit(out, ((self.game.width - out.get_width()) // 2, 0))
 
     def draw(self):
+        if getattr(self, "_hold_from", None) is not None:   # (held for the next area: the picture of the step, standing
+            if getattr(self, "snapshot", None) is not None:   #  still - drawn afresh each frame, the old place took the
+                self.game.screen.blit(self.snapshot, (0, 0))   #  time the threads bringing the next one in need)
+            else:
+                self._hold_from.draw()
+            return
         if getattr(self, "quick", None):   # (no screen of its own: the map you left, under its wipe)
             if self.snapshot is not None:
                 self.game.screen.blit(self.snapshot, (0, 0))

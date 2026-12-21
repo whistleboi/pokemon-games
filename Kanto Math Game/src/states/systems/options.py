@@ -1,10 +1,9 @@
-"""OPTIONS (Jordan, 11-08): tabs, one setting to a row, each change at once."""
+"""OPTIONS (Jordan, 11-08): tabs, one setting to a row, each change at once. 12-20 (UI polish): the Royal RPG look (src/ui/rpg.py)."""
 import pygame
 
 from src.core import settings
 from src.states.base import GameState
-from src.ui import theme
-from src.ui.panels import CommandButton
+from src.ui import rpg, theme
 
 TABS = ("MATH", "GAMEPLAY", "TEXT & BATTLE", "SCREEN & SOUND")
 ROW_H, ROW_GAP = 72, 12
@@ -22,7 +21,7 @@ class OptionsState(GameState):
         f = game.assets.fonts
         self.f = f
         w, h = game.width, game.height
-        self.btn_back = CommandButton((16, 14, 140, 56), "BACK", f["button"], self.close, bg_color=theme.BACK, autosize=False)
+        self.btn_back = rpg.RpgButton((20, 16, 132, 48), "BACK", f["button"], self.close, gem=False)
         H = theme.HEADER_H
         tab_w = (w - 32 - 10 * (len(self.tabs) - 1)) // len(self.tabs)
         self.tab_rects = [pygame.Rect(16 + i * (tab_w + 10), H + 10, tab_w, 54) for i in range(len(self.tabs))]
@@ -60,7 +59,9 @@ class OptionsState(GameState):
                     ("Game speed", [(1, "1x"), (2, "2x")], *self._story("game_speed"), "Everything moves twice as fast at 2x."),
                     ("Level cap", caps, *self._story("level_cap_mode"), levels.LEVEL_CAP_TEXT[levels.cap_mode(self.story)][1]),
                     ("Exp Share", [(True, "On"), (False, "Off")], *self._story("exp_share"), "The whole party earns XP from a win."),
-                    ("Autosave", [(True, "On"), (False, "Off")], *self._story("autosave"), "Save every time you travel to a new area.")]
+                    ("Autosave", [(True, "On"), (False, "Off")], *self._story("autosave"), "Save every time you travel to a new area."),
+                    ("Seamless world", [(False, "By area"), (True, "Seamless (trial)")], *self._pref("seamless_world"),
+                     "Seamless: walk Paldea, Hisui, Galar and Alola as open worlds, no loading between areas.")]
         if name == "TEXT & BATTLE":
             return [("Text speed", [(2, "Slow"), (3, "Normal"), (6, "Fast")], *self._pref("text_speed"), "How fast words appear in text boxes."),
                     ("Auto-forward text", [(0, "Off"), (1, "Quick"), (2, "Normal"), (3, "Slow")], *self._pref("auto_text"), "In battles, a line that's fully shown moves on by itself."),
@@ -98,7 +99,7 @@ class OptionsState(GameState):
             return
         for _ in range(20):
             self.preview = self.game.math.generate(level, 3)[0]
-            if self.preview.endswith("= ?"):
+            if self.preview.endswith("= ?") and len(self.preview.split()) > 3:   # (not "8 = ?", which needs its choices)
                 break
 
     def _step(self, row, by):
@@ -160,35 +161,58 @@ class OptionsState(GameState):
     def draw(self):
         screen, f = self.game.screen, self.f
         accent = theme.ACCENT["options"]
-        theme.menu_background(screen, accent, "OPTIONS", f["button"], title_x=176)
+        rpg.leather_background(screen, accent)
+        rpg.ribbon(screen, self.game.width // 2, 14, "OPTIONS", f["button"], accent, min_w=340)
         self.btn_back.draw(screen)
-        for i, (r, t) in enumerate(zip(self.tab_rects, self.tabs)):
-            theme.command_button(screen, r, t, self._fit(t, r.w - 16), accent if i == self.tab else theme.TAB_OFF)
+        mouse = pygame.mouse.get_pos()
+        for i, (r, t) in enumerate(zip(self.tab_rects, self.tabs)):   # (the tabs: gold plaques, the open one lit)
+            on = i == self.tab
+            pygame.draw.rect(screen, (0, 0, 0), r.move(3, 4), border_radius=10)
+            pygame.draw.rect(screen, theme.mix(accent, rpg.LEATHER, 0.45) if on else rpg.LEATHER_DARK, r, border_radius=10)
+            pygame.draw.rect(screen, rpg.GOLD if on or r.collidepoint(mouse) else rpg.GOLD_DARK, r, 2, border_radius=10)
+            if on:
+                rpg.corner_gem(screen, r.centerx, r.bottom, accent, 7)
+            rpg.ink_text(screen, t, self._fit(t, r.w - 16), r.centerx, r.centery, align="center", color=rpg.INK if on else rpg.INK_DIM)
         if self.tabs[self.tab] == "MATH":
             self._draw_levels(screen, accent)
         rows = self.rows()
         for i, (name, values, get, _put, _desc) in enumerate(rows):
             r = self._row_rect(i)
-            theme.card(screen, r, selected=i == self.row, accent=accent)
-            theme.shadow_text(screen, name, f["label"], r.x + 24, r.centery - 12)
+            sel = i == self.row
+            rpg.gilded_frame(screen, r, accent, fill=theme.mix(accent, rpg.LEATHER, 0.7) if sel else rpg.LEATHER, gems=sel, radius=10,
+                             shadow=False)
+            rpg.ink_text(screen, name, f["label"], r.x + 28, r.centery)
             left, right = self._arrows(r)
             now = get()
             label = next((l for v, l in values if v == now), str(now))
+            well = pygame.Rect(left.right + 8, left.y, right.left - left.right - 16, left.h)
+            rpg.inset(screen, well, fill=rpg.LEATHER_DARK, line=rpg.GOLD_DARK)
             for rect, mark in ((left, "<"), (right, ">")):
-                theme.command_button(screen, rect, mark, f["label"], accent)
-            mid = (left.right + right.left) // 2
-            theme.shadow_text(screen, label, self._fit(label, right.left - left.right - 16), mid, r.centery, align="center")
-        theme.draw_textbox(screen, self.bar)
+                lit = rect.collidepoint(mouse)
+                pygame.draw.rect(screen, theme.mix(accent, rpg.LEATHER, 0.4) if lit else rpg.LEATHER_DARK, rect, border_radius=8)
+                pygame.draw.rect(screen, rpg.GOLD if lit else rpg.GOLD_DARK, rect, 2, border_radius=8)
+                rpg.gold_text(screen, mark, f["label"], rect.centerx, rect.centery, align="center", color=rpg.GOLD_LIGHT)
+            keys = [v for v, _l in values]
+            dots = 1 < len(keys) <= 12 and well.h >= 36   # (a dot for each choice, the one set lit; a short row has no room)
+            if dots:
+                k0 = keys.index(now) if now in keys else -1
+                x0 = well.centerx - (len(keys) - 1) * 7
+                for k in range(len(keys)):
+                    pygame.draw.circle(screen, rpg.GOLD if k == k0 else rpg.BRONZE, (x0 + k * 14, well.bottom - 7), 3)
+            rpg.ink_text(screen, label, self._fit(label, well.w - 16), well.centerx, well.centery - (4 if dots else 0),
+                         align="center")
+        rpg.gilded_frame(screen, self.bar, accent, fill=rpg.LEATHER_DARK, radius=8)
         if self.tabs[self.tab] == "MATH":
             if self.preview is None:   # (math OFF)
                 from src.core import math_off
-                theme.shadow_text(screen, math_off.TEXT, self._fit(math_off.TEXT, self.bar.w - 48), self.bar.centerx, self.bar.centery - 12, align="center")
+                rpg.ink_text(screen, math_off.TEXT, self._fit(math_off.TEXT, self.bar.w - 48), self.bar.centerx, self.bar.centery,
+                             align="center")
             else:
                 text = f"Example:  {self.preview}"
-                theme.math_text(screen, text, f["label"], self.bar.centerx, self.bar.centery)
+                theme.math_text(screen, text, f["label"], self.bar.centerx, self.bar.centery, color=rpg.INK, shadow=(0, 0, 0))
         elif rows:
             desc = rows[min(self.row, len(rows) - 1)][4]
-            theme.shadow_text(screen, desc, self._fit(desc, self.bar.w - 48), self.bar.x + 24, self.bar.centery - 12)
+            rpg.ink_text(screen, desc, self._fit(desc, self.bar.w - 48), self.bar.x + 28, self.bar.centery)
 
     def _level_note(self, entry):
         if entry["key"] != "AUTO":
@@ -197,11 +221,11 @@ class OptionsState(GameState):
         return f"Grows with you (now {math.level_by_id[math.resolve_level('AUTO', 'GLOBAL', story.get_total_badges())]['name'].title()})"
 
     def _draw_levels(self, screen, accent):
-        f = self.f
         for entry, r in zip(self.levels, self.level_rects):
             picked = entry["key"] == self.story.math_difficulty
-            theme.card(screen, r, selected=picked, accent=accent)
+            rpg.gilded_frame(screen, r, accent, fill=theme.mix(accent, rpg.LEATHER, 0.55) if picked else rpg.LEATHER, gems=picked,
+                             radius=10, shadow=False)
             name = entry["name"] if entry["key"] in ("AUTO", "OFF") else f"{entry['key']}. {entry['name']}"
-            theme.shadow_text(screen, name, self._fit(name, r.w - 50), r.x + 14, r.y + 8, color=theme.shade(accent, 0.8) if picked else theme.TEXT)
+            rpg.ink_text(screen, name, self._fit(name, r.w - 50), r.x + 16, r.y + 22, color=rpg.GOLD_LIGHT if picked else rpg.INK)
             note = self._level_note(entry)
-            theme.shadow_text(screen, note, self._fit(note, r.w - 28, ("caption", "tiny")), r.x + 14, r.bottom - 30, color=(96, 102, 122))
+            rpg.ink_text(screen, note, self._fit(note, r.w - 28, ("caption", "tiny")), r.x + 16, r.bottom - 20, color=rpg.INK_DIM)
