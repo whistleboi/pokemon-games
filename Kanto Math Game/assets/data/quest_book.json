@@ -455,6 +455,11 @@
       {"mission": "w1_m12", "title": "N's Castle", "say": "The ground shook and a castle rose up around the League. N is waiting in his throne room, and the Dark Stone is waking."},
       {"mission": "w1_m13", "title": "The Man Behind Team Plasma", "say": "N lost. Behind him, Ghetsis steps forward."},
       {"mission": "w1_m14", "title": "The Champion", "say": "Team Plasma is finished. Alder is back in his room, and the Hall of Fame is right behind him."}
+    ]},
+    {"title": "The Decolore Islands", "chapters": [
+      {"mission": "decolore_m1", "title": "The Sweetest Prize", "say": "The first stop of the Decolore cruise smells of honey. A TV crew by the dock is handing out lottery tickets, and yours is a winner."},
+      {"mission": "decolore_m2", "title": "Three Berries and a Jar of Honey", "say": "The crew ran, the swarm is gone, and a Miltank can't move. Somebody down in the meadow must be missing it."},
+      {"mission": "decolore_m3", "title": "The Honey Buffet", "say": "Honey cake, honey pudding, honey soda. The Pokemon Center has never smelled this good."}
     ]}
   ],
   "KALOS": [

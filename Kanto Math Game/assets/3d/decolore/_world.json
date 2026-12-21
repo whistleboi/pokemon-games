@@ -1,0 +1,35 @@
+{
+"HONEY_ISLAND": {
+"at": [
+200,
+344
+],
+"size": [
+68,
+52
+],
+"world": "decolore"
+},
+"ROUTE_24": {
+"at": [
+200,
+300
+],
+"size": [
+36,
+44
+],
+"world": "decolore"
+},
+"HONEY_MEADOW": {
+"at": [
+236,
+300
+],
+"size": [
+32,
+44
+],
+"world": "decolore"
+}
+}

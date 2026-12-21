@@ -232,8 +232,8 @@
           "event": {
             "lines": [
               "Beekeeper: Our Combee make the sweetest honey in all the islands.",
-              "But the Kakuna in the meadow just evolved, and a swarm of Beedrill is guarding the flowers!",
-              "Be careful out there. They calm down once the honey season starts."
+              "But the Kakuna on the mountain are about to evolve, and the Beedrill guard their trees!",
+              "Take the coast path to the meadow. It's the safe way."
             ]
           }
         },
@@ -273,56 +273,102 @@
           "message": "You board the big ferry for the long trip back to Castelia City."
         },
         {
+          "text": "Route 24",
+          "target_area": "UNOVA_ROUTE_24"
+        },
+        {
           "text": "Honey Meadow",
           "target_area": "HONEY_MEADOW"
         }
       ],
-      "next_area": "DECOLORE_FERRY"
+      "next_area": "DECOLORE_FERRY",
+      "extra_stock": [
+        {
+          "item": "HONEY"
+        },
+        {
+          "item": "NET_BALL"
+        },
+        {
+          "item": "NEST_BALL"
+        }
+      ],
+      "surf_pool_percentages": "DECOLORE_HONEY_SURF_PERCENTAGES",
+      "battle_type": "ocean"
     },
-    "HONEY_MEADOW": {
+    "UNOVA_ROUTE_24": {
       "area_type": "wild_route",
-      "route_name": "Honey Meadow",
+      "route_name": "Route 24",
       "region": "UNOVA",
       "level": 56,
       "subregion": "DECOLORE",
-      "wild_pool_percentages": "DECOLORE_HONEY_MEADOW_PERCENTAGES",
+      "wild_pool_percentages": "DECOLORE_ROUTE_24_PERCENTAGES",
+      "surf_pool_percentages": "DECOLORE_HONEY_SURF_PERCENTAGES",
       "battle_type": "grass",
+      "can_fish": true,
       "min_rounds": 2,
       "trainer_pool": [
         {
-          "name": "Beekeeper Hal",
-          "class": "BEEKEEPER",
-          "sprite": "bug_catcher.png",
+          "name": "Hiker Barrett",
+          "class": "HIKER",
+          "sprite": "b2_hiker.png",
           "team": [
-            415,
-            416,
-            15
+            526,
+            75,
+            185
+          ],
+          "levels": [
+            55,
+            55,
+            56
           ],
           "rewards": {
             "balls": 4
           }
         },
         {
-          "name": "Bug Catcher Wes",
-          "class": "BUG_CATCHER",
-          "sprite": "bug_catcher.png",
+          "name": "Backpacker Nina",
+          "class": "BACKPACKER",
+          "sprite": "b2_backpacker_f.png",
           "team": [
             542,
-            545,
-            637
+            531
+          ],
+          "levels": [
+            56,
+            56
           ],
           "rewards": {
             "balls": 4
           }
         },
         {
-          "name": "Picnicker Lily",
-          "class": "PICNICKER",
-          "sprite": "picnicker.png",
+          "name": "Hiker Osgood",
+          "class": "HIKER",
+          "sprite": "b2_hiker.png",
           "team": [
-            549,
-            547,
-            548
+            217,
+            232
+          ],
+          "levels": [
+            56,
+            57
+          ],
+          "rewards": {
+            "balls": 4
+          }
+        },
+        {
+          "name": "Backpacker Theo",
+          "class": "BACKPACKER",
+          "sprite": "b2_backpacker_m.png",
+          "team": [
+            214,
+            510
+          ],
+          "levels": [
+            56,
+            56
           ],
           "rewards": {
             "balls": 4
@@ -349,6 +395,13 @@
           "color": "GREEN"
         },
         {
+          "text": "Honey Meadow",
+          "action": "EXIT",
+          "target_area": "HONEY_MEADOW",
+          "condition": "can_exit",
+          "color": "RED"
+        },
+        {
           "text": "Honey Island",
           "action": "EXIT",
           "target_area": "HONEY_ISLAND",
@@ -356,7 +409,110 @@
           "color": "RED"
         }
       ],
-      "next_area": "HONEY_ISLAND"
+      "next_area": "HONEY_MEADOW"
+    },
+    "HONEY_MEADOW": {
+      "area_type": "wild_route",
+      "route_name": "Honey Meadow",
+      "region": "UNOVA",
+      "level": 56,
+      "subregion": "DECOLORE",
+      "wild_pool_percentages": "DECOLORE_HONEY_MEADOW_PERCENTAGES",
+      "battle_type": "grass",
+      "min_rounds": 2,
+      "trainer_pool": [
+        {
+          "name": "Beekeeper Hal",
+          "class": "BEEKEEPER",
+          "sprite": "bug_catcher.png",
+          "team": [
+            415,
+            416,
+            15
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            55,
+            55,
+            56
+          ]
+        },
+        {
+          "name": "Bug Catcher Wes",
+          "class": "BUG_CATCHER",
+          "sprite": "bug_catcher.png",
+          "team": [
+            542,
+            545,
+            637
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            55,
+            55,
+            56
+          ]
+        },
+        {
+          "name": "Picnicker Lily",
+          "class": "PICNICKER",
+          "sprite": "picnicker.png",
+          "team": [
+            549,
+            547,
+            548
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            55,
+            56,
+            56
+          ]
+        }
+      ],
+      "route_menu": [
+        {
+          "text": "CATCH WILD PKMN",
+          "action": "CATCH",
+          "condition": "has_balls",
+          "color": "BLUE"
+        },
+        {
+          "text": "BATTLE WILD PKMN",
+          "action": "BATTLE",
+          "condition": "can_battle",
+          "color": "GREEN"
+        },
+        {
+          "text": "BATTLE TRAINER",
+          "action": "TRAINER",
+          "condition": "has_trainers",
+          "color": "GREEN"
+        },
+        {
+          "text": "Route 24",
+          "action": "EXIT",
+          "target_area": "UNOVA_ROUTE_24",
+          "condition": "can_exit",
+          "color": "RED"
+        },
+        {
+          "text": "Honey Island",
+          "action": "EXIT",
+          "target_area": "HONEY_ISLAND",
+          "condition": "can_exit",
+          "color": "RED"
+        }
+      ],
+      "next_area": "HONEY_ISLAND",
+      "can_fish": true,
+      "surf_pool_percentages": "DECOLORE_HONEY_SURF_PERCENTAGES"
     },
     "SCALCHOP_ISLAND": {
       "area_type": "town",
@@ -1581,6 +1737,137 @@
   },
   "JOURNAL_MISSIONS": [
     {
+      "id": "decolore_m1",
+      "type": "MAIN",
+      "title": "The Honey Lottery",
+      "description": "A TV crew is running a dessert lottery by the dock on Honey Island. The grand prize is waiting over the mountain, they say.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "visited_HONEY_ISLAND",
+        "flag_not": "dc_honey_swarm"
+      },
+      "completed_flag": "dc_honey_swarm",
+      "target": "UNOVA_ROUTE_24",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "HONEY_ISLAND",
+          "at": [
+            36,
+            40
+          ],
+          "label": "The lottery stall",
+          "done": "dc_honey_lottery"
+        },
+        {
+          "area": "UNOVA_ROUTE_24",
+          "at": [
+            23,
+            39
+          ],
+          "label": "The dessert factory",
+          "done": "dc_honey_crew"
+        },
+        {
+          "area": "UNOVA_ROUTE_24",
+          "at": [
+            23,
+            39
+          ],
+          "label": "The Beedrill swarm",
+          "done": "dc_honey_swarm"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m2",
+      "type": "MAIN",
+      "title": "The Miltank Remedy",
+      "description": "A Miltank is lying paralysed up by Route 24's lookout. Its owner, the beekeeper in Honey Meadow, knows an island remedy made from three Berries.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_honey_swarm",
+        "flag_not": "dc_honey_miltank"
+      },
+      "completed_flag": "dc_honey_miltank",
+      "target": "UNOVA_ROUTE_24",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "HONEY_MEADOW",
+          "at": [
+            9,
+            22
+          ],
+          "label": "The old beekeeper",
+          "done": "dc_honey_asked"
+        },
+        {
+          "area": "HONEY_MEADOW",
+          "at": [
+            5,
+            24
+          ],
+          "label": "Cheri Berry bush",
+          "done": "dc_honey_cheri"
+        },
+        {
+          "area": "HONEY_MEADOW",
+          "at": [
+            16,
+            20
+          ],
+          "label": "Pecha Berry bush",
+          "done": "dc_honey_pecha"
+        },
+        {
+          "area": "HONEY_ISLAND",
+          "at": [
+            39,
+            22
+          ],
+          "label": "Oran Berry bush",
+          "done": "dc_honey_oran"
+        },
+        {
+          "area": "UNOVA_ROUTE_24",
+          "at": [
+            22,
+            35
+          ],
+          "label": "Miltank",
+          "done": "dc_honey_miltank"
+        }
+      ]
+    },
+    {
+      "id": "decolore_m3",
+      "type": "MAIN",
+      "title": "The Honey Buffet",
+      "description": "Miltank is home, and the whole island is invited to a honey buffet at the Pokemon Center.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_honey_miltank",
+        "flag_not": "dc_honey_done"
+      },
+      "completed_flag": "dc_honey_done",
+      "target": "HONEY_ISLAND",
+      "region": "UNOVA",
+      "reward": "Honey, Moomoo Milk + Rare Candies",
+      "steps": [
+        {
+          "area": "HONEY_ISLAND",
+          "room": "center",
+          "at": [
+            10,
+            12
+          ],
+          "label": "The dessert baker",
+          "done": "dc_honey_done"
+        }
+      ]
+    },
+    {
       "id": "decolore_m4",
       "type": "SIDE",
       "title": "The Paladin Tournament",
@@ -1595,15 +1882,16 @@
     }
   ],
   "DECOLORE_HONEY_MEADOW_PERCENTAGES": {
-    "415": 26,
+    "415": 22,
     "416": 7,
     "15": 8,
-    "548": 16,
+    "548": 12,
     "12": 8,
     "267": 6,
     "420": 10,
     "546": 10,
-    "541": 9
+    "541": 9,
+    "241": 8
   },
   "DECOLORE_SCALCHOP_COAST_PERCENTAGES": {
     "501": 6,
@@ -1720,5 +2008,24 @@
     "621": 10,
     "543": 10,
     "42": 10
+  },
+  "DECOLORE_ROUTE_24_PERCENTAGES": {
+    "14": 20,
+    "15": 12,
+    "216": 14,
+    "217": 6,
+    "70": 14,
+    "71": 4,
+    "415": 10,
+    "214": 6,
+    "127": 6,
+    "274": 8
+  },
+  "DECOLORE_HONEY_SURF_PERCENTAGES": {
+    "223": 45,
+    "278": 25,
+    "72": 15,
+    "226": 10,
+    "224": 5
   }
 }
