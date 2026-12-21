@@ -119,5 +119,5 @@ print("5) kept secret")
 words = json.dumps([TM[a] for a in ("HONEY_ISLAND", "UNOVA_ROUTE_24", "HONEY_MEADOW")]) + json.dumps(D["JOURNAL_MISSIONS"])
 from src.world import story_events
 words += json.dumps([v for k, v in story_events.EVENTS.items() if k.startswith("dc_")])
-check("flare" not in words.lower(), "who the crew really are is never said")
+check("flare" not in words.lower().replace("flareon", ""), "who the crew really are is never said")
 print("##### %d failures" % len(fails))

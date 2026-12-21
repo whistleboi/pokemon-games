@@ -641,3 +641,8 @@ decolore_capacia       unova    maps            # (12-21, Decolore D5b: Capacia 
 decolore_capacia_story unova    story           # (12-21, Decolore D5b: the bitter fruit, the shy Dunsparce, Gemma and Jirachi's wish, Malva, the Beheeyem's ship)
 decolore_harvest       unova    maps            # (12-21, Decolore D5b: Harvest Island - ground, reach, rooms)
 decolore_harvest_story unova    story           # (12-21, Decolore D5b: Alexa's camera, the pies, three bouts of Pokemon Sumo and their own rules, the shared Berry)
+decolore_frond          unova    maps            # (12-21, Decolore D6: Frond Island - ground, reach, rooms)
+decolore_frond_story    unova    story           # (12-21, Decolore D6: the pirate museum, the bottle in the tall flowers, the joined chart, the whirlpool)
+decolore_deserted_story unova    story           # (12-21, Decolore D6: the deserted island: the Code Door and its own rules, the captain's five Pokemon, the star, the treasure, Malva and the Houndoominite)
+decolore_cave           unova    maps            # (12-21, Decolore D6: Cave Island - ground, reach, rooms)
+decolore_cave_story     unova    story           # (12-21, Decolore D6: two Dragonite and a truck, three loudspeakers in the great cave, the rare Druddigon, Clair)

@@ -79,5 +79,5 @@ journal("decolore_m11", "Porter, to Torom Island")
 words = json.dumps([TM[a] for a in ("GRAND_SPECTRALA_ISLAND", "SPECTRALA_WOODS")]) + json.dumps(D["JOURNAL_MISSIONS"])
 from src.world import story_events
 words += json.dumps([v for k, v in story_events.EVENTS.items() if k.startswith("dc_")])
-check("flare" not in words.lower(), "who the crew really are is never said")
+check("flare" not in words.lower().replace("flareon", ""), "who the crew really are is never said")
 print("##### %d failures" % len(fails))

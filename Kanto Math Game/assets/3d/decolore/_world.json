@@ -174,5 +174,60 @@
 100
 ],
 "world": "decolore"
+},
+"FROND_ISLAND": {
+"at": [
+1140,
+210
+],
+"size": [
+78,
+80
+],
+"world": "decolore"
+},
+"CAVE_ISLAND": {
+"at": [
+1420,
+200
+],
+"size": [
+88,
+98
+],
+"world": "decolore"
+},
+"CAVE_ISLAND_OPEN": {
+"at": [
+1420,
+200
+],
+"size": [
+88,
+98
+],
+"world": "decolore"
+},
+"DESERTED_ISLAND": {
+"at": [
+1290,
+120
+],
+"size": [
+84,
+110
+],
+"world": "decolore"
+},
+"DESERTED_ISLAND_STAR": {
+"at": [
+1290,
+120
+],
+"size": [
+84,
+110
+],
+"world": "decolore"
 }
 }
