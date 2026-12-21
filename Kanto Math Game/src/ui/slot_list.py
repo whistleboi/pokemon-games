@@ -7,7 +7,6 @@ Only the rows on screen are summarised (see src.core.save_slots), so 100 slots s
 import os
 import pygame
 from src.core import save_slots
-from src.config import WHITE
 from src.ui import theme
 
 ROW_BG = (28, 36, 72)
@@ -52,7 +51,7 @@ class SlotList:
     PER_PAGE = 8
 
     def __init__(self, game, on_pick, top=None, bottom_bar=None, selected=0, recent_first=False):
-        from src.ui.panels import CommandButton
+        from src.ui import rpg
         self.game = game
         self.on_pick = on_pick
         self.count = save_slots.SAVE_SLOTS
@@ -75,10 +74,10 @@ class SlotList:
         self.big = slot_font(game.assets, 24)
         self.small = slot_font(game.assets, 16)
         b, f = self.bar_rect, game.assets.fonts
-        self.btn_prev = CommandButton((b.x + 16, b.y + 12, 170, b.h - 28), "< PREV", f["label"],
-                                      lambda: self.goto_page(self.page - 1), bg_color=theme.RUN, autosize=False)
-        self.btn_next = CommandButton((b.right - 16 - 170, b.y + 12, 170, b.h - 28), "NEXT >", f["label"],
-                                      lambda: self.goto_page(self.page + 1), bg_color=theme.RUN, autosize=False)
+        self.btn_prev = rpg.RpgButton((b.x + 16, b.y + 12, 170, b.h - 24), "< PREV", f["label"],
+                                      lambda: self.goto_page(self.page - 1), gem=False)
+        self.btn_next = rpg.RpgButton((b.right - 16 - 170, b.y + 12, 170, b.h - 24), "NEXT >", f["label"],
+                                      lambda: self.goto_page(self.page + 1), gem=False)
         self._sync_buttons()
 
     # ---- state
@@ -116,8 +115,9 @@ class SlotList:
         self.select(self.order[pos])
 
     def _sync_buttons(self):
+        from src.ui import rpg
         for btn, on in ((self.btn_prev, self.page > 0), (self.btn_next, self.page < self.page_count - 1)):
-            btn.bg_color = theme.RUN if on else theme.TAB_OFF
+            btn.bg_color = btn.accent = rpg.GOLD if on else rpg.BRONZE
 
     def row_rect(self, k):
         return pygame.Rect(self.left, self.top + k * self.row_h, self.width, self.row_h - 6)
@@ -172,33 +172,38 @@ class SlotList:
 
     # ---- drawing
     def draw(self, surface):
-        """The files on show, then the bottom bar (its PREV / NEXT are the screen's buttons)."""
+        """The files on show (12-20, UI polish: gilded plates, each file's region gem), then the bottom bar (its PREV / NEXT
+        are the screen's buttons)."""
+        from src.ui import rpg
         mouse = pygame.mouse.get_pos()
         f = self.game.assets.fonts
         for k, i in enumerate(self.visible_slots()):
             r = self.row_rect(k)
             s = self.summary(i)
             sel = i == self.selected
+            hover = r.collidepoint(mouse)
+            accent = rpg.region_color(s.get("region")) if s and not s.get("damaged") and s.get("region") else rpg.GOLD
             if s is None:  # an empty file: a dim slot
-                pygame.draw.rect(surface, theme.shade(theme.PANEL_INNER, 0.85), r, border_radius=10)
-                pygame.draw.rect(surface, theme.RUN if sel else theme.PANEL_EDGE, r, 3 if sel else 2, border_radius=10)
+                pygame.draw.rect(surface, rpg.LEATHER_DARK, r, border_radius=10)
+                pygame.draw.rect(surface, rpg.GOLD if sel else rpg.BRONZE, r, 2, border_radius=10)
             else:
-                theme.card(surface, r, hover=r.collidepoint(mouse), selected=sel, accent=theme.RUN, radius=10)
+                rpg.gilded_frame(surface, r, accent, fill=theme.mix(accent, rpg.LEATHER, 0.62) if (sel or hover) else rpg.LEATHER,
+                                 gems=sel, radius=10)
+                if sel:
+                    pygame.draw.rect(surface, rpg.GOLD_LIGHT, r, 3, border_radius=10)
             chip = pygame.Rect(r.x + 10, r.y + 8, 112, r.h - 16)
-            pygame.draw.rect(surface, theme.RUN if s else theme.TAB_OFF, chip, border_radius=8)
-            num = f"No.{i + 1:03d}"
-            from src.utils import Utils
-            Utils.draw_text_outline(surface, num, f["label"], WHITE, chip.centerx, chip.centery,
-                                    outline_color=theme.shade(theme.RUN if s else theme.TAB_OFF, 0.5), thickness=2)
+            pygame.draw.rect(surface, rpg.LEATHER_DARK, chip, border_radius=8)
+            pygame.draw.rect(surface, rpg.GOLD if s else rpg.BRONZE, chip, 1, border_radius=8)
+            rpg.gold_text(surface, f"No.{i + 1:03d}", f["label"], chip.centerx, chip.centery, align="center",
+                          color=rpg.GOLD_LIGHT if s else rpg.BRONZE)
             tx = chip.right + 18
             tw = r.right - 16 - tx
             if s is None:
-                theme.shadow_text(surface, "- EMPTY -", f["label"], tx, r.centery - 11, color=(170, 178, 204),
-                                  shadow=theme.MENU_BG)
+                rpg.ink_text(surface, "- EMPTY -", f["label"], tx, r.centery, color=rpg.INK_DIM)
                 continue
             if s.get("damaged"):
-                theme.shadow_text(surface, fit(f["label"], "DAMAGED FILE (can't be loaded)", tw), f["label"], tx,
-                                  r.centery - 11, color=theme.HP_RED)
+                rpg.ink_text(surface, fit(f["label"], "DAMAGED FILE (can't be loaded)", tw), f["label"], tx, r.centery,
+                             color=(240, 110, 100))
                 continue
             name = s["name"] + ("  (from backup)" if s.get("restored") else "")
             badges = s.get("badges", 0)
@@ -206,14 +211,13 @@ class SlotList:
                                 f"{badges} badge" + ("" if badges == 1 else "s")) if b]
             when = s.get("saved", "")
             ww = f["caption"].size(when)[0]
-            theme.shadow_text(surface, fit(f["label"], name, tw - ww - 24), f["label"], tx, r.y + 7)
-            theme.shadow_text(surface, fit(f["caption"], " - ".join(bits), tw), f["caption"], tx, r.bottom - 25,
-                              color=(110, 116, 136))
-            theme.shadow_text(surface, when, f["caption"], r.right - 16, r.y + 10, color=(110, 116, 136),
-                              align="right")
+            rpg.corner_gem(surface, tx + 8, r.y + r.h // 3, accent, 7)
+            rpg.ink_text(surface, fit(f["label"], name, tw - ww - 50), f["label"], tx + 24, r.y + r.h // 3)
+            rpg.ink_text(surface, fit(f["caption"], " - ".join(bits), tw), f["caption"], tx, r.y + r.h * 3 // 4 - 2, color=rpg.INK_DIM)
+            rpg.ink_text(surface, when, f["caption"], r.right - 16, r.y + r.h // 3, color=rpg.INK_DIM, align="right")
         first = self.page * self.PER_PAGE + 1
         last = min(self.count, first + self.PER_PAGE - 1)
         span = "Newest first" if self.recent_first else f"No.{first:03d}-{last:03d}"
-        theme.draw_textbox(surface, self.bar_rect)
-        theme.shadow_text(surface, f"Page {self.page + 1}/{self.page_count}   {span}",
-                          f["s_med"], self.bar_rect.centerx, self.bar_rect.centery - 2, align="center")
+        rpg.gilded_frame(surface, self.bar_rect, rpg.GOLD, fill=rpg.LEATHER_DARK, radius=8)
+        rpg.ink_text(surface, f"Page {self.page + 1}/{self.page_count}   {span}",
+                     f["s_med"], self.bar_rect.centerx, self.bar_rect.centery, align="center")

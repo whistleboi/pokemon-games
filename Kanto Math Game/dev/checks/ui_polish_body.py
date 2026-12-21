@@ -53,6 +53,7 @@ _mp = pygame.mouse.get_pos
 pygame.mouse.get_pos = lambda: (int(bc.case_rect.x + 8 + 26 + (pk.w - 52) / 8), int(bc.case_rect.y + 8 + 56 + 14 + (pk.h - 56 - 24) / 4 - 13))
 words = []
 _ink = rpg.ink_text
+_gold = rpg.gold_text
 rpg.ink_text = lambda s, t, *a, **k: (words.append(str(t)), _ink(s, t, *a, **k))[1]
 bc.draw()
 rpg.ink_text = _ink
@@ -250,5 +251,63 @@ check(am.phase == "WITH", "three berries, then back to it")
 am.pet()
 g.screen.fill((0, 0, 0)); am.draw(); pygame.image.save(g.screen, _os.path.join(OUT, "amie_pet.png"))
 am.leave()
+g.change_state(town)
+print("10) batch 4: Stats with no math, Save, Load, Options")
+from src.states.systems.home_menu import StatsState
+story.feat_counts = {"KANTO": {"trainers": 12, "caught": 30}, "JOHTO": {"trainers": 5, "eggs": 2}}
+sts = StatsState(g, town); g.change_state(sts)
+recs = dict(sts.records())
+check(recs["Trainers beaten"] == 17 and recs["Pokemon caught"] == 30 and recs["Eggs hatched"] == 2,
+      f"records add up every region ({recs})")
+words = []
+rpg.ink_text = lambda s_, t, *a, **k: (words.append(str(t)), _ink(s_, t, *a, **k))[1]
+rpg.gold_text = lambda s_, t, *a, **k: (words.append(str(t)), _gold(s_, t, *a, **k))[1]
+g.screen.fill((0, 0, 0)); sts.draw(); pygame.image.save(g.screen, _os.path.join(OUT, "stats.png"))
+rpg.ink_text, rpg.gold_text = _ink, _gold
+check(not any(w in " ".join(words) for w in ("Accuracy", "Answered", "streak", "Quick answers", "Multiply", "MATH")),
+      "no math stats on the Stats screen")
+check("Trainers beaten" in words and "PLAY TIME" in words and "REGIONS" in words, "trainer records, play time and the regions")
+shown = {w for w in words}
+check(all(r.title() in shown for r, b in story.badges.items() if b), "every region with a badge has its row")
+g.change_state(town)
+from src.states.menus import SaveState, LoadState
+from src.core import save_slots as _slots   # (made-up files, nothing written)
+_real = _slots.used_slots, _slots.summary, _slots.by_recent
+_made = {0: ("Main game", "Hoenn", "Littleroot Town", 21), 1: ("Kanto run", "Kanto", "Cerulean City", 2),
+         4: ("A long file name for the list", "Galar", "Wyndon", 8), 6: None}
+_slots.used_slots = lambda d: set(_made)
+_slots.by_recent = lambda d: sorted(_made) + [i for i in range(_slots.SAVE_SLOTS) if i not in _made]
+_slots.summary = lambda d, i: None if i not in _made else {"damaged": True, "file": ""} if _made[i] is None else dict(
+    zip(("name", "region", "area", "badges"), _made[i]), saved="2026-12-20 15:30", file="", restored=i == 1)
+sv = SaveState(g, town); g.change_state(sv); sv.start()
+g.screen.fill((0, 0, 0)); sv.draw(); pygame.image.save(g.screen, _os.path.join(OUT, "save.png"))
+check(isinstance(sv.btn_save, rpg.RpgButton) and isinstance(sv.btn_slot, rpg.RpgButton), "Save: gold YES / NO / CHANGE FILE")
+check(tuple(g.screen.get_at((sv.side_rect.x + 2, sv.side_rect.centery)))[:3] in (rpg.GOLD, rpg.GOLD_DARK), "Save: the file panel gilded")
+sv.open_slots()
+g.screen.fill((0, 0, 0)); sv.draw(); pygame.image.save(g.screen, _os.path.join(OUT, "save_files.png"))
+check(isinstance(sv.slot_list.btn_next, rpg.RpgButton), "the file list's PREV / NEXT gold too")
+sv.close_slots()
+g.change_state(town)
+ld = LoadState(g, town, mode="load"); g.change_state(ld); ld.start()
+g.screen.fill((0, 0, 0)); ld.draw(); pygame.image.save(g.screen, _os.path.join(OUT, "load.png"))
+ld.toggle_delete()
+check(ld.btn_delete.text == "CANCEL" and ld.btn_delete.active, "Load: DELETE turns to CANCEL, lit")
+ld.toggle_delete()
+g.change_state(town)
+_slots.used_slots, _slots.summary, _slots.by_recent = _real
+from src.states.systems.options import OptionsState
+op = OptionsState(g, town, lambda: g.change_state(town)); g.change_state(op)
+for t in range(len(op.tabs)):
+    op.tab = t
+    g.screen.fill((0, 0, 0)); op.draw(); pygame.image.save(g.screen, _os.path.join(OUT, f"options_{t}.png"))
+print("   example:", repr(op.preview))
+op.tab = op.tabs.index("TEXT & BATTLE") if "TEXT & BATTLE" in op.tabs else 0
+rows = op.rows()
+before = rows[0][2]()
+left, right = op._arrows(op._row_rect(0))
+op._tap(right.center)
+check(op.rows()[0][2]() != before, "Options: > changes a setting, as before")
+op._tap(left.center)
+check(op.rows()[0][2]() == before, "< puts it back")
 g.change_state(town)
 print(f"##### {len(fails)} failures")
