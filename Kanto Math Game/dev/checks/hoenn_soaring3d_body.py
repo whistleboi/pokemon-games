@@ -133,11 +133,11 @@ def views(st, pre=""):
     st.bank, st.pitch = 0.0, 0.0
 
 
-check(S3.GROUND == "world" and st.world is not None and st.clouds is not None,
-      "the ground is the world (Hoenn, Johto, Kanto, Sevii, Orange as Jordan's world map has them)")
+check(S3.GROUND == "world" and st.world is not None and st.clouds is not None and st.ground == "painted",
+      "the ground is the painted world (every region, as the painted world map has them - 12-21)")
 mx, mz = S3.TOWNS["MOSSDEEP_CITY"]
-check(abs(mx - (401 * S3.MAP_SCALE + S3.MAP_X0)) < 1 and abs(mz - (129 * S3.MAP_SCALE + S3.MAP_Z0)) < 1,
-      "its towns are the map picture's own points")
+check(abs(mx - (401 * S3.MAP_SCALE + S3.MAP_X0)) < 1500 and abs(mz - (129 * S3.MAP_SCALE + S3.MAP_Z0)) < 1500,
+      f"Hoenn is where it was: Mossdeep by the old map picture's point ({mx:.0f}, {mz:.0f})")
 views(st)
 
 print("== the world: only where you've been (Jordan, 11-18)")

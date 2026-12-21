@@ -334,7 +334,9 @@ def frame(img, rng):
     return Image.alpha_composite(img, over)
 
 
-def paint(maps):
+def paint(maps, ground=False):
+    """The world map; ground: the soaring ground instead (make_soaring_painted.py): no sea beasts, clouds, words or frame,
+    left at its painted size, with its classes: (picture, classes)."""
     c = world(maps)
     art, own, trails, towns = drawings()
     h, w = c.shape
@@ -432,6 +434,9 @@ def paint(maps):
             for i, (dx, dy) in enumerate(((2, -7), (-11, 2), (11, 3)) if what == "city" else ((-7, 0), (8, 2)) if what == "town" else ((0, 2),)):
                 pm.house(d, x + dx, y + dy, 13 if what != "isle" else 11, ((196, 100, 80), (204, 72, 60), (70, 110, 176))[i], rng)
     img = Image.alpha_composite(img, over)
+    if ground:
+        rgb = np.asarray(img.convert("RGB")).astype(np.float32) * (.96 + .06 * pm.noise(9, 8, 2))[..., None]
+        return Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)), c
     beasts(img)
     img = Image.alpha_composite(img, pm.clouds([(x * Z, y * Z, q * Z) for x, y, q in CLOUDS], rng))
     lab = Image.new("RGBA", (w, h))
