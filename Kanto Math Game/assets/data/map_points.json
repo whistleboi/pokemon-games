@@ -129,7 +129,30 @@
    "SCALCHOP_ISLAND",
    "GRAND_SPECTRALA_ISLAND",
    "TOROM_ISLAND",
-   "PALADIN_ISLAND"
+   "PALADIN_ISLAND",
+   "UNOVA_ROUTE_24",
+   "HONEY_MEADOW",
+   "SCALCHOP_COAST",
+   "SPECTRALA_WOODS",
+   "TOROM_PEAK",
+   "DECOLORE_PIRATE_ISLES",
+   "WAYFARER_ISLAND",
+   "CAPACIA_ISLAND",
+   "CAPACIA_HEIGHTS",
+   "CAPACIA_PORT",
+   "HARVEST_ISLAND",
+   "FROND_ISLAND",
+   "DESERTED_ISLAND",
+   "CAVE_ISLAND",
+   "DECOLORE_GREAT_CAVE",
+   "COMET_ISLAND",
+   "CONLEY_HALL",
+   "OBSERVATORY_ISLAND",
+   "EXPLOUD_ISLAND",
+   "EXPLOUD_DEN",
+   "PALADIN_FIELDS",
+   "DECOLORE_FERRY",
+   "DECOLORE_OLD_FERRY"
   ]
  },
  "points": {
@@ -7789,8 +7812,432 @@
    }
   },
   "DECOLORE": {
-   "file": "graphics/region_maps/decolore.png",
+   "file": "graphics/region_maps/decolore_painted.jpg",
+   "look": "painted",
    "points": {
+    "HONEY_ISLAND": [
+     1761,
+     467
+    ],
+    "UNOVA_ROUTE_24": [
+     1739,
+     370
+    ],
+    "HONEY_MEADOW": [
+     1804,
+     341
+    ],
+    "SCALCHOP_ISLAND": [
+     1516,
+     262
+    ],
+    "SCALCHOP_COAST": [
+     1516,
+     151
+    ],
+    "GRAND_SPECTRALA_ISLAND": [
+     1773,
+     853
+    ],
+    "SPECTRALA_WOODS": [
+     1766,
+     713
+    ],
+    "TOROM_ISLAND": [
+     1229,
+     243
+    ],
+    "TOROM_PEAK": [
+     1219,
+     117
+    ],
+    "DECOLORE_PIRATE_ISLES": [
+     642,
+     201
+    ],
+    "WAYFARER_ISLAND": [
+     319,
+     314
+    ],
+    "CAPACIA_ISLAND": [
+     150,
+     762
+    ],
+    "CAPACIA_HEIGHTS": [
+     138,
+     637
+    ],
+    "CAPACIA_PORT": [
+     157,
+     535
+    ],
+    "HARVEST_ISLAND": [
+     409,
+     1070
+    ],
+    "FROND_ISLAND": [
+     1280,
+     1082
+    ],
+    "DESERTED_ISLAND": [
+     1539,
+     1001
+    ],
+    "CAVE_ISLAND": [
+     1004,
+     1100
+    ],
+    "DECOLORE_GREAT_CAVE": [
+     1004,
+     1027
+    ],
+    "COMET_ISLAND": [
+     904,
+     240
+    ],
+    "CONLEY_HALL": [
+     904,
+     167
+    ],
+    "OBSERVATORY_ISLAND": [
+     710,
+     1082
+    ],
+    "EXPLOUD_ISLAND": [
+     589,
+     635
+    ],
+    "EXPLOUD_DEN": [
+     589,
+     573
+    ],
+    "PALADIN_ISLAND": [
+     984,
+     644
+    ],
+    "PALADIN_FIELDS": [
+     1123,
+     635
+    ],
+    "DECOLORE_FERRY": [
+     1405,
+     649
+    ]
+   },
+   "labels": [
+    [
+     "Honey Island",
+     1768,
+     495,
+     "town",
+     null
+    ],
+    [
+     "Scalchop Island",
+     1516,
+     295,
+     "town",
+     null
+    ],
+    [
+     "Grand Spectrala",
+     1773,
+     891,
+     "town",
+     null
+    ],
+    [
+     "Torom Island",
+     1224,
+     276,
+     "town",
+     null
+    ],
+    [
+     "Pirate Isles",
+     632,
+     259,
+     "town",
+     null
+    ],
+    [
+     "Wayfarer Island",
+     319,
+     367,
+     "town",
+     null
+    ],
+    [
+     "Capacia Island",
+     150,
+     829,
+     "town",
+     null
+    ],
+    [
+     "Harvest Island",
+     409,
+     1118,
+     "town",
+     null
+    ],
+    [
+     "Frond Island",
+     1285,
+     1134,
+     "town",
+     null
+    ],
+    [
+     "Cave Island",
+     1004,
+     1152,
+     "town",
+     null
+    ],
+    [
+     "Comet Island",
+     904,
+     312,
+     "town",
+     null
+    ],
+    [
+     "Observatory Island",
+     701,
+     1140,
+     "town",
+     null
+    ],
+    [
+     "Exploud Island",
+     589,
+     693,
+     "town",
+     null
+    ],
+    [
+     "Paladin Island",
+     1017,
+     716,
+     "city",
+     null
+    ],
+    [
+     "Captain's Island",
+     1535,
+     1108,
+     "spot",
+     "DESERTED_ISLAND"
+    ],
+    [
+     "Decolore Queen",
+     1405,
+     671,
+     "spot",
+     null
+    ]
+   ],
+   "name_size": 0.84,
+   "pictures": [
+    [
+     1709,
+     312,
+     1776,
+     388
+    ],
+    [
+     1762,
+     287,
+     1846,
+     359
+    ],
+    [
+     1729,
+     431,
+     1809,
+     480
+    ],
+    [
+     1424,
+     148,
+     1607,
+     283
+    ],
+    [
+     1698,
+     661,
+     1837,
+     760
+    ],
+    [
+     1724,
+     843,
+     1819,
+     876
+    ],
+    [
+     1160,
+     61,
+     1277,
+     163
+    ],
+    [
+     1156,
+     195,
+     1288,
+     256
+    ],
+    [
+     589,
+     63,
+     704,
+     175
+    ],
+    [
+     602,
+     196,
+     681,
+     233
+    ],
+    [
+     538,
+     223,
+     579,
+     260
+    ],
+    [
+     262,
+     183,
+     380,
+     288
+    ],
+    [
+     277,
+     320,
+     356,
+     351
+    ],
+    [
+     101,
+     516,
+     206,
+     552
+    ],
+    [
+     61,
+     571,
+     145,
+     649
+    ],
+    [
+     330,
+     952,
+     467,
+     1032
+    ],
+    [
+     362,
+     1064,
+     455,
+     1097
+    ],
+    [
+     1223,
+     1019,
+     1345,
+     1109
+    ],
+    [
+     1488,
+     897,
+     1594,
+     952
+    ],
+    [
+     1480,
+     992,
+     1586,
+     1077
+    ],
+    [
+     936,
+     959,
+     1068,
+     1049
+    ],
+    [
+     981,
+     1109,
+     1038,
+     1137
+    ],
+    [
+     835,
+     48,
+     976,
+     209
+    ],
+    [
+     643,
+     907,
+     767,
+     1004
+    ],
+    [
+     648,
+     1086,
+     741,
+     1120
+    ],
+    [
+     518,
+     534,
+     642,
+     609
+    ],
+    [
+     568,
+     646,
+     625,
+     673
+    ],
+    [
+     905,
+     495,
+     965,
+     600
+    ],
+    [
+     967,
+     579,
+     1082,
+     648
+    ],
+    [
+     917,
+     670,
+     1060,
+     705
+    ],
+    [
+     1089,
+     617,
+     1170,
+     677
+    ],
+    [
+     1340,
+     582,
+     1468,
+     652
+    ]
+   ],
+   "same": {
+    "DECOLORE_OLD_FERRY": "DECOLORE_FERRY"
+   },
+   "pixel_file": "graphics/region_maps/decolore.png",
+   "pixel_points": {
     "HONEY_ISLAND": [
      41,
      38
@@ -10064,7 +10511,7 @@
     ]
    },
    "DECOLORE": {
-    "file": "graphics/region_maps/decolore.png",
+    "file": "graphics/region_maps/decolore_painted.jpg",
     "parts": [
      [
       null,
