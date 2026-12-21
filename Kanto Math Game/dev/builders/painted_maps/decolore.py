@@ -78,6 +78,9 @@ ISLES = {
     "paladin": (556, 326, 140, 104,
         [[(20, 92), (11, 82), (7, 66), (6, 50), (8, 34), (15, 22), (28, 13), (46, 10), (66, 11), (86, 8), (106, 9), (122, 16), (132, 30), (134, 48), (131, 66), (122, 80), (108, 88), (92, 90), (76, 91), (62, 94), (46, 95), (30, 95)]],
         [], []),
+    "tower": (694, 356, 34, 26,   # (the Paladin Tower's islet, east of Paladin: D11, hub 12-21)
+        [[(17, 23), (9, 21.5), (4, 17), (3, 11), (6, 6), (12, 3), (19, 2.5), (26, 4), (31, 8.5), (32, 14.5), (29.5, 20), (24, 22.5)]],
+        [], []),
 }
 
 
@@ -101,8 +104,8 @@ POINTS = {k: T(i, x, y) for k, i, x, y in (
     ("CAPACIA_ISLAND", "capacia", 47, 126), ("CAPACIA_HEIGHTS", "capacia", 42, 74), ("CAPACIA_PORT", "capacia", 50, 32), ("HARVEST_ISLAND", "harvest", 46, 74),
     ("FROND_ISLAND", "frond", 38, 52), ("DESERTED_ISLAND", "deserted", 44, 66), ("CAVE_ISLAND", "caveisle", 44, 70), ("DECOLORE_GREAT_CAVE", "caveisle", 44, 40),
     ("COMET_ISLAND", "cometisle", 42, 78), ("CONLEY_HALL", "cometisle", 42, 48), ("OBSERVATORY_ISLAND", "observatory", 48, 76), ("EXPLOUD_ISLAND", "exploud", 42, 62),
-    ("EXPLOUD_DEN", "exploud", 42, 36), ("PALADIN_ISLAND", "paladin", 46, 64), ("PALADIN_FIELDS", "paladin", 104, 60))} | {"DECOLORE_FERRY": (752, 344)}
-SAME = {"DECOLORE_OLD_FERRY": "DECOLORE_FERRY", "PALADIN_TOWER_ISLE": "PALADIN_FIELDS"}   # (the tower islet, east of Paladin: at the Fields till it is painted, hub 12-21)
+    ("EXPLOUD_DEN", "exploud", 42, 36), ("PALADIN_ISLAND", "paladin", 46, 64), ("PALADIN_FIELDS", "paladin", 104, 60), ("PALADIN_TOWER_ISLE", "tower", 17, 16))} | {"DECOLORE_FERRY": (752, 344)}
+SAME = {"DECOLORE_OLD_FERRY": "DECOLORE_FERRY"}
 VIEW_KEYS = list(SAME)   # (the old ferry opens this map too)
 ROUTES = []
 # the Queen's course: once round the lagoon
@@ -425,6 +428,16 @@ def fields(q):
     q.fill([(-6, 2), (24, 2), (21, -7), (-3, -7)], (226, 192, 100)); [q.line([(k * 6, 2), (k * 5.4 + 1, -7)], (184, 146, 66), 255) for k in range(0, 4)]
 
 
+@mark(46, 72, 1.0)
+def maison(q):
+    """The Paladin Tower: X's Battle Maison, white with blue roofs and gold trim, its tall middle tower flying a pennant."""
+    q.fill([(-20, 0), (20, 0), (20, -16), (-20, -16)], WHITE); q.fill([(-22, -15), (22, -15), (17, -22), (-17, -22)], BLUE)
+    [q.fill([(x - 1.6, -2), (x + 1.6, -2), (x + 1.6, -11), (x - 1.6, -11)], GLASS) for x in (-15, -9, 9, 15)]
+    q.fill([(-7, 0), (7, 0), (7, -42), (-7, -42)], CREAM); q.fill([(-8, -41), (8, -41), (8, -44), (-8, -44)], GOLD); q.fill([(-8, -44), (8, -44), (0, -58)], BLUE)
+    [q.fill([(-3.4, y), (3.4, y), (3.4, y - 6), (-3.4, y - 6)], GLASS) for y in (-18, -28)]; q.fill([(-3, 0), (3, 0), (3, -8), (-3, -8)], DARK)
+    q.line([(0, -58), (0, -66)], WOOD, 255, 2); q.fill([(1, -66), (10, -63), (1, -60)], RED)
+
+
 @mark(86, 58, 1.0)
 def queen(q):
     """The Decolore Queen, white and gold, under way."""
@@ -436,7 +449,7 @@ _PUT = (("crags", "honey", 24, 40), ("meadow", "honey", 49, 28), ("honeytown", "
         ("masts", "torom", 46, 48), ("torom", "torom", 46, 86), ("cove", "pirates", 59, 42), ("resort", "pirates", 59, 66), ("guard", "pirates", 23, 77), ("butterfree", "wayfarer", 42, 56),
         ("waytown", "wayfarer", 42, 80), ("capaport", "capacia", 49, 38), ("shrine", "capacia", 28, 78), ("farm", "harvest", 43, 58), ("harvtown", "harvest", 46, 84), ("museum", "frond", 39, 62),
         ("star", "deserted", 45, 46), ("wreck", "deserted", 42, 96), ("greatcave", "caveisle", 43, 48), ("cavehut", "caveisle", 47, 84), ("comet", "cometisle", 42, 64), ("dome", "observatory", 46, 42),
-        ("obstown", "observatory", 43, 90), ("den", "exploud", 38, 50), ("picnic", "exploud", 46, 76), ("light", "paladin", 26, 44), ("arena", "paladin", 62, 64), ("palatown", "paladin", 48, 88), ("fields", "paladin", 107, 76))
+        ("obstown", "observatory", 43, 90), ("den", "exploud", 38, 50), ("picnic", "exploud", 46, 76), ("light", "paladin", 26, 44), ("arena", "paladin", 62, 64), ("palatown", "paladin", 48, 88), ("fields", "paladin", 107, 76), ("maison", "tower", 17, 18))
 MARKS = {k: globals()[k] for k, *_ in _PUT} | {"queen": queen}
 LANDMARKS = [(k, *T(i, x, y)) for k, i, x, y in _PUT] + [("queen", 752, 344)]
 
