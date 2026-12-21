@@ -6398,6 +6398,10 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
     def _player_img(self):
         """You on the map: your trainer's Journeys overworld sprite (yours, else a boy's or a girl's),
         facing the way you go, its feet moving while you step. On the round stones: your wheelie (still) and hop."""
+        _lift = getattr(self.game, "fly_lift", None)   # (Fly's scene lifting you out of the map, or setting you down: 12-20)
+        if _lift:
+            from src.states.systems import fly_scene as _fly
+            return _fly.stand_in(self, _lift)
         from src.world import paldea_synchro as _syn   # (Paldea G11, 12-15: synced with your lead in the Terarium - you're it)
         if _syn.on(self) and self.lead() is not None:
             _me = self._follower_img(self.lead(), self.facing)
@@ -6672,6 +6676,8 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
         it carries you (Kanto: rides.on_partner, 12-12)."""
         from src.pokemon import rowdy
         from src.world import rides, paldea_synchro
+        if getattr(self.game, "fly_lift", None):   # (in its Ball while Fly's scene carries you)
+            return None
         if rides.on_partner(self) or paldea_synchro.on(self):   # (synced: it's you - Paldea G11, 12-15)
             return None
         if getattr(self, "_lg", None):   # (out on Let's Go: src/world/lets_go.py)
@@ -6790,6 +6796,9 @@ class DungeonState(WildWalkUps, RouteLive, OverworldBattles, PlayState):
             draw_frame(screen, view)
             return
         self._draw_weather(screen, view)
+        if getattr(self.game, "fly_bare", False):   # (Fly's scene: the map alone in its frame - src/states/systems/fly_scene.py)
+            draw_frame(screen, view)
+            return
         self._draw_rest(screen, view, fonts, at)
         from src.world import funfest as _ff
         _ff.hud(self.game, screen)   # (a Funfest Mission's name, score and time, over everything)
