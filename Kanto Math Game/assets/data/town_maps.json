@@ -512546,7 +512546,7 @@
      "cccccccccccN.........ccccccccccc",
      "ccccccccccc..........ccccccccccc",
      "cccccccccccc........cccccccccccc",
-     "ccccccccccc..........ccccccccccc",
+     "ccccccccccc.......N..ccccccccccc",
      "ccccccccccc..........ccccccccccc",
      "ccccccccccc.c......c.ccccccccccc",
      "ccccccccccc.c......c.ccccccccccc",
@@ -513785,34 +513785,72 @@
      ],
      [
       {
-       "text": "Decolore ferry sailor",
+       "text": "Porter",
        "action": "EVENT",
        "event": {
         "lines": [
-         "The ferry to the Decolore Islands only sails for Trainers who've beaten the Champion."
+         "Porter: The Decolore Queen only sails for Trainers who've beaten the Champion."
         ]
        },
+       "_look": "sheet:b2_c71.png",
        "condition": [
         "not:beat_unova_champion"
-       ],
-       "_look": "sheet:b2_c71.png"
+       ]
       },
       {
-       "text": "Decolore ferry sailor ",
+       "text": "Porter ",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "Porter: The Decolore Queen sails for the Decolore Islands today! May I see your ticket?",
+         "Porter: No ticket? Oh dear, we're all booked up. Though I heard someone down the pier is giving some away..."
+        ]
+       },
+       "_look": "sheet:b2_c71.png",
+       "condition": [
+        "beat_unova_champion",
+        "not:dc_ticket"
+       ]
+      },
+      {
+       "text": "Porter  ",
        "action": "EVENT",
        "condition": [
-        "beat_unova_champion"
+        "beat_unova_champion",
+        "dc_ticket"
        ],
        "_look": "sheet:b2_c71.png",
        "event": {
         "lines": [
-         "Sailing for the colorful Decolore Islands! All aboard!"
+         "Porter: A first-class ticket! Welcome, welcome. All aboard the Decolore Queen!"
         ],
         "heal": true,
         "travel": "DECOLORE_FERRY"
        }
       }
      ],
+     {
+      "text": "Show assistant",
+      "action": "EVENT",
+      "_look": "sheet:g5_rita.png",
+      "condition": [
+       "beat_unova_champion",
+       "not:dc_ticket"
+      ],
+      "event": {
+       "lines": [
+        "Assistant: Looking for the Decolore Queen? It's your lucky day! Holo Caster News is giving away VIP tickets!",
+        "Assistant: And the VIP boat is boarding right now. No, not that one. The... cosy one, round the back. Hurry, hurry!"
+       ],
+       "flag": "dc_ferry_lured",
+       "travel": "DECOLORE_OLD_FERRY",
+       "land_floor": [
+        1,
+        7,
+        6
+       ]
+      }
+     },
      {
       "text": "Man by the rail",
       "action": "EVENT",
@@ -3140474,13 +3140512,13 @@
    "oooooooooooooooooooooooooooosc.cssssoooooooooooooooooooooooooooooooo",
    "ooooooooooooooooooooooooooooo...oooooooooooooooooooooooooooooooooooo",
    "ooooooooooooooooooooooooooooo...oooooooooooooooooooooooooooooooooooo",
-   "ooooooooooooooooooooooooooooo...oooooooooooooooooooooooooooooooooooo",
-   "ooooooooooooooooooooooooooooo...oooooooooooooooooooooooooooooooooooo",
-   "ooooooooooooooooooooooooooooo...oooooooooooooooooooooooooooooooooooo",
-   "ooooooooooooooooooooooooooooo...oooooooooooooooooooooooooooooooooooo",
-   "ooooooooooooooooooooooooooooo...oooooooooooooooooooooooooooooooooooo",
-   "ooooooooooooooooooooooooooooovvvoooooooooooooooooooooooooooooooooooo",
-   "ooooooooooooooooooooooooooooocccoooooooooooooooooooooooooooooooooooo"
+   "ooooooooooooooooooooooooooooo...ooocccccccccccccoooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooo...ooocccccccccccccoooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooo...ooocccccccccccccoooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooo...ooocccccccccccccoooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooo...ooocccccccccccccoooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooovvvooocccccccccccccoooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooocccooocccccccccccccoooooooooooooooooooo"
   ],
   "signs": [
    [
@@ -3140568,7 +3140606,8 @@
       "gift_item": {
        "ORAN_BERRY": 1
       }
-     }
+     },
+     "draw": "none"
     },
     {
      "text": "Rose bush",
@@ -3140582,7 +3140621,8 @@
      "no_tag": true,
      "condition": [
       "not:dc_honey_asked"
-     ]
+     ],
+     "draw": "none"
     },
     {
      "text": "Rose bush",
@@ -3140596,7 +3140636,8 @@
      "no_tag": true,
      "condition": [
       "dc_honey_oran"
-     ]
+     ],
+     "draw": "none"
     }
    ],
    {
@@ -3140625,7 +3140666,7 @@
     "event": {
      "lines": [
       "Porter: Welcome to Honey Island, first stop of the Decolore cruise!",
-      "Porter: Walk to the end of the dock whenever you'd like to sail on."
+      "Porter: Walk to the end of the dock whenever you'd like to go back aboard the Decolore Queen."
      ]
     },
     "_look": "sheet:b2_c71.png"
@@ -3142771,7 +3142812,8 @@
       "gift_item": {
        "PECHA_BERRY": 1
       }
-     }
+     },
+     "draw": "none"
     },
     {
      "text": "Rose bed",
@@ -3142785,7 +3142827,8 @@
      "no_tag": true,
      "condition": [
       "not:dc_honey_asked"
-     ]
+     ],
+     "draw": "none"
     },
     {
      "text": "Rose bed",
@@ -3142799,7 +3142842,8 @@
      "no_tag": true,
      "condition": [
       "dc_honey_pecha"
-     ]
+     ],
+     "draw": "none"
     }
    ],
    [
@@ -3142881,7 +3142925,8 @@
       "gift_item": {
        "CHERI_BERRY": 1
       }
-     }
+     },
+     "draw": "none"
     },
     {
      "text": "Rose bed",
@@ -3142895,7 +3142940,8 @@
      "no_tag": true,
      "condition": [
       "not:dc_honey_asked"
-     ]
+     ],
+     "draw": "none"
     },
     {
      "text": "Rose bed",
@@ -3142909,7 +3142955,8 @@
      "no_tag": true,
      "condition": [
       "dc_honey_cheri"
-     ]
+     ],
+     "draw": "none"
     }
    ],
    {
@@ -3143241,5 +3143288,935 @@
    "Bug Catcher Wes"
   ],
   "split": true
+ },
+ "DECOLORE_FERRY": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccc.cccccccccccccccccc",
+   "ccccccccccccccccccc....ccccccccccccccccc",
+   "cccccccccccccccccc......cccccccccccccccc",
+   "ccccccccccccccccc........ccccccccccccccc",
+   "cccccccccccccccc.........ccccccccccccccc",
+   "ccccccccccccccc.....X.....cccccccccccccc",
+   "ccccccccccccccc............ccccccccccccc",
+   "cccccccccccccc.............ccccccccccccc",
+   "cccccccccccccc..............cccccccccccc",
+   "ccccccccccccc...........N...cccccccccccc",
+   "ccccccccccccc................ccccccccccc",
+   "cccccccccccc.................ccccccccccc",
+   "cccccccccccc......cccccc......cccccccccc",
+   "cccccccccccc....cccccccccc....cccccccccc",
+   "cccccccccccc..cccccccccccccc..cccccccccc",
+   "cccccccccccc.cccccccccccccccc.cccccccccc",
+   "ccccccccccc..cccccccccccccccc.cccccccccc",
+   "ccccccccccc..ccccccccccccccccNcccccccccc",
+   "ccccccccccc..cccccccccccccccc.cccccccccc",
+   "ccccccccccc..cccccc...ccccccc.cccccccccc",
+   "ccccccccccc..cccc........cccc.cccccccccc",
+   "ccccccccccc..cc............cc.cccccccccc",
+   "ccccccccccc..cc............cc.cccccccccc",
+   "ccccccccccc..cc...N........cc.cccccccccc",
+   "ccccccccccc..cc............cc.cccccccccc",
+   "ccccccccccc..cc.....cc.....cc.cccccccccc",
+   "ccccccccccc..cc....cccc....cc.cccccccccc",
+   "ccccccccccc..cc....cccc....cc.cccccccccc",
+   "ccccccccccc..cc....ccc.....cc.cccccccccc",
+   "ccccccccccc..cc............cc.cccccccccc",
+   "ccccccccccc..cc............cc.cccccccccc",
+   "ccccccccccc..cc...........Xcc.cccccccccc",
+   "ccccccccccc..cc.ccc........cc.cccccccccc",
+   "ccccccccccc..cc.ccc.cc.....cc.cccccccccc",
+   "ccccccccccc..cc.ccc.cc.....cc.cccccccccc",
+   "ccccccccccc..cc............cc.cccccccccc",
+   "ccccccccccc..cc............cc.cccccccccc",
+   "ccccccccccc..cc............ccXcccccccccc",
+   "ccccccccccc..cc....ccc.....cc.cccccccccc",
+   "ccccccccccc..cc....cccc....cc.cccccccccc",
+   "ccccccccccc..cc....cccc....cc.cccccccccc",
+   "ccccccccccc..cc....ccc.....cc.cccccccccc",
+   "ccccccccccc..cc....cDc.....cc.cccccccccc",
+   "ccccccccccc..cc............cc.cccccccccc",
+   "ccccccccccc..cc............cc.cccccccccc",
+   "ccccccccccc..cc.X......ccc.cc.cccccccccc",
+   "ccccccccccc..cc.....c..ccc.cc.cccccccccc",
+   "ccccccccccc..cc........ccc.cc.cccccccccc",
+   "ccccccccccc..cc............cc.cccccccccc",
+   "ccccccccccc..cc........N...cc.cccccccccc",
+   "ccccccccccc..ccc.........cccc.cccccccccc",
+   "ccccccccccc..cccccc....cccccc.cccccccccc",
+   "ccccccccccc..cccccc....cccccc.cccccccccc",
+   "ccccccccccc..cccccc....cccccc.cccccccccc",
+   "ccccccccccc..ccc.........cccc.cccccccccc",
+   "ccccccccccc..cc............cc.cccccccccc",
+   "ccccccccccc..cc.........N.cc..cccccccccc",
+   "ccccccccccc...cc..........cc..cccccccccc",
+   "ccccccccccc...ccc........ccc..cccccccccc",
+   "ccccccccccc.N..ccc......ccc...cccccccccc",
+   "ccccccccccc.....cccccccccc....cccccccccc",
+   "cccccccccccc.....cADABDBc.....cccccccccc",
+   "cccccccccccc..................cccccccccc",
+   "cccccccccccc...ccc.cccc.ccc..ccccccccccc",
+   "ccccccccccccc..ccc.ccccNccc..ccccccccccc",
+   "ccccccccccccc..ccc.cccc.ccc..ccccccccccc",
+   "cccccccccccccc.....cccc.....cccccccccccc",
+   "ccccccccccccccc...X....N...ccccccccccccc",
+   "cccccccccccccccc..........cccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "signs": [],
+  "people": [
+   {
+    "text": "Boy at the bow",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "I'm the king of the... Hey, no laughing! Everyone does it!"
+     ]
+    },
+    "_look": "sheet:b2_c8.png"
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not dc_item_queen_1",
+    "event": {
+     "lines": [
+      "You found a Luxury Ball!"
+     ],
+     "gift_item": {
+      "LUXURY_BALL": 1
+     },
+     "flag": "dc_item_queen_1"
+    }
+   },
+   {
+    "text": "Captain",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Captain: The islands change colour with the seasons. That's why they're called the Decolore Islands!",
+      "Captain: Honey Island first, then on from island to island. New ports open as you see the old ones."
+     ]
+    },
+    "_look": "sheet:b2_c107.png"
+   },
+   [
+    {
+     "text": "Blimp pilot",
+     "action": "EVENT",
+     "_look": "sheet:b2_c72.png",
+     "condition": [
+      "beat_champion"
+     ],
+     "event": {
+      "lines": [
+       "Pilot: My blimp's tied up overhead. I fly from this deck to Vermilion City, in Kanto. Coming?"
+      ],
+      "ask": "FLY WHERE?",
+      "cancel": [
+       "Pilot: The wind's good all day. Just say the word."
+      ],
+      "heal": true,
+      "travel_choices": [
+       {
+        "text": "Vermilion City",
+        "to": "VERMILLION_CITY",
+        "requires": [],
+        "ride": "oi_blimp",
+        "land": [
+         "harbor",
+         32,
+         9
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "text": "Blimp pilot",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Pilot: My blimp flies from this deck to Vermilion City, in Kanto. I only take Kanto Champions, though!"
+      ]
+     },
+     "_look": "sheet:b2_c72.png",
+     "condition": [
+      "not:beat_champion"
+     ]
+    }
+   ],
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "flag_condition": "not dc_item_queen_2",
+    "event": {
+     "lines": [
+      "You found Soft Sand!"
+     ],
+     "gift_item": {
+      "SOFT_SAND": 1
+     },
+     "flag": "dc_item_queen_2"
+    }
+   },
+   {
+    "text": "Woman at the rail",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Wingull and Ducklett have followed us all the way from Castelia. Look, there they go!"
+     ]
+    },
+    "_look": "sheet:b2_c22.png"
+   },
+   {
+    "text": "Oshawott",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Oshawott: Osha! Osha-wott!",
+      "(It's waiting for its turn in the pool.)"
+     ]
+    },
+    "_look": "mon:501"
+   },
+   {
+    "text": "Porter",
+    "action": "EVENT",
+    "_look": "sheet:b2_c71.png",
+    "event": {
+     "lines": [
+      "Porter: Welcome aboard the Decolore Queen! Where shall we sail?"
+     ],
+     "ask": "SAIL WHERE?",
+     "cancel": [
+      "Porter: Then enjoy the sea air. The lounge is open all day!"
+     ],
+     "travel_choices": [
+      {
+       "text": "Honey Island",
+       "to": "HONEY_ISLAND",
+       "requires": [],
+       "land": [
+        null,
+        30,
+        49
+       ]
+      },
+      {
+       "text": "Scalchop Island",
+       "to": "SCALCHOP_ISLAND",
+       "requires": [
+        "visited_HONEY_ISLAND"
+       ]
+      },
+      {
+       "text": "Grand Spectrala Island",
+       "to": "GRAND_SPECTRALA_ISLAND",
+       "requires": [
+        "visited_SCALCHOP_ISLAND"
+       ]
+      },
+      {
+       "text": "Torom Island",
+       "to": "TOROM_ISLAND",
+       "requires": [
+        "visited_GRAND_SPECTRALA_ISLAND"
+       ]
+      },
+      {
+       "text": "Pirate Isles",
+       "to": "DECOLORE_PIRATE_ISLES",
+       "requires": [
+        "visited_TOROM_ISLAND"
+       ]
+      },
+      {
+       "text": "Wayfarer Island",
+       "to": "WAYFARER_ISLAND",
+       "requires": [
+        "visited_DECOLORE_PIRATE_ISLES"
+       ]
+      },
+      {
+       "text": "Capacia Island",
+       "to": "CAPACIA_ISLAND",
+       "requires": [
+        "visited_WAYFARER_ISLAND"
+       ]
+      },
+      {
+       "text": "Harvest Island",
+       "to": "HARVEST_ISLAND",
+       "requires": [
+        "visited_CAPACIA_ISLAND"
+       ]
+      },
+      {
+       "text": "Frond Island",
+       "to": "FROND_ISLAND",
+       "requires": [
+        "visited_HARVEST_ISLAND"
+       ]
+      },
+      {
+       "text": "Cave Island",
+       "to": "CAVE_ISLAND",
+       "requires": [
+        "visited_FROND_ISLAND"
+       ]
+      },
+      {
+       "text": "Paladin Island",
+       "to": "PALADIN_ISLAND",
+       "requires": [
+        "visited_CAVE_ISLAND"
+       ]
+      },
+      {
+       "text": "Castelia City",
+       "to": "CASTELIA_CITY",
+       "requires": [],
+       "land": [
+        "prime_pier",
+        12,
+        15
+       ]
+      }
+     ]
+    }
+   }
+  ],
+  "roofs": {
+   "_picture": {
+    "f": "dc_ground/DECOLORE_QUEEN.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "exits": {},
+  "edge_to": {},
+  "buildings": {
+   "A": "house",
+   "B": "house"
+  },
+  "rooms": {
+   "lounge": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "ccc........ccccccccccccccccccccccccccccc",
+     "cc........N.cccccccccccccccccccccccccccc",
+     "cc..cc..cc..cccccccccccccccccccccccccccc",
+     "cc.Ncc..cc..ccccccczcccccccccccccccccccc",
+     "cc..cc.Ncc..ccccccc.cccccccccccccccccccc",
+     "cc..cc..cc..ccccccc.cccccccccccccccccccc",
+     "cc..cc..cc..........cccccccccccccccccccc",
+     "cc...........N......cccccccccccccccccccc",
+     "cc..................cccccccccccccccccccc",
+     "ccccccccccccc..ccccccccccccccccccccccccc",
+     "ccccccccccccccvccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:19,68",
+     "z": "OUT:20,49"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_SEAFOLK_ROOM_293.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Old sailor's wife",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The stairs by the kitchen go up to the sun deck. Mind your head!"
+       ]
+      },
+      "_look": "sheet:b2_c45.png"
+     },
+     {
+      "text": "Passenger by the window",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "The Paladin Tournament is at the last island. I'm sailing all the way just to watch!"
+       ]
+      },
+      "_look": "sheet:b2_c29.png"
+     },
+     {
+      "text": "Passenger with a tablet",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "That reporter from Kalos is on again. Malva! She's covering the islands for Holo Caster News.",
+        "She's so charming. You'd never guess she's one of the strongest Trainers in Kalos."
+       ]
+      },
+      "_look": "sheet:b2_c36.png"
+     },
+     {
+      "text": "Lounge cook",
+      "action": "EVENT",
+      "_look": "sheet:b2_c66.png",
+      "event": {
+       "lines": [
+        "Cook: Welcome to the lounge! Lunch is on the house. Something for the road?"
+       ],
+       "heal": true,
+       "stock": [
+        "FRESH_WATER",
+        "SODA_POP",
+        "LEMONADE",
+        "MOOMOO_MILK",
+        "HONEY"
+       ]
+      }
+     }
+    ],
+    "signs": [],
+    "hidden": {
+     "8,10": "TOTEM_STICKER"
+    },
+    "title": "Lounge"
+   },
+   "your_cabin": {
+    "theme": "room",
+    "art": [
+     "cccccccccccc",
+     "cccccccccccc",
+     "cccccccccccc",
+     "ccc.cccccccc",
+     "ccc..ccccccc",
+     "ccc..N...ccc",
+     "ccc....N.ccc",
+     "ccc.....cccc",
+     "cc........cc",
+     "cc...v....cc",
+     "cccccccccccc",
+     "cccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:22,68"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_ROUTE8_ROOM_142.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Your bed",
+      "action": "EVENT",
+      "_look": "unseen",
+      "no_tag": true,
+      "event": {
+       "lines": [
+        "(Your own cabin! You and your Pokemon take a long nap to the sound of the waves...)"
+       ],
+       "heal": true
+      },
+      "draw": "none"
+     },
+     {
+      "text": "Cabin steward",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Steward: This is your cabin for the whole cruise. The bed's just been made!"
+       ]
+      },
+      "_look": "sheet:b2_c71.png"
+     }
+    ],
+    "signs": [],
+    "title": "Your Cabin"
+   }
+  },
+  "inside": {
+   "19,68": "lounge",
+   "20,49": "lounge",
+   "22,68": "your_cabin"
+  },
+  "hidden": {
+   "12,40": "PEARL"
+  },
+  "moves": {
+   "20,12": {
+    "m": "face",
+    "d": "d",
+    "s": 4
+   },
+   "29,44": {
+    "m": "face",
+    "d": "d",
+    "s": 4
+   },
+   "16,52": {
+    "m": "face",
+    "d": "d",
+    "s": 4
+   },
+   "26,38": {
+    "m": "face",
+    "d": "l",
+    "s": 4
+   },
+   "18,74": {
+    "m": "face",
+    "d": "u",
+    "s": 2
+   }
+  },
+  "arrive": {
+   "HONEY_ISLAND": [
+    20,
+    74
+   ],
+   "CASTELIA_CITY": [
+    20,
+    74
+   ],
+   "VERMILLION_CITY": [
+    19,
+    56
+   ]
+  },
+  "trainer_spots": [
+   "Sailor Moby",
+   "Tourist Mae",
+   "Gentleman Percy",
+   "Rich Boy Lance",
+   "Swimmer Coral"
+  ],
+  "split": true,
+  "landings": [
+   [
+    20,
+    74
+   ]
+  ]
+ },
+ "DECOLORE_OLD_FERRY": {
+  "art": [
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc",
+   "ccccccc.........cccccccc",
+   "cccccc..cccccccc..cccccc",
+   "cccccc..cccccccc..cccccc",
+   "cccccc..cccccccc..cccccc",
+   "cccccc..cccccccc..cccccc",
+   "cccccc..cccccccc..cccccc",
+   "cccccc..ccADAccc..cccccc",
+   "cccccc.N..........cccccc",
+   "cccccc.........N.ccccccc",
+   "cccccccc........cccccccc",
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc"
+  ],
+  "signs": [],
+  "people": [
+   {
+    "text": "Camera operator",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Camera operator: Still rolling!"
+     ]
+    },
+    "_look": "sheet:g5_hoenn_cameraman.png",
+    "condition": [
+     "dc_ferry_free",
+     "not:dc_ferry_crew"
+    ]
+   },
+   [
+    {
+     "text": "Show assistant",
+     "action": "EVENT",
+     "condition": [
+      "dc_ferry_free",
+      "not:dc_ferry_crew"
+     ],
+     "_look": "sheet:g5_rita.png",
+     "_from_event": "dc_ferry_crew",
+     "event": {
+      "lines": [
+       "Assistant: From the top! Escaped Trainer, take two!"
+      ]
+     }
+    },
+    {
+     "text": "Ferry owner",
+     "action": "EVENT",
+     "_look": "sheet:b2_c28.png",
+     "condition": [
+      "dc_ferry_crew"
+     ],
+     "event": {
+      "lines": [
+       "Old sailor: I'm so sorry! They hired my old tub for a comedy show. Nobody said a word about locking people in!",
+       "Old sailor: They took off in a speedboat. But the lady dropped this: a real Decolore Queen ticket, first class!",
+       "Old sailor: You keep it. You've earned it. Now let me take you back to Castelia."
+      ],
+      "gift_item": {
+       "DECOLORE_TICKET": 1
+      },
+      "flag": "dc_ticket",
+      "heal": true,
+      "travel": "CASTELIA_CITY",
+      "land": [
+       "prime_pier",
+       13,
+       16
+      ]
+     }
+    }
+   ]
+  ],
+  "roofs": {
+   "_picture": {
+    "f": "dc_ground/OLD_FERRY.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "exits": {},
+  "edge_to": {},
+  "buildings": {
+   "A": "house"
+  },
+  "rooms": {
+   "cabin": {
+    "theme": "room",
+    "art": [
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccc...Ncccccccccccccccccccccccccccccc",
+     "ccccvN...ccccccccccccccccccccccccccccccc",
+     "cccc....Nccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc",
+     "cccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:11,13"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "sm_ground/A_SEAFOLK_ROOM_292.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     [
+      {
+       "text": "Old bunk",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "dc_ferry_lured",
+        "not:dc_ferry_note"
+       ],
+       "event": {
+        "lines": [
+         "(There's a note under the pillow.)",
+         "\"Spare key's behind the life ring. Don't tell the captain I lost the other one again.\""
+        ],
+        "flag": "dc_ferry_note"
+       },
+       "draw": "none"
+      },
+      {
+       "text": "Old bunk",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(A lumpy old bunk. It smells of fish.)"
+        ]
+       },
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "dc_ferry_note"
+       ],
+       "draw": "none"
+      }
+     ],
+     [
+      {
+       "text": "Cabin door",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "dc_ferry_key",
+        "not:dc_ferry_free"
+       ],
+       "event": {
+        "lines": [
+         "(The spare key turns with a horrible squeak... Click! The door is open!)"
+        ],
+        "flag": "dc_ferry_free"
+       },
+       "draw": "none"
+      },
+      {
+       "text": "Cabin door",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(It's locked from the outside. Through the door you can hear giggling.)",
+         "(There must be a spare key in here somewhere.)"
+        ]
+       },
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "not:dc_ferry_key"
+       ],
+       "draw": "none"
+      }
+     ],
+     [
+      {
+       "text": "Life ring",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(A life ring hangs on the wall. The name on it isn't \"Decolore Queen\". It's \"Soggy Sally\".)"
+        ]
+       },
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "not:dc_ferry_note"
+       ],
+       "draw": "none"
+      },
+      {
+       "text": "Life ring",
+       "action": "EVENT",
+       "_look": "unseen",
+       "condition": [
+        "dc_ferry_note",
+        "not:dc_ferry_key"
+       ],
+       "event": {
+        "lines": [
+         "(You reach behind the life ring... Found it! A rusty spare key.)"
+        ],
+        "flag": "dc_ferry_key"
+       },
+       "draw": "none"
+      },
+      {
+       "text": "Life ring",
+       "action": "EVENT",
+       "event": {
+        "lines": [
+         "(\"Soggy Sally\".)"
+        ]
+       },
+       "_look": "unseen",
+       "no_tag": true,
+       "condition": [
+        "dc_ferry_key"
+       ],
+       "draw": "none"
+      }
+     ]
+    ],
+    "signs": [],
+    "hidden": {
+     "6,5": "TOTEM_STICKER"
+    },
+    "title": "Old Ferry",
+    "scenes": [
+     {
+      "trigger": "enter",
+      "condition": [
+       "dc_ferry_lured",
+       "not:dc_ferry_locked"
+      ],
+      "flag": "dc_ferry_locked",
+      "cast": [],
+      "call": [
+       "(What a dump! This can't be the Decolore Queen...)",
+       "(SLAM! Click!)",
+       "Assistant: And that's the door! \"Trainer locked in a cabin\", take one. Smile, you're on Holo Caster News!",
+       "(You're locked in! Better look around for a way out.)"
+      ]
+     }
+    ]
+   }
+  },
+  "inside": {
+   "11,13": "cabin"
+  },
+  "scenes": [
+   {
+    "trigger": {
+     "zone": [
+      6,
+      14,
+      17,
+      16
+     ]
+    },
+    "condition": [
+     "dc_ferry_free",
+     "not:dc_ferry_caught"
+    ],
+    "flag": "dc_ferry_caught",
+    "cast": [
+     {
+      "person": "Show assistant",
+      "face": "l",
+      "lines": [
+       "Assistant: Hey! You weren't supposed to get out until after the commercial break!",
+       "Camera operator: Keep going, this is gold. \"Angry Trainer on a boat\"!",
+       "Assistant: It's all in fun! The Decolore Queen sails without you, we film your sad little face, everybody laughs...",
+       "Assistant: No? Fine. Then give our viewers a battle!"
+      ]
+     }
+    ],
+    "then": "event:dc_ferry_crew"
+   }
+  ],
+  "trainer_spots": [],
+  "split": true,
+  "landings": [
+   [
+    11,
+    14
+   ]
+  ]
  }
 }

@@ -1,8 +1,28 @@
 {
   "STORY_PROGRESSION": {
+    "DECOLORE_OLD_FERRY": {
+      "area_type": "wild_route",
+      "route_name": "Old Ferry",
+      "region": "UNOVA",
+      "level": 54,
+      "subregion": "DECOLORE",
+      "battle_type": "ocean",
+      "min_rounds": 0,
+      "trainer_pool": [],
+      "route_menu": [
+        {
+          "text": "Castelia City",
+          "action": "EXIT",
+          "target_area": "CASTELIA_CITY",
+          "condition": "can_exit",
+          "color": "RED"
+        }
+      ],
+      "next_area": "CASTELIA_CITY"
+    },
     "DECOLORE_FERRY": {
       "area_type": "wild_route",
-      "route_name": "Decolore Ferry",
+      "route_name": "Decolore Queen",
       "region": "UNOVA",
       "level": 57,
       "subregion": "DECOLORE",
@@ -81,22 +101,6 @@
           "action": "TRAINER",
           "condition": "has_trainers",
           "color": "GREEN"
-        },
-        {
-          "text": "WATCH THE WAVES",
-          "action": "EVENT",
-          "color": "GOLD",
-          "event": {
-            "lines": [
-              "Wingull and Ducklett glide alongside the ferry.",
-              "The captain says the islands' colors change with the seasons. That's why they're called Decolore!"
-            ]
-          }
-        },
-        {
-          "text": "REST IN CABIN",
-          "action": "REST",
-          "color": "BLUE"
         },
         {
           "text": "Honey Island",
@@ -1736,6 +1740,79 @@
     }
   },
   "JOURNAL_MISSIONS": [
+    {
+      "id": "decolore_m0",
+      "type": "MAIN",
+      "title": "All Aboard",
+      "description": "The Decolore Queen sails from Castelia City's Prime Pier to a string of colorful islands. All you need is a ticket.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "past_hall_of_fame",
+        "flag_not": "visited_HONEY_ISLAND"
+      },
+      "completed_flag": "visited_HONEY_ISLAND",
+      "target": "CASTELIA_CITY",
+      "region": "UNOVA",
+      "steps": [
+        {
+          "area": "CASTELIA_CITY",
+          "room": "prime_pier",
+          "at": [
+            18,
+            17
+          ],
+          "label": "Free VIP tickets",
+          "done": "dc_ferry_lured"
+        },
+        {
+          "area": "DECOLORE_OLD_FERRY",
+          "room": "cabin",
+          "at": [
+            9,
+            5
+          ],
+          "label": "A way out of the cabin",
+          "done": "dc_ferry_free"
+        },
+        {
+          "area": "DECOLORE_OLD_FERRY",
+          "at": [
+            15,
+            15
+          ],
+          "label": "The TV crew",
+          "done": "dc_ferry_crew"
+        },
+        {
+          "area": "DECOLORE_OLD_FERRY",
+          "at": [
+            15,
+            15
+          ],
+          "label": "The ferry's owner",
+          "done": "dc_ticket"
+        },
+        {
+          "area": "CASTELIA_CITY",
+          "room": "prime_pier",
+          "at": [
+            11,
+            14
+          ],
+          "label": "Porter of the Decolore Queen",
+          "done": "visited_DECOLORE_FERRY"
+        },
+        {
+          "area": "DECOLORE_FERRY",
+          "at": [
+            23,
+            74
+          ],
+          "label": "Porter, by the stern rail",
+          "done": "visited_HONEY_ISLAND"
+        }
+      ]
+    },
     {
       "id": "decolore_m1",
       "type": "MAIN",

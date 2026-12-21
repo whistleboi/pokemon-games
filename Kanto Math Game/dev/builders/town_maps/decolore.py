@@ -10,6 +10,8 @@ import importlib
 import json
 import os
 
+from town_maps.decolore_pier import CREW, LURED, PASS, STEWARD
+
 GEO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "decolore_geo.json"), encoding="utf-8"))
 SCENE = {"UNOVA_ROUTE_24": "ROUTE_24"}   # (area key -> its scene's name, where they differ)
 AREA = {v: k for k, v in SCENE.items()}
@@ -40,8 +42,9 @@ def _bush(berry, item, flag, asked, rose):
 class Map:
     """One map being filled: people, balls, signs and trainers by tile, in any order; done() writes the lists in reading order."""
 
-    def __init__(self, key, seams=None):
-        g = GEO[SCENE.get(key, key)]
+    def __init__(self, key, seams=None, scene=None):
+        self.scene = scene or SCENE.get(key, key)
+        g = GEO[self.scene]
         self.key, self.g, self.rows = key, g, [list(r) for r in g["rows"]]
         self.at, self.m = {}, {"exits": {}, "edge_to": {}, "buildings": {}, "rooms": {}, "inside": {}, "hidden": {}, "scenes": []}
         for other, letters in (seams or {}).items():   # (a way out over land and one over the sea, each tile with its partner)
@@ -95,7 +98,7 @@ class Map:
             self.rows[y][x] = c
         got = lambda ch: [w for (x, y), (c, w) in sorted(self.at.items(), key=lambda q: (q[0][1], q[0][0])) if c == ch]
         m = {"art": ["".join(r) for r in self.rows], "signs": got("!"), "people": got("N"),
-             "roofs": {"_picture": {"f": "dc_ground/%s.png" % SCENE.get(self.key, self.key), "at": [0, 0], "px": 32},
+             "roofs": {"_picture": {"f": "dc_ground/%s.png" % self.scene, "at": [0, 0], "px": 32},
                        "_buildings_in_picture": True, "_signs_in_picture": True, "_shadows": True}}
         m.update({k: v for k, v in self.m.items() if v or k in ("exits", "edge_to")})
         if route:
@@ -104,8 +107,9 @@ class Map:
         return m
 
 
-def _room(region, town, name, people, title=None):
-    """A room already in the game, with our own people: people(rows) -> [(x, y, option(s))]."""
+def _room(region, town, name, people, title=None, outs=None):
+    """A room already in the game, with our own people: people(rows) -> [(x, y, option(s))]. outs: {letter: (its tiles, where to)}: other
+    ways out than the one door."""
     src = importlib.import_module("town_maps." + region).MAPS[town]["rooms"][name]
 
     def make(out):
@@ -117,6 +121,13 @@ def _room(region, town, name, people, title=None):
             assert rows[y][x] in ".N", (town, name, x, y, rows[y][x])
             rows[y][x], at[x, y] = "N", opt
         m["art"], m["exits"] = ["".join(r) for r in rows], {"v": out}
+        if outs:
+            m["exits"] = {}
+            for ch, (tiles, to) in outs.items():
+                for x, y in tiles:
+                    rows[y][x] = ch
+                m["exits"][ch] = to
+            m["art"] = ["".join(r) for r in rows]
         m["people"] = [o for _k, o in sorted(at.items(), key=lambda q: (q[0][1], q[0][0]))]
         m.pop("scenes", None)
         if title:
@@ -129,7 +140,7 @@ def _room(region, town, name, people, title=None):
 # The "Holo Caster News" crew's rigged dessert lottery sends you over the mountain (Route 24) to a factory that isn't there:
 # a pit trap, their battle, the Beedrill swarm; the beekeeper's Miltank, paralysed by a Victreebel, needs a remedy of three
 # Berries; Nurse Joy's honey buffet ends it. The coast path up the east beach is the safe way to the meadow, as Joy says.
-CREW, CAMERA = "sheet:g5_rita.png", "sheet:g5_hoenn_cameraman.png"   # (until the Sprites lane's red and black recolours)
+CAMERA = "sheet:g5_hoenn_cameraman.png"   # (until the Sprites lane's red and black recolours)
 TICKET, TRAP, CREW_BEAT, SWARM, ASKED = "dc_honey_lottery", "dc_honey_trap", "dc_honey_crew", "dc_honey_swarm", "dc_honey_asked"
 CHERI, PECHA, ORAN = "dc_honey_cheri", "dc_honey_pecha", "dc_honey_oran"
 MILTANK, DONE = "dc_honey_miltank", "dc_honey_done"
@@ -141,7 +152,7 @@ for _x in (29, 30, 31):
     _town.rows[51][_x] = "c"   # (off the boat you step onto the dock, never past its end into the sea)
 _town.m["exits"]["v"] = "DECOLORE_FERRY"
 _town.person(28, 39, _say("Porter", "Porter: Welcome to Honey Island, first stop of the Decolore cruise!",
-                          "Porter: Walk to the end of the dock whenever you'd like to sail on.", _look="sheet:b2_c71.png"))
+                          "Porter: Walk to the end of the dock whenever you'd like to go back aboard the Decolore Queen.", _look="sheet:b2_c71.png"))
 _town.person(36, 40,
              _do("Show assistant", CREW, [], TICKET, [
                  "Assistant: Step right up! We're from Holo Caster News, and every visitor gets one free lottery ticket!",
@@ -288,4 +299,111 @@ _mead.door("cabin", "house", "cabin", _room("kalos", "SHALOUR_CITY", "house_berr
     (7, 7, _say("Combee", "Combee: Bzzz?", _look="mon:415"))]))
 HONEY_MEADOW = _mead.done(route=True, split=True)
 
-MAPS = {"HONEY_ISLAND": HONEY_ISLAND, "UNOVA_ROUTE_24": UNOVA_ROUTE_24, "HONEY_MEADOW": HONEY_MEADOW}
+# ================================================================================ 2. The Decolore Queen (BW123, D2 12-20)
+# Unova's own cruise liner (Black 2's, at Castelia's Cruise Dock) under way, its deck, sun deck, lounge and cabins; Porter by the
+# stern rail sails you to every island you've earned. First, though, Castelia's Prime Pier: the crew's free "VIP tickets" are for a
+# shabby fake ferry, and you're the one locked in its cabin (kanto_handoff/decolore_map_tools/ship.py makes both ships).
+NOTE, KEY, FREE, FERRY_CREW = "dc_ferry_note", "dc_ferry_key", "dc_ferry_free", "dc_ferry_crew"
+
+
+def _isle(text, to, after, land=None):
+    o = {"text": text, "to": to, "requires": ["visited_" + after] if after else []}
+    if land:
+        o["land"] = land
+    return o
+
+
+_q = Map("DECOLORE_FERRY", scene="DECOLORE_QUEEN")
+_q.person(23, 74, {"text": "Porter", "action": "EVENT", "_look": STEWARD, "event": {
+    "lines": ["Porter: Welcome aboard the Decolore Queen! Where shall we sail?"], "ask": "SAIL WHERE?",
+    "cancel": ["Porter: Then enjoy the sea air. The lounge is open all day!"], "travel_choices": [
+        _isle("Honey Island", "HONEY_ISLAND", None, [None, 30, 49]), _isle("Scalchop Island", "SCALCHOP_ISLAND", "HONEY_ISLAND"),
+        _isle("Grand Spectrala Island", "GRAND_SPECTRALA_ISLAND", "SCALCHOP_ISLAND"), _isle("Torom Island", "TOROM_ISLAND", "GRAND_SPECTRALA_ISLAND"),
+        _isle("Pirate Isles", "DECOLORE_PIRATE_ISLES", "TOROM_ISLAND"), _isle("Wayfarer Island", "WAYFARER_ISLAND", "DECOLORE_PIRATE_ISLES"),
+        _isle("Capacia Island", "CAPACIA_ISLAND", "WAYFARER_ISLAND"), _isle("Harvest Island", "HARVEST_ISLAND", "CAPACIA_ISLAND"),
+        _isle("Frond Island", "FROND_ISLAND", "HARVEST_ISLAND"), _isle("Cave Island", "CAVE_ISLAND", "FROND_ISLAND"),
+        _isle("Paladin Island", "PALADIN_ISLAND", "CAVE_ISLAND"), _isle("Castelia City", "CASTELIA_CITY", None, ["prime_pier", 12, 15])]}})
+_q.trainer(20, 12, "Sailor Moby", "d")
+_q.trainer(28, 44, "Gentleman Percy", "d")
+_q.trainer(16, 52, "Rich Boy Lance", "d")
+_q.trainer(26, 38, "Tourist Mae", "l")
+_q.trainer(18, 74, "Swimmer Coral", "u", 2)
+_q.person(23, 71, _say("Oshawott", "Oshawott: Osha! Osha-wott!", "(It's waiting for its turn in the pool.)", _look="mon:501"))
+_q.person(12, 66, _say("Woman at the rail", "Wingull and Ducklett have followed us all the way from Castelia. Look, there they go!", _look="sheet:b2_c22.png"))
+_q.person(24, 16, _say("Boy at the bow", "I'm the king of the... Hey, no laughing! Everyone does it!", _look="sheet:b2_c8.png"))
+_q.person(18, 30, _say("Captain", "Captain: The islands change colour with the seasons. That's why they're called the Decolore Islands!",
+                       "Captain: Honey Island first, then on from island to island. New ports open as you see the old ones.", _look="sheet:b2_c107.png"))
+_q.person(23, 56, {"text": "Blimp pilot", "action": "EVENT", "_look": "sheet:b2_c72.png", "condition": ["beat_champion"], "event": {
+    "lines": ["Pilot: My blimp's tied up overhead. I fly from this deck to Vermilion City, in Kanto. Coming?"], "ask": "FLY WHERE?",
+    "cancel": ["Pilot: The wind's good all day. Just say the word."], "heal": True,
+    "travel_choices": [{"text": "Vermilion City", "to": "VERMILLION_CITY", "requires": [], "ride": "oi_blimp", "land": ["harbor", 32, 9]}]}},
+          _say("Blimp pilot", "Pilot: My blimp flies from this deck to Vermilion City, in Kanto. I only take Kanto Champions, though!",
+               _look="sheet:b2_c72.png", condition=["not:beat_champion"]))
+_q.ball(27, 24, "LUXURY_BALL", "a Luxury Ball", "dc_item_queen_1")
+_q.ball(24, 63, "SOFT_SAND", "Soft Sand", "dc_item_queen_2")
+_q.hide(12, 40, "PEARL")
+_L, _S = _q.g["doors"]["lounge"], _q.g["doors"]["sun"]
+_q.door("lounge", "house", "lounge", _room("alola", "SEAFOLK_VILLAGE", "restaurant", [
+    (13, 9, {"text": "Lounge cook", "action": "EVENT", "_look": "sheet:b2_c66.png", "event": {
+        "lines": ["Cook: Welcome to the lounge! Lunch is on the house. Something for the road?"], "heal": True,
+        "stock": ["FRESH_WATER", "SODA_POP", "LEMONADE", "MOOMOO_MILK", "HONEY"]}}),
+    (3, 5, _say("Passenger by the window", "The Paladin Tournament is at the last island. I'm sailing all the way just to watch!", _look="sheet:b2_c29.png")),
+    (7, 6, _say("Passenger with a tablet", "That reporter from Kalos is on again. Malva! She's covering the islands for Holo Caster News.",
+                "She's so charming. You'd never guess she's one of the strongest Trainers in Kalos.", _look="sheet:b2_c36.png")),
+    (10, 3, _say("Old sailor's wife", "The stairs by the kitchen go up to the sun deck. Mind your head!", _look="sheet:b2_c45.png"))],
+    title="Lounge", outs={"v": ([(14, 12)], "OUT:%d,%d" % tuple(_L)), "z": ([(19, 5)], "OUT:%d,%d" % tuple(_S))}))
+_q.rows[_S[1]][_S[0]] = "D"
+_q.m["inside"]["%d,%d" % tuple(_S)] = "lounge"
+_q.door("cabins", "house", "your_cabin", _room("alola", "ALOLA_ROUTE_8", "motel_142", [
+    (5, 5, {"text": "Your bed", "action": "EVENT", "_look": "unseen", "no_tag": True, "event": {
+        "lines": ["(Your own cabin! You and your Pokemon take a long nap to the sound of the waves...)"], "heal": True}}),
+    (7, 6, _say("Cabin steward", "Steward: This is your cabin for the whole cruise. The bed's just been made!", _look=STEWARD))],
+    title="Your Cabin"))
+_q.m["arrive"] = {"HONEY_ISLAND": [20, 74], "CASTELIA_CITY": [20, 74], "VERMILLION_CITY": [19, 56]}
+DECOLORE_FERRY = _q.done(route=True, split=True, landings=[[20, 74]])   # (split: the sun deck is up the lounge's stairs)
+
+_o = Map("DECOLORE_OLD_FERRY", scene="OLD_FERRY")
+_CABIN_FIGHT = {"text": "Show assistant", "action": "EVENT", "condition": [FREE, "not:" + FERRY_CREW], "_look": CREW, "_from_event": "dc_ferry_crew",
+                "event": {"lines": ["Assistant: From the top! Escaped Trainer, take two!"]}}
+_o.person(15, 15, _CABIN_FIGHT, {"text": "Ferry owner", "action": "EVENT", "_look": "sheet:b2_c28.png", "condition": [FERRY_CREW], "event": {
+    "lines": ["Old sailor: I'm so sorry! They hired my old tub for a comedy show. Nobody said a word about locking people in!",
+              "Old sailor: They took off in a speedboat. But the lady dropped this: a real Decolore Queen ticket, first class!",
+              "Old sailor: You keep it. You've earned it. Now let me take you back to Castelia."],
+    "gift_item": {"DECOLORE_TICKET": 1}, "flag": PASS, "heal": True, "travel": "CASTELIA_CITY", "land": ["prime_pier", 13, 16]}})
+_o.person(7, 14, _say("Camera operator", "Camera operator: Still rolling!", _look=CAMERA, condition=[FREE, "not:" + FERRY_CREW]))
+_o.m["scenes"] = [{"trigger": {"zone": [6, 14, 17, 16]}, "condition": [FREE, "not:dc_ferry_caught"], "flag": "dc_ferry_caught", "cast": [
+    {"person": "Show assistant", "face": "l", "lines": [
+        "Assistant: Hey! You weren't supposed to get out until after the commercial break!",
+        "Camera operator: Keep going, this is gold. \"Angry Trainer on a boat\"!",
+        "Assistant: It's all in fun! The Decolore Queen sails without you, we film your sad little face, everybody laughs...",
+        "Assistant: No? Fine. Then give our viewers a battle!"]}], "then": "event:dc_ferry_crew"}]
+_o.door("cabin", "house", "cabin", _room("alola", "SEAFOLK_VILLAGE", "huntail", [
+    (5, 6, [_do("Cabin door", "unseen", [KEY], FREE, ["(The spare key turns with a horrible squeak... Click! The door is open!)"]),
+            _say("Cabin door", "(It's locked from the outside. Through the door you can hear giggling.)", "(There must be a spare key in here somewhere.)",
+                 _look="unseen", no_tag=True, condition=["not:" + KEY])]),
+    (9, 5, [_do("Old bunk", "unseen", [LURED], NOTE, ["(There's a note under the pillow.)",
+                                                      "\"Spare key's behind the life ring. Don't tell the captain I lost the other one again.\""]),
+            _say("Old bunk", "(A lumpy old bunk. It smells of fish.)", _look="unseen", no_tag=True, condition=[NOTE])]),
+    (8, 7, [_say("Life ring", "(A life ring hangs on the wall. The name on it isn't \"Decolore Queen\". It's \"Soggy Sally\".)",
+                 _look="unseen", no_tag=True, condition=["not:" + NOTE]),
+            _do("Life ring", "unseen", [NOTE], KEY, ["(You reach behind the life ring... Found it! A rusty spare key.)"]),
+            _say("Life ring", "(\"Soggy Sally\".)", _look="unseen", no_tag=True, condition=[KEY])])], title="Old Ferry"))
+_o.m["rooms"]["cabin"]["scenes"] = [{"trigger": "enter", "condition": [LURED, "not:dc_ferry_locked"], "flag": "dc_ferry_locked", "cast": [], "call": [
+    "(What a dump! This can't be the Decolore Queen...)", "(SLAM! Click!)",
+    "Assistant: And that's the door! \"Trainer locked in a cabin\", take one. Smile, you're on Holo Caster News!",
+    "(You're locked in! Better look around for a way out.)"]}]
+DECOLORE_OLD_FERRY = _o.done(route=True, split=True, landings=[[11, 14]])
+
+MAPS = {"HONEY_ISLAND": HONEY_ISLAND, "UNOVA_ROUTE_24": UNOVA_ROUTE_24, "HONEY_MEADOW": HONEY_MEADOW, "DECOLORE_FERRY": DECOLORE_FERRY,
+        "DECOLORE_OLD_FERRY": DECOLORE_OLD_FERRY}
+
+
+def _undrawn(o):
+    """The things you only look at: a route's own word for "nothing drawn" beside the towns' "unseen"."""
+    for v in o.values() if isinstance(o, dict) else o if isinstance(o, list) else ():
+        _undrawn(v)
+    if isinstance(o, dict) and o.get("_look") == "unseen":
+        o["draw"] = "none"
+
+
+_undrawn(MAPS)
