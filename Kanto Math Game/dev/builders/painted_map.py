@@ -253,6 +253,11 @@ def paint_ground(land, hill, snow):
         for x, y, w, h in R.AUTUMN:
             cx, cy = P(x, y)
             g = blend(g, (216, 178, 104), np.clip(1.5 - 1.5 * (((xx - cx) / (w * K / 2)) ** 2 + ((yy - cy) / (h * K / 2)) ** 2), 0, .7) * (.8 + .2 * n2))
+    if getattr(R, "ASH", []):   # (volcanic ash country: ovals x, y, width, height in the artwork's pixels - Gemini's, for Hoenn)
+        yy, xx = np.mgrid[0:H, 0:W]
+        for x, y, w, h in R.ASH:
+            cx, cy = P(x, y)
+            g = blend(g, (166, 162, 152), np.clip(1.7 - 1.7 * (((xx - cx) / (w * K / 2)) ** 2 + ((yy - cy) / (h * K / 2)) ** 2), 0, .88) * (.86 + .14 * n2))
     hs = np.asarray(Image.fromarray((hill * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(14))) / 255
     g = blend(g, ROCK, hs * (.75 + .25 * n2))
     ss = np.asarray(Image.fromarray((snow * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(18))) / 255
