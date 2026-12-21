@@ -307,7 +307,7 @@ class WalkTownState(TownWalkUps, CityState):
     # (the Journal's mission under MENU, and the gold marker toward it: as on the route maps, Jordan 11-10)
     _journal_mission = dn.DungeonState._journal_mission
     _journal_rect = dn.DungeonState._journal_rect
-    _draw_journal = dn.DungeonState._draw_journal
+    _draw_journal, _draw_mission = dn.DungeonState._draw_journal, dn.DungeonState._draw_mission
     _exit_label = dn.DungeonState._exit_label
 
     def __init__(self, game):
@@ -2434,6 +2434,9 @@ class WalkTownState(TownWalkUps, CityState):
                     elif __import__("src.world.honey_trees", fromlist=["ahead"]).ahead(self):   # (a Honey Tree: Route 205's north one, on Eterna's map)
                         from src.world import honey_trees as _ht
                         _ht.slather(self, _ht.ahead(self))
+                elif e.key == pygame.K_j:
+                    __import__("src.world.journal_news", fromlist=["event"]).event(self, e)   # (the Journal, at what's new; Jordan 12-20)
+                    return
                 elif e.key == pygame.K_q:
                     __import__("src.world.guide_look", fromlist=["ask"]).ask(self)   # (the way to go: Jordan 12-16)
                 elif e.key == pygame.K_p:
@@ -2448,6 +2451,8 @@ class WalkTownState(TownWalkUps, CityState):
             elif e.type == pygame.MOUSEBUTTONDOWN and e.button == 1:
                 if any(b.rect.collidepoint(e.pos) for b in self.hud_buttons):
                     continue
+                if __import__("src.world.journal_news", fromlist=["event"]).event(self, e):
+                    return
                 if __import__("src.world.guide_arrow", fromlist=["event"]).event(self, e):
                     continue
                 jr = self._journal_rect()
