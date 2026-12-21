@@ -9,7 +9,7 @@ from src.states import map_names as mn; import painted_map as pm; from PIL impor
 S=sys.argv[1]; art=Image.open(sys.argv[2]); pm.use(sys.argv[4]); im=pm.paint(art,names=False); im.save(S+'/bare.png'); R=pm.R
 class F(dict):
     def get(self,k,d=None): return True
-g=types.SimpleNamespace(assets=types.SimpleNamespace(assets_dir='assets',fonts={}),story_manager=types.SimpleNamespace(story_flags=F()))
+g=types.SimpleNamespace(assets=types.SimpleNamespace(assets_dir='assets',fonts={}),story_manager=types.SimpleNamespace(story_flags=F(),current_area_key=""))
 e={"file":sys.argv[4],"labels":pm.labels(),"points":{k:pm.P(*v) for k,v in R.POINTS.items()}}
 if getattr(R,"NAME_SIZE",None): e["name_size"]=R.NAME_SIZE
 k=min(1240/pm.W,516/pm.H); rect=pygame.Rect(4,4,int(pm.W*k),int(pm.H*k))
