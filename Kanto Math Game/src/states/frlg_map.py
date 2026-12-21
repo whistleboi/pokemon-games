@@ -12,7 +12,7 @@ import pygame
 from src.config import GOLD, GREEN, WHITE
 
 LOOK = "frlg"
-HIDDEN = {"CERULEAN_CAVE"}   # (dungeon squares the game shows only later)
+HIDDEN = {"CERULEAN_CAVE", "NAVEL_ROCK", "BIRTH_ISLAND"}   # (places the map shows only once you've been; Sevii's secret two)
 _PICS = {}
 
 
