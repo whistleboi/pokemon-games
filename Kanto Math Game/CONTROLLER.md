@@ -20,7 +20,7 @@ The buttons follow Pokemon Scarlet and Violet's default controls.
 | L | Camera back behind you | Page or tab back | |
 | R | Let's Go: your Pokemon out, or back | Page or tab on | Tera, Mega, Z-Move or Dynamax |
 | ZR | The guide arrow: the way to the Journal's next stop (Q on a keyboard) | | |
-| ZL (hold) | The buttons beside the map, and a list of the controls | | |
+| ZL (hold) | The buttons beside the map (and the little book, when the Journal has something new), and a list of the controls | | |
 
 Minigames: A is the action, the stick steers, Y / X / A (and B) are the answers from left to right, + leaves.
 

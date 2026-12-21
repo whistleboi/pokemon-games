@@ -606,10 +606,18 @@ class TabButton(Button):
         pygame.draw.rect(surface, c, r, border_top_right_radius=12, border_bottom_right_radius=12)
         f = caps(self.game, 22)
         text(surface, self.text.title(), f, r.x + 22, r.centery - f.get_height() // 2, (248, 233, 200))
+        n = getattr(self, "news", 0)
+        if n:   # (what's waiting on it: src/world/journal_news.py)
+            at = (self.rect.x + 14, self.rect.y + 4)
+            pygame.draw.circle(surface, (206, 48, 44), at, 13)
+            pygame.draw.circle(surface, (255, 246, 226), at, 13, 2)
+            nf = caps(self.game, 18)
+            w = nf.render(str(n) if n < 10 else "9+", True, (255, 255, 255))
+            surface.blit(w, w.get_rect(center=at))
 
 
 class SealButton(Button):
-    """GUIDE ME as a wax seal; GUIDING in gold."""
+    """GUIDE ME as a wax seal; GUIDING in gold; COLLECT (a Feat's reward) in green."""
 
     def __init__(self, rect, game, callback):
         super().__init__(rect, "GUIDE ME", None, callback, autosize=False)
@@ -620,7 +628,7 @@ class SealButton(Button):
             return
         r = self.rect
         on = self.text == "GUIDING"
-        base = (176, 132, 40) if on else self.colour
+        base = (176, 132, 40) if on else (52, 122, 62) if self.text == "COLLECT" else self.colour
         if r.collidepoint(pygame.mouse.get_pos()):
             base = mix(base, (255, 255, 255), 0.12)
         cx, cy, rad = r.centerx, r.centery, r.w // 2

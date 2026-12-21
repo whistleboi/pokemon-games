@@ -261,7 +261,9 @@ class Pad:
             return [r for r, _cb in s.spots] + [pygame.Rect(b.rect) for b in self.game.ui_manager.elements
                                                 if getattr(b, "callback", None) and getattr(b, "visible", False)]
         if "ZL" in self.held and self.walking():   # (the map's own buttons: the Bag, the party, FISH, MEGA...)
-            return [pygame.Rect(b[0]) for b in s._buttons()]   # (not MENU: that is X)
+            from src.world import journal_news   # (and what's new in the Journal: 12-20)
+            _new = self.game.keyboard.aside = journal_news.rect(s)
+            return [pygame.Rect(b[0]) for b in s._buttons()] + ([_new] if _new else [])   # (not MENU: that is X)
         return None
 
     def _focus(self):

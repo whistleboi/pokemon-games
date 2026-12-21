@@ -119,7 +119,7 @@ class CoopWorldState(GameState):
     _minimap_rect = dn.DungeonState._minimap_rect
     _mini_room = dn.DungeonState._mini_room     # (its size, as the host's own: 12-13)
     _mini_scale = dn.DungeonState._mini_scale
-    _draw_journal = dn.DungeonState._draw_journal
+    _draw_journal, _draw_mission = dn.DungeonState._draw_journal, dn.DungeonState._draw_mission
     contest = None
 
     def _journal_mission(self):  # (the host's journey)

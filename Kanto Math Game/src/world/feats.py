@@ -18,7 +18,8 @@ What a feat counts ("count"):
   won: dungeon.py), "swarm" (today's swarm Pokemon caught where it swarms: catching.py), any region's own event kinds.
 A tier is [goal, reward] with goal a number or "all" (the most there is: every species of the dex, every type in it);
 an optional third part is a flag an older mission paid it under (Kanto's "Catch 30..." missions: kanto_catch_30), so
-nobody is paid twice. Payouts go through pay(), called with the catch milestones (every town and catch)."""
+nobody is paid twice. A tier reached waits (reach()) till you collect it in the Journal's FEATS tab (collect()): Jordan,
+12-20, "i want the player to have to click to receive the journal feat rewards"."""
 import json
 import os
 
@@ -245,27 +246,62 @@ def rows(story, region=None):
         tiers = [(goal(story, f, t, region), t[1] if len(t) > 1 else {}, bool(story.story_flags.get(tier_flag(region, f, i))))
                  for i, t in enumerate(f.get("tiers") or [])]
         nxt = next((i for i, t in enumerate(tiers) if not t[2]), None)
-        out.append({"feat": f, "value": v, "tiers": tiers, "next": nxt})
+        out.append({"feat": f, "value": v, "tiers": tiers, "next": nxt,
+                    "ready": [i for i in range(len(tiers)) if tier_flag(region, f, i) in _waiting(story, region)]})
     return out
 
 
-def pay(story):
-    """Pay every tier reached and not paid yet, in the region you're in. Returns the lines to show."""
+def _waiting(story, region):
+    """The tiers reached and not collected yet: their flags (kept, so a count that drops again takes nothing back)."""
+    return story.story_flags.setdefault("feats_ready", {}).setdefault(str(region).upper(), [])
+
+
+def reach(story):
+    """Mark every tier reached in the region you're in as ready to collect (the Journal's marker asks every two seconds:
+    src/world/journal_news.py). Returns the new ones: [(feat, tier)]."""
     if not getattr(story, "game", None):
         return []
     region = story.get_current_region()
-    lines = []
+    out = []
     for f in feats(story.game, region):
         v = None
         for i, t in enumerate(f.get("tiers") or []):
             flag = tier_flag(region, f, i)
-            if story.story_flags.get(flag):
+            if story.story_flags.get(flag) or flag in _waiting(story, region):
                 continue
             if v is None:
                 v = value(story, f, region)
             if v < goal(story, f, t, region):
                 break
-            story.story_flags[flag] = True
-            lines.append(f"Feat: {f.get('name', f['id'])} ({TIER_NAMES[min(i, len(TIER_NAMES) - 1)]})!")
-            lines += give(story, t[1] if len(t) > 1 else {})
-    return lines
+            _waiting(story, region).append(flag)
+            out.append((f, i))
+    return out
+
+
+def ready(story, region=None):
+    """[(feat, tier)] waiting to be collected in the FEATS tab."""
+    region = str(region or story.get_current_region()).upper()
+    wait = _waiting(story, region)
+    return [(f, i) for f in feats(story.game, region) for i in range(len(f.get("tiers") or [])) if tier_flag(region, f, i) in wait]
+
+
+def collect(story, feat, i, region=None):
+    """Hand over one tier's reward, once: the lines to show ([]: it isn't waiting)."""
+    region = str(region or story.get_current_region()).upper()
+    flag = tier_flag(region, feat, i)
+    if flag not in _waiting(story, region):
+        return []
+    _waiting(story, region).remove(flag)
+    if story.story_flags.get(flag):
+        return []
+    story.story_flags[flag] = True
+    t = feat["tiers"][i]
+    return [f"Feat: {feat.get('name', feat['id'])} ({TIER_NAMES[min(i, len(TIER_NAMES) - 1)]})!"] + give(story, t[1] if len(t) > 1 else {})
+
+
+def pay(story):
+    """Reach and collect everything in the region you're in at once. Returns the lines to show."""
+    if not getattr(story, "game", None):
+        return []
+    reach(story)
+    return [line for f, i in ready(story) for line in collect(story, f, i)]

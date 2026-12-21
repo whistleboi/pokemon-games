@@ -21,9 +21,10 @@ class JournalState(GameState):
 
     ROWS = 11  # list rows on show (the P*DA's: 7)
 
-    def __init__(self, game, previous_state, tab=None):
+    def __init__(self, game, previous_state, tab=None, pick=None):
         super().__init__(game)
         self.previous_state = previous_state
+        self.pick = pick   # (the news it's opened at: a mission's id, or "<feat>:<tier>" - src/world/journal_news.py)
         self.entries = game.story_manager.get_all_journal_entries()
         from src.world import guide
         tracked = guide.tracked_mission(game)
@@ -124,9 +125,18 @@ class JournalState(GameState):
             for p in fame_checker.rows(self.game):
                 rows.append({"kind": "fame", "mission": None, "person": p, "title": p["name"], "done": False})
         else:
+            feats.reach(story)
             for r in feats.rows(story):
                 rows.append(dict(r, kind="feat", mission=None, title=r["feat"].get("name", r["feat"]["id"]),
                                  done=r["next"] is None))
+        want = getattr(self, "pick", None)   # (opened at a piece of news: that row; else a Feat with something to collect)
+        for i, r in enumerate(rows):
+            if want and r["kind"] != "arc" and (r["mission"] or {}).get("id") == want or r["kind"] == "feat" and want and str(want).split(":")[0] == r["feat"]["id"]:
+                pick = i
+                break
+            if r["kind"] == "feat" and r["ready"] and not want and not (rows[pick].get("ready")):
+                pick = i
+        self.pick = None
         self.rows = rows
         self.missions = [r["mission"] for r in rows]   # (the mission behind each row: GUIDE ME)
         self.selected = pick if rows else 0
@@ -149,6 +159,7 @@ class JournalState(GameState):
     def set_tab(self, name):
         self.tab = "STORY" if name == "journal" else name   # ("journal": the P*DA's old first tab)
         self.pda_scroll = 0
+        self._look()
         if self._pda_tab():
             self._tab_colours()
         else:
@@ -178,10 +189,38 @@ class JournalState(GameState):
     def start(self):
         for btn in [self.btn_back, self.btn_up, self.btn_down, self.btn_guide] + list(self.tab_buttons.values()):
             self.game.ui_manager.add_element(btn)
-        for m in self.entries:
-            if m["id"] not in self.game.story_manager.notified_missions:
-                self.game.story_manager.notified_missions.append(m["id"])
+        self._look()
         self._guide_layout()
+
+    def _look(self):
+        """The tab opened: what's new in it is read, and marked "new" on its row this once; the tabs' own counts."""
+        from src.world import journal_news
+        found = journal_news.look(self.game)
+        self.fresh = getattr(self, "fresh", set()) | {i for k, i, _n in found if k in ("story", "side", "done") and journal_news.TAB[k] == self.tab}
+        journal_news.looked(self.game, self.tab)
+        for name, b in self.tab_buttons.items():
+            b.news = sum(1 for k, _i, _n in found if journal_news.TAB[k] == name and (k == "feat" or name != self.tab))
+
+    def _ready(self):
+        """The picked Feat's tiers to collect."""
+        return (self._row() or {}).get("ready") or []
+
+    def collect(self):
+        """COLLECT: the picked Feat's lowest tier waiting; then on to the next Feat with one."""
+        from src.world import feats, journal_news
+        g, row = self.game, self._row()
+        lines = feats.collect(g.story_manager, row["feat"], self._ready()[0])
+        fid = row["feat"]["id"]
+        self._build_rows()
+        same = next((i for i, r in enumerate(self.rows) if r["feat"]["id"] == fid), 0)
+        if self.rows[same]["ready"] or not any(r["ready"] for r in self.rows):   # (else the next one waiting: _build_rows picked it)
+            self.selected = same
+            self.scroll_idx = max(0, min(max(0, len(self.rows) - self.ROWS), max(same - self.ROWS + 1, min(self.scroll_idx, same))))
+        g.__dict__.pop("_journal_news", None)
+        self._look()
+        self._guide_layout()
+        if lines:
+            g.show_dialogue(lines)
 
     def _row(self):
         return self.rows[self.selected] if 0 <= self.selected < len(self.rows) else None
@@ -197,6 +236,10 @@ class JournalState(GameState):
         if self._pda_tab():
             self.btn_guide.set_visibility(False)
             return
+        if self._ready():   # (a Feat's reward waiting: the seal hands it over)
+            self.btn_guide.text, self.btn_guide.bg_color = "COLLECT", theme.POKEMON
+            self.btn_guide.set_visibility(True)
+            return
         m = self._mission()
         tracked = guide.tracked_mission(self.game)
         on = bool(m and tracked and tracked.get("id") == m["id"])
@@ -208,6 +251,8 @@ class JournalState(GameState):
 
     def toggle_guide(self):
         from src.world import guide
+        if self._ready():
+            return self.collect()
         m = self._mission()
         if m:
             tracked = guide.tracked_mission(self.game)
@@ -397,6 +442,7 @@ class JournalState(GameState):
                         "monitor": "Snacks on a Poke Spot's tray bring visitors."}[self.tab]
                 theme.shadow_text(screen, hint, bf, self.bar_rect.x + 32, self.bar_rect.centery - bf.get_height() // 2 - 2)
                 self.game.ui_manager.draw(screen)
+                self._pda_news(screen)
                 return
         else:
             theme.menu_background(screen, accent, "QUEST BOOK", f["button"], title_x=176)
@@ -428,7 +474,7 @@ class JournalState(GameState):
                 tag, col = "SIDE", theme.RUN
             else:
                 nxt = row["next"]
-                tag = "DONE" if nxt is None else feats.TIER_NAMES[min(nxt, 4)].upper()
+                tag = "COLLECT" if row["ready"] else "DONE" if nxt is None else feats.TIER_NAMES[min(nxt, 4)].upper()
                 col = MEDALS[min((len(row["tiers"]) - 1) if nxt is None else nxt, 4)]
             chip = pygame.Rect(rr.x + 10, rr.centery - 12, 84, 24)
             self._chip(screen, chip, tag, col, f["caption"])
@@ -515,6 +561,18 @@ class JournalState(GameState):
         theme.shadow_text(screen, fit(bf, line, self.bar_rect.w - 64), bf, self.bar_rect.x + 32,
                           self.bar_rect.centery - bf.get_height() // 2 - 2)
         self.game.ui_manager.draw(screen)
+        self._pda_news(screen)
+
+    def _pda_news(self, screen):
+        """How many new things wait on each of the P*DA's tabs."""
+        for b in self.tab_buttons.values():
+            n = getattr(b, "news", 0)
+            if n:
+                at = (b.rect.right - 8, b.rect.y + 6)
+                pygame.draw.circle(screen, (206, 48, 44), at, 13)
+                pygame.draw.circle(screen, WHITE, at, 13, 2)
+                w = self.game.assets.fonts["caption"].render(str(n) if n < 10 else "9+", True, WHITE)
+                screen.blit(w, w.get_rect(center=at))
 
     def _draw_feat(self, screen, d, row):
         from src.ui.dialogue import wrap_text
@@ -538,7 +596,7 @@ class JournalState(GameState):
                                (d.x + 40, y + 14), 12)
             theme.shadow_text(screen, f"{name}: {goal:,}", f["label"], d.x + 62, y + 2,
                               color=theme.TEXT if not paid else (120, 126, 146))
-            theme.shadow_text(screen, feats.reward_words(self.game, reward) + ("  (received)" if paid else ""),
+            theme.shadow_text(screen, feats.reward_words(self.game, reward) + ("  (received)" if paid else "  (collect it)" if i in row["ready"] else ""),
                               f["caption"], d.x + 260, y + 6, color=(110, 116, 136))
             y += 40
             if y > d.bottom - 40:
@@ -629,8 +687,10 @@ class JournalState(GameState):
             right = r.right - 40
             if kind == "feat":
                 nxt = row["next"]
-                count = "done" if nxt is None else f"{min(row['value'], row['tiers'][nxt][0]):,} / {row['tiers'][nxt][0]:,}"
-                right = book.text(screen, count, book.hand(g, 20), r.right - 38, cy - 12, (94, 74, 46), align="right").x - 12
+                count = "collect!" if row["ready"] else "done" if nxt is None else f"{min(row['value'], row['tiers'][nxt][0]):,} / {row['tiers'][nxt][0]:,}"
+                right = book.text(screen, count, book.hand(g, 20), r.right - 38, cy - 12, text_c if row["ready"] else (94, 74, 46), align="right").x - 12
+            elif row["mission"] and row["mission"]["id"] in getattr(self, "fresh", ()) and kind != "arc":   # (new since you last looked)
+                right = book.text(screen, "done!" if done else "new!", cf, r.right - 40, cy - cf.get_height() // 2, (190, 46, 40), align="right").x - 12
             elif kind == "side" and tracked and row["mission"] and tracked.get("id") == row["mission"]["id"]:
                 self._clip(screen, r.right - 46, cy)
                 right = r.right - 60
@@ -818,8 +878,12 @@ class JournalState(GameState):
         y += 40
         tf, rf = book.hand(g, 21), book.hand(g, 19)
         for i, (goal_i, reward, paid) in enumerate(row["tiers"]):
-            got = paid or row["value"] >= goal_i
+            got = paid or i in row["ready"] or row["value"] >= goal_i
             col = MEDALS[min(i, 4)]
+            if i in row["ready"]:   # (waiting to be collected)
+                hl = pygame.Surface((w + 8, 42), pygame.SRCALPHA)
+                hl.fill((*book.GOLD, 40 + int(30 * math.sin(pygame.time.get_ticks() / 260))))
+                screen.blit(hl, (x - 6, y - 3))
             book.medal(screen, x + 18, y + 18, 17, col if got else book.mix(col, (120, 100, 80), 0.35), got,
                        dashed=not got)
             if got:

@@ -139,11 +139,15 @@ check(town._cam_swing == 0.0, "L puts the camera back")
 ones = town._buttons()
 hit = []
 town._buttons = lambda: [(r, l, c, (lambda l=l: hit.append(l))) for r, l, c, _f in ones]
+from src.world import journal_news   # (the Journal's little book is one of them while it's up, 12-20)
+book_up = journal_news.rect(town)
 stick("ZL", 1.0)
-check(g.keyboard.only is not None and len(g.keyboard.only) == len(ones), "ZL held: the map's own buttons")
+check(g.keyboard.only is not None and len(g.keyboard.only) == len(ones) + bool(book_up), "ZL held: the map's own buttons")
 at = tuple(town.player)
 press("DOWN"); press("A")
 check(len(hit) == 1 and tuple(town.player) == at, f"the D-pad and A press one, without walking ({hit})")
+press("LEFT")
+check(not book_up or g.keyboard.focus[1] == book_up, "LEFT: over to the Journal's little book")
 stick("ZL", 0.0)
 check(g.keyboard.only is None and P.walking(), "ZL let go: the field again")
 del town._buttons
