@@ -618,3 +618,4 @@ orange_painted_map     orange   ui,look            # (12-20, Sprites: Orange's T
 decolore_honey         unova    maps            # (12-20, Decolore D1: Honey Island, Route 24 and Honey Meadow cut from one island - every edge tile onto the next one, walked over the seams, ground under every tile, everyone reachable, the rooms)
 decolore_honey_story   unova    story           # (12-20, Decolore D1: the Holo Caster News crew's lottery, the pit trap, the swarm, the Miltank remedy and the buffet, played in order with its Journal steps)
 decolore_queen          unova    story           # (12-20, Decolore D2: the TV crew's fake ferry off Castelia, the real ticket, the Decolore Queen's decks and rooms, Porter's stops island by island, the blimp to and from Vermilion City)
+orre_painted_map       orre     ui,look            # (12-20, Sprites: Orre's Town Map painted from XD's own 3D world map; from an Orre save: every area's point, Citadark's secret, pointing, Fly)

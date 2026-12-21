@@ -3365,8 +3365,305 @@
    }
   },
   "ORRE": {
-   "file": "graphics/region_maps/orre.png",
+   "file": "graphics/region_maps/orre_painted.jpg",
+   "look": "painted",
    "points": {
+    "PHENAC_CITY": [
+     1481,
+     1042
+    ],
+    "PYRITE_TOWN": [
+     908,
+     1054
+    ],
+    "AGATE_VILLAGE": [
+     960,
+     480
+    ],
+    "GATEON_PORT": [
+     442,
+     491
+    ],
+    "REALGAM_TOWER": [
+     1268,
+     990
+    ],
+    "OUTSKIRT_STAND": [
+     1710,
+     1035
+    ],
+    "MT_BATTLE": [
+     1335,
+     375
+    ],
+    "ORRE_COLOSSEUM": [
+     758,
+     862
+    ],
+    "SNAGEM_HIDEOUT": [
+     1762,
+     679
+    ],
+    "POKEMON_HQ_LAB": [
+     551,
+     165
+    ],
+    "KAMINKO_HOUSE": [
+     698,
+     574
+    ],
+    "XD_CIPHER_LAB": [
+     1238,
+     761
+    ],
+    "XD_CIPHER_KEY_LAIR": [
+     1635,
+     480
+    ],
+    "SS_LIBRA": [
+     1541,
+     818
+    ],
+    "ORRE_POKE_SPOTS": [
+     1736,
+     859
+    ],
+    "OASIS_POKE_SPOT": [
+     1022,
+     818
+    ],
+    "CAVE_POKE_SPOT": [
+     1312,
+     566
+    ],
+    "XD_CITADARK_ISLE": [
+     225,
+     1039
+    ],
+    "PYRITE_BUILDING": [
+     862,
+     1022
+    ],
+    "PYRITE_CAVE": [
+     859,
+     1088
+    ],
+    "THE_UNDER": [
+     908,
+     1106
+    ],
+    "UNDER_COLOSSEUM": [
+     952,
+     1129
+    ],
+    "XD_ONBS": [
+     975,
+     1084
+    ],
+    "DEEP_COLOSSEUM": [
+     889,
+     1159
+    ],
+    "CONSTRUCTION_LOT": [
+     1065,
+     1136
+    ],
+    "SHADOW_PKMN_LAB": [
+     1185,
+     735
+    ],
+    "CIPHER_COMMAND": [
+     1324,
+     960
+    ],
+    "PRESTIGE_PRECEPT_CENTER": [
+     1432,
+     1084
+    ],
+    "RELIC_CAVE": [
+     1012,
+     518
+    ],
+    "RELIC_FOREST": [
+     904,
+     416
+    ],
+    "MARINE_CAVE": [
+     645,
+     720
+    ],
+    "ORRE_DESERT": [
+     1144,
+     938
+    ],
+    "ORRE_SHOPPING_MALL": [
+     1200,
+     1136
+    ],
+    "ORRE_SAFARI_GATE": [
+     758,
+     188
+    ],
+    "ORRE_SAFARI_ZONE": [
+     735,
+     105
+    ],
+    "ORRE_BATTLE_FRONTIER": [
+     1804,
+     236
+    ]
+   },
+   "labels": [
+    [
+     "Phenac City",
+     1481,
+     1066,
+     "town",
+     null
+    ],
+    [
+     "Pyrite Town",
+     908,
+     1078,
+     "town",
+     null
+    ],
+    [
+     "Agate Village",
+     960,
+     504,
+     "town",
+     null
+    ],
+    [
+     "Gateon Port",
+     442,
+     515,
+     "town",
+     null
+    ],
+    [
+     "Outskirt Stand",
+     1710,
+     1050,
+     "spot",
+     null
+    ],
+    [
+     "Realgam Tower",
+     1268,
+     1004,
+     "spot",
+     null
+    ],
+    [
+     "Mt. Battle",
+     1350,
+     383,
+     "spot",
+     null
+    ],
+    [
+     "Orre Colosseum",
+     758,
+     880,
+     "spot",
+     null
+    ],
+    [
+     "Snagem Hideout",
+     1762,
+     698,
+     "spot",
+     null
+    ],
+    [
+     "Pokémon HQ Lab",
+     551,
+     184,
+     "spot",
+     null
+    ],
+    [
+     "Kaminko's House",
+     698,
+     593,
+     "spot",
+     null
+    ],
+    [
+     "Cipher Lab",
+     1238,
+     780,
+     "spot",
+     null
+    ],
+    [
+     "Key Lair",
+     1635,
+     499,
+     "spot",
+     null
+    ],
+    [
+     "S.S. Libra",
+     1541,
+     837,
+     "spot",
+     null
+    ],
+    [
+     "Rock Spot",
+     1736,
+     874,
+     "spot",
+     null
+    ],
+    [
+     "Oasis Spot",
+     1022,
+     833,
+     "spot",
+     null
+    ],
+    [
+     "Cave Spot",
+     1312,
+     582,
+     "spot",
+     null
+    ],
+    [
+     "Safari Zone",
+     735,
+     124,
+     "spot",
+     null
+    ],
+    [
+     "Battle Frontier",
+     1804,
+     256,
+     "spot",
+     null
+    ],
+    [
+     "Shopping Mall",
+     1200,
+     1156,
+     "spot",
+     null
+    ],
+    [
+     "Citadark Isle",
+     225,
+     1058,
+     "spot",
+     "XD_CITADARK_ISLE"
+    ]
+   ],
+   "pixel_file": "graphics/region_maps/orre.png",
+   "pixel_points": {
     "PHENAC_CITY": [
      201,
      245

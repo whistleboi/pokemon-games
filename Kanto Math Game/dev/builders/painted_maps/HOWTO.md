@@ -177,9 +177,22 @@ Work on your own branch. Run every command from the `Kanto Math Game` folder.
 - **Look for the source game's own Town Map first.** Our picture may be from another game (Orange's was). A FireRed hack keeps
   FireRed's place grid at 0x3f2490, so every place and route has its square; the picture may have moved: follow FireRed's pointers.
   `T()` in `orange.py` turns a square into a spot on the picture, so nothing is placed by eye.
+- **Test placement before showing Jordan:** `python dev/builders/painted_look.py <folder> <art.png> <named.png> <region>`. Every list it
+  prints must be empty (a place that truly has no land, such as a floating town or a dive spot, is the only exception: name it).
 - **Marks and drawings aren't land.** Leave out town squares, trees and hills drawn on the source (`OFF`) and give each town its own
   ground (`ROOM`), or they become bumps on the coast. Islets closer than about a third of a square run together: part them.
 - New in the painter, off unless a region sets them: `TREES = "palm"`, `LANES_AT_SEA = True` (dashes stop at the shore), `SANDS`
   (deserts), and the marks `snow_peak`, `great_tree`, `whirl`, `stadium`.
 - **After changing the shared painter, repaint every finished map** and compare it with the file in the game: they must be identical.
 - A name that lands nearer the next island than its own, or over a landmark: move it with `SHIFT`.
+
+## Lessons from Orre (12-20)
+
+- **A 3D game may hold a 3D world map.** XD's is a model on the disc: seen from above it gives the coast, the ground and every place's
+  spot (`kanto_handoff/orre_rom_tools/orre_world_map.py`). Look for one before tracing a picture.
+- **A region where every place has its own landmark** draws them in its own file: `MARKS = {kind: function}` (see `orre.py`, `@mark`), so
+  the shared painter stays as it is. Sketch each from the game's own model or picture.
+- `ground(r, g, b)` in the region's file gives desert, forest and bare rock from the tracing colours. With it, woods stand only in the
+  forest, mountains are bare rock, and no pines grow in the sand.
+- **On a sketch's tile, a see-through pen cuts a hole** and the ground shows through: use solid colours, paler for a lighter line.
+- A place too far out to fit (Citadark Isle) can come closer, but say so in the file.
