@@ -61,8 +61,7 @@ ROUTE_AT = {29: (640, 463), 30: (590, 410), 31: (565, 320), 32: (506, 400), 33: 
 
 
 TOWN_STYLE = {"Ecruteak City": "trad", "Azalea Town": "trad", "Mahogany Town": "trad", "Goldenrod City": "block"}
-SHIFT = {"Mahogany Town": (10, 0), "Blackthorn City": (60, 0), "Ecruteak City": (-70, 0), "Goldenrod City": (-30, 0),
-         "Cherrygrove City": (-60, 6), "New Bark Town": (40, 6), "Cianwood City": (0, 10)}   # (label nudges, in map pixels)
+SHIFT = {}   # (label nudges, in map pixels; the game finds each name its own room: src/states/map_names.py)
 EXTRA_LABELS = [("Kanto", 1050, 300, 34)]   # (Kanto runs on off the east edge)
 # Mt. Silver: one great snowy peak over its range, as Hisui's Coronet stands over its own; peaks near it get snowy tops
 BIG_PEAKS = [((900, 250), [(-95, 0, 90), (105, 0, 100), (0, 20, 150)])]

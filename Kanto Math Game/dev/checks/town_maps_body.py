@@ -153,6 +153,11 @@ check(m.hover == "MT_MOON", f"Mt. Moon under the pointer ({m.hover})")
 hid = "CERULEAN_CAVE"
 check(hid not in m.visited and m._hit(pt(hid)) != hid, "Cerulean Cave can't be pointed at before you've been in")
 story.story_flags["visited_CERULEAN_CAVE"] = True
+from src.states import map_names
+story.story_flags.pop("visited_CERULEAN_CAVE")
+n0 = len(map_names.place(g, e, m.map_rect, m.scale))
+story.story_flags["visited_CERULEAN_CAVE"] = True
+check(len(map_names.place(g, e, m.map_rect, m.scale)) == n0 + 1, "its name is written only once you've been in")
 check(town_map(w)._hit(pt(hid)) == hid, "...and can once you have")
 story.story_flags.pop("visited_CERULEAN_CAVE")
 m = town_map(w)

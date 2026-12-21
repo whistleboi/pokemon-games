@@ -136,6 +136,27 @@ check(m.view == "KANTO" and m.map_img is not None, f"the Town Map opens on Kanto
 area_h = g.height - m.TOP - m.BAR_H - 2 * m.PAD
 check(m.scale < 1 and abs(m.map_rect.h - area_h) <= 2, f"the whole painting fills the space under the title ({m.scale:.2f}, {m.map_rect.size})")
 pt = lambda k: (round(m.map_rect.x + e["points"][k][0] * m.scale), round(m.map_rect.y + e["points"][k][1] * m.scale))
+from src.states import map_names
+from src.ui import book
+said = map_names.place(g, e, m.map_rect, m.scale)
+check(os.path.isfile(os.path.join(g.assets.assets_dir, "fonts", "Fondamento-Regular.ttf")) and ("Fondamento-Regular.ttf", map_names.SIZE["city"]) in book._FONTS, "the names in Fondamento, written by the game")
+want = [l for l in e["labels"] if not l[4] or g.story_manager.story_flags.get(f"visited_{l[4]}")]
+check(len(said) == len(want) >= 20 and "Celadon City" in [l[0] for l in want], f"every name on the map ({len(said)})")
+bodies = [r.inflate(-8, -10) for _i, r in said]
+over = [(a, b) for a in range(len(bodies)) for b in range(a) if bodies[a].colliderect(bodies[b])]
+check(not over and all(m.map_rect.contains(r) for _i, r in said), f"no name over another, none off the map {over}")
+every = {f"visited_{k}": True for k in e["points"]}   # (late in the game, a marker on every place: still each name by its own town)
+kept = dict(g.story_manager.story_flags)
+g.story_manager.story_flags.update(every)
+said = map_names.place(g, e, m.map_rect, m.scale)
+tn = [l for l in e["labels"] if l[3] in ("city", "town")]
+at_ = {l[0]: map_names.home(l, m.map_rect, m.scale) for l in tn}
+lost = [n for n, p in at_.items() if min(at_, key=lambda o: map_names.far(map_names.NAMED[n], at_[o])) != n]
+bodies = [r.inflate(-8, -10) for _i, r in said]
+over = [(a, b) for a in range(len(bodies)) for b in range(a) if bodies[a].colliderect(bodies[b])]
+check(not lost and not over, f"every place visited: each town's name nearest its own town, none over another {lost} {over}")
+g.story_manager.story_flags.clear()
+g.story_manager.story_flags.update(kept)
 move(pt("CELADON_CITY"))
 check(m.hover == "CELADON_CITY", f"Celadon under the pointer ({m.hover})")
 shot("kanto_town_map")

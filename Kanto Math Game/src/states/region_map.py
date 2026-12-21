@@ -15,7 +15,7 @@ import os
 
 import pygame
 
-from src.states import frlg_map, hisui_map
+from src.states import frlg_map, hisui_map, map_names
 from src.states.base import GameState
 from src.config import WHITE, GOLD, RED, GREEN
 
@@ -327,6 +327,9 @@ class RegionMapState(GameState):
             return
         theme.draw_panel(screen, self.map_rect.inflate(16, 16), radius=10)
         screen.blit(self.map_img, self.map_rect)
+        entry = (map_data(self.game).get("region_maps") or {}).get(self.view) or {}
+        if entry.get("labels"):
+            map_names.draw(self.game, screen, entry, self.map_rect, self.scale)
 
         if self.view == hisui_map.VIEW:
             hisui_map.draw(self, screen)

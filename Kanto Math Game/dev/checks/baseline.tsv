@@ -431,9 +431,9 @@ lift_sweep_rules	19	2026-12-17
 league_forecourt	22	2026-12-17
 hisui_travel	39	2026-12-17
 math_off	41	2026-12-20
-town_maps	22	2026-12-20
+town_maps	23	2026-12-20
 battle_timing	42	2026-12-17
-johto_painted_map	14	2026-12-17
+johto_painted_map	18	2026-12-20
 game_cameras	81	2026-12-17
 follower_ground	10	2026-12-17
 paldea_lockdown	12	2026-12-18
@@ -448,4 +448,4 @@ kalos_seamless	138	2026-12-18
 seamless_real_save	66	2026-12-19
 scene_ready	70	2026-12-20
 ui_polish	90	2026-12-20
-kanto_painted_map	15	2026-12-20
+kanto_painted_map	19	2026-12-20

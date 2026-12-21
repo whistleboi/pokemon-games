@@ -89,6 +89,7 @@ SPOTS = [
     ("Cycling Road", 368, 420),   # On the coast road from Celadon south to Fuchsia
     ("Safari Zone", 516, 524),
     ("Seafoam Islands", 389, 648),
+    ("Cerulean Cave", 498, 76, "CERULEAN_CAVE"),   # (its name once you've been in)
 ]
 
 ROUTES = [   # (from the game's own Town Map grid: dev/builders/painted_routes.py)
@@ -238,18 +239,7 @@ TOWN_STYLE = {
     "Lavender Town": "trad",
 }
 
-SHIFT = {
-    "Indigo Plateau": (22, 4),
-    "Cerulean City": (-56, -2),
-    "Celadon City": (-54, 4),
-    "Saffron City": (44, 4),
-    "Lavender Town": (58, 4),
-    "Vermilion City": (46, 6),
-    "Viridian City": (-68, 0),
-    "Pallet Town": (-52, 4),
-    "Fuchsia City": (0, 10),
-    "Cinnabar Island": (0, 8),
-}
+SHIFT = {}   # (label nudges, in map pixels; the game finds each name its own room: src/states/map_names.py)
 
 # Label on Johto's land itself (not the sea)
 EXTRA_LABELS = [("Johto", -125, 340, 36)]

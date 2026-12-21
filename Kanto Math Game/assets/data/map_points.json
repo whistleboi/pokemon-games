@@ -1004,6 +1004,176 @@
      457
     ]
    },
+   "labels": [
+    [
+     "Indigo Plateau",
+     453,
+     272,
+     "town",
+     null
+    ],
+    [
+     "Pewter City",
+     645,
+     348,
+     "city",
+     null
+    ],
+    [
+     "Cerulean City",
+     1098,
+     289,
+     "city",
+     null
+    ],
+    [
+     "Celadon City",
+     991,
+     477,
+     "city",
+     null
+    ],
+    [
+     "Saffron City",
+     1194,
+     489,
+     "city",
+     null
+    ],
+    [
+     "Lavender Town",
+     1405,
+     548,
+     "town",
+     null
+    ],
+    [
+     "Viridian City",
+     640,
+     601,
+     "city",
+     null
+    ],
+    [
+     "Vermilion City",
+     1222,
+     680,
+     "city",
+     null
+    ],
+    [
+     "Pallet Town",
+     640,
+     787,
+     "town",
+     null
+    ],
+    [
+     "Fuchsia City",
+     1036,
+     922,
+     "city",
+     null
+    ],
+    [
+     "Cinnabar Island",
+     622,
+     1077,
+     "town",
+     null
+    ],
+    [
+     "Johto",
+     134,
+     591,
+     "land",
+     null
+    ],
+    [
+     "Mt. Silver",
+     176,
+     447,
+     "spot",
+     null
+    ],
+    [
+     "Tohjo Falls",
+     225,
+     723,
+     "spot",
+     null
+    ],
+    [
+     "Bill's House",
+     1237,
+     139,
+     "spot",
+     null
+    ],
+    [
+     "Mt. Moon",
+     866,
+     287,
+     "spot",
+     null
+    ],
+    [
+     "Rock Tunnel",
+     1374,
+     402,
+     "spot",
+     null
+    ],
+    [
+     "Power Plant",
+     1554,
+     332,
+     "spot",
+     null
+    ],
+    [
+     "Victory Road",
+     467,
+     357,
+     "spot",
+     null
+    ],
+    [
+     "Viridian Forest",
+     640,
+     465,
+     "spot",
+     null
+    ],
+    [
+     "Cycling Road",
+     828,
+     712,
+     "spot",
+     null
+    ],
+    [
+     "Safari Zone",
+     1036,
+     858,
+     "spot",
+     null
+    ],
+    [
+     "Seafoam Islands",
+     857,
+     1033,
+     "spot",
+     null
+    ],
+    [
+     "Cerulean Cave",
+     1011,
+     228,
+     "spot",
+     "CERULEAN_CAVE"
+    ]
+   ],
    "pixel_file": "graphics/region_maps/frlg/kanto.png",
    "pixel_points": {
     "BILLS_HOUSE": [
@@ -1671,7 +1841,170 @@
      1686,
      525
     ]
-   }
+   },
+   "labels": [
+    [
+     "Cianwood City",
+     342,
+     574,
+     "town",
+     null
+    ],
+    [
+     "Olivine City",
+     617,
+     549,
+     "city",
+     null
+    ],
+    [
+     "Goldenrod City",
+     800,
+     717,
+     "city",
+     null
+    ],
+    [
+     "Ecruteak City",
+     864,
+     413,
+     "city",
+     null
+    ],
+    [
+     "Violet City",
+     1006,
+     543,
+     "city",
+     null
+    ],
+    [
+     "Azalea Town",
+     905,
+     902,
+     "town",
+     null
+    ],
+    [
+     "Cherrygrove City",
+     1113,
+     777,
+     "town",
+     null
+    ],
+    [
+     "New Bark Town",
+     1300,
+     783,
+     "town",
+     null
+    ],
+    [
+     "Mahogany Town",
+     1107,
+     410,
+     "town",
+     null
+    ],
+    [
+     "Blackthorn City",
+     1300,
+     400,
+     "city",
+     null
+    ],
+    [
+     "Silver League",
+     1686,
+     549,
+     "town",
+     null
+    ],
+    [
+     "Kanto",
+     1850,
+     490,
+     "land",
+     null
+    ],
+    [
+     "Lake of Rage",
+     1075,
+     201,
+     "spot",
+     null
+    ],
+    [
+     "Ilex Forest",
+     841,
+     815,
+     "spot",
+     null
+    ],
+    [
+     "National Park",
+     788,
+     495,
+     "spot",
+     null
+    ],
+    [
+     "Ruins of Alph",
+     879,
+     593,
+     "spot",
+     null
+    ],
+    [
+     "Mt. Mortar",
+     988,
+     334,
+     "spot",
+     null
+    ],
+    [
+     "Mt. Silver",
+     1613,
+     448,
+     "spot",
+     null
+    ],
+    [
+     "Whirl Islands",
+     585,
+     696,
+     "spot",
+     null
+    ],
+    [
+     "Union Cave",
+     1020,
+     736,
+     "spot",
+     null
+    ],
+    [
+     "Ice Path",
+     1202,
+     350,
+     "spot",
+     null
+    ],
+    [
+     "Tohjo Falls",
+     1616,
+     739,
+     "spot",
+     null
+    ],
+    [
+     "Safari Zone",
+     237,
+     637,
+     "spot",
+     null
+    ]
+   ]
   },
   "HOENN": {
    "file": "graphics/region_maps/hoenn.png",

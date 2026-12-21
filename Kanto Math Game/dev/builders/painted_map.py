@@ -20,7 +20,7 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FONT = os.path.join(HERE, "..", "..", "assets", "fonts", "AlegreyaSC-Bold.ttf")
+FONT = os.path.join(HERE, "..", "..", "assets", "fonts", "Fondamento-Regular.ttf")   # (the game's: src/states/map_names.py)
 W = 1920
 R = None   # (the region being painted: use())
 
@@ -683,7 +683,7 @@ def route_report(land):
     """Printed while painting, so sloppy trails are caught: a land route over water, a route end at no town or other
     route, two routes running side by side, and sharp zigzags. Coordinates are in the artwork's pixels."""
     seen = []
-    towns = [(x, y) for _n, x, y, _k in PLACES] + list(POINTS.values()) + [(x, y) for _n, x, y in SPOTS]
+    towns = [(x, y) for _n, x, y, _k in PLACES] + list(POINTS.values()) + [(s[1], s[2]) for s in SPOTS]
     ends = towns
     for i, rt in enumerate(ROUTES):
         others = [p for j, r2 in enumerate(ROUTES + SEA_ROUTES) if j != i for p in r2]
@@ -770,7 +770,25 @@ def label(d, text, x, y, size, font_path, bold=True):
     d.text((tx, ty), text, font=f, fill=(60, 38, 24, 255))
 
 
-def paint(art):
+def labels():
+    """The map's names: [text, x, y, kind, area key or None], (x, y) the middle of the name's top in map pixels."""
+    out = []
+    shift = getattr(R, "SHIFT", {})
+    for name, x, y, kind in PLACES:
+        x, y = P(x, y)
+        dx, dy = shift.get(name, (0, 0))
+        out.append([name, round(x + dx), round(y + 24 + dy), kind, None])
+    for name, x, y, _size in getattr(R, "EXTRA_LABELS", []):   # (a neighbour running on off the edge)
+        x, y = P(x, y)
+        out.append([name, round(x), round(y), "land", None])
+    for name, x, y, *key in SPOTS:   # (a 4th: the area whose name waits till you've been there)
+        x, y = P(x, y)
+        out.append([name, round(x), round(y + 8), "spot", key[0] if key else None])
+    return out
+
+
+def paint(art, names=True):
+    """names: written on the picture, to look at. Not on the game's: it writes them itself (src/states/map_names.py)."""
     rng = np.random.default_rng(12)
     land, hill, snow = masks(art)
     img = Image.fromarray(np.clip(paint_ground(land, hill, snow), 0, 255).astype(np.uint8)).convert("RGBA")
@@ -846,16 +864,8 @@ def paint(art):
     img = Image.alpha_composite(img, cl)
     lab = Image.new("RGBA", (W, H))
     dl = ImageDraw.Draw(lab)
-    shift = getattr(R, "SHIFT", {})
-    for name, x, y, kind in PLACES:
-        x, y = P(x, y)
-        dx, dy = shift.get(name, (0, 0))
-        label(dl, name, x + dx, y + 24 + dy, 32 if kind == "city" else 28, FONT)
-    for name, x, y, size in getattr(R, "EXTRA_LABELS", []):   # (a neighbour running on off the edge)
-        label(dl, name, *P(x, y), size, FONT)
-    for name, x, y in SPOTS:
-        x, y = P(x, y)
-        label(dl, name, x, y + 8, 22, FONT)
+    for name, x, y, kind, _key in labels() if names else ():
+        label(dl, name, x, y, {"city": 46, "town": 42, "land": 52}.get(kind, 34), FONT)
     img = Image.alpha_composite(img, lab)
     # parchment: a paper grain over all, the edges browned
     rgb = np.asarray(img.convert("RGB")).astype(np.float32)
@@ -877,7 +887,8 @@ def wire(img):
     with open(mp, encoding="utf-8") as f:
         data = json.load(f)
     old = data["region_maps"].get(R.KEY) or {}
-    new = {"file": R.FILE, "look": "painted", "points": {k: [round(v) for v in P(*xy)] for k, xy in POINTS.items()}}
+    new = {"file": R.FILE, "look": "painted", "points": {k: [round(v) for v in P(*xy)] for k, xy in POINTS.items()},
+           "labels": labels()}
     lost = sorted(set(old.get("points") or {}) - set(new["points"]))
     if lost:
         sys.exit(f"POINTS is missing places the old map had: {lost}")
@@ -911,7 +922,7 @@ if __name__ == "__main__":
         Image.fromarray(m).save(out)
         print(out)
         sys.exit()
-    img = paint(art)
+    img = paint(art, names="--wire" not in sys.argv)
     if "--wire" in sys.argv:
         wire(img)
     else:
