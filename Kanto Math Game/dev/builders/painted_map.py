@@ -23,6 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, "..", "..", "assets", "fonts", "Fondamento-Regular.ttf")   # (the game's: src/states/map_names.py)
 W = 1920
 R = None   # (the region being painted: use())
+GROUND = None   # (its desert, forest and rock, where its artwork tells them apart: grounds())
 
 INK = (84, 60, 40)            # (Hisui's own colours, sampled from its painting)
 SAND = (228, 199, 137)
@@ -114,6 +115,18 @@ def masks(art):
     return land, shape(hill, 5, 120) & land, shape(snow, 6, 110) & land
 
 
+def grounds(art):
+    """A region whose artwork tells its ground apart (its ground()): desert, forest and bare rock, as soft masks at our size, or None."""
+    if not hasattr(R, "ground"):
+        return None
+    a = np.asarray(art.convert("RGB")).astype(np.float32)
+    out = []
+    for m in R.ground(a[..., 0], a[..., 1], a[..., 2]):
+        im = Image.fromarray((np.pad(m, ((MT, MB), (ML, MR)), mode="edge") * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3))
+        out.append(np.asarray(im.resize((W, H), Image.BICUBIC).filter(ImageFilter.GaussianBlur(9))) / 255)
+    return out
+
+
 def blobs(m):
     """The 4-connected patches of a mask: [(flat indices, touches the edge)]."""
     from collections import deque
@@ -188,6 +201,8 @@ def blend(base, col, a):
 def forest_field():
     """Where the woods are thick: soft patches, painted darker with pines crowded in them (from noise, and the region's
     FORESTS placed by hand: Viridian Forest, Ilex)."""
+    if GROUND:
+        return np.clip(GROUND[1] * 1.6 - .3, 0, 1)
     f = np.clip((noise(31, 110) - .54) * 7, 0, 1)
     if getattr(R, "FORESTS", []):
         yy, xx = np.mgrid[0:H, 0:W]
@@ -224,6 +239,10 @@ def paint_ground(land, hill, snow):
     g = blend(g, (136, 156, 96), np.clip(.95 - st * 2.2, 0, .35))
     fo = forest_field()
     g = blend(g, (112, 140, 84), fo * .75)
+    if GROUND:
+        g = blend(g, np.array((228, 200, 138)) * (.94 + .09 * n1 + .05 * n3)[..., None], np.clip(GROUND[0] * 1.3 - .15, 0, 1) * .92)
+        g = blend(g, (206, 170, 112), np.clip(GROUND[0] * 1.3 - .15, 0, 1) * np.clip(st * 2.4 - 1.2, 0, .5))
+        g = blend(g, np.array((176, 150, 114)) * (.9 + .16 * n2)[..., None], GROUND[2] * .9)
     if getattr(R, "SANDS", []):   # (deserts and sandbanks: ovals x, y, width, height in the artwork's pixels)
         yy, xx = np.mgrid[0:H, 0:W]
         for x, y, w, h in R.SANDS:
@@ -281,6 +300,8 @@ def peak(d, x, y, s, snowy=False, rng=None, layer=None, cap=False):
         lit_top, lit_foot, dark_top, dark_foot = (246, 246, 240), (186, 190, 178), (196, 206, 220), (130, 140, 140)
     else:
         lit_top, lit_foot, dark_top, dark_foot = (226, 212, 160), (176, 188, 116), (170, 152, 108), (120, 138, 92)
+        if GROUND:   # (a desert's mountains: bare rock)
+            lit_top, lit_foot, dark_top, dark_foot = (234, 214, 172), (208, 182, 136), (172, 142, 110), (152, 124, 96)
     k = np.clip(up * 1.3, 0, 1)[..., None]
     lit = np.array(lit_foot) * (1 - k) + np.array(lit_top) * k
     dark = np.array(dark_foot) * (1 - k) + np.array(dark_top) * k
@@ -293,7 +314,7 @@ def peak(d, x, y, s, snowy=False, rng=None, layer=None, cap=False):
     col *= (.94 + .08 * np.random.default_rng(int(x * 7 + y)).random((h, w)))[..., None]   # (paper grain in the wash)
     tile = Image.fromarray(np.dstack([np.clip(col, 0, 255), np.asarray(m)]).astype(np.uint8), "RGBA")
     td = ImageDraw.Draw(tile)
-    for _ in range(int(s / 14) if not snowy else 0):   # (pines on the lower slopes)
+    for _ in range(int(s / 14) if not snowy and not GROUND else 0):   # (pines on the lower slopes)
         px = ox + rng.uniform(-.6, .6) * s
         py = oy - rng.uniform(.04, .3) * s
         if np.asarray(m)[int(min(h - 1, py)), int(min(w - 1, max(0, px)))] > 200:
@@ -457,6 +478,8 @@ def eave_roof(td, T, Z, rng, cx, y, half, rise, col, gold=None):
 
 
 def landmark(layer, kind, x, y, rng):
+    if kind in getattr(R, "MARKS", {}):   # (a region's own drawings: in its file)
+        return R.MARKS[kind](sys.modules[__name__], layer, x, y, rng)
     if kind == "tin":   # (the Tin Tower: nine dark tiers, gold-edged eaves, a tall finial)
         def fn(td, T, Z):
             td.rectangle([*T(-20, -6), *T(20, 0)], fill=(150, 140, 128, 255))
@@ -891,7 +914,9 @@ def labels():
 def paint(art, names=True):
     """names: written on the picture, to look at. Not on the game's: it writes them itself (src/states/map_names.py)."""
     rng = np.random.default_rng(12)
+    global GROUND
     land, hill, snow = masks(art)
+    GROUND = grounds(art)
     img = Image.fromarray(np.clip(paint_ground(land, hill, snow), 0, 255).astype(np.uint8)).convert("RGBA")
     over = Image.new("RGBA", (W, H))
     d = ImageDraw.Draw(over)
@@ -916,7 +941,7 @@ def paint(art, names=True):
         for gx in range(0, W, 24):
             x, y = gx + rng.uniform(-8, 8), gy + rng.uniform(-6, 6)
             xi, yi = int(min(W - 1, max(0, x))), int(min(H - 1, max(0, y)))
-            if (land[yi, xi] and not hill[yi, xi] and not snow[yi, xi] and not clear[yi // 20, xi // 20]
+            if (land[yi, xi] and not (GROUND and GROUND[0][yi, xi] + GROUND[2][yi, xi] > .3) and not hill[yi, xi] and not snow[yi, xi] and not clear[yi // 20, xi // 20]
                     and rng.random() < (.7 if fo[yi, xi] > .5 else .035) and not shore[yi, xi]
                     and not any(math.hypot(x - P(px, py)[0], y - P(px, py)[1]) < 60 for _n, px, py, _k in PLACES)):
                 things.append((y, "pine", x, rng.uniform(13, 19), False))

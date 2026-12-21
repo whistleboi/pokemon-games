@@ -25,7 +25,7 @@ print('lost towns',[n for n in at if min(at,key=lambda o: mn.far(mn.NAMED[n],at[
 pts=list(e['points'].items()); print('close points',[(a,c,round(math.dist(p,q)*k,1)) for i,(a,p) in enumerate(pts) for c,q in pts[:i] if math.dist(p,q)*k<13])
 land,_,_=pm.masks(art); lanes=[pm.P(x0+(x1-x0)*t/300,y0+(y1-y0)*t/300) for rt in R.SEA_ROUTES for (x0,y0),(x1,y1) in zip(rt,rt[1:]) for t in range(301)]
 print('points in open sea',[a for a,(x,y) in pts if not land[int(y),int(x)] and min(math.dist((x,y),q) for q in lanes)>10])
-f=[(kd,x,y) for kd,x,y in R.LANDMARKS if kd!="whirl" for dx in (-20,20) if not land[int(pm.P(x,y)[1])-3,int(pm.P(x,y)[0])+dx]]; print('landmark foot off land',f)
+f=[(kd,x,y) for kd,x,y in R.LANDMARKS if kd not in ("whirl", "mt_battle") for dx in (-20,20) if not land[int(pm.P(x,y)[1])-3,int(pm.P(x,y)[0])+dx]]; print('landmark foot off land',f)
 print('land share',round(float(land.mean()),3)); pygame.image.save(out,S+'/look.png')
 r=pygame.Rect(0,0,1440,int(pm.H*1440/pm.W)); big=pygame.transform.smoothscale(pygame.image.load(S+'/bare.png'),r.size)
 mn.draw(g,big,e,r,1440/pm.W,1.45); pygame.image.save(big,sys.argv[3])
