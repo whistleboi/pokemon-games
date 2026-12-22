@@ -7926,6 +7926,10 @@
      1297,
      678
     ],
+    "BUTTERFREE_ISLE": [
+     178,
+     186
+    ],
     "DECOLORE_FERRY": [
      1405,
      649
@@ -8240,6 +8244,12 @@
      686
     ],
     [
+     130,
+     116,
+     224,
+     198
+    ],
+    [
      1340,
      582,
      1468,
@@ -8247,7 +8257,8 @@
     ]
    ],
    "same": {
-    "DECOLORE_OLD_FERRY": "DECOLORE_FERRY", "DECOLORE_WHIRLPOOL_GROTTO": "FROND_ISLAND", "BUTTERFREE_ISLE": "WAYFARER_ISLAND"
+    "DECOLORE_OLD_FERRY": "DECOLORE_FERRY",
+    "DECOLORE_WHIRLPOOL_GROTTO": "FROND_ISLAND"
    },
    "pixel_file": "graphics/region_maps/decolore.png",
    "pixel_points": {
