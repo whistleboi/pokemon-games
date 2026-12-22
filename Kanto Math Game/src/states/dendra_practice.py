@@ -99,12 +99,18 @@ class PracticeState(GameState):
     def draw(self):
         screen, f, p = self.game.screen, self.game.assets.fonts, self.panel
         screen.blit(self.backdrop, (0, 0))
-        theme.draw_panel(screen, p, radius=12)
+        from src.ui import rpg
+        accent = (232, 120, 40)   # (Dendra's orange - batch 15)
+        dim = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
+        dim.fill((8, 6, 10, 120))
+        screen.blit(dim, (0, 0))
+        rpg.gilded_frame(screen, p, accent, radius=14)
+        rpg.stage(screen, pygame.Rect(p.x + 22, p.y + 76, p.w - 44, 262), accent)
 
         def words(text, x, y, col=(255, 255, 255), font="label", align="left"):
             Utils.draw_text_outline(screen, text, f[font], col, x, y, align=align, outline_color=(14, 14, 18), thickness=2)
-        words("EMOTIONAL SPECTRUM PRACTICE", p.x + 22, p.y + 16, (255, 214, 64))
-        words("{}/{}".format(self.done, self.total), p.right - 22, p.y + 16, align="right")
+        rpg.gold_text(screen, "Emotional Spectrum Practice", f["label"], p.x + 28, p.y + 30, color=rpg.GOLD_LIGHT)
+        rpg.gold_text(screen, "{}/{}".format(self.done, self.total), f["label"], p.right - 28, p.y + 30, align="right")
         floor = p.y + 318
         pose = self.todo[0] if self.phase == "pose" else getattr(self, "shown", None) if self.phase == "answer" else None
         self._figure(screen, self.dendra, (p.x + p.w * 27 // 100, floor), pose[1] if pose else None)
@@ -120,14 +126,11 @@ class PracticeState(GameState):
             line = "Perfect!" if self.good else "Too slow! We'll do that one again." if self.mine is None else "Not quite - that was {}!".format(self.shown[1])
         words(line, p.centerx, floor + 24, (150, 235, 150) if self.phase == "answer" and self.good else (255, 255, 255), align="center")
         if self.phase == "pose":   # (the beat running out)
-            bar = pygame.Rect(p.x + 24, p.y + 50, p.w - 48, 10)
-            pygame.draw.rect(screen, (40, 44, 58), bar, border_radius=5)
             left = max(0.0, 1 - self.t / self.seconds)
-            pygame.draw.rect(screen, (90, 200, 120) if left > 0.35 else (230, 90, 70), (bar.x, bar.y, int(bar.w * left), bar.h), border_radius=5)
+            rpg.meter(screen, pygame.Rect(p.x + 28, p.y + 54, p.w - 56, 10), left, (90, 200, 120) if left > 0.35 else (230, 90, 70))
+        mouse = pygame.mouse.get_pos()
         for r, (name, key, col, _w) in zip(self.buttons, FEELINGS):
-            pygame.draw.rect(screen, (20, 20, 30), r.inflate(6, 6), border_radius=12)
-            pygame.draw.rect(screen, col, r, border_radius=10)
-            words(name.upper(), r.centerx, r.centery, align="center")
+            rpg.plate(screen, r, name.upper(), f["caption"], accent=col, active=r.collidepoint(mouse))
 
     def _me(self):
         """You, big: your walking figure facing the front."""

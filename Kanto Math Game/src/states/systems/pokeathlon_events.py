@@ -1948,7 +1948,9 @@ class AthlonState(GameState):
         self.last = None
         self._walk = {}
         f = game.assets.fonts
-        self.btn_back = CommandButton((16, 14, 140, 56), "QUIT", f["button"], self.quit, bg_color=theme.BACK, autosize=False)
+        from src.ui import rpg
+        self.btn_back = rpg.RpgButton((16, 14, 140, 56), "QUIT", f["label"], self.quit, accent=ACCENT)
+        self.backdrop = game.screen.copy()   # (the Dome you stand in, behind the start, score and final pages - batch 15)
 
     def walker(self, ti, mi, row, size, moving=True):
         """A team's Pokemon as it walks (its follower sheet: row 0 down, 1 left, 2 right, 3 up), this tall."""
@@ -2070,9 +2072,18 @@ class AthlonState(GameState):
 
     def draw(self):
         screen, f = self.game.screen, self.game.assets.fonts
-        theme.menu_background(screen, ACCENT, f"{self.pa.STAT_NAMES[self.course].upper()} COURSE" + (" - SUPREME CUP" if self.supreme else ""),
-                              f["button"], title_x=176)
+        title = f"{self.pa.STAT_NAMES[self.course].upper()} COURSE" + (" - SUPREME CUP" if self.supreme else "")
         W = self.game.width
+        if self.phase == "play":   # (the events' own field under the bar)
+            theme.menu_background(screen, ACCENT, title, f["button"], title_x=176)
+        else:   # (the Dome behind, a gilded page over it - batch 15)
+            from src.ui import rpg
+            screen.blit(self.backdrop, (0, 0))
+            dim = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
+            dim.fill((10, 6, 4, 175))
+            screen.blit(dim, (0, 0))
+            rpg.gilded_frame(screen, pygame.Rect(36, 90, W - 72, self.game.height - 110), ACCENT, fill=rpg.LEATHER, radius=16, alpha=228)
+            rpg.ribbon(screen, W // 2, 14, title, f["button"], ACCENT, min_w=460)
         if self.phase == "intro":
             name = self.pa.EVENT_NAMES[self.order[self.k]]
             ready = art("ready", 1.6)

@@ -43,9 +43,9 @@ class LaceyQuizState(GameState):
         self.clock, self.last = 0.0, pygame.time.get_ticks()
         f = game.assets.fonts
         bw = (self.panel.w - 80) // 3
-        self.rows = [CommandButton((self.panel.x + 20 + i * (bw + 20), self.panel.bottom - 128, bw, 52), c, f["label"],
+        self.rows = [_Royal((self.panel.x + 20 + i * (bw + 20), self.panel.bottom - 128, bw, 52), c, f["label"],
                                    lambda c=c: self.pick(c), bg_color=theme.RUN, autosize=False) for i, c in enumerate(self.choices)]
-        self.btn_back = CommandButton((self.panel.centerx - 70, self.panel.bottom - 58, 140, 42), "BACK", f["label"],
+        self.btn_back = _Royal((self.panel.centerx - 70, self.panel.bottom - 58, 140, 42), "BACK", f["label"],
                                       lambda: self.pick(None), bg_color=theme.BACK, autosize=False)
         self.cursor = 0
         self.pics = {}
@@ -107,11 +107,16 @@ class LaceyQuizState(GameState):
     def draw(self):
         screen, f, p = self.game.screen, self.game.assets.fonts, self.panel
         screen.blit(self.backdrop, (0, 0))
-        theme.draw_panel(screen, p, radius=12)
+        from src.ui import rpg
+        accent = (120, 90, 200)   # (Lacey's violet - batch 15)
+        dim = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
+        dim.fill((8, 6, 10, 120))
+        screen.blit(dim, (0, 0))
+        rpg.gilded_frame(screen, p, accent, radius=14)
 
         def words(text, x, y, col=(255, 255, 255), align="left"):
             Utils.draw_text_outline(screen, text, f["label"], col, x, y, align=align, outline_color=(14, 14, 18), thickness=2)
-        words("LACEY'S QUIZ - QUESTION {}".format(self.n + 1), p.x + 22, p.y + 16, (255, 214, 64))
+        rpg.gold_text(screen, "Lacey's Quiz  -  Question {}".format(self.n + 1), f["label"], p.x + 26, p.y + 28, color=rpg.GOLD_LIGHT)
         line, y = "", p.y + 48
         for word in self.question.split() + [None]:
             if word is None or f["label"].size(line + " " + word)[0] > p.w - 44:
@@ -120,8 +125,7 @@ class LaceyQuizState(GameState):
             if word:
                 line += " " + word
         stage = pygame.Rect(p.x + 20, y + 10, p.w - 40, p.bottom - 142 - y)
-        pygame.draw.rect(screen, (58, 74, 104), stage, border_radius=10)
-        pygame.draw.rect(screen, (74, 94, 130), (stage.x, stage.bottom - stage.h // 4, stage.w, stage.h // 4), border_radius=10)
+        rpg.stage(screen, stage, accent)
         if self.shuffle:
             self._draw_shuffle(screen, stage, words)
         else:
@@ -132,7 +136,7 @@ class LaceyQuizState(GameState):
             for i, b in enumerate(self.rows):
                 b.draw(screen)
                 if i == self.cursor:
-                    pygame.draw.rect(screen, (255, 214, 64), b.rect.inflate(6, 6), 3, border_radius=10)
+                    pygame.draw.rect(screen, rpg.GOLD_LIGHT, b.rect.inflate(6, 6), 3, border_radius=10)
         else:
             words("Keep your eyes on it!", p.centerx, p.bottom - 114, (255, 214, 64), "center")
         self.btn_back.draw(screen)
@@ -180,3 +184,9 @@ class LaceyQuizState(GameState):
                 pygame.draw.polygon(screen, (120, 82, 60), shell, 3)
                 for k in (-0.5, 0, 0.5):
                     pygame.draw.line(screen, (170, 124, 92), (x, yy - 84), (x + 100 * k * 0.9, yy - 2), 3)
+
+
+def _Royal(rect, text, font, callback, **kw):
+    """The quiz's buttons in the Royal look (batch 15)."""
+    from src.ui import rpg
+    return rpg.RpgButton(rect, text, font, callback, accent=(120, 90, 200))

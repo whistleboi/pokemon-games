@@ -5,7 +5,7 @@ wall falls in, a tap ends it: back goes back on screen and done(items dug out) r
 import pygame
 
 from src.states.base import GameState
-from src.ui import theme
+from src.ui import rpg, theme
 from src.utils import Utils
 from src.world import mining
 
@@ -41,6 +41,7 @@ class MiningState(GameState):
         self.cursor = [mining.W // 2, mining.H // 2]
         self.flash = 0
         self.ended = False
+        self.backdrop = game.screen.copy()   # (the tunnel you dig in, behind the wall - batch 15)
 
     def _cell_at(self, pos):
         if not self.grid.collidepoint(pos):
@@ -101,8 +102,13 @@ class MiningState(GameState):
 
     def draw(self):
         screen, f = self.game.screen, self.game.assets.fonts
-        screen.fill((26, 20, 18))
+        screen.blit(self.backdrop, (0, 0))
+        dim = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
+        dim.fill((10, 6, 4, 170))
+        screen.blit(dim, (0, 0))
+        accent = (176, 120, 70)
         g, wall = self.grid, self.wall
+        rpg.gilded_frame(screen, g.inflate(44, 128).move(0, -42), accent, fill=rpg.LEATHER_DARK, radius=12)
         shake = 3 if self.flash and wall["tool"] == "HAMMER" else (1 if self.flash else 0)
         ox = shake if self.flash % 2 else -shake
         rocks = {tuple(c) for r in wall["rocks"] for c in r}
@@ -133,32 +139,30 @@ class MiningState(GameState):
                     img = pygame.transform.smoothscale(img, (s, s))
                     screen.blit(img, img.get_rect(center=box.center))
                 pygame.draw.rect(screen, (255, 230, 120), box, 3, border_radius=8)
-        pygame.draw.rect(screen, (14, 10, 8), g.inflate(8, 8), 4, border_radius=6)
+        pygame.draw.rect(screen, rpg.GOLD_DARK, g.inflate(8, 8), 4, border_radius=6)
         cx, cy = self.cursor
-        pygame.draw.rect(screen, (255, 255, 255), (g.x + cx * CELL + ox, g.y + cy * CELL, CELL, CELL), 3)
+        pygame.draw.rect(screen, rpg.GOLD_LIGHT, (g.x + cx * CELL + ox, g.y + cy * CELL, CELL, CELL), 3)
         # the crack bar: how much more the wall can take
         b = self.bar
-        pygame.draw.rect(screen, (60, 40, 34), b, border_radius=6)
         left = wall["meter"] / float(mining.MAX_WALL)
-        pygame.draw.rect(screen, (90, 200, 110) if left > 0.5 else (230, 190, 70) if left > 0.2 else (220, 70, 60),
-                         (b.x, b.y, int(b.w * left), b.h), border_radius=6)
-        pygame.draw.rect(screen, (14, 10, 8), b, 2, border_radius=6)
-        Utils.draw_text_outline(screen, "THE WALL", f["label"], (255, 214, 64), b.x, b.y - 34, align="left", outline_color=(14, 14, 18), thickness=2)
+        rpg.gold_text(screen, "The Wall", f["label"], b.x, b.y - 26, color=rpg.GOLD_LIGHT)
+        rpg.meter(screen, pygame.Rect(b.x + 150, b.y - 34, b.w - 150, 16), left,
+                  (90, 200, 110) if left > 0.5 else (230, 190, 70) if left > 0.2 else (220, 70, 60))
         for k, r in self.tools.items():
             on = wall["tool"] == k
-            theme.draw_panel(screen, r, radius=12)
+            rpg.gilded_frame(screen, r, accent, fill=theme.mix(accent, rpg.LEATHER, 0.55 if on else 0.85), gems=on, radius=12)
             if on:
-                pygame.draw.rect(screen, (255, 214, 64), r, 4, border_radius=12)
+                pygame.draw.rect(screen, rpg.GOLD_LIGHT, r, 3, border_radius=12)
             self._tool_icon(screen, k, r)
-            Utils.draw_text_outline(screen, k, f["button"], (255, 255, 255) if on else (170, 170, 170), r.centerx, r.bottom - 34,
-                                    align="center", outline_color=(14, 14, 18), thickness=2)
+            rpg.ink_text(screen, k, f["button"], r.centerx, r.bottom - 30, align="center", color=rpg.INK if on else rpg.INK_DIM)
         side = self.tools["HAMMER"]
         tips = ["Tap the wall to dig.", "PICK: small hits.", "HAMMER: big hits,", "but the wall cracks", "twice as fast.", "TAB swaps tools."]
         if wall["over"]:
             tips = {"done": ["Everything was", "dug up!"], "collapsed": ["The wall fell in!"], "stopped": ["You stopped digging."]}[wall["over"]] + ["", "Tap to go on."]
+        note = pygame.Rect(side.x - 10, side.bottom + 14, side.w + 50, len(tips) * 28 + 26)
+        rpg.gilded_frame(screen, note, accent, fill=rpg.LEATHER, gems=False, radius=10)
         for i, line in enumerate(tips):
-            Utils.draw_text_outline(screen, line, f["label"], (255, 255, 255), side.x, side.bottom + 24 + i * 30, align="left",
-                                    outline_color=(14, 14, 18), thickness=2)
+            rpg.ink_text(screen, line, f["caption"], note.x + 18, note.y + 26 + i * 28, color=rpg.GOLD_LIGHT if wall["over"] and i == 0 else rpg.INK)
 
     def _tool_icon(self, screen, k, r):
         c = (r.centerx, r.y + 44)
