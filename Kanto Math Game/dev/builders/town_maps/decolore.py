@@ -1717,8 +1717,13 @@ _fr.person(72, 51,
                          "(The boat spins once, twice, three times... The chart has a line that goes through the very middle. So that's where you steer.)",
                          "(All at once it's calm. In front of you is an island that isn't on any map.)"],
                "travel": "DESERTED_ISLAND", "land_floor": [0, 45, 90]}},
-           {"text": "Boat keeper ", "action": "EVENT", "_look": "sheet:b2_c64.png", "condition": [DE_LAND], "event": {
-               "lines": ["Boat keeper: Back to the place you won't tell me about? I never saw a thing. Mind the whirlpool!"], "travel": "DESERTED_ISLAND", "land_floor": [0, 45, 90]}})
+           {"text": "Boat keeper ", "action": "EVENT", "_look": "sheet:b2_c64.png", "condition": [DE_LAND, "not:dc_pa_done"], "event": {
+               "lines": ["Boat keeper: Back to the place you won't tell me about? I never saw a thing. Mind the whirlpool!"], "travel": "DESERTED_ISLAND", "land_floor": [0, 45, 90]}},
+           {"text": "Boat keeper  ", "action": "EVENT", "_look": "sheet:b2_c64.png", "condition": [DE_LAND, "dc_pa_done"], "event": {   # (D12: and under the whirlpool)
+               "lines": ["Boat keeper: Where to? I'll tell you a secret, now you're a champion. When the whirlpool spins slow, there's a cave UNDER it."],
+               "ask": "SAIL WHERE?", "cancel": ["Boat keeper: Suit yourself. The boat's here all day."], "travel_choices": [
+                   {"text": "The island you won't tell me about", "to": "DESERTED_ISLAND", "requires": [], "land_floor": [0, 45, 90]},
+                   {"text": "The cave under the whirlpool", "to": "DECOLORE_WHIRLPOOL_GROTTO", "requires": [], "land_floor": [0, 23, 52]}]}})
 _fr.trainer(28, 37, "Ghost Pirate", "r")
 _fr.trainer(53, 34, "Swimmer Isla", "l")
 _fr.trainer(17, 42, "Bird Keeper Palmer", "d")
@@ -2785,6 +2790,42 @@ _pf.door("barn", "house", "barn", _room("kalos", "SHALOUR_CITY", "house_berry", 
     (7, 6, _say("Mareep", "Mareep: Meeep.", "(It's drying its wool in front of the television. The television has gone all wavy.)", _look="mon:179"))], title="Paladin Farm"))
 PALADIN_FIELDS = _pf.done(route=True, split=True)
 
+# ================================================================================ 14b. The Whirlpool Grotto (D12, 12-21)
+# BW135: the whirlpool that hides the captain's island. Under it, a sea cave of tide pools, reached by the Frond boat keeper's boat once
+# the voyage is over (kanto_handoff/decolore_map_tools/grotto.py: Ultra Moon's Seaward Cave in a mirror and the sea's greens). In its
+# widest hall lies a second ship, the one that tried to follow the captain through the whirlpool; its ghosts are the cave's.
+WG_LOG, WG_JELL = "dc_wg_log", "decolore_jellicent"
+_wg = Map("DECOLORE_WHIRLPOOL_GROTTO", {})
+for _x in (23, 24):   # (the sea mouth itself: out past the boat, swimming, to Frond's dock)
+    _wg.rows[54][_x] = "e"
+_wg.m["exits"]["e"] = "FROND_ISLAND"
+_wg.person(24, 52, {"text": "Boat keeper", "action": "EVENT", "_look": "sheet:b2_c64.png", "event": {   # (his boat, in the sea mouth: back to his pier)
+    "lines": ["Boat keeper: Had enough of the dark? Hop in. Mind your head on the way out!"], "travel": "FROND_ISLAND", "land_floor": [0, 71, 51]}})
+_wg.person(39, 12,
+           _do("The wreck", "unseen", [], WG_LOG, [
+               "(A ship lies on its side in the dark. Its name is still on the bow, in flaking gold: the SEA LANTERN.)",
+               "(In the captain's cabin there's a log, swollen with sea water. The last page can still be read.)",
+               "\"We followed his flag into the whirlpool. He went through the middle. We did not.\"",
+               "\"The Jellicent are kind to us. They bring us fish, and sing. Tell my wife I kept the lamp lit.\"",
+               "(Under the log is a little string of pearls, wrapped in a handkerchief. Somebody meant to give it to somebody.)"], gift_item={"PEARL_STRING": 1}),
+           {"text": "Jellicent", "action": "BOSS", "color": "PURPLE", "_look": "mon:593", "condition": [WG_LOG, "not:" + WG_JELL],
+            "boss": {"id": 593, "name": "Jellicent", "level": 62, "victory_flag": WG_JELL, "lines": [
+                "(The water by the bow glows. A great pale Jellicent rises, with a lamp held in its veils. It has kept it lit all this time.)",
+                "(It thinks you've come to take the ship away!)"]}},
+           _say("The wreck", "(The SEA LANTERN, asleep on its side. Somebody has hung a lamp on the bow. It's still burning.)", _look="unseen", no_tag=True,
+                condition=[WG_JELL]), on=True)
+_wg.sign(30, 2, "Scratched on the rock: TO THE CAPTAIN - WE TRIED. - THE CREW OF THE SEA LANTERN")
+_wg.trainer(25, 40, "Swimmer Marina", "l")
+_wg.trainer(16, 35, "Fisherman Morgan", "r")
+_wg.trainer(31, 6, "Psychic Ondine", "d")
+_wg.ball(28, 3, "SPLASH_PLATE", "a Splash Plate", "dc_item_grotto_1")
+_wg.ball(3, 31, "DEEP_SEA_TOOTH", "a Deep Sea Tooth", "dc_item_grotto_2")
+_wg.ball(44, 15, "SPOOKY_PLATE", "a Spooky Plate", "dc_item_grotto_3")
+_wg.ball(8, 36, "DEEP_SEA_SCALE", "a Deep Sea Scale", "dc_item_grotto_4")
+_wg.hide(33, 4, "BIG_PEARL")
+_wg.hide(5, 35, "STAR_PIECE")
+DECOLORE_WHIRLPOOL_GROTTO = _wg.done(route=True, split=True)
+
 # ================================================================================ 15. The Paladin Tower (D11, 12-21)
 # Jordan: "add a few optional areas and a Trainer Tower" - "Own islet", "Yes, build the Paladin Tower". FireRed's Trainer Tower rules
 # (src/world/paladin_tower.py), on an islet east of Paladin that the Queen sails to once the tournament is won. X's Battle Maison is
@@ -2870,7 +2911,7 @@ MAPS = {"HONEY_ISLAND": HONEY_ISLAND, "UNOVA_ROUTE_24": UNOVA_ROUTE_24, "HONEY_M
         "DESERTED_ISLAND": DESERTED_ISLAND, "CAVE_ISLAND": CAVE_ISLAND, "DECOLORE_GREAT_CAVE": DECOLORE_GREAT_CAVE,
         "COMET_ISLAND": COMET_ISLAND, "CONLEY_HALL": CONLEY_HALL, "OBSERVATORY_ISLAND": OBSERVATORY_ISLAND, "EXPLOUD_ISLAND": EXPLOUD_ISLAND,
         "EXPLOUD_DEN": EXPLOUD_DEN, "PALADIN_ISLAND": PALADIN_ISLAND, "PALADIN_FIELDS": PALADIN_FIELDS,
-        "PALADIN_TOWER_ISLE": PALADIN_TOWER_ISLE}
+        "PALADIN_TOWER_ISLE": PALADIN_TOWER_ISLE, "DECOLORE_WHIRLPOOL_GROTTO": DECOLORE_WHIRLPOOL_GROTTO}
 
 
 def _undrawn(o):

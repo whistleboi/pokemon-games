@@ -3168957,7 +3168957,8 @@
      "action": "EVENT",
      "_look": "sheet:b2_c64.png",
      "condition": [
-      "dc_de_land"
+      "dc_de_land",
+      "not:dc_pa_done"
      ],
      "event": {
       "lines": [
@@ -3168968,6 +3168969,46 @@
        0,
        45,
        90
+      ]
+     }
+    },
+    {
+     "text": "Boat keeper  ",
+     "action": "EVENT",
+     "_look": "sheet:b2_c64.png",
+     "condition": [
+      "dc_de_land",
+      "dc_pa_done"
+     ],
+     "event": {
+      "lines": [
+       "Boat keeper: Where to? I'll tell you a secret, now you're a champion. When the whirlpool spins slow, there's a cave UNDER it."
+      ],
+      "ask": "SAIL WHERE?",
+      "cancel": [
+       "Boat keeper: Suit yourself. The boat's here all day."
+      ],
+      "travel_choices": [
+       {
+        "text": "The island you won't tell me about",
+        "to": "DESERTED_ISLAND",
+        "requires": [],
+        "land_floor": [
+         0,
+         45,
+         90
+        ]
+       },
+       {
+        "text": "The cave under the whirlpool",
+        "to": "DECOLORE_WHIRLPOOL_GROTTO",
+        "requires": [],
+        "land_floor": [
+         0,
+         23,
+         52
+        ]
+       }
       ]
      }
     }
@@ -3191437,5 +3191478,256 @@
   "inside": {
    "30,26": "lobby"
   }
+ },
+ "DECOLORE_WHIRLPOOL_GROTTO": {
+  "art": [
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc...!ccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc..N..ccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.......ccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccc.......cccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc.....X...ccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccc.......ccccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc.......cccccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccc......ccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc....cc.ccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc......ccccccccccccccccc",
+   "ccccccccccccccccccccccccccccccccc......Ncccccccccccccccc",
+   "cccccccccccccccccccccccccccccccc.......ccccccccccccccccc",
+   "cccccccccccccccccccccccccccccc.........ccccccccccccccccc",
+   "ccccccccccccccccccccccccccccc...............N.cccccccccc",
+   "cccccccccccccccccccccccccccc.....cc........ccccccccccccc",
+   "cccccccccccccccccccccccccc......ccccc.....cccccccccccccc",
+   "ccccccccccccccccccccccc........cccccc....ccccccccccccccc",
+   "ccccccccccccccccccccccc......cccccc......ccccccccccccccc",
+   "ccccccccccccccccccccccc....ccccccccc.....ccccccccccccccc",
+   "ccccccccccccccccccccccc...cccccccccc...ccccccccccccccccc",
+   "ccccccccccccccccccccccc...cccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc...cccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc...cccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc...ccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc...ccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccc....cccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccccc....ccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccc....cccccccccccccccccccccccccc",
+   "ccc...cccccccccccccccccccc.....ccccccccccccccccccccccccc",
+   "cccN.c..cccccccccccccccccc......cccccccccccccccccccccccc",
+   "ccc.....cccccccccccccccccc........cccccccccccccccccccccc",
+   "cccc......ccccc...ccccccc..........ccccccccccccccccccccc",
+   "cc....c..cc..........ccc....ccc.........cccccccccccccccc",
+   "cccc......c.....X...........ccccc........ccccccccccccccc",
+   "cccc....N.cc.ccccccc.......ccccccc.........ccccccccccccc",
+   "ccccc......cccccccccc.....cccccccccc......cccccccccccccc",
+   "ccccc......ccccccccccc.....ccccccccccccccccccccccccccccc",
+   "ccccccc.....ccccccccccc........ccccccccccccccccccccccccc",
+   "cccccccc.....ccccccccccc.X....cccccccccccccccccccccccccc",
+   "ccccccccc.....cccccccccc......cccccccccccccccccccccccccc",
+   "cccccccccc.....ccccccccccc.....ccccccccccccccccccccccccc",
+   "ccccccccccc......ccccccccc....cccccccccccccccccccccccccc",
+   "ccccccccccccc......cccc......ccccccccccccccccccccccccccc",
+   "cccccccccccccc..............cccccccccccccccccccccccccccc",
+   "ccccccccccccccccc.........cccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccc......ccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccc..cccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc..ccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc..ccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc.Nccccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccc...cccccccccccccccccccccccccccccc",
+   "ccccccccccccccccccccccceeccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+   "cccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "signs": [
+   [
+    "Scratched on the rock: TO THE CAPTAIN - WE TRIED. - THE CREW OF THE SEA LANTERN"
+   ]
+  ],
+  "people": [
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not dc_item_grotto_1",
+    "event": {
+     "lines": [
+      "You found a Splash Plate!"
+     ],
+     "gift_item": {
+      "SPLASH_PLATE": 1
+     },
+     "flag": "dc_item_grotto_1"
+    }
+   },
+   [
+    {
+     "text": "The wreck",
+     "action": "EVENT",
+     "_look": "unseen",
+     "condition": [
+      "not:dc_wg_log"
+     ],
+     "event": {
+      "lines": [
+       "(A ship lies on its side in the dark. Its name is still on the bow, in flaking gold: the SEA LANTERN.)",
+       "(In the captain's cabin there's a log, swollen with sea water. The last page can still be read.)",
+       "\"We followed his flag into the whirlpool. He went through the middle. We did not.\"",
+       "\"The Jellicent are kind to us. They bring us fish, and sing. Tell my wife I kept the lamp lit.\"",
+       "(Under the log is a little string of pearls, wrapped in a handkerchief. Somebody meant to give it to somebody.)"
+      ],
+      "flag": "dc_wg_log",
+      "gift_item": {
+       "PEARL_STRING": 1
+      }
+     },
+     "draw": "none"
+    },
+    {
+     "text": "Jellicent",
+     "action": "BOSS",
+     "color": "PURPLE",
+     "_look": "mon:593",
+     "condition": [
+      "dc_wg_log",
+      "not:decolore_jellicent"
+     ],
+     "boss": {
+      "id": 593,
+      "name": "Jellicent",
+      "level": 62,
+      "victory_flag": "decolore_jellicent",
+      "lines": [
+       "(The water by the bow glows. A great pale Jellicent rises, with a lamp held in its veils. It has kept it lit all this time.)",
+       "(It thinks you've come to take the ship away!)"
+      ]
+     }
+    },
+    {
+     "text": "The wreck",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(The SEA LANTERN, asleep on its side. Somebody has hung a lamp on the bow. It's still burning.)"
+      ]
+     },
+     "_look": "unseen",
+     "no_tag": true,
+     "condition": [
+      "decolore_jellicent"
+     ],
+     "draw": "none"
+    }
+   ],
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not dc_item_grotto_3",
+    "event": {
+     "lines": [
+      "You found a Spooky Plate!"
+     ],
+     "gift_item": {
+      "SPOOKY_PLATE": 1
+     },
+     "flag": "dc_item_grotto_3"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not dc_item_grotto_2",
+    "event": {
+     "lines": [
+      "You found a Deep Sea Tooth!"
+     ],
+     "gift_item": {
+      "DEEP_SEA_TOOTH": 1
+     },
+     "flag": "dc_item_grotto_2"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not dc_item_grotto_4",
+    "event": {
+     "lines": [
+      "You found a Deep Sea Scale!"
+     ],
+     "gift_item": {
+      "DEEP_SEA_SCALE": 1
+     },
+     "flag": "dc_item_grotto_4"
+    }
+   },
+   {
+    "text": "Boat keeper",
+    "action": "EVENT",
+    "_look": "sheet:b2_c64.png",
+    "event": {
+     "lines": [
+      "Boat keeper: Had enough of the dark? Hop in. Mind your head on the way out!"
+     ],
+     "travel": "FROND_ISLAND",
+     "land_floor": [
+      0,
+      71,
+      51
+     ]
+    }
+   }
+  ],
+  "roofs": {
+   "_picture": {
+    "f": "dc_ground/DECOLORE_WHIRLPOOL_GROTTO.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "exits": {
+   "e": "FROND_ISLAND"
+  },
+  "edge_to": {},
+  "hidden": {
+   "32,4": "BIG_PEARL",
+   "5,35": "STAR_PIECE"
+  },
+  "moves": {
+   "25,40": {
+    "m": "face",
+    "d": "l",
+    "s": 4
+   },
+   "16,35": {
+    "m": "face",
+    "d": "r",
+    "s": 4
+   },
+   "31,6": {
+    "m": "face",
+    "d": "d",
+    "s": 4
+   }
+  },
+  "trainer_spots": [
+   "Psychic Ondine",
+   "Fisherman Morgan",
+   "Swimmer Marina"
+  ],
+  "split": true
  }
 }
