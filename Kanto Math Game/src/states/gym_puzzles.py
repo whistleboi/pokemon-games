@@ -16,6 +16,7 @@ Story events run a puzzle with GymPuzzleState ("puzzle": kind, see overworld._st
 - coins (Fortree City, the Hidden Power old woman): which hand holds the coin? The one whose sum makes her number.
 """
 import random
+import pygame
 
 
 from src.states.base import GameState
@@ -176,6 +177,7 @@ class GymPuzzleState(GameState):
         self.finished = False
         self.timer = 0
         self.buttons = []
+        self.backdrop = game.screen.copy()   # (the Gym or cave you're standing in, behind the puzzle - batch 15)
         self._new_step()
         from src.core import math_off
         if math_off.on(game):   # (math OFF, 12-17: no puzzle - solved as if answered right, and the event goes on)
@@ -233,10 +235,10 @@ class GymPuzzleState(GameState):
         color = PURPLE
         for i, (label, _) in enumerate(self.options):
             r, c = divmod(i, cols)
-            self.buttons.append(Button((x0 + c * (bw + gap), y0 + r * (bh + gap), bw, bh), label, font,
-                                       (lambda k=i: self.answer(k)), bg_color=color, autosize=False))
-        self.buttons.append(Button((w - 240, h - 110, 200, 70), "LEAVE", font, self.leave,
-                                   bg_color=GREEN, autosize=False))
+            self.buttons.append(_rpg().RpgButton((x0 + c * (bw + gap), y0 + r * (bh + gap), bw, bh), label, font,
+                                                 (lambda k=i: self.answer(k)), accent=_rpg().here()))
+        self.buttons.append(_rpg().RpgButton((w - 240, h - 104, 200, 64), "LEAVE", self.game.assets.fonts["label"], self.leave,
+                                             accent=(70, 150, 90)))
         if ui:
             for b in self.buttons:
                 ui.add_element(b)
@@ -257,17 +259,29 @@ class GymPuzzleState(GameState):
                 self.on_done(self.solved)
 
     def draw(self):
+        rpg = _rpg()
         screen = self.game.screen
-        screen.fill((30, 30, 50))
         w, h = self.game.width, self.game.height
+        screen.blit(self.backdrop, (0, 0))
+        dim = pygame.Surface((w, h), pygame.SRCALPHA)
+        dim.fill((8, 6, 10, 165))
+        screen.blit(dim, (0, 0))
+        accent = rpg.here()
         f_big = self.game.assets.fonts.get("s_med") or self.game.assets.fonts["label"]
         f_small = self.game.assets.fonts.get("small") or f_big
-        Utils.draw_classic_panel(screen, 40, 30, w - 80, int(h * 0.36))
-        Utils.draw_multiline_text(screen, self.message, f_small, GOLD, w // 2, 75, max_width=w - 160,
+        panel = pygame.Rect(40, 30, w - 80, int(h * 0.36))
+        rpg.gilded_frame(screen, panel, accent, radius=14)
+        Utils.draw_multiline_text(screen, self.message, f_small, rpg.GOLD_LIGHT, w // 2, 75, max_width=w - 160,
                                   line_height=36, outline_color=BLACK)
-        Utils.draw_multiline_text(screen, self.prompt, f_big, WHITE, w // 2, 160, max_width=w - 160,
+        rpg.divider(screen, panel.x + 60, 124, panel.w - 120, gem=accent)
+        Utils.draw_multiline_text(screen, self.prompt, f_big, rpg.INK, w // 2, 160, max_width=w - 160,
                                   line_height=56, outline_color=BLACK)
         if self.picture:
-            Utils.draw_multiline_text(screen, self.picture, f_small, WHITE, w // 2, 250, max_width=w - 160,
+            Utils.draw_multiline_text(screen, self.picture, f_small, rpg.INK_DIM, w // 2, 250, max_width=w - 160,
                                       line_height=36, outline_color=BLACK)
         self.game.ui_manager.draw(screen)
+
+
+def _rpg():
+    from src.ui import rpg
+    return rpg

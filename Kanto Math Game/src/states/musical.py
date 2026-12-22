@@ -18,8 +18,9 @@ import random
 import pygame
 
 from src.states.base import GameState
-from src.ui import theme
+from src.ui import rpg, theme
 
+MUSICAL = (200, 56, 104)   # (the theater's red, the Royal look's accent here - batch 15)
 KIND_COLOR = {"Cool": (70, 120, 230), "Cute": (240, 110, 170), "Elegant": (160, 90, 210), "Quirky": (240, 190, 40)}
 SLOTS = ["head", "ear0", "ear1", "face", "body", "waist", "arm0", "arm1"]
 SPOTLIGHTS = 3
@@ -485,16 +486,28 @@ class MusicalState(GameState):
             self.then(lines)
 
     # ------------------------------------------------------------------------------------------------- drawing
-    def _button(self, screen, rect, label, what, fill=(250, 244, 236), edge=(150, 60, 110), font=None):
-        pygame.draw.rect(screen, fill, rect, border_radius=12)
-        pygame.draw.rect(screen, edge, rect, 3, border_radius=12)
-        f = font or self.game.assets.fonts["label" if rect.h < 70 and rect.w < 260 else "button"]
-        theme.shadow_text(screen, label, f, rect.centerx, rect.centery - f.get_height() // 2, color=(50, 30, 40),
-                          shadow=(255, 255, 255), align="center")
+    def _button(self, screen, rect, label, what, fill=None, edge=(150, 60, 110), font=None):
+        f = font or self.game.assets.fonts["label"]   # (the Royal look's buttons - batch 15)
+        rpg.plate(screen, rect, label, f, accent=(236, 190, 90) if fill else MUSICAL, gem=bool(fill),
+                  active=rect.collidepoint(pygame.mouse.get_pos()))
         self.buttons.append((rect, what))
 
     def _curtain_bg(self, screen):
         w, h = screen.get_size()
+        was = getattr(self, "show", None)
+        if not was and (self.data.get("shows") or []):   # (no show picked yet: the first show's stage)
+            self.show = self.data["shows"][0]
+        try:
+            stage = self._stage_img(w, h) if getattr(self, "show", None) else None   # (the Musical Theater's own stage, dimmed, behind the picks - batch 15)
+        finally:
+            self.show = was
+        if stage is not None:
+            screen.fill((20, 8, 16))
+            screen.blit(stage, stage.get_rect(center=(w // 2, h // 2)))
+            dim = pygame.Surface((w, h), pygame.SRCALPHA)
+            dim.fill((24, 6, 18, 150))
+            screen.blit(dim, (0, 0))
+            return
         screen.fill((60, 10, 30))
         for x in range(0, w, 40):   # (the theater's red curtain)
             shade = 120 + int(40 * math.sin(x / 40))
@@ -508,30 +521,32 @@ class MusicalState(GameState):
         self.buttons = []
         if self.stage == "pick_mon":
             self._curtain_bg(screen)
-            theme.shadow_text(screen, "POKEMON MUSICAL: WHO WILL PERFORM?", f["button"], w // 2, 30, align="center")
+            rpg.ribbon(screen, w // 2, 14, "WHO WILL PERFORM?", f["button"], MUSICAL, min_w=460)
+            mouse = pygame.mouse.get_pos()
             for i, mon in enumerate(self._team()[:6]):
-                r = pygame.Rect(w // 2 - 360 + (i % 3) * 245, 110 + (i // 3) * 250, 230, 230)
-                pygame.draw.rect(screen, (250, 240, 236), r, border_radius=16)
-                pygame.draw.rect(screen, (150, 60, 110), r, 3, border_radius=16)
-                img = self._mon_img(mon, 150)
+                r = pygame.Rect(w // 2 - 360 + (i % 3) * 245, 96 + (i // 3) * 254, 230, 236)
+                on = r.collidepoint(mouse)
+                rpg.gilded_frame(screen, r, MUSICAL, fill=theme.mix(MUSICAL, rpg.LEATHER, 0.55 if on else 0.75), gems=on)
+                spot = pygame.Rect(r.x + 16, r.y + 16, r.w - 32, r.h - 74)
+                rpg.stage(screen, spot, MUSICAL)
+                img = self._mon_img(mon, 140)
                 if img is not None:
-                    screen.blit(img, img.get_rect(midbottom=(r.centerx, r.bottom - 50)))
-                theme.shadow_text(screen, "%d. %s" % (i + 1, str(getattr(mon, "display_name", "")).upper()), f["label"], r.centerx,
-                                  r.bottom - 40, color=(50, 30, 40), shadow=(255, 255, 255), align="center")
+                    screen.blit(img, img.get_rect(midbottom=(spot.centerx, spot.bottom - 8)))
+                rpg.ink_text(screen, str(getattr(mon, "display_name", "")).title(), f["label"], r.centerx, r.bottom - 30, align="center")
                 self.buttons.append((r, ("mon", mon)))
             self._button(screen, pygame.Rect(w // 2 - 120, h - 90, 240, 60), "NOT NOW", "back")
             return
         if self.stage == "pick_show":
             self._curtain_bg(screen)
-            theme.shadow_text(screen, "PICK A SHOW", f["button"], w // 2, 30, align="center")
+            rpg.ribbon(screen, w // 2, 14, "PICK A SHOW", f["button"], MUSICAL, min_w=380)
+            mouse = pygame.mouse.get_pos()
             for i, s in enumerate(self.data["shows"]):
-                r = pygame.Rect(w // 2 - 330, 100 + i * 100, 660, 84)
-                pygame.draw.rect(screen, (250, 244, 236), r, border_radius=14)
-                pygame.draw.rect(screen, KIND_COLOR[s["kind"]], r, 5, border_radius=14)
-                theme.shadow_text(screen, "%d.  %s" % (i + 1, s["name"]), f["button"], r.x + 24, r.y + 10, color=(50, 30, 40),
-                                  shadow=(255, 255, 255))
-                theme.shadow_text(screen, "A %s show. Popular with %s." % (s["kind"].lower(), s["audience"].lower()), f["label"],
-                                  r.x + 24, r.y + 50, color=(90, 60, 70), shadow=(255, 255, 255))
+                r = pygame.Rect(w // 2 - 330, 96 + i * 100, 660, 86)
+                col, on = KIND_COLOR[s["kind"]], r.collidepoint(mouse)
+                rpg.gilded_frame(screen, r, col, fill=theme.mix(col, rpg.LEATHER, 0.6 if on else 0.8), gems=on)
+                rpg.gold_text(screen, s["name"], f["s_med"], r.x + 30, r.y + 30, color=rpg.GOLD_LIGHT)
+                rpg.ink_text(screen, "A %s show. Popular with %s." % (s["kind"].lower(), s["audience"].lower()), f["caption"],
+                             r.x + 30, r.y + 62, color=rpg.INK_DIM)
                 self.buttons.append((r, ("show", s)))
             self._button(screen, pygame.Rect(w // 2 - 120, h - 90, 240, 60), "BACK", "back")
             return
@@ -547,13 +562,13 @@ class MusicalState(GameState):
             if self.photo is not None:
                 ph = pygame.transform.smoothscale(self.photo, (int(w * 0.62), int(h * 0.62)))
                 r = ph.get_rect(center=(w // 2, int(h * 0.38)))
-                pygame.draw.rect(screen, (250, 246, 236), r.inflate(28, 60).move(0, 14))
+                rpg.gilded_frame(screen, r.inflate(36, 76).move(0, 18), MUSICAL, fill=rpg.LEATHER_DARK, radius=12)
                 screen.blit(ph, r)
-                theme.shadow_text(screen, "%s  -  a Pokemon Musical" % self.show["name"], f["label"], w // 2, r.bottom + 12,
-                                  color=(60, 40, 50), shadow=(255, 255, 255), align="center")
+                rpg.gold_text(screen, "%s  -  a Pokemon Musical" % self.show["name"], f["label"], w // 2, r.bottom + 30,
+                              align="center", color=rpg.GOLD_LIGHT)
             if self.stage == "review" and self.review:
                 box = pygame.Rect(16, h - 150, w - 32, 134)
-                theme.draw_textbox(screen, box)
+                rpg.text_box(screen, box, MUSICAL)
                 self._text(screen, self.review[0], box, f["button"])
             elif self.stage == "photo":
                 theme.shadow_text(screen, "Click to go on", f["label"], w // 2, h - 60, align="center")

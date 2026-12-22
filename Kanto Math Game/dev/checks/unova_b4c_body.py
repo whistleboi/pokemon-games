@@ -101,10 +101,12 @@ if type(ms).__name__ == "MusicalState":
     right = 0
     for p_ in ms.performers[1:]:   # (the rivals: no appeals of their own this time; then one, to steal)
         p_.plan = []
+        p_.worn.pop("arm0", None); p_.worn.pop("arm1", None)   # (no Props in their arms: only rival 1's Maraca can steal)
     ms.performers[1].worn["arm0"] = 76; ms.performers[1].plan = []
     appealed = stolen = 0
     for _ in range(4000):
         ms.show_t += 50
+        ms._last_tick = pygame.time.get_ticks()   # (the show's clock moves only by these 50 ms steps, not by slow frames)
         ms.update()
         if ms.moment:   # (your turn: the first two taken, the third let go)
             if right < 2:

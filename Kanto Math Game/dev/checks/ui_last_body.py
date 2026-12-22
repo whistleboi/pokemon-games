@@ -275,6 +275,77 @@ snap("game_over")
 no_pic = [k for k in ["METRONOME"] + [b + "_BERRY" for b in ("BABIRI", "CHARTI", "CHILAN", "CHOPLE", "COBA", "COLBUR", "HABAN", "KASIB",
           "KEBIA", "OCCA", "PASSHO", "PAYAPA", "RINDO", "SHUCA", "TANGA", "WACAN", "YACHE")] if g.assets.get_item_image(k) is None]
 check(not no_pic, f"Platinum's 18 item pictures are in (12-21) {no_pic}")
+print("4) Batch 15 (12-21): the Weather Dial, Mining, Max Lair, the Musical's picks, Dendra, the gym puzzles, Lacey, the Pokeathlon")
+import traceback as _tb
+from src.ui import rpg as _rpg
+
+
+def shot15(name, make, n=15, then=None):
+    """The place drawn first (each screen keeps it behind), then the screen, then its picture. True if it drew."""
+    g.change_state(back); back.draw()
+    try:
+        st = make()
+        g.change_state(st)
+        if then:
+            then(st)
+        for _ in range(n):
+            frame(); g.state_changed_at = -10 ** 6
+        st.draw(); snap(name)
+        return st
+    except Exception:
+        _tb.print_exc(limit=3)
+        return None
+    finally:
+        g.change_state(back)
+
+
+_nop = lambda *a, **k: None
+from src.world import seasons as _se
+_cw, _du = _se.can_change_weather, _se.dial_used_today
+_se.can_change_weather, _se.dial_used_today = (lambda game, k: True), (lambda game: False)
+story.inventory.update({"DAMP_ROCK": 2, "HEAT_ROCK": 1, "ICY_ROCK": 1})
+from src.states.weather import WeatherDialState
+st = shot15("weather_dial", lambda: WeatherDialState(g, back), then=lambda s: s.show_choices())
+check(st is not None and getattr(st, "backdrop", None) is not None and [b.text for b in st.buttons][-2:] == ["CLEAR SKIES", "BACK"] and len(st.buttons) == 5, "the Weather Dial: the place behind, three rocks, Clear Skies, BACK")
+_se.can_change_weather, _se.dial_used_today = _cw, _du
+from src.world import mining as _mi
+from src.states.systems.mining_screen import MiningState
+st = shot15("mining", lambda: MiningState(g, back, _mi.new_wall(story, random.Random(1)), _nop))
+check(st is not None and st.backdrop is not None, "Mining: the tunnel behind the wall")
+from src.world import max_lair as _ml
+from src.states.max_lair import LairState
+for _mode in ("desk", "rental", "map"):
+    def _lair(m=_mode):
+        return LairState(g, None if m == "desk" else _ml.new_run(g, seed=1), m)
+    st = shot15("lair_" + _mode, _lair, 20, then=lambda s: s.dialogue_box.set_visibility(False))
+    check(st is not None, f"Max Lair: {_mode}")
+from src.states.musical import MusicalState
+for _sg in ("pick_mon", "pick_show"):
+    def _mus(sg=_sg):
+        s = MusicalState(g, back, then=_nop)
+        s.stage = sg
+        return s
+    st = shot15("musical_" + _sg, _mus)
+    check(st is not None and st.buttons, f"the Musical: {_sg}, on the theater's own stage")
+from src.states.dendra_practice import PracticeState
+check(shot15("dendra", lambda: PracticeState(g, back, [("Groove!", "happy"), ("Chill", "calm")], 10, _nop)) is not None, "Dendra's practice")
+from src.states.gym_puzzles import GymPuzzleState
+st = shot15("braille", lambda: GymPuzzleState(g, "SEVII", "braille", _nop, rng=random.Random(1)))
+check(st is not None and all(isinstance(b, _rpg.RpgButton) for b in st.buttons), "the gym puzzles: Royal buttons")
+from src.states.slide_puzzle import SlidePuzzleState
+check(shot15("slide", lambda: SlidePuzzleState(g, _nop, rng=random.Random(1))) is not None, "the boulder puzzle")
+from src.states.lacey_quiz import LaceyQuizState
+st = shot15("lacey", lambda: LaceyQuizState(g, back, 0, "Which Pokemon is this?", {"mon": 25}, ["Pikachu", "Raichu", "Pichu"], "Pikachu", _nop), 200)
+check(st is not None and all(isinstance(b, _rpg.RpgButton) for b in st.rows), "Lacey's quiz: Royal answers")
+from src.states.systems import pokeathlon_events as _pe
+st = shot15("athlon_start", lambda: _pe.AthlonState(g, back, "speed", story.player_team[:3], rng=random.Random(7)))
+check(st is not None and st.backdrop is not None, "the Pokeathlon: the Dome behind its pages")
+g.change_state(back); back.draw()
+_run = _pe.AthlonState(g, back, "speed", story.player_team[:3], rng=random.Random(7)); g.change_state(_run); _run.play_all()
+_run.draw(); snap("athlon_final")
+check(_run.phase == "final", "the Pokeathlon's final results")
+g.change_state(back)
+
 print(f"##### {len(fails)} failures")
 for f in fails:
     print("  -", f)

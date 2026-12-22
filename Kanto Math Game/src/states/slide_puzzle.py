@@ -64,6 +64,7 @@ class SlidePuzzleState(GameState):
         self.moves = 0
         self.solved = False
         self.timer = 0
+        self.backdrop = game.screen.copy()   # (the cave you're standing in, behind the boulder - batch 15)
 
     def start(self):
         self.game.transitioning = False
@@ -140,7 +141,11 @@ class SlidePuzzleState(GameState):
         screen = self.game.screen
         fonts = self.game.assets.fonts
         W, H = self.game.width, self.game.height
-        screen.fill((34, 40, 62))
+        from src.ui import rpg
+        screen.blit(self.backdrop, (0, 0))
+        dim = pygame.Surface((W, H), pygame.SRCALPHA)
+        dim.fill((8, 6, 10, 150))
+        screen.blit(dim, (0, 0))
         top = pygame.Rect(40, 18, W - 80, int(H * 0.16))
         theme.draw_textbox(screen, top)
         line = "It moved! The way is clear." if self.solved else \
@@ -150,8 +155,7 @@ class SlidePuzzleState(GameState):
         theme.shadow_text(screen, hint, fonts["small"], top.centerx, top.y + 58, align="center")
         rects = self._rects()
         frame = rects[0].union(rects[-1]).inflate(24, 24)
-        pygame.draw.rect(screen, (90, 78, 66), frame, border_radius=16)
-        pygame.draw.rect(screen, (60, 50, 42), frame, 4, border_radius=16)
+        rpg.gilded_frame(screen, frame.inflate(16, 16), rpg.here(), fill=(70, 58, 48), radius=16)
         mouse = pygame.mouse.get_pos()
         gap = self.board.index(None)
         big = fonts["button"] if self.side == 3 else fonts["label"]

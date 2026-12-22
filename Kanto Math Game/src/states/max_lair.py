@@ -7,8 +7,10 @@ from src.states.poffin import _MenuState, _button_row
 from src.utils import Utils
 from src.config import WHITE, GOLD, RED
 from src.world import max_lair as ml
+from src.ui import rpg, theme
 
 STORM = (26, 18, 44)
+LAIR = (190, 60, 150)      # (the Royal look's accent here: the den's red-violet glow - batch 15)
 TYPE_COLORS = TrainerBattleState.TYPE_COLORS
 # Shield's own lines (bin/message/English: script/rigel2_sub_003 the desk, uketsuke_*; common/chika the run; 12-09 Jordan)
 DESK_INTRO = [
@@ -334,12 +336,26 @@ class LairState(_MenuState):
         screen = self.game.screen
         w, top = self.game.width, self.box_rect.top
         screen.fill(STORM)
-        for k in range(0, top, 6):   # (the den's red-violet glow, deeper toward the bottom)
-            pygame.draw.line(screen, (26 + k * 40 // top, 18 + k * 6 // top, 44 + k * 30 // top), (0, k), (w, k))
         f = self.game.assets.fonts
+        if self.mode in ("desk", "rental") or self.run is None:   # (the desk and the pick: Shield's own den painting behind, dimmed)
+            dens = ml.dens(self.game)
+            if dens:
+                den = dens[(self.run or {}).get("den") or 0] if self.run and (self.run.get("den") or 0) < len(dens) else dens[0]
+                pic = _den_pic(self.game, den, w)
+                screen.blit(pic, (0, 0), (0, max(0, pic.get_height() - top) // 2, w, top))
+            dim = pygame.Surface((w, top), pygame.SRCALPHA)
+            dim.fill((20, 8, 26, 150))
+            screen.blit(dim, (0, 0))
+        else:
+            for k in range(0, top, 6):   # (the den's red-violet glow, deeper toward the bottom)
+                pygame.draw.line(screen, (26 + k * 40 // top, 18 + k * 6 // top, 44 + k * 30 // top), (0, k), (w, k))
         if self.mode in ("desk",) or self.run is None:
-            Utils.draw_text_outline(screen, "MAX LAIR", f["big"], GOLD, w // 2, 90)
-            Utils.draw_text_outline(screen, "Dynamax Adventure", f["label"], WHITE, w // 2, 150)
+            rpg.ribbon(screen, w // 2, 14, "MAX LAIR", f["button"], LAIR, min_w=380)
+            plate = pygame.Rect(w // 2 - 300, 100, 600, 110)
+            rpg.gilded_frame(screen, plate, LAIR, radius=14)
+            rpg.gold_text(screen, "Dynamax Adventure", f["s_med"], plate.centerx, plate.y + 40, align="center", color=rpg.GOLD_LIGHT)
+            rpg.ink_text(screen, "Four Trainers, one den, a Legendary at the bottom", f["caption"], plate.centerx, plate.y + 78,
+                         align="center", color=rpg.INK_DIM)
         elif self.mode == "rental":
             self._draw_rentals(screen)
         else:
@@ -350,36 +366,37 @@ class LairState(_MenuState):
                 self._draw_map(screen)
             self._draw_side(screen)
         if not self.dialogue_box.visible:
-            Utils.draw_textbox(screen, *self.box_rect)
+            rpg.text_box(screen, self.box_rect, LAIR)
         self.game.ui_manager.draw(screen)
 
     def _draw_rentals(self, screen):
         f = self.game.assets.fonts
         w = self.game.width
-        Utils.draw_text_outline(screen, "CHOOSE A RENTAL", f["big"], GOLD, w // 2, 60)
+        rpg.ribbon(screen, w // 2, 14, "CHOOSE A RENTAL", f["button"], LAIR, min_w=420)
         cw, gap = 360, 30
         x0 = w // 2 - (3 * cw + 2 * gap) // 2
         for i, spec in enumerate(self.run["offer"]):
-            r = pygame.Rect(x0 + i * (cw + gap), 110, cw, self.box_rect.top - 130)
-            pygame.draw.rect(screen, (40, 30, 70), r, border_radius=14)
-            pygame.draw.rect(screen, (150, 110, 230), r, 3, border_radius=14)
+            r = pygame.Rect(x0 + i * (cw + gap), 92, cw, self.box_rect.top - 108)
+            kinds = ml.types(self.game, spec)
+            col = TYPE_COLORS.get(str(kinds[0]).upper(), (120, 120, 120)) if kinds else LAIR
+            rpg.gilded_frame(screen, r, col, fill=theme.mix(col, rpg.LEATHER, 0.78))
+            spot = pygame.Rect(r.x + 24, r.y + 22, r.w - 48, 130)
+            rpg.stage(screen, spot, col)
             img = _icon(self.game, ml._raw(self.game, spec).get("id", spec["id"]), 120)
             if img is not None:
-                screen.blit(img, img.get_rect(center=(r.centerx, r.y + 80)))
-            Utils.draw_text_outline(screen, ml.name_of(self.game, spec), f["label"], WHITE, r.centerx, r.y + 160)
-            self._draw_types(screen, ml.types(self.game, spec), r.centerx, r.y + 200)
+                screen.blit(img, img.get_rect(center=spot.center))
+            rpg.gold_text(screen, ml.name_of(self.game, spec), f["label"], r.centerx, spot.bottom + 26, align="center", color=rpg.GOLD_LIGHT)
+            self._draw_types(screen, kinds, r.centerx, spot.bottom + 62)
+            rpg.divider(screen, r.x + 30, spot.bottom + 88, r.w - 60, gem=col)
             for k, m in enumerate(spec.get("moves") or []):
-                Utils.draw_text_outline(screen, m.replace("-", " ").title(), f["caption"], (220, 210, 255),
-                                        r.centerx, r.y + 240 + k * 30, thickness=2)
+                rpg.ink_text(screen, m.replace("-", " ").title(), f["caption"], r.centerx, spot.bottom + 112 + k * 28, align="center")
 
     def _draw_types(self, screen, kinds, cx, cy):
         f = self.game.assets.fonts["caption"]
         tw = 100
         x = cx - (len(kinds) * (tw + 8) - 8) // 2
         for t in kinds:
-            box = pygame.Rect(x, cy - 13, tw, 26)
-            pygame.draw.rect(screen, TYPE_COLORS.get(str(t).upper(), (120, 120, 120)), box, border_radius=8)
-            Utils.draw_text_outline(screen, str(t).upper(), f, WHITE, box.centerx, box.centery, thickness=2)
+            theme.type_tag(screen, str(t).upper(), TYPE_COLORS.get(str(t).upper(), (120, 120, 120)), f, x, cy - 12, h=24)
             x += tw + 8
 
     # ------------------------------------------------------------ the den, as Shield paints it (12-09)
@@ -579,19 +596,18 @@ class LairState(_MenuState):
             if mon is None:
                 continue
             r = pygame.Rect(16, 16 + k * 76, 310, 68)
-            pygame.draw.rect(screen, (30, 24, 54), r, border_radius=10)
-            pygame.draw.rect(screen, GOLD if k == 0 else (150, 110, 230), r, 2, border_radius=10)
+            rpg.gilded_frame(screen, r, rpg.GOLD if k == 0 else LAIR, fill=theme.mix(LAIR, rpg.LEATHER, 0.8 if k else 0.62),
+                             gems=False, radius=8, shadow=False)
             img = _icon(self.game, mon.id, 52)
             if img is not None:
-                screen.blit(img, img.get_rect(center=(r.x + 34, r.centery)))
-            Utils.draw_text_outline(screen, who, f["caption"], WHITE, r.x + 70, r.y + 4, thickness=2, align="left")
-            Utils.draw_text_outline(screen, f"{mon.display_name.upper()} Lv{mon.level}", f["caption"], (220, 200, 255),
-                                    r.x + 70, r.y + 24, thickness=2, align="left")
+                screen.blit(img, img.get_rect(center=(r.x + 36, r.centery)))
+            rpg.ink_text(screen, who, f["caption"], r.x + 70, r.y + 17, color=rpg.GOLD_LIGHT if k == 0 else rpg.INK_DIM)
+            rpg.ink_text(screen, f"{mon.display_name.title()}  Lv {mon.level}", f["caption"], r.x + 70, r.y + 37)
             share = max(0.0, min(1.0, mon.current_hp / max(1, mon.get_max_hp())))
-            bar = pygame.Rect(r.x + 70, r.bottom - 12, 220, 6)
-            pygame.draw.rect(screen, (60, 60, 70), bar)
-            pygame.draw.rect(screen, (90, 210, 110) if share > 0.5 else (230, 200, 60) if share > 0.2 else (220, 70, 60),
-                             (bar.x, bar.y, int(bar.w * share), bar.h))
+            rpg.meter(screen, pygame.Rect(r.x + 70, r.bottom - 17, 222, 8), share,
+                      (90, 210, 110) if share > 0.5 else (230, 200, 60) if share > 0.2 else (220, 70, 60))
         left = int(self.run["kos"]["left"])
-        Utils.draw_text_outline(screen, f"STORM: {left} KO{'s' if left != 1 else ''} LEFT", f["label"], (230, 210, 255),
-                                16, 16 + 4 * 76 + 20, thickness=2, align="left")
+        storm = pygame.Rect(16, 16 + 4 * 76, 310, 44)
+        rpg.gilded_frame(screen, storm, LAIR, fill=rpg.LEATHER_DARK, gems=False, radius=8, shadow=False)
+        rpg.gold_text(screen, f"Storm: {left} KO{'s' if left != 1 else ''} left", f["label"], storm.centerx, storm.centery,
+                      align="center", color=(236, 200, 255))
