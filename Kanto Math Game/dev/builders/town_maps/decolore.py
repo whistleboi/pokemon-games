@@ -359,7 +359,8 @@ _q.person(23, 74, {"text": "Porter", "action": "EVENT", "_look": STEWARD, "event
         _isle("Frond Island", "FROND_ISLAND", "HARVEST_ISLAND", [None, 38, 74]), _isle("Cave Island", "CAVE_ISLAND", "FROND_ISLAND", [None, 44, 92]),
         _isle("Comet Island", "COMET_ISLAND", "CAVE_ISLAND", [None, 42, 98]), _isle("Observatory Island", "OBSERVATORY_ISLAND", "COMET_ISLAND", [None, 44, 97]),
         _isle("Exploud Island", "EXPLOUD_ISLAND", "OBSERVATORY_ISLAND", [None, 40, 78]), _isle("Paladin Island", "PALADIN_ISLAND", "EXPLOUD_ISLAND", [None, 46, 91]),
-        {"text": "Paladin Tower", "to": "PALADIN_TOWER_ISLE", "requires": ["dc_pa_done"], "land": [None, 30, 49]}, _isle("Castelia City", "CASTELIA_CITY", None, ["prime_pier", 12, 15])]}})
+        {"text": "Paladin Tower", "to": "PALADIN_TOWER_ISLE", "requires": ["dc_pa_done"], "land": [None, 30, 49]},
+        {"text": "Butterfree Isle", "to": "BUTTERFREE_ISLE", "requires": ["dc_pa_done"], "land_floor": [0, 36, 66]}, _isle("Castelia City", "CASTELIA_CITY", None, ["prime_pier", 12, 15])]}})
 _q.trainer(20, 12, "Sailor Moby", "d")
 _q.trainer(28, 44, "Gentleman Percy", "d")
 _q.trainer(16, 52, "Rich Boy Lance", "d")
@@ -2826,6 +2827,66 @@ _wg.hide(33, 4, "BIG_PEARL")
 _wg.hide(5, 35, "STAR_PIECE")
 DECOLORE_WHIRLPOOL_GROTTO = _wg.done(route=True, split=True)
 
+# ================================================================================ 14c. Butterfree Isle (D13, 12-21)
+# BW130, "Butterfree and Me!": the Butterfree that rest on Wayfarer Island fly on to somewhere. This is where - a quiet catching island
+# south of Wayfarer that the Queen sails to once the voyage is over (kanto_handoff/decolore_map_tools/butterfree.py): a pier and a lawn,
+# the Berry farmer's cabin and soil, flower meadows, and up on the hill the roost. The watcher from Wayfarer followed the flock, and the
+# Caterpie you helped there is one of them now.
+BF_IN, BF_FRIEND, BF_FARM = "dc_bf_in", "dc_bf_friend", "dc_bf_farm"
+_bf = Map("BUTTERFREE_ISLE")
+_dock(_bf, 34, 72, "DECOLORE_FERRY")
+_bf.person(38, 64, _say("Porter", "Porter: Butterfree Isle! Not on any timetable. The captain only stops here because the Butterfree do.",
+                        "Porter: Mind where you step. Half the flowers here have somebody asleep in them.", _look=STEWARD))
+_bf.sign(*_bf.board(39, 64), "BUTTERFREE ISLE", "Up the hill: the roost. Please let sleeping Butterfree lie.")
+_bf.sign(*_bf.board(42, 37), "THE ROOST", "Quiet, please! Every Butterfree in the Decolores rests here.")
+_bf.person(40, 28,
+           _do("Migration watcher", WATCHER, [], BF_IN, [
+               "Watcher: You came too! I couldn't stand it. I watched them leave Wayfarer, and I got on the next boat after them.",
+               "Watcher: Twenty years of waving goodbye, and I never knew where they went. Here! They come HERE, to the island with all the flowers.",
+               "Watcher: The farmer down by the cabin grows Berries just for them. Nobody's ever told him he's the reason they come back."]),
+           _say("Migration watcher", "Watcher: Look at them all. Not one of them is in a hurry. I'm staying till the wind turns again.", _look=WATCHER,
+                condition=[BF_IN]))
+for _i, (_x, _y) in enumerate(((31, 20), (36, 15), (46, 19), (48, 25), (33, 26), (44, 28))):   # (one name each: same-named people share a spot)
+    _bf.person(_x, _y, _say("Butterfree" + " " * (_i + 2), "Butterfree: Free... free!", "(It's resting its wings in the sun. It doesn't mind you at all.)", _look=FREE))
+_bf.person(39, 23,
+           _say("Butterfree", "Butterfree: Free!", "(It flutters round your head three times, then lands on a branch. It's busy being happy.)", _look=FREE,
+                condition=["not:" + WA_DONE]),
+           {"text": "Butterfree ", "action": "EVENT", "_look": FREE, "condition": [WA_DONE, BF_IN, "not:" + BF_FRIEND], "event": {"flag": BF_FRIEND, "lines": [
+               "(One Butterfree flies straight down off the branch, and bumps into your nose.)",
+               "(It has a bit of Oran Berry stuck to its feet. It's the Caterpie from Wayfarer Island, the sleepy one!)",
+               "Watcher: Well, I never. It remembers you. The flock's staying here all season... but I don't think this one wants to stay.",
+               "(Butterfree settles on your shoulder, and won't get off.)"], "gift_pokemon": 12, "gift_level": 55}},
+           _say("Butterfree", "(A gap on the branch where your Butterfree used to sit. The others have left it there.)", _look="unseen", no_tag=True,
+                condition=[WA_DONE, BF_FRIEND]))
+_bf.person(21, 51,
+           _do("Berry farmer", "sheet:b2_c23.png", [], BF_FARM, [
+               "Farmer: Visitors! We don't get visitors. We get Butterfree, and Combee, and the odd Tropius with its mouth open.",
+               "Farmer: Pick what's ripe off the rows by the cabin. They grow back, and the Butterfree see to the rest.",
+               "Farmer: Take a few to start you off. I've more Berries than mouths, and I've a LOT of mouths."],
+               gift_item={"PECHA_BERRY": 3, "SITRUS_BERRY": 2, "LUM_BERRY": 1}),
+           _say("Berry farmer", "Farmer: The Butterfree like the sweet ones best. So do I, if I'm honest.", _look="sheet:b2_c23.png", condition=[BF_FARM]))
+_bf.door("cabin", "house", "cabin", _room("kalos", "SHALOUR_CITY", "house_berry", [
+    (13, 2, _say("Farmer's wife", "He talks to the Butterfree. He says they're good listeners. They are, to be fair.", _look="sheet:b2_c22.png")),
+    (7, 6, _say("Combee", "Combee: Bzz!", "(It's very busy doing nothing in particular.)", _look="mon:415"))], title="Berry farm"))
+_bf.trainer(30, 44, "Pokefan Lila", "r")
+_bf.trainer(50, 56, "Ranger Hollis", "l")
+_bf.ball(56, 40, "MIRACLE_SEED", "a Miracle Seed", "dc_item_bfisle_1")
+_bf.ball(26, 22, "BIG_ROOT", "a Big Root", "dc_item_bfisle_2")
+_bf.ball(15, 38, "ABSORB_BULB", "an Absorb Bulb", "dc_item_bfisle_3")
+_bf.hide(52, 47, "HONEY")
+_bf.hide(46, 30, "BALM_MUSHROOM")
+# The farmer's Berry rows: X's own Berry-plant pictures (as on Kalos's Route 7 fields), one ripe pick each, then growing again.
+for _i, (_x, _y, _b) in enumerate(((14, 50, "Pecha"), (16, 50, "Oran"), (18, 50, "Cheri"), (14, 52, "Rawst"), (16, 52, "Pecha "), (18, 52, "Sitrus"))):
+    _bf.person(_x, _y,
+               _do("%s tree" % _b, "sheet:obj_berry_ripe.png", [BF_FARM], "dc_bf_berry_%d" % (_i + 1),
+                   ["(You picked a ripe %s Berry. A Butterfree lands on the branch at once, to see if you left any.)" % _b.strip()],
+                   gift_item={_b.strip().upper() + "_BERRY": 2}),
+               _say("%s tree" % _b, "(A %s tree, heavy with Berries. They're the farmer's - better ask him first.)" % _b.strip(),
+                    _look="sheet:obj_berry_ripe.png", no_tag=True, condition=["not:" + BF_FARM]),
+               _say("%s tree" % _b, "(New Berries are growing. The Butterfree are keeping an eye on them.)",
+                    _look="sheet:obj_berry_plant.png", no_tag=True, condition=["dc_bf_berry_%d" % (_i + 1)]))
+BUTTERFREE_ISLE = _bf.done(route=True, split=True)
+
 # ================================================================================ 15. The Paladin Tower (D11, 12-21)
 # Jordan: "add a few optional areas and a Trainer Tower" - "Own islet", "Yes, build the Paladin Tower". FireRed's Trainer Tower rules
 # (src/world/paladin_tower.py), on an islet east of Paladin that the Queen sails to once the tournament is won. X's Battle Maison is
@@ -2911,7 +2972,8 @@ MAPS = {"HONEY_ISLAND": HONEY_ISLAND, "UNOVA_ROUTE_24": UNOVA_ROUTE_24, "HONEY_M
         "DESERTED_ISLAND": DESERTED_ISLAND, "CAVE_ISLAND": CAVE_ISLAND, "DECOLORE_GREAT_CAVE": DECOLORE_GREAT_CAVE,
         "COMET_ISLAND": COMET_ISLAND, "CONLEY_HALL": CONLEY_HALL, "OBSERVATORY_ISLAND": OBSERVATORY_ISLAND, "EXPLOUD_ISLAND": EXPLOUD_ISLAND,
         "EXPLOUD_DEN": EXPLOUD_DEN, "PALADIN_ISLAND": PALADIN_ISLAND, "PALADIN_FIELDS": PALADIN_FIELDS,
-        "PALADIN_TOWER_ISLE": PALADIN_TOWER_ISLE, "DECOLORE_WHIRLPOOL_GROTTO": DECOLORE_WHIRLPOOL_GROTTO}
+        "PALADIN_TOWER_ISLE": PALADIN_TOWER_ISLE, "DECOLORE_WHIRLPOOL_GROTTO": DECOLORE_WHIRLPOOL_GROTTO,
+        "BUTTERFREE_ISLE": BUTTERFREE_ISLE}
 
 
 def _undrawn(o):

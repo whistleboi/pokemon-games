@@ -3144145,6 +3144145,18 @@
        ]
       },
       {
+       "text": "Butterfree Isle",
+       "to": "BUTTERFREE_ISLE",
+       "requires": [
+        "dc_pa_done"
+       ],
+       "land_floor": [
+        0,
+        36,
+        66
+       ]
+      },
+      {
        "text": "Castelia City",
        "to": "CASTELIA_CITY",
        "requires": [],
@@ -3191727,6 +3191739,733 @@
    "Psychic Ondine",
    "Fisherman Morgan",
    "Swimmer Marina"
+  ],
+  "split": true
+ },
+ "BUTTERFREE_ISLE": {
+  "art": [
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooooooossssssssssooooooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooossssssssssssssssssssssooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooosssssssssssssssssssssssssoooooooooooooooooooooo",
+   "oooooooooooooooooooooooossssssssssssssssssssssssssssooooooooooooocccoooo",
+   "oooooooooooooooooooooosssssssssscccccccccccssssssssssoooooooooooocccoooo",
+   "oooooooooooooooooooosssssssscccc...........ccccssssssssoooooooooocccoooo",
+   "oooooooooooooooooosssssssscc...................ccssssssssooooooooooooooo",
+   "oooooooooooooooooosssssscc...c......N.........c..ccsssssssoooooooooooooo",
+   "ooooooooooooooooossssssc........cccccccccc.........ccssssssooooooooooooo",
+   "oooooooooooooooossssssc......ccc..........cc........ccssssssoooooooooooo",
+   "oooooooooooooosssssssc......c...........c...cc........cssssssooooooooooo",
+   "oooooooooooooossssssc......c.\"\".\".\"...........cc.......csssssooooooooooo",
+   "ooooooooooooossssssc.....cc.\"\"\"\"\"..\"......c...N.c.......csssssoooooooooo",
+   "oooooooooooosssssscc.....c.\"\"\"\"N\"\".\"..c.......\".\"c\".....csssssoooooooooo",
+   "oooooooooooosssssc.......c\"\"\"\"\"\"\"\"\"\".........\"\"\"\"\"c......csssssooooooooo",
+   "ooooooooooosssssc.......c.N\"\"\"\"\"\"\"\"\"........\"\"\"\"\"\"\"c......cssssooooooooo",
+   "ooooooooooosssssc.......c.\"\"\"\"\"\"\"\"\"\"...N....\"\"\"\"\"\"\"c..c...cssssooooooooo",
+   "ooooooooooossssc........c.\"\"\"\"\"\"\"\"\".........\"\"\"\"\"\"\"\"c......cssssoooooooo",
+   "oooooooooosssssc........c..\"\"\"\"\"\"\"\".........\"\"\"\"N\"\"\"c......cssssoooooooo",
+   "oooooooooossssc.......c.c..\".\"\"\"\"N\"..........\"\"\"\"\"\".c......csssssooooooo",
+   "oocccccoossssc..........c..\".\"\"\"\"............\"\"\"\"\"\"\".c......cssssooooooo",
+   "oocccccoossssc.ccc......c......c........N...N\"\"\"\"\"\"..c...c..cssssooooooo",
+   "oocccccosssssc.ccc.......c....................\"\"\".c..ccccccccsssssoooooo",
+   "oocccccossssc..ccc........c.........................c.cccccc.cssssoooooo",
+   "oocccccossssc............c.c........................c.cccccc.cssssoooooo",
+   "oooooooosssscc.....c........cc.....................c..cccccc.cssssoooooo",
+   "oooooooosssc..................ccc...............ccc...cccccc.cssssoooooo",
+   "oooooooosssc....\"\"\"\"\"............ccccc....cccccc.............cssssoooooo",
+   "ooooooossssc....\"\"\"\"\"\"\"...............c..c...................cssssoooooo",
+   "ooooooossssc...\"\"\"\"\"\"\"\"...............c...!........\".\"\"\"\"\"...cssssoooooo",
+   "ooooooossssc...\"\"\"\"\"\"\"\"\"...........................\"\"\"\"\"\"\"\"\".cssssoooooo",
+   "ooooooossssc..\"N\"\"\"\"\"\"\"\".....\".\"\".\".\".....\"........\"\"\"\"\"\"\"\"..cssssoooooo",
+   "ooooooossssc..\"\"\"\"\"\"\"\"\"\"..\"\".\"\"\"\"\"\"\"\"\"...\"........\"\"\"\"\"\"\"\"\"..cssssoooooo",
+   "ooooooossssc..\"\"\"\"\"\"\"\"\"\"...\"\"\"\"\"\"\"\"\"\"\"....\"\"......\"\"\"\"\"\"N\"\"\".cssssoooooo",
+   "ooooooossssc...\"\"\"\"\"\"\"\"..\"\"\"\"\"\"\"\"\"\"\"\"\"...\"\"\".\"....\"\"\"\"\"\"\"\"\"..cssssoooooo",
+   "ooooooossssc....\"\"\"\"\"\"\"..\"\"\"\"\"\"\"\"\"\"\"\"...\"\"\"\".\"....\"\"\"\"\"\"\"..\".cssssoooooo",
+   "ooooooossssc...\".\".\"\"\"...\"\"\"\"\"\"\"\"\"\"\"\"...\"\"\"\"\"....cc~c\"\"\"\"\"...csssooooooo",
+   "ooooooossssc.....cccccc.\"\"\"\"\"\"X\"\"\"\"\"\"...\"\"\"\"\"...~~~~~c......cssssooooooo",
+   "ooooooossssc.ccc.cccccc.\"\"\"\"\"\"\"\"\"\"\"\"\"...\"\"\"\"\"..c~~~~~~c.....cssssooooooo",
+   "ooooooossssc.ccc.cccccc...\"\"\"\"\"\"\"\"\"\"\".....\".\"\".~~~~~~~c.....csssoooooooo",
+   "ooooooossssc.ccc.ccADAc.\"..\"\"\"\"\"\"\"\"\"...........c~~~~~~.....cssssoooooooo",
+   "oooooooosssc.................\"\"\"\"\"\"\"...\"........~~~~~c.....cssssoooooooo",
+   "oooooooossssc..............\"...\".\".\"....\"\".......ccc.......cssssoooooooo",
+   "oooooooossssc.N.N.N................................\".\"....csssssoooooooo",
+   "ooooooooosssc........N.....................\".\".....\"\".....cssssooooooooo",
+   "ooooooooosssc.N.N.N........................\"\"\"\"\"...\"\"\"\"..csssssooooooooo",
+   "oooooooooosssc.............................\"\"\"\"\"\"\"\"\"\"\"\"\"csssssoooooooooo",
+   "oooooooooosssc............................\"\"\"\"\"\"\"\"\"\"\"\"\"cssssssoooooooooo",
+   "ooooooooooosssc...........................\"\"\"\"\"\"\"\"\"\"\"\"cssssssooooooooooo",
+   "ooooooooooossssc...........................\"\"\"\"\"\"\"X\"\"csssssssooooooooooo",
+   "oooooooooooosssc............................\"\"\"\"\"\"\"\"csscssssoooooooooooo",
+   "oooooooooooosssscc..........................\"\"\"\"\"\"\"csssssssooooooooooooo",
+   "ooooooooooooossssscc.............c.....c....\"...\"\"csssssssoooooooooooooo",
+   "oooooooooooooosssssscc..........................ccsssssssoooocccoooooooo",
+   "oooooooccccccoossssssscc.....................cccssssssssooooocccoooooooo",
+   "oooooooccccccooosssssssscccc..............cccssssssssssoooooocccoooooooo",
+   "oooooooccccccooooossssscsssscc.ccc....c!ccssssssssssssoooooooooooooooooo",
+   "oooooooccccccoooooossssssssssscsss....Nsssscsssssssssooooooooooooooooooo",
+   "oooooooccccccoooooooosssssssssssss....ssssssssssssssoooooooooooooooooooo",
+   "ooooooooooooooooooooooosssssssssss....ssssssssssoooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooosssssssssc.cssssssssssooooooooooooooooooooooooo",
+   "ooooooooooooooooooooooooooooosssssc.cssssssssooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooo...ooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooo...ooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooo...ooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooovvvooooooooooooooooooooooooooooooooooo",
+   "oooooooooooooooooooooooooooooooooocccooooooooooooooooooooooooooooooooooo"
+  ],
+  "signs": [
+   [
+    "THE ROOST",
+    "Quiet, please! Every Butterfree in the Decolores rests here."
+   ],
+   [
+    "BUTTERFREE ISLE",
+    "Up the hill: the roost. Please let sleeping Butterfree lie."
+   ]
+  ],
+  "people": [
+   {
+    "text": "Butterfree   ",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Butterfree: Free... free!",
+      "(It's resting its wings in the sun. It doesn't mind you at all.)"
+     ]
+    },
+    "_look": "mon:12"
+   },
+   {
+    "text": "Butterfree    ",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Butterfree: Free... free!",
+      "(It's resting its wings in the sun. It doesn't mind you at all.)"
+     ]
+    },
+    "_look": "mon:12"
+   },
+   {
+    "text": "Butterfree  ",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Butterfree: Free... free!",
+      "(It's resting its wings in the sun. It doesn't mind you at all.)"
+     ]
+    },
+    "_look": "mon:12"
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not dc_item_bfisle_2",
+    "event": {
+     "lines": [
+      "You found a Big Root!"
+     ],
+     "gift_item": {
+      "BIG_ROOT": 1
+     },
+     "flag": "dc_item_bfisle_2"
+    }
+   },
+   [
+    {
+     "text": "Butterfree",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Butterfree: Free!",
+       "(It flutters round your head three times, then lands on a branch. It's busy being happy.)"
+      ]
+     },
+     "_look": "mon:12",
+     "condition": [
+      "not:dc_wa_done"
+     ]
+    },
+    {
+     "text": "Butterfree ",
+     "action": "EVENT",
+     "_look": "mon:12",
+     "condition": [
+      "dc_wa_done",
+      "dc_bf_in",
+      "not:dc_bf_friend"
+     ],
+     "event": {
+      "flag": "dc_bf_friend",
+      "lines": [
+       "(One Butterfree flies straight down off the branch, and bumps into your nose.)",
+       "(It has a bit of Oran Berry stuck to its feet. It's the Caterpie from Wayfarer Island, the sleepy one!)",
+       "Watcher: Well, I never. It remembers you. The flock's staying here all season... but I don't think this one wants to stay.",
+       "(Butterfree settles on your shoulder, and won't get off.)"
+      ],
+      "gift_pokemon": 12,
+      "gift_level": 55
+     }
+    },
+    {
+     "text": "Butterfree",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(A gap on the branch where your Butterfree used to sit. The others have left it there.)"
+      ]
+     },
+     "_look": "unseen",
+     "no_tag": true,
+     "condition": [
+      "dc_wa_done",
+      "dc_bf_friend"
+     ],
+     "draw": "none"
+    }
+   ],
+   {
+    "text": "Butterfree     ",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Butterfree: Free... free!",
+      "(It's resting its wings in the sun. It doesn't mind you at all.)"
+     ]
+    },
+    "_look": "mon:12"
+   },
+   {
+    "text": "Butterfree      ",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Butterfree: Free... free!",
+      "(It's resting its wings in the sun. It doesn't mind you at all.)"
+     ]
+    },
+    "_look": "mon:12"
+   },
+   [
+    {
+     "text": "Migration watcher",
+     "action": "EVENT",
+     "_look": "sheet:b2_c53.png",
+     "condition": [
+      "not:dc_bf_in"
+     ],
+     "event": {
+      "lines": [
+       "Watcher: You came too! I couldn't stand it. I watched them leave Wayfarer, and I got on the next boat after them.",
+       "Watcher: Twenty years of waving goodbye, and I never knew where they went. Here! They come HERE, to the island with all the flowers.",
+       "Watcher: The farmer down by the cabin grows Berries just for them. Nobody's ever told him he's the reason they come back."
+      ],
+      "flag": "dc_bf_in"
+     }
+    },
+    {
+     "text": "Migration watcher",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Watcher: Look at them all. Not one of them is in a hurry. I'm staying till the wind turns again."
+      ]
+     },
+     "_look": "sheet:b2_c53.png",
+     "condition": [
+      "dc_bf_in"
+     ]
+    }
+   ],
+   {
+    "text": "Butterfree       ",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Butterfree: Free... free!",
+      "(It's resting its wings in the sun. It doesn't mind you at all.)"
+     ]
+    },
+    "_look": "mon:12"
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not dc_item_bfisle_3",
+    "event": {
+     "lines": [
+      "You found an Absorb Bulb!"
+     ],
+     "gift_item": {
+      "ABSORB_BULB": 1
+     },
+     "flag": "dc_item_bfisle_3"
+    }
+   },
+   {
+    "text": "Poke Ball",
+    "action": "EVENT",
+    "no_tag": true,
+    "_look": "sheet:b2_item_ball.png",
+    "flag_condition": "not dc_item_bfisle_1",
+    "event": {
+     "lines": [
+      "You found a Miracle Seed!"
+     ],
+     "gift_item": {
+      "MIRACLE_SEED": 1
+     },
+     "flag": "dc_item_bfisle_1"
+    }
+   },
+   [
+    {
+     "text": "Pecha tree",
+     "action": "EVENT",
+     "_look": "sheet:obj_berry_ripe.png",
+     "condition": [
+      "dc_bf_farm",
+      "not:dc_bf_berry_1"
+     ],
+     "event": {
+      "lines": [
+       "(You picked a ripe Pecha Berry. A Butterfree lands on the branch at once, to see if you left any.)"
+      ],
+      "flag": "dc_bf_berry_1",
+      "gift_item": {
+       "PECHA_BERRY": 2
+      }
+     }
+    },
+    {
+     "text": "Pecha tree",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(A Pecha tree, heavy with Berries. They're the farmer's - better ask him first.)"
+      ]
+     },
+     "_look": "sheet:obj_berry_ripe.png",
+     "no_tag": true,
+     "condition": [
+      "not:dc_bf_farm"
+     ]
+    },
+    {
+     "text": "Pecha tree",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(New Berries are growing. The Butterfree are keeping an eye on them.)"
+      ]
+     },
+     "_look": "sheet:obj_berry_plant.png",
+     "no_tag": true,
+     "condition": [
+      "dc_bf_berry_1"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Oran tree",
+     "action": "EVENT",
+     "_look": "sheet:obj_berry_ripe.png",
+     "condition": [
+      "dc_bf_farm",
+      "not:dc_bf_berry_2"
+     ],
+     "event": {
+      "lines": [
+       "(You picked a ripe Oran Berry. A Butterfree lands on the branch at once, to see if you left any.)"
+      ],
+      "flag": "dc_bf_berry_2",
+      "gift_item": {
+       "ORAN_BERRY": 2
+      }
+     }
+    },
+    {
+     "text": "Oran tree",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(A Oran tree, heavy with Berries. They're the farmer's - better ask him first.)"
+      ]
+     },
+     "_look": "sheet:obj_berry_ripe.png",
+     "no_tag": true,
+     "condition": [
+      "not:dc_bf_farm"
+     ]
+    },
+    {
+     "text": "Oran tree",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(New Berries are growing. The Butterfree are keeping an eye on them.)"
+      ]
+     },
+     "_look": "sheet:obj_berry_plant.png",
+     "no_tag": true,
+     "condition": [
+      "dc_bf_berry_2"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Cheri tree",
+     "action": "EVENT",
+     "_look": "sheet:obj_berry_ripe.png",
+     "condition": [
+      "dc_bf_farm",
+      "not:dc_bf_berry_3"
+     ],
+     "event": {
+      "lines": [
+       "(You picked a ripe Cheri Berry. A Butterfree lands on the branch at once, to see if you left any.)"
+      ],
+      "flag": "dc_bf_berry_3",
+      "gift_item": {
+       "CHERI_BERRY": 2
+      }
+     }
+    },
+    {
+     "text": "Cheri tree",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(A Cheri tree, heavy with Berries. They're the farmer's - better ask him first.)"
+      ]
+     },
+     "_look": "sheet:obj_berry_ripe.png",
+     "no_tag": true,
+     "condition": [
+      "not:dc_bf_farm"
+     ]
+    },
+    {
+     "text": "Cheri tree",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(New Berries are growing. The Butterfree are keeping an eye on them.)"
+      ]
+     },
+     "_look": "sheet:obj_berry_plant.png",
+     "no_tag": true,
+     "condition": [
+      "dc_bf_berry_3"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Berry farmer",
+     "action": "EVENT",
+     "_look": "sheet:b2_c23.png",
+     "condition": [
+      "not:dc_bf_farm"
+     ],
+     "event": {
+      "lines": [
+       "Farmer: Visitors! We don't get visitors. We get Butterfree, and Combee, and the odd Tropius with its mouth open.",
+       "Farmer: Pick what's ripe off the rows by the cabin. They grow back, and the Butterfree see to the rest.",
+       "Farmer: Take a few to start you off. I've more Berries than mouths, and I've a LOT of mouths."
+      ],
+      "flag": "dc_bf_farm",
+      "gift_item": {
+       "PECHA_BERRY": 3,
+       "SITRUS_BERRY": 2,
+       "LUM_BERRY": 1
+      }
+     }
+    },
+    {
+     "text": "Berry farmer",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "Farmer: The Butterfree like the sweet ones best. So do I, if I'm honest."
+      ]
+     },
+     "_look": "sheet:b2_c23.png",
+     "condition": [
+      "dc_bf_farm"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Rawst tree",
+     "action": "EVENT",
+     "_look": "sheet:obj_berry_ripe.png",
+     "condition": [
+      "dc_bf_farm",
+      "not:dc_bf_berry_4"
+     ],
+     "event": {
+      "lines": [
+       "(You picked a ripe Rawst Berry. A Butterfree lands on the branch at once, to see if you left any.)"
+      ],
+      "flag": "dc_bf_berry_4",
+      "gift_item": {
+       "RAWST_BERRY": 2
+      }
+     }
+    },
+    {
+     "text": "Rawst tree",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(A Rawst tree, heavy with Berries. They're the farmer's - better ask him first.)"
+      ]
+     },
+     "_look": "sheet:obj_berry_ripe.png",
+     "no_tag": true,
+     "condition": [
+      "not:dc_bf_farm"
+     ]
+    },
+    {
+     "text": "Rawst tree",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(New Berries are growing. The Butterfree are keeping an eye on them.)"
+      ]
+     },
+     "_look": "sheet:obj_berry_plant.png",
+     "no_tag": true,
+     "condition": [
+      "dc_bf_berry_4"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Pecha  tree",
+     "action": "EVENT",
+     "_look": "sheet:obj_berry_ripe.png",
+     "condition": [
+      "dc_bf_farm",
+      "not:dc_bf_berry_5"
+     ],
+     "event": {
+      "lines": [
+       "(You picked a ripe Pecha Berry. A Butterfree lands on the branch at once, to see if you left any.)"
+      ],
+      "flag": "dc_bf_berry_5",
+      "gift_item": {
+       "PECHA_BERRY": 2
+      }
+     }
+    },
+    {
+     "text": "Pecha  tree",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(A Pecha tree, heavy with Berries. They're the farmer's - better ask him first.)"
+      ]
+     },
+     "_look": "sheet:obj_berry_ripe.png",
+     "no_tag": true,
+     "condition": [
+      "not:dc_bf_farm"
+     ]
+    },
+    {
+     "text": "Pecha  tree",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(New Berries are growing. The Butterfree are keeping an eye on them.)"
+      ]
+     },
+     "_look": "sheet:obj_berry_plant.png",
+     "no_tag": true,
+     "condition": [
+      "dc_bf_berry_5"
+     ]
+    }
+   ],
+   [
+    {
+     "text": "Sitrus tree",
+     "action": "EVENT",
+     "_look": "sheet:obj_berry_ripe.png",
+     "condition": [
+      "dc_bf_farm",
+      "not:dc_bf_berry_6"
+     ],
+     "event": {
+      "lines": [
+       "(You picked a ripe Sitrus Berry. A Butterfree lands on the branch at once, to see if you left any.)"
+      ],
+      "flag": "dc_bf_berry_6",
+      "gift_item": {
+       "SITRUS_BERRY": 2
+      }
+     }
+    },
+    {
+     "text": "Sitrus tree",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(A Sitrus tree, heavy with Berries. They're the farmer's - better ask him first.)"
+      ]
+     },
+     "_look": "sheet:obj_berry_ripe.png",
+     "no_tag": true,
+     "condition": [
+      "not:dc_bf_farm"
+     ]
+    },
+    {
+     "text": "Sitrus tree",
+     "action": "EVENT",
+     "event": {
+      "lines": [
+       "(New Berries are growing. The Butterfree are keeping an eye on them.)"
+      ]
+     },
+     "_look": "sheet:obj_berry_plant.png",
+     "no_tag": true,
+     "condition": [
+      "dc_bf_berry_6"
+     ]
+    }
+   ],
+   {
+    "text": "Porter",
+    "action": "EVENT",
+    "event": {
+     "lines": [
+      "Porter: Butterfree Isle! Not on any timetable. The captain only stops here because the Butterfree do.",
+      "Porter: Mind where you step. Half the flowers here have somebody asleep in them."
+     ]
+    },
+    "_look": "sheet:b2_c71.png"
+   }
+  ],
+  "roofs": {
+   "_picture": {
+    "f": "dc_ground/BUTTERFREE_ISLE.png",
+    "at": [
+     0,
+     0
+    ],
+    "px": 32
+   },
+   "_buildings_in_picture": true,
+   "_signs_in_picture": true,
+   "_shadows": true
+  },
+  "exits": {
+   "v": "DECOLORE_FERRY"
+  },
+  "edge_to": {},
+  "buildings": {
+   "A": "house"
+  },
+  "rooms": {
+   "cabin": {
+    "theme": "room",
+    "art": [
+     "ccccccccccccccccc",
+     "c..c.ccc......ccc",
+     "c......c.....N.cc",
+     "c......c.......cc",
+     "c..........c...cc",
+     "c..ccc.....c....c",
+     "c.cccccN...c....c",
+     "c..ccc.....c..ccc",
+     "c..........c..ccc",
+     "c..........c..ccc",
+     "ccccccccvvvcccccc",
+     "ccccccccccccccccc"
+    ],
+    "exits": {
+     "v": "OUT:20,47"
+    },
+    "buildings": {},
+    "roofs": {
+     "_picture": {
+      "f": "xy_ground/K179.png",
+      "at": [
+       0,
+       0
+      ],
+      "px": 32
+     },
+     "_buildings_in_picture": true,
+     "_signs_in_picture": true,
+     "_shadows": true
+    },
+    "people": [
+     {
+      "text": "Farmer's wife",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "He talks to the Butterfree. He says they're good listeners. They are, to be fair."
+       ]
+      },
+      "_look": "sheet:b2_c22.png"
+     },
+     {
+      "text": "Combee",
+      "action": "EVENT",
+      "event": {
+       "lines": [
+        "Combee: Bzz!",
+        "(It's very busy doing nothing in particular.)"
+       ]
+      },
+      "_look": "mon:415"
+     }
+    ],
+    "title": "Berry farm"
+   }
+  },
+  "inside": {
+   "20,47": "cabin"
+  },
+  "hidden": {
+   "52,49": "HONEY",
+   "46,30": "BALM_MUSHROOM"
+  },
+  "moves": {
+   "30,44": {
+    "m": "face",
+    "d": "r",
+    "s": 4
+   },
+   "50,56": {
+    "m": "face",
+    "d": "l",
+    "s": 4
+   }
+  },
+  "trainer_spots": [
+   "Pokefan Lila",
+   "Ranger Hollis"
   ],
   "split": true
  }
