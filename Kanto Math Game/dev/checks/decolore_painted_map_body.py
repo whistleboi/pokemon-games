@@ -110,6 +110,9 @@ bad = [k for k in at if m._hit(at[k]) != k]
 check(not bad and not sp, f"all {len(at)} places can be pointed at, none on top of another {bad} {sp}")
 move(pt("PALADIN_ISLAND"))
 check(m.hover == "PALADIN_ISLAND", f"Paladin Island under the pointer ({m.hover})")
+move(pt("BUTTERFREE_ISLE"))   # (D13, hub 12-21: its own islet, no longer Wayfarer's stand-in)
+check(m.hover == "BUTTERFREE_ISLE" and "BUTTERFREE_ISLE" in at and at["BUTTERFREE_ISLE"] != at.get("WAYFARER_ISLAND"),
+      f"Butterfree Isle: its own islet, under the pointer ({m.hover})")
 move((2, 2))
 shot("decolore_town_map")
 for part in ("PALADIN_ISLAND", "DESERTED_ISLAND", "DECOLORE_OLD_FERRY"):
