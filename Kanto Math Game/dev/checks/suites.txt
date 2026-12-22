@@ -204,6 +204,7 @@ hoenn_start            hoenn    story,start
 hoenn_soaring          hoenn    world
 hoenn_soaring3d        hoenn    world
 soaring_rifts          main     world              # (12-21, Sprites: soaring's painted world, the rifts in time to Hisui and Unova two years ago, each kept to itself)
+soaring_peaks          main     world              # (12-21, Sprites: soaring's standing 3D mountains, flown over not through, frame time)
 
 # sinnoh
 sinnoh_barry           sinnoh   story

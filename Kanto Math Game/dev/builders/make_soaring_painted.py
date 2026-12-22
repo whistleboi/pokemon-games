@@ -76,7 +76,7 @@ def cells(seeds, size, cell, reach_px, water, regions):
     return Image.fromarray(rgb)
 
 
-def save(name, img, seeds, unit, origin, per, cell, reach_px, water, regions, rifts, edge):
+def save(name, img, seeds, unit, origin, per, cell, reach_px, water, regions, rifts, edge, peaks=()):
     out = os.path.join(OUT, name)
     os.makedirs(out, exist_ok=True)
     for f in os.listdir(out):
@@ -96,10 +96,10 @@ def save(name, img, seeds, unit, origin, per, cell, reach_px, water, regions, ri
     meta = {"layout": name, "name": NAMES[name], "source": "dev/builders/make_soaring_painted.py", "map_px": list(size),
             "ground_px": [W, H], "tile": TILE, "per_map_px": per, "unit_per_map_px": unit, "origin": list(origin),
             "cell": cell, "reach": reach_px, "regions": regions, "sea_of": SEA_OF, "none": NONE, "ids16": True, "ext": "jpg",
-            "edge": edge, "rifts": rifts, "seeds": seeds}
+            "edge": edge, "rifts": rifts, "seeds": seeds, "peaks": list(peaks)}
     with open(os.path.join(out, "world.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(meta, f, indent=1)
-    print("wrote", name, (W, H), "places", len(seeds), "rifts", [r["key"] for r in rifts])
+    print("wrote", name, (W, H), "places", len(seeds), "rifts", [r["key"] for r in rifts], "peaks", len(peaks))
 
 
 def present_unit(d):
@@ -148,7 +148,10 @@ def painted(maps):
              rift("painted>unova_past", "unova_past", at["BLACK_CITY"], "past_rift", u)]
     cell = 2
     water = (c == PW.SEA)[Z * cell // 2::Z * cell, Z * cell // 2::Z * cell]
-    save("painted", img, seeds, u, origin, Z, cell, REACH / u, water, regions, rifts, 9000)
+    # the mountains, standing in 3D (Jordan 12-21: "standing mountains that appear 3D"): x, z, base radius, height (world units), look
+    k = u / Z
+    peaks = [[round(origin[0] + x * k), round(origin[1] + y * k), round(s * k * 1.05), round(s * k * 1.15), look] for x, y, s, look in PW.STOOD]
+    save("painted", img, seeds, u, origin, Z, cell, REACH / u, water, regions, rifts, 9000, peaks)
     return u
 
 
