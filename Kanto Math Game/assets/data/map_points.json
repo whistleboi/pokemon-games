@@ -8272,8 +8272,389 @@
    }
   },
   "HISUI": {
-   "file": "graphics/region_maps/hisui/hisui.jpg",
+   "file": "graphics/region_maps/hisui_painted.jpg",
+   "look": "painted",
    "points": {
+    "HISUI_JUBILIFE": [
+     596,
+     573
+    ],
+    "PRELUDE_BEACH": [
+     553,
+     671
+    ],
+    "ASPIRATION_HILL": [
+     681,
+     673
+    ],
+    "HORSESHOE_PLAINS": [
+     765,
+     638
+    ],
+    "FLOARO_GARDENS": [
+     665,
+     710
+    ],
+    "GRUELING_GROVE": [
+     886,
+     634
+    ],
+    "HISUI_LAKE_VERITY": [
+     532,
+     746
+    ],
+    "DEERTRACK_PATH": [
+     715,
+     697
+    ],
+    "DEERTRACK_HEIGHTS": [
+     778,
+     719
+    ],
+    "OBSIDIAN_FALLS": [
+     935,
+     740
+    ],
+    "SANDGEM_FLATS": [
+     566,
+     832
+    ],
+    "WINDSWEPT_RUN": [
+     719,
+     811
+    ],
+    "NATURES_PANTRY": [
+     811,
+     811
+    ],
+    "THE_HEARTWOOD_NORTH": [
+     928,
+     813
+    ],
+    "SANDGEM_FLATS_SOUTH": [
+     565,
+     841
+    ],
+    "RAMANAS_ISLAND": [
+     628,
+     872
+    ],
+    "THE_HEARTWOOD": [
+     863,
+     873
+    ],
+    "GRANDTREE_ARENA": [
+     880,
+     863
+    ],
+    "OREBURROW_TUNNEL": [
+     962,
+     760
+    ],
+    "HISUI_VERITY_CAVERN": [
+     534,
+     742
+    ],
+    "CLOUDPOOL_RIDGE": [
+     1294,
+     558
+    ],
+    "DIAMOND_SETTLEMENT": [
+     1400,
+     623
+    ],
+    "HISUI_LAKE_VALOR": [
+     1464,
+     609
+    ],
+    "GOLDEN_LOWLANDS": [
+     1272,
+     677
+    ],
+    "HISUI_SOLACEON_RUINS": [
+     1332,
+     629
+    ],
+    "BOLDEROLL_SLOPE": [
+     1487,
+     670
+    ],
+    "GAPEJAW_BOG": [
+     1271,
+     762
+    ],
+    "SCARLET_BOG": [
+     1369,
+     713
+    ],
+    "DRONING_MEADOW": [
+     1516,
+     750
+    ],
+    "HOLM_OF_TRIALS": [
+     1305,
+     788
+    ],
+    "SLUDGE_MOUND": [
+     1402,
+     798
+    ],
+    "URSAS_RING": [
+     1440,
+     773
+    ],
+    "SOLACEON_RUINS_INSIDE": [
+     1331,
+     629
+    ],
+    "HISUI_VALOR_CAVERN": [
+     1464,
+     612
+    ],
+    "SPRING_PATH": [
+     1514,
+     325
+    ],
+    "ISLESPY_SHORE": [
+     1578,
+     267
+    ],
+    "SEAGRASS_HAVEN": [
+     1701,
+     339
+    ],
+    "FIRESPIT_ISLAND": [
+     1714,
+     348
+    ],
+    "WINDBREAK_STAND": [
+     1531,
+     369
+    ],
+    "CASTAWAY_SHORE": [
+     1616,
+     402
+    ],
+    "VEILSTONE_CAPE": [
+     1684,
+     376
+    ],
+    "LUNKERS_LAIR": [
+     1772,
+     384
+    ],
+    "GINKGO_LANDING": [
+     1554,
+     424
+    ],
+    "TRANQUILITY_COVE_WEST": [
+     1587,
+     503
+    ],
+    "TRANQUILITY_COVE": [
+     1717,
+     449
+    ],
+    "SANDS_REACH": [
+     1788,
+     496
+    ],
+    "AIPOM_HILL": [
+     1577,
+     549
+    ],
+    "BATHERS_LAGOON": [
+     1639,
+     529
+    ],
+    "DEADWOOD_HAUNT": [
+     1702,
+     543
+    ],
+    "TOMBOLO_WALK": [
+     1785,
+     536
+    ],
+    "SEASIDE_HOLLOW": [
+     1654,
+     357
+    ],
+    "LAVA_DOME_SANCTUM": [
+     1714,
+     348
+    ],
+    "HISUI_TURNBACK_CAVE": [
+     1514,
+     325
+    ],
+    "TEMPLE_OF_SINNOH": [
+     869,
+     414
+    ],
+    "MOONVIEW_ARENA": [
+     832,
+     502
+    ],
+    "CELESTICA_RUINS": [
+     945,
+     520
+    ],
+    "CLAMBERCLAW_CLIFFS": [
+     1066,
+     520
+    ],
+    "SACRED_PLAZA": [
+     893,
+     556
+    ],
+    "CELESTICA_TRAIL": [
+     1030,
+     564
+    ],
+    "SONOROUS_PATH": [
+     1052,
+     577
+    ],
+    "FABLED_SPRING": [
+     897,
+     602
+    ],
+    "ANCIENT_QUARRY": [
+     1016,
+     611
+    ],
+    "WAYWARD_WOOD": [
+     1060,
+     598
+    ],
+    "TEMPLE_STAIRWAY": [
+     869,
+     414
+    ],
+    "TEMPLE_STAIRWAY_TOP": [
+     869,
+     414
+    ],
+    "TEMPLE_OF_SINNOH_SKY": [
+     869,
+     414
+    ],
+    "STONE_PORTAL": [
+     870,
+     432
+    ],
+    "HISUI_WAYWARD_CAVE": [
+     1090,
+     592
+    ],
+    "GLACIER_TERRACE": [
+     740,
+     121
+    ],
+    "HISUI_LAKE_ACUITY": [
+     804,
+     122
+    ],
+    "PEARL_SETTLEMENT": [
+     865,
+     133
+    ],
+    "ICEPEAK_ARENA": [
+     698,
+     191
+    ],
+    "ICEPEAK_CAMP": [
+     780,
+     156
+    ],
+    "AVALUGGS_LEGACY": [
+     846,
+     177
+    ],
+    "HEARTS_CRAG": [
+     933,
+     167
+    ],
+    "ARENAS_APPROACH": [
+     689,
+     231
+    ],
+    "ICE_ROCK": [
+     732,
+     260
+    ],
+    "BONECHILL_WASTES": [
+     832,
+     258
+    ],
+    "AVALANCHE_SLOPES": [
+     675,
+     289
+    ],
+    "ICEBOUND_FALLS": [
+     750,
+     303
+    ],
+    "WHITEOUT_VALLEY": [
+     827,
+     298
+    ],
+    "CREVASSE_PASSAGE": [
+     875,
+     279
+    ],
+    "BONECHILL_CAVE": [
+     834,
+     223
+    ],
+    "ICEPEAK_CAVERN": [
+     757,
+     190
+    ],
+    "ICE_COLUMN_CHAMBER": [
+     700,
+     283
+    ],
+    "HIBERNAL_CAVE": [
+     772,
+     266
+    ],
+    "SECRET_HOLLOW": [
+     780,
+     132
+    ],
+    "SNOWPOINT_TEMPLE_1F": [
+     860,
+     127
+    ],
+    "SNOWPOINT_TEMPLE_2F": [
+     860,
+     127
+    ],
+    "SNOWPOINT_TEMPLE_TOP": [
+     860,
+     127
+    ],
+    "HISUI_ACUITY_CAVERN": [
+     800,
+     101
+    ],
+    "SNOWPOINT_TEMPLE_B1": [
+     860,
+     127
+    ],
+    "SNOWPOINT_TEMPLE_B2": [
+     860,
+     127
+    ],
+    "ANCIENT_RETREAT": [
+     1212,
+     477
+    ]
+   },
+   "labels": [],
+   "pixel_file": "graphics/region_maps/hisui/hisui.jpg",
+   "pixel_points": {
     "HISUI_JUBILIFE": [
      596,
      573

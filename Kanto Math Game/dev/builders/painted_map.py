@@ -310,7 +310,8 @@ def peak(d, x, y, s, snowy=False, rng=None, layer=None, cap=False):
         lit_top, lit_foot, dark_top, dark_foot = (246, 246, 240), (186, 190, 178), (196, 206, 220), (130, 140, 140)
     else:
         lit_top, lit_foot, dark_top, dark_foot = (226, 212, 160), (176, 188, 116), (170, 152, 108), (120, 138, 92)
-        if GROUND:   # (a desert's mountains: bare rock)
+        if GROUND and (not getattr(R, "ROCK_ON_DESERT", False) or GROUND[0][int(min(H - 1, max(0, y))), int(min(W - 1, max(0, x)))] > .3):   # (a desert's
+            #  mountains: bare rock; ROCK_ON_DESERT - Hisui's Mirelands: only those standing on it)
             lit_top, lit_foot, dark_top, dark_foot = (234, 214, 172), (208, 182, 136), (172, 142, 110), (152, 124, 96)
     k = np.clip(up * 1.3, 0, 1)[..., None]
     lit = np.array(lit_foot) * (1 - k) + np.array(lit_top) * k
@@ -324,7 +325,7 @@ def peak(d, x, y, s, snowy=False, rng=None, layer=None, cap=False):
     col *= (.94 + .08 * np.random.default_rng(int(x * 7 + y)).random((h, w)))[..., None]   # (paper grain in the wash)
     tile = Image.fromarray(np.dstack([np.clip(col, 0, 255), np.asarray(m)]).astype(np.uint8), "RGBA")
     td = ImageDraw.Draw(tile)
-    for _ in range(int(s / 14) if not snowy and not GROUND else 0):   # (pines on the lower slopes)
+    for _ in range(int(s / 14) if not snowy and not (GROUND and not getattr(R, "ROCK_ON_DESERT", False)) else 0):   # (pines on the lower slopes)
         px = ox + rng.uniform(-.6, .6) * s
         py = oy - rng.uniform(.04, .3) * s
         if np.asarray(m)[int(min(h - 1, py)), int(min(w - 1, max(0, px)))] > 200:
@@ -982,22 +983,23 @@ def paint(art, names=True):
                     and not any(math.hypot(x - P(px, py)[0], y - P(px, py)[1]) < 60 for _n, px, py, _k in PLACES)
                     and not any(((x - c[0]) / a) ** 2 + ((y - c[1]) / b) ** 2 < 1 for c, a, b in bare)):
                 things.append((y, "pine", x, rng.uniform(13, 19), bool(SF and snow[yi, xi])))
-    for gy in range(0, H, 56):
-        for gx in range(0, W, 80):
-            x, y = gx + rng.uniform(-20, 20), gy + rng.uniform(-14, 14)
+    ps = getattr(R, "PEAK_SCALE", 1)   # (smaller, closer mountains: Hisui's many hills)
+    for gy in range(0, H, round(56 * ps)):
+        for gx in range(0, W, round(80 * ps)):
+            x, y = gx + rng.uniform(-20, 20) * ps, gy + rng.uniform(-14, 14) * ps
             xi, yi = int(min(W - 1, max(0, x))), int(min(H - 1, max(0, y)))
             if not land[yi, xi] or clear[yi // 20, xi // 20]:
                 continue
             if any(math.hypot(x - P(px, py)[0], y - P(px, py)[1]) < 70 for _n, px, py, _k in PLACES):
                 continue
             if hill[yi, xi] or snow[yi, xi] and not SF:
-                s = rng.uniform(72, 130) * (1.3 if snow[yi, xi] else 1)
+                s = rng.uniform(72, 130) * (1.3 if snow[yi, xi] else 1) * ps
                 def on_land(s):   # (both ends of the base, and a little below, on land: no slopes in the sea)
                     return all(land[int(min(H - 1, max(0, y + dy))), int(min(W - 1, max(0, x + dx)))]
                                for dx, dy in ((-s * 1.15, 0), (s * 1.15, 0), (-s * .6, 6), (s * .6, 6), (0, 8)))
-                while s >= 50 and not on_land(s):
+                while s >= 50 * ps and not on_land(s):
                     s *= .85
-                if rng.random() < .6 and s >= 50:
+                if rng.random() < .6 and s >= 50 * ps:
                     capped = s > 92 and any(math.hypot(x - c[0], y - c[1]) < r for c, r in caps)
                     things.append((y, "peak", x, s, (bool(snow[yi, xi]), capped)))
     for y, kind, x, s, sn in sorted(things, key=lambda t: t[0]):
@@ -1011,8 +1013,8 @@ def paint(art, names=True):
                     d.line([(x - s * .2, y - s * k + s * .16), (x, y - s * k), (x + s * .16, y - s * k + s * .14)], fill=(246, 248, 246, 235), width=3)
     if getattr(R, "PEAK_BEHIND", False):   # (a great peak with towns at its foot: drawn first, under them and the trails)
         for at, parts in R.BIG_PEAKS:
-            for dx, dy, sz in parts:
-                peak(d, P(*at)[0] + dx, P(*at)[1] + dy, sz, True, rng, over)
+            for dx, dy, sz, *sn in parts:
+                peak(d, P(*at)[0] + dx, P(*at)[1] + dy, sz, sn[0] if sn else True, rng, over)
     route_report(land)
     for rt in SEA_ROUTES:
         trail(d, rt, True, land if getattr(R, "LANES_AT_SEA", False) else None)
@@ -1026,8 +1028,8 @@ def paint(art, names=True):
     big = Image.new("RGBA", (W, H))
     db = ImageDraw.Draw(big)
     for at, parts in [] if getattr(R, "PEAK_BEHIND", False) else getattr(R, "BIG_PEAKS", []):
-        for dx, dy, sz in parts:
-            peak(db, P(*at)[0] + dx, P(*at)[1] + dy, sz, True, rng, big)
+        for dx, dy, sz, *sn in parts:   # (a 4th value, False: a great green mountain - Hisui's Coronet)
+            peak(db, P(*at)[0] + dx, P(*at)[1] + dy, sz, sn[0] if sn else True, rng, big)
     over = Image.alpha_composite(over, big)
     img = Image.alpha_composite(img, over)
     # clouds over the places not yet reached and the corners of the sea, as Hisui's map keeps them
