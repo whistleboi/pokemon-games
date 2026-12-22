@@ -153,7 +153,9 @@
    "PALADIN_FIELDS",
    "DECOLORE_FERRY",
    "DECOLORE_OLD_FERRY",
-   "PALADIN_TOWER_ISLE"
+   "PALADIN_TOWER_ISLE",
+   "DECOLORE_WHIRLPOOL_GROTTO",
+   "BUTTERFREE_ISLE"
   ]
  },
  "points": {
@@ -8245,7 +8247,7 @@
     ]
    ],
    "same": {
-    "DECOLORE_OLD_FERRY": "DECOLORE_FERRY"
+    "DECOLORE_OLD_FERRY": "DECOLORE_FERRY", "DECOLORE_WHIRLPOOL_GROTTO": "FROND_ISLAND", "BUTTERFREE_ISLE": "WAYFARER_ISLAND"
    },
    "pixel_file": "graphics/region_maps/decolore.png",
    "pixel_points": {
