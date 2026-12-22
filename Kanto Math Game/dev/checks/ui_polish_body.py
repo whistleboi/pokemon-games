@@ -496,6 +496,8 @@ for k, (pid, lv) in enumerate(((25, 24), (6, 41), (260, 36), (94, 33), (282, 38)
 _team7[1].status = "burn"; _team7[4].is_shiny = True
 _old_team, story.player_team = story.player_team, _team7
 pm = PokemonPartyMenuState(g, town); g.change_state(pm); snap(pm, "party")
+_px = [tuple(g.screen.get_at((s_.rect.centerx, s_.rect.bottom - 12)))[:3] for s_ in pm.slots[:5]]
+check(max(_px[3]) - min(_px[3]) < 12 and all(max(c_) - min(c_) > 30 for c_ in (_px[0], _px[1], _px[4])), f"a fainted card is grey, the able ones in their type's colour (12-21) {_px}")
 pm._slot_clicked(1); snap(pm, "party_menu"); pm._hide_popup()
 bag = BagState(g, town); bag.selected_item = "FIRE_STONE"
 pu = PokemonPartyMenuState(g, bag, context="use_item"); g.change_state(pu); snap(pu, "party_item")

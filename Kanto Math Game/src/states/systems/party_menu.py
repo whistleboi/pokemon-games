@@ -17,7 +17,8 @@ TOP = 84
 
 class PartyCard(PartySlotUI):
     """One of your six in the Royal RPG look (UI polish batch 7, 12-20): the Pokemon on a stage in its type's colour,
-    its name, level, types, status, hearts and HP, and what it holds; gold when picked, red when fainted."""
+    its name, level, types, status, hearts and HP, and what it holds; gold when picked. Fainted ones go grey and dim
+    (Jordan 12-21: the red fainted cards looked too much like the able ones)."""
 
     def draw(self, surface):
         r, f = self.rect, self.game.assets.fonts
@@ -29,8 +30,8 @@ class PartyCard(PartySlotUI):
         egg = getattr(p, "is_egg", False)
         fainted = not egg and p.current_hp <= 0
         on = getattr(self, "selected", False) or rpg.pointed([self]) is self
-        color = (150, 44, 44) if fainted else rpg.type_color((p.types or ["Normal"])[0]) if not egg else ACCENT
-        fill = theme.mix((110, 34, 34), rpg.LEATHER, 0.5) if fainted else theme.mix(color, rpg.LEATHER, 0.62 if on else 0.88)
+        color = (92, 92, 98) if fainted else rpg.type_color((p.types or ["Normal"])[0]) if not egg else ACCENT
+        fill = (30, 30, 34) if fainted else theme.mix(color, rpg.LEATHER, 0.5 if on else 0.68)
         rpg.gilded_frame(surface, r, color, fill=fill, gems=on)
         if getattr(self, "selected", False):
             pygame.draw.rect(surface, rpg.GOLD_LIGHT, r, 3, border_radius=10)
@@ -39,6 +40,10 @@ class PartyCard(PartySlotUI):
         art = p.image or p.sidebar_image
         if art:
             spr = fit_sprite(art, spot.w - 6, spot.h - 6)
+            if fainted:   # (grey and dim, as if asleep in its ball)
+                if hasattr(pygame.transform, "grayscale"):   # (pygame-ce; plain pygame just dims it)
+                    spr = pygame.transform.grayscale(spr)
+                spr.fill((120, 120, 120, 255), special_flags=pygame.BLEND_RGBA_MULT)
             surface.blit(spr, spr.get_rect(center=spot.center))
         x = spot.right + 18
         if egg:
@@ -47,12 +52,15 @@ class PartyCard(PartySlotUI):
         name, y = p.display_name.title(), r.y + 32
         lv = f"Lv {p.level}" + (" MAX" if p.level >= p.MAX_LEVEL else "")
         nf = f["s_med"] if f["s_med"].size(name)[0] <= r.right - x - 150 else f["label"]
-        nr = rpg.ink_text(surface, name, nf, x, y)
+        nr = rpg.ink_text(surface, name, nf, x, y, color=(150, 150, 156) if fainted else rpg.INK)
         from src.pokemon import affection, breeding
         theme.draw_gender(surface, breeding.gender_of(self.game, p), nr.right + 8, y - 10, 18)
         if getattr(p, "is_shiny", False):
             draw_shiny_star(surface, nr.right + 42, y - 1, 9)
-        rpg.gold_text(surface, lv, f["label"], r.right - 20, y, align="right")
+        if fainted:
+            rpg.ink_text(surface, lv, f["label"], r.right - 20, y, align="right", color=(150, 150, 156))
+        else:
+            rpg.gold_text(surface, lv, f["label"], r.right - 20, y, align="right")
         tx = x
         for t in (p.types or [])[:2]:
             tx += theme.type_tag(surface, t.upper(), rpg.type_color(t), f["caption"], tx, r.y + 52, h=24) + 6
