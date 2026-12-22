@@ -65,74 +65,74 @@
   [
    "POSTWICK",
    "GALAR",
-   335.9,
-   476.4
+   334.2,
+   206.3
   ],
   [
    "WEDGEHURST",
    "GALAR",
-   335.9,
-   449.0
+   334.2,
+   231.0
   ],
   [
    "MEETUP_SPOT",
    "GALAR",
-   322.1,
-   415.9
+   345.7,
+   258.3
   ],
   [
    "MOTOSTOKE",
    "GALAR",
-   327.4,
-   355.4
+   341.2,
+   308.2
   ],
   [
    "TURFFIELD",
    "GALAR",
-   267.9,
-   323.9
+   390.4,
+   334.2
   ],
   [
    "HULBURY",
    "GALAR",
-   384.8,
-   323.0
+   293.9,
+   335.0
   ],
   [
    "HAMMERLOCKE",
    "GALAR",
-   330.6,
-   289.3
+   338.6,
+   362.8
   ],
   [
    "STOW_ON_SIDE",
    "GALAR",
-   269.2,
-   270.1
+   389.3,
+   378.7
   ],
   [
    "BALLONLEA",
    "GALAR",
-   258.5,
-   226.0
+   398.2,
+   415.1
   ],
   [
    "SPIKEMUTH",
    "GALAR",
-   424.5,
-   289.3
+   261.2,
+   362.8
   ],
   [
    "CIRCHESTER",
    "GALAR",
-   407.1,
-   240.5
+   275.5,
+   403.1
   ],
   [
    "WYNDON",
    "GALAR",
-   330.3,
-   175.3
+   338.9,
+   457.0
   ],
   [
    "VANIVILLE_TOWN",
@@ -1255,6 +1255,12 @@
    "DECOLORE",
    1647.8,
    648.3
+  ],
+  [
+   "PALADIN_TOWER_ISLE",
+   "DECOLORE",
+   1683.8,
+   652.2
   ],
   [
    "ASPERTIA_CITY",

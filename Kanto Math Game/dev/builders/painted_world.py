@@ -30,9 +30,10 @@ W, H = 2560, 1440        # the finished map; every place below is in these pixel
 Z = 1.5                  # painted this much bigger, then shrunk
 SEA, LAND, HILL, SNOW, WOOD, DESERT, ROCK = range(7)
 
-# region: (scale, a point of its own Town Map, where that point goes)
+# region: (scale, a point of its own Town Map, where that point goes); a scale below 0 turns the region round (Galar, Jordan 12-21: "on the
+#  world map, crown tundra should be on the north. galar's regional map is flipped" - its own map has Wyndon at the top)
 AT = {
-    "galar": (.315, (980, 700), (335, 300)),
+    "galar": (-.26, (980, 700), (335, 354)),
     "kalos": (.330, (960, 630), (395, 735)),
     "paldea": (.330, (680, 700), (405, 1165)),
     "sinnoh": (.325, (840, 640), (1040, 345)),
@@ -92,7 +93,7 @@ MARKS = [
     ("kalos", "lumiose", (960, 570), .95), ("kalos", "mastery", None, .8), ("kalos", "palace", (560, 640), .8), ("kalos", "league", None, .9),
     ("kalos", "sundial", None, .9), ("kalos", "falls", None, .75), ("kalos", "treehouse", None, .8),
     ("galar", "wyndon", (975, 320), .85), ("galar", "rosetower", (978, 165), .75), ("galar", "hammerlocke", None, .8), ("galar", "motostoke", None, .85), ("galar", "dojo", None, .9),
-    ("galar", "ballonlea", None, .7), ("galar", "dynatree", (300, 1210), .8),
+    ("galar", "ballonlea", None, .7), ("galar", "dynatree", None, .8),
     ("paldea", "crater", (690, 850), .72), ("paldea", "academy", (690, 1090), .85), ("paldea", "levincia", None, .7), ("paldea", "medali", None, .7), ("paldea", "cascarrafa", None, .7),
     ("alola", "wela", None, .85), ("alola", "aether", None, 1.0), ("alola", "altar", None, .8), ("alola", "canyon", None, .8), ("alola", "resort", None, .7), ("alola", "pagoda", None, .8),
     ("unova", "league", None, .9), ("unova", "entralink", (950, 610), .8), ("unova", "castelia", (968, 1110), .85), ("unova", "skyarrow", None, .7), ("unova", "wheel", (860, 760), .7),
@@ -110,7 +111,7 @@ PEAKS = {                # great mountains, at (x, y) on a region's own map: eac
     "johto": [((1613, 440), True, [(-52, -8, 46), (54, -6, 48), (0, 8, 84)])],
     "kalos": [((1488, 300), True, [(-58, -14, 66), (58, -8, 62), (0, 8, 100)])],
     "paldea": [((861, 330), True, [(-48, -8, 44), (48, -4, 44), (0, 8, 74)]), ],
-    "galar": [((300, 940), True, [(-46, -8, 42), (46, -4, 40), (0, 6, 68)])],
+    "galar": [((967, 1426), True, [(-46, -8, 42), (46, -4, 40), (0, 6, 68)])],
     "alola": [((1487, 1050), True, [(-26, -6, 30), (30, -4, 30), (0, 6, 52)])],
     "unova": [((455, 610), True, [(-54, -14, 60), (52, -6, 54), (0, 8, 96)]), ((1403, 520), True, [(-46, -4, 48), (46, -4, 46), (0, 8, 84)])],
 }
@@ -120,10 +121,10 @@ LANES = [                # the ships, sea to sea
     [(1500, 740), (1560, 730), (1590, 710)], [(1730, 600), (1760, 590), (1800, 605)], [(1240, 450), (1310, 430), (1372, 390)],
     [(1165, 1165), (1240, 1200), (1335, 1185)], [(1735, 1200), (1850, 1190), (1960, 1130)], [(1660, 1045), (1662, 1080), (1630, 1118)],
     [(620, 1250), (700, 1235), (755, 1195)], [(2395, 700), (2440, 740), (2450, 770)]]
-RIBBONS = [("Galar", 545, 180), ("Kalos", 160, 895), ("Paldea", 700, 1310), ("Sinnoh", 1330, 175), ("Johto", 792, 822), ("Kanto", 1400, 545), ("Hoenn", 1040, 1290),
+RIBBONS = [("Galar", 545, 300), ("Kalos", 160, 895), ("Paldea", 700, 1310), ("Sinnoh", 1330, 175), ("Johto", 792, 822), ("Kanto", 1400, 545), ("Hoenn", 1040, 1290),
            ("Sevii Islands", 1282, 1092), ("Orange Islands", 1618, 822), ("Alola", 1290, 1262), ("Kitakami", 1495, 208), ("Decolore Islands", 1640, 508),
            ("Unova", 2085, 752), ("Orre", 1935, 1362)]
-NAMES = [("Crown Tundra", 165, 470), ("Isle of Armor", 535, 402), ("Mt. Coronet", 1040, 330), ("Mt. Silver", 1118, 712), ("Mt. Chimney", 817, 1016),
+NAMES = [("Crown Tundra", 338, 116), ("Isle of Armor", 156, 372), ("Mt. Coronet", 1040, 330), ("Mt. Silver", 1118, 712), ("Mt. Chimney", 817, 1016),
          ("Mt. Battle", 2262, 1096), ("Area Zero", 410, 1120), ("Blueberry Academy", 2425, 826), ("Aether Paradise", 1522, 1308), ("Sinjoh Ruins", 1062, 602),
          ("Oni Mountain", 1495, 354), ("Citadark Isle", 1911, 1288)]
 CLOUDS = [(1800, 190, 130), (2470, 60, 200), (700, 60, 170), (1230, 1380, 170), (90, 640, 120)]
@@ -194,6 +195,9 @@ def world(maps):
             ro = 0 if n != "kalos" else 330   # (Kalos runs off its map at two corners: rounded)
             ex, ey = np.maximum(0, abs(px - mx) - hw + ro), np.maximum(0, abs(py - my) - hh + ro)
             src[(np.hypot(ex, ey) > ro) if ro else (ex > 0) | (ey > 0)] = SEA
+        if s < 0:   # (turned round: its south is the world's north)
+            src = src[::-1, ::-1]
+            at, s = (src.shape[1] * 2 - at[0], src.shape[0] * 2 - at[1]), -s
         f = 2 * s * Z
         tw, th = int(src.shape[1] * f), int(src.shape[0] * f)
         x0, y0 = int((to[0] - at[0] * s) * Z), int((to[1] - at[1] * s) * Z)

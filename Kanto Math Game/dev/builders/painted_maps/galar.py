@@ -1,7 +1,7 @@
 """Galar, painted in Hisui's style. The mainland is Shield's own Town Map painting (bin/appli/townmap: a tall scroll, made wider here), and every place on it stands
 where that screen's layout puts it; the Isle of Armor and the Crown Tundra, which that screen leaves out, are the game's own ground seen from above. All read from the
-game file by kanto_handoff/galar_rom_tools (swtownmap.py, galar_town_map.py, which writes the tracing picture). Their places in the sea are ours: the Isle east of
-Galar, the tundra south-west, joined to it by the mountains its railway runs through.
+game file by kanto_handoff/galar_rom_tools (swtownmap.py, galar_town_map.py, which writes the tracing picture). The Isle east of Galar, as the game's own
+full map has it; the tundra is Galar's own south, under Postwick, one landmass with it (Jordan 12-21: "not connected by landbridge").
     S: a spot on the Town Map painting at a third of its size; I: on the Isle's ground (its world tiles); T: on the tundra's (world tiles).
     python dev/builders/painted_map.py galar "<sources>/maps/galar_1024.png" [out.png | --wire]
 """
@@ -16,7 +16,7 @@ from painted_maps.orre import mark, INK, WHITE, SHADE, STONE, DARK
 
 KEY = "GALAR"
 FILE = "graphics/region_maps/galar_painted.jpg"
-ART = (1024, 726)
+ART = (1024, 1040)
 ROUTE_PREFIX = "GALAR_ROUTE_"
 ML, MT, MR, MB = 40, 40, 36, 20
 MIN_BLOB = 40
@@ -26,7 +26,7 @@ CLEAR = True
 YS, YA = (0, 55, 221, 366, 445, 540, 620, 810, 945, 1073, 1160, 1330, 1480, 1590, 1644), (-12, 14, 78, 134, 166, 212, 254, 342, 404, 462, 502, 572, 632, 682, 706)
 S = lambda x, y: (298 + .69 * x, float(np.interp(y, YS, YA)))
 I = lambda x, y: (764 + .64 * ((x + 40) * .9394 - 185), 306 + .64 * ((y + 40) * .9394 - 135))
-T = lambda x, y: (6 + .3 * (2 * x - 110), 418 + .3 * (2 * y - 210))
+T = lambda x, y: (394 + .3 * (2 * x - 110), 711 + .3 * (2 * y - 210))
 
 PLACES = [(n, *at, k) for n, at, k in (
     ("Postwick", S(326, 1586), "town"), ("Wedgehurst", S(326, 1480), "town"), ("Motostoke", S(304, 1062), "city"), ("Turffield", S(147, 946), "town"), ("Hulbury", S(455, 942), "town"),
@@ -36,15 +36,15 @@ SPOTS = [(n, *at) for n, at in (
     ("Slumbering Weald", S(140, 1622)), ("Rose Tower", S(410, 90)), ("Wild Area", S(300, 1262)), ("Glimwood Tangle", S(20, 672)),
     ("Isle of Armor", I(330, 345)), ("Master Dojo", I(400, 412)), ("Tower of Waters", I(190, 238)), ("Tower of Darkness", I(510, 255)), ("Honeycalm Island", I(280, 160)),
     ("Freezington", T(130, 330)), ("Crown Shrine", T(248, 118)), ("Max Lair", T(110, 226)), ("Dyna Tree", T(255, 560)), ("Giant's Bed", T(230, 412)))]
-EXTRA_LABELS = [("Crown Tundra", 134, 392, 40)]
+EXTRA_LABELS = [("Crown Tundra", 470, 880, 40)]
 
-AT = {"POSTWICK": S(326, 1590), "WEDGEHURST": S(326, 1480), "SLUMBERING_WEALD": S(220, 1600), "WEALD_ALTAR": S(186, 1562), "MEETUP_SPOT": S(290, 1330), "WILD_AREA": S(290, 1235), "WILD_AREA_NORTH": S(318, 900),
+AT = {"POSTWICK": S(326, 1600), "WEDGEHURST": S(326, 1480), "SLUMBERING_WEALD": S(220, 1600), "WEALD_ALTAR": S(186, 1562), "MEETUP_SPOT": S(290, 1330), "WILD_AREA": S(290, 1235), "WILD_AREA_NORTH": S(318, 900),
       "MOTOSTOKE": S(304, 1073), "MOTOSTOKE_OUTSKIRTS": S(398, 1071), "GALAR_MINE": S(108, 1028), "GALAR_MINE_NO_2": S(490, 1024), "TURFFIELD": S(147, 946), "HULBURY": S(455, 942), "HAMMERLOCKE": S(312, 809),
       "STOW_ON_SIDE": S(150, 734), "GLIMWOOD_TANGLE": S(151, 644), "BALLONLEA": S(122, 567), "GALAR_ROUTE_9_TUNNEL": S(468, 809), "OUTER_SPIKEMUTH": S(520, 770), "SPIKEMUTH": S(560, 809),
       "STEAMDRIFT_WAY": S(458, 652), "CIRCHESTER": S(514, 618), "WYNDON": S(311, 366), "ROSE_TOWER": S(311, 221), "GALAR_ROUTE_2_LAKESIDE": S(436, 1420),
       "ISLE_OF_ARMOR": I(363, 385), "ISLE_OF_ARMOR_NORTH": I(350, 250), "ISLE_SEA_WEST": I(90, 300), "ISLE_SEA_NORTH": I(280, 140), "ISLE_SEA_SOUTHWEST": I(110, 500), "ISLE_SEA_SOUTH": I(290, 532), "ISLE_SEA_SOUTHEAST": I(520, 400),
       "CROWN_TUNDRA": T(130, 307), "MAX_LAIR": T(160, 244), "CROWN_TUNDRA_SOUTH": T(240, 392), "CROWN_TUNDRA_EAST": T(453, 330)}
-ROUTE = {"1": S(326, 1541), "2": S(376, 1449), "3": S(178, 1071), "4": S(116, 975), "5": S(234, 945), "6": S(182, 776), "7": S(405, 809), "8": S(440, 717), "9": S(568, 660), "10": S(314, 520)}
+ROUTE = {"1": S(326, 1530), "2": S(376, 1449), "3": S(178, 1071), "4": S(116, 975), "5": S(234, 945), "6": S(182, 776), "7": S(405, 809), "8": S(440, 717), "9": S(568, 660), "10": S(314, 520)}
 POINTS = dict(AT) | {f"GALAR_ROUTE_{k}": v for k, v in ROUTE.items()}
 ROUTE_AT = {}
 
@@ -70,7 +70,7 @@ SEAS = [[(648, 353), (712, 351), (716, 367), (650, 366)], s((365, 1378), (392, 1
 HILLS = [(*at, w, h) for at, w, h in (
     (S(150, 420), 70, 60), (S(530, 490), 90, 50), (S(310, 640), 90, 50), (S(70, 640), 60, 40), (S(210, 740), 34, 30), (S(255, 700), 40, 30), (S(80, 1010), 40, 30), (S(465, 1030), 60, 60), (S(60, 140), 90, 30), 
     (S(150, 1420), 70, 60), (S(500, 1540), 90, 50), (S(440, 1300), 70, 50), (S(140, 1130), 50, 34), (S(20, 260), 60, 40),
-    (T(300, 200), 110, 60), (T(120, 160), 70, 50), (T(300, 280), 100, 50), (T(410, 330), 40, 60), (T(100, 460), 60, 26), ((300, 462), 90, 46), ((236, 446), 50, 30), (I(490, 170), 70, 60))]
+    (T(300, 200), 110, 60), (T(120, 160), 70, 50), (T(300, 280), 100, 50), (T(410, 330), 40, 60), (T(100, 460), 60, 26), (I(490, 170), 70, 60))]
 SNOWS = []
 SNOWFIELD = True
 SANDS = [(*at, w, h) for at, w, h in ((S(140, 740), 110, 84), (S(130, 1050), 90, 34), (S(450, 705), 60, 34), (I(490, 170), 60, 50))]
@@ -78,8 +78,8 @@ BARE = [(*S(140, 740), 100, 70), (*I(490, 170), 80, 70), (*S(300, 230), 200, 130
 FORESTS = [(*at, w, h) for at, w, h in ((S(150, 1560), 110, 70), (S(110, 560), 130, 90), (S(110, 640), 120, 40), (S(180, 1590), 120, 60), (I(330, 270), 60, 44), (S(560, 1590), 90, 50), (T(230, 410), 90, 20), (T(320, 470), 40, 40), (T(170, 520), 40, 50))]
 BIG_PEAKS = [(T(255, 215), [(-34, -8, 66), (36, -4, 62), (0, 6, 92)])]
 PEAK_BEHIND = True
-CAP_NEAR = [(S(480, 440), 330), (S(150, 420), 120), (T(200, 150), 300), ((300, 460), 160)]
-CLOUDS = [(150, 120, 400), (1720, 110, 380), (60, 560, 240), (1880, 420, 160), (1600, 1300, 380), (600, 1330, 170), (1900, 1130, 200)]
+CAP_NEAR = [(S(480, 440), 330), (S(150, 420), 120), (T(200, 150), 300)]
+CLOUDS = [(150, 120, 400), (1720, 110, 380), (60, 560, 240), (1880, 420, 160), (1600, 1300, 380), (1900, 1130, 200), (220, 1450, 300), (1640, -160, 360), (260, -90, 280)]
 TOWN_STYLE = {"Wyndon": "none", "Hammerlocke": "none", "Spikemuth": "none", "Stow-on-Side": "none", "Motostoke": "none", "Ballonlea": "none", "Hulbury": "none"}
 SHIFT = {"Turffield": (60, 0)}
 

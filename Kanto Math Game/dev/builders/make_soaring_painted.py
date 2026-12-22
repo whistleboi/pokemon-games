@@ -6,7 +6,7 @@ Three grounds, each in assets/graphics/soaring3d/<name>/ (read by src/world/soar
 - painted: today's world, the painted world map (dev/builders/painted_world.py) painted again without its frame, words,
   clouds and sea beasts, at Z = 3 (7680 x 4320). Hoenn keeps its old world units (the Mirage places, the rift and the storm
   stay where they were): the world is scaled and placed so Hoenn's painted towns fall on the old map picture's points.
-- hisui: Legends: Arceus's own map of all Hisui (assets/graphics/region_maps/hisui/hisui.jpg), Hisui about Sinnoh's size.
+- hisui: Hisui's painted map (region_maps HISUI's file, traced from Legends: Arceus's own), Hisui about Sinnoh's size.
 - unova_past: Unova's painted Town Map, with its places of two years ago, the size today's Unova is on the world.
 Each: t0_<col>_<row>.jpg and t1 (its half) in 512-pixel tiles, w2.jpg / w3.jpg (its quarter and eighth), cells.png (the
 place each patch belongs to: 16-bit, red + 256 green; clouded till you've been there) and world.json (with the rifts).
@@ -176,7 +176,7 @@ def main():
         hb = d["world"]["boxes"]["SINNOH"][0]
         pts = d["region_maps"]["HISUI"]["points"]
         xs = [p[0] for p in pts.values()]
-        small("hisui", os.path.join(GAME, "assets", "graphics", "region_maps", "hisui", "hisui.jpg"), pts, "HISUI",
+        small("hisui", os.path.join(GAME, "assets", d["region_maps"]["HISUI"]["file"]), pts, "HISUI",   # (its painted map: hisui_painted.jpg, 12-21)
               (hb[2] - hb[0]) * u / ((max(xs) - min(xs)) * 1.15), "HISUI_JUBILIFE", "hisui_rift")
     if "unova_past" in which:   # (the same size as today's Unova on the world)
         s = d["world"]["parts"]["UNOVA"]["parts"][0][1]
