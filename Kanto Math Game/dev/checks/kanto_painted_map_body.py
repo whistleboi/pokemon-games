@@ -163,14 +163,14 @@ shot("kanto_town_map")
 tap(pt("VERMILLION_CITY"))
 check(m.selected == "VERMILLION_CITY", f"a tap picks Vermilion ({m.selected})")
 f = town_map(w, fly=True)
-been = [t for t in towns if t in f.visited]
+been = [t for t in towns if t in f.flyable]
 check("PALLET_TOWN" in been, f"Fly: towns you've been to {been}")
 tap(pt(been[0]))
 check(f.selected == been[0] and f.btn_fly.visible, f"{been[0]} picked, FLY shown ({f.selected})")
-nope = [t for t in towns if t not in f.visited]
+nope = [t for t in towns if t not in f.flyable]
 if nope:
     tap(pt(nope[0]))
-    check(f.selected == been[0], f"{nope[0]} (not been) can't be picked ({f.selected})")
+    check(f.selected == nope[0] and not f.btn_fly.visible, f"{nope[0]} (not been): seen up close, no FLY ({f.selected})")
 shot("kanto_fly")
 
 print(f"##### {fails} failures")

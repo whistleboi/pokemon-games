@@ -123,7 +123,8 @@ class CityState(TownMenu, TownStory, KantoTown, JohtoTown, GameState):
 
     def _open_map(self):
         from src.states.region_map import RegionMapState
-        self.game.change_state(RegionMapState(self.game, self))
+        self.game.change_state(RegionMapState(self.game, self, fly=self.game.story_manager.can_fly()))   # (one map for
+        #  the Town Map and Fly, Jordan 12-21: MAP and FLY open the same page)
 
     def _open_fly(self):
         from src.states.region_map import RegionMapState

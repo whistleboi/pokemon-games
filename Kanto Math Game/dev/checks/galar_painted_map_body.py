@@ -158,15 +158,15 @@ for part in ("ISLE_OF_ARMOR", "CROWN_TUNDRA_EAST", "ROSE_TOWER"):
 print("4) Fly")
 story.current_area_key = "TURFFIELD"
 f = town_map(w, fly=True)
-been = [k for k in ("MOTOSTOKE", "HULBURY", "HAMMERLOCKE", "CIRCHESTER", "WYNDON") if k in f.visited]
+been = [k for k in ("MOTOSTOKE", "HULBURY", "HAMMERLOCKE", "CIRCHESTER", "WYNDON") if k in f.flyable]
 check(f.view == "GALAR" and len(been) >= 3, f"Fly opens on Galar: towns you've been to {been}")
 tap(pt(been[0]))
 check(f.selected == been[0] and f.btn_fly.visible, f"{been[0]} picked, FLY shown ({f.selected})")
 stuck = []
-nope = [k for k in e["points"] if k not in f.visited]
+nope = [k for k in e["points"] if k not in f.flyable]
 for k in (nope[0], nope[-1], "GLIMWOOD_TANGLE"):
     tap(pt(k))
-    stuck += [k] if f.selected not in f.visited else []
+    stuck += [k] if f.btn_fly.visible else []   # (any place can be picked and seen; only a blue town flies - 12-21)
 check(not stuck, f"a place without a Center or not visited can't be flown to {stuck}")
 shot("galar_fly")
 

@@ -172,15 +172,15 @@ move(pt("STARK_MOUNTAIN"))
 check(m.hover == "STARK_MOUNTAIN", f"Stark Mountain under the pointer ({m.hover})")
 shot("sinnoh_town_map")
 f = town_map(w, fly=True)
-been = [k for k in ("SANDGEM_TOWN", "ETERNA_CITY", "SUNYSHORE_CITY", "SNOWPOINT_CITY") if k in f.visited]
+been = [k for k in ("SANDGEM_TOWN", "ETERNA_CITY", "SUNYSHORE_CITY", "SNOWPOINT_CITY") if k in f.flyable]
 check(f.view == "SINNOH" and been, f"Fly opens on Sinnoh: towns you've been to {been}")
 tap(pt(been[0]))
 check(f.selected == been[0] and f.btn_fly.visible, f"{been[0]} picked, FLY shown ({f.selected})")
-nope = [k for k in e["points"] if k not in f.visited]
+nope = [k for k in e["points"] if k not in f.flyable]
 stuck = []
 for k in ("RESORT_AREA", nope[0], nope[-1]):
     tap(pt(k))
-    stuck += [k] if f.selected not in f.visited else []
+    stuck += [k] if f.btn_fly.visible else []   # (any place can be picked and seen; only a blue town flies - 12-21)
 check(not stuck and "RESORT_AREA" in nope, f"a place you haven't been can't be flown to {stuck}")
 shot("sinnoh_fly")
 

@@ -129,9 +129,14 @@ def draw(m, screen):
             pygame.draw.circle(screen, rpg.LEATHER_DARK, (gx, gy), 17 + 2 * beat, 6)
             pygame.draw.circle(screen, rpg.GOLD, (gx, gy), 16 + 2 * beat, 4)
     region = m.hover_region
-    if region:
-        x, y = to_screen(m, *middle(m.game, region))
-        m._label(screen, name(region).upper() + ("" if been(m, region) else "  (not visited)"), (x, y))
+    if region:   # (the region you point at lights up; its name is in the panel - no pop-up, Jordan 12-21)
+        for b in (entry(m.game) or {}).get("boxes", {}).get(region) or []:
+            (x0, y0), (x1, y1) = to_screen(m, b[0], b[1]), to_screen(m, b[2], b[3])
+            r = pygame.Rect(x0, y0, x1 - x0, y1 - y0).clip(m.map_rect)
+            glow = pygame.Surface(r.size, pygame.SRCALPHA)
+            glow.fill((255, 240, 200, 40))
+            screen.blit(glow, r)
+            pygame.draw.rect(screen, rpg.GOLD_LIGHT if been(m, region) else (176, 160, 130), r, 3, border_radius=6)
 
 
 def rows(m):

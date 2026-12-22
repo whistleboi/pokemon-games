@@ -9,7 +9,9 @@ assets/data/map_points.json puts them (dev/builders/build_map_points.py).
 - WORLD (12-21): the last page, every region painted together (src/states/world_map.py); a tap opens a region you've been to.
 - HISUI (12-15): Legends: Arceus's own maps, the whole region and each land's (src/states/hisui_map.py).
 - KANTO, JOHTO (12-17): each region's own shape painted in Hisui's style (dev/builders/painted_map.py, "look": "painted"; every region to follow).
-- FLY: tap a town you've visited, then FLY. LIST opens the town list (FlyState) instead.
+- FLY (Jordan 12-21: "the town map and fly map should be the same thing"): one map. Every place is on it; the towns you can
+  fly to have their own blue box; tap one, then FLY (or tap it again). LIST opens the town list (FlyState). No name pop-ups:
+  the box you point at lights up and the panel says its name.
 The arrows turn between the regions you've been to. The look (UI polish 10, 12-20): the Royal RPG one, the map in its
 gilded frame and a panel beside it with the place you point at up close, where you are, your goal and FLY."""
 import json
@@ -20,6 +22,8 @@ import pygame
 from src.states import frlg_map, hisui_map, map_names, world_map
 from src.states.base import GameState
 from src.config import WHITE, GOLD, GREEN
+
+FLY_BLUE = (74, 150, 214)   # (a town you can fly to: its box on every map, 12-21)
 
 _DATA = {}
 _IMAGES = {}  # the region maps, loaded once
@@ -106,17 +110,13 @@ class RegionMapState(GameState):
                       for k, a in prog.items()}   # (a route's own town by its name: Desert Town on Route 64)
         _own = {k for e in (data.get("region_maps") or {}).values() for k in all_points(e)}   # (a region's own town map's points too: Orange's)
         self.visited = {k for k in set(data["points"]) | _own if story.story_flags.get(f"visited_{k}")}
-        if fly:   # (Orange, Jordan 11-17: only islands with a Pokemon Center)
-            from src.states.systems.fly_map import fly_ok
-            self.visited = {k for k in self.visited if fly_ok(game, k)}
+        from src.states.systems.fly_map import fly_ok
+        self.flyable = {k for k in self.visited if fly_ok(game, k)} if fly else set()   # (Orange, Jordan 11-17: only islands with
+        #  a Pokemon Center; Hisui: none till its title and a second one, then its camps - 12-17)
         here_view = view_of(game, story.current_area_key)
         views = {view_of(game, k) for k in self.visited} | ({here_view} if here_view else set())
-        from src.world import hisui_travel
-        if fly and not hisui_travel.open_(game):   # (no Fly in Hisui till its title and a second one; then its camps - 12-17)
-            views.discard(hisui_map.VIEW)
-        self.land = hisui_map.land_of(game, story.current_area_key)   # (Hisui: the land whose own map is up; None: all of it)
-        if fly:   # (Fly, Jordan 12-17: only the whole of Hisui is a page; tap a land for its camps)
-            self.land = None
+        self.land = hisui_map.land_of(game, story.current_area_key)   # (Hisui: the land whose own map is up - yours to begin with;
+        #  None: all of it. Jordan 12-17: other lands open by a tap only, not the arrows)
         self.hover_land = None
         order = list(data.get("views", {}))
         self.views = sorted((v for v in views if v), key=lambda v: (v != here_view, order.index(v)))
@@ -229,24 +229,22 @@ class RegionMapState(GameState):
 
     def _hit(self, pos):
         if frlg_map.entry(self):   # (the game's own squares)
-            key = frlg_map.key_at(self, pos)
-            return key if key and (key in self.visited or not self.fly) else None
+            return frlg_map.key_at(self, pos)
         best, dist = None, 26 ** 2
         for key, (x, y) in self.towns():
             d = (x - pos[0]) ** 2 + (y - pos[1]) ** 2
-            if d < dist and (key in self.visited or not self.fly):
+            if d < dist:
                 best, dist = key, d
         return best
 
     # ---------------------------------------------------------------- actions
     def turn(self, step):
-        if self.view == hisui_map.VIEW and not self.fly:   # (all of Hisui, then each land that's open; past the last, the next
-            #  region. Fly, Jordan 12-17: "don't show those sub-maps in the normal rotation" - a land opens by a tap only)
+        if self.view == hisui_map.VIEW and len(self.views) == 1:   # (Hisui alone: step through its lands that are open.
+            #  Otherwise, Jordan 12-17: "don't show those sub-maps in the normal rotation" - a land opens by a tap only)
             stops = [None] + [i for i in range(len(hisui_map.lands(self.game))) if hisui_map.is_open(self.game, i)]
             j = stops.index(self.land) + step if self.land in stops else 0
-            if 0 <= j < len(stops) or len(self.views) == 1:
-                self.open_land(stops[j % len(stops)])
-                return
+            self.open_land(stops[j % len(stops)])
+            return
         self.land = None   # (a land opened by a tap in Fly closes as you turn the page)
         self.view_idx = (self.view_idx + step) % len(self.views)
         self.selected = self.hover = self.hover_land = self.hover_region = None
@@ -274,7 +272,7 @@ class RegionMapState(GameState):
         self.game.change_state(FlyState(self.game, self.previous_state))
 
     def fly_now(self):
-        if not self.selected:
+        if not self.selected or self.selected not in self.flyable:
             return
         if self.selected == self.game.story_manager.current_area_key:
             self.go_back()
@@ -319,11 +317,11 @@ class RegionMapState(GameState):
                 key = self._hit(event.pos)
                 if key is None:
                     continue
-                if self.fly and key == self.selected:
+                if key == self.selected and key in self.flyable:
                     self.fly_now()  # a second tap on the same town flies there
                     return
                 self.selected = key
-                self.btn_fly.set_visibility(self.fly and key in self.visited)
+                self.btn_fly.set_visibility(key in self.flyable)
             elif event.type == pygame.KEYDOWN and event.key in (pygame.K_LEFT, pygame.K_RIGHT) and self.btn_next.visible:
                 self.turn(-1 if event.key == pygame.K_LEFT else 1)
 
@@ -461,8 +459,10 @@ class RegionMapState(GameState):
                 rpg.gold_text(screen, line, f, s.centerx, y, align="center", color=rpg.GOLD_LIGHT)
                 y += f.get_height()
             facts = self._facts(key) if key and self.view != hisui_map.VIEW else []
-            if key and self.fly and key not in self.visited:
+            if key and key not in self.visited:
                 facts = ["Not visited yet"]
+            elif key in self.flyable:
+                facts = facts + ["You can fly here"]
             for line in facts:
                 rpg.ink_text(screen, line, fonts["caption"], s.centerx, y, align="center", color=rpg.INK_DIM)
                 y += fonts["caption"].get_height() + 2
@@ -498,9 +498,9 @@ class RegionMapState(GameState):
         if self.goal and view_of(self.game, self.goal) == self.view:
             rows.append((None, "GOAL", self.names.get(self.goal, self.goal)))
         if self.fly:
-            n = sum(k in self.visited for k, _p in self.towns())
-            rows.append((frlg_map.icon(self.game, "icon_fly", 2), "FLY", f"{n} town{'s' if n != 1 else ''} to fly to"))
-        elif self._region_map():
+            n = sum(k in self.flyable for k, _p in self.towns())
+            rows.append((self._fly_box(30), "FLY", f"{n} town{'s' if n != 1 else ''} to fly to"))
+        if self._region_map():
             from src.world import roamers
             for pid, _at in roamers.markers(story, self.view):
                 rows.append((hisui_map.mon_icon(self.game, pid, 40), "ROAMING", self.game.assets.pokemon_names.get(str(pid), "").title()))
@@ -512,7 +512,7 @@ class RegionMapState(GameState):
         fonts = self.game.assets.fonts
         from src.ui import rpg
         accent = self.color()
-        title = f"FLY  -  {self.view.upper()}" if self.fly and self.view else "FLY" if self.fly else self.view.upper() if self.view else "TOWN MAP"
+        title = self.view.upper() if self.view else "TOWN MAP"
         if self.view == hisui_map.VIEW and self.land is not None:
             title = hisui_map.lands(self.game)[self.land]["name"].upper()
         rpg.leather_background(screen, accent)
@@ -556,45 +556,53 @@ class RegionMapState(GameState):
         size = max(14, int(self.scale * 5))
         beat = (self.frame // 15) % 2 == 0
         towns = self.towns()
-        wing = frlg_map.icon(self.game, "icon_fly", 2) if self.fly else None
         for key, (x, y) in towns:
             rect = pygame.Rect(0, 0, size, size)
             rect.center = (x, y)
             if key == self.goal_at:  # the active mission's town
                 pygame.draw.circle(screen, rpg.LEATHER_DARK, (x, y), size // 2 + 11 + 2 * beat, 6)
                 pygame.draw.circle(screen, GOLD, (x, y), size // 2 + 10 + 2 * beat, 4)
-            if key in self.visited:
+            lit = key in (self.selected, self.hover)
+            if lit:   # (the box you point at lights up: no name pop-up over the map - Jordan 12-21)
+                glow = pygame.Surface((size + 28, size + 28), pygame.SRCALPHA)
+                pygame.draw.rect(glow, (*(GREEN if key == self.selected else rpg.GOLD_LIGHT), 110), glow.get_rect(), border_radius=9)
+                screen.blit(glow, glow.get_rect(center=(x, y)))
+            if key in self.flyable:   # (a town you can fly to: its own blue box - no wings)
+                pygame.draw.rect(screen, rpg.LEATHER_DARK, rect.inflate(6, 6), border_radius=5)
+                pygame.draw.rect(screen, FLY_BLUE, rect.inflate(2, 2), border_radius=4)
+                pygame.draw.rect(screen, WHITE, rect.inflate(2, 2), 2, border_radius=4)
+            elif key in self.visited:
                 pygame.draw.rect(screen, rpg.LEATHER_DARK, rect.inflate(4, 4), 5, border_radius=4)
                 pygame.draw.rect(screen, rpg.GOLD_LIGHT, rect, 3, border_radius=3)
-                if wing:
-                    screen.blit(wing, wing.get_rect(center=(x + size // 2 + 4, y - size // 2 - 4)))
-            if key == self.selected:
-                pygame.draw.rect(screen, (20, 60, 20), rect.inflate(18, 18), 6, border_radius=6)
-                pygame.draw.rect(screen, GREEN, rect.inflate(16, 16), 4, border_radius=6)
-        if not self.fly:
-            self._draw_roamers(screen)
+            if lit:
+                c = GREEN if key == self.selected else WHITE
+                pygame.draw.rect(screen, rpg.LEATHER_DARK, rect.inflate(16, 16), 6, border_radius=7)
+                pygame.draw.rect(screen, c, rect.inflate(14, 14), 4, border_radius=7)
+        self._draw_roamers(screen)
         at = dict(towns)
         if here in at:   # you are here: your face, over your spot
             x, y = at[here]
             face = self._you(44)
             pygame.draw.polygon(screen, rpg.GOLD, [(x - 8, y - 14), (x + 8, y - 14), (x, y - 2)])
             screen.blit(face, face.get_rect(midbottom=(x, y - 9 - (3 if beat else 0))))
-        shown = self.selected or self.hover
-        if shown in at:
-            name = self.names.get(shown, shown).upper()
-            if self.fly and shown not in self.visited:
-                name += " (not visited)"
-            self._label(screen, name, at[shown], GREEN if shown == self.selected else WHITE)
-        elif self.goal_at in at and view_of(self.game, self.goal) == self.view:
-            self._label(screen, "GOAL: " + self.names.get(self.goal, self.goal).upper(), at[self.goal_at], GOLD)
+
+    def _fly_box(self, size):
+        """The blue box of a town you can fly to, for the panel."""
+        from src.ui import rpg
+        s = pygame.Surface((size, size), pygame.SRCALPHA)
+        r = pygame.Rect(0, 0, size * 2 // 3, size * 2 // 3)
+        r.center = (size // 2, size // 2)
+        pygame.draw.rect(s, rpg.LEATHER_DARK, r.inflate(6, 6), border_radius=5)
+        pygame.draw.rect(s, FLY_BLUE, r.inflate(2, 2), border_radius=4)
+        pygame.draw.rect(s, WHITE, r.inflate(2, 2), 2, border_radius=4)
+        return s
 
     def _hint(self):
         """The words under the map."""
         own = frlg_map.entry(self)
         if self.selected:
             return (frlg_map.name_of(self, self.selected) if own else self.names.get(self.selected, self.selected)) + (
-                "  -  tap FLY" if self.fly and self.selected in self.visited else
-                ("  -  not visited yet" if self.fly else ""))
-        if own:
-            return "Tap a town with a wing, then FLY." if self.fly else "Point at the map to see each place's name."
-        return "Tap a town you've visited, then FLY." if self.fly else "Tap a town to see its name."
+                "  -  tap FLY" if self.selected in self.flyable else "  -  not visited yet" if self.selected not in self.visited else "")
+        if self.fly:
+            return "Tap a blue town, then FLY. Tap any place to see it up close."
+        return "Point at the map to see each place's name." if own else "Tap a place to see it up close."
