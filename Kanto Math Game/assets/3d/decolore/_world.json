@@ -317,5 +317,16 @@
 58
 ],
 "world": "decolore"
+},
+"BUTTERFREE_ISLE": {
+"at": [
+790,
+330
+],
+"size": [
+72,
+74
+],
+"world": "decolore"
 }
 }

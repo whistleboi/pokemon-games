@@ -2693,6 +2693,187 @@
       "battle_type": "ocean",
       "surf_pool_percentages": "DECOLORE_PALADIN_SURF_PERCENTAGES",
       "explore_options": []
+    },
+    "DECOLORE_WHIRLPOOL_GROTTO": {
+      "area_type": "dungeon",
+      "route_name": "Whirlpool Grotto",
+      "region": "UNOVA",
+      "subregion": "DECOLORE",
+      "level": 64,
+      "battle_type": "cave",
+      "min_rounds": 2,
+      "wild_pool_percentages": "DECOLORE_WHIRLPOOL_GROTTO_PERCENTAGES",
+      "trainer_pool": [
+        {
+          "name": "Swimmer Marina",
+          "class": "SWIMMER",
+          "sprite": "b2_swimmer_f.png",
+          "team": [
+            593,
+            171,
+            131
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            63,
+            64,
+            64
+          ]
+        },
+        {
+          "name": "Fisherman Morgan",
+          "class": "FISHERMAN",
+          "sprite": "b2_fisherman.png",
+          "team": [
+            73,
+            119,
+            130
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            63,
+            63,
+            65
+          ]
+        },
+        {
+          "name": "Psychic Ondine",
+          "class": "PSYCHIC",
+          "sprite": "b2_psychic_f.png",
+          "team": [
+            354,
+            429,
+            609
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            64,
+            64,
+            65
+          ]
+        }
+      ],
+      "route_menu": [
+        {
+          "text": "CATCH WILD PKMN",
+          "action": "CATCH",
+          "condition": "has_balls",
+          "color": "BLUE"
+        },
+        {
+          "text": "BATTLE WILD PKMN",
+          "action": "BATTLE",
+          "condition": "can_battle",
+          "color": "GREEN"
+        },
+        {
+          "text": "BATTLE TRAINER",
+          "action": "TRAINER",
+          "condition": "has_trainers",
+          "color": "GREEN"
+        },
+        {
+          "text": "Frond Island",
+          "action": "EXIT",
+          "target_area": "FROND_ISLAND",
+          "condition": "can_exit",
+          "color": "RED"
+        }
+      ],
+      "next_area": "FROND_ISLAND"
+    },
+    "BUTTERFREE_ISLE": {
+      "area_type": "wild_route",
+      "route_name": "Butterfree Isle",
+      "region": "UNOVA",
+      "subregion": "DECOLORE",
+      "level": 64,
+      "battle_type": "field",
+      "min_rounds": 2,
+      "wild_pool_percentages": "DECOLORE_BUTTERFREE_ISLE_PERCENTAGES",
+      "next_area": "DECOLORE_FERRY",
+      "can_fish": true,
+      "surf_pool_percentages": "DECOLORE_WAYFARER_SURF_PERCENTAGES",
+      "extra_stock": [
+        {
+          "item": "NET_BALL"
+        },
+        {
+          "item": "NEST_BALL"
+        }
+      ],
+      "climate": "ALOLA",
+      "trainer_pool": [
+        {
+          "name": "Pokefan Lila",
+          "class": "POKEFAN",
+          "sprite": "b2_pokefan_f.png",
+          "team": [
+            12,
+            267,
+            546
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            63,
+            63,
+            64
+          ]
+        },
+        {
+          "name": "Ranger Hollis",
+          "class": "POKEMON RANGER",
+          "sprite": "b2_ranger_m.png",
+          "team": [
+            357,
+            542,
+            416
+          ],
+          "rewards": {
+            "balls": 4
+          },
+          "levels": [
+            63,
+            64,
+            64
+          ]
+        }
+      ],
+      "route_menu": [
+        {
+          "text": "CATCH WILD PKMN",
+          "action": "CATCH",
+          "condition": "has_balls",
+          "color": "BLUE"
+        },
+        {
+          "text": "BATTLE WILD PKMN",
+          "action": "BATTLE",
+          "condition": "can_battle",
+          "color": "GREEN"
+        },
+        {
+          "text": "BATTLE TRAINER",
+          "action": "TRAINER",
+          "condition": "has_trainers",
+          "color": "GREEN"
+        },
+        {
+          "text": "Decolore Ferry",
+          "action": "EXIT",
+          "target_area": "DECOLORE_FERRY",
+          "condition": "can_exit",
+          "color": "RED"
+        }
+      ]
     }
   },
   "JOURNAL_MISSIONS": [
@@ -4937,6 +5118,74 @@
           "done": "pt_cleared"
         }
       ]
+    },
+    {
+      "id": "decolore_s_grotto",
+      "type": "SIDE",
+      "title": "The Whirlpool Grotto",
+      "description": "Frond's boat keeper says there's a cave under the whirlpool, and that a second ship once tried to follow the captain through it.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_pa_done"
+      },
+      "completed_flag": "dc_wg_log",
+      "target": "DECOLORE_WHIRLPOOL_GROTTO",
+      "region": "UNOVA",
+      "reward": "Whatever the second ship left behind",
+      "steps": [
+        {
+          "area": "FROND_ISLAND",
+          "at": [
+            72,
+            51
+          ],
+          "label": "The boat keeper, at Frond's east pier",
+          "done": "visited_DECOLORE_WHIRLPOOL_GROTTO"
+        },
+        {
+          "area": "DECOLORE_WHIRLPOOL_GROTTO",
+          "at": [
+            39,
+            12
+          ],
+          "label": "The wreck in the great hall",
+          "done": "dc_wg_log"
+        }
+      ]
+    },
+    {
+      "id": "decolore_s_butterfree",
+      "type": "SIDE",
+      "title": "Butterfree Isle",
+      "description": "Where do the Butterfree go when they leave Wayfarer Island? The Queen's Porter knows an island that isn't on the timetable.",
+      "condition": {
+        "required_region": "UNOVA",
+        "flag": "dc_pa_done"
+      },
+      "completed_flag": "dc_bf_in",
+      "target": "BUTTERFREE_ISLE",
+      "region": "UNOVA",
+      "reward": "Berries, and an old friend",
+      "steps": [
+        {
+          "area": "DECOLORE_FERRY",
+          "at": [
+            23,
+            74
+          ],
+          "label": "Porter, to Butterfree Isle",
+          "done": "visited_BUTTERFREE_ISLE"
+        },
+        {
+          "area": "BUTTERFREE_ISLE",
+          "at": [
+            40,
+            28
+          ],
+          "label": "The roost, up the hill",
+          "done": "dc_bf_in"
+        }
+      ]
     }
   ],
   "DECOLORE_HONEY_MEADOW_PERCENTAGES": {
@@ -5267,5 +5516,41 @@
     "118": 15,
     "580": 10,
     "692": 5
+  },
+  "DECOLORE_WHIRLPOOL_GROTTO_PERCENTAGES": {
+    "72": 12,
+    "73": 6,
+    "90": 8,
+    "120": 8,
+    "222": 8,
+    "366": 8,
+    "592": 14,
+    "593": 4,
+    "353": 8,
+    "354": 4,
+    "200": 8,
+    "42": 6,
+    "527": 6
+  },
+  "DECOLORE_BUTTERFREE_ISLE_PERCENTAGES": {
+    "12": 10,
+    "10": 6,
+    "11": 4,
+    "267": 6,
+    "269": 6,
+    "49": 5,
+    "415": 8,
+    "313": 5,
+    "314": 5,
+    "546": 7,
+    "548": 7,
+    "540": 6,
+    "542": 3,
+    "182": 4,
+    "189": 4,
+    "357": 3,
+    "113": 2,
+    "666": 5,
+    "669": 4
   }
 }

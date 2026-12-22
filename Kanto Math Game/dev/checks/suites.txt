@@ -668,4 +668,7 @@ decolore_voices            unova    rules           # (12-21, Decolore D9: nobod
 decolore_keystone          unova    rules           # (12-21, Decolore: the Key Stone search, Meloetta, and the Old Key Stone - Houndoom only, islands only)
 decolore_tower             unova    story,world     # (D11 12-21: the Paladin Tower - islet, floors, a climb of each kind walked)
 decolore_tower_isle        unova    maps            # (D11 12-21: the Paladin Tower's islet - ground, reach, the pier, the door)
+decolore_grotto            unova    story           # (D12 12-21: the Whirlpool Grotto - the boat under the whirlpool, the SEA LANTERN, Jellicent, the way back)
+decolore_butterfree        unova    maps            # (D13 12-21: Butterfree Isle - ground, reach, the pier, the cabin)
+decolore_butterfree_story  unova    story           # (D13 12-21: Butterfree Isle - the watcher, your old Caterpie, the Berry farmer)
 decolore_playthrough       unova    story,long,playthrough       # (12-21, Decolore D9: the voyage played by the Journal's marker; the last islands by default, DPT_FROM=start the whole way)
