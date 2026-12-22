@@ -179,7 +179,7 @@ check(i == 1 and tuple(b_) == tuple(hm.here(g, p)[1]), "...with you on the same 
 print("5) The rest of the game")
 story.story_flags["visited_HISUI_JUBILIFE"] = True
 m = rm.RegionMapState(g, p, fly=True)
-check("HISUI" not in m.views, "no Fly on Hisui's map")
+check(not any(rm.view_of(g, k) == "HISUI" for k in m.flyable), "no Fly on Hisui's map (its page still there to look at - one map, 12-21)")
 story.current_area_key = "PALLET_TOWN"; story.story_flags["visited_PALLET_TOWN"] = True
 m = rm.RegionMapState(g, p); g.change_state(m); frame(20)
 check(m.view == "KANTO" and m.land is None and not m.btn_whole.visible, "in Kanto: Kanto's map, as before")
@@ -188,7 +188,7 @@ check(m.view == "HISUI" and m.land is None, "Hisui is a page away")
 n = 0
 while m.view == "HISUI" and n < 9:
     m.turn(1); frame(1); n += 1
-check(m.view != "HISUI" and n == 7, f"> goes through its lands, then on to the next region ({n}, {m.view})")
+check(m.view != "HISUI" and n == 1, f"> goes on to the next region; a land opens by a tap (Jordan 12-17) ({n}, {m.view})")
 from src.states.systems.pokedex import DexEntryState
 check(hasattr(DexEntryState, "_area_map") and DexEntryState._area_map(type("D", (), {"game": g})(), "HISUI")[0] is not None, "the Pokedex's AREA page has Hisui")
 print("##### %d failures" % fails)

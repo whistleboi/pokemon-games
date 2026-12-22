@@ -174,7 +174,7 @@ tap(pt("TWO_ISLAND"))
 check(f.selected == "TWO_ISLAND" and f.btn_fly.visible, f"Two Island picked, FLY shown ({f.selected})")
 for k, why in (("SEVEN_ISLAND", "not been"), ("MT_EMBER", "no Pokemon Center")):
     tap(pt(k))
-    check(f.selected == "TWO_ISLAND", f"{k} ({why}) can't be flown to ({f.selected})")
+    check(f.selected == k and not f.btn_fly.visible, f"{k} ({why}): seen up close, can't be flown to ({f.selected})")
 shot("sevii_fly")
 
 print(f"##### {fails} failures")

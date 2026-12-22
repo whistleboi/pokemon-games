@@ -151,16 +151,16 @@ story.current_area_key = "PALDEA_AREA_TWO"
 f = town_map(w, fly=True)
 from src.states.systems.fly_map import fly_ok
 sites = [k for k in every if fly_ok(g, k)]
-been = [k for k in sites if k in f.visited]
+been = [k for k in sites if k in f.flyable]
 print("     Fly sites", len(sites), "- floors with a Center:", [k for k in sites if k not in e["points"]])
 check(f.view == "PALDEA" and len(been) >= 3, f"Fly opens on Paldea: places you've been to {been}")
 tap(pt(been[0]))
 check(f.selected == been[0] and f.btn_fly.visible, f"{been[0]} picked, FLY shown ({f.selected})")
 stuck = []
-nope = [k for k in e["points"] if k not in f.visited]
+nope = [k for k in e["points"] if k not in f.flyable]
 for k in (nope[0], nope[-1], "PALDEA_WEST_SEA_2"):
     tap(pt(k))
-    stuck += [k] if f.selected not in f.visited else []
+    stuck += [k] if f.btn_fly.visible else []   # (any place can be picked and seen; only a blue town flies - 12-21)
 check(not stuck, f"a place without a Center or not visited can't be flown to {stuck}")
 shot("paldea_fly")
 

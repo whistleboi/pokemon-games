@@ -80,7 +80,7 @@ check(not fly_list(), f"the Fly list is empty in Hisui ({len(fly_list())})")
 story.story_flags["visited_PALLET_TOWN"] = True   # (as if somewhere else were known: still no way out)
 check(not fm.fly_ok(g, "PALLET_TOWN"), "no Fly out of Hisui")
 m = rm.RegionMapState(g, g.current_state, fly=True)
-check("HISUI" not in m.views and not m.visited, f"the Fly map has no Hisui page, nothing to tap ({m.views}, {len(m.visited)})")
+check(not m.flyable, f"the map has no town to fly to ({m.views}, {len(m.flyable)})")
 story.story_flags.pop("visited_PALLET_TOWN")
 
 print("2) Hisui's title: still shut - a Hisui-first player leaves through the portal to the next region")

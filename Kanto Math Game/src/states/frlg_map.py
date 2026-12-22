@@ -125,11 +125,15 @@ def draw(m, screen):
         if sq and shown(m, key):
             for c in squares(e, key):
                 screen.blit(sq, sq.get_rect(center=[round(v) for v in middle(m, e, c)]))
-    wing = icon(game, "icon_fly", max(1, k - 1))
-    if wing:
-        for key in fly_spots(m, e):   # (the wing at the town's corner: its own square stays in sight)
-            x, y = middle(m, e, (e.get("fly") or {}).get(key) or squares(e, key)[0])
-            screen.blit(wing, wing.get_rect(center=(round(x + 5 * k), round(y - 5 * k))))
+    if m.fly:   # (a town you can fly to: its squares edged in blue - no wings, Jordan 12-21)
+        from src.states.region_map import FLY_BLUE
+        size = e["grid"][2] * m.scale
+        for key in fly_spots(m, e):
+            for c in squares(e, key):
+                x, y = middle(m, e, c)
+                r = pygame.Rect(0, 0, round(size), round(size))
+                r.center = (round(x), round(y))
+                pygame.draw.rect(screen, FLY_BLUE, r, max(2, k))
     if m.goal in e["points"]:
         x, y = e["points"][m.goal]
         at = (round(m.map_rect.x + x * m.scale), round(m.map_rect.y + y * m.scale))
@@ -153,14 +157,6 @@ def draw(m, screen):
                 img.fill(GREEN + (255,), special_flags=pygame.BLEND_RGBA_MULT)
             screen.blit(img, img.get_rect(center=(round(x), round(y))))
     screen.set_clip(clip)
-    shown_key = m.selected or m.hover
-    if shown_key and shown_key in e["points"]:
-        x, y = e["points"][shown_key]
-        m._label(screen, name_of(m, shown_key).upper(), (m.map_rect.x + x * m.scale, m.map_rect.y + y * m.scale - 4 * k),
-                 GREEN if shown_key == m.selected else WHITE)
-    elif m.goal in e["points"]:
-        x, y = e["points"][m.goal]
-        m._label(screen, "GOAL: " + name_of(m, m.goal).upper(), (m.map_rect.x + x * m.scale, m.map_rect.y + y * m.scale - 4 * k), GOLD)
     _notes(m, screen, e, me)
 
 

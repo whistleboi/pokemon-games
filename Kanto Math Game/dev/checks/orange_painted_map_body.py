@@ -158,15 +158,15 @@ move(pt("FIRE_ISLAND"))
 check(m.hover == "FIRE_ISLAND", f"Fire Island under the pointer ({m.hover})")
 shot("orange_town_map")
 f = town_map(w, fly=True)
-been = [k for k in ("VALENCIA_ISLAND", "TANGELO_ISLAND", "MIKAN_ISLAND", "SUNBURST_ISLAND") if k in f.visited]
+been = [k for k in ("VALENCIA_ISLAND", "TANGELO_ISLAND", "MIKAN_ISLAND", "SUNBURST_ISLAND") if k in f.flyable]
 check(f.view == "ORANGE" and been, f"Fly opens on Orange: towns you've been to {been}")
 tap(pt(been[0]))
 check(f.selected == been[0] and f.btn_fly.visible, f"{been[0]} picked, FLY shown ({f.selected})")
-nope = [k for k in e["points"] if k not in f.visited]
+nope = [k for k in e["points"] if k not in f.flyable]
 stuck = []
 for k in ("ORANGE_ROUTE_55", nope[0], nope[-1]):
     tap(pt(k))
-    stuck += [k] if f.selected not in f.visited else []
+    stuck += [k] if f.btn_fly.visible else []   # (any place can be picked and seen; only a blue town flies - 12-21)
 check(not stuck and "ORANGE_ROUTE_55" in nope, f"a route, or a place you haven't been, can't be flown to {stuck}")
 shot("orange_fly")
 

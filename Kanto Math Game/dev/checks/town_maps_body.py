@@ -169,15 +169,14 @@ shot("kanto_after_point")
 tap(pt("CELADON_CITY"))
 check(m.selected == "CELADON_CITY" and "Celadon" in m._hint(), f"a tap picks the town ({m.selected}: {m._hint()})")
 
-print("4) Fly: only towns you've been to")
+print("4) Fly on the same map (Jordan 12-21): blue towns fly, every place can still be looked at")
 f = town_map(w, fly=True)
 want = {k for k in e["points"] if story.story_flags.get(f"visited_{k}") and fly_ok(g, k)}
-got = {k for k in e["points"] if f._hit(pt(k)) == k}
-check(got == want and {"PALLET_TOWN", "VERMILLION_CITY"} <= got and "LAVENDER_TOWN" not in got, f"the map lets you pick just the towns you can fly to {sorted(got ^ want)} ({len(got)})")
+check(f.flyable >= want and {"PALLET_TOWN", "VERMILLION_CITY"} <= f.flyable and "LAVENDER_TOWN" not in f.flyable, f"the towns you can fly to are the blue ones {sorted(f.flyable ^ want)[:6]} ({len(f.flyable)})")
 tap(pt("PALLET_TOWN"))
 check(f.selected == "PALLET_TOWN" and f.btn_fly.visible, f"Pallet picked, FLY shown ({f.selected})")
 tap(pt("LAVENDER_TOWN"))
-check(f.selected == "PALLET_TOWN", f"Lavender (not been) can't be picked ({f.selected})")
+check(f.selected == "LAVENDER_TOWN" and not f.btn_fly.visible and "not visited" in f._hint(), f"Lavender (not been): seen up close, no FLY ({f.selected}: {f._hint()})")
 shot("kanto_fly")
 
 print("5) On Route 17, you are on Cycling Road's trail")

@@ -224,11 +224,13 @@ def draw(m, screen):
             if gold:
                 pygame.draw.circle(screen, GOLD, (int(x), int(y)), 15 + 2 * beat, 4)
             pygame.draw.circle(screen, INK, (int(x), int(y)), 6)
-            pygame.draw.circle(screen, GREEN if key == shown else WHITE if key in m.visited else (176, 160, 130), (int(x), int(y)), 4)
+            fly = key in getattr(m, "flyable", ())   # (a camp you can fly to: blue, as every map's fly towns - 12-21)
+            pygame.draw.circle(screen, INK, (int(x), int(y)), 8 if fly else 6)
+            pygame.draw.circle(screen, GREEN if key == shown else (74, 150, 214) if fly else WHITE if key in m.visited else (176, 160, 130), (int(x), int(y)), 6 if fly else 4)
         mine = [pygame.Rect(0, 0, 44, 44).move(at(q)[0] - 22, at(q)[1] - 22) for q in [o[1] for o in out if o[0] == m.land] + [me[1] for _ in (1,) if me and me[0] == m.land]]   # (the names: none over another; the one you point at and your goal's come first)
         for key, p in sorted(points, key=lambda t: (t[0] != shown, t[0] != m.goal, t[0] not in m.visited)):
             text, f = name_of(game, key).replace(" 1F", ""), map_names.font(game, 23 if key == shown else 19)
-            if getattr(m, "fly", False) and key in m.visited:   # (Fly: the camp's own name - src/world/hisui_travel.py, 12-17)
+            if key in getattr(m, "flyable", ()):   # (Fly: the camp's own name - src/world/hisui_travel.py, 12-17)
                 text = __import__("src.world.hisui_travel", fromlist=["spots"]).spots(game).get(key, (text,))[0]
             w, h = f.size(text)
             x, y = at(p)
