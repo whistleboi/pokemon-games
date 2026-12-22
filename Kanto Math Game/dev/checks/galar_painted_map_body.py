@@ -82,7 +82,7 @@ print("1) The entry: the painted picture, every point on it")
 e = rm.map_data(g)["region_maps"]["GALAR"]
 pic = pygame.image.load(os.path.join(g.assets.assets_dir, e["file"]))
 W, H = pic.get_size()
-check(e.get("look") == "painted" and e["file"].endswith("galar_painted.jpg") and W == 1920 and 1200 < H < 1400, f"Galar's map is the painting ({e['file']}, {W}x{H})")
+check(e.get("look") == "painted" and e["file"].endswith("galar_painted.jpg") and W == 1920 and 1800 < H < 2000, f"Galar's map is the painting, the Crown Tundra its south (12-21) ({e['file']}, {W}x{H})")
 areas = json.load(open(os.path.join(g.assets.assets_dir, "data", "galar_area_data.json"), encoding="utf-8"))["STORY_PROGRESSION"]
 every = rm.all_points(e)
 check(set(areas) == set(every), f"every Galar area has its spot ({len(e['points'])}) {sorted(set(areas) ^ set(every))}")

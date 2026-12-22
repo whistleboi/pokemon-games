@@ -61,7 +61,9 @@ def whole(game):
     """The painting of all Hisui, its closed lands under the game's own clouds."""
     shut = tuple(i for i in range(len(lands(game))) if not is_open(game, i))
     if _PICS.get("whole", (None,))[0] != shut:
-        base = pic(game, "hisui.jpg")
+        from src.states.region_map import map_data   # (12-21, Jordan: Hisui painted by our builder, as every region -
+        f = ((map_data(game).get("region_maps") or {}).get(VIEW) or {}).get("file") or ""   # dev/builders/painted_maps/hisui.py;
+        base = pic(game, "../" + f.split("region_maps/", 1)[1]) if "region_maps/" in f else pic(game, "hisui.jpg")   # the game's own: hisui.jpg)
         if base is None:
             return None
         img = base.copy()
