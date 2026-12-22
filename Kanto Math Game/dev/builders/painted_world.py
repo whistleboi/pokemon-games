@@ -338,6 +338,9 @@ def frame(img, rng):
     return Image.alpha_composite(img, over)
 
 
+STOOD = []   # (ground=True: the mountains left off the ground, for soaring to stand up: (x, y, size, look))
+
+
 def paint(maps, ground=False):
     """The world map; ground: the soaring ground instead (make_soaring_painted.py): no sea beasts, clouds, words or frame,
     left at its painted size, with its classes: (picture, classes)."""
@@ -399,8 +402,12 @@ def paint(maps, ground=False):
                 s *= .85
             if s >= 30 and rng.random() < .8 and not busy(x, y, s * .8) and not any(abs(x - g[0]) < 70 + s and -60 < y - g[1] < 26 for g in great):
                 things.append((y, "peak", x, s, k))
+    STOOD.clear()
     for y, kind, x, s, k in sorted(things, key=lambda t: t[0]):
-        if kind == "peak":
+        if kind == "peak" and ground:   # (soaring: the mountain stands up in 3D, not painted on the ground)
+            desert = bool(pm.GROUND[0][int(min(h - 1, y)), int(min(w - 1, x))] > .3) or k == ROCK
+            STOOD.append((x, y, s, "snow" if k == SNOW else "rock" if desert else "hill"))
+        elif kind == "peak":
             keep = pm.GROUND
             pm.GROUND = keep if k == ROCK else None
             pm.peak(d, x, y, s, k == SNOW, rng, over)
@@ -411,7 +418,10 @@ def paint(maps, ground=False):
                 d.line([(x - s * .2, y - s * .8), (x, y - s), (x + s * .16, y - s * .82)], fill=(246, 248, 246, 235), width=3)
     for x, y, snowy, parts in great:
         for dx, dy, size in parts:
-            pm.peak(d, x + dx, y + dy, size, snowy, rng, over)
+            if ground:
+                STOOD.append((x + dx, y + dy, size * 1.25, "snow" if snowy else "hill"))
+            else:
+                pm.peak(d, x + dx, y + dy, size, snowy, rng, over)
     for n in trails:   # (every region's own roads, thin)
         for r in trails[n]:
             q = [there(n, *p) for p in r]

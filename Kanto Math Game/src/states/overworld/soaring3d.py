@@ -29,6 +29,7 @@ from src.config import FPS
 from src.states.overworld.route import PlayState
 from src.ui import theme
 from src.world import soaring3d as S3
+from src.states.overworld import soaring_peaks as PK
 
 FOV = 70.0                       # degrees across
 SPEEDS = (90.0, 150.0, 260.0)    # world units a frame: slow, cruising, fast (25 frames a second)
@@ -505,6 +506,7 @@ class Soaring3DState(PlayState):
         except (OSError, ValueError):
             pass
         self.levels = []
+        self.peaks = None          # (the painted world's standing mountains: soaring_peaks.py)
         self.sea = SEA
         self.ground = S3.ground_for(self.game) if S3.GROUND == "world" else None
         self.world = S3.world_meta(self.game.assets.assets_dir, self.ground) if self.ground else None
@@ -639,6 +641,8 @@ class Soaring3DState(PlayState):
                 self.mm_rect = (rect[0] + cut.x / k, rect[1] + cut.y / k, rect[0] + cut.right / k, rect[1] + cut.bottom / k)
             else:
                 self.mm_src = img
+        if meta.get("peaks"):   # (under the clouds of somewhere you haven't been: none)
+            self.peaks = PK.Peaks(meta["peaks"], hidden=self._locked)
         if self.clouds is None:
             return
         self.wall = [(x, z, alt + self.rng.uniform(-250, 250), self.rng.choice(self.wall_pics), self.rng.uniform(4200, 6400))
@@ -996,6 +1000,10 @@ class Soaring3DState(PlayState):
         self.pitch += (climb - self.pitch) * 0.15
         self.heading = (self.heading + self.bank * TURN) % 360
         self.alt = max(ALT_MIN, min(ALT_MAX, self.alt + self.pitch * CLIMB))
+        if self.peaks is not None:   # (over a mountain, not through it: lifted clear of its slope)
+            clear = self.peaks.ground(self.x, self.z) + 450
+            if self.alt < clear:
+                self.alt = min(ALT_MAX + 1500, self.alt + max(CLIMB * 2, (clear - self.alt) * .5))
         f, _r = self._vectors()
         self.x += f[0] * self.speed
         self.z += f[1] * self.speed
@@ -1181,12 +1189,25 @@ class Soaring3DState(PlayState):
             p = self._project(w["x"], w["z"], w["alt"])
             if p:
                 things.append((p[3], "wild", w, p))
+        if self.peaks is not None:
+            f, r = self._vectors()
+            half = math.tan(math.radians(FOV / 2)) * 1.15
+            for m in self.peaks.near(self.x, self.z, PK.SEEN):
+                dx, dz = m.x - self.x, m.z - self.z
+                ahead = dx * f[0] + dz * f[1]
+                # (ahead of you, or so near some of it still is; inside the view's sides, its width allowed)
+                if -m.r < ahead < PK.SEEN and abs(dx * r[0] + dz * r[1]) < max(0, ahead) * half + m.r * 1.2:
+                    things.append((ahead, "peak", m, (0, 0, 0, ahead)))
         for b in self.wall:
             if abs(b[0] - self.x) < WALL_SEEN and abs(b[1] - self.z) < WALL_SEEN:
                 p = self._project(b[0], b[1], b[2])
                 if p and p[3] < WALL_SEEN:
                     things.append((p[3], "wall", b, p))
         for _d, kind, s, (sx, sy, k, ahead) in sorted(things, key=lambda t: -t[0]):
+            if kind == "peak":
+                f, r = self._vectors()
+                PK.draw(view, s, (self.x, self.z, self.alt), f, r, self.F, self.RW / 2, hy, HAZE, max(150, ahead))
+                continue
             if ahead > 40000 or not (-400 < sx < self.RW + 400):
                 continue
             fade = max(0, min(255, int(255 * (1 - (ahead - 22000) / 18000)))) if ahead > 22000 else 255
