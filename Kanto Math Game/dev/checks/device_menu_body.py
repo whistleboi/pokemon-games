@@ -89,6 +89,7 @@ check(0 <= ups[0] < 0.5 and ups == sorted(ups) and ups[-1] == 1, f"smoothly, in 
 shot("2_open")
 want = [e[0] for e in entries_for(back)]
 check([b.label for b in m.tiles] == want, f"everything the MENU has ({len(want)})")
+check("FLY" not in want and "MAP" in want, "no FLY entry: you fly from the MAP (Jordan 12-21)")
 rects = [b.rect for b in m.tiles + [m.btn_close]]
 check(all(m.glass.contains(r) for r in rects) and not any(a.colliderect(b) for i, a in enumerate(rects) for b in rects[i + 1:]),
       "all on its screen, none over another")
