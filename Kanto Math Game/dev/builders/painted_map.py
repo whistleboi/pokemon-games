@@ -283,9 +283,16 @@ def wave_strokes(d, land, rng):
             d.line(pts, fill=(40, 100, 108, 150), width=2)
 
 
+STAND = None   # (a list: soaring's grounds - every mountain is listed here as (x, y, size, look), not painted; soaring_peaks.py)
+
+
 def peak(d, x, y, s, snowy=False, rng=None, layer=None, cap=False):
     """One painted mountain as Hisui paints them: pale top fading to green-olive foot, the shaded side blended softly
     into the lit one, a few pines on the lower slopes, a thin ink outline and ridge strokes."""
+    if STAND is not None:
+        desert = GROUND and (not getattr(R, "ROCK_ON_DESERT", False) or GROUND[0][int(min(H - 1, max(0, y))), int(min(W - 1, max(0, x)))] > .3)
+        STAND.append((x, y, s, "snow" if snowy or cap else "rock" if desert else "hill"))
+        return
     Z = 2   # (drawn at twice the size, then shrunk: soft edges)
     w, h = int(s * 2.3) + 8, int(s * 1.25) + 8
     ox, oy = w // 2, h - 4

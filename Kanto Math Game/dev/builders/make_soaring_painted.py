@@ -155,8 +155,22 @@ def painted(maps):
     return u
 
 
-def small(name, pic, points, region, unit, home, look):
-    img = Image.open(pic).convert("RGB")
+def small(name, pic, points, region, unit, home, look, art=None):
+    """art: (region's painter module, its tracing picture): painted again here with its mountains left off, to stand in 3D."""
+    peaks = []
+    if art:
+        sys.path.insert(0, HERE)
+        import painted_map as pm
+        pm.use(art[0])
+        pm.STAND = []
+        img = pm.paint(Image.open(art[1]), names=False).convert("RGB")
+        k = unit
+        ox, oz = -img.width * unit / 2, -img.height * unit / 2
+        peaks = [[round(ox + x * k), round(oz + y * k), round(min(2600, s * k * .95)), round(min(3400, s * k * 1.05)), lk] for x, y, s, lk in pm.STAND]
+        pm.STAND = None
+        assert img.size == Image.open(pic).size, (img.size, pic)
+    else:
+        img = Image.open(pic).convert("RGB")
     seeds = [[k, region, float(x), float(y)] for k, (x, y) in points.items()]
     a = np.asarray(img).astype(int)
     cell = 4
@@ -165,7 +179,7 @@ def small(name, pic, points, region, unit, home, look):
     at = dict((k, (x, y)) for k, _r, x, y in seeds)
     W, H = img.size
     save(name, img, seeds, unit, (-W * unit / 2, -H * unit / 2), 1, cell, REACH / unit, water, [region],
-         [rift(f"{name}>painted", "painted", at[home], look, unit)], 1200)
+         [rift(f"{name}>painted", "painted", at[home], look, unit)], 1200, peaks)
 
 
 def main():
@@ -180,11 +194,11 @@ def main():
         pts = d["region_maps"]["HISUI"]["points"]
         xs = [p[0] for p in pts.values()]
         small("hisui", os.path.join(GAME, "assets", d["region_maps"]["HISUI"]["file"]), pts, "HISUI",   # (its painted map: hisui_painted.jpg, 12-21)
-              (hb[2] - hb[0]) * u / ((max(xs) - min(xs)) * 1.15), "HISUI_JUBILIFE", "hisui_rift")
+              (hb[2] - hb[0]) * u / ((max(xs) - min(xs)) * 1.15), "HISUI_JUBILIFE", "hisui_rift", ("hisui", os.path.join(maps, "hisui_1024.png")))
     if "unova_past" in which:   # (the same size as today's Unova on the world)
         s = d["world"]["parts"]["UNOVA"]["parts"][0][1]
         small("unova_past", os.path.join(GAME, "assets", "graphics", "region_maps", "unova_painted.jpg"),
-              d["region_maps"]["UNOVA"]["eras"]["past"], "UNOVA", s * u, "PAST_BLACK_CITY", "past_rift")
+              d["region_maps"]["UNOVA"]["eras"]["past"], "UNOVA", s * u, "PAST_BLACK_CITY", "past_rift", ("unova", os.path.join(maps, "unova_1024.png")))
 
 
 if __name__ == "__main__":

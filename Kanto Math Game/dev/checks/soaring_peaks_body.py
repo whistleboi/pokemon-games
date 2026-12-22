@@ -84,8 +84,10 @@ if big:
 
 print("4) A frame still fits")
 st.heading, st.alt = 0.0, 1600.0
-for _ in range(5):
+for _ in range(30):   # (once round first: the ground's pictures read in)
+    st.heading = (st.heading + 3) % 360
     st.draw()
+st.heading = 0.0
 t0 = time.perf_counter()
 for _ in range(30):
     st.heading = (st.heading + 3) % 360
@@ -114,6 +116,29 @@ st.peaks = keep
 print(f"   over Mossdeep: {with_:.1f} ms with the mountains, {without:.1f} without")
 check(with_ - without < 6, f"the mountains cost little over Mossdeep ({with_ - without:.1f} ms)")
 
+print("5) Hisui and Unova two years ago: their mountains stand too")
+for ground, home in ((S3.HISUI, "HISUI_JUBILIFE"), (S3.PAST, "PAST_NUVEMA_TOWN")):
+    meta = S3.world_meta(g.assets.assets_dir, ground)
+    for k, _r, _x, _y in meta["seeds"]:
+        flags[f"visited_{k}"] = True
+    check(len(meta.get("peaks") or []) >= 5, f"{ground} lists its mountains ({len(meta.get('peaks') or [])})")
+    g.soaring3d_state = None
+    g.soar_ground = ground
+    g.change_state(AreaTransitionState(g, S3.AREA))
+    st = run_transition()
+    check(isinstance(st, Soaring3DState) and st.ground == ground and st.peaks is not None and st.peaks.all,
+          f"over {ground}, they stand ({len(st.peaks.all) if getattr(st, 'peaks', None) else 0})")
+    if getattr(st, "peaks", None) and st.peaks.all:
+        st.skip.clear()
+        st.wilds = []
+        st.next_wild = 10 ** 6
+        hx, hz = S3.TOWNS[home]
+        big = max(st.peaks.all, key=lambda m: m.h / (1 + math.hypot(m.x - hx, m.z - hz) / 20000))
+        st.heading = math.degrees(math.atan2(big.x - hx, -(big.z - hz))) % 360
+        f, r = st._vectors()
+        st.x, st.z, st.alt = big.x - f[0] * 9000 + r[0] * 1500, big.z - f[1] * 9000 + r[1] * 1500, 1500.0
+        shot(ground)
+g.soar_ground = None
 g.soaring3d_state = None
 
 print(f"##### {len(fails)} failures")
