@@ -95,7 +95,7 @@ def _glyph(label, size, game):
         pygame.draw.circle(s, (190, 190, 205), (c, c), c - 10 - w)
         pygame.draw.circle(s, INK, (c, c), 8)
     else:
-        item = {"FLY": "AIR_BALLOON", "MAP": "TOWN_MAP", "AMIE": "SOOTHE_BELL", "TRAINING": "MACHO_BRACE"}.get(label)
+        item = {"MAP": "TOWN_MAP", "AMIE": "SOOTHE_BELL", "TRAINING": "MACHO_BRACE"}.get(label)
         img = game.assets.get_item_image(item) if item else None
         if img:
             return pygame.transform.scale(img, (size, size))

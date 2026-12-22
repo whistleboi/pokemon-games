@@ -158,7 +158,7 @@ loops	20	2026-11-24
 map_attacks	59	2026-11-29
 medal_rally	9	2026-11-25
 menu_screens	291	2026-12-15
-menus	85	2026-11-24
+menus	87	2026-12-21
 moveeffects	60	2026-11-24
 movepool	12	2026-11-24
 moves_all	150	2026-12-07
@@ -410,7 +410,7 @@ kalos_g8	23	2026-12-15
 paldea_signoff	111	2026-12-15
 controller	59	2026-12-15
 lets_go	50	2026-12-15
-device_menu	152	2026-12-15
+device_menu	153	2026-12-21
 hisui_map	39	2026-12-15
 kalos_pss	82	2026-12-15
 galar_g16	36	2026-12-20
@@ -449,7 +449,7 @@ unova_seamless	194	2026-12-18
 kalos_seamless	138	2026-12-18
 seamless_real_save	66	2026-12-19
 scene_ready	73	2026-12-20
-ui_polish	100	2026-12-21
+ui_polish	101	2026-12-21
 kanto_painted_map	19	2026-12-20
 ui_battle	10	2026-12-20
 ui_fly	54	2026-12-20

@@ -97,6 +97,13 @@ if len(dx.full_dex) > 10:
 tap(dx, dx._row_rect(dx.top + 1).center)
 check(dx.index == dx.top + 1, "tapping a row picks it")
 
+print("The MENU: no FLY - MAP is the one map, Fly from it (Jordan 12-21)")
+from src.states.systems.home_menu import entries_for as _ef
+_ent = dict((e[0], e[1]) for e in _ef(city))
+check("FLY" not in _ent and "MAP" in _ent, f"MAP, no FLY: {sorted(_ent)}")
+_ent["MAP"](); check(type(g.current_state).__name__ == "RegionMapState" and g.current_state.fly == story.can_fly(), "MAP opens the map, ready to fly once you can")
+g.change_state(city)
+
 print("Party menu: the tap menu closes when tapping away, moves to another Pokemon")
 from src.states.systems import PokemonPartyMenuState
 pm = PokemonPartyMenuState(g, city); g.change_state(pm)

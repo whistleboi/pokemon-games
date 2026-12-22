@@ -35,7 +35,7 @@ shot("city")
 check([b.text for b in city.hud_buttons] == ["MENU"], "one MENU button on the town screen")
 city.hud_buttons[0].callback()
 grid = g.current_state
-check(hasattr(grid, "tiles") and {"BAG", "PC", "SAVE", "OPTIONS", "MAP", "FLY"} <= {t.label for t in grid.tiles},
+check(hasattr(grid, "tiles") and {"BAG", "PC", "SAVE", "OPTIONS", "MAP"} <= {t.label for t in grid.tiles} and "FLY" not in {t.label for t in grid.tiles},
       f"grid tiles: {[t.label for t in grid.tiles]}")
 shot("menu_grid")
 bag_tile = next(t for t in grid.tiles if t.label == "BAG")

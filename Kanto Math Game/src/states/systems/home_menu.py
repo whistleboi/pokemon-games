@@ -103,7 +103,8 @@ def entries_for(state):
     out = [("POKEMON", getattr(state, "_open_party", None), theme.POKEMON), ("BAG", by_name.get("BAG"), theme.BAG),
            ("POKEDEX", getattr(state, "_open_pokedex", None), theme.FIGHT), ("MAP", by_name.get("MAP"), theme.RUN),
            ("JOURNAL", by_name.get("JOURNAL"), theme.RUN), ("BADGES", by_name.get("BADGES"), theme.BAG), ("PC", by_name.get("PC"), theme.POKEMON),
-           ("FLY", by_name.get("FLY"), theme.RUN), ("CAMP", camp, theme.BAG), ("NAV", by_name.get("NAV"), theme.POKEMON),
+           ("CAMP", camp, theme.BAG),   # (no FLY: MAP is the one map you fly from, every region's device - Jordan 12-21)
+           ("NAV", by_name.get("NAV"), theme.POKEMON),
            ("PHONE", phone_open, theme.FIGHT), ("RADIO", radio_open, theme.RUN),
            ("POKETCH", __import__("src.world.poketch", fromlist=["opener"]).opener(game), theme.POKEMON),   # (Platinum's watch: src/world/poketch.py)
            ("STATS", lambda: game.change_state(StatsState(game, game.current_state)), theme.MEGA), ("AMIE", amie_open, theme.FIGHT),

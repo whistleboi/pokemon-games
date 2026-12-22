@@ -542,6 +542,7 @@ for t_ in ("STORY", "SIDE", "FEATS"):
     jn = JournalState(g, town, t_); g.change_state(jn); snap(jn, "journal_" + t_.lower())
 g.change_state(town); town.draw()
 mn = HomeMenuState(g, town, entries_for(town)); g.change_state(mn); mn.cursor = 2; snap(mn, "menu")
+check("FLY" not in [e[0] for e in entries_for(town)], "the MENU has no FLY: MAP is the map you fly from (12-21)")
 check(mn.panel.top >= 0 and mn.panel.bottom <= g.height and all(mn.panel.contains(b.rect) for b in mn._rows()), "the MENU's rows are all inside it, on the screen")
 mn.ask_quit(); snap(mn, "menu_quit"); mn.cancel_quit()
 for r_ in ("KANTO", "JOHTO", "SINNOH", "UNOVA", "KALOS", "ALOLA", "PALDEA", "HISUI"):
